@@ -1,0 +1,11 @@
+.btn-darkblue-1 {
+    background: #1c3a4e;
+    border-radius: 50px;
+    color: #ffffff;
+    font-size: 16px;
+
+    &:hover {
+        color: #ffffff;
+        background: darken(#1c3a4e, 5);
+    }
+}
