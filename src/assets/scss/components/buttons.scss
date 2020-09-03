@@ -3,8 +3,12 @@
     border-radius: 50px;
     color: #ffffff;
     font-size: 16px;
+    border: 0 none;
+    outline: none;
+    text-decoration: none;
 
     &:hover {
+        text-decoration: none;
         color: #ffffff;
         background: darken(#1c3a4e, 5);
     }
