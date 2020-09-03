@@ -116,6 +116,14 @@ export default {
     padding-top: calc(50% - 300px);
   }
 
+  @media (min-width: 992px) {
+    padding-top: calc(50% - 150px);
+  }
+
+  @media (min-width: 1200px) {
+    padding-top: calc(50% - 300px);
+  }
+
   .carousel-cell {
     width: 100%;
     min-height: 300px;

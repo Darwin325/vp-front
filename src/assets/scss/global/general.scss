@@ -22,6 +22,14 @@ button {
     min-height: calc(100vh - 30px);
 }
 
+a {
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
 /*Heights*/
 .h-100vh {
     min-height: calc(100vh - 30px);
