@@ -1,6 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
-import Login from '../views/login/Login.vue'
+import HomeLogin from '../views/login/HomeLogin.vue'
 import Hello from '../components/HelloWorld.vue'
 
 Vue.use(VueRouter)
@@ -8,8 +8,8 @@ Vue.use(VueRouter)
 const routes = [
   {
     path: '/',
-    name: 'Login',
-    component: Login
+    name: 'HomeLogin',
+    component: HomeLogin
   },
   {
     path: '/hello',

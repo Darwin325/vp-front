@@ -12,8 +12,8 @@ import VueCurrencyFilter from 'vue-currency-filter'*/
 import { BootstrapVue } from 'bootstrap-vue'
 //Styles
 import '@/assets/scss/app.scss'
-import 'bootstrap/dist/css/bootstrap.css'
-import 'bootstrap-vue/dist/bootstrap-vue.css'
+//import 'bootstrap/dist/css/bootstrap.css'
+//import 'bootstrap-vue/dist/bootstrap-vue.css'
 
 //general css
 //import '@/assets/css/general.css'

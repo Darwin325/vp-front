@@ -90,7 +90,7 @@
 
 <script>
 export default {
-  name: "App",
+  name: "Login",
   components: {},
 };
 </script>
