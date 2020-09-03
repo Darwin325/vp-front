@@ -95,57 +95,5 @@ export default {
       }
     }
   }
-
-  .cont-form-login {
-    background-color: #1c6776;
-    border-radius: 25px;
-
-    .title {
-      color: #ffffff;
-      font-size: 18px;
-      line-height: 24px;
-
-      @media (min-width: 576px) {
-        font-size: 24px;
-        line-height: 30px;
-      }
-    }
-
-    .login-form {
-      .form-group {
-        label {
-          color: #fff;
-          font-size: 12px;
-        }
-
-        input[type="email"],
-        input[type="password"] {
-          height: 36px;
-          border: 0;
-          border-radius: 4px;
-          outline: 0;
-          font-size: 14px;
-
-          &:focus {
-            outline: 0;
-          }
-
-          &::placeholder {
-            color: #bbbbbb;
-            font-style: italic;
-          }
-        }
-      }
-    }
-
-    a {
-      font-size: 1.2rem;
-      color: #ffffff;
-    }
-
-    @media (min-width: 768px) {
-      min-height: 100%;
-    }
-  }
 }
 </style>

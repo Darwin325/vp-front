@@ -41,55 +41,6 @@ export default {
 
 <style lang="scss">
 .page-login {
-  .cont-login-text {
-    .cont-title {
-      color: #1c3a4e;
-      .title-1 {
-        font-size: 32px;
-      }
-      .title-2 {
-        font-weight: bold;
-        font-size: 34px;
-        line-height: 36px;
-
-        @media (min-width: 768px) {
-          font-size: 80px;
-          line-height: 80px;
-        }
-      }
-    }
-    .form-identification {
-      .form-group {
-        label {
-          position: absolute;
-          color: #454545;
-          font-size: 12px;
-          background-color: #ffffff;
-          padding: 4px;
-          top: -16px;
-          left: 10px;
-        }
-        input[type="text"] {
-          height: 36px;
-          border: 1px solid #454545;
-          border-radius: 4px;
-          padding: 0 10px;
-        }
-      }
-      button {
-        background: #269887;
-        color: #ffffff;
-        border-radius: 50px;
-        height: 36px;
-        font-size: 16px;
-
-        &:hover {
-          background: darken(#269887, 5);
-        }
-      }
-    }
-  }
-
   .cont-form-login {
     background-color: #1c6776;
     border-radius: 25px;
