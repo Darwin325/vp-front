@@ -29,20 +29,28 @@
         <!-- .col -->
       </div>
       <!-- .row -->
-      <div class="row mt-4 mt-md-5">
+      <div class="data-table row mt-4 mt-md-5">
         <div class="col-12">
-          <div class="data-table table-responsive">
+          <div class="table-responsive">
             <datatable
               :columns="datatable.columns"
               :data="datatable.rows"
               :filter="datatable.filter"
-              :per-page="10"
+              :per-page="datatable.perPage"
             ></datatable>
           </div>
         </div>
         <!-- .col-12 -->
+        <div class="col-12 col-md-6 text-left cont-pagintation">
+          <p class="text-1">Mostrando {{datatable.page}} - {{datatable.perPage}} de {{countAllDemands}} Solicitudes</p>
+        </div>
+        <!-- .col -->
+        <div class="col-12 col-md-6 cont-pagintation text-left text-md-right">
+          <datatable-pager v-model="datatable.page"></datatable-pager>
+        </div>
       </div>
       <!-- .row -->
+      <div class="mb-menu"></div>
     </div>
     <!-- .layout-content -->
   </div>
@@ -63,6 +71,8 @@ export default {
     return {
       datatable: {
         filter: "",
+        perPage: 10,
+        page: 1,
         columns: [
           {
             label: "ID Solicitud",
@@ -142,6 +152,11 @@ export default {
         ],
       },
     };
+  },
+  computed: {
+    countAllDemands() {
+      return this.datatable.rows.length;
+    },
   },
 };
 </script>
