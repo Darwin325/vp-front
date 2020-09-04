@@ -1,0 +1,44 @@
+.data-table {
+    table {
+        width: 100%;
+        thead {
+            border-bottom: 2px solid #979797;
+        }
+        .theading {
+            span {
+                font-size: 16px;
+                line-height: 24px;
+                color: #1c3a4e;
+            }
+        }
+
+        tbody {
+            tr {
+                border-bottom: 1px solid #c4c0c0;
+                padding: 10px 5px;
+                height: 40px;
+                td {
+                    font-size: 14px;
+                    color: #454545;
+
+                    .icon-circle-check {
+                        color: #779b49;
+                    }
+                    .icon-circle-clock {
+                        color: #e48d3d;
+                    }
+                    .icon-eye {
+                        color: #1c6776;
+                    }
+                    .icon-circle-na {
+                        width: 14px;
+                        height: 14px;
+                        border-radius: 50%;
+                        display: inline-block;
+                        background: #c4c4c4;
+                    }
+                }
+            }
+        }
+    }
+}
