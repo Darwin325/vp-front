@@ -12,6 +12,11 @@ import HomeLogin from '../views/login/HomeLogin.vue'
 
 import HomeOnboarding from '../views/onboarding/HomeOnboarding.vue'
 
+/**
+ * Demands
+ */
+import AllDemands from '../views/demands/AllDemands.vue'
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -31,7 +36,15 @@ const routes = [
     name: 'HomeOnboarding',
     component: HomeOnboarding
   },
-  
+  /**
+   * Demands
+   */
+  {
+    path: '/solicitudes',
+    name: 'AllDemands',
+    component: AllDemands
+  },
+
 ]
 
 const router = new VueRouter({

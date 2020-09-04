@@ -9,7 +9,7 @@
         <span class="icon icon-table-edit"></span>
         <p class="mb-0 d-none d-lg-block">Nueva solicitud</p>
       </router-link>
-      <router-link to="#" class="menu-button">
+      <router-link to="/solicitudes" class="menu-button">
         <span class="icon icon-table"></span>
         <p class="mb-0 d-none d-lg-block">Solicitudes</p>
       </router-link>
@@ -85,6 +85,10 @@ export default {
       @media (min-width: 992px) {
         padding: 15px 5px;
       }
+    }
+
+    .router-link-exact-active {
+      background: #1c3a4e;
     }
   }
 

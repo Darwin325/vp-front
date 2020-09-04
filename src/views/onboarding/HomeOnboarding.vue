@@ -52,7 +52,7 @@
                     <h2 class="mb-5">Título del onboarding</h2>
                     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget velit, elementum, aliquet iaculis suspendisse nisl mauris cras diam.</p>
                     <div class="mt-3 mt-md-5 mb-3">
-                      <router-link to="#" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+                      <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
                     </div>
                   </div>
                 </div>
@@ -108,48 +108,50 @@ export default {
 
 <style lang="scss">
 /** Carousel */
-.cont-carousel {
-  height: calc(100vh - 70px);
-  padding-top: 50px;
-  margin-bottom: 70px;
+#page-onboarding {
+  .cont-carousel {
+    height: calc(100vh - 70px);
+    padding-top: 50px;
+    margin-bottom: 70px;
 
-  @media (min-width: 768px) {
-    padding-top: calc(50% - 300px);
-  }
+    @media (min-width: 768px) {
+      padding-top: calc(50% - 300px);
+    }
 
-  @media (min-width: 992px) {
-    padding-top: calc(50% - 150px);
-  }
+    @media (min-width: 992px) {
+      padding-top: calc(50% - 150px);
+    }
 
-  @media (min-width: 1200px) {
-    padding-top: calc(50% - 300px);
-  }
+    @media (min-width: 1200px) {
+      padding-top: calc(50% - 300px);
+    }
 
-  .carousel-cell {
-    width: 100%;
-    min-height: 300px;
-    height: auto;
-
-    img {
+    .carousel-cell {
       width: 100%;
-      max-width: 380px;
+      min-height: 300px;
       height: auto;
-    }
 
-    h2 {
-      color: #303030;
-      font-size: 25px;
-
-      @media (min-width: 768px) {
-        font-size: 32px;
+      img {
+        width: 100%;
+        max-width: 380px;
+        height: auto;
       }
-    }
 
-    p {
-      font-size: 16px;
+      h2 {
+        color: #303030;
+        font-size: 25px;
 
-      @media (min-width: 768px) {
-        font-size: 20px;
+        @media (min-width: 768px) {
+          font-size: 32px;
+        }
+      }
+
+      p {
+        font-size: 16px;
+
+        @media (min-width: 768px) {
+          font-size: 20px;
+        }
       }
     }
   }
