@@ -111,6 +111,7 @@ export default {
 .cont-carousel {
   height: calc(100vh - 70px);
   padding-top: 50px;
+  margin-bottom: 70px;
 
   @media (min-width: 768px) {
     padding-top: calc(50% - 300px);
