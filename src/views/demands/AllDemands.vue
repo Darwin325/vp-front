@@ -78,9 +78,11 @@ export default {
           },
           {
             label: "Tiquetes",
-            field: "ticketStatus",
-            align: "center",
+            align: "left",
             headerClass: "theading",
+            representedAs: ({ ticketStatus }) =>
+              `<span class="icon icon-${ticketStatus.icon}"></span> ${ticketStatus.text}`,
+            interpolate: true,
           },
           {
             label: "Fecha de permisos",
@@ -90,9 +92,10 @@ export default {
           },
           {
             label: "Estado",
-            align: "center",
+            align: "left",
             headerClass: "theading",
-            representedAs: ({ status }) => `<span class="icon icon-search"></span> ${status}`,
+            representedAs: ({ status }) =>
+              `<span class="icon icon-${status.icon}"></span> ${status.text}`,
             interpolate: true,
           },
         ],
@@ -100,16 +103,41 @@ export default {
           {
             id: "PS0001",
             dateDemand: "25 Sept 2020",
-            ticketStatus: "Aprobado",
+            ticketStatus: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
             permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: "En revisión",
+            status: {
+              icon: "eye",
+              text: "En revisión",
+            },
           },
           {
             id: "PS0002",
             dateDemand: "25 Sept 2020",
-            ticketStatus: "Pendiente",
+            ticketStatus: {
+              icon: "circle-check",
+              text: "Aprobado",
+            },
             permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: "Pendiente",
+            status: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+          },
+          {
+            id: "PS0003",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-na",
+              text: "N/A",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-check",
+              text: "Cerrado",
+            },
           },
         ],
       },
@@ -153,36 +181,6 @@ export default {
 
       @media (min-width: 768px) {
         float: right;
-      }
-    }
-  }
-}
-</style>
-
-<style lang="scss">
-.data-table {
-  table {
-    width: 100%;
-    thead {
-      border-bottom: 2px solid #979797;
-    }
-    .theading {
-      span {
-        font-size: 16px;
-        line-height: 24px;
-        color: #1c3a4e;
-      }
-    }
-
-    tbody {
-      tr {
-        border-bottom: 1px solid #c4c0c0;
-        padding: 10px 5px;
-        height: 40px;
-        td {
-          font-size: 14px;
-          color: #454545;
-        }
       }
     }
   }
