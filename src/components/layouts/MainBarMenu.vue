@@ -1,31 +1,31 @@
 <template>
-  <div id="main-menu-bar" class="h-100vh d-none d-lg-block text-center position-relative">
-    <div class="cont-frist-icon mt-3 mb-4">
+  <div id="main-menu-bar" class="text-center">
+    <div class="cont-frist-icon mt-3 mb-4 d-none d-lg-block">
       <span class="icon-happy-message"></span>
     </div>
-    <div class="cont-buttons">
-      <div class="separator mb-3"></div>
+    <div class="cont-buttons d-flex flex-lg-column justify-content-around">
+      <div class="separator mb-3 d-none d-lg-block"></div>
       <router-link to="#" class="menu-button">
         <span class="icon icon-table-edit"></span>
-        <p class="mb-0">Nueva solicitud</p>
+        <p class="mb-0 d-none d-lg-block">Nueva solicitud</p>
       </router-link>
       <router-link to="#" class="menu-button">
         <span class="icon icon-table"></span>
-        <p class="mb-0">Solicitudes</p>
+        <p class="mb-0 d-none d-lg-block">Solicitudes</p>
       </router-link>
       <router-link to="#" class="menu-button">
         <span class="icon icon-dashboard"></span>
-        <p class="mb-0">Dashboard</p>
+        <p class="mb-0 d-none d-lg-block">Dashboard</p>
       </router-link>
       <router-link to="#" class="menu-button">
         <span class="icon icon-circle-help"></span>
-        <p class="mb-0">Ayuda</p>
+        <p class="mb-0 d-none d-lg-block">Ayuda</p>
       </router-link>
       <router-link to="#" class="menu-button">
-        <span class="icon icon-table-edit"></span>
-        <p class="mb-0">Editar plantilla</p>
+        <span class="icon icon-layout-edit"></span>
+        <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
       </router-link>
-      <footer class="w-100 position-absolute">
+      <footer class="w-100 position-absolute d-none d-lg-block">
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
       </footer>
     </div>
@@ -41,10 +41,15 @@ export default {
 
 <style lang="scss" scoped>
 #main-menu-bar {
-  width: 86px;
+  width: 100%;
   background-color: #1c6776;
-  border-radius: 5px;
+  border-radius: 5px 5px 0 0;
   color: #ffffff;
+  position: fixed;
+  z-index: 50;
+  bottom: 0;
+  left: 0;
+  height: 50px;
 
   .cont-frist-icon {
     font-size: 40px;
@@ -62,7 +67,7 @@ export default {
       color: #ffffff;
       display: block;
       border-radius: 5px;
-      padding: 15px 5px;
+      padding: 15px;
 
       .icon {
         font-size: 24px;
@@ -76,6 +81,10 @@ export default {
       &:hover {
         background: #1c3a4e;
       }
+
+      @media (min-width: 992px) {
+        padding: 15px 5px;
+      }
     }
   }
 
@@ -85,6 +94,13 @@ export default {
     left: 0;
     bottom: 0;
     padding: 15px 5px;
+  }
+
+  @media (min-width: 992px) {
+    width: 86px;
+    height: calc(100vh - 30px);
+    position: relative;
+    border-radius: 5px;
   }
 }
 </style>
