@@ -1,21 +1,37 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
+
+/**
+ * Login
+ */
 import HomeLogin from '../views/login/HomeLogin.vue'
-import Hello from '../components/HelloWorld.vue'
+
+/**
+ * On boarding
+ */
+
+import HomeOnboarding from '../views/onboarding/HomeOnboarding.vue'
 
 Vue.use(VueRouter)
 
 const routes = [
+  /**
+   * Login
+   */
   {
     path: '/',
     name: 'HomeLogin',
     component: HomeLogin
   },
+  /**
+   * On boarding
+   */
   {
-    path: '/hello',
-    name: 'Hello',
-    component: Hello
+    path: '/on-boarding',
+    name: 'HomeOnboarding',
+    component: HomeOnboarding
   },
+  
 ]
 
 const router = new VueRouter({
