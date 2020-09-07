@@ -38,6 +38,10 @@
                         background: #c4c4c4;
                     }
                 }
+
+                &:hover {
+                    background-color: rgba(0, 0, 0, 0.075);
+                }
             }
         }
     }
@@ -51,6 +55,18 @@
         ul {
             margin: 0;
             padding: 0;
+            display: flex;
+            justify-content: flex-start;
+
+            li {
+                font-size: 14px;
+                color: #454545;
+                margin: 0 5px;
+            }
+
+            @media (min-width: 768px) {
+                justify-content: flex-end;
+            }
         }
     }
 }
