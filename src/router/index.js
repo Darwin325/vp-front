@@ -9,8 +9,12 @@ import HomeLogin from '../views/login/HomeLogin.vue'
 /**
  * On boarding
  */
-
 import HomeOnboarding from '../views/onboarding/HomeOnboarding.vue'
+
+/**
+ * New Request
+ */
+import HomeRequest from '../views/newRequest/HomeRequest.vue'
 
 Vue.use(VueRouter)
 
@@ -30,6 +34,11 @@ const routes = [
     path: '/on-boarding',
     name: 'HomeOnboarding',
     component: HomeOnboarding
+  },
+  {
+    path: '/homerequest',
+    name: 'HomeRequest',
+    component: HomeRequest
   },
   
 ]

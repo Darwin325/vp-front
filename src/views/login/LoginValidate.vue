@@ -26,7 +26,12 @@
           placeholder="Contraseña"
         />
       </div>
-      <button type="submit" class="mt-5 btn btn-block btn-darkblue-1">Iniciar sesión</button>
+      <router-link
+        to="/on-boarding"
+        class="mt-5 btn btn-block btn-darkblue-1">
+        Iniciar sesión
+      </router-link>
+      <!--button type="submit" class="mt-5 btn btn-block btn-darkblue-1">Iniciar sesión</button-->
     </form>
     <a href="#" class="mt-3">¿Olvidaste tu contraseña?</a>
   </div>
