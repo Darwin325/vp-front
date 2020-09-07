@@ -4,19 +4,35 @@
     <div class="layout-content container-fluid">
       <HeadingUser title="Dashboard" />
       <div class="row mt-3 mt-md-5">
-        <div class="col-12">
+        <div class="col-12 mb-3 mb-md-5">
           <div class="cont-title d-flex align-items-center mb-4">
             <span class="icon icon-wait-clock mr-3"></span>
             <h3 class="mb-0">Uso de permisos y tiquetes en el tiempo</h3>
           </div>
           <!-- .cont-title -->
-          <div class="cont-chart p-1 p-md-3">
+          <div class="shadow-1 cont-chart p-1 p-md-3">
             <time-tickets-chart
               :chart-data="ticketsLineChartdatacollection"
               :options="ticketLineChartOptions"
             />
           </div>
           <!-- .cont-chart -->
+        </div>
+        <!-- .col -->
+        <div class="col-12 col-md-6">
+          <div class="cont-title d-flex align-items-center mb-4">
+            <span class="icon icon-check-calendar mr-3"></span>
+            <h3 class="mb-0">Disponibilidad de permisos</h3>
+          </div>
+          <!-- .cont-title -->
+        </div>
+        <!-- .col -->
+        <div class="col-12 col-md-6">
+          <div class="cont-title d-flex align-items-center mb-4">
+            <span class="icon icon-airplane mr-3"></span>
+            <h3 class="mb-0">Disponibilidad de tiquetes</h3>
+          </div>
+          <!-- .cont-title -->
         </div>
         <!-- .col -->
       </div>
@@ -145,7 +161,7 @@ export default {
       line-height: 22px;
 
       @media (min-width: 768px) {
-          font-size: 16px;
+        font-size: 16px;
         line-height: 20px;
       }
     }
@@ -158,10 +174,6 @@ export default {
         font-size: 22px;
       }
     }
-  }
-  .cont-chart {
-    box-shadow: 0px 0px 4px 2px rgba(0, 0, 0, 0.15);
-    border-radius: 5px;
   }
 }
 </style>
