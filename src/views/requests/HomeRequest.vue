@@ -276,11 +276,6 @@ export default {
 </script>
 
 <style lang="scss">
-/*.my-btn .active {
-    color: #1C3A4E !important;
-    background-color: #E9ECEE !important;
-    border-color: #E9ECEE !important;
-}*/
 .page-request {
   .cont-request-text {
     .cont-title {
@@ -325,8 +320,6 @@ export default {
         font-size: 18px;
         text-align: left !important;   
         padding-left: 5%;
-        //margin 30px;    
-        //font-weight: bold;
         &:hover {
           background: darken(#8b969c, 5);
         }
