@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?wdt1rs');
-  src:  url('fonts/icomoon.eot?wdt1rs#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?wdt1rs') format('truetype'),
-    url('fonts/icomoon.woff?wdt1rs') format('woff'),
-    url('fonts/icomoon.svg?wdt1rs#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?k1ii68');
+  src:  url('fonts/icomoon.eot?k1ii68#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?k1ii68') format('truetype'),
+    url('fonts/icomoon.woff?k1ii68') format('woff'),
+    url('fonts/icomoon.svg?k1ii68#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -25,6 +25,15 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-airplane:before {
+  content: "\e90b";
+}
+.icon-check-calendar:before {
+  content: "\e90c";
+}
+.icon-wait-clock:before {
+  content: "\e90d";
+}
 .icon-circle-clock:before {
   content: "\e908";
 }

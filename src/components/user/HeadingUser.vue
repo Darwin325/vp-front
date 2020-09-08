@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col-12">
       <div class="cont-heading d-flex justify-content-between align-items-center">
-        <h1 class="text-uppercase mb-0">Virtual Partner</h1>
+        <h1 class="text-uppercase mb-0">{{title}}</h1>
         <div class="cont-user-info ml-3 d-flex align-items-center">
           <div class="cont-txt">
             <p class="name text-capitalize mb-0">diego franco</p>
@@ -24,6 +24,12 @@
 <script>
 export default {
   name: "HeadingUser",
+  props: {
+    title: {
+      type: String,
+      default: "Virtual Partner",
+    },
+  },
 };
 </script>
 

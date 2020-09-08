@@ -14,7 +14,7 @@
         <span class="icon icon-table"></span>
         <p class="mb-0 d-none d-lg-block">Solicitudes</p>
       </router-link>
-      <router-link to="#" class="menu-button">
+      <router-link to="/dashboard" class="menu-button">
         <span class="icon icon-dashboard"></span>
         <p class="mb-0 d-none d-lg-block">Dashboard</p>
       </router-link>

@@ -22,6 +22,11 @@ import HomeRequest from '../views/requests/HomeRequest.vue'
  */
 import AllDemands from '../views/demands/AllDemands.vue'
 
+/**
+ * Dashboard 
+ */
+import Dashboard from '../views/dashboard/Dashboard.vue'
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -56,6 +61,14 @@ const routes = [
     path: '/solicitudes',
     name: 'AllDemands',
     component: AllDemands
+  },
+  /**
+   * Dashboard
+   */
+  {
+    path: '/dashboard',
+    name: 'Dashboard',
+    component: Dashboard
   },
 
 ]
