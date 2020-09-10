@@ -22,7 +22,7 @@
         <span class="icon icon-circle-help"></span>
         <p class="mb-0 d-none d-lg-block">Ayuda</p>
       </router-link>
-      <router-link to="#" class="menu-button">
+      <router-link to="/editletter" class="menu-button">
         <span class="icon icon-layout-edit"></span>
         <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
       </router-link>

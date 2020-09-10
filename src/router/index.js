@@ -27,6 +27,11 @@ import AllDemands from '../views/demands/AllDemands.vue'
  */
 import Dashboard from '../views/dashboard/Dashboard.vue'
 
+/**
+ * Letter 
+ */
+import EditLetter from '../views/editLetter/homeLetter.vue'
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -69,6 +74,15 @@ const routes = [
     path: '/dashboard',
     name: 'Dashboard',
     component: Dashboard
+  },
+
+  /**
+   * Letter
+   */
+  {
+    path: '/editletter',
+    name: 'EditLetter',
+    component: EditLetter
   },
 
 ]

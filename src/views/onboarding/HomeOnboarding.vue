@@ -33,8 +33,8 @@
                     />
                   </div>
                   <div class="col-lg-6">
-                    <h2 class="mb-5">Título del onboarding</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget velit, elementum, aliquet iaculis suspendisse nisl mauris cras diam.</p>
+                    <h2 class="mb-5">Registro y control!</h2>
+                    <p>Podrás visualizar de manera gráfica el uso y disponibilidad de los permisos de tu sindicato.</p>
                     <button @click="next()" class="btn-darkblue-1 px-5 py-2 mt-3 mt-md-5">Siguiente</button>
                   </div>
                 </div>
@@ -49,8 +49,9 @@
                     />
                   </div>
                   <div class="col-lg-6">
-                    <h2 class="mb-5">Título del onboarding</h2>
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Eget velit, elementum, aliquet iaculis suspendisse nisl mauris cras diam.</p>
+                    <h2 class="mb-2">Formatos y plantillas</h2>
+                    <h2 class="mb-5">para tu sindicato</h2>
+                    <p>Tendrás la autonomía para modificar y personalizar los formatos de tu sindicato para realizar solicitudes.</p>
                     <div class="mt-3 mt-md-5 mb-3">
                       <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
                     </div>

@@ -19,17 +19,17 @@
                           <!--b-card-header header-tag="header" class="cont-title" role="tab">                            
                           </b-card-header-->
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button block v-b-toggle.accordion-1 variant="info">
+                            <b-button class="button3" block v-b-toggle.accordion-1 variant="info">
                               
                               <!--img align="left" width="20" height="20" src="@/assets/images/icons/circle-check.svg"-->
                               <!--img v-bind:src="'/media/avatars/' + joke.avatar" /--> 
                               <img v-bind:src="require('@/assets/images/icons/'+img1)"> 
                                Datos generales para la Solicitud:
                               <span class="when-opened">                            
-                                <img class="centerImg" src="@/assets/images/icons/chevron-up.svg">
+                                <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                               </span>
                               <span class="when-closed">                            
-                                <img class="centerImg" src="@/assets/images/icons/chevron-down.svg">
+                                <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
                               </span>
                             </b-button>
                           </b-card-header>
@@ -86,14 +86,14 @@
                           </b-collapse>
                         
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button block v-b-toggle.accordion-2 variant="info">
+                            <b-button class="button3" block v-b-toggle.accordion-2 variant="info">
                               <img v-bind:src="require('@/assets/images/icons/'+img2)"> 
                               Para quien solicitas el permiso:
                               <span class="when-opened">                            
-                                <img class="centerImg" src="@/assets/images/icons/chevron-up.svg">
+                                <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                               </span>
                               <span class="when-closed">                            
-                                <img class="centerImg" src="@/assets/images/icons/chevron-down.svg">
+                                <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
                               </span>
                             </b-button>
                           </b-card-header>
@@ -161,15 +161,15 @@
                           </b-collapse>
 
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button block v-b-toggle.accordion-3 variant="info">
+                            <b-button class="button3" block v-b-toggle.accordion-3 variant="info">
                               
                               <img v-bind:src="require('@/assets/images/icons/'+img3)"> 
                               Información de los tiquetes:
                               <span class="when-opened">                            
-                                <img class="centerImg" src="@/assets/images/icons/chevron-up.svg">
+                                <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                               </span>
                               <span class="when-closed">                            
-                                <img class="centerImg" height="20" src="@/assets/images/icons/chevron-down.svg">
+                                <img class="centerImg1" height="20" src="@/assets/images/icons/chevron-down.svg">
                               </span>
                             </b-button>
                           </b-card-header>
@@ -228,14 +228,14 @@
                           </b-collapse>
 
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button block v-b-toggle.accordion-4 variant="info">
+                            <b-button class="button3" block v-b-toggle.accordion-4 variant="info">
                               <img v-bind:src="require('@/assets/images/icons/'+img4)"> 
                               Información adicional:
                               <span class="when-opened">                            
-                                <img class="centerImg" src="@/assets/images/icons/chevron-up.svg">
+                                <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                               </span>
                               <span class="when-closed">                            
-                                <img class="centerImg" src="@/assets/images/icons/chevron-down.svg">
+                                <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
                               </span>
                             </b-button>
                           </b-card-header>
@@ -252,7 +252,18 @@
                           </b-collapse>
 
                         </b-card>
-                      </div>              
+                        <div class="row">
+                          <div class="col-12 pt-5" align="center">
+                            <button class="boton4">
+                            <svg width="18" height="15" viewBox="0 0 18 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M15.9984 0H1.9998C0.896912 0 0 0.896912 0 1.9998V6.99932H1.9998V3.99961L8.39918 8.79914C8.57232 8.9288 8.78281 8.99887 8.99912 8.99887C9.21543 8.99887 9.42592 8.9288 9.59906 8.79914L15.9984 3.99961V12.9987H7.99922V14.9985H15.9984C17.1013 14.9985 17.9982 14.1016 17.9982 12.9987V1.9998C17.9982 0.896912 17.1013 0 15.9984 0ZM8.99912 6.74934L2.66574 1.9998H15.3325L8.99912 6.74934Z" fill="white"/>
+                            </svg>
+                            Enviar solicitud
+                            </button>
+                          </div>                            
+                        </div>
+                      </div>
+                                    
                 </form>          
               </div>            
             </div>
@@ -278,12 +289,7 @@
                     dirijo a ustedes para informarles que el día <b>{{fechaIni}}</b> con motivo de 
                     <b>{{motivoPermiso}}</b> haremos uso de nuestros permisos sindicales 
                     para los siguientes socios:<br><br>
-                    {{colabo1}} {{idSharp1}}<br>
-                    {{colabo2}} {{idSharp2}}<br>
-                    {{colabo3}} {{idSharp3}}<br>
-                    {{colabo4}} {{idSharp4}}<br>
-                    {{colabo5}} {{idSharp5}}<br>
-                    {{colabo6}} {{idSharp6}}<br><br>
+                    {{colabo1}} {{idSharp1}} {{colabo2}} {{idSharp2}} {{colabo3}} {{idSharp3}} {{colabo4}} {{idSharp4}} {{colabo5}} {{idSharp5}} {{colabo6}} {{idSharp6}}<br><br>
                     De acuerdo al artículo 57 del código laboral, artículo 38 y 39 de 
                     la constitución política de Colombia, artículos 353, 354, 405, 467, 
                     468, 475 del CST y el convenio 87 y 98 de la OIT.<br><br>
@@ -392,6 +398,7 @@ export default {
   .title-3 {
         font-size: 24px;
         font-weight: bold;
+        color: #1C3A4E;
       }
   .cont-request-text {    
     .cont-title {
@@ -428,11 +435,11 @@ export default {
           border-radius: 4px;
           padding: 0 10px;
         }
-      }
+      }     
       button {
         background: #E9ECEE;
         color: #1C3A4E;
-        //border-radius: 50px;
+        border-radius: 50px;
         height: 32px;
         font-size: 16px;
         text-align: left !important;   
@@ -441,7 +448,7 @@ export default {
         &:hover {
           background: darken(#cddce6, 5);
         }
-      }
+      } 
       .p1 {
         font-family: "Open Sans";
         font-style: normal;
@@ -470,11 +477,40 @@ export default {
     }
   }
 }
+.button3 {
+        background: #E9ECEE;
+        color: #1C3A4E;
+        border-radius: 50px;
+        height: 32px;
+        font-size: 16px;
+        text-align: left !important;   
+        padding-left: 5%;
+        padding-right: 5%;
+        &:hover {
+          background: darken(#cddce6, 5);
+        }
+      }
+.boton4 {
+        background: #8d9092;
+        color: #ffffff;
+        border-color: #8d9092;
+        font-family: "Poppins";
+        border-radius: 100px;
+        height: 42px;
+        width: 220px;
+        font-size: 14px;
+        text-align: center !important;  
+        padding-left: 2%;
+        padding-right: 2%;
+        &:hover {
+          background: darken(#7a7c7e, 5);
+        }
+}
 .collapsed > .when-opened,
     :not(.collapsed) > .when-closed {
         display: none;
     }
-.centerImg {
+.centerImg1 {
    width: 16px;
    height: 16px;
    //position: absolute;
