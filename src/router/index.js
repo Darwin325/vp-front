@@ -32,6 +32,11 @@ import Dashboard from '../views/dashboard/Dashboard.vue'
  */
 import EditLetter from '../views/editLetter/homeLetter.vue'
 
+/**
+ * Approval 
+ */
+import Approval from '../views/approvals/HomeApproval.vue'
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -83,6 +88,15 @@ const routes = [
     path: '/editletter',
     name: 'EditLetter',
     component: EditLetter
+  },
+
+  /**
+   * Approval
+   */
+  {
+    path: '/approval',
+    name: 'Approval',
+    component: Approval
   },
 
 ]

@@ -19,7 +19,7 @@
                           <!--b-card-header header-tag="header" class="cont-title" role="tab">                            
                           </b-card-header-->
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button3" block v-b-toggle.accordion-1 variant="info">
+                            <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
                               
                               <!--img align="left" width="20" height="20" src="@/assets/images/icons/circle-check.svg"-->
                               <!--img v-bind:src="'/media/avatars/' + joke.avatar" /--> 
@@ -38,7 +38,7 @@
                               <!--b-card-text-->   
                                 <div class="row">
                                   <div class="col-4 mb-md-5">
-                                    <p>Business Partner:</p>
+                                    <p class="p1">Business Partner:</p>
                                   </div>
                                   <div class="col-8 mb-md-5">
                                     <select v-model="bp" @change="changeIcon(1)" class="custom-select mb-3">
@@ -62,14 +62,14 @@
                                   </div>
                                 </div>
                                 <div class="row">
-                                  <div class="col-4 mb-md-5 p2">
+                                  <div class="col-4 ml-0 mb-md-5">
                                     <input id="p-dia" class="form-check-input" type="checkbox">
-                                    <p>Solo un dia de permiso</p>
+                                    <p class="p2">Solo un dia de permiso</p>
                                   </div>
                                   <div class="col-4 mb-md-5">
                                     <b-form-datepicker  @change="changeIcon(1)" v-model="fechaIni" class="mb-2"></b-form-datepicker>                          
                                   </div>
-                                  <div class="col-4 mb-md-5">
+                                  <div class="col-4 ml-0 mb-md-5">
                                     <b-form-datepicker  @change="changeIcon(1)" v-model="fechaFin" class="mb-2"></b-form-datepicker>
                                   </div>                        
                                 </div>
@@ -86,7 +86,7 @@
                           </b-collapse>
                         
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button3" block v-b-toggle.accordion-2 variant="info">
+                            <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
                               <img v-bind:src="require('@/assets/images/icons/'+img2)"> 
                               Para quien solicitas el permiso:
                               <span class="when-opened">                            
@@ -161,7 +161,7 @@
                           </b-collapse>
 
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button3" block v-b-toggle.accordion-3 variant="info">
+                            <b-button class="button1" block v-b-toggle.accordion-3 variant="info">
                               
                               <img v-bind:src="require('@/assets/images/icons/'+img3)"> 
                               Información de los tiquetes:
@@ -228,7 +228,7 @@
                           </b-collapse>
 
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button3" block v-b-toggle.accordion-4 variant="info">
+                            <b-button class="button1" block v-b-toggle.accordion-4 variant="info">
                               <img v-bind:src="require('@/assets/images/icons/'+img4)"> 
                               Información adicional:
                               <span class="when-opened">                            
@@ -254,7 +254,7 @@
                         </b-card>
                         <div class="row">
                           <div class="col-12 pt-5" align="center">
-                            <button class="boton4">
+                            <button class="button2">
                             <svg width="18" height="15" viewBox="0 0 18 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                               <path d="M15.9984 0H1.9998C0.896912 0 0 0.896912 0 1.9998V6.99932H1.9998V3.99961L8.39918 8.79914C8.57232 8.9288 8.78281 8.99887 8.99912 8.99887C9.21543 8.99887 9.42592 8.9288 9.59906 8.79914L15.9984 3.99961V12.9987H7.99922V14.9985H15.9984C17.1013 14.9985 17.9982 14.1016 17.9982 12.9987V1.9998C17.9982 0.896912 17.1013 0 15.9984 0ZM8.99912 6.74934L2.66574 1.9998H15.3325L8.99912 6.74934Z" fill="white"/>
                             </svg>
@@ -275,7 +275,7 @@
               </div>
               <div class="row">
                 <div class="col-12">
-                  <p class="p3"><br>
+                  <p class="p2"><br>
                     Barranquilla, 20 de Agosto de 2020<br>
                     Sres. <br>
                     Bavaria S.A<br>
@@ -320,7 +320,7 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 //import HeadingUser from "@/components/user/HeadingUser.vue";
 
 export default {
-  name: "HomeOnBoarding",
+  name: "HomeRequest",
   components: {
     MainBarMenu,
     //HeadingUser,    
@@ -394,6 +394,7 @@ export default {
 </script>
 
 <style lang="scss">
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-request {
   .title-3 {
         font-size: 24px;
@@ -418,28 +419,11 @@ export default {
         }
       }
     }
-    .form-request {
-      .form-group-req {
-        label {
-          position: absolute;
-          color: #454545;
-          font-size: 12px;
-          background-color: #E9ECEE;
-          padding: 4px;
-          top: -16px;
-          left: 10px;
-        }
-        input[type="text"] {
-          height: 32px;
-          border: 1px solid #454545;
-          border-radius: 4px;
-          padding: 0 10px;
-        }
-      }     
-      button {
+    .form-request {         
+      .button1 {
         background: #E9ECEE;
         color: #1C3A4E;
-        border-radius: 50px;
+        //border-radius: 50px;
         height: 32px;
         font-size: 16px;
         text-align: left !important;   
@@ -449,48 +433,7 @@ export default {
           background: darken(#cddce6, 5);
         }
       } 
-      .p1 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: 600;
-        font-size: 12px;
-        line-height: 22px;
-        color: #454545
-      }
-      .p2 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: normal;
-        font-size: 12px;
-        line-height: 16px;
-        color: #454545;
-        padding-left: 5%;
-      }
-      .p3 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: normal;
-        font-size: 8px;
-        line-height: 8px;
-        color: #303030;
-      }
-    }
-  }
-}
-.button3 {
-        background: #E9ECEE;
-        color: #1C3A4E;
-        border-radius: 50px;
-        height: 32px;
-        font-size: 16px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        &:hover {
-          background: darken(#cddce6, 5);
-        }
-      }
-.boton4 {
+      .button2 {
         background: #8d9092;
         color: #ffffff;
         border-color: #8d9092;
@@ -505,7 +448,27 @@ export default {
         &:hover {
           background: darken(#7a7c7e, 5);
         }
+      }
+    }
+  }
+  p {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    color: #454545;
+  }
+  .p2 {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 15px;
+    color: #454545;
+  }  
 }
+
 .collapsed > .when-opened,
     :not(.collapsed) > .when-closed {
         display: none;

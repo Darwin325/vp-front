@@ -1,5 +1,5 @@
 <template>
-  <div id="page-homerequest" class="d-flex">
+  <div id="page-homeletter" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
       <!--HeadingUser /-->      
@@ -7,8 +7,9 @@
         <div class="container">
           <p class="title-3 mb-0">EDICIÓN DE PLANTILLA: PERMISOS SINDICALES</p>
           <div class="row">
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6">              
-              <!-- .cont-title class="form-request mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"> -->
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+              <div class="cont-letter-text d-flex flex-column justify-content-around mt-0 mt-md-1">
+              <!-- .cont-title> -->
               <form
                 action="#"
                 class="form-letter mt-5 mb-5 mb-md-5 align-items-center"
@@ -121,7 +122,8 @@
                     </button>
                   </div>                            
                 </div>
-              </form>                        
+              </form>  
+              </div>                      
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="row">
@@ -176,7 +178,7 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 //import HeadingUser from "@/components/user/HeadingUser.vue";
 
 export default {
-  name: "HomeOnBoarding",
+  name: "HomeLetter",
   components: {
     MainBarMenu,
     //HeadingUser,    
@@ -189,6 +191,7 @@ export default {
 </script>
 
 <style lang="scss">
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-letter {
   .title-3 {
         font-size: 24px;
@@ -216,69 +219,8 @@ export default {
         }
       }
     }
-    .form-letter {
-      .form-group-req {
-        label {
-          position: absolute;
-          color: #454545;
-          font-size: 12px;
-          background-color: #E9ECEE;
-          padding: 4px;
-          top: -16px;
-          left: 10px;
-        }
-        input[type="text"] {
-          height: 32px;
-          border: 1px solid #454545;
-          border-radius: 4px;
-          padding: 0 10px;
-        }
-      }
-      /*button {
-        background: #E9ECEE;
-        color: #1C3A4E;
-        //border-radius: 50px;
-        height: 32px;
-        font-size: 16px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        &:hover {
-          background: darken(#cddce6, 5);
-        }
-      }*/
-      .p1 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: 600;
-        font-size: 12px;
-        line-height: 22px;
-        color: #454545
-      }            
-    }
-  }
-}
-.p2 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: bold;
-        font-size: 12px;
-        line-height: 16px;
-        color: #454545;
-        padding-left: 5%;
-        text-align: right;
-        vertical-align: bottom;
-        text-decoration: underline;
-}
-.p3 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: normal;
-        font-size: 12px;
-        line-height: 20px;
-        color: #303030;
-}
-.boton1 {
+    .form-letter {      
+      .boton1 {
         background: #ffffff;
         color: #1C3A4E;
         border-color: #1C3A4E;
@@ -293,9 +235,8 @@ export default {
         &:hover {
           background: darken(#f6f8fa, 5);
         }
-}
-
-.boton2 {
+      }
+      .boton2 {
         background: #8d9092;
         color: #ffffff;
         border-color: #8d9092;
@@ -310,7 +251,40 @@ export default {
         &:hover {
           background: darken(#7a7c7e, 5);
         }
+      }
+      .p1 {
+        font-family: "Open Sans";
+        font-style: normal;
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 22px;
+        color: #1C3A4E;
+      } 
+    }
+  }  
+   
 }
+.p2 {
+        font-family: "Open Sans";
+        font-style: normal;
+        font-weight: bold;
+        font-size: 10px;
+        line-height: 16px;
+        color: #303030;
+        padding-left: 5%;
+        text-align: right;
+        vertical-align: bottom;
+        text-decoration: underline;
+}
+.p3 {
+        font-family: "Open Sans";
+        font-style: normal;
+        font-weight: normal;
+        font-size: 12px;
+        line-height: 18px;
+        color: #454545;
+}
+
 .centerImg {
    width: 19px;
    height: 19px;

@@ -84,9 +84,12 @@ export default {
         columns: [
           {
             label: "ID Solicitud",
-            field: "id",
+            //field: "idBase",
             align: "center",
             headerClass: "theading",
+            representedAs: ({ idBase }) =>
+              `<a href="/${idBase.link}">${idBase.id}</a>`,
+            interpolate: true,
           },
           {
             label: "Fecha de Solicitud",
@@ -119,7 +122,10 @@ export default {
         ],
         rows: [
           {
-            id: "PS0001",
+            idBase: {
+              id: "PS0001",
+              link: "approval",
+            },
             dateDemand: "25 Sept 2020",
             ticketStatus: {
               icon: "circle-clock",
@@ -131,7 +137,7 @@ export default {
               text: "En revisión",
             },
           },
-          {
+          /*{
             id: "PS0002",
             dateDemand: "25 Sept 2020",
             ticketStatus: {
@@ -312,7 +318,7 @@ export default {
               icon: "circle-check",
               text: "Cerrado",
             },
-          },
+          },*/
         ],
       },
     };
