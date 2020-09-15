@@ -37,6 +37,12 @@ import EditLetter from '../views/editLetter/homeLetter.vue'
  */
 import Approval from '../views/approvals/HomeApproval.vue'
 
+/**
+ * Free User 
+ */
+import FreeUser from '../views/freeUser/freeUser.vue'
+import InfoRequest from '../views/freeUser/infoRequest.vue'
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -99,6 +105,19 @@ const routes = [
     component: Approval
   },
 
+  /**
+   * Free User
+   */
+  {
+    path: '/freeuser',
+    name: 'FreeUser',
+    component: FreeUser
+  },
+  {
+    path: '/inforequest',
+    name: 'InfoRequest',
+    component: InfoRequest
+  },
 ]
 
 const router = new VueRouter({

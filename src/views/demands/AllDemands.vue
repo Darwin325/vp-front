@@ -323,6 +323,20 @@ export default {
       },
     };
   },
+  selected() {
+    // 'record' will be the row data from items
+    // `index` will be the visible row number (available in the v-model 'shownItems')      
+    //this.$router.push({ path: '/details/:recordId' })
+    this.$router.push({ path: '/inforequest' })
+  },
+  methods: {
+    selected() {
+      // 'record' will be the row data from items
+      // `index` will be the visible row number (available in the v-model 'shownItems')      
+      //this.$router.push({ path: '/details/:recordId' })
+      this.$router.push({ path: '/inforequest' })
+    }
+  },
   computed: {
     countAllDemands() {
       return this.datatable.rows.length;
