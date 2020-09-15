@@ -39,6 +39,13 @@
               :per-page="datatable.perPage"
               :page="datatable.page"
             >
+              <template scope="{ row, columns }">
+                <tr @click="funcion(row)">
+                  <template>
+                    <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"></datatable-cell>
+                  </template>
+                </tr>
+              </template>
             </datatable>
             <div class="cont-no-data" v-show="datatable.rows.length <= 0">
               <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
@@ -85,13 +92,13 @@ export default {
         columns: [
           {
             label: "ID Solicitud",
-            //field: "idBase",
+            field: "id",
             align: "center",
             headerClass: "theading",
-            representedAs: ({ idBase }) =>
+            /*representedAs: ({ idBase }) =>
               `<a href="/${idBase.link}">${idBase.id}</a>`,
               //`<button onclick="this.funcion">${idBase.id}</button>`,
-            interpolate: true,            
+            interpolate: true,*/
           },
           {
             label: "Fecha de Solicitud",
@@ -124,50 +131,11 @@ export default {
         ],
         rows: [
           {
-            idBase: {
+            /*idBase: {
               id: "PS0001",
               link: "approval",
-            },
-            //idBase: "PS0001", 
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "eye",
-              text: "En revisión",
-            },
-          },
-          /*{
-            id: "PS0002",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-check",
-              text: "Aprobado",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-          },
-          {
-            id: "PS0003",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-na",
-              text: "N/A",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-check",
-              text: "Cerrado",
-            },
-          },
-          {
-            id: "PS0001",
+            },*/
+            id: "PS0001", 
             dateDemand: "25 Sept 2020",
             ticketStatus: {
               icon: "circle-clock",
@@ -321,18 +289,57 @@ export default {
               icon: "circle-check",
               text: "Cerrado",
             },
-          },*/
+          },
+          {
+            id: "PS0001",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "eye",
+              text: "En revisión",
+            },
+          },
+          {
+            id: "PS0002",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-check",
+              text: "Aprobado",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+          },
+          {
+            id: "PS0003",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-na",
+              text: "N/A",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-check",
+              text: "Cerrado",
+            },
+          },
         ],
       },
     };
   },  
   methods: {
-    funcion(row) {
+    funcion() {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
       //this.$router.push({ path: '/details/:recordId' })
-      alert('si entro: '+row);
-      //this.$router.push({ path: '/inforequest' })
+      //alert('si entro: '+row);
+      this.$router.push({ path: '/approval' })
     }
   },
   computed: {

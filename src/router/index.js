@@ -43,6 +43,11 @@ import Approval from '../views/approvals/HomeApproval.vue'
 import FreeUser from '../views/freeUser/freeUser.vue'
 import InfoRequest from '../views/freeUser/infoRequest.vue'
 
+/**
+ * test
+ */
+import Test from '../views/test.vue'
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -117,6 +122,15 @@ const routes = [
     path: '/inforequest',
     name: 'InfoRequest',
     component: InfoRequest
+  },
+
+  /**
+   * Test
+   */
+  {
+    path: '/test',
+    name: 'Test',
+    component: Test
   },
 ]
 
