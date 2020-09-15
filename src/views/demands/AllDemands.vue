@@ -38,7 +38,16 @@
               :filter="datatable.filter"
               :per-page="datatable.perPage"
               :page="datatable.page"
-            ></datatable>
+            >
+              <template scope="{ row }">
+                <tr @click="funcion(row)">
+                  <!--template>
+                    <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"></datatable-cell>
+                  </template-->
+                </tr>
+              </template> 
+
+            </datatable>
             <div class="cont-no-data" v-show="datatable.rows.length <= 0">
               <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
                 <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
@@ -89,7 +98,8 @@ export default {
             headerClass: "theading",
             representedAs: ({ idBase }) =>
               `<a href="/${idBase.link}">${idBase.id}</a>`,
-            interpolate: true,
+              //`<button onclick="this.funcion">${idBase.id}</button>`,
+            interpolate: true,            
           },
           {
             label: "Fecha de Solicitud",
@@ -126,6 +136,7 @@ export default {
               id: "PS0001",
               link: "approval",
             },
+            //idBase: "PS0001", 
             dateDemand: "25 Sept 2020",
             ticketStatus: {
               icon: "circle-clock",
@@ -322,19 +333,14 @@ export default {
         ],
       },
     };
-  },
-  selected() {
-    // 'record' will be the row data from items
-    // `index` will be the visible row number (available in the v-model 'shownItems')      
-    //this.$router.push({ path: '/details/:recordId' })
-    this.$router.push({ path: '/inforequest' })
-  },
+  },  
   methods: {
-    selected() {
+    funcion(row) {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
       //this.$router.push({ path: '/details/:recordId' })
-      this.$router.push({ path: '/inforequest' })
+      alert('si entro: '+row);
+      //this.$router.push({ path: '/inforequest' })
     }
   },
   computed: {
