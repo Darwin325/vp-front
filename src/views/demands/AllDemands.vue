@@ -39,14 +39,6 @@
               :per-page="datatable.perPage"
               :page="datatable.page"
             >
-              <template scope="{ row }">
-                <tr @click="funcion(row)">
-                  <!--template>
-                    <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"></datatable-cell>
-                  </template-->
-                </tr>
-              </template> 
-
             </datatable>
             <div class="cont-no-data" v-show="datatable.rows.length <= 0">
               <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
