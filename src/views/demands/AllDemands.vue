@@ -41,14 +41,15 @@
             </span>
           </b-button>
         </b-card-header>
-        <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel">
+        <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="center">
           <b-card-body>
             <table class="tabla1">
               <thead>
                 <tr>                  
                   <th class="td1">Tipo de solicitud</th>
                   <th class="td1">Rango de tiempo</th>
-                  <th class="td1">Estado</th>                  
+                  <th class="td1">Estado</th>
+                  <th class="td1"></th>
                 </tr>
                 <tr>
                   <td class="td2">
@@ -79,8 +80,21 @@
                       En revisión
                       <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     </p>
-                  </td>                  
-                </tr>                
+                  </td>
+                  <td>                    
+                    <table class="tabla1">                      
+                        <tr>
+                          <th class="td3">150 de 150 registros.</th>                          
+                        </tr>
+                        <tr>
+                          <th class="td4">
+                            <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                            <u> Descargar reporte</u>
+                            </th>
+                        </tr>
+                    </table>
+                  </td>
+                </tr>
               </thead>
             </table>
           </b-card-body>
@@ -500,7 +514,8 @@ export default {
     -moz-border-radius: 6px;
     border-collapse: separate;
     border-spacing: 0px;
-    width: 80%
+    width: 90%;
+    align-self: center;
   }
   .td1 {
     background: #E9ECEE;
@@ -526,6 +541,31 @@ export default {
     text-align: left;
     padding-left: 7%;
     padding-right: 7%;
+  }
+  .td3 {
+    background: #ffffff;
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 80px;
+    //width: 50px;
+    text-align: center;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .td4 {
+    background: #1C3A4E;
+    color: #ffffff;
+    font-family: "Open Sans";
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 25px;
+    padding-left: 1%;
+    padding-right: 1%;
+    width: 100px;
+    text-align: center;
   }
   .p2 {
     font-family: "Open Sans";

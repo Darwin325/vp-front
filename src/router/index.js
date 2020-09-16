@@ -36,6 +36,7 @@ import EditLetter from '../views/editLetter/homeLetter.vue'
  * Approval 
  */
 import Approval from '../views/approvals/HomeApproval.vue'
+import Approver from '../views/approvals/approver.vue'
 
 /**
  * Free User 
@@ -108,6 +109,11 @@ const routes = [
     path: '/approval',
     name: 'Approval',
     component: Approval
+  },
+  {
+    path: '/approver',
+    name: 'Approver',
+    component: Approver
   },
 
   /**
