@@ -11,8 +11,9 @@
 
         <div class="row">
             <div id="table" class="col-xs-12 table-responsive">
+                
                 <datatable :columns="columns" :data="rows" :filter-by="filter">
-                    <template scope="{ row }">
+                    <template scope="{ row, columns }">
                         <!--tr :class="{info: selected_rows.indexOf(row) !== -1}" @click="selectRow(row)"-->
                         <tr @click="selectRow(row)">
         <template>
@@ -21,6 +22,7 @@
                         </tr>
                     </template>
                 </datatable>
+
             </div>
         </div>
 

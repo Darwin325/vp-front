@@ -261,40 +261,39 @@ export default {
         color: #1C3A4E;
       } 
     }
-  }  
-   
-}
-.p2 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: bold;
-        font-size: 10px;
-        line-height: 16px;
-        color: #303030;
-        padding-left: 5%;
-        text-align: right;
-        vertical-align: bottom;
-        text-decoration: underline;
-}
-.p3 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: normal;
-        font-size: 12px;
-        line-height: 18px;
-        color: #454545;
-}
+  }   
+  .p2 {
+          font-family: "Open Sans";
+          font-style: normal;
+          font-weight: bold;
+          font-size: 10px;
+          line-height: 16px;
+          color: #303030;
+          padding-left: 5%;
+          text-align: right;
+          vertical-align: bottom;
+          text-decoration: underline;
+  }
+  .p3 {
+          font-family: "Open Sans";
+          font-style: normal;
+          font-weight: normal;
+          font-size: 12px;
+          line-height: 18px;
+          color: #454545;
+  }
 
-.centerImg {
-   width: 19px;
-   height: 19px;
-   //position: absolute;
-   //left: 50%;
-   top: 100%; 
-   //margin-left: -8px;
-   //margin-top: 8px;
-   float: left;
-   fill: white;
-   //clear: right;
+  .centerImg {
+    width: 19px;
+    height: 19px;
+    //position: absolute;
+    //left: 50%;
+    top: 100%; 
+    //margin-left: -8px;
+    //margin-top: 8px;
+    float: left;
+    fill: white;
+    //clear: right;
+  }
 }
 </style>

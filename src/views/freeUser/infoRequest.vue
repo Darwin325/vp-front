@@ -261,56 +261,55 @@ export default {
       } 
     }
   }  
-   
-}
-.p2 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: bold;
-        font-size: 10px;
-        line-height: 16px;
-        color: #303030;
-        padding-left: 5%;
-        text-align: right;
-        vertical-align: bottom;
-        text-decoration: underline;
-}
-.p3 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: normal;
-        font-size: 12px;
-        line-height: 18px;
-        color: #454545;
-}
-.img1 {
-   width: 90px;
-   height: 130px;
-   //position: absolute;
-   left: 50%;
-   top: 50%; 
-   margin-left: -2px;
-   margin-top: -2px;
-   //float: left;
-   //fill: white;
-   //clear: right;
-   align-content: center;
-}
-.centerImg {
-   width: 19px;
-   height: 19px;
-   //position: absolute;
-   //left: 50%;
-   top: 100%; 
-   //margin-left: -8px;
-   //margin-top: 8px;
-   float: left;
-   fill: white;
-   //clear: right;
-}
-.row1 {
-  align-content: center;
-  background: #ced2d3;
+  .p2 {
+          font-family: "Open Sans";
+          font-style: normal;
+          font-weight: bold;
+          font-size: 10px;
+          line-height: 16px;
+          color: #303030;
+          padding-left: 5%;
+          text-align: right;
+          vertical-align: bottom;
+          text-decoration: underline;
+  }
+  .p3 {
+          font-family: "Open Sans";
+          font-style: normal;
+          font-weight: normal;
+          font-size: 12px;
+          line-height: 18px;
+          color: #454545;
+  }
+  .img1 {
+    width: 90px;
+    height: 130px;
+    //position: absolute;
+    left: 50%;
+    top: 50%; 
+    margin-left: -2px;
+    margin-top: -2px;
+    //float: left;
+    //fill: white;
+    //clear: right;
+    align-content: center;
+  }
+  .centerImg {
+    width: 19px;
+    height: 19px;
+    //position: absolute;
+    //left: 50%;
+    top: 100%; 
+    //margin-left: -8px;
+    //margin-top: 8px;
+    float: left;
+    fill: white;
+    //clear: right;
+  }
+  .row1 {
+    align-content: center;
+    background: #ced2d3;
+  }
 }
 
 </style>

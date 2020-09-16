@@ -134,7 +134,7 @@
               </div>
               <div class="row">
                 <div class="col-12">
-                  <p class="p3"><br>
+                  <p class="p1"><br>
                     Barranquilla, 20 de Agosto de 2020<br>
                     Sres. <br>
                     Bavaria S.A<br>

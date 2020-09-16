@@ -28,10 +28,64 @@
         </div>
         <!-- .col -->
       </div>
+      
+      <b-card no-body class="mb-1">
+        <b-card-header header-tag="header" class="p-1" role="tab">
+          <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
+            Filtros avanzados
+            <span class="when-opened">                            
+              <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
+            </span>
+            <span class="when-closed">                            
+              <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+            </span>
+          </b-button>
+        </b-card-header>
+        <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel">
+          <b-card-body>
+            <table class="tabla1">
+              <thead>
+                <tr>                  
+                  <th class="td1">Tipo de solicitud</th>
+                  <th class="td1">Rango de tiempo</th>
+                  <th class="td1">Estado</th>                  
+                </tr>
+                <tr>
+                  <td class="td2">
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">Solo un dia de permiso</p>
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">Derechos de peticion</p>
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">Procesos disciplinarios</p>
+                  </td>
+                  <td class="td2">
+                      <p class="p2">Inicio</p><b-form-datepicker  class="mb-2"></b-form-datepicker>    
+                      <p class="p2">Fin</p><b-form-datepicker  class="mb-2"></b-form-datepicker>
+                  </td>
+                  <td class="td2">
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">Cerrado</p>                    
+                    <!--img src="@/assets/images/icons/circle-check.svg"-->
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">Pendiente</p>
+                    <!--img src="@/assets/images/icons/circle-clock.svg"-->
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">En revisión</p>
+                    <!--img src="@/assets/images/icons/circle-clock.svg"-->
+                  </td>                  
+                </tr>                
+              </thead>
+            </table>
+          </b-card-body>
+        </b-collapse>
+      </b-card>
+      
       <!-- .row -->
       <div class="data-table row mt-4 mt-md-5">
         <div class="col-12">
           <div class="table-responsive">
+            
             <datatable
               :columns="datatable.columns"
               :data="datatable.rows"
@@ -42,11 +96,16 @@
               <template scope="{ row, columns }">
                 <tr @click="funcion(row)">
                   <template>
-                    <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"></datatable-cell>
+                    <datatable-cell v-for="(column, j) in columns" 
+                      :key="j" 
+                      :column="column" 
+                      :row="row">
+                    </datatable-cell>
                   </template>
                 </tr>
               </template>
             </datatable>
+
             <div class="cont-no-data" v-show="datatable.rows.length <= 0">
               <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
                 <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
@@ -413,6 +472,79 @@ export default {
         float: right;
       }
     }
+  }
+  .button1 {
+    background: #E9ECEE;
+    color: #1C3A4E;
+    //border-radius: 50px;
+    height: 24px;
+    font-size: 12px;
+    text-align: right !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    &:hover {
+      background: darken(#cddce6, 5);
+    }
+  }
+  .tabla1{  
+    border-radius: 5px;
+    border: 3px solid #E9ECEE;
+    border-color: #E9ECEE;  
+    background: #E9ECEE;
+    -moz-border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0px;
+    width: 80%
+  }
+  .td1 {
+    background: #E9ECEE;
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 19px;
+    padding-left: 1%;
+    padding-right: 1%;
+    width: 100px;
+    text-align: center;
+  }
+  .td2 {
+    background: #E9ECEE;
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 19px;
+    //width: 50px;
+    text-align: left;
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+  .p2 {
+    font-family: "Open Sans";
+    font-style: normal;
+    //font-weight: 600;
+    font-size: 10px;
+    line-height: 15px;
+    color: #454545;
+    text-align: left;
+  }
+  .collapsed > .when-opened,
+      :not(.collapsed) > .when-closed {
+          display: none;
+      }
+  .centerImg1 {
+    width: 16px;
+    height: 16px;
+    top: 100%; 
+    float: right;
+  }
+  .leftImg1 {
+    width: 16px;
+    height: 16px;
+    top: 100%; 
+    float: right;
   }
 }
 </style>

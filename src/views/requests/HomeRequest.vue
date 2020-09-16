@@ -466,22 +466,22 @@ export default {
     font-size: 10px;
     line-height: 15px;
     color: #454545;
+    text-align: left !important;  
   }  
-}
-
-.collapsed > .when-opened,
-    :not(.collapsed) > .when-closed {
-        display: none;
-    }
-.centerImg1 {
-   width: 16px;
-   height: 16px;
-   //position: absolute;
-   //left: 50%;
-   top: 100%; 
-   //margin-left: -8px;
-   //margin-top: 8px;
-   float: right;
-   //clear: right;
+  .collapsed > .when-opened,
+      :not(.collapsed) > .when-closed {
+          display: none;
+      }
+  .centerImg1 {
+    width: 16px;
+    height: 16px;
+    //position: absolute;
+    //left: 50%;
+    top: 100%; 
+    //margin-left: -8px;
+    //margin-top: 8px;
+    float: right;
+    //clear: right;
+  }
 }
 </style>
