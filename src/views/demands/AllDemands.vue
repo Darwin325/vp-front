@@ -64,15 +64,21 @@
                       <p class="p2">Fin</p><b-form-datepicker  class="mb-2"></b-form-datepicker>
                   </td>
                   <td class="td2">
+                    <p class="p2">
+                      <input class="form-check-input" type="checkbox">                    
+                      Cerrado                    
+                      <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
+                    </p>
                     <input class="form-check-input" type="checkbox">
-                    <p class="p2">Cerrado</p>                    
-                    <!--img src="@/assets/images/icons/circle-check.svg"-->
+                    <p class="p2">
+                      Pendiente
+                      <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                    </p>
                     <input class="form-check-input" type="checkbox">
-                    <p class="p2">Pendiente</p>
-                    <!--img src="@/assets/images/icons/circle-clock.svg"-->
-                    <input class="form-check-input" type="checkbox">
-                    <p class="p2">En revisión</p>
-                    <!--img src="@/assets/images/icons/circle-clock.svg"-->
+                    <p class="p2">
+                      En revisión
+                      <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                    </p>
                   </td>                  
                 </tr>                
               </thead>
@@ -543,8 +549,7 @@ export default {
   .leftImg1 {
     width: 16px;
     height: 16px;
-    top: 100%; 
-    float: right;
+    vertical-align: middle;
   }
 }
 </style>
