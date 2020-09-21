@@ -11,18 +11,15 @@
 
         <div class="row">
             <div id="table" class="col-xs-12 table-responsive">
-                
                 <datatable :columns="columns" :data="rows" :filter-by="filter">
                     <template scope="{ row, columns }">
-                        <!--tr :class="{info: selected_rows.indexOf(row) !== -1}" @click="selectRow(row)"-->
-                        <tr @click="selectRow(row)">
+                        <tr :class="{info: selected_rows.indexOf(row) !== -1}" @click="selectRow(row)">
         <template>
             <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"></datatable-cell>
         </template>
                         </tr>
                     </template>
                 </datatable>
-
             </div>
         </div>
 
@@ -72,7 +69,7 @@ export default {
     },
     methods: {
         selectRow(row){
-            alert(row)
+            //alert(row)
             if(this.selected_rows.indexOf(row) !== -1){
                 let index = this.selected_rows.indexOf(row);
                 this.selected_rows.splice(index, 1);

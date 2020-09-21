@@ -82,7 +82,7 @@
                         <td class="td1"><b>ID Sharp: 30305689 - <u>Copiar</u></b></td>                        
                       </tr>
                       <tr>
-                        <td class="td1">SAM - MOBILEXPENSE</td>
+                        <td class="td1"><img class="logoImg" src="@/assets/images/icons/sam.svg"> - <img class="logoImg" src="@/assets/images/icons/mobilexpense.svg"></td>
                       </tr>
                       <tr>
                         <td class="td1">Da clic en la plataforma que desees para visitarla</td>

@@ -11,14 +11,13 @@
               <div class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
                 <!-- .cont-title -->
                 <form
-                  action="#"
+                  action=""
                   class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
                   
                       <div role="tablist">                          
                         <b-card no-body class="mb-1" style="width: 530px !important;">
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
-                              <!--img v-bind:src="require('@/assets/images/icons/'+img1)"--> 
                                1. Aprobación de permiso por días
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -31,47 +30,56 @@
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               <p class="p2">Marca los colaboradores a quien apruebas el permiso, selecciona día por día.</p>
-                              <table>
+                              <table border="0" align="center">
                                 <tr>
-                                  <td>
-                                    Colaboradores:
+                                  <td align="center" width="200">
+                                    <p class="p3"><b>Colaboradores</b></p>
                                   </td>
-                                  <td>
-                                    Calendario:
+                                  <td  align="center">
+                                    <p class="p3"><b>Calendario</b></p>
                                   </td>
                                 </tr>
                                 <tr>
-                                  <td align="top">
-                                    <li>Seleccionar todos</li>
-                                    <div v-for="item in filas" v-bind:key="item.id">
-                                      <li>{{ item.Colaboradores }}</li>
+                                  <td valign="top">
+                                    <p class="p1">
+                                      <input type="checkbox" v-model="checkAll" class="mycheck">
+                                      Seleccionar todos
+                                    </p>
+                                    <div v-for="item in filas" v-bind:key="item.id">                                      
+                                      <p class="p1">
+                                        <input type="checkbox" @change="personSel(item.id)" v-model="selectedPersons" :value="item.id" class="mycheck" number>
+                                        {{ item.Colaboradores }}
+                                      </p>
                                     </div>
+                                    <p class="mb-0">Estructura:</p>
+                                      <pre class="small">{{ dates }}</pre>
+                                      <pre class="small">{{ selectedPersons }}</pre>                                      
                                   </td>
                                   <td>
-                                    <b-calendar v-model="value" @context="onContext" locale="es-ES"></b-calendar>
+                                    <vc-date-picker
+                                      v-model='dates'
+                                      mode='multiple'
+                                      is-inline                                      
+                                      :available-dates='datesOpen[0]'
+                                      :attributes='attrs'
+                                    ><!--  @dayclick="handleClick" -->
+                                    </vc-date-picker>
+                                  </td>
+                                </tr>
+                                <tr>
+                                  <td colspan="2" align="right">
+                                    <button type="button" class="button2" v-on:click="handleClick">                            
+                                    <img class="img1" src="@/assets/images/icons/saveWhite.svg">
+                                      Aprobar fechas
+                                    </button>
                                   </td>
                                 </tr>
                               </table>
-                              <!--b-table 
-                                :items="filas" 
-                                :fields="campos" 
-                                :bordered="bordered" 
-                                hover
-                              -->
-                                <!--template v-slot:cell(Calendario)>                                  
-                                  <div class="row">
-                                    <div class="col-12 text-right">                                    
-                                      
-                                    </div>                                                                   
-                                  </div>
-                                </template-->
-                              <!--/b-table-->                              
                             </b-card-body>
                           </b-collapse>
                         
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
-                              <!--img v-bind:src="require('@/assets/images/icons/'+img2)"--> 
+                            <b-button class="button1" block v-b-toggle.accordion-2 variant="info">                              
                               2. Comentarios
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -86,7 +94,7 @@
                               <b-card-text>    
                                 <div class="row">                 
                                   <div class="col-12 mb-md-5">
-                                    <textarea class="form-control" @change="changeIcon(2)" v-model="comentarios" placeholder="Ingresar comentario..." rows="5"></textarea>
+                                    <textarea class="form-control" placeholder="Ingresar comentario..." rows="5"></textarea>
                                   </div>
                                 </div>
                               </b-card-text>                  
@@ -95,9 +103,9 @@
                         </b-card>
                         <div class="row">
                           <div class="col-12 pt-5" align="center">
-                            <button class="button2">                            
+                            <button type="button" class="button2" v-on:click="mostrar">                            
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
-                            Guardar
+                            Enviar Aprobación
                             </button>
                           </div>                            
                         </div>
@@ -105,42 +113,75 @@
                 </form>          
               </div>            
             </div>
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6">              
               <div class="row">
                 <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader.png" alt="">
+                  <b-tabs content-class="mt-3">
+                    <b-tab title="Solicitud" active>
+                      <div class="row">
+                        <div class="col-12">
+                          <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader.png" alt="">
+                        </div>
+                      </div>
+                      <p class="p1"><br>
+                        Barranquilla, 20 de Agosto de 2020<br>
+                        Sres. <br>
+                        Bavaria S.A<br>
+                        <b></b>
+                        <br>
+                        Ref: Permisos Sindicales Cordial<br>
+                        Cordial Saludo<br>
+                        Jorge Armando Mejía Cervera, presidente del Sindicato nacional de 
+                        industria de trabajadores de las ramas agroalimentaria, bebidas, 
+                        alimentos, afines y similares de Colombia, “SINALTRAEMSICOL” me 
+                        dirijo a ustedes para informarles que el día <b></b> con motivo de 
+                        <b></b> haremos uso de nuestros permisos sindicales 
+                        para los siguientes socios:<br>
+                        <br><br>
+                        De acuerdo al artículo 57 del código laboral, artículo 38 y 39 de 
+                        la constitución política de Colombia, artículos 353, 354, 405, 467, 
+                        468, 475 del CST y el convenio 87 y 98 de la OIT.<br>
+                        Agradezco la atención prestada y quedo atento a su pronta respuesta.<br>
+                        Cordialmente.
+                      </p>
+                      <div class="row">
+                        <div class="col-12">
+                          <img align="center" width="520" height="100" src="@/assets/images/requests/footter.png" alt="">
+                        </div>
+                      </div>
+                    </b-tab>
+                    <b-tab title="Aprobación" active>
+                      <div class="row">
+                        <div class="col-12">
+                          <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
+                        </div>
+                        <p class="p1"><br>
+                        /Lugar, Fecha/ <br>
+                        Señores /Sindicato/ <br>
+                        Sr. /Solicitante/<br> 
+                        Asunto: Respuesta a solicitud permiso sindical de /Fecha de solicitud/ <br><br>
+                        En atención a su solicitud de permisos sindicales /ID Solicitud/, la Empresa 
+                        respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo 
+                        la legislación vigente y la Jurisprudencia de la Corte Constitucional, y 
+                        entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos 
+                        bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
+                        ejercicio de su actividad sindical, se han aprobado tal y como se indica a continuación:<br><br>
+                        
+                        <table border="1" width="100%">
+                          <tr align="center">
+                            <td>ID HCM</td><td>ID Sharp</td><td>Cédula</td><td>Colaborador</td><td>Días de permiso</td><td>Permiso</td>
+                          </tr>
+                          <tr align="center">
+                            <td>23456789</td><td>23456789</td><td>2345678923</td><td>Jorge Armando Mejía</td><td>25 de Agosto</td><td>Aprobado</td>
+                          </tr>
+                        </table>
+
+                      </p>
+                      </div>
+                    </b-tab>
+                  </b-tabs>
                 </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <p class="p1"><br>
-                    Barranquilla, 20 de Agosto de 2020<br>
-                    Sres. <br>
-                    Bavaria S.A<br>
-                    <b>{{bp}}</b>
-                    <br>
-                    Ref: Permisos Sindicales Cordial<br>
-                    Cordial Saludo<br>
-                    Jorge Armando Mejía Cervera, presidente del Sindicato nacional de 
-                    industria de trabajadores de las ramas agroalimentaria, bebidas, 
-                    alimentos, afines y similares de Colombia, “SINALTRAEMSICOL” me 
-                    dirijo a ustedes para informarles que el día <b>{{fechaIni}}</b> con motivo de 
-                    <b>{{motivoPermiso}}</b> haremos uso de nuestros permisos sindicales 
-                    para los siguientes socios:<br>
-                    {{colabo1}} {{idSharp1}} {{colabo2}} {{idSharp2}} {{colabo3}} {{idSharp3}} {{colabo4}} {{idSharp4}} {{colabo5}} {{idSharp5}} {{colabo6}} {{idSharp6}}<br><br>
-                    De acuerdo al artículo 57 del código laboral, artículo 38 y 39 de 
-                    la constitución política de Colombia, artículos 353, 354, 405, 467, 
-                    468, 475 del CST y el convenio 87 y 98 de la OIT.<br>
-                    Agradezco la atención prestada y quedo atento a su pronta respuesta.<br>
-                    Cordialmente.
-                  </p>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/footter.png" alt="">
-                </div>
-              </div>
+              </div>              
             </div>
           <!-- .col -->
           </div>
@@ -155,55 +196,102 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-//import HeadingUser from "@/components/user/HeadingUser.vue";
 
 export default {
   name: "HomeApproval",
   components: {
-    MainBarMenu,
-    //HeadingUser,    
+    MainBarMenu,    
   },
   data() {
     return {      
-      bp: '',      
-      comentarios: '',
-      horaRegreso: '',
-      infoAdicional: '',
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
+      approvals: [],
+      selectedPersons: [],
+      dates: [],
+      attrs: [
+        {
+          dot: {
+            color: 'red',
+            class: 'my-dot-class',
+          },
+          dates: []
+        },
+      ],
+
+      datesOpen: [
+        { start: new Date(2020, 8, 20), end: new Date(2020, 8, 24) }
+      ],
       
       campos: [ 
-        { key: 'Colaboradores', class: 'text-left'  }
+        { key: 'Colaboradores', class: 'text-left'  }        
         
-        
-      ],
+      ],      
       filas: [
         { id: 1, Colaboradores: 'Jorge Armando Mejia'},
         { id: 2, Colaboradores: 'Diego Camilo Franco'},
         { id: 3, Colaboradores: 'Johann Susa'},
         { id: 4, Colaboradores: 'Carlos Martinez'}
-      ]
+      ],      
     };
   }, 
   methods:{
-      changeIcon(key){          
-          switch(key){
-            case 1: if(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso){
-                      this.img1 = 'circle-check.svg';                      
-                    }
-                    else{
-                      this.img1 = 'circle-clock.svg';
-                    }
-                    break;
-            case 2: if(this.comentarios){
-                      this.img2 = 'circle-check.svg';
-                    }
-                    else{
-                      this.img2 = 'circle-clock.svg';
-                    }
-                    break;            
-          }                    
+    personSel(id){   
+      let cont = 0;
+      for(var i = this.selectedPersons.length - 1; i >= 0; i--) {
+        if(this.selectedPersons[i] === id) {
+          this.selectedPersons.splice(i, 1);
+          cont += 1; 
+        }
       }
+      if(cont === 0){
+        this.selectedPersons.push(id);
+      }
+
+    },
+    mostrar: function () {      
+      alert(JSON.stringify(this.approvals));
+    },
+
+    handleClick: function () {      
+      // Se crea vector nuevo
+      const attrs = this.attrs.slice();
+
+      for(let i=0; i < this.selectedPersons.length; i++){
+        for(let j=0 ; j < this.dates.length; j++){
+          this.approvals.push({
+            "IdSol":"PS0001",
+            "idPerson":this.selectedPersons[i],
+            "date":this.dates[j]
+          });
+        }
+      }
+
+      for(let i=0 ; i < this.dates.length; i++){
+        attrs[0].dates.push(this.dates[i]);
+      }
+      // Se asigna como nuevo para poder refrescar VUE
+      this.dates = null;
+      //this.selectedPersons = null;
+      this.attrs = attrs;
+      //alert(JSON.stringify(this.approvals));
+    },
+  },
+  computed: {
+    checkAll: {
+      get: function () {
+        return this.filas ? this.selectedPersons.length == this.filas.length : false;
+      },
+      set: function (value) {        
+        var checked = [];
+        if (value) {
+            this.filas.forEach(function (user) {
+                checked.push(user.id);
+            });
+        }
+        this.selectedPersons = checked;
+      }
+    }
   }
 };
 </script>
@@ -287,6 +375,17 @@ export default {
         line-height: 16px;
         color: #454545;
         padding-left: 5%;
+        
+      }
+      .p1 {
+        font-family: "Open Sans";
+        font-style: normal;        
+        font-size: 11px;
+        line-height: 22px;
+        color: #888888;
+        display: block;
+        padding-left: 15px;
+        text-indent: -15px;
       }
       .p2 {
         font-family: "Open Sans";
@@ -298,12 +397,12 @@ export default {
         padding-left: 5%;
       }
       .p3 {
+        color: #1C3A4E;        
+        height: 32px;
+        font-size: 16px;
         font-family: "Open Sans";
         font-style: normal;
-        font-weight: normal;
-        font-size: 8px;
-        line-height: 8px;
-        color: #303030;
+        font-weight: normal;        
       }
     }
   }
@@ -339,15 +438,7 @@ export default {
     line-height: 25px;
     text-align: center;
     
-  }
-  .p1 {
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 600;
-    font-size: 11px;
-    line-height: 22px;
-    color: #888888
-  }
+  }  
   .tabla1{  
     border-radius: 5px;
     border: 3px solid #1C3A4E;
@@ -357,10 +448,16 @@ export default {
     border-spacing: 0px;
     width: 530px
   }
+  .mycheck 
+  { 
+    vertical-align: middle;
+    position: relative;
+    bottom: 1px;
+  }
   .collapsed > .when-opened,
-      :not(.collapsed) > .when-closed {
-          display: none;
-      }
+    :not(.collapsed) > .when-closed {
+        display: none;
+    }
   .img1 {
     width: 18px;
     height: 18px;
