@@ -7,14 +7,14 @@ const callback = {
     success: (response) => {
         return response.data;
     },
-    errorConn: (error) => {
+    /*errorConn: (error) => {
         return false;
-    }
+    }*/
 }
 
-//all services of Permisos
+//all services of Permisos , data
 export default {
-    get: (uri, token, data) => {
+    get: (uri, token,/*, data*/) => {
         const request = Axios.get(config.permisosApi + uri, config.axiosConf(token));
         return request
             .then(callback.success)

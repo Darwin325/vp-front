@@ -12,24 +12,12 @@ export default {
   // actions,
   // mutations,
   // getters
-  state: {
-    legalDocs: [],
+  state: {    
     user: null,
     userDefault: {
       id: 0,
       prof_profile_id: 0,
-    },
-    favorites: {
-      pokerBox: true,
-      meUnoBox: true,
-      zalvaBox: true,
-      entrepreneurBox: true,
-      aguilaBox: true,
-      pairingBox: true,
-      permisosBox: true,
-      permisosCheerBox: true,
-      fepBox: true,
-    },
+    },    
   },
   getters: {
     getUser: state => {
@@ -61,7 +49,7 @@ export default {
      * DATA USER 
      * 
      */
-    actUser: async ({
+    /*actUser: async ({
       commit,
       state
     }) => {
@@ -71,13 +59,13 @@ export default {
       }
       commit('setUser', response.data);
       return response.data;
-    },
+    },*/
     /*
      *
      *   AUTHENTICATION
      * 
      */
-    actAuthAcount: async ({
+    /*actAuthAcount: async ({
       commit
     }, data) => {
       let response = await ApiPermisos.identification_account(data);
@@ -87,7 +75,7 @@ export default {
       commit('setUser', response.data.user);
       localStorage.setItem('token', response.data.api_token);
       return true;
-    },
+    },*/
     actAuthLogin: async ({
       commit
     }, data) => {
@@ -99,7 +87,7 @@ export default {
       localStorage.setItem('token', response.data.api_token);
       return true;
     },
-    actAuthActivate: async ({
+    /*actAuthActivate: async ({
       commit,
       state
     }, data) => {
@@ -117,6 +105,6 @@ export default {
       ApiPermisos.content_documents().then((response) => {
         commit('setLegalDocs', response.data);
       })
-    },    
+    },*/    
   },
 }

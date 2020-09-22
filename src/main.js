@@ -3,10 +3,10 @@ import App from './App.vue'
 import './registerServiceWorker'
 import router from './router'
 import VCalendar from 'v-calendar';
-/*import store from './store'
+import store from './store'
 import axios from 'axios'
 import VueAxios from 'vue-axios'
-import VueCurrencyFilter from 'vue-currency-filter'*/
+//import VueCurrencyFilter from 'vue-currency-filter'
 //import VuePageTransition from 'vue-page-transition'
 
 //bootstrap , IconsPlugin
@@ -19,7 +19,7 @@ import { VuejsDatatableFactory } from 'vuejs-datatable';
 import '@/assets/scss/app.scss'
 
 //load axios
-//Vue.use(VueAxios, axios)
+Vue.use(VueAxios, axios)
 
 // Install BootstrapVue
 Vue.use(BootstrapVue)
@@ -35,6 +35,6 @@ Vue.use(VCalendar, {
 
 new Vue({
   router,
-  //store,
+  store,
   render: h => h(App),
 }).$mount('#app')

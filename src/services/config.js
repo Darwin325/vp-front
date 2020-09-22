@@ -1,10 +1,10 @@
-const permisos = 'http://embajadoresbackstage.52.248.91.44.nip.io';
-//const beerOffice = 'https://api.embajadores.com.co';
-//const beerOffice = 'http://localhost:8000';
+const permisos = 'http://permisos-sindicalesdev.52.248.91.44.nip.io';
+//const permisos = 'https://api.embajadores.com.co';
+//const permisos = 'http://localhost:8000';
 
 export default {
     permisosURL: permisos,
-    permisosApi: permisosURL + '/api/v1',
+    permisosApi: permisos + '/api/v1',
     axiosConf: (token) => {
         const config = {
             headers: {

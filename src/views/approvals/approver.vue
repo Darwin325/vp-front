@@ -29,7 +29,7 @@
                           </b-card-header>                          
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                             <b-card-body>
-                              <p class="p2">Marca los colaboradores a quien apruebas el permiso, selecciona día por día.</p>
+                              <p class="p2">Marca los colaboradores a quien apruebas el permiso, selecciona siguiente.</p>
                               <table border="0" align="center">
                                 <tr>
                                   <td align="center" width="200">
@@ -44,16 +44,21 @@
                                     <p class="p1">
                                       <input type="checkbox" v-model="checkAll" class="mycheck">
                                       Seleccionar todos
-                                    </p>
+                                    </p><!-- @change="personSel(item.id)"  -->
                                     <div v-for="item in filas" v-bind:key="item.id">                                      
                                       <p class="p1">
-                                        <input type="checkbox" @change="personSel(item.id)" v-model="selectedPersons" :value="item.id" class="mycheck" number>
+                                        <input type="checkbox"                                         
+                                        v-model="selectedPersons" 
+                                        :value="item.id" 
+                                        class="mycheck" 
+                                        number
+                                        >
                                         {{ item.Colaboradores }}
                                       </p>
                                     </div>
-                                    <p class="mb-0">Estructura:</p>
+                                    <!--p class="mb-0">Estructura:</p>
                                       <pre class="small">{{ dates }}</pre>
-                                      <pre class="small">{{ selectedPersons }}</pre>                                      
+                                      <pre class="small">{{ selectedPersons }}</pre-->
                                   </td>
                                   <td>
                                     <vc-date-picker
@@ -68,9 +73,8 @@
                                 </tr>
                                 <tr>
                                   <td colspan="2" align="right">
-                                    <button type="button" class="button2" v-on:click="handleClick">                            
-                                    <img class="img1" src="@/assets/images/icons/saveWhite.svg">
-                                      Aprobar fechas
+                                    <button type="button" class="button2" v-on:click="handleClick">                                    
+                                      Siguiente
                                     </button>
                                   </td>
                                 </tr>
@@ -105,7 +109,7 @@
                           <div class="col-12 pt-5" align="center">
                             <button type="button" class="button2" v-on:click="mostrar">                            
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
-                            Enviar Aprobación
+                            Enviar aprobación
                             </button>
                           </div>                            
                         </div>
@@ -206,21 +210,24 @@ export default {
     return {      
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
+      contPos: 0,
       approvals: [],
       selectedPersons: [],
+      datesRequested: [new Date(2020, 8, 28),new Date(2020, 8, 29),new Date(2020, 8, 30),new Date(2020, 9, 1)],
       dates: [],
       attrs: [
         {
-          dot: {
-            color: 'red',
-            class: 'my-dot-class',
-          },
+          highlight: 'red',          
+          //dates: [new Date(2020, 8, 28),new Date(2020, 8, 29),new Date(2020, 8, 30),new Date(2020, 9, 1)]
           dates: []
-        },
+        },        
       ],
 
       datesOpen: [
-        { start: new Date(2020, 8, 20), end: new Date(2020, 8, 24) }
+        { 
+          start: null, 
+          end: null 
+        }
       ],
       
       campos: [ 
@@ -234,47 +241,52 @@ export default {
         { id: 4, Colaboradores: 'Carlos Martinez'}
       ],      
     };
-  }, 
-  methods:{
-    personSel(id){   
-      let cont = 0;
-      for(var i = this.selectedPersons.length - 1; i >= 0; i--) {
-        if(this.selectedPersons[i] === id) {
-          this.selectedPersons.splice(i, 1);
-          cont += 1; 
-        }
-      }
-      if(cont === 0){
-        this.selectedPersons.push(id);
-      }
+  },
 
-    },
-    mostrar: function () {      
+  mounted: function() {
+    this.dates.push(this.datesRequested[0]); 
+    this.attrs[0].dates = this.datesRequested;
+    this.datesOpen[0].start = this.datesRequested[0];
+    this.datesOpen[0].end = this.datesRequested[0];    
+  },
+
+  methods:{
+    mostrar: function () {
       alert(JSON.stringify(this.approvals));
     },
 
-    handleClick: function () {      
-      // Se crea vector nuevo
-      const attrs = this.attrs.slice();
+    handleClick: function () {
+      this.contPos +=1; // Contador global para recorrer las fechas solicitadas
+      let vaciar = []; // comodin para vaciar arrays
 
-      for(let i=0; i < this.selectedPersons.length; i++){
-        for(let j=0 ; j < this.dates.length; j++){
-          this.approvals.push({
-            "IdSol":"PS0001",
-            "idPerson":this.selectedPersons[i],
-            "date":this.dates[j]
-          });
-        }
+      for(let i=0; i < this.selectedPersons.length; i++){      
+        this.approvals.push({
+          "IdSol":"PS0001",
+          "idPerson":this.selectedPersons[i],
+          "date":this.dates
+        });
       }
 
-      for(let i=0 ; i < this.dates.length; i++){
-        attrs[0].dates.push(this.dates[i]);
-      }
+      /*this.attrs[0].dates = vaciar; // limpia las fechas rojas
+
+      for(let i=this.contPos+1; i<=this.datesRequested.length; i++ ){
+        this.attrs[0].dates.push(this.datesRequested[i])
+      }*/
+
+      this.datesOpen[0].start = this.datesRequested[this.contPos]; // habilita la nueva fecha
+      this.datesOpen[0].end = this.datesRequested[this.contPos]; // fin
+      this.selectedPersons = vaciar; // limpia array de usuarios      
+      this.dates = vaciar; // limpia array de fecha seleccionada
+      //alert(this.datesRequested[this.contPos]);
+      this.dates.push(this.datesRequested[this.contPos]); // crea la nueva fecha
+      
       // Se asigna como nuevo para poder refrescar VUE
-      this.dates = null;
-      //this.selectedPersons = null;
-      this.attrs = attrs;
-      //alert(JSON.stringify(this.approvals));
+      this.attrs.push({
+        highlight: 'green',
+        dates: this.datesRequested[this.contPos-1]
+      });
+
+      //alert(JSON.stringify(this.attrs));
     },
   },
   computed: {
