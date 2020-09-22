@@ -217,7 +217,7 @@ export default {
       dates: [],
       attrs: [
         {
-          highlight: 'red',          
+          highlight: 'orange',          
           //dates: [new Date(2020, 8, 28),new Date(2020, 8, 29),new Date(2020, 8, 30),new Date(2020, 9, 1)]
           dates: []
         },        

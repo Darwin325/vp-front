@@ -16,22 +16,31 @@
                 >                
                 
                 <div class="row">
-                  <div class="col-12 mb-md-2">
+                  <div class="col-12 mb-md-2">                    
                     <p class="title-1">1. Hoja Membreteada</p>
                   </div>  
                 </div>   
                 <div class="row">
-                  <div class="col-5 ml-3 mb-md-0">
-                    <p class="title-1">No hay Plantilla</p>
+                  <div class="col-1 ml-3 mb-md-0">
+                    <img src="@/assets/images/icons/header.svg">
                   </div>  
-                  <div class="col-4 ml-3 mb-md-5">
-                    <button class="boton1">
-                      <img class="centerImg" src="@/assets/images/icons/upload.svg">
-                      Cambiar plantilla
-                    </button>
+                  <div class="col-4 ml-0 mb-md-0">
+                    <p class="title-1">Encabezado</p>                    
+                    <p class="p3">
+                    <img src="@/assets/images/icons/upheader.svg">
+                    Cargar encabezado</p>
                   </div>  
+                  <div class="col-1 ml-0 mb-md-0">
+                    <img src="@/assets/images/icons/footer.svg">                    
+                  </div>
+                  <div class="col-4 ml-0 mb-md-0">                    
+                    <p class="title-1">Pie de página</p>                    
+                    <p class="p3">
+                    <img src="@/assets/images/icons/upheader.svg">
+                    Cargar pie de página</p>
+                  </div>
                 </div>                            
-                <div class="row">
+                <div class="row pt-5">
                   <div class="col-12 mb-md-0">                    
                     <p class="title-1">2. Contexto Legal</p>
                   </div>                            
