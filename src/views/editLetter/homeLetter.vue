@@ -10,8 +10,9 @@
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="cont-letter-text d-flex flex-column justify-content-around mt-0 mt-md-1">
               <!-- .cont-title> -->
-              <form
-                action="#"
+              <form 
+                @submit="sendLetterChgs"
+                onsubmit="return false"                
                 class="form-letter mt-5 mb-5 mb-md-5 align-items-center"
                 >                
                 
@@ -27,35 +28,43 @@
                   <div class="col-4 ml-0 mb-md-0">
                     <p class="title-1">Encabezado</p>                    
                     <p class="p3">
-                    <img src="@/assets/images/icons/upheader.svg">
-                    Cargar encabezado</p>
+                      <label class="custom-file-upload">
+                          <input type="file" id="header" name="header"/>
+                          <img src="@/assets/images/icons/upheader.svg">
+                          Cargar encabezado
+                      </label>
+                    </p>
                   </div>  
                   <div class="col-1 ml-0 mb-md-0">
                     <img src="@/assets/images/icons/footer.svg">                    
                   </div>
-                  <div class="col-4 ml-0 mb-md-0">                    
+                  <div class="col-5 ml-0 mb-md-0">                    
                     <p class="title-1">Pie de página</p>                    
                     <p class="p3">
-                    <img src="@/assets/images/icons/upheader.svg">
-                    Cargar pie de página</p>
+                      <label class="custom-file-upload">
+                          <input type="file" id="footer" name="footer"/>
+                          <img src="@/assets/images/icons/upheader.svg">
+                          Cargar pie de página
+                      </label>
+                    </p>
                   </div>
                 </div>                            
-                <div class="row pt-5">
+                <div class="row pt-3">
                   <div class="col-12 mb-md-0">                    
                     <p class="title-1">2. Contexto Legal</p>
                   </div>                            
                 </div>
                 <div class="row">
                   <div class="col-11 ml-3 mb-md-0">                    
-                    <textarea class="form-control" v-model="infoAdicional" placeholder="Redacta el nuevo texto..." rows="4" cols="35"></textarea>
+                    <textarea class="form-control" v-model="legalContext" placeholder="Redacta el contexto legal..." rows="4" cols="35"></textarea>
                   </div>                            
                 </div>
                 <div class="row">
                   <div class="col-11 ml-3 mb-md-2">                    
-                    <p class="p2">Guardar texto</p>
-                  </div>                            
+                    <!--p class="p2">Guardar texto</p-->
+                  </div>
                 </div>
-                <div class="row">
+                <div  class="row pt-3">
                   <div class="col-12 mb-md-0">                    
                     <p class="title-1">3. Firmas</p>
                   </div>                            
@@ -82,11 +91,20 @@
                 </div>
                 <div class="row">
                   <div class="col-5 ml-3 mb-md-2">                    
-                          <p class="p2">Cargar firma</p>
-                        
+                    <p class="p2">
+                      <label class="custom-file-upload">
+                          <input type="file" id="signature1" name="signature1"/>                          
+                          Cargar firma
+                      </label>
+                    </p>                        
                   </div>
                   <div class="col-5 ml-3 mb-md-2">
-                          <p class="p2">Cargar firma</p>                    
+                    <p class="p2">
+                      <label class="custom-file-upload">
+                          <input type="file" id="signature2" name="signature2"/>                          
+                          Cargar firma
+                      </label>
+                    </p>
                   </div>
                 </div>
                 <div class="row">
@@ -99,10 +117,10 @@
                 </div>
                 <div class="row">
                   <div class="col-5 ml-3 mb-md-2">
-                    <input type="text" v-model="firma1" class="form-control" id="">
+                    <input type="text" v-model="name1" class="form-control" id="name1">
                   </div>
                   <div class="col-5 ml-3 mb-md-2">
-                    <input type="text" v-model="firma2" class="form-control" id="">
+                    <input type="text" v-model="name2" class="form-control" id="name2">
                   </div>
                 </div>
                 <div class="row">
@@ -115,15 +133,18 @@
                 </div>
                 <div class="row">
                   <div class="col-5 ml-3 mb-md-2">
-                    <input type="text" v-model="firma1" class="form-control" id="">
+                    <input type="text" v-model="position1" class="form-control" id="position1">
                   </div>
                   <div class="col-5 ml-3 mb-md-3">
-                    <input type="text" v-model="firma2" class="form-control" id="">
+                    <input type="text" v-model="position2" class="form-control" id="position2">
                   </div>
                 </div>
                 <div class="row">
                   <div class="col-12 mb-md-0" align="center">
-                    <button class="boton2">
+                    <button 
+                    type="submit"
+                    class="boton2"
+                    >
                       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M2.22222 20H17.7778C18.3671 20 18.9324 19.7659 19.3491 19.3491C19.7659 18.9324 20 18.3671 20 17.7778V5.55556L14.4444 0H2.22222C1.63285 0 1.06762 0.234126 0.650874 0.650874C0.234126 1.06762 0 1.63285 0 2.22222V17.7778C0 18.3671 0.234126 18.9324 0.650874 19.3491C1.06762 19.7659 1.63285 20 2.22222 20ZM4.44444 2.22222H8.88889V4.44444H11.1111V2.22222H13.3333V6.66667H4.44444V2.22222ZM4.44444 11.1111H15.5556V17.7778H4.44444V11.1111Z" fill="white"/>
                       </svg>
@@ -184,7 +205,8 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-//import HeadingUser from "@/components/user/HeadingUser.vue";
+import { mapActions } from "vuex";
+import serverConfig from "./../../services/config";
 
 export default {
   name: "HomeLetter",
@@ -194,8 +216,62 @@ export default {
   },
   data() {
     return {
+      serverPath: serverConfig.permisosURL,
+      error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+      letter: {
+        header_img: "",
+        footer_img: "",
+        legalContext: "",
+        name1: "",
+        position1: "",
+        name2: "",
+        position2: "",
+        signature1: "",
+        signature2: ""
+      },
     };
-  },  
+  },
+  methods: {
+    ...mapActions("modEditLetter", [
+      "actChangeLetter",
+    ]),
+
+    async sendLetterChgs() {
+      this.error.flag = false;
+      this.error.class = "";
+
+      var formData = new FormData();
+      
+      var header = document.querySelector('#header');
+      formData.append("header_img", header.files[0]);
+      
+      var footer = document.querySelector('#footer');
+      formData.append("footer_img", footer.files[0]);
+      
+      var signature1 = document.querySelector('#signature1');
+      formData.append("signature1", signature1.files[0]);
+
+      var signature2 = document.querySelector('#signature2');
+      formData.append("signature2", signature2.files[0]);
+
+      formData.append("legalContext", this.legalContext);
+      formData.append("name1", this.name1);
+      formData.append("name2", this.name2);
+      formData.append("position1", this.position1);
+      formData.append("position2", this.position2);
+
+      let response = await this.actChangeLetter(formData);
+      if (response != true) {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "Los datos ingresados no son correctos";
+      } 
+    }
+  },
 };
 </script>
 
@@ -261,6 +337,17 @@ export default {
           background: darken(#7a7c7e, 5);
         }
       }
+      .boton3 {
+        background: none!important;
+        border: none;
+        padding: 0!important;
+        /*optional*/
+        font-family: "Poppins";
+        /*input has OS specific font-family*/
+        color: #069;
+        text-decoration: underline;
+        cursor: pointer;
+      }
       .p1 {
         font-family: "Open Sans";
         font-style: normal;
@@ -303,6 +390,15 @@ export default {
     float: left;
     fill: white;
     //clear: right;
+  }  
+  .custom-file-upload {
+      border: 1px solid #ccc;
+      display: inline-block;
+      padding: 6px 12px;
+      cursor: pointer;
+  }
+  input[type="file"] {
+    display: none;
   }
 }
 </style>
