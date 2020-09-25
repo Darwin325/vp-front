@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?cnuwff');
-  src:  url('fonts/icomoon.eot?cnuwff#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?cnuwff') format('truetype'),
-    url('fonts/icomoon.woff?cnuwff') format('woff'),
-    url('fonts/icomoon.svg?cnuwff#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?k1ii68');
+  src:  url('fonts/icomoon.eot?k1ii68#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?k1ii68') format('truetype'),
+    url('fonts/icomoon.woff?k1ii68') format('woff'),
+    url('fonts/icomoon.svg?k1ii68#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -25,393 +25,45 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.icon-agregar:before {
-  content: "\e900";
-}
-.icon-anadir:before {
-  content: "\e901";
-}
-.icon-arroba:before {
-  content: "\e902";
-}
-.icon-beneficios-banco:before {
-  content: "\e903";
-}
-.icon-beneficios-bola-de-disco:before {
-  content: "\e904";
-}
-.icon-beneficios-carro:before {
-  content: "\e905";
-}
-.icon-beneficios-dinero:before {
-  content: "\e906";
-}
-.icon-beneficios-lista:before {
-  content: "\e907";
-}
-.icon-beneficios-perrito:before {
-  content: "\e908";
-}
-.icon-beneficios-salud-sin-lineas:before {
-  content: "\e909";
-}
-.icon-beneficios-salud:before {
-  content: "\e90a";
-}
-.icon-beneficios-viajes:before {
+.icon-airplane:before {
   content: "\e90b";
 }
-.icon-bus-corregir:before {
+.icon-check-calendar:before {
   content: "\e90c";
 }
-.icon-buscar:before {
+.icon-wait-clock:before {
   content: "\e90d";
 }
-.icon-calendario-activo-2:before {
-  content: "\e90e";
-  color: #d82b2b;
+.icon-circle-clock:before {
+  content: "\e908";
 }
-.icon-calendario-activo:before {
-  content: "\e90f";
-  color: #d82b2b;
+.icon-eye:before {
+  content: "\e909";
 }
-.icon-calendario:before {
-  content: "\e910";
+.icon-table:before {
+  content: "\e907";
 }
-.icon-carrito-de-mercado-activo:before {
-  content: "\e911";
-  color: #d82b2b;
+.icon-table-edit:before {
+  content: "\e906";
 }
-.icon-carrito-de-mercado:before {
-  content: "\e912";
+.icon-search:before {
+  content: "\e905";
 }
-.icon-cebada:before {
-  content: "\e913";
+.icon-layout-edit:before {
+  content: "\e904";
 }
-.icon-cerrar-simple:before {
-  content: "\e914";
+.icon-happy-message:before {
+  content: "\e903";
 }
-.icon-cerrar:before {
-  content: "\e915";
+.icon-dashboard:before {
+  content: "\e902";
 }
-.icon-chatbot-activo:before {
-  content: "\e916";
-  color: #d82b2b;
+.icon-circle-help:before {
+  content: "\e901";
 }
-.icon-chatbot:before {
-  content: "\e917";
+.icon-bell:before {
+  content: "\e900";
 }
-.icon-check-simple:before {
-  content: "\e918";
-}
-.icon-check:before {
-  content: "\e919";
-}
-.icon-ciclo-renovable:before {
-  content: "\e91a";
-}
-.icon-compartir-1:before {
-  content: "\e91b";
-}
-.icon-compartir:before {
-  content: "\e91c";
-}
-.icon-computador:before {
-  content: "\e91d";
-}
-.icon-configuracion:before {
-  content: "\e91e";
-}
-.icon-contactos-2:before {
-  content: "\e91f";
-}
-.icon-contactos:before {
-  content: "\e920";
-}
-.icon-corazon:before {
-  content: "\e921";
-}
-.icon-cuidados-y-beneficios:before {
-  content: "\e922";
-}
-.icon-descargar:before {
-  content: "\e923";
-}
-.icon-ecommerce-activo:before {
-  content: "\e924";
-  color: #d82b2b;
-}
-.icon-ecommerce:before {
-  content: "\e925";
-}
-.icon-editar-crayola:before {
-  content: "\e926";
-}
-.icon-editar-favoritos:before {
-  content: "\e927";
-}
-.icon-energia-renovable:before {
-  content: "\e928";
-}
-.icon-flecha-abajo:before {
-  content: "\e929";
-}
-.icon-flecha-arriba-abajo:before {
-  content: "\e92a";
-}
-.icon-flecha-arriba:before {
-  content: "\e92b";
-}
-.icon-flecha-der:before {
-  content: "\e92c";
-}
-.icon-flecha-izq-der:before {
-  content: "\e92d";
-}
-.icon-flecha-izq:before {
-  content: "\e92e";
-}
-.icon-funcionalidades-adicionales-activo:before {
-  content: "\e92f";
-  color: #d82b2b;
-}
-.icon-funcionalidades-adicionales:before {
-  content: "\e930";
-}
-.icon-gamification-activo-2 .path1:before {
-  content: "\e931";
-  color: rgb(216, 43, 43);
-}
-.icon-gamification-activo-2 .path2:before {
-  content: "\e932";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-gamification-activo-2 .path3:before {
-  content: "\e933";
-  margin-left: -1em;
-  color: rgb(255, 255, 255);
-}
-.icon-gamification-activo:before {
-  content: "\e934";
-  color: #d82b2b;
-}
-.icon-gamification:before {
-  content: "\e935";
-}
-.icon-gotas-de-agua:before {
-  content: "\e936";
-}
-.icon-grupo-9514-corregir:before {
-  content: "\e937";
-}
-.icon-home-activo:before {
-  content: "\e938";
-  color: #d82b2b;
-}
-.icon-home-temp-3:before {
-  content: "\e939";
-}
-.icon-home:before {
-  content: "\e93a";
-}
-.icon-idea:before {
-  content: "\e93b";
-}
-.icon-lapiz-varias-paginas:before {
-  content: "\e93c";
-}
-.icon-lapiz:before {
-  content: "\e93d";
-}
-.icon-lista:before {
-  content: "\e93e";
-}
-.icon-maletin:before {
-  content: "\e93f";
-}
-.icon-mas-informacion:before {
-  content: "\e940";
-}
-.icon-mensaje:before {
-  content: "\e941";
-}
-.icon-notificaciones-activo-2 .path1:before {
-  content: "\e942";
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path2:before {
-  content: "\e943";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path3:before {
-  content: "\e944";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path4:before {
-  content: "\e945";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path5:before {
-  content: "\e946";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path6:before {
-  content: "\e947";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path7:before {
-  content: "\e948";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path8:before {
-  content: "\e949";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path9:before {
-  content: "\e94a";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path10:before {
-  content: "\e94b";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path11:before {
-  content: "\e94c";
-  margin-left: -1em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-activo-2 .path12:before {
-  content: "\e94d";
-  margin-left: -1em;
-  color: rgb(255, 255, 255);
-}
-.icon-notificaciones-activo:before {
-  content: "\e94e";
-  color: #d82b2b;
-}
-.icon-notificaciones-pendientes-activo:before {
-  content: "\e94f";
-  color: #d82b2b;
-}
-.icon-notificaciones-pendientes .path1:before {
-  content: "\e950";
-  color: rgb(64, 20, 15);
-}
-.icon-notificaciones-pendientes .path2:before {
-  content: "\e951";
-  margin-left: -0.9853515625em;
-  color: rgb(216, 43, 43);
-}
-.icon-notificaciones-pendientes .path3:before {
-  content: "\e952";
-  margin-left: -0.9853515625em;
-  color: rgb(255, 255, 255);
-}
-.icon-notificaciones:before {
-  content: "\e953";
-}
-.icon-pack-cervezas-corregir .path1:before {
-  content: "\e954";
-  color: rgb(14, 14, 14);
-}
-.icon-pack-cervezas-corregir .path2:before {
-  content: "\e955";
-  margin-left: -1em;
-  color: rgb(15, 14, 14);
-}
-.icon-pack-cervezas-corregir .path3:before {
-  content: "\e956";
-  margin-left: -1em;
-  color: rgb(14, 14, 14);
-}
-.icon-pack-cervezas-corregir .path4:before {
-  content: "\e957";
-  margin-left: -1em;
-  color: rgb(15, 14, 14);
-}
-.icon-pin-mapa-ubicacion:before {
-  content: "\e958";
-}
-.icon-play:before {
-  content: "\e959";
-}
-.icon-pulgar-abajo-dislike:before {
-  content: "\e95a";
-}
-.icon-pulgar-arriba-like:before {
-  content: "\e95b";
-}
-.icon-ranking:before {
-  content: "\e95c";
-}
-.icon-reciclaje:before {
-  content: "\e95d";
-}
-.icon-remover-signo:before {
-  content: "\e95e";
-}
-.icon-remover:before {
-  content: "\e95f";
-}
-.icon-saber-mas:before {
-  content: "\e960";
-}
-.icon-signo-mas:before {
-  content: "\e961";
-}
-.icon-soporte-activo:before {
-  content: "\e962";
-  color: #d82b2b;
-}
-.icon-soporte:before {
-  content: "\e963";
-}
-.icon-target:before {
-  content: "\e964";
-}
-.icon-telefono:before {
-  content: "\e965";
-}
-.icon-tractor-agricultura:before {
-  content: "\e966";
-}
-.icon-trofeo:before {
-  content: "\e967";
-}
-.icon-tu-carne-digital:before {
-  content: "\e968";
-}
-.icon-tus-datos:before {
-  content: "\e969";
-}
-.icon-un-mundo-mejor:before {
-  content: "\e96a";
-}
-.icon-universo-cervecero:before {
-  content: "\e96b";
-}
-.icon-usuario:before {
-  content: "\e96c";
-}
-.icon-ver-mas-horizontal:before {
-  content: "\e96d";
-}
-.icon-ver-mas-vertical:before {
-  content: "\e96e";
-}
-.icon-visibilidad-relleno:before {
-  content: "\e96f";
-}
-.icon-visibilidad-sin-relleno:before {
-  content: "\e970";
+.icon-circle-check:before {
+  content: "\e90a";
 }

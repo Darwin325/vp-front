@@ -3,22 +3,24 @@
     class="cont-form-login px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
   >
     <p class="title text-center mb-5">Para abrir o gestionar solicitudes inicia sesión.</p>
-    <form class="login-form w-100" action="#">
+    <form @submit="validateLogin" onsubmit="return false" class="login-form w-100">
       <div class="form-group mb-5">
-        <label for="inputEmail">Correo electrónico</label>
+        <label for="inputEmail">Cédula</label>
         <input
-          type="email"
+          type="number"
+          v-model="login.cc"
           class="form-control"
           id="inputEmail"
           aria-describedby="emailHelp"
           required="required"
-          placeholder="ejemplo@ab-inbev.com"
+          placeholder="65987845"
         />
       </div>
       <div class="form-group">
         <label for="inputPassword">Contraseña</label>
         <input
           type="password"
+          v-model="login.password"
           class="form-control"
           id="inputPassword"
           required="required"
@@ -26,16 +28,56 @@
           placeholder="Contraseña"
         />
       </div>
-      <button type="submit" class="mt-5 btn btn-block btn-darkblue-1">Iniciar sesión</button>
+      <button
+        type="submit"
+        class="mt-5 btn btn-block btn-darkblue-1">
+        Iniciar sesión
+      </button>      
     </form>
     <a href="#" class="mt-3">¿Olvidaste tu contraseña?</a>
+    <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
   </div>
 </template>
 
 <script>
+import { mapActions } from "vuex";
+import serverConfig from "./../../services/config";
+
 export default {
   name: "LoginValidate",
+  data() {
+    return {
+      serverPath: serverConfig.permisosURL,
+      error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+      login: {
+          cc: "",
+          password: "",
+        },
+    }
+  },
   components: {},
+  methods: {
+    ...mapActions("modCore", [
+      "actAuthLogin",
+    ]),
+
+    async validateLogin() {
+      this.error.flag = false;
+      this.error.class = "";
+      let response = await this.actAuthLogin(this.login);
+      if (response != true) {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "Los datos ingresados no son correctos";
+      } else {
+        this.$router.push({ path: "/on-boarding" });
+      }
+    }
+  },
 };
 </script>
 

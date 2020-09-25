@@ -16,7 +16,9 @@
         <label for="identification">Cédula</label>
         <input id="identification" type="text" required="required" />
       </div>
-      <button class="btn d-flex align-items-center px-4">
+      <router-link 
+        to="/freeuser">
+        <button class="btn d-flex align-items-center px-4">
         <span class="mr-3">Buscar</span>
         <svg
           width="18"
@@ -30,7 +32,8 @@
             fill="white"
           />
         </svg>
-      </button>
+        </button>
+      </router-link>
     </form>
     <div class="cont-img text-center mt-0 mt-md-5">
       <img src="@/assets/images/login/computer.svg" class="mt-5" alt="computer" />

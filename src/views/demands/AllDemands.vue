@@ -1,0 +1,595 @@
+<template>
+  <div id="page-alldemands" class="d-flex">
+    <MainBarMenu />
+    <div class="layout-content container-fluid">
+      <HeadingUser />
+      <div class="row mt-3 mt-md-5">
+        <div class="col-12 col-md-8">
+          <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
+        </div>
+        <!-- .col -->
+        <div class="col-12 col-md-4 text-left text-lg-right">
+          <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
+            <label for="filter d-block">Busca una solicitud por ID, nombre o cédula</label>
+            <div class="cont-input d-flex">
+              <input
+                type="text"
+                class="input-text"
+                v-model="datatable.filter"
+                placeholder="Introduce tu búsqueda..."
+                @keydown="$event.stopImmediatePropagation()"
+              />
+              <button class="d-flex align-items-center px-3">
+                <span>Buscar</span>
+                <span class="icon icon-search ml-3"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- .col -->
+      </div>
+      
+      <b-card no-body class="mb-1">
+        <b-card-header header-tag="header" class="p-1" role="tab">
+          <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
+            Filtros avanzados
+            <span class="when-opened">                            
+              <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
+            </span>
+            <span class="when-closed">                            
+              <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+            </span>
+          </b-button>
+        </b-card-header>
+        <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="center">
+          <b-card-body>
+            <table class="tabla1">
+              <thead>
+                <tr>                  
+                  <th class="td1">Tipo de solicitud</th>
+                  <th class="td1">Rango de tiempo</th>
+                  <th class="td1">Estado</th>
+                  <th class="td1"></th>
+                </tr>
+                <tr>
+                  <td class="td2">
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">Solo un dia de permiso</p>
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">Derechos de peticion</p>
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">Procesos disciplinarios</p>
+                  </td>
+                  <td class="td2">
+                      <p class="p2">Inicio</p><b-form-datepicker  class="mb-2"></b-form-datepicker>    
+                      <p class="p2">Fin</p><b-form-datepicker  class="mb-2"></b-form-datepicker>
+                  </td>
+                  <td class="td2">
+                    <p class="p2">
+                      <input class="form-check-input" type="checkbox">                    
+                      Cerrado                    
+                      <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
+                    </p>
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">
+                      Pendiente
+                      <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                    </p>
+                    <input class="form-check-input" type="checkbox">
+                    <p class="p2">
+                      En revisión
+                      <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                    </p>
+                  </td>
+                  <td>                    
+                    <table class="tabla1">                      
+                        <tr>
+                          <th class="td3">150 de 150 registros.</th>                          
+                        </tr>
+                        <tr>
+                          <th class="td4">
+                            <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                            <u> Descargar reporte</u>
+                            </th>
+                        </tr>
+                    </table>
+                  </td>
+                </tr>
+              </thead>
+            </table>
+          </b-card-body>
+        </b-collapse>
+      </b-card>
+      
+      <!-- .row -->
+      <div class="data-table row mt-4 mt-md-5">
+        <div class="col-12">
+          <div class="table-responsive">
+            
+            <datatable
+              :columns="datatable.columns"
+              :data="datatable.rows"
+              :filter="datatable.filter"
+              :per-page="datatable.perPage"
+              :page="datatable.page"
+            >
+              <template scope="{ row, columns }">
+                <tr @click="funcion(row)">
+                  <template>
+                    <datatable-cell v-for="(column, j) in columns" 
+                      :key="j" 
+                      :column="column" 
+                      :row="row">
+                    </datatable-cell>
+                  </template>
+                </tr>
+              </template>
+            </datatable>
+
+            <div class="cont-no-data" v-show="datatable.rows.length <= 0">
+              <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
+                <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- .col-12 -->
+        <div class="col-12 col-md-6 text-left cont-pagintation">
+          <p
+            class="text-1"
+          >Mostrando {{datatable.page}} - {{datatable.perPage}} de {{countAllDemands}} Solicitudes</p>
+        </div>
+        <!-- .col -->
+        <div class="col-12 col-md-6 cont-pagintation text-left text-md-right">
+          <datatable-pager v-model="datatable.page" type="abbreviated"></datatable-pager>
+        </div>
+      </div>
+      <!-- .row -->
+      <div class="mb-menu"></div>
+    </div>
+    <!-- .layout-content -->
+  </div>
+  <!-- #page-alldemands -->
+</template>
+
+<script>
+import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
+
+export default {
+  name: "AllDemands",
+  components: {
+    MainBarMenu,
+    HeadingUser,
+  },
+  data() {
+    return {
+      datatable: {
+        filter: "",
+        perPage: 10,
+        page: 1,
+        columns: [
+          {
+            label: "ID Solicitud",
+            field: "id",
+            align: "center",
+            headerClass: "theading",
+            /*representedAs: ({ idBase }) =>
+              `<a href="/${idBase.link}">${idBase.id}</a>`,
+              //`<button onclick="this.funcion">${idBase.id}</button>`,
+            interpolate: true,*/
+          },
+          {
+            label: "Fecha de Solicitud",
+            field: "dateDemand",
+            align: "center",
+            headerClass: "theading",
+          },
+          {
+            label: "Tiquetes",
+            align: "left",
+            headerClass: "theading",
+            representedAs: ({ ticketStatus }) =>
+              `<span class="icon icon-${ticketStatus.icon}"></span> ${ticketStatus.text}`,
+            interpolate: true,
+          },
+          {
+            label: "Fecha de permisos",
+            field: "permitDate",
+            align: "center",
+            headerClass: "theading",
+          },
+          {
+            label: "Estado",
+            align: "left",
+            headerClass: "theading",
+            representedAs: ({ status }) =>
+              `<span class="icon icon-${status.icon}"></span> ${status.text}`,
+            interpolate: true,
+          },
+        ],
+        rows: [
+          {
+            /*idBase: {
+              id: "PS0001",
+              link: "approval",
+            },*/
+            id: "PS0001", 
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "eye",
+              text: "En revisión",
+            },
+          },
+          {
+            id: "PS0002",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-check",
+              text: "Aprobado",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+          },
+          {
+            id: "PS0003",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-na",
+              text: "N/A",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-check",
+              text: "Cerrado",
+            },
+          },
+          {
+            id: "PS0001",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "eye",
+              text: "En revisión",
+            },
+          },
+          {
+            id: "PS0002",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-check",
+              text: "Aprobado",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+          },
+          {
+            id: "PS0003",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-na",
+              text: "N/A",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-check",
+              text: "Cerrado",
+            },
+          },
+          {
+            id: "PS0001",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "eye",
+              text: "En revisión",
+            },
+          },
+          {
+            id: "PS0002",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-check",
+              text: "Aprobado",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+          },
+          {
+            id: "PS0003",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-na",
+              text: "N/A",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-check",
+              text: "Cerrado",
+            },
+          },
+          {
+            id: "PS0001",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "eye",
+              text: "En revisión",
+            },
+          },
+          {
+            id: "PS0002",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-check",
+              text: "Aprobado",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+          },
+          {
+            id: "PS0003",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-na",
+              text: "N/A",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-check",
+              text: "Cerrado",
+            },
+          },
+          {
+            id: "PS0001",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "eye",
+              text: "En revisión",
+            },
+          },
+          {
+            id: "PS0002",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-check",
+              text: "Aprobado",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-clock",
+              text: "Pendiente",
+            },
+          },
+          {
+            id: "PS0003",
+            dateDemand: "25 Sept 2020",
+            ticketStatus: {
+              icon: "circle-na",
+              text: "N/A",
+            },
+            permitDate: "25 Sept 2020 - 25 Oct 2020",
+            status: {
+              icon: "circle-check",
+              text: "Cerrado",
+            },
+          },
+        ],
+      },
+    };
+  },  
+  methods: {
+    funcion() {
+      // 'record' will be the row data from items
+      // `index` will be the visible row number (available in the v-model 'shownItems')      
+      //this.$router.push({ path: '/details/:recordId' })
+      //alert('si entro: '+row);
+      this.$router.push({ path: '/approval' })
+    }
+  },
+  computed: {
+    countAllDemands() {
+      return this.datatable.rows.length;
+    },
+  },
+};
+</script>
+
+<style lang="scss">
+#page-alldemands {
+  .data-table {
+    tr {
+      th {
+        &:nth-child(1) {
+          min-width: 120px;
+        }
+        &:nth-child(2) {
+          min-width: 170px;
+        }
+        &:nth-child(3) {
+          min-width: 110px;
+        }
+        &:nth-child(4) {
+          min-width: 210px;
+        }
+        &:nth-child(5) {
+          min-width: 110px;
+        }
+      }
+    }
+  }
+}
+</style>
+
+<style lang="scss" scoped>
+#page-alldemands {
+  .cont-search {
+    label {
+      font-size: 11px;
+      color: #454545;
+    }
+    .cont-input {
+      background: #1c3a4e;
+      border-radius: 4px;
+      padding: 1px;
+      width: fit-content;
+      float: left;
+
+      .input-text {
+        padding: 8px;
+        min-width: 160px;
+        border-radius: 4px;
+        font-style: italic;
+        font-weight: 300;
+        font-size: 12px;
+        color: #bbbbbb;
+        border: 0 none;
+        &:focus {
+          outline: none;
+        }
+      }
+      button {
+        background: transparent;
+        border: 0 none;
+        color: #ffffff;
+      }
+
+      @media (min-width: 768px) {
+        float: right;
+      }
+    }
+  }
+  .button1 {
+    background: #E9ECEE;
+    color: #1C3A4E;
+    //border-radius: 50px;
+    height: 24px;
+    font-size: 12px;
+    text-align: right !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    &:hover {
+      background: darken(#cddce6, 5);
+    }
+  }
+  .tabla1{  
+    border-radius: 5px;
+    border: 3px solid #E9ECEE;
+    border-color: #E9ECEE;  
+    background: #E9ECEE;
+    -moz-border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0px;
+    width: 90%;
+    align-self: center;
+  }
+  .td1 {
+    background: #E9ECEE;
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 19px;
+    padding-left: 1%;
+    padding-right: 1%;
+    width: 100px;
+    text-align: center;
+  }
+  .td2 {
+    background: #E9ECEE;
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 19px;
+    //width: 50px;
+    text-align: left;
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+  .td3 {
+    background: #ffffff;
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 80px;
+    //width: 50px;
+    text-align: center;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .td4 {
+    background: #1C3A4E;
+    color: #ffffff;
+    font-family: "Open Sans";
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 25px;
+    padding-left: 1%;
+    padding-right: 1%;
+    width: 100px;
+    text-align: center;
+  }
+  .p2 {
+    font-family: "Open Sans";
+    font-style: normal;
+    //font-weight: 600;
+    font-size: 10px;
+    line-height: 15px;
+    color: #454545;
+    text-align: left;
+  }
+  .collapsed > .when-opened,
+      :not(.collapsed) > .when-closed {
+          display: none;
+      }
+  .centerImg1 {
+    width: 16px;
+    height: 16px;
+    top: 100%; 
+    float: right;
+  }
+  .leftImg1 {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+  }
+}
+</style>

@@ -1,11 +1,13 @@
 //Bootstrap
-@import 'node_modules/bootstrap/scss/bootstrap';
-@import 'node_modules/bootstrap-vue/src/index.scss';
+@import "node_modules/bootstrap/scss/bootstrap";
+@import "node_modules/bootstrap-vue/src/index.scss";
+
+//Fonts
+@import "../icomoon/style.css";
 
 //Global
-@import './global/general';
+@import "./global/general";
 
 //Components
-@import './components/buttons';
-
-
+@import "./components/buttons";
+@import "./components/tables";
