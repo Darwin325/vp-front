@@ -52,35 +52,125 @@
                                 </div>
                                 <div class="row">                 
                                   <div class="col-4">
-                                    <p class="mb-md-0">Fecha Permiso:</p>
+                                    <p class="p1">Fecha Permiso:</p>
                                   </div>
                                   <div class="col-4">
-                                    <p class="mb-md-0">Inicio</p>
+                                    <p class="p1">Inicio</p>
                                   </div>
                                   <div class="col-4">
-                                    <p class="mb-md-0">Fin</p>
+                                    <p class="p1">Fin</p>
                                   </div>
                                 </div>
                                 <div class="row">
-                                  <div class="col-4 ml-0 mb-md-5">
-                                    <input id="p-dia" class="form-check-input" type="checkbox">
-                                    <p class="p2">Solo un dia de permiso</p>
+                                  <div class="col-4 ml-0 mb-md-2">
+                                    <p class="p2">
+                                      <input id="p-dia" class="mycheck" type="checkbox">
+                                      Solo un día de permiso
+                                    </p>
                                   </div>
                                   <div class="col-4 mb-md-5">
-                                    <b-form-datepicker  @change="changeIcon(1)" v-model="fechaIni" class="mb-2"></b-form-datepicker>                          
+                                    <b-form-datepicker  
+                                      @change="changeIcon(1)" 
+                                      v-model="fechaIni" 
+                                      class="mb-2"
+                                      :date-format-options="{ day: 'numeric' , month: 'numeric', year: 'numeric' }"
+                                      placeholder="DD-MM-AAAA"
+                                      >
+                                    </b-form-datepicker>                          
                                   </div>
                                   <div class="col-4 ml-0 mb-md-5">
-                                    <b-form-datepicker  @change="changeIcon(1)" v-model="fechaFin" class="mb-2"></b-form-datepicker>
+                                    <b-form-datepicker  
+                                      @change="changeIcon(1)" 
+                                      v-model="fechaFin" 
+                                      class="mb-2"
+                                      :date-format-options="{ day: 'numeric' , month: 'numeric', year: 'numeric' }"
+                                      placeholder="DD-MM-AAAA">
+                                      </b-form-datepicker>
                                   </div>                        
                                 </div>
                                 <div class="row">                 
                                   <div class="col-4">
-                                    <p class="mb-md-0">Motivo del permiso:</p>
+                                    <p class="p1">Motivo del permiso:</p>
                                   </div>
                                   <div class="col-8">
-                                    <textarea v-model="motivoPermiso" @change="changeIcon(1)" class="form-control" placeholder="Escribe el motivo..." rows="3"></textarea>
+                                    <!--textarea v-model="motivoPermiso" @change="changeIcon(1)" class="form-control" placeholder="Escribe el motivo..." rows="3"></textarea-->
+                                    <input type="text" @change="changeIcon(1)" v-model="motivoPermiso" placeholder="Escribe el motivo..." class="form-control">
+                                  </div>
+                                </div>
+                                <div class="row pt-4">
+                                  <div class="col-4 mb-md-5">
+                                    <p class="p1">Ciudad de la Actividad:</p>
+                                  </div>
+                                  <div class="col-8 mb-md-5">
+                                    <input type="text" @change="changeIcon(1)" v-model="destino" placeholder="Escribe el destino..." class="form-control">
+                                  </div>
+                                </div>
+                                <div class="row">                 
+                                  <div class="col-4">
+                                    <p class="p1">Recordatorio de viáticos:</p>
+                                  </div>
+                                  <div class="col-8 custom-control custom-switch">
+                                    <p class="p1">
+                                      No
+                                      <label class="switch">                                      
+                                        <input type="checkbox">
+                                        <span class="slider round"></span>
+                                      </label>
+                                      Si
+                                    </p>
                                   </div>                        
                                 </div>
+                                <div class="row">                                  
+                                  <div class="col-12">
+                                    <p class="p2">Le recordará al colaborador solicitar sus viáticos cuando consulte su Virtual Partner.</p>
+                                  </div>                        
+                                </div>
+                                <div class="row pt-4">                 
+                                  <div class="col-4">
+                                    <p class="p1">Solicitud de tiquetes:</p>
+                                  </div>
+                                  <div class="col-3 custom-control custom-switch">
+                                    <p class="p1">
+                                      No
+                                      <label class="switch">                                      
+                                        <input type="checkbox">
+                                        <span class="slider round"></span>
+                                      </label>
+                                      Si
+                                    </p>
+                                  </div>
+                                  <div class="col-5">
+                                    <p class="p1">
+                                      <input type="radio" id="destino" name="destino" value="Nacional">
+                                      Nacional - 
+                                      <input type="radio" id="destino" name="destino" value="Internacional">
+                                      Internacional
+                                    </p>
+                                  </div>                        
+                                </div>
+
+                                <div class="row pt-4">                 
+                                  <div class="col-4">
+                                    <p class="p1">Horario sugeridos:</p>
+                                  </div>
+                                  <div class="col-4">
+                                    <p class="p1">Ida</p>
+                                  </div>
+                                  <div class="col-4">
+                                    <p class="p1">Vuelta</p>
+                                  </div>
+                                </div>
+                                <div class="row">    
+                                  <div class="col-4">
+                                    <p class="mb-md-0"></p>
+                                  </div>                        
+                                  <div class="col-4 mb-md-5">                                    
+                                    <input type="text" @change="changeIcon(1)" v-model="horaIda" placeholder="00:00am - 00:00am" class="form-control" id="">
+                                  </div>
+                                  <div class="col-4 mb-md-5">                                    
+                                    <input type="text" @change="changeIcon(1)" v-model="horaRegreso" placeholder="00:00am - 00:00am" class="form-control" id="">
+                                  </div>
+                                </div>                                
                               <!--/b-card-text-->                  
                             </b-card-body>
                           </b-collapse>
@@ -102,10 +192,10 @@
                               <b-card-text>    
                                 <div class="row">                 
                                   <div class="col-8">
-                                    <p>Colaboradores:</p>
+                                    <p class="p1">Colaboradores:</p>
                                   </div>
                                   <div class="col-4">
-                                    <p>ID Sharp:</p>
+                                    <p class="p1">ID Sharp:</p>
                                   </div>                        
                                 </div>                                                                 
                                 <div class="row">                 
@@ -160,72 +250,7 @@
                             </b-card-body>
                           </b-collapse>
 
-                          <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-3 variant="info">
-                              
-                              <img v-bind:src="require('@/assets/images/icons/'+img3)"> 
-                              Información de los tiquetes:
-                              <span class="when-opened">                            
-                                <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
-                              </span>
-                              <span class="when-closed">                            
-                                <img class="centerImg1" height="20" src="@/assets/images/icons/chevron-down.svg">
-                              </span>
-                            </b-button>
-                          </b-card-header>
-                          <b-collapse id="accordion-3" accordion="my-accordion" role="tabpanel">
-                            <b-card-body>
-                              <b-card-text>   
-                                <div class="row">
-                                  <div class="col-4 mb-md-5">
-                                    <p>Destino:</p>
-                                  </div>
-                                  <div class="col-8 mb-md-5">
-                                    <input type="text" @change="changeIcon(3)" v-model="destino" placeholder="Escribe el destino..." class="form-control">
-                                  </div>
-                                </div>
-                                <div class="row">                 
-                                  <div class="col-4">
-                                    <p class="mb-md-0">Horario sugeridos:</p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="mb-md-0">Ida</p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="mb-md-0">Regreso</p>
-                                  </div>
-                                </div>
-                                <div class="row">    
-                                  <div class="col-4">
-                                    <p class="mb-md-0"></p>
-                                  </div>                        
-                                  <div class="col-4 mb-md-5">
-                                    <b-form-timepicker @input="changeIcon(3)" v-model="horaIda" locale="es"></b-form-timepicker>
-                                  </div>
-                                  <div class="col-4 mb-md-5">
-                                    <b-form-timepicker @input="changeIcon(3)" v-model="horaRegreso" locale="es"></b-form-timepicker>
-                                  </div>                        
-                                </div>
-                                <div class="row">                 
-                                  <div class="col-4">
-                                    <p class="mb-md-0">Recordatorio de viáticos:</p>
-                                  </div>
-                                  <div class="col-8 custom-control custom-switch">No                                    
-                                    <input type="checkbox" class="custom-control-input mb-md-5" id="si">
-                                    <label class="custom-control-label" for="si">Si</label>
-                                  </div>                        
-                                </div>
-                                <div class="row">                 
-                                  <div class="col-4">
-                                    <p class="mb-md-0"></p>
-                                  </div>
-                                  <div class="col-8">
-                                    <p class="mb-md-0">Esto solo le recordará al colaborador solicitar sus viaticos por Mobilexpense cuando consulte su Virtual Partner</p>
-                                  </div>                        
-                                </div>
-                              </b-card-text>                  
-                            </b-card-body>
-                          </b-collapse>
+                          
 
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-4 variant="info">
@@ -244,7 +269,7 @@
                               <b-card-text>   
                                 <div class="row">
                                   <div class="col-12 mb-md-5">
-                                    <textarea class="form-control" @change="changeIcon(4)" v-model="infoAdicional" placeholder="Escribe un mensaje adicional para el aprobador..." rows="10"></textarea>
+                                    <textarea class="form-control" @change="changeIcon(3)" v-model="infoAdicional" placeholder="Escribe un mensaje adicional para el aprobador..." rows="10"></textarea>
                                   </div>                            
                                 </div>                          
                               </b-card-text>                  
@@ -275,7 +300,7 @@
               </div>
               <div class="row">
                 <div class="col-12">
-                  <p class="p2"><br>
+                  <p class="p1"><br>
                     Barranquilla, 20 de Agosto de 2020<br>
                     Sres. <br>
                     Bavaria S.A<br>
@@ -317,7 +342,8 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-//import HeadingUser from "@/components/user/HeadingUser.vue";
+import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
 
 export default {
   name: "HomeRequest",
@@ -326,7 +352,8 @@ export default {
     //HeadingUser,    
   },
   data() {
-    return {      
+    return {
+      serverPath: serverConfig.permisosURL,
       bp: '',
       fechaIni: '',
       fechaFin: '',
@@ -353,43 +380,43 @@ export default {
       img4: 'circle-clock.svg'
     };
   }, 
+  computed: {    
+    ...mapState("modCore", ["user"]),
+  },
   methods:{
-      changeIcon(key){
-          //alert(this.horaIda);
-          switch(key){
-            case 1: if(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso){
-                      this.img1 = 'circle-check.svg';                      
-                    }
-                    else{
-                      this.img1 = 'circle-clock.svg';
-                    }
-                    break;
-            case 2: if(this.colabo1 && this.idSharp1 || this.colabo2 && this.idSharp2 || this.colabo3 && this.idSharp3 || this.colabo4 && this.idSharp4 || this.colabo5 && this.idSharp5 || this.colabo6 && this.idSharp6){
-                      this.img2 = 'circle-check.svg';
-                    }
-                    else{
-                      this.img2 = 'circle-clock.svg';
-                    }
-                    break;  
-            case 3: if(this.destino && this.horaIda && this.horaRegreso){
-                      this.img3 = 'circle-check.svg';
-                    }
-                    else{
-                      this.img3 = 'circle-clock.svg';
-                    }
-                    break;          
-            case 4: if(this.infoAdicional){
-                      this.img4 = 'circle-check.svg';
-                    }
-                    else{
-                      this.img4 = 'circle-clock.svg';
-                    }
-                    break; 
-          }
-          
-          //this.isLoading = !this.isLoading;
-      }
-  }
+    ...mapActions("modRequest", [
+      "actSaveRequest",
+    ]),
+
+    changeIcon(key){
+        //alert(this.horaIda);
+        switch(key){
+          case 1: if(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.destino && this.horaIda && this.horaRegreso){
+                    this.img1 = 'circle-check.svg';                      
+                  }
+                  else{
+                    this.img1 = 'circle-clock.svg';
+                  }
+                  break;
+          case 2: if(this.colabo1 && this.idSharp1 || this.colabo2 && this.idSharp2 || this.colabo3 && this.idSharp3 || this.colabo4 && this.idSharp4 || this.colabo5 && this.idSharp5 || this.colabo6 && this.idSharp6){
+                    this.img2 = 'circle-check.svg';
+                  }
+                  else{
+                    this.img2 = 'circle-clock.svg';
+                  }
+                  break;
+          case 3: if(this.infoAdicional){
+                    this.img4 = 'circle-check.svg';
+                  }
+                  else{
+                    this.img4 = 'circle-clock.svg';
+                  }
+                  break; 
+        }
+        
+        //this.isLoading = !this.isLoading;
+    }
+  }  
 };
 </script>
 
@@ -451,12 +478,12 @@ export default {
       }
     }
   }
-  p {
+  .p1 {
     font-family: "Open Sans";
     font-style: normal;
     font-weight: 600;
-    font-size: 16px;
-    line-height: 22px;
+    font-size: 13px;
+    line-height: 16px;
     color: #454545;
   }
   .p2 {
@@ -465,7 +492,7 @@ export default {
     font-weight: 600;
     font-size: 10px;
     line-height: 15px;
-    color: #454545;
+    color: #979494;
     text-align: left !important;  
   }  
   .collapsed > .when-opened,
@@ -482,6 +509,75 @@ export default {
     //margin-top: 8px;
     float: right;
     //clear: right;
+  }
+  .mycheck 
+  { 
+    vertical-align: middle;
+    position: relative;
+    bottom: 1px;
+  }
+
+    /* The switch - the box around the slider */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 19px;
+  }
+
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  /* The slider */
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #242424;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  input:checked + .slider {
+    background-color: green;
+  }
+
+  input:focus + .slider {
+    box-shadow: 0 0 1px green;
+  }
+
+  input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+  }
+
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+  }
+
+  .slider.round:before {
+    border-radius: 50%;
   }
 }
 </style>

@@ -31,6 +31,7 @@ import Dashboard from '../views/dashboard/Dashboard.vue'
  * Letter 
  */
 import EditLetter from '../views/editLetter/homeLetter.vue'
+import TemplateLetter from '../views/editLetter/TemplateLetter.vue'
 
 /**
  * Approval 
@@ -100,6 +101,11 @@ const routes = [
     path: '/editletter',
     name: 'EditLetter',
     component: EditLetter
+  },
+  {  
+    path: '/templateletter',
+    name: 'TemplateLetter',
+    component: TemplateLetter    
   },
 
   /**

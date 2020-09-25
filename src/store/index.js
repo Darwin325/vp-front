@@ -3,6 +3,7 @@ import Vuex from 'vuex'
 
 import modCore from './modCore/index'
 import modEditLetter from './modEditLetter/index'
+import modRequest from './modRequest/index'
 
 
 Vue.use(Vuex)
@@ -11,5 +12,6 @@ export default new Vuex.Store({
   modules: {
     modCore: modCore,
     modEditLetter: modEditLetter,
+    modRequest: modRequest,
   }
 })

@@ -3,7 +3,7 @@ import AxiosPermisos from './axiosPermisos'
 /* all URI to API */
 const uri = {
   identification_accessUri: '/identification/access',
-  changeLetterUri: '/Template',  
+  changeLetterUri: '/licTemplate',  
 }
 
 //all services of Permisos
@@ -32,6 +32,15 @@ export default {
    *
    */
   changeLetter: async (data) => {
-    return await AxiosPermisos.post('http://a21fb6164adf.ngrok.io/api/v1/Template', true, data);
+    return await AxiosPermisos.post(uri.changeLetterUri, true, data);
+  },
+
+  /* 
+   *
+   * REQUEST
+   *
+   */
+  saveRequest: async (data) => {
+    return await AxiosPermisos.post(uri.changeLetterUri, true, data);
   },
 }

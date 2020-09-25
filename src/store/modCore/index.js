@@ -36,12 +36,6 @@ export default {
       state.user = user;
       localStorage.setItem('user', JSON.stringify(user));
     },
-    setLegalDocs: (state, legalDocs) => {
-      state.legalDocs = legalDocs;
-    },
-    setFavorites: (state, favorites) => {
-      state.user.custom_home_object = JSON.stringify(favorites);
-    }
   },
   actions: {
     /*

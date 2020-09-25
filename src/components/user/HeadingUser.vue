@@ -5,8 +5,8 @@
         <h1 class="text-uppercase mb-0">{{title}}</h1>
         <div class="cont-user-info ml-3 d-flex align-items-center">
           <div class="cont-txt">
-            <p class="name text-capitalize mb-0">diego franco</p>
-            <p class="desc text-upercase mb-0">SINALTRAEMSICOL</p>
+            <p class="name text-capitalize mb-0">{{ user.name }}</p>
+            <p class="desc text-upercase mb-0">{{ user.sharp_id }}</p>
           </div>
           <div class="cont-symbol">
             <span class="icon-bell"></span>
@@ -22,13 +22,19 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
+import serverConfig from "./../../services/config";
 export default {
+  serverPath: serverConfig.permisosURL,
   name: "HeadingUser",
   props: {
     title: {
       type: String,
       default: "Virtual Partner",
     },
+  },
+  computed: {    
+    ...mapState("modCore", ["user"]),
   },
 };
 </script>

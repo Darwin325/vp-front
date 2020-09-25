@@ -29,9 +29,15 @@
                     <p class="title-1">Encabezado</p>                    
                     <p class="p3">
                       <label class="custom-file-upload">
-                          <input type="file" id="header" name="header"/>
+                          <input type="file" id="header" name="header" @change="headerSelected"/>
                           <img src="@/assets/images/icons/upheader.svg">
                           Cargar encabezado
+                          <span v-if="!header_img">
+                            <p class="p3"></p>
+                          </span>
+                          <span v-else>
+                            <p class="p3"><b>{{ header_img }}</b></p>
+                          </span>
                       </label>
                     </p>
                   </div>  
@@ -42,9 +48,15 @@
                     <p class="title-1">Pie de página</p>                    
                     <p class="p3">
                       <label class="custom-file-upload">
-                          <input type="file" id="footer" name="footer"/>
+                          <input type="file" id="footer" name="footer" @change="footerSelected"/>
                           <img src="@/assets/images/icons/upheader.svg">
                           Cargar pie de página
+                          <span v-if="!footer_img">
+                            <p class="p3"></p>
+                          </span>
+                          <span v-else>
+                            <p class="p3"><b>{{ footer_img }}</b></p>
+                          </span>
                       </label>
                     </p>
                   </div>
@@ -74,7 +86,12 @@
                     <b-card-group>
                       <b-card>
                         <b-card-text>
-                          
+                          <span v-if="!signature1">
+                            <p class="p3">Sin archivo</p>
+                          </span>
+                          <span v-else>
+                            <p class="p3"><b>{{ signature1 }}</b></p>
+                          </span>
                         </b-card-text>                        
                       </b-card>
                     </b-card-group>
@@ -83,7 +100,12 @@
                     <b-card-group>
                       <b-card>
                         <b-card-text>
-                          
+                          <span v-if="!signature2">
+                            <p class="p3">Sin archivo</p>
+                          </span>
+                          <span v-else>
+                            <p class="p3"><b>{{ signature2 }}</b></p>
+                          </span>
                         </b-card-text>                        
                       </b-card>
                     </b-card-group>
@@ -93,7 +115,7 @@
                   <div class="col-5 ml-3 mb-md-2">                    
                     <p class="p2">
                       <label class="custom-file-upload">
-                          <input type="file" id="signature1" name="signature1"/>                          
+                          <input type="file" id="signature1" name="signature1" @change="signature1Selected"/>                          
                           Cargar firma
                       </label>
                     </p>                        
@@ -101,7 +123,7 @@
                   <div class="col-5 ml-3 mb-md-2">
                     <p class="p2">
                       <label class="custom-file-upload">
-                          <input type="file" id="signature2" name="signature2"/>                          
+                          <input type="file" id="signature2" name="signature2" @change="signature2Selected"/>                          
                           Cargar firma
                       </label>
                     </p>
@@ -150,47 +172,14 @@
                       </svg>
                       Guardar
                     </button>
-                  </div>                            
+                  </div> 
+                  <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>                           
                 </div>
               </form>  
               </div>                      
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="row">
-                <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader.png" alt="">
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <p class="p3"><br>
-                    Barranquilla, 20 de Agosto de 2020<br>
-                    Sres. <br>
-                    Bavaria S.A<br>
-                    <b>{{bp}}</b>
-                    <br>
-                    Ref: Permisos Sindicales Cordial<br>
-                    Cordial Saludo<br>
-                    Jorge Armando Mejía Cervera, presidente del Sindicato nacional de 
-                    industria de trabajadores de las ramas agroalimentaria, bebidas, 
-                    alimentos, afines y similares de Colombia, “SINALTRAEMSICOL” me 
-                    dirijo a ustedes para informarles que el día <b>{{fechaIni}}</b> con motivo de 
-                    <b>{{motivoPermiso}}</b> haremos uso de nuestros permisos sindicales 
-                    para los siguientes socios:<br><br>
-                    {{colabo1}} {{idSharp1}}<br>
-                    De acuerdo al artículo 57 del código laboral, artículo 38 y 39 de 
-                    la constitución política de Colombia, artículos 353, 354, 405, 467, 
-                    468, 475 del CST y el convenio 87 y 98 de la OIT.<br><br>
-                    Agradezco la atención prestada y quedo atento a su pronta respuesta.<br>
-                    Cordialmente.
-                  </p>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/footter.png" alt="">
-                </div>
-              </div>
+              <TemplateLetter></TemplateLetter>
             </div>
           <!-- .col -->
           </div>
@@ -204,15 +193,16 @@
 </template>
 
 <script>
+import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-import { mapActions } from "vuex";
+import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
   name: "HomeLetter",
   components: {
     MainBarMenu,
-    //HeadingUser,    
+    TemplateLetter,    
   },
   data() {
     return {
@@ -221,24 +211,44 @@ export default {
         flag: false,
         class: "", //is-invalid
         message: "",
-      },
-      letter: {
-        header_img: "",
-        footer_img: "",
-        legalContext: "",
-        name1: "",
-        position1: "",
-        name2: "",
-        position2: "",
-        signature1: "",
-        signature2: ""
-      },
+      },      
+      header_img: "",
+      footer_img: "",
+      legalContext: "",
+      name1: "",
+      position1: "",
+      name2: "",
+      position2: "",
+      signature1: '',
+      signature2: ""
+      
     };
+  },
+  computed: {    
+    ...mapState("modCore", ["user"]),
   },
   methods: {
     ...mapActions("modEditLetter", [
       "actChangeLetter",
     ]),
+    
+    signature1Selected() {
+      const dato = document.querySelector('#signature1');
+      this.signature1 = dato.files[0].name;      
+    },
+    signature2Selected() {
+      const dato = document.querySelector('#signature2');
+      this.signature2 = dato.files[0].name;      
+    },
+    headerSelected() {
+      const dato = document.querySelector('#header');
+      this.header_img = dato.files[0].name;
+      //alert(this.header_img)
+    },
+    footerSelected() {
+      const dato = document.querySelector('#footer');
+      this.footer_img = dato.files[0].name;      
+    },
 
     async sendLetterChgs() {
       this.error.flag = false;
@@ -394,7 +404,7 @@ export default {
   .custom-file-upload {
       border: 1px solid #ccc;
       display: inline-block;
-      padding: 6px 12px;
+      padding: 1px 12px;
       cursor: pointer;
   }
   input[type="file"] {
