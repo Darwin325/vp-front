@@ -12,7 +12,7 @@
               <!-- .cont-title> -->
               <form 
                 @submit="sendLetterChgs"
-                onsubmit="return false"                
+                onsubmit="return false"
                 class="form-letter mt-5 mb-5 mb-md-5 align-items-center"
                 >                
                 
@@ -68,7 +68,13 @@
                 </div>
                 <div class="row">
                   <div class="col-11 ml-3 mb-md-0">                    
-                    <textarea class="form-control" v-model="legalContext" placeholder="Redacta el contexto legal..." rows="4" cols="35"></textarea>
+                    <textarea class="form-control" 
+                    v-model="legalContext" 
+                    placeholder="Redacta el contexto legal..." 
+                    rows="4" cols="35"
+                    value="sass">
+                      
+                    </textarea>
                   </div>                            
                 </div>
                 <div class="row">
@@ -139,10 +145,14 @@
                 </div>
                 <div class="row">
                   <div class="col-5 ml-3 mb-md-2">
-                    <input type="text" v-model="name1" class="form-control" id="name1">
+                    <input type="text" 
+                      v-model="name1"                       
+                      class="form-control" id="name1">
                   </div>
                   <div class="col-5 ml-3 mb-md-2">
-                    <input type="text" v-model="name2" class="form-control" id="name2">
+                    <input type="text" 
+                      v-model="name2" 
+                      class="form-control" id="name2">
                   </div>
                 </div>
                 <div class="row">
@@ -155,10 +165,14 @@
                 </div>
                 <div class="row">
                   <div class="col-5 ml-3 mb-md-2">
-                    <input type="text" v-model="position1" class="form-control" id="position1">
+                    <input type="text" 
+                      v-model="position1" 
+                      class="form-control" id="position1">
                   </div>
                   <div class="col-5 ml-3 mb-md-3">
-                    <input type="text" v-model="position2" class="form-control" id="position2">
+                    <input type="text" 
+                      v-model="position2" 
+                      class="form-control" id="position2">
                   </div>
                 </div>
                 <div class="row">
@@ -214,22 +228,34 @@ export default {
       },      
       header_img: "",
       footer_img: "",
-      legalContext: "",
-      name1: "",
-      position1: "",
-      name2: "",
-      position2: "",
       signature1: '',
-      signature2: ""
-      
+      signature2: "",
+      //template: [
+       // {
+         // data:[
+          //  {
+              legalContext: "",
+              name1: "",
+              name2: "",
+              position1: "",
+              position2: ""
+         //   }
+         // ]
+       // }
+      //]
     };
   },
-  computed: {    
+  beforeMount() {
+    this.actGetTemplate();
+  }, 
+  computed: {
     ...mapState("modCore", ["user"]),
+    ...mapState("modEditLetter", ["template"]),    
   },
   methods: {
     ...mapActions("modEditLetter", [
       "actChangeLetter",
+      "actGetTemplate",
     ]),
     
     signature1Selected() {

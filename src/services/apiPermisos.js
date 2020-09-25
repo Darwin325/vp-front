@@ -3,7 +3,10 @@ import AxiosPermisos from './axiosPermisos'
 /* all URI to API */
 const uri = {
   identification_accessUri: '/identification/access',
-  changeLetterUri: '/licTemplate',  
+  changeLetterUri: '/licTemplate',
+  getTemplateUri: '/licTemplate/1',
+  getBPUri: '/coreEmployeesFilter?param=core_role_id&key=2',
+  saveRequestUri: '/licLicense'
 }
 
 //all services of Permisos
@@ -34,6 +37,10 @@ export default {
   changeLetter: async (data) => {
     return await AxiosPermisos.post(uri.changeLetterUri, true, data);
   },
+  //Trae la informacion del template
+  GetTemplate: async () => {
+    return await AxiosPermisos.get(uri.getTemplateUri, true);
+  },
 
   /* 
    *
@@ -41,6 +48,10 @@ export default {
    *
    */
   saveRequest: async (data) => {
-    return await AxiosPermisos.post(uri.changeLetterUri, true, data);
+    return await AxiosPermisos.post(uri.saveRequestUri, true, data);
+  },
+
+  GetBP: async () => {
+    return await AxiosPermisos.get(uri.getBPUri, true);
   },
 }

@@ -8,16 +8,35 @@ export default {
   // mutations,
   // getters
   state: {
+    bps: [], //businessPartner
     errorMsj: '',
   },
   getters: {},
-  mutations: {},
+  mutations: {
+    setBPs: (state, BPs) => {
+      state.bps = BPs;
+    },
+  },
   actions: {
     /*
      *
-     * EDIT LETTER 
+     * REQUEST 
      * 
      */
+  //Trae todos los Business Partner
+  actGetBP: async ({
+    commit
+    }, data) => {
+        console.log(data);
+        let response = await ApiPermisos.GetBP();
+        if (response.error) {
+            return response.error;
+        }
+        commit('setBPs', response);
+        return true;
+    },
+
+    //Guarda la solicitud de permiso Sindical
     actSaveRequest: async ({
       commit
     }, data) => {
@@ -27,5 +46,6 @@ export default {
       }
       commit('errorMsj', response);
     },
+
   },
 }
