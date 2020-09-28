@@ -459,9 +459,8 @@ export default {
       //alert(JSON.stringify(data));      
       
       let response = await this.actSaveRequest(data);
-      console.log("Respuesta de API: "+JSON.stringify(response));
-      console.log(response.message);
-
+      //console.log("Respuesta de API: "+JSON.stringify(response));
+      //console.log(response.message);
       if (response.message == true) {
         this.success.flag = true;
         this.success.class = "is-valid";

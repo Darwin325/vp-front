@@ -16,6 +16,9 @@ export default {
     setTemplate: (state, template) => {
       state.template = template;
     },
+    SetErrorMsj:(state, errorMsj) => {
+      state.errorMsj = errorMsj;
+    },
   },
   actions: {
     /*
@@ -40,10 +43,13 @@ export default {
       commit
     }, data) => {
       let response = await ApiPermisos.changeLetter(data);
+      commit('SetErrorMsj', response);
       if (response.error) {
         return response.error;
       }
-      commit('errorMsj', response);
+      else{
+        return response;
+      }
     },
   },
 }
