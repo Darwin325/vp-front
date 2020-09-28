@@ -185,10 +185,14 @@
                         <path d="M2.22222 20H17.7778C18.3671 20 18.9324 19.7659 19.3491 19.3491C19.7659 18.9324 20 18.3671 20 17.7778V5.55556L14.4444 0H2.22222C1.63285 0 1.06762 0.234126 0.650874 0.650874C0.234126 1.06762 0 1.63285 0 2.22222V17.7778C0 18.3671 0.234126 18.9324 0.650874 19.3491C1.06762 19.7659 1.63285 20 2.22222 20ZM4.44444 2.22222H8.88889V4.44444H11.1111V2.22222H13.3333V6.66667H4.44444V2.22222ZM4.44444 11.1111H15.5556V17.7778H4.44444V11.1111Z" fill="white"/>
                       </svg>
                       Guardar
-                    </button>
-                  </div> 
+                    </button>                    
+                  </div>     
                   <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
-                  <small v-show="success.flag" class="alert-heading">{{ success.message }}</small>
+                  <small v-show="success.flag" class="alert-heading">
+                    <b-alert show variant="success">
+                      <strong>{{ success.message }}</strong>
+                    </b-alert>
+                  </small>             
                 </div>
               </form>  
               </div>                      
@@ -310,12 +314,12 @@ export default {
       if (response.message == true) {
         this.success.flag = true;
         this.success.class = "is-valid";
-        this.success.message = "Los datos ingresados no son correctos";        
+        this.success.message = "Los datos se actualizaron correctamente";        
       }
       else{
         this.error.flag = true;
         this.error.class = "is-invalid";
-        this.error.message = "Los datos ingresados no son correctos";
+        this.error.message = "Ocurrio un error al actualizar los datos";
       }
     }
   },

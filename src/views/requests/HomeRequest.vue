@@ -219,7 +219,7 @@
                                     <input type="text" @change="changeIcon(2)" v-model="colaborador[0]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="idSharp[0]" class="form-control" id="">
+                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[0]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
                                     <input type="text" @change="changeIcon(2)" v-model="origen[0]" class="form-control" id="">
@@ -233,7 +233,7 @@
                                     <input type="text" @change="changeIcon(2)" v-model="colaborador[1]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="idSharp[1]" class="form-control" id="">
+                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[1]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
                                     <input type="text" @change="changeIcon(2)" v-model="origen[1]" class="form-control" id="">
@@ -247,7 +247,7 @@
                                     <input type="text" @change="changeIcon(2)" v-model="colaborador[2]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="idSharp[2]" class="form-control" id="">
+                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[2]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
                                     <input type="text" @change="changeIcon(2)" v-model="origen[2]" class="form-control" id="">
@@ -261,7 +261,7 @@
                                     <input type="text" @change="changeIcon(2)" v-model="colaborador[3]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="idSharp[3]" class="form-control" id="">
+                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[3]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
                                     <input type="text" @change="changeIcon(2)" v-model="origen[3]" class="form-control" id="">
@@ -275,7 +275,7 @@
                                     <input type="text" @change="changeIcon(2)" v-model="colaborador[4]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="idSharp[4]" class="form-control" id="">
+                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[4]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
                                     <input type="text" @change="changeIcon(2)" v-model="origen[4]" class="form-control" id="">
@@ -289,7 +289,7 @@
                                     <input type="text" @change="changeIcon(2)" v-model="colaborador[5]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="idSharp[5]" class="form-control" id="">
+                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[5]" class="form-control" id="">
                                   </div>
                                   <div class="col-3">
                                     <input type="text" @change="changeIcon(2)" v-model="origen[5]" class="form-control" id="">
@@ -459,9 +459,8 @@ export default {
       //alert(JSON.stringify(data));      
       
       let response = await this.actSaveRequest(data);
-      console.log("Respuesta de API: "+JSON.stringify(response));
-      console.log(response.message);
-
+      //console.log("Respuesta de API: "+JSON.stringify(response));
+      //console.log(response.message);
       if (response.message == true) {
         this.success.flag = true;
         this.success.class = "is-valid";
