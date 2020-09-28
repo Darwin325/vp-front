@@ -133,6 +133,7 @@
             </div>
           </div>
         </div>
+        <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
         <!-- .col-12 -->
         <div class="col-12 col-md-6 text-left cont-pagintation">
           <p
@@ -167,6 +168,11 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
+      error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
       datatable: {
         filter: "",
         perPage: 10,
@@ -416,8 +422,17 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetLicenses();
-    this.loadRows();
+    this.actGetLicenses().then((response) =>{
+                   this.loadRows();
+                   console.log(response);
+                })
+                .catch((response) => {
+                  console.log(response);
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Los datos ingresados no son correctos";
+                });
+    
   },
   computed: {
     ...mapState("modCore", ["user"]),
