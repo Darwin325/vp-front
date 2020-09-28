@@ -14,7 +14,7 @@ const callback = {
 
 //all services of Permisos , data
 export default {
-    get: (uri, token,/*, data*/) => {
+    get: (uri, token/*, data*/) => {
         const request = Axios.get(config.permisosApi + uri, config.axiosConf(token));
         return request
             .then(callback.success)
