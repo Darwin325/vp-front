@@ -14,13 +14,24 @@
           <div class="row">
             <div class="col-12">
               <p class="p3"><br>
-                Ciudad, fechas<br>
-                Sres. <br>
-                Bavaria S.A<br>                
+                <i>/Ciudad, fecha/</i><br>
+                <b>Sres.<br>
+                Bavaria S.A</b><br>                
+                <i>/Nombre Business Partner/</i><br>
+                <i>/Cargo Business Partner/</i><br>
                 <br>
-                Nombre Business Partner
-                Cargo Business Partner
-                {{template.data.legalContext}}
+                <b>Ref: Permisos Sindicales<br>
+                <br>
+                Cordial saludo,<br></b>
+                <i>/Nombre del solicitante/, /Cargo del solicitante/ del /Sindicato/</i>, <b>me dirijo a 
+                ustedes para informarles que el día</b><i> /Fecha1/</i><b> con motivo de</b><i> /motivo del permiso/ </i>
+                <b>haremos uso de nuestros permisos sindicales para los siguientes socios: </b><br><br>
+                <i>/colaborador uno/, /colaborador dos/...</i><br><br>
+                <b>{{template.data.legalContext}}</b><br><br>
+                <i>/Información Adicional/</i><br><br>
+                <b>Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
+                Cordialmente</b>
+
               </p>
             </div>
           </div>

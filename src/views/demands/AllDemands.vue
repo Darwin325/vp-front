@@ -155,6 +155,8 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
+import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
 
 export default {
   name: "AllDemands",
@@ -164,6 +166,7 @@ export default {
   },
   data() {
     return {
+      serverPath: serverConfig.permisosURL,
       datatable: {
         filter: "",
         perPage: 10,
@@ -208,12 +211,12 @@ export default {
             interpolate: true,
           },
         ],
-        rows: [
-          {
-            /*idBase: {
+        rows: []
+          /*{
+            idBase: {
               id: "PS0001",
               link: "approval",
-            },*/
+            },
             id: "PS0001", 
             dateDemand: "25 Sept 2020",
             ticketStatus: {
@@ -408,23 +411,80 @@ export default {
               text: "Cerrado",
             },
           },
-        ],
+        ],*/
       },
     };
-  },  
-  methods: {
-    funcion() {
-      // 'record' will be the row data from items
-      // `index` will be the visible row number (available in the v-model 'shownItems')      
-      //this.$router.push({ path: '/details/:recordId' })
-      //alert('si entro: '+row);
-      this.$router.push({ path: '/approval' })
-    }
+  },
+  beforeMount() {
+    this.actGetLicenses();
+    this.loadRows();
   },
   computed: {
+    ...mapState("modCore", ["user"]),
+    ...mapState("modDemands", ["demands"]),
+
     countAllDemands() {
       return this.datatable.rows.length;
     },
+  },
+  methods: {
+    ...mapActions("modDemands", [
+      "actGetLicenses",
+    ]),
+
+    loadRows(){
+      let statusTikets = [];
+      let statusRequest = [];
+
+      for(let i=0; i<this.demands.data.length; i++){
+        let cont = 0;
+        for(let j=0; j<this.demands.data[i].license_employees.length; j++){
+          if(this.demands.data[i].license_employees[j].ticket.status == "hold"){
+            statusTikets[i] = {
+              icon: "circle-clock",
+              text: "Pendiente",
+            }
+            cont = 1;
+          }          
+        }
+        if(cont == 0){        
+          statusTikets[i] = {
+            icon: "circle-check",
+            text: "Aprobado",
+          }
+        }
+        if(this.demands.data[i].status == "approved"){
+          statusRequest[i] = {
+            icon: "circle-check",
+            text: "Aprobado",
+          }
+        }
+        if(this.demands.data[i].status == "hold"){
+          statusRequest[i] = {
+            icon: "circle-clock",
+            text: "Pendiente",
+          }
+        }
+      }
+
+
+      for(let i=0; i<this.demands.data.length; i++){
+        this.datatable.rows.push({
+          "id": this.demands.data[i].id, 
+          "dateDemand": this.demands.data[i].created_at.substring(0, 10),
+          "ticketStatus": statusTikets[i],
+          "permitDate": this.demands.data[i].startDate+" - "+this.demands.data[i].endDate,
+          "status": statusRequest[i]
+        });
+      }
+    },
+
+    funcion() {
+      // 'record' will be the row data from items
+      // `index` will be the visible row number (available in the v-model 'shownItems')      
+      //this.$router.push({ path: '/details/:recordId' })      
+      this.$router.push({ path: '/approval' })
+    }
   },
 };
 </script>

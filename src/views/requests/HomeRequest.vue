@@ -42,15 +42,18 @@
                                     <p class="p1">Business Partner:</p>
                                   </div>
                                   <div class="col-8 mb-md-5">
-                                    <select v-model="bp" @change="changeIcon(1)" class="custom-select mb-3">
-                                      <option value="">-- Seleccione Business Partner--</option>
-                                      <option v-for="option in bps.data" v-bind:key="option.id" v-bind:value="option.id">
-                                        {{ option.name }}
+                                    <select 
+                                      v-model="bp"                                       
+                                      @change="changeIcon(1)" 
+                                      class="custom-select mb-3">
+                                      <option value="">--Seleccione Business Partner--</option>
+                                      <option v-for="bp in bps.data" v-bind:key="bp.id" v-bind:value="{id: bp.id, text: bp.name}">
+                                        {{ bp.name }}
                                       </option>
                                     </select>
                                   </div>
                                 </div>
-                                <div class="row">                 
+                                <div class="row">
                                   <div class="col-4">
                                     <p class="p1">Fecha Permiso:</p>
                                   </div>
@@ -144,9 +147,11 @@
                                   </div>
                                   <div class="col-5">
                                     <p class="p1">
-                                      <input type="radio" id="destino" v-model="type" value="Nacional">
+                                      <input type="radio" id="destino" 
+                                        v-model="type" value="Nacional" />
                                       Nacional - 
-                                      <input type="radio" id="destino" v-model="type" value="Internacional">
+                                      <input type="radio" id="destino" 
+                                        v-model="type" value="Internacional" />
                                       Internacional
                                     </p>
                                   </div>                        
@@ -330,7 +335,13 @@
                             </svg>
                             Enviar solicitud
                             </button>
-                          </div>                            
+                          </div>
+                          <small v-show="error.flag" class="alert-danger"><b align="center">{{ error.message }}</b></small>
+                          <small v-show="success.flag" class="alert-heading">                            
+                            <b-alert show variant="success">
+                              <strong>{{ success.message }}</strong>
+                            </b-alert>
+                          </small>
                         </div>
                       </div>
                                     
@@ -338,45 +349,14 @@
               </div>            
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="row">
-                <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader.png" alt="">
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <p class="p3"><br>
-                    Barranquilla, 20 de Agosto de 2020<br>
-                    Sres. <br>
-                    Bavaria S.A<br>
-                    <b class="p1">{{bp}}</b>
-                    <br><br>
-                    Ref: Permisos Sindicales Cordial<br><br>
-                    Cordial Saludo<br>
-                    Jorge Armando Mejía Cervera, presidente del Sindicato nacional de 
-                    industria de trabajadores de las ramas agroalimentaria, bebidas, 
-                    alimentos, afines y similares de Colombia, “SINALTRAEMSICOL” me 
-                    dirijo a ustedes para informarles que el día <b class="p1">{{fechaIni}}</b> con motivo de 
-                    <b class="p1">{{motivoPermiso}}</b> haremos uso de nuestros permisos sindicales 
-                    para los siguientes socios:<br><br>
-                    <b class="p1">
-                      <li v-for="item in colaborador" :key="item">
-                        {{ item }}
-                      </li>
-                    </b>
-                    De acuerdo al artículo 57 del código laboral, artículo 38 y 39 de 
-                    la constitución política de Colombia, artículos 353, 354, 405, 467, 
-                    468, 475 del CST y el convenio 87 y 98 de la OIT.<br><br>
-                    Agradezco la atención prestada y quedo atento a su pronta respuesta.<br>
-                    Cordialmente.
-                  </p>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/footter.png" alt="">
-                </div>
-              </div>
+              <TemplateLetter 
+                :bp = "bp.text"
+                :fechaIni = "fechaIni"
+                :motivoPermiso= "motivoPermiso"
+                :colaborador = "colaborador"
+                :infoAdicional = "infoAdicional"
+              >
+              </TemplateLetter>
             </div>
           <!-- .col -->
           </div>
@@ -390,6 +370,7 @@
 </template>
 
 <script>
+import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
@@ -398,12 +379,18 @@ export default {
   name: "HomeRequest",
   components: {
     MainBarMenu,
+    TemplateLetter,
     //HeadingUser,    
   },
   data() {
     return {
       serverPath: serverConfig.permisosURL,
       error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+      success: {
         flag: false,
         class: "", //is-invalid
         message: "",
@@ -419,9 +406,9 @@ export default {
       destino: [],
       horaIda: '',
       horaRegreso: '',
-      ticket: '',
-      type: '',
-      viaticos: '',
+      ticket: false,
+      type: 'Nacional',
+      viaticos: false,
       infoAdicional: '',
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
@@ -462,20 +449,28 @@ export default {
           "viaticReminder" : this.viaticos
         })
       }
-      data = {'businessPartner_id': this.bp, 
+      data = {'businessPartner_id': this.bp.id, 
               'startDate': this.fechaIni,
               'endDate': this.fechaFin,
               'reason': this.motivoPermiso,
               'additionalInfo': this.infoAdicional,
               'information': information
             };
-      //alert(JSON.stringify(data));
+      //alert(JSON.stringify(data));      
       
       let response = await this.actSaveRequest(data);
-      if (response != true) {
+      console.log("Respuesta de API: "+JSON.stringify(response));
+      console.log(response.message);
+
+      if (response.message == true) {
+        this.success.flag = true;
+        this.success.class = "is-valid";
+        this.success.message = "Los datos se ingresaron correctamente";        
+      }     
+      else{
         this.error.flag = true;
         this.error.class = "is-invalid";
-        this.error.message = "Los datos ingresados no son correctos";
+        this.error.message = "Los datos no se guardaron correctamente, por favor validar los campos";
       }
     },
 

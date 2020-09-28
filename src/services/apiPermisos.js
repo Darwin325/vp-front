@@ -5,8 +5,9 @@ const uri = {
   identification_accessUri: '/identification/access',
   changeLetterUri: '/licTemplate',
   getTemplateUri: '/licTemplate/1',
-  getBPUri: '/coreEmployeesFilter?param=core_role_id&key=2',
-  saveRequestUri: '/licLicense'
+  getBPUri: '/coreEmployeesFilter?param=core_role_id&key=2', // Trae todos los Business Partners
+  saveRequestUri: '/licLicense',
+  getLicensesUri: '/licLicense'
 }
 
 //all services of Permisos
@@ -53,5 +54,15 @@ export default {
 
   GetBP: async () => {
     return await AxiosPermisos.get(uri.getBPUri, true);
+  },
+
+  /* 
+   *
+   * ALL DEMANDS
+   *
+   */
+  //Trae la informacion de las solicitudes de permisos
+  GetLicenses: async () => {
+    return await AxiosPermisos.get(uri.getLicensesUri, true);
   },
 }

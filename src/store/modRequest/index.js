@@ -41,10 +41,14 @@ export default {
       commit
     }, data) => {
       let response = await ApiPermisos.saveRequest(data);
-      if (response.error) {
-        return response.error;
-      }
       commit('errorMsj', response);
+      if (response.error) {
+        return response.error;        
+      }
+      else{
+        return response;
+      }
+      
     },
 
   },
