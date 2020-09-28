@@ -430,7 +430,7 @@ export default {
                   console.log(response);
                   this.error.flag = true;
                   this.error.class = "is-invalid";
-                  this.error.message = "Los datos ingresados no son correctos";
+                  this.error.message = "No se pudo conectar al servicio";
                 });
     
   },
@@ -454,7 +454,7 @@ export default {
       for(let i=0; i<this.demands.data.length; i++){
         let cont = 0;
         for(let j=0; j<this.demands.data[i].license_employees.length; j++){
-          if(this.demands.data[i].license_employees[j].ticket.status == "hold"){
+          if(this.demands.data[i].license_employees[j].ticket.status != "approved"){
             statusTikets[i] = {
               icon: "circle-clock",
               text: "Pendiente",
