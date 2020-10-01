@@ -7,7 +7,8 @@ const uri = {
   getTemplateUri: '/licTemplate/1',
   getBPUri: '/coreEmployeesFilter?param=core_role_id&key=2', // Trae todos los Business Partners
   saveRequestUri: '/licLicense',
-  getLicensesUri: '/licLicense'
+  getLicensesUri: '/licLicense',
+  getRequestUri: '/licLicense'
 }
 
 //all services of Permisos
@@ -54,6 +55,10 @@ export default {
 
   GetBP: async () => {
     return await AxiosPermisos.get(uri.getBPUri, true);
+  },
+
+  GetRequest: async (data) => {
+    return await AxiosPermisos.get(uri.getRequestUri+"/"+data, true);
   },
 
   /* 

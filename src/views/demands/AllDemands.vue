@@ -29,6 +29,7 @@
         <!-- .col -->
       </div>
       
+     <div v-if="user.core_role_id == '4'">
       <b-card no-body class="mb-1">
         <b-card-header header-tag="header" class="p-1" role="tab">
           <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
@@ -100,6 +101,7 @@
           </b-card-body>
         </b-collapse>
       </b-card>
+     </div>
       
       <!-- .row -->
       <div class="data-table row mt-4 mt-md-5">
@@ -494,11 +496,21 @@ export default {
       }
     },
 
-    funcion() {
+    funcion(row) {
+      //alert(JSON.stringify(row))
+      //alert(row.id)
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
-      //this.$router.push({ path: '/details/:recordId' })      
-      this.$router.push({ path: '/approval' })
+      //this.$router.push({ path: '/details/:recordId' })
+      if(this.user.core_role_id == '1'){
+        this.$router.push({ path: '/consulrequest/'+row.id })
+      }
+      if(this.user.core_role_id == '2'){
+        this.$router.push({ path: '/approverTks/'+row.id })
+      }
+      if(this.user.core_role_id == '3'){
+        this.$router.push({ path: '/approverSol/'+row.id })
+      }
     }
   },
 };

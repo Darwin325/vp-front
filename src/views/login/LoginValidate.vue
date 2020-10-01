@@ -5,15 +5,15 @@
     <p class="title text-center mb-5">Para abrir o gestionar solicitudes inicia sesión.</p>
     <form @submit="validateLogin" onsubmit="return false" class="login-form w-100">
       <div class="form-group mb-5">
-        <label for="inputEmail">Cédula</label>
+        <label for="inputCedula">Cédula</label>
         <input
           type="number"
           v-model="login.cc"
           class="form-control"
-          id="inputEmail"
-          aria-describedby="emailHelp"
+          id="inputCedula"
+          aria-describedby="numberHelp"
           required="required"
-          placeholder="65987845"
+          placeholder="123456789"
         />
       </div>
       <div class="form-group">
