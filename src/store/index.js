@@ -5,6 +5,7 @@ import modCore from './modCore/index'
 import modEditLetter from './modEditLetter/index'
 import modRequest from './modRequest/index'
 import modDemands from './modDemands/index'
+import modApproval from './modApproval/index'
 
 
 Vue.use(Vuex)
@@ -15,5 +16,6 @@ export default new Vuex.Store({
     modEditLetter: modEditLetter,
     modRequest: modRequest,
     modDemands: modDemands,
+    modApproval: modApproval,
   }
 })

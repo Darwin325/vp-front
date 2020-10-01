@@ -2,7 +2,7 @@
   <div id="page-homerequest" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
-      <!--HeadingUser/-->      
+      <!--HeadingUser/-->
       <div class="page-request py-3">
         <div class="container">
           <p class="title-3 mb-0">NUEVA SOLICITUD: PERMISO SINDICAL</p>
@@ -16,15 +16,10 @@
                   class="form-request mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
                   
                       <div role="tablist">
-                        <b-card no-body class="mb-1" style="width: 530px !important;">
-                          <!--b-card-header header-tag="header" class="cont-title" role="tab">                            
-                          </b-card-header-->
+                        <b-card no-body class="mb-1" style="width: 530px !important;">                          
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
-                              
-                              <!--img align="left" width="20" height="20" src="@/assets/images/icons/circle-check.svg"-->
-                              <!--img v-bind:src="'/media/avatars/' + joke.avatar" /--> 
-                              <img v-bind:src="require('@/assets/images/icons/'+img1)"> 
+                            <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
+                              <img v-bind:src="require('@/assets/images/icons/'+img1)">
                                Datos generales para la Solicitud:
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -36,7 +31,6 @@
                           </b-card-header>
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                             <b-card-body>
-                              <!--b-card-text-->   
                                 <div class="row">
                                   <div class="col-4 mb-md-5">
                                     <p class="p1">Business Partner:</p>

@@ -5,7 +5,7 @@
       <!--HeadingUser /-->      
       <div class="page-approval py-3">
         <div class="container">
-          <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - PS0001</p>
+          <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
@@ -19,20 +19,18 @@
                           <table class="tabla1">
                             <thead>
                               <tr>
-                                <th class="td1" rowspan="3">INFORMACIÓN DE TIQUETES:</th>
-                                <th class="td2">Origen</th>
+                                <th class="td1" rowspan="3">INFORMACIÓN DE TIQUETES:</th>                                
                                 <th class="td2">Destino</th>
                                 <th class="td2">Hora sugerida</th>
                                 <th class="td2">Vuelta sugerida</th>
                               </tr>
-                              <tr>
-                                <td class="td3">Barranquilla</td>
-                                <td class="td3">Cartagena</td>
-                                <td class="td3">6:30 - 8:00am</td>
-                                <td class="td3">5:00 - 6:30pm</td>
+                              <tr>                                
+                                <td class="td3">{{this.request.data.license_employees[0].ticket.destination}}</td>
+                                <td class="td3">{{this.request.data.license_employees[0].ticket.departureTime}}</td>
+                                <td class="td3">{{this.request.data.license_employees[0].ticket.returnTime}}</td>
                               </tr>
                               <tr>
-                                <td class="td3" colspan="4">Ver fechas individualizadas en la carta de aprobación </td>
+                                <td class="td3" colspan="3">Ver fechas individualizadas en la carta de aprobación </td>
                               </tr>
                             </thead>
                           </table>
@@ -176,16 +174,17 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-//import HeadingUser from "@/components/user/HeadingUser.vue";
+import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
 
 export default {
   name: "HomeApproval",
   components: {
     MainBarMenu,
-    //HeadingUser,    
   },
   data() {
-    return {      
+    return {
+      serverPath: serverConfig.permisosURL,
       bp: '',      
       comentarios: '',
       horaRegreso: '',
@@ -195,7 +194,7 @@ export default {
       
       campos: [ 
         { key: 'Colaboradores', class: 'text-left'  }, 
-        { key: 'Permiso', class: 'text-center'   }, 
+        { key: 'Origen', class: 'text-center'   }, 
         { key: 'Tiquetes', class: 'text-center'  }, 
         { key: 'Acciones', class: 'text-center'  }
       ],
@@ -206,26 +205,37 @@ export default {
         { id: 4, Colaboradores: 'Carlos Martinez', permiso:'deny.svg',  tiquetes: false}
       ]
     };
-  }, 
+  },
+  beforeMount() {
+    this.actGetRequest(this.$route.params.id)
+  },
+  computed: {
+    ...mapState("modCore", ["user"]),
+    ...mapState("modApproval", ["request"]),
+  },
   methods:{
-      changeIcon(key){          
-          switch(key){
-            case 1: if(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso){
-                      this.img1 = 'circle-check.svg';                      
-                    }
-                    else{
-                      this.img1 = 'circle-clock.svg';
-                    }
-                    break;
-            case 2: if(this.comentarios){
-                      this.img2 = 'circle-check.svg';
-                    }
-                    else{
-                      this.img2 = 'circle-clock.svg';
-                    }
-                    break;            
-          }                    
-      }
+    ...mapActions("modApproval", [
+      "actGetRequest",
+    ]),
+
+    changeIcon(key){          
+      switch(key){
+        case 1: if(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso){
+                  this.img1 = 'circle-check.svg';                      
+                }
+                else{
+                  this.img1 = 'circle-clock.svg';
+                }
+                break;
+        case 2: if(this.comentarios){
+                  this.img2 = 'circle-check.svg';
+                }
+                else{
+                  this.img2 = 'circle-clock.svg';
+                }
+                break;            
+      }                    
+    }
   }
 };
 </script>

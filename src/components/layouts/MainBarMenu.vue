@@ -6,26 +6,36 @@
     
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
       <div class="separator mb-3 d-none d-lg-block"></div>
-      <router-link to="/homerequest" class="menu-button">
-        <span class="icon icon-table-edit"></span>
-        <p class="mb-0 d-none d-lg-block">Nueva solicitud</p>
-      </router-link>
+
+      <div v-if="user.core_role_id == '1'">
+        <router-link to="/homerequest" class="menu-button">
+          <span class="icon icon-table-edit"></span>
+          <p class="mb-0 d-none d-lg-block">Nueva solicitud</p>
+        </router-link>
+      </div>
+
       <router-link to="/solicitudes" class="menu-button">
         <span class="icon icon-table"></span>
         <p class="mb-0 d-none d-lg-block">Solicitudes</p>
       </router-link>
+      
       <router-link to="/dashboard" class="menu-button">
         <span class="icon icon-dashboard"></span>
         <p class="mb-0 d-none d-lg-block">Dashboard</p>
       </router-link>
-      <router-link to="/approver" class="menu-button">
+      
+      <router-link to="#" class="menu-button">
         <span class="icon icon-circle-help"></span>
         <p class="mb-0 d-none d-lg-block">Ayuda</p>
       </router-link>
-      <router-link to="/editletter" class="menu-button">
-        <span class="icon icon-layout-edit"></span>
-        <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
-      </router-link>
+      
+      <div v-if="user.core_role_id == '1'">
+        <router-link to="/editletter" class="menu-button">
+          <span class="icon icon-layout-edit"></span>
+          <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
+        </router-link>
+      </div>
+      
       <footer class="w-100 position-absolute d-none d-lg-block">
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
       </footer>
@@ -35,8 +45,18 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
+import serverConfig from "./../../services/config";
 export default {
   name: "MainBarMenu",
+  data() {
+    return {
+      serverPath: serverConfig.permisosURL,
+    }
+  },
+  computed: {
+    ...mapState("modCore", ["user"]),
+  }
 };
 </script>
 

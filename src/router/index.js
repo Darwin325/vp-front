@@ -13,9 +13,10 @@ import HomeLogin from '../views/login/HomeLogin.vue'
 import HomeOnboarding from '../views/onboarding/HomeOnboarding.vue'
 
 /**
- * Demands
+ * Request
  */
 import HomeRequest from '../views/requests/HomeRequest.vue'
+import ConsulRequest from '../views/requests/consulRequest.vue'
 
 /**
  * Demands
@@ -77,6 +78,11 @@ const routes = [
     name: 'HomeRequest',
     component: HomeRequest
   },
+  {
+    path: '/consulrequest/:id',
+    name: 'ConsulRequest',
+    component: ConsulRequest
+  },
   /**
    * Demands
    */
@@ -112,12 +118,12 @@ const routes = [
    * Approval
    */
   {
-    path: '/approval',
+    path: '/approverTks/:id',
     name: 'Approval',
     component: Approval
   },
   {
-    path: '/approver',
+    path: '/approverSol/:id',
     name: 'Approver',
     component: Approver
   },
