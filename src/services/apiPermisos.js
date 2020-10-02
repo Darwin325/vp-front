@@ -8,7 +8,10 @@ const uri = {
   getBPUri: '/coreEmployeesFilter?param=core_role_id&key=2', // Trae todos los Business Partners
   saveRequestUri: '/licLicense',
   getLicensesUri: '/licLicense',
-  getRequestUri: '/licLicense'
+  getRequestUri: '/licLicense',
+  saveTktApprovalUri: '/licTickets/status',
+  saveTktFileUri: '/licTickets/charge',
+  saveCommentsUri: '/licComments'
 }
 
 //all services of Permisos
@@ -61,6 +64,10 @@ export default {
     return await AxiosPermisos.get(uri.getRequestUri+"/"+data, true);
   },
 
+  saveComments: async (data) => {
+    return await AxiosPermisos.post(uri.saveCommentsUri, true, data);
+  },
+
   /* 
    *
    * ALL DEMANDS
@@ -69,5 +76,18 @@ export default {
   //Trae la informacion de las solicitudes de permisos
   GetLicenses: async () => {
     return await AxiosPermisos.get(uri.getLicensesUri, true);
+  },
+
+  /* 
+   *
+   * APPROVALS
+   *
+   */
+  saveTktApproval: async (id,data) => {
+    return await AxiosPermisos.post(uri.saveTktApprovalUri+"/"+id, true, data);
+  },
+
+  saveTktFile: async (id,file) => {
+    return await AxiosPermisos.post(uri.saveTktFileUri+"/"+id, true, file);
   },
 }

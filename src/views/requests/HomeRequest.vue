@@ -432,8 +432,8 @@ export default {
       for(let i=0; i<this.colaborador.length; i++){
         information.push({
           "sharp_id" : this.idSharp[i],
-          "startDate": this.fechaIni,
-          "endDate": this.fechaFin,            
+          //"startDate": this.fechaIni,
+          //"endDate": this.fechaFin,            
           "ticket" : this.ticket,
           "type" : this.type,
           "origin" : this.origen[i],

@@ -424,12 +424,10 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetLicenses().then((response) =>{
-                   this.loadRows();
-                   console.log(response);
+    this.actGetLicenses().then(() =>{
+                   this.loadRows();                   
                 })
-                .catch((response) => {
-                  console.log(response);
+                .catch(() => {                  
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio";
