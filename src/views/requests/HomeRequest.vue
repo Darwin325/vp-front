@@ -194,35 +194,68 @@
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               <b-card-text>    
-                                <div class="row" align="center">                 
-                                  <div class="col-3">
+                                <!--div class="row" align="center">                 
+                                  <div class="col-4 ml-0 mr-0">
                                     <p class="p1">Colaboradores</p>
                                   </div>
-                                  <div class="col-3">
+                                  <div class="col-2 ml-0 mr-0">
                                     <p class="p1">ID Sharp</p>
                                   </div>
-                                  <div class="col-3">
+                                  <div class="col-3 ml-0 mr-0">
                                     <p class="p1">Origen</p>
                                   </div>
-                                  <div class="col-3">
+                                  <div class="col-3 ml-0 mr-0">
                                     <p class="p1">Destino</p>
                                   </div>
-                                </div>                                                                 
+                                </div-->                                                                 
                                 <div class="row">                 
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="colaborador[0]" class="form-control" id="">
+                                  <div class="col-4 ml-0 mr-0">
+                                    <p class="p1">Colaboradores</p>
+                                    <v-select 
+                                      class="style-filter"
+                                      label="name"
+                                      taggable
+                                      multiple
+                                      :options="trabajadores"
+                                      v-model="colaboradores"                                      
+                                    />
                                   </div>
-                                  <div class="col-3">
-                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[0]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="origen[0]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="destino[0]" class="form-control" id="">
+                                  <div class="col-8 ml-0 mr-0">
+                                    <div class="row" align="center">                                      
+                                      <div class="col-4 ml-0 mr-0">
+                                        <p class="p1">ID Sharp</p>
+                                      </div>
+                                      <div class="col-4 ml-0 mr-0">
+                                        <p class="p1">Origen</p>
+                                      </div>
+                                      <div class="col-4 ml-0 mr-0">
+                                        <p class="p1">Destino</p>
+                                      </div>
+                                    </div>
+                                    <div v-for="colaborador in colaboradores" :key="colaborador.id">
+                                      <div class="row" align="left">                                      
+                                        <div class="col-4 ml-0 mr-0">
+                                          <p class="p2">{{colaborador.sharp_id}}</p>
+                                        </div>
+                                        <div class="col-4 ml-0 mr-0">
+                                          <p class="p2">{{colaborador.city}}</p>
+                                        </div>
+                                        <div class="col-4 ml-0 mr-0">
+                                          <p class="p2">{{ciudadActividad}}</p>
+                                        </div>
+                                      </div>                                      
+                                    </div>
                                   </div>
                                 </div>
-                                <div class="row">                 
+                                  <!--input type="text" @change="changeIcon(2)" v-model="idSharp[0]" class="form-control" id=""-->
+                                  <!--div class="col-3 ml-0 mr-0">
+                                    <input type="text" @change="changeIcon(2)" v-model="origen[0]" class="form-control" id="">
+                                  </div>
+                                  <div class="col-3 ml-0 mr-0">
+                                    <input type="text" @change="changeIcon(2)" v-model="destino[0]" class="form-control" id="">
+                                  </div>
+                                </div-->
+                                <!--div class="row">                 
                                   <div class="col-3">
                                     <input type="text" @change="changeIcon(2)" v-model="colaborador[1]" class="form-control" id="">
                                   </div>
@@ -291,7 +324,7 @@
                                   <div class="col-3">
                                     <input type="text" @change="changeIcon(2)" v-model="destino[5]" class="form-control" id="">
                                   </div>
-                                </div>
+                                </div-->
                               </b-card-text>                  
                             </b-card-body>
                           </b-collapse>                         
@@ -388,12 +421,13 @@ export default {
         flag: false,
         class: "", //is-invalid
         message: "",
-      },
+      },      
       bp: '',
       fechaIni: '',
       fechaFin: '',
       motivoPermiso: '',
-      ciudadActividad: '',
+      ciudadActividad: '',      
+      colaboradores: [],
       colaborador: [],
       idSharp: [],
       origen: [],
@@ -407,20 +441,29 @@ export default {
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
       img3: 'circle-clock.svg',
-      img4: 'circle-clock.svg'
+      img4: 'circle-clock.svg',
+
+      trabajadores: [ 
+        { id: 1, sharp_id: "26568565", name: "Pedro Jose Rivera", city:"Bogota" },
+        { id: 2, sharp_id: "65656566", name: "Andres gonzalo poveda", city:"Cali" },
+        { id: 3, sharp_id: "43242342", name: "Juan carlos peña roberto", city:"Bucaramanga" },
+        { id: 4, sharp_id: "45645645", name: "Carmen eliza rodriguez orjuela", city:"Pereira" }
+      ]
     };
   },
   beforeMount() {
     this.actGetBP();
+    this.actGetWorkers(this.user.labor_union_admin_id);
   }, 
   computed: {    
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest",["bps"]), //Inicializa los Business Partners
+    ...mapState("modRequest",["bps","workers"]), //Inicializa los Business Partners
   },
   methods:{
     ...mapActions("modRequest", [
       "actSaveRequest",
       "actGetBP",
+      "actGetWorkers",
     ]),
 
     async SendRequest() {
@@ -431,9 +474,7 @@ export default {
 
       for(let i=0; i<this.colaborador.length; i++){
         information.push({
-          "sharp_id" : this.idSharp[i],
-          //"startDate": this.fechaIni,
-          //"endDate": this.fechaFin,            
+          "sharp_id" : this.idSharp[i],      
           "ticket" : this.ticket,
           "type" : this.type,
           "origin" : this.origen[i],
@@ -466,6 +507,11 @@ export default {
         this.error.message = "Los datos no se guardaron correctamente, por favor validar los campos";
       }
     },
+
+    /*setSelected(value,id){
+      //alert(JSON.stringify(value))
+      //alert(id)
+    },*/
 
     changeIcon(key){
         //alert(this.horaIda);
@@ -665,6 +711,23 @@ export default {
 
   .slider.round:before {
     border-radius: 50%;
+  }
+
+  .style-filter .vs__search::placeholder,
+  .style-filter .vs__dropdown-toggle,
+  .style-filter .vs__dropdown-menu {
+    background: #dfe5fb;
+    border: none;
+    color: #394066;
+    text-transform: lowercase;
+    font-variant: small-caps;
+    font-size: 11px;
+    line-height: 12px;
+  }
+
+  .style-filter .vs__clear,
+  .style-filter .vs__open-indicator {
+    fill: #394066;
   }
 }
 </style>

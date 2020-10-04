@@ -136,7 +136,7 @@
                                 </div>
                                 <div class="content scrollable">
                                   <div 
-                                    v-for="comment in this.request.data.lic_comments" 
+                                    v-for="comment in this.request.data.lic_comments.slice().reverse()" 
                                     :key="comment.id">
                                     <div class="row">                                      
                                       <div class="col-9 mb-md-0">
@@ -297,6 +297,7 @@ export default {
     ]),
     
     loadRows(){
+      this.filas = [];
       for(let i=0; i<this.request.data.license_employees.length; i++){        
         this.filas.push({
           "id": i, 
@@ -348,6 +349,14 @@ export default {
                   this.success.class = "is-valid";
                   this.success.message = "El archivo de: "+row.item.Colaboradores+" quedó guardado";
 
+                  this.actGetRequest(this.$route.params.id).then(() =>{
+                      this.loadRows();
+                      }).catch(() => {
+                        this.error.flag = true;
+                        this.error.class = "is-invalid";
+                        this.error.message = "No se pudo conectar al servicio";
+                      });
+
                 }).catch(() => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
@@ -369,12 +378,13 @@ export default {
                     this.success.flag = true;
                     this.success.class = "is-valid";
                     this.success.message = "El comentario quedó guardado";                  
-                    /*this.request.data.lic_comments.push({
-                      'comment.core_employee.name': 'pruba',
-                      'comment.core_employee.core_role.name': 'prueba2',
-                      'comment.created_at': new Date(),
-                      'comment.text':this.comentario
-                    })*/
+                    
+                    this.actGetRequest(this.$route.params.id).then(() =>{                      
+                      }).catch(() => {
+                        this.error.flag = true;
+                        this.error.class = "is-invalid";
+                        this.error.message = "No se pudo conectar al servicio";
+                      });
                     this.comentario = "";
 
                   }).catch(() => {

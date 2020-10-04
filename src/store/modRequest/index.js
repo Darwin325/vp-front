@@ -10,6 +10,7 @@ export default {
   state: {
     bps: [], //businessPartner
     request: [], //Solicitudes
+    workers: [],
     errorMsj: '',
   },
   getters: {    
@@ -20,6 +21,9 @@ export default {
     },
     setRequest: (state, request) => {
       state.request = request;
+    },
+    setWorkers: (state, workers) => {
+      state.workers = workers;
     },
   },
   actions: {
@@ -80,6 +84,17 @@ export default {
       else{
         return response;
       }
+    },
+    //Trae todos los Business Partner
+    actGetWorkers: async ({
+      commit
+      }, id) => {        
+        let response = await ApiPermisos.getWorkers(id);
+        if (response.error) {
+            return response.error;
+        }
+        commit('setWorkers', response);
+        return true;
     },
 
   },

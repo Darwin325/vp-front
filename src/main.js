@@ -2,7 +2,8 @@ import Vue from 'vue'
 import App from './App.vue'
 import './registerServiceWorker'
 import router from './router'
-import VCalendar from 'v-calendar';
+import VCalendar from 'v-calendar'; // Revisar para package.json
+import vSelect from 'vue-select' // Revisar para package.json vue-select@3.10.8
 import store from './store'
 import axios from 'axios'
 import VueAxios from 'vue-axios'
@@ -32,6 +33,9 @@ Vue.use(VCalendar, {
   componentPrefix: 'vc'  // Use <vc-calendar /> instead of <v-calendar />
   // ...other defaults
 });
+
+// Use searchable filter select
+Vue.component('v-select', vSelect)
 
 new Vue({
   router,

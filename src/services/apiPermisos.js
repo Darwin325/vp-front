@@ -11,7 +11,8 @@ const uri = {
   getRequestUri: '/licLicense',
   saveTktApprovalUri: '/licTickets/status',
   saveTktFileUri: '/licTickets/charge',
-  saveCommentsUri: '/licComments'
+  saveCommentsUri: '/licComments',
+  getWorkersUri: '/laborUnionsFilter'
 }
 
 //all services of Permisos
@@ -66,6 +67,10 @@ export default {
 
   saveComments: async (data) => {
     return await AxiosPermisos.post(uri.saveCommentsUri, true, data);
+  },
+
+  getWorkers: async (id) => {
+    return await AxiosPermisos.get(uri.getWorkersUri+"/"+id, true);
   },
 
   /* 
