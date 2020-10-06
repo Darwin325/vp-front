@@ -6,16 +6,18 @@
       <div class="page-approval py-3">
         <div class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
+          
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
                 <!-- .cont-title -->
                 <form
                   action="#"
-                  class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
-                  
-                      <div role="tablist">
-
+                  class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">
+                    <div v-if="loading" id="loader"></div>
+                      <div v-else role="tablist">
+                        <div v-show="!this.tktsValidate">Esta solicitud no tiene tiquetes para aprobar</div>
+                        <div v-show="this.tktsValidate">
                           <table class="tabla1">
                             <thead>
                               <tr>
@@ -25,9 +27,9 @@
                                 <th class="td2">Vuelta sugerida</th>
                               </tr>
                               <tr>                                
-                                <td class="td3">{{this.request.data.license_employees[0].ticket.destination}}</td>
-                                <td class="td3">{{this.request.data.license_employees[0].ticket.departureTime}}</td>
-                                <td class="td3">{{this.request.data.license_employees[0].ticket.returnTime}}</td>
+                                <td class="td3">{{this.horaIda}}</td>
+                                <td class="td3">{{this.horaRegreso}}</td>
+                                <td class="td3">{{this.destino}}</td>
                               </tr>
                               <tr>
                                 <td class="td3" colspan="3">Ver fechas individualizadas en la carta de aprobación </td>
@@ -36,7 +38,7 @@
                           </table>
                         <b-card no-body class="mb-1" style="width: 530px !important;">
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                                                            
+                            <b-button class="button1" block v-b-toggle.accordion-1 variant="info">   
                                1. Carga de tiquetes
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -136,7 +138,7 @@
                                 </div>
                                 <div class="content scrollable">
                                   <div 
-                                    v-for="comment in this.request.data.lic_comments.slice().reverse()" 
+                                    v-for="comment in this.comments.slice().reverse()" 
                                     :key="comment.id">
                                     <div class="row">                                      
                                       <div class="col-9 mb-md-0">
@@ -180,7 +182,8 @@
                           </div>                            
                         </div>
                         <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
-                      </div>                                    
+                      </div>
+                    </div>
                 </form>          
               </div>            
             </div>
@@ -255,9 +258,13 @@ export default {
         class: "", //is-valid
         message: "",
       },
-      bp: '',      
+      tktsValidate:"",
+      bp: '',
+      comments: '',
       comentario: '',
+      horaIda: '',
       horaRegreso: '',
+      destino: '',
       infoAdicional: '',
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
@@ -265,26 +272,33 @@ export default {
       listApproveTkt: [],
       listFilesTkt: [],
       campos: [ 
-        { key: 'Colaboradores', class: 'text-left'  }, 
-        { key: 'Origen', class: 'text-center'   }, 
-        { key: 'Tiquetes', class: 'text-center'  }, 
-        { key: 'Acciones', class: 'text-center'  }
+        { key: 'Colaboradores', class: 'text-left'  },
+        { key: 'Origen', class: 'text-center'       },
+        { key: 'Tiquetes', class: 'text-center'     },
+        { key: 'Acciones', class: 'text-center'     }
       ],
       filas: []
     };
   },
   beforeMount() {
     this.actGetRequest(this.$route.params.id).then(() =>{
-                   this.loadRows();
-                }).catch(() => {
+                  this.loadRows();
+
+                  this.horaIda= this.request.data.license_employees[0].ticket.destination;
+                  this.horaRegreso= this.request.data.license_employees[0].ticket.departureTime;
+                  this.destino= this.request.data.license_employees[0].ticket.returnTime;
+                  this.comments= this.request.data.lic_comments;
+                  this.tktsValidate = this.request.data.tickets;
+
+                }).catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio";
+                  this.error.message = "No se pudo conectar al servicio: "+response;
                 });
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest", ["request"]),
+    ...mapState("modRequest", ["request","loading"]),
   },
   methods:{
     ...mapActions("modApproval", [      
@@ -325,10 +339,10 @@ export default {
                   this.success.class = "is-valid";
                   this.success.message = "El tiquete de: "+row.item.Colaboradores+" quedó actualizado";
                   //his.listFilesTkt[row.item.id] = "";
-                }).catch(() => {
+                }).catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
-                  this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+                  this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina: "+response;
                 });
       
     },
@@ -379,7 +393,8 @@ export default {
                     this.success.class = "is-valid";
                     this.success.message = "El comentario quedó guardado";                  
                     
-                    this.actGetRequest(this.$route.params.id).then(() =>{                      
+                    this.actGetRequest(this.$route.params.id).then(() =>{
+                      this.comments= this.request.data.lic_comments;
                       }).catch(() => {
                         this.error.flag = true;
                         this.error.class = "is-invalid";

@@ -13,13 +13,13 @@
                 <form                  
                   @submit="SendRequest" 
                   onsubmit="return false"
-                  class="form-request mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
-                  
+                  class="form-request mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">                    
                       <div role="tablist">
                         <b-card no-body class="mb-1" style="width: 530px !important;">                          
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
-                              <img v-bind:src="require('@/assets/images/icons/'+img1)">
+                              <img v-if="this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.ciudadActividad && this.horaIda && this.horaRegreso" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
+                              <img v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
                                Datos generales para la Solicitud:
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -37,8 +37,7 @@
                                   </div>
                                   <div class="col-8 mb-md-5">
                                     <select 
-                                      v-model="bp"                                       
-                                      @change="changeIcon(1)" 
+                                      v-model="bp"                                      
                                       class="custom-select mb-3">
                                       <option value="">--Seleccione Business Partner--</option>
                                       <option v-for="bp in bps.data" v-bind:key="bp.id" v-bind:value="{id: bp.id, text: bp.name}">
@@ -66,8 +65,7 @@
                                     </p>
                                   </div>
                                   <div class="col-4 mb-md-5">
-                                    <b-form-datepicker  
-                                      @change="changeIcon(1)" 
+                                    <b-form-datepicker                                      
                                       v-model="fechaIni" 
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
@@ -76,8 +74,7 @@
                                     </b-form-datepicker>                          
                                   </div>
                                   <div class="col-4 ml-0 mb-md-5">
-                                    <b-form-datepicker  
-                                      @change="changeIcon(1)" 
+                                    <b-form-datepicker                                      
                                       v-model="fechaFin" 
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
@@ -90,7 +87,7 @@
                                     <p class="p1">Motivo del permiso:</p>
                                   </div>
                                   <div class="col-8">                                    
-                                    <input type="text" @change="changeIcon(1)" 
+                                    <input type="text"
                                     v-model="motivoPermiso" 
                                     placeholder="Escribe el motivo..." 
                                     class="form-control">
@@ -101,7 +98,7 @@
                                     <p class="p1">Ciudad de la Actividad:</p>
                                   </div>
                                   <div class="col-8 mb-md-5">
-                                    <input type="text" @change="changeIcon(1)" 
+                                    <input type="text"
                                     v-model="ciudadActividad" placeholder="Escribe el destino..." class="form-control">
                                   </div>
                                 </div>
@@ -167,11 +164,11 @@
                                     <p class="mb-md-0"></p>
                                   </div>                        
                                   <div class="col-4 mb-md-5">                                    
-                                    <input type="text" @change="changeIcon(1)" 
+                                    <input type="text"
                                     v-model="horaIda" placeholder="00:00am - 00:00am" class="form-control" id="">
                                   </div>
                                   <div class="col-4 mb-md-5">                                    
-                                    <input type="text" @change="changeIcon(1)" 
+                                    <input type="text"
                                     v-model="horaRegreso" placeholder="00:00pm - 00:0pm" class="form-control" id="">
                                   </div>
                                 </div>                                
@@ -181,7 +178,8 @@
                         
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
-                              <img v-bind:src="require('@/assets/images/icons/'+img2)"> 
+                              <img v-if="colaboradores.length>0" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
+                              <img v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
                               Para quien solicitas el permiso:
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -193,21 +191,7 @@
                           </b-card-header>
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                             <b-card-body>
-                              <b-card-text>    
-                                <!--div class="row" align="center">                 
-                                  <div class="col-4 ml-0 mr-0">
-                                    <p class="p1">Colaboradores</p>
-                                  </div>
-                                  <div class="col-2 ml-0 mr-0">
-                                    <p class="p1">ID Sharp</p>
-                                  </div>
-                                  <div class="col-3 ml-0 mr-0">
-                                    <p class="p1">Origen</p>
-                                  </div>
-                                  <div class="col-3 ml-0 mr-0">
-                                    <p class="p1">Destino</p>
-                                  </div>
-                                </div-->                                                                 
+                              <b-card-text>
                                 <div class="row">                 
                                   <div class="col-4 ml-0 mr-0">
                                     <p class="p1">Colaboradores</p>
@@ -216,7 +200,7 @@
                                       label="name"
                                       taggable
                                       multiple
-                                      :options="trabajadores"
+                                      :options="workers.data"
                                       v-model="colaboradores"                                      
                                     />
                                   </div>
@@ -247,91 +231,14 @@
                                     </div>
                                   </div>
                                 </div>
-                                  <!--input type="text" @change="changeIcon(2)" v-model="idSharp[0]" class="form-control" id=""-->
-                                  <!--div class="col-3 ml-0 mr-0">
-                                    <input type="text" @change="changeIcon(2)" v-model="origen[0]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3 ml-0 mr-0">
-                                    <input type="text" @change="changeIcon(2)" v-model="destino[0]" class="form-control" id="">
-                                  </div>
-                                </div-->
-                                <!--div class="row">                 
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="colaborador[1]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[1]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="origen[1]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="destino[1]" class="form-control" id="">
-                                  </div>
-                                </div>
-                                <div class="row">                 
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="colaborador[2]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[2]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="origen[2]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="destino[2]" class="form-control" id="">
-                                  </div>
-                                </div>
-                                <div class="row">                 
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="colaborador[3]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[3]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="origen[3]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="destino[3]" class="form-control" id="">
-                                  </div>
-                                </div>
-                                <div class="row">                 
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="colaborador[4]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[4]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="origen[4]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="destino[4]" class="form-control" id="">
-                                  </div>
-                                </div>
-                                <div class="row">                 
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="colaborador[5]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="number" @change="changeIcon(2)" v-model="idSharp[5]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="origen[5]" class="form-control" id="">
-                                  </div>
-                                  <div class="col-3">
-                                    <input type="text" @change="changeIcon(2)" v-model="destino[5]" class="form-control" id="">
-                                  </div>
-                                </div-->
-                              </b-card-text>                  
+                              </b-card-text>
                             </b-card-body>
-                          </b-collapse>                         
+                          </b-collapse>
 
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-4 variant="info">
-                              <img v-bind:src="require('@/assets/images/icons/'+img4)"> 
+                              <img v-if="infoAdicional" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
+                              <img v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
                               Información adicional:
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -346,7 +253,7 @@
                               <b-card-text>   
                                 <div class="row">
                                   <div class="col-12 mb-md-5">
-                                    <textarea class="form-control" @change="changeIcon(3)" v-model="infoAdicional" placeholder="Escribe un mensaje adicional para el aprobador..." rows="10"></textarea>
+                                    <textarea class="form-control" v-model="infoAdicional" placeholder="Escribe un mensaje adicional para el aprobador..." rows="10"></textarea>
                                   </div>                            
                                 </div>                          
                               </b-card-text>                  
@@ -363,12 +270,18 @@
                             Enviar solicitud
                             </button>
                           </div>
-                          <small v-show="error.flag" class="alert-danger"><b align="center">{{ error.message }}</b></small>
-                          <small v-show="success.flag" class="alert-heading">                            
-                            <b-alert show variant="success">
-                              <strong>{{ success.message }}</strong>
-                            </b-alert>
-                          </small>
+                        </div>
+                        <div class="row">
+                          <div class="col-12 pt-5" align="center">
+                            <small v-show="error.flag" class="alert-danger">
+                              <b align="center">{{ error.message }}</b>
+                            </small>
+                            <small v-show="success.flag" class="alert-heading">                            
+                              <b-alert show variant="success">
+                                <strong>{{ success.message }}</strong>
+                              </b-alert>
+                            </small>
+                          </div>
                         </div>
                       </div>
                                     
@@ -428,33 +341,20 @@ export default {
       motivoPermiso: '',
       ciudadActividad: '',      
       colaboradores: [],
-      colaborador: [],
-      idSharp: [],
-      origen: [],
-      destino: [],
+      colaborador: [],      
       horaIda: '',
       horaRegreso: '',
       ticket: false,
       type: 'Nacional',
       viaticos: false,
       infoAdicional: '',
-      img1: 'circle-clock.svg',
-      img2: 'circle-clock.svg',
-      img3: 'circle-clock.svg',
-      img4: 'circle-clock.svg',
-
-      trabajadores: [ 
-        { id: 1, sharp_id: "26568565", name: "Pedro Jose Rivera", city:"Bogota" },
-        { id: 2, sharp_id: "65656566", name: "Andres gonzalo poveda", city:"Cali" },
-        { id: 3, sharp_id: "43242342", name: "Juan carlos peña roberto", city:"Bucaramanga" },
-        { id: 4, sharp_id: "45645645", name: "Carmen eliza rodriguez orjuela", city:"Pereira" }
-      ]
+      trabajadores: [],
     };
   },
   beforeMount() {
     this.actGetBP();
     this.actGetWorkers(this.user.labor_union_admin_id);
-  }, 
+  },
   computed: {    
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest",["bps","workers"]), //Inicializa los Business Partners
@@ -472,13 +372,12 @@ export default {
       this.error.flag = false;
       this.error.class = "";
 
-      for(let i=0; i<this.colaborador.length; i++){
+      for(let i=0; i<this.colaboradores.length; i++){
         information.push({
-          "sharp_id" : this.idSharp[i],      
-          "ticket" : this.ticket,
+          "sharp_id" : this.colaboradores[i].sharp_id,
           "type" : this.type,
-          "origin" : this.origen[i],
-          "destination" : this.destino[i],
+          "origin" : this.colaboradores[i].city,
+          "destination" : this.ciudadActividad,
           "departureTime" : this.horaIda,
           "returnTime" : this.horaRegreso,
           "viaticReminder" : this.viaticos
@@ -489,6 +388,7 @@ export default {
               'endDate': this.fechaFin,
               'reason': this.motivoPermiso,
               'additionalInfo': this.infoAdicional,
+              "tickets" : this.ticket,
               'information': information
             };
       //alert(JSON.stringify(data));      
@@ -499,48 +399,14 @@ export default {
       if (response.message == true) {
         this.success.flag = true;
         this.success.class = "is-valid";
-        this.success.message = "Los datos se ingresaron correctamente";        
+        this.success.message = "La solicitud se envio correctamente";        
       }     
       else{
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "Los datos no se guardaron correctamente, por favor validar los campos";
       }
-    },
-
-    /*setSelected(value,id){
-      //alert(JSON.stringify(value))
-      //alert(id)
-    },*/
-
-    changeIcon(key){
-        //alert(this.horaIda);
-        switch(key){
-          case 1: if(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.ciudadActividad && this.horaIda && this.horaRegreso){
-                    this.img1 = 'circle-check.svg';                      
-                  }
-                  else{
-                    this.img1 = 'circle-clock.svg';
-                  }
-                  break;
-          case 2: if(this.colaborador.length>0){
-                    this.img2 = 'circle-check.svg';
-                  }
-                  else{
-                    this.img2 = 'circle-clock.svg';
-                  }
-                  break;
-          case 3: if(this.infoAdicional){
-                    this.img4 = 'circle-check.svg';
-                  }
-                  else{
-                    this.img4 = 'circle-clock.svg';
-                  }
-                  break; 
-        }
-        
-        //this.isLoading = !this.isLoading;
-    }
+    },    
   }  
 };
 </script>

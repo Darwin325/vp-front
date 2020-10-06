@@ -12,6 +12,7 @@ export default {
     request: [], //Solicitudes
     workers: [],
     errorMsj: '',
+    loading: false,
   },
   getters: {    
   },
@@ -24,6 +25,9 @@ export default {
     },
     setWorkers: (state, workers) => {
       state.workers = workers;
+    },
+    setLoading: (state, loading) => {
+      state.loading = loading;
     },
   },
   actions: {
@@ -50,7 +54,9 @@ export default {
       commit
     }, data) => {
         //console.log(data);
+        commit('setLoading', true); // Start loading
         let response = await ApiPermisos.GetRequest(data);
+        commit('setLoading', false); // End loading
         if (response.error) {
             return response.error;
         }

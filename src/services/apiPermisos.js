@@ -12,7 +12,8 @@ const uri = {
   saveTktApprovalUri: '/licTickets/status',
   saveTktFileUri: '/licTickets/charge',
   saveCommentsUri: '/licComments',
-  getWorkersUri: '/laborUnionsFilter'
+  getWorkersUri: '/laborUnionsFilter',
+  saveApprovalUri: '/licEmployeeDays',
 }
 
 //all services of Permisos
@@ -94,5 +95,9 @@ export default {
 
   saveTktFile: async (id,file) => {
     return await AxiosPermisos.post(uri.saveTktFileUri+"/"+id, true, file);
+  },
+
+  saveApproval: async (id,listWorkers) => {
+    return await AxiosPermisos.post(uri.saveApprovalUri+"/"+id, true, listWorkers);
   },
 }

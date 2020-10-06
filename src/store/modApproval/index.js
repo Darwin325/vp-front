@@ -7,11 +7,15 @@ export default {
   // actions,
   // mutations,
   // getters
-  state: {    
+  state: {
     errorMsj: '',
+    loadingApproval: false,
   },
   getters: {},
-  mutations: {    
+  mutations: {
+    setLoading: (state, loadingApproval) => {
+      state.loadingApproval = loadingApproval;
+    },
   },
   actions: {
     /*
@@ -55,5 +59,23 @@ export default {
       }
     },
 
+    //Guarda la aprobacion del Permiso
+    actSaveApproval: async ({
+      commit
+    }, data) => {
+
+      let id = data[0];
+      let listWorkers = data[1];
+      commit('setLoading', true); // Start loading
+      let response = await ApiPermisos.saveApproval(id,listWorkers);
+      commit('errorMsj', response);
+      commit('setLoading', false); // End loading
+      if (response.error) {
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
   },
 }
