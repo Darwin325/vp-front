@@ -13,8 +13,8 @@
                 <form
                   action=""
                   class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
-                  
-                      <div role="tablist">                          
+                    <!--div v-if="loading" id="loader"></div-->
+                      <div role="tablist">
                         <b-card no-body class="mb-1" style="width: 530px !important;">
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
@@ -48,20 +48,39 @@
                                   </td>
                                 </tr>
                                 <tr>
-                                  <td valign="top" border="1">
-                                    <div v-for="item in filas" v-bind:key="item.id">
-                                      <p class="p1">
-                                        {{ item.Colaboradores }}
-                                      </p>
+                                  <td valign="top" border="1" colspan="3">
+                                    <div v-for="worker in this.employees" 
+                                      v-bind:key="worker.core_employee.sharp_id">
+                                      <div class="row">
+                                        <div class="col-6">
+                                          <p class="p1">
+                                            {{ worker.core_employee.name }}
+                                          </p>
+                                        </div>
+                                        <div class="col-3">
+                                          <div v-for="itemDaysA in worker.days"
+                                            v-bind:key="itemDaysA.id">
+                                                <div style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
+                                                class="p1">
+                                                 {{ itemDaysA.day.substring(8,10) }}, 
+                                                </div>
+                                          </div>
+                                          de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                        </div>
+                                        <div class="col-3">
+                                          <div v-for="itemDaysR in worker.days"
+                                            v-bind:key="itemDaysR.id">
+                                              <div style="display: inline-block;" v-if="itemDaysR.status == 'rejected'"
+                                                class="p1">
+                                                  <div style="display: flex;"> {{ itemDaysR.day.substring(8,10) }}, </div>
+                                              </div>
+                                          </div>
+                                          de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                        </div>
+                                      </div>
                                     </div>
                                   </td>
-                                  <td border="1">
-
-                                  </td>
-                                  <td border="1">
-
-                                  </td>
-                                </tr>                                
+                                </tr>
                               </table>
                             </b-card-body>
                           </b-collapse>
@@ -80,118 +99,118 @@
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               <b-card-text>
-                                <div v-if="addTks == false">
-                                    <div class="row pt-4">                 
-                                      <div class="col-4">
-                                        <p class="p1">Solicitud de tiquetes:</p>
-                                      </div>
-                                      <div class="col-3 custom-control custom-switch">
-                                        <p class="p1">
-                                          No
-                                          <label class="switch">                                      
-                                            <input type="checkbox" v-model="ticket">
-                                            <span class="slider round"></span>
-                                          </label>
-                                          Si
-                                        </p>
-                                      </div>
-                                      <div class="col-5">
-                                        <p class="p1">
-                                          <input type="radio" id="destino" 
-                                            v-model="type" value="Nacional" />
-                                          Nacional - 
-                                          <input type="radio" id="destino" 
-                                            v-model="type" value="Internacional" />
-                                          Internacional
-                                        </p>
-                                      </div>                        
+                                <div v-show="addTks == false">
+                                  <div class="row pt-4">                 
+                                    <div class="col-4">
+                                      <p class="p1">Solicitud de tiquetes:</p>
                                     </div>
-                                    <div class="row pt-4">                 
-                                      <div class="col-4">
-                                        <p class="p1">Horario sugeridos:</p>
-                                      </div>
-                                      <div class="col-4">
-                                        <p class="p1">Ida</p>
-                                      </div>
-                                      <div class="col-4">
-                                        <p class="p1">Vuelta</p>
-                                      </div>
+                                    <div class="col-3 custom-control custom-switch">
+                                      <p class="p1">
+                                        No
+                                        <label class="switch">                                      
+                                          <input type="checkbox" v-model="ticket">
+                                          <span class="slider round"></span>
+                                        </label>
+                                        Si
+                                      </p>
                                     </div>
-                                    <div class="row">    
-                                      <div class="col-4">
-                                        <p class="mb-md-0"></p>
-                                      </div>                        
-                                      <div class="col-4 mb-md-5">                                    
-                                        <input type="text"  
-                                        v-model="horaIda" placeholder="00:00am - 00:00am" class="form-control" id="">
-                                      </div>
-                                      <div class="col-4 mb-md-5">                                    
-                                        <input type="text" 
-                                        v-model="horaRegreso" placeholder="00:00pm - 00:0pm" class="form-control" id="">
-                                      </div>
+                                    <div class="col-5">
+                                      <p class="p1">
+                                        <input type="radio" id="destino" 
+                                          v-model="type" value="Nacional" />
+                                        Nacional - 
+                                        <input type="radio" id="destino" 
+                                          v-model="type" value="Internacional" />
+                                        Internacional
+                                      </p>
+                                    </div>                        
+                                  </div>
+                                  <div class="row pt-4">                 
+                                    <div class="col-4">
+                                      <p class="p1">Horario sugeridos:</p>
                                     </div>
-                                    <div class="row">
-                                      <div class="col-12">
-                                        <p class="mb-md-0" align="center">
-                                          <a href="#" @click="addTks = true">+ Añadir solicitud de tiquetes</a>
-                                        </p>
-                                      </div> 
+                                    <div class="col-4">
+                                      <p class="p1">Ida</p>
+                                    </div>
+                                    <div class="col-4">
+                                      <p class="p1">Vuelta</p>
                                     </div>
                                   </div>
-                                  <div v-if="addTks == true">
-                                    <div class="row">
-                                      <div class="col-12">
-                                        <table border="1" bordercolor="#DDDDDD">
-                                          <tr>
-                                            <td align="left" valign="middle" width="200px">
-                                              <p class="p3"><b>Colaboradores</b></p>
-                                            </td>
-                                            <td align="center" width="100px">
-                                              <p class="p3">
-                                                <b>Origen</b>                                            
-                                              </p>
-                                            </td>
-                                            <td align="center" valign="middle" width="100px">
-                                              <p class="p3">
-                                                <b>Tiquetes</b>                                            
-                                              </p>
-                                            </td>
-                                            <td align="center" valign="middle" width="100px">
-                                              <p class="p3">
-                                                <b>Acciones</b>                                            
-                                              </p>
-                                            </td>
-                                          </tr>                                        
-                                          <tr v-for="item in filas" v-bind:key="item.id">                                        
-                                            <td width="200px">
-                                              <p class="p1">
-                                                {{ item.Colaboradores }}
-                                              </p>
-                                            </td>
-                                            <td width="100px">
-                                              Bogota
-                                            </td>
-                                            <td width="100px" align="center">
-                                              <label class="switch">                                      
-                                                <input type="checkbox" v-model="tks">
-                                                <span class="slider round"></span>
-                                              </label>
-                                            </td>
-                                            <td width="100px" align="center">
-                                              Descargar
-                                            </td>
-                                          </tr>                                                                  
-                                        </table>
+                                  <div class="row">    
+                                    <div class="col-4">
+                                      <p class="mb-md-0"></p>
+                                    </div>                        
+                                    <div class="col-4 mb-md-5">                                    
+                                      <input type="text"  
+                                      v-model="horaIda" placeholder="00:00am - 00:00am" class="form-control" id="">
+                                    </div>
+                                    <div class="col-4 mb-md-5">                                    
+                                      <input type="text" 
+                                      v-model="horaRegreso" placeholder="00:00pm - 00:0pm" class="form-control" id="">
+                                    </div>
+                                  </div>
+                                  <div class="row">
+                                    <div class="col-12">
+                                      <p class="mb-md-0" align="center">
+                                        <button 
+                                          type="button"
+                                          class="button3 default"
+                                          v-on:click="addTks = true">
+                                          Ver informacion de tiquetes
+                                        </button>
+                                      </p>
+                                    </div> 
+                                  </div>
+                                </div>
+                                <div v-show="addTks == true">
+                                  <div class="row">
+                                    <b-table 
+                                      :items="filas" 
+                                      :fields="campos" 
+                                      :bordered="bordered"
+                                      hover
+                                      >                   
+                                      <template v-slot:cell(Tiquetes)="row">
                                         <div class="row">
-                                          <div class="col-12">
-                                            <p class="mb-md-0" align="center">
-                                              <a href="#" @click="addTks = false"> - Cancelar</a>
-                                            </p>
-                                          </div> 
+                                          <div class="col-12 text-center">
+                                            <label class="switch">
+                                              <input type="checkbox"
+                                                v-model="listApproveTkt[row.item.id]"
+                                                readonly>
+                                              <span class="slider round"></span>
+                                            </label>
+                                          </div>
+                                        </div>                                  
+                                      </template>                                
+                                      <template v-slot:cell(Acciones)="row">
+                                        <div class="row">                                                                            
+                                          <div class="col-12 text-left" v-show="listFilesTkt[row.item.id]">
+                                            <a 
+                                            target="_blank" 
+                                            :href="serverPath+'/'+listFilesTkt[row.item.id]">
+                                              <p class="td4">
+                                                <img class="img1" src="@/assets/images/icons/clip.svg">
+                                                Ver
+                                              </p>
+                                            </a>
+                                          </div>
                                         </div>
-                                      </div>
-                                    </div>
+                                      </template>
+                                    </b-table>                                    
                                   </div>
+                                  <div class="row">
+                                    <div class="col-12">
+                                      <p class="mb-md-0" align="center">
+                                        <button 
+                                          type="button"
+                                          class="button3 default"
+                                          v-on:click="addTks = false">
+                                          Volver
+                                        </button>
+                                      </p>
+                                    </div> 
+                                  </div>
+                                </div>                                  
                               </b-card-text>                  
                             </b-card-body>
                           </b-collapse>
@@ -211,23 +230,64 @@
                             <b-card-body>
                               <b-card-text>    
                                 <div class="row">                 
-                                  <div class="col-12 mb-md-5">
-                                    <textarea class="form-control" placeholder="Ingresar comentario..." rows="5"></textarea>
+                                  <div class="col-12 mb-md-1">
+                                    <textarea class="form-control"
+                                      v-model="comentario"
+                                      placeholder="Ingresar comentario..."               
+                                      ref="input"
+                                      rows="5">
+                                    </textarea>
                                   </div>
                                 </div>
-                              </b-card-text>                  
+                                <div class="row" align="right">
+                                  <div class="col-12 mb-md-5">                                    
+                                    <button 
+                                        type="button"
+                                        class="button3 default"
+                                        v-on:click="updateComment()">
+                                      Añadir comentario
+                                    </button>
+                                  </div>
+                                </div>
+                                <div class="content scrollable">
+                                  <div 
+                                    v-for="comment in this.comments.slice().reverse()" 
+                                    :key="comment.id">
+                                    <div class="row">                                      
+                                      <div class="col-9 mb-md-0">
+                                        <p class="td5"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
+                                      </div>
+                                      <div class="col-3 mb-md-0" align="right">
+                                        <p class="p1">{{comment.created_at.substring(0,10)}}</p>
+                                      </div>
+                                    </div>
+                                    <div class="row">
+                                      <div class="col-12 mb-md-0"  align="left">
+                                        <p class="td5">{{comment.text}}</p>
+                                        <img src="@/assets/images/icons/bar.svg">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </b-card-text>
                             </b-card-body>
-                          </b-collapse>                          
+                          </b-collapse>
                         </b-card>
                         <div class="row">
-                          <div class="col-12 pt-5" align="center">
-                            <button type="button" class="button2" v-on:click="mostrar">                            
+                          <div class="col-6 pt-5" align="center">
+                            <button type="button" class="button2">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
-                            Enviar aprobación
+                            Solicitar revision
                             </button>
-                          </div>                            
+                          </div>
+                          <div class="col-6 pt-5" align="center">
+                            <button type="button" class="button2">
+                            <img class="img1" src="@/assets/images/icons/saveWhite.svg">
+                            Aceptar permiso
+                            </button>
+                          </div>
                         </div>
-                      </div>                                    
+                      </div>
                 </form>          
               </div>            
             </div>
@@ -295,6 +355,8 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
 
 export default {
   name: "HomeApproval",
@@ -302,14 +364,33 @@ export default {
     MainBarMenu,    
   },
   data() {
-    return {      
+    return {   
+      serverPath: serverConfig.permisosURL,
+      error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+      success: {
+        flag: false,
+        class: "", //is-valid
+        message: "",
+      },   
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
+      employees: [],
+      comments: [],
+      comentario: "",
+      ticket: "",
+      type: "",
+      horaIda: "",
+      horaRegreso: "",
+      tks: "",
       contPos: 0,
       addTks : false,
       approvals: [],
       selectedPersons: [],
-      datesRequested: [new Date(2020, 8, 28),new Date(2020, 8, 29),new Date(2020, 8, 30),new Date(2020, 9, 1)],
+      //datesRequested: [new Date(2020, 8, 28),new Date(2020, 8, 29),new Date(2020, 8, 30),new Date(2020, 9, 1)],
       dates: [],
       attrs: [
         {
@@ -325,67 +406,39 @@ export default {
           end: null 
         }
       ],
-      
+      listApproveTkt: [],
+      listFilesTkt: [],
       campos: [ 
-        { key: 'Colaboradores', class: 'text-left'  }        
-        
-      ],      
-      filas: [
-        { id: 1, Colaboradores: 'Jorge Armando Mejia'},
-        { id: 2, Colaboradores: 'Diego Camilo Franco'},
-        { id: 3, Colaboradores: 'Johann Susa'},
-        { id: 4, Colaboradores: 'Carlos Martinez'}
-      ],      
+        { key: 'Colaboradores', class: 'text-left'  },
+        { key: 'Origen', class: 'text-center'       },
+        { key: 'Tiquetes', class: 'text-center'     },
+        { key: 'Acciones', class: 'text-center'     }
+      ],
+      filas: [],
+      monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
     };
   },
+  beforeMount() {
+    this.actGetRequest(this.$route.params.id).then(() =>{
+                   this.loadRows();
 
-  mounted: function() {
-    this.dates.push(this.datesRequested[0]); 
-    this.attrs[0].dates = this.datesRequested;
-    this.datesOpen[0].start = this.datesRequested[0];
-    this.datesOpen[0].end = this.datesRequested[0];    
-  },
+                   this.horaIda = this.request.data.license_employees[0].ticket.departureTime;
+                   this.horaRegreso = this.request.data.license_employees[0].ticket.returnTime;
 
-  methods:{
-    mostrar: function () {
-      alert(JSON.stringify(this.approvals));
-    },
+                   this.employees= this.request.data.license_employees;
+                   this.comments= this.request.data.lic_comments;
 
-    handleClick: function () {
-      this.contPos +=1; // Contador global para recorrer las fechas solicitadas
-      let vaciar = []; // comodin para vaciar arrays
-
-      for(let i=0; i < this.selectedPersons.length; i++){      
-        this.approvals.push({
-          "IdSol":"PS0001",
-          "idPerson":this.selectedPersons[i],
-          "date":this.dates
-        });
-      }
-
-      /*this.attrs[0].dates = vaciar; // limpia las fechas rojas
-
-      for(let i=this.contPos+1; i<=this.datesRequested.length; i++ ){
-        this.attrs[0].dates.push(this.datesRequested[i])
-      }*/
-
-      this.datesOpen[0].start = this.datesRequested[this.contPos]; // habilita la nueva fecha
-      this.datesOpen[0].end = this.datesRequested[this.contPos]; // fin
-      this.selectedPersons = vaciar; // limpia array de usuarios      
-      this.dates = vaciar; // limpia array de fecha seleccionada
-      //alert(this.datesRequested[this.contPos]);
-      this.dates.push(this.datesRequested[this.contPos]); // crea la nueva fecha
-      
-      // Se asigna como nuevo para poder refrescar VUE
-      this.attrs.push({
-        highlight: 'green',
-        dates: this.datesRequested[this.contPos-1]
-      });
-
-      //alert(JSON.stringify(this.attrs));
-    },
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "No se pudo conectar al servicio: "+response;
+                });
   },
   computed: {
+    ...mapState("modCore", ["user"]),
+    ...mapState("modRequest", ["request","loading"]),
+    
     checkAll: {
       get: function () {
         return this.filas ? this.selectedPersons.length == this.filas.length : false;
@@ -400,7 +453,61 @@ export default {
         this.selectedPersons = checked;
       }
     }
-  }
+  },
+  methods:{    
+    ...mapActions("modRequest", [
+      "actGetRequest",
+      "actSaveComments"
+    ]),    
+    updateComment(){
+      if(this.comentario){
+        let data = "";
+        data = {
+          'license_id': this.$route.params.id,
+          'core_employee_id': this.user.id,
+          'text': this.comentario
+        };
+        //alert(JSON.stringify(data));
+        this.actSaveComments(data).then(() =>{
+                    this.success.flag = true;
+                    this.success.class = "is-valid";
+                    this.success.message = "El comentario quedó guardado";                  
+                    
+                    this.actGetRequest(this.$route.params.id).then(() =>{
+                        this.comments= this.request.data.lic_comments;
+                      }).catch(() => {
+                        this.error.flag = true;
+                      this.error.class = "is-invalid";
+                      this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+                    });
+                    this.comentario = "";
+
+                  }).catch(() => {
+                    this.error.flag = true;
+                    this.error.class = "is-invalid";
+                    this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+                  });
+      }
+      else{
+        alert("Debe ingresar un comentario")
+      }
+    },
+    loadRows(){
+      this.filas = [];
+      for(let i=0; i<this.request.data.license_employees.length; i++){        
+        this.filas.push({
+          "id": i, 
+          "Colaboradores": this.request.data.license_employees[i].core_employee.name,
+          "Origen": this.request.data.license_employees[i].ticket.origin,
+          "Tiquetes": this.request.data.license_employees[i].ticket_id,          
+          "estado": this.request.data.license_employees[i].ticket.status,
+          "archivo": this.request.data.license_employees[i].ticket.image
+        });
+        this.listApproveTkt[i] = (this.request.data.license_employees[i].ticket.status == "hold") ? false : true;
+        this.listFilesTkt[i] = (this.request.data.license_employees[i].ticket.image) ? this.request.data.license_employees[i].ticket.image : null;
+      }
+    },
+  },  
 };
 </script>
 
@@ -649,7 +756,7 @@ export default {
     transform: translateX(26px);
   }
 
-  /* Rounded sliders */
+  /* Rounded sliders */ 
   .slider.round {
     border-radius: 34px;
   }

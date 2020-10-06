@@ -106,8 +106,8 @@
       <!-- .row -->
       <div class="data-table row mt-4 mt-md-5">
         <div class="col-12">
-          <div class="table-responsive">
-            
+          <div v-if="loading" id="loader"></div>
+          <div v-else class="table-responsive">
             <datatable
               :columns="datatable.columns"
               :data="datatable.rows"
@@ -424,12 +424,10 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetLicenses().then((response) =>{
-                   this.loadRows();
-                   console.log(response);
+    this.actGetLicenses().then(() =>{
+                   this.loadRows();                   
                 })
-                .catch((response) => {
-                  console.log(response);
+                .catch(() => {                  
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio";
@@ -438,7 +436,7 @@ export default {
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modDemands", ["demands"]),
+    ...mapState("modDemands", ["demands","loading"]),
 
     countAllDemands() {
       return this.datatable.rows.length;
@@ -677,6 +675,57 @@ export default {
     width: 16px;
     height: 16px;
     vertical-align: middle;
+  }
+  /* Center the loader */
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Add animation to "page content" */
+  .animate-bottom {
+    position: relative;
+    -webkit-animation-name: animatebottom;
+    -webkit-animation-duration: 1s;
+    animation-name: animatebottom;
+    animation-duration: 1s
+  }
+
+  @-webkit-keyframes animatebottom {
+    from { bottom:-100px; opacity:0 } 
+    to { bottom:0px; opacity:1 }
+  }
+
+  @keyframes animatebottom { 
+    from{ bottom:-100px; opacity:0 } 
+    to{ bottom:0; opacity:1 }
+  }
+
+  #myDiv {
+    display: none;
+    text-align: center;
   }
 }
 </style>

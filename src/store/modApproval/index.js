@@ -8,48 +8,74 @@ export default {
   // mutations,
   // getters
   state: {
-    request: [], //businessPartner
     errorMsj: '',
+    loadingApproval: false,
   },
   getters: {},
   mutations: {
-    setRequest: (state, request) => {
-      state.request = request;
+    setLoading: (state, loadingApproval) => {
+      state.loadingApproval = loadingApproval;
     },
   },
   actions: {
     /*
      *
-     * REQUEST 
+     * APPROVALS
      * 
      */
-  //Trae la informacion de la solicitud
-  actGetRequest: async ({
-    commit
-    }, data) => {
-        //console.log(data);
-        let response = await ApiPermisos.GetRequest(data);
-        if (response.error) {
-            return response.error;
-        }
-        commit('setRequest', response);
-        return true;
-    },
-
-    //Guarda la solicitud de permiso Sindical
-    actSaveRequest: async ({
+    //Guarda la aprobacion del tiquete
+    actSaveTktApproval: async ({
       commit
     }, data) => {
-      let response = await ApiPermisos.saveRequest(data);
+
+      let id = data[0];
+      let estado = data[1];
+
+      let response = await ApiPermisos.saveTktApproval(id,estado);
       commit('errorMsj', response);
       if (response.error) {
-        return response.error;        
+        return response.error;
       }
       else{
         return response;
       }
-      
     },
 
+    //Guarda el archivo del tiquete
+    actSaveTktFile: async ({
+      commit
+    }, data) => {
+
+      let id = data[0];
+      let file = data[1];
+
+      let response = await ApiPermisos.saveTktFile(id,file);
+      commit('errorMsj', response);
+      if (response.error) {
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    //Guarda la aprobacion del Permiso
+    actSaveApproval: async ({
+      commit
+    }, data) => {
+
+      let id = data[0];
+      let listWorkers = data[1];
+      commit('setLoading', true); // Start loading
+      let response = await ApiPermisos.saveApproval(id,listWorkers);
+      commit('errorMsj', response);
+      commit('setLoading', false); // End loading
+      if (response.error) {
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
   },
 }

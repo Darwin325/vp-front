@@ -6,16 +6,18 @@
       <div class="page-approval py-3">
         <div class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
+          
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
                 <!-- .cont-title -->
                 <form
                   action="#"
-                  class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
-                  
-                      <div role="tablist">
-
+                  class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">
+                    <div v-if="loading" id="loader"></div>
+                      <div v-else role="tablist">
+                        <div v-show="!this.tktsValidate">Esta solicitud no tiene tiquetes para aprobar</div>
+                        <div v-show="this.tktsValidate">
                           <table class="tabla1">
                             <thead>
                               <tr>
@@ -25,9 +27,9 @@
                                 <th class="td2">Vuelta sugerida</th>
                               </tr>
                               <tr>                                
-                                <td class="td3">{{this.request.data.license_employees[0].ticket.destination}}</td>
-                                <td class="td3">{{this.request.data.license_employees[0].ticket.departureTime}}</td>
-                                <td class="td3">{{this.request.data.license_employees[0].ticket.returnTime}}</td>
+                                <td class="td3">{{this.horaIda}}</td>
+                                <td class="td3">{{this.horaRegreso}}</td>
+                                <td class="td3">{{this.destino}}</td>
                               </tr>
                               <tr>
                                 <td class="td3" colspan="3">Ver fechas individualizadas en la carta de aprobación </td>
@@ -36,8 +38,7 @@
                           </table>
                         <b-card no-body class="mb-1" style="width: 530px !important;">
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
-                              <img v-bind:src="require('@/assets/images/icons/'+img1)"> 
+                            <b-button class="button1" block v-b-toggle.accordion-1 variant="info">   
                                1. Carga de tiquetes
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -51,36 +52,49 @@
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               
-                              <b-table :items="filas" :fields="campos" :bordered="bordered" hover>
-                                
-                                <template v-slot:cell(Permiso)="row">
-                                  <div class="text-center">
-                                    <img class="img1" v-bind:src="require('@/assets/images/icons/'+row.item.permiso)">
-                                  </div>
-                                </template>
-                                
-                                <template v-slot:cell(Tiquetes)="row">                                  
+                              <b-table 
+                                :items="filas" 
+                                :fields="campos" 
+                                :bordered="bordered"
+                                hover
+                                >                   
+                                <template v-slot:cell(Tiquetes)="row">
                                   <div class="row">
-                                    <div class="col-6 text-right">
-                                      <b-form-checkbox v-model="checked" :name="row.item.tiquete" switch>
-                                      </b-form-checkbox>
+                                    <div class="col-12 text-center">
+                                      <label class="switch">
+                                        <input type="checkbox"
+                                          v-model="listApproveTkt[row.item.id]"
+                                          @change="approveTkt(row)">
+                                        <span class="slider round"></span>
+                                      </label>
                                     </div>
-                                    <div class="col-6 text-left">
-                                      <img class="img1" src="@/assets/images/icons/clip.svg">
-                                    </div>                                                                          
                                   </div>                                  
-                                </template>
-                                
-                                <template v-slot:cell(Acciones)="row">                                  
+                                </template>                                
+                                <template v-slot:cell(Acciones)="row">
                                   <div class="row">
-                                    <div class="col-6 text-right">                                    
-                                      <img class="img1" src="@/assets/images/icons/up.svg">
-                                      <a :href="row.item.id">Cargar</a>
-                                    </div>                                  
-                                    <div class="col-6 text-left">
-                                      <img class="img1" src="@/assets/images/icons/see.svg">
-                                      <a :href="row.item.id">Ver</a>
-                                    </div>                                  
+                                    <div class="col-7 text-right">
+                                      <label class="custom-file-upload">
+                                          <input type="file" 
+                                            :id="'tkt'+row.item.Tiquetes"
+                                            :name="row.item.Tiquetes" 
+                                            @change="uploadTkt(row)"/>
+                                          <p class="td4">
+                                            <img class="img1" src="@/assets/images/icons/up.svg">
+                                            Cargar
+                                          </p>
+                                      </label>
+
+                                    </div>                                    
+                                    <div class="col-5 text-left" v-show="listFilesTkt[row.item.id]">
+                                      <a 
+                                      target="_blank" 
+                                      :href="serverPath+'/'+listFilesTkt[row.item.id]">
+                                        <p class="td4">
+                                          <img class="img1" src="@/assets/images/icons/clip.svg">
+                                          Ver
+                                        </p>
+                                      </a>
+                                    </div>
                                   </div>
                                 </template>
                               </b-table>                                
@@ -89,8 +103,7 @@
                           </b-collapse>
                         
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
-                              <img v-bind:src="require('@/assets/images/icons/'+img2)"> 
+                            <b-button class="button1" block v-b-toggle.accordion-2 variant="info">                              
                               2. Comentarios
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -104,9 +117,44 @@
                             <b-card-body>
                               <b-card-text>    
                                 <div class="row">                 
-                                  <div class="col-12 mb-md-5">
-                                    <textarea class="form-control" @change="changeIcon(2)" v-model="comentarios" placeholder="Ingresar comentario..." rows="5"></textarea>
+                                  <div class="col-12 mb-md-1">
+                                    <textarea class="form-control"
+                                      v-model="comentario"
+                                      placeholder="Ingresar comentario..."               
+                                      ref="input"
+                                      rows="5">
+                                    </textarea>
                                   </div>
+                                </div>
+                                <div class="row" align="right">
+                                  <div class="col-12 mb-md-5">                                    
+                                    <button 
+                                        type="button"
+                                        class="button3 default"
+                                        v-on:click="updateComment()">
+                                      Añadir comentario
+                                    </button>
+                                  </div>
+                                </div>
+                                <div class="content scrollable">
+                                  <div 
+                                    v-for="comment in this.comments.slice().reverse()" 
+                                    :key="comment.id">
+                                    <div class="row">                                      
+                                      <div class="col-9 mb-md-0">
+                                        <p class="td5"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
+                                      </div>
+                                      <div class="col-3 mb-md-0" align="right">
+                                        <p class="p1">{{comment.created_at.substring(0,10)}}</p>
+                                      </div>
+                                    </div>
+                                    <div class="row">
+                                      <div class="col-12 mb-md-0"  align="left">
+                                        <p class="td5">{{comment.text}}</p>
+                                        <img src="@/assets/images/icons/bar.svg">
+                                      </div>
+                                    </div>                                    
+                                  </div>                                  
                                 </div>
                               </b-card-text>                  
                             </b-card-body>
@@ -114,13 +162,28 @@
                         </b-card>
                         <div class="row">
                           <div class="col-12 pt-5" align="center">
-                            <button class="button2">                            
-                            <img class="img1" src="@/assets/images/icons/saveWhite.svg">
-                            Guardar
-                            </button>
+                            <small v-show="error.flag" class="alert-danger">
+                              <b align="center">{{ error.message }}</b>
+                            </small>
+                            <small v-show="success.flag" class="alert-heading">                            
+                              <b-alert show variant="success">
+                                <strong>{{ success.message }}</strong>
+                              </b-alert>
+                            </small>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-12 pt-5" align="center">
+                            <router-link to="/solicitudes">
+                              <button class="button2">                              
+                               Volver
+                              </button>
+                            </router-link>
                           </div>                            
                         </div>
-                      </div>                                    
+                        <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
+                      </div>
+                    </div>
                 </form>          
               </div>            
             </div>
@@ -185,56 +248,169 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
-      bp: '',      
-      comentarios: '',
+      error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+      success: {
+        flag: false,
+        class: "", //is-valid
+        message: "",
+      },
+      tktsValidate:"",
+      bp: '',
+      comments: '',
+      comentario: '',
+      horaIda: '',
       horaRegreso: '',
+      destino: '',
       infoAdicional: '',
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
-      
+      charge: '',
+      listApproveTkt: [],
+      listFilesTkt: [],
       campos: [ 
-        { key: 'Colaboradores', class: 'text-left'  }, 
-        { key: 'Origen', class: 'text-center'   }, 
-        { key: 'Tiquetes', class: 'text-center'  }, 
-        { key: 'Acciones', class: 'text-center'  }
+        { key: 'Colaboradores', class: 'text-left'  },
+        { key: 'Origen', class: 'text-center'       },
+        { key: 'Tiquetes', class: 'text-center'     },
+        { key: 'Acciones', class: 'text-center'     }
       ],
-      filas: [
-        { id: 1, Colaboradores: 'Jorge Armando Mejia', permiso:'circle-check.svg',  tiquetes: true},
-        { id: 2, Colaboradores: 'Diego Camilo Franco', permiso:'deny.svg',  tiquetes: false},
-        { id: 3, Colaboradores: 'Johann Susa', permiso:'circle-check.svg',  tiquetes: true},
-        { id: 4, Colaboradores: 'Carlos Martinez', permiso:'deny.svg',  tiquetes: false}
-      ]
+      filas: []
     };
   },
   beforeMount() {
-    this.actGetRequest(this.$route.params.id)
+    this.actGetRequest(this.$route.params.id).then(() =>{
+                  this.loadRows();
+
+                  this.horaIda= this.request.data.license_employees[0].ticket.destination;
+                  this.horaRegreso= this.request.data.license_employees[0].ticket.departureTime;
+                  this.destino= this.request.data.license_employees[0].ticket.returnTime;
+                  this.comments= this.request.data.lic_comments;
+                  this.tktsValidate = this.request.data.tickets;
+
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "No se pudo conectar al servicio: "+response;
+                });
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modApproval", ["request"]),
+    ...mapState("modRequest", ["request","loading"]),
   },
   methods:{
-    ...mapActions("modApproval", [
-      "actGetRequest",
+    ...mapActions("modApproval", [      
+      "actSaveTktApproval",
+      "actSaveTktFile",
     ]),
+    ...mapActions("modRequest", [
+      "actGetRequest",
+      "actSaveComments"
+    ]),
+    
+    loadRows(){
+      this.filas = [];
+      for(let i=0; i<this.request.data.license_employees.length; i++){        
+        this.filas.push({
+          "id": i, 
+          "Colaboradores": this.request.data.license_employees[i].core_employee.name,
+          "Origen": this.request.data.license_employees[i].ticket.origin,
+          "Tiquetes": this.request.data.license_employees[i].ticket_id,          
+          "estado": this.request.data.license_employees[i].ticket.status,
+          "archivo": this.request.data.license_employees[i].ticket.image
+        });
+        this.listApproveTkt[i] = (this.request.data.license_employees[i].ticket.status == "hold") ? false : true;
+        this.listFilesTkt[i] = (this.request.data.license_employees[i].ticket.image) ? this.request.data.license_employees[i].ticket.image : null;
+      }
+    },
 
-    changeIcon(key){          
-      switch(key){
-        case 1: if(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso){
-                  this.img1 = 'circle-check.svg';                      
-                }
-                else{
-                  this.img1 = 'circle-clock.svg';
-                }
-                break;
-        case 2: if(this.comentarios){
-                  this.img2 = 'circle-check.svg';
-                }
-                else{
-                  this.img2 = 'circle-clock.svg';
-                }
-                break;            
-      }                    
+    approveTkt(row){
+      //alert(JSON.stringify(row));      
+      let data = [];
+      let estadoActual = "";      
+      estadoActual = (this.listApproveTkt[row.item.id] == true) ? "approved" : "hold";
+      data[0] = row.item.Tiquetes;
+      data[1] = {status:estadoActual};
+
+      this.actSaveTktApproval(data).then(() =>{
+                  this.success.flag = true;
+                  this.success.class = "is-valid";
+                  this.success.message = "El tiquete de: "+row.item.Colaboradores+" quedó actualizado";
+                  //his.listFilesTkt[row.item.id] = "";
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina: "+response;
+                });
+      
+    },
+
+    uploadTkt(row){
+      //alert(JSON.stringify(row));
+      var data = [];
+      var formData = new FormData();
+      var validator = "#tkt"+row.item.Tiquetes;      
+      var fileTkt = document.querySelector( validator );      
+      formData.append("file", fileTkt.files[0]);
+
+      data[0] = row.item.Tiquetes;
+      data[1] = formData;
+      
+      this.actSaveTktFile(data).then(() =>{
+                  this.success.flag = true;
+                  this.success.class = "is-valid";
+                  this.success.message = "El archivo de: "+row.item.Colaboradores+" quedó guardado";
+
+                  this.actGetRequest(this.$route.params.id).then(() =>{
+                      this.loadRows();
+                      }).catch(() => {
+                        this.error.flag = true;
+                        this.error.class = "is-invalid";
+                        this.error.message = "No se pudo conectar al servicio";
+                      });
+
+                }).catch(() => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+                });
+    },
+
+    updateComment(){
+      if(this.comentario){
+        let data = "";
+        data = {
+          'license_id': this.$route.params.id,
+          'core_employee_id': this.user.id,
+          'text': this.comentario
+        };
+        //alert(JSON.stringify(data));
+
+        this.actSaveComments(data).then(() =>{
+                    this.success.flag = true;
+                    this.success.class = "is-valid";
+                    this.success.message = "El comentario quedó guardado";                  
+                    
+                    this.actGetRequest(this.$route.params.id).then(() =>{
+                      this.comments= this.request.data.lic_comments;
+                      }).catch(() => {
+                        this.error.flag = true;
+                        this.error.class = "is-invalid";
+                        this.error.message = "No se pudo conectar al servicio";
+                      });
+                    this.comentario = "";
+
+                  }).catch(() => {
+                    this.error.flag = true;
+                    this.error.class = "is-invalid";
+                    this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+                  });
+      }
+      else{
+        alert("Debe ingresar un comentario")
+      }
     }
   }
 };
@@ -269,15 +445,6 @@ export default {
     }
     .form-approval {
       .form-group-req {
-        label {
-          position: absolute;
-          color: #454545;
-          font-size: 12px;
-          background-color: #E9ECEE;
-          padding: 4px;
-          top: -16px;
-          left: 10px;
-        }
         input[type="text"] {
           height: 32px;
           border: 1px solid #454545;
@@ -310,35 +477,29 @@ export default {
         &:hover {
           background: darken(#cddce6, 5);
         }
-      } 
-      tr{
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: normal;
-        font-size: 12px;
-        line-height: 16px;
-        color: #454545;
-        padding-left: 5%;
       }
-      .p2 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: normal;
-        font-size: 12px;
-        line-height: 16px;
-        color: #454545;
-        padding-left: 5%;
+      .button3 {
+        border: none;
+        background-color: inherit;
+        padding: 5px 10px;
+        font-size: 11px;
+        cursor: pointer;
+        display: inline-block;
+        text-decoration: underline;
       }
-      .p3 {
-        font-family: "Open Sans";
-        font-style: normal;
-        font-weight: normal;
-        font-size: 8px;
-        line-height: 8px;
-        color: #303030;
-      }
+      .button2:hover {background: #eee;}
+      .default {color: black;}         
     }
   }
+  .tr1{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 16px;
+    color: #454545;
+    padding-left: 5%;
+  }   
   .td1 {
     background: #1C3A4E;
     color: #ffffff;
@@ -370,16 +531,26 @@ export default {
     font-size: 12px;
     line-height: 25px;
     text-align: center;
-    
   }
-  .p1 {
+  .td4 {
+    background: #ffffff;
+    color: #303030;
     font-family: "Open Sans";
+    font-weight: normal;
     font-style: normal;
-    font-weight: 600;
-    font-size: 11px;
-    line-height: 22px;
-    color: #888888
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;    
   }
+  .td5 {
+    background: #ffffff;
+    color: #303030;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 12px;
+  }  
   .tabla1{  
     border-radius: 5px;
     border: 3px solid #1C3A4E;
@@ -395,25 +566,98 @@ export default {
       }
   .img1 {
     width: 18px;
-    height: 18px;
-    //position: absolute;
+    height: 18px;    
     left: 100%;
-    top: 100%; 
-    //margin-left: -9px;
-    //margin-top: 9px;
-    float: center;
-    //clear: center;
+    top: 100%;     
+    float: center;    
   }
   .centerImg1 {
     width: 16px;
-    height: 16px;
-    //position: absolute;
-    //left: 50%;
-    top: 100%; 
-    //margin-left: -8px;
-    //margin-top: 8px;
-    float: right;
-    //clear: center;
+    height: 16px;    
+    top: 100%;    
+    float: right;    
+  }
+  .mycheck 
+  { 
+    vertical-align: middle;
+    position: relative;
+    bottom: 1px;
+  }
+  /* The switch - the box around the slider */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 19px;
+  }
+
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  /* The slider */
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #242424;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  input:checked + .slider {
+    background-color: green;
+  }
+
+  input:focus + .slider {
+    box-shadow: 0 0 1px green;
+  }
+
+  input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+  }
+
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+  }
+
+  .slider.round:before {
+    border-radius: 50%;
+  }
+  .custom-file-upload {
+      border: 1px solid #ccc;
+      display: inline-block;
+      padding: 1px 2px;
+      cursor: pointer;
+  }
+  input[type="file"] {
+    display: none;
+  }
+  .scrollable {
+    overflow: hidden;
+    overflow-y: scroll;
+    height: calc(30vh - 20px);
   }
 }
 </style>

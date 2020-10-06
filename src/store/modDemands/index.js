@@ -9,12 +9,16 @@ export default {
   // getters
   state: {    
     demands: [],
+    loading: false,
     errorMsj: '',
   },
   getters: {},
   mutations: {
     setDemands: (state, demands) => {
       state.demands = demands;
+    },
+    setLoading: (state, loading) => {
+      state.loading = loading;
     },
   },
   actions: {
@@ -27,12 +31,14 @@ export default {
       commit
       }, data) => {
         console.log(data);
+        commit('setLoading', true); // Start loading
         let response = await ApiPermisos.GetLicenses();
-        console.log("response "+response);
+        commit('setLoading', false); // End loading
         if (response.error) {
             return response.error;
         }
         commit('setDemands', response);
+        
         return true;
     },
   },
