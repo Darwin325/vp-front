@@ -47,42 +47,36 @@
                                     </p>
                                   </td>
                                 </tr>
-                                <tr>
-                                  <td valign="top" border="1" colspan="3">
-                                    <div v-for="worker in this.employees" 
-                                      v-bind:key="worker.core_employee.sharp_id">
-                                      <div class="row">
-                                        <div class="col-6">
-                                          <p class="p1">
-                                            {{ worker.core_employee.name }}
-                                          </p>
-                                        </div>
-                                        <div class="col-3">
-                                          <span v-for="itemDaysA in worker.days"
-                                            v-bind:key="itemDaysA.id">
-                                                <span style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
-                                                class="p1">
-                                                 {{ itemDaysA.day.substring(8,10) }}, 
-                                                </span>
-                                          </span>
-                                          <span v-show="colaborador.days[0].status != 'hold'">
-                                            de {{monthNames[worker.days[0].day.substring(5,7)]}}
-                                          </span>
-                                        </div>
-                                        <div class="col-3">
-                                          <span v-for="itemDaysR in worker.days"
-                                            v-bind:key="itemDaysR.id">
-                                              <span v-if="itemDaysR.status == 'rejected'">
-                                                  {{ itemDaysR.day.substring(8,10) }},
-                                              </span>
-                                          </span>
-                                          <span v-show="colaborador.days[0].status != 'hold'">
-                                            de {{monthNames[worker.days[0].day.substring(5,7)]}}
-                                          </span>
-                                        </div>
-                                      </div>
-                                    </div>
+                                <tr v-for="worker in this.employees" 
+                                  v-bind:key="worker.core_employee.sharp_id">
+                                  <td valign="top" border="1">
+                                    <p class="p1">
+                                      {{ worker.core_employee.name }}
+                                    </p>
                                   </td>
+                                  <td bgcolor="#b9d09a">
+                                    <span v-for="itemDaysA in worker.days"
+                                      v-bind:key="itemDaysA.id">
+                                          <span style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
+                                          class="p1">
+                                            {{ itemDaysA.day.substring(8,10) }}, 
+                                          </span>
+                                    </span>
+                                    <span v-show="worker.days[0].status != 'hold'">
+                                      de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                    </span>
+                                  </td>
+                                  <td bgcolor="#edabab">
+                                    <span v-for="itemDaysR in worker.days"
+                                      v-bind:key="itemDaysR.id">
+                                        <span v-if="itemDaysR.status == 'rejected'">
+                                            {{ itemDaysR.day.substring(8,10) }},
+                                        </span>
+                                    </span>
+                                    <span v-show="worker.days[0].status != 'hold'">
+                                      de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                    </span>
+                                  </td>                                                                   
                                 </tr>
                               </table>
                             </b-card-body>
@@ -169,8 +163,7 @@
                                   <div class="row">
                                     <b-table 
                                       :items="filas" 
-                                      :fields="campos" 
-                                      :bordered="bordered"
+                                      :fields="campos"
                                       hover
                                       >                   
                                       <template v-slot:cell(Tiquetes)="row">
@@ -294,56 +287,11 @@
                 </form>          
               </div>            
             </div>
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6">              
-              <div class="row">
-                <div class="col-12">
-                  <b-tabs content-class="mt-3">
-                    <b-tab title="Solicitud" active>
-                      <div class="row">
-                        <div class="col-12">
-                          <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader.png" alt="">
-                        </div>
-                      </div>
-                      <p class="p1"><br>
-                        Barranquilla, 20 de Agosto de 2020<br>
-                        Sres. <br>
-                        Bavaria S.A<br>
-                        <b></b>
-                        <br>
-                        Ref: Permisos Sindicales Cordial<br>
-                        Cordial Saludo<br>
-                        Jorge Armando Mejía Cervera, presidente del Sindicato nacional de 
-                        industria de trabajadores de las ramas agroalimentaria, bebidas, 
-                        alimentos, afines y similares de Colombia, “SINALTRAEMSICOL” me 
-                        dirijo a ustedes para informarles que el día <b></b> con motivo de 
-                        <b></b> haremos uso de nuestros permisos sindicales 
-                        para los siguientes socios:<br>
-                        <br><br>
-                        De acuerdo al artículo 57 del código laboral, artículo 38 y 39 de 
-                        la constitución política de Colombia, artículos 353, 354, 405, 467, 
-                        468, 475 del CST y el convenio 87 y 98 de la OIT.<br>
-                        Agradezco la atención prestada y quedo atento a su pronta respuesta.<br>
-                        Cordialmente.
-                      </p>
-                      <div class="row">
-                        <div class="col-12">
-                          <img align="center" width="520" height="100" src="@/assets/images/requests/footter.png" alt="">
-                        </div>
-                      </div>
-                    </b-tab>
-                    <b-tab title="Aprobación" active>
-                      <div class="row">
-                        <div class="col-12">
-                          <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
-                        </div>
-                        <p class="p1">
-                          PENDIENTE
-                      </p>
-                      </div>
-                    </b-tab>
-                  </b-tabs>
-                </div>
-              </div>              
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+              <TemplateLetter 
+                :key="keyComponent"
+                :id = "this.$route.params.id"                
+              />
             </div>
           <!-- .col -->
           </div>
@@ -357,6 +305,7 @@
 </template>
 
 <script>
+import TemplateLetter from "../approvals/TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
@@ -364,7 +313,8 @@ import serverConfig from "./../../services/config";
 export default {
   name: "HomeApproval",
   components: {
-    MainBarMenu,    
+    MainBarMenu,
+    TemplateLetter,
   },
   data() {
     return {   
@@ -378,7 +328,8 @@ export default {
         flag: false,
         class: "", //is-valid
         message: "",
-      },   
+      },
+      keyComponent: 0,
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
       employees: [],

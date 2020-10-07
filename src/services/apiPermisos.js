@@ -14,6 +14,9 @@ const uri = {
   saveCommentsUri: '/licComments',
   getWorkersUri: '/laborUnionsFilter',
   saveApprovalUri: '/licEmployeeDays',
+  getRequestsFreeUri: '/licLicense/freeUser',
+  getRequestFreeUri: '/licLicense/letter'
+
 }
 
 //all services of Permisos
@@ -73,7 +76,15 @@ export default {
   getWorkers: async (id) => {
     return await AxiosPermisos.get(uri.getWorkersUri+"/"+id, true);
   },
+  
+  getRequestFree: async (id) => {
+    return await AxiosPermisos.get(uri.getRequestFreeUri+"/"+id, {});
+  },
 
+  getRequestsFree: async (cc) => {
+    return await AxiosPermisos.post(uri.getRequestsFreeUri, {},cc);
+  },
+  
   /* 
    *
    * ALL DEMANDS

@@ -8,17 +8,15 @@
       >Si quieres información sobre tus permisos sindicales, procesos disciplinarios o derechos de petición, introduce tu cédula.</p>
     </div>
     <!-- .cont-title -->
-    <form
-      action="#"
+    <form 
+      @submit="findInfo"
       class="form-identification mt-5 mb-0 mb-md-5 d-flex flex-column flex-md-row align-items-center"
     >
       <div class="form-group position-relative mr-0 mr-md-5 mb-4 mb-md-0">
         <label for="identification">Cédula</label>
-        <input id="identification" type="text" required="required" />
+        <input v-model="cc" id="identification" type="text" required="required" />
       </div>
-      <router-link 
-        to="/freeuser">
-        <button class="btn d-flex align-items-center px-4">
+        <button type="submit" class="btn d-flex align-items-center px-4">
         <span class="mr-3">Buscar</span>
         <svg
           width="18"
@@ -32,8 +30,7 @@
             fill="white"
           />
         </svg>
-        </button>
-      </router-link>
+        </button>      
     </form>
     <div class="cont-img text-center mt-0 mt-md-5">
       <img src="@/assets/images/login/computer.svg" class="mt-5" alt="computer" />
@@ -45,6 +42,16 @@
 export default {
   name: "LoginInfo",
   components: {},
+   data() {
+    return {
+      cc: '',
+    }
+  },
+  methods:{
+    findInfo(){      
+        this.$router.push('/freeuser/'+this.cc);
+    }
+  }
 };
 </script>
 

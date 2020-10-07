@@ -188,7 +188,11 @@
               </div>            
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="row">
+              <TemplateLetter 
+                :key="keyComponent"
+                :id = "this.$route.params.id"
+              />
+              <!--div class="row">
                 <div class="col-12">
                   <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader.png" alt="">
                 </div>
@@ -222,7 +226,7 @@
                 <div class="col-12">
                   <img align="center" width="520" height="100" src="@/assets/images/requests/footter.png" alt="">
                 </div>
-              </div>
+              </div-->
             </div>
           <!-- .col -->
           </div>
@@ -236,6 +240,7 @@
 </template>
 
 <script>
+import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
@@ -244,6 +249,7 @@ export default {
   name: "HomeApproval",
   components: {
     MainBarMenu,
+    TemplateLetter,
   },
   data() {
     return {
@@ -258,6 +264,7 @@ export default {
         class: "", //is-valid
         message: "",
       },
+      keyComponent: 0,
       tktsValidate:"",
       bp: '',
       comments: '',

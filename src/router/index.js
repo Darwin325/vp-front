@@ -132,7 +132,7 @@ const routes = [
    * Free User
    */
   {
-    path: '/freeuser',
+    path: '/freeuser/:cc',
     name: 'FreeUser',
     component: FreeUser
   },
