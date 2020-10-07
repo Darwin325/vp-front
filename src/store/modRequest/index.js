@@ -10,11 +10,13 @@ export default {
   state: {
     bps: [], //businessPartner
     request: [], //Solicitudes
+    requestFree: [], //Solicitud de usuario sin credenciales
+    requestsFree: [], //Solicitudes usuario sin credenciales
     workers: [],
     errorMsj: '',
     loading: false,
   },
-  getters: {    
+  getters: {     
   },
   mutations: {
     setBPs: (state, BPs) => {
@@ -22,6 +24,12 @@ export default {
     },
     setRequest: (state, request) => {
       state.request = request;
+    },
+    setRequestFree: (state, requestFree) => {
+      state.requestFree = requestFree;
+    },
+    setRequestsFree: (state, requestsFree) => {
+      state.requestsFree = requestsFree;
     },
     setWorkers: (state, workers) => {
       state.workers = workers;
@@ -102,6 +110,37 @@ export default {
         commit('setWorkers', response);
         return true;
     },
+    
+    //Trae la informacion de una solicitud del free user (usuario sin credenciales)
+    actGetRequestFree: async ({
+      commit
+    }, id) => {
+        //console.log(data);
+        commit('setLoading', true); // Start loading
+        let response = await ApiPermisos.getRequestFree(id);
+        commit('setLoading', false); // End loading
+        if (response.error) {
+            return response.error;
+        }
+        commit('setRequestFree', response);
+        return true;
+    },
 
+    //Trae la informacion del free user (usuario sin credenciales)
+    actGetRequestsFree: async ({
+      commit
+    }, cc) => {
+        //console.log(data);
+        commit('setLoading', true); // Start loading
+        let response = await ApiPermisos.getRequestsFree(cc);
+        commit('setLoading', false); // End loading
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setRequestsFree', response);
+        }
+        return true;
+    },
   },
 }

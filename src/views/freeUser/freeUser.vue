@@ -7,7 +7,7 @@
             <div class="cont-freeUser-text d-flex flex-column justify-content-around mt-0 mt-md-5">
               <div class="cont-title">
                 <p class="title-1 mb-0">¡Bienvenido a tu Virtual Partner!</p>
-                <p class="title-2 mb-0">Diego Franco</p>
+                <p class="title-2 mb-0">{{this.$route.params.cc}}</p>
                 <p
                   class="desc mt-5 pr-0 pr-md-5"
                 >Selecciona una solicitud para ver su detalle</p>
@@ -40,11 +40,24 @@
 </template>
 
 <script>
+import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
 export default {
   name: "FreeUser",
   components: {},
   data() {
-    return {            
+    return {
+      serverPath: serverConfig.permisosURL,
+      error: {
+        flag: false,
+        class: "", //is-valid
+        message: "",
+      },
+      success: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
       
@@ -56,21 +69,44 @@ export default {
         { key: 'tiquetes', label: 'Tiquetes', class: 'text-center'  }
       ],
       filas: [
-        { idSol: "PS001", fechaSol: '01/09/2020',fechaPer: '10/10/2020', estado:'circle-check.svg',  tiquetes: 'Si'},
+        /*{ idSol: "PS001", fechaSol: '01/09/2020',fechaPer: '10/10/2020', estado:'circle-check.svg',  tiquetes: 'Si'},
         { idSol: "PS002", fechaSol: '01/09/2020',fechaPer: '10/10/2020', estado:'circle-check.svg',  tiquetes: 'Si'},
         { idSol: "PS002", fechaSol: '01/09/2020',fechaPer: '10/10/2020', estado:'circle-check.svg',  tiquetes: 'Si'}
-        
+        */
       ]
     };
   },
   methods: {
+    ...mapActions("modRequest", [
+      "actGetRequestsFree",
+    ]),
     selected() {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
-      //this.$router.push({ path: '/details/:recordId' })
+      //this.$router.push({ path: '/details/:recordId' }) {{}}
       this.$router.push({ path: '/inforequest' })
     }
-  }
+  },
+  beforeMount() {    
+    this.actGetRequestsFree({cc: this.$route.params.cc}).then(() =>{
+                  for(let i=0; i < this.requestsFree.data.length; i++){
+                    this.filas.push({
+                      "idSol": this.requestsFree.data[i].license_id,
+                      "fechaSol": this.requestsFree.data[i].date.substring(0,10),
+                      "fechaPer": this.requestsFree.data[i].license_dates,
+                      "estado": this.requestsFree.data[i].status,
+                      "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Si':'No'
+                    });
+                  }
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "No se pudo conectar al servicio: "+response;
+                });
+  },
+  computed: {    
+    ...mapState("modRequest",["requestsFree"]),    
+  },
 };
 </script>
 

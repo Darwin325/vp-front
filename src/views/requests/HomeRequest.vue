@@ -331,14 +331,14 @@ export default {
       serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
-        class: "", //is-invalid
+        class: "", //is-valid
         message: "",
       },
       success: {
         flag: false,
         class: "", //is-invalid
         message: "",
-      },      
+      },
       bp: '',
       unDiaPermiso: '',
       fechaIni: '',

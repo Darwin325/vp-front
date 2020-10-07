@@ -169,8 +169,8 @@
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <TemplateLetter 
                 :key="keyComponent"
-                :id = "this.$route.params.id"                
-              />              
+                :id = "this.$route.params.id"
+              />
             </div>
           <!-- .col -->
           </div>
