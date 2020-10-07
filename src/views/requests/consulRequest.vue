@@ -58,24 +58,27 @@
                                           </p>
                                         </div>
                                         <div class="col-3">
-                                          <div v-for="itemDaysA in worker.days"
+                                          <span v-for="itemDaysA in worker.days"
                                             v-bind:key="itemDaysA.id">
-                                                <div style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
+                                                <span style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
                                                 class="p1">
                                                  {{ itemDaysA.day.substring(8,10) }}, 
-                                                </div>
-                                          </div>
-                                          de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                                </span>
+                                          </span>
+                                          <span v-show="colaborador.days[0].status != 'hold'">
+                                            de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                          </span>
                                         </div>
                                         <div class="col-3">
-                                          <div v-for="itemDaysR in worker.days"
+                                          <span v-for="itemDaysR in worker.days"
                                             v-bind:key="itemDaysR.id">
-                                              <div style="display: inline-block;" v-if="itemDaysR.status == 'rejected'"
-                                                class="p1">
-                                                  <div style="display: flex;"> {{ itemDaysR.day.substring(8,10) }}, </div>
-                                              </div>
-                                          </div>
-                                          de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                              <span v-if="itemDaysR.status == 'rejected'">
+                                                  {{ itemDaysR.day.substring(8,10) }},
+                                              </span>
+                                          </span>
+                                          <span v-show="colaborador.days[0].status != 'hold'">
+                                            de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                          </span>
                                         </div>
                                       </div>
                                     </div>
