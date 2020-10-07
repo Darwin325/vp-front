@@ -53,15 +53,19 @@
                                   <div class="col-4">
                                     <p class="p1">Inicio</p>
                                   </div>
-                                  <div class="col-4">
+                                  <div v-show="!unDiaPermiso" class="col-4">
                                     <p class="p1">Fin</p>
                                   </div>
                                 </div>
                                 <div class="row">
                                   <div class="col-4 ml-0 mb-md-2">
                                     <p class="p2">
-                                      <input id="p-dia" class="mycheck" type="checkbox">
-                                      Solo un día de permiso
+                                      <input id="p-dia" 
+                                        class="mycheck" 
+                                        type="checkbox" 
+                                        v-model="unDiaPermiso"
+                                        >
+                                        Solo un día de permiso
                                     </p>
                                   </div>
                                   <div class="col-4 mb-md-5">
@@ -73,7 +77,7 @@
                                       >
                                     </b-form-datepicker>                          
                                   </div>
-                                  <div class="col-4 ml-0 mb-md-5">
+                                  <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
                                     <b-form-datepicker                                      
                                       v-model="fechaFin" 
                                       class="mb-2"
@@ -284,7 +288,6 @@
                           </div>
                         </div>
                       </div>
-                                    
                 </form>          
               </div>            
             </div>
@@ -292,8 +295,9 @@
               <TemplateLetter 
                 :bp = "bp.text"
                 :fechaIni = "fechaIni"
+                :fechaFin = "fechaFin2"
                 :motivoPermiso= "motivoPermiso"
-                :colaborador = "colaborador"
+                :colaboradores = "colaboradores"
                 :infoAdicional = "infoAdicional"
               >
               </TemplateLetter>
@@ -336,6 +340,7 @@ export default {
         message: "",
       },      
       bp: '',
+      unDiaPermiso: '',
       fechaIni: '',
       fechaFin: '',
       motivoPermiso: '',
@@ -358,6 +363,10 @@ export default {
   computed: {    
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest",["bps","workers"]), //Inicializa los Business Partners
+
+    fechaFin2: function() { 
+      return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
+    }
   },
   methods:{
     ...mapActions("modRequest", [
@@ -385,10 +394,11 @@ export default {
       }
       data = {'businessPartner_id': this.bp.id, 
               'startDate': this.fechaIni,
-              'endDate': this.fechaFin,
+              'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
               'reason': this.motivoPermiso,
               'additionalInfo': this.infoAdicional,
               "tickets" : this.ticket,
+              "petitioner_id": this.user.id,
               'information': information
             };
       //alert(JSON.stringify(data));      

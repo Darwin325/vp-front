@@ -3,16 +3,16 @@
     <MainBarMenu />
     <div class="layout-content container-fluid">
       <!--HeadingUser /-->      
-      <div class="page-approval py-3">
+      <div class="page-approval py-0 mt-0 mb-0">
         <div class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
+              <div class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-0">          
                 <!-- .cont-title -->
                 <form
                   action=""
-                  class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
+                  class="form-approval mt-0 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
                     <div v-if="loading" id="loader"></div>
                     <div v-if="loadingApproval" id="loader"></div>
                       <div v-else role="tablist">                          
@@ -154,7 +154,7 @@
                           </div>
                         </div>
                         <div class="row">
-                          <div class="col-12 pt-5" align="center">
+                          <div class="col-12 pt-0" align="center">
                             <router-link to="/solicitudes">
                               <button class="button2">                              
                                Volver
@@ -166,75 +166,11 @@
                 </form>          
               </div>            
             </div>
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6">              
-              <div class="row">
-                <div class="col-12">
-                  <b-tabs content-class="mt-3">
-                    <b-tab title="Solicitud" active>
-                      <div class="row">
-                        <div class="col-12">
-                          <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader.png" alt="">
-                        </div>
-                      </div>
-                      <p class="p1"><br>
-                        Barranquilla, 20 de Agosto de 2020<br>
-                        Sres. <br>
-                        Bavaria S.A<br>
-                        <b></b>
-                        <br>
-                        Ref: Permisos Sindicales Cordial<br>
-                        Cordial Saludo<br>
-                        Jorge Armando Mejía Cervera, presidente del Sindicato nacional de 
-                        industria de trabajadores de las ramas agroalimentaria, bebidas, 
-                        alimentos, afines y similares de Colombia, “SINALTRAEMSICOL” me 
-                        dirijo a ustedes para informarles que el día <b></b> con motivo de 
-                        <b></b> haremos uso de nuestros permisos sindicales 
-                        para los siguientes socios:<br>
-                        <br><br>
-                        De acuerdo al artículo 57 del código laboral, artículo 38 y 39 de 
-                        la constitución política de Colombia, artículos 353, 354, 405, 467, 
-                        468, 475 del CST y el convenio 87 y 98 de la OIT.<br>
-                        Agradezco la atención prestada y quedo atento a su pronta respuesta.<br>
-                        Cordialmente.
-                      </p>
-                      <div class="row">
-                        <div class="col-12">
-                          <img align="center" width="520" height="100" src="@/assets/images/requests/footter.png" alt="">
-                        </div>
-                      </div>
-                    </b-tab>
-                    <b-tab title="Aprobación" active>
-                      <div class="row">
-                        <div class="col-12">
-                          <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
-                        </div>
-                        <p class="p1"><br>
-                        /Lugar, Fecha/ <br>
-                        Señores /Sindicato/ <br>
-                        Sr. /Solicitante/<br> 
-                        Asunto: Respuesta a solicitud permiso sindical de /Fecha de solicitud/ <br><br>
-                        En atención a su solicitud de permisos sindicales /ID Solicitud/, la Empresa 
-                        respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo 
-                        la legislación vigente y la Jurisprudencia de la Corte Constitucional, y 
-                        entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos 
-                        bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
-                        ejercicio de su actividad sindical, se han aprobado tal y como se indica a continuación:<br><br>
-                        
-                        <table border="1" width="100%">
-                          <tr align="center">
-                            <td>ID HCM</td><td>ID Sharp</td><td>Cédula</td><td>Colaborador</td><td>Días de permiso</td><td>Permiso</td>
-                          </tr>
-                          <tr align="center">
-                            <td>23456789</td><td>23456789</td><td>2345678923</td><td>Jorge Armando Mejía</td><td>25 de Agosto</td><td>Aprobado</td>
-                          </tr>
-                        </table>
-
-                      </p>
-                      </div>
-                    </b-tab>
-                  </b-tabs>
-                </div>
-              </div>              
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+              <TemplateLetter 
+                :key="keyComponent"
+                :id = "this.$route.params.id"                
+              />              
             </div>
           <!-- .col -->
           </div>
@@ -248,6 +184,7 @@
 </template>
 
 <script>
+import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
@@ -255,7 +192,8 @@ import serverConfig from "./../../services/config";
 export default {
   name: "HomeApproval",
   components: {
-    MainBarMenu,    
+    MainBarMenu,
+    TemplateLetter,
   },
   data() {
     return {
@@ -277,6 +215,7 @@ export default {
       comments: [],
       comentario: '',
       contPos: 0,
+      keyComponent: 0,
       approvals: [],
       selectedPersons: [],
       datesRequested: [],//[new Date(2020, 9, 19),new Date(2020, 9, 20),new Date(2020, 9, 21),new Date(2020, 9, 22),new Date(2020, 9, 23)],
@@ -405,16 +344,23 @@ export default {
                     this.dates = []; // limpia array de fecha seleccionada
                     //alert(this.datesRequested[this.contPos]);
 
-                    if(this.contPos <= this.datesRequested.length){ // Controla que solo trabajen en el rango de fechas
+                    if(this.contPos < this.datesRequested.length){ // Controla que solo trabajen en el rango de fechas
                       this.dates.push(this.datesRequested[this.contPos]); // crea la nueva fecha
                       // Se asigna como nuevo para poder refrescar VUE
                       this.attrs.push({
                         highlight: 'green',
                         dates: this.formatDate(this.datesRequested[this.contPos-1])
                       });
+                      this.keyComponent = this.contPos;
                     }
                     else{
+                      alert("finalizó de aprobar/rechazar las fechas, por favor revisar la carta")
                       this.isDisabled = true;
+                      this.attrs.push({
+                        highlight: 'green',
+                        dates: this.formatDate(this.datesRequested[this.contPos-1])
+                      });
+                      this.keyComponent = this.contPos;
                     }
                     this.approvals = []; // Limpia el arreglo para iniciar con la nueva fecha
 

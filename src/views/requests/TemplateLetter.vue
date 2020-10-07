@@ -23,13 +23,13 @@
                 Ref: Permisos Sindicales<br>
                 <br>
                 Cordial saludo,<br>
-                <i>/Nombre del solicitante/, /Cargo del solicitante/ del /Sindicato/</i>, me dirijo a 
-                ustedes para informarles que el día<b class="p1"> {{fechaIni}}</b> con motivo de
+                <b class="p1">{{this.user.name}}, /Cargo del solicitante/ del /Sindicato/</b>, me dirijo a 
+                ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
                 <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
                 los siguientes socios:<br><br>                
                 <b class="p1">
-                  <span v-for="item in colaborador" :key="item">
-                    {{ item }},
+                  <span v-for="item in colaboradores" :key="item.sharp_id">
+                    {{ item.name }},
                   </span>
                 </b>
                 <br><br>
@@ -43,12 +43,12 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <img align="center" width="250" height="100" 
+              <img align="center" width="150" height="50" 
                 :src="serverPath+'/'+template.data.signature1"
               >
             </div>
             <div class="col-6">
-              <img align="center" width="250" height="100" 
+              <img align="center" width="150" height="50" 
                 :src="serverPath+'/'+template.data.signature2"
               >
             </div>
@@ -91,24 +91,22 @@ import serverConfig from "./../../services/config";
 export default {
   props: {
     bp: {
-      type: Object,
-      default: () => ({})
+      type: Object,      
     },
     fechaIni: {
-      type: Object,
-      default: () => ({})
+      type: String
+    },
+    fechaFin: {
+      type: String
     },
     motivoPermiso: {
-      type: Object,
-      default: () => ({})
+      type: String
     },
-    colaborador:{
-      type: Object,
-      default: () => ({})
+    colaboradores:{
+      type: Array
     },
     infoAdicional:{
-      type: Object,
-      default: () => ({})
+      type: String
     }
   },
   name: "TemplateLetter",
@@ -122,6 +120,7 @@ export default {
     this.actGetTemplate();
   }, 
   computed: {
+    ...mapState("modCore", ["user"]),
     ...mapState("modEditLetter", ["template"]), 
   },
   methods: {
