@@ -398,7 +398,6 @@ export default {
               'reason': this.motivoPermiso,
               'additionalInfo': this.infoAdicional,
               "tickets" : this.ticket,
-              "petitioner_id": this.user.id,
               'information': information
             };
       //alert(JSON.stringify(data));      

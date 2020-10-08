@@ -15,6 +15,7 @@ export default {
     workers: [],
     errorMsj: '',
     loading: false,
+    dashboard: [],
   },
   getters: {     
   },
@@ -36,6 +37,9 @@ export default {
     },
     setLoading: (state, loading) => {
       state.loading = loading;
+    },
+    setDashboard: (state, dashboard) => {
+      state.dashboard = dashboard;
     },
   },
   actions: {
@@ -139,6 +143,23 @@ export default {
         }
         else{
           commit('setRequestsFree', response);
+        }
+        return true;
+    },
+
+    //Trae la informacion del dashboard
+    actGetDashboard: async ({
+      commit
+    }, anno) => {
+        //console.log(data);
+        commit('setLoading', true); // Start loading
+        let response = await ApiPermisos.getDashboard(anno);
+        commit('setLoading', false); // End loading
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setDashboard', response);
         }
         return true;
     },

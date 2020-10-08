@@ -137,7 +137,7 @@ const routes = [
     component: FreeUser
   },
   {
-    path: '/inforequest',
+    path: '/inforequest/:id/:cc',
     name: 'InfoRequest',
     component: InfoRequest
   },
