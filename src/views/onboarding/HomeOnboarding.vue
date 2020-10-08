@@ -7,57 +7,22 @@
         <div class="col-12 col-lg-8 mx-auto">
           <div class="cont-carousel">
             <flickity ref="flickity" :options="flickityOptions">
-              <div class="carousel-cell">
+              <div v-for="data in onboarding.data" :key="data.id" class="carousel-cell">
                 <div class="row">
                   <div class="col-lg-6 text-center">
                     <img
-                      src="@/assets/images/onboarding/user-print.svg"
+                      :src="serverPath+'/'+data.image"
                       alt="user print"
                       class="mb-4 mb-md-0"
                     />
                   </div>
                   <div class="col-lg-6">
-                    <h2 class="mb-5">Crea solicitudes en minutos</h2>
-                    <p>Con VIRTUAL PARTNER podrás crear y enviar tus solicitudes de permisos sindicales, llenando un sencillo formulario!</p>
+                    <h2 class="mb-5">{{data.title}}</h2>
+                    <p>{{data.text}}</p>
                     <button @click="next()" class="btn-darkblue-1 px-5 py-2 mt-3 mt-md-5">Siguiente</button>
                   </div>
                 </div>
-              </div>
-              <div class="carousel-cell">
-                <div class="row">
-                  <div class="col-lg-6 text-center">
-                    <img
-                      src="@/assets/images/onboarding/user-table.svg"
-                      alt="user table"
-                      class="mb-4 mb-md-0"
-                    />
-                  </div>
-                  <div class="col-lg-6">
-                    <h2 class="mb-5">Registro y control!</h2>
-                    <p>Podrás visualizar de manera gráfica el uso y disponibilidad de los permisos de tu sindicato.</p>
-                    <button @click="next()" class="btn-darkblue-1 px-5 py-2 mt-3 mt-md-5">Siguiente</button>
-                  </div>
-                </div>
-              </div>
-              <div class="carousel-cell">
-                <div class="row">
-                  <div class="col-lg-6 text-center">
-                    <img
-                      src="@/assets/images/onboarding/user-print.svg"
-                      alt="user print"
-                      class="mb-4 mb-md-0"
-                    />
-                  </div>
-                  <div class="col-lg-6">
-                    <h2 class="mb-2">Formatos y plantillas</h2>
-                    <h2 class="mb-5">para tu sindicato</h2>
-                    <p>Tendrás la autonomía para modificar y personalizar los formatos de tu sindicato para realizar solicitudes.</p>
-                    <div class="mt-3 mt-md-5 mb-3">
-                      <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              </div>              
             </flickity>
           </div>
         </div>
@@ -75,6 +40,8 @@ import Flickity from "vue-flickity";
 
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
+import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
 
 export default {
   name: "HomeOnBoarding",
@@ -85,6 +52,17 @@ export default {
   },
   data() {
     return {
+      serverPath: serverConfig.permisosURL,
+      error: {
+        flag: false,
+        class: "", //is-valid
+        message: "",
+      },
+      success: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
       flickityOptions: {
         initialIndex: 0,
         prevNextButtons: false,
@@ -94,8 +72,21 @@ export default {
       },
     };
   },
+  beforeMount() {     
+    this.actGetOnboarding(this.user.core_role_id);
+  },
+
+  computed: {    
+    ...mapState("modCore", [
+      "user",
+      "onboarding",
+      "loadingOn"
+      ]),
+  },
 
   methods: {
+    ...mapActions("modCore", ["actGetOnboarding"]),
+
     next() {
       this.$refs.flickity.next();
     },

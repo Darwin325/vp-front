@@ -1,19 +1,12 @@
-// import actions from './actions';
-// import getters from './getters';
-// import mutations from './mutations.js';
-// import state from './state';
-
 import ApiPermisos from './../../services/apiPermisos'
-
 
 export default {
   namespaced: true,
-  // state,
-  // actions,
-  // mutations,
-  // getters
   state: {    
     user: null,
+    onboarding: '',
+    loadingOn: '',
+
     userDefault: {
       id: 0,
       prof_profile_id: 0,
@@ -36,40 +29,15 @@ export default {
       state.user = user;
       localStorage.setItem('user', JSON.stringify(user));
     },
+    setOnboarding: (state, onboarding) => {
+      state.onboarding = onboarding;      
+    },
+    setLoadingOn: (state, loadingOn) => {
+      state.loadingOn = loadingOn;
+    },
   },
   actions: {
-    /*
-     *
-     * DATA USER 
-     * 
-     */
-    /*actUser: async ({
-      commit,
-      state
-    }) => {
-      let response = await ApiPermisos.core_employee(state.user);
-      if (response.error) {
-        commit('setUser', state.userDefault);
-      }
-      commit('setUser', response.data);
-      return response.data;
-    },*/
-    /*
-     *
-     *   AUTHENTICATION
-     * 
-     */
-    /*actAuthAcount: async ({
-      commit
-    }, data) => {
-      let response = await ApiPermisos.identification_account(data);
-      if (response.error) {
-        return response.error;
-      }
-      commit('setUser', response.data.user);
-      localStorage.setItem('token', response.data.api_token);
-      return true;
-    },*/
+    
     actAuthLogin: async ({
       commit
     }, data) => {
@@ -81,24 +49,22 @@ export default {
       localStorage.setItem('token', response.data.api_token);
       return true;
     },
-    /*actAuthActivate: async ({
-      commit,
-      state
-    }, data) => {
-      data.id = state.user.id;
-      data.cc = state.user.cc;
-      let response = await ApiPermisos.identification_activate(data);
-      if (response.error) {
-        return response.error;
-      }
-      return true;
-    },
-    actContentDocuments: ({
+    
+    //Trae la informacion del onboarding por rol
+    actGetOnboarding: async ({
       commit
-    }) => {
-      ApiPermisos.content_documents().then((response) => {
-        commit('setLegalDocs', response.data);
-      })
-    },*/    
+    }, rol) => {
+        //console.log(data);
+        commit('setLoadingOn', true); // Start loading
+        let response = await ApiPermisos.getOnboarding(rol);
+        commit('setLoadingOn', false); // End loading
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setOnboarding', response);
+        }
+        return true;
+    },
   },
 }

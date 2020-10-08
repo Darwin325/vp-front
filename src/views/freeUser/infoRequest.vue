@@ -7,128 +7,134 @@
         <div class="container">          
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <p class="title-3 mb-0">SOLICITUD DE PERMISOS SINDICAL - PS0001</p>
+              <p class="title-3 mb-0">SOLICITUD DE PERMISOS SINDICAL - {{this.$route.params.id}}</p>
               <div class="cont-inforeq-text d-flex flex-column justify-content-around mt-0 mt-md-1">
               <!-- .cont-title> -->
-              <form
-                action="#"
-                class="form-inforeq mt-5 mb-2 mb-md-5 align-items-center"
-                >                
-                
-                <div class="row">
-                  <div class="col-12 mb-md-5">
-                    <p class="title-1">Selecciona los archivos que quieres gestionar y luego decide qué quieres hacer con ellos.</p>
-                  </div>  
-                </div>   
-                <div class="row">
-                  <div class="col-4 mb-md-0" align="center">
-                    <img class="img1" src="@/assets/images/requests/carta1.jpg">
-                  </div>  
-                  <div class="col-4 mb-md-0" align="center">
-                    <img class="img1" src="@/assets/images/requests/carta2.jpg">
-                  </div>  
-                  <div class="col-4 mb-md-0" align="center">
-                    <img class="img1" src="@/assets/images/requests/carta3.jpg">
-                  </div>  
-                </div>
-                <div class="row">
-                  <div class="col-4 mb-md-0">
-                    <p class="title-2">Solicitud Permiso Sindical</p>
+                <form
+                  action="#"
+                  class="form-inforeq mt-5 mb-2 mb-md-5 align-items-center"
+                  >
+                  <div class="row">
+                    <div class="col-12 mb-md-5">
+                      <p class="title-1">Acá encontrarás todos los documentos relacionados con tu permiso sindical. Selecciona los archivos que quieres gestionar y luego decide qué quieres hacer con ellos.</p>
+                    </div>  
+                  </div>
+                  <div class="row">
+                    <div class="col-12 mb-md-0">
+                      <p class="title-1"><b>Puedes escribir tu correo electrónico personal para enviar los archivos.</b></p>
+                    </div>  
+                  </div>
+                  <div class="row">
+                    <div class="col-4 ml-0 mb-md-0">
+                      <p class="title-2 text-left">Correo electronico:</p>
+                    </div>
+                    <div class="col-8 ml-0 mb-md-5">
+                      <input type="text" placeholder="ejemplo@gmail.com" v-model="email" class="form-control">
+                    </div>
                   </div>                  
-                  <div class="col-4 mb-md-0">
-                    <p class="title-2">Aprobación Permiso Sindical</p>
-                  </div>  
-                  <div class="col-4 mb-md-0">
-                    <p class="title-2">Tiquetes</p>
-                  </div>  
-                </div> 
-                <div class="row">
-                  <div class="col-4 mb-md-0"> 
-                    <button class="boton1">                   
-                    <img class="centerImg" src="@/assets/images/icons/print.svg">
-                      Imprimir
-                    </button>
+                  <div class="row">
+                    <div class="col-5 mb-md-0">
+                      <p class="title-3 text-center">
+                        <b>Documento</b>
+                      </p>
+                    </div>
+                    <div class="col-3 mb-md-0">
+                      <p class="title-3 text-center">
+                        <b>Estado</b>
+                      </p>
+                    </div>  
+                    <div class="col-4 mb-md-0">
+                      <p class="title-3 text-center">
+                        <b>Acciones</b>
+                      </p>
+                    </div>  
                   </div>
-                  <div class="col-4 mb-md-0"> 
-                    <button class="boton1">                   
-                    <img class="centerImg" src="@/assets/images/icons/mail.svg">
-                      Enviar al correo
-                    </button>
+                  <div class="row">
+                    <div class="col-5 mb-md-0">
+                      <p class="title-3 text-left">
+                        <input 
+                        class="mycheck" 
+                        type="checkbox" 
+                        v-model="tiquetes">
+                        Tiquetes
+                      </p>
+                      <p class="title-3 text-left">
+                        <input 
+                        class="mycheck" 
+                        type="checkbox" 
+                        v-model="aprobacion">
+                        Aprobación permiso sindical
+                      </p>
+                       <p class="title-3 text-left">
+                         <input 
+                        class="mycheck" 
+                        type="checkbox" 
+                        v-model="permiso">
+                        Solicitud permiso sindical
+                      </p>
+                    </div>  
+                    <div class="col-3 mb-md-0">
+                      <p class="title-3 text-left">
+                        <img v-bind:src="require('@/assets/images/icons/'+this.iconTkt)">
+                        {{this.statusTicket}}
+                      </p>
+                      <p class="title-3 text-left">
+                        <img v-bind:src="require('@/assets/images/icons/'+this.iconSol)">
+                        {{this.statusSolicitud}}
+                      </p>
+                       <p class="title-3 text-left">
+                        
+                      </p>
+                    </div>
+                    <div class="col-4 mb-md-0">
+                     <p class="title-3 text-left">
+                        <img class="logoImg" src="@/assets/images/icons/download.svg">
+                        Descargar
+                      </p>
+                      <p class="title-3 text-left">
+                        <img class="logoImg" src="@/assets/images/icons/print.svg">
+                        Imprimir
+                      </p>
+                       <p class="title-3 text-left">
+                         <img class="logoImg" src="@/assets/images/icons/mail.svg">
+                        Enviar por correo
+                      </p>
+                    </div>
                   </div>
-                  <div class="col-4 mb-md-5"> 
-                    <button class="boton1">                   
-                    <img class="centerImg" src="@/assets/images/icons/download.svg">
-                      Descargar
-                    </button>
+                  <div class="row">
+                    <div class="col-12 mb-md-5">
+                      <p class="title-3 text-left">
+                      <b>+Añadir formato para reporte de ausentismo</b>
+                      </p>
+                    </div>
                   </div>
-                </div>                
-                
-                <div class="row">
-                  <div class="col-6 ml-0 mb-md-0" align="right">
-                    <p class="title-3">Correo electronico</p>
+                  <div class="row">
+                    <div class="col-12 mb-md-5">
+                      <table class="tabla1">
+                        <thead>
+                          <tr>
+                            <th class="td1">Recuerda que debes legalizar tu permiso mediante SAM portal y tus viáticos mediante MOBILEXPENSE.</th>                        
+                          </tr>
+                          <tr>
+                            <td class="td1"><b>ID Sharp: 30305689 - <u>Copiar</u></b></td>                        
+                          </tr>
+                          <tr>
+                            <td class="td1"><img class="logoImg" src="@/assets/images/icons/sam.svg"> - <img class="logoImg" src="@/assets/images/icons/mobilexpense.svg"></td>
+                          </tr>
+                          <tr>
+                            <td class="td1">Da clic en la plataforma que desees para visitarla</td>
+                          </tr>
+                        </thead>
+                      </table>
+                    </div>
                   </div>
-                  <div class="col-6 ml-0 mb-md-5" align="left">
-                    <input type="text" placeholder="ejemplo@gmail.com" v-model="firma2" class="form-control" id="">
-                  </div>
-                </div>
-                <div>
-
-                  <table class="tabla1">
-                    <thead>
-                      <tr>
-                        <th class="td1">Recuerda que debes legalizar tu permiso mediante SAM portal y tus viáticos mediante MOBILEXPENSE.</th>                        
-                      </tr>
-                      <tr>
-                        <td class="td1"><b>ID Sharp: 30305689 - <u>Copiar</u></b></td>                        
-                      </tr>
-                      <tr>
-                        <td class="td1"><img class="logoImg" src="@/assets/images/icons/sam.svg"> - <img class="logoImg" src="@/assets/images/icons/mobilexpense.svg"></td>
-                      </tr>
-                      <tr>
-                        <td class="td1">Da clic en la plataforma que desees para visitarla</td>
-                      </tr>
-                    </thead>
-                  </table>
-                </div>                
-              </form>  
-              </div>                      
+                </form>
+              </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="row">
-                <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader.png" alt="">
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <p class="p3"><br>
-                    Barranquilla, 20 de Agosto de 2020<br>
-                    Sres. <br>
-                    Bavaria S.A<br>
-                    <b>{{bp}}</b>
-                    <br>
-                    Ref: Permisos Sindicales Cordial<br>
-                    Cordial Saludo<br>
-                    Jorge Armando Mejía Cervera, presidente del Sindicato nacional de 
-                    industria de trabajadores de las ramas agroalimentaria, bebidas, 
-                    alimentos, afines y similares de Colombia, “SINALTRAEMSICOL” me 
-                    dirijo a ustedes para informarles que el día <b>{{fechaIni}}</b> con motivo de 
-                    <b>{{motivoPermiso}}</b> haremos uso de nuestros permisos sindicales 
-                    para los siguientes socios:<br><br>
-                    {{colabo1}} {{idSharp1}}<br>
-                    De acuerdo al artículo 57 del código laboral, artículo 38 y 39 de 
-                    la constitución política de Colombia, artículos 353, 354, 405, 467, 
-                    468, 475 del CST y el convenio 87 y 98 de la OIT.<br><br>
-                    Agradezco la atención prestada y quedo atento a su pronta respuesta.<br>
-                    Cordialmente.
-                  </p>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/footter.png" alt="">
-                </div>
-              </div>
+              <TemplateLetterFree
+                :id = "this.$route.params.id"                
+              />              
             </div>
           <!-- .col -->
           </div>
@@ -142,19 +148,76 @@
 </template>
 
 <script>
-//import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-//import HeadingUser from "@/components/user/HeadingUser.vue";
+import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
+import TemplateLetterFree from "./TemplateLetterFree.vue";
 
 export default {
   name: "InfoRequest",
   components: {
-    //MainBarMenu,
-    //HeadingUser,    
+    TemplateLetterFree,
   },
   data() {
     return {
+      serverPath: serverConfig.permisosURL,
+      email: '',
+      statusSolicitud: '',
+      iconSol: '',
+      statusTicket: '',
+      iconTkt: '',      
+      tiquetes: false,
+      permiso: false,
+      aprobacion: false,
     };
-  },  
+  },
+  beforeMount() {     
+    this.actGetRequestFree(this.$route.params.id).then(() =>{                  
+                let cont = 0;
+                let cont2 = 0;
+                for(let i=0; i<this.requestFree.data.license_employees.length; i++){                  
+                  if(this.requestFree.data.license_employees[i].core_employee.cc == this.$route.params.cc){
+                    for(let j=0; j<this.requestFree.data.license_employees[i].days.length; j++){
+                      //Solicitud
+                      if(this.requestFree.data.license_employees[i].days[j] == 'approved'){
+                        this.statusSolicitud = 'Aprobado';
+                        this.iconSol = "circle-check.svg";
+                        cont = 1;
+                      }
+                      else if(cont == 0){
+                        this.statusSolicitud = 'No Aprobado';
+                        this.iconSol = "circle-clock.svg";
+                      }
+                      // Tiquetes
+                      if(this.requestFree.data.license_employees[i].ticket == 'approved'){
+                        this.statusTicket = 'Aprobado';
+                        this.iconTkt = "circle-check.svg";
+                        cont2 = 1;
+                      }
+                      else if(cont2 == 0){
+                        this.statusTicket = 'No Aprobado';
+                        this.iconTkt = "circle-clock.svg";
+                      }
+                    }
+                  }
+                }
+                    
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "No se pudo conectar al servicio: "+response;
+                });
+  
+  },
+  computed: {
+    ...mapState("modRequest", ["requestFree","loading"]),
+  },
+  methods: {
+    ...mapActions("modRequest", [
+    "actGetRequestFree",
+    ]),
+
+    
+  },
 };
 </script>
 
@@ -309,6 +372,12 @@ export default {
   .row1 {
     align-content: center;
     background: #ced2d3;
+  }
+  .mycheck 
+  { 
+    vertical-align: middle;
+    position: relative;
+    bottom: 1px;
   }
 }
 

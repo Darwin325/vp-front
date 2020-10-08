@@ -3,15 +3,17 @@
     <div class="page-freeUser py-3">
       <div class="container">
         <div class="row">
-          <div class="col-12 col-md-6 col-lg-12 col-xl-12">
+          <div class="col-12 col-md-6 col-lg-12 col-xl-12">           
             <div class="cont-freeUser-text d-flex flex-column justify-content-around mt-0 mt-md-5">
               <div class="cont-title">
                 <p class="title-1 mb-0">¡Bienvenido a tu Virtual Partner!</p>
-                <p class="title-2 mb-0">{{this.$route.params.cc}}</p>
+                <p class="title-2 mb-0">{{this.requestsFree.data[0].core_employee.name}}</p>
                 <p
                   class="desc mt-5 pr-0 pr-md-5"
                 >Selecciona una solicitud para ver su detalle</p>
               </div>
+              <div v-if="loading" id="loader"></div>
+              <div v-else>
               <!-- .cont-title -->                
                 <b-table 
                   :items="filas" 
@@ -26,7 +28,7 @@
                     <img class="img1" src="@/assets/images/icons/exitWhite.svg">
                   Salir
                 </button>
-              
+              </div>
               <div class="footer1">
                 <p class="p1">Powered</p>
                 <img align="right" src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
@@ -68,23 +70,20 @@ export default {
         { key: 'esatado', label: 'Estado de la solicitud', class: 'text-center'  },
         { key: 'tiquetes', label: 'Tiquetes', class: 'text-center'  }
       ],
-      filas: [
-        /*{ idSol: "PS001", fechaSol: '01/09/2020',fechaPer: '10/10/2020', estado:'circle-check.svg',  tiquetes: 'Si'},
-        { idSol: "PS002", fechaSol: '01/09/2020',fechaPer: '10/10/2020', estado:'circle-check.svg',  tiquetes: 'Si'},
-        { idSol: "PS002", fechaSol: '01/09/2020',fechaPer: '10/10/2020', estado:'circle-check.svg',  tiquetes: 'Si'}
-        */
-      ]
+      filas: []
     };
   },
   methods: {
     ...mapActions("modRequest", [
       "actGetRequestsFree",
     ]),
-    selected() {
+    selected(record) {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
       //this.$router.push({ path: '/details/:recordId' }) {{}}
-      this.$router.push({ path: '/inforequest' })
+      //alert(JSON.stringify(record))
+      //alert(record.idSol)
+      this.$router.push({ path: '/inforequest/'+record.idSol+'/'+this.$route.params.cc })
     }
   },
   beforeMount() {    
@@ -105,7 +104,7 @@ export default {
                 });
   },
   computed: {    
-    ...mapState("modRequest",["requestsFree"]),    
+    ...mapState("modRequest",["requestsFree","loading"]),
   },
 };
 </script>
@@ -201,25 +200,67 @@ export default {
   }
   .img1 {
     width: 18px;
-    height: 18px;
-    //position: absolute;
+    height: 18px;    
     left: 100%;
-    top: 100%; 
-    //margin-left: -9px;
-    //margin-top: 9px;
-    float: center;
-    //clear: center;
+    top: 100%;     
+    float: center;    
   }
   .centerImg1 {
     width: 16px;
-    height: 16px;
-    //position: absolute;
-    //left: 50%;
-    top: 100%; 
-    //margin-left: -8px;
-    //margin-top: 8px;
-    float: right;
-    //clear: center;
+    height: 16px;    
+    top: 100%;     
+    float: right;    
+  }
+  /* Center the loader */
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Add animation to "page content" */
+  .animate-bottom {
+    position: relative;
+    -webkit-animation-name: animatebottom;
+    -webkit-animation-duration: 1s;
+    animation-name: animatebottom;
+    animation-duration: 1s
+  }
+
+  @-webkit-keyframes animatebottom {
+    from { bottom:-100px; opacity:0 } 
+    to { bottom:0px; opacity:1 }
+  }
+
+  @keyframes animatebottom { 
+    from{ bottom:-100px; opacity:0 } 
+    to{ bottom:0; opacity:1 }
+  }
+
+  #myDiv {
+    display: none;
+    text-align: center;
   }
 } 
 </style>

@@ -15,7 +15,9 @@ const uri = {
   getWorkersUri: '/laborUnionsFilter',
   saveApprovalUri: '/licEmployeeDays',
   getRequestsFreeUri: '/licLicense/freeUser',
-  getRequestFreeUri: '/licLicense/letter'
+  getRequestFreeUri: '/licLicense/letter',
+  getOnboardingUri: '/onBoardings',
+  getDashboardUri: '/licStats'
 
 }
 
@@ -38,6 +40,10 @@ export default {
   identification_access: async (data) => {
     //validate if the user exists
     return await AxiosPermisos.post(uri.identification_accessUri, false, data);
+  },
+
+  getOnboarding: async (rol) => {
+    return await AxiosPermisos.get(uri.getOnboardingUri+"/"+rol, true);
   },
   /* 
    *
@@ -84,7 +90,10 @@ export default {
   getRequestsFree: async (cc) => {
     return await AxiosPermisos.post(uri.getRequestsFreeUri, {},cc);
   },
-  
+
+  getDashboard: async (anno) => {
+    return await AxiosPermisos.get(uri.getDashboardUri+"/"+anno, true);
+  },
   /* 
    *
    * ALL DEMANDS
