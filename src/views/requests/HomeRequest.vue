@@ -408,12 +408,13 @@ export default {
       if (response.message == true) {
         this.success.flag = true;
         this.success.class = "is-valid";
-        this.success.message = "La solicitud se envio correctamente";        
+        this.success.message = "La solicitud se envio correctamente";
+        this.$router.push({ path: '/solicitudes' })
       }     
       else{
         this.error.flag = true;
         this.error.class = "is-invalid";
-        this.error.message = "Los datos no se guardaron correctamente, por favor validar los campos";
+        this.error.message = "Los datos no se guardaron correctamente: "+response.message;        
       }
     },    
   }  

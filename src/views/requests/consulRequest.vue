@@ -377,11 +377,11 @@ export default {
     this.actGetRequest(this.$route.params.id).then(() =>{
                    this.loadRows();
 
-                   this.horaIda = this.request.data.license_employees[0].ticket.departureTime;
-                   this.horaRegreso = this.request.data.license_employees[0].ticket.returnTime;
+                   this.horaIda = this.request.data.license.license_employees[0].ticket.departureTime;
+                   this.horaRegreso = this.request.data.license.license_employees[0].ticket.returnTime;
 
-                   this.employees= this.request.data.license_employees;
-                   this.comments= this.request.data.lic_comments;
+                   this.employees= this.request.data.license.license_employees;
+                   this.comments= this.request.data.license.lic_comments;
 
                 }).catch((response) => {
                   this.error.flag = true;
@@ -428,7 +428,7 @@ export default {
                     this.success.message = "El comentario quedó guardado";                  
                     
                     this.actGetRequest(this.$route.params.id).then(() =>{
-                        this.comments= this.request.data.lic_comments;
+                        this.comments= this.request.data.license.lic_comments;
                       }).catch(() => {
                         this.error.flag = true;
                       this.error.class = "is-invalid";
@@ -448,17 +448,17 @@ export default {
     },
     loadRows(){
       this.filas = [];
-      for(let i=0; i<this.request.data.license_employees.length; i++){        
+      for(let i=0; i<this.request.data.license.license_employees.length; i++){        
         this.filas.push({
           "id": i, 
-          "Colaboradores": this.request.data.license_employees[i].core_employee.name,
-          "Origen": this.request.data.license_employees[i].ticket.origin,
-          "Tiquetes": this.request.data.license_employees[i].ticket_id,          
-          "estado": this.request.data.license_employees[i].ticket.status,
-          "archivo": this.request.data.license_employees[i].ticket.image
+          "Colaboradores": this.request.data.license.license_employees[i].core_employee.name,
+          "Origen": this.request.data.license.license_employees[i].ticket.origin,
+          "Tiquetes": this.request.data.license.license_employees[i].ticket_id,          
+          "estado": this.request.data.license.license_employees[i].ticket.status,
+          "archivo": this.request.data.license.license_employees[i].ticket.image
         });
-        this.listApproveTkt[i] = (this.request.data.license_employees[i].ticket.status == "hold") ? false : true;
-        this.listFilesTkt[i] = (this.request.data.license_employees[i].ticket.image) ? this.request.data.license_employees[i].ticket.image : null;
+        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "hold") ? false : true;
+        this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }
     },
   },  

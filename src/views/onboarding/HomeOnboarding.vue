@@ -7,20 +7,22 @@
         <div class="col-12 col-lg-8 mx-auto">
           <div class="cont-carousel">
             <flickity ref="flickity" :options="flickityOptions">
-              <div v-for="data in onboarding.data" :key="data.id" class="carousel-cell">
-                <div class="row">
-                  <div class="col-lg-6 text-center">
-                    <img
-                      :src="serverPath+'/'+data.image"
-                      alt="user print"
-                      class="mb-4 mb-md-0"
-                    />
-                  </div>
-                  <div class="col-lg-6">
-                    <h2 class="mb-5">{{data.title}}</h2>
-                    <p>{{data.text}}</p>
-                    <button @click="next()" class="btn-darkblue-1 px-5 py-2 mt-3 mt-md-5">Siguiente</button>
-                  </div>
+              <div v-for="data in onboarding.data" v-bind:key="data.id" class="main-carousel">
+                <div class="carousel-cell">
+                  <!--div class="row">
+                    <div class="col-lg-6 text-center"-->
+                      <img
+                        :src="serverPath+'/'+data.image"
+                        alt="user print"
+                        class="mb-4 mb-md-0"
+                      />
+                    <!--/div>
+                    <div class="col-lg-6"-->
+                      <h2 class="mb-5">{{data.title}}</h2>
+                      <p>{{data.text}}</p>
+                      <button @click="next()" class="btn-darkblue-1 px-5 py-2 mt-3 mt-md-5">Siguiente</button>
+                    <!--/div>
+                  </div-->
                 </div>
               </div>              
             </flickity>

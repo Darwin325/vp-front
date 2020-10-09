@@ -18,7 +18,7 @@ const uri = {
   getRequestFreeUri: '/licLicense/letter',
   getOnboardingUri: '/onBoardings',
   getDashboardUri: '/licStats'
-
+// esta es una prueba
 }
 
 //all services of Permisos
