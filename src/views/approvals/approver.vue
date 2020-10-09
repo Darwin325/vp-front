@@ -237,14 +237,14 @@ export default {
   },  
   beforeMount() { 
     this.actGetRequest(this.$route.params.id).then(() =>{
-                   this.dates.push(this.request.data.startDate.replace(/-/g, ',')); // Fecha inicial para aprobar
-                    this.datesOpen[0].start = this.request.data.startDate.replace(/-/g, ','); // Fecha inicial del permiso
-                    this.datesOpen[0].end = this.request.data.endDate.replace(/-/g, ','); // Fecha final del permiso
+                   this.dates.push(this.request.data.license.startDate.replace(/-/g, ',')); // Fecha inicial para aprobar
+                    this.datesOpen[0].start = this.request.data.license.startDate.replace(/-/g, ','); // Fecha inicial del permiso
+                    this.datesOpen[0].end = this.request.data.license.endDate.replace(/-/g, ','); // Fecha final del permiso
 
                     // Calcula las fechas dentro del rango seleccionado en la solicitud de permiso sindical
                     let dates = []
-                    let startDate = new Date(this.request.data.startDate.replace(/-/g, ','));
-                    let endDate = new Date(this.request.data.endDate.replace(/-/g, ','));
+                    let startDate = new Date(this.request.data.license.startDate.replace(/-/g, ','));
+                    let endDate = new Date(this.request.data.license.endDate.replace(/-/g, ','));
                     const theDate = new Date(startDate)
                     while (theDate <= endDate) {
                       dates = [...dates, new Date(theDate)]
@@ -256,8 +256,8 @@ export default {
                     this.datesRequested = dates;
 
                     //Inicializa arrays
-                    this.employees=this.request.data.license_employees;
-                    this.comments=this.request.data.lic_comments;
+                    this.employees=this.request.data.license.license_employees;
+                    this.comments=this.request.data.license.lic_comments;
                 }).catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
@@ -302,13 +302,13 @@ export default {
       let data = []; // para enviar parametros a axios
       this.contPos +=1; // Contador global para recorrer las fechas solicitadas
 
-      for(let i=0; i < this.request.data.license_employees.length; i++){
+      for(let i=0; i < this.request.data.license.license_employees.length; i++){
         if(this.selectedPersons.length > 0){ // Condiciona que al menos este seleccionado 1 o mas personas.
           let validator = false;
           for(let j=0; j < this.selectedPersons.length; j++){
-            if(this.request.data.license_employees[i].sharp_id == this.selectedPersons[j]){
+            if(this.request.data.license.license_employees[i].sharp_id == this.selectedPersons[j]){
               this.approvals.push({
-                "sharp_id": this.request.data.license_employees[i].sharp_id,
+                "sharp_id": this.request.data.license.license_employees[i].sharp_id,
                 "date": this.formatDate(this.dates),
                 "status": "approved"
               });
@@ -317,7 +317,7 @@ export default {
           }
           if(validator == false){
               this.approvals.push({
-                "sharp_id": this.request.data.license_employees[i].sharp_id,
+                "sharp_id": this.request.data.license.license_employees[i].sharp_id,
                 "date": this.formatDate(this.dates),
                 "status": "rejected"
               });
@@ -325,7 +325,7 @@ export default {
         }
         else{ // Sino, no aprueba ese dia para ninguna persona.
           this.approvals.push({
-                "sharp_id": this.request.data.license_employees[i].sharp_id,
+                "sharp_id": this.request.data.license.license_employees[i].sharp_id,
                 "date": this.formatDate(this.dates),
                 "status": "rejected"
               });
@@ -387,7 +387,7 @@ export default {
                     this.success.message = "El comentario quedó guardado";                  
                     
                     this.actGetRequest(this.$route.params.id).then(() =>{
-                        this.comments= this.request.data.lic_comments;
+                        this.comments= this.request.data.license.lic_comments;
                       }).catch(() => {
                         this.error.flag = true;
                         this.error.class = "is-invalid";

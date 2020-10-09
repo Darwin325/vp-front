@@ -14,7 +14,7 @@
           <div class="row">
             <div class="col-12">
               <p class="p3"><br>
-                <i>/Ciudad, fecha/</i><br>
+                <i>/Ciudad, {{this.dateString}} </i><br>
                 Sres.<br>
                 Bavaria S.A<br>                
                 <b class="p1">{{bp}}</b><br>
@@ -23,7 +23,7 @@
                 Ref: Permisos Sindicales<br>
                 <br>
                 Cordial saludo,<br>
-                <b class="p1">{{this.user.name}}, /Cargo del solicitante/ del /Sindicato/</b>, me dirijo a 
+                <b class="p1">{{this.user.name}}, {{this.user.position}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
                 ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
                 <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
                 los siguientes socios:<br><br>                
@@ -35,8 +35,8 @@
                 <br><br>
                 {{template.data.legalContext}}<br><br>
                 <b class="p1">{{infoAdicional}}</b><br><br>
-                <b>Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
-                Cordialmente</b>
+                Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
+                Cordialmente,
 
               </p>
             </div>
@@ -114,6 +114,7 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
+      date: new Date(),
     };
   },
   beforeMount() {
@@ -122,6 +123,12 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modEditLetter", ["template"]), 
+
+    dateString: function(){
+      return new Date(this.date.getTime() - (this.date.getTimezoneOffset() * 60000 ))
+              .toISOString()
+              .split("T")[0];
+    }
   },
   methods: {
     ...mapActions("modEditLetter", [

@@ -26,7 +26,7 @@
                 Ref: Permisos Sindicales<br>
                 <br>
                 Cordial saludo,<br>
-                <b class="p1">/Nombre del solicitante/, /Cargo del solicitante/ del /Sindicato/</b>, me dirijo a 
+                <b class="p1">{{this.user.name}}, {{this.user.position}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
                 ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
                 <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
                 los siguientes socios:<br><br>                
@@ -87,8 +87,8 @@
               </div>
               <p class="p3"><br>
               /Lugar, Fecha/ <br>
-              Señores /Sindicato/ <br>
-              Sr. /Solicitante/<br> 
+              Señores {{this.user.labor_union_admin_name}} <br>
+              Sr. {{this.user.name}}<br> 
               Asunto: Respuesta a solicitud permiso sindical de /Fecha de solicitud/ <br><br>
               En atención a su solicitud de permisos sindicales /ID Solicitud/, la Empresa 
               respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo 
@@ -202,6 +202,9 @@ export default {
         class: "", //is-valid
         message: "",
       },
+      template: {
+          data: "",
+        },
       bp: '',
       fechaSol: '',
       fechaIni: '',
@@ -214,16 +217,17 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetTemplate();
+    //this.actGetTemplate();
      
     this.actGetRequest(this.$route.params.id).then(() =>{
-                  this.fechaSol = this.request.data.created_at.substring(0,10)
-                  this.bp = this.request.data.businessPartner_id;
-                  this.fechaIni = this.request.data.startDate;
-                  this.fechaFin = this.request.data.endDate;
-                  this.motivoPermiso = this.request.data.reason;
-                  this.colaboradores = this.request.data.license_employees;
-                  this.infoAdicional = this.request.data.additionalInfo;
+                  this.fechaSol = this.request.data.license.created_at.substring(0,10)
+                  this.bp = this.request.data.license.businessPartner_id;
+                  this.fechaIni = this.request.data.license.startDate;
+                  this.fechaFin = this.request.data.license.endDate;
+                  this.motivoPermiso = this.request.data.license.reason;
+                  this.colaboradores = this.request.data.license.license_employees;
+                  this.infoAdicional = this.request.data.license.additionalInfo;
+                  this.template.data = this.request.data.license.labor_union.template;
                     
                 }).catch((response) => {
                   this.error.flag = true;
