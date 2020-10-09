@@ -37,7 +37,8 @@
                                   </div>
                                   <div class="col-8 mb-md-5">
                                     <select 
-                                      v-model="bp"                                      
+                                      v-model="bp"
+                                      required
                                       class="custom-select mb-3">
                                       <option value="">--Seleccione Business Partner--</option>
                                       <option v-for="bp in bps.data" v-bind:key="bp.id" v-bind:value="{id: bp.id, text: bp.name}">
@@ -63,17 +64,18 @@
                                       <input id="p-dia" 
                                         class="mycheck" 
                                         type="checkbox" 
-                                        v-model="unDiaPermiso"
+                                        v-model="unDiaPermiso"                                        
                                         >
                                         Solo un día de permiso
                                     </p>
                                   </div>
                                   <div class="col-4 mb-md-5">
-                                    <b-form-datepicker                                      
+                                    <b-form-datepicker
                                       v-model="fechaIni" 
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
                                       placeholder="AAAA-DD-MM"
+                                      required
                                       >
                                     </b-form-datepicker>                          
                                   </div>
@@ -94,7 +96,8 @@
                                     <input type="text"
                                     v-model="motivoPermiso" 
                                     placeholder="Escribe el motivo..." 
-                                    class="form-control">
+                                    class="form-control"
+                                    required>
                                   </div>
                                 </div>
                                 <div class="row pt-4">
@@ -103,7 +106,10 @@
                                   </div>
                                   <div class="col-8 mb-md-5">
                                     <input type="text"
-                                    v-model="ciudadActividad" placeholder="Escribe el destino..." class="form-control">
+                                    v-model="ciudadActividad" 
+                                    placeholder="Escribe el destino..." 
+                                    class="form-control"
+                                    required>
                                   </div>
                                 </div>
                                 <div class="row">                 
@@ -169,11 +175,17 @@
                                   </div>                        
                                   <div class="col-4 mb-md-5">                                    
                                     <input type="text"
-                                    v-model="horaIda" placeholder="00:00am - 00:00am" class="form-control" id="">
+                                    v-model="horaIda" 
+                                    placeholder="00:00am - 00:00am" 
+                                    class="form-control" 
+                                    required>
                                   </div>
                                   <div class="col-4 mb-md-5">                                    
                                     <input type="text"
-                                    v-model="horaRegreso" placeholder="00:00pm - 00:0pm" class="form-control" id="">
+                                    v-model="horaRegreso" 
+                                    placeholder="00:00pm - 00:0pm" 
+                                    class="form-control" 
+                                    required>
                                   </div>
                                 </div>                                
                               <!--/b-card-text-->                  
@@ -289,7 +301,15 @@
                         </div>
                       </div>
                 </form>          
-              </div>            
+              </div>
+              <div>
+                <!--b-modal ref="my-modal" hide-footer title="Confirmacion de envio">
+                  <div class="d-block text-center">
+                  <h3>El permiso sindical fue enviado con exito.</h3>
+                  <b-button v-b-popover="'Popover inside a modal!'" title="Popover">Button</b-button>
+                  </div>
+                </b-modal-->
+              </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <TemplateLetter 
@@ -376,47 +396,52 @@ export default {
     ]),
 
     async SendRequest() {
-      let data = null;
-      let information = [];
-      this.error.flag = false;
-      this.error.class = "";
-
-      for(let i=0; i<this.colaboradores.length; i++){
-        information.push({
-          "sharp_id" : this.colaboradores[i].sharp_id,
-          "type" : this.type,
-          "origin" : this.colaboradores[i].city,
-          "destination" : this.ciudadActividad,
-          "departureTime" : this.horaIda,
-          "returnTime" : this.horaRegreso,
-          "viaticReminder" : this.viaticos
-        })
-      }
-      data = {'businessPartner_id': this.bp.id, 
-              'startDate': this.fechaIni,
-              'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
-              'reason': this.motivoPermiso,
-              'additionalInfo': this.infoAdicional,
-              "tickets" : this.ticket,
-              'information': information
-            };
-      //alert(JSON.stringify(data));      
       
-      let response = await this.actSaveRequest(data);
-      //console.log("Respuesta de API: "+JSON.stringify(response));
-      //console.log(response.message);
-      if (response.message == true) {
-        this.success.flag = true;
-        this.success.class = "is-valid";
-        this.success.message = "La solicitud se envio correctamente";
-        this.$router.push({ path: '/solicitudes' })
-      }     
+      if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 && this.infoAdicional){        
+        let data = null;
+        let information = [];
+        this.error.flag = false;
+        this.error.class = "";
+
+        for(let i=0; i<this.colaboradores.length; i++){
+          information.push({
+            "sharp_id" : this.colaboradores[i].sharp_id,
+            "type" : this.type,
+            "origin" : this.colaboradores[i].city,
+            "destination" : this.ciudadActividad,
+            "departureTime" : this.horaIda,
+            "returnTime" : this.horaRegreso,
+            "viaticReminder" : this.viaticos
+          })
+        }
+        data = {'businessPartner_id': this.bp.id, 
+                'startDate': this.fechaIni,
+                'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
+                'reason': this.motivoPermiso,
+                'additionalInfo': this.infoAdicional,
+                "tickets" : this.ticket,
+                'information': information
+              };
+        //alert(JSON.stringify(data));      
+        
+        let response = await this.actSaveRequest(data);
+        //console.log("Respuesta de API: "+JSON.stringify(response));
+        //console.log(response.message);
+        if (response.message == true) {
+          //this.$refs['my-modal'].show();
+          alert('La solicitud se envio con exito');
+          this.$router.push({ path: '/solicitudes' });
+        }     
+        else{
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "Los datos no se guardaron correctamente: "+JSON.stringify(response);        
+        }
+      }            
       else{
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "Los datos no se guardaron correctamente: "+response.message;        
+        alert('Existen campos sin diligenciar')
       }
-    },    
+    },
   }  
 };
 </script>
