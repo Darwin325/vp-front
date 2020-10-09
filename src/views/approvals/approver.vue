@@ -42,10 +42,10 @@
                                 </tr>
                                 <tr>
                                   <td valign="top">
-                                    <p class="p1">
+                                    <!--p class="p1">
                                       <input type="checkbox" v-model="checkAll" class="mycheck">
                                       Seleccionar todos
-                                    </p><!-- @change="personSel(item.id)"  -->
+                                    </p--><!-- @change="personSel(item.id)"  -->
                                     <div v-for="worker in this.employees" v-bind:key="worker.core_employee.sharp_id">                                      
                                       <p class="p1">
                                         <input type="checkbox"                                         
@@ -53,30 +53,31 @@
                                         :value="worker.core_employee.sharp_id" 
                                         class="mycheck" 
                                         number
+                                        v-on:change="handlePerson(worker.core_employee.sharp_id)"
                                         >
                                         {{ worker.core_employee.name }}
                                       </p>
                                     </div>
                                     <!--p class="mb-0">Estructura:</p>
-                                      <pre class="small">{{ dates }}</pre>
-                                      <pre class="small">{{ selectedPersons }}</pre-->
+                                      <pre class="small">{{ date }}</pre>
+                                      <pre class="small">{{ selectedPersons }}</pre>
+                                      <pre class="small">{{ approvals }}</pre-->
                                   </td>
                                   <td>
                                     <vc-date-picker
-                                      v-model='dates'
-                                      mode='multiple'
+                                      v-model='date'                                      
                                       is-inline                                      
                                       :available-dates='datesOpen[0]'
-                                      :attributes='attrs'
-                                    ><!--  @dayclick="handleClick" -->
-                                    </vc-date-picker>
+                                      @dayclick="handleClick"
+                                    ><!--:attributes='attrs'  @dayclick="handleClick" mode='multiple' -->
+                                    </vc-date-picker>                                    
                                   </td>
                                 </tr>
                                 <tr>
                                   <td colspan="2" align="right">
-                                    <button type="button" class="button2" v-on:click="handleClick" :disabled="isDisabled">                                    
+                                    <!--button type="button" class="button2" v-on:click="handleClick" :disabled="isDisabled">                                    
                                       Siguiente
-                                    </button>
+                                    </button-->
                                   </td>
                                 </tr>
                               </table>
@@ -154,12 +155,10 @@
                           </div>
                         </div>
                         <div class="row">
-                          <div class="col-12 pt-0" align="center">
-                            <router-link to="/solicitudes">
-                              <button class="button2">                              
-                               Volver
-                              </button>
-                            </router-link>
+                          <div class="col-12 pt-0" align="center">                            
+                            <button type="button" class="button2" v-on:click="approvalDates">                              
+                              Aprobar fechas
+                            </button>                            
                           </div>                            
                         </div>
                       </div>                                    
@@ -220,13 +219,14 @@ export default {
       selectedPersons: [],
       datesRequested: [],//[new Date(2020, 9, 19),new Date(2020, 9, 20),new Date(2020, 9, 21),new Date(2020, 9, 22),new Date(2020, 9, 23)],
       dates: [],
-      attrs: [
+      date: '',
+      /*attrs: [
         {
           highlight: 'orange',          
           //dates: [new Date(2020, 8, 28),new Date(2020, 8, 29),new Date(2020, 8, 30),new Date(2020, 9, 1)]
           dates: []
         },        
-      ],
+      ],*/
       datesOpen: [
         { 
           start: null, 
@@ -237,32 +237,39 @@ export default {
   },  
   beforeMount() { 
     this.actGetRequest(this.$route.params.id).then(() =>{
-                   this.dates.push(this.request.data.license.startDate.replace(/-/g, ',')); // Fecha inicial para aprobar
-                    this.datesOpen[0].start = this.request.data.license.startDate.replace(/-/g, ','); // Fecha inicial del permiso
-                    this.datesOpen[0].end = this.request.data.license.endDate.replace(/-/g, ','); // Fecha final del permiso
+                this.date = new Date(this.request.data.license.startDate.replace(/-/g, ',')); // Fecha inicial para aprobar
+                this.datesOpen[0].start = this.request.data.license.startDate.replace(/-/g, ','); // Fecha inicial del permiso
+                this.datesOpen[0].end = this.request.data.license.endDate.replace(/-/g, ','); // Fecha final del permiso
 
-                    // Calcula las fechas dentro del rango seleccionado en la solicitud de permiso sindical
-                    let dates = []
-                    let startDate = new Date(this.request.data.license.startDate.replace(/-/g, ','));
-                    let endDate = new Date(this.request.data.license.endDate.replace(/-/g, ','));
-                    const theDate = new Date(startDate)
-                    while (theDate <= endDate) {
-                      dates = [...dates, new Date(theDate)]
-                      theDate.setDate(theDate.getDate() + 1)
-                    }
+                // Calcula las fechas dentro del rango seleccionado en la solicitud de permiso sindical
+                let dates = []
+                let startDate = new Date(this.request.data.license.startDate.replace(/-/g, ','));
+                let endDate = new Date(this.request.data.license.endDate.replace(/-/g, ','));
+                const theDate = new Date(startDate)
+                while (theDate <= endDate) {
+                  dates = [...dates, new Date(theDate)]
+                  theDate.setDate(theDate.getDate() + 1)
+                }
 
-                    // Asigna las fechas del rango a attrs para colorear de color naranja
-                    this.attrs[0].dates = dates;
-                    this.datesRequested = dates;
-
-                    //Inicializa arrays
-                    this.employees=this.request.data.license.license_employees;
-                    this.comments=this.request.data.license.lic_comments;
-                }).catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio: "+response;
+                // Asigna las fechas del rango a attrs para colorear de color naranja                
+                dates.forEach(dates => {
+                  this.request.data.license.license_employees.forEach(colaboradores => {
+                    this.approvals.push({
+                      "sharp_id": colaboradores.sharp_id,
+                      "date": this.formatDate(dates),
+                      "status": "rejected"
+                    })
+                  });
                 });
+
+                //Inicializa arrays
+                this.employees=this.request.data.license.license_employees;
+                this.comments=this.request.data.license.lic_comments;
+            }).catch((response) => {
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message = "No se pudo conectar al servicio: "+response;
+            });
   },
   computed: {
     ...mapState("modCore", ["user"]),
@@ -298,71 +305,41 @@ export default {
       "actSaveComments"
     ]),
 
-    handleClick: function () {
-      let data = []; // para enviar parametros a axios
-      this.contPos +=1; // Contador global para recorrer las fechas solicitadas
-
-      for(let i=0; i < this.request.data.license.license_employees.length; i++){
-        if(this.selectedPersons.length > 0){ // Condiciona que al menos este seleccionado 1 o mas personas.
-          let validator = false;
-          for(let j=0; j < this.selectedPersons.length; j++){
-            if(this.request.data.license.license_employees[i].sharp_id == this.selectedPersons[j]){
-              this.approvals.push({
-                "sharp_id": this.request.data.license.license_employees[i].sharp_id,
-                "date": this.formatDate(this.dates),
-                "status": "approved"
-              });
-              validator = true;
-            }
+    handlePerson(){
+      for(let i=0; i<this.approvals.length; i++){
+        if(this.approvals[i].date == this.formatDate(this.date)){
+          this.approvals[i].status = 'rejected'; // Por defecto desaprueba todos
+          for(let j=0; j<this.selectedPersons.length; j++){
+            if(this.approvals[i].sharp_id == this.selectedPersons[j]){              
+              this.approvals[i].status = 'approved';
+            }            
           }
-          if(validator == false){
-              this.approvals.push({
-                "sharp_id": this.request.data.license.license_employees[i].sharp_id,
-                "date": this.formatDate(this.dates),
-                "status": "rejected"
-              });
-          }
-        }
-        else{ // Sino, no aprueba ese dia para ninguna persona.
-          this.approvals.push({
-                "sharp_id": this.request.data.license.license_employees[i].sharp_id,
-                "date": this.formatDate(this.dates),
-                "status": "rejected"
-              });
         }
       }
-      //alert(JSON.stringify(this.approvals));
+    },
+
+    handleClick: function (day) {
+      this.selectedPersons = [];
+      for(let i=0; i<this.approvals.length; i++){
+        if(this.approvals[i].date == day.id){          
+          if(this.approvals[i].status == 'approved'){
+            this.selectedPersons.push(this.approvals[i].sharp_id); // Selecciona los colaboradores aprobados por fecha
+          }          
+        }
+      }
+    },
+
+    approvalDates (){
+      let data = [];
+
       data[0] = this.$route.params.id;
-      data[1] = this.approvals;      
+      data[1] = this.approvals;
 
       //Envia informacion al servicio
-      this.actSaveApproval(data).then(() =>{
+      this.actSaveApproval(data).then(() =>{                  
                   
-                    this.datesOpen[0].start = this.datesRequested[this.contPos]; // habilita la nueva fecha
-                    this.datesOpen[0].end = this.datesRequested[this.contPos]; // fin
-                    this.selectedPersons = []; // limpia array de usuarios
-                    this.dates = []; // limpia array de fecha seleccionada
-                    //alert(this.datesRequested[this.contPos]);
-
-                    if(this.contPos < this.datesRequested.length){ // Controla que solo trabajen en el rango de fechas
-                      this.dates.push(this.datesRequested[this.contPos]); // crea la nueva fecha
-                      // Se asigna como nuevo para poder refrescar VUE
-                      this.attrs.push({
-                        highlight: 'green',
-                        dates: this.formatDate(this.datesRequested[this.contPos-1])
-                      });
-                      this.keyComponent = this.contPos;
-                    }
-                    else{
-                      alert("finalizó de aprobar/rechazar las fechas, por favor revisar la carta")
-                      this.isDisabled = true;
-                      this.attrs.push({
-                        highlight: 'green',
-                        dates: this.formatDate(this.datesRequested[this.contPos-1])
-                      });
-                      this.keyComponent = this.contPos;
-                    }
-                    this.approvals = []; // Limpia el arreglo para iniciar con la nueva fecha
+                  this.keyComponent += 1;
+                  alert('Los fechas quedaron actualizadas en el sistema, por favor revisar la carta')
 
                 }).catch((response) => {
                   this.error.flag = true;

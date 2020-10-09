@@ -86,11 +86,11 @@
                 <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
               </div>
               <p class="p3"><br>
-              /Lugar, Fecha/ <br>
+              /Lugar, {{dateString}} <br>
               Señores {{this.user.labor_union_admin_name}} <br>
               Sr. {{this.user.name}}<br> 
-              Asunto: Respuesta a solicitud permiso sindical de /Fecha de solicitud/ <br><br>
-              En atención a su solicitud de permisos sindicales /ID Solicitud/, la Empresa 
+              Asunto: Respuesta a solicitud permiso sindical del {{fechaSol}} <br><br>
+              En atención a su solicitud de permiso sindical numero: {{id}}, la Empresa 
               respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo 
               la legislación vigente y la Jurisprudencia de la Corte Constitucional, y 
               entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos 
@@ -185,7 +185,7 @@ export default {
   props: {
     id: {
       type: String
-    },    
+    },
   },
   name: "TemplateLetter",
   components: {  },
@@ -205,6 +205,7 @@ export default {
       template: {
           data: "",
         },
+      date: new Date(),
       bp: '',
       fechaSol: '',
       fechaIni: '',
@@ -240,6 +241,12 @@ export default {
     ...mapState("modCore", ["user"]),
     ...mapState("modEditLetter", ["template"]),
     ...mapState("modRequest", ["request","loading"]),
+
+    dateString: function(){
+      return new Date(this.date.getTime() - (this.date.getTimezoneOffset() * 60000 ))
+              .toISOString()
+              .split("T")[0];
+    },
   },
   methods: {
     ...mapActions("modEditLetter", [

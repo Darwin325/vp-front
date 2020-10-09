@@ -127,6 +127,9 @@
                 </tr>
               </template>
             </datatable>
+            <div class="col-12 col-md-6 cont-pagintation">
+              <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
+            </div>
 
             <div class="cont-no-data" v-show="datatable.rows.length <= 0">
               <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
@@ -137,14 +140,14 @@
         </div>
         <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
         <!-- .col-12 -->
-        <div class="col-12 col-md-6 text-left cont-pagintation">
+        <!--div class="col-12 col-md-6 text-left cont-pagintation">
           <p
             class="text-1"
           >Mostrando {{datatable.page}} - {{datatable.perPage}} de {{countAllDemands}} Solicitudes</p>
-        </div>
+        </div-->
         <!-- .col -->
-        <div class="col-12 col-md-6 cont-pagintation text-left text-md-right">
-          <datatable-pager v-model="datatable.page" type="abbreviated"></datatable-pager>
+        <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
+          <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
         </div>
       </div>
       <!-- .row -->
@@ -177,7 +180,7 @@ export default {
       },
       datatable: {
         filter: "",
-        perPage: 10,
+        perPage: 9,
         page: 1,
         columns: [
           {
@@ -500,13 +503,13 @@ export default {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
       //this.$router.push({ path: '/details/:recordId' })
-      if(this.user.core_role_id == '1'){
+      if(this.user.core_role_id == '1'){ // Rol Solicitante
         this.$router.push({ path: '/consulrequest/'+row.id })
       }
-      if(this.user.core_role_id == '2'){
+      if(this.user.core_role_id == '2'){ // Rol aprobador Tiquetes
         this.$router.push({ path: '/approverTks/'+row.id })
       }
-      if(this.user.core_role_id == '3'){
+      if(this.user.core_role_id == '3'){ // Rol aprobador solicitud
         this.$router.push({ path: '/approverSol/'+row.id })
       }
     }
