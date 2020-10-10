@@ -96,7 +96,7 @@
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               <b-card-text>
-                                <div v-show="addTks == false">
+                                <div v-show="addTks == true">
                                   <div class="row pt-4">                 
                                     <div class="col-4">
                                       <p class="p1">Solicitud de tiquetes:</p>
@@ -152,14 +152,14 @@
                                         <button 
                                           type="button"
                                           class="button3 default"
-                                          v-on:click="addTks = true">
-                                          Ver informacion de tiquetes
+                                          v-on:click="addTks = false">
+                                          Volver
                                         </button>
                                       </p>
                                     </div> 
                                   </div>
                                 </div>
-                                <div v-show="addTks == true">
+                                <div v-show="addTks == false">
                                   <div class="row">
                                     <b-table 
                                       :items="filas" 
@@ -200,8 +200,8 @@
                                         <button 
                                           type="button"
                                           class="button3 default"
-                                          v-on:click="addTks = false">
-                                          Volver
+                                          v-on:click="addTks = true">
+                                          + Solicitar tiquetes
                                         </button>
                                       </p>
                                     </div> 
@@ -343,17 +343,8 @@ export default {
       contPos: 0,
       addTks : false,
       approvals: [],
-      selectedPersons: [],
-      //datesRequested: [new Date(2020, 8, 28),new Date(2020, 8, 29),new Date(2020, 8, 30),new Date(2020, 9, 1)],
+      selectedPersons: [],      
       dates: [],
-      attrs: [
-        {
-          highlight: 'orange',          
-          //dates: [new Date(2020, 8, 28),new Date(2020, 8, 29),new Date(2020, 8, 30),new Date(2020, 9, 1)]
-          dates: []
-        },        
-      ],
-
       datesOpen: [
         { 
           start: null, 

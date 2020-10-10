@@ -1,5 +1,5 @@
 const permisos = 'http://permisos-sindicalesdev.52.248.91.44.nip.io';
-//const permisos = 'https://api.embajadores.com.co';
+//const permisos = 'http://c34a286b5f88.ngrok.io';
 //const permisos = 'http://localhost:8000';
 
 export default {
