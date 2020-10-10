@@ -180,15 +180,25 @@
                                     class="form-control" 
                                     required>
                                   </div>
-                                  <div class="col-4 mb-md-5">                                    
+                                  <div class="col-4 mb-md-5">
                                     <input type="text"
                                     v-model="horaRegreso" 
-                                    placeholder="00:00pm - 00:0pm" 
+                                    placeholder="00:00pm - 00:00pm" 
                                     class="form-control" 
                                     required>
                                   </div>
-                                </div>                                
-                              <!--/b-card-text-->                  
+                                </div>  
+                                <div class="row">
+                                  <div class="col-12 text-center">                                    
+                                    <small v-show="diffDate > 0 && diffDate <= 14">
+                                      <b-alert show variant="danger">
+                                        ATENCIÓN: Estás solicitando un tiquete nacional / Internacional con menos
+                                        de 14 días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                      </b-alert>
+                                    </small>
+                                  </div>
+                                </div>
+                              <!--/b-card-text-->
                             </b-card-body>
                           </b-collapse>
                         
@@ -208,10 +218,10 @@
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               <b-card-text>
-                                <div class="row">                 
+                                <div class="row">
                                   <div class="col-4 ml-0 mr-0">
                                     <p class="p1">Colaboradores</p>
-                                    <v-select 
+                                    <v-select
                                       class="style-filter"
                                       label="name"
                                       taggable
@@ -374,6 +384,7 @@ export default {
       viaticos: false,
       infoAdicional: '',
       trabajadores: [],
+      date: new Date(),
     };
   },
   beforeMount() {
@@ -384,8 +395,15 @@ export default {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest",["bps","workers"]), //Inicializa los Business Partners
 
-    fechaFin2: function() { 
+    fechaFin2: function() {
       return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
+    },
+
+    diffDate: function(){
+      let currentDay = new Date();
+      let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : new Date();
+      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
+      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
     }
   },
   methods:{
@@ -442,6 +460,18 @@ export default {
         alert('Existen campos sin diligenciar')
       }
     },
+    formatDate(date) {
+      var d = new Date(date),
+      month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate(),
+      year = d.getFullYear();
+
+      if (month.length < 2) 
+        month = '0' + month;
+      if (day.length < 2) 
+        day = '0' + day;
+      return [year, month, day].join('-');
+    },    
   }  
 };
 </script>

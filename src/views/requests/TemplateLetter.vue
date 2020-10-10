@@ -37,7 +37,6 @@
                 <b class="p1">{{infoAdicional}}</b><br><br>
                 Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
                 Cordialmente,
-
               </p>
             </div>
           </div>

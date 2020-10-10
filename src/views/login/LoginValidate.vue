@@ -12,7 +12,7 @@
           class="form-control"
           id="inputCedula"
           aria-describedby="numberHelp"
-          required="required"
+          required
           placeholder="123456789"
         />
       </div>
@@ -23,7 +23,7 @@
           v-model="login.password"
           class="form-control"
           id="inputPassword"
-          required="required"
+          required
           autocomplete="off"
           placeholder="Contraseña"
         />
@@ -105,7 +105,7 @@ export default {
           font-size: 12px;
         }
 
-        input[type="email"],
+        input[type="number"],
         input[type="password"] {
           height: 36px;
           border: 0;
