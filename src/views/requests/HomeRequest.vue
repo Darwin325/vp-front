@@ -244,13 +244,13 @@
                                     </div>
                                     <div v-for="colaborador in colaboradores" :key="colaborador.id">
                                       <div class="row" align="left">                                      
-                                        <div class="col-4 ml-0 mr-0">
+                                        <div class="col-4 ml-5 mr-0">
                                           <p class="p2">{{colaborador.sharp_id}}</p>
                                         </div>
-                                        <div class="col-4 ml-0 mr-0">
+                                        <div class="col-4 ml-5 mr-0">
                                           <p class="p2">{{colaborador.city}}</p>
                                         </div>
-                                        <div class="col-4 ml-0 mr-0">
+                                        <div class="col-4 ml-5 mr-0">
                                           <p class="p2">{{ciudadActividad}}</p>
                                         </div>
                                       </div>                                      
