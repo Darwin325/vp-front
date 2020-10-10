@@ -371,7 +371,7 @@ export default {
       },
       bp: '',
       unDiaPermiso: '',
-      fechaIni: '',
+      fechaIni: null,
       fechaFin: '',
       motivoPermiso: '',
       ciudadActividad: '',      
@@ -383,8 +383,7 @@ export default {
       type: 'Nacional',
       viaticos: false,
       infoAdicional: '',
-      trabajadores: [],
-      date: new Date(),
+      trabajadores: [],      
     };
   },
   beforeMount() {
@@ -401,7 +400,7 @@ export default {
 
     diffDate: function(){
       let currentDay = new Date();
-      let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : new Date();
+      let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
     }
