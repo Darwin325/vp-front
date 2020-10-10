@@ -55,8 +55,11 @@ export default {
     }
   },
   computed: {
-    ...mapState("modCore", ["user"]),
-  }
+    ...mapState("modCore", ["user"]),   
+    /*...mapState({
+      user: (state) => state.modCore.user,
+    }),*/
+  },
 };
 </script>
 
@@ -66,11 +69,19 @@ export default {
   background-color: #1c6776;
   border-radius: 5px 5px 0 0;
   color: #ffffff;
-  position: fixed;
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
   z-index: 50;
   bottom: 0;
   left: 0;
   height: 50px;
+
+  /*.sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+  }*/
 
   .cont-frist-icon {
     font-size: 40px;
@@ -124,7 +135,7 @@ export default {
   @media (min-width: 992px) {
     width: 86px;
     height: calc(100vh - 30px);
-    position: relative;
+    position: sticky;
     border-radius: 5px;
   }
 }

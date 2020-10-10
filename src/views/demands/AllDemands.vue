@@ -140,11 +140,11 @@
         </div>
         <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
         <!-- .col-12 -->
-        <!--div class="col-12 col-md-6 text-left cont-pagintation">
+        <div class="col-12 col-md-6 text-left cont-pagintation">
           <p
             class="text-1"
           >Mostrando {{datatable.page}} - {{datatable.perPage}} de {{countAllDemands}} Solicitudes</p>
-        </div-->
+        </div>
         <!-- .col -->
         <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
           <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
