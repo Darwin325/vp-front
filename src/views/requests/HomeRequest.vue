@@ -244,13 +244,13 @@
                                     </div>
                                     <div v-for="colaborador in colaboradores" :key="colaborador.id">
                                       <div class="row" align="left">                                      
-                                        <div class="col-4 ml-5 mr-0">
+                                        <div class="col-4 ml-0 mr-0">
                                           <p class="p2">{{colaborador.sharp_id}}</p>
                                         </div>
-                                        <div class="col-4 ml-5 mr-0">
+                                        <div class="col-4 ml-0 mr-0">
                                           <p class="p2">{{colaborador.city}}</p>
                                         </div>
-                                        <div class="col-4 ml-5 mr-0">
+                                        <div class="col-4 ml-0 mr-0">
                                           <p class="p2">{{ciudadActividad}}</p>
                                         </div>
                                       </div>                                      
@@ -424,7 +424,7 @@ export default {
           information.push({
             "sharp_id" : this.colaboradores[i].sharp_id,
             "type" : this.type,
-            "origin" : this.colaboradores[i].city,
+            "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : "Demo",
             "destination" : this.ciudadActividad,
             "departureTime" : this.horaIda,
             "returnTime" : this.horaRegreso,

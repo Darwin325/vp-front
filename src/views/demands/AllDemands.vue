@@ -477,7 +477,7 @@ export default {
             text: "Aprobado",
           }
         }
-        if(this.demands.data[i].status == "hold"){
+        if(this.demands.data[i].status == "pending"){
           statusRequest[i] = {
             icon: "circle-clock",
             text: "Pendiente",

@@ -322,11 +322,11 @@ export default {
           "id": i, 
           "Colaboradores": this.request.data.license.license_employees[i].core_employee.name,
           "Origen": this.request.data.license.license_employees[i].ticket.origin,
-          "Tiquetes": this.request.data.license.license_employees[i].ticket_id,          
+          "Tiquetes": this.request.data.license.license_employees[i].ticket_id,
           "estado": this.request.data.license.license_employees[i].ticket.status,
           "archivo": this.request.data.license.license_employees[i].ticket.image
         });
-        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "hold") ? false : true;
+        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "pending") ? false : true;
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }
     },
@@ -334,15 +334,17 @@ export default {
     approveTkt(row){
       //alert(JSON.stringify(row));      
       let data = [];
-      let estadoActual = "";      
-      estadoActual = (this.listApproveTkt[row.item.id] == true) ? "approved" : "hold";
+      let estadoActual = "";
+      let msjEstado = "";
+      estadoActual = (this.listApproveTkt[row.item.id] == true) ? "approved" : "rejected";
+      msjEstado = (estadoActual == "approved" ) ? "Aprobado" : "Rechazado";
       data[0] = row.item.Tiquetes;
       data[1] = {status:estadoActual};
 
       this.actSaveTktApproval(data).then(() =>{
                   this.success.flag = true;
                   this.success.class = "is-valid";
-                  this.success.message = "El tiquete de: "+row.item.Colaboradores+" quedó actualizado";
+                  this.success.message = "El tiquete de: "+row.item.Colaboradores+" quedó "+msjEstado;
                   //his.listFilesTkt[row.item.id] = "";
                 }).catch((response) => {
                   this.error.flag = true;

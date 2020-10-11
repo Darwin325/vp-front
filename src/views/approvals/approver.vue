@@ -276,7 +276,7 @@ export default {
     ...mapState("modRequest", ["request","loading"]),
     ...mapState("modApproval", ["loadingApproval"]),
     
-    checkAll: {
+    /*checkAll: {
       get: function (){
         //alert("entro get")
         return this.employees ? this.selectedPersons.length == this.employees.length :false;
@@ -291,7 +291,7 @@ export default {
         }
         this.selectedPersons = checked;
       }
-    }
+    }*/
     /*mostrar: function () {
       alert(JSON.stringify(this.approvals));
     },*/
