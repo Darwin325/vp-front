@@ -190,10 +190,16 @@
                                 </div>  
                                 <div class="row">
                                   <div class="col-12 text-center">                                    
-                                    <small v-show="diffDate > 0 && diffDate <= 14">
+                                    <small v-show="diffDate > 0 && diffDate <= 14 && ticket == true && type == 'Nacional'">
                                       <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete nacional / Internacional con menos
+                                        ATENCIÓN: Estás solicitando un tiquete nacional con menos
                                         de 14 días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                      </b-alert>
+                                    </small>
+                                    <small v-show="diffDate > 0 && diffDate <= 21 && ticket == true && type == 'Internacional'">
+                                      <b-alert show variant="danger">
+                                        ATENCIÓN: Estás solicitando un tiquete Internacional con menos
+                                        de 21 días de anticipación, esto puede impactar la aprobación de tu solicitud.
                                       </b-alert>
                                     </small>
                                   </div>
@@ -219,7 +225,7 @@
                             <b-card-body>
                               <b-card-text>
                                 <div class="row">
-                                  <div class="col-4 ml-0 mr-0">
+                                  <div class="col-6 ml-0 mr-0">
                                     <p class="p1">Colaboradores</p>
                                     <v-select
                                       class="style-filter"
@@ -230,7 +236,7 @@
                                       v-model="colaboradores"                                      
                                     />
                                   </div>
-                                  <div class="col-8 ml-0 mr-0">
+                                  <div class="col-6 ml-0 mr-0">
                                     <div class="row" align="center">                                      
                                       <div class="col-4 ml-0 mr-0">
                                         <p class="p1">ID Sharp</p>
@@ -329,6 +335,8 @@
                 :motivoPermiso= "motivoPermiso"
                 :colaboradores = "colaboradores"
                 :infoAdicional = "infoAdicional"
+                :ciudadActividad = "ciudadActividad"
+                :tiquetes= "ticket"
               >
               </TemplateLetter>
             </div>
@@ -413,51 +421,56 @@ export default {
     ]),
 
     async SendRequest() {
-      
-      if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 && this.infoAdicional){        
-        let data = null;
-        let information = [];
-        this.error.flag = false;
-        this.error.class = "";
+      if(this.fechaIni < this.fechaFin){
+        if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 && this.infoAdicional){
+          let data = null;
+          let information = [];
+          this.error.flag = false;
+          this.error.class = "";
 
-        for(let i=0; i<this.colaboradores.length; i++){
-          information.push({
-            "sharp_id" : this.colaboradores[i].sharp_id,
-            "type" : this.type,
-            "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : "Demo",
-            "destination" : this.ciudadActividad,
-            "departureTime" : this.horaIda,
-            "returnTime" : this.horaRegreso,
-            "viaticReminder" : this.viaticos
-          })
-        }
-        data = {'businessPartner_id': this.bp.id, 
-                'startDate': this.fechaIni,
-                'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
-                'reason': this.motivoPermiso,
-                'additionalInfo': this.infoAdicional,
-                "tickets" : this.ticket,
-                'information': information
-              };
-        //alert(JSON.stringify(data));      
-        
-        let response = await this.actSaveRequest(data);
-        //console.log("Respuesta de API: "+JSON.stringify(response));
-        //console.log(response.message);
-        if (response.message == true) {
-          //this.$refs['my-modal'].show();
-          alert('La solicitud se envio con exito');
-          this.$router.push({ path: '/solicitudes' });
-        }     
+          for(let i=0; i<this.colaboradores.length; i++){
+            information.push({
+              "sharp_id" : this.colaboradores[i].sharp_id,
+              "type" : this.type,
+              "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : "Demo",
+              "destination" : this.ciudadActividad,
+              "departureTime" : this.horaIda,
+              "returnTime" : this.horaRegreso,
+              "viaticReminder" : this.viaticos
+            })
+          }
+          data = {'businessPartner_id': this.bp.id, 
+                  'startDate': this.fechaIni,
+                  'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
+                  'reason': this.motivoPermiso,
+                  'additionalInfo': this.infoAdicional,
+                  "tickets" : this.ticket,
+                  'information': information
+                };
+          //alert(JSON.stringify(data));      
+          
+          let response = await this.actSaveRequest(data);
+          //console.log("Respuesta de API: "+JSON.stringify(response));
+          //console.log(response.message);
+          if (response.message == true) {
+            //this.$refs['my-modal'].show();
+            alert('La solicitud se envio con exito');
+            this.$router.push({ path: '/solicitudes' });
+          }     
+          else{
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "Los datos no se guardaron correctamente: "+JSON.stringify(response);        
+          }
+        }            
         else{
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message = "Los datos no se guardaron correctamente: "+JSON.stringify(response);        
+          alert('Existen campos sin diligenciar')
         }
-      }            
+      }  
       else{
-        alert('Existen campos sin diligenciar')
+        alert('La fecha Inicial no puede ser menor a la fecha Final.')
       }
+
     },
     formatDate(date) {
       var d = new Date(date),

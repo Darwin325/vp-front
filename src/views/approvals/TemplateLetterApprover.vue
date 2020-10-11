@@ -1,0 +1,291 @@
+<template>
+  <div id="page-letter-request" class="d-flex">
+    <div class="layout-content container-fluid d-flex">
+      <!--HeadingUser  h-100 scrollable flex-shrink-0" style="max-height: 85vh/-->
+      <div class="page-letter-request py-3">
+        <div class="container" style="border:1px solid #cecece;">
+          <b-tabs content-class="mt-3">
+          <b-tab title="Permiso">
+          <div class="row">
+            <div class="col-12">
+              <img align="center" width="420" height="100" 
+                :src="serverPath+'/'+this.request.data.license.template.header_img"
+              >
+            </div> 
+          </div>
+          <div v-if="loading" id="loader"></div>
+          <div v-else class="row">            
+            <div class="col-12">
+              <p class="p3"><br>
+                <i>/Ciudad/</i>, <b class="p1">{{fechaSol}}</b><br>
+                Sres.<br>
+                Bavaria S.A<br>                
+                <b class="p1">{{bp}}</b><br>
+                <i>Business Partner</i><br>
+                <br>
+                Ref: Permisos Sindicales<br>
+                <br>
+                Cordial saludo,<br>
+                <b class="p1">{{this.user.name}}, {{this.user.position}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
+                ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
+                <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
+                los siguientes socios:<br><br>                
+                <b class="p1">
+                  <span v-for="item in colaboradores" :key="item.core_employee.sharp_id">
+                    {{ item.core_employee.name }},
+                  </span>
+                </b>
+                <br><br>
+                {{template.data.legalContext}}<br><br>
+                <b class="p1">{{infoAdicional}}</b><br><br>
+                Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
+                Cordialmente.
+
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <img align="center" width="150" height="50" 
+                :src="serverPath+'/'+this.request.data.license.template.signature1"
+              >
+            </div>
+            <div class="col-6">
+              <img align="center" width="150" height="50" 
+                :src="serverPath+'/'+this.request.data.license.template.signature2"
+              >
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <p class="p3">{{this.request.data.license.template.name1}}</p>
+            </div>
+            <div class="col-6">
+              <p class="p3">{{this.request.data.license.template.name2}}</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <p class="p3">{{this.request.data.license.template.position1}}</p>
+            </div>
+            <div class="col-6">
+              <p class="p3">{{this.request.data.license.template.position2}}</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12">
+              <img align="center" width="520" height="100" 
+              :src="serverPath+'/'+this.request.data.license.template.footer_img"
+              >
+            </div>
+          </div>
+          </b-tab>
+          <b-tab title="Aprobación" active>
+            <div class="row">
+              <div class="col-12">
+                <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
+              </div>
+              <p class="p3"><br>
+              /Lugar, {{dateString}} <br>
+              Señores {{this.user.labor_union_admin_name}} <br>
+              Sr. {{this.user.name}}<br> 
+              Asunto: Respuesta a solicitud permiso sindical del {{fechaSol}} <br><br>
+              En atención a su solicitud de permiso sindical numero: {{id}}, la Empresa 
+              respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo 
+              la legislación vigente y la Jurisprudencia de la Corte Constitucional, y 
+              entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos 
+              bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
+              ejercicio de su actividad sindical, se han aprobado tal y como se indica a continuación:<br><br>
+              
+              <table border="1" width="100%">
+                <tr align="center" bgcolor="#c4c4c4">
+                  <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
+                </tr>
+                <tr v-for="colaborador in approvals" :key="colaborador.sharp_id" align="center">
+                  <td>
+                    
+                  </td>
+                  <td>
+                    {{colaborador.sharp_id}}
+                  </td>
+                  <td>
+                    
+                  </td>
+                  <td>
+                    
+                  </td>
+                  <td>
+                    <!--span v-for="itemDaysA in approvals"
+                      v-bind:key="itemDaysA.sharp_id"-->
+                    <span style="display: inline-block;" v-if="colaborador.status == 'approved'" 
+                    class="p1">
+                      {{ colaborador.date.substring(8,10) }}, 
+                      de {{monthNames[colaborador.date.substring(5,7)]}}
+                    </span>
+                    <!--/span-->
+                    <!--span v-show="colaborador.status != 'rejected'">
+                      
+                    </span-->
+                  </td>
+                  <td bgcolor="#b9d09a">
+                    <b class="p1">APROBADOS</b>
+                  </td>
+                </tr>
+              </table>
+              <br>Por necesidades de la operación no es posible otorgar los siguientes permisos:<br><br>
+              <table border="1" width="100%">
+                <tr align="center" bgcolor="#c4c4c4">
+                  <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
+                </tr>
+                <tr v-for="colaborador in approvals" :key="colaborador.sharp_id" align="center">
+                  <td>
+                   
+                  </td>
+                  <td>
+                    {{colaborador.sharp_id}}
+                  </td>
+                  <td>
+                   
+                  </td>
+                  <td>
+                   
+                  </td>
+                  <td>
+                    <!--span v-for="itemDaysR in colaborador.days"
+                      v-bind:key="itemDaysR.id"-->
+                        <span v-if="colaborador.status == 'rejected'">
+                            {{ colaborador.date.substring(8,10) }},
+                            de {{monthNames[colaborador.date.substring(5,7)]}}
+                        </span>
+                    <!--/span-->
+                    <!--span v-show="colaborador.date.status != 'approved'">
+                      
+                    </span-->
+                  </td>
+                  <td bgcolor="#edabab">
+                    <b class="p1">RECHAZADO</b>
+                  </td>
+                </tr>
+              </table>
+            </p>
+            </div>
+          </b-tab>
+        </b-tabs>
+        </div>
+      <!-- .layout-content -->
+      </div>
+    </div>
+  </div>
+  <!-- #page-request -->
+</template>
+
+<script>
+import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
+
+export default {
+  props: {
+    id: {
+      type: String
+    },
+    approvals: {
+      type: Object
+    },
+  },
+  name: "TemplateLetterApproval",
+  components: {  },
+  data() {
+    return {
+      serverPath: serverConfig.permisosURL,
+      error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+      success: {
+        flag: false,
+        class: "", //is-valid
+        message: "",
+      },
+      template: {
+          data: "",
+        },
+      date: new Date(),
+      bp: '',
+      fechaSol: '',
+      fechaIni: '',
+      fechaFin: '',
+      motivoPermiso: '',
+      colaboradores: '',
+      infoAdicional: '',
+      monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+    };
+  },
+  beforeMount() {
+    //this.actGetTemplate();
+     
+    this.actGetRequest(this.$route.params.id).then(() =>{
+                  this.fechaSol = this.request.data.license.created_at.substring(0,10)
+                  this.bp = this.request.data.license.businessPartner_id;
+                  this.fechaIni = this.request.data.license.startDate;
+                  this.fechaFin = this.request.data.license.endDate;
+                  this.motivoPermiso = this.request.data.license.reason;
+                  this.colaboradores = this.request.data.license.license_employees;
+                  this.infoAdicional = this.request.data.license.additionalInfo;
+                  this.template.data = this.request.data.license.labor_union.template;
+                    
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "No se pudo conectar al servicio: "+response;
+                });
+  
+  }, 
+  computed: {
+    ...mapState("modCore", ["user"]),
+    ...mapState("modEditLetter", ["template"]),
+    ...mapState("modRequest", ["request","loading"]),
+
+    dateString: function(){
+      return new Date(this.date.getTime() - (this.date.getTimezoneOffset() * 60000 ))
+              .toISOString()
+              .split("T")[0];
+    },
+  },
+  methods: {
+    ...mapActions("modEditLetter", [
+      "actGetTemplate",
+    ]),
+    ...mapActions("modRequest", [
+    "actGetRequest",
+    ]),
+  },
+};
+</script>
+
+<style lang="scss">
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+.page-letter-request {
+  .p2 {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: bold;
+    font-size: 10px;
+    line-height: 16px;
+    color: #303030;
+    padding-left: 5%;
+    text-align: right;
+    vertical-align: bottom;
+    text-decoration: underline;
+  }
+  .p3 {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 18px;
+    color: #454545;
+  }
+}
+</style>

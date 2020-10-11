@@ -114,6 +114,7 @@
               :filter="datatable.filter"
               :per-page="datatable.perPage"
               :page="datatable.page"
+              sort="id:desc"
             >
               <template scope="{ row, columns }">
                 <tr @click="funcion(row)">
@@ -187,6 +188,8 @@ export default {
             label: "ID Solicitud",
             field: "id",
             align: "center",
+            sortable: true,
+            interpolate: true,
             headerClass: "theading",
             /*representedAs: ({ idBase }) =>
               `<a href="/${idBase.link}">${idBase.id}</a>`,

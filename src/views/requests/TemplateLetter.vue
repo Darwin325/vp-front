@@ -3,13 +3,13 @@
     <div class="layout-content container-fluid">
       <!--HeadingUser /-->      
       <div class="page-letter-request py-3">
-        <div class="container">                      
+        <div class="container" style="border:1px solid #cecece;">                      
           <div class="row">
             <div class="col-12">
-              <img align="center" width="520" height="100" 
+              <img align="center" width="475" height="100" 
                 :src="serverPath+'/'+template.data.header_img"
               >
-            </div> 
+            </div>
           </div>
           <div class="row">
             <div class="col-12">
@@ -32,7 +32,11 @@
                     {{ item.name }},
                   </span>
                 </b>
-                <br><br>
+                <span v-show="tiquetes">
+                  <br><br>
+                  De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.ciudadActividad}}.</b>
+                  <br><br>
+                </span>
                 {{template.data.legalContext}}<br><br>
                 <b class="p1">{{infoAdicional}}</b><br><br>
                 Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
@@ -70,7 +74,7 @@
           </div>
           <div class="row">
             <div class="col-12">
-              <img align="center" width="520" height="100" 
+              <img align="center" width="475" height="100" 
               :src="serverPath+'/'+template.data.footer_img"
               >
             </div>
@@ -106,7 +110,13 @@ export default {
     },
     infoAdicional:{
       type: String
-    }
+    },
+    tiquetes: {
+      type: String
+    },
+    ciudadActividad: {
+      type: String
+    },
   },
   name: "TemplateLetter",
   components: {  },
