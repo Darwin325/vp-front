@@ -52,24 +52,12 @@
                   <div class="row">
                     <div class="col-5 mb-md-0">
                       <p class="title-3 text-left">
-                        <input 
-                        class="mycheck" 
-                        type="checkbox" 
-                        v-model="tiquetes">
                         Tiquetes
                       </p>
                       <p class="title-3 text-left">
-                        <input 
-                        class="mycheck" 
-                        type="checkbox" 
-                        v-model="aprobacion">
                         Aprobación permiso sindical
                       </p>
-                       <p class="title-3 text-left">
-                         <input 
-                        class="mycheck" 
-                        type="checkbox" 
-                        v-model="permiso">
+                       <p class="title-3 text-left">                        
                         Solicitud permiso sindical
                       </p>
                     </div>  
@@ -79,26 +67,34 @@
                         {{this.statusTicket}}
                       </p>
                       <p class="title-3 text-left">
+                        -
+                      </p>
+                      <p class="title-3 text-left">
                         <img v-bind:src="require('@/assets/images/icons/'+this.iconSol)">
                         {{this.statusSolicitud}}
-                      </p>
-                       <p class="title-3 text-left">
-                        
                       </p>
                     </div>
                     <div class="col-4 mb-md-0">
                      <p class="title-3 text-left">
-                        <img class="logoImg" src="@/assets/images/icons/download.svg">
-                        Descargar
+                        <a :href="serverPath+'/'+this.tktFile" target="_blank" download>
+                          <img class="logoImg" src="@/assets/images/icons/download.svg">
+                          Descargar
+                        </a>
+                      </p> 
+                      <p class="title-3 text-left">
+                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id" target="_blank" download>
+                          <!--img class="logoImg" src="@/assets/images/icons/print.svg"-->
+                          <img class="logoImg" src="@/assets/images/icons/download.svg">
+                          Descargar
+                        </a>
                       </p>
                       <p class="title-3 text-left">
-                        <img class="logoImg" src="@/assets/images/icons/print.svg">
-                        Imprimir
-                      </p>
-                       <p class="title-3 text-left">
-                         <img class="logoImg" src="@/assets/images/icons/mail.svg">
-                        Enviar por correo
-                      </p>
+                        <a :href="serverPath+'/licensePDF/'+this.$route.params.id" target="_blank" download>                        
+                          <!--img class="logoImg" src="@/assets/images/icons/mail.svg"-->
+                          <img class="logoImg" src="@/assets/images/icons/download.svg">
+                          Descargar                        
+                        </a>
+                      </p>                      
                     </div>
                   </div>
                   <div class="row">
@@ -116,7 +112,7 @@
                             <th class="td1">Recuerda que debes legalizar tu permiso mediante SAM portal y tus viáticos mediante MOBILEXPENSE.</th>                        
                           </tr>
                           <tr>
-                            <td class="td1"><b>ID Sharp: 30305689 - <u>Copiar</u></b></td>                        
+                            <td class="td1"><b>ID Sharp: {{this.sharp_id}} - <u>Copiar</u></b></td>                        
                           </tr>
                           <tr>
                             <td class="td1"><img class="logoImg" src="@/assets/images/icons/sam.svg"> - <img class="logoImg" src="@/assets/images/icons/mobilexpense.svg"></td>
@@ -168,16 +164,25 @@ export default {
       tiquetes: false,
       permiso: false,
       aprobacion: false,
+      tktFile: "",
+      sharp_id: "",
     };
   },
   beforeMount() {     
-    this.actGetRequestFree(this.$route.params.id).then(() =>{                  
-                let cont = 0;
+    this.actGetRequestFree(this.$route.params.id).then(() =>{
+
+              this.statusSolicitud = 'Aprobado';
+              this.iconSol = "circle-check.svg";
+              //this.statusTicket: 'Aprobado',
+              //this.iconTkt: 'circle-check.svg',
+
+
+                //let cont = 0;
                 let cont2 = 0;
                 for(let i=0; i<this.requestFree.data.license_employees.length; i++){                  
                   if(this.requestFree.data.license_employees[i].core_employee.cc == this.$route.params.cc){
-                    for(let j=0; j<this.requestFree.data.license_employees[i].days.length; j++){
-                      //Solicitud
+                    //for(let j=0; j<this.requestFree.data.license_employees[i].days.length; j++){
+                      /*Solicitud
                       if(this.requestFree.data.license_employees[i].days[j] == 'approved'){
                         this.statusSolicitud = 'Aprobado';
                         this.iconSol = "circle-check.svg";
@@ -186,18 +191,20 @@ export default {
                       else if(cont == 0){
                         this.statusSolicitud = 'No Aprobado';
                         this.iconSol = "circle-clock.svg";
-                      }
+                      }*/
                       // Tiquetes
-                      if(this.requestFree.data.license_employees[i].ticket == 'approved'){
-                        this.statusTicket = 'Aprobado';
-                        this.iconTkt = "circle-check.svg";
-                        cont2 = 1;
-                      }
-                      else if(cont2 == 0){
-                        this.statusTicket = 'No Aprobado';
-                        this.iconTkt = "circle-clock.svg";
-                      }
+                    if(this.requestFree.data.license_employees[i].ticket.status == 'approved'){
+                      this.statusTicket = 'Aprobado';
+                      this.iconTkt = "circle-check.svg";
+                      cont2 = 1;
                     }
+                    else if(cont2 == 0){
+                      this.statusTicket = 'No Aprobado';
+                      this.iconTkt = "circle-clock.svg";
+                    }
+                    //}
+                    this.tktFile = this.requestFree.data.license_employees[i].ticket.image;
+                    this.sharp_id = this.requestFree.data.license_employees[i].core_employee.sharp_id;
                   }
                 }
                     

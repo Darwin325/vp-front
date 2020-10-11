@@ -166,9 +166,10 @@
               </div>            
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <TemplateLetter 
+              <TemplateLetterApprover 
                 :key="keyComponent"
                 :id = "this.$route.params.id"
+                :approvals = "this.approvals"
               />
             </div>
           <!-- .col -->
@@ -183,16 +184,16 @@
 </template>
 
 <script>
-import TemplateLetter from "./TemplateLetter.vue";
+import TemplateLetterApprover from "./TemplateLetterApprover.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
-  name: "HomeApproval",
+  name: "Approval",
   components: {
     MainBarMenu,
-    TemplateLetter,
+    TemplateLetterApprover,
   },
   data() {
     return {

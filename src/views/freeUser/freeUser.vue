@@ -4,10 +4,10 @@
       <div class="container">
         <div class="row">
           <div class="col-12 col-md-6 col-lg-12 col-xl-12">           
-            <div class="cont-freeUser-text d-flex flex-column justify-content-around mt-0 mt-md-5">
+            <div class="cont-freeUser-text d-flex flex-column justify-content-around mt-5 mt-md-5">
               <div class="cont-title">
                 <p class="title-1 mb-0">¡Bienvenido a tu Virtual Partner!</p>
-                <p class="title-2 mb-0">{{this.requestsFree.data[0].core_employee.name}}</p>
+                <p class="title-1 mb-0"><b>{{this.requestsFree.data[0].core_employee.name}}</b></p>
                 <p
                   class="desc mt-5 pr-0 pr-md-5"
                 >Selecciona una solicitud para ver su detalle</p>
@@ -15,19 +15,31 @@
               <div v-if="loading" id="loader"></div>
               <div v-else>
               <!-- .cont-title -->                
-                <b-table 
+                <b-table
+                  id="my-table"
                   :items="filas" 
                   :fields="campos" 
                   :bordered="bordered" 
+                  :current-page="currentPage"
+                  :per-page="perPage"
                   hover                    
                   @row-clicked="selected">                  
                   
-                </b-table>                
-                  
+                </b-table>
+                <b-pagination
+                  v-model="currentPage"
+                  :total-rows="rows"
+                  :per-page="perPage"
+                  aria-controls="my-table"
+                  align="center"
+                ></b-pagination>                
+
+                <router-link to="/">  
                   <button class="button1">
-                    <img class="img1" src="@/assets/images/icons/exitWhite.svg">
-                  Salir
-                </button>
+                      <img class="img1" src="@/assets/images/icons/exitWhite.svg">
+                    Volver
+                  </button>
+                </router-link>
               </div>
               <div class="footer1">
                 <p class="p1">Powered</p>
@@ -67,10 +79,12 @@ export default {
         { key: 'idSol', label:'ID de la solicitud', class: 'text-left'  }, 
         { key: 'fechaSol', label: 'Fecha de la solicitud', class: 'text-center'   }, 
         { key: 'fechaPer', label: 'Fechas del permiso', class: 'text-center'  }, 
-        { key: 'esatado', label: 'Estado de la solicitud', class: 'text-center'  },
+        { key: 'estado', label: 'Estado de la solicitud', class: 'text-center'  },
         { key: 'tiquetes', label: 'Tiquetes', class: 'text-center'  }
       ],
-      filas: []
+      filas: [],
+      perPage: 5,
+      currentPage: 1,
     };
   },
   methods: {
@@ -93,7 +107,7 @@ export default {
                       "idSol": this.requestsFree.data[i].license_id,
                       "fechaSol": this.requestsFree.data[i].date.substring(0,10),
                       "fechaPer": this.requestsFree.data[i].license_dates,
-                      "estado": this.requestsFree.data[i].status,
+                      "estado": (this.requestsFree.data[i].status=="approved") ? "Aprobado": "Pendiente",
                       "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Si':'No'
                     });
                   }
@@ -105,6 +119,10 @@ export default {
   },
   computed: {    
     ...mapState("modRequest",["requestsFree","loading"]),
+
+    rows() {
+        return this.filas.length
+      }
   },
 };
 </script>
