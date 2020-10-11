@@ -271,21 +271,21 @@
                         </b-card>
                         <div class="row">
                           <div class="col-6 pt-5" align="center">
-                            <button type="button" class="button2">
+                            <button type="button" class="button2" v-on:click="updateState('review')">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
                             Solicitar revision
                             </button>
                           </div>
                           <div class="col-6 pt-5" align="center">
-                            <button type="button" class="button2">
+                            <button type="button" class="button2" v-on:click="updateState('approved')">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
                             Aceptar permiso
                             </button>
                           </div>
                         </div>
                       </div>
-                </form>          
-              </div>            
+                </form>
+              </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <TemplateLetter 
@@ -402,7 +402,8 @@ export default {
   methods:{    
     ...mapActions("modRequest", [
       "actGetRequest",
-      "actSaveComments"
+      "actSaveComments",
+      "actUpdateStateRequest"
     ]),    
     updateComment(){
       if(this.comentario){
@@ -436,6 +437,21 @@ export default {
       else{
         alert("Debe ingresar un comentario")
       }
+    },
+    updateState(status){      
+      //alert(status);
+      let data = [];
+      data[0] = this.$route.params.id;
+      data[1] = {'status': status};
+      this.actUpdateStateRequest(data).then(() =>{                  
+                  alert('El estado de la solicitud quedo actualizado')
+                  this.$router.push({ path: '/solicitudes' });
+                }).catch(() => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+                });
+      
     },
     loadRows(){
       this.filas = [];

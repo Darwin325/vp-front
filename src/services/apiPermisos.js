@@ -17,7 +17,8 @@ const uri = {
   getRequestsFreeUri: '/licLicense/freeUser',
   getRequestFreeUri: '/licLicense/letter',
   getOnboardingUri: '/onBoardings',
-  getDashboardUri: '/licStats'
+  getDashboardUri: '/licStats',
+  updateStateRequestUri: '/licLicense/licenseStatus'
 // esta es una prueba
 }
 
@@ -93,6 +94,10 @@ export default {
 
   getDashboard: async (anno) => {
     return await AxiosPermisos.get(uri.getDashboardUri+"/"+anno, true);
+  },
+
+  updateStateRequest: async (id,status) => {
+    return await AxiosPermisos.post(uri.updateStateRequestUri+'/'+id, true, status);
   },
   /* 
    *
