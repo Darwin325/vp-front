@@ -54,7 +54,7 @@
                                       {{ worker.core_employee.name }}
                                     </p>
                                   </td>
-                                  <td bgcolor="#b9d09a">
+                                  <td bgcolor="#E4EBDB">
                                     <span v-for="itemDaysA in worker.days"
                                       v-bind:key="itemDaysA.id">
                                           <span style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
@@ -62,18 +62,18 @@
                                             {{ itemDaysA.day.substring(8,10) }}, 
                                           </span>
                                     </span>
-                                    <span v-show="worker.days[0].status != 'hold'">
+                                    <span v-show="worker.days[0].status != 'rejected'">
                                       de {{monthNames[worker.days[0].day.substring(5,7)]}}
                                     </span>
                                   </td>
-                                  <td bgcolor="#edabab">
+                                  <td bgcolor="#F7DADA">
                                     <span v-for="itemDaysR in worker.days"
                                       v-bind:key="itemDaysR.id">
                                         <span v-if="itemDaysR.status == 'rejected'">
                                             {{ itemDaysR.day.substring(8,10) }},
                                         </span>
                                     </span>
-                                    <span v-show="worker.days[0].status != 'hold'">
+                                    <span v-show="worker.days[0].status != 'approved'">
                                       de {{monthNames[worker.days[0].day.substring(5,7)]}}
                                     </span>
                                   </td>                                                                   
@@ -96,7 +96,7 @@
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               <b-card-text>
-                                <div v-show="addTks == true">
+                                <div v-show="this.statusTkts == false">
                                   <div class="row pt-4">                 
                                     <div class="col-4">
                                       <p class="p1">Solicitud de tiquetes:</p>
@@ -152,14 +152,14 @@
                                         <button 
                                           type="button"
                                           class="button3 default"
-                                          v-on:click="addTks = false">
-                                          Volver
+                                          v-on:click="updateRequestTkts">
+                                          Solicitar tiquetes
                                         </button>
                                       </p>
                                     </div> 
                                   </div>
                                 </div>
-                                <div v-show="addTks == false">
+                                <div v-show="this.statusTkts == true">
                                   <div class="row">
                                     <b-table 
                                       :items="filas" 
@@ -170,14 +170,14 @@
                                         <div class="row">
                                           <div class="col-12 text-center">
                                             <label class="switch">
-                                              <input type="checkbox"
+                                              <input type="checkbox" disabled
                                                 v-model="listApproveTkt[row.item.id]"
                                                 readonly>
                                               <span class="slider round"></span>
                                             </label>
                                           </div>
-                                        </div>                                  
-                                      </template>                                
+                                        </div>
+                                      </template>
                                       <template v-slot:cell(Acciones)="row">
                                         <div class="row">                                                                            
                                           <div class="col-12 text-left" v-show="listFilesTkt[row.item.id]">
@@ -194,9 +194,9 @@
                                       </template>
                                     </b-table>                                    
                                   </div>
-                                  <div class="row">
+                                  <!--div class="row">
                                     <div class="col-12">
-                                      <p class="mb-md-0" align="center">
+                                      <p v-show="this.statusTkts == false" class="mb-md-0" align="center">
                                         <button 
                                           type="button"
                                           class="button3 default"
@@ -205,7 +205,7 @@
                                         </button>
                                       </p>
                                     </div> 
-                                  </div>
+                                  </div-->
                                 </div>                                  
                               </b-card-text>                  
                             </b-card-body>
@@ -330,13 +330,14 @@ export default {
         message: "",
       },
       keyComponent: 0,
+      statusTkts: false,
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
       employees: [],
       comments: [],
       comentario: "",
-      ticket: "",
-      type: "",
+      ticket: false,
+      type: "Nacional",
       horaIda: "",
       horaRegreso: "",
       tks: "",
@@ -374,6 +375,8 @@ export default {
                    this.employees= this.request.data.license.license_employees;
                    this.comments= this.request.data.license.lic_comments;
 
+                   this.statusTkts = this.request.data.license.tickets;
+
                 }).catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
@@ -403,7 +406,8 @@ export default {
     ...mapActions("modRequest", [
       "actGetRequest",
       "actSaveComments",
-      "actUpdateStateRequest"
+      "actUpdateStateRequest",
+      "actUpdateRequestTkts"
     ]),    
     updateComment(){
       if(this.comentario){
@@ -453,6 +457,33 @@ export default {
                 });
       
     },
+    updateRequestTkts(){
+      if(this.type,this.horaIda,this.horaRegreso,this.ticket){
+        
+        let data = [];
+        data[0] = this.$route.params.id;
+        data[1] = {
+          'tickets': this.ticket,
+          'type': this.type,
+          'departureTime': this.horaIda,
+          'returnTime': this.horaRegreso
+        };
+        //alert(JSON.stringify(data));
+        this.actUpdateRequestTkts(data).then(() =>{
+                    this.success.flag = true;
+                    this.success.class = "is-valid";
+                    alert('La solicitud quedó actualiza con exito');
+                    this.$router.push({ path: '/solicitudes' });
+                  }).catch(() => {
+                    this.error.flag = true;
+                    this.error.class = "is-invalid";
+                    this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+                  });
+      }
+      else{
+        alert("Debe diligenciar todos los cambios: (Tiquetes - Si, Hora Ida, Hora Regreso)")
+      }
+    },
     loadRows(){
       this.filas = [];
       for(let i=0; i<this.request.data.license.license_employees.length; i++){        
@@ -464,11 +495,11 @@ export default {
           "estado": this.request.data.license.license_employees[i].ticket.status,
           "archivo": this.request.data.license.license_employees[i].ticket.image
         });
-        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "hold") ? false : true;
+        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "approved") ? true : false;
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }
     },
-  },  
+  },
 };
 </script>
 

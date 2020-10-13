@@ -6,7 +6,7 @@
         <div class="cont-user-info ml-3 d-flex align-items-center">
           <div class="cont-txt">
             <p class="name text-capitalize mb-0">{{ user.name }}</p>
-            <p class="desc text-upercase mb-0">{{ user.sharp_id }}</p>
+            <p class="desc text-upercase mb-0">{{ user.position }}</p>
           </div>
           <div class="cont-symbol">
             <span class="icon-bell"></span>

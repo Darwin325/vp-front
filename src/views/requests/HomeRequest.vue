@@ -402,7 +402,7 @@ export default {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest",["bps","workers"]), //Inicializa los Business Partners
 
-    fechaFin2: function() {
+    fechaFin2: function() {      
       return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
     },
 
@@ -421,7 +421,10 @@ export default {
     ]),
 
     async SendRequest() {
-      if(this.fechaIni < this.fechaFin){
+
+      this.fechaFin = (this.unDiaPermiso == true) ? this.fechaIni : this.fechaFin;
+      
+      if(this.fechaIni <= this.fechaFin){
         if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 && this.infoAdicional){
           let data = null;
           let information = [];

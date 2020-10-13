@@ -12,7 +12,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-12">
+            <div class="col-12 layout-content container-fluid d-flex">
               <p class="p3"><br>
                 <i>/Ciudad, {{this.dateString}} </i><br>
                 Sres.<br>

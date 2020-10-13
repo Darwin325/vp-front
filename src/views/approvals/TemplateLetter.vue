@@ -1,6 +1,6 @@
 <template>
   <div id="page-letter-request" class="d-flex">
-    <div class="layout-content container-fluid">
+    <div class="layout-content container-fluid d-flex">
       <!--HeadingUser  h-100 scrollable flex-shrink-0" style="max-height: 85vh/-->
       <div class="page-letter-request py-3">
         <div class="container" style="border:1px solid #cecece;">
@@ -81,7 +81,7 @@
               </div>
             </b-tab>
             <b-tab title="Aprobación" active>
-              <div class="row">
+              <div class="row layout-content container-fluid d-flex">
                 <div class="col-12">
                   <img align="center" width="475" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
                 </div>
@@ -122,7 +122,7 @@
                               {{ itemDaysA.day.substring(8,10) }}, 
                             </span>
                       </span>
-                      <span v-show="colaborador.days[0].status != 'hold'">
+                      <span v-show="colaborador.days[0].status != 'rejected'">
                         de {{monthNames[colaborador.days[0].day.substring(5,7)]}}
                       </span>
                     </td>
@@ -156,7 +156,7 @@
                               {{ itemDaysR.day.substring(8,10) }},
                           </span>
                       </span>
-                      <span v-show="colaborador.days[0].status != 'hold'">
+                      <span v-show="colaborador.days[0].status != 'approved'">
                         de {{monthNames[colaborador.days[0].day.substring(5,7)]}}
                       </span>
                     </td>
@@ -221,7 +221,7 @@ export default {
     //this.actGetTemplate();
      
     this.actGetRequest(this.$route.params.id).then(() =>{
-                  this.fechaSol = this.request.data.license.created_at.substring(0,10)
+                  this.fechaSol = this.request.data.license.created_at.substring(0,10);
                   this.bp = this.request.data.license.businessPartner_id;
                   this.fechaIni = this.request.data.license.startDate;
                   this.fechaFin = this.request.data.license.endDate;
