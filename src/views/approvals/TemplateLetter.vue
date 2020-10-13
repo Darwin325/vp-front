@@ -1,6 +1,6 @@
 <template>
   <div id="page-letter-request" class="d-flex">
-    <div class="layout-content container-fluid">
+    <div class="layout-content container-fluid d-flex">
       <!--HeadingUser  h-100 scrollable flex-shrink-0" style="max-height: 85vh/-->
       <div class="page-letter-request py-3">
         <div class="container" style="border:1px solid #cecece;">
@@ -81,7 +81,7 @@
               </div>
             </b-tab>
             <b-tab title="Aprobación" active>
-              <div class="row">
+              <div class="row layout-content container-fluid d-flex">
                 <div class="col-12">
                   <img align="center" width="475" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
                 </div>

@@ -54,7 +54,7 @@
                                       {{ worker.core_employee.name }}
                                     </p>
                                   </td>
-                                  <td bgcolor="#b9d09a">
+                                  <td bgcolor="#EAFFCE">
                                     <span v-for="itemDaysA in worker.days"
                                       v-bind:key="itemDaysA.id">
                                           <span style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
@@ -66,7 +66,7 @@
                                       de {{monthNames[worker.days[0].day.substring(5,7)]}}
                                     </span>
                                   </td>
-                                  <td bgcolor="#edabab">
+                                  <td bgcolor="#FFE8E8">
                                     <span v-for="itemDaysR in worker.days"
                                       v-bind:key="itemDaysR.id">
                                         <span v-if="itemDaysR.status == 'rejected'">
@@ -170,14 +170,14 @@
                                         <div class="row">
                                           <div class="col-12 text-center">
                                             <label class="switch">
-                                              <input type="checkbox"
+                                              <input type="checkbox" disabled
                                                 v-model="listApproveTkt[row.item.id]"
                                                 readonly>
                                               <span class="slider round"></span>
                                             </label>
                                           </div>
-                                        </div>                                  
-                                      </template>                                
+                                        </div>
+                                      </template>
                                       <template v-slot:cell(Acciones)="row">
                                         <div class="row">                                                                            
                                           <div class="col-12 text-left" v-show="listFilesTkt[row.item.id]">
@@ -196,7 +196,7 @@
                                   </div>
                                   <div class="row">
                                     <div class="col-12">
-                                      <p class="mb-md-0" align="center">
+                                      <p v-show="this.statusTkts == false" class="mb-md-0" align="center">
                                         <button 
                                           type="button"
                                           class="button3 default"
@@ -330,6 +330,7 @@ export default {
         message: "",
       },
       keyComponent: 0,
+      statusTkts: false,
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
       employees: [],
@@ -373,6 +374,8 @@ export default {
 
                    this.employees= this.request.data.license.license_employees;
                    this.comments= this.request.data.license.lic_comments;
+
+                   this.statusTkts = this.request.data.license.tickets;
 
                 }).catch((response) => {
                   this.error.flag = true;
@@ -464,11 +467,11 @@ export default {
           "estado": this.request.data.license.license_employees[i].ticket.status,
           "archivo": this.request.data.license.license_employees[i].ticket.image
         });
-        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "hold") ? false : true;
+        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "approved") ? true : false;
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }
     },
-  },  
+  },
 };
 </script>
 

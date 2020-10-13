@@ -8,7 +8,7 @@
           <b-tab title="Permiso">
           <div class="row">
             <div class="col-12">
-              <img align="center" width="420" height="100" 
+              <img align="center" width="475" height="100" 
                 :src="serverPath+'/'+this.template.data.header_img"
               >
             </div> 
@@ -74,16 +74,16 @@
           </div>
           <div class="row">
             <div class="col-12">
-              <img align="center" width="520" height="100" 
+              <img align="center" width="475" height="100" 
               :src="serverPath+'/'+this.template.data.footer_img"
               >
             </div>
           </div>
           </b-tab>
           <b-tab title="Aprobación" active>
-            <div class="row">
+            <div class="row layout-content container-fluid d-flex">
               <div class="col-12">
-                <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
+                <img align="center" width="475" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
               </div>
               <p class="p3"><br>
               /Lugar, {{dateString}} <br>

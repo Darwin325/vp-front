@@ -512,11 +512,8 @@ export default {
     },
 
     funcion(row) {
-      //alert(JSON.stringify(row))
-      //alert(row.id)
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
-      //this.$router.push({ path: '/details/:recordId' })
       if(this.user.core_role_id == '1'){ // Rol Solicitante
         this.$router.push({ path: '/consulrequest/'+row.id })
       }
