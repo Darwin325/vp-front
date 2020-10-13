@@ -122,9 +122,9 @@
                               {{ itemDaysA.day.substring(8,10) }}, 
                             </span>
                       </span>
-                      <span v-show="colaborador.days[0].status != 'rejected'">
+                      <!--span v-show="colaborador.days[0].status != 'rejected'"-->
                         de {{monthNames[colaborador.days[0].day.substring(5,7)]}}
-                      </span>
+                      <!--/span-->
                     </td>
                     <td bgcolor="#b9d09a">
                       <b class="p1">APROBADOS</b>
@@ -156,9 +156,9 @@
                               {{ itemDaysR.day.substring(8,10) }},
                           </span>
                       </span>
-                      <span v-show="colaborador.days[0].status != 'approved'">
+                      <!--span v-show="colaborador.days[0].status != 'approved'"-->
                         de {{monthNames[colaborador.days[0].day.substring(5,7)]}}
-                      </span>
+                      <!--/span-->
                     </td>
                     <td bgcolor="#edabab">
                       <b class="p1">RECHAZADO</b>
