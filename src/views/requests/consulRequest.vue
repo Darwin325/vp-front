@@ -62,9 +62,9 @@
                                             {{ itemDaysA.day.substring(8,10) }}, 
                                           </span>
                                     </span>
-                                    <span v-show="worker.days[0].status != 'rejected'">
+                                    <!--span v-show="worker.days[0].status != 'rejected'"-->
                                       de {{monthNames[worker.days[0].day.substring(5,7)]}}
-                                    </span>
+                                    <!--/span-->
                                   </td>
                                   <td bgcolor="#F7DADA">
                                     <span v-for="itemDaysR in worker.days"
@@ -73,9 +73,9 @@
                                             {{ itemDaysR.day.substring(8,10) }},
                                         </span>
                                     </span>
-                                    <span v-show="worker.days[0].status != 'approved'">
+                                    <!--span v-show="worker.days[0].status != 'approved'"-->
                                       de {{monthNames[worker.days[0].day.substring(5,7)]}}
-                                    </span>
+                                    <!--/span-->
                                   </td>                                                                   
                                 </tr>
                               </table>

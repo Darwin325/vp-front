@@ -120,12 +120,12 @@
                       <span style="display: inline-block;" v-if="colaborador.sharp_id==itemDaysA.sharp_id && itemDaysA.status == 'approved'" 
                       class="p1">
                         {{ itemDaysA.date.substring(8,10) }}, 
-                        de {{monthNames[itemDaysA.date.substring(5,7)]}}
+                        
                       </span>
                     </span>
-                    <!--span v-show="colaborador.status != 'rejected'">
-                      
-                    </span-->
+                    <!--span v-show="colaborador.status != 'rejected'"-->
+                      de {{monthNames[approvals[0].date.substring(5,7)]}}
+                    <!--/span-->
                   </td>
                   <td bgcolor="#b9d09a">
                     <b class="p1">APROBADOS</b>
@@ -154,13 +154,12 @@
                     <span v-for="(itemDaysR, index) in approvals"
                       v-bind:key="index">
                         <span v-if="colaborador.sharp_id==itemDaysR.sharp_id && itemDaysR.status == 'rejected'">
-                            {{ itemDaysR.date.substring(8,10) }},
-                            de {{monthNames[itemDaysR.date.substring(5,7)]}}
+                            {{ itemDaysR.date.substring(8,10) }},                            
                         </span>
                     </span>
-                    <!--span v-show="colaborador.date.status != 'approved'">
-                      
-                    </span-->
+                    <!--span v-show="colaborador.date.status != 'approved'"-->
+                      de {{monthNames[approvals[0].date.substring(5,7)]}}
+                    <!--/span-->
                   </td>
                   <td bgcolor="#edabab">
                     <b class="p1">RECHAZADO</b>
