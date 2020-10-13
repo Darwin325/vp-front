@@ -433,10 +433,10 @@ export default {
     this.actGetLicenses().then(() =>{
                    this.loadRows();                   
                 })
-                .catch(() => {                  
+                .catch((response) => {                  
                   this.error.flag = true;
                   this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio";
+                  this.error.message = "No se pudo conectar al servicio: error: "+response;
                 });
     
   },
@@ -487,9 +487,9 @@ export default {
           }
         }
       }
-
-
-      for(let i=0; i<this.demands.data.length; i++){
+      
+      //Orden Descendente
+      for(let i=this.demands.data.length-1; i>=0; i--){
         this.datatable.rows.push({
           "id": this.demands.data[i].id, 
           "dateDemand": this.demands.data[i].created_at.substring(0, 10),
@@ -498,6 +498,17 @@ export default {
           "status": statusRequest[i]
         });
       }
+
+      //Orden Ascendente
+      /*for(let i=0; i<this.demands.data.length; i++){
+        this.datatable.rows.push({
+          "id": this.demands.data[i].id, 
+          "dateDemand": this.demands.data[i].created_at.substring(0, 10),
+          "ticketStatus": statusTikets[i],
+          "permitDate": this.demands.data[i].startDate+" - "+this.demands.data[i].endDate,
+          "status": statusRequest[i]
+        });
+      }*/
     },
 
     funcion(row) {

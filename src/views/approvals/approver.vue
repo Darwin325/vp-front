@@ -170,6 +170,7 @@
                 :key="keyComponent"
                 :id = "this.$route.params.id"
                 :approvals = "this.approvals"
+                :employees = "this.employees"
               />
             </div>
           <!-- .col -->
