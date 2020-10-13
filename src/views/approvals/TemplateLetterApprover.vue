@@ -9,7 +9,7 @@
           <div class="row">
             <div class="col-12">
               <img align="center" width="420" height="100" 
-                :src="serverPath+'/'+this.request.data.license.template.header_img"
+                :src="serverPath+'/'+this.template.data.header_img"
               >
             </div> 
           </div>
@@ -58,24 +58,24 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <p class="p3">{{this.request.data.license.template.name1}}</p>
+              <p class="p3">{{this.template.data.name1}}</p>
             </div>
             <div class="col-6">
-              <p class="p3">{{this.request.data.license.template.name2}}</p>
+              <p class="p3">{{this.template.data.name2}}</p>
             </div>
           </div>
           <div class="row">
             <div class="col-6">
-              <p class="p3">{{this.request.data.license.template.position1}}</p>
+              <p class="p3">{{this.template.data.position1}}</p>
             </div>
             <div class="col-6">
-              <p class="p3">{{this.request.data.license.template.position2}}</p>
+              <p class="p3">{{this.template.data.position2}}</p>
             </div>
           </div>
           <div class="row">
             <div class="col-12">
               <img align="center" width="520" height="100" 
-              :src="serverPath+'/'+this.request.data.license.template.footer_img"
+              :src="serverPath+'/'+this.template.data.footer_img"
               >
             </div>
           </div>
@@ -101,28 +101,28 @@
                 <tr align="center" bgcolor="#c4c4c4">
                   <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
                 </tr>
-                <tr v-for="colaborador in approvals" :key="colaborador.sharp_id" align="center">
+                <tr v-for="colaborador in employees" :key="colaborador.sharp_id" align="center">
                   <td>
-                    
+                    {{colaborador.core_employee.hcm_id}}
                   </td>
                   <td>
                     {{colaborador.sharp_id}}
                   </td>
                   <td>
-                    
+                    {{colaborador.core_employee.cc}}
                   </td>
                   <td>
-                    
+                    {{colaborador.core_employee.name}}
                   </td>
                   <td>
-                    <!--span v-for="itemDaysA in approvals"
-                      v-bind:key="itemDaysA.sharp_id"-->
-                    <span style="display: inline-block;" v-if="colaborador.status == 'approved'" 
-                    class="p1">
-                      {{ colaborador.date.substring(8,10) }}, 
-                      de {{monthNames[colaborador.date.substring(5,7)]}}
+                    <span v-for="(itemDaysA, index) in approvals"
+                      v-bind:key="index">
+                      <span style="display: inline-block;" v-if="colaborador.sharp_id==itemDaysA.sharp_id && itemDaysA.status == 'approved'" 
+                      class="p1">
+                        {{ itemDaysA.date.substring(8,10) }}, 
+                        de {{monthNames[itemDaysA.date.substring(5,7)]}}
+                      </span>
                     </span>
-                    <!--/span-->
                     <!--span v-show="colaborador.status != 'rejected'">
                       
                     </span-->
@@ -137,27 +137,27 @@
                 <tr align="center" bgcolor="#c4c4c4">
                   <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
                 </tr>
-                <tr v-for="colaborador in approvals" :key="colaborador.sharp_id" align="center">
+                <tr v-for="colaborador in employees" :key="colaborador.sharp_id" align="center">
                   <td>
-                   
+                    {{colaborador.core_employee.hcm_id}}
                   </td>
                   <td>
                     {{colaborador.sharp_id}}
                   </td>
                   <td>
-                   
+                   {{colaborador.core_employee.cc}}
                   </td>
                   <td>
-                   
+                   {{colaborador.core_employee.name}}
                   </td>
                   <td>
-                    <!--span v-for="itemDaysR in colaborador.days"
-                      v-bind:key="itemDaysR.id"-->
-                        <span v-if="colaborador.status == 'rejected'">
-                            {{ colaborador.date.substring(8,10) }},
-                            de {{monthNames[colaborador.date.substring(5,7)]}}
+                    <span v-for="(itemDaysR, index) in approvals"
+                      v-bind:key="index">
+                        <span v-if="colaborador.sharp_id==itemDaysR.sharp_id && itemDaysR.status == 'rejected'">
+                            {{ itemDaysR.date.substring(8,10) }},
+                            de {{monthNames[itemDaysR.date.substring(5,7)]}}
                         </span>
-                    <!--/span-->
+                    </span>
                     <!--span v-show="colaborador.date.status != 'approved'">
                       
                     </span-->
@@ -189,7 +189,10 @@ export default {
       type: String
     },
     approvals: {
-      type: Object
+      type: Array
+    },
+    employees: {
+      type: Array
     },
   },
   name: "TemplateLetterApproval",
@@ -219,7 +222,7 @@ export default {
       colaboradores: '',
       infoAdicional: '',
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],      
     };
   },
   beforeMount() {
@@ -233,7 +236,7 @@ export default {
                   this.motivoPermiso = this.request.data.license.reason;
                   this.colaboradores = this.request.data.license.license_employees;
                   this.infoAdicional = this.request.data.license.additionalInfo;
-                  this.template.data = this.request.data.license.labor_union.template;
+                  this.template.data = this.request.data.license.template;
                     
                 }).catch((response) => {
                   this.error.flag = true;
@@ -243,8 +246,7 @@ export default {
   
   }, 
   computed: {
-    ...mapState("modCore", ["user"]),
-    ...mapState("modEditLetter", ["template"]),
+    ...mapState("modCore", ["user"]),    
     ...mapState("modRequest", ["request","loading"]),
 
     dateString: function(){
