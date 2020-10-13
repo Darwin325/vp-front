@@ -17,7 +17,7 @@
           <div v-else class="row">            
             <div class="col-12">
               <p class="p3"><br>
-                <i>/Ciudad/</i>, <b class="p1">{{template.data.request_date.substring(0,10)}}</b><br>
+                {{this.template.data.requested_by.city}}, {{template.data.request_date.substring(0,10)}}<br>
                 Sres.<br>
                 Bavaria S.A<br>                
                 <b class="p1">{{template.data.bp_name}}</b><br>
@@ -81,16 +81,16 @@
           </div>
           </b-tab>
           <b-tab title="Aprobación" active>
-            <div class="row">
+            <div class="row layout-content container-fluid d-flex">
               <div class="col-12">
                 <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
               </div>
               <p class="p3"><br>
-              /Lugar, Fecha/ <br>
+              {{this.template.data.requested_by.city}}, Fecha/ <br>
               Señores  {{template.data.requested_by.labor_union}} <br>
               Sr. {{template.data.requested_by.name}}<br> 
-              Asunto: Respuesta a solicitud permiso sindical de /Fecha de solicitud/ <br><br>
-              En atención a su solicitud de permisos sindicales /ID Solicitud/, la Empresa 
+              Asunto: Respuesta a solicitud de permiso sindical del {{this.template.data.request_date.substring(0,10)}} <br><br>
+              En atención a su solicitud del permiso sindical {{this.$route.params.id}}, la Empresa 
               respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo 
               la legislación vigente y la Jurisprudencia de la Corte Constitucional, y 
               entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos 
@@ -122,7 +122,7 @@
                             {{ itemDaysA.day.substring(8,10) }}, 
                           </span>
                     </span>
-                    <span v-show="colaborador.days[0].status != 'hold'">
+                    <span v-show="colaborador.days[0].status != 'rejected'">
                       de {{monthNames[colaborador.days[0].day.substring(5,7)]}}
                     </span>
                   </td>
@@ -156,7 +156,7 @@
                             {{ itemDaysR.day.substring(8,10) }},
                         </span>
                     </span>
-                    <span v-show="colaborador.days[0].status != 'hold'">
+                    <span v-show="colaborador.days[0].status != 'approved'">
                       de {{monthNames[colaborador.days[0].day.substring(5,7)]}}
                     </span>
                   </td>
@@ -201,7 +201,7 @@ export default {
         flag: false,
         class: "", //is-valid
         message: "",
-      },
+      },      
       template: {
         data: "",
       },

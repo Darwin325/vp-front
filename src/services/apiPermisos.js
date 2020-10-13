@@ -99,6 +99,10 @@ export default {
   updateStateRequest: async (id,status) => {
     return await AxiosPermisos.post(uri.updateStateRequestUri+'/'+id, true, status);
   },
+
+  updateRequestTkts: async (id,data) => {
+    return await AxiosPermisos.patch(uri.saveRequestUri+'/'+id, true, data);
+  },
   /* 
    *
    * ALL DEMANDS

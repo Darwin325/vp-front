@@ -1,6 +1,6 @@
 <template>
   <div id="main-menu-bar" class="text-center">
-    <div class="cont-frist-icon mt-3 mb-4 d-none d-lg-block">
+    <div class="cont-frist-icon mt-1 mb-0 d-none d-lg-block">
       <span class="icon-happy-message"></span>
     </div>
     
@@ -35,6 +35,9 @@
           <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
         </router-link>
       </div>
+      <router-link to="/" class="menu-button">         
+          <p class="name text-capitalize mb-0">Salir</p>
+        </router-link>
       
       <footer class="w-100 position-absolute d-none d-lg-block">
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />

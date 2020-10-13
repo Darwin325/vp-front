@@ -164,13 +164,28 @@ export default {
         return true;
     },
 
-    //Actualiza la informacion
+    //Actualiza la informacion  
     actUpdateStateRequest: async ({
       commit
     }, data) => {
       let id = data[0];
       let status = data[1];
       let response = await ApiPermisos.updateStateRequest(id,status);
+      commit('errorMsj', response);
+      if (response.error) {
+        return response.error;        
+      }
+      else{
+        return response;
+      }
+    },
+
+    actUpdateRequestTkts: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let datos = data[1];
+      let response = await ApiPermisos.updateRequestTkts(id,datos);
       commit('errorMsj', response);
       if (response.error) {
         return response.error;        

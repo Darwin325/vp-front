@@ -122,7 +122,7 @@
                               {{ itemDaysA.day.substring(8,10) }}, 
                             </span>
                       </span>
-                      <span v-show="colaborador.days[0].status != 'hold'">
+                      <span v-show="colaborador.days[0].status != 'rejected'">
                         de {{monthNames[colaborador.days[0].day.substring(5,7)]}}
                       </span>
                     </td>
@@ -156,7 +156,7 @@
                               {{ itemDaysR.day.substring(8,10) }},
                           </span>
                       </span>
-                      <span v-show="colaborador.days[0].status != 'hold'">
+                      <span v-show="colaborador.days[0].status != 'approved'">
                         de {{monthNames[colaborador.days[0].day.substring(5,7)]}}
                       </span>
                     </td>
@@ -221,7 +221,7 @@ export default {
     //this.actGetTemplate();
      
     this.actGetRequest(this.$route.params.id).then(() =>{
-                  this.fechaSol = this.request.data.license.created_at.substring(0,10)
+                  this.fechaSol = this.request.data.license.created_at.substring(0,10);
                   this.bp = this.request.data.license.businessPartner_id;
                   this.fechaIni = this.request.data.license.startDate;
                   this.fechaFin = this.request.data.license.endDate;
