@@ -52,20 +52,16 @@
                   <div class="row">
                     <div class="col-5 mb-md-0">
                       <p class="title-3 text-left">
-                        Tiquetes
+                        Solicitud permiso sindical
                       </p>
                       <p class="title-3 text-left">
                         Aprobación permiso sindical
                       </p>
                        <p class="title-3 text-left">                        
-                        Solicitud permiso sindical
+                        Tiquetes
                       </p>
                     </div>  
                     <div class="col-3 mb-md-0">
-                      <p class="title-3 text-left">
-                        <img v-bind:src="require('@/assets/images/icons/'+this.iconTkt)">
-                        {{this.statusTicket}}
-                      </p>
                       <p class="title-3 text-left">
                         -
                       </p>
@@ -73,10 +69,15 @@
                         <img v-bind:src="require('@/assets/images/icons/'+this.iconSol)">
                         {{this.statusSolicitud}}
                       </p>
+                      <p class="title-3 text-left">
+                        <img v-bind:src="require('@/assets/images/icons/'+this.iconTkt)">
+                        {{this.statusTicket}}
+                      </p>
                     </div>
                     <div class="col-4 mb-md-0">
                      <p class="title-3 text-left">
-                        <a :href="serverPath+'/'+this.tktFile" target="_blank" download>
+                        <a :href="serverPath+'/licensePDF/'+this.$route.params.id" target="_blank" download>                        
+                          <!--img class="logoImg" src="@/assets/images/icons/mail.svg"-->
                           <img class="logoImg" src="@/assets/images/icons/download.svg">
                           Descargar
                         </a>
@@ -89,10 +90,9 @@
                         </a>
                       </p>
                       <p class="title-3 text-left">
-                        <a :href="serverPath+'/licensePDF/'+this.$route.params.id" target="_blank" download>                        
-                          <!--img class="logoImg" src="@/assets/images/icons/mail.svg"-->
+                        <a :href="serverPath+'/'+this.tktFile" target="_blank" download>
                           <img class="logoImg" src="@/assets/images/icons/download.svg">
-                          Descargar                        
+                          Descargar
                         </a>
                       </p>                      
                     </div>

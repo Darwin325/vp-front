@@ -3,14 +3,10 @@ import ApiPermisos from './../../services/apiPermisos'
 export default {
   namespaced: true,
   state: {    
-    user: null,
+    //user: null,
+    user: JSON.parse(localStorage.getItem('user') || "{}"),    
     onboarding: '',
-    loadingOn: '',
-
-    userDefault: {
-      id: 0,
-      prof_profile_id: 0,
-    },    
+    loadingOn: '',        
   },
   getters: {
     getUser: state => {
@@ -27,7 +23,7 @@ export default {
   mutations: {
     setUser: (state, user) => {
       state.user = user;
-      localStorage.setItem('user', JSON.stringify(user));
+      localStorage.setItem('user', JSON.stringify(state.user));
     },
     setOnboarding: (state, onboarding) => {
       state.onboarding = onboarding;      
@@ -37,6 +33,18 @@ export default {
     },
   },
   actions: {
+    /*actUser: async ({
+      commit,
+      state
+    }) => {
+      let response = await ApiPermisos.core_employee(state.user);
+      console.log("response actUser: "+JSON.stringify(response))
+      if (response.error) {
+        commit('setUser', state.userDefault);
+      }
+      commit('setUser', response.data);
+      return response.data;
+    },*/
     
     actAuthLogin: async ({
       commit
@@ -45,6 +53,7 @@ export default {
       if (response.error) {
         return response.error;
       }
+      commit('setUser', response.data.user);
       commit('setUser', response.data.user);
       localStorage.setItem('token', response.data.api_token);
       return true;

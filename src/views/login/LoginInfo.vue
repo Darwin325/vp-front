@@ -5,7 +5,7 @@
       <p class="title-2 mb-0">Virtual Partner!</p>
       <p
         class="desc mt-5 pr-0 pr-md-5"
-      >Si quieres información sobre tus permisos sindicales, procesos disciplinarios o derechos de petición, introduce tu cédula.</p>
+      >Si quieres información sobre tus permisos sindicales, introduce tu cédula.</p>
     </div>
     <!-- .cont-title -->
     <form 
