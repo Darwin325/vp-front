@@ -16,7 +16,11 @@
                   class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">
                     <div v-if="loading" id="loader"></div>
                       <div v-else role="tablist">
-                        <div v-show="!this.tktsValidate">Esta solicitud no tiene tiquetes para aprobar</div>
+                        <div v-show="!this.tktsValidate">
+                          <b-alert show variant="danger">
+                           <b align="center">Esta solicitud no tiene tiquetes para aprobar</b>
+                          </b-alert>
+                        </div>
                         <div v-show="this.tktsValidate">
                           <table class="tabla1">
                             <thead>
@@ -59,12 +63,22 @@
                                 <template v-slot:cell(Tiquetes)="row">
                                   <div class="row">
                                     <div class="col-12 text-center">
+                                      <b-form-radio-group
+                                        id="btn-radios-2"
+                                        v-model="listApproveTkt[row.item.id]"
+                                        :options="opcion"
+                                        buttons
+                                        button-variant="outline-primary"
+                                        size="sm"
+                                        @change="approveTkt(row)"
+                                      ></b-form-radio-group>
+                                    <!--div class="col-12 text-center"> name="radio-btn-outline"
                                       <label class="switch">
                                         <input type="checkbox"
                                           v-model="listApproveTkt[row.item.id]"
                                           @change="approveTkt(row)">
                                         <span class="slider round"></span>
-                                      </label>
+                                      </label-->
                                     </div>
                                   </div>                                  
                                 </template>                                
@@ -75,7 +89,7 @@
                                           <input type="file" 
                                             :id="'tkt'+row.item.Tiquetes"
                                             :name="row.item.Tiquetes" 
-                                            @change="uploadTkt(row)"/>
+                                            @change="uploadTkt"/>
                                           <p class="td4">
                                             <img class="img1" src="@/assets/images/icons/up.svg">
                                             Cargar
@@ -190,41 +204,6 @@
                 :key="keyComponent"
                 :id = "this.$route.params.id"
               />
-              <!--div class="row">
-                <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader.png" alt="">
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <p class="p1"><br>
-                    Barranquilla, 20 de Agosto de 2020<br>
-                    Sres. <br>
-                    Bavaria S.A<br>
-                    <b>{{bp}}</b>
-                    <br>
-                    Ref: Permisos Sindicales Cordial<br>
-                    Cordial Saludo<br>
-                    Jorge Armando Mejía Cervera, presidente del Sindicato nacional de 
-                    industria de trabajadores de las ramas agroalimentaria, bebidas, 
-                    alimentos, afines y similares de Colombia, “SINALTRAEMSICOL” me 
-                    dirijo a ustedes para informarles que el día <b>{{fechaIni}}</b> con motivo de 
-                    <b>{{motivoPermiso}}</b> haremos uso de nuestros permisos sindicales 
-                    para los siguientes socios:<br>
-                    {{colabo1}} {{idSharp1}} {{colabo2}} {{idSharp2}} {{colabo3}} {{idSharp3}} {{colabo4}} {{idSharp4}} {{colabo5}} {{idSharp5}} {{colabo6}} {{idSharp6}}<br><br>
-                    De acuerdo al artículo 57 del código laboral, artículo 38 y 39 de 
-                    la constitución política de Colombia, artículos 353, 354, 405, 467, 
-                    468, 475 del CST y el convenio 87 y 98 de la OIT.<br>
-                    Agradezco la atención prestada y quedo atento a su pronta respuesta.<br>
-                    Cordialmente.
-                  </p>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-12">
-                  <img align="center" width="520" height="100" src="@/assets/images/requests/footter.png" alt="">
-                </div>
-              </div-->
             </div>
           <!-- .col -->
           </div>
@@ -282,7 +261,13 @@ export default {
         { key: 'Tiquetes', class: 'text-center'     },
         { key: 'Acciones', class: 'text-center'     }
       ],
-      filas: []
+      filas: [],
+      //seleccion: 'radio1',
+      opcion: [
+        { text: 'No', value: false },
+        { text: '-', value: '-' , disabled: true},
+        { text: 'Si', value: true },
+      ]
     };
   },
   beforeMount() {
@@ -336,8 +321,9 @@ export default {
       let data = [];
       let estadoActual = "";
       let msjEstado = "";
-      estadoActual = (this.listApproveTkt[row.item.id] == true) ? "approved" : "rejected";
+      estadoActual = (this.listApproveTkt[row.item.id] == true) ? "rejected" : "approved";
       msjEstado = (estadoActual == "approved" ) ? "Aprobado" : "Rechazado";
+      //alert(estadoActual);
       data[0] = row.item.Tiquetes;
       data[1] = {status:estadoActual};
 
@@ -665,6 +651,6 @@ export default {
     overflow: hidden;
     overflow-y: scroll;
     height: calc(30vh - 20px);
-  }
+  }  
 }
 </style>
