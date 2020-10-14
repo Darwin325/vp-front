@@ -57,11 +57,26 @@ export default {
       serverPath: serverConfig.permisosURL,
     }
   },
+  /*mounted() {
+    //setTimeout(() => {
+      if (
+        this.user == undefined ||
+        this.user == null ||
+        this.user == "" ||
+        this.user.id == undefined ||
+        this.user.id == "" ||
+        this.user.id == 0
+      ) {
+        this.setUser();
+        //this.$router.push({ path: "/" });
+      }
+    //}, 2000);
+  },*/
+
   computed: {
     ...mapState("modCore", ["user"]),   
-    /*...mapState({
-      user: (state) => state.modCore.user,
-    }),*/
+    //...mapActions("modCore", ["actUser"]),
+    //...mapMutations("modCore", ["setUser"]),
   },
 };
 </script>
