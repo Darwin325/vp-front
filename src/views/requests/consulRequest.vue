@@ -169,12 +169,21 @@
                                       <template v-slot:cell(Tiquetes)="row">
                                         <div class="row">
                                           <div class="col-12 text-center">
-                                            <label class="switch">
+                                            {{listApproveTkt[row.item.id]}}
+                                            <!--b-form-radio-group
+                                              id="btn-radios-2"
+                                              v-model="listApproveTkt[row.item.id]"
+                                              :options="opcion"
+                                              buttons
+                                              button-variant="outline-primary"
+                                              size="sm"                                              
+                                            ></b-form-radio-group-->
+                                            <!--label class="switch">
                                               <input type="checkbox" disabled
                                                 v-model="listApproveTkt[row.item.id]"
                                                 readonly>
                                               <span class="slider round"></span>
-                                            </label>
+                                            </label-->
                                           </div>
                                         </div>
                                       </template>
@@ -362,7 +371,7 @@ export default {
       ],
       filas: [],
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],     
     };
   },
   beforeMount() {
@@ -495,7 +504,7 @@ export default {
           "estado": this.request.data.license.license_employees[i].ticket.status,
           "archivo": this.request.data.license.license_employees[i].ticket.image
         });
-        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "approved") ? true : false;
+        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'Aprobado' : "Rechazado";
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }
     },

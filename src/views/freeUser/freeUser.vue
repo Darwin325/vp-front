@@ -7,7 +7,7 @@
             <div class="cont-freeUser-text d-flex flex-column justify-content-around mt-5 mt-md-5">
               <div class="cont-title">
                 <p class="title-1 mb-0">¡Bienvenido a tu Virtual Partner!</p>
-                <p class="title-1 mb-0"><b>{{this.requestsFree.data[0].core_employee.name}}</b></p>
+                <p class="title-1 mb-0"><b>{{this.name}}</b></p>
                 <p
                   class="desc mt-5 pr-0 pr-md-5"
                 >Selecciona una solicitud para ver su detalle</p>
@@ -18,8 +18,7 @@
                 <b-table
                   id="my-table"
                   :items="filas" 
-                  :fields="campos" 
-                  :bordered="bordered" 
+                  :fields="campos"
                   :current-page="currentPage"
                   :per-page="perPage"
                   hover                    
@@ -72,6 +71,7 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      name: "",
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
       
@@ -101,15 +101,21 @@ export default {
     }
   },
   beforeMount() {    
-    this.actGetRequestsFree({cc: this.$route.params.cc}).then(() =>{
-                  for(let i=0; i < this.requestsFree.data.length; i++){
-                    this.filas.push({
-                      "idSol": this.requestsFree.data[i].license_id,
-                      "fechaSol": this.requestsFree.data[i].date.substring(0,10),
-                      "fechaPer": this.requestsFree.data[i].license_dates,
-                      "estado": (this.requestsFree.data[i].status=="approved") ? "Aprobado": "Pendiente",
-                      "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Si':'No'
-                    });
+    this.actGetRequestsFree({cc: this.$route.params.cc}).then(() =>{                  
+                  if(this.requestsFree.data){                    
+                    for(let i=this.requestsFree.data.length-1; i >= 0; i--){                      
+                      this.filas.push({
+                        "idSol": this.requestsFree.data[i].license_id,
+                        "fechaSol": this.requestsFree.data[i].date.substring(0,10),
+                        "fechaPer": this.requestsFree.data[i].license_dates,
+                        "estado": (this.requestsFree.data[i].status=="approved") ? "Aprobado": "Pendiente",
+                        "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Si':'No'
+                      });
+                    }
+                    this.name = this.requestsFree.data[0].core_employee.name;
+                  }
+                  else{
+                    this.name = "No existen solicitudes asociadas al numero de cedula: "+this.$route.params.cc;
                   }
                 }).catch((response) => {
                   this.error.flag = true;

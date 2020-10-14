@@ -239,7 +239,7 @@ export default {
   }, 
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modEditLetter", ["template"]),
+    //...mapState("modEditLetter", ["template"]),
     ...mapState("modRequest", ["request","loading"]),
 
     dateString: function(){
