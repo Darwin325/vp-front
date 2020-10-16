@@ -89,7 +89,7 @@
                                           <input type="file" 
                                             :id="'tkt'+row.item.Tiquetes"
                                             :name="row.item.Tiquetes" 
-                                            @change="uploadTkt"/>
+                                            @change="uploadTkt(row)"/>
                                           <p class="td4">
                                             <img class="img1" src="@/assets/images/icons/up.svg">
                                             Cargar

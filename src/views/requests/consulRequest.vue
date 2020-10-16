@@ -283,7 +283,8 @@
                             </b-card-body>
                           </b-collapse>
                         </b-card>
-                        <div class="row">
+                        <div v-if="this.statusRequest === 'approved'"></div>
+                        <div v-else class="row">
                           <div class="col-6 pt-5" align="center">
                             <button type="button" class="button2" v-on:click="updateState('review')">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
@@ -346,6 +347,7 @@ export default {
       },
       keyComponent: 0,
       statusTkts: false,
+      statusRequest: "",
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
       colaboradores: [],
@@ -394,6 +396,10 @@ export default {
                    this.comments= this.request.data.license.lic_comments;
 
                    this.statusTkts = this.request.data.license.tickets;
+
+                   this.statusRequest = this.request.data.license.status;
+
+
 
                    this.loadInfoDates();
 

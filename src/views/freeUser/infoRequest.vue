@@ -76,23 +76,30 @@
                     </div>
                     <div class="col-4 mb-md-0">
                      <p class="title-3 text-left">
-                        <a :href="serverPath+'/licensePDF/'+this.$route.params.id" target="_blank" download>                        
-                          <!--img class="logoImg" src="@/assets/images/icons/mail.svg"-->
+                        <a :href="serverPath+'/licensePDF/'+this.$route.params.id" target="_blank">                          
+                          <img class="logoImg" src="@/assets/images/icons/eye.svg">
+                          Ver
+                        </a>-
+                        <a :href="serverPath+'/DownloadLicensePDF/'+this.$route.params.id" target="_blank">                          
                           <img class="logoImg" src="@/assets/images/icons/download.svg">
                           Descargar
                         </a>
                       </p> 
                       <p class="title-3 text-left">
-                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id" target="_blank" download>
+                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id" target="_blank">
                           <!--img class="logoImg" src="@/assets/images/icons/print.svg"-->
+                          <img class="logoImg" src="@/assets/images/icons/eye.svg">
+                          Ver
+                        </a>-
+                        <a :href="serverPath+'/DownloadApprovalPDF/'+this.$route.params.id" target="_blank">                          
                           <img class="logoImg" src="@/assets/images/icons/download.svg">
                           Descargar
                         </a>
                       </p>
                       <p class="title-3 text-left">
-                        <a :href="serverPath+'/'+this.tktFile" target="_blank" download>
-                          <img class="logoImg" src="@/assets/images/icons/download.svg">
-                          Descargar
+                        <a :href="serverPath+'/'+this.tktFile" target="_blank">
+                          <img class="logoImg" src="@/assets/images/icons/eye.svg">
+                          Ver
                         </a>
                       </p>                      
                     </div>
