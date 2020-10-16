@@ -80,7 +80,7 @@
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>-
-                        <a :href="serverPath+'/DownloadLicensePDF/'+this.$route.params.id" target="_blank">                          
+                        <a :href="serverPath+'/downloadLicensePDF/'+this.$route.params.id">
                           <img class="logoImg" src="@/assets/images/icons/download.svg">
                           Descargar
                         </a>
@@ -91,7 +91,7 @@
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>-
-                        <a :href="serverPath+'/DownloadApprovalPDF/'+this.$route.params.id" target="_blank">                          
+                        <a :href="serverPath+'/downloadApprovalPDF/'+this.$route.params.id">
                           <img class="logoImg" src="@/assets/images/icons/download.svg">
                           Descargar
                         </a>
