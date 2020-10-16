@@ -435,7 +435,7 @@ export default {
             information.push({
               "sharp_id" : this.colaboradores[i].sharp_id,
               "type" : this.type,
-              "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : "Demo",
+              "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : " ",
               "destination" : this.ciudadActividad,
               "departureTime" : this.horaIda,
               "returnTime" : this.horaRegreso,

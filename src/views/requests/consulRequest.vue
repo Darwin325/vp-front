@@ -290,7 +290,8 @@
                             Solicitar revision
                             </button>
                           </div>
-                          <div class="col-6 pt-5" align="center">
+                          <div v-if="this.flagStatus > 0"></div>
+                          <div v-else class="col-6 pt-5" align="center">
                             <button type="button" class="button2" v-on:click="updateState('approved')">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
                             Aceptar permiso
@@ -360,6 +361,7 @@ export default {
       approvals: [],
       selectedPersons: [],      
       dates: [],
+      flagStatus: false,
       datesOpen: [
         { 
           start: null, 
@@ -382,6 +384,8 @@ export default {
   beforeMount() {
     this.actGetRequest(this.$route.params.id).then(() =>{
                    this.loadRows();
+
+                   this.flagStatus = this.validateState();
 
                    this.horaIda = this.request.data.license.license_employees[0].ticket.departureTime;
                    this.horaRegreso = this.request.data.license.license_employees[0].ticket.returnTime;
@@ -551,6 +555,17 @@ export default {
           });          
         }
       }
+    },
+    validateState(){
+      let cont = 0;
+      this.request.data.license.license_employees.forEach(worker =>{
+        worker.days.forEach(day => {
+          if(day.status == 'pending'){
+            cont+=1
+          }
+        })
+      })
+      return cont;
     },
     uniq(a) {
       var seen = {};
