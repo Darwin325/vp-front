@@ -75,6 +75,7 @@
                                         is-inline                                      
                                         :available-dates='datesOpen[0]'
                                         @dayclick="handleClick"
+                                        :attributes='attrs'
                                       ><!--:attributes='attrs'  @dayclick="handleClick" mode='multiple' -->
                                       </vc-date-picker>                                    
                                     </td>
@@ -163,9 +164,9 @@
                           <div class="row">
                             <div class="col-12 pt-0" align="center">                            
                               <button type="button" class="button2" v-on:click="approvalDates">                              
-                                Aprobar fechas
+                                Guardar fechas
                               </button>                            
-                            </div>                            
+                            </div>
                           </div>
                       </div>
                     </div>
@@ -230,13 +231,12 @@ export default {
       datesRequested: [],//[new Date(2020, 9, 19),new Date(2020, 9, 20),new Date(2020, 9, 21),new Date(2020, 9, 22),new Date(2020, 9, 23)],
       dates: [],
       date: '',
-      /*attrs: [
+      attrs: [
         {
-          highlight: 'orange',          
-          //dates: [new Date(2020, 8, 28),new Date(2020, 8, 29),new Date(2020, 8, 30),new Date(2020, 9, 1)]
+          highlight: '',          
           dates: []
         },        
-      ],*/
+      ],
       datesOpen: [
         { 
           start: null, 
@@ -261,21 +261,36 @@ export default {
                   theDate.setDate(theDate.getDate() + 1)
                 }
 
-                // Asigna las fechas del rango a attrs para colorear de color naranja                
-                dates.forEach(dates => {
+                // Crea array para identificar quien es aprobado o no
+                /*dates.forEach(dates => {
                   this.request.data.license.license_employees.forEach(colaboradores => {
                     this.approvals.push({
                       "sharp_id": colaboradores.sharp_id,
                       "date": this.formatDate(dates),
-                      "status": "rejected"
+                      "status": "approved"
                     })
                   });
-                });
+                });*/
+
+                this.request.data.license.license_employees.forEach(colaboradores => {
+                    colaboradores.days.forEach(day =>{
+                        this.approvals.push({
+                        "sharp_id": colaboradores.sharp_id,
+                        "date": day.day,
+                        "status": day.status
+                      })
+                      if(day.status == 'approved'){ // check personas aprobadas
+                        this.selectedPersons.push(colaboradores.sharp_id);
+                      }
+                    })                    
+                  });
+                  //this.handlePerson();
 
                 //Inicializa arrays
                 this.employees=this.request.data.license.license_employees;
                 this.comments=this.request.data.license.lic_comments;
                 this.statusRequest=this.request.data.license.status;
+                //this.keyComponent += 1;
 
             }).catch((response) => {
               this.error.flag = true;
@@ -324,21 +339,30 @@ export default {
           for(let j=0; j<this.selectedPersons.length; j++){
             if(this.approvals[i].sharp_id == this.selectedPersons[j]){              
               this.approvals[i].status = 'approved';
-            }            
+            }
           }
         }
       }
+      this.keyComponent += 1;
     },
 
     handleClick: function (day) {
+      //alert(JSON.stringify(day));
+      //alert(JSON.stringify(day.id));
       this.selectedPersons = [];
       for(let i=0; i<this.approvals.length; i++){
         if(this.approvals[i].date == day.id){          
           if(this.approvals[i].status == 'approved'){
             this.selectedPersons.push(this.approvals[i].sharp_id); // Selecciona los colaboradores aprobados por fecha
-          }          
+          }
+          //Colorea en verde el dia seleccionado
+          /*alert(JSON.stringify(day.id));
+          this.attrs.push({
+                            highlight: 'green',
+                            dates: this.formatDate(day.id)
+                          });*/
         }
-      }
+      }      
     },
 
     approvalDates (){
@@ -348,10 +372,9 @@ export default {
       data[1] = this.approvals;
 
       //Envia informacion al servicio
-      this.actSaveApproval(data).then(() =>{                  
-                  
-                  this.keyComponent += 1;
-                  alert('Los fechas quedaron actualizadas en el sistema, por favor revisar la carta')
+      this.actSaveApproval(data).then(() =>{
+                  this.keyComponent += 1;                  
+                  alert('Las fechas quedaron actualizadas en el sistema, por favor revisar la carta')
 
                 }).catch((response) => {
                   this.error.flag = true;

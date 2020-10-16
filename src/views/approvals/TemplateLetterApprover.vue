@@ -13,8 +13,8 @@
               >
             </div> 
           </div>
-          <div v-if="loading" id="loader"></div>
-          <div v-else class="row">            
+          <!--div v-if="loading" id="loader"></div-->
+          <div class="row">            
             <div class="col-12">
               <p class="p3"><br>
                 <i>/Ciudad/</i>, <b class="p1">{{fechaSol}}</b><br>
@@ -26,7 +26,7 @@
                 Ref: Permisos Sindicales<br>
                 <br>
                 Cordial saludo,<br>
-                <b class="p1">{{this.user.name}}, {{this.user.position}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
+                <b class="p1">{{this.petitioner.name}}, {{this.petitioner.core_role.name}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
                 ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
                 <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
                 los siguientes socios:<br><br>                
@@ -97,74 +97,66 @@
               bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
               ejercicio de su actividad sindical, se han aprobado tal y como se indica a continuación:<br><br>
               
-              <table border="1" width="100%">
+              <table  width="100%" class="w3-table w3-striped w3-bordered">
+                <thead>
                 <tr align="center" bgcolor="#c4c4c4">
                   <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
                 </tr>
-                <tr v-for="colaborador in employees" :key="colaborador.sharp_id" align="center">
-                  <td>
-                    {{colaborador.core_employee.hcm_id}}
-                  </td>
-                  <td>
-                    {{colaborador.sharp_id}}
-                  </td>
-                  <td>
-                    {{colaborador.core_employee.cc}}
-                  </td>
-                  <td>
-                    {{colaborador.core_employee.name}}
-                  </td>
-                  <td>
-                    <span v-for="(itemDaysA, index) in approvals"
-                      v-bind:key="index">
-                      <span style="display: inline-block;" v-if="colaborador.sharp_id==itemDaysA.sharp_id && itemDaysA.status == 'approved'" 
-                      class="p1">
-                        {{ itemDaysA.date.substring(8,10) }}, 
-                        
-                      </span>
-                    </span>
-                    <!--span v-show="colaborador.status != 'rejected'"-->
-                      de {{monthNames[approvals[0].date.substring(5,7)]}}
-                    <!--/span-->
-                  </td>
-                  <td bgcolor="#b9d09a">
-                    <b class="p1">APROBADOS</b>
-                  </td>
-                </tr>
+                </thead>                
+                <tbody v-for="colaborador in employees" :key="colaborador.sharp_id" align="center">
+                  <tr v-if="colaborador.approvalString">
+                    <td>
+                      {{colaborador.core_employee.hcm_id}}
+                    </td>
+                    <td>
+                      {{colaborador.sharp_id}}
+                    </td>
+                    <td>
+                      {{colaborador.core_employee.cc}}
+                    </td>
+                    <td>
+                      {{colaborador.core_employee.name}}
+                    </td>                      
+                    <td>
+                      {{colaborador.approvalString}}
+                    </td>
+                    <td bgcolor="#b9d09a">
+                      <b class="p1">APROBADO</b>
+                    </td>                      
+                  </tr>
+                </tbody>                               
               </table>
-              <br>Por necesidades de la operación no es posible otorgar los siguientes permisos:<br><br>
-              <table border="1" width="100%">
+
+              <br><b class="p1">Por necesidades de la operación no es posible otorgar los siguientes permisos:</b><br><br>
+              
+              <table  width="100%" class="w3-table w3-striped w3-bordered">
+                <thead>
                 <tr align="center" bgcolor="#c4c4c4">
                   <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
                 </tr>
-                <tr v-for="colaborador in employees" :key="colaborador.sharp_id" align="center">
-                  <td>
-                    {{colaborador.core_employee.hcm_id}}
-                  </td>
-                  <td>
-                    {{colaborador.sharp_id}}
-                  </td>
-                  <td>
-                   {{colaborador.core_employee.cc}}
-                  </td>
-                  <td>
-                   {{colaborador.core_employee.name}}
-                  </td>
-                  <td>
-                    <span v-for="(itemDaysR, index) in approvals"
-                      v-bind:key="index">
-                        <span v-if="colaborador.sharp_id==itemDaysR.sharp_id && itemDaysR.status == 'rejected'">
-                            {{ itemDaysR.date.substring(8,10) }},                            
-                        </span>
-                    </span>
-                    <!--span v-show="colaborador.date.status != 'approved'"-->
-                      de {{monthNames[approvals[0].date.substring(5,7)]}}
-                    <!--/span-->
-                  </td>
-                  <td bgcolor="#edabab">
-                    <b class="p1">RECHAZADO</b>
-                  </td>
-                </tr>
+                </thead>                
+                <tbody v-for="colaborador in employees" :key="colaborador.sharp_id" align="center">
+                  <tr v-if="colaborador.rejectedString">
+                    <td>
+                      {{colaborador.core_employee.hcm_id}}
+                    </td>
+                    <td>
+                      {{colaborador.sharp_id}}
+                    </td>
+                    <td>
+                      {{colaborador.core_employee.cc}}
+                    </td>
+                    <td>
+                      {{colaborador.core_employee.name}}
+                    </td>                      
+                    <td>
+                      {{colaborador.rejectedString}}
+                    </td>
+                    <td bgcolor="#edabab">
+                      <b class="p1">RECHAZADO</b>
+                    </td>                     
+                  </tr>
+                </tbody>                               
               </table>
             </p>
             </div>
@@ -213,6 +205,7 @@ export default {
           data: "",
         },
       date: new Date(),
+      petitioner: [],
       bp: '',
       fechaSol: '',
       fechaIni: '',
@@ -221,13 +214,15 @@ export default {
       colaboradores: '',
       infoAdicional: '',
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],      
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
     };
   },
+
   beforeMount() {
-    //this.actGetTemplate();
+
+    this.loadInfoDates();
      
-    this.actGetRequest(this.$route.params.id).then(() =>{
+    this.actGetRequest(this.id).then(() =>{
                   this.fechaSol = this.request.data.license.created_at.substring(0,10)
                   this.bp = this.request.data.license.businessPartner_id;
                   this.fechaIni = this.request.data.license.startDate;
@@ -236,6 +231,7 @@ export default {
                   this.colaboradores = this.request.data.license.license_employees;
                   this.infoAdicional = this.request.data.license.additionalInfo;
                   this.template.data = this.request.data.license.template;
+                  this.petitioner = this.request.data.license.petitioner;
                     
                 }).catch((response) => {
                   this.error.flag = true;
@@ -246,7 +242,7 @@ export default {
   }, 
   computed: {
     ...mapState("modCore", ["user"]),    
-    ...mapState("modRequest", ["request","loading"]),
+    ...mapState("modRequest", ["request"]),
 
     dateString: function(){
       return new Date(this.date.getTime() - (this.date.getTimezoneOffset() * 60000 ))
@@ -261,6 +257,58 @@ export default {
     ...mapActions("modRequest", [
     "actGetRequest",
     ]),
+
+    loadInfoDates(){
+      let monthsA = [];
+      let monthsR = [];
+      for(let i=0; i<this.employees.length; i++){
+        monthsA = [];
+        monthsR = [];
+        this.employees[i]['approvalString'] = "";
+        this.employees[i]['rejectedString'] = "";
+        for(let j=0; j<this.approvals.length; j++){        
+          
+          if(this.employees[i].sharp_id == this.approvals[j].sharp_id && this.approvals[j].status == 'approved'){          
+            this.employees[i]['approvalString'] += this.approvals[j].date.substring(8,10)+ ', ';            
+            monthsA.push(this.monthNames[this.approvals[j].date.substring(5,7)]);
+          }
+          
+          if(this.employees[i].sharp_id == this.approvals[j].sharp_id && this.approvals[j].status != 'approved'){            
+            this.employees[i]['rejectedString'] += this.approvals[j].date.substring(8,10)+ ', ';
+            monthsR.push(this.monthNames[this.approvals[j].date.substring(5,7)]);
+          }
+        }
+        // Generamos los meses para imprimir 1 sola vez        
+        if(this.employees[i]['approvalString']){
+          let months1 = this.uniq(monthsA);
+          months1.forEach(element => {
+            this.employees[i]['approvalString'] += " "+element;
+          });
+          this.employees[i]['approvalString'] += '.';
+        }
+        if(this.employees[i]['rejectedString']){
+          let months2 = this.uniq(monthsR);
+          months2.forEach(element => {
+            this.employees[i]['rejectedString'] += " "+element;
+          });
+          this.employees[i]['rejectedString'] += '.';
+        }
+      }
+    },
+    uniq(a) {
+      var seen = {};
+      var out = [];
+      var len = a.length;
+      var j = 0;
+      for(var i = 0; i < len; i++) {
+          var item = a[i];
+          if(seen[item] !== 1) {
+                seen[item] = 1;
+                out[j++] = item;
+          }
+      }
+      return out;
+    }
   },
 };
 </script>
@@ -268,6 +316,7 @@ export default {
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-letter-request {
+  
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
