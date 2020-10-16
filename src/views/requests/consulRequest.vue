@@ -30,54 +30,59 @@
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                             <b-card-body>                              
                               <table border="0">
-                                <tr>
-                                  <td align="left" width="200px">
-                                    <p class="p3"><b>Colaboradores</b></p>
-                                  </td>
-                                  <td align="center" width="150px">
-                                    <p class="p3">
-                                      <b>Aprobado</b>
-                                      <img class="centerImg1" src="@/assets/images/icons/circle-check.svg">
-                                    </p>
-                                  </td>
-                                  <td  align="center" width="150px">
-                                    <p class="p3">
-                                      <b>Rechazado</b>
-                                      <img class="centerImg1" src="@/assets/images/icons/deny.svg">
-                                    </p>
-                                  </td>
-                                </tr>
-                                <tr v-for="worker in this.employees" 
-                                  v-bind:key="worker.core_employee.sharp_id">
-                                  <td valign="top" border="1">
-                                    <p class="p1">
-                                      {{ worker.core_employee.name }}
-                                    </p>
-                                  </td>
-                                  <td bgcolor="#E4EBDB">
-                                    <span v-for="itemDaysA in worker.days"
-                                      v-bind:key="itemDaysA.id">
-                                          <span style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
-                                          class="p1">
-                                            {{ itemDaysA.day.substring(8,10) }}, 
+                                <thead>
+                                  <tr>
+                                    <td align="left" width="200px">
+                                      <p class="p3"><b>Colaboradores</b></p>
+                                    </td>
+                                    <td align="center" width="150px">
+                                      <p class="p3">
+                                        <b>Aprobado</b>
+                                        <img class="centerImg1" src="@/assets/images/icons/circle-check.svg">
+                                      </p>
+                                    </td>
+                                    <td  align="center" width="150px">
+                                      <p class="p3">
+                                        <b>Rechazado</b>
+                                        <img class="centerImg1" src="@/assets/images/icons/deny.svg">
+                                      </p>
+                                    </td>
+                                  </tr>
+                                </thead>
+                                <tbody v-for="worker in this.colaboradores" v-bind:key="worker.core_employee.sharp_id">
+                                  <tr>
+                                    <td valign="top" border="1">
+                                      <p class="p1">
+                                        {{ worker.core_employee.name }}
+                                      </p>
+                                    </td>
+                                    <td bgcolor="#E4EBDB">
+                                      {{worker.approvalString}}
+                                      <!--span v-for="itemDaysA in worker.days"
+                                        v-bind:key="itemDaysA.id">
+                                            <span style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
+                                            class="p1">
+                                              {{ itemDaysA.day.substring(8,10) }}, 
+                                            </span>
+                                      </span-->
+                                      <!--span v-show="worker.days[0].status != 'rejected'">
+                                        de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                      <!/span-->
+                                    </td>
+                                    <td bgcolor="#F7DADA">
+                                      {{worker.rejectedString}}
+                                      <!--span v-for="itemDaysR in worker.days"
+                                        v-bind:key="itemDaysR.id">
+                                          <span v-if="itemDaysR.status == 'rejected'">
+                                              {{ itemDaysR.day.substring(8,10) }},
                                           </span>
-                                    </span>
-                                    <!--span v-show="worker.days[0].status != 'rejected'"-->
-                                      de {{monthNames[worker.days[0].day.substring(5,7)]}}
-                                    <!--/span-->
-                                  </td>
-                                  <td bgcolor="#F7DADA">
-                                    <span v-for="itemDaysR in worker.days"
-                                      v-bind:key="itemDaysR.id">
-                                        <span v-if="itemDaysR.status == 'rejected'">
-                                            {{ itemDaysR.day.substring(8,10) }},
-                                        </span>
-                                    </span>
-                                    <!--span v-show="worker.days[0].status != 'approved'"-->
-                                      de {{monthNames[worker.days[0].day.substring(5,7)]}}
-                                    <!--/span-->
-                                  </td>                                                                   
-                                </tr>
+                                      </span-->
+                                      <!--span v-show="worker.days[0].status != 'approved'">
+                                        de {{monthNames[worker.days[0].day.substring(5,7)]}}
+                                      <!/span-->
+                                    </td>                                                                   
+                                  </tr>
+                                </tbody>
                               </table>
                             </b-card-body>
                           </b-collapse>
@@ -342,7 +347,7 @@ export default {
       statusTkts: false,
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
-      employees: [],
+      colaboradores: [],
       comments: [],
       comentario: "",
       ticket: false,
@@ -381,10 +386,12 @@ export default {
                    this.horaIda = this.request.data.license.license_employees[0].ticket.departureTime;
                    this.horaRegreso = this.request.data.license.license_employees[0].ticket.returnTime;
 
-                   this.employees= this.request.data.license.license_employees;
+                   this.colaboradores= this.request.data.license.license_employees;
                    this.comments= this.request.data.license.lic_comments;
 
                    this.statusTkts = this.request.data.license.tickets;
+
+                   this.loadInfoDates();
 
                 }).catch((response) => {
                   this.error.flag = true;
@@ -507,6 +514,57 @@ export default {
         this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'Aprobado' : "Rechazado";
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }
+    },
+    loadInfoDates(){
+      let monthsA = [];
+      let monthsR = [];
+      for(let i=0; i<this.colaboradores.length; i++){
+        monthsA = [];
+        monthsR = [];
+        this.colaboradores[i]['approvalString'] = "";
+        this.colaboradores[i]['rejectedString'] = "";        
+        for(let j=0; j<this.colaboradores[i].days.length; j++){
+          //alert(this.colaboradores[i].days[j].status);
+          if(this.colaboradores[i].days[j].status == 'approved'){
+            //alert(this.colaboradores[i].days[j].day.substring(8,10));
+            this.colaboradores[i]['approvalString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';
+            //alert(this.colaboradores[i].days[j].day.substring(5,7));
+            monthsA.push(this.monthNames[this.colaboradores[i].days[j].day.substring(5,7)]);
+          }
+          if(this.colaboradores[i].days[j].status != 'approved'){
+            //alert(this.colaboradores[i].days[j].day.substring(8,10));
+            this.colaboradores[i]['rejectedString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';            
+            monthsR.push(this.monthNames[this.colaboradores[i].days[j].day.substring(5,7)]);
+          }
+        }
+        // Generamos los meses para imprimir 1 sola vez        
+        if(this.colaboradores[i]['approvalString']){
+          let months1 = this.uniq(monthsA);
+          months1.forEach(element => {
+            this.colaboradores[i]['approvalString'] += " "+element;
+          });          
+        }
+        if(this.colaboradores[i]['rejectedString']){
+          let months2 = this.uniq(monthsR);
+          months2.forEach(element => {
+            this.colaboradores[i]['rejectedString'] += " "+element;
+          });          
+        }
+      }
+    },
+    uniq(a) {
+      var seen = {};
+      var out = [];
+      var len = a.length;
+      var j = 0;
+      for(var i = 0; i < len; i++) {
+          var item = a[i];
+          if(seen[item] !== 1) {
+                seen[item] = 1;
+                out[j++] = item;
+          }
+      }
+      return out;
     },
   },
 };
