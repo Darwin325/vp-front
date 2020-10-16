@@ -146,7 +146,8 @@
                                       Si
                                     </p>
                                   </div>
-                                  <div class="col-5">
+                                  
+                                  <div v-show="this.ticket" class="col-5">
                                     <p class="p1">
                                       <input type="radio" id="destino" 
                                         v-model="type" value="Nacional" />
@@ -157,8 +158,8 @@
                                     </p>
                                   </div>                        
                                 </div>
-
-                                <div class="row pt-4">                 
+                                
+                                <div v-show="this.ticket"  class="row pt-4">                 
                                   <div class="col-4">
                                     <p class="p1">Horario sugeridos:</p>
                                   </div>
@@ -169,7 +170,7 @@
                                     <p class="p1">Vuelta</p>
                                   </div>
                                 </div>
-                                <div class="row">    
+                                <div v-show="this.ticket" class="row">    
                                   <div class="col-4">
                                     <p class="mb-md-0"></p>
                                   </div>                        
@@ -385,8 +386,8 @@ export default {
       ciudadActividad: '',      
       colaboradores: [],
       colaborador: [],      
-      horaIda: '',
-      horaRegreso: '',
+      horaIda: '6am',
+      horaRegreso: '6pm',
       ticket: false,
       type: 'Nacional',
       viaticos: false,

@@ -163,6 +163,22 @@
                                       </p>
                                     </div> 
                                   </div>
+                                  <div class="row">
+                                  <div class="col-12 text-center">                                    
+                                    <small v-show="diffDate > 0 && diffDate <= 14 && ticket == true && type == 'Nacional'">
+                                      <b-alert show variant="danger">
+                                        ATENCIÓN: Estás solicitando un tiquete nacional con menos
+                                        de 14 días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                      </b-alert>
+                                    </small>
+                                    <small v-show="diffDate > 0 && diffDate <= 21 && ticket == true && type == 'Internacional'">
+                                      <b-alert show variant="danger">
+                                        ATENCIÓN: Estás solicitando un tiquete Internacional con menos
+                                        de 21 días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                      </b-alert>
+                                    </small>
+                                  </div>
+                                </div>
                                 </div>
                                 <div v-show="this.statusTkts == true">
                                   <div class="row">
@@ -357,6 +373,7 @@ export default {
       type: "Nacional",
       horaIda: "",
       horaRegreso: "",
+      fechaIni: "",
       tks: "",
       contPos: 0,
       addTks : false,
@@ -385,21 +402,16 @@ export default {
   },
   beforeMount() {
     this.actGetRequest(this.$route.params.id).then(() =>{
+                   
                    this.loadRows();
-
                    this.flagStatus = this.validateState();
-
                    this.horaIda = this.request.data.license.license_employees[0].ticket.departureTime;
                    this.horaRegreso = this.request.data.license.license_employees[0].ticket.returnTime;
-
                    this.colaboradores= this.request.data.license.license_employees;
                    this.comments= this.request.data.license.lic_comments;
-
                    this.statusTkts = this.request.data.license.tickets;
-
                    this.statusRequest = this.request.data.license.status;
-
-
+                   this.fechaIni = this.request.data.license.startDate;
 
                    this.loadInfoDates();
 
@@ -412,8 +424,15 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request","loading"]),
+
+    diffDate: function(){
+      let currentDay = new Date();
+      let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
+      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
+      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
+    }
     
-    checkAll: {
+    /*checkAll: {
       get: function () {
         return this.filas ? this.selectedPersons.length == this.filas.length : false;
       },
@@ -426,7 +445,7 @@ export default {
         }
         this.selectedPersons = checked;
       }
-    }
+    }*/
   },
   methods:{    
     ...mapActions("modRequest", [

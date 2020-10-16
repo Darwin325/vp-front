@@ -1,6 +1,6 @@
 <template>
   <div id="main-menu-bar" class="text-center">
-    <div class="cont-frist-icon mt-1 mb-0 d-none d-lg-block">
+    <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
       <span class="icon-happy-message"></span>
     </div>
     
@@ -95,12 +95,6 @@ export default {
   left: 0;
   height: 50px;
 
-  /*.sticky {
-    position: -webkit-sticky;
-    position: sticky;
-    top: 0;
-  }*/
-
   .cont-frist-icon {
     font-size: 40px;
   }
@@ -147,7 +141,7 @@ export default {
     border-radius: 5px;
     left: 0;
     bottom: 0;
-    padding: 15px 5px;
+    padding: 5px 5px;
   }
 
   @media (min-width: 992px) {
