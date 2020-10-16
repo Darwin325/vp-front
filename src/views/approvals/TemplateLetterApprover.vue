@@ -97,7 +97,7 @@
               bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
               ejercicio de su actividad sindical, se han aprobado tal y como se indica a continuación:<br><br>
               
-              <table  width="100%" class="w3-table w3-striped w3-bordered">
+              <table  width="100%" border="1">
                 <thead>
                 <tr align="center" bgcolor="#c4c4c4">
                   <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
@@ -129,7 +129,7 @@
 
               <br><b class="p1">Por necesidades de la operación no es posible otorgar los siguientes permisos:</b><br><br>
               
-              <table  width="100%" class="w3-table w3-striped w3-bordered">
+              <table  width="100%" border="1">
                 <thead>
                 <tr align="center" bgcolor="#c4c4c4">
                   <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>

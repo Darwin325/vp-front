@@ -80,8 +80,13 @@
                 </div>
               </div>
             </b-tab>
-            <b-tab title="Aprobación" active>
-              <div class="row layout-content container-fluid d-flex">
+            <b-tab title="Aprobación" active>                   
+              <div v-if="this.flagStatus > 0">
+                <b-alert show variant="danger">
+                  Esta solicitud tiene aprobaciones pendientes
+                </b-alert>
+              </div>
+              <div v-else class="row layout-content container-fluid d-flex">
                 <div class="col-12">
                   <img align="center" width="475" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
                 </div>
@@ -97,7 +102,7 @@
                 bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
                 ejercicio de su actividad sindical, se han aprobado tal y como se indica a continuación:<br><br>
                 
-                <table border="1" width="100%" class="w3-table">
+                <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
                       <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
@@ -127,7 +132,7 @@
                   </tbody>
                 </table>
                 <br><br>Por necesidades de la operación no es posible otorgar los siguientes permisos:<br><br>
-                <table border="1" width="100%" style="float:right">
+                <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
                       <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
@@ -196,6 +201,7 @@ export default {
       template: {
           data: "",
         },
+      flagStatus: false,
       date: new Date(),
       bp: '',
       fechaSol: '',
@@ -212,6 +218,8 @@ export default {
     //this.actGetTemplate();
      
     this.actGetRequest(this.$route.params.id).then(() =>{
+
+                  this.flagStatus = this.validateState();
                   this.fechaSol = this.request.data.license.created_at.substring(0,10);
                   this.bp = this.request.data.license.businessPartner_id;
                   this.fechaIni = this.request.data.license.startDate;
@@ -247,6 +255,18 @@ export default {
     ...mapActions("modRequest", [
     "actGetRequest",
     ]),
+
+    validateState(){
+      let cont = 0;
+      this.request.data.license.license_employees.forEach(worker =>{
+        worker.days.forEach(day => {
+          if(day.status == 'pending'){
+            cont+=1;
+          }
+        })
+      })
+      return cont;
+    },
     
     loadInfoDates(){
       let monthsA = [];

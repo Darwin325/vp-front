@@ -36,7 +36,7 @@
                             </b-card-header>
                             <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                               <b-card-body>
-                                <p class="p2">Marca los colaboradores a quien apruebas el permiso, selecciona siguiente.</p>
+                                <p class="p2">Marca los colaboradores a quien apruebas el permiso, selecciona día por día.</p>
                                 <table border="0" align="center">
                                   <tr>
                                     <td align="center" width="200">
@@ -277,7 +277,7 @@ export default {
                         this.approvals.push({
                         "sharp_id": colaboradores.sharp_id,
                         "date": day.day,
-                        "status": day.status
+                        "status": (day.status != 'approved') ? 'rejected' : day.status
                       })
                       if(day.status == 'approved'){ // check personas aprobadas
                         this.selectedPersons.push(colaboradores.sharp_id);
@@ -303,25 +303,6 @@ export default {
     ...mapState("modRequest", ["request","loading"]),
     ...mapState("modApproval", ["loadingApproval"]),
     
-    /*checkAll: {
-      get: function (){
-        //alert("entro get")
-        return this.employees ? this.selectedPersons.length == this.employees.length :false;
-      },
-      set: function (value){
-        //alert("entro set")
-        var checked = [];
-        if (value) {
-            this.employees.forEach(function (user) {
-                checked.push(user.sharp_id);
-            });
-        }
-        this.selectedPersons = checked;
-      }
-    }*/
-    /*mostrar: function () {
-      alert(JSON.stringify(this.approvals));
-    },*/
   },
   methods:{
     ...mapActions("modApproval", [      
