@@ -265,8 +265,8 @@ export default {
       //seleccion: 'radio1',
       opcion: [
         { text: 'No', value: false },
-        { text: '-', value: '-' , disabled: true},
-        { text: 'Si', value: true },
+        { text: '-', value: '-'    },
+        { text: 'Si', value: true  },
       ]
     };
   },
@@ -311,32 +311,38 @@ export default {
           "estado": this.request.data.license.license_employees[i].ticket.status,
           "archivo": this.request.data.license.license_employees[i].ticket.image
         });
-        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "pending") ? false : true;
+        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "pending") ? '-' : (this.request.data.license.license_employees[i].ticket.status == "approved") ? true : false;
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }
     },
 
     approveTkt(row){
-      //alert(JSON.stringify(row));      
-      let data = [];
-      let estadoActual = "";
-      let msjEstado = "";
-      estadoActual = (this.listApproveTkt[row.item.id] == true) ? "rejected" : "approved";
-      msjEstado = (estadoActual == "approved" ) ? "Aprobado" : "Rechazado";
-      //alert(estadoActual);
-      data[0] = row.item.Tiquetes;
-      data[1] = {status:estadoActual};
+      //alert(JSON.stringify(row));
 
-      this.actSaveTktApproval(data).then(() =>{
-                  this.success.flag = true;
-                  this.success.class = "is-valid";
-                  this.success.message = "El tiquete de: "+row.item.Colaboradores+" quedó "+msjEstado;
-                  //his.listFilesTkt[row.item.id] = "";
-                }).catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina: "+response;
-                });
+      if(this.listApproveTkt[row.item.id] == '-'){
+        let data = [];
+        let estadoActual = "";
+        let msjEstado = "";
+        estadoActual = (this.listApproveTkt[row.item.id] == true) ? "rejected" : "approved";
+        msjEstado = (estadoActual == "approved" ) ? "Aprobado" : "Rechazado";
+        //alert(estadoActual);
+        data[0] = row.item.Tiquetes;
+        data[1] = {status:estadoActual};
+
+        this.actSaveTktApproval(data).then(() =>{
+                    this.success.flag = true;
+                    this.success.class = "is-valid";
+                    this.success.message = "El tiquete de: "+row.item.Colaboradores+" quedó "+msjEstado;
+                    //his.listFilesTkt[row.item.id] = "";
+                  }).catch((response) => {
+                    this.error.flag = true;
+                    this.error.class = "is-invalid";
+                    this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina: "+response;
+                  });
+      }
+      else{
+        alert('Opcion no valida, por favor seleccione Si o No')
+      }
       
     },
 

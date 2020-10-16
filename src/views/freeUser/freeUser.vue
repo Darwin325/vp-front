@@ -97,7 +97,12 @@ export default {
       //this.$router.push({ path: '/details/:recordId' }) {{}}
       //alert(JSON.stringify(record))
       //alert(record.idSol)
-      this.$router.push({ path: '/inforequest/'+record.idSol+'/'+this.$route.params.cc })
+      if(record.estado == 'Aprobado'){
+        this.$router.push({ path: '/inforequest/'+record.idSol+'/'+this.$route.params.cc })
+      }
+      else{
+        alert('Esta solicitud aun esta en proceso')
+      }
     }
   },
   beforeMount() {    
@@ -243,7 +248,7 @@ export default {
     z-index: 1;
     width: 150px;
     height: 150px;
-    margin: -75px 0 0 -75px;
+    margin: 85px 0 0 -75px;
     border: 16px solid #f3f3f3;
     border-radius: 50%;
     border-top: 16px solid #3498db;

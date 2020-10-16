@@ -1,9 +1,9 @@
 <template>
   <div id="page-alldemands" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid">
+    <div class="layout-content container-fluid div1">
       <HeadingUser />
-      <div class="row mt-3 mt-md-5">
+      <div class="row mt-5 mt-md-5">
         <div class="col-12 col-md-8">
           <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
         </div>
@@ -104,7 +104,7 @@
      </div>
       
       <!-- .row -->
-      <div class="data-table row mt-4 mt-md-5">
+      <div class="data-table row mt-5 mt-md-5">
         <div class="col-12">
           <div v-if="loading" id="loader"></div>
           <div v-else class="table-responsive">
@@ -605,6 +605,13 @@ export default {
       background: darken(#cddce6, 5);
     }
   }
+  .div1 {
+    border: 0px solid black;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-right: 70px;
+    margin-left: 70px;    
+  }
   .tabla1{  
     border-radius: 5px;
     border: 3px solid #E9ECEE;
@@ -698,7 +705,7 @@ export default {
     z-index: 1;
     width: 150px;
     height: 150px;
-    margin: -75px 0 0 -75px;
+    margin: 85px 0 0 -75px;
     border: 16px solid #f3f3f3;
     border-radius: 50%;
     border-top: 16px solid #3498db;
