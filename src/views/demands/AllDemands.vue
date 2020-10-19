@@ -10,7 +10,7 @@
         <!-- .col -->
         <div class="col-12 col-md-4 text-left text-lg-right">
           <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
-            <label for="filter d-block">Busca una solicitud por ID, nombre o cédula</label>
+            <label for="filter d-block">Busca una solicitud por ID</label>
             <div class="cont-input d-flex">
               <input
                 type="text"
@@ -44,7 +44,7 @@
         </b-card-header>
         <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="center">
           <b-card-body>
-            <table class="tabla1">
+            <table class="tabla1" border="0">
               <thead>
                 <tr>                  
                   <th class="td1">Tipo de solicitud</th>
@@ -54,30 +54,44 @@
                 </tr>
                 <tr>
                   <td class="td2">
-                    <input class="form-check-input" type="checkbox">
-                    <p class="p2">Solo un dia de permiso</p>
-                    <input class="form-check-input" type="checkbox">
-                    <p class="p2">Derechos de peticion</p>
-                    <input class="form-check-input" type="checkbox">
-                    <p class="p2">Procesos disciplinarios</p>
+                    <p class="p2"> 
+                      <input class="form-check-input mycheck" 
+                        type="checkbox"
+                        v-on:change="getFilterAdv">
+                      Solo un dia de permiso
+                    </p>
+                    <!--p class="p2"><input class="form-check-input mycheck" type="checkbox">
+                    Derechos de peticion</p>
+                    <p class="p2"><input class="form-check-input mycheck" type="checkbox">
+                    Procesos disciplinarios</p-->
                   </td>
                   <td class="td2">
-                      <p class="p2">Inicio</p><b-form-datepicker  class="mb-2"></b-form-datepicker>    
-                      <p class="p2">Fin</p><b-form-datepicker  class="mb-2"></b-form-datepicker>
+                      <p class="p2">Inicio:
+                        <b-form-datepicker  
+                          :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
+                          class="mb-2">
+                        </b-form-datepicker>
+                      </p>
+                      <p class="p2">Fin:
+                        <b-form-datepicker
+                          :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
+                          class="mb-2">
+                        </b-form-datepicker>
+                      </p>
                   </td>
                   <td class="td2">
                     <p class="p2">
-                      <input class="form-check-input" type="checkbox">                    
+                      <input class="form-check-input mycheck" type="checkbox">                    
                       Cerrado                    
                       <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
                     </p>
-                    <input class="form-check-input" type="checkbox">
                     <p class="p2">
+                      <input class="form-check-input mycheck" type="checkbox">
                       Pendiente
                       <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     </p>
-                    <input class="form-check-input" type="checkbox">
                     <p class="p2">
+                      <input class="form-check-input mycheck" type="checkbox">
                       En revisión
                       <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     </p>
@@ -225,7 +239,7 @@ export default {
             interpolate: true,
           },
         ],
-        rows: []
+        rows: [],
           /*{
             idBase: {
               id: "PS0001",
@@ -242,190 +256,11 @@ export default {
               icon: "eye",
               text: "En revisión",
             },
-          },
-          {
-            id: "PS0002",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-check",
-              text: "Aprobado",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-          },
-          {
-            id: "PS0003",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-na",
-              text: "N/A",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-check",
-              text: "Cerrado",
-            },
-          },
-          {
-            id: "PS0001",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "eye",
-              text: "En revisión",
-            },
-          },
-          {
-            id: "PS0002",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-check",
-              text: "Aprobado",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-          },
-          {
-            id: "PS0003",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-na",
-              text: "N/A",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-check",
-              text: "Cerrado",
-            },
-          },
-          {
-            id: "PS0001",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "eye",
-              text: "En revisión",
-            },
-          },
-          {
-            id: "PS0002",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-check",
-              text: "Aprobado",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-          },
-          {
-            id: "PS0003",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-na",
-              text: "N/A",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-check",
-              text: "Cerrado",
-            },
-          },
-          {
-            id: "PS0001",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "eye",
-              text: "En revisión",
-            },
-          },
-          {
-            id: "PS0002",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-check",
-              text: "Aprobado",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-          },
-          {
-            id: "PS0003",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-na",
-              text: "N/A",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-check",
-              text: "Cerrado",
-            },
-          },
-          {
-            id: "PS0001",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "eye",
-              text: "En revisión",
-            },
-          },
-          {
-            id: "PS0002",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-check",
-              text: "Aprobado",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-          },
-          {
-            id: "PS0003",
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-na",
-              text: "N/A",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "circle-check",
-              text: "Cerrado",
-            },
-          },
-        ],*/
+          },*/
+        oneDay: [],
+        fechaIni: "",
+        fechaFin: "",
+        estado: "",
       },
     };
   },
@@ -451,7 +286,26 @@ export default {
   methods: {
     ...mapActions("modDemands", [
       "actGetLicenses",
+      "actGetfilterAdv",
     ]),
+
+    getFilterAdv(){
+      //let data = "";
+      //let unDia = (this.oneDay) ? "oneday" : "";
+      /*let fechaIni = "";
+      let fechaFin = "";
+      let estado = "";*/
+
+      /*data = {'type': unDia,
+              'range_init': this.fechaIni,
+              'range_end': this.fechaFin,
+              'status': this.estado
+              };*/
+      
+      //alert(JSON.stringify(data));
+      //this.actGetfilterAdv(data);
+
+    },
 
     loadRows(){
       let statusTikets = [];
@@ -642,11 +496,11 @@ export default {
     font-weight: normal;
     font-style: normal;
     font-size: 13px;
-    line-height: 19px;
+    line-height: 14px;
     //width: 50px;
     text-align: left;
-    padding-left: 7%;
-    padding-right: 7%;
+    padding-left: 4%;
+    padding-right: 4%;
   }
   .td3 {
     background: #ffffff;
@@ -680,7 +534,8 @@ export default {
     font-size: 10px;
     line-height: 15px;
     color: #454545;
-    text-align: left;
+    text-align: left !important;
+    
   }
   .collapsed > .when-opened,
       :not(.collapsed) > .when-closed {
@@ -747,6 +602,12 @@ export default {
   #myDiv {
     display: none;
     text-align: center;
+  }
+  .mycheck 
+  { 
+    vertical-align: middle;
+    position: relative;
+    bottom: 1px;
   }
 }
 </style>

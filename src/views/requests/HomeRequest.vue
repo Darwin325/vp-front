@@ -320,12 +320,21 @@
                 </form>          
               </div>
               <div>
-                <!--b-modal ref="my-modal" hide-footer title="Confirmacion de envio">
+                <b-modal 
+                  ref="my-modal" 
+                  hide-footer 
+                  title="Atención al mensaje:"
+                  no-close-on-backdrop
+                  @hidden="hideModal">
                   <div class="d-block text-center">
-                  <h3>El permiso sindical fue enviado con exito.</h3>
-                  <b-button v-b-popover="'Popover inside a modal!'" title="Popover">Button</b-button>
+                    <h3>{{this.msjModal}}</h3>
                   </div>
-                </b-modal-->
+                  <b-button class="mt-3" variant="outline-danger"
+                    block 
+                    @click="hideModal">
+                      Cerrar
+                  </b-button>
+                </b-modal>
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
@@ -379,6 +388,8 @@ export default {
         message: "",
       },
       bp: '',
+      msjModal: '',
+      flagPath: 0,
       unDiaPermiso: '',
       fechaIni: null,
       fechaFin: '',
@@ -451,15 +462,11 @@ export default {
                   "tickets" : this.ticket,
                   'information': information
                 };
-          //alert(JSON.stringify(data));      
-          
+          //alert(JSON.stringify(data));
           let response = await this.actSaveRequest(data);
-          //console.log("Respuesta de API: "+JSON.stringify(response));
-          //console.log(response.message);
-          if (response.message == true) {
-            //this.$refs['my-modal'].show();
-            alert('La solicitud se envio con exito');
-            this.$router.push({ path: '/solicitudes' });
+          //console.log("Respuesta de API: "+JSON.stringify(response));          
+          if (response.message == true) {            
+            this.showModal('La solicitud se envio con exito!',1);
           }     
           else{
             this.error.flag = true;
@@ -468,11 +475,11 @@ export default {
           }
         }            
         else{
-          alert('Existen campos sin diligenciar')
+          this.showModal('Existen campos sin diligenciar (FECHAS, COLABORADORES o INFORMACIÓN ADICIONAL',0);
         }
       }  
       else{
-        alert('La fecha Inicial no puede ser menor a la fecha Final.')
+        this.showModal('La fecha Inicial no puede ser menor a la fecha Final.',0);
       }
 
     },
@@ -487,7 +494,18 @@ export default {
       if (day.length < 2) 
         day = '0' + day;
       return [year, month, day].join('-');
-    },    
+    },
+    showModal(msj,flag) {
+        this.msjModal = msj;
+        this.flagPath = flag;
+        this.$refs['my-modal'].show()
+      },
+    hideModal() {
+        this.$refs['my-modal'].hide()
+        if(this.flagPath == 1){
+          this.$router.push({ path: '/solicitudes' });
+        }
+     },
   }  
 };
 </script>

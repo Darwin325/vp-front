@@ -164,7 +164,7 @@ export default {
         return true;
     },
 
-    //Actualiza la informacion  
+    //Actualiza la informacion Solicitud 
     actUpdateStateRequest: async ({
       commit
     }, data) => {
@@ -180,6 +180,7 @@ export default {
       }
     },
 
+    //Actualiza la informacion nuevo tiquete
     actUpdateRequestTkts: async ({
       commit
     }, data) => {
@@ -193,6 +194,6 @@ export default {
       else{
         return response;
       }
-    },
+    },    
   },
 }

@@ -41,5 +41,22 @@ export default {
         
         return true;
     },
+
+    //Trae la informacion de filtros avanzados
+    actGetfilterAdv: async ({
+      commit
+    }, data) => {
+        //console.log(data);
+        commit('setLoading', true); // Start loading
+        let response = await ApiPermisos.getfilterAdv(data);
+        commit('setLoading', false); // End loading
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setDemands', response);
+        }
+        return true;
+    },
   },
 }

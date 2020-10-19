@@ -19,8 +19,9 @@ const uri = {
   getRequestFreeUri: '/licLicense/letter',
   getOnboardingUri: '/onBoardings',
   getDashboardUri: '/licStats',
-  updateStateRequestUri: '/licLicense/licenseStatus'
-// esta es una prueba
+  updateStateRequestUri: '/licLicense/licenseStatus',
+  getFilterAdv: 'licLicense'
+
 }
 
 //all services of Permisos
@@ -108,6 +109,10 @@ export default {
   //Trae la informacion de las solicitudes de permisos
   GetLicenses: async () => {
     return await AxiosPermisos.get(uri.getLicensesUri, true);
+  },
+
+  GetFilterAdv: async (data) => {
+    return await AxiosPermisos.get(uri.getLicensesUri, true, data);
   },
 
   /* 
