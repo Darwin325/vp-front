@@ -57,29 +57,10 @@
                                       </p>
                                     </td>
                                     <td bgcolor="#E4EBDB">
-                                      {{worker.approvalString}}
-                                      <!--span v-for="itemDaysA in worker.days"
-                                        v-bind:key="itemDaysA.id">
-                                            <span style="display: inline-block;" v-if="itemDaysA.status == 'approved'" 
-                                            class="p1">
-                                              {{ itemDaysA.day.substring(8,10) }}, 
-                                            </span>
-                                      </span-->
-                                      <!--span v-show="worker.days[0].status != 'rejected'">
-                                        de {{monthNames[worker.days[0].day.substring(5,7)]}}
-                                      <!/span-->
+                                      {{worker.approvalString}}                                      
                                     </td>
                                     <td bgcolor="#F7DADA">
-                                      {{worker.rejectedString}}
-                                      <!--span v-for="itemDaysR in worker.days"
-                                        v-bind:key="itemDaysR.id">
-                                          <span v-if="itemDaysR.status == 'rejected'">
-                                              {{ itemDaysR.day.substring(8,10) }},
-                                          </span>
-                                      </span-->
-                                      <!--span v-show="worker.days[0].status != 'approved'">
-                                        de {{monthNames[worker.days[0].day.substring(5,7)]}}
-                                      <!/span-->
+                                      {{worker.rejectedString}}                                      
                                     </td>                                                                   
                                   </tr>
                                 </tbody>
@@ -318,6 +299,23 @@
                       </div>
                 </form>
               </div>
+              <div>
+                <b-modal 
+                  ref="my-modal" 
+                  hide-footer 
+                  title="Atención al mensaje:"
+                  no-close-on-backdrop
+                  @hidden="hideModal">
+                  <div class="d-block text-center">
+                    <h3>{{this.msjModal}}</h3>
+                  </div>
+                  <b-button class="mt-3" variant="outline-danger"
+                    block 
+                    @click="hideModal">
+                      Cerrar
+                  </b-button>
+                </b-modal>
+              </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <TemplateLetter 
@@ -361,6 +359,8 @@ export default {
         class: "", //is-valid
         message: "",
       },
+      msjModal: '',
+      flagPath: 0,
       keyComponent: 0,
       statusTkts: false,
       statusRequest: "",
@@ -484,7 +484,7 @@ export default {
                   });
       }
       else{
-        alert("Debe ingresar un comentario")
+        this.showModal('Debe ingresar un comentario',0);
       }
     },
     updateState(status){      
@@ -492,9 +492,8 @@ export default {
       let data = [];
       data[0] = this.$route.params.id;
       data[1] = {'status': status};
-      this.actUpdateStateRequest(data).then(() =>{                  
-                  alert('El estado de la solicitud quedo actualizado')
-                  this.$router.push({ path: '/solicitudes' });
+      this.actUpdateStateRequest(data).then(() =>{       
+                  this.showModal('El estado de la solicitud quedo actualizado',1);                  
                 }).catch(() => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
@@ -517,8 +516,7 @@ export default {
         this.actUpdateRequestTkts(data).then(() =>{
                     this.success.flag = true;
                     this.success.class = "is-valid";
-                    alert('La solicitud quedó actualiza con exito');
-                    this.$router.push({ path: '/solicitudes' });
+                    this.showModal('¡La solicitud quedó actualizada con exito!',1);                    
                   }).catch(() => {
                     this.error.flag = true;
                     this.error.class = "is-invalid";
@@ -526,7 +524,7 @@ export default {
                   });
       }
       else{
-        alert("Debe diligenciar todos los cambios: (Tiquetes - Si, Hora Ida, Hora Regreso)")
+        this.showModal('Debe diligenciar todos los cambios: (Tiquetes - Si, Hora Ida, Hora Regreso)',0);
       }
     },
     loadRows(){
@@ -540,7 +538,7 @@ export default {
           "estado": this.request.data.license.license_employees[i].ticket.status,
           "archivo": this.request.data.license.license_employees[i].ticket.image
         });
-        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'Aprobado' : "Rechazado";
+        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'Aprobado' : (this.request.data.license.license_employees[i].ticket.status == "pending") ? 'Pendiente' : 'Rechazado';
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }
     },
@@ -552,16 +550,12 @@ export default {
         monthsR = [];
         this.colaboradores[i]['approvalString'] = "";
         this.colaboradores[i]['rejectedString'] = "";        
-        for(let j=0; j<this.colaboradores[i].days.length; j++){
-          //alert(this.colaboradores[i].days[j].status);
-          if(this.colaboradores[i].days[j].status == 'approved'){
-            //alert(this.colaboradores[i].days[j].day.substring(8,10));
-            this.colaboradores[i]['approvalString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';
-            //alert(this.colaboradores[i].days[j].day.substring(5,7));
+        for(let j=0; j<this.colaboradores[i].days.length; j++){          
+          if(this.colaboradores[i].days[j].status == 'approved'){            
+            this.colaboradores[i]['approvalString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';            
             monthsA.push(this.monthNames[this.colaboradores[i].days[j].day.substring(5,7)]);
           }
-          if(this.colaboradores[i].days[j].status != 'approved'){
-            //alert(this.colaboradores[i].days[j].day.substring(8,10));
+          if(this.colaboradores[i].days[j].status == 'rejected'){            
             this.colaboradores[i]['rejectedString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';            
             monthsR.push(this.monthNames[this.colaboradores[i].days[j].day.substring(5,7)]);
           }
@@ -606,6 +600,17 @@ export default {
       }
       return out;
     },
+    showModal(msj,flag) {
+        this.msjModal = msj;
+        this.flagPath = flag;
+        this.$refs['my-modal'].show()
+      },
+    hideModal() {
+        this.$refs['my-modal'].hide()
+        if(this.flagPath == 1){
+          this.$router.push({ path: '/solicitudes' });
+        }
+     },
   },
 };
 </script>
