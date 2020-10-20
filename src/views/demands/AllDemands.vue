@@ -88,6 +88,7 @@
                         class="form-check-input mycheck"                        
                         type="checkbox"
                         v-model="estado"
+                        v-on:change="getFilterAdv"
                         value="close"
                         >
                       Cerrado                    
@@ -98,6 +99,7 @@
                         class="form-check-input mycheck" 
                         type="checkbox"
                         v-model="estado"
+                        v-on:change="getFilterAdv"
                         value="pending"
                         >
                       Pendiente
@@ -108,6 +110,7 @@
                         class="form-check-input mycheck" 
                         type="checkbox"
                         v-model="estado"
+                        v-on:change="getFilterAdv"
                         value="review"                        
                         >
                       En revisión
@@ -283,8 +286,22 @@ export default {
     };
   },
   beforeMount() {
-    let params = '';
-    this.actGetfilterAdv(params).then(() =>{
+    let data     = [];
+    let unDia    = (this.oneDay)            ? "oneday"      : "";
+    let fechaIni = (this.fechaIni)          ? this.fechaIni : "";
+    let fechaFin = (this.fechaFin)          ? this.fechaFin : "";
+    let estado   = (this.estado.length > 0) ? this.estado   : "";
+
+    data = {
+            'type': unDia,
+            'range_init': fechaIni,
+            'range_end': fechaFin,
+            'status': estado
+            };
+
+    alert(JSON.stringify(data));
+
+    this.actGetfilterAdv(data).then(() =>{
                    this.loadRows();                   
                 })
                 .catch((response) => {
@@ -310,20 +327,17 @@ export default {
 
     getFilterAdv(){
       //alert(JSON.stringify(this.estado));
-      let data = [];
-      let unDia = (this.oneDay) ? "oneday" : "";
-
-      //data.push({'type': unDia});
-
-      /*let fechaIni = "";
-      let fechaFin = "";
-      let estado = "";*/
+      let data     = [];
+      let unDia    = (this.oneDay)            ? "oneday"      : "";
+      let fechaIni = (this.fechaIni)          ? this.fechaIni : "";
+      let fechaFin = (this.fechaFin)          ? this.fechaFin : "";
+      let estado   = (this.estado.length > 0) ? this.estado   : "";
 
       data = {
               'type': unDia,
-              //'range_init': this.fechaIni,
-              //'range_end': this.fechaFin,
-              //'status': this.estado
+              'range_init': fechaIni,
+              'range_end': fechaFin,
+              'status': estado
               };
       
       //alert(JSON.stringify(data));

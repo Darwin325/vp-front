@@ -116,11 +116,11 @@ export default {
   },
 
   GetLicensesAdv: async (data) => {
-    let params = '';
+    /*let params = '';
     if(data.type){
       params = '?type='+data.type;
-    }
-    return await AxiosPermisos.get(uri.getLicensesUri+params, true);
+    }*/
+    return await AxiosPermisos.get2(uri.getLicensesUri, true, data);
   }, 
 
   /* 
