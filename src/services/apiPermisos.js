@@ -116,12 +116,24 @@ export default {
   },
 
   GetLicensesAdv: async (data) => {
-    let params = '';
+    let params = '?';
     if(data.type == true){
-      params += '?type=oneday'; 
+      params += 'type=oneday&'; 
     }
-    if(data.status.lenght > 0){
-      params += '?status='+data.status;
+    if(data.range_init){
+      params += 'range_init='+data.range_init+'&'; 
+    }
+    if(data.range_end){
+      params += 'range_end='+data.range_end+'&'; 
+    }
+    if(data.status[0]){
+      params += 'status[]='+data.status[0]+"&";
+    }
+    if(data.status[1]){
+      params += 'status[]='+data.status[1]+"&";
+    }
+    if(data.status[2]){
+      params += 'status[]='+data.status[2]+"&";
     }
     return await AxiosPermisos.get(uri.getLicensesUri+params, true);
   }, 
