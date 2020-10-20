@@ -19,13 +19,7 @@ export default {
         return request
             .then(callback.success)
             .catch(callback.errorConn);
-    },
-    get2: (uri, token, data) => {
-        const request = Axios.get(config.permisosApi + uri, config.axiosConf(token), data);
-        return request
-            .then(callback.success)
-            .catch(callback.errorConn);
-    },
+    },    
     post: (uri, token, data) => { 
         const request = Axios.post(config.permisosApi + uri, data, config.axiosConf(token));
         return request
