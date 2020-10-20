@@ -57,6 +57,7 @@
                     <p class="p2"> 
                       <input class="form-check-input mycheck" 
                         type="checkbox"
+                        v-model="oneDay"
                         v-on:change="getFilterAdv">
                       Solo un dia de permiso
                     </p>
@@ -67,13 +68,15 @@
                   </td>
                   <td class="td2">
                       <p class="p2">Inicio:
-                        <b-form-datepicker  
+                        <b-form-datepicker
+                          v-model="fechaIni"
                           :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
                           class="mb-2">
                         </b-form-datepicker>
                       </p>
                       <p class="p2">Fin:
                         <b-form-datepicker
+                          v-model="fechaFin"
                           :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
                           class="mb-2">
                         </b-form-datepicker>
@@ -81,17 +84,32 @@
                   </td>
                   <td class="td2">
                     <p class="p2">
-                      <input class="form-check-input mycheck" type="checkbox">                    
+                      <input 
+                        class="form-check-input mycheck"                        
+                        type="checkbox"
+                        v-model="estado"
+                        value="close"
+                        >
                       Cerrado                    
                       <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
                     </p>
                     <p class="p2">
-                      <input class="form-check-input mycheck" type="checkbox">
+                      <input 
+                        class="form-check-input mycheck" 
+                        type="checkbox"
+                        v-model="estado"
+                        value="pending"
+                        >
                       Pendiente
                       <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     </p>
                     <p class="p2">
-                      <input class="form-check-input mycheck" type="checkbox">
+                      <input 
+                        class="form-check-input mycheck" 
+                        type="checkbox"
+                        v-model="estado"
+                        value="review"                        
+                        >
                       En revisión
                       <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     </p>
@@ -193,6 +211,10 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      oneDay: '',
+      fechaIni: '',
+      fechaFin: '',
+      estado: [],
       datatable: {
         filter: "",
         perPage: 9,
@@ -256,19 +278,16 @@ export default {
               icon: "eye",
               text: "En revisión",
             },
-          },*/
-        oneDay: [],
-        fechaIni: "",
-        fechaFin: "",
-        estado: "",
+          },*/        
       },
     };
   },
   beforeMount() {
-    this.actGetLicenses().then(() =>{
+    let params = '';
+    this.actGetfilterAdv(params).then(() =>{
                    this.loadRows();                   
                 })
-                .catch((response) => {                  
+                .catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;
@@ -285,25 +304,30 @@ export default {
   },
   methods: {
     ...mapActions("modDemands", [
-      "actGetLicenses",
+      //"actGetLicenses",
       "actGetfilterAdv",
     ]),
 
     getFilterAdv(){
-      //let data = "";
-      //let unDia = (this.oneDay) ? "oneday" : "";
+      //alert(JSON.stringify(this.estado));
+      let data = [];
+      let unDia = (this.oneDay) ? "oneday" : "";
+
+      //data.push({'type': unDia});
+
       /*let fechaIni = "";
       let fechaFin = "";
       let estado = "";*/
 
-      /*data = {'type': unDia,
-              'range_init': this.fechaIni,
-              'range_end': this.fechaFin,
-              'status': this.estado
-              };*/
+      data = {
+              'type': unDia,
+              //'range_init': this.fechaIni,
+              //'range_end': this.fechaFin,
+              //'status': this.estado
+              };
       
       //alert(JSON.stringify(data));
-      //this.actGetfilterAdv(data);
+      this.actGetfilterAdv(data);
 
     },
 

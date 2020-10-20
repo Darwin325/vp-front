@@ -83,7 +83,8 @@
           <b-tab title="Aprobación" active>
             <div class="row layout-content container-fluid d-flex">
               <div class="col-12">
-                <img align="center" width="475" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
+                <img align="center" width="475" height="100" 
+                  :src="serverPath+'/'+this.bp_society.header_img" alt="">
               </div>
               <p class="p3"><br>
               /Lugar, {{dateString}} <br>
@@ -160,6 +161,13 @@
               </table>
             </p>
             </div>
+            <div class="row">
+            <div class="col-12">
+              <img align="center" width="475" height="100" 
+              :src="serverPath+'/'+this.bp_society.footer_img"
+              >
+            </div>
+          </div>
           </b-tab>
         </b-tabs>
         </div>
@@ -206,6 +214,7 @@ export default {
         },
       date: new Date(),
       petitioner: [],
+      bp_society: [],
       bp: '',
       fechaSol: '',
       fechaIni: '',
@@ -220,7 +229,7 @@ export default {
 
   beforeMount() {
 
-    this.loadInfoDates();
+    
      
     this.actGetRequest(this.id).then(() =>{
                   this.fechaSol = this.request.data.license.created_at.substring(0,10)
@@ -232,6 +241,9 @@ export default {
                   this.infoAdicional = this.request.data.license.additionalInfo;
                   this.template.data = this.request.data.license.template;
                   this.petitioner = this.request.data.license.petitioner;
+                  this.bp_society = this.request.data.license.bp_society;
+
+                  this.loadInfoDates();
                     
                 }).catch((response) => {
                   this.error.flag = true;
@@ -269,13 +281,14 @@ export default {
         for(let j=0; j<this.approvals.length; j++){        
           
           if(this.employees[i].sharp_id == this.approvals[j].sharp_id && this.approvals[j].status == 'approved'){          
-            this.employees[i]['approvalString'] += this.approvals[j].date.substring(8,10)+ ', ';            
-            monthsA.push(this.monthNames[this.approvals[j].date.substring(5,7)]);
+            this.employees[i]['approvalString'] += this.approvals[j].date.substring(8,10)+ ', ';
+            //alert(parseInt(this.approvals[j].date.substring(5,7)));
+            monthsA.push(this.monthNames[parseInt(this.approvals[j].date.substring(5,7))]);
           }
           
           if(this.employees[i].sharp_id == this.approvals[j].sharp_id && this.approvals[j].status != 'approved'){            
             this.employees[i]['rejectedString'] += this.approvals[j].date.substring(8,10)+ ', ';
-            monthsR.push(this.monthNames[this.approvals[j].date.substring(5,7)]);
+            monthsR.push(this.monthNames[parseInt(this.approvals[j].date.substring(5,7))]);
           }
         }
         // Generamos los meses para imprimir 1 sola vez        

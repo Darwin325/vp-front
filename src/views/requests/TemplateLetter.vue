@@ -112,7 +112,7 @@ export default {
       type: String
     },
     tiquetes: {
-      type: String
+      type: Boolean
     },
     ciudadActividad: {
       type: String

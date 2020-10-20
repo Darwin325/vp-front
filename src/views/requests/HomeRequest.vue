@@ -225,8 +225,8 @@
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               <b-card-text>
-                                <div class="row">
-                                  <div class="col-6 ml-0 mr-0">
+                                <div class="row pl-0">
+                                  <div class="col-6 ml-0 mr-0 pl-0">
                                     <p class="p1">Colaboradores</p>
                                     <v-select
                                       class="style-filter"
@@ -234,31 +234,47 @@
                                       taggable
                                       multiple
                                       :options="workers.data"
-                                      v-model="colaboradores"                                      
+                                      v-model="colaboradores"
+                                      @input="loadApprovers"
                                     />
                                   </div>
-                                  <div class="col-6 ml-0 mr-0">
-                                    <div class="row" align="center">                                      
-                                      <div class="col-4 ml-0 mr-0">
+                                  <div class="col-6 ml-0 mr-0 pl-0">
+                                    <div class="row" align="center">
+                                      <div class="col-3 ml-0 mr-0 pl-0">
                                         <p class="p1">ID Sharp</p>
                                       </div>
-                                      <div class="col-4 ml-0 mr-0">
+                                      <div class="col-3 ml-0 mr-0 pl-0">
                                         <p class="p1">Origen</p>
                                       </div>
-                                      <div class="col-4 ml-0 mr-0">
-                                        <p class="p1">Destino</p>
+                                      <div class="col-6 ml-0 mr-0 pl-0">
+                                        <p class="p1">Aprobador</p>
                                       </div>
                                     </div>
-                                    <div v-for="colaborador in colaboradores" :key="colaborador.id">
+                                    <div v-for="(colaborador, index) in colaboradores" :key="colaborador.id">
                                       <div class="row" align="left">                                      
-                                        <div class="col-4 ml-0 mr-0">
+                                        <div class="col-3 ml-0 mr-0 pl-0">
                                           <p class="p2">{{colaborador.sharp_id}}</p>
                                         </div>
-                                        <div class="col-4 ml-0 mr-0">
+                                        <div class="col-3 ml-0 mr-0 pl-0">
                                           <p class="p2">{{colaborador.city}}</p>
                                         </div>
-                                        <div class="col-4 ml-0 mr-0">
-                                          <p class="p2">{{ciudadActividad}}</p>
+                                        <div class="col-6 ml-0 mr-0 pl-0">
+                                          <select 
+                                            v-model="approverSel[index]"
+                                            
+                                            class="custom-select mb-0">
+                                            
+                                            <option v-for="aprobador in colaborador.approvers"     :key="aprobador.id" :value="aprobador.id">
+                                              {{ aprobador.name }}
+                                            </option>
+                                          </select>
+                                          <!--v-select
+                                            class="style-filter"
+                                            label="name"
+                                            taggable
+                                            :options="aprobadores[0]"
+                                            v-model="approverSel[0]"
+                                          /-->
                                         </div>
                                       </div>                                      
                                     </div>
@@ -403,7 +419,9 @@ export default {
       type: 'Nacional',
       viaticos: false,
       infoAdicional: '',
-      trabajadores: [],      
+      trabajadores: [],
+      aprobadores: [],
+      approverSel: [],
     };
   },
   beforeMount() {
@@ -412,7 +430,7 @@ export default {
   },
   computed: {    
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest",["bps","workers"]), //Inicializa los Business Partners
+    ...mapState("modRequest",["bps","workers","approvers"]), 
 
     fechaFin2: function() {      
       return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
@@ -430,6 +448,7 @@ export default {
       "actSaveRequest",
       "actGetBP",
       "actGetWorkers",
+      "actApproverSggsted",
     ]),
 
     async SendRequest() {
@@ -443,35 +462,46 @@ export default {
           this.error.flag = false;
           this.error.class = "";
 
-          for(let i=0; i<this.colaboradores.length; i++){
-            information.push({
-              "sharp_id" : this.colaboradores[i].sharp_id,
-              "type" : this.type,
-              "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : " ",
-              "destination" : this.ciudadActividad,
-              "departureTime" : this.horaIda,
-              "returnTime" : this.horaRegreso,
-              "viaticReminder" : this.viaticos
-            })
+          var approverSel2 = this.approverSel.filter(function(x) {
+            return x !== undefined;
+          });
+          //alert(JSON.stringify(approverSel2));
+          if(approverSel2.length == this.colaboradores.length){
+
+            for(let i=0; i<this.colaboradores.length; i++){
+              information.push({
+                "sharp_id" : this.colaboradores[i].sharp_id,
+                "type" : this.type,
+                "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : "Demo",
+                "destination" : this.ciudadActividad,
+                "departureTime" : this.horaIda,
+                "returnTime" : this.horaRegreso,
+                "viaticReminder" : this.viaticos,
+                "approver_id" : approverSel2[i]
+              })
+            }
+            data = {'businessPartner_id': this.bp.id, 
+                    'startDate': this.fechaIni,
+                    'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
+                    'reason': this.motivoPermiso,
+                    'additionalInfo': this.infoAdicional,
+                    "tickets" : this.ticket,
+                    'information': information
+                  };
+            //alert(JSON.stringify(data));
+            let response = await this.actSaveRequest(data);
+            //console.log("Respuesta de API: "+JSON.stringify(response));          
+            if (response.message == true) {            
+              this.showModal('La solicitud se envio con exito!',1);
+            }     
+            else{
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message = "Los datos no se guardaron correctamente: "+JSON.stringify(response);        
+            }
           }
-          data = {'businessPartner_id': this.bp.id, 
-                  'startDate': this.fechaIni,
-                  'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
-                  'reason': this.motivoPermiso,
-                  'additionalInfo': this.infoAdicional,
-                  "tickets" : this.ticket,
-                  'information': information
-                };
-          //alert(JSON.stringify(data));
-          let response = await this.actSaveRequest(data);
-          //console.log("Respuesta de API: "+JSON.stringify(response));          
-          if (response.message == true) {            
-            this.showModal('La solicitud se envio con exito!',1);
-          }     
           else{
-            this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message = "Los datos no se guardaron correctamente: "+JSON.stringify(response);        
+            this.showModal('Debe seleccionar todos los aprobadores.',0);
           }
         }            
         else{
@@ -481,6 +511,19 @@ export default {
       else{
         this.showModal('La fecha Inicial no puede ser menor a la fecha Final.',0);
       }
+    },
+
+    loadApprovers(data){
+      //alert(JSON.stringify(data[data.length-1].sharp_id));
+      //alert(data.length-1);
+      this.actApproverSggsted(data[data.length-1].sharp_id).then(() =>{
+        this.colaboradores[data.length-1]['approvers'] = this.approvers.data;
+      }).catch((response) => {
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message = "No se pudo conectar al servicio: "+response;
+            });
+      
 
     },
     formatDate(date) {

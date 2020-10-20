@@ -16,12 +16,7 @@
                     <div v-if="loading" id="loader"></div>
                     <div v-if="loadingApproval" id="loader"></div>
                       <div v-else role="tablist">
-                        <div v-if="statusRequest === 'approved'">
-                          <b-alert show variant="danger">
-                           <b align="center">Esta solicitud ya fue aprobada y no puede modificarse</b>
-                          </b-alert>
-                        </div>
-                        <div v-if="statusRequest != 'approved'">
+                        
                           <b-card no-body class="mb-1" style="width: 530px !important;">
                             <b-card-header header-tag="header" class="p-1" role="tab">
                               <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
@@ -36,58 +31,65 @@
                             </b-card-header>
                             <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                               <b-card-body>
-                                <p class="p2">Marca los colaboradores a quien apruebas el permiso, selecciona día por día.</p>
-                                <table border="0" align="center">
-                                  <tr>
-                                    <td align="center" width="200">
-                                      <p class="p3"><b>Colaboradores</b></p>
-                                    </td>
-                                    <td  align="center">
-                                      <p class="p3"><b>Calendario</b></p>
-                                    </td>
-                                  </tr>
-                                  <tr>
-                                    <td valign="top">
-                                      <!--p class="p1">
-                                        <input type="checkbox" v-model="checkAll" class="mycheck">
-                                        Seleccionar todos
-                                      </p--><!-- @change="personSel(item.id)"  -->
-                                      <div v-for="worker in this.employees" v-bind:key="worker.core_employee.sharp_id">                                      
-                                        <p class="p1">
-                                          <input type="checkbox"                                         
-                                          v-model="selectedPersons" 
-                                          :value="worker.core_employee.sharp_id" 
-                                          class="mycheck" 
-                                          number
-                                          v-on:change="handlePerson(worker.core_employee.sharp_id)"
-                                          >
-                                          {{ worker.core_employee.name }}
-                                        </p>
-                                      </div>
-                                      <!--p class="mb-0">Estructura:</p>
-                                        <pre class="small">{{ date }}</pre>
-                                        <pre class="small">{{ selectedPersons }}</pre>
-                                        <pre class="small">{{ approvals }}</pre-->
-                                    </td>
-                                    <td>
-                                      <vc-date-picker
-                                        v-model='date'                                      
-                                        is-inline                                      
-                                        :available-dates='datesOpen[0]'
-                                        @dayclick="handleClick"
-                                        :attributes='attrs'
-                                      ><!--:attributes='attrs'  @dayclick="handleClick" mode='multiple' -->
-                                      </vc-date-picker>                                    
-                                    </td>
-                                  </tr>
-                                  <tr>
-                                    <td colspan="2" align="right">
-                                      <!--button type="button" class="button2" v-on:click="handleClick" :disabled="isDisabled">                                    
-                                        Siguiente
-                                      </button-->
-                                    </td>
-                                  </tr>
-                                </table>
+                                <div v-if="statusRequest === 'approved'">
+                                  <b-alert show variant="danger">
+                                    **Esta solicitud ya fue aprobada y no puede modificarse**
+                                  </b-alert>
+                                </div>
+                                <div v-if="statusRequest != 'approved'">
+                                  <p class="p2">Marca los colaboradores a quien apruebas el permiso, selecciona día por día.</p>
+                                  <table border="0" align="center">
+                                    <tr>
+                                      <td align="center" width="200">
+                                        <p class="p3"><b>Colaboradores</b></p>
+                                      </td>
+                                      <td  align="center">
+                                        <p class="p3"><b>Calendario</b></p>
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td valign="top">
+                                        <!--p class="p1">
+                                          <input type="checkbox" v-model="checkAll" class="mycheck">
+                                          Seleccionar todos
+                                        </p--><!-- @change="personSel(item.id)"  -->
+                                        <div v-for="worker in this.employees" v-bind:key="worker.core_employee.sharp_id">                                      
+                                          <p class="p1">
+                                            <input type="checkbox"                                         
+                                            v-model="selectedPersons" 
+                                            :value="worker.core_employee.sharp_id" 
+                                            class="mycheck" 
+                                            number
+                                            v-on:change="handlePerson(worker.core_employee.sharp_id)"
+                                            >
+                                            {{ worker.core_employee.name }}
+                                          </p>
+                                        </div>
+                                        <!--p class="mb-0">Estructura:</p>
+                                          <pre class="small">{{ date }}</pre>
+                                          <pre class="small">{{ selectedPersons }}</pre>
+                                          <pre class="small">{{ approvals }}</pre-->
+                                      </td>
+                                      <td>
+                                        <vc-date-picker
+                                          v-model='date'                                      
+                                          is-inline                                      
+                                          :available-dates='datesOpen[0]'
+                                          @dayclick="handleClick"
+                                          :attributes='attrs'
+                                        ><!--:attributes='attrs'  @dayclick="handleClick" mode='multiple' -->
+                                        </vc-date-picker>                                    
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td colspan="2" align="right">
+                                        <!--button type="button" class="button2" v-on:click="handleClick" :disabled="isDisabled">                                    
+                                          Siguiente
+                                        </button-->
+                                      </td>
+                                    </tr>
+                                  </table>
+                                </div>
                               </b-card-body>
                             </b-collapse>
                           
@@ -161,14 +163,14 @@
                               </small>
                             </div>
                           </div>
-                          <div class="row">
-                            <div class="col-12 pt-0" align="center">                            
+                          <div class="row">                            
+                            <div v-show="statusRequest != 'approved'" class="col-12 pt-0" align="center">                            
                               <button type="button" class="button2" v-on:click="approvalDates">                              
                                 Guardar fechas
                               </button>                            
                             </div>
                           </div>
-                      </div>
+                      <!--/div-->
                     </div>
                 </form>          
               </div>            
