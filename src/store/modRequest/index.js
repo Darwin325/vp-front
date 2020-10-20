@@ -16,6 +16,7 @@ export default {
     errorMsj: '',
     loading: false,
     dashboard: [],
+    approvers: [],
   },
   getters: {     
   },
@@ -40,6 +41,9 @@ export default {
     },
     setDashboard: (state, dashboard) => {
       state.dashboard = dashboard;
+    },
+    setApprovers: (state, approvers) => {
+      state.approvers = approvers;
     },
   },
   actions: {
@@ -194,6 +198,17 @@ export default {
       else{
         return response;
       }
-    },    
+    },
+
+    actApproverSggsted: async ({
+      commit
+      }, sharp_id) => {        
+        let response = await ApiPermisos.approverSggsted(sharp_id);
+        if (response.error) {
+            return response.error;
+        }
+        commit('setApprovers', response);
+        return true;
+    },
   },
 }

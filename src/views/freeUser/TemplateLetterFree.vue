@@ -235,11 +235,11 @@ export default {
         for(let j=0; j<this.colaboradores[i].days.length; j++){          
           if(this.colaboradores[i].days[j].status == 'approved'){            
             this.colaboradores[i]['approvalString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';            
-            monthsA.push(this.monthNames[this.colaboradores[i].days[j].day.substring(5,7)]);
+            monthsA.push(this.monthNames[parseInt(this.colaboradores[i].days[j].day.substring(5,7))]);
           }
           if(this.colaboradores[i].days[j].status != 'approved'){            
             this.colaboradores[i]['rejectedString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';            
-            monthsR.push(this.monthNames[this.colaboradores[i].days[j].day.substring(5,7)]);
+            monthsR.push(this.monthNames[parseInt(this.colaboradores[i].days[j].day.substring(5,7))]);
           }
         }
         // Generamos los meses para imprimir 1 sola vez        

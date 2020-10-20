@@ -20,8 +20,8 @@ const uri = {
   getOnboardingUri: '/onBoardings',
   getDashboardUri: '/licStats',
   updateStateRequestUri: '/licLicense/licenseStatus',
-  getFilterAdv: 'licLicense'
-
+  getFilterAdvUri: '/licLicense',
+  getApproverSggsted: '/suggestedApprovers'
 }
 
 //all services of Permisos
@@ -101,6 +101,10 @@ export default {
   updateRequestTkts: async (id,data) => {
     return await AxiosPermisos.patch(uri.saveRequestUri+'/'+id, true, data);
   },
+
+  approverSggsted: async (sharp_id) => {
+    return await AxiosPermisos.get(uri.getApproverSggsted+"/"+sharp_id, true);
+  },
   /* 
    *
    * ALL DEMANDS
@@ -111,9 +115,13 @@ export default {
     return await AxiosPermisos.get(uri.getLicensesUri, true);
   },
 
-  GetFilterAdv: async (data) => {
-    return await AxiosPermisos.get(uri.getLicensesUri, true, data);
-  },
+  GetLicensesAdv: async (data) => {
+    let params = '';
+    if(data.type){
+      params = '?type='+data.type;
+    }
+    return await AxiosPermisos.get(uri.getLicensesUri+params, true);
+  }, 
 
   /* 
    *
