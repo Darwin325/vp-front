@@ -287,19 +287,19 @@ export default {
   },
   beforeMount() {
     let data     = [];
-    let unDia    = (this.oneDay)            ? "oneday"      : "";
+    /*let unDia    = (this.oneDay)            ? "oneday"      : "";
     let fechaIni = (this.fechaIni)          ? this.fechaIni : "";
     let fechaFin = (this.fechaFin)          ? this.fechaFin : "";
-    let estado   = (this.estado.length > 0) ? this.estado   : "";
+    let estado   = (this.estado.length > 0) ? this.estado   : "";*/
 
     data = {
-            'type': unDia,
-            'range_init': fechaIni,
-            'range_end': fechaFin,
-            'status': estado
+            'type': this.oneDay,
+            'range_init': this.fechaIni,
+            'range_end': this.fechaFin,
+            'status': this.estado
             };
 
-    alert(JSON.stringify(data));
+    //alert(JSON.stringify(data));
 
     this.actGetfilterAdv(data).then(() =>{
                    this.loadRows();                   
@@ -328,20 +328,22 @@ export default {
     getFilterAdv(){
       //alert(JSON.stringify(this.estado));
       let data     = [];
-      let unDia    = (this.oneDay)            ? "oneday"      : "";
+      /*let unDia    = (this.oneDay)            ? "oneday"      : "";
       let fechaIni = (this.fechaIni)          ? this.fechaIni : "";
       let fechaFin = (this.fechaFin)          ? this.fechaFin : "";
-      let estado   = (this.estado.length > 0) ? this.estado   : "";
+      let estado   = (this.estado.length > 0) ? this.estado   : "";*/
 
       data = {
-              'type': unDia,
-              'range_init': fechaIni,
-              'range_end': fechaFin,
-              'status': estado
+              'type': this.oneDay,
+              'range_init': this.fechaIni,
+              'range_end': this.fechaFin,
+              'status': this.estado
               };
       
       //alert(JSON.stringify(data));
       this.actGetfilterAdv(data);
+      this.datatable.rows = [];
+      this.loadRows();
 
     },
 

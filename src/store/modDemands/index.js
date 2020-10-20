@@ -50,9 +50,9 @@ export default {
         commit('setLoading', true); // Start loading
         let response = await ApiPermisos.GetLicensesAdv(data);
         commit('setLoading', false); // End loading
-        if (response.error) {
+        /*if (response.error) {
             return response.error;
-        }
+        }*/
         commit('setDemands', response);
         
         return true;
