@@ -235,8 +235,8 @@
                                       multiple
                                       :options="workers.data"
                                       v-model="colaboradores"
-                                      @input="loadApprovers"
-                                    />
+                                      
+                                    /><!-- @input="loadApprovers" -->
                                   </div>
                                   <div class="col-6 ml-0 mr-0 pl-0">
                                     <div class="row" align="center">
@@ -264,7 +264,7 @@
                                             
                                             class="custom-select mb-0">
                                             
-                                            <option v-for="aprobador in colaborador.approvers"     :key="aprobador.id" :value="aprobador.id">
+                                            <option v-for="aprobador in workers.approvers"     :key="aprobador.id" :value="aprobador.id">
                                               {{ aprobador.name }}
                                             </option>
                                           </select>
@@ -421,7 +421,7 @@ export default {
       infoAdicional: '',
       trabajadores: [],
       aprobadores: [],
-      approverSel: [],
+      approverSel: [],      
     };
   },
   beforeMount() {
@@ -441,8 +441,17 @@ export default {
       let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    }
+    },
   },
+
+  /*mounted: function(){
+    this.$nextTick(function () {
+      this.colaboradores[this.indexGlobal]['approvers'] = this.approvers.data;
+    })
+    return this.colaboradores;
+  },*/
+
+  
   methods:{
     ...mapActions("modRequest", [
       "actSaveRequest",
@@ -462,10 +471,12 @@ export default {
           this.error.flag = false;
           this.error.class = "";
 
+          // Elimina valores undefined del array
           var approverSel2 = this.approverSel.filter(function(x) {
             return x !== undefined;
           });
           //alert(JSON.stringify(approverSel2));
+          //Valida que todos los colaboradores tengan seleccionado un Aprobador
           if(approverSel2.length == this.colaboradores.length){
 
             for(let i=0; i<this.colaboradores.length; i++){
@@ -514,8 +525,7 @@ export default {
     },
 
     loadApprovers(data){
-      //alert(JSON.stringify(data[data.length-1].sharp_id));
-      //alert(data.length-1);
+      //alert(JSON.stringify(data[data.length-1].sharp_id));      
       this.actApproverSggsted(data[data.length-1].sharp_id).then(() =>{
         this.colaboradores[data.length-1]['approvers'] = this.approvers.data;
       }).catch((response) => {
