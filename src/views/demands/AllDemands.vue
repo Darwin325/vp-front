@@ -128,9 +128,11 @@
                         </tr>
                         <tr>
                           <th class="td4">
-                            <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                            <u> Descargar reporte</u>
-                            </th>
+                            <a :href="serverPath+'/licensesExport/'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Descargar reporte</u>
+                            </a>
+                          </th>
                         </tr>
                     </table>
                   </td>

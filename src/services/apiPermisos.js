@@ -21,7 +21,8 @@ const uri = {
   getDashboardUri: '/licStats',
   updateStateRequestUri: '/licLicense/licenseStatus',
   getFilterAdvUri: '/licLicense',
-  getApproverSggsted: '/suggestedApprovers'
+  getApproverSggsted: '/suggestedApprovers',
+  getLaborUnionsUri: '/laborUnions'
 }
 
 //all services of Permisos
@@ -90,8 +91,11 @@ export default {
     return await AxiosPermisos.post(uri.getRequestsFreeUri, {},cc);
   },
 
-  getDashboard: async (anno) => {
-    return await AxiosPermisos.get(uri.getDashboardUri+"/"+anno, true);
+  getDashboard: async (data) => {
+    let anno = data[0];
+    let id_labor_union = data[1];
+
+    return await AxiosPermisos.get(uri.getDashboardUri+"/"+anno+"/"+id_labor_union, true);
   },
 
   updateStateRequest: async (id,status) => {
@@ -104,6 +108,10 @@ export default {
 
   approverSggsted: async (sharp_id) => {
     return await AxiosPermisos.get(uri.getApproverSggsted+"/"+sharp_id, true);
+  },
+  
+  getLaborUnions: async () => {
+    return await AxiosPermisos.get(uri.getLaborUnionsUri, true);
   },
   /* 
    *

@@ -17,6 +17,7 @@ export default {
     loading: false,
     dashboard: [],
     approvers: [],
+    laborUnions: [],
   },
   getters: {     
   },
@@ -44,6 +45,9 @@ export default {
     },
     setApprovers: (state, approvers) => {
       state.approvers = approvers;
+    },
+    setLaborUnions: (state, laborUnions) => {
+      state.laborUnions = laborUnions;
     },
   },
   actions: {
@@ -154,10 +158,10 @@ export default {
     //Trae la informacion del dashboard
     actGetDashboard: async ({
       commit
-    }, anno) => {
+    }, data) => {
         //console.log(data);
         commit('setLoading', true); // Start loading
-        let response = await ApiPermisos.getDashboard(anno);
+        let response = await ApiPermisos.getDashboard(data);
         commit('setLoading', false); // End loading
         if (response.error) {
             return response.error;
@@ -208,6 +212,19 @@ export default {
             return response.error;
         }
         commit('setApprovers', response);
+        return true;
+    },
+
+    //Trae todos los Business Partner
+    actGetLaborUnions: async ({
+      commit
+    }, data) => {
+        console.log(data);
+        let response = await ApiPermisos.getLaborUnions();
+        if (response.error) {
+            return response.error;
+        }
+        commit('setLaborUnions', response);
         return true;
     },
   },

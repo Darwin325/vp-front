@@ -12,10 +12,24 @@
           <!-- .cont-title -->
           <div class="shadow-1 cont-chart p-1 p-md-3">
             <div class="w-100 d-flex justify-content-end">
-              <select name="year" class="chart-select">
-                <option :value="this.year">Año {{this.year}}</option>
-                <option :value="this.year-1">Año {{this.year-1}}</option>
-                <option :value="this.year-2">Año {{this.year-2}}</option>
+              <select 
+                v-model="yearSel"
+                class="chart-select"
+                @change="findDashboard">
+                  <option :value="this.year">Año {{this.year}}</option>
+                  <option :value="this.year-1">Año {{this.year-1}}</option>
+                  <option :value="this.year-2">Año {{this.year-2}}</option>
+              </select>
+            </div>
+            <div v-if="user.core_role_id != '1'" class="w-100 d-flex justify-content-end">
+              <select 
+                v-model="laborUnion"
+                class="chart-select"
+                @change="findDashboard">
+                  <option value="">--Filtrar Sindicato--</option>
+                  <option v-for="laborUnion in laborUnions.data" v-bind:key="laborUnion.id" v-bind:value="laborUnion.id">
+                    {{ laborUnion.name }}
+                  </option>
               </select>
             </div>
             <time-tickets-chart
@@ -39,7 +53,7 @@
             />
             <div class="cont-txt position-absolute text-center">
               <p class="title">Total de permisos</p>
-              <p class="number">{{this.dashboard.data[this.year].available_licenses}}</p>
+              <p class="number">{{this.dashboard.data[this.yearSel].available_licenses}}</p>
               <div class="cont-desc">
                 <p>Convención</p>
                 <p>2019 - 2020</p>
@@ -64,7 +78,7 @@
             />
             <div class="cont-txt position-absolute text-center">
               <p class="title">Total de tiquetes</p>
-              <p class="number">{{this.dashboard.data[this.year].available_tickets}}</p>
+              <p class="number">{{this.dashboard.data[this.yearSel].available_tickets}}</p>
               <div class="cont-desc">
                 <p>Convención</p>
                 <p>2019 - 2020</p>
@@ -145,7 +159,9 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      laborUnion: 1,
       year: new Date().getFullYear(),
+      yearSel: "",
       ticketsLineChartdatacollection: {},
       ticketLineChartOptions: {
         responsive: true,
@@ -196,39 +212,51 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetDashboard(this.year).then(() =>{
+    let data = [];
+    data[0] = this.year;
+    data[1] = (this.user.labor_union_admin_id) ? this.user.labor_union_admin_id : 1; // Sindicado por defecto
+    this.yearSel = this.year;
 
-                this.fillTicketsLineChartData();
-
-                /*for(let i=0; i<this.dashboard.data[0].monthly_report.lenght; i++){ 
-                  this.ticketsLineChartdatacollection.datasets[0].data.push(this.dashboard.data[0].monthly_report[i].January.Tickets);
-                  this.ticketsLineChartdatacollection.datasets[1].data.push(this.dashboard.data[0].monthly_report[i].January.Licenses);
-                }*/
-                    
+    this.actGetDashboard(data).then(() =>{
+                this.fillTicketsLineChartData(this.year);
+                this.fillAvailabilityPermisionsChart(this.year);
+                this.fillAvailabilityTicketsChart(this.year);
                 }).catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: "+response;
                 });
+    this.actGetLaborUnions();
   },
   computed: {    
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest",["dashboard"]),
-  },
-  mounted() {
-    //this.fillTicketsLineChartData();
-    this.fillAvailabilityPermisionsChart();
-    this.fillAvailabilityTicketsChart();
-  },
+    ...mapState("modRequest",["dashboard","laborUnions"]),
+  },  
   methods: {
     ...mapActions("modRequest", [
       "actGetDashboard",
+      "actGetLaborUnions",
     ]),
 
-    fillTicketsLineChartData() {
+    findDashboard(){
+      let data = [];
+      data[0] = this.yearSel;
+      data[1] = (this.laborUnion) ? this.laborUnion : 1; // Sindicado por defecto
+      //alert(JSON.stringify(data));
+
+      this.actGetDashboard(data).then(() =>{
+                this.fillTicketsLineChartData(this.yearSel);
+                this.fillAvailabilityPermisionsChart(this.yearSel);
+                this.fillAvailabilityTicketsChart(this.yearSel);
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "No se pudo conectar al servicio: "+response;
+                });
+    },
+
+    fillTicketsLineChartData(year) {
       //alert(JSON.stringify(this.dashboard.data));
-      //let anno = "2020";
-      //alert(this.dashboard.data[this.year].monthly_report[0].January.Tickets);
       this.ticketsLineChartdatacollection = {
         labels: [
           "Enero",
@@ -251,18 +279,18 @@ export default {
             borderColor: "#4F656E",
             fill: true,
             data: [
-              this.dashboard.data[this.year].monthly_report[0].January.Tickets,
-              this.dashboard.data[this.year].monthly_report[1].February.Tickets,
-              this.dashboard.data[this.year].monthly_report[2].March.Tickets,
-              this.dashboard.data[this.year].monthly_report[3].April.Tickets,
-              this.dashboard.data[this.year].monthly_report[4].May.Tickets,
-              this.dashboard.data[this.year].monthly_report[5].June.Tickets,
-              this.dashboard.data[this.year].monthly_report[6].July.Tickets,
-              this.dashboard.data[this.year].monthly_report[7].August.Tickets,
-              this.dashboard.data[this.year].monthly_report[8].September.Tickets,
-              this.dashboard.data[this.year].monthly_report[9].October.Tickets,
-              this.dashboard.data[this.year].monthly_report[10].November.Tickets,
-              this.dashboard.data[this.year].monthly_report[11].December.Tickets,
+              this.dashboard.data[year].monthly_report[0].January.Tickets,
+              this.dashboard.data[year].monthly_report[1].February.Tickets,
+              this.dashboard.data[year].monthly_report[2].March.Tickets,
+              this.dashboard.data[year].monthly_report[3].April.Tickets,
+              this.dashboard.data[year].monthly_report[4].May.Tickets,
+              this.dashboard.data[year].monthly_report[5].June.Tickets,
+              this.dashboard.data[year].monthly_report[6].July.Tickets,
+              this.dashboard.data[year].monthly_report[7].August.Tickets,
+              this.dashboard.data[year].monthly_report[8].September.Tickets,
+              this.dashboard.data[year].monthly_report[9].October.Tickets,
+              this.dashboard.data[year].monthly_report[10].November.Tickets,
+              this.dashboard.data[year].monthly_report[11].December.Tickets,
               /*this.getRandomInt(),
               this.getRandomInt(),
               this.getRandomInt(),
@@ -280,18 +308,18 @@ export default {
             backgroundColor: "#8196AA",
             borderColor: "#8196AA",
             data: [
-              this.dashboard.data[this.year].monthly_report[0].January.Licenses,
-              this.dashboard.data[this.year].monthly_report[1].February.Licenses,
-              this.dashboard.data[this.year].monthly_report[2].March.Licenses,
-              this.dashboard.data[this.year].monthly_report[3].April.Licenses,
-              this.dashboard.data[this.year].monthly_report[4].May.Licenses,
-              this.dashboard.data[this.year].monthly_report[5].June.Licenses,
-              this.dashboard.data[this.year].monthly_report[6].July.Licenses,
-              this.dashboard.data[this.year].monthly_report[7].August.Licenses,
-              this.dashboard.data[this.year].monthly_report[8].September.Licenses,
-              this.dashboard.data[this.year].monthly_report[9].October.Licenses,
-              this.dashboard.data[this.year].monthly_report[10].November.Licenses,
-              this.dashboard.data[this.year].monthly_report[11].December.Licenses,
+              this.dashboard.data[year].monthly_report[0].January.Licenses,
+              this.dashboard.data[year].monthly_report[1].February.Licenses,
+              this.dashboard.data[year].monthly_report[2].March.Licenses,
+              this.dashboard.data[year].monthly_report[3].April.Licenses,
+              this.dashboard.data[year].monthly_report[4].May.Licenses,
+              this.dashboard.data[year].monthly_report[5].June.Licenses,
+              this.dashboard.data[year].monthly_report[6].July.Licenses,
+              this.dashboard.data[year].monthly_report[7].August.Licenses,
+              this.dashboard.data[year].monthly_report[8].September.Licenses,
+              this.dashboard.data[year].monthly_report[9].October.Licenses,
+              this.dashboard.data[year].monthly_report[10].November.Licenses,
+              this.dashboard.data[year].monthly_report[11].December.Licenses,
               /*this.getRandomInt(),
               this.getRandomInt(),
               this.getRandomInt(),
@@ -307,24 +335,24 @@ export default {
         ],
       };
     },
-    fillAvailabilityPermisionsChart() {
+    fillAvailabilityPermisionsChart(year) {
       //let numPermisos = 0;
       /*this.ticketsLineChartdatacollection.datasets[0].data.forEach(num => {
         numPermisos += num;
       });*/
       let numPermisos = 
-              this.dashboard.data[this.year].monthly_report[0].January.Licenses+
-              this.dashboard.data[this.year].monthly_report[1].February.Licenses+
-              this.dashboard.data[this.year].monthly_report[2].March.Licenses+
-              this.dashboard.data[this.year].monthly_report[3].April.Licenses+
-              this.dashboard.data[this.year].monthly_report[4].May.Licenses+
-              this.dashboard.data[this.year].monthly_report[5].June.Licenses+
-              this.dashboard.data[this.year].monthly_report[6].July.Licenses+
-              this.dashboard.data[this.year].monthly_report[7].August.Licenses+
-              this.dashboard.data[this.year].monthly_report[8].September.Licenses+
-              this.dashboard.data[this.year].monthly_report[9].October.Licenses+
-              this.dashboard.data[this.year].monthly_report[10].November.Licenses+
-              this.dashboard.data[this.year].monthly_report[11].December.Licenses;
+              this.dashboard.data[year].monthly_report[0].January.Licenses+
+              this.dashboard.data[year].monthly_report[1].February.Licenses+
+              this.dashboard.data[year].monthly_report[2].March.Licenses+
+              this.dashboard.data[year].monthly_report[3].April.Licenses+
+              this.dashboard.data[year].monthly_report[4].May.Licenses+
+              this.dashboard.data[year].monthly_report[5].June.Licenses+
+              this.dashboard.data[year].monthly_report[6].July.Licenses+
+              this.dashboard.data[year].monthly_report[7].August.Licenses+
+              this.dashboard.data[year].monthly_report[8].September.Licenses+
+              this.dashboard.data[year].monthly_report[9].October.Licenses+
+              this.dashboard.data[year].monthly_report[10].November.Licenses+
+              this.dashboard.data[year].monthly_report[11].December.Licenses;
       
       //alert(numPermisos);
       
@@ -334,7 +362,7 @@ export default {
             backgroundColor: ["#4F656E", "#8196AA"],
             data: [
               numPermisos, 
-              this.dashboard.data[this.year].available_licenses - numPermisos
+              this.dashboard.data[year].available_licenses - numPermisos
               ],
           },
         ],
@@ -342,21 +370,21 @@ export default {
         labels: ["Utilizados", "Disponibles"],
       };
     },
-    fillAvailabilityTicketsChart() {
+    fillAvailabilityTicketsChart(year) {
       
       let numTickets = 
-      this.dashboard.data[this.year].monthly_report[0].January.Tickets+
-      this.dashboard.data[this.year].monthly_report[1].February.Tickets+
-      this.dashboard.data[this.year].monthly_report[2].March.Tickets+
-      this.dashboard.data[this.year].monthly_report[3].April.Tickets+
-      this.dashboard.data[this.year].monthly_report[4].May.Tickets+
-      this.dashboard.data[this.year].monthly_report[5].June.Tickets+
-      this.dashboard.data[this.year].monthly_report[6].July.Tickets+
-      this.dashboard.data[this.year].monthly_report[7].August.Tickets+
-      this.dashboard.data[this.year].monthly_report[8].September.Tickets+
-      this.dashboard.data[this.year].monthly_report[9].October.Tickets+
-      this.dashboard.data[this.year].monthly_report[10].November.Tickets+
-      this.dashboard.data[this.year].monthly_report[11].December.Tickets;
+      this.dashboard.data[year].monthly_report[0].January.Tickets+
+      this.dashboard.data[year].monthly_report[1].February.Tickets+
+      this.dashboard.data[year].monthly_report[2].March.Tickets+
+      this.dashboard.data[year].monthly_report[3].April.Tickets+
+      this.dashboard.data[year].monthly_report[4].May.Tickets+
+      this.dashboard.data[year].monthly_report[5].June.Tickets+
+      this.dashboard.data[year].monthly_report[6].July.Tickets+
+      this.dashboard.data[year].monthly_report[7].August.Tickets+
+      this.dashboard.data[year].monthly_report[8].September.Tickets+
+      this.dashboard.data[year].monthly_report[9].October.Tickets+
+      this.dashboard.data[year].monthly_report[10].November.Tickets+
+      this.dashboard.data[year].monthly_report[11].December.Tickets;
 
       this.availabilityTicketsChartdatacollection = {
         datasets: [
@@ -364,7 +392,7 @@ export default {
             backgroundColor: ["#4F656E", "#8196AA"],
             data: [
               numTickets, 
-              this.dashboard.data[this.year].available_tickets - numTickets
+              this.dashboard.data[year].available_tickets - numTickets
               ],
           },
         ],
