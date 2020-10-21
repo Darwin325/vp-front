@@ -26,7 +26,7 @@
                     Ref: Permisos Sindicales<br>
                     <br>
                     Cordial saludo,<br>
-                    <b class="p1">{{this.user.name}}, {{this.user.position}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
+                    <b class="p1">{{this.petitioner.name}}, {{this.petitioner.core_role.name}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
                     ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
                     <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
                     los siguientes socios:<br><br>                
@@ -204,6 +204,7 @@ export default {
       flagStatus: false,
       date: new Date(),
       bp: '',
+      petitioner: [],
       fechaSol: '',
       fechaIni: '',
       fechaFin: '',
@@ -228,6 +229,7 @@ export default {
                   this.colaboradores = this.request.data.license.license_employees;
                   this.infoAdicional = this.request.data.license.additionalInfo;
                   this.template.data = this.request.data.license.labor_union.template;
+                  this.petitioner = this.request.data.license.petitioner;
                   this.loadInfoDates();
                     
                 }).catch((response) => {

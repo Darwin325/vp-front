@@ -70,6 +70,8 @@
                       <p class="p2">Inicio:
                         <b-form-datepicker
                           v-model="fechaIni"
+                          reset-button
+                          @input = "getFilterAdv"
                           :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
                           class="mb-2">
                         </b-form-datepicker>
@@ -77,6 +79,8 @@
                       <p class="p2">Fin:
                         <b-form-datepicker
                           v-model="fechaFin"
+                          reset-button
+                          @input = "getFilterAdv"
                           :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
                           class="mb-2">
                         </b-form-datepicker>
@@ -89,7 +93,7 @@
                         type="checkbox"
                         v-model="estado"
                         v-on:change="getFilterAdv"
-                        value="close"
+                        value="approved"
                         >
                       Cerrado                    
                       <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
@@ -120,13 +124,15 @@
                   <td>                    
                     <table class="tabla1">                      
                         <tr>
-                          <th class="td3">150 de 150 registros.</th>                          
+                          <th class="td3">{{countAllDemands}} registros.</th>                          
                         </tr>
                         <tr>
                           <th class="td4">
-                            <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                            <u> Descargar reporte</u>
-                            </th>
+                            <a :href="serverPath+'/licensesExport/'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Descargar reporte</u>
+                            </a>
+                          </th>
                         </tr>
                     </table>
                   </td>
@@ -287,11 +293,6 @@ export default {
   },
   beforeMount() {
     let data     = [];
-    /*let unDia    = (this.oneDay)            ? "oneday"      : "";
-    let fechaIni = (this.fechaIni)          ? this.fechaIni : "";
-    let fechaFin = (this.fechaFin)          ? this.fechaFin : "";
-    let estado   = (this.estado.length > 0) ? this.estado   : "";*/
-
     data = {
             'type': this.oneDay,
             'range_init': this.fechaIni,
@@ -300,7 +301,6 @@ export default {
             };
 
     //alert(JSON.stringify(data));
-
     this.actGetfilterAdv(data).then(() =>{
                    this.loadRows();                   
                 })
@@ -325,14 +325,8 @@ export default {
       "actGetfilterAdv",
     ]),
 
-    getFilterAdv(){
-      //alert(JSON.stringify(this.estado));
+    getFilterAdv(){      
       let data     = [];
-      /*let unDia    = (this.oneDay)            ? "oneday"      : "";
-      let fechaIni = (this.fechaIni)          ? this.fechaIni : "";
-      let fechaFin = (this.fechaFin)          ? this.fechaFin : "";
-      let estado   = (this.estado.length > 0) ? this.estado   : "";*/
-
       data = {
               'type': this.oneDay,
               'range_init': this.fechaIni,
@@ -341,10 +335,15 @@ export default {
               };
       
       //alert(JSON.stringify(data));
-      this.actGetfilterAdv(data);
-      this.datatable.rows = [];
-      this.loadRows();
-
+      this.actGetfilterAdv(data).then(() =>{
+                  this.datatable.rows = [];
+                  this.loadRows();                   
+                })
+                .catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "No se pudo conectar al servicio: error: "+response;
+                });
     },
 
     loadRows(){

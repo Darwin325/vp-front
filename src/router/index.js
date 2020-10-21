@@ -47,6 +47,11 @@ import FreeUser from '../views/freeUser/freeUser.vue'
 import InfoRequest from '../views/freeUser/infoRequest.vue'
 
 /**
+ * Help
+ */
+import Help from '../views/help/homeHelp.vue'
+
+/**
  * test
  */
 import Test from '../views/test.vue'
@@ -140,6 +145,15 @@ const routes = [
     path: '/inforequest/:id/:cc',
     name: 'InfoRequest',
     component: InfoRequest
+  },
+
+   /**
+   * Help
+   */
+  {
+    path: '/help',
+    name: 'help',
+    component: Help
   },
 
   /**

@@ -24,7 +24,7 @@
         <p class="mb-0 d-none d-lg-block">Dashboard</p>
       </router-link>
       
-      <router-link to="#" class="menu-button">
+      <router-link to="/help" class="menu-button">
         <span class="icon icon-circle-help"></span>
         <p class="mb-0 d-none d-lg-block">Ayuda</p>
       </router-link>
