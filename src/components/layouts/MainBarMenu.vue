@@ -89,7 +89,7 @@ export default {
   color: #ffffff;
   position: -webkit-sticky;
   position: sticky;
-  top: 0;
+  top: 15px;
   z-index: 50;
   bottom: 0;
   left: 0;

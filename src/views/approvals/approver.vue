@@ -173,7 +173,25 @@
                       <!--/div-->
                     </div>
                 </form>          
-              </div>            
+              </div>
+              <div>
+                <b-modal 
+                  ref="my-modal" 
+                  hide-footer
+                  centered
+                  title="Atención al mensaje:"
+                  no-close-on-backdrop
+                  @hidden="hideModal">
+                  <div class="d-block text-center">
+                    <h3>{{this.msjModal}}</h3>
+                  </div>
+                  <b-button class="mt-3" variant="outline-danger"
+                    block 
+                    @click="hideModal">
+                      Cerrar
+                  </b-button>
+                </b-modal>
+              </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <TemplateLetterApprover 
@@ -233,6 +251,8 @@ export default {
       datesRequested: [],//[new Date(2020, 9, 19),new Date(2020, 9, 20),new Date(2020, 9, 21),new Date(2020, 9, 22),new Date(2020, 9, 23)],
       dates: [],
       date: '',
+      msjModal: '',
+      flagPath: 0,
       attrs: [
         {
           highlight: '',          
@@ -356,8 +376,8 @@ export default {
 
       //Envia informacion al servicio
       this.actSaveApproval(data).then(() =>{
-                  this.keyComponent += 1;                  
-                  alert('Las fechas quedaron actualizadas en el sistema, por favor revisar la carta')
+                  this.keyComponent += 1;
+                  this.showModal("Las fechas quedaron actualizadas en el sistema, por favor revisar la carta",0);
 
                 }).catch((response) => {
                   this.error.flag = true;
@@ -397,7 +417,7 @@ export default {
                   });
       }
       else{
-        alert("Debe ingresar un comentario")
+        this.showModal("Debe ingresar un comentario",0);
       }
     },
     formatDate(date) {
@@ -411,7 +431,18 @@ export default {
       if (day.length < 2) 
         day = '0' + day;
       return [year, month, day].join('-');
-    }
+    },
+    showModal(msj,flag) {
+        this.msjModal = msj;
+        this.flagPath = flag;
+        this.$refs['my-modal'].show()
+      },
+    hideModal() {
+        this.$refs['my-modal'].hide()
+        if(this.flagPath == 1){
+          this.$router.push({ path: '/solicitudes' });
+        }
+     },
   },
 };
 </script>

@@ -114,7 +114,7 @@
                                 </div>
                                 <div class="row">                 
                                   <div class="col-4">
-                                    <p class="p1">Recordatorio de viáticos:</p>
+                                    <p class="p1">Solicitud de viáticos:</p>
                                   </div>
                                   <div class="col-8 custom-control custom-switch">
                                     <p class="p1">
@@ -339,6 +339,7 @@
                 <b-modal 
                   ref="my-modal" 
                   hide-footer 
+                  centered 
                   title="Atención al mensaje:"
                   no-close-on-backdrop
                   @hidden="hideModal">

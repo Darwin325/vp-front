@@ -197,7 +197,25 @@
                       </div>
                     </div>
                 </form>          
-              </div>            
+              </div>
+              <div>
+                <b-modal 
+                  ref="my-modal" 
+                  hide-footer
+                  centered
+                  title="Atención al mensaje:"
+                  no-close-on-backdrop
+                  @hidden="hideModal">
+                  <div class="d-block text-center">
+                    <h3>{{this.msjModal}}</h3>
+                  </div>
+                  <b-button class="mt-3" variant="outline-danger"
+                    block 
+                    @click="hideModal">
+                      Cerrar
+                  </b-button>
+                </b-modal>
+              </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <TemplateLetter 
@@ -255,6 +273,8 @@ export default {
       charge: '',
       listApproveTkt: [],
       listFilesTkt: [],
+      msjModal: '',
+      flagPath: 0,
       campos: [ 
         { key: 'Colaboradores', class: 'text-left'  },
         { key: 'Origen', class: 'text-center'       },
@@ -408,9 +428,20 @@ export default {
                   });
       }
       else{
-        alert("Debe ingresar un comentario")
+        this.showModal("Debe ingresar un comentario",0);
       }
-    }
+    },
+    showModal(msj,flag) {
+        this.msjModal = msj;
+        this.flagPath = flag;
+        this.$refs['my-modal'].show()
+      },
+    hideModal() {
+        this.$refs['my-modal'].hide()
+        if(this.flagPath == 1){
+          this.$router.push({ path: '/solicitudes' });
+        }
+     },
   }
 };
 </script>
