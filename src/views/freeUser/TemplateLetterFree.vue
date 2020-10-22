@@ -35,6 +35,10 @@
                     {{ item.core_employee.name }},
                   </span>
                 </b>
+                <!--span v-show="tiquetes">
+                  <br><br>
+                  De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.ciudadActividad}}.</b>
+                </span-->
                 <br><br>
                 {{template.data.template.legalContext}}<br><br>
                 <b class="p1">{{template.data.aditional_info}}</b><br><br>
@@ -86,7 +90,7 @@
                 <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
               </div>
               <p class="p3"><br>
-              {{this.template.data.requested_by.city}}, Fecha/ <br>
+              {{this.template.data.requested_by.city}}, {{template.data.request_date.substring(0,10)}} <br>
               Señores  {{template.data.requested_by.labor_union}} <br>
               Sr. {{template.data.requested_by.name}}<br> 
               Asunto: Respuesta a solicitud de permiso sindical del {{this.template.data.request_date.substring(0,10)}} <br><br>
@@ -201,6 +205,8 @@ export default {
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
       colaboradores: [],
+      tiquetes: '',
+      ciudadActividad: '',
     };
   },
   beforeMount() {     
@@ -208,6 +214,8 @@ export default {
                   
                   this.template.data = this.requestFree.data;
                   this.colaboradores = this.requestFree.data.license_employees;
+                  //this.tiquetes =
+                  //this.ciudadActividad =
                   this.loadInfoDates();
                     
                 }).catch((response) => {
