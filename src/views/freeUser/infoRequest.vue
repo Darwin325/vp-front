@@ -135,7 +135,7 @@
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <TemplateLetterFree
+              <TemplateLetter
                 :id = "this.$route.params.id"                
               />              
             </div>
@@ -153,12 +153,13 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
-import TemplateLetterFree from "./TemplateLetterFree.vue";
+//import TemplateLetterFree from "./TemplateLetterFree.vue";
+import TemplateLetter from "./TemplateLetter.vue";
 
 export default {
   name: "InfoRequest",
   components: {
-    TemplateLetterFree,
+    TemplateLetter,
   },
   data() {
     return {
@@ -186,8 +187,8 @@ export default {
 
                 //let cont = 0;
                 let cont2 = 0;
-                for(let i=0; i<this.requestFree.data.license_employees.length; i++){                  
-                  if(this.requestFree.data.license_employees[i].core_employee.cc == this.$route.params.cc){
+                for(let i=0; i<this.requestFree.data.license.license_employees.length; i++){                  
+                  if(this.requestFree.data.license.license_employees[i].core_employee.cc == this.$route.params.cc){
                     //for(let j=0; j<this.requestFree.data.license_employees[i].days.length; j++){
                       /*Solicitud
                       if(this.requestFree.data.license_employees[i].days[j] == 'approved'){
@@ -200,7 +201,7 @@ export default {
                         this.iconSol = "circle-clock.svg";
                       }*/
                       // Tiquetes
-                    if(this.requestFree.data.license_employees[i].ticket.status == 'approved'){
+                    if(this.requestFree.data.license.license_employees[i].ticket.status == 'approved'){
                       this.statusTicket = 'Aprobado';
                       this.iconTkt = "circle-check.svg";
                       cont2 = 1;
@@ -210,8 +211,8 @@ export default {
                       this.iconTkt = "circle-clock.svg";
                     }
                     //}
-                    this.tktFile = this.requestFree.data.license_employees[i].ticket.image;
-                    this.sharp_id = this.requestFree.data.license_employees[i].core_employee.sharp_id;
+                    this.tktFile = this.requestFree.data.license.license_employees[i].ticket.image;
+                    this.sharp_id = this.requestFree.data.license.license_employees[i].core_employee.sharp_id;
                   }
                 }
                     

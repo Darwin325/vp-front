@@ -35,6 +35,10 @@
                     {{ item.core_employee.name }},
                   </span>
                 </b>
+                <span v-show="tiquetes">
+                  <br><br>
+                  De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.ciudadActividad}}.</b>
+                </span>
                 <br><br>
                 {{template.data.legalContext}}<br><br>
                 <b class="p1">{{infoAdicional}}</b><br><br>
@@ -224,6 +228,8 @@ export default {
       motivoPermiso: '',
       colaboradores: '',
       infoAdicional: '',
+      tiquetes: '',
+      ciudadActividad: '',
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
     };
@@ -246,6 +252,8 @@ export default {
                   this.bpSociety = this.request.data.license.bp_society;
                   this.bpCity = this.request.data.license.bp_city;
                   this.laborUnion = this.request.data.license.labor_union;
+                  this.tiquetes = this.request.data.license.tickets;
+                  this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination;
 
                   this.loadInfoDates();
                     
