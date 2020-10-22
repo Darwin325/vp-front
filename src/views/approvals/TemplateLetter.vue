@@ -17,16 +17,16 @@
               <div v-else class="row">            
                 <div class="col-12">
                   <p class="p3"><br>
-                    <i>/Ciudad/</i>, <b class="p1">{{fechaSol}}</b><br>
+                    {{this.bpCity}}, <b class="p1">{{fechaSol}}</b><br>
                     Sres.<br>
-                    Bavaria S.A<br>                
+                    {{this.bpSociety.name}}<br>                
                     <b class="p1">{{bp}}</b><br>
                     <i>Business Partner</i><br>
                     <br>
                     Ref: Permisos Sindicales<br>
                     <br>
                     Cordial saludo,<br>
-                    <b class="p1">{{this.petitioner.name}}, {{this.petitioner.core_role.name}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
+                    <b class="p1">{{this.petitioner.name}}, {{this.petitioner.core_role.name}} de {{this.laborUnion}}</b>, me dirijo a 
                     ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
                     <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
                     los siguientes socios:<br><br>                
@@ -91,9 +91,9 @@
                   <img align="center" width="475" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
                 </div>
                 <p class="p3"><br>
-                /Lugar, {{dateString}} <br>
-                Señores {{this.user.labor_union_admin_name}} <br>
-                Sr. {{this.user.name}}<br> 
+                {{this.bpCity}}, {{dateString}} <br>
+                Señores {{this.laborUnion}} <br>
+                Sr. {{this.petitioner.name}}<br> 
                 Asunto: Respuesta a solicitud permiso sindical del {{fechaSol}} <br><br>
                 En atención a su solicitud de permiso sindical numero: {{id}}, la Empresa 
                 respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo 
@@ -205,6 +205,9 @@ export default {
       date: new Date(),
       bp: '',
       petitioner: [],
+      laborUnion: "",
+      bpCity: "",      
+      bpSociety: [],
       fechaSol: '',
       fechaIni: '',
       fechaFin: '',
@@ -222,14 +225,17 @@ export default {
 
                   this.flagStatus = this.validateState();
                   this.fechaSol = this.request.data.license.created_at.substring(0,10);
-                  this.bp = this.request.data.license.businessPartner_id;
+                  this.bp = this.request.data.license.bp_name;
                   this.fechaIni = this.request.data.license.startDate;
                   this.fechaFin = this.request.data.license.endDate;
                   this.motivoPermiso = this.request.data.license.reason;
                   this.colaboradores = this.request.data.license.license_employees;
                   this.infoAdicional = this.request.data.license.additionalInfo;
-                  this.template.data = this.request.data.license.labor_union.template;
+                  this.template.data = this.request.data.license.template;
                   this.petitioner = this.request.data.license.petitioner;
+                  this.bpSociety = this.request.data.license.bp_society;
+                  this.bpCity = this.request.data.license.bp_city;
+                  this.laborUnion = this.request.data.license.labor_union;
                   this.loadInfoDates();
                     
                 }).catch((response) => {

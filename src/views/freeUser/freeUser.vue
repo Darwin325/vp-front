@@ -44,6 +44,24 @@
                 <p class="p1">Powered</p>
                 <img align="right" src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
               </div>
+              <div>
+                <b-modal 
+                  ref="my-modal" 
+                  hide-footer
+                  centered
+                  title="Atención al mensaje:"
+                  no-close-on-backdrop
+                  @hidden="hideModal">
+                  <div class="d-block text-center">
+                    <h3>{{this.msjModal}}</h3>
+                  </div>
+                  <b-button class="mt-3" variant="outline-danger"
+                    block 
+                    @click="hideModal">
+                      Cerrar
+                  </b-button>
+                </b-modal>
+              </div>
             </div>            
           </div>
         </div>
@@ -74,7 +92,8 @@ export default {
       name: "",
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
-      
+      msjModal: '',
+      flagPath: 0,
       campos: [ 
         { key: 'idSol', label:'ID de la solicitud', class: 'text-left'  }, 
         { key: 'fechaSol', label: 'Fecha de la solicitud', class: 'text-center'   }, 
@@ -101,9 +120,20 @@ export default {
         this.$router.push({ path: '/inforequest/'+record.idSol+'/'+this.$route.params.cc })
       }
       else{
-        alert('Esta solicitud aun esta en proceso')
+        this.showModal("Esta solicitud aún está en proceso, no se puede visualizar.",0);        
       }
-    }
+    },
+    showModal(msj,flag) {
+        this.msjModal = msj;
+        this.flagPath = flag;
+        this.$refs['my-modal'].show()
+      },
+    hideModal() {
+        this.$refs['my-modal'].hide()
+        if(this.flagPath == 1){
+          this.$router.push({ path: '/solicitudes' });
+        }
+     },
   },
   beforeMount() {    
     this.actGetRequestsFree({cc: this.$route.params.cc}).then(() =>{                  

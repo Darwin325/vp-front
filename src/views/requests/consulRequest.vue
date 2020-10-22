@@ -290,7 +290,7 @@
                           </div>
                           <div v-if="this.flagStatus > 0"></div>
                           <div v-else class="col-6 pt-5" align="center">
-                            <button type="button" class="button2" v-on:click="updateState('approved')">
+                            <button type="button" class="button2" v-on:click="validation()">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
                             Aceptar permiso
                             </button>
@@ -301,8 +301,9 @@
               </div>
               <div>
                 <b-modal 
-                  ref="my-modal" 
-                  hide-footer 
+                  ref="my-modal"
+                  hide-footer
+                  centered
                   title="Atención al mensaje:"
                   no-close-on-backdrop
                   @hidden="hideModal">
@@ -315,6 +316,24 @@
                       Cerrar
                   </b-button>
                 </b-modal>
+                <!--b-modal 
+                  ref="my-modal-validate"                  
+                  centered
+                  title="Atención al mensaje:"
+                  no-close-on-backdrop
+                  @hidden="hideModal">
+                  <div class="d-block text-center">
+                    <h3>{{this.msjModal}}</h3>
+                  </div>
+                  <template #modal-footer="{ updateState, cancel }">                    
+                    <b-button size="lg" variant="success" @click="">
+                      OK
+                    </b-button>
+                    <b-button size="lg" variant="danger" @click="cancel()">
+                      Cancel
+                    </b-button>                    
+                  </template>
+                </b-modal-->
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
@@ -487,13 +506,13 @@ export default {
         this.showModal('Debe ingresar un comentario',0);
       }
     },
-    updateState(status){      
+    updateState(status){
       //alert(status);
       let data = [];
       data[0] = this.$route.params.id;
       data[1] = {'status': status};
       this.actUpdateStateRequest(data).then(() =>{       
-                  this.showModal('El estado de la solicitud quedo actualizado',1);                  
+                  this.showModal('El estado de la solicitud quedo actualizado',1);
                 }).catch(() => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
@@ -516,7 +535,7 @@ export default {
         this.actUpdateRequestTkts(data).then(() =>{
                     this.success.flag = true;
                     this.success.class = "is-valid";
-                    this.showModal('¡La solicitud quedó actualizada con exito!',1);                    
+                    this.showModal('¡La solicitud quedó actualizada con exito!',1);
                   }).catch(() => {
                     this.error.flag = true;
                     this.error.class = "is-invalid";
@@ -599,6 +618,28 @@ export default {
           }
       }
       return out;
+    },
+    validation(){            
+      this.$bvModal.msgBoxConfirm('El estado de la solicitud cambiará a cerrado y no podrá volver a modificarse; ¿Desea continuar?',
+        {
+          title: 'Atención al mensaje:',
+          size: 'lg',
+          buttonSize: 'lg',
+          okVariant: 'danger',
+          okTitle: 'CONTINUAR',
+          cancelTitle: 'CANCELAR',
+          footerClass: 'p-2',
+          hideHeaderClose: false,
+          centered: true
+        })
+        .then(value => {          
+          if(value == true){
+            this.updateState('approved');
+          }
+        })
+        .catch(err => {
+          console.log(err);
+        })
     },
     showModal(msj,flag) {
         this.msjModal = msj;
