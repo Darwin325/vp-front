@@ -4,11 +4,31 @@
     <div class="layout-content container-fluid">
       <!--HeadingUser/-->
       <div class="page-request py-3">
-        <div class="container">
+        <div v-if="availability.message === false">
+          <b-modal 
+            ref="my-modal-availability" 
+            hide-footer 
+            centered 
+            title="Atención al mensaje:"
+            no-close-on-backdrop
+            @hidden="hideModalAvailability">
+            <div class="d-block text-center">
+              <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación.</b></h3>
+              <i>Por favor contacte al administrador de Virtual Partner</i>
+            </div>
+            <b-button class="mt-3" variant="outline-danger"
+              block 
+              @click="hideModalAvailability">
+                Aceptar
+            </b-button>
+          </b-modal>
+        </div>
+        <div v-else class="container">
           <p class="title-3 mb-0">NUEVA SOLICITUD: PERMISO SINDICAL</p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
+              <div v-if="loading" id="loader"></div>
+              <div v-else class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
                 <!-- .cont-title -->
                 <form                  
                   @submit="SendRequest" 
@@ -311,14 +331,20 @@
 
                         </b-card>
                         <div class="row">
-                          <div class="col-12 pt-5" align="center">
+                          <div class="col-6 pt-5" align="center">
+                            <router-link to="/solicitudes">  
+                              <button class="button2">
+                                  <img class="img1" src="@/assets/images/icons/exitWhite.svg">
+                                Volver
+                              </button>
+                            </router-link>
+                          </div>
+                          <div class="col-6 pt-5" align="center">
                             <button type="submit" class="button2">
-                            <svg width="18" height="15" viewBox="0 0 18 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <path d="M15.9984 0H1.9998C0.896912 0 0 0.896912 0 1.9998V6.99932H1.9998V3.99961L8.39918 8.79914C8.57232 8.9288 8.78281 8.99887 8.99912 8.99887C9.21543 8.99887 9.42592 8.9288 9.59906 8.79914L15.9984 3.99961V12.9987H7.99922V14.9985H15.9984C17.1013 14.9985 17.9982 14.1016 17.9982 12.9987V1.9998C17.9982 0.896912 17.1013 0 15.9984 0ZM8.99912 6.74934L2.66574 1.9998H15.3325L8.99912 6.74934Z" fill="white"/>
-                            </svg>
+                            <img class="logoImg" src="@/assets/images/icons/sendM.svg">
                             Enviar solicitud
                             </button>
-                          </div>
+                          </div>                          
                         </div>
                         <div class="row">
                           <div class="col-12 pt-5" align="center">
@@ -426,12 +452,29 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetBP();
-    this.actGetWorkers(this.user.labor_union_admin_id);
+    this.actGetAvailability().then(() =>{
+        if(this.availability.message === true){
+          this.actGetBP();
+          this.actGetWorkers(this.user.labor_union_admin_id);
+        }
+        else{
+          this.flagPath = 1;
+          this.$refs['my-modal-availability'].show();
+        }
+      }).catch((response) => {
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message = "No se pudo conectar al servicio: "+response;
+            });
   },
   computed: {    
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest",["bps","workers","approvers"]), 
+    ...mapState("modRequest",[
+      "bps",
+      "workers",      
+      "loading",
+      "availability",
+      ]), 
 
     fechaFin2: function() {      
       return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
@@ -458,7 +501,7 @@ export default {
       "actSaveRequest",
       "actGetBP",
       "actGetWorkers",
-      "actApproverSggsted",
+      "actGetAvailability",
     ]),
 
     async SendRequest() {
@@ -560,6 +603,9 @@ export default {
           this.$router.push({ path: '/solicitudes' });
         }
      },
+     hideModalAvailability(){
+       this.$router.push({ path: '/solicitudes' });
+     }
   }  
 };
 </script>
@@ -747,6 +793,58 @@ export default {
   .style-filter .vs__clear,
   .style-filter .vs__open-indicator {
     fill: #394066;
+  }
+
+  /* Center the loader */
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Add animation to "page content" */
+  .animate-bottom {
+    position: relative;
+    -webkit-animation-name: animatebottom;
+    -webkit-animation-duration: 1s;
+    animation-name: animatebottom;
+    animation-duration: 1s
+  }
+
+  @-webkit-keyframes animatebottom {
+    from { bottom:-100px; opacity:0 } 
+    to { bottom:0px; opacity:1 }
+  }
+
+  @keyframes animatebottom { 
+    from{ bottom:-100px; opacity:0 } 
+    to{ bottom:0; opacity:1 }
+  }
+
+  #myDiv {
+    display: none;
+    text-align: center;
   }
 }
 </style>

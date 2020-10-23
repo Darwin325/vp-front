@@ -22,7 +22,9 @@ const uri = {
   updateStateRequestUri: '/licLicense/licenseStatus',
   getFilterAdvUri: '/licLicense',
   getApproverSggsted: '/suggestedApprovers',
-  getLaborUnionsUri: '/laborUnions'
+  getLaborUnionsUri: '/laborUnions',
+  getFaqUri: '/faq',
+  getAvailabilityUri: '/licLicense/availability'
 }
 
 //all services of Permisos
@@ -114,6 +116,10 @@ export default {
   getLaborUnions: async () => {
     return await AxiosPermisos.get(uri.getLaborUnionsUri, true);
   },
+
+  getAvailability: async () => {
+    return await AxiosPermisos.get(uri.getAvailabilityUri, true);
+  },
   /* 
    *
    * ALL DEMANDS
@@ -162,5 +168,14 @@ export default {
 
   saveApproval: async (id,listWorkers) => {
     return await AxiosPermisos.post(uri.saveApprovalUri+"/"+id, true, listWorkers);
+  },
+
+  /* 
+   *
+   * Help
+   *
+   */
+  getFaq: async () => {
+    return await AxiosPermisos.get(uri.getFaqUri, true);
   },
 }

@@ -29,7 +29,7 @@
         <!-- .col -->
       </div>
       
-     <div v-if="user.core_role_id == '4'">
+     <div v-if="user.core_role_id != '1'">
       <b-card no-body class="mb-1">
         <b-card-header header-tag="header" class="p-1" role="tab">
           <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
@@ -130,7 +130,11 @@
                           <th class="td4">
                             <a :href="serverPath+'/licensesExport/'">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Descargar reporte</u>
+                              <u> Reporte por solicitudes</u>
+                            </a><br>
+                            <a :href="serverPath+'/licensesEmployeesExport/'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte por colaboradores</u>
                             </a>
                           </th>
                         </tr>

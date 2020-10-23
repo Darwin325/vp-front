@@ -18,6 +18,8 @@ export default {
     dashboard: [],
     approvers: [],
     laborUnions: [],
+    faq: [],
+    availability: [],
   },
   getters: {     
   },
@@ -48,6 +50,12 @@ export default {
     },
     setLaborUnions: (state, laborUnions) => {
       state.laborUnions = laborUnions;
+    },
+    setFaq: (state, faq) => {
+      state.faq = faq;
+    },
+    setAvailability: (state, availability) => {
+      state.availability = availability;
     },
   },
   actions: {
@@ -88,8 +96,10 @@ export default {
     actSaveRequest: async ({
       commit
     }, data) => {
+      commit('setLoading', true); // Start loading
       let response = await ApiPermisos.saveRequest(data);
       commit('errorMsj', response);
+      commit('setLoading', false); // End loading
       if (response.error) {
         return response.error;        
       }
@@ -225,6 +235,32 @@ export default {
             return response.error;
         }
         commit('setLaborUnions', response);
+        return true;
+    },
+
+    //trae Help
+    actGetFaq: async ({
+      commit
+    }, data) => {
+        console.log(data);
+        let response = await ApiPermisos.getFaq();
+        if (response.error) {
+            return response.error;
+        }
+        commit('setFaq', response);
+        return true;
+    },
+
+    //Analiza la viabilidad de seguir creando solicitudes de permiso.
+    actGetAvailability: async ({
+      commit
+    }, data) => {
+        console.log(data);
+        let response = await ApiPermisos.getAvailability();
+        commit('setAvailability', response);
+        if (response.error) {
+            return response.error;
+        }        
         return true;
     },
   },
