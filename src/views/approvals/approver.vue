@@ -163,8 +163,16 @@
                               </small>
                             </div>
                           </div>
-                          <div class="row">                            
-                            <div v-show="statusRequest != 'approved'" class="col-12 pt-0" align="center">                            
+                          <div class="row">
+                            <div class="col-6 pt-0" align="center">
+                            <router-link to="/solicitudes">  
+                              <button class="button2">
+                                  <img class="img1" src="@/assets/images/icons/exitWhite.svg">
+                                Volver
+                              </button>
+                            </router-link>
+                          </div>
+                            <div v-show="statusRequest != 'approved'" class="col-6 pt-0" align="center">                            
                               <button type="button" class="button2" v-on:click="approvalDates">                              
                                 Guardar fechas
                               </button>                            

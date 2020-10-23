@@ -6,6 +6,7 @@
       <div class="page-approval py-3">
         <div class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
+          <p class="title-2 mb-0">Estado:   {{this.estadoSolicitud}}</p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
@@ -381,6 +382,7 @@ export default {
       msjModal: '',
       flagPath: 0,
       keyComponent: 0,
+      estadoSolicitud: "",
       statusTkts: false,
       statusRequest: "",
       img1: 'circle-clock.svg',
@@ -431,6 +433,7 @@ export default {
                    this.statusTkts = this.request.data.license.tickets;
                    this.statusRequest = this.request.data.license.status;
                    this.fechaIni = this.request.data.license.startDate;
+                   this.estadoSolicitud = (this.request.data.license.status == 'pending') ? 'PENDIENTE' : (this.request.data.license.status == 'approved') ? 'CERRADA' : 'REVISION';
 
                    this.loadInfoDates();
 
