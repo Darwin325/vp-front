@@ -1,11 +1,10 @@
 <template>
   <div id="page-alldemands" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid div1">      
-      <div class="col-12 col-md-8">
-        <h2 class="mt-0 mt-md-3 mt-lg-4">AYUDA</h2>
-      
-        <div class="row col-12 mt-0 mt-md-0">
+    <div class="layout-content container-fluid">      
+      <h2 class="mt-0 mt-md-3 mt-lg-4">AYUDA</h2>
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-6 col-xl-6">
           <!-- .col -->
           <div class="col-12 col-md-0 text-left text-lg-right">
             <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
@@ -29,8 +28,8 @@
           <!-- .row -->
           <div class="data-table row mt-5 mt-md-5">
             <div class="col-12">
-              <div v-if="loading" id="loader"></div>
-              <div v-else class="table-responsive">
+              <!--div v-if="loading" id="loader"></div-->
+              <div class="table-responsive">
                 <datatable
                   :columns="datatable.columns"
                   :data="datatable.rows"
@@ -77,10 +76,11 @@
           <!-- .row -->
           <div class="mb-menu"></div>
         </div>
-        <div class="row col-6">
-          aaaa
+        <div class="col-12 col-md-6 col-lg-6 col-xl-6">          
+          <span v-html="this.faqDetail[this.cont].text"></span>
         </div>
-      </div>      
+      </div>
+      
       <!-- .layout-content -->
     </div>
   </div>
@@ -89,14 +89,13 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-import { /*mapActions,*/ mapState } from "vuex";
+import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
-  name: "AllDemands",
+  name: "Help",
   components: {
     MainBarMenu,
-    //HeadingUser,
   },
   data() {
     return {
@@ -106,203 +105,69 @@ export default {
         class: "", //is-invalid
         message: "",
       },
-      oneDay: '',
-      fechaIni: '',
-      fechaFin: '',
-      estado: [],
+      cont: 0,
+      faqDetail: [],
       datatable: {
         filter: "",
         perPage: 9,
         page: 1,
         columns: [
           {
-            label: "Selecciona una pregunta para ver su respuesta.",
+            label: "Id",
             field: "id",
             align: "center",
             sortable: true,
             interpolate: true,
             headerClass: "theading",
-            /*representedAs: ({ idBase }) =>
-              `<a href="/${idBase.link}">${idBase.id}</a>`,
-              //`<button onclick="this.funcion">${idBase.id}</button>`,
-            interpolate: true,*/
-          },
-          /*{
-            label: "Fecha de Solicitud",
-            field: "dateDemand",
-            align: "center",
-            headerClass: "theading",
           },
           {
-            label: "Tiquetes",
+            label: "Selecciona una pregunta para ver su respuesta.",
+            field: "faq",
             align: "left",
             headerClass: "theading",
-            representedAs: ({ ticketStatus }) =>
-              `<span class="icon icon-${ticketStatus.icon}"></span> ${ticketStatus.text}`,
-            interpolate: true,
           },
-          {
-            label: "Fecha de permisos",
-            field: "permitDate",
-            align: "center",
-            headerClass: "theading",
-          },
-          {
-            label: "Estado",
-            align: "left",
-            headerClass: "theading",
-            representedAs: ({ status }) =>
-              `<span class="icon icon-${status.icon}"></span> ${status.text}`,
-            interpolate: true,
-          },*/
         ],
         rows: [],
-          /*{
-            idBase: {
-              id: "PS0001",
-              link: "approval",
-            },
-            id: "PS0001", 
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "eye",
-              text: "En revisión",
-            },
-          },*/        
       },
     };
   },
   beforeMount() {
-    /*let data     = [];
-    data = {
-            'type': this.oneDay,
-            'range_init': this.fechaIni,
-            'range_end': this.fechaFin,
-            'status': this.estado
-            };
-
-    //alert(JSON.stringify(data));
-    this.actGetfilterAdv(data).then(() =>{
-                   this.loadRows();                   
-                })
-                .catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio: error: "+response;
-                });*/
-    
-  },
-  computed: {
-    ...mapState("modCore", ["user"]),
-    /*...mapState("modDemands", ["demands","loading"]),
-
-    countAllDemands() {
-      return this.datatable.rows.length;
-    },*/
-  },
-  methods: {
-    /*...mapActions("modDemands", [
-      //"actGetLicenses",
-      "actGetfilterAdv",
-    ]),
-
-    getFilterAdv(){      
-      let data     = [];
-      data = {
-              'type': this.oneDay,
-              'range_init': this.fechaIni,
-              'range_end': this.fechaFin,
-              'status': this.estado
-              };
-      
-      //alert(JSON.stringify(data));
-      this.actGetfilterAdv(data).then(() =>{
-                  this.datatable.rows = [];
-                  this.loadRows();                   
+    this.actGetFaq().then(() =>{
+                   this.loadRows();
+                   this.faqDetail = this.faq.data;
                 })
                 .catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;
                 });
+    
+  },
+  computed: {
+    ...mapState("modCore", ["user"]),
+    ...mapState("modRequest", ["faq"]),
+
+    countAllDemands() {
+      return this.datatable.rows.length;
     },
+  },
+  methods: {
+    ...mapActions("modRequest", [
+      "actGetFaq"
+    ]),
 
-    loadRows(){
-      let statusTikets = [];
-      let statusRequest = [];
-
-      for(let i=0; i<this.demands.data.length; i++){
-        let cont = 0;
-        for(let j=0; j<this.demands.data[i].license_employees.length; j++){
-          if(this.demands.data[i].license_employees[j].ticket.status != "approved"){
-            statusTikets[i] = {
-              icon: "circle-clock",
-              text: "Pendiente",
-            }
-            cont = 1;
-          }          
-        }
-        if(cont == 0){        
-          statusTikets[i] = {
-            icon: "circle-check",
-            text: "Aprobado",
-          }
-        }
-        if(this.demands.data[i].status == "approved"){
-          statusRequest[i] = {
-            icon: "circle-check",
-            text: "Aprobado",
-          }
-        }
-        if(this.demands.data[i].status == "pending"){
-          statusRequest[i] = {
-            icon: "circle-clock",
-            text: "Pendiente",
-          }
-        }
-      }
-      
-      //Orden Descendente
-      for(let i=this.demands.data.length-1; i>=0; i--){
+    loadRows(){      
+      for(let i=0; i<this.faq.data.length; i++){
         this.datatable.rows.push({
-          "id": this.demands.data[i].id, 
-          "dateDemand": this.demands.data[i].created_at.substring(0, 10),
-          "ticketStatus": statusTikets[i],
-          "permitDate": this.demands.data[i].startDate+" - "+this.demands.data[i].endDate,
-          "status": statusRequest[i]
-        });
-      }*/
-
-      //Orden Ascendente
-      /*for(let i=0; i<this.demands.data.length; i++){
-        this.datatable.rows.push({
-          "id": this.demands.data[i].id, 
-          "dateDemand": this.demands.data[i].created_at.substring(0, 10),
-          "ticketStatus": statusTikets[i],
-          "permitDate": this.demands.data[i].startDate+" - "+this.demands.data[i].endDate,
-          "status": statusRequest[i]
+          "id": this.faq.data[i].id, 
+          "faq": this.faq.data[i].title,
         });
       }
     },
 
-    funcion(row) {
-      // 'record' will be the row data from items
-      // `index` will be the visible row number (available in the v-model 'shownItems')      
-      if(this.user.core_role_id == '1'){ // Rol Solicitante
-        this.$router.push({ path: '/consulrequest/'+row.id })
-      }
-      if(this.user.core_role_id == '2'){ // Rol aprobador Tiquetes
-        this.$router.push({ path: '/approverTks/'+row.id })
-      }
-      if(this.user.core_role_id == '3'){ // Rol aprobador solicitud
-        this.$router.push({ path: '/approverSol/'+row.id })
-      }
-    }*/
+    funcion(row) {      
+      this.cont = this.faqDetail.findIndex(faq => faq.id === row.id);
+    }
   },
 };
 </script>
@@ -384,13 +249,13 @@ export default {
       background: darken(#cddce6, 5);
     }
   }
-  .div1 {
+  /*.div1 {
     border: 0px solid black;
     margin-top: 0px;
     margin-bottom: 0px;
     margin-right: 70px;
     margin-left: 70px;    
-  }
+  }*/
   .tabla1{  
     border-radius: 5px;
     border: 3px solid #E9ECEE;

@@ -18,6 +18,7 @@ export default {
     dashboard: [],
     approvers: [],
     laborUnions: [],
+    faq: [],
   },
   getters: {     
   },
@@ -48,6 +49,9 @@ export default {
     },
     setLaborUnions: (state, laborUnions) => {
       state.laborUnions = laborUnions;
+    },
+    setFaq: (state, faq) => {
+      state.faq = faq;
     },
   },
   actions: {
@@ -88,8 +92,10 @@ export default {
     actSaveRequest: async ({
       commit
     }, data) => {
+      commit('setLoading', true); // Start loading
       let response = await ApiPermisos.saveRequest(data);
       commit('errorMsj', response);
+      commit('setLoading', false); // End loading
       if (response.error) {
         return response.error;        
       }
@@ -225,6 +231,19 @@ export default {
             return response.error;
         }
         commit('setLaborUnions', response);
+        return true;
+    },
+
+    //trae Help
+    actGetFaq: async ({
+      commit
+    }, data) => {
+        console.log(data);
+        let response = await ApiPermisos.getFaq();
+        if (response.error) {
+            return response.error;
+        }
+        commit('setFaq', response);
         return true;
     },
   },
