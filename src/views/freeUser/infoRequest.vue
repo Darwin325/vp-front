@@ -7,6 +7,15 @@
         <div class="container">          
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+              <div class="row">
+                    <div class="col-12 pt-1" align="left">
+                      <router-link :to="'/freeuser/'+this.$route.params.cc">  
+                        <button class="button2">
+                          Volver atras
+                        </button>
+                      </router-link>
+                    </div>
+                  </div>
               <p class="title-3 mb-0">SOLICITUD DE PERMISOS SINDICAL - {{this.$route.params.id}}</p>
               <div class="cont-inforeq-text d-flex flex-column justify-content-around mt-0 mt-md-1">
               <!-- .cont-title> -->
@@ -131,8 +140,10 @@
                       </table>
                     </div>
                   </div>
+                  
                 </form>
               </div>
+              
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <TemplateLetter
@@ -338,7 +349,22 @@ export default {
         color: #1C3A4E;
       } 
     }
-  }  
+  }
+  .button2 {
+        background: #ffffff;
+        color: #8d9092;
+        border-color: #ffffff;
+        font-family: "Poppins";        
+        height: 32px;
+        width: 120px;
+        font-size: 14px;
+        text-align: center !important;  
+        padding-left: 2%;
+        padding-right: 2%;
+        &:hover {
+          background: darken(#ffffff, 5);
+        }
+  }
   .p2 {
           font-family: "Open Sans";
           font-style: normal;

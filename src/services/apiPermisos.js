@@ -23,7 +23,8 @@ const uri = {
   getFilterAdvUri: '/licLicense',
   getApproverSggsted: '/suggestedApprovers',
   getLaborUnionsUri: '/laborUnions',
-  getFaqUri: '/faq'
+  getFaqUri: '/faq',
+  getAvailabilityUri: '/licLicense/availability'
 }
 
 //all services of Permisos
@@ -114,6 +115,10 @@ export default {
   
   getLaborUnions: async () => {
     return await AxiosPermisos.get(uri.getLaborUnionsUri, true);
+  },
+
+  getAvailability: async () => {
+    return await AxiosPermisos.get(uri.getAvailabilityUri, true);
   },
   /* 
    *

@@ -19,6 +19,7 @@ export default {
     approvers: [],
     laborUnions: [],
     faq: [],
+    availability: [],
   },
   getters: {     
   },
@@ -52,6 +53,9 @@ export default {
     },
     setFaq: (state, faq) => {
       state.faq = faq;
+    },
+    setAvailability: (state, availability) => {
+      state.availability = availability;
     },
   },
   actions: {
@@ -244,6 +248,19 @@ export default {
             return response.error;
         }
         commit('setFaq', response);
+        return true;
+    },
+
+    //Analiza la viabilidad de seguir creando solicitudes de permiso.
+    actGetAvailability: async ({
+      commit
+    }, data) => {
+        console.log(data);
+        let response = await ApiPermisos.getAvailability();
+        commit('setAvailability', response);
+        if (response.error) {
+            return response.error;
+        }        
         return true;
     },
   },
