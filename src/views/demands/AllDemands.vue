@@ -93,7 +93,7 @@
                         type="checkbox"
                         v-model="estado"
                         v-on:change="getFilterAdv"
-                        value="approved"
+                        value="closed"
                         >
                       Cerrado                    
                       <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
@@ -109,7 +109,7 @@
                       Pendiente
                       <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     </p>
-                    <p class="p2">
+                    <!--p class="p2">
                       <input 
                         class="form-check-input mycheck" 
                         type="checkbox"
@@ -119,9 +119,9 @@
                         >
                       En revisión
                       <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
-                    </p>
+                    </p-->
                   </td>
-                  <td>                    
+                  <td>
                     <table class="tabla1">                      
                         <tr>
                           <th class="td3">{{countAllDemands}} registros.</th>                          
@@ -246,11 +246,24 @@ export default {
             interpolate: true,*/
           },
           {
-            label: "Fecha de Solicitud",
+            label: "Fecha",
             field: "dateDemand",
             align: "center",
             headerClass: "theading",
           },
+          {
+            label: "Sindicato",
+            field: "laborunion",
+            align: "left",
+            headerClass: "theading",
+          },
+          {
+            label: "Solicitante",
+            field: "petitioner",
+            align: "left",
+            headerClass: "theading",
+          },
+
           {
             label: "Tiquetes",
             align: "left",
@@ -266,7 +279,7 @@ export default {
             headerClass: "theading",
           },
           {
-            label: "Estado",
+            label: "Estado Solicitud",
             align: "left",
             headerClass: "theading",
             representedAs: ({ status }) =>
@@ -357,7 +370,7 @@ export default {
       for(let i=0; i<this.demands.data.length; i++){
         let cont = 0;
         for(let j=0; j<this.demands.data[i].license_employees.length; j++){
-          if(this.demands.data[i].license_employees[j].ticket.status != "approved"){
+          if(this.demands.data[i].license_employees[j].ticket.status != "closed"){
             statusTikets[i] = {
               icon: "circle-clock",
               text: "Pendiente",
@@ -368,13 +381,13 @@ export default {
         if(cont == 0){        
           statusTikets[i] = {
             icon: "circle-check",
-            text: "Aprobado",
+            text: "Cerrado",
           }
         }
-        if(this.demands.data[i].status == "approved"){
+        if(this.demands.data[i].status == "closed"){
           statusRequest[i] = {
             icon: "circle-check",
-            text: "Aprobado",
+            text: "Cerrado",
           }
         }
         if(this.demands.data[i].status == "pending"){
@@ -390,6 +403,8 @@ export default {
         this.datatable.rows.push({
           "id": this.demands.data[i].id, 
           "dateDemand": this.demands.data[i].created_at.substring(0, 10),
+          "laborunion": this.demands.data[i].labor_union.name,
+          "petitioner": this.demands.data[i].petitioner.name,
           "ticketStatus": statusTikets[i],
           "permitDate": this.demands.data[i].startDate+" - "+this.demands.data[i].endDate,
           "status": statusRequest[i]
@@ -506,8 +521,8 @@ export default {
     border: 0px solid black;
     margin-top: 0px;
     margin-bottom: 0px;
-    margin-right: 70px;
-    margin-left: 70px;    
+    margin-right: 40px;
+    margin-left: 40px;    
   }
   .tabla1{  
     border-radius: 5px;

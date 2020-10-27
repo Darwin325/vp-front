@@ -116,7 +116,7 @@ export default {
       //this.$router.push({ path: '/details/:recordId' }) {{}}
       //alert(JSON.stringify(record))
       //alert(record.idSol)
-      if(record.estado == 'Aprobado'){
+      if(record.estado == 'Cerrado'){
         this.$router.push({ path: '/inforequest/'+record.idSol+'/'+this.$route.params.cc })
       }
       else{
@@ -143,7 +143,7 @@ export default {
                         "idSol": this.requestsFree.data[i].license_id,
                         "fechaSol": this.requestsFree.data[i].date.substring(0,10),
                         "fechaPer": this.requestsFree.data[i].license_dates,
-                        "estado": (this.requestsFree.data[i].status=="approved") ? "Aprobado": "Pendiente",
+                        "estado": (this.requestsFree.data[i].status=="closed") ? "Cerrado": "Pendiente",
                         "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Si':'No'
                       });
                     }

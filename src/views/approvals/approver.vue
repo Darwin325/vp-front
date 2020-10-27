@@ -172,7 +172,7 @@
                               </button>
                             </router-link>
                           </div>
-                            <div v-show="statusRequest != 'approved'" class="col-6 pt-0" align="center">                            
+                            <div v-show="statusRequest != 'closed'" class="col-6 pt-0" align="center">                            
                               <button type="button" class="button2" v-on:click="approvalDates">                              
                                 Guardar fechas
                               </button>                            
