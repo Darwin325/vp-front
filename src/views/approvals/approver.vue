@@ -31,12 +31,12 @@
                             </b-card-header>
                             <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                               <b-card-body>
-                                <div v-if="statusRequest === 'approved'">
+                                <div v-if="statusRequest === 'closed'">
                                   <b-alert show variant="danger">
                                     **Esta solicitud ya fue aprobada y no puede modificarse**
                                   </b-alert>
                                 </div>
-                                <div v-if="statusRequest != 'approved'">
+                                <div v-if="statusRequest != 'closed'">
                                   <p class="p2">Marca los colaboradores a quien apruebas el permiso, selecciona día por día.</p>
                                   <table border="0" align="center">
                                     <tr>
@@ -172,7 +172,7 @@
                               </button>
                             </router-link>
                           </div>
-                            <div v-show="statusRequest != 'approved'" class="col-6 pt-0" align="center">                            
+                            <div v-show="statusRequest != 'closed'" class="col-6 pt-0" align="center">                            
                               <button type="button" class="button2" v-on:click="approvalDates">                              
                                 Guardar fechas
                               </button>                            

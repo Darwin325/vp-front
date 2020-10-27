@@ -281,10 +281,10 @@
                             </b-card-body>
                           </b-collapse>
                         </b-card>
-                        <div v-if="this.statusRequest === 'approved'"></div>
+                        <div v-if="this.statusRequest === 'closed'"></div>
                         <div v-else class="row">
                           <div class="col-6 pt-5" align="center">
-                            <button type="button" class="button2" v-on:click="updateState('review')">
+                            <button type="button" class="button2" v-on:click="this.showModal('Se envio una notificación a los aprobadores de la solicitud',0);">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
                             Solicitar revision
                             </button>
@@ -293,7 +293,7 @@
                           <div v-else class="col-6 pt-5" align="center">
                             <button type="button" class="button2" v-on:click="validation()">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
-                            Aceptar permiso
+                            Cerrar permiso
                             </button>
                           </div>
                         </div>
@@ -515,7 +515,7 @@ export default {
       data[0] = this.$route.params.id;
       data[1] = {'status': status};
       this.actUpdateStateRequest(data).then(() =>{       
-                  this.showModal('El estado de la solicitud quedo actualizado',1);
+                  this.showModal('La solicitud quedó actualizada con exito.',1);
                 }).catch(() => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
@@ -637,7 +637,7 @@ export default {
         })
         .then(value => {          
           if(value == true){
-            this.updateState('approved');
+            this.updateState('closed');
           }
         })
         .catch(err => {

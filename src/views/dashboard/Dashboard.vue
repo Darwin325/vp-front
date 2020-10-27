@@ -53,10 +53,10 @@
             />
             <div class="cont-txt position-absolute text-center">
               <p class="title">Total de permisos</p>
-              <p class="number">{{this.dashboard.data[this.yearSel].available_licenses}}</p>
+              <p class="number">{{this.available_licenses}}</p>
               <div class="cont-desc">
                 <p>Convención</p>
-                <p>2019 - 2020</p>
+                <p>{{this.yearSel}}</p>
               </div>
               <!-- .cont-desc -->
             </div>
@@ -78,11 +78,58 @@
             />
             <div class="cont-txt position-absolute text-center">
               <p class="title">Total de tiquetes</p>
-              <p class="number">{{this.dashboard.data[this.yearSel].available_tickets}}</p>
+              <p class="number">{{this.available_tickets}}</p>
               <div class="cont-desc">
                 <p>Convención</p>
-                <p>2019 - 2020</p>
+                <p>{{this.yearSel}}</p>
               </div>
+              <!-- .cont-desc -->
+            </div>
+            <!-- .cont-txt -->
+          </div>
+          <!-- .cont-doughnut-chart -->
+        </div>
+        <!-- .col -->
+        <div class="col-12 col-md-6 mt-5 mt-md-5">
+          <div class="cont-title d-flex align-items-center mb-4">
+            <span class="icon icon-check-calendar mr-3"></span>
+            <h3 class="mb-0">Total de viaticos</h3>
+          </div>
+          <!-- .cont-title -->
+          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
+            <!--availability-permissions-chart
+              :chart-data="availabilityTicketsChartdatacollection"
+              :options="availabilityTicketsChartOptions"
+            /-->
+            <div class="cont-txt text-center">
+              <!--p class="title">Total de viaticos</p-->
+              <p class="number">{{this.available_viatics}}</p>
+              <div class="cont-desc">
+                <p>Convención</p>
+                <p>{{this.yearSel}}</p>
+              </div>
+              <!-- .cont-desc -->
+            </div>
+            <!-- .cont-txt -->
+          </div>
+          <!-- .cont-doughnut-chart -->
+        </div>
+        <!-- .col -->
+        <div class="col-12 col-md-6 mt-5 mt-md-5">
+          <div class="cont-title d-flex align-items-center mb-4">
+            <span class="icon icon-check-calendar mr-3"></span>
+            <h3 class="mb-1">Población del Sindicado</h3>
+          </div>
+          <!-- .cont-title -->
+          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
+            <!--availability-permissions-chart
+              :chart-data="availabilityTicketsChartdatacollection"
+              :options="availabilityTicketsChartOptions"
+            /-->
+            <div class="cont-txt text-center">
+              <!--p class="title">Total población</p-->
+              <p class="number">{{this.population}}</p>
+              <p class="title">Personas</p>              
               <!-- .cont-desc -->
             </div>
             <!-- .cont-txt -->
@@ -191,8 +238,13 @@ export default {
           ],
         },
       },
+      available_licenses: 0,
+      available_tickets: 0,
+      available_viatics: 0,
+      population: 127,
       availabilityPermisionsChartdatacollection: {},
       availabilityTicketsChartdatacollection: {},
+      availabilityViaticsChartdatacollection: {},
       availabilityPermisionChartOptions: {
         responsive: true,
         maintainAspectRatio: false,
@@ -221,6 +273,7 @@ export default {
                 this.fillTicketsLineChartData(this.year);
                 this.fillAvailabilityPermisionsChart(this.year);
                 this.fillAvailabilityTicketsChart(this.year);
+                //this.fillAvailabilityViaticsChart(this.year);
                 }).catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
@@ -248,6 +301,7 @@ export default {
                 this.fillTicketsLineChartData(this.yearSel);
                 this.fillAvailabilityPermisionsChart(this.yearSel);
                 this.fillAvailabilityTicketsChart(this.yearSel);
+                //this.fillAvailabilityViaticsChart(this.year);
                 }).catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
@@ -256,6 +310,9 @@ export default {
     },
 
     fillTicketsLineChartData(year) {
+      this.available_licenses = this.dashboard.data[year].available_licenses;
+      this.available_tickets = this.dashboard.data[year].available_tickets;
+      this.available_viatics = this.dashboard.data[year].available_viatics;
       //alert(JSON.stringify(this.dashboard.data));
       this.ticketsLineChartdatacollection = {
         labels: [
@@ -387,6 +444,36 @@ export default {
       this.dashboard.data[year].monthly_report[11].December.Tickets;
 
       this.availabilityTicketsChartdatacollection = {
+        datasets: [
+          {
+            backgroundColor: ["#4F656E", "#8196AA"],
+            data: [
+              numTickets, 
+              this.dashboard.data[year].available_tickets - numTickets
+              ],
+          },
+        ],
+
+        labels: ["Utilizados", "Disponibles"],
+      };
+    },
+    fillAvailabilityViaticsChart(year) {
+      
+      let numTickets = 
+      this.dashboard.data[year].monthly_report[0].January.Tickets+
+      this.dashboard.data[year].monthly_report[1].February.Tickets+
+      this.dashboard.data[year].monthly_report[2].March.Tickets+
+      this.dashboard.data[year].monthly_report[3].April.Tickets+
+      this.dashboard.data[year].monthly_report[4].May.Tickets+
+      this.dashboard.data[year].monthly_report[5].June.Tickets+
+      this.dashboard.data[year].monthly_report[6].July.Tickets+
+      this.dashboard.data[year].monthly_report[7].August.Tickets+
+      this.dashboard.data[year].monthly_report[8].September.Tickets+
+      this.dashboard.data[year].monthly_report[9].October.Tickets+
+      this.dashboard.data[year].monthly_report[10].November.Tickets+
+      this.dashboard.data[year].monthly_report[11].December.Tickets;
+
+      this.availabilityViaticsChartdatacollection = {
         datasets: [
           {
             backgroundColor: ["#4F656E", "#8196AA"],
