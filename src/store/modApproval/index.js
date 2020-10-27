@@ -9,12 +9,12 @@ export default {
   // getters
   state: {
     errorMsj: '',
-    loadingApproval: false,
+    loading: false,
   },
   getters: {},
   mutations: {
-    setLoading: (state, loadingApproval) => {
-      state.loadingApproval = loadingApproval;
+    setLoading: (state, loading) => {
+      state.loading = loading;
     },
   },
   actions: {
@@ -30,8 +30,9 @@ export default {
 
       let id = data[0];
       let estado = data[1];
-
+      commit('setLoading', true); // Start loading
       let response = await ApiPermisos.saveTktApproval(id,estado);
+      commit('setLoading', false); // End loading
       commit('errorMsj', response);
       if (response.error) {
         return response.error;
@@ -48,8 +49,9 @@ export default {
 
       let id = data[0];
       let file = data[1];
-
+      commit('setLoading', true); // Start loading
       let response = await ApiPermisos.saveTktFile(id,file);
+      commit('setLoading', false); // End loading
       commit('errorMsj', response);
       if (response.error) {
         return response.error;

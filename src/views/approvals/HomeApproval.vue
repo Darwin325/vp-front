@@ -309,6 +309,7 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request","loading"]),
+    ...mapState("modApproval", ["loading"]),
   },
   methods:{
     ...mapActions("modApproval", [      
@@ -338,8 +339,9 @@ export default {
 
     approveTkt(row){
       //alert(JSON.stringify(row));
+      alert(row.item.id);
 
-      if(this.listApproveTkt[row.item.id] == '-'){
+      if(this.listApproveTkt[row.item.id] != '-'){
         let data = [];
         let estadoActual = "";
         let msjEstado = "";
@@ -350,6 +352,13 @@ export default {
         data[1] = {status:estadoActual};
 
         this.actSaveTktApproval(data).then(() =>{
+                    this.actGetRequest(this.$route.params.id).then(() =>{
+                      this.loadRows();
+                      }).catch(() => {
+                        this.error.flag = true;
+                        this.error.class = "is-invalid";
+                        this.error.message = "No se pudo conectar al servicio";
+                      });
                     this.success.flag = true;
                     this.success.class = "is-valid";
                     this.success.message = "El tiquete de: "+row.item.Colaboradores+" quedó "+msjEstado;
@@ -361,7 +370,7 @@ export default {
                   });
       }
       else{
-        alert('Opcion no valida, por favor seleccione Si o No')
+        this.showModal("Opcion no valida, por favor seleccione Si o No",0);        
       }
       
     },

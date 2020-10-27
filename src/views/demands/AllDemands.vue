@@ -369,19 +369,20 @@ export default {
 
       for(let i=0; i<this.demands.data.length; i++){
         let cont = 0;
-        for(let j=0; j<this.demands.data[i].license_employees.length; j++){
-          if(this.demands.data[i].license_employees[j].ticket.status != "closed"){
+        
+        for(let j=0; j<this.demands.data[i].license_employees.length; j++){          
+          if(this.demands.data[i].license_employees[j].ticket.status == "pending"){
             statusTikets[i] = {
               icon: "circle-clock",
               text: "Pendiente",
             }
             cont = 1;
-          }          
+          }
         }
         if(cont == 0){        
           statusTikets[i] = {
             icon: "circle-check",
-            text: "Cerrado",
+            text: "Gestionado",
           }
         }
         if(this.demands.data[i].status == "closed"){
