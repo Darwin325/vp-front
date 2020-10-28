@@ -37,65 +37,118 @@
                                   </b-alert>
                                 </div>
                                 <div v-if="statusRequest != 'closed'">
-                                  <p class="p2">Marca los colaboradores a quien apruebas el permiso, selecciona día por día.</p>
-                                  <table border="0" align="center">
-                                    <tr>
-                                      <td align="center" width="200">
-                                        <p class="p3"><b>Colaboradores</b></p>
-                                      </td>
-                                      <td  align="center">
-                                        <p class="p3"><b>Calendario</b></p>
-                                      </td>
-                                    </tr>
-                                    <tr>
-                                      <td valign="top">
-                                        <!--p class="p1">
-                                          <input type="checkbox" v-model="checkAll" class="mycheck">
-                                          Seleccionar todos
-                                        </p--><!-- @change="personSel(item.id)"  -->
-                                        <div v-for="worker in this.employees" v-bind:key="worker.core_employee.sharp_id">                                      
+                                  <p class="p2">Marca los días que apruebas para cada colaborador de: <b>{{this.stringMonths}}</b></p>
+                                  <div style="overflow-x:auto;">
+                                    <table border="0" style="white-space:nowrap;">
+                                      <tr>
+                                        <td align="center">
+                                          <p class="p2"><b>Colaboradores</b></p>
+                                        </td>
+                                        <td align="center">
+                                        </td>
+                                        <td align="center" v-for="day in this.nameDaysLicense" v-bind:key="day.day">
+                                          {{day.day}}
+                                        </td>
+                                      </tr>                                    
+                                      <tr v-for="worker in this.employees" v-bind:key="worker.core_employee.sharp_id">
+                                        <td>
                                           <p class="p1">
-                                            <input type="checkbox"                                         
-                                            v-model="selectedPersons" 
-                                            :value="worker.core_employee.sharp_id" 
-                                            class="mycheck" 
-                                            number
-                                            v-on:change="handlePerson(worker.core_employee.sharp_id)"
-                                            >
-                                            {{ worker.core_employee.name }}
+                                            <b>{{ worker.core_employee.name }}</b>
                                           </p>
-                                        </div>
-                                        <!--p class="mb-0">Estructura:</p>
-                                          <pre class="small">{{ date }}</pre>
-                                          <pre class="small">{{ selectedPersons }}</pre>
-                                          <pre class="small">{{ approvals }}</pre-->
-                                      </td>
-                                      <td>
-                                        <vc-date-picker
-                                          v-model='date'                                      
-                                          is-inline                                      
-                                          :available-dates='datesOpen[0]'
-                                          @dayclick="handleClick"
-                                          :attributes='attrs'
-                                        ><!--:attributes='attrs'  @dayclick="handleClick" mode='multiple' -->
-                                        </vc-date-picker>                                    
-                                      </td>
-                                    </tr>
-                                    <tr>
-                                      <td colspan="2" align="right">
-                                        <!--button type="button" class="button2" v-on:click="handleClick" :disabled="isDisabled">                                    
-                                          Siguiente
-                                        </button-->
-                                      </td>
-                                    </tr>
+                                        </td>
+                                        <td>
+                                          <button type="button" class="button3" v-on:click="handleClick" :disabled="isDisabled">
+                                            todos
+                                          </button>
+                                        </td>
+                                        <td align="center" v-for="day in worker.days" v-bind:key="day.day">
+                                          <div id="ck-button">
+                                            <label>
+                                              <input 
+                                                type="checkbox"
+                                                v-model="selectedPersons[worker.core_employee.sharp_id+'/'+day.day]" 
+                                                :value="day.day"
+                                                v-on:change="handlePerson(worker.core_employee.sharp_id,day.day,$event)"
+                                                number
+                                                hidden>
+                                                 <span>
+                                                  {{day.day.substring(8,10)}}
+                                                 </span>
+                                            </label>
+                                          </div>
+                                        </td>
+                                      </tr>
+                                    </table>
+                                    <div align="center">
+                                      <button type="button" class="button2" v-on:click="updateState">
+                                        Consolidar fechas
+                                      </button> 
+                                    </div>
+                                  </div>
+                                </div>
+                              </b-card-body>
+                            </b-collapse>
+
+                            <b-card-header header-tag="header" class="p-1" role="tab">
+                              <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
+                                2. Justificación
+                                <span class="when-opened">                            
+                                  <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
+                                </span>
+                                <span class="when-closed">                            
+                                  <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+                                </span>
+                              </b-button>                            
+                            </b-card-header>
+                            <b-collapse id="accordion-2" visible accordion="my-accordion" role="tabpanel">
+                              <b-card-body>
+                                <div v-if="statusRequest === 'closed'">
+                                  <b-alert show variant="danger">
+                                    **Esta solicitud ya fue aprobada y no puede modificarse**
+                                  </b-alert>
+                                </div>
+                                <div v-if="statusRequest != 'closed'">
+                                  <p class="p2">Digita la razón de rechazo para cada colaborador</p>
+                                  <table border="1" width="100%">
+                                    <thead>
+                                      <tr>
+                                        <td align="center">
+                                          <p class="p2"><b>Colaborador</b></p>
+                                        </td>
+                                        <td align="center">
+                                          <p class="p2"><b>Días no otorgados</b></p>
+                                        </td>
+                                        <td align="center">
+                                          <p class="p2"><b>Razón</b></p>
+                                        </td>
+                                      </tr>
+                                    </thead>
+                                    <tbody v-for="worker in this.employees" v-bind:key="worker.core_employee.sharp_id" border="1">
+                                      <tr v-if="worker.rejectedString">
+                                        <td>
+                                          {{ worker.core_employee.name }}
+                                        </td>
+                                        <td>
+                                          {{worker.rejectedString}}
+                                        </td>
+                                        <td>
+                                          <input type="text"
+                                            v-model="reason[worker.core_employee.sharp_id]" 
+                                            placeholder="Escribe el motivo..." 
+                                            class="form-control"
+                                            maxlength="20"
+                                            required>
+                                        </td>
+                                      </tr>
+                                    </tbody>
                                   </table>
                                 </div>
                               </b-card-body>
                             </b-collapse>
                           
                             <b-card-header header-tag="header" class="p-1" role="tab">
-                              <b-button class="button1" block v-b-toggle.accordion-2 variant="info">                              
-                                2. Comentarios
+                              <b-button class="button1" block v-b-toggle.accordion-3 variant="info">                              
+                                3. Comentarios
                                 <span class="when-opened">                            
                                   <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                                 </span>
@@ -104,7 +157,7 @@
                                 </span>
                               </b-button>
                             </b-card-header>
-                            <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
+                            <b-collapse id="accordion-3" accordion="my-accordion" role="tabpanel">
                               <b-card-body>
                                 <b-card-text>    
                                   <div class="row">                 
@@ -248,6 +301,15 @@ export default {
       statusRequest: '',
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
+      days: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+      monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+      nameDaysLicense: [],
+      nameMonthsLicense: [],
+      stringMonths: "",
+      selectedPersons: {},
+      reason: {},
+
       isDisabled: false,
       employees: [],
       comments: [],
@@ -255,18 +317,18 @@ export default {
       contPos: 0,
       keyComponent: 0,
       approvals: [],
-      selectedPersons: [],
-      datesRequested: [],//[new Date(2020, 9, 19),new Date(2020, 9, 20),new Date(2020, 9, 21),new Date(2020, 9, 22),new Date(2020, 9, 23)],
-      dates: [],
-      date: '',
+      
+      //datesRequested: [],//[new Date(2020, 9, 19),new Date(2020, 9, 20),new Date(2020, 9, 21),new Date(2020, 9, 22),new Date(2020, 9, 23)],
+      //dates: [],
+      //date: '',
       msjModal: '',
       flagPath: 0,
-      attrs: [
-        {
-          highlight: '',          
-          dates: []
-        },        
-      ],
+      //attrs: [
+      //  {
+      //    highlight: '',          
+      //    dates: []
+      //  },        
+      //],
       datesOpen: [
         { 
           start: null, 
@@ -277,7 +339,7 @@ export default {
   },  
   beforeMount() { 
     this.actGetRequest(this.$route.params.id).then(() =>{
-                this.date = new Date(this.request.data.license.startDate.replace(/-/g, ',')); // Fecha inicial para aprobar
+                //this.date = new Date(this.request.data.license.startDate.replace(/-/g, ',')); // Fecha inicial para aprobar
                 this.datesOpen[0].start = this.request.data.license.startDate.replace(/-/g, ','); // Fecha inicial del permiso
                 this.datesOpen[0].end = this.request.data.license.endDate.replace(/-/g, ','); // Fecha final del permiso
 
@@ -291,16 +353,14 @@ export default {
                   theDate.setDate(theDate.getDate() + 1)
                 }
 
-                // Crea array para identificar quien es aprobado o no
-                /*dates.forEach(dates => {
-                  this.request.data.license.license_employees.forEach(colaboradores => {
-                    this.approvals.push({
-                      "sharp_id": colaboradores.sharp_id,
-                      "date": this.formatDate(dates),
-                      "status": "approved"
-                    })
-                  });
-                });*/
+                dates.forEach(date =>{
+                  this.nameDaysLicense.push({'day':this.days[date.getDay()]});
+                  this.nameMonthsLicense.push(this.monthNames[date.getMonth()+1]);
+                })                
+                let months = this.uniq(this.nameMonthsLicense);
+                months.forEach(element => {
+                  this.stringMonths += " "+element;
+                });
 
                 this.request.data.license.license_employees.forEach(colaboradores => {
                     colaboradores.days.forEach(day =>{
@@ -314,7 +374,6 @@ export default {
                       }
                     })                    
                   });
-                  //this.handlePerson();
 
                 //Inicializa arrays
                 this.employees=this.request.data.license.license_employees;
@@ -343,18 +402,39 @@ export default {
       "actSaveComments"
     ]),
 
-    handlePerson(){
-      for(let i=0; i<this.approvals.length; i++){
-        if(this.approvals[i].date == this.formatDate(this.date)){
-          this.approvals[i].status = 'rejected'; // Por defecto desaprueba todos
-          for(let j=0; j<this.selectedPersons.length; j++){
-            if(this.approvals[i].sharp_id == this.selectedPersons[j]){              
-              this.approvals[i].status = 'approved';
-            }
+    updateState(){      
+      let monthsR = [];
+      for(let i=0; i<this.employees.length; i++){        
+        monthsR = [];        
+        this.employees[i]['rejectedString'] = "";
+        for(let j=0; j<this.approvals.length; j++){
+          
+          if(this.employees[i].sharp_id == this.approvals[j].sharp_id && this.approvals[j].status == 'rejected'){            
+            this.employees[i]['rejectedString'] += this.approvals[j].date.substring(8,10)+ ', ';
+            monthsR.push(this.monthNames[parseInt(this.approvals[j].date.substring(5,7))]);
           }
         }
+        
+        if(this.employees[i]['rejectedString']){
+          let months2 = this.uniq(monthsR);
+          months2.forEach(element => {
+            this.employees[i]['rejectedString'] += " "+element;
+          });
+          this.employees[i]['rejectedString'] += '.';
+        }
       }
-      this.keyComponent += 1;
+      this.keyComponent += 1; // Actualiza TemplateLetter
+    },
+
+    handlePerson(sharp_id,day){
+      //alert(sharp_id+" "+day);
+      //alert(this.selectedPersons[sharp_id+'/'+day]);
+      for(let i=0; i<this.approvals.length; i++){
+        if(this.approvals[i].sharp_id == sharp_id && this.approvals[i].date == day){
+          this.approvals[i].status = (this.selectedPersons[sharp_id+'/'+day]) ? 'approved' : 'rejected';
+        }
+      }      
+      //this.keyComponent += 1;
     },
 
     handleClick: function (day) {
@@ -428,6 +508,7 @@ export default {
         this.showModal("Debe ingresar un comentario",0);
       }
     },
+    
     formatDate(date) {
       var d = new Date(date),
       month = '' + (d.getMonth() + 1),
@@ -451,6 +532,20 @@ export default {
           this.$router.push({ path: '/solicitudes' });
         }
      },
+     uniq(a) {
+      var seen = {};
+      var out = [];
+      var len = a.length;
+      var j = 0;
+      for(var i = 0; i < len; i++) {
+          var item = a[i];
+          if(seen[item] !== 1) {
+                seen[item] = 1;
+                out[j++] = item;
+          }
+      }
+      return out;
+    }
   },
 };
 </script>
@@ -549,7 +644,7 @@ export default {
         font-family: "Open Sans";
         font-style: normal;        
         font-size: 11px;
-        line-height: 22px;
+        line-height: 12px;
         color: #888888;
         display: block;
         padding-left: 15px;
@@ -616,7 +711,11 @@ export default {
     border-spacing: 0px;
     width: 530px
   }
-  .mycheck 
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+  
+  /*.mycheck 
   { 
     vertical-align: middle;
     position: relative;
@@ -625,7 +724,7 @@ export default {
   .collapsed > .when-opened,
     :not(.collapsed) > .when-closed {
         display: none;
-    }
+    }*/
   .img1 {
     width: 18px;
     height: 18px;
@@ -648,6 +747,54 @@ export default {
     float: right;
     //clear: center;
   }
+
+  /*div label input {
+   margin-right:100px;
+  }
+  body {
+      font-family:sans-serif;
+  }*/
+
+  #ck-button {
+      margin:3px;
+      background-color:#e2e0e0;
+      border-radius:4px;
+      border:0px solid #D0D0D0;
+      overflow:auto;
+      float:left;
+  }
+
+  #ck-button label {
+      float:left;
+      width:2.0em;
+  }
+
+  #ck-button label span {
+      text-align:center;
+      padding:0px 0px;
+      display:block;
+      border-radius:4px;
+  }
+
+  #ck-button label input {
+      position:absolute;
+      top:-20px;
+  }
+
+  #ck-button input:hover + span {
+      background-color:#bfb6b6;
+  }
+
+  #ck-button input:checked + span {
+      background-color:rgb(20, 204, 17);
+      color:#fff;
+  }
+
+  #ck-button input:checked:hover + span {
+      background-color:rgb(164, 235, 163);
+      color:#fff;
+  }
+
   /* Center the loader */
   #loader {
     position: absolute;
