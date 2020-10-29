@@ -38,7 +38,7 @@
                                 </div>
                                 <div v-if="statusRequest != 'closed'">
                                   <p class="p2">Marca los días que apruebas para cada colaborador de: <b>{{this.stringMonths}}</b></p>
-                                  <div style="overflow-x:auto;">
+                                  <div style="overflow-x:auto;" align="center">
                                     <table border="0" style="white-space:nowrap;">
                                       <tr>
                                         <td align="center">
@@ -58,7 +58,7 @@
                                         </td>
                                         <td>
                                           <button type="button" class="button3" v-on:click="handleClick" :disabled="isDisabled">
-                                            todos
+                                            Aprobar todos
                                           </button>
                                         </td>
                                         <td align="center" v-for="day in worker.days" v-bind:key="day.day">
@@ -307,8 +307,9 @@ export default {
       nameDaysLicense: [],
       nameMonthsLicense: [],
       stringMonths: "",
-      selectedPersons: {},
+      selectedPersons: [],
       reason: {},
+      reasons: [],
 
       isDisabled: false,
       employees: [],
@@ -457,10 +458,24 @@ export default {
     },
 
     approvalDates (){
-      let data = [];
 
+      this.employees.forEach(worker => {
+        if(this.reason[worker.sharp_id]){
+          this.reasons.push({
+          "sharp_id": worker.sharp_id,
+          "reason": this.reason[worker.sharp_id]
+          });
+        }
+      });
+
+      
+      let data = [];
       data[0] = this.$route.params.id;
-      data[1] = this.approvals;
+      data[1] = {
+                  'status': this.approvals,
+                  'reasons': this.reasons
+                };
+      alert(JSON.stringify(data));
 
       //Envia informacion al servicio
       this.actSaveApproval(data).then(() =>{

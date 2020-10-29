@@ -35,9 +35,9 @@
           <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
         </router-link>
       </div>
-      <router-link to="/" class="menu-button">         
+      <!--router-link to="/" class="menu-button">         
           <p class="name text-capitalize mb-0">Salir</p>
-        </router-link>
+        </router-link-->
       
       <footer class="w-100 position-absolute d-none d-lg-block">
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
