@@ -475,7 +475,7 @@ export default {
                   'status': this.approvals,
                   'reasons': this.reasons
                 };
-      alert(JSON.stringify(data));
+      //alert(JSON.stringify(data));
 
       //Envia informacion al servicio
       this.actSaveApproval(data).then(() =>{
