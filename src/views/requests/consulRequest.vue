@@ -433,7 +433,7 @@ export default {
                    this.statusTkts = this.request.data.license.tickets;
                    this.statusRequest = this.request.data.license.status;
                    this.fechaIni = this.request.data.license.startDate;
-                   this.estadoSolicitud = (this.request.data.license.status == 'pending') ? 'PENDIENTE' : (this.request.data.license.status == 'approved') ? 'CERRADA' : 'REVISION';
+                   this.estadoSolicitud = (this.request.data.license.status == 'pending') ? 'PENDIENTE' : (this.request.data.license.status == 'closed') ? 'CERRADA' : 'REVISION';
 
                    this.loadInfoDates();
 

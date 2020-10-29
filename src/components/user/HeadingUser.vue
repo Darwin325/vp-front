@@ -5,8 +5,30 @@
         <h1 class="text-uppercase mb-0">{{title}}</h1>
         <div class="cont-user-info ml-3 d-flex align-items-center">
           <div class="cont-txt">
-            <p class="name text-capitalize mb-0">{{ user.name }}</p>
-            <p class="desc text-upercase mb-0">{{ user.position }}</p>
+            <b-dropdown
+              toggle-class="text-decoration-none"
+              variant="link"
+              size="lg"
+              no-caret>
+              <template #button-content>
+                <p class="desc text-upercase mb-0" align="left">
+                  {{ user.name }}
+                  <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+                  </p>
+                <p class="desc text-upercase mb-0">{{ user.position }}</p>
+              </template>
+              <b-dropdown-item>
+                <router-link to="/profile" class="menu-button">         
+                  <p class="name text-capitalize mb-0">Configurar perfil</p>
+                </router-link>
+              </b-dropdown-item>
+              <b-dropdown-item>
+                <router-link to="/" class="menu-button">         
+                  <p class="name text-capitalize mb-0">Cerrar sesión</p>
+                </router-link>
+              </b-dropdown-item>
+            </b-dropdown>
+            <!--p class="desc text-upercase mb-0">{{ user.position }}</p-->
           </div>
           <div class="cont-symbol">
             <span class="icon-bell"></span>
@@ -68,6 +90,17 @@ export default {
       padding: 0 10px;
       margin-left: 15px;
     }
+  }
+  .centerImg1 {
+  width: 10px;
+  height: 10px;
+  //position: absolute;
+  //left: 50%;
+  top: 100%; 
+  //margin-left: -8px;
+  //margin-top: 8px;
+  float: right;
+  //clear: right;
   }
 }
 </style>

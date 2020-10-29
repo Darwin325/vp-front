@@ -67,9 +67,9 @@ export default {
     }, data) => {
 
       let id = data[0];
-      let listWorkers = data[1];
+      let info = data[1];      
       commit('setLoading', true); // Start loading
-      let response = await ApiPermisos.saveApproval(id,listWorkers);
+      let response = await ApiPermisos.saveApproval(id,info);
       commit('errorMsj', response);
       commit('setLoading', false); // End loading
       if (response.error) {

@@ -52,6 +52,11 @@ import InfoRequest from '../views/freeUser/infoRequest.vue'
 import Help from '../views/help/homeHelp.vue'
 
 /**
+ * Profile Admin
+ */
+import Profile from '../views/login/profileAdmin.vue'
+
+/**
  * test
  */
 import Test from '../views/test.vue'
@@ -154,6 +159,15 @@ const routes = [
     path: '/help',
     name: 'help',
     component: Help
+  },
+
+  /**
+   * Profile Admin
+   */
+  {
+    path: '/profile',
+    name: 'profile',
+    component: Profile
   },
 
   /**
