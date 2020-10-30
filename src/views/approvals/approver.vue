@@ -136,7 +136,7 @@
                                             v-model="reason[worker.core_employee.sharp_id]" 
                                             placeholder="Escribe el motivo..." 
                                             class="form-control"
-                                            maxlength="20"
+                                            maxlength="40"
                                             required>
                                         </td>
                                       </tr>
