@@ -285,7 +285,7 @@ export default {
       //seleccion: 'radio1',
       opcion: [
         { text: 'No', value: false },
-        { text: '-', value: '-'    },
+       
         { text: 'Si', value: true  },
       ]
     };
@@ -339,39 +339,34 @@ export default {
 
     approveTkt(row){
       //alert(JSON.stringify(row));
-      alert(row.item.id);
+      //alert(row.item.id);      
+      let data = [];
+      let estadoActual = "";
+      let msjEstado = "";
+      estadoActual = (this.listApproveTkt[row.item.id] == true) ? "rejected" : "approved";
+      msjEstado = (estadoActual == "approved" ) ? "Aprobado" : "Rechazado";
+      //alert(estadoActual);
+      data[0] = row.item.Tiquetes;
+      data[1] = {status:estadoActual};
 
-      if(this.listApproveTkt[row.item.id] != '-'){
-        let data = [];
-        let estadoActual = "";
-        let msjEstado = "";
-        estadoActual = (this.listApproveTkt[row.item.id] == true) ? "rejected" : "approved";
-        msjEstado = (estadoActual == "approved" ) ? "Aprobado" : "Rechazado";
-        //alert(estadoActual);
-        data[0] = row.item.Tiquetes;
-        data[1] = {status:estadoActual};
-
-        this.actSaveTktApproval(data).then(() =>{
-                    this.actGetRequest(this.$route.params.id).then(() =>{
-                      this.loadRows();
-                      }).catch(() => {
-                        this.error.flag = true;
-                        this.error.class = "is-invalid";
-                        this.error.message = "No se pudo conectar al servicio";
-                      });
-                    this.success.flag = true;
-                    this.success.class = "is-valid";
-                    this.success.message = "El tiquete de: "+row.item.Colaboradores+" quedó "+msjEstado;
-                    //his.listFilesTkt[row.item.id] = "";
-                  }).catch((response) => {
-                    this.error.flag = true;
-                    this.error.class = "is-invalid";
-                    this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina: "+response;
-                  });
-      }
-      else{
-        this.showModal("Opcion no valida, por favor seleccione Si o No",0);        
-      }
+      this.actSaveTktApproval(data).then(() =>{
+                  this.actGetRequest(this.$route.params.id).then(() =>{
+                    this.loadRows();
+                    }).catch(() => {
+                      this.error.flag = true;
+                      this.error.class = "is-invalid";
+                      this.error.message = "No se pudo conectar al servicio";
+                    });
+                  this.success.flag = true;
+                  this.success.class = "is-valid";
+                  this.success.message = "El tiquete de: "+row.item.Colaboradores+" quedó "+msjEstado;
+                  //his.listFilesTkt[row.item.id] = "";
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina: "+response;
+                });
+      
       
     },
 

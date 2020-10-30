@@ -20,10 +20,10 @@
                   <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Cargo:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
                 </tr>
                 <tr>
-                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Rol en Virtual Partner:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
+                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Rol en Virtual Partner:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.core_role_name}}</h3></td>
                 </tr>
                 <tr>
-                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Vinculado desde:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.sharp_id}}</h3></td>
+                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Vinculado desde:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.created_at.substring(0,10)}}</h3></td>
                 </tr>
                 <tr>
                   <td align="right">
@@ -38,7 +38,9 @@
                 </tr>
                 <tr>
                   <td colspan="2" align="center">
-                    <b-button v-b-modal.modal-1>Reportar inconsistencia de datos</b-button>
+                    <b-button 
+                    class="button-decoration-none"
+                    v-b-modal.modal-1>Reportar inconsistencia de datos</b-button>
                   </td>
                 </tr>
               </table>
@@ -64,11 +66,11 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import { mapActions, mapState } from "vuex";
+import { mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
-  name: "AllDemands",
+  name: "ProfileAdmin",
   components: {
     MainBarMenu,
     HeadingUser,
@@ -84,200 +86,15 @@ export default {
       oneDay: '',
       fechaIni: '',
       fechaFin: '',
-      estado: [],
-      datatable: {
-        filter: "",
-        perPage: 9,
-        page: 1,
-        columns: [
-          {
-            label: "ID Solicitud",
-            field: "id",
-            align: "center",
-            sortable: true,
-            interpolate: true,
-            headerClass: "theading",
-            /*representedAs: ({ idBase }) =>
-              `<a href="/${idBase.link}">${idBase.id}</a>`,
-              //`<button onclick="this.funcion">${idBase.id}</button>`,
-            interpolate: true,*/
-          },
-          {
-            label: "Fecha",
-            field: "dateDemand",
-            align: "center",
-            headerClass: "theading",
-          },
-          {
-            label: "Sindicato",
-            field: "laborunion",
-            align: "left",
-            headerClass: "theading",
-          },
-          {
-            label: "Solicitante",
-            field: "petitioner",
-            align: "left",
-            headerClass: "theading",
-          },
-
-          {
-            label: "Tiquetes",
-            align: "left",
-            headerClass: "theading",
-            representedAs: ({ ticketStatus }) =>
-              `<span class="icon icon-${ticketStatus.icon}"></span> ${ticketStatus.text}`,
-            interpolate: true,
-          },
-          {
-            label: "Fecha de permisos",
-            field: "permitDate",
-            align: "center",
-            headerClass: "theading",
-          },
-          {
-            label: "Estado Solicitud",
-            align: "left",
-            headerClass: "theading",
-            representedAs: ({ status }) =>
-              `<span class="icon icon-${status.icon}"></span> ${status.text}`,
-            interpolate: true,
-          },
-        ],
-        rows: [],
-          /*{
-            idBase: {
-              id: "PS0001",
-              link: "approval",
-            },
-            id: "PS0001", 
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "eye",
-              text: "En revisión",
-            },
-          },*/        
-      },
+      estado: [],      
     };
   },
-  beforeMount() {
-    
-    
+  beforeMount() {    
   },
   computed: {
-    ...mapState("modCore", ["user"]),
-    ...mapState("modDemands", ["demands","loading"]),
-
-    countAllDemands() {
-      return this.datatable.rows.length;
-    },
+    ...mapState("modCore", ["user"]),    
   },
-  methods: {
-    ...mapActions("modDemands", [
-      //"actGetLicenses",
-      "actGetfilterAdv",
-    ]),
-
-    getFilterAdv(){      
-      let data     = [];
-      data = {
-              'type': this.oneDay,
-              'range_init': this.fechaIni,
-              'range_end': this.fechaFin,
-              'status': this.estado
-              };
-      
-      //alert(JSON.stringify(data));
-      this.actGetfilterAdv(data).then(() =>{
-                  this.datatable.rows = [];
-                  this.loadRows();                   
-                })
-                .catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio: error: "+response;
-                });
-    },
-
-    loadRows(){
-      let statusTikets = [];
-      let statusRequest = [];
-
-      for(let i=0; i<this.demands.data.length; i++){
-        let cont = 0;
-        
-        for(let j=0; j<this.demands.data[i].license_employees.length; j++){          
-          if(this.demands.data[i].license_employees[j].ticket.status == "pending"){
-            statusTikets[i] = {
-              icon: "circle-clock",
-              text: "Pendiente",
-            }
-            cont = 1;
-          }
-        }
-        if(cont == 0){        
-          statusTikets[i] = {
-            icon: "circle-check",
-            text: "Gestionado",
-          }
-        }
-        if(this.demands.data[i].status == "closed"){
-          statusRequest[i] = {
-            icon: "circle-check",
-            text: "Cerrado",
-          }
-        }
-        if(this.demands.data[i].status == "pending"){
-          statusRequest[i] = {
-            icon: "circle-clock",
-            text: "Pendiente",
-          }
-        }
-      }
-      
-      //Orden Descendente
-      for(let i=this.demands.data.length-1; i>=0; i--){
-        this.datatable.rows.push({
-          "id": this.demands.data[i].id, 
-          "dateDemand": this.demands.data[i].created_at.substring(0, 10),
-          "laborunion": this.demands.data[i].labor_union.name,
-          "petitioner": this.demands.data[i].petitioner.name,
-          "ticketStatus": statusTikets[i],
-          "permitDate": this.demands.data[i].startDate+" - "+this.demands.data[i].endDate,
-          "status": statusRequest[i]
-        });
-      }
-
-      //Orden Ascendente
-      /*for(let i=0; i<this.demands.data.length; i++){
-        this.datatable.rows.push({
-          "id": this.demands.data[i].id, 
-          "dateDemand": this.demands.data[i].created_at.substring(0, 10),
-          "ticketStatus": statusTikets[i],
-          "permitDate": this.demands.data[i].startDate+" - "+this.demands.data[i].endDate,
-          "status": statusRequest[i]
-        });
-      }*/
-    },
-
-    funcion(row) {
-      // 'record' will be the row data from items
-      // `index` will be the visible row number (available in the v-model 'shownItems')      
-      if(this.user.core_role_id == '1'){ // Rol Solicitante
-        this.$router.push({ path: '/consulrequest/'+row.id })
-      }
-      if(this.user.core_role_id == '2'){ // Rol aprobador Tiquetes
-        this.$router.push({ path: '/approverTks/'+row.id })
-      }
-      if(this.user.core_role_id == '3'){ // Rol aprobador solicitud
-        this.$router.push({ path: '/approverSol/'+row.id })
-      }
-    }
+  methods: {    
   },
 };
 </script>

@@ -130,10 +130,18 @@
                             <th class="td1">Recuerda que debes legalizar tu permiso mediante SAM portal y tus viáticos mediante MOBILEXPENSE.</th>                        
                           </tr>
                           <tr>
-                            <td class="td1"><b>ID Sharp: {{this.sharp_id}} - <u>Copiar</u></b></td>                        
+                            <td class="td1"><b>ID Sharp: {{this.sharp_id}}</b></td>                        
                           </tr>
                           <tr>
-                            <td class="td1"><img class="logoImg" src="@/assets/images/icons/sam.svg"> - <img class="logoImg" src="@/assets/images/icons/mobilexpense.svg"></td>
+                            <td class="td1">
+                              <b-button v-b-modal.modal-1 class="btn btn-outline-light">
+                                <img class="logoImg" src="@/assets/images/icons/sam.svg">
+                              </b-button>
+                                 -
+                              <b-button v-b-modal.modal-2 class="btn btn-outline-light"> 
+                                <img class="logoImg" src="@/assets/images/icons/mobilexpense.svg">
+                              </b-button>
+                            </td>
                           </tr>
                           <tr>
                             <td class="td1">Da clic en la plataforma que desees para visitarla</td>
@@ -145,7 +153,12 @@
                   
                 </form>
               </div>
-              
+              <b-modal id="modal-1" title="Información para SAM">
+                <p class="my-4">Imagen</p>
+              </b-modal>
+              <b-modal id="modal-2" title="Información para MobileXpense">
+                <p class="my-4">Imagen</p>
+              </b-modal>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <TemplateLetter
@@ -167,7 +180,7 @@
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 //import TemplateLetterFree from "./TemplateLetterFree.vue";
-import TemplateLetter from "./TemplateLetter.vue";
+import TemplateLetter from "../approvals/TemplateLetter.vue";
 
 export default {
   name: "InfoRequest",
