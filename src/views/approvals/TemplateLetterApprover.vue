@@ -255,7 +255,7 @@ export default {
                   this.tiquetes = this.request.data.license.tickets;
                   this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination;
 
-                  this.loadInfoDates();
+                  //this.loadInfoDates();
                     
                 }).catch((response) => {
                   this.error.flag = true;

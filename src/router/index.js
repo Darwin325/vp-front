@@ -45,6 +45,7 @@ import Approver from '../views/approvals/approver.vue'
  */
 import FreeUser from '../views/freeUser/freeUser.vue'
 import InfoRequest from '../views/freeUser/infoRequest.vue'
+import Absenteeism from '../views/freeUser/absenteeism.vue'
 
 /**
  * Help
@@ -151,7 +152,12 @@ const routes = [
     name: 'InfoRequest',
     component: InfoRequest
   },
-
+  {
+    path: '/absenteeism/:id/:cc',
+    name: 'absenteeism',
+    component: Absenteeism
+  },
+  
    /**
    * Help
    */

@@ -115,9 +115,11 @@
                   </div>
                   <div class="row">
                     <div class="col-12 mb-md-5">
-                      <p class="title-3 text-left">
-                      <b>+Añadir formato para reporte de ausentismo</b>
-                      </p>
+                      <router-link :to="'/absenteeism/'+this.$route.params.id+'/'+this.$route.params.cc" class="menu-button">
+                        <p class="title-3 text-left">
+                          <b>+Añadir formato para reporte de ausentismo</b>
+                        </p>
+                      </router-link>
                     </div>
                   </div>
                   <div class="row">
