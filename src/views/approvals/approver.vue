@@ -57,7 +57,7 @@
                                           </p>
                                         </td>
                                         <td>
-                                          <button type="button" class="button3" v-on:click="handleClick" :disabled="isDisabled">
+                                          <button type="button" class="button3" v-on:click="handleClickAll(worker.core_employee.sharp_id)" :disabled="isDisabled">
                                             Aprobar todos
                                           </button>
                                         </td>
@@ -307,7 +307,7 @@ export default {
       nameDaysLicense: [],
       nameMonthsLicense: [],
       stringMonths: "",
-      selectedPersons: [],
+      selectedPersons: {},
       reason: {},
       reasons: [],
 
@@ -319,17 +319,9 @@ export default {
       keyComponent: 0,
       approvals: [],
       
-      //datesRequested: [],//[new Date(2020, 9, 19),new Date(2020, 9, 20),new Date(2020, 9, 21),new Date(2020, 9, 22),new Date(2020, 9, 23)],
-      //dates: [],
-      //date: '',
       msjModal: '',
       flagPath: 0,
-      //attrs: [
-      //  {
-      //    highlight: '',          
-      //    dates: []
-      //  },        
-      //],
+      
       datesOpen: [
         { 
           start: null, 
@@ -364,14 +356,18 @@ export default {
                 });
 
                 this.request.data.license.license_employees.forEach(colaboradores => {
+
                     colaboradores.days.forEach(day =>{
                         this.approvals.push({
                         "sharp_id": colaboradores.sharp_id,
                         "date": day.day,
-                        "status": (day.status != 'approved') ? 'rejected' : day.status
+                        "status": 'rejected'
+                        //"status": (day.status != 'approved') ? 'rejected' : day.status
                       })
+                      this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= false;
                       if(day.status == 'approved'){ // check personas aprobadas
-                        this.selectedPersons.push(colaboradores.sharp_id);
+                        //this.selectedPersons.push(colaboradores.sharp_id);
+                        
                       }
                     })                    
                   });
@@ -404,18 +400,35 @@ export default {
     ]),
 
     updateState(){      
+      let monthsA = [];
       let monthsR = [];
-      for(let i=0; i<this.employees.length; i++){        
-        monthsR = [];        
+      for(let i=0; i<this.employees.length; i++){
+        monthsA = [];
+        monthsR = [];
+        this.employees[i]['approvalString'] = "";
         this.employees[i]['rejectedString'] = "";
-        for(let j=0; j<this.approvals.length; j++){
+        for(let j=0; j<this.approvals.length; j++){        
           
-          if(this.employees[i].sharp_id == this.approvals[j].sharp_id && this.approvals[j].status == 'rejected'){            
+          if(this.employees[i].sharp_id == this.approvals[j].sharp_id && this.approvals[j].status == 'approved'){          
+            this.employees[i]['approvalString'] += this.approvals[j].date.substring(8,10)+ ', ';
+            //alert("Aprobado "+this.approvals[j].date);
+            monthsA.push(this.monthNames[parseInt(this.approvals[j].date.substring(5,7))]);
+          }
+          
+          if(this.employees[i].sharp_id == this.approvals[j].sharp_id && this.approvals[j].status != 'approved'){            
             this.employees[i]['rejectedString'] += this.approvals[j].date.substring(8,10)+ ', ';
+            //alert("Rechazado "+this.approvals[j].date);
             monthsR.push(this.monthNames[parseInt(this.approvals[j].date.substring(5,7))]);
           }
         }
-        
+        // Generamos los meses para imprimir 1 sola vez        
+        if(this.employees[i]['approvalString']){
+          let months1 = this.uniq(monthsA);
+          months1.forEach(element => {
+            this.employees[i]['approvalString'] += " "+element;
+          });
+          this.employees[i]['approvalString'] += '.';
+        }
         if(this.employees[i]['rejectedString']){
           let months2 = this.uniq(monthsR);
           months2.forEach(element => {
@@ -432,33 +445,23 @@ export default {
       //alert(this.selectedPersons[sharp_id+'/'+day]);
       for(let i=0; i<this.approvals.length; i++){
         if(this.approvals[i].sharp_id == sharp_id && this.approvals[i].date == day){
-          this.approvals[i].status = (this.selectedPersons[sharp_id+'/'+day]) ? 'approved' : 'rejected';
+          //alert(this.selectedPersons[sharp_id+'/'+day]);
+          this.approvals[i].status = (this.selectedPersons[sharp_id+'/'+day] === true) ? 'approved' : 'rejected';
         }
       }      
       //this.keyComponent += 1;
     },
 
-    handleClick: function (day) {
-      //alert(JSON.stringify(day));
-      //alert(JSON.stringify(day.id));
-      this.selectedPersons = [];
-      for(let i=0; i<this.approvals.length; i++){
-        if(this.approvals[i].date == day.id){          
-          if(this.approvals[i].status == 'approved'){
-            this.selectedPersons.push(this.approvals[i].sharp_id); // Selecciona los colaboradores aprobados por fecha
-          }
-          //Colorea en verde el dia seleccionado
-          /*alert(JSON.stringify(day.id));
-          this.attrs.push({
-                            highlight: 'green',
-                            dates: this.formatDate(day.id)
-                          });*/
-        }
-      }      
+    handleClickAll: function () {
+
+      /*alert(JSON.stringify(this.selectedPersons));
+      //alert(this.selectedPersons[shar_id+'/2020-11-20']);
+      this.selectedPersons[sharp_id+'/2020-11-20'] = true;   
+      this.keyComponent += 1; // Actualiza TemplateLetter */
+            
     },
 
     approvalDates (){
-
       this.employees.forEach(worker => {
         if(this.reason[worker.sharp_id]){
           this.reasons.push({
@@ -467,7 +470,6 @@ export default {
           });
         }
       });
-
       
       let data = [];
       data[0] = this.$route.params.id;

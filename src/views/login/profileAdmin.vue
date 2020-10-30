@@ -3,32 +3,51 @@
     <MainBarMenu />
     <div class="layout-content container-fluid div1">
       <HeadingUser />
-      <div class="row col-12 mt-5 mt-md-5" align="center">
+      <div class="row col-12 mt-5 mt-md-5" align="center">        
         <div class="row col-12">
-          <h2 class="mt-0 mt-md-3 mt-lg-4">Tu Perfil</h2>
-        </div>
-        <div class="row col-12">
-          <b-card>
+          <b-card-group deck>
+          <b-card
+            header="Tu perfil"
+            header-tag="header"            
+            footer-tag="footer"
+            title="Verifica que tu información está correcta:">
             <b-card-text>
-              <table border="1">
+              <table border="0">                
                 <tr>
                   <td align="right"><h2 class="mt-3 mt-md-3 mt-lg-4 mb-3 pr-3">Nombre:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.name}}</h3></td>
                 </tr>
                 <tr>
-                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4">Cargo:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
+                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Cargo:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
                 </tr>
                 <tr>
-                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4">Rol en Virtual Partner:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
+                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Rol en Virtual Partner:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
                 </tr>
                 <tr>
-                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4">Vinculado desde:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.sharp_id}}</h3></td>
+                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Vinculado desde:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.sharp_id}}</h3></td>
                 </tr>
                 <tr>
-                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4">Firma:</h2></td><td>a</td>
+                  <td align="right">
+                    <h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Firma:</h2>
+                  </td>
+                  <td>                      
+                    <label class="custom-file-upload">
+                        <input type="file" id="signature2" name="signature2" @change="signature2Selected"/>                          
+                        Cargar firma
+                    </label>                    
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2" align="center">
+                    <b-button v-b-modal.modal-1>Reportar inconsistencia de datos</b-button>
+                  </td>
                 </tr>
               </table>
             </b-card-text>
           </b-card>
+          </b-card-group>
+          <b-modal id="modal-1" title="Enviar mensaje">
+            <p class="my-4">Formulario para solicitar cambios</p>
+          </b-modal>
         </div>
         <!-- .col -->
         <!-- .col -->
@@ -432,6 +451,15 @@ export default {
     width: 16px;
     height: 16px;
     vertical-align: middle;
+  }
+  .custom-file-upload {
+      border: 1px solid #ccc;
+      display: inline-block;
+      padding: 1px 12px;
+      cursor: pointer;
+  }
+  input[type="file"] {
+    display: none;
   }
   /* Center the loader */
   #loader {
