@@ -92,7 +92,8 @@
               </div>
               <div v-else class="row layout-content container-fluid d-flex">
                 <div class="col-12">
-                  <img align="center" width="475" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
+                  <img align="center" width="475" height="100" 
+                  :src="serverPath+'/'+this.bpSociety.header_img" alt="">
                 </div>
                 <p class="p3"><br>
                 {{this.bpCity}}, {{dateString}} <br>
@@ -104,34 +105,28 @@
                 la legislación vigente y la Jurisprudencia de la Corte Constitucional, y 
                 entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos 
                 bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
-                ejercicio de su actividad sindical, se han aprobado tal y como se indica a continuación:<br><br>
+                ejercicio de su actividad sindical, <b>se han aprobado tal y como se indica a continuación:</b><br><br>
                 
                 <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
-                      <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
+                      <td><b class="p1">ID Sharp</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td>
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
                     <tr v-if="colaborador.approvalString">
-                      <td>
-                        {{colaborador.core_employee.hcm_id}}
-                      </td>
+                      
                       <td>
                         {{colaborador.core_employee.sharp_id}}
                       </td>
-                      <td>
-                        {{colaborador.core_employee.cc}}
-                      </td>
+                      
                       <td>
                         {{colaborador.core_employee.name}}
                       </td>
                       <td>
                         {{colaborador.approvalString}}
                       </td>
-                      <td bgcolor="#b9d09a">
-                        <b class="p1">APROBADOS</b>
-                      </td>
+                      
                     </tr>
                   </tbody>
                 </table>
@@ -139,20 +134,14 @@
                 <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
-                      <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
+                      <td><b class="p1">ID Sharp</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Motivo</b></td>
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
-                    <tr v-if="colaborador.rejectedString">
-                      <td>
-                        {{colaborador.core_employee.hcm_id}}
-                      </td>
+                    <tr v-if="colaborador.rejectedString">                      
                       <td>
                         {{colaborador.core_employee.sharp_id}}
-                      </td>
-                      <td>
-                        {{colaborador.core_employee.cc}}
-                      </td>
+                      </td>                      
                       <td>
                         {{colaborador.core_employee.name}}
                       </td>
@@ -160,13 +149,22 @@
                         {{colaborador.rejectedString}}
                       </td>
                       <td bgcolor="#edabab">
-                        <b class="p1">RECHAZADO</b>
+                        <b class="p1">
+                          {{colaborador.reason}}
+                        </b>
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </p>
               </div>
+              <div class="row">
+                <div class="col-12">
+                  <img align="center" width="475" height="100" 
+                  :src="serverPath+'/'+this.bpSociety.footer_img"
+                  >
+                </div>
+            </div>
             </b-tab>
           </b-tabs>
         </div>
