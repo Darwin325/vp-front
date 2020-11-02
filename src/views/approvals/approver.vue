@@ -66,6 +66,7 @@
                                             <label>
                                               <input 
                                                 type="checkbox"
+                                                :id="worker.core_employee.sharp_id+'/'+day.day"
                                                 v-model="selectedPersons[worker.core_employee.sharp_id+'/'+day.day]" 
                                                 :value="day.day"
                                                 v-on:change="handlePerson(worker.core_employee.sharp_id,day.day,$event)"
@@ -319,6 +320,8 @@ export default {
       
       msjModal: '',
       flagPath: 0,
+
+      dates: [],
       
       datesOpen: [
         { 
@@ -343,6 +346,8 @@ export default {
                   dates = [...dates, new Date(theDate)]
                   theDate.setDate(theDate.getDate() + 1)
                 }
+
+                this.dates = dates;
 
                 dates.forEach(date =>{
                   this.nameDaysLicense.push({'day':this.days[date.getDay()]});
@@ -450,12 +455,14 @@ export default {
       //this.keyComponent += 1;
     },
 
-    handleClickAll: function () {
-
-      /*alert(JSON.stringify(this.selectedPersons));
-      //alert(this.selectedPersons[shar_id+'/2020-11-20']);
-      this.selectedPersons[sharp_id+'/2020-11-20'] = true;   
-      this.keyComponent += 1; // Actualiza TemplateLetter */
+    handleClickAll: function (sharp_id) {
+      //alert(document.getElementById(sharp_id).checked);
+      this.dates.forEach(date =>{
+        document.getElementById(sharp_id+'/'+this.formatDate(date)).checked = true;
+        this.selectedPersons[sharp_id+'/'+this.formatDate(date)] = true;
+        this.handlePerson(sharp_id,this.formatDate(date));
+      })
+      this.keyComponent += 1; // Actualiza TemplateLetter 
             
     },
 
