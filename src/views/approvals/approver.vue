@@ -462,7 +462,7 @@ export default {
         this.selectedPersons[sharp_id+'/'+this.formatDate(date)] = true;
         this.handlePerson(sharp_id,this.formatDate(date));
       })
-      this.keyComponent += 1; // Actualiza TemplateLetter 
+      //this.keyComponent += 1; // Actualiza TemplateLetter 
             
     },
 
