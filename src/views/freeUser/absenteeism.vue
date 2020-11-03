@@ -8,12 +8,10 @@
           <p class="title-3 mb-0">FORMATO DE AUSENTISMO</p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div v-if="loading" id="loader"></div>
-              <div v-else class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
+              
+              <div class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
                 <!-- .cont-title -->
                 <form                  
-                  @submit="SendRequest" 
-                  onsubmit="return false"
                   class="form-request mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">                    
                       <div role="tablist">
                         <b-card no-body class="mb-1" style="width: 530px !important;">                          
@@ -130,166 +128,21 @@
                             <b-card-body>
                               <b-card-text>
                                 <div class="row">
-                                  <div class="col-4">
-                                    <p class="p1">Licencia por luto</p>
+                                  <div class="col-1">
+                                    <input id="p-dia" 
+                                      class="mycheck" 
+                                      type="checkbox" 
+                                      v-model="unDiaPermiso"
+                                      checked = true
+                                    >
                                   </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-4">
+                                  <div class="col-5">
                                     <p class="p1">Licencia remunerada</p>
                                   </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
+                                  <div class="col-6">
+                                    <p class="p1">¿Cual?: Permiso Sindical</p>
                                   </div>
                                 </div>
-                                <div class="row">
-                                  <div class="col-4">
-                                    <p class="p1">Matrimonio</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="p1">Licencia no remunerada</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-4">
-                                    <p class="p1">Jurado de votación</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="p1">Calamidad domestica</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-4">
-                                    <p class="p1">Sufragante</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="p1">Licencia Maternidad</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-4">
-                                    <p class="p1">Cita medica</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="p1">Licencia Paternidad</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-4">
-                                    <p class="p1">Incapacidad (EG - AT) </p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="p1">Otra</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-12">
-                                    <textarea class="form-control" v-model="infoAdicional" placeholder="Otro motivo" rows="3"></textarea>
-                                  </div>                            
-                                </div>  
                               </b-card-text>
                             </b-card-body>
                           </b-collapse>
@@ -380,93 +233,20 @@
                             <b-card-body>
                               <b-card-text>
                                 <div class="row">
-                                  <div class="col-4">
-                                    <p class="p1">Licencia por luto</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
+                                  <div class="col-1">
+                                    <input id="p-dia" 
                                         class="mycheck" 
                                         type="checkbox" 
                                         v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
+                                      >
                                   </div>
                                   <div class="col-4">
-                                    <p class="p1">Certificados</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-4">
-                                    <p class="p1">Copia carnet</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="p1">Registros</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-4">
-                                    <p class="p1">Copias cedulas</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="p1">Historias clinicas</p>
-                                  </div>
-                                  <div class="col-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-12">
                                     <p class="p1">Otros</p>
                                   </div>
+                                  <div class="col-7">
+                                    <p class="p1">¿Cual?: Aprobación permiso sindical</p>
+                                  </div>
                                 </div>
-                                <div class="row">
-                                  <div class="col-12">
-                                    <textarea class="form-control" v-model="infoAdicional" placeholder="¿Cuales?" rows="3"></textarea>
-                                  </div>                            
-                                </div>  
                               </b-card-text>
                             </b-card-body>
                           </b-collapse>
@@ -487,7 +267,7 @@
                               <b-card-text>
                                 <div class="row">
                                   <div class="col-3">
-                                    <p class="p1">Nombre jefe inmediato</p>
+                                    <p class="p1">Nombre del Coordinador</p>
                                   </div>
                                   <div class="col-9">
                                     <p class="p2">
@@ -500,33 +280,7 @@
                                 </div>
                                 <div class="row">
                                   <div class="col-3">
-                                    <p class="p1">Firma jefe inmediato</p>
-                                  </div>
-                                  <div class="col-9">
-                                    <p class="p2">
-                                      <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>                                     
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-3">
-                                    <p class="p1">Nombre director de área</p>
-                                  </div>
-                                  <div class="col-9">
-                                    <p class="p2">
-                                      <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>                                      
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-3">
-                                    <p class="p1">Firma trabajador</p>
+                                    <p class="p1">Firma Coordinador</p>
                                   </div>
                                   <div class="col-9">
                                     <p class="p2">
@@ -540,101 +294,6 @@
                               </b-card-text>
                             </b-card-body>
                           </b-collapse>
-
-                          <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-6 variant="info">
-                              Uso exclusivo del CSRH
-                              <span class="when-opened">                            
-                                <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
-                              </span>
-                              <span class="when-closed">                            
-                                <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
-                              </span>
-                            </b-button>
-                          </b-card-header>
-                          <b-collapse id="accordion-6" accordion="my-accordion" role="tabpanel">
-                            <b-card-body>
-                              <b-card-text>
-                                <div class="row">
-                                  <div class="col-3">
-                                    <p class="p1">Nombre</p>
-                                  </div>
-                                  <div class="col-9">
-                                    <p class="p2">
-                                      <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>                                      
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-3">
-                                    <p class="p1">Fecha recibido</p>
-                                  </div>
-                                  <div class="col-9">
-                                    <b-form-datepicker
-                                      v-model="fechaIni" 
-                                      class="mb-2"
-                                      :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
-                                      placeholder="AAAA-DD-MM"
-                                      required
-                                      >
-                                    </b-form-datepicker>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-12">
-                                    <p class="p1">Validaciones de la información</p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-3">
-                                    <p class="p1">OK</p>
-                                  </div>
-                                  <div class="col-1">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-3">
-                                    <p class="p1">Incompleto</p>
-                                  </div>
-                                  <div class="col-1">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                  <div class="col-3">
-                                    <p class="p1">Devuelto</p>
-                                  </div>
-                                  <div class="col-1">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >                                        
-                                    </p>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-12">
-                                    <textarea class="form-control" v-model="infoAdicional" placeholder="Observaciones" rows="3"></textarea>
-                                  </div>                            
-                                </div>  
-                              </b-card-text>
-                            </b-card-body>
-                          </b-collapse>
-
                         </b-card>
                         <div class="row">
                           <div class="col-6 pt-5" align="center">
@@ -667,38 +326,11 @@
                       </div>
                 </form>          
               </div>
-              <div>
-                <b-modal 
-                  ref="my-modal" 
-                  hide-footer 
-                  centered 
-                  title="Atención al mensaje:"
-                  no-close-on-backdrop
-                  @hidden="hideModal">
-                  <div class="d-block text-center">
-                    <h3>{{this.msjModal}}</h3>
-                  </div>
-                  <b-button class="mt-3" variant="outline-danger"
-                    block 
-                    @click="hideModal">
-                      Cerrar
-                  </b-button>
-                </b-modal>
-              </div>
             </div>
-            <!--div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <TemplateLetter 
-                :bp = "bp.text"
-                :fechaIni = "fechaIni"
-                :fechaFin = "fechaFin2"
-                :motivoPermiso= "motivoPermiso"
-                :colaboradores = "colaboradores"
-                :infoAdicional = "infoAdicional"
-                :ciudadActividad = "ciudadActividad"
-                :tiquetes= "ticket"
-              >
-              </TemplateLetter>
-            </div-->
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+              <FormatAbsentismo>
+              </FormatAbsentismo>
+            </div>
           <!-- .col -->
           </div>
         <!-- .row -->
@@ -711,17 +343,14 @@
 </template>
 
 <script>
-//import TemplateLetter from "./TemplateLetter.vue";
-//import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-import { mapActions, mapState } from "vuex";
+import FormatAbsentismo from "./formatAbsentismos.vue";
+//import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
   name: "Ausentismo",
   components: {
-    //MainBarMenu,
-    //TemplateLetter,
-    //HeadingUser,    
+    FormatAbsentismo  
   },
   data() {
     return {
@@ -772,28 +401,7 @@ export default {
               this.error.class = "is-invalid";
               this.error.message = "No se pudo conectar al servicio: "+response;
             });*/
-  },
-  computed: {    
-    ...mapState("modCore", ["user"]),
-    ...mapState("modRequest",[
-      "bps",
-      "workers",      
-      "loading",
-      "availability",
-      ]), 
-
-    fechaFin2: function() {      
-      return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
-    },
-
-    diffDate: function(){
-      let currentDay = new Date();
-      let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },
-  },
-
+  },  
   /*mounted: function(){
     this.$nextTick(function () {
       this.colaboradores[this.indexGlobal]['approvers'] = this.approvers.data;
@@ -802,90 +410,7 @@ export default {
   },*/
 
   
-  methods:{
-    ...mapActions("modRequest", [
-      "actSaveRequest",
-      "actGetBP",
-      "actGetWorkers",
-      "actGetAvailability",
-    ]),
-
-    async SendRequest() {
-
-      this.fechaFin = (this.unDiaPermiso == true) ? this.fechaIni : this.fechaFin;
-      
-      if(this.fechaIni <= this.fechaFin){
-        if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 && this.infoAdicional){
-          let data = null;
-          let information = [];
-          this.error.flag = false;
-          this.error.class = "";
-
-          // Elimina valores undefined del array
-          var approverSel2 = this.approverSel.filter(function(x) {
-            return x !== undefined;
-          });
-          //alert(JSON.stringify(approverSel2));
-          //Valida que todos los colaboradores tengan seleccionado un Aprobador
-          if(approverSel2.length == this.colaboradores.length){
-
-            for(let i=0; i<this.colaboradores.length; i++){
-              information.push({
-                "sharp_id" : this.colaboradores[i].sharp_id,
-                "type" : this.type,
-                "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : "Demo",
-                "destination" : this.ciudadActividad,
-                "departureTime" : this.horaIda,
-                "returnTime" : this.horaRegreso,
-                "viaticReminder" : this.viaticos,
-                "approver_id" : approverSel2[i]
-              })
-            }
-            data = {'businessPartner_id': this.bp.id, 
-                    'startDate': this.fechaIni,
-                    'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
-                    'reason': this.motivoPermiso,
-                    'additionalInfo': this.infoAdicional,
-                    "tickets" : this.ticket,
-                    'information': information
-                  };
-            //alert(JSON.stringify(data));
-            let response = await this.actSaveRequest(data);
-            //console.log("Respuesta de API: "+JSON.stringify(response));          
-            if (response.message == true) {            
-              this.showModal('La solicitud se envio con exito!',1);
-            }     
-            else{
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "Los datos no se guardaron correctamente: "+JSON.stringify(response);        
-            }
-          }
-          else{
-            this.showModal('Debe seleccionar todos los aprobadores.',0);
-          }
-        }            
-        else{
-          this.showModal('Existen campos sin diligenciar (FECHAS, COLABORADORES o INFORMACIÓN ADICIONAL',0);
-        }
-      }  
-      else{
-        this.showModal('La fecha Inicial no puede ser menor a la fecha Final.',0);
-      }
-    },
-
-    loadApprovers(data){
-      //alert(JSON.stringify(data[data.length-1].sharp_id));      
-      this.actApproverSggsted(data[data.length-1].sharp_id).then(() =>{
-        this.colaboradores[data.length-1]['approvers'] = this.approvers.data;
-      }).catch((response) => {
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "No se pudo conectar al servicio: "+response;
-            });
-      
-
-    },
+  methods:{    
     formatDate(date) {
       var d = new Date(date),
       month = '' + (d.getMonth() + 1),
@@ -912,7 +437,7 @@ export default {
      hideModalAvailability(){
        this.$router.push({ path: '/solicitudes' });
      }
-  }  
+  },
 };
 </script>
 
