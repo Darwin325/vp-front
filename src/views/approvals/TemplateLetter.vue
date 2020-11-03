@@ -12,9 +12,8 @@
                     :src="serverPath+'/'+template.data.header_img"
                   >
                 </div> 
-              </div>
-              <div v-if="loading" id="loader"></div>
-              <div v-else class="row">            
+              </div>              
+              <div class="row">            
                 <div class="col-12">
                   <p class="p3"><br>
                     {{this.bpCity}}, <b class="p1">{{fechaSol}}</b><br>
@@ -206,7 +205,11 @@ export default {
       flagStatus: false,
       date: new Date(),
       bp: '',
-      petitioner: [],
+      petitioner: {
+        core_role: {
+          name: '',
+        },
+      },
       laborUnion: "",
       bpCity: "",      
       bpSociety: [],
@@ -223,10 +226,7 @@ export default {
     };
   },
   beforeMount() {
-    //this.actGetTemplate();
-     
     this.actGetRequest(this.$route.params.id).then(() =>{
-
                   this.flagStatus = this.validateState();
                   this.fechaSol = this.request.data.license.created_at.substring(0,10);
                   this.bp = this.request.data.license.bp_name;
@@ -253,8 +253,7 @@ export default {
   }, 
   computed: {
     ...mapState("modCore", ["user"]),
-    //...mapState("modEditLetter", ["template"]),
-    ...mapState("modRequest", ["request","loading"]),
+    ...mapState("modRequest", ["request"]),
 
     dateString: function(){
       return new Date(this.date.getTime() - (this.date.getTimezoneOffset() * 60000 ))
@@ -263,9 +262,6 @@ export default {
     },
   },
   methods: {
-    ...mapActions("modEditLetter", [
-      "actGetTemplate",
-    ]),
     ...mapActions("modRequest", [
     "actGetRequest",
     ]),
@@ -355,6 +351,58 @@ export default {
     font-size: 12px;
     line-height: 18px;
     color: #454545;
+  }
+
+  /* Center the loader */
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Add animation to "page content" */
+  .animate-bottom {
+    position: relative;
+    -webkit-animation-name: animatebottom;
+    -webkit-animation-duration: 1s;
+    animation-name: animatebottom;
+    animation-duration: 1s
+  }
+
+  @-webkit-keyframes animatebottom {
+    from { bottom:-100px; opacity:0 } 
+    to { bottom:0px; opacity:1 }
+  }
+
+  @keyframes animatebottom { 
+    from{ bottom:-100px; opacity:0 } 
+    to{ bottom:0; opacity:1 }
+  }
+
+  #myDiv {
+    display: none;
+    text-align: center;
   }
 }
 </style>

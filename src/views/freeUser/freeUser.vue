@@ -144,7 +144,7 @@ export default {
                         "fechaSol": this.requestsFree.data[i].date.substring(0,10),
                         "fechaPer": this.requestsFree.data[i].license_dates,
                         "estado": (this.requestsFree.data[i].status=="closed") ? "Cerrado": "Pendiente",
-                        "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Si':'No'
+                        "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Solicitados':'No'
                       });
                     }
                     this.name = this.requestsFree.data[0].core_employee.name;

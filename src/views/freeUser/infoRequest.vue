@@ -75,11 +75,11 @@
                         -
                       </p>
                       <p class="title-3 text-left">
-                        <img v-bind:src="require('@/assets/images/icons/'+this.iconSol)">
+                        <img :src="require(`@/assets/images/icons/${iconSol}`)">
                         {{this.statusSolicitud}}
                       </p>
                       <p class="title-3 text-left">
-                        <img v-bind:src="require('@/assets/images/icons/'+this.iconTkt)">
+                        <img :src="require(`@/assets/images/icons/${iconTkt}`)">
                         {{this.statusTicket}}
                       </p>
                     </div>
@@ -95,8 +95,7 @@
                         </a>
                       </p> 
                       <p class="title-3 text-left">
-                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id" target="_blank">
-                          <!--img class="logoImg" src="@/assets/images/icons/print.svg"-->
+                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id" target="_blank">                          
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>-
@@ -179,7 +178,6 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
-//import TemplateLetterFree from "./TemplateLetterFree.vue";
 import TemplateLetter from "../approvals/TemplateLetter.vue";
 
 export default {
@@ -192,9 +190,9 @@ export default {
       serverPath: serverConfig.permisosURL,
       email: '',
       statusSolicitud: '',
-      iconSol: '',
+      iconSol: 'circle-check.svg',
       statusTicket: '',
-      iconTkt: '',      
+      iconTkt: 'circle-check.svg',      
       tiquetes: false,
       permiso: false,
       aprobacion: false,
@@ -204,29 +202,11 @@ export default {
   },
   beforeMount() {     
     this.actGetRequestFree(this.$route.params.id).then(() =>{
-
               this.statusSolicitud = 'Aprobado';
               this.iconSol = "circle-check.svg";
-              //this.statusTicket: 'Aprobado',
-              //this.iconTkt: 'circle-check.svg',
-
-
-                //let cont = 0;
                 let cont2 = 0;
                 for(let i=0; i<this.requestFree.data.license.license_employees.length; i++){                  
                   if(this.requestFree.data.license.license_employees[i].core_employee.cc == this.$route.params.cc){
-                    //for(let j=0; j<this.requestFree.data.license_employees[i].days.length; j++){
-                      /*Solicitud
-                      if(this.requestFree.data.license_employees[i].days[j] == 'approved'){
-                        this.statusSolicitud = 'Aprobado';
-                        this.iconSol = "circle-check.svg";
-                        cont = 1;
-                      }
-                      else if(cont == 0){
-                        this.statusSolicitud = 'No Aprobado';
-                        this.iconSol = "circle-clock.svg";
-                      }*/
-                      // Tiquetes
                     if(this.requestFree.data.license.license_employees[i].ticket.status == 'approved'){
                       this.statusTicket = 'Aprobado';
                       this.iconTkt = "circle-check.svg";
@@ -236,7 +216,6 @@ export default {
                       this.statusTicket = 'No Aprobado';
                       this.iconTkt = "circle-clock.svg";
                     }
-                    //}
                     this.tktFile = this.requestFree.data.license.license_employees[i].ticket.image;
                     this.sharp_id = this.requestFree.data.license.license_employees[i].core_employee.sharp_id;
                   }
@@ -250,7 +229,7 @@ export default {
   
   },
   computed: {
-    ...mapState("modRequest", ["requestFree","loading"]),
+    ...mapState("modRequest", ["requestFree"]),
   },
   methods: {
     ...mapActions("modRequest", [
