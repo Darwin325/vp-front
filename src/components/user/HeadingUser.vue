@@ -23,7 +23,7 @@
                 </router-link>
               </b-dropdown-item>
               <b-dropdown-item>
-                <router-link to="/" class="menu-button">         
+                <router-link to="/" class="menu-button">
                   <p class="name text-capitalize mb-0">Cerrar sesión</p>
                 </router-link>
               </b-dropdown-item>

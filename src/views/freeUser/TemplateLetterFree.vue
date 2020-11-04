@@ -13,8 +13,7 @@
               >
             </div> 
           </div>
-          <div v-if="loading" id="loader"></div>
-          <div v-else class="row">            
+          <div class="row">
             <div class="col-12">
               <p class="p3"><br>
                 {{this.template.data.requested_by.city}}, {{template.data.request_date.substring(0,10)}}<br>
@@ -87,8 +86,9 @@
           <b-tab title="Aprobación" active>
             <div class="row layout-content container-fluid d-flex">
               <div class="col-12">
-                <img align="center" width="520" height="100" src="@/assets/images/requests/letterHeader2.png" alt="">
-              </div>
+                  <img align="center" width="475" height="100" 
+                  :src="serverPath+'/'+this.bpSociety.header_img" alt="">
+                </div>
               <p class="p3"><br>
               {{this.template.data.requested_by.city}}, {{template.data.request_date.substring(0,10)}} <br>
               Señores  {{template.data.requested_by.labor_union}} <br>
@@ -102,67 +102,62 @@
               ejercicio de su actividad sindical, se han aprobado tal y como se indica a continuación:<br><br>
               
               <table border="1" width="100%">
-                <thead>
-                  <tr align="center" bgcolor="#c4c4c4">
-                    <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
-                  </tr>
-                </thead>
-                <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
-                  <tr v-if="colaborador.approvalString">
-                    <td>
-                      {{colaborador.core_employee.hcm_id}}
-                    </td>
-                    <td>
-                      {{colaborador.core_employee.sharp_id}}
-                    </td>
-                    <td>
-                      {{colaborador.core_employee.cc}}
-                    </td>
-                    <td>
-                      {{colaborador.core_employee.name}}
-                    </td>
-                    <td>
-                      {{colaborador.approvalString}}
-                    </td>
-                    <td bgcolor="#b9d09a">
-                      <b class="p1">APROBADOS</b>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <br><br>Por necesidades de la operación no es posible otorgar los siguientes permisos:<br><br>
-              
-              <table border="1" width="100%">
-                <thead>
-                  <tr align="center" bgcolor="#c4c4c4">
-                    <td><b class="p1">ID HCM</b></td><td><b class="p1">ID Sharp</b></td><td><b class="p1">Cédula</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Permiso</b></td>
-                  </tr>
-                </thead>
-                <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
-                  <tr v-if="colaborador.rejectedString">
-                    <td>
-                      {{colaborador.core_employee.hcm_id}}
-                    </td>
-                    <td>
-                      {{colaborador.core_employee.sharp_id}}
-                    </td>
-                    <td>
-                      {{colaborador.core_employee.cc}}
-                    </td>
-                    <td>
-                      {{colaborador.core_employee.name}}
-                    </td>
-                    <td>
-                      {{colaborador.rejectedString}}
-                    </td>
-                    <td bgcolor="#edabab">
-                      <b class="p1">RECHAZADO</b>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+                  <thead>
+                    <tr align="center" bgcolor="#c4c4c4">
+                      <td><b class="p1">ID Sharp</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td>
+                    </tr>
+                  </thead>
+                  <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
+                    <tr v-if="colaborador.approvalString">
+                      
+                      <td>
+                        {{colaborador.core_employee.sharp_id}}
+                      </td>
+                      
+                      <td>
+                        {{colaborador.core_employee.name}}
+                      </td>
+                      <td>
+                        {{colaborador.approvalString}}
+                      </td>
+                      
+                    </tr>
+                  </tbody>
+                </table>
+                <br><br>Por necesidades de la operación no es posible otorgar los siguientes permisos:<br><br>
+                <table border="1" width="100%">
+                  <thead>
+                    <tr align="center" bgcolor="#c4c4c4">
+                      <td><b class="p1">ID Sharp</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Motivo</b></td>
+                    </tr>
+                  </thead>
+                  <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
+                    <tr v-if="colaborador.rejectedString">                      
+                      <td>
+                        {{colaborador.core_employee.sharp_id}}
+                      </td>                      
+                      <td>
+                        {{colaborador.core_employee.name}}
+                      </td>
+                      <td>
+                        {{colaborador.rejectedString}}
+                      </td>
+                      <td bgcolor="#edabab">
+                        <b class="p1">
+                          {{colaborador.reason}}
+                        </b>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
             </p>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                  <img align="center" width="475" height="100" 
+                  :src="serverPath+'/'+this.bpSociety.footer_img"
+                  >
+                </div>
             </div>
           </b-tab>
         </b-tabs>
@@ -207,15 +202,15 @@ export default {
       colaboradores: [],
       tiquetes: '',
       ciudadActividad: '',
+      bpSociety: [],
     };
   },
   beforeMount() {     
     this.actGetRequestFree(this.$route.params.id).then(() =>{
                   
-                  this.template.data = this.requestFree.data;
-                  this.colaboradores = this.requestFree.data.license_employees;
-                  //this.tiquetes =
-                  //this.ciudadActividad =
+                  this.template.data = this.requestFree.data.license;
+                  this.colaboradores = this.requestFree.data.license.license_employees;
+                  this.bpSociety = this.requestFree.data.license.bp_society;
                   this.loadInfoDates();
                     
                 }).catch((response) => {
@@ -226,7 +221,7 @@ export default {
   
   }, 
   computed: {
-    ...mapState("modRequest", ["requestFree","loading"]),
+    ...mapState("modRequest", ["requestFree"]),
   },
   methods: {
     ...mapActions("modRequest", [

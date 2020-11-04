@@ -160,7 +160,7 @@
               </b-modal>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <TemplateLetter
+              <TemplateLetterFree
                 :id = "this.$route.params.id"                
               />              
             </div>
@@ -178,16 +178,27 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
-import TemplateLetter from "../approvals/TemplateLetter.vue";
+//import TemplateLetter from "../approvals/TemplateLetter.vue";
+import TemplateLetterFree from "./TemplateLetterFree.vue";
 
 export default {
   name: "InfoRequest",
   components: {
-    TemplateLetter,
+    TemplateLetterFree,
   },
   data() {
     return {
       serverPath: serverConfig.permisosURL,
+      error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+      success: {
+        flag: false,
+        class: "", //is-valid
+        message: "",
+      },
       email: '',
       statusSolicitud: '',
       iconSol: 'circle-check.svg',
@@ -220,7 +231,6 @@ export default {
                     this.sharp_id = this.requestFree.data.license.license_employees[i].core_employee.sharp_id;
                   }
                 }
-                    
                 }).catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";

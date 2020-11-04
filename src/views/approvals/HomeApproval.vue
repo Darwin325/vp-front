@@ -377,7 +377,7 @@ export default {
       var formData = new FormData();
       var validator = "#tkt"+row.item.Tiquetes;      
       var fileTkt = document.querySelector( validator );      
-      formData.append("file", fileTkt.files[0]);
+      formData.append("file", fileTkt.files[0]);      
 
       data[0] = row.item.Tiquetes;
       data[1] = formData;

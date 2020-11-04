@@ -100,13 +100,29 @@
                                     </b-form-datepicker>                          
                                   </div>
                                   <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
-                                    <b-form-datepicker                                      
+                                    <b-form-datepicker
                                       v-model="fechaFin" 
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
                                       placeholder="AAAA-DD-MM">
                                       </b-form-datepicker>
-                                  </div>                        
+                                  </div>
+                                  <div v-show="unDiaPermiso" class="col-4 ml-0 mb-md-5">
+                                    <p class="p1">Hora inicio:</p>
+                                    <b-form-timepicker
+                                      v-model="startHour"
+                                      reset-button
+                                      class="mb-2"
+                                      >
+                                    </b-form-timepicker>
+                                    <p class="p1">Hora fin:</p>
+                                    <b-form-timepicker
+                                      v-model="endHour"
+                                      reset-button
+                                      class="mb-2"
+                                      >
+                                    </b-form-timepicker>
+                                  </div>
                                 </div>
                                 <div class="row">                 
                                   <div class="col-4">
@@ -263,10 +279,10 @@
                                       <div class="col-3 ml-0 mr-0 pl-0">
                                         <p class="p1">ID Sharp</p>
                                       </div>
-                                      <div class="col-3 ml-0 mr-0 pl-0">
+                                      <div class="col-4 ml-0 mr-0 pl-0">
                                         <p class="p1">Origen</p>
                                       </div>
-                                      <div class="col-6 ml-0 mr-0 pl-0">
+                                      <div class="col-5 ml-0 mr-0 pl-0">
                                         <p class="p1">Aprobador</p>
                                       </div>
                                     </div>
@@ -275,10 +291,10 @@
                                         <div class="col-3 ml-0 mr-0 pl-0">
                                           <p class="p2">{{colaborador.sharp_id}}</p>
                                         </div>
-                                        <div class="col-3 ml-0 mr-0 pl-0">
+                                        <div class="col-4 ml-0 mr-0 pl-0">
                                           <p class="p2">{{colaborador.city}}</p>
                                         </div>
-                                        <div class="col-6 ml-0 mr-0 pl-0">
+                                        <div class="col-5 ml-0 mr-0 pl-0">
                                           <select 
                                             v-model="approverSel[index]"
                                             
@@ -430,6 +446,8 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      startHour: null,
+      endHour: null,
       bp: '',
       msjModal: '',
       flagPath: 0,
@@ -445,7 +463,7 @@ export default {
       ticket: false,
       type: 'Nacional',
       viaticos: false,
-      infoAdicional: '',
+      infoAdicional: null,
       trabajadores: [],
       aprobadores: [],
       approverSel: [],      
@@ -506,10 +524,25 @@ export default {
 
     async SendRequest() {
 
+      if(this.unDiaPermiso == true){
+        if(!this.startHour){
+          this.showModal('Debe seleccionar una hora de inicio.',0);
+          return false;
+        }
+        if(!this.endHour){
+          this.showModal('Debe seleccionar una hora de fin.',0);
+          return false;
+        }
+        if(this.endHour < this.endHour){
+          this.showModal('La hora fin no puede ser menor a la hora de inicio.',0);
+          return false;
+        }
+      }
+
       this.fechaFin = (this.unDiaPermiso == true) ? this.fechaIni : this.fechaFin;
       
       if(this.fechaIni <= this.fechaFin){
-        if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 && this.infoAdicional){
+        if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 /*&& this.infoAdicional*/){
           let data = null;
           let information = [];
           this.error.flag = false;
@@ -522,6 +555,9 @@ export default {
           //alert(JSON.stringify(approverSel2));
           //Valida que todos los colaboradores tengan seleccionado un Aprobador
           if(approverSel2.length == this.colaboradores.length){
+
+            let horaini = (this.startHour) ? this.startHour.split(':') : null;
+            let horafin = (this.endHour) ? this.endHour.split(':') : null; 
 
             for(let i=0; i<this.colaboradores.length; i++){
               information.push({
@@ -538,8 +574,10 @@ export default {
             data = {'businessPartner_id': this.bp.id, 
                     'startDate': this.fechaIni,
                     'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
+                    'startHour': (horaini) ? horaini[0]+':'+horaini[1] : null,
+                    'endHour': (horafin) ? horafin[0]+':'+horafin[1] : null,
                     'reason': this.motivoPermiso,
-                    'additionalInfo': this.infoAdicional,
+                    'additionalInfo': (this.infoAdicional != null) ? this.infoAdicional : 'info',
                     "tickets" : this.ticket,
                     'information': information
                   };
@@ -560,7 +598,7 @@ export default {
           }
         }            
         else{
-          this.showModal('Existen campos sin diligenciar (FECHAS, COLABORADORES o INFORMACIÓN ADICIONAL',0);
+          this.showModal('Existen campos sin diligenciar (FECHAS, COLABORADORES',0);
         }
       }  
       else{

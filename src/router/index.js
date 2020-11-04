@@ -5,6 +5,7 @@ import VueRouter from 'vue-router'
  * Login
  */
 import HomeLogin from '../views/login/HomeLogin.vue'
+import PwdRecovery from '../views/login/pwdRecovery.vue'
 
 /**
  * On boarding
@@ -72,6 +73,12 @@ const routes = [
     path: '/',
     name: 'HomeLogin',
     component: HomeLogin
+  },
+
+  {
+    path: '/pwdrecovery',
+    name: 'PwdRecovery',
+    component: PwdRecovery
   },
   /**
    * On boarding
