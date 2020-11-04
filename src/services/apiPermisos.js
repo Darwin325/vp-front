@@ -24,7 +24,9 @@ const uri = {
   getApproverSggsted: '/suggestedApprovers',
   getLaborUnionsUri: '/laborUnions',
   getFaqUri: '/faq',
-  getAvailabilityUri: '/licLicense/availability'
+  getAvailabilityUri: '/licLicense/availability',
+  getProfileUri: '/coreEmployees',
+  saveSignatureUri: '/coreEmployees'
 }
 
 //all services of Permisos
@@ -47,6 +49,15 @@ export default {
   getOnboarding: async (rol) => {
     return await AxiosPermisos.get(uri.getOnboardingUri+"/"+rol, true);
   },
+
+  getProfile: async (id) => {
+    return await AxiosPermisos.get(uri.getProfileURI+"/"+id, true);
+  },
+
+  saveSignature: async (id,data) => {
+    return await AxiosPermisos.patch(uri.saveSignatureUri+'/'+id, true, data);
+  },
+
   /* 
    *
    * EDIT LETTER 

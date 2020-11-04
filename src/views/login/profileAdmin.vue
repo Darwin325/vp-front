@@ -1,56 +1,67 @@
 <template>
-  <div id="page-alldemands" class="d-flex">
+  <div id="page-profile" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid div1">
       <HeadingUser />
-      <div class="row col-12 mt-5 mt-md-5" align="center">        
-        <div class="row col-12">
-          <b-card-group deck>
-          <b-card
-            header="Tu perfil"
-            header-tag="header"            
-            footer-tag="footer"
-            title="Verifica que tu información está correcta:">
-            <b-card-text>
-              <table border="0">                
-                <tr>
-                  <td align="right"><h2 class="mt-3 mt-md-3 mt-lg-4 mb-3 pr-3">Nombre:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.name}}</h3></td>
-                </tr>
-                <tr>
-                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Cargo:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
-                </tr>
-                <tr>
-                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Rol en Virtual Partner:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.core_role_name}}</h3></td>
-                </tr>
-                <tr>
-                  <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Vinculado desde:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.created_at.substring(0,10)}}</h3></td>
-                </tr>
-                <tr>
-                  <td align="right">
-                    <h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Firma:</h2>
-                  </td>
-                  <td>                      
-                    <label class="custom-file-upload">
-                        <input type="file" id="signature2" name="signature2" @change="signature2Selected"/>                          
-                        Cargar firma
-                    </label>                    
-                  </td>
-                </tr>
-                <tr>
-                  <td colspan="2" align="center">
-                    <b-button 
-                    class="button-decoration-none"
-                    v-b-modal.modal-1>Reportar inconsistencia de datos</b-button>
-                  </td>
-                </tr>
-              </table>
-            </b-card-text>
-          </b-card>
-          </b-card-group>
-          <b-modal id="modal-1" title="Enviar mensaje">
-            <p class="my-4">Formulario para solicitar cambios</p>
-          </b-modal>
-        </div>
+      <div class="row col-12 mt-5 mt-md-5" align="center">
+        <form
+          action="#"
+          class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">
+          <div class="row col-12">
+            <b-card-group deck>
+            <b-card
+              header="Tu perfil"
+              header-tag="header"            
+              footer-tag="footer"
+              title="Verifica que tu información está correcta:">
+              <b-card-text>
+                <table border="0">                
+                  <tr>
+                    <td align="right"><h2 class="mt-3 mt-md-3 mt-lg-4 mb-3 pr-3">Nombre:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.name}}</h3></td>
+                  </tr>
+                  <tr>
+                    <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Cargo:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
+                  </tr>
+                  <tr>
+                    <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Rol en Virtual Partner:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.core_role_name}}</h3></td>
+                  </tr>
+                  <tr>
+                    <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Vinculado desde:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.created_at.substring(0,10)}}</h3></td>
+                  </tr>
+                  <tr>
+                    <td align="right">
+                      <h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Firma:</h2>
+                    </td>
+                    <td>
+                      <img align="center" width="475" height="100" 
+                        :src="serverPath+'/api/v1/coreEmployees/'+this.user.id"
+                        >
+                      <label class="custom-file-upload">
+                          <input 
+                            type="file" 
+                            id="idsignature" 
+                            name="signature" 
+                            @change="uploadSignature(user.id)"/>
+                          Cargar firma
+                      </label>                    
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" align="center">
+                      <b-button 
+                      class="button-decoration-none"
+                      v-b-modal.modal-1>Reportar inconsistencia de datos</b-button>
+                    </td>
+                  </tr>
+                </table>
+              </b-card-text>
+            </b-card>
+            </b-card-group>
+            <b-modal id="modal-1" title="Enviar mensaje">
+              <p class="my-4">Formulario para solicitar cambios</p>
+            </b-modal>
+          </div>
+        </form>
         <!-- .col -->
         <!-- .col -->
       </div>
@@ -66,7 +77,7 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import { mapState } from "vuex";
+import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -83,24 +94,71 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      profileUser: [],
       oneDay: '',
       fechaIni: '',
       fechaFin: '',
       estado: [],      
     };
   },
-  beforeMount() {    
+  beforeMount() {
+    this.actGetProfile(this.user.id).then(() =>{
+            this.profileUser = this.profile.data;                
+
+            }).catch((response) => {
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message = "No se pudo conectar al servicio: "+response;
+            });
+
   },
   computed: {
-    ...mapState("modCore", ["user"]),    
+    ...mapState("modCore", ["user","profile"]),
   },
-  methods: {    
+  methods: {
+    ...mapActions("modCore", [      
+      "actGetProfile",
+      "actSaveSignature",
+      ]),
+
+    uploadSignature(id){
+      //alert(JSON.stringify(row));
+      //alert(id);
+      var data = [];
+      var formData = new FormData();
+      var validator = "#idsignature";      
+      var file = document.querySelector( validator );      
+      formData.append("file", file.files[0]);
+
+      data[0] = id;
+      data[1] = formData;
+
+      //alert(JSON.stringify(formData));      
+      this.actSaveSignature(data).then(() =>{
+                  this.success.flag = true;
+                  this.success.class = "is-valid";
+                  this.success.message = "El archivo de: quedó guardado";
+
+                  this.actGetRequest(this.$route.params.id).then(() =>{
+                      this.loadRows();
+                      }).catch(() => {
+                        this.error.flag = true;
+                        this.error.class = "is-invalid";
+                        this.error.message = "No se pudo conectar al servicio";
+                      });
+
+                }).catch(() => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+                });
+    },
   },
 };
 </script>
 
 <style lang="scss">
-#page-alldemands {
+#page-profile {
   .data-table {
     tr {
       th {
@@ -126,7 +184,7 @@ export default {
 </style>
 
 <style lang="scss" scoped>
-#page-alldemands {
+#page-profile {
   .cont-search {
     label {
       font-size: 11px;

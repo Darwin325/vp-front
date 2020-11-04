@@ -6,7 +6,8 @@ export default {
     //user: null,
     user: JSON.parse(localStorage.getItem('user') || "{}"),    
     onboarding: '',
-    loadingOn: '',        
+    loadingOn: '',
+    profile: '',
   },
   getters: {
     getUser: state => {
@@ -30,6 +31,9 @@ export default {
     },
     setLoadingOn: (state, loadingOn) => {
       state.loadingOn = loadingOn;
+    },
+    setProfile: (state, profile) => {
+      state.profile = profile;
     },
   },
   actions: {
@@ -74,6 +78,40 @@ export default {
           commit('setOnboarding', response);
         }
         return true;
+    },
+
+    // Trae informacion del perfil y firma
+    actGetProfile: async ({
+      commit
+    }, id) => {
+        //console.log(data);        
+        let response = await ApiPermisos.getProfile(id);
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setProfile', response);
+        }
+        return true;
+    },
+
+    // Guarda informacion de la firma
+    actSaveSignature: async ({
+      commit
+    }, data) => {
+
+      let id = data[0];
+      let signature = data[1];      
+      commit('setLoading', true); // Start loading
+      let response = await ApiPermisos.saveSignature(id,signature);
+      commit('errorMsj', response);
+      commit('setLoading', false); // End loading
+      if (response.error) {
+        return response.error;
+      }
+      else{
+        return response;
+      }
     },
   },
 }
