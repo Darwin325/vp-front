@@ -3,7 +3,7 @@
     <MainBarMenu />
     <div class="layout-content container-fluid div1">
       <HeadingUser />
-      <div class="row col-12 mt-5 mt-md-5" align="center">
+      <div class="row col-12 mt-5 mt-md-0" align="center">
         <form
           action="#"
           class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">
@@ -17,16 +17,16 @@
               <b-card-text>
                 <table border="0">                
                   <tr>
-                    <td align="right"><h2 class="mt-3 mt-md-3 mt-lg-4 mb-3 pr-3">Nombre:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.name}}</h3></td>
+                    <td align="right"><h3 class="mt-3 mt-md-3 mt-lg-4 mb-3 pr-3">Nombre:</h3></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.name}}</h3></td>
                   </tr>
                   <tr>
-                    <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Cargo:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
+                    <td align="right"><h3 class="mt-0 mt-md-3 mt-lg-4 pr-3">Cargo:</h3></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
                   </tr>
                   <tr>
-                    <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Rol en Virtual Partner:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.core_role_name}}</h3></td>
+                    <td align="right"><h3 class="mt-0 mt-md-3 mt-lg-4 pr-3">Rol en Virtual Partner:</h3></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.core_role_name}}</h3></td>
                   </tr>
                   <tr>
-                    <td align="right"><h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Vinculado desde:</h2></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.created_at.substring(0,10)}}</h3></td>
+                    <td align="right"><h3 class="mt-0 mt-md-3 mt-lg-4 pr-3">Vinculado desde:</h3></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.created_at.substring(0,10)}}</h3></td>
                   </tr>
                   <tr>
                     <td align="right">
@@ -34,23 +34,36 @@
                     </td>
                     <td>
                       <img align="center" width="475" height="100" 
-                        :src="serverPath+'/api/v1/coreEmployees/'+this.user.id"
+                        :src="serverPath+'/'+this.signature+ '?rand=' + this.rand"
                         >
                       <label class="custom-file-upload">
                           <input 
                             type="file" 
                             id="idsignature" 
                             name="signature" 
-                            @change="uploadSignature(user.id)"/>
+                            @change="uploadSignature()"/>
                           Cargar firma
                       </label>                    
                     </td>
                   </tr>
                   <tr>
                     <td colspan="2" align="center">
-                      <b-button 
-                      class="button-decoration-none"
-                      v-b-modal.modal-1>Reportar inconsistencia de datos</b-button>
+                      <div class="form-group mt-5">
+                        <router-link to="/pwdchange">
+                          <b-button 
+                          class="button-decoration-none"
+                          v-b-modal.modal-1>Cambiar contraseña actual</b-button>
+                        </router-link>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td colspan="2" align="center">
+                      <div class="form-group mt-1">
+                        <b-button 
+                        class="button-decoration-none"
+                        v-b-modal.modal-1>Reportar inconsistencia de datos</b-button>
+                      </div>
                     </td>
                   </tr>
                 </table>
@@ -62,11 +75,9 @@
             </b-modal>
           </div>
         </form>
-        <!-- .col -->
-        <!-- .col -->
+        <!-- .col -->        
       </div>
-      <!-- .row -->
-      <!-- .row -->
+      <!-- .row -->      
       <div class="mb-menu"></div>
     </div>
     <!-- .layout-content -->
@@ -81,7 +92,7 @@ import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
-  name: "ProfileAdmin",
+  name: "ProfileAdmin",  
   components: {
     MainBarMenu,
     HeadingUser,
@@ -94,16 +105,19 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      signature: "",
       profileUser: [],
       oneDay: '',
       fechaIni: '',
       fechaFin: '',
-      estado: [],      
+      estado: [],
+      rand: 1,
     };
   },
-  beforeMount() {
+  beforeMount() {    
+    this.signature = this.user.signature;
     this.actGetProfile(this.user.id).then(() =>{
-            this.profileUser = this.profile.data;                
+            this.profileUser = this.profile.data;
 
             }).catch((response) => {
               this.error.flag = true;
@@ -121,37 +135,15 @@ export default {
       "actSaveSignature",
       ]),
 
-    uploadSignature(id){
-      //alert(JSON.stringify(row));
-      //alert(id);
-      var data = [];
+    uploadSignature(){      
       var formData = new FormData();
-      var validator = "#idsignature";      
+      var validator = "#idsignature";
       var file = document.querySelector( validator );      
-      formData.append("file", file.files[0]);
+      formData.append("signature", file.files[0]);      
+      this.actSaveSignature(formData);
 
-      data[0] = id;
-      data[1] = formData;
-
-      //alert(JSON.stringify(formData));      
-      this.actSaveSignature(data).then(() =>{
-                  this.success.flag = true;
-                  this.success.class = "is-valid";
-                  this.success.message = "El archivo de: quedó guardado";
-
-                  this.actGetRequest(this.$route.params.id).then(() =>{
-                      this.loadRows();
-                      }).catch(() => {
-                        this.error.flag = true;
-                        this.error.class = "is-invalid";
-                        this.error.message = "No se pudo conectar al servicio";
-                      });
-
-                }).catch(() => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
-                });
+      let date = new Date();
+      this.rand = date;
     },
   },
 };

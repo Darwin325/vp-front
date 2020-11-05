@@ -4,13 +4,24 @@
       class="cont-form-recovery w-25 px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
     >
       <p class="title text-center mb-3"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
-      <p class="title2 text-center mb-3">Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
+      <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
       <form @submit="validatePwd" onsubmit="return false" class="recovery-form w-100">
+        <div class="form-group mb-5">
+          <label for="inputCedula">Actual contraseña</label>
+          <input
+            type="password"
+            v-model="pwd"
+            class="form-control"
+            id="inputCedula"
+            aria-describedby="numberHelp"
+            required
+          />
+        </div>
         <div class="form-group mb-5">
           <label for="inputCedula">Nueva contraseña</label>
           <input
             type="password"
-            v-model="login.cc"
+            v-model="pwd"
             class="form-control"
             id="inputCedula"
             aria-describedby="numberHelp"
@@ -21,7 +32,7 @@
           <label for="inputPassword">Confirmar contraseña</label>
           <input
             type="password"
-            v-model="login.password"
+            v-model="pwd2"
             class="form-control"
             id="inputPassword"
             required
@@ -33,7 +44,8 @@
           class="mt-5 btn btn-block btn-darkblue-1">
           Continuar
         </button>      
-      </form>    
+      </form>
+      <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
     </div>
   </div>
 </template>
@@ -52,10 +64,8 @@ export default {
         class: "", //is-invalid
         message: "",
       },
-      login: {
-          cc: "",
-          password: "",
-        },
+      pwd: '',
+      pwd2: '',
     }
   },
   components: {},
@@ -66,6 +76,25 @@ export default {
 
     async validatePwd() {
       this.error.flag = false;
+
+      if(this.pwd == this.pwd2){
+        if(this.pwd.length > 7){
+          alert('si');
+        }
+        else{
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "La contraseña debe contener al menos 8 caracteres";
+        }
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "Las contraseñas no coinciden, por favor rectificar";
+      }
+
+
+      /*this.error.flag = false;
       this.error.class = "";
       let response = await this.actAuthLogin(this.login);
       if (response != true) {
@@ -74,7 +103,7 @@ export default {
         this.error.message = "Los datos ingresados no son correctos";
       } else {
         this.$router.push({ path: "/on-boarding" });
-      }
+      }*/
     }
   },
 };

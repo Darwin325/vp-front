@@ -98,14 +98,21 @@ export default {
     // Guarda informacion de la firma
     actSaveSignature: async ({
       commit
-    }, data) => {
+    }, signature) => {      
+      let response = await ApiPermisos.saveSignature(signature);
+      if (response.error) {
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
 
-      let id = data[0];
-      let signature = data[1];      
-      commit('setLoading', true); // Start loading
-      let response = await ApiPermisos.saveSignature(id,signature);
-      commit('errorMsj', response);
-      commit('setLoading', false); // End loading
+    // Cambiar contraseña
+    actPwdChange: async ({
+      commit
+    }, data) => {      
+      let response = await ApiPermisos.savePwdChange(data);
       if (response.error) {
         return response.error;
       }

@@ -1,0 +1,239 @@
+<template>
+  <div id="page-pwdchange" class="d-flex">
+    <MainBarMenu />
+    <div class="layout-content container-fluid div1">
+      <HeadingUser />      
+      <div class="page-pwdchange py-3" align="center">
+        <div
+          class="cont-form-recovery w-25 px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
+        >
+          <p class="title text-center mb-3"><b>CAMBIAR CONTRASEÑA</b></p>
+          <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
+          <form @submit="validatePwd" onsubmit="return false" class="recovery-form w-100">
+            <div class="form-group mb-2 text-left">
+              <label for="inputCedula">Actual contraseña</label>
+              <input
+                type="password"
+                v-model="pwdCurrent"
+                class="form-control"
+                id="inputCedula"
+                aria-describedby="numberHelp"
+                placeholder="Escribe tu actual contraseña..."
+                required
+              />
+            </div>
+            <div class="form-group mb-2 text-left">
+              <label for="inputCedula">Nueva contraseña</label>
+              <input
+                type="password"
+                v-model="pwd"
+                class="form-control"
+                id="inputCedula"
+                aria-describedby="numberHelp"
+                placeholder="Escribe tu nueva contraseña..."
+                required
+              />
+            </div>
+            <div class="form-group text-left">
+              <label for="inputPassword">Confirmar contraseña</label>
+              <input
+                type="password"
+                v-model="pwd2"
+                class="form-control"
+                id="inputPassword"
+                placeholder="Confirma nueva contraseña..."
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              class="mt-5 btn btn-block btn-darkblue-1">
+              Cambiar
+            </button>
+          </form>
+          <router-link to="/profile">
+            <button
+                type="button"
+                class="mt-5 btn btn-block btn-darkblue-1">
+                Volver
+              </button>
+          </router-link>
+          <small v-show="success.flag" class="alert-heading">                            
+            <b-alert show variant="success">
+              <strong>{{ success.message }}</strong>
+            </b-alert>
+          </small>
+          <small v-show="error.flag" class="alert-danger">
+            {{ error.message }}
+          </small>
+        </div>
+      </div>
+      <div class="mb-menu"></div>
+    </div>
+  </div>
+</template>
+
+<script>
+import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
+import { mapActions } from "vuex";
+import serverConfig from "./../../services/config";
+
+export default {
+  name: "PwdChange",
+  components: {
+    MainBarMenu,
+    HeadingUser,
+  },
+  data() {
+    return {
+      serverPath: serverConfig.permisosURL,
+      success: {
+        flag: false,
+        class: "", //is-valid
+        message: "",
+      },
+      error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+      pwdCurrent: '',
+      pwd: '',
+      pwd2: '',
+    }
+  },
+  methods: {
+    ...mapActions("modCore", [
+      "actPwdChange",
+    ]),
+
+    async validatePwd() {
+      this.error.flag = false;
+
+      if(this.pwdCurrent.length > 0){
+        if(this.pwd == this.pwd2){
+          if(this.pwd.length > 7){
+
+            let data = {
+              'current_password': this.pwdCurrent,
+              'new_password': this.pwd
+            };
+
+            this.actPwdChange(data).then((response) =>{
+                if(response.status == '500'){
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Error: "+response.message;
+                }
+                if(response.status == '200'){
+                  this.success.flag = true;
+                  this.success.class = "is-invalid";                  
+                  this.success.message = "La contraseña quedó actualizada";
+                }
+                //alert(JSON.stringify(response));
+              }).catch((response) => {
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message = "No se pudo conectar al servicio: "+response;
+            });
+
+          }
+          else{
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "La contraseña debe contener al menos 8 caracteres";
+          }
+        }
+        else{
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "Las contraseñas no coinciden, por favor rectificar";
+        }
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "Debe ingresar la contraseña actual";
+      }
+
+
+      /*this.error.flag = false;
+      this.error.class = "";
+      let response = await this.actAuthLogin(this.login);
+      if (response != true) {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "Los datos ingresados no son correctos";
+      } else {
+        this.$router.push({ path: "/on-boarding" });
+      }*/
+    }
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.page-pwdchange {
+  .cont-form-recovery {
+    background-color: #1c6776;
+    border-radius: 25px;
+
+    .title {
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 18px;
+
+      @media (min-width: 576px) {
+        font-size: 18px;
+        line-height: 18px;
+      }
+    }
+    .title2 {
+      color: #ffffff;
+      font-size: 12px;
+      line-height: 14px;
+
+      @media (min-width: 576px) {
+        font-size: 12px;
+        line-height: 14px;
+      }
+    }
+    .recovery-form {
+      .form-group {
+        label {
+          color: #fff;
+          font-size: 12px;
+        }
+
+        input[type="number"],
+        input[type="password"] {
+          height: 36px;
+          border: 0;
+          border-radius: 4px;
+          outline: 0;
+          font-size: 14px;
+
+          &:focus {
+            outline: 0;
+          }
+
+          &::placeholder {
+            color: #bbbbbb;
+            font-style: italic;
+          }
+        }
+      }
+    }
+
+    a {
+      font-size: 1.2rem;
+      color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+      min-height: 100%;
+    }
+  }
+}
+</style>
