@@ -34,7 +34,7 @@
         Iniciar sesión
       </button>      
     </form>
-    <router-link to="/pwdrecovery" class="mt-3">
+    <router-link to="/emailrecovery" class="mt-3">
       ¿Olvidaste tu contraseña?
     </router-link>
     <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>

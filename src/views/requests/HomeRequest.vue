@@ -406,6 +406,9 @@
                 :infoAdicional = "infoAdicional"
                 :ciudadActividad = "ciudadActividad"
                 :tiquetes= "ticket"
+                :horaIni= "startHour"
+                :horaFin= "endHour"
+                :unDiaPermiso = "unDiaPermiso"
               >
               </TemplateLetter>
             </div>

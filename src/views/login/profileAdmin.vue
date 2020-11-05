@@ -33,15 +33,19 @@
                       <h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Firma:</h2>
                     </td>
                     <td>
-                      <img align="center" width="475" height="100" 
+                      <img v-show="this.signature && url == null" align="center" width="475" height="100" 
                         :src="serverPath+'/'+this.signature+ '?rand=' + this.rand"
                         >
+                      <div id="preview">
+                        <img v-if="url" align="center" width="475" height="100"
+                        :src="url" />
+                      </div>
                       <label class="custom-file-upload">
                           <input 
                             type="file" 
                             id="idsignature" 
                             name="signature" 
-                            @change="uploadSignature()"/>
+                            @change="uploadSignature"/>
                           Cargar firma
                       </label>                    
                     </td>
@@ -112,6 +116,7 @@ export default {
       fechaFin: '',
       estado: [],
       rand: 1,
+      url: null,
     };
   },
   beforeMount() {    
@@ -135,15 +140,18 @@ export default {
       "actSaveSignature",
       ]),
 
-    uploadSignature(){      
+    uploadSignature(e){      
       var formData = new FormData();
       var validator = "#idsignature";
       var file = document.querySelector( validator );      
       formData.append("signature", file.files[0]);      
       this.actSaveSignature(formData);
 
-      let date = new Date();
-      this.rand = date;
+      const image = e.target.files[0];
+      this.url = URL.createObjectURL(image);
+
+      //let date = new Date();
+      //this.rand = date;
     },
   },
 };
@@ -328,62 +336,16 @@ export default {
   input[type="file"] {
     display: none;
   }
-  /* Center the loader */
-  #loader {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 1;
-    width: 150px;
-    height: 150px;
-    margin: 85px 0 0 -75px;
-    border: 16px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 16px solid #3498db;
-    width: 120px;
-    height: 120px;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
+
+  #preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
-  @-webkit-keyframes spin {
-    0% { -webkit-transform: rotate(0deg); }
-    100% { -webkit-transform: rotate(360deg); }
-  }
-
-  @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-  }
-
-  /* Add animation to "page content" */
-  .animate-bottom {
-    position: relative;
-    -webkit-animation-name: animatebottom;
-    -webkit-animation-duration: 1s;
-    animation-name: animatebottom;
-    animation-duration: 1s
-  }
-
-  @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
-    to { bottom:0px; opacity:1 }
-  }
-
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
-    to{ bottom:0; opacity:1 }
-  }
-
-  #myDiv {
-    display: none;
-    text-align: center;
-  }
-  .mycheck 
-  { 
-    vertical-align: middle;
-    position: relative;
-    bottom: 1px;
+  #preview img {
+    max-width: 100%;
+    max-height: 500px;
   }
 }
 </style>

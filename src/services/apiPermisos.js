@@ -27,7 +27,8 @@ const uri = {
   getAvailabilityUri: '/licLicense/availability',
   getProfileUri: '/coreEmployees',
   saveSignatureUri: '/coreEmployees/signature',
-  savePwdChangeUri: '/coreEmployees/password'
+  savePwdChangeUri: '/coreEmployees/password',
+  emailRecoveryUri: '/coreEmployees/forgot'
 }
 
 //all services of Permisos
@@ -61,6 +62,10 @@ export default {
 
   savePwdChange: async (data) => {
     return await AxiosPermisos.post(uri.savePwdChangeUri, true, data);
+  },
+
+  emailRecovery: async (email) => {
+    return await AxiosPermisos.post(uri.emailRecoveryUri, true, email);
   },
 
   /* 

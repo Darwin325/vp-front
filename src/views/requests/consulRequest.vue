@@ -138,7 +138,7 @@
                                       <p class="mb-md-0" align="center">
                                         <button 
                                           type="button"
-                                          class="button3 default"
+                                          class="button4"
                                           v-on:click="updateRequestTkts">
                                           Solicitar tiquetes
                                         </button>
@@ -251,9 +251,9 @@
                                   <div class="col-12 mb-md-5">                                    
                                     <button 
                                         type="button"
-                                        class="button3 default"
+                                        class="button4"
                                         v-on:click="updateComment()">
-                                      Añadir comentario
+                                      Guardar
                                     </button>
                                   </div>
                                 </div>
@@ -266,7 +266,7 @@
                                         <p class="td5"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
                                       </div>
                                       <div class="col-3 mb-md-0" align="right">
-                                        <p class="p1">{{comment.created_at.substring(0,10)}}</p>
+                                        <p class="p1">{{formatDateShow(comment.created_at)}}</p>
                                       </div>
                                     </div>
                                     <div class="row">
@@ -644,6 +644,13 @@ export default {
           console.log(err);
         })
     },
+
+    formatDateShow(date){
+      var d = new Date(date);
+      var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
+      return datestring;
+    },
+
     showModal(msj,flag) {
         this.msjModal = msj;
         this.flagPath = flag;
@@ -729,7 +736,20 @@ export default {
         &:hover {
           background: darken(#cddce6, 5);
         }
-      } 
+      }
+      .button4 {
+        background: #99A6AF;
+        color: #ffffff;
+        border-radius: 8px;
+        height: 32px;
+        font-size: 16px;
+        text-align: left !important;   
+        padding-left: 5%;
+        padding-right: 5%;
+        &:hover {
+          background: darken(#99A6AF, 5);
+        }
+      }   
       tr{
         font-family: "Open Sans";
         font-style: normal;

@@ -120,5 +120,18 @@ export default {
         return response;
       }
     },
+
+    // Email recuperar contraseña
+    actEmailRecovery: async ({
+      commit
+    }, email) => {      
+      let response = await ApiPermisos.emailRecovery(email);
+      if (response.error) {
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
   },
 }
