@@ -59,9 +59,12 @@
                                     <select 
                                       v-model="bp"
                                       required
-                                      class="custom-select mb-3">
+                                      class="custom-select mb-3"
+                                      @change="SocietiesInfo"
+                                      >
                                       <option value="">--Seleccione Business Partner--</option>
-                                      <option v-for="bp in bps.data" v-bind:key="bp.id" v-bind:value="{id: bp.id, text: bp.name}">
+                                      <option v-for="bp in bps.data" v-bind:key="bp.id" 
+                                        v-bind:value="{id: bp.id, text: bp.name, sharp_id: bp.sharp_id}">
                                         {{ bp.name }}
                                       </option>
                                     </select>
@@ -107,7 +110,7 @@
                                       placeholder="AAAA-DD-MM">
                                       </b-form-datepicker>
                                   </div>
-                                  <div v-show="unDiaPermiso" class="col-4 ml-0 mb-md-5">
+                                  <div v-show="unDiaPermiso && societyHour === true" class="col-4 ml-0 mb-md-5">
                                     <p class="p1">Hora inicio:</p>
                                     <b-form-timepicker
                                       v-model="startHour"
@@ -406,6 +409,9 @@
                 :infoAdicional = "infoAdicional"
                 :ciudadActividad = "ciudadActividad"
                 :tiquetes= "ticket"
+                :horaIni= "startHour"
+                :horaFin= "endHour"
+                :unDiaPermiso = "unDiaPermiso"
               >
               </TemplateLetter>
             </div>
@@ -466,7 +472,8 @@ export default {
       infoAdicional: null,
       trabajadores: [],
       aprobadores: [],
-      approverSel: [],      
+      approverSel: [],
+      societyHour: false,
     };
   },
   beforeMount() {
@@ -492,6 +499,7 @@ export default {
       "workers",      
       "loading",
       "availability",
+      "societiesHours"
       ]), 
 
     fechaFin2: function() {      
@@ -520,6 +528,7 @@ export default {
       "actGetBP",
       "actGetWorkers",
       "actGetAvailability",
+      "actGetSocietiesInfo"
     ]),
 
     async SendRequest() {
@@ -618,6 +627,20 @@ export default {
       
 
     },
+
+    SocietiesInfo(){
+      //alert(this.bp.sharp_id);
+      this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
+                  this.societyHour = this.societiesHours.message;
+                  
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Ocurrio un error al actualizar los datos: "+response;
+                });
+
+    },
+
     formatDate(date) {
       var d = new Date(date),
       month = '' + (d.getMonth() + 1),

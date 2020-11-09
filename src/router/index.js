@@ -6,6 +6,8 @@ import VueRouter from 'vue-router'
  */
 import HomeLogin from '../views/login/HomeLogin.vue'
 import PwdRecovery from '../views/login/pwdRecovery.vue'
+import PwdChange from '../views/login/pwdChange.vue'
+import EmailRecovery from '../views/login/emailRecovery.vue'
 
 /**
  * On boarding
@@ -59,6 +61,11 @@ import Help from '../views/help/homeHelp.vue'
 import Profile from '../views/login/profileAdmin.vue'
 
 /**
+ * Settle
+ */
+import Settle from '../views/settle/homeSettle.vue'
+
+/**
  * test
  */
 import Test from '../views/test.vue'
@@ -80,7 +87,20 @@ const routes = [
     name: 'PwdRecovery',
     component: PwdRecovery
   },
-  /**
+
+  {
+    path: '/pwdchange',
+    name: 'PwdChange',
+    component: PwdChange
+  },
+
+  {
+    path: '/emailrecovery',
+    name: 'EmailRecovery',
+    component: EmailRecovery
+  },
+  
+  /** 
    * On boarding
    */
   {
@@ -181,6 +201,15 @@ const routes = [
     path: '/profile',
     name: 'profile',
     component: Profile
+  },
+
+  /**
+   * Settle
+   */
+  {
+    path: '/settle',
+    name: 'settle',
+    component: Settle
   },
 
   /**

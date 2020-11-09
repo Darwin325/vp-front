@@ -195,10 +195,30 @@
                   </small>             
                 </div>
               </form>  
-              </div>                      
+              </div>
+              <div>
+                <b-modal 
+                  ref="my-modal" 
+                  hide-footer
+                  centered
+                  title="Atención al mensaje:"
+                  no-close-on-backdrop
+                  @hidden="hideModal">
+                  <div class="d-block text-center">
+                    <h3>{{this.msjModal}}</h3>
+                  </div>
+                  <b-button class="mt-3" variant="outline-danger"
+                    block 
+                    @click="hideModal">
+                      Cerrar
+                  </b-button>
+                </b-modal>
+              </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <TemplateLetter></TemplateLetter>
+              <TemplateLetter
+                :key="keyComponent"
+              />
             </div>
           <!-- .col -->
           </div>
@@ -240,19 +260,7 @@ export default {
       footer_img: "",
       signature1: '',
       signature2: "",
-      //template: [
-       // {
-         // data:[
-          /*  {
-              legalContext: "",
-              name1: "",
-              name2: "",
-              position1: "",
-              position2: ""
-         //   }*/
-         // ]
-       // }
-      //]
+      keyComponent: 0,
     };
   },
   beforeMount() {
@@ -310,18 +318,28 @@ export default {
       formData.append("position1", this.template.data.position1);
       formData.append("position2", this.template.data.position2);
 
-      let response = await this.actChangeLetter(formData);
-      if (response.message == true) {
-        this.success.flag = true;
-        this.success.class = "is-valid";
-        this.success.message = "Los datos se actualizaron correctamente";        
+      await this.actChangeLetter(formData).then(() =>{
+                  this.showModal("La plantilla se actualizó correctamente",0);
+                  this.keyComponent += 1;
+
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Ocurrio un error al actualizar los datos: "+response;
+                });      
+    },
+
+    showModal(msj,flag) {
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs['my-modal'].show()
+    },
+    hideModal() {
+      this.$refs['my-modal'].hide()
+      if(this.flagPath == 1){
+        this.$router.push({ path: '/solicitudes' });
       }
-      else{
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "Ocurrio un error al actualizar los datos";
-      }
-    }
+    },
   },
 };
 </script>

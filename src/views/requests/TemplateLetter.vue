@@ -8,6 +8,7 @@
             <div class="col-12">
               <img align="center" width="475" height="100" 
                 :src="serverPath+'/'+template.data.header_img"
+                @error="imageLoadError"
               >
             </div>
           </div>
@@ -24,8 +25,9 @@
                 <br>
                 Cordial saludo,<br>
                 <b class="p1">{{this.user.name}}, {{this.user.position}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
-                ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
-                <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
+                ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> 
+                <span v-show="unDiaPermiso"> entre las horas {{horaIni}} a {{horaFin}} (Formato 24H),</span>
+                con motivo de <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
                 los siguientes socios:<br><br>                
                 <b class="p1">
                   <span v-for="item in colaboradores" :key="item.sharp_id">
@@ -48,11 +50,13 @@
             <div class="col-6">
               <img align="center" width="150" height="50" 
                 :src="serverPath+'/'+template.data.signature1"
+                @error="imageLoadError"
               >
             </div>
             <div class="col-6">
               <img align="center" width="150" height="50" 
                 :src="serverPath+'/'+template.data.signature2"
+                @error="imageLoadError"
               >
             </div>
           </div>
@@ -76,6 +80,7 @@
             <div class="col-12">
               <img align="center" width="475" height="100" 
               :src="serverPath+'/'+template.data.footer_img"
+              @error="imageLoadError"
               >
             </div>
           </div>
@@ -117,6 +122,15 @@ export default {
     ciudadActividad: {
       type: String
     },
+    horaIni: {
+      type: String
+    },
+    horaFin: {
+      type: String
+    },
+    unDiaPermiso: {
+      type: String
+    },
   },
   name: "TemplateLetter",
   components: {  },
@@ -142,7 +156,11 @@ export default {
   methods: {
     ...mapActions("modEditLetter", [
       "actGetTemplate",
-    ]),   
+    ]),
+
+    imageLoadError(event) {
+      event.target.src = "";
+    }
   },
 };
 </script>

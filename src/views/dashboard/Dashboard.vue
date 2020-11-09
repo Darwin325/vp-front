@@ -90,30 +90,30 @@
           <!-- .cont-doughnut-chart -->
         </div>
         <!-- .col -->
-        <div class="col-12 col-md-6 mt-5 mt-md-5">
+        <!--div class="col-12 col-md-6 mt-5 mt-md-5">
           <div class="cont-title d-flex align-items-center mb-4">
             <span class="icon icon-check-calendar mr-3"></span>
             <h3 class="mb-0">Total de viaticos</h3>
-          </div>
+          </div-->
           <!-- .cont-title -->
-          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
+          <!--div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart"-->
             <!--availability-permissions-chart
               :chart-data="availabilityTicketsChartdatacollection"
               :options="availabilityTicketsChartOptions"
             /-->
-            <div class="cont-txt text-center">
+            <!--div class="cont-txt text-center"-->
               <!--p class="title">Total de viaticos</p-->
-              <p class="number">{{this.available_viatics}}</p>
+              <!--p class="number">{{this.available_viatics}}</p>
               <div class="cont-desc">
                 <p>Convención</p>
-                <p>{{this.yearSel}}</p>
-              </div>
+                <p>{{this.yearSel}}</p-->
+              <!--/div-->
               <!-- .cont-desc -->
-            </div>
+            <!--/div-->
             <!-- .cont-txt -->
-          </div>
+          <!--/div-->
           <!-- .cont-doughnut-chart -->
-        </div>
+        <!--/div-->
         <!-- .col -->
         <div class="col-12 col-md-6 mt-5 mt-md-5">
           <div class="cont-title d-flex align-items-center mb-4">
@@ -146,7 +146,7 @@
             <div class="row">
               <div class="col-12 col-md-6">
                 <div class="d-flex align-items-center">
-                  <p class="number mr-3 mr-md-4 mb-0">85</p>
+                  <p class="number mr-3 mr-md-4 mb-0">{{this.halfLicenses}}</p>
                   <p
                     class="txt mb-0"
                   >Permisos solicitados con anticipación contabilizados como 1/2 permiso.</p>
@@ -209,6 +209,7 @@ export default {
       laborUnion: 1,
       year: new Date().getFullYear(),
       yearSel: "",
+      halfLicenses: 0,
       ticketsLineChartdatacollection: {},
       ticketLineChartOptions: {
         responsive: true,
@@ -273,6 +274,7 @@ export default {
                 this.fillTicketsLineChartData(this.year);
                 this.fillAvailabilityPermisionsChart(this.year);
                 this.fillAvailabilityTicketsChart(this.year);
+                this.halfLicenses = this.dashboard.data[this.year].half_day_licenses;
                 //this.fillAvailabilityViaticsChart(this.year);
                 }).catch((response) => {
                   this.error.flag = true;
@@ -284,7 +286,7 @@ export default {
   computed: {    
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest",["dashboard","laborUnions"]),
-  },  
+  },
   methods: {
     ...mapActions("modRequest", [
       "actGetDashboard",
@@ -301,6 +303,7 @@ export default {
                 this.fillTicketsLineChartData(this.yearSel);
                 this.fillAvailabilityPermisionsChart(this.yearSel);
                 this.fillAvailabilityTicketsChart(this.yearSel);
+                this.halfLicenses = this.dashboard.data[this.yearSel].half_day_licenses;
                 //this.fillAvailabilityViaticsChart(this.year);
                 }).catch((response) => {
                   this.error.flag = true;

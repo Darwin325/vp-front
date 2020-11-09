@@ -20,6 +20,7 @@ export default {
     laborUnions: [],
     faq: [],
     availability: [],
+    societiesHours: "",
   },
   getters: {     
   },
@@ -56,6 +57,9 @@ export default {
     },
     setAvailability: (state, availability) => {
       state.availability = availability;
+    },
+    setSocietiesHours: (state, societiesHours) => {
+      state.societiesHours = societiesHours;
     },
   },
   actions: {
@@ -261,6 +265,18 @@ export default {
         if (response.error) {
             return response.error;
         }        
+        return true;
+    },
+
+    //Valida si la Sociedad puede pedir permiso por horas
+    actGetSocietiesInfo: async ({
+      commit
+    }, sharp_id) => {
+        let response = await ApiPermisos.getSocietiesInfo(sharp_id);
+        if (response.error) {
+            return response.error;
+        }
+        commit('setSocietiesHours', response);
         return true;
     },
   },

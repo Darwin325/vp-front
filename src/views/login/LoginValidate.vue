@@ -34,7 +34,7 @@
         Iniciar sesión
       </button>      
     </form>
-    <router-link to="/pwdrecovery" class="mt-3">
+    <router-link to="/emailrecovery" class="mt-3">
       ¿Olvidaste tu contraseña?
     </router-link>
     <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
@@ -42,11 +42,12 @@
 </template>
 
 <script>
-import { mapActions } from "vuex";
+import { mapActions,mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
   name: "LoginValidate",
+  components: {},
   data() {
     return {
       serverPath: serverConfig.permisosURL,
@@ -61,22 +62,31 @@ export default {
         },
     }
   },
-  components: {},
+  computed: {
+    ...mapState("modCore", ["user"]),
+  },
   methods: {
     ...mapActions("modCore", [
       "actAuthLogin",
     ]),
 
-    async validateLogin() {
+     async validateLogin() {
       this.error.flag = false;
       this.error.class = "";
       let response = await this.actAuthLogin(this.login);
-      if (response != true) {
+      //alert(JSON.stringify(response));
+      if (response != true){
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "Los datos ingresados no son correctos";
-      } else {
-        this.$router.push({ path: "/on-boarding" });
+      } 
+      else{
+        if(this.user.new_pass === 1){
+          this.$router.push({ path: "/pwdrecovery" });
+        }
+        if(this.user.new_pass === 0){
+          this.$router.push({ path: "/on-boarding" });
+        }
       }
     }
   },

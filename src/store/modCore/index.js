@@ -8,6 +8,7 @@ export default {
     onboarding: '',
     loadingOn: '',
     profile: '',
+    errorMsj: '',
   },
   getters: {
     getUser: state => {
@@ -54,6 +55,7 @@ export default {
       commit
     }, data) => {
       let response = await ApiPermisos.identification_access(data);
+      //console.log("response: "+JSON.stringify(response));
       if (response.error) {
         return response.error;
       }
@@ -98,20 +100,54 @@ export default {
     // Guarda informacion de la firma
     actSaveSignature: async ({
       commit
-    }, data) => {
-
-      let id = data[0];
-      let signature = data[1];      
-      commit('setLoading', true); // Start loading
-      let response = await ApiPermisos.saveSignature(id,signature);
-      commit('errorMsj', response);
-      commit('setLoading', false); // End loading
+    }, signature) => {      
+      let response = await ApiPermisos.saveSignature(signature);
       if (response.error) {
+        commit('errorMsj', response);
         return response.error;
       }
       else{
         return response;
       }
+    },
+
+    // Cambiar contraseña
+    actPwdChange: async ({
+      commit
+    }, data) => {      
+      let response = await ApiPermisos.savePwdChange(data);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      return response;
+    },
+
+    // Email recuperar contraseña
+    actEmailRecovery: async ({
+      commit
+    }, email) => {      
+      let response = await ApiPermisos.emailRecovery(email);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    // Nueva contraseña
+    actPwdNew: async ({
+      commit
+    }, data) => {      
+      let response = await ApiPermisos.savePwdNew(data);
+      console.log("response: "+JSON.stringify(response));
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      return response;
     },
   },
 }

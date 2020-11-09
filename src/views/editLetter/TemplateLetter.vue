@@ -7,7 +7,8 @@
           <div class="row">
             <div class="col-12">
               <img align="center" width="475" height="100" 
-                :src="serverPath+'/'+template.data.header_img"
+                :src="serverPath+'/'+this.routes.header_img"
+                @error="imageLoadError"
               >
             </div> 
           </div>
@@ -27,7 +28,7 @@
                 ustedes para informarles que el día</b><i> /Fecha1/</i><b> con motivo de</b><i> /motivo del permiso/ </i>
                 <b>haremos uso de nuestros permisos sindicales para los siguientes socios: </b><br><br>
                 <i>/colaborador uno/, /colaborador dos/...</i><br><br>
-                <b>{{template.data.legalContext}}</b><br><br>
+                <b>{{this.routes.legalContext}}</b><br><br>
                 <i>/Información Adicional/</i><br><br>
                 <b>Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
                 Cordialmente</b>
@@ -38,35 +39,38 @@
           <div class="row">
             <div class="col-6">
               <img align="center" width="150" height="100" 
-                :src="serverPath+'/'+template.data.signature1"
+                :src="serverPath+'/'+this.routes.signature1"
+                @error="imageLoadError"
               >
             </div>
             <div class="col-6">
               <img align="center" width="150" height="100" 
-                :src="serverPath+'/'+template.data.signature2"
+                :src="serverPath+'/'+this.routes.signature2"
+                @error="imageLoadError"
               >
             </div>
           </div>
           <div class="row">
             <div class="col-6">
-              <p class="p3">{{template.data.name1}}</p>
+              <p class="p3">{{this.routes.name1}}</p>
             </div>
             <div class="col-6">
-              <p class="p3">{{template.data.name2}}</p>
+              <p class="p3">{{this.routes.name2}}</p>
             </div>
           </div>
           <div class="row">
             <div class="col-6">
-              <p class="p3">{{template.data.position1}}</p>
+              <p class="p3">{{this.routes.position1}}</p>
             </div>
             <div class="col-6">
-              <p class="p3">{{template.data.position2}}</p>
+              <p class="p3">{{this.routes.position2}}</p>
             </div>
           </div>
           <div class="row">
             <div class="col-12">
               <img align="center" width="475" height="100" 
-              :src="serverPath+'/'+template.data.footer_img"
+              :src="serverPath+'/'+this.routes.footer_img"
+              @error="imageLoadError"
               >
             </div>
           </div>
@@ -88,10 +92,18 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
+      routes: [],
     };
   },
   beforeMount() {
-    this.actGetTemplate();
+    this.actGetTemplate().then(() =>{
+                  this.routes = this.template.data;
+
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "No se pudo conectar al servicio: "+response;
+                });
   }, 
   computed: {
     ...mapState("modEditLetter", ["template"]), 
@@ -99,7 +111,11 @@ export default {
   methods: {
     ...mapActions("modEditLetter", [
       "actGetTemplate",
-    ]),   
+    ]),
+    
+    imageLoadError(event) {
+      event.target.src = "";
+    }
   },
 };
 </script>

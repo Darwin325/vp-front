@@ -27,7 +27,7 @@
                               <tr>
                                 <th class="td1" rowspan="3">INFORMACIÓN DE TIQUETES:</th>                                
                                 <th class="td2">Destino</th>
-                                <th class="td2">Hora sugerida</th>
+                                <th class="td2">Ida sugerida</th>
                                 <th class="td2">Vuelta sugerida</th>
                               </tr>
                               <tr>                                
@@ -66,12 +66,27 @@
                                       <b-form-radio-group
                                         id="btn-radios-2"
                                         v-model="listApproveTkt[row.item.id]"
+                                        buttons
+                                      >
+                                      <b-form-radio
+                                        v-for="option in opcion"
+                                        :key="option.text"
+                                        :value="option.value"
+                                        :button-variant="option.variant"
+                                        @change="approveTkt(row,$event)"
+                                      >
+                                        {{ option.text }}
+                                      </b-form-radio>
+                                      </b-form-radio-group>
+                                      <!--b-form-radio-group
+                                        id="btn-radios-2"
+                                        v-model="listApproveTkt[row.item.id]"
                                         :options="opcion"
                                         buttons
                                         button-variant="outline-primary"
                                         size="sm"
                                         @change="approveTkt(row,$event)"
-                                      ></b-form-radio-group>
+                                      ></b-form-radio-group-->
                                     <!--div class="col-12 text-center"> name="radio-btn-outline"
                                       <label class="switch">
                                         <input type="checkbox"
@@ -83,9 +98,9 @@
                                   </div>                                  
                                 </template>                                
                                 <template v-slot:cell(Acciones)="row">
-                                  <div class="row">
+                                  <div  class="row">
                                     <div class="col-7 text-right">
-                                      <label class="custom-file-upload">
+                                      <label class="custom-file-upload" v-show="listApproveTkt[row.item.id] === 'approved'">
                                           <input type="file" 
                                             :id="'tkt'+row.item.Tiquetes"
                                             :name="row.item.Tiquetes" 
@@ -97,10 +112,10 @@
                                       </label>
 
                                     </div>                                    
-                                    <div class="col-5 text-left" v-show="listFilesTkt[row.item.id]">
+                                    <div class="col-5 text-left" v-show="listFilesTkt[row.item.id] && listApproveTkt[row.item.id] === 'approved'">
                                       <a 
-                                      target="_blank" 
-                                      :href="serverPath+'/'+listFilesTkt[row.item.id]">
+                                        target="_blank" 
+                                        :href="serverPath+'/'+listFilesTkt[row.item.id]">
                                         <p class="td4">
                                           <img class="img1" src="@/assets/images/icons/clip.svg">
                                           Ver
@@ -142,9 +157,9 @@
                                   <div class="col-12 mb-md-5">                                    
                                     <button 
                                         type="button"
-                                        class="button3 default"
+                                        class="button4"
                                         v-on:click="updateComment()">
-                                      Añadir comentario
+                                      Guardar
                                     </button>
                                   </div>
                                 </div>
@@ -157,7 +172,7 @@
                                         <p class="td5"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
                                       </div>
                                       <div class="col-3 mb-md-0" align="right">
-                                        <p class="p1">{{comment.created_at.substring(0,10)}}</p>
+                                        <p class="p1">{{formatDateShow(comment.created_at)}}</p>
                                       </div>
                                     </div>
                                     <div class="row">
@@ -284,10 +299,12 @@ export default {
       filas: [],
       //seleccion: 'radio1',
       opcion: [
-        { text: 'No', value: false },
-        { text: '-', value: '-' },       
-        { text: 'Si', value: true  },
-      ]
+        { text: 'No', value: 'rejected', variant: "outline-danger"},
+        { text: '-', value: 'pending', variant: "outline-warning" },       
+        { text: 'Si', value: 'approved', variant: "outline-success"  },
+      ],
+      monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
     };
   },
   beforeMount() {
@@ -332,24 +349,17 @@ export default {
           "estado": this.request.data.license.license_employees[i].ticket.status,
           "archivo": this.request.data.license.license_employees[i].ticket.image
         });
-        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "pending") ? '-' : (this.request.data.license.license_employees[i].ticket.status == "approved") ? true : false;
+        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "pending") ? 'pending' : (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'approved' : 'rejected';
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }
     },
 
-    approveTkt(row,event){
-      //alert(JSON.stringify(event));
-      //alert(row.item.id);
-      //alert(this.listApproveTkt[row.item.id]);
-      if(event === true || event === false){
+    approveTkt(row,event){      
+      //alert(event);
         let data = [];
-        let estadoActual = "";
-        let msjEstado = "";
-        estadoActual = (event == true) ? "approved" : "rejected";
-        msjEstado = (estadoActual == "approved" ) ? "Aprobado" : "Rechazado";
-        //alert(row.item.Tiquetes);
+        let msjEstado = (event == "approved" ) ? "Aprobado" : (event == "rejected" ) ? "Rechazado" : 'Pendiente';        
         data[0] = row.item.Tiquetes;
-        data[1] = {status:estadoActual};      
+        data[1] = {status:event};
 
         this.actSaveTktApproval(data).then(() =>{
                     this.actGetRequest(this.$route.params.id).then(() =>{
@@ -368,7 +378,7 @@ export default {
                     this.error.class = "is-invalid";
                     this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina: "+response;
                   });
-      }
+      //}
     },
 
     uploadTkt(row){
@@ -436,6 +446,13 @@ export default {
         this.showModal("Debe ingresar un comentario",0);
       }
     },
+    
+    formatDateShow(date){
+      var d = new Date(date);
+      var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
+      return datestring;
+    },
+    
     showModal(msj,flag) {
         this.msjModal = msj;
         this.flagPath = flag;
@@ -521,6 +538,19 @@ export default {
         cursor: pointer;
         display: inline-block;
         text-decoration: underline;
+      }
+      .button4 {
+        background: #99A6AF;
+        color: #ffffff;
+        border-radius: 8px;
+        height: 32px;
+        font-size: 16px;
+        text-align: left !important;   
+        padding-left: 5%;
+        padding-right: 5%;
+        &:hover {
+          background: darken(#99A6AF, 5);
+        }
       }
       .button2:hover {background: #eee;}
       .default {color: black;}         
