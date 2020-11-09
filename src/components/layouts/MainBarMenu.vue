@@ -14,10 +14,18 @@
         </router-link>
       </div>
 
-      <router-link to="/solicitudes" class="menu-button">
-        <span class="icon icon-table"></span>
-        <p class="mb-0 d-none d-lg-block">Solicitudes</p>
-      </router-link>
+      <div v-if="user.core_role_id == '5'">
+        <router-link to="/settle" class="menu-button">
+          <span class="icon icon-table"></span>
+          <p class="mb-0 d-none d-lg-block">Solicitudes</p>
+        </router-link>
+      </div>
+      <div v-else>
+        <router-link to="/solicitudes" class="menu-button">
+          <span class="icon icon-table"></span>
+          <p class="mb-0 d-none d-lg-block">Solicitudes</p>
+        </router-link>
+      </div>
       
       <router-link to="/dashboard" class="menu-button">
         <span class="icon icon-dashboard"></span>
