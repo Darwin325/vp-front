@@ -9,18 +9,7 @@
       <p class="title text-center mb-3"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
       <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
       <form @submit="validatePwd" onsubmit="return false" class="recovery-form w-100">
-        <div class="form-group mb-5">
-          <label for="inputCedula">Actual contraseña</label>
-          <input
-            type="password"
-            v-model="pwd"
-            class="form-control"
-            id="inputCedula"
-            aria-describedby="numberHelp"
-            required
-          />
-        </div>
-        <div class="form-group mb-5">
+        <div class="form-group mb-3 text-left">
           <label for="inputCedula">Nueva contraseña</label>
           <input
             type="password"
@@ -31,7 +20,7 @@
             required
           />
         </div>
-        <div class="form-group">
+        <div class="form-group text-left">
           <label for="inputPassword">Confirmar contraseña</label>
           <input
             type="password"
@@ -48,6 +37,31 @@
           Continuar
         </button>      
       </form>
+      <router-link to="/">
+        <button
+          type="button"
+          class="mt-5 btn btn-block btn-darkblue-1">
+          Cancelar
+        </button>
+      </router-link>
+      <div>
+        <b-modal 
+          ref="my-modal" 
+          hide-footer 
+          centered 
+          title="Atención al mensaje:"
+          no-close-on-backdrop
+          @hidden="hideModal">
+          <div class="d-block text-center">
+            <h3>{{this.msjModal}}</h3>
+          </div>
+          <b-button class="mt-3" variant="outline-danger"
+            block 
+            @click="hideModal">
+              Cerrar
+          </b-button>
+        </b-modal>
+      </div>
       <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
     </div>
   </div>
@@ -62,6 +76,7 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
+      msjModal: '',
       error: {
         flag: false,
         class: "", //is-invalid
@@ -74,7 +89,7 @@ export default {
   components: {},
   methods: {
     ...mapActions("modCore", [
-      "actAuthLogin",
+      "actPwdNew",
     ]),
 
     async validatePwd() {
@@ -82,7 +97,24 @@ export default {
 
       if(this.pwd == this.pwd2){
         if(this.pwd.length > 7){
-          alert('si');
+          
+          let data = {
+            'new_password': this.pwd
+          }
+
+          let response = await this.actPwdNew(data);
+
+          //alert(JSON.stringify(response));
+          
+          if(response.message == true){
+            this.showModal('La contraseña quedó actualizada',1);
+          }
+          else{
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "Error: "+response.message;
+          }
+
         }
         else{
           this.error.flag = true;
@@ -95,19 +127,19 @@ export default {
         this.error.class = "is-invalid";
         this.error.message = "Las contraseñas no coinciden, por favor rectificar";
       }
+    },
 
-
-      /*this.error.flag = false;
-      this.error.class = "";
-      let response = await this.actAuthLogin(this.login);
-      if (response != true) {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "Los datos ingresados no son correctos";
-      } else {
-        this.$router.push({ path: "/on-boarding" });
-      }*/
-    }
+    showModal(msj,flag) {
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs['my-modal'].show()
+    },
+    hideModal() {
+      this.$refs['my-modal'].hide()
+      if(this.flagPath == 1){
+        this.$router.push({ path: '/' });
+      }
+    },
   },
 };
 </script>

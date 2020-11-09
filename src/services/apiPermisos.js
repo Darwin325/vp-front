@@ -28,7 +28,9 @@ const uri = {
   getProfileUri: '/coreEmployees',
   saveSignatureUri: '/coreEmployees/signature',
   savePwdChangeUri: '/coreEmployees/password',
-  emailRecoveryUri: '/coreEmployees/forgot'
+  emailRecoveryUri: '/coreEmployees/forgot',
+  savePwdNewUri: '/coreEmployees/new_pass',
+  getSocietiesInfoURI: '/societies' // Valida si la sociedad puede realizar permisos por horas.
 }
 
 //all services of Permisos
@@ -66,6 +68,10 @@ export default {
 
   emailRecovery: async (email) => {
     return await AxiosPermisos.post(uri.emailRecoveryUri, true, email);
+  },
+
+  savePwdNew: async (data) => {
+    return await AxiosPermisos.post(uri.savePwdNewUri, true, data);
   },
 
   /* 
@@ -140,6 +146,10 @@ export default {
 
   getAvailability: async () => {
     return await AxiosPermisos.get(uri.getAvailabilityUri, true);
+  },
+
+  getSocietiesInfo: async (sharp_id) => {
+    return await AxiosPermisos.get(uri.getSocietiesInfoURI+'/'+sharp_id, true);
   },
   /* 
    *

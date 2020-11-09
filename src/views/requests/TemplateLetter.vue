@@ -8,6 +8,7 @@
             <div class="col-12">
               <img align="center" width="475" height="100" 
                 :src="serverPath+'/'+template.data.header_img"
+                @error="imageLoadError"
               >
             </div>
           </div>
@@ -49,11 +50,13 @@
             <div class="col-6">
               <img align="center" width="150" height="50" 
                 :src="serverPath+'/'+template.data.signature1"
+                @error="imageLoadError"
               >
             </div>
             <div class="col-6">
               <img align="center" width="150" height="50" 
                 :src="serverPath+'/'+template.data.signature2"
+                @error="imageLoadError"
               >
             </div>
           </div>
@@ -77,6 +80,7 @@
             <div class="col-12">
               <img align="center" width="475" height="100" 
               :src="serverPath+'/'+template.data.footer_img"
+              @error="imageLoadError"
               >
             </div>
           </div>
@@ -152,7 +156,11 @@ export default {
   methods: {
     ...mapActions("modEditLetter", [
       "actGetTemplate",
-    ]),   
+    ]),
+
+    imageLoadError(event) {
+      event.target.src = "";
+    }
   },
 };
 </script>

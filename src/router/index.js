@@ -61,6 +61,11 @@ import Help from '../views/help/homeHelp.vue'
 import Profile from '../views/login/profileAdmin.vue'
 
 /**
+ * Settle
+ */
+import Settle from '../views/settle/homeSettle.vue'
+
+/**
  * test
  */
 import Test from '../views/test.vue'
@@ -196,6 +201,15 @@ const routes = [
     path: '/profile',
     name: 'profile',
     component: Profile
+  },
+
+  /**
+   * Settle
+   */
+  {
+    path: '/settle',
+    name: 'settle',
+    component: Settle
   },
 
   /**

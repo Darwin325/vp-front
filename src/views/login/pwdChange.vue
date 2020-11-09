@@ -58,11 +58,24 @@
                 Volver
               </button>
           </router-link>
-          <small v-show="success.flag" class="alert-heading">                            
-            <b-alert show variant="success">
-              <strong>{{ success.message }}</strong>
-            </b-alert>
-          </small>
+          <div>
+            <b-modal 
+              ref="my-modal" 
+              hide-footer 
+              centered 
+              title="Atención al mensaje:"
+              no-close-on-backdrop
+              @hidden="hideModal">
+              <div class="d-block text-center">
+                <h3>{{this.msjModal}}</h3>
+              </div>
+              <b-button class="mt-3" variant="outline-danger"
+                block 
+                @click="hideModal">
+                  Cerrar
+              </b-button>
+            </b-modal>
+          </div>
           <small v-show="error.flag" class="alert-danger">
             {{ error.message }}
           </small>
@@ -88,11 +101,7 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
-      success: {
-        flag: false,
-        class: "", //is-valid
-        message: "",
-      },
+      
       error: {
         flag: false,
         class: "", //is-invalid
@@ -101,6 +110,7 @@ export default {
       pwdCurrent: '',
       pwd: '',
       pwd2: '',
+      msjModal: '',
     }
   },
   methods: {
@@ -120,24 +130,18 @@ export default {
               'new_password': this.pwd
             };
 
-            this.actPwdChange(data).then((response) =>{
-                if(response.status == '500'){
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "Error: "+response.message;
-                }
-                if(response.status == '200'){
-                  this.success.flag = true;
-                  this.success.class = "is-invalid";                  
-                  this.success.message = "La contraseña quedó actualizada";
-                }
-                //alert(JSON.stringify(response));
-              }).catch((response) => {
+            let response = await this.actPwdChange(data);
+            
+            if(response.status == '500'){
               this.error.flag = true;
               this.error.class = "is-invalid";
-              this.error.message = "No se pudo conectar al servicio: "+response;
-            });
-
+              this.error.message = "Error: "+response.message;
+            }
+            
+            if(response.status == '200'){
+              this.showModal('La contraseña quedó actualizada',1);
+            }
+            //alert(JSON.stringify(response));
           }
           else{
             this.error.flag = true;
@@ -155,20 +159,20 @@ export default {
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "Debe ingresar la contraseña actual";
+      }      
+    },
+
+    showModal(msj,flag) {
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs['my-modal'].show()
+    },
+    hideModal() {
+      this.$refs['my-modal'].hide()
+      if(this.flagPath == 1){
+        this.$router.push({ path: '/profile' });
       }
-
-
-      /*this.error.flag = false;
-      this.error.class = "";
-      let response = await this.actAuthLogin(this.login);
-      if (response != true) {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "Los datos ingresados no son correctos";
-      } else {
-        this.$router.push({ path: "/on-boarding" });
-      }*/
-    }
+    },
   },
 };
 </script>

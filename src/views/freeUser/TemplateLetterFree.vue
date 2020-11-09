@@ -10,6 +10,7 @@
             <div class="col-12">
               <img align="center" width="420" height="100" 
                 :src="serverPath+'/'+template.data.template.header_img"
+                @error="imageLoadError"
               >
             </div> 
           </div>
@@ -51,11 +52,13 @@
             <div class="col-6">
               <img align="center" width="150" height="50" 
                 :src="serverPath+'/'+template.data.template.signature1"
+                @error="imageLoadError"
               >
             </div>
             <div class="col-6">
               <img align="center" width="150" height="50" 
                 :src="serverPath+'/'+template.data.template.signature2"
+                @error="imageLoadError"
               >
             </div>
           </div>
@@ -79,6 +82,7 @@
             <div class="col-12">
               <img align="center" width="520" height="100" 
               :src="serverPath+'/'+template.data.template.footer_img"
+              @error="imageLoadError"
               >
             </div>
           </div>
@@ -87,7 +91,9 @@
             <div class="row layout-content container-fluid d-flex">
               <div class="col-12">
                   <img align="center" width="475" height="100" 
-                  :src="serverPath+'/'+this.bpSociety.header_img" alt="">
+                  :src="serverPath+'/'+this.bpSociety.header_img" 
+                  @error="imageLoadError"
+                  alt="">
                 </div>
               <p class="p3"><br>
               {{this.template.data.requested_by.city}}, {{template.data.request_date.substring(0,10)}} <br>
@@ -156,6 +162,7 @@
                 <div class="col-12">
                   <img align="center" width="475" height="100" 
                   :src="serverPath+'/'+this.bpSociety.footer_img"
+                  @error="imageLoadError"
                   >
                 </div>
             </div>
@@ -260,6 +267,11 @@ export default {
         }
       }
     },
+    
+    imageLoadError(event) {
+      event.target.src = "";
+    },
+
     uniq(a) {
       var seen = {};
       var out = [];

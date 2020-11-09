@@ -8,6 +8,7 @@ export default {
     onboarding: '',
     loadingOn: '',
     profile: '',
+    errorMsj: '',
   },
   getters: {
     getUser: state => {
@@ -54,6 +55,7 @@ export default {
       commit
     }, data) => {
       let response = await ApiPermisos.identification_access(data);
+      //console.log("response: "+JSON.stringify(response));
       if (response.error) {
         return response.error;
       }
@@ -101,6 +103,7 @@ export default {
     }, signature) => {      
       let response = await ApiPermisos.saveSignature(signature);
       if (response.error) {
+        commit('errorMsj', response);
         return response.error;
       }
       else{
@@ -114,11 +117,10 @@ export default {
     }, data) => {      
       let response = await ApiPermisos.savePwdChange(data);
       if (response.error) {
+        commit('errorMsj', response);
         return response.error;
       }
-      else{
-        return response;
-      }
+      return response;
     },
 
     // Email recuperar contraseña
@@ -127,11 +129,25 @@ export default {
     }, email) => {      
       let response = await ApiPermisos.emailRecovery(email);
       if (response.error) {
+        commit('errorMsj', response);
         return response.error;
       }
       else{
         return response;
       }
+    },
+
+    // Nueva contraseña
+    actPwdNew: async ({
+      commit
+    }, data) => {      
+      let response = await ApiPermisos.savePwdNew(data);
+      console.log("response: "+JSON.stringify(response));
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      return response;
     },
   },
 }

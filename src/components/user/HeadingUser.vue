@@ -22,10 +22,10 @@
                   <p class="name text-capitalize mb-0">Configurar perfil</p>
                 </router-link>
               </b-dropdown-item>
-              <b-dropdown-item>
-                <router-link to="/" class="menu-button">
+              <b-dropdown-item @click="closeSession">
+                <!--router-link to="/" class="menu-button"-->
                   <p class="name text-capitalize mb-0">Cerrar sesión</p>
-                </router-link>
+                <!--/router-link-->
               </b-dropdown-item>
             </b-dropdown>
             <!--p class="desc text-upercase mb-0">{{ user.position }}</p-->
@@ -44,7 +44,7 @@
 </template>
 
 <script>
-import { mapState } from "vuex";
+import { mapState, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 export default {
   serverPath: serverConfig.permisosURL,
@@ -58,6 +58,15 @@ export default {
   computed: {    
     ...mapState("modCore", ["user"]),
   },
+  methods:{
+    ...mapMutations("modCore", ["setUser"]),
+
+    closeSession(){
+      this.setUser('');
+      localStorage.setItem('token', '');
+      this.$router.push({ path: '/' });
+    }
+  }
 };
 </script>
 

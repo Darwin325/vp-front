@@ -68,6 +68,10 @@ export default {
 
     async validatePwd() {
 
+      let data = {
+              'email': this.email,             
+            };
+
       this.actEmailRecovery(data).then((response) =>{
                 if(response.status == '500'){
                   this.error.flag = true;
