@@ -83,14 +83,17 @@
                                 </div>
                                 <div class="row">
                                   <div class="col-4 ml-0 mb-md-2">
-                                    <p class="p2">
-                                      <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                        >
-                                        Solo un día de permiso
-                                    </p>
+                                    <label>
+                                      <p class="p2">
+                                        <input id="p-dia"
+                                          class="mycheck"
+                                          type="checkbox"
+                                          v-model="unDiaPermiso"
+                                          v-on:change="unDiaPermisoF"
+                                          >
+                                          Solo un día de permiso
+                                      </p>
+                                    </label>
                                   </div>
                                   <div class="col-4 mb-md-5">
                                     <b-form-datepicker
@@ -99,6 +102,7 @@
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
                                       placeholder="AAAA-DD-MM"
                                       required
+                                      @input="unDiaPermisoF"
                                       >
                                     </b-form-datepicker>                          
                                   </div>
@@ -274,7 +278,6 @@
                                       multiple
                                       :options="workers.data"
                                       v-model="colaboradores"
-                                      
                                     /><!-- @input="loadApprovers" -->
                                   </div>
                                   <div class="col-6 ml-0 mr-0 pl-0">
@@ -299,11 +302,10 @@
                                         </div>
                                         <div class="col-5 ml-0 mr-0 pl-0">
                                           <select 
-                                            v-model="approverSel[index]"
-                                            
-                                            class="custom-select mb-0">
-                                            
-                                            <option v-for="aprobador in workers.approvers"     :key="aprobador.id" :value="aprobador.id">
+                                            v-model="approverSel[index]"                                            
+                                            class="custom-select mb-0">                                            
+                                            <option v-for="aprobador in workers.approvers" 
+                                              :key="aprobador.id" :value="aprobador.id">
                                               {{ aprobador.name }}
                                             </option>
                                           </select>
@@ -563,7 +565,7 @@ export default {
           });
           //alert(JSON.stringify(approverSel2));
           //Valida que todos los colaboradores tengan seleccionado un Aprobador
-          if(approverSel2.length == this.colaboradores.length){
+          if(approverSel2.length >= this.colaboradores.length){
 
             let horaini = (this.startHour) ? this.startHour.split(':') : null;
             let horafin = (this.endHour) ? this.endHour.split(':') : null; 
@@ -613,6 +615,11 @@ export default {
       else{
         this.showModal('La fecha Inicial no puede ser menor a la fecha Final.',0);
       }
+    },
+
+    unDiaPermisoF(){
+      //alert(this.unDiaPermiso);
+      this.fechaFin = (this.unDiaPermiso === true) ? this.fechaIni : this.fechaFin;
     },
 
     loadApprovers(data){

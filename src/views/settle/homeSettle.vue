@@ -1,107 +1,123 @@
 <template>
   <div id="page-Settle" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid">      
-      <h2 class="mt-0 mt-md-3 mt-lg-4">Nuevo Derecho de Petición</h2>
-      <div class="row">
-        <div class="col-6 col-md-3 col-lg-6 col-xl-6">
-          
-          <form id="file-upload-form" class="uploader">
-            <input id="file-upload" type="file" name="fileUpload" accept="image/*" />
-
-            <label for="file-upload" id="file-drag">
-              <img id="file-image" src="#" alt="Preview" class="hidden">
-              <div id="start">
-                <i class="fa fa-download" aria-hidden="true"></i>
-                <div>Select a file or drag here</div>
-                <div id="notimage" class="hidden">Please select an image</div>
-                <span id="file-upload-btn" class="btn btn-primary">Select a file</span>
-              </div>
-              <div id="response" class="hidden">
-                <div id="messages"></div>
-                <progress class="progress" id="file-progress" value="0">
-                  <span>0</span>%
-                </progress>
-              </div>
-            </label>
-          </form>
-
-        </div>
-        <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-          <!-- .col -->
-          <div class="col-12 col-md-0 text-left text-lg-right">
-            <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
-              <label for="filter d-block">Busca tu pregunta o palabras clave</label>
-              <div class="cont-input d-flex">
-                <input
-                  type="text"
-                  class="input-text"
-                  v-model="datatable.filter"
-                  placeholder="Introduce tu búsqueda..."
-                  @keydown="$event.stopImmediatePropagation()"
-                />
-                <button class="d-flex align-items-center px-3">
-                  <span>Buscar</span>
-                  <span class="icon icon-search ml-3"></span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <!-- .col -->
-          <!-- .row -->
-          <div class="data-table row mt-5 mt-md-5">
-            <div class="col-12">
-              <!--div v-if="loading" id="loader"></div-->
-              <div class="table-responsive">
-                <datatable
-                  :columns="datatable.columns"
-                  :data="datatable.rows"
-                  :filter="datatable.filter"
-                  :per-page="datatable.perPage"
-                  :page="datatable.page"
-                  sort="id:desc"
-                >
-                  <template scope="{ row, columns }">
-                    <tr @click="funcion(row)">
-                      <template>
-                        <datatable-cell v-for="(column, j) in columns" 
-                          :key="j" 
-                          :column="column" 
-                          :row="row">
-                        </datatable-cell>
-                      </template>
-                    </tr>
-                  </template>
-                </datatable>
-                <div class="col-12 col-md-6 cont-pagintation">
-                  <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
+    <div class="layout-content container-fluid div1">
+      <HeadingUser />
+        <div class="layout-content container-fluid">
+          <div class="row">
+            <div class="col-4">
+              <h2 class="mt-0 mt-md-3 mt-lg-4">Nuevo Derecho de Petición</h2>
+              <form id="file-upload-form">
+                <div class="file-upload-img">
+                    <input 
+                      type="file"
+                      id="fileDocu"
+                      @change="fileSelected"
+                    />               
+                    <span v-if="!nameFile">
+                      <img src="@/assets/images/settler/uploadFile.jpg" />
+                    </span>
+                    <span v-else style="display:table; margin:0 auto;">
+                      <p class="p3"><b>{{ nameFile }}</b></p>
+                    </span>
                 </div>
+              </form>
+              <div class="mt-5">
+                <h3 class="mt-0 mt-md-3 mt-lg-4">Categoría</h3>
+                <select 
+                  v-model="ctgoria"
+                  required
+                  class="custom-select mb-3"
+                  >
+                  <option value="">--Selecciona una Categoría--</option>
+                  <option value="1">Disciplinario</option>
+                  <option value="2">Normativo</option>              
+                </select>
+              </div>
+              <div class="mt-5" align="center">
+                <button type="submit" class="button2">
+                  <!--img class="logoImg" src="@/assets/images/icons/upWhite.svg"-->
+                  Cargar
+                </button>
+              </div> 
+            </div>
 
-                <div class="cont-no-data" v-show="datatable.rows.length <= 0">
-                  <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
-                    <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
+            <div class="col-8">
+              <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
+              <!-- .col -->
+              <div class="col-12 col-md-0 text-left text-lg-right">
+                <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
+                  <label for="filter d-block">Busca tu pregunta o palabras clave</label>
+                  <div class="cont-input d-flex">
+                    <input
+                      type="text"
+                      class="input-text"
+                      v-model="datatable.filter"
+                      placeholder="Introduce tu búsqueda..."
+                      @keydown="$event.stopImmediatePropagation()"
+                    />
+                    <button class="d-flex align-items-center px-3">
+                      <span>Buscar</span>
+                      <span class="icon icon-search ml-3"></span>
+                    </button>
                   </div>
                 </div>
               </div>
-            </div>
-            <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
-            <!-- .col-12 -->
-            <div class="col-12 col-md-6 text-left cont-pagintation">
-              <p
-                class="text-1"
-              >Mostrando {{datatable.page}} - {{datatable.perPage}} de {{countAllDemands}} Solicitudes</p>
-            </div>
-            <!-- .col -->
-            <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
-              <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
-            </div>
-          </div>      
-          <!-- .row -->
-          <div class="mb-menu"></div>
-        </div>        
-      </div>
-      
-      <!-- .layout-content -->
+              <!-- .col -->
+              <!-- .row -->
+              <div class="data-table row mt-5 mt-md-5">
+                <div class="col-12">
+                  <!--div v-if="loading" id="loader"></div-->
+                  <div class="table-responsive">
+                    <datatable
+                      :columns="datatable.columns"
+                      :data="datatable.rows"
+                      :filter="datatable.filter"
+                      :per-page="datatable.perPage"
+                      :page="datatable.page"
+                      sort="id:desc"
+                    >
+                      <template scope="{ row, columns }">
+                        <tr @click="funcion(row)">
+                          <template>
+                            <datatable-cell v-for="(column, j) in columns" 
+                              :key="j" 
+                              :column="column" 
+                              :row="row">
+                            </datatable-cell>
+                          </template>
+                        </tr>
+                      </template>
+                    </datatable>
+                    <div class="col-12 col-md-6 cont-pagintation">
+                      <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
+                    </div>
+
+                    <div class="cont-no-data" v-show="datatable.rows.length <= 0">
+                      <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
+                        <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
+                <!-- .col-12 -->
+                <div class="col-12 col-md-6 text-left cont-pagintation">
+                  <p
+                    class="text-1"
+                  >Mostrando {{datatable.page}} - {{datatable.perPage}} de {{countAllDemands}} Solicitudes</p>
+                </div>
+                <!-- .col -->
+                <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
+                  <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
+                </div>
+              </div>      
+              <!-- .row -->
+              <div class="mb-menu"></div>
+            </div>        
+          </div>
+          <!-- .layout-content -->
+        </div>
     </div>
   </div>
   <!-- #page-alldemands -->
@@ -109,6 +125,7 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -116,6 +133,7 @@ export default {
   name: "Settle",
   components: {
     MainBarMenu,
+    HeadingUser,
   },
   data() {
     return {
@@ -125,6 +143,8 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      nameFile: '',
+      ctgoria: '',
       cont: 0,
       faqDetail: [],
       datatable: {
@@ -187,6 +207,12 @@ export default {
     ...mapActions("modRequest", [
       "actGetFaq"
     ]),
+
+    fileSelected() {
+      const dato = document.querySelector('#fileDocu');
+      this.nameFile = dato.files[0].name;
+      //alert(this.header_img)
+    },
 
     loadRows(){      
       for(let i=0; i<this.faq.data.length; i++){
@@ -269,146 +295,26 @@ export default {
     }
   }
 
-  .uploader {
-    display: block;
-    clear: both;
-    margin: 0 auto;
-    width: 100%;
-    max-width: 600px;
-
-    label {
-      float: left;
-      clear: both;
-      width: 100%;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      background: #fff;
-      border-radius: 7px;
-      border: 3px solid #eee;
-      transition: all .2s ease;
-      user-select: none;
-
-      &:hover {
-        border-color: #eee;
-      }
-      &.hover {
-        border: 3px solid #eee;
-        box-shadow: inset 0 0 0 6px #eee;
-        
-        #start {
-          i.fa {
-            transform: scale(0.8);
-            opacity: 0.3;
-          }
-        }
-      }
-    }
-
-    #start {
-      float: left;
-      clear: both;
-      width: 100%;
-      &.hidden {
-        display: none;
-      }
-      i.fa {
-        font-size: 50px;
-        margin-bottom: 1rem;
-        transition: all .2s ease-in-out;
-      }
-    }
-    #response {
-      float: left;
-      clear: both;
-      width: 100%;
-      &.hidden {
-        display: none;
-      }
-      #messages {
-        margin-bottom: .5rem;
-      }
-    }
-
-    #file-image {
-      display: inline;
-      margin: 0 auto .5rem auto;
-      width: auto;
-      height: auto;
-      max-width: 180px;
-      &.hidden {
-        display: none;
-      }
-    }
-    
-    #notimage {
-      display: block;
-      float: left;
-      clear: both;
-      width: 100%;
-      &.hidden {
-        display: none;
-      }
-    }
-
-    progress,
-    .progress {
-      // appearance: none;
-      display: inline;
-      clear: both;
-      margin: 0 auto;
-      width: 100%;
-      max-width: 180px;
-      height: 8px;
-      border: 0;
-      border-radius: 4px;
-      background-color: #eee;
-      overflow: hidden;
-    }
-
-    .progress[value]::-webkit-progress-bar {
-      border-radius: 4px;
-      background-color: #eee;
-    }
-
-    .progress[value]::-webkit-progress-value {
-      background: linear-gradient(to right, darken(#eee,8%) 0%, #eee 50%);
-      border-radius: 4px; 
-    }
-    .progress[value]::-moz-progress-bar {
-      background: linear-gradient(to right, darken(#eee,8%) 0%, #eee 50%);
-      border-radius: 4px; 
-    }
-
-    input[type="file"] {
-      display: none;
-    }
-
-    div {
-      margin: 0 0 .5rem 0;
-      color: #f3f3f3;
-    }
-    .btn {
-      display: inline-block;
-      margin: .5rem .5rem 1rem .5rem;
-      clear: both;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
-      text-transform: initial;
-      border: none;
-      border-radius: .2rem;
-      outline: none;
-      padding: 0 1rem;
-      height: 36px;
-      line-height: 36px;
-      color: #fff;
-      transition: all 0.2s ease-in-out;
-      box-sizing: border-box;
-      background: #eee;
-      border-color: #eee ;
-      cursor: pointer;
-    }
+  .file-upload-img{
+    width:360px;
+    height:200px;
+    border-style: dashed;
+    text-align: center;
+    display: flex;
+    align-items: center;
+  }
+  .file-upload-img img{
+      width:100%;
+      height:100%;
+  }
+  input[type="file"]{
+      opacity:0;
+      filter:alpha(opacity=0);
+      display:block;
+      width:360px;
+      height:200px;
+      position:absolute;
+      cursor:pointer;
   }
 
 
@@ -424,6 +330,22 @@ export default {
     padding-right: 5%;
     &:hover {
       background: darken(#cddce6, 5);
+    }
+  }
+  .button2 {
+    background: #8d9092;
+    color: #ffffff;
+    border-color: #8d9092;
+    font-family: "Poppins";
+    border-radius: 100px;
+    height: 42px;
+    width: 220px;
+    font-size: 14px;
+    text-align: center !important;  
+    padding-left: 2%;
+    padding-right: 2%;
+    &:hover {
+      background: darken(#7a7c7e, 5);
     }
   }
   /*.div1 {

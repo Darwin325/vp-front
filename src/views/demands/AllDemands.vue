@@ -128,6 +128,14 @@
                         </tr>
                         <tr>
                           <th class="td4">
+                            <a :href="serverPath+'/LaborUnionLicensesExport'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte por sindicatos</u>
+                            </a><br>
+                            <a :href="serverPath+'/SiteLicensesExport'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte por Sites</u>
+                            </a><br>
                             <a :href="serverPath+'/licensesExport/'">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por solicitudes</u>
@@ -568,7 +576,7 @@ export default {
     font-weight: normal;
     font-style: normal;
     font-size: 13px;
-    line-height: 80px;
+    line-height: 40px;
     //width: 50px;
     text-align: center;
     padding-left: 4%;
@@ -584,7 +592,7 @@ export default {
     padding-left: 1%;
     padding-right: 1%;
     width: 100px;
-    text-align: center;
+    text-align: left;
   }
   .p2 {
     font-family: "Open Sans";

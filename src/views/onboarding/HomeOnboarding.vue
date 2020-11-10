@@ -27,14 +27,14 @@
                 <div class="row">
                   <div class="col-lg-6 text-center">
                     <img
-                      :src="serverPath+'/'+this.onboarding.data[0].image"
+                      :src="serverPath+'/'+this.onboardingData[0].image"
                       alt="user print"
                       class="mb-4 mb-md-0"
                     />
                   </div>
                   <div class="col-lg-6">
-                    <h2 class="mb-5">{{this.onboarding.data[0].title}}</h2>
-                    <p>{{this.onboarding.data[0].text}}</p>
+                    <h2 class="mb-5">{{this.onboardingData[0].title}}</h2>
+                    <p>{{this.onboardingData[0].text}}</p>
                     <button @click="next()" class="btn-darkblue-1 px-5 py-2 mt-3 mt-md-5">Siguiente</button>
                   </div>
                 </div>
@@ -43,14 +43,14 @@
                 <div class="row">
                   <div class="col-lg-6 text-center">
                     <img
-                      :src="serverPath+'/'+this.onboarding.data[1].image"
+                      :src="serverPath+'/'+this.onboardingData[1].image"
                       alt="user table"
                       class="mb-4 mb-md-0"
                     />
                   </div>
                   <div class="col-lg-6">
-                    <h2 class="mb-5">{{this.onboarding.data[1].title}}</h2>
-                    <p>{{this.onboarding.data[1].text}}</p>
+                    <h2 class="mb-5">{{this.onboardingData[1].title}}</h2>
+                    <p>{{this.onboardingData[1].text}}</p>
                     <button @click="next()" class="btn-darkblue-1 px-5 py-2 mt-3 mt-md-5">Siguiente</button>
                   </div>
                 </div>
@@ -59,14 +59,14 @@
                 <div class="row">
                   <div class="col-lg-6 text-center">
                     <img
-                      :src="serverPath+'/'+this.onboarding.data[2].image"
+                      :src="serverPath+'/'+this.onboardingData[2].image"
                       alt="user print"
                       class="mb-4 mb-md-0"
                     />
                   </div>
                   <div class="col-lg-6">                    
-                    <h2 class="mb-5">{{this.onboarding.data[2].text}}</h2>
-                    <p>{{this.onboarding.data[2].text}}</p>
+                    <h2 class="mb-5">{{this.onboardingData[2].text}}</h2>
+                    <p>{{this.onboardingData[2].text}}</p>
                     <div class="mt-3 mt-md-5 mb-3">
                       <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
                     </div>
@@ -148,6 +148,7 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      onboardingData: [],
       flickityOptions: {
         initialIndex: 0,
         prevNextButtons: false,
@@ -157,8 +158,15 @@ export default {
       },
     };
   },
-  beforeMount() {     
-    this.actGetOnboarding(this.user.core_role_id);
+  beforeMount() {      // this.user.core_role_id
+    this.actGetOnboarding(4).then(() =>{
+                   this.onboardingData = this.onboarding.data;
+                })
+                .catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "No se pudo conectar al servicio: error: "+response;
+                });
   },
 
   computed: {    

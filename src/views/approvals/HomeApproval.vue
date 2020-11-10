@@ -200,6 +200,15 @@
                           </div>
                         </div>
                         <div class="row">
+                          <div class="col-12 text-center">                                    
+                            <small v-show="cityValidation == true">
+                              <b-alert show variant="warning">
+                                Recuerda gestionar los traslados terrestres para los colaboradores de Tocancipá.
+                              </b-alert>
+                            </small>
+                          </div>
+                        </div>
+                        <div class="row">
                           <div class="col-12 pt-5" align="center">
                             <router-link to="/solicitudes">
                               <button class="button2">                              
@@ -274,6 +283,7 @@ export default {
         class: "", //is-valid
         message: "",
       },
+      cityValidation: false,
       keyComponent: 0,
       tktsValidate:"",
       bp: '',
@@ -349,6 +359,9 @@ export default {
           "estado": this.request.data.license.license_employees[i].ticket.status,
           "archivo": this.request.data.license.license_employees[i].ticket.image
         });
+        if(this.request.data.license.license_employees[i].ticket.origin == "Tocancipá"){
+          this.cityValidation = true;
+        }
         this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "pending") ? 'pending' : (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'approved' : 'rejected';
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
       }

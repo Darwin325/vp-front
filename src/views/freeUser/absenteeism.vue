@@ -3,12 +3,20 @@
     <!--MainBarMenu /-->
     <div class="layout-content container-fluid">
       <!--HeadingUser/-->
+      <div class="row">
+        <div class="col-12 pt-1" align="left">
+          <router-link :to="'/inforequest/'+this.$route.params.id+'/'+this.$route.params.cc">
+            <b-button variant="light">
+              &lt;&lt;&lt;--- Volver atras
+            </b-button>
+          </router-link>
+        </div>
+      </div>
       <div class="page-request py-3">        
         <div class="container">
           <p class="title-3 mb-0">FORMATO DE AUSENTISMO</p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              
               <div class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
                 <!-- .cont-title -->
                 <form                  
@@ -33,10 +41,11 @@
                                     <p class="p1">Ciudad</p>
                                   </div>
                                   <div class="col-9">
-                                    <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.city"
+                                      readonly = true
+                                    >
                                   </div>
                                 </div>
                                 <div class="row">
@@ -44,14 +53,11 @@
                                     <p class="p1">Fecha</p>
                                   </div>
                                   <div class="col-9">
-                                    <b-form-datepicker
-                                      v-model="fechaIni" 
-                                      class="mb-2"
-                                      :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
-                                      placeholder="AAAA-DD-MM"
-                                      required
-                                      >
-                                    </b-form-datepicker>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.date"
+                                      readonly = true
+                                    >
                                   </div>
                                 </div>
                                 <div class="row">
@@ -59,10 +65,11 @@
                                     <p class="p1">Nombre</p>
                                   </div>
                                   <div class="col-9">
-                                    <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.name"
+                                      readonly = true
+                                    >
                                   </div>
                                 </div>
                                 <div class="row">
@@ -70,10 +77,11 @@
                                     <p class="p1">Vicepresidencia</p>
                                   </div>
                                   <div class="col-9">
-                                    <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.vice_presidency"
+                                      readonly = true
+                                    >
                                   </div>
                                 </div>
                                 <div class="row">
@@ -81,10 +89,11 @@
                                     <p class="p1">División</p>
                                   </div>
                                   <div class="col-9">
-                                    <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.division"
+                                      readonly = true
+                                    >
                                   </div>
                                 </div>
                                 <div class="row">
@@ -92,10 +101,11 @@
                                     <p class="p1">Código SAP</p>
                                   </div>
                                   <div class="col-9">
-                                    <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.sap"
+                                      readonly = true
+                                    >
                                   </div>
                                 </div>
                                 <div class="row">
@@ -103,10 +113,11 @@
                                     <p class="p1">Cedula:</p>
                                   </div>
                                   <div class="col-9">
-                                    <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.cc"
+                                      readonly = true
+                                    >
                                   </div>
                                 </div>
                               <!--/b-card-text-->
@@ -131,9 +142,9 @@
                                   <div class="col-1">
                                     <input id="p-dia" 
                                       class="mycheck" 
-                                      type="checkbox" 
-                                      v-model="unDiaPermiso"
+                                      type="checkbox"                                       
                                       checked = true
+                                      disabled = true
                                     >
                                   </div>
                                   <div class="col-5">
@@ -166,23 +177,21 @@
                                     <p class="p1">Fecha inicio</p>
                                   </div>
                                   <div class="col-3">
-                                    <b-form-datepicker
-                                      v-model="fechaIni" 
-                                      class="mb-2"
-                                      :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
-                                      placeholder="AAAA-DD-MM"
-                                      required
-                                      >
-                                    </b-form-datepicker>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.start_date"
+                                      readonly = true
+                                    >
                                   </div>
                                   <div class="col-3">
                                     <p class="p1">Hora inicio</p>
                                   </div>
                                   <div class="col-3">
-                                    <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.start_hour"
+                                      readonly = true
+                                    >
                                   </div>
                                 </div>
                                 <div class="row">
@@ -190,28 +199,26 @@
                                     <p class="p1">Fecha fin</p>
                                   </div>
                                   <div class="col-3">
-                                    <b-form-datepicker
-                                      v-model="fechaIni" 
-                                      class="mb-2"
-                                      :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
-                                      placeholder="AAAA-DD-MM"
-                                      required
-                                      >
-                                    </b-form-datepicker>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.end_date"
+                                      readonly = true
+                                    >
                                   </div>
                                   <div class="col-3">
                                     <p class="p1">Hora fin</p>
                                   </div>
                                   <div class="col-3">
-                                    <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>
+                                    <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.end_hour"
+                                      readonly = true
+                                    >
                                   </div>
                                 </div>
                                 <div class="row">
                                   <div class="col-12 mb-md-5">
-                                    <textarea class="form-control" v-model="infoAdicional" placeholder="Observaciones (Registre aquí lo que usted o su jefe consideren adicional a la información ya suministrada)" rows="10"></textarea>
+                                    <textarea class="form-control" v-model="observaciones" placeholder="Observaciones (Registre aquí lo que usted o su jefe consideren adicional a la información ya suministrada)" rows="10"></textarea>
                                   </div>                            
                                 </div>                          
                               </b-card-text>                  
@@ -235,10 +242,11 @@
                                 <div class="row">
                                   <div class="col-1">
                                     <input id="p-dia" 
-                                        class="mycheck" 
-                                        type="checkbox" 
-                                        v-model="unDiaPermiso"                                        
-                                      >
+                                      class="mycheck" 
+                                      type="checkbox"                                       
+                                      checked = true
+                                      disabled = true
+                                    >
                                   </div>
                                   <div class="col-4">
                                     <p class="p1">Otros</p>
@@ -271,10 +279,11 @@
                                   </div>
                                   <div class="col-9">
                                     <p class="p2">
-                                      <input type="text"
-                                    v-model="motivoPermiso"                                    
-                                    class="form-control"
-                                    required>                                      
+                                      <input type="text"                                    
+                                      class="form-control"
+                                      :value="this.ausentismo.boss"
+                                      readonly = true
+                                    >
                                     </p>
                                   </div>
                                 </div>
@@ -295,16 +304,8 @@
                             </b-card-body>
                           </b-collapse>
                         </b-card>
-                        <div class="row">
-                          <div class="col-6 pt-5" align="center">
-                            <router-link :to="'/inforequest/'+this.$route.params.id+'/'+this.$route.params.cc">  
-                              <button class="button2">
-                                  <img class="img1" src="@/assets/images/icons/exitWhite.svg">
-                                Volver
-                              </button>
-                            </router-link>
-                          </div>
-                          <div class="col-6 pt-5" align="center">
+                        <div class="row">                          
+                          <div class="col-12 pt-5" align="center">
                             <button type="submit" class="button2">
                             <img class="logoImg" src="@/assets/images/icons/sendM.svg">
                             Guardar formato
@@ -328,7 +329,10 @@
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <FormatAbsentismo>
+              <FormatAbsentismo
+              :ausentismo = "this.ausentismo" 
+              :observaciones = "this.observaciones"
+              >
               </FormatAbsentismo>
             </div>
           <!-- .col -->
@@ -344,7 +348,7 @@
 
 <script>
 import FormatAbsentismo from "./formatAbsentismos.vue";
-//import { mapActions, mapState } from "vuex";
+import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -365,52 +369,33 @@ export default {
         class: "", //is-invalid
         message: "",
       },
-      bp: '',
-      msjModal: '',
-      flagPath: 0,
-      unDiaPermiso: '',
-      fechaIni: null,
-      fechaFin: '',
-      motivoPermiso: '',
-      ciudadActividad: '',      
-      colaboradores: [],
-      colaborador: [],      
-      horaIda: '6am',
-      horaRegreso: '6pm',
-      ticket: false,
-      type: 'Nacional',
-      viaticos: false,
-      infoAdicional: '',
-      trabajadores: [],
-      aprobadores: [],
-      approverSel: [],      
+      ausentismo: [],
+      observaciones: '',
     };
   },
   beforeMount() {
-    /*this.actGetAvailability().then(() =>{
-        if(this.availability.message === true){
-          this.actGetBP();
-          this.actGetWorkers(this.user.labor_union_admin_id);
-        }
-        else{
-          this.flagPath = 1;
-          this.$refs['my-modal-availability'].show();
-        }
+    let data = [];
+
+    data[0] = this.$route.params.id;
+    data[1] = this.$route.params.cc;
+
+    this.actGetAbsenteeism(data).then(() =>{
+        this.ausentismo = this.absenteeism.data;
       }).catch((response) => {
               this.error.flag = true;
               this.error.class = "is-invalid";
               this.error.message = "No se pudo conectar al servicio: "+response;
-            });*/
-  },  
-  /*mounted: function(){
-    this.$nextTick(function () {
-      this.colaboradores[this.indexGlobal]['approvers'] = this.approvers.data;
-    })
-    return this.colaboradores;
-  },*/
+            });
+  },
+  computed: {    
+    ...mapState("modRequest",["absenteeism"]),
+  },
 
-  
-  methods:{    
+  methods:{
+    ...mapActions("modRequest", [
+      "actGetAbsenteeism",
+    ]),
+
     formatDate(date) {
       var d = new Date(date),
       month = '' + (d.getMonth() + 1),

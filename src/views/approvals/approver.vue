@@ -138,6 +138,7 @@
                                             placeholder="Escribe el motivo..." 
                                             class="form-control"
                                             maxlength="40"
+                                            value=""
                                             required>
                                         </td>
                                       </tr>
@@ -466,7 +467,24 @@ export default {
             
     },
 
-    approvalDates (){
+    approvalDates(){     
+      //Object.keys(this.reason).length ==
+      // Controla que se hayan ingresado todas las razones de rechazo
+      let validation = 0;
+      this.approvals.forEach(worker => {
+        if(worker.status == 'rejected'){
+          if(typeof this.reason[worker.sharp_id] === 'undefined'){
+            validation += 1;
+          }
+        }
+      });
+
+      if(validation > 0){
+        this.showModal("Debe ingresar todos las razones de rechazo",0);
+        return false;
+      }
+
+      // Crea estructura de razones para enviar al servicio
       this.employees.forEach(worker => {
         if(this.reason[worker.sharp_id]){
           this.reasons.push({
@@ -482,9 +500,7 @@ export default {
                   'status': this.approvals,
                   'reasons': this.reasons
                 };
-      //alert(JSON.stringify(data));
-
-      //Envia informacion al servicio
+      //alert(JSON.stringify(data));      
       this.actSaveApproval(data).then(() =>{
                   this.keyComponent += 1;
                   this.showModal("Las fechas quedaron actualizadas en el sistema, por favor revisar la carta",0);
