@@ -21,6 +21,7 @@ export default {
     faq: [],
     availability: [],
     societiesHours: "",
+    absenteeism: [],
   },
   getters: {     
   },
@@ -60,6 +61,9 @@ export default {
     },
     setSocietiesHours: (state, societiesHours) => {
       state.societiesHours = societiesHours;
+    },
+    setAbsenteeisms: (state, absenteeism) => {
+      state.absenteeism = absenteeism;
     },
   },
   actions: {
@@ -277,6 +281,23 @@ export default {
             return response.error;
         }
         commit('setSocietiesHours', response);
+        return true;
+    },
+
+    //Trae la informacion del free user (usuario sin credenciales)
+    actGetAbsenteeism: async ({
+      commit
+    }, data) => {
+        //console.log(data);
+        //commit('setLoading', true); // Start loading
+        let response = await ApiPermisos.getAbsenteeism(data);
+        //commit('setLoading', false); // End loading
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setAbsenteeisms', response);
+        }
         return true;
     },
   },

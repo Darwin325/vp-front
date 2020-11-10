@@ -2,20 +2,21 @@
   <div id="page-inforeq" class="d-flex">
     <!--MainBarMenu /-->
     <div class="layout-content container-fluid">
-      <!--HeadingUser /-->      
-      <div class="page-inforeq py-3">
+      <!--HeadingUser /-->
+      <div class="row">
+        <div class="col-12 pt-1" align="left">
+          <router-link :to="'/freeuser/'+this.$route.params.cc">  
+            <b-button variant="light">
+              &lt;&lt;&lt;--- Volver atras
+            </b-button>
+          </router-link>
+        </div>
+      </div>
+      <div class="page-inforeq py-3">        
         <div class="container">          
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="row">
-                    <div class="col-12 pt-1" align="left">
-                      <router-link :to="'/freeuser/'+this.$route.params.cc">  
-                        <button class="button2">
-                          Volver atras
-                        </button>
-                      </router-link>
-                    </div>
-                  </div>
+              
               <p class="title-3 mb-0">SOLICITUD DE PERMISOS SINDICAL - {{this.$route.params.id}}</p>
               <div class="cont-inforeq-text d-flex flex-column justify-content-around mt-0 mt-md-1">
               <!-- .cont-title> -->
@@ -114,7 +115,7 @@
                   </div>
                   <div class="row">
                     <div class="col-12 mb-md-5">
-                      <router-link :to="'/absenteeism/'+this.$route.params.id+'/'+this.$route.params.cc" class="menu-button">
+                      <router-link :to="'/absenteeism/'+this.$route.params.id+'/'+this.sharp_id" class="menu-button">
                         <p class="title-3 text-left">
                           <b>+Añadir formato para reporte de ausentismo</b>
                         </p>
@@ -216,9 +217,9 @@ export default {
               this.statusSolicitud = 'Aprobado';
               this.iconSol = "circle-check.svg";
                 let cont2 = 0;
-                for(let i=0; i<this.requestFree.data.license.license_employees.length; i++){                  
-                  if(this.requestFree.data.license.license_employees[i].core_employee.cc == this.$route.params.cc){
-                    if(this.requestFree.data.license.license_employees[i].ticket.status == 'approved'){
+                for(let i=0; i<this.requestFree.data.license_employees.length; i++){                  
+                  if(this.requestFree.data.license_employees[i].core_employee.cc == this.$route.params.cc){
+                    if(this.requestFree.data.license_employees[i].ticket.status == 'approved'){
                       this.statusTicket = 'Aprobado';
                       this.iconTkt = "circle-check.svg";
                       cont2 = 1;
@@ -227,8 +228,8 @@ export default {
                       this.statusTicket = 'No Aprobado';
                       this.iconTkt = "circle-clock.svg";
                     }
-                    this.tktFile = this.requestFree.data.license.license_employees[i].ticket.image;
-                    this.sharp_id = this.requestFree.data.license.license_employees[i].core_employee.sharp_id;
+                    this.tktFile = this.requestFree.data.license_employees[i].ticket.image;
+                    this.sharp_id = this.requestFree.data.license_employees[i].core_employee.sharp_id;
                   }
                 }
                 }).catch((response) => {
@@ -369,6 +370,14 @@ export default {
           background: darken(#ffffff, 5);
         }
   }
+  .button4 {
+        -webkit-appearance: button;
+    -moz-appearance: button;
+    appearance: button;
+
+    text-decoration: none;
+    color: initial;
+  }  
   .p2 {
           font-family: "Open Sans";
           font-style: normal;

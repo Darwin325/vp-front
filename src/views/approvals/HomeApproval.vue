@@ -202,7 +202,7 @@
                         <div class="row">
                           <div class="col-12 text-center">                                    
                             <small v-show="cityValidation == true">
-                              <b-alert show variant="danger">
+                              <b-alert show variant="warning">
                                 Recuerda gestionar los traslados terrestres para los colaboradores de Tocancipá.
                               </b-alert>
                             </small>

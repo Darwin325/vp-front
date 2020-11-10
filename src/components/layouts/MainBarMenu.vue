@@ -43,11 +43,11 @@
           <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
         </router-link>
       </div>
-      <div v-if="user.core_role_id == '1'">
+      <!--div v-if="user.core_role_id == '1'">
         <router-link to="/settle" class="menu-button">
           <p class="mb-0 d-none d-lg-block">Radicación</p>
         </router-link>
-      </div>
+      </div-->
       <footer class="w-100 position-absolute d-none d-lg-block">
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
       </footer>

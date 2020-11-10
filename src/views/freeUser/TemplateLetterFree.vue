@@ -6,100 +6,100 @@
         <div class="container"  style="border:1px solid #cecece;">
           <b-tabs content-class="mt-3">
           <b-tab title="Permiso">
-          <div class="row">
-            <div class="col-12">
-              <img align="center" width="420" height="100" 
-                :src="serverPath+'/'+template.data.template.header_img"
-                @error="imageLoadError"
-              >
-            </div> 
-          </div>
-          <div class="row">
-            <div class="col-12">
-              <p class="p3"><br>
-                {{this.template.data.requested_by.city}}, {{template.data.request_date.substring(0,10)}}<br>
-                Sres.<br>
-                Bavaria S.A<br>                
-                <b class="p1">{{template.data.bp_name}}</b><br>
-                <i>Business Partner</i><br>
-                <br>
-                Ref: Permisos Sindicales<br>
-                <br>
-                Cordial saludo,<br>
-                <b class="p1">{{template.data.requested_by.name}}, {{template.data.requested_by.position}} del {{template.data.requested_by.labor_union}}</b>, me dirijo a 
-                ustedes para informarles entre los días<b class="p1"> {{template.data.start_date}} al {{template.data.end_date}}</b> con motivo de
-                <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
-                los siguientes socios:<br><br>                
-                <b class="p1">
-                  <span v-for="item in template.data.license_employees" :key="item.core_employee.sharp_id">
-                    {{ item.core_employee.name }},
+            <div class="row">
+              <div class="col-12">
+                <img align="center" width="420" height="100" 
+                  :src="serverPath+'/'+this.template.template.header_img"
+                  @error="imageLoadError"
+                >
+              </div> 
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <p class="p3"><br>
+                  {{this.requestBy.city}}, {{this.template.request_date.substring(0,10)}}<br>
+                  Sres.<br>
+                  Bavaria S.A<br>                
+                  <b class="p1">{{this.template.bp_name}}</b><br>
+                  <i>Business Partner</i><br>
+                  <br>
+                  Ref: Permisos Sindicales<br>
+                  <br>
+                  Cordial saludo,<br>
+                  <b class="p1">{{this.requestBy.name}}, {{this.requestBy.position}} del {{this.requestBy.labor_union}}</b>, me dirijo a 
+                  ustedes para informarles entre los días<b class="p1"> {{this.template.start_date}} al {{this.template.end_date}}</b> con motivo de
+                  <b class="p1"> {{this.template.reason}} </b> haremos uso de nuestros permisos sindicales para 
+                  los siguientes socios:<br><br>                
+                  <b class="p1">
+                    <span v-for="item in this.template.license_employees" :key="item.core_employee.sharp_id">
+                      {{ item.core_employee.name }},
+                    </span>
+                  </b>
+                  <span v-show="this.template.tickets == 1">
+                    <br><br>
+                    De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.template.license_employees[0].ticket.destination}}.</b>
                   </span>
-                </b>
-                <!--span v-show="tiquetes">
                   <br><br>
-                  De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.ciudadActividad}}.</b>
-                </span-->
-                <br><br>
-                {{template.data.template.legalContext}}<br><br>
-                <b class="p1">{{template.data.aditional_info}}</b><br><br>
-                Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
-                Cordialmente.
+                  {{this.template.legalContext}}<br><br>
+                  <b class="p1">{{this.template.aditional_info}}</b><br><br>
+                  Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
+                  Cordialmente.
 
-              </p>
+                </p>
+              </div>
             </div>
-          </div>
-          <div class="row">
-            <div class="col-6">
-              <img align="center" width="150" height="50" 
-                :src="serverPath+'/'+template.data.template.signature1"
+            <div class="row">
+              <div class="col-6">
+                <img align="center" width="150" height="50" 
+                  :src="serverPath+'/'+template.template.signature1"
+                  @error="imageLoadError"
+                >
+              </div>
+              <div class="col-6">
+                <img align="center" width="150" height="50" 
+                  :src="serverPath+'/'+template.template.signature2"
+                  @error="imageLoadError"
+                >
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6">
+                <p class="p3">{{this.template.template.name1}}</p>
+              </div>
+              <div class="col-6">
+                <p class="p3">{{template.template.name2}}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6">
+                <p class="p3">{{template.template.position1}}</p>
+              </div>
+              <div class="col-6">
+                <p class="p3">{{template.template.position2}}</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <img align="center" width="520" height="100" 
+                :src="serverPath+'/'+template.template.footer_img"
                 @error="imageLoadError"
-              >
+                >
+              </div>
             </div>
-            <div class="col-6">
-              <img align="center" width="150" height="50" 
-                :src="serverPath+'/'+template.data.template.signature2"
-                @error="imageLoadError"
-              >
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-6">
-              <p class="p3">{{template.data.template.name1}}</p>
-            </div>
-            <div class="col-6">
-              <p class="p3">{{template.data.template.name2}}</p>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-6">
-              <p class="p3">{{template.data.template.position1}}</p>
-            </div>
-            <div class="col-6">
-              <p class="p3">{{template.data.template.position2}}</p>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-12">
-              <img align="center" width="520" height="100" 
-              :src="serverPath+'/'+template.data.template.footer_img"
-              @error="imageLoadError"
-              >
-            </div>
-          </div>
           </b-tab>
           <b-tab title="Aprobación" active>
             <div class="row layout-content container-fluid d-flex">
               <div class="col-12">
                   <img align="center" width="475" height="100" 
-                  :src="serverPath+'/'+this.bpSociety.header_img" 
+                  :src="serverPath+'/'+this.bpSociety.name.header_img" 
                   @error="imageLoadError"
                   alt="">
                 </div>
               <p class="p3"><br>
-              {{this.template.data.requested_by.city}}, {{template.data.request_date.substring(0,10)}} <br>
-              Señores  {{template.data.requested_by.labor_union}} <br>
-              Sr. {{template.data.requested_by.name}}<br> 
-              Asunto: Respuesta a solicitud de permiso sindical del {{this.template.data.request_date.substring(0,10)}} <br><br>
+              {{this.requestBy.city}}, {{this.template.request_date.substring(0,10)}} <br>
+              Señores  {{this.requestBy.labor_union}} <br>
+              Sr. {{this.requestBy.name}}<br> 
+              Asunto: Respuesta a solicitud de permiso sindical del {{this.template.request_date.substring(0,10)}} <br><br>
               En atención a su solicitud del permiso sindical {{this.$route.params.id}}, la Empresa 
               respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo 
               la legislación vigente y la Jurisprudencia de la Corte Constitucional, y 
@@ -138,7 +138,7 @@
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
-                    <tr v-if="colaborador.rejectedString">                      
+                    <tr v-if="colaborador.rejectedString">
                       <td>
                         {{colaborador.core_employee.sharp_id}}
                       </td>                      
@@ -161,7 +161,7 @@
             <div class="row">
                 <div class="col-12">
                   <img align="center" width="475" height="100" 
-                  :src="serverPath+'/'+this.bpSociety.footer_img"
+                  :src="serverPath+'/'+this.bpSociety.name.footer_img"
                   @error="imageLoadError"
                   >
                 </div>
@@ -201,23 +201,23 @@ export default {
         class: "", //is-valid
         message: "",
       },      
-      template: {
-        data: "",
-      },
+      template: [],
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
       colaboradores: [],
       tiquetes: '',
       ciudadActividad: '',
       bpSociety: [],
+      requestBy: [],
     };
   },
   beforeMount() {     
     this.actGetRequestFree(this.$route.params.id).then(() =>{
                   
-                  this.template.data = this.requestFree.data.license;
-                  this.colaboradores = this.requestFree.data.license.license_employees;
-                  this.bpSociety = this.requestFree.data.license.bp_society;
+                  this.template = this.requestFree.data;
+                  this.requestBy = this.requestFree.data.requested_by;
+                  this.colaboradores = this.requestFree.data.license_employees;
+                  this.bpSociety = this.requestFree.data.society;
                   this.loadInfoDates();
                     
                 }).catch((response) => {
@@ -234,6 +234,7 @@ export default {
     ...mapActions("modRequest", [
     "actGetRequestFree",
     ]),
+    
     loadInfoDates(){
       let monthsA = [];
       let monthsR = [];
@@ -247,7 +248,7 @@ export default {
             this.colaboradores[i]['approvalString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';            
             monthsA.push(this.monthNames[parseInt(this.colaboradores[i].days[j].day.substring(5,7))]);
           }
-          if(this.colaboradores[i].days[j].status != 'approved'){            
+          if(this.colaboradores[i].days[j].status == 'rejected'){            
             this.colaboradores[i]['rejectedString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';            
             monthsR.push(this.monthNames[parseInt(this.colaboradores[i].days[j].day.substring(5,7))]);
           }
@@ -291,7 +292,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-letter-request {
   .p2 {
     font-family: "Open Sans";

@@ -1,6 +1,15 @@
 <template>  
   <div id="app">
     <div class="page-freeUser py-3">
+      <div class="row">
+        <div class="col-12 pt-1" align="left">
+          <router-link to="/">  
+            <b-button variant="light">
+              &lt;&lt;&lt;--- Volver atras
+            </b-button>
+          </router-link>
+        </div>
+      </div>
       <div class="container">
         <div class="row">
           <div class="col-12 col-md-6 col-lg-12 col-xl-12">           
@@ -33,12 +42,12 @@
                   align="center"
                 ></b-pagination>                
 
-                <router-link to="/">  
+                <!--router-link to="/">  
                   <button class="button1">
                       <img class="img1" src="@/assets/images/icons/exitWhite.svg">
                     Volver
                   </button>
-                </router-link>
+                </router-link-->
               </div>
               <div class="footer1">
                 <p class="p1">Powered</p>
