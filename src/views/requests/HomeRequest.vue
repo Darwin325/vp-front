@@ -64,7 +64,7 @@
                                       >
                                       <option value="">--Seleccione Business Partner--</option>
                                       <option v-for="bp in bps.data" v-bind:key="bp.id" 
-                                        v-bind:value="{id: bp.id, text: bp.name, sharp_id: bp.sharp_id}">
+                                        v-bind:value="{id: bp.id, text: bp.name, sharp_id: bp.sharp_id, city: bp.site.city, society: bp.society.name }">
                                         {{ bp.name }}
                                       </option>
                                     </select>
@@ -404,6 +404,8 @@
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <TemplateLetter 
                 :bp = "bp.text"
+                :city = "bp.city"
+                :society = "bp.society" 
                 :fechaIni = "fechaIni"
                 :fechaFin = "fechaFin2"
                 :motivoPermiso= "motivoPermiso"

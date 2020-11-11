@@ -9,15 +9,16 @@
               <img align="center" width="475" height="100" 
                 :src="serverPath+'/'+template.data.header_img"
                 @error="imageLoadError"
+                id="myButton"
               >
             </div>
           </div>
           <div class="row">
             <div class="col-12 layout-content container-fluid d-flex">
               <p class="p3"><br>
-                <i>/Ciudad, {{this.dateString}} </i><br>
+                <i>{{this.city}}, {{this.dateString}} </i><br>
                 Sres.<br>
-                Bavaria S.A<br>                
+                {{this.society}}<br>                
                 <b class="p1">{{bp}}</b><br>
                 <i>Business Partner</i><br>
                 <br>
@@ -80,8 +81,21 @@
             <div class="col-12">
               <img align="center" width="475" height="100" 
               :src="serverPath+'/'+template.data.footer_img"
-              @error="imageLoadError"
+              @error="imageLoadError"              
               >
+              <b-tooltip 
+                target="myButton"
+                custom-class="veryLongTooltip"
+                placement="top"
+                :show.sync="show"
+                variant="warning">
+                <b>
+                  Recuerda que puedes personalizar tu plantilla<br> en la sección 
+                  <router-link to="/editletter">
+                    <u>"Editar plantilla"</u>
+                  </router-link>
+                </b>
+              </b-tooltip>
             </div>
           </div>
         </div>          
@@ -100,6 +114,12 @@ export default {
   props: {
     bp: {
       type: Object,      
+    },
+    city: {
+      type: String
+    },
+    society: {
+      type: String
     },
     fechaIni: {
       type: String
@@ -138,11 +158,17 @@ export default {
     return {
       serverPath: serverConfig.permisosURL,
       date: new Date(),
+      show: true,
     };
   },
   beforeMount() {
     this.actGetTemplate();
-  }, 
+  },
+  mounted() {
+    setTimeout(() => {
+      this.show = false;
+    }, 9000);
+  },
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modEditLetter", ["template"]), 
@@ -187,6 +213,18 @@ export default {
     font-size: 12px;
     line-height: 18px;
     color: #454545;
+  }
+
+  .longTooltip .tooltip-inner {
+    max-width: 400px;
+  }
+
+  .veryLongTooltip .tooltip-inner {
+  /* This will make the max-width relative to the tooltip's container, by default this is body */
+    max-width: 400px; 
+  
+  /* This will remove any limits, but should still wrap if overflowing the viewport */
+  /* max-width: none; */ 
   }
 }
 </style>
