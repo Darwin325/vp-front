@@ -5,8 +5,40 @@
       <HeadingUser />
       <div class="row">
         <div class="col-12 col-lg-8 mx-auto">
-          <div class="cont-carousel">
-            <flickity ref="flickity" :options="flickityOptions">
+          <div v-if="loadingOn" id="loader"></div>
+          <div v-else class="cont-carousel">
+            <b-carousel
+              id="carousel-1"
+              v-model="slide"
+              :interval="5000"
+              controls
+              indicators
+              background="#fffff"
+              img-width="1024"
+              img-height="580"
+              style="text-shadow: 1px 1px 3px #333;"
+              @sliding-start="onSlideStart"
+              @sliding-end="onSlideEnd"              
+            >
+              <b-carousel-slide img-blank v-for="data in onboardingData" :key="data.id">
+                <div class="row">
+                  <div class="col-lg-6 text-center">                    
+                    <img
+                      width="250"
+                      height="300"
+                      :src="serverPath+'/'+data.image"
+                      alt="user print"
+                      class="mb-0 mb-md-0"
+                    />
+                  </div>
+                  <div class="col-lg-6">
+                    <h2 class="mb-5">{{data.title}}</h2>
+                    <p style="text-align:justify">{{data.text}}</p>                    
+                  </div>
+                </div>
+              </b-carousel-slide>
+            </b-carousel>
+            <!--flickity ref="flickity" :options="flickityOptions"-->
               <!--div v-for="data in onboarding.dta" :key="data.id" class="carousel-cell">
                 <div class="row">
                   <div class="col-lg-6 text-center">
@@ -23,7 +55,7 @@
                   </div>
                 </div>
               </div-->
-              <div class="carousel-cell">
+              <!--div class="carousel-cell">
                 <div class="row">
                   <div class="col-lg-6 text-center">
                     <img
@@ -72,7 +104,7 @@
                     </div>
                   </div>
                 </div>
-              </div>
+              </div-->
               <!--div class="carousel-cell">
                 <div class="row">
                   <div class="col-lg-6 text-center">
@@ -108,7 +140,7 @@
                   </div>
                 </div>
               </div-->
-            </flickity>
+            <!--/flickity-->
           </div>
         </div>
         <!-- .col -->
@@ -121,7 +153,7 @@
 </template>
 
 <script>
-import Flickity from "vue-flickity";
+//import Flickity from "vue-flickity";
 
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
@@ -133,7 +165,7 @@ export default {
   components: {
     MainBarMenu,
     HeadingUser,
-    Flickity,
+    //Flickity,
   },
   data() {
     return {
@@ -148,6 +180,8 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      slide: 0,
+      sliding: null,
       onboardingData: [],
       flickityOptions: {
         initialIndex: 0,
@@ -159,7 +193,7 @@ export default {
     };
   },
   beforeMount() {      // this.user.core_role_id
-    this.actGetOnboarding(4).then(() =>{
+    this.actGetOnboarding(this.user.core_role_id).then(() =>{
                    this.onboardingData = this.onboarding.data;
                 })
                 .catch((response) => {
@@ -187,6 +221,13 @@ export default {
     previous() {
       this.$refs.flickity.previous();
     },
+    
+    onSlideStart() {
+      this.sliding = true
+    },
+    onSlideEnd() {
+      this.sliding = false
+    },
   },
 };
 </script>
@@ -211,34 +252,62 @@ export default {
       padding-top: calc(50% - 300px);
     }
 
-    .carousel-cell {
-      width: 100%;
-      min-height: 300px;
-      height: auto;
-
-      img {
-        width: 100%;
-        max-width: 380px;
-        height: auto;
-      }
-
-      h2 {
-        color: #303030;
-        font-size: 25px;
-
-        @media (min-width: 768px) {
-          font-size: 32px;
-        }
-      }
-
-      p {
-        font-size: 16px;
-
-        @media (min-width: 768px) {
-          font-size: 20px;
-        }
-      }
+    .carousel-control-next-icon,
+    .carousel-control-prev-icon,
+    .carousel-indicators {
+      filter: invert(1);
     }
+  }
+
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: 150px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Add animation to "page content" */
+  .animate-bottom {
+    position: relative;
+    -webkit-animation-name: animatebottom;
+    -webkit-animation-duration: 1s;
+    animation-name: animatebottom;
+    animation-duration: 1s
+  }
+
+  @-webkit-keyframes animatebottom {
+    from { bottom:-100px; opacity:0 } 
+    to { bottom:0px; opacity:1 }
+  }
+
+  @keyframes animatebottom { 
+    from{ bottom:-100px; opacity:0 } 
+    to{ bottom:0; opacity:1 }
+  }
+
+  #myDiv {
+    display: none;
+    text-align: center;
   }
 }
 </style>

@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <!--HeadingUser/-->
       <div class="page-request py-3">
-        <div v-if="availability.message === false">
+        <div v-if="availability.licenses === false">
           <b-modal 
             ref="my-modal-availability" 
             hide-footer 
@@ -179,7 +179,13 @@
                                   <div class="col-4">
                                     <p class="p1">Solicitud de tiquetes:</p>
                                   </div>
-                                  <div class="col-3 custom-control custom-switch">
+                                  <div v-if="availabilityTkts === false" class="col-8 text-center">
+                                    <b-alert show variant="danger">
+                                      Tu sindicato ha consumido la totalidad de los tiquetes acordados, 
+                                      si tienes alguna duda contacta a relaciones laborales.
+                                    </b-alert>
+                                  </div>
+                                  <div v-else class="col-3 custom-control custom-switch">
                                     <p class="p1">
                                       No
                                       <label class="switch">                                      
@@ -188,8 +194,7 @@
                                       </label>
                                       Si
                                     </p>
-                                  </div>
-                                  
+                                  </div>                                  
                                   <div v-show="this.ticket" class="col-5">
                                     <p class="p1">
                                       <input type="radio" id="destino" 
@@ -199,7 +204,7 @@
                                         v-model="type" value="Internacional" />
                                       Internacional
                                     </p>
-                                  </div>                        
+                                  </div>
                                 </div>
                                 
                                 <div v-show="this.ticket"  class="row pt-4">                 
@@ -234,16 +239,16 @@
                                 </div>  
                                 <div class="row">
                                   <div class="col-12 text-center">                                    
-                                    <small v-show="diffDate > 0 && diffDate <= 14 && ticket == true && type == 'Nacional'">
+                                    <small v-show="diffDate > 0 && diffDate <= this.nationalDays && ticket == true && type == 'Nacional'">
                                       <b-alert show variant="danger">
                                         ATENCIÓN: Estás solicitando un tiquete nacional con menos
-                                        de 14 días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
                                       </b-alert>
                                     </small>
-                                    <small v-show="diffDate > 0 && diffDate <= 21 && ticket == true && type == 'Internacional'">
+                                    <small v-show="diffDate > 0 && diffDate <= this.internationalDays && ticket == true && type == 'Internacional'">
                                       <b-alert show variant="danger">
                                         ATENCIÓN: Estás solicitando un tiquete Internacional con menos
-                                        de 21 días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
                                       </b-alert>
                                     </small>
                                   </div>
@@ -254,7 +259,7 @@
                         
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
-                              <img v-if="colaboradores.length>0" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
+                              <img v-if="colaboradores.length>0 && approverSel.length>0" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
                               <img v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
                               Para quien solicitas el permiso:
                               <span class="when-opened">                            
@@ -478,11 +483,22 @@ export default {
       aprobadores: [],
       approverSel: [],
       societyHour: false,
+      availabilityTkts: true,
+      nationalDays: 0,
+      internationalDays: 0
     };
   },
   beforeMount() {
     this.actGetAvailability().then(() =>{
-        if(this.availability.message === true){
+        if(this.availability.licenses === true){
+
+          this.availabilityTkts = this.availability.tickets;
+
+          this.actGetSettings().then(() =>{
+            this.nationalDays = this.settings.data.national_tickets_days;
+            this.internationalDays = this.settings.data.international_tickets_days;
+          });
+
           this.actGetBP();
           this.actGetWorkers(this.user.labor_union_admin_id);
         }
@@ -503,7 +519,8 @@ export default {
       "workers",      
       "loading",
       "availability",
-      "societiesHours"
+      "societiesHours",
+      "settings",      
       ]), 
 
     fechaFin2: function() {      
@@ -532,7 +549,8 @@ export default {
       "actGetBP",
       "actGetWorkers",
       "actGetAvailability",
-      "actGetSocietiesInfo"
+      "actGetSocietiesInfo",
+      "actGetSettings",
     ]),
 
     async SendRequest() {

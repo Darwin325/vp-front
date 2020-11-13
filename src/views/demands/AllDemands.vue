@@ -181,7 +181,7 @@
                 </tr>
               </template>
             </datatable>
-            <div class="col-12 col-md-6 cont-pagintation">
+            <div class="col-12 col-md-6 cont-pagination">
               <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
             </div>
 

@@ -22,6 +22,7 @@ export default {
     availability: [],
     societiesHours: "",
     absenteeism: [],
+    settings: [],
   },
   getters: {     
   },
@@ -64,6 +65,9 @@ export default {
     },
     setAbsenteeisms: (state, absenteeism) => {
       state.absenteeism = absenteeism;
+    },
+    setSettings: (state, settings) => {
+      state.settings = settings;
     },
   },
   actions: {
@@ -298,6 +302,19 @@ export default {
         else{
           commit('setAbsenteeisms', response);
         }
+        return true;
+    },
+
+    //Trae todos la disponibilidad de dias en los tiquetes nacionales e internacionales
+    actGetSettings: async ({
+    commit
+    }, data) => {
+        console.log(data);
+        let response = await ApiPermisos.getSettings();
+        if (response.error) {
+            return response.error;
+        }
+        commit('setSettings', response);
         return true;
     },
   },
