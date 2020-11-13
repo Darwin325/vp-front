@@ -4,19 +4,24 @@
       <!--div class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-0"-->
       <table cellspacing="0" border="0">
         <tr>
-          <td style="border-top: 2px solid #000000; border-bottom: 1px solid #000000; border-left: 2px solid #000000; border-right: 1px solid #000000" colspan=2 height="30" align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">C&oacute;digo:</font></td>
-          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-right: 2px solid #000000" colspan=8 rowspan=3 align="center" valign=middle bgcolor="#FFFFFF"><b><font size=4 color="#C00000">FORMATO UNICO PARA REPORTE DE ABSENTISMOS</font></b></td>
-          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=3 rowspan=3 align="center" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br><img src="@/assets/images/absentismos/logoAbsentismos.png" width=257 height=58 hspace=26 vspace=18>
+          <td style="border-top: 2px solid #000000; border-bottom: 1px solid #000000; border-left: 2px solid #000000; border-right: 1px solid #000000" colspan=2 height="10" align="center" valign=middle bgcolor="#FFFFFF">
+            <font color="#000000">C&oacute;digo:</font>
+          </td>
+          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-right: 2px solid #000000" colspan=8 rowspan=3 align="center" valign=middle bgcolor="#FFFFFF"><b>
+            <font size=2 color="#C00000">FORMATO UNICO PARA REPORTE DE ABSENTISMOS</font></b>
+          </td>
+          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=3 rowspan=3 align="center" valign=bottom bgcolor="#FFFFFF">
+            <font color="#000000"><br><img src="@/assets/images/absentismos/logoAbsentismos.png" width=200 height=60 hspace=26 vspace=2>
           </font></td>
           </tr>
         <tr>
-          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 2px solid #000000; border-right: 1px solid #000000" colspan=2 height="30" align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">Pagina 1 de 1</font></td>
+          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 2px solid #000000; border-right: 1px solid #000000" colspan=2 height="10" align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">Pagina 1 de 1</font></td>
           </tr>
         <tr>
-          <td style="border-top: 1px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 1px solid #000000" colspan=2 height="32" align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">Actualizaci&oacute;n:</font></td>
+          <td style="border-top: 1px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 1px solid #000000" colspan=2 height="10" align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">Actualizaci&oacute;n:</font></td>
           </tr>        
         <tr>
-          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 height="33" align="center" valign=middle bgcolor="#BFBFBF"><b><font size=3 color="#FFFFFF">DATOS DEL TRABAJADOR</font></b></td>
+          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 height="10" align="center" valign=middle bgcolor="#BFBFBF"><b><font size=3 color="#FFFFFF">DATOS DEL TRABAJADOR</font></b></td>
           </tr>
         <tr>
           <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
@@ -24,7 +29,7 @@
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="36" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Ciudad </font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Ciudad </font></td>
           <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">{{ausentismo.city}}</font></td>
           <td align="center" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td align="center" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
@@ -39,7 +44,7 @@
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="33" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Nombre</font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Nombre</font></td>
           <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=11 align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">{{ausentismo.name}}</font></td>
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
@@ -49,7 +54,7 @@
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="33" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Vicepresidencia</font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Vicepresidencia</font></td>
           <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=11 align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">{{ausentismo.vice_presidency}}</font></td>
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
@@ -59,7 +64,7 @@
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="32" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Divisi&oacute;n</font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Divisi&oacute;n</font></td>
           <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=11 align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">{{ausentismo.division}}</font></td>
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
@@ -69,7 +74,7 @@
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="33" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">C&oacute;digo SAP </font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">C&oacute;digo SAP </font></td>
           <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=4 align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">{{ausentismo.sap}}</font></td>
           <td align="center" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td align="center" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
@@ -88,8 +93,12 @@
           <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="11"><font color="#000000"><br></font></td>
           <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
+        
+        
+        
+        
         <tr>
-          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 height="33" align="center" valign=middle bgcolor="#BFBFBF"><b><font size=3 color="#FFFFFF">TIPO DE PERMISO Y/O LICENCIA</font></b></td>
+          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 height="15" align="center" valign=middle bgcolor="#BFBFBF"><b><font size=3 color="#FFFFFF">TIPO DE PERMISO Y/O LICENCIA</font></b></td>
           </tr>
         <tr>
           <td style="border-top: 2px solid #000000; border-left: 2px solid #000000" height="12" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
@@ -97,120 +106,91 @@
           <td style="border-top: 2px solid #000000; border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="27" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Licencia por Luto</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><input class="mycheck" type="checkbox" disabled><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Licencia Remunerada</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><input class="mycheck" type="checkbox" checked="true" disabled><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=2 rowspan=11 align="left" valign=top bgcolor="#FFFFFF"><font color="#000000">Cual? <br><br>Permiso sindical</font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF" colspan="3">
+            <font color="#000000">Licencia por Luto</font>            
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="5">
+            <font color="#000000">Licencia Remunerada</font>            
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" checked="true" disabled></td>
+          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=2 rowspan=6 align="left" valign=top bgcolor="#FFFFFF"><font color="#000000">Cual? <br><br>Permiso sindical</font></td>
+          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
+        </tr>
+        
+        <tr>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"  colspan="3">
+            <font color="#000000">Matrimonio</font>            
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="5">
+            <font color="#000000">Licencia no remunerada</font>            
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>          
+          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
+        </tr>
+        
+        <tr>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF" colspan="3">
+            <font color="#000000">Jurado de Votaci&oacute;n</font>           
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="5">
+            <font color="#000000">Calamidad Domestica</font>            
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>          
+          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
+        </tr>        
+        <tr>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF" colspan="3">
+            <font color="#000000">Sufragante</font>
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="5">
+            <font color="#000000">Licencia Maternidad</font>            
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>          
+          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
+        </tr>
+       
+        <tr>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF" colspan="3">
+            <font color="#000000">Cita Medica</font>
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="5">
+            <font color="#000000">Licencia Paternidad</font>            
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>
+          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
+        </tr>
+        
+        <tr>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF" colspan="5">
+            <font color="#000000">Incapacidad (EG - AT)</font>
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>
+          <td align="right" valign=bottom bgcolor="#FFFFFF" colspan="3">
+            <font color="#000000">Otro</font>            
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF"><input class="mycheck" type="checkbox" disabled></td>          
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="12" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="9"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="26" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Matrimonio</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br><input class="mycheck" type="checkbox" disabled></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Licencia no remunerada</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br><input class="mycheck" type="checkbox" disabled></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="11" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="9"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="26" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Jurado de Votaci&oacute;n</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br><input class="mycheck" type="checkbox" disabled></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Calamidad Domestica</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br><input class="mycheck" type="checkbox" disabled></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="9" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="9"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="26" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Sufragante</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br><input class="mycheck" type="checkbox" disabled></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Licencia Maternidad</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br><input class="mycheck" type="checkbox" disabled></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="8" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="9"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="26" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Cita Medica</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br><input class="mycheck" type="checkbox" disabled> </font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Licencia Paternidad</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br> <input class="mycheck" type="checkbox" disabled></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="9" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="9"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="29" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Incapacidad (EG - AT)</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br> <input class="mycheck" type="checkbox" disabled></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Otro</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br><input class="mycheck" type="checkbox" disabled></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-bottom: 2px solid #000000; border-left: 2px solid #000000" height="32" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
+          <td style="border-bottom: 2px solid #000000; border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td style="border-bottom: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF" colspan="11"><font color="#000000"><br></font></td>
           <td style="border-bottom: 2px solid #000000; border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
+
+
+
+
         <tr>
           <td height="11" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="11"><font color="#000000"><br></font></td>
           </tr>
         <tr>
-          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 height="33" align="center" valign=middle bgcolor="#BFBFBF"><b><font size=3 color="#FFFFFF">INFORMACION DEL PERMISO</font></b></td>
+          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 height="15" align="center" valign=middle bgcolor="#BFBFBF"><b><font size=3 color="#FFFFFF">INFORMACION DEL PERMISO</font></b></td>
           </tr>
         <tr>
           <td style="border-left: 2px solid #000000" height="9" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
@@ -218,15 +198,18 @@
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF" colspan="11"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="36" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Fecha de inicio</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">{{ausentismo.start_date}}</font></td>
-          <td align="center" valign=middle bgcolor="#FFFFFF"><font color="#A6A6A6"><br></font></td>
-          <td align="center" valign=bottom bgcolor="#FFFFFF"><font color="#A6A6A6"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Hora de Inicio</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" valign=middle bgcolor="#FFFFFF" sdval="0" sdnum="9226;0;HH:MM"><font color="#000000">{{ausentismo.start_hour}}</font></td>
+          <td style="border-left: 2px solid #000000" height="10" align="left" valign=bottom bgcolor="#FFFFFF" colspan="4">
+            <font color="#000000">Fecha de inicio:</font>
+          </td>          
+          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" valign=middle bgcolor="#FFFFFF">
+            <font color="#000000">{{ausentismo.start_date}}</font>
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="3">
+            <font color="#000000">Hora de Inicio</font>
+          </td>
+          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" valign=middle bgcolor="#FFFFFF" sdval="0" sdnum="9226;0;HH:MM">
+            <font color="#000000">{{ausentismo.start_hour}}</font>
+          </td>
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
@@ -235,14 +218,15 @@
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="38" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Fecha de Finalizaci&oacute;n</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" valign=middle bgcolor="#FFFFFF"><font color="#000000">{{ausentismo.end_date}}</font></td>
-          <td align="center" valign=middle bgcolor="#FFFFFF"><font color="#A6A6A6"><br></font></td>
-          <td align="center" valign=bottom bgcolor="#FFFFFF"><font color="#A6A6A6"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000">Hora Finalizaci&oacute;n</font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"  colspan="4">
+            <font color="#000000">Fecha de Finalizaci&oacute;n</font>
+          </td>          
+          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 align="center" valign=middle bgcolor="#FFFFFF">
+            <font color="#000000">{{ausentismo.end_date}}</font>
+          </td>
+          <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="3">
+            <font color="#000000">Hora Finalizaci&oacute;n</font>
+          </td>
           <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=2 align="center" valign=middle bgcolor="#FFFFFF" sdval="0" sdnum="9226;0;HH:MM"><font color="#000000">{{ausentismo.end_hour}}</font></td>
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
@@ -255,11 +239,18 @@
           <td style="border-bottom: 2px solid #000000; border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td height="32" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
+          <td height="15" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="12"><font color="#000000"><br></font></td>
           </tr>
+        
+        
+        
+        
+        
         <tr>
-          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 rowspan=4 height="122" align="left" valign=top bgcolor="#FFFFFF"><b><font color="#000000">Observaciones: {{observaciones}}</font></b></td>
+          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 rowspan=1 height="40" align="left" valign=top bgcolor="#FFFFFF">
+            <b><font color="#000000">Observaciones: {{observaciones}}</font></b>
+          </td>
           </tr>
         <tr>
           </tr>
@@ -270,9 +261,16 @@
         <tr>
           <td height="15" align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td align="left" valign=top bgcolor="#FFFFFF" colspan="12"><font color="#000000"><br></font></td>
-          </tr>
+        </tr>
+
+
+
+
+
         <tr>
-          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 height="33" align="center" valign=middle bgcolor="#BFBFBF"><b><font size=3 color="#FFFFFF">ANEXOS</font></b></td>
+          <td style="border-top: 2px solid #000000; border-bottom: 2px solid #000000; border-left: 2px solid #000000; border-right: 2px solid #000000" colspan=13 height="15" align="center" valign=middle bgcolor="#BFBFBF">
+            <b><font size=3 color="#FFFFFF">ANEXOS</font></b>
+          </td>
           </tr>
         <tr>
           <td style="border-left: 2px solid #000000" height="12" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
@@ -280,57 +278,70 @@
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-left: 2px solid #000000" height="29" align="left" valign=top bgcolor="#FFFFFF"><font color="#000000">Certificados </font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><input class="mycheck" type="checkbox" disabled><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000">Copia carnet</font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><input class="mycheck" type="checkbox" disabled><br></font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=top bgcolor="#FFFFFF" colspan="2">
+            <font color="#000000">Certificados </font>
+            </td>          
+          <td align="left" valign=top bgcolor="#FFFFFF">
+            <input class="mycheck" type="checkbox" disabled><br>
+          </td>          
+          <td align="left" valign=top bgcolor="#FFFFFF" colspan="4">
+            <font color="#000000">Copia carnet</font></td>
+          <td align="left" valign=top bgcolor="#FFFFFF">
+            <input class="mycheck" type="checkbox" disabled><br>
+          </td>
           <td style="border-right: 1px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=5 rowspan=5 align="left" valign=top bgcolor="#FFFFFF"><font color="#000000">Cuales?<br><br>Aprobación permiso sindical</font></td>
+          <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" colspan=3 rowspan=3 align="left" valign=top bgcolor="#FFFFFF">
+            <font color="#000000">Cuales?<br><br>Aprobación permiso sindical</font>
+          </td>
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
+        
         <tr>
-          <td style="border-left: 2px solid #000000" height="9" align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF" colspan="5"><font color="#000000"><br></font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=top bgcolor="#FFFFFF" colspan="2">
+            <font color="#000000">Registros</font>
+          </td>          
+          <td align="left" valign=top bgcolor="#FFFFFF">
+            <input class="mycheck" type="checkbox" disabled><br>
+          </td>          
+          <td align="left" valign=top bgcolor="#FFFFFF" colspan="4">
+            <font color="#000000">Copias Cedulas</font>
+          </td>
+          <td align="left" valign=top bgcolor="#FFFFFF">
+            <input class="mycheck" type="checkbox" disabled>
+          </td>
           <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
+        
         <tr>
-          <td style="border-left: 2px solid #000000" height="33" align="left" valign=top bgcolor="#FFFFFF"><font color="#000000">Registros</font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><input class="mycheck" type="checkbox" disabled><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000">Copias Cedulas</font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><input class="mycheck" type="checkbox" disabled><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="8" align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-        </tr>
-        <tr>
-          <td style="border-left: 2px solid #000000" height="30" align="left" valign=top bgcolor="#FFFFFF"><font color="#000000">Historias Clinicas</font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><input class="mycheck" type="checkbox" disabled><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000">Otros</font></td>
-          <td align="left" valign=top bgcolor="#FFFFFF"><font color="#000000"><input class="mycheck" type="checkbox" checked="true" disabled><br></font></td>
+          <td style="border-left: 2px solid #000000" height="15" align="left" valign=top bgcolor="#FFFFFF" colspan="3">
+            <font color="#000000">Historias Clinicas</font>
+          </td>          
+          <td align="left" valign=top bgcolor="#FFFFFF">
+            <input class="mycheck" type="checkbox" disabled><br>
+          </td>          
+          <td align="right" valign=top bgcolor="#FFFFFF" colspan="3">
+            <font color="#000000">Otros</font>
+          </td>
+          <td align="left" valign=top bgcolor="#FFFFFF">
+            <input class="mycheck" type="checkbox" checked="true" disabled>
+          </td>
           <td style="border-right: 1px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td style="border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
         <tr>
-          <td style="border-bottom: 2px solid #000000; border-left: 2px solid #000000" height="17" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
+          <td style="border-bottom: 2px solid #000000; border-left: 2px solid #000000" height="15" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td style="border-bottom: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF" colspan="11"><font color="#000000"><br></font></td>
           <td style="border-bottom: 2px solid #000000; border-right: 2px solid #000000" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
         </tr>
+        
+        
+        
+        
+        
+        
+        
+        
         <tr>
           <td height="17" align="left" valign=bottom bgcolor="#FFFFFF"><font color="#000000"><br></font></td>
           <td align="left" valign=bottom bgcolor="#FFFFFF" colspan="12"><font color="#000000"><br></font></td>

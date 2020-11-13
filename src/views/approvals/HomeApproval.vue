@@ -61,23 +61,28 @@
                                 hover
                                 >                   
                                 <template v-slot:cell(Tiquetes)="row">
-                                  <div class="row">
+                                  <div v-show="validateDaysApprovals[row.item.id] > 0" class="row">
                                     <div class="col-12 text-center">
-                                      <b-form-radio-group
-                                        id="btn-radios-2"
-                                        v-model="listApproveTkt[row.item.id]"
-                                        buttons
-                                      >
-                                      <b-form-radio
-                                        v-for="option in opcion"
-                                        :key="option.text"
-                                        :value="option.value"
-                                        :button-variant="option.variant"
-                                        @change="approveTkt(row,$event)"
-                                      >
-                                        {{ option.text }}
-                                      </b-form-radio>
-                                      </b-form-radio-group>
+                                      <div v-if="user.core_role_id === 7">
+                                        <b-form-radio-group
+                                          id="btn-radios-2"
+                                          v-model="listApproveTkt[row.item.id]"
+                                          buttons
+                                        >
+                                          <b-form-radio
+                                            v-for="option in opcion"
+                                            :key="option.text"
+                                            :value="option.value"
+                                            :button-variant="option.variant"
+                                            @change="approveTkt(row,$event)"
+                                          >
+                                            {{ option.text }}
+                                          </b-form-radio>
+                                        </b-form-radio-group>
+                                      </div>
+                                      <div v-else>
+                                        {{ listApproveTkt[row.item.id] }}
+                                      </div>
                                       <!--b-form-radio-group
                                         id="btn-radios-2"
                                         v-model="listApproveTkt[row.item.id]"
@@ -98,9 +103,9 @@
                                   </div>                                  
                                 </template>                                
                                 <template v-slot:cell(Acciones)="row">
-                                  <div  class="row">
-                                    <div class="col-7 text-right">
-                                      <label class="custom-file-upload" v-show="listApproveTkt[row.item.id] === 'approved'">
+                                  <div v-if="validateDaysApprovals[row.item.id] > 0" class="row">
+                                    <div class="col-6 text-right">
+                                      <label class="custom-file-upload" v-show="listApproveTkt[row.item.id] === 'approved' && user.core_role_id === 7">
                                           <input type="file" 
                                             :id="'tkt'+row.item.Tiquetes"
                                             :name="row.item.Tiquetes" 
@@ -110,9 +115,8 @@
                                             Cargar
                                           </p>
                                       </label>
-
                                     </div>                                    
-                                    <div class="col-5 text-left" v-show="listFilesTkt[row.item.id] && listApproveTkt[row.item.id] === 'approved'">
+                                    <div class="col-6 text-left" v-show="listFilesTkt[row.item.id] && listApproveTkt[row.item.id] === 'approved'">
                                       <a 
                                         target="_blank" 
                                         :href="serverPath+'/'+listFilesTkt[row.item.id]">
@@ -122,6 +126,9 @@
                                         </p>
                                       </a>
                                     </div>
+                                  </div>
+                                  <div v-else>
+                                    Permiso no aprobado
                                   </div>
                                 </template>
                               </b-table>                                
@@ -284,6 +291,7 @@ export default {
         message: "",
       },
       cityValidation: false,
+      validateDaysApprovals: [],
       keyComponent: 0,
       tktsValidate:"",
       bp: '',
@@ -310,8 +318,8 @@ export default {
       //seleccion: 'radio1',
       opcion: [
         { text: 'No', value: 'rejected', variant: "outline-danger"},
-        { text: '-', value: 'pending', variant: "outline-warning" },       
-        { text: 'Si', value: 'approved', variant: "outline-success"  },
+        { text: '-', value: 'pending', variant: "outline-warning"},
+        { text: 'Si', value: 'approved', variant: "outline-success"},
       ],
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
@@ -350,7 +358,8 @@ export default {
     
     loadRows(){
       this.filas = [];
-      for(let i=0; i<this.request.data.license.license_employees.length; i++){        
+      for(let i=0; i<this.request.data.license.license_employees.length; i++){
+        this.validateDaysApprovals[i] = 0;
         this.filas.push({
           "id": i, 
           "Colaboradores": this.request.data.license.license_employees[i].core_employee.name,
@@ -364,6 +373,12 @@ export default {
         }
         this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "pending") ? 'pending' : (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'approved' : 'rejected';
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
+
+        for(let j=0; j < this.request.data.license.license_employees[i].days.length; j++){
+          if(this.request.data.license.license_employees[i].days[j].status == 'approved'){
+            this.validateDaysApprovals[i] += 1;
+          }
+        }
       }
     },
 

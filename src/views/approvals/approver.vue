@@ -49,16 +49,24 @@
                                         <td align="center" v-for="day in this.nameDaysLicense" v-bind:key="day.day">
                                           {{day.day}}
                                         </td>
-                                      </tr>                                    
+                                      </tr>
                                       <tr v-for="worker in this.employees" v-bind:key="worker.core_employee.sharp_id">
-                                        <td>
-                                          <p class="p1">
-                                            <b>{{ worker.core_employee.name }}</b>
-                                          </p>
+                                        <td>                                          
+                                          <b>{{ worker.core_employee.name }}</b><br>
+                                          <label>
+                                            <input 
+                                              class="mycheck"
+                                              type="checkbox"
+                                              v-model="turnos[worker.sharp_id]"
+                                              >
+                                              Turno nocturno
+                                          </label>
                                         </td>
                                         <td>
                                           <button type="button" class="button3" v-on:click="handleClickAll(worker.core_employee.sharp_id)" :disabled="isDisabled">
-                                            Aprobar todos
+                                            <p class="p1">
+                                              Aprobar todos
+                                            </p>
                                           </button>
                                         </td>
                                         <td align="center" v-for="day in worker.days" v-bind:key="day.day">
@@ -72,7 +80,7 @@
                                                 v-on:change="handlePerson(worker.core_employee.sharp_id,day.day,$event)"
                                                 number
                                                 hidden>
-                                                 <span>
+                                                <span>
                                                   {{day.day.substring(8,10)}}
                                                  </span>
                                             </label>
@@ -310,6 +318,8 @@ export default {
       stringMonths: "",
       selectedPersons: {},
       reason: {},
+      turns: [],
+      turnos: {},
       reasons: [],
 
       isDisabled: false,
@@ -467,8 +477,7 @@ export default {
             
     },
 
-    approvalDates(){     
-      //Object.keys(this.reason).length ==
+    approvalDates(){           
       // Controla que se hayan ingresado todas las razones de rechazo
       let validation = 0;
       this.approvals.forEach(worker => {
@@ -482,24 +491,41 @@ export default {
       if(validation > 0){
         this.showModal("Debe ingresar todos las razones de rechazo",0);
         return false;
-      }
+      }      
 
       // Crea estructura de razones para enviar al servicio
-      this.employees.forEach(worker => {
+      for(let motivo in this.reason){
+        this.reasons.push({
+          "sharp_id": motivo,
+          "reason": this.reason[motivo]
+          });
+      }
+      /*this.employees.forEach(worker => {
         if(this.reason[worker.sharp_id]){
           this.reasons.push({
           "sharp_id": worker.sharp_id,
           "reason": this.reason[worker.sharp_id]
           });
         }
-      });
+      });*/
+
+      // Crea estructura para el turno nocturno
+      for(let turno in this.turnos){
+        if(this.turnos[turno] == true){
+          this.turns.push({
+            "sharp_id": turno,          
+            });
+        }
+      }
       
       let data = [];
-      data[0] = this.$route.params.id;
+      data[0] = this.$route.params.id;  
       data[1] = {
                   'status': this.approvals,
-                  'reasons': this.reasons
+                  'reasons': this.reasons,
+                  'night_shifts': this.turns
                 };
+
       //alert(JSON.stringify(data));      
       this.actSaveApproval(data).then(() =>{
                   this.keyComponent += 1;
@@ -668,7 +694,7 @@ export default {
       .button3 {
         border: none;
         background-color: inherit;
-        padding: 5px 10px;
+        padding: 0px 10px;
         font-size: 11px;
         cursor: pointer;
         display: inline-block;
@@ -703,16 +729,16 @@ export default {
         font-size: 11px;
         line-height: 12px;
         color: #888888;
-        display: block;
+        //display: block;
         padding-left: 15px;
-        text-indent: -15px;
+        //text-indent: -15px;
       }
       .p2 {
         font-family: "Open Sans";
         font-style: normal;
         font-weight: normal;
         font-size: 12px;
-        line-height: 16px;
+        line-height: 12px;
         color: #454545;
         padding-left: 5%;
       }
@@ -772,13 +798,14 @@ export default {
     background-color: #f2f2f2;
   }
   
-  /*.mycheck 
+  .mycheck 
   { 
     vertical-align: middle;
     position: relative;
     bottom: 1px;
   }
-  .collapsed > .when-opened,
+  
+  /*.collapsed > .when-opened,
     :not(.collapsed) > .when-closed {
         display: none;
     }*/
@@ -817,8 +844,8 @@ export default {
       background-color:#e2e0e0;
       border-radius:4px;
       border:0px solid #D0D0D0;
-      overflow:auto;
-      float:left;
+      //overflow:auto;
+      //float:left;
   }
 
   #ck-button label {
@@ -828,7 +855,7 @@ export default {
 
   #ck-button label span {
       text-align:center;
-      padding:0px 0px;
+      padding:2px 2px;
       display:block;
       border-radius:4px;
   }

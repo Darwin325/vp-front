@@ -169,7 +169,7 @@
               :page="datatable.page"
               sort="id:desc"
             >
-              <template scope="{ row, columns }">
+              <template slot-scope="{ row, columns }">
                 <tr @click="funcion(row)">
                   <template>
                     <datatable-cell v-for="(column, j) in columns" 
@@ -181,7 +181,7 @@
                 </tr>
               </template>
             </datatable>
-            <div class="col-12 col-md-6 cont-pagintation">
+            <div class="col-12 col-md-6 cont-pagination">
               <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
             </div>
 
@@ -435,13 +435,13 @@ export default {
     funcion(row) {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
-      if(this.user.core_role_id == '1'){ // Rol Solicitante
+      if(this.user.core_role_id === 1){ // Rol Solicitante
         this.$router.push({ path: '/consulrequest/'+row.id })
       }
-      if(this.user.core_role_id == '2'){ // Rol aprobador Tiquetes
+      if(this.user.core_role_id === 2 || this.user.core_role_id === 7){ // Rol RRLL Tiquetes
         this.$router.push({ path: '/approverTks/'+row.id })
       }
-      if(this.user.core_role_id == '3'){ // Rol aprobador solicitud
+      if(this.user.core_role_id === 3){ // Rol aprobador solicitud
         this.$router.push({ path: '/approverSol/'+row.id })
       }
     }
