@@ -75,7 +75,7 @@
 </template>
 
 <script>
-import { mapState,mapGetters,mapActions } from "vuex";
+import { mapState,mapActions,mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 export default {
   name: "MainBarMenu",
@@ -88,27 +88,26 @@ export default {
   mounted() {
     setTimeout(() => {
       
-      /*this.actGetProfile(this.user.id).then(() =>{
-                  
-                })
-                .catch((response) => {
-                  alert(JSON.stringify(this.getUser(response)));
-                  //alert(JSON.stringify(this.getUser()));
-                  if (response.error.trace.function === "unauthenticated") {
-                    this.showModal('Su sesión ha terminado, por favor vuelva a ingresar',1);
-                    this.$router.push({ path: "/" });
-                  }
-                });*/
-    }, 500);
+      this.actGetBP().then((response) =>{
+        //alert("1 "+response.error.trace.function);
+        if(response.error.trace.function === "unauthenticated") {
+          this.setUser('');
+          localStorage.setItem('token', '');
+          this.showModal('Su sesión ha terminado o se inicio sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+        }
+      });
+
+    }, 10000);
   },
 
   computed: {
-    ...mapState("modCore", ["user"]),    
+    ...mapState("modCore", ["user"]),
+    ...mapState("modRequest", ["bps"]),
   },
 
-  methods:{
-    ...mapGetters("modCore", ["getUser"]),
-    ...mapActions("modCore", ["actGetProfile"]),
+  methods:{    
+    ...mapActions("modRequest", ["actGetBP"]),
+    ...mapMutations("modCore", ["setUser"]),
 
     showModal(msj,flag) {
       this.msjModal = msj;

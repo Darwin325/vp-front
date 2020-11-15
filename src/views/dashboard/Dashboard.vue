@@ -52,7 +52,7 @@
               :options="availabilityPermisionChartOptions"
             />
             <div class="cont-txt position-absolute text-center">
-              <p class="title">Total de permisos</p>
+              <p class="title">Total horas de permisos</p>
               <p class="number">{{this.available_licenses}}</p>
               <div class="cont-desc">
                 <p>Convención</p>
@@ -158,7 +158,7 @@
                   <p class="number mr-3 mr-md-4 mb-0">3:1</p>
                   <p
                     class="txt mb-0"
-                  >Es la relación Permisos:Tiquetes Por cada 3 permisos solicitados, 1 requiere tiquete</p>
+                  >Es la relación Permisos: Tiquetes Por cada 3 permisos solicitados, 1 requiere tiquete</p>
                 </div>
               </div>
               <!-- .col -->
@@ -364,7 +364,7 @@ export default {
             ],
           },
           {
-            label: "Permisos",
+            label: "Horas de Permisos",
             backgroundColor: "#8196AA",
             borderColor: "#8196AA",
             data: [

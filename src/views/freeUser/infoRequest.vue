@@ -38,12 +38,32 @@
                     <div class="col-4 ml-0 mb-md-0">
                       <p class="title-2 text-left">Correo electronico:</p>
                     </div>
-                    <div class="col-8 ml-0 mb-md-5">
-                      <input type="text" placeholder="ejemplo@gmail.com" v-model="email" class="form-control">
+                    <div class="col-5 ml-0 mb-md-5">
+                      <input type="email" placeholder="ejemplo@gmail.com" v-model="email" class="form-control">
                     </div>
-                  </div>                  
+                    <div class="col-3 ml-0 mb-md-5">                      
+                      <b-button 
+                        variant="light"
+                        v-on:click="sendEmail"
+                        >
+                        Enviar archivos
+                      </b-button>
+                    </div>
+                  </div>
+                  <div class="row"> 
+                    <div v-if="validationEmail" class="col-12 text-right">
+                      <b-alert show variant="danger">
+                        Debe escribir su email y seleccionar al menos un documento.
+                      </b-alert>
+                    </div>
+                    <div v-if="validationSendEmail" class="col-12 text-right">
+                      <b-alert show variant="success">
+                        El correo se envio correctamente.
+                      </b-alert>
+                    </div>
+                  </div>
                   <div class="row">
-                    <div class="col-5 mb-md-0">
+                    <div class="col-6 mb-md-0">
                       <p class="title-3 text-center">
                         <b>Documento</b>
                       </p>
@@ -53,68 +73,78 @@
                         <b>Estado</b>
                       </p>
                     </div>  
-                    <div class="col-4 mb-md-0">
+                    <div class="col-3 mb-md-0">
                       <p class="title-3 text-center">
                         <b>Acciones</b>
                       </p>
                     </div>  
                   </div>
                   <div class="row">
-                    <div class="col-5 mb-md-0">
+                    <div class="col-6 mb-md-0">
                       <p class="title-3 text-left">
                         Solicitud permiso sindical
                       </p>
                       <p class="title-3 text-left">
                         Aprobación permiso sindical
                       </p>
-                       <p class="title-3 text-left">                        
+                       <p v-show="this.tiquetes == 'approved'" class="title-3 text-left">                        
                         Tiquetes
                       </p>
                     </div>  
                     <div class="col-3 mb-md-0">
                       <p class="title-3 text-left">
-                        -
+                       .
                       </p>
                       <p class="title-3 text-left">
                         <img :src="require(`@/assets/images/icons/${iconSol}`)">
                         {{this.statusSolicitud}}
                       </p>
-                      <p class="title-3 text-left">
+                      <p v-show="this.tiquetes == 'approved'" class="title-3 text-left">
                         <img :src="require(`@/assets/images/icons/${iconTkt}`)">
                         {{this.statusTicket}}
                       </p>
                     </div>
-                    <div class="col-4 mb-md-0">
+                    <div class="col-3 mb-md-0">
                      <p class="title-3 text-left">
                         <a :href="serverPath+'/licensePDF/'+this.$route.params.id" target="_blank">                          
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
-                        </a>-
-                        <a :href="serverPath+'/downloadLicensePDF/'+this.$route.params.id">
-                          <img class="logoImg" src="@/assets/images/icons/download.svg">
-                          Descargar
-                        </a>
-                      </p> 
+                        </a>|                        
+                        <img class="logoImg" width="15" height="15" src="@/assets/images/icons/mail.svg">
+                        <input 
+                          v-model="license"
+                          class="mycheck"
+                          type="checkbox"
+                        >
+                      </p>
                       <p class="title-3 text-left">
                         <a :href="serverPath+'/approvalPDF/'+this.$route.params.id" target="_blank">                          
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
-                        </a>-
-                        <a :href="serverPath+'/downloadApprovalPDF/'+this.$route.params.id">
-                          <img class="logoImg" src="@/assets/images/icons/download.svg">
-                          Descargar
-                        </a>
+                        </a>|                        
+                        <img class="logoImg" width="15" height="15" src="@/assets/images/icons/mail.svg">
+                        <input
+                          v-model="approval"
+                          class="mycheck"
+                          type="checkbox"
+                        >
                       </p>
-                      <p class="title-3 text-left">
+                      <p v-show="this.tiquetes == 'approved'" class="title-3 text-left">
                         <a :href="serverPath+'/'+this.tktFile" target="_blank">
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>
+                          <img class="logoImg" width="15" height="15" src="@/assets/images/icons/mail.svg">
+                          <input
+                            v-model="tickets"
+                            class="mycheck"
+                            type="checkbox"
+                          >
                       </p>                      
                     </div>
                   </div>
                   <div class="row">
-                    <div class="col-12 mb-md-5">
+                    <div class="col-12 mt-md-5">
                       <router-link :to="'/absenteeism/'+this.$route.params.id+'/'+this.sharp_id" class="menu-button">
                         <p class="title-3 text-left">
                           <b>+Añadir formato para reporte de ausentismo</b>
@@ -210,6 +240,11 @@ export default {
       aprobacion: false,
       tktFile: "",
       sharp_id: "",
+      tickets: "",
+      license: "",
+      approval: "",
+      validationEmail: false,
+      validationSendEmail: false,
     };
   },
   beforeMount() {     
@@ -219,6 +254,7 @@ export default {
                 let cont2 = 0;
                 for(let i=0; i<this.requestFree.data.license_employees.length; i++){                  
                   if(this.requestFree.data.license_employees[i].core_employee.cc == this.$route.params.cc){
+                    this.tiquetes = this.requestFree.data.license_employees[i].ticket.status; 
                     if(this.requestFree.data.license_employees[i].ticket.status == 'approved'){
                       this.statusTicket = 'Aprobado';
                       this.iconTkt = "circle-check.svg";
@@ -245,9 +281,41 @@ export default {
   methods: {
     ...mapActions("modRequest", [
     "actGetRequestFree",
+    "actSendEmailDocs",
     ]),
 
-    
+    sendEmail(){
+      if(this.email || this.tickets || this.license || this.approval){
+        let data = [];
+        let info = {};
+        info.docs = [];
+
+        
+        info.email = this.email;
+        
+        if(this.tickets){
+          info.docs.push('tickets');
+        }
+        if(this.license){
+          info.docs.push('license');
+        }
+        if(this.approval){
+          info.docs.push('approved');
+        }
+
+        data[0] = this.$route.params.id;
+        data[1] = info;
+
+        //alert(JSON.stringify(data));
+        this.actSendEmailDocs(data).then(() =>{
+            this.validationSendEmail = true;
+          });
+      }
+      else{
+        this.validationEmail = true;
+      }      
+    },
+
   },
 };
 </script>
@@ -432,6 +500,7 @@ export default {
     vertical-align: middle;
     position: relative;
     bottom: 1px;
+    margin: 0px 20px 0px 3px;
   }
 }
 

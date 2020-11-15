@@ -143,6 +143,10 @@
                             <a :href="serverPath+'/licensesEmployeesExport/'">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por colaboradores</u>
+                            </a><br>
+                            <a :href="serverPath+'/AllLicensesExport/'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte total</u>
                             </a>
                           </th>
                         </tr>
