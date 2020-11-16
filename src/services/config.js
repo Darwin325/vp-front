@@ -8,7 +8,7 @@ export default {
     axiosConf: (token) => {
         const config = {
             headers: { //multipart/
-                'Content-type': 'form-data; application/json; charset=utf-8',
+                'Content-type': 'multipart; form-data; application/json; charset=utf-8',
                 'Access-Control-Allow-Origin': '*',
                 'Access-Control-Allow-Methods': 'GET',
                 'Access-Control-Allow-Headers': '*',

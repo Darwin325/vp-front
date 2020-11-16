@@ -39,7 +39,13 @@
                       <p class="title-2 text-left">Correo electronico:</p>
                     </div>
                     <div class="col-5 ml-0 mb-md-5">
-                      <input type="email" placeholder="ejemplo@gmail.com" v-model="email" class="form-control">
+                      <input 
+                        type="email"
+                        required
+                        placeholder="ejemplo@gmail.com" 
+                        v-model="email"
+                        class="form-control"
+                        >
                     </div>
                     <div class="col-3 ml-0 mb-md-5">                      
                       <b-button 
@@ -285,35 +291,39 @@ export default {
     ]),
 
     sendEmail(){
-      if(this.email || this.tickets || this.license || this.approval){
-        let data = [];
-        let info = {};
-        info.docs = [];
+      if(this.email.length > 3){
+        if(this.tickets || this.license || this.approval){
+          this.validationEmail = false;
+          let data = [];
+          let info = {};
+          info.docs = [];
+          info.email = this.email;
+          
+          if(this.tickets){
+            info.docs.push('tickets');
+          }
+          if(this.license){
+            info.docs.push('license');
+          }
+          if(this.approval){
+            info.docs.push('approved');
+          }
 
-        
-        info.email = this.email;
-        
-        if(this.tickets){
-          info.docs.push('tickets');
-        }
-        if(this.license){
-          info.docs.push('license');
-        }
-        if(this.approval){
-          info.docs.push('approved');
-        }
+          data[0] = this.$route.params.id;
+          data[1] = info;
 
-        data[0] = this.$route.params.id;
-        data[1] = info;
-
-        //alert(JSON.stringify(data));
-        this.actSendEmailDocs(data).then(() =>{
-            this.validationSendEmail = true;
-          });
+          //alert(JSON.stringify(data));
+          this.actSendEmailDocs(data).then(() =>{
+              this.validationSendEmail = true;
+            });
+        }
+        else{
+          this.validationEmail = true;
+        }      
       }
       else{
         this.validationEmail = true;
-      }      
+      }
     },
 
   },

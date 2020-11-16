@@ -66,6 +66,11 @@ import Profile from '../views/login/profileAdmin.vue'
 import Settle from '../views/settle/homeSettle.vue'
 
 /**
+ * Right Petition
+ */
+import RightPetition from '../views/rightPetition/rightPetition.vue'
+
+/**
  * test
  */
 import Test from '../views/test.vue'
@@ -212,7 +217,13 @@ const routes = [
     component: Settle
   },
 
-  /**
+  {
+    path: '/rightpetition',
+    name: 'rightpetition',
+    component: RightPetition
+  },
+
+  /** 
    * Test
    */
   {

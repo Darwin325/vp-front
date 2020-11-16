@@ -43,83 +43,31 @@
           <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
         </router-link>
       </div>
-      <!--div v-if="user.core_role_id == '1'">
-        <router-link to="/settle" class="menu-button">
-          <p class="mb-0 d-none d-lg-block">Radicación</p>
+      <div v-if="user.core_role_id == '1'">
+        <router-link to="/rightpetition" class="menu-button">
+          <p class="mb-0 d-none d-lg-block">Derechos</p>
         </router-link>
-      </div-->
+      </div>
       <footer class="w-100 position-absolute d-none d-lg-block">
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
       </footer>
     </div>
-    <div>
-        <b-modal 
-          ref="my-modal" 
-          hide-footer 
-          centered 
-          title="Atención al mensaje:"
-          no-close-on-backdrop
-          @hidden="hideModal">
-          <div class="d-block text-center">
-            <h3>{{this.msjModal}}</h3>
-          </div>
-          <b-button class="mt-3" variant="outline-danger"
-            block 
-            @click="hideModal">
-              Cerrar
-          </b-button>
-        </b-modal>
-      </div>
   </div>
   <!-- #main-menu-bar -->
 </template>
 
 <script>
-import { mapState,mapActions,mapMutations } from "vuex";
+import { mapState } from "vuex";
 import serverConfig from "./../../services/config";
 export default {
   name: "MainBarMenu",
   data() {
     return {
-      msjModal: '',
       serverPath: serverConfig.permisosURL,
     }
   },
-  mounted() {
-    setTimeout(() => {
-      
-      this.actGetBP().then((response) =>{
-        //alert("1 "+response.error.trace.function);
-        if(response.error.trace.function === "unauthenticated") {
-          this.setUser('');
-          localStorage.setItem('token', '');
-          this.showModal('Su sesión ha terminado o se inicio sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
-        }
-      });
-
-    }, 10000);
-  },
-
   computed: {
-    ...mapState("modCore", ["user"]),
-    ...mapState("modRequest", ["bps"]),
-  },
-
-  methods:{    
-    ...mapActions("modRequest", ["actGetBP"]),
-    ...mapMutations("modCore", ["setUser"]),
-
-    showModal(msj,flag) {
-      this.msjModal = msj;
-      this.flagPath = flag;
-      this.$refs['my-modal'].show()
-    },
-    hideModal() {
-      this.$refs['my-modal'].hide()
-      if(this.flagPath == 1){
-        this.$router.push({ path: '/' });
-      }
-    },
+    ...mapState("modCore", ["user"]),    
   },
 };
 </script>
