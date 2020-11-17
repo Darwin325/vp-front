@@ -334,6 +334,11 @@ export default {
                    this.loadRows();                   
                 })
                 .catch((response) => {
+                  /*if(response.error.trace.function === "unauthenticated") {
+                    this.setUser('');
+                    localStorage.setItem('token', '');
+                    this.showModal('Su sesión ha terminado o se inicio sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+                  }*/
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;

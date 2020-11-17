@@ -25,13 +25,11 @@
                               <th class="td2">Cervecería Tocancipá</th>
                             </tr>
                           </thead>
-                        </table>                        
+                        </table>
                       </div>
                       <div class="row col-12">
                         <div class="progress">
-                          <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width:50%">
-                            <span class="sr-only">70% Complete</span>
-                          </div>
+                          <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">assadasdas</div>
                         </div>
                       </div>
                       <div class="row col-12">
