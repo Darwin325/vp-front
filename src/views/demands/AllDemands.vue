@@ -143,6 +143,10 @@
                             <a :href="serverPath+'/licensesEmployeesExport/'">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por colaboradores</u>
+                            </a><br>
+                            <a :href="serverPath+'/AllLicensesExport/'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte total</u>
                             </a>
                           </th>
                         </tr>
@@ -330,6 +334,11 @@ export default {
                    this.loadRows();                   
                 })
                 .catch((response) => {
+                  /*if(response.error.trace.function === "unauthenticated") {
+                    this.setUser('');
+                    localStorage.setItem('token', '');
+                    this.showModal('Su sesión ha terminado o se inicio sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+                  }*/
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;

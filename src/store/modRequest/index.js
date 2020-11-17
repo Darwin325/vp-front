@@ -82,11 +82,12 @@ export default {
     }, data) => {
         console.log(data);
         let response = await ApiPermisos.GetBP();
-        if (response.error) {
-            return response.error;
-        }
+        //console.log(JSON.stringify(response));
+        /*if (response.error) {
+            return response;
+        }*/
         commit('setBPs', response);
-        return true;
+        return response;
     },
 
     //Trae la informacion de la solicitud
@@ -316,6 +317,22 @@ export default {
         }
         commit('setSettings', response);
         return true;
+    },
+
+    //Envia mail con archivos adjuntos
+    actSendEmailDocs: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let files = data[1];
+      let response = await ApiPermisos.sendEmailDocs(id,files);
+      commit('errorMsj', response);
+      if (response.error) {
+        return response.error;        
+      }
+      else{
+        return response;
+      }
     },
   },
 }
