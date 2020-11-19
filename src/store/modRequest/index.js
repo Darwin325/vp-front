@@ -26,6 +26,7 @@ export default {
     sites: [],
     societies: [],
     dashboardBar: [],
+    modals: [],
   },
   getters: {     
   },
@@ -80,6 +81,9 @@ export default {
     },
     setDashboardBar: (state, dashboardBar) => {
       state.dashboardBar = dashboardBar;
+    },
+    setModals: (state, modals) => {
+      state.modals = modals;
     },
   },
   actions: {
@@ -375,13 +379,25 @@ export default {
 
     //Trae el dashboardBar
     actGetDashboardBar: async ({
+    commit
+    }, data) => {          
+        let response = await ApiPermisos.getDashboardBar(data);
+        if (response.error) {
+            return response.error;
+        }
+        commit('setDashboardBar', response);
+        return true;
+    },
+
+    //Trae modales
+    actGetModals: async ({
       commit
       }, data) => {          
-          let response = await ApiPermisos.getDashboardBar(data);
+          let response = await ApiPermisos.getModals(data);
           if (response.error) {
               return response.error;
           }
-          commit('setDashboardBar', response);
+          commit('setModals', response);
           return true;
       },
   },

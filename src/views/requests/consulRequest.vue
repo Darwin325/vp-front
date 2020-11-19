@@ -284,14 +284,14 @@
                         <div v-if="this.statusRequest === 'closed'"></div>
                         <div v-else class="row">
                           <div class="col-6 pt-5" align="center">
-                            <button type="button" class="button2" v-on:click="this.showModal('Se envio una notificación a los aprobadores de la solicitud',0);">
+                            <button type="button" class="btn btn-block btn-darkblue-1" v-on:click="this.showModal('Se envio una notificación a los aprobadores de la solicitud',0);">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
                             Solicitar revision
                             </button>
                           </div>
                           <div v-if="this.flagStatus > 0"></div>
                           <div v-else class="col-6 pt-5" align="center">
-                            <button type="button" class="button2" v-on:click="validation()">
+                            <button type="button" class="btn btn-block btn-darkblue-1" v-on:click="validation()">
                             <img class="img1" src="@/assets/images/icons/saveWhite.svg">
                             Cerrar permiso
                             </button>

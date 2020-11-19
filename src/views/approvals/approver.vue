@@ -89,7 +89,7 @@
                                       </tr>
                                     </table>
                                     <div align="center">
-                                      <button type="button" class="button2" v-on:click="updateState">
+                                      <button type="button" class="btn btn-darkblue-1" v-on:click="updateState">
                                         Consolidar fechas
                                       </button> 
                                     </div>
@@ -230,14 +230,14 @@
                           <div class="row">
                             <div class="col-6 pt-0" align="center">
                             <router-link to="/solicitudes">  
-                              <button class="button2">
+                              <button class="btn btn-block btn-darkblue-1">
                                   <img class="img1" src="@/assets/images/icons/exitWhite.svg">
                                 Volver
                               </button>
                             </router-link>
                           </div>
                             <div v-show="statusRequest != 'closed'" class="col-6 pt-0" align="center">                            
-                              <button type="button" class="button2" v-on:click="approvalDates">                              
+                              <button type="button" class="btn btn-block btn-darkblue-1" v-on:click="approvalDates">                              
                                 Guardar fechas
                               </button>                            
                             </div>

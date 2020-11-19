@@ -164,7 +164,7 @@
                                   <div class="col-12 mb-md-5">                                    
                                     <button 
                                         type="button"
-                                        class="button4"
+                                        class="btn btn-darkblue-1"
                                         v-on:click="updateComment()">
                                       Guardar
                                     </button>
