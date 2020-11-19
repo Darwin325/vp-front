@@ -23,15 +23,29 @@
                 </router-link>
               </b-dropdown-item>
               <b-dropdown-item @click="closeSession">
-                <!--router-link to="/" class="menu-button"-->
                   <p class="name text-capitalize mb-0">Cerrar sesión</p>
-                <!--/router-link-->
               </b-dropdown-item>
             </b-dropdown>
-            <!--p class="desc text-upercase mb-0">{{ user.position }}</p-->
           </div>
           <div class="cont-symbol">
-            <span class="icon-bell"></span>
+            <b-button v-b-toggle.sidebar-right size="lg" variant="light">
+              <span class="icon-bell"></span>
+            </b-button>
+            <b-sidebar id="sidebar-right" title="NOTIFICACIONES" right shadow>
+              <div class="px-3 py-2">
+                <div class="row">
+                  <div class="col-3">
+                    <b-button pill><b>Todo</b></b-button>
+                  </div>
+                  <div class="col-4">
+                    <b-button pill><b>Hace 1 día</b></b-button>
+                  </div>
+                  <div class="col-4">
+                    <b-button pill><b>Hace 2 días</b></b-button>
+                  </div>
+                </div>
+              </div>
+            </b-sidebar>
           </div>
         </div>
         <!-- .cont-user-info -->
