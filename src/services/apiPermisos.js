@@ -33,7 +33,10 @@ const uri = {
   getSocietiesInfoURI: '/societies', // Valida si la sociedad puede realizar permisos por horas.
   getAbsenteeismUri: '/absenteeism',
   getSettingsUri: '/settings',
-  sendEmailDocsUri: '/licLicense/mail'
+  sendEmailDocsUri: '/licLicense/mail',
+  getSitesUri: '/sites',
+  getSocietiesUri: '/societies',
+  getDashboardBarUri: '/licLicense/stats'
 }
 
 //all services of Permisos
@@ -167,6 +170,28 @@ export default {
 
   sendEmailDocs: async (id,files) => {
     return await AxiosPermisos.post(uri.sendEmailDocsUri+'/'+id, true, files);
+  },
+
+  getSites: async () => {
+    return await AxiosPermisos.get(uri.getSitesUri, true);
+  },
+
+  getSocieties: async () => {
+    return await AxiosPermisos.get(uri.getSocietiesUri, true);
+  },
+
+  getDashboardBar: async (data) => {
+    let params = "";
+    if(data.length > 0){
+      params += '?';
+      if(data[0]){
+        params += 'society_id='+data[0]+'&'; 
+      }
+      if(data[1]){
+        params += 'site_id='+data[1]+'&'; 
+      }
+    }
+    return await AxiosPermisos.get(uri.getDashboardBarUri+params, true);
   },
   
   /* 

@@ -88,44 +88,15 @@
             <!-- .cont-txt -->
           </div>
           <!-- .cont-doughnut-chart -->
-        </div>
+        </div>                     
         <!-- .col -->
-        <!--div class="col-12 col-md-6 mt-5 mt-md-5">
-          <div class="cont-title d-flex align-items-center mb-4">
-            <span class="icon icon-check-calendar mr-3"></span>
-            <h3 class="mb-0">Total de viaticos</h3>
-          </div-->
-          <!-- .cont-title -->
-          <!--div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart"-->
-            <!--availability-permissions-chart
-              :chart-data="availabilityTicketsChartdatacollection"
-              :options="availabilityTicketsChartOptions"
-            /-->
-            <!--div class="cont-txt text-center"-->
-              <!--p class="title">Total de viaticos</p-->
-              <!--p class="number">{{this.available_viatics}}</p>
-              <div class="cont-desc">
-                <p>Convención</p>
-                <p>{{this.yearSel}}</p-->
-              <!--/div-->
-              <!-- .cont-desc -->
-            <!--/div-->
-            <!-- .cont-txt -->
-          <!--/div-->
-          <!-- .cont-doughnut-chart -->
-        <!--/div-->
-        <!-- .col -->
-        <div class="col-12 col-md-6 mt-5 mt-md-5">
+        <div v-show="user.core_role_id == '1'" class="col-12 col-md-6 mt-5 mt-md-5">
           <div class="cont-title d-flex align-items-center mb-4">
             <span class="icon icon-check-calendar mr-3"></span>
             <h3 class="mb-1">Población del Sindicado</h3>
           </div>
           <!-- .cont-title -->
-          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-            <!--availability-permissions-chart
-              :chart-data="availabilityTicketsChartdatacollection"
-              :options="availabilityTicketsChartOptions"
-            /-->
+          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">            
             <div class="cont-txt text-center">
               <!--p class="title">Total población</p-->
               <p class="number">{{this.population}}</p>
@@ -136,6 +107,75 @@
           </div>
           <!-- .cont-doughnut-chart -->
         </div>
+        
+        <div v-show="user.core_role_id != '1'" class="col-12 col-md-6 mt-5 mt-md-5">
+          
+          <div class="cont-title d-flex align-items-center mb-0">
+            <h3>
+              Selecciona el item del que quieres ver estadísticas
+            </h3>
+          </div>
+          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
+            <div class="mt-3">
+              <!--b-form-radio-group
+                v-model="seleccion"
+                :options="opcion"
+                class="mb-3"
+                plain
+                value-field="item"
+                text-field="name"
+              ></b-form-radio-group-->
+            </div>
+            <div class="mt-5">
+              <b-card
+                header="Filtros"
+                header-tag="header"
+              >
+                <p class="mt-3">Item</p>
+                <b-form-select 
+                  v-model="item" 
+                  :options="opcionItem" 
+                  size="lg" 
+                  class="mt-0"
+                  @change="findItemBar($event)"
+                  >
+                </b-form-select>
+                <p class="mt-3">Sociedad</p>
+                <b-form-select 
+                  v-model="societySelect" 
+                  :options="opcionSocieties" 
+                  size="lg" 
+                  class="mt-0"
+                  @change="findFilterBar($event)"
+                  >
+                </b-form-select>
+                <p class="mt-3">Site</p>
+                <b-form-select 
+                  v-model="sitesSelect" 
+                  :options="opcionSites" 
+                  size="lg" 
+                  class="mt-0"
+                  @change="findFilterBar($event)"
+                  >
+                </b-form-select>
+              </b-card>
+            </div>
+          </div>
+        </div>
+
+        <div v-show="user.core_role_id != '1'" class="col-12 col-md-6 mt-5 mt-md-5">            
+          <div class="cont-title d-flex align-items-center mb-0">
+            <h3>
+              Grafica
+            </h3>
+          </div>
+          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">            
+            <bar-chart
+              :chart-data="this.chartData"
+              :options="this.options"
+            ></bar-chart>
+          </div>
+        </div>  
         <!-- .col -->
         <div class="col-12 mt-5">
           <div class="cont-title d-flex align-items-center mb-4">
@@ -183,6 +223,7 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 
 import TimeTicketsChart from "@/components/charts/TimeTicketsChart.js";
+import BarChart from "@/components/charts/BarChart.js";
 import AvailabilityPermissionsChart from "@/components/charts/AvailabilityPermissionsChart.js";
 
 export default {
@@ -191,6 +232,7 @@ export default {
     MainBarMenu,
     HeadingUser,
     TimeTicketsChart,
+    BarChart,
     AvailabilityPermissionsChart,
   },
   data() {
@@ -262,13 +304,52 @@ export default {
           display: false,
         },
       },
+
+      item: 'Horas',
+      opcionItem: [
+        { value: 'Horas', text: 'Horas de permiso'},          
+        { value: 'TiquetesNacionales', text: 'Tiquetes nacionales'},
+        { value: 'TiquetesInternacionales', text: 'Tiquetes internacionales'},
+        { value: 'Viaticos', text: 'Viáticos'},
+      ],
+
+      sitesSelect: '',
+      opcionSites: [],
+      societySelect: '',
+      opcionSocieties: [],
+
+      chartData: {},
+        options: {
+          scales: {
+            yAxes: [{
+              ticks: {
+                beginAtZero: true
+              },
+              gridLines: {
+                display: true
+              }
+            }],
+            xAxes: [{
+              gridLines: {
+                display: false
+              }
+            }]
+          },
+          legend: {
+            display: true
+          },
+          responsive: true,
+          maintainAspectRatio: false
+        },
+
+
     };
   },
   beforeMount() {
     let data = [];
     data[0] = this.year;
     data[1] = (this.user.labor_union_admin_id) ? this.user.labor_union_admin_id : 1; // Sindicado por defecto
-    this.yearSel = this.year;
+    this.yearSel = this.year;    
 
     this.actGetDashboard(data).then(() =>{
                 this.fillTicketsLineChartData(this.year);
@@ -281,16 +362,48 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: "+response;
                 });
+
+    this.actGetDashboardBar([]).then(() =>{
+      this.findItemBar(this.item);      
+    });
+
+    this.actGetSites().then(() =>{
+        this.sites.data.forEach(site => {
+          this.opcionSites.push({
+            'value': site.id,
+            'text': site.name
+          });
+      });      
+    });  
+
+    this.actGetSocieties().then(() =>{
+        this.societies.data.forEach(society => {
+          this.opcionSocieties.push({
+            'value': society.id,
+            'text': society.name
+          });
+      });
+    });   
+
     this.actGetLaborUnions();
   },
   computed: {    
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest",["dashboard","laborUnions"]),
+    ...mapState("modRequest",[
+      "dashboard",
+      "laborUnions",
+      "sites",
+      "societies",
+      "dashboardBar"
+      ]),
   },
   methods: {
     ...mapActions("modRequest", [
       "actGetDashboard",
       "actGetLaborUnions",
+      "actGetSites",
+      "actGetSocieties",
+      "actGetDashboardBar"
     ]),
 
     findDashboard(){
@@ -490,9 +603,77 @@ export default {
         labels: ["Utilizados", "Disponibles"],
       };
     },
+
+    findFilterBar(){
+      let data = [];
+      data[0] = this.societySelect;
+      data[1] = this.sitesSelect;
+
+      this.actGetDashboardBar(data).then(() =>{
+        this.findItemBar(this.item);      
+      });
+    },
+
+    findItemBar(e){
+      let labels = [];
+      let data = [];
+
+      for(let anno in this.dashboardBar.data){
+        for(let i=0; i<this.dashboardBar.data[anno].length; i++){
+          let name = this.dashboardBar.data[anno][i].name.replace('SINDICALIZADOS','');
+          labels.push(name);
+          if(e == 'Horas'){
+            data.push(this.dashboardBar.data[anno][i].licenses_hours);
+          }
+          if(e == 'TiquetesNacionales'){
+            data.push(this.dashboardBar.data[anno][i].national_tickets);
+          }
+          if(e == 'TiquetesInternacionales'){
+            data.push(this.dashboardBar.data[anno][i].international_tickets);
+          }
+          if(e == 'Viaticos'){
+            data.push(this.dashboardBar.data[anno][i].viatics);
+          }
+        }
+      }
+
+      this.chartData = {
+      labels: labels,
+          datasets: [{
+            label: e,
+            borderWidth: 1,
+            backgroundColor: [
+              'rgba(255, 99, 132, 0.2)',
+              'rgba(54, 162, 235, 0.2)',
+              'rgba(255, 206, 86, 0.2)',
+              'rgba(75, 192, 192, 0.2)',
+              'rgba(153, 102, 255, 0.2)',
+              'rgba(255, 159, 64, 0.2)',
+              'rgba(255, 99, 132, 0.2)',
+              'rgba(54, 162, 235, 0.2)',
+              'rgba(255, 206, 86, 0.2)',
+            ],
+            borderColor: [
+              'rgba(255,99,132,1)',
+              'rgba(54, 162, 235, 1)',
+              'rgba(255, 206, 86, 1)',
+              'rgba(75, 192, 192, 1)',
+              'rgba(153, 102, 255, 1)',
+              'rgba(255, 159, 64, 1)',
+              'rgba(255,99,132,1)',
+              'rgba(54, 162, 235, 1)',
+              'rgba(255, 206, 86, 1)',
+            ],
+            pointBorderColor: '#2554FF',
+            data: data
+          }]
+      }      
+    },
+
     getRandomInt() {
       return Math.floor(Math.random() * (50 - 5 + 1)) + 5;
     },
+
   },
 };
 </script>

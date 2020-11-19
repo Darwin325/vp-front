@@ -4,7 +4,7 @@
       class="cont-form-recovery w-25 px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
     >
       <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
-        <span class="icon-happy-message"></span>
+        <span class="icon-logovp"></span>
       </div>
       <p class="title text-center mb-3"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
       <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>

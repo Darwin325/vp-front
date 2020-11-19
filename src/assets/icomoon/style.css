@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?k1ii68');
-  src:  url('fonts/icomoon.eot?k1ii68#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?k1ii68') format('truetype'),
-    url('fonts/icomoon.woff?k1ii68') format('woff'),
-    url('fonts/icomoon.svg?k1ii68#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?e19mii');
+  src:  url('fonts/icomoon.eot?e19mii#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?e19mii') format('truetype'),
+    url('fonts/icomoon.woff?e19mii') format('woff'),
+    url('fonts/icomoon.svg?e19mii#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -25,6 +25,9 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-logovp:before {
+  content: "\e90e";
+}
 .icon-airplane:before {
   content: "\e90b";
 }

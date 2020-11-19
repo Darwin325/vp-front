@@ -1,8 +1,10 @@
 <template>  
   <div class="cont-login-text d-flex flex-column justify-content-around mt-0 mt-md-5">
     <div class="cont-title">
-      <p class="title-1 mb-0">¡Bienvenido a tu</p>
-      <p class="title-2 mb-0">Virtual Partner!</p>
+      <p class="title-1 mb-0">Bienvenido a tu</p>
+      <p class="title-2 mb-0">
+        <img src="@/assets/images/login/logoVpLong.png" alt="user email" width="100%" />
+      </p>
       <p
         class="desc mt-5 pr-0 pr-md-5"
       >Si quieres información sobre tus permisos sindicales, introduce tu cédula.</p>

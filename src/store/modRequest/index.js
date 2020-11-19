@@ -23,6 +23,9 @@ export default {
     societiesHours: "",
     absenteeism: [],
     settings: [],
+    sites: [],
+    societies: [],
+    dashboardBar: [],
   },
   getters: {     
   },
@@ -68,6 +71,15 @@ export default {
     },
     setSettings: (state, settings) => {
       state.settings = settings;
+    },
+    setSites: (state, sites) => {
+      state.sites = sites;
+    },
+    setSocieties: (state, societies) => {
+      state.societies = societies;
+    },
+    setDashboardBar: (state, dashboardBar) => {
+      state.dashboardBar = dashboardBar;
     },
   },
   actions: {
@@ -334,5 +346,43 @@ export default {
         return response;
       }
     },
+
+    //Trae todos los sites
+    actGetSites: async ({
+    commit
+    }, data) => {
+        console.log(data);
+        let response = await ApiPermisos.getSites();
+        if (response.error) {
+            return response.error;
+        }
+        commit('setSites', response);
+        return true;
+    },
+
+    //Trae todos los Sociedades
+    actGetSocieties: async ({
+    commit
+    }, data) => {
+        console.log(data);
+        let response = await ApiPermisos.getSocieties();
+        if (response.error) {
+            return response.error;
+        }
+        commit('setSocieties', response);
+        return true;
+    },
+
+    //Trae el dashboardBar
+    actGetDashboardBar: async ({
+      commit
+      }, data) => {          
+          let response = await ApiPermisos.getDashboardBar(data);
+          if (response.error) {
+              return response.error;
+          }
+          commit('setDashboardBar', response);
+          return true;
+      },
   },
 }

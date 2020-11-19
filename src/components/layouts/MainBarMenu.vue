@@ -1,11 +1,12 @@
 <template>
   <div id="main-menu-bar" class="text-center">
     <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
-      <span class="icon-happy-message"></span>
+      <!--span class="icon-logovp"></span-->
+      <img src="@/assets/images/icons/logovp.svg" alt="user email" width="100%" />
     </div>
     
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
-      <div class="separator mb-3 d-none d-lg-block"></div>
+      <div class="mb-3 d-none d-lg-block"></div>
 
       <div v-if="user.core_role_id == '1'">
         <router-link to="/homerequest" class="menu-button">
@@ -87,7 +88,9 @@ export default {
   height: 50px;
 
   .cont-frist-icon {
-    font-size: 40px;
+    font-size: 20px;
+    background-color: #FFFFFF;
+    padding: 3px;
   }
 
   .cont-buttons {
