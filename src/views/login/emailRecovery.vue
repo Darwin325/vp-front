@@ -18,6 +18,7 @@
             id="inputCedula"
             aria-describedby="numberHelp"
             required
+            autocomplete="off"
           />
         </div>
         <button

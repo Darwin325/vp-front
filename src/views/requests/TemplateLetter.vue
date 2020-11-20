@@ -6,7 +6,7 @@
         <div class="container" style="border:1px solid #cecece;">                      
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <img align="center" width="455" height="100" 
+              <img align="center" class="responsive" width="455" height="100" 
                 :src="serverPath+'/'+template.data.header_img"
                 @error="imageLoadError"
                 id="myButton"
@@ -49,13 +49,13 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <img align="center" width="150" height="50" 
+              <img align="center" class="responsive" width="150" height="50" 
                 :src="serverPath+'/'+template.data.signature1"
                 @error="imageLoadError"
               >
             </div>
             <div class="col-6">
-              <img align="center" width="150" height="50" 
+              <img align="center" class="responsive" width="150" height="50" 
                 :src="serverPath+'/'+template.data.signature2"
                 @error="imageLoadError"
               >
@@ -79,7 +79,7 @@
           </div>
           <div class="row">
             <div class="col-12">
-              <img align="center" width="455" height="100" 
+              <img align="center" class="responsive" width="455" height="100" 
               :src="serverPath+'/'+template.data.footer_img"
               @error="imageLoadError"              
               >
@@ -213,6 +213,11 @@ export default {
     font-size: 12px;
     line-height: 18px;
     color: #454545;
+  }
+
+  .responsive {
+    width: 100%;
+    height: auto;
   }
 
   .longTooltip .tooltip-inner {

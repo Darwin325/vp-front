@@ -14,6 +14,7 @@
           aria-describedby="numberHelp"
           required
           placeholder="123456789"
+          autocomplete="off"
         />
       </div>
       <div class="form-group">
@@ -25,7 +26,7 @@
           id="inputPassword"
           required
           autocomplete="off"
-          placeholder="Contraseña"
+          placeholder="Contraseña"          
         />
       </div>
       <button

@@ -192,13 +192,13 @@
               <b-modal id="modal-1" title="Información para SAM">
                 <img 
                   class="logoImg" 
-                  :src="serverPath+'/'+this.modalsLocal[0].image"
+                  :src="serverPath+this.modalsLocal[0].image"
                 >
               </b-modal>
               <b-modal id="modal-2" title="Información para MobileXpense">
                 <img 
                  class="logoImg" 
-                 :src="serverPath+'/'+this.modalsLocal[1].image"
+                 :src="serverPath+this.modalsLocal[1].image"
                 >
               </b-modal>
             </div>
