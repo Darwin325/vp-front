@@ -3,7 +3,7 @@
     <MainBarMenu />
     <div class="layout-content container-fluid div1">
       <HeadingUser />
-      <div class="row col-12 mt-5 mt-md-0" align="center">
+      <div class="row col-12 col-md-6 col-lg-6 col-xl-6 mt-5 mt-md-0" align="center">
         <form
           action="#"
           class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">

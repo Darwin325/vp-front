@@ -29,13 +29,13 @@
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div v-if="loading" id="loader"></div>
               <div v-else class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
-                <!-- .cont-title 530px !important;-->
+                <!-- .cont-title  style="width: 50rem"-->
                 <form                  
                   @submit="SendRequest" 
                   onsubmit="return false"
                   class="form-request mt-0 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">                    
                       <div role="tablist">
-                        <b-card no-body class="mb-1" style="width: 50rem">                          
+                        <b-card no-body class="mb-1" style="width: 470px">                          
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
                               <img v-if="this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.ciudadActividad && this.horaIda && this.horaRegreso" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 

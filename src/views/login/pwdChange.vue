@@ -5,7 +5,7 @@
       <HeadingUser />      
       <div class="page-pwdchange py-3" align="center">
         <div
-          class="cont-form-recovery w-25 px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
+          class="cont-form-recovery w-50 px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
         >
           <p class="title text-center mb-3"><b>CAMBIAR CONTRASEÑA</b></p>
           <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>

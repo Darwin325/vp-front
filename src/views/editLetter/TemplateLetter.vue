@@ -143,5 +143,10 @@ export default {
     line-height: 18px;
     color: #454545;
   }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
 }
 </style>

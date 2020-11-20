@@ -40,7 +40,7 @@
                               </tr>
                             </thead>
                           </table>
-                        <b-card no-body class="mb-1" style="width: 530px !important;">
+                        <b-card no-body class="mb-1" style="width: 470px !important;">
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-1 variant="info">   
                                1. Carga de tiquetes

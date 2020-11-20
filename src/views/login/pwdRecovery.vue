@@ -1,7 +1,7 @@
 <template>
   <div class="page-recovery py-3" align="center">
     <div
-      class="cont-form-recovery w-25 px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
+      class="cont-form-recovery w-50 px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
     >
       <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
         <span class="icon-logovp"></span>
