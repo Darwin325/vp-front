@@ -363,6 +363,11 @@ export default {
     color: #454545;
   }
 
+  img {
+    width: 100%;
+    height: auto;
+  }
+
   /* Center the loader */
   #loader {
     position: absolute;
