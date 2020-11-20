@@ -10,17 +10,17 @@
               &lt;&lt;&lt;--- Volver atras
             </b-button>
           </router-link>
-        </div>
+        </div>        
       </div>
-      <div class="page-request py-3">        
+      <div class="page-request py-0">        
         <div class="container">
-          <p class="title-3 mb-0">FORMATO DE AUSENTISMO</p>
+          <p class="title-3 mb-0 mt-0">FORMATO DE AUSENTISMO</p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
+              <div class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-0">          
                 <!-- .cont-title -->
                 <form                  
-                  class="form-request mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">                    
+                  class="form-request mt-0 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">                    
                       <div role="tablist">
                         <b-card no-body class="mb-1" style="width: 470px !important;">                          
                           <b-card-header header-tag="header" class="p-1" role="tab">
@@ -218,7 +218,7 @@
                                 </div>
                                 <div class="row">
                                   <div class="col-12 mb-md-5">
-                                    <textarea class="form-control" v-model="observaciones" placeholder="Observaciones (Registre aquí lo que usted o su jefe consideren adicional a la información ya suministrada)" rows="10"></textarea>
+                                    <textarea class="form-control" v-model="observaciones" placeholder="Observaciones (Registre aquí lo que usted o su jefe consideren adicional a la información ya suministrada)" rows="5"></textarea>
                                   </div>                            
                                 </div>                          
                               </b-card-text>                  
@@ -330,8 +330,10 @@
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <FormatAbsentismo
-              :ausentismo = "this.ausentismo" 
+              :ausentismo = "this.ausentismo"
               :observaciones = "this.observaciones"
+              :sharp_id = "this.$route.params.cc"
+              :id = "this.$route.params.id"
               >
               </FormatAbsentismo>
             </div>
