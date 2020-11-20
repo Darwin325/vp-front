@@ -16,7 +16,12 @@
     >
       <div class="form-group position-relative mr-0 mr-md-5 mb-4 mb-md-0">
         <label for="identification">Cédula</label>
-        <input v-model="cc" id="identification" type="number" required="required" />
+        <input 
+          v-model="cc" 
+          id="identification" 
+          type="number" 
+          required="required"           
+          />
       </div>
         <button type="submit" class="btn d-flex align-items-center px-4">
         <span class="mr-3">Buscar</span>

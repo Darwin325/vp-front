@@ -2,7 +2,7 @@
   <div id="page-letter-request" class="d-flex">
     <div class="layout-content container-fluid d-flex">
       <!--HeadingUser  h-100 scrollable flex-shrink-0" style="max-height: 85vh/-->
-      <div class="page-letter-request py-3">
+      <div class="page-letter-request py-0">
         <div class="container" style="border:1px solid #cecece;">
           <b-tabs content-class="mt-3">
             <b-tab title="Permiso">

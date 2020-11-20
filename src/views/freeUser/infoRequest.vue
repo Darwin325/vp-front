@@ -190,10 +190,16 @@
                 </form>
               </div>
               <b-modal id="modal-1" title="Información para SAM">
-                <p class="my-4">Imagen</p>
+                <img 
+                  class="logoImg" 
+                  :src="serverPath+this.modalsLocal[0].image"
+                >
               </b-modal>
               <b-modal id="modal-2" title="Información para MobileXpense">
-                <p class="my-4">Imagen</p>
+                <img 
+                 class="logoImg" 
+                 :src="serverPath+this.modalsLocal[1].image"
+                >
               </b-modal>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
@@ -251,6 +257,7 @@ export default {
       approval: "",
       validationEmail: false,
       validationSendEmail: false,
+      modalsLocal: [],
     };
   },
   beforeMount() {     
@@ -279,15 +286,21 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: "+response;
                 });
+
+    this.actGetModals().then(() =>{
+      this.modalsLocal = this.modals.data;
+
+    });
   
   },
   computed: {
-    ...mapState("modRequest", ["requestFree"]),
+    ...mapState("modRequest", ["requestFree","modals"]),
   },
   methods: {
     ...mapActions("modRequest", [
     "actGetRequestFree",
     "actSendEmailDocs",
+    "actGetModals",
     ]),
 
     sendEmail(){

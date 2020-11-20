@@ -20,6 +20,7 @@
                 aria-describedby="numberHelp"
                 placeholder="Escribe tu actual contraseña..."
                 required
+                autocomplete="off"
               />
             </div>
             <div class="form-group mb-2 text-left">
@@ -32,6 +33,7 @@
                 aria-describedby="numberHelp"
                 placeholder="Escribe tu nueva contraseña..."
                 required
+                autocomplete="off"
               />
             </div>
             <div class="form-group text-left">
@@ -43,6 +45,7 @@
                 id="inputPassword"
                 placeholder="Confirma nueva contraseña..."
                 required
+                autocomplete="off"
               />
             </div>
             <button

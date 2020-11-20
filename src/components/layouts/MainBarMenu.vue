@@ -1,12 +1,12 @@
-<template>
+<template>  
   <div id="main-menu-bar" class="text-center">
     <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
       <!--span class="icon-logovp"></span-->
-      <img src="@/assets/images/icons/logovp.svg" alt="user email" width="100%" />
+      <img src="@/assets/images/icons/logovp.svg" width="100%" />
     </div>
     
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
-      <div class="mb-3 d-none d-lg-block"></div>
+      <!--div class="mb-3 d-none d-lg-block d-xl-table"></div-->
 
       <div v-if="user.core_role_id == '1'">
         <router-link to="/homerequest" class="menu-button">
@@ -44,17 +44,17 @@
           <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
         </router-link>
       </div>
-      <div v-if="user.core_role_id == '1'">
+      <!--div v-if="user.core_role_id == '1'">
         <router-link to="/rightpetition" class="menu-button">
           <p class="mb-0 d-none d-lg-block">Derechos</p>
         </router-link>
-      </div>
+      </div-->
       <footer class="w-100 position-absolute d-none d-lg-block">
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
-      </footer>
+      </footer>   
     </div>
-  </div>
-  <!-- #main-menu-bar -->
+  </div>  
+  <!-- #main-menu-bar -->  
 </template>
 
 <script>
@@ -79,9 +79,7 @@ export default {
   background-color: #1c6776;
   border-radius: 5px 5px 0 0;
   color: #ffffff;
-  position: -webkit-sticky;
-  position: sticky;
-  top: 15px;
+  position: fixed;
   z-index: 50;
   bottom: 0;
   left: 0;
@@ -141,8 +139,12 @@ export default {
   @media (min-width: 992px) {
     width: 86px;
     height: calc(100vh - 30px);
-    position: sticky;
     border-radius: 5px;
+    //position: relative;
+    position: sticky;
+    position: -webkit-sticky;
+    top: 15px;
+    //position: fixed;    
   }
 }
 </style>

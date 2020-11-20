@@ -29,13 +29,13 @@
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div v-if="loading" id="loader"></div>
               <div v-else class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
-                <!-- .cont-title -->
+                <!-- .cont-title 530px !important;-->
                 <form                  
                   @submit="SendRequest" 
                   onsubmit="return false"
-                  class="form-request mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">                    
+                  class="form-request mt-0 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">                    
                       <div role="tablist">
-                        <b-card no-body class="mb-1" style="width: 530px !important;">                          
+                        <b-card no-body class="mb-1" style="width: 50rem">                          
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
                               <img v-if="this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.ciudadActividad && this.horaIda && this.horaRegreso" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
@@ -348,7 +348,7 @@
                               <b-card-text>   
                                 <div class="row">
                                   <div class="col-12 mb-md-5">
-                                    <textarea class="form-control" v-model="infoAdicional" placeholder="Escribe un mensaje adicional para el aprobador..." rows="10"></textarea>
+                                    <textarea class="form-control" v-model="infoAdicional" placeholder="Escribe un mensaje adicional para el aprobador..." rows="5"></textarea>
                                   </div>                            
                                 </div>                          
                               </b-card-text>                  
@@ -359,14 +359,14 @@
                         <div class="row">
                           <div class="col-6 pt-5" align="center">
                             <router-link to="/solicitudes">  
-                              <button class="button2">
+                              <button class="btn btn-block btn-darkblue-1">
                                   <img class="img1" src="@/assets/images/icons/exitWhite.svg">
                                 Volver
                               </button>
                             </router-link>
                           </div>
                           <div class="col-6 pt-5" align="center">
-                            <button type="submit" class="button2">
+                            <button type="submit" class="btn btn-block btn-darkblue-1">
                             <img class="logoImg" src="@/assets/images/icons/sendM.svg">
                             Enviar solicitud
                             </button>

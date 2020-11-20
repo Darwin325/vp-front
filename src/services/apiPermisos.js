@@ -36,7 +36,8 @@ const uri = {
   sendEmailDocsUri: '/licLicense/mail',
   getSitesUri: '/sites',
   getSocietiesUri: '/societies',
-  getDashboardBarUri: '/licLicense/stats'
+  getDashboardBarUri: '/licLicense/stats',
+  getModalsUri: '/modals'
 }
 
 //all services of Permisos
@@ -178,7 +179,11 @@ export default {
 
   getSocieties: async () => {
     return await AxiosPermisos.get(uri.getSocietiesUri, true);
-  },
+  }, 
+
+  getModals: async () => {
+    return await AxiosPermisos.get(uri.getModalsUri, {});
+  }, 
 
   getDashboardBar: async (data) => {
     let params = "";
