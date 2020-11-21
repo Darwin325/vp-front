@@ -28,22 +28,30 @@
             </b-dropdown>
           </div>
           <div class="cont-symbol">
-            <b-button v-b-toggle.sidebar-right size="lg" variant="light">
+            <b-button v-b-toggle.sidebar-right size="lg" class="notification" variant="light">
               <span class="icon-bell"></span>
+              <span class="badge">3</span>
             </b-button>
-            <b-sidebar id="sidebar-right" title="NOTIFICACIONES" right shadow>
-              <div class="px-3 py-2">
-                <div class="row">
-                  <div class="col-3">
-                    <b-button pill><b>Todo</b></b-button>
-                  </div>
-                  <div class="col-4">
-                    <b-button pill><b>Hace 1 día</b></b-button>
-                  </div>
-                  <div class="col-4">
-                    <b-button pill><b>Hace 2 días</b></b-button>
-                  </div>
-                </div>
+            <b-sidebar id="sidebar-right" title="NOTIFICACIONES" right backdrop shadow>
+              <div class="px-5 py-5">
+                <div v-for="data in this.notificationRol" :key="data.notification_id">
+                  <a href="#" @click="routeTo(data.license_id)">
+                    <div class="row">                                      
+                      <div class="col-7 mb-md-0">
+                        <p class="text"><b>{{data.time}}</b></p>
+                      </div>
+                      <div class="col-5 mb-md-0" align="right">
+                        <p class="text">Solicitud: {{data.license_id}}</p>
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="col-12 mb-md-0"  align="left">
+                        <p class="text">{{data.text}}</p>
+                        <img src="@/assets/images/icons/bar2.svg">
+                      </div>
+                    </div> 
+                  </a>
+                </div>                  
               </div>
             </b-sidebar>
           </div>
@@ -58,7 +66,7 @@
 </template>
 
 <script>
-import { mapState, mapMutations } from "vuex";
+import { mapState, mapMutations, mapActions } from "vuex";
 import serverConfig from "./../../services/config";
 export default {
   serverPath: serverConfig.permisosURL,
@@ -69,16 +77,48 @@ export default {
       default: "Virtual Partner",
     },
   },
+  data() {
+    return {
+      serverPath: serverConfig.permisosURL,
+      notificationRol: [],
+    };
+  },
+  beforeMount() {      
+    this.actGetNotifications().then(() =>{
+      for(let i=0; i<this.notifications.data.notifications.length; i++){        
+        let stringJsonTmp = this.notifications.data.notifications[i].data;
+        let stringJson = stringJsonTmp.substring(0, stringJsonTmp.length - 1); // Elimina la '}'
+        stringJson += ',"time":"'+this.notifications.data.notifications[i].time+'"}';
+        this.notificationRol.push(JSON.parse(stringJson));
+      }
+    });
+  },
   computed: {    
     ...mapState("modCore", ["user"]),
+    ...mapState("modRequest", ["notifications"]),
   },
   methods:{
     ...mapMutations("modCore", ["setUser"]),
+    ...mapActions("modRequest", [
+      "actGetNotifications",
+    ]),
 
     closeSession(){
       this.setUser('');
       localStorage.setItem('token', '');
       this.$router.push({ path: '/' });
+    },
+
+    routeTo(id){
+      if(this.user.core_role_id === 1){ // Rol Solicitante
+        this.$router.push({ path: '/consulrequest/'+id })
+      }
+      if(this.user.core_role_id === 2 || this.user.core_role_id === 7){ // Rol RRLL Tiquetes
+        this.$router.push({ path: '/approverTks/'+id })
+      }
+      if(this.user.core_role_id === 3){ // Rol aprobador solicitud
+        this.$router.push({ path: '/approverSol/'+id })
+      }
     }
   }
 };
@@ -92,6 +132,10 @@ export default {
     @media (min-width: 768px) {
       font-size: 24px;
     }
+  }
+  
+  a:hover {
+    color: rgb(39, 39, 39);
   }
 
   .cont-user-info {
@@ -114,16 +158,42 @@ export default {
       margin-left: 15px;
     }
   }
+  .notification {
+    position: relative;
+    display: inline-block;
+    border-radius: 2px;
+  }
+
+  .notification .badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    padding: 5px 10px;
+    border-radius: 50%;
+    background-color: red;
+    color: white;
+  }
+
+  .text {
+    background: #ffffff;
+    color: #303030;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 12px;
+  }
+  
   .centerImg1 {
-  width: 10px;
-  height: 10px;
-  //position: absolute;
-  //left: 50%;
-  top: 100%; 
-  //margin-left: -8px;
-  //margin-top: 8px;
-  float: right;
-  //clear: right;
+    width: 10px;
+    height: 10px;
+    //position: absolute;
+    //left: 50%;
+    top: 100%; 
+    //margin-left: -8px;
+    //margin-top: 8px;
+    float: right;
+    //clear: right;
   }
 }
 </style>
