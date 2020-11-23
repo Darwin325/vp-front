@@ -416,5 +416,20 @@ export default {
       commit('setNotifications', response);
       return true;
     },
+
+    //Actualiza el estado de la notificacion
+    actUpdateStateNtftn: async ({
+      commit
+    }, data) => {      
+      let response = await ApiPermisos.updateStateNtftn(data);
+      commit('errorMsj', response);
+      if (response.error) {
+        return response.error;        
+      }
+      else{
+        return response;
+      }
+    },
+
   },
 }

@@ -71,6 +71,13 @@ import Settle from '../views/settle/homeSettle.vue'
 import RightPetition from '../views/rightPetition/rightPetition.vue'
 
 /**
+ * Informer
+ */
+import Informer from '../views/informer/informer.vue'
+import Forum from '../views/informer/forum.vue'
+
+
+/**
  * test
  */
 import Test from '../views/test.vue'
@@ -217,10 +224,28 @@ const routes = [
     component: Settle
   },
 
+  /**
+   * Right Petition
+   */
   {
     path: '/rightpetition',
     name: 'rightpetition',
     component: RightPetition
+  },
+
+  /**
+   * Informer
+   */
+  {
+    path: '/informer',
+    name: 'informer',
+    component: Informer
+  },
+
+  {
+    path: '/forum',
+    name: 'forum',
+    component: Forum
   },
 
   /** 
