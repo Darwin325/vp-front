@@ -30,12 +30,12 @@
           <div class="cont-symbol">
             <b-button v-b-toggle.sidebar-right size="lg" class="notification" variant="light">
               <span class="icon-bell"></span>
-              <span class="badge">3</span>
+              <span class="badge" v-show="this.unread>0">{{this.unread}}</span>
             </b-button>
             <b-sidebar id="sidebar-right" title="NOTIFICACIONES" right backdrop shadow>
               <div class="px-5 py-5">
                 <div v-for="data in this.notificationRol" :key="data.notification_id">
-                  <a href="#" @click="routeTo(data.license_id)">
+                  <a href="#" @click="routeTo(data.license_id,data.notification_id)">
                     <div class="row">                                      
                       <div class="col-7 mb-md-0">
                         <p class="text"><b>{{data.time}}</b></p>
@@ -46,7 +46,18 @@
                     </div>
                     <div class="row">
                       <div class="col-12 mb-md-0"  align="left">
-                        <p class="text">{{data.text}}</p>
+                        <p class="text">{{data.text}}</p>                        
+                      </div>
+                    </div> 
+                    <div class="row" v-if="data.read_at != 'null'">
+                      <div class="col-12 mb-md-0"  align="left">
+                        <p class="text">Leido: <b>{{data.read_at}}</b></p>
+                        <img src="@/assets/images/icons/bar2.svg">
+                      </div>
+                    </div>
+                    <div class="row" v-else>
+                      <div class="col-12 mb-md-0"  align="left">
+                        <p class="text"><b>Sin revisar</b></p>
                         <img src="@/assets/images/icons/bar2.svg">
                       </div>
                     </div> 
@@ -81,13 +92,16 @@ export default {
     return {
       serverPath: serverConfig.permisosURL,
       notificationRol: [],
+      unread: 0,
     };
   },
-  beforeMount() {      
+  beforeMount(){
     this.actGetNotifications().then(() =>{
-      for(let i=0; i<this.notifications.data.notifications.length; i++){        
+      this.unread = this.notifications.data.unread;
+      for(let i=0; i<this.notifications.data.notifications.length; i++){
         let stringJsonTmp = this.notifications.data.notifications[i].data;
         let stringJson = stringJsonTmp.substring(0, stringJsonTmp.length - 1); // Elimina la '}'
+        stringJson += ',"read_at":"'+this.notifications.data.notifications[i].read_at+'"';
         stringJson += ',"time":"'+this.notifications.data.notifications[i].time+'"}';
         this.notificationRol.push(JSON.parse(stringJson));
       }
@@ -101,6 +115,7 @@ export default {
     ...mapMutations("modCore", ["setUser"]),
     ...mapActions("modRequest", [
       "actGetNotifications",
+      "actUpdateStateNtftn",
     ]),
 
     closeSession(){
@@ -109,15 +124,17 @@ export default {
       this.$router.push({ path: '/' });
     },
 
-    routeTo(id){
+    routeTo(idSol,id){
+      this.actUpdateStateNtftn({id});
+
       if(this.user.core_role_id === 1){ // Rol Solicitante
-        this.$router.push({ path: '/consulrequest/'+id })
+        this.$router.push({ path: '/consulrequest/'+idSol })
       }
       if(this.user.core_role_id === 2 || this.user.core_role_id === 7){ // Rol RRLL Tiquetes
-        this.$router.push({ path: '/approverTks/'+id })
+        this.$router.push({ path: '/approverTks/'+idSol })
       }
       if(this.user.core_role_id === 3){ // Rol aprobador solicitud
-        this.$router.push({ path: '/approverSol/'+id })
+        this.$router.push({ path: '/approverSol/'+idSol })
       }
     }
   }
