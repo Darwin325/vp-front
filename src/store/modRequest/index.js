@@ -27,6 +27,7 @@ export default {
     societies: [],
     dashboardBar: [],
     modals: [],
+    notifications: [],
   },
   getters: {     
   },
@@ -84,6 +85,9 @@ export default {
     },
     setModals: (state, modals) => {
       state.modals = modals;
+    },
+    setNotifications: (state, notifications) => {
+      state.notifications = notifications;
     },
   },
   actions: {
@@ -389,7 +393,7 @@ export default {
         return true;
     },
 
-    //Trae modales
+    //Trae modales 
     actGetModals: async ({
       commit
       }, data) => {          
@@ -400,5 +404,32 @@ export default {
           commit('setModals', response);
           return true;
       },
+    
+    //Trae Notifications 
+    actGetNotifications: async ({
+    commit
+    }) => {      
+      let response = await ApiPermisos.getNotifications();
+      if (response.error) {
+          return response.error;
+      }
+      commit('setNotifications', response);
+      return true;
+    },
+
+    //Actualiza el estado de la notificacion
+    actUpdateStateNtftn: async ({
+      commit
+    }, data) => {      
+      let response = await ApiPermisos.updateStateNtftn(data);
+      commit('errorMsj', response);
+      if (response.error) {
+        return response.error;        
+      }
+      else{
+        return response;
+      }
+    },
+
   },
 }

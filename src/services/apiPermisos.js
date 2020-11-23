@@ -37,7 +37,8 @@ const uri = {
   getSitesUri: '/sites',
   getSocietiesUri: '/societies',
   getDashboardBarUri: '/licLicense/stats',
-  getModalsUri: '/modals'
+  getModalsUri: '/modals',
+  getNotificationsUri: '/notifications'  
 }
 
 //all services of Permisos
@@ -197,6 +198,14 @@ export default {
       }
     }
     return await AxiosPermisos.get(uri.getDashboardBarUri+params, true);
+  },
+  
+  getNotifications: async () => {
+    return await AxiosPermisos.get(uri.getNotificationsUri, true);
+  },
+
+  updateStateNtftn: async (data) => {
+    return await AxiosPermisos.patch(uri.getNotificationsUri, true, data);
   },
   
   /* 
