@@ -1,19 +1,19 @@
 <template>
-  <div id="page-homeapproval" class="d-flex">
+  <div id="page-consulRequest" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
       <!--HeadingUser /-->
-      <div class="page-approval py-3">
+      <div class="page-consulRequest py-3">
         <div class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
           <p class="title-2 mb-0">Estado:   {{this.estadoSolicitud}}</p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
+              <div class="cont-consulRequest-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
                 <!-- .cont-title -->
                 <form
                   action=""
-                  class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
+                  class="form-consulRequest mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
                     <!--div v-if="loading" id="loader"></div-->
                       <div role="tablist">
                         <b-card no-body class="mb-1" style="width: 470px">
@@ -284,8 +284,7 @@
                         <div v-if="this.statusRequest === 'closed'"></div>
                         <div v-else class="row">
                           <div class="col-6 pt-5" align="center">
-                            <button type="button" class="btn btn-block btn-darkblue-1" v-on:click="this.showModal('Se envio una notificación a los aprobadores de la solicitud',0);">
-                            <img class="img1" src="@/assets/images/icons/saveWhite.svg">
+                            <button type="button" class="btn btn-block btn-darkblue-1" v-on:click="validationRequest()">                            
                             Solicitar revision
                             </button>
                           </div>
@@ -361,7 +360,7 @@ import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
-  name: "HomeApproval",
+  name: "ConsulRequest",
   components: {
     MainBarMenu,
     TemplateLetter,
@@ -452,29 +451,16 @@ export default {
       let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    }
+    }    
     
-    /*checkAll: {
-      get: function () {
-        return this.filas ? this.selectedPersons.length == this.filas.length : false;
-      },
-      set: function (value) {        
-        var checked = [];
-        if (value) {
-            this.filas.forEach(function (user) {
-                checked.push(user.id);
-            });
-        }
-        this.selectedPersons = checked;
-      }
-    }*/
   },
   methods:{    
     ...mapActions("modRequest", [
       "actGetRequest",
       "actSaveComments",
       "actUpdateStateRequest",
-      "actUpdateRequestTkts"
+      "actUpdateRequestTkts",
+      "actRequestReview"
     ]),    
     updateComment(){
       if(this.comentario){
@@ -645,6 +631,29 @@ export default {
         })
     },
 
+    validationRequest(){            
+      this.$bvModal.msgBoxConfirm('Se enviara una notificación a todos los aprobadores de esta Solicitud. ¿Desea continuar?',
+        {
+          title: 'Atención al mensaje:',
+          size: 'lg',
+          buttonSize: 'lg',
+          okVariant: 'danger',
+          okTitle: 'CONTINUAR',
+          cancelTitle: 'CANCELAR',
+          footerClass: 'p-2',
+          hideHeaderClose: false,
+          centered: true
+        })
+        .then(value => {          
+          if(value == true){
+            this.actRequestReview(this.$route.params.id);
+          }
+        })
+        .catch(err => {
+          console.log(err);
+        })
+    },
+
     formatDateShow(date){
       var d = new Date(date);
       var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
@@ -668,13 +677,13 @@ export default {
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-.page-approval {
+.page-consulRequest {
   .title-1 {
         font-size: 24px;
         font-weight: bold;
         color: #1C3A4E;
       }
-  .cont-approval-text {    
+  .cont-consulRequest-text {    
     .cont-title {
       color: #1c3a4e;
       .title-1 {
@@ -693,7 +702,7 @@ export default {
         }
       }
     }
-    .form-approval {
+    .form-consulRequest {
       .form-group-req {
         label {
           position: absolute;

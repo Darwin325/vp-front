@@ -16,7 +16,7 @@
               background="#fffff"
               img-width="1024"
               img-height="580"
-              style="text-shadow: 1px 1px 3px #333;"
+              style="text-shadow: #00000;"
               @sliding-start="onSlideStart"
               @sliding-end="onSlideEnd"              
             >
@@ -33,7 +33,7 @@
                   </div>
                   <div class="col-lg-6">
                     <h2 class="mb-5">{{data.title}}</h2>
-                    <p style="text-align:justify">{{data.text}}</p>
+                    <p class="p2" style="">{{data.text}}</p>
                     <div v-if="index+1 == onboardingData.length" class="mt-3 mt-md-5 mb-3" align="right">
                       <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
                     </div>
@@ -140,6 +140,17 @@ export default {
     .carousel-indicators {
       filter: invert(1);
     }
+  }
+
+  .p2 {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 16px;
+    color: #1C3A4E;
+    padding-left: 5%;
+    text-align: justify;
   }
 
   #loader {

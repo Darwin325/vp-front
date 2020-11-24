@@ -273,57 +273,53 @@
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               <b-card-text>
-                                <div class="row pl-0">
-                                  <div class="col-6 ml-0 mr-0 pl-0">
-                                    <p class="p1">Colaboradores</p>
-                                    <v-select
-                                      class="style-filter"
-                                      label="name"
-                                      taggable
-                                      multiple
-                                      :options="workers.data"
-                                      v-model="colaboradores"
-                                    /><!-- @input="loadApprovers" -->
+                                <div class="row">
+                                  <div class="col-6">
+                                    <p class="p1">Colaborador</p>
                                   </div>
-                                  <div class="col-6 ml-0 mr-0 pl-0">
-                                    <div class="row" align="center">
-                                      <div class="col-3 ml-0 mr-0 pl-0">
-                                        <p class="p1">ID Sharp</p>
-                                      </div>
-                                      <div class="col-4 ml-0 mr-0 pl-0">
-                                        <p class="p1">Origen</p>
-                                      </div>
-                                      <div class="col-5 ml-0 mr-0 pl-0">
-                                        <p class="p1">Aprobador</p>
-                                      </div>
-                                    </div>
-                                    <div v-for="(colaborador, index) in colaboradores" :key="colaborador.id">
-                                      <div class="row" align="left">                                      
-                                        <div class="col-3 ml-0 mr-0 pl-0">
-                                          <p class="p2">{{colaborador.sharp_id}}</p>
-                                        </div>
-                                        <div class="col-4 ml-0 mr-0 pl-0">
-                                          <p class="p2">{{colaborador.city}}</p>
-                                        </div>
-                                        <div class="col-5 ml-0 mr-0 pl-0">
-                                          <select 
-                                            v-model="approverSel[index]"                                            
-                                            class="custom-select mb-0">                                            
-                                            <option v-for="aprobador in workers.approvers" 
-                                              :key="aprobador.id" :value="aprobador.id">
-                                              {{ aprobador.name }}
-                                            </option>
-                                          </select>
-                                          <!--v-select
-                                            class="style-filter"
-                                            label="name"
-                                            taggable
-                                            :options="aprobadores[0]"
-                                            v-model="approverSel[0]"
-                                          /-->
-                                        </div>
-                                      </div>                                      
-                                    </div>
+                                  <div class="col-2 ml-0 mr-0 pl-0">
+                                    <p class="p1">ID Sharp</p>
+                                  </div>
+                                  <div class="col-2 ml-0 mr-0 pl-0">
+                                    <p class="p1">Origen</p>
+                                  </div>
+                                  <div class="col-2 ml-0 mr-0 pl-0">
+                                    <p class="p1">Aprobador</p>
+                                  </div>
+                                </div>
+                                <div class="row justify-content-around pl-0" v-for="(input, i) in inputs" :key="i">
+                                  <div class="col-6 ml-0 mr-0 pl-0 pr-0 mt-2">
+                                    <!--span v-if="colaboradores[i] && colaboradores[i] != null"-->
+                                      <v-select  
+                                        class="style-filter" 
+                                        label="name" 
+                                        taggable 
+                                        :options="workers.data" 
+                                        v-model="colaboradores[i]" />
+                                    <!--/span-->                                    
+                                  </div>
+                                  <div class="col-2 pl-0 mt-2 pr-0 align-middle">
+                                    <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
+                                      {{colaboradores[i].sharp_id}}
+                                    </p>
+                                  </div>
+                                  <div class="col-2 ml-0 mr-0 pl-0 pr-0 mt-2">
+                                    <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
+                                      {{colaboradores[i].city}}
+                                    </p>
+                                  </div>
+                                  <div class="col-2 ml-0 mr-0 pl-0 pr-0 mt-2">
+                                    <span v-if="colaboradores[i] && colaboradores[i] != null">
+                                      <select 
+                                        v-model="approverSel[i]"
+                                        class="custom-select mb-0"
+                                        >
+                                        <option v-for="aprobador in workers.approvers" 
+                                          :key="aprobador.id" :value="aprobador.id">
+                                          {{ aprobador.name }}
+                                        </option>
+                                      </select>
+                                    </span>
                                   </div>
                                 </div>
                               </b-card-text>
@@ -471,7 +467,7 @@ export default {
       fechaFin: '',
       motivoPermiso: '',
       ciudadActividad: '',      
-      colaboradores: [],
+      colaboradores: [null],
       colaborador: [],      
       horaIda: '6am',
       horaRegreso: '6pm',
@@ -485,7 +481,8 @@ export default {
       societyHour: false,
       availabilityTkts: true,
       nationalDays: 0,
-      internationalDays: 0
+      internationalDays: 0,
+      //inputs: 1,
     };
   },
   beforeMount() {
@@ -533,15 +530,18 @@ export default {
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
     },
-  },
 
-  /*mounted: function(){
-    this.$nextTick(function () {
-      this.colaboradores[this.indexGlobal]['approvers'] = this.approvers.data;
-    })
-    return this.colaboradores;
-  },*/
-
+    inputs: function(){
+      var cont=0;
+      for(let i=0; i<this.colaboradores.length; i++){
+        if(this.colaboradores[i] != null){
+          cont += 1;
+        }
+        
+      }
+      return cont+1;
+    },
+  }, 
   
   methods:{
     ...mapActions("modRequest", [
@@ -554,6 +554,11 @@ export default {
     ]),
 
     async SendRequest() {
+
+      var colaboradoresTmp = this.colaboradores;
+      this.colaboradores = colaboradoresTmp.filter(function(x) {
+            return x !== null;
+          });
 
       if(this.unDiaPermiso == true){
         if(!this.startHour){
@@ -591,16 +596,18 @@ export default {
             let horafin = (this.endHour) ? this.endHour.split(':') : null; 
 
             for(let i=0; i<this.colaboradores.length; i++){
-              information.push({
-                "sharp_id" : this.colaboradores[i].sharp_id,
-                "type" : this.type,
-                "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : "Demo",
-                "destination" : this.ciudadActividad,
-                "departureTime" : this.horaIda,
-                "returnTime" : this.horaRegreso,
-                "viaticReminder" : this.viaticos,
-                "approver_id" : approverSel2[i]
-              })
+              if(this.colaboradores[i] != null){
+                information.push({
+                  "sharp_id" : this.colaboradores[i].sharp_id,
+                  "type" : this.type,
+                  "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : "Demo",
+                  "destination" : this.ciudadActividad,
+                  "departureTime" : this.horaIda,
+                  "returnTime" : this.horaRegreso,
+                  "viaticReminder" : this.viaticos,
+                  "approver_id" : approverSel2[i]
+                })
+              }
             }
             data = {'businessPartner_id': this.bp.id, 
                     'startDate': this.fechaIni,
@@ -771,7 +778,7 @@ export default {
     font-size: 10px;
     line-height: 15px;
     color: #979494;
-    text-align: left !important;  
+    text-align: center !important;  
   } 
   .p3 {
     font-family: "Open Sans";
@@ -781,6 +788,20 @@ export default {
     line-height: 16px;
     color: #999797;
   } 
+
+  .button4 {
+    background: #99A6AF;
+    color: #ffffff;
+    border-radius: 8px;
+    height: 20px;
+    font-size: 8px;
+    text-align: left !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    &:hover {
+      background: darken(#99A6AF, 5);
+    }
+  }   
   .collapsed > .when-opened,
       :not(.collapsed) > .when-closed {
           display: none;

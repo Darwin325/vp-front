@@ -7,7 +7,7 @@
           <div class="row">
             <!--iv class="col-12 col-md-12 col-lg-12 col-xl-6"-->
               <img 
-                :src="serverPath+'/'+template.data.header_img"
+                :src="serverPath+'/'+templateLetter.header_img"
                 @error="imageLoadError"
                 id="myButton"
               >
@@ -31,16 +31,19 @@
                 con motivo de <b class="p1"> {{motivoPermiso}} </b> haremos uso de nuestros permisos sindicales para 
                 los siguientes socios:<br><br>                
                 <b class="p1">
-                  <span v-for="item in colaboradores" :key="item.sharp_id">
-                    {{ item.name }},
+                  <span v-for="(colaborador, index) in colaboradores" :key="index">
+                    <span v-if="colaborador && colaborador != null">
+                      {{ colaborador.name }},
+                    </span>
                   </span>
                 </b>
+                <br>
                 <span v-show="tiquetes">
                   <br><br>
                   De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.ciudadActividad}}.</b>
                   <br><br>
                 </span>
-                {{template.data.legalContext}}<br><br>
+                {{templateLetter.legalContext}}<br><br>
                 <b class="p1">{{infoAdicional}}</b><br><br>
                 Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
                 Cordialmente,
@@ -50,37 +53,37 @@
           <div class="row">
             <div class="col-6">
               <img align="center" width="150" height="50" 
-                :src="serverPath+'/'+template.data.signature1"
+                :src="serverPath+'/'+templateLetter.signature1"
                 @error="imageLoadError"
               >
             </div>
             <div class="col-6">
               <img align="center" width="150" height="50" 
-                :src="serverPath+'/'+template.data.signature2"
+                :src="serverPath+'/'+templateLetter.signature2"
                 @error="imageLoadError"
               >
             </div>
           </div>
           <div class="row">
             <div class="col-6">
-              <p class="p3">{{template.data.name1}}</p>
+              <p class="p3">{{templateLetter.name1}}</p>
             </div>
             <div class="col-6">
-              <p class="p3">{{template.data.name2}}</p>
+              <p class="p3">{{templateLetter.name2}}</p>
             </div>
           </div>
           <div class="row">
             <div class="col-6">
-              <p class="p3">{{template.data.position1}}</p>
+              <p class="p3">{{templateLetter.position1}}</p>
             </div>
             <div class="col-6">
-              <p class="p3">{{template.data.position2}}</p>
+              <p class="p3">{{templateLetter.position2}}</p>
             </div>
           </div>
           <div class="row">
             <div class="col-12">
               <img align="center" width="455" height="100" 
-              :src="serverPath+'/'+template.data.footer_img"
+              :src="serverPath+'/'+templateLetter.footer_img"
               @error="imageLoadError"              
               >
               <b-tooltip 
@@ -159,10 +162,13 @@ export default {
       serverPath: serverConfig.permisosURL,
       date: new Date(),
       show: true,
+      templateLetter: [],
     };
   },
   beforeMount() {
-    this.actGetTemplate();
+    this.actGetTemplate().then(() =>{
+        this.templateLetter = this.template.data;
+      });
   },
   mounted() {
     setTimeout(() => {
