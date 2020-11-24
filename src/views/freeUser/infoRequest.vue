@@ -289,8 +289,12 @@ export default {
 
     this.actGetModals().then(() =>{
       this.modalsLocal = this.modals.data;
-
     });
+
+    let data = [];
+    data[0] = this.$route.params.id;
+    data[1] = this.$route.params.cc;
+    this.actUpdateReadNtftn(data);
   
   },
   computed: {
@@ -301,6 +305,7 @@ export default {
     "actGetRequestFree",
     "actSendEmailDocs",
     "actGetModals",
+    "actUpdateReadNtftn",
     ]),
 
     sendEmail(){

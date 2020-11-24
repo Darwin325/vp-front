@@ -52,7 +52,7 @@
               :options="availabilityPermisionChartOptions"
             />
             <div class="cont-txt position-absolute text-center">
-              <p class="title">Total horas de permisos</p>
+              <p class="title">Total permisos</p>
               <p class="number">{{this.available_licenses}}</p>
               <div class="cont-desc">
                 <p>Convención</p>
@@ -477,7 +477,7 @@ export default {
             ],
           },
           {
-            label: "Horas de Permisos",
+            label: "Permisos",
             backgroundColor: "#8196AA",
             borderColor: "#8196AA",
             data: [

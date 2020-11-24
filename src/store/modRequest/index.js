@@ -431,5 +431,33 @@ export default {
       }
     },
 
+    //Actualiza la lectura de la notificación
+    actUpdateReadNtftn: async ({
+      commit
+    }, data) => {      
+      let response = await ApiPermisos.updateReadNtftn(data);
+      commit('errorMsj', response);
+      if (response.error) {
+        return response.error;        
+      }
+      else{
+        return response;
+      }
+    },
+
+    //Solicita revision de una solicitud por Notificación
+    actRequestReview: async ({
+      commit
+    }, id) => {
+      let response = await ApiPermisos.requestReview(id);
+      commit('errorMsj', response);
+      if (response.error) {
+        return response.error;        
+      }
+      else{
+        return response;
+      }
+    },
+
   },
 }

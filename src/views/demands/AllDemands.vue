@@ -128,14 +128,6 @@
                         </tr>
                         <tr>
                           <th class="td4">
-                            <a :href="serverPath+'/LaborUnionLicensesExport'">
-                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte por sindicatos</u>
-                            </a><br>
-                            <a :href="serverPath+'/SiteLicensesExport'">
-                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte por Sites</u>
-                            </a><br>
                             <a :href="serverPath+'/licensesExport/'">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por solicitudes</u>
@@ -447,7 +439,7 @@ export default {
       if(this.user.core_role_id === 1){ // Rol Solicitante
         this.$router.push({ path: '/consulrequest/'+row.id })
       }
-      if(this.user.core_role_id === 2 || this.user.core_role_id === 7){ // Rol RRLL Tiquetes
+      if(this.user.core_role_id === 2 || this.user.core_role_id === 7 || this.user.core_role_id === 4){ // Rol RRLL Tiquetes
         this.$router.push({ path: '/approverTks/'+row.id })
       }
       if(this.user.core_role_id === 3){ // Rol aprobador solicitud

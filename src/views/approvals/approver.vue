@@ -37,7 +37,12 @@
                                   </b-alert>
                                 </div>
                                 <div v-if="statusRequest != 'closed'">
-                                  <p class="p2">Marca los días que apruebas para cada colaborador de: <b>{{this.stringMonths}}</b></p>
+                                  <p class="p2">Selecciona los días que apruebas para cada trabajador. Marca bajo su nombre si el primer día de permiso el colaborador está en turno nocturno, nos ayuda a conocer las horas de ausentismo.</p>
+                                  <div class="row">
+                                    <div class="col-12 text-right">
+                                       <p class="p2">{{this.stringMonths}}</p>
+                                    </div>
+                                  </div>
                                   <div style="overflow-x:auto;" align="center">
                                     <table border="0" style="white-space:nowrap;">
                                       <tr>
@@ -792,7 +797,7 @@ export default {
     -moz-border-radius: 6px;
     border-collapse: separate;
     border-spacing: 0px;
-    width: 530px
+    width: 470px
   }
   tr:nth-child(even) {
     background-color: #f2f2f2;

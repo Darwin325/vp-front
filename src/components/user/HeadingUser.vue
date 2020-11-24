@@ -57,7 +57,7 @@
                     </div>
                     <div class="row" v-else>
                       <div class="col-12 mb-md-0"  align="left">
-                        <p class="text"><b>Sin revisar</b></p>
+                        <p class="text"><b>**Sin leer**</b></p>
                         <img src="@/assets/images/icons/bar2.svg">
                       </div>
                     </div> 

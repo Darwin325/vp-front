@@ -643,15 +643,15 @@ export default {
     font-style: normal;
     font-size: 12px;
     line-height: 12px;
-  }  
-  .tabla1{  
+  }
+  .tabla1{
     border-radius: 5px;
     border: 3px solid #1C3A4E;
     border-color: #1C3A4E;  
     -moz-border-radius: 6px;
     border-collapse: separate;
     border-spacing: 0px;
-    width: 530px
+    width: 470px
   }
   .collapsed > .when-opened,
       :not(.collapsed) > .when-closed {
