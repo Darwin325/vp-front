@@ -513,11 +513,11 @@ export default {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest",[
       "bps",
-      "workers",      
+      "workers",
       "loading",
       "availability",
       "societiesHours",
-      "settings",      
+      "settings",
       ]), 
 
     fechaFin2: function() {      

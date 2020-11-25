@@ -133,12 +133,13 @@
                 </b-form-select>
                 <p class="mt-3">Item</p>
                 <b-form-select 
-                  v-model="item" 
+                  v-model="item"
                   :options="opcionItem" 
                   size="lg" 
                   class="mt-0"
                   @change="findItemBar($event)"
                   >
+                  <!--option value="">--Total--</option-->
                 </b-form-select>
                 <p class="mt-3">Sociedad</p>
                 <b-form-select 
@@ -315,9 +316,15 @@ export default {
       ],
 
       sitesSelect: '',
-      opcionSites: [],
+      opcionSites: [{
+        value: "",
+        text: "-- Todas --",
+      }],
       societySelect: '',
-      opcionSocieties: [],
+      opcionSocieties: [{
+        value: "",
+        text: "-- Todas --",
+      }],
 
       chartData: {},
         options: {
