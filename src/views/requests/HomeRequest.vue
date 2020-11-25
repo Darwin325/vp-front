@@ -273,8 +273,8 @@
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                             <b-card-body>
                               <b-card-text>
-                                <div class="row">
-                                  <div class="col-6">
+                                <div class="row text-center">
+                                  <div class="col-5">
                                     <p class="p1">Colaborador</p>
                                   </div>
                                   <div class="col-2 ml-0 mr-0 pl-0">
@@ -283,36 +283,36 @@
                                   <div class="col-2 ml-0 mr-0 pl-0">
                                     <p class="p1">Origen</p>
                                   </div>
-                                  <div class="col-2 ml-0 mr-0 pl-0">
+                                  <div class="col-3 ml-0 mr-0 pl-0">
                                     <p class="p1">Aprobador</p>
                                   </div>
                                 </div>
                                 <div class="row justify-content-around pl-0" v-for="(input, i) in inputs" :key="i">
-                                  <div class="col-6 ml-0 mr-0 pl-0 pr-0 mt-2">
-                                    <!--span v-if="colaboradores[i] && colaboradores[i] != null"-->
-                                      <v-select  
-                                        class="style-filter" 
-                                        label="name" 
-                                        taggable 
-                                        :options="workers.data" 
+                                  <div class="col-5 ml-0 mr-0 pl-0 pr-0 mt-2">
+                                    <!--span v-if="colaboradores[i] && colaboradores[i] != null"   -->
+                                      <v-select
+                                        class="style-filter"
+                                        label="name"
+                                        :options="workers.data"
                                         v-model="colaboradores[i]" />
                                     <!--/span-->                                    
                                   </div>
-                                  <div class="col-2 pl-0 mt-2 pr-0 align-middle">
+                                  <div class="col-2 pl-0 mt-2 pr-0 center">
                                     <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
                                       {{colaboradores[i].sharp_id}}
                                     </p>
                                   </div>
-                                  <div class="col-2 ml-0 mr-0 pl-0 pr-0 mt-2">
+                                  <div class="col-2 pl-0 mt-2 pr-0 center">
                                     <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
                                       {{colaboradores[i].city}}
                                     </p>
                                   </div>
-                                  <div class="col-2 ml-0 mr-0 pl-0 pr-0 mt-2">
+                                  <div class="col-3 pl-0 mt-2 pr-0 center">
                                     <span v-if="colaboradores[i] && colaboradores[i] != null">
                                       <select 
                                         v-model="approverSel[i]"
                                         class="custom-select mb-0"
+                                        @change="validateSel"
                                         >
                                         <option v-for="aprobador in workers.approvers" 
                                           :key="aprobador.id" :value="aprobador.id">
@@ -537,7 +537,6 @@ export default {
         if(this.colaboradores[i] != null){
           cont += 1;
         }
-        
       }
       return cont+1;
     },
@@ -555,6 +554,9 @@ export default {
 
     async SendRequest() {
 
+      this.validateSel(); // Controla que los aprobadores correspondan a cada colaborador.
+
+      // Elimina null del listado de colaboradores.
       var colaboradoresTmp = this.colaboradores;
       this.colaboradores = colaboradoresTmp.filter(function(x) {
             return x !== null;
@@ -675,6 +677,14 @@ export default {
 
     },
 
+    validateSel(){
+      this.colaboradores.forEach((worker,i) => {
+        if(worker == null){
+          this.approverSel[i] = undefined;
+        }
+      });
+    },
+
     formatDate(date) {
       var d = new Date(date),
       month = '' + (d.getMonth() + 1),
@@ -788,6 +798,10 @@ export default {
     line-height: 16px;
     color: #999797;
   } 
+  .center {
+    display: flex;
+    align-items: center;
+  }
 
   .button4 {
     background: #99A6AF;

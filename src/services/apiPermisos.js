@@ -190,16 +190,17 @@ export default {
 
   getDashboardBar: async (data) => {
     let params = "";
+    let anno = data[0];
     if(data.length > 0){
       params += '?';
-      if(data[0]){
+      if(data[1]){
         params += 'society_id='+data[0]+'&'; 
       }
-      if(data[1]){
+      if(data[2]){
         params += 'site_id='+data[1]+'&'; 
       }
     }
-    return await AxiosPermisos.get(uri.getDashboardBarUri+params, true);
+    return await AxiosPermisos.get(uri.getDashboardBarUri+'/'+anno+params, true);
   },
   
   getNotifications: async () => {
