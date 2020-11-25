@@ -146,17 +146,17 @@
                                     </div> 
                                   </div>
                                   <div class="row">
-                                  <div class="col-12 text-center">                                    
-                                    <small v-show="diffDate > 0 && diffDate <= 14 && ticket == true && type == 'Nacional'">
+                                  <div class="col-12 text-center">
+                                    <small v-show="diffDate > 0 && diffDate <= this.nationalDays && ticket == true && type == 'Nacional'">
                                       <b-alert show variant="danger">
                                         ATENCIÓN: Estás solicitando un tiquete nacional con menos
-                                        de 14 días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
                                       </b-alert>
                                     </small>
-                                    <small v-show="diffDate > 0 && diffDate <= 21 && ticket == true && type == 'Internacional'">
+                                    <small v-show="diffDate > 0 && diffDate <= this.internationalDays && ticket == true && type == 'Internacional'">
                                       <b-alert show variant="danger">
                                         ATENCIÓN: Estás solicitando un tiquete Internacional con menos
-                                        de 21 días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
                                       </b-alert>
                                     </small>
                                   </div>
@@ -417,7 +417,9 @@ export default {
       ],
       filas: [],
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
-      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],     
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+      nationalDays: 0,
+      internationalDays: 0,
     };
   },
   beforeMount() {
@@ -441,10 +443,15 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: "+response;
                 });
+
+    this.actGetSettings().then(() =>{
+          this.nationalDays = this.settings.data.national_tickets_days;
+          this.internationalDays = this.settings.data.international_tickets_days;
+        });
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest", ["request","loading"]),
+    ...mapState("modRequest", ["request","loading","settings"]),
 
     diffDate: function(){
       let currentDay = new Date();
@@ -460,7 +467,8 @@ export default {
       "actSaveComments",
       "actUpdateStateRequest",
       "actUpdateRequestTkts",
-      "actRequestReview"
+      "actRequestReview",
+      "actGetSettings",
     ]),    
     updateComment(){
       if(this.comentario){
