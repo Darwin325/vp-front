@@ -108,7 +108,7 @@
           <!-- .cont-doughnut-chart -->
         </div>
         
-        <div v-show="user.core_role_id != '1'" class="col-12 col-md-6 mt-5 mt-md-5">
+        <div v-show="user.core_role_id != '1'" class="col-6 col-md-4 mt-5 mt-md-5">
           
           <div class="cont-title d-flex align-items-center mb-0">
             <h3>
@@ -117,20 +117,20 @@
           </div>
           <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
             <div class="mt-3">
-              <!--b-form-radio-group
-                v-model="seleccion"
-                :options="opcion"
-                class="mb-3"
-                plain
-                value-field="item"
-                text-field="name"
-              ></b-form-radio-group-->
             </div>
             <div class="mt-5">
               <b-card
                 header="Filtros"
                 header-tag="header"
               >
+                <p class="mt-3">Año:</p>
+                <b-form-select 
+                  v-model="yearSel2"
+                  @change="findFilterBar($event)">
+                    <option :value="this.year">{{this.year}}</option>
+                    <option :value="this.year-1">{{this.year-1}}</option>
+                    <option :value="this.year-2">{{this.year-2}}</option>
+                </b-form-select>
                 <p class="mt-3">Item</p>
                 <b-form-select 
                   v-model="item" 
@@ -142,7 +142,7 @@
                 </b-form-select>
                 <p class="mt-3">Sociedad</p>
                 <b-form-select 
-                  v-model="societySelect" 
+                  v-model="societySelect"  
                   :options="opcionSocieties" 
                   size="lg" 
                   class="mt-0"
@@ -163,7 +163,7 @@
           </div>
         </div>
 
-        <div v-show="user.core_role_id != '1'" class="col-12 col-md-6 mt-5 mt-md-5">            
+        <div v-show="user.core_role_id != '1'" class="col-12 col-md-8 mt-5 mt-md-5">            
           <div class="cont-title d-flex align-items-center mb-0">
             <h3>
               Grafica
@@ -251,6 +251,7 @@ export default {
       laborUnion: 1,
       year: new Date().getFullYear(),
       yearSel: "",
+      yearSel2: "",
       halfLicenses: 0,
       ticketsLineChartdatacollection: {},
       ticketLineChartOptions: {
@@ -305,9 +306,9 @@ export default {
         },
       },
 
-      item: 'Horas',
+      item: 'Permisos',
       opcionItem: [
-        { value: 'Horas', text: 'Horas de permiso'},          
+        { value: 'Permisos', text: 'Permisos'},          
         { value: 'TiquetesNacionales', text: 'Tiquetes nacionales'},
         { value: 'TiquetesInternacionales', text: 'Tiquetes internacionales'},
         { value: 'Viaticos', text: 'Viáticos'},
@@ -341,15 +342,14 @@ export default {
           responsive: true,
           maintainAspectRatio: false
         },
-
-
     };
   },
   beforeMount() {
     let data = [];
     data[0] = this.year;
     data[1] = (this.user.labor_union_admin_id) ? this.user.labor_union_admin_id : 1; // Sindicado por defecto
-    this.yearSel = this.year;    
+    this.yearSel = this.year;
+    this.yearSel2 = this.year;
 
     this.actGetDashboard(data).then(() =>{
                 this.fillTicketsLineChartData(this.year);
@@ -362,8 +362,12 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: "+response;
                 });
-
-    this.actGetDashboardBar([]).then(() =>{
+    
+    let data2 = [];
+    data2[0] = this.year;
+    data2[1] = "";
+    data2[2] = "";
+    this.actGetDashboardBar(data2).then(() =>{
       this.findItemBar(this.item);      
     });
 
@@ -606,24 +610,25 @@ export default {
 
     findFilterBar(){
       let data = [];
-      data[0] = this.societySelect;
-      data[1] = this.sitesSelect;
-
+      data[0] = this.yearSel2;
+      data[1] = this.societySelect;
+      data[2] = this.sitesSelect;
       this.actGetDashboardBar(data).then(() =>{
         this.findItemBar(this.item);      
       });
     },
-
+        
     findItemBar(e){
       let labels = [];
       let data = [];
 
       for(let anno in this.dashboardBar.data){
         for(let i=0; i<this.dashboardBar.data[anno].length; i++){
-          let name = this.dashboardBar.data[anno][i].name.replace('SINDICALIZADOS','');
-          labels.push(name);
-          if(e == 'Horas'){
-            data.push(this.dashboardBar.data[anno][i].licenses_hours);
+          let nameTmp = this.dashboardBar.data[anno][i].name.replace('SINDICALIZADOS','');          
+          let name = nameTmp.replace('Sindicato','');
+          labels.push(this.stringConvert(name));
+          if(e == 'Permisos'){
+            data.push(this.dashboardBar.data[anno][i].licenses_days);
           }
           if(e == 'TiquetesNacionales'){
             data.push(this.dashboardBar.data[anno][i].national_tickets);
@@ -668,6 +673,14 @@ export default {
             data: data
           }]
       }      
+    },
+
+    stringConvert(str){
+      return str.toLowerCase()
+            .trim()
+            .split(' ')
+            .map( v => v[0].toUpperCase() + v.substr(1) )
+            .join(' ');  
     },
 
     getRandomInt() {
