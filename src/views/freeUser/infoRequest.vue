@@ -171,11 +171,11 @@
                           <tr>
                             <td class="td1">
                               <b-button v-b-modal.modal-1 class="btn btn-outline-light">
-                                <img class="logoImg" src="@/assets/images/icons/sam.svg">
+                                <img class="responsive" src="@/assets/images/icons/sam.svg">
                               </b-button>
                                  -
                               <b-button v-b-modal.modal-2 class="btn btn-outline-light"> 
-                                <img class="logoImg" src="@/assets/images/icons/mobilexpense.svg">
+                                <img class="responsive" src="@/assets/images/icons/mobilexpense.svg">
                               </b-button>
                             </td>
                           </tr>
@@ -189,17 +189,21 @@
                   
                 </form>
               </div>
-              <b-modal id="modal-1" title="Información para SAM">
-                <img 
-                  class="logoImg" 
+              <b-modal id="modal-1" title="Información para SAM" size="xl">
+                <b-img
+                  fluid 
+                  alt="Responsive image"
                   :src="serverPath+this.modalsLocal[0].image"
                 >
+                </b-img>
               </b-modal>
-              <b-modal id="modal-2" title="Información para MobileXpense">
-                <img 
-                 class="logoImg" 
+              <b-modal id="modal-2" title="Información para MobileXpense" size="xl">
+                <b-img
+                  fluid 
+                  alt="Responsive image"
                  :src="serverPath+this.modalsLocal[1].image"
                 >
+                </b-img>
               </b-modal>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
@@ -493,6 +497,18 @@ export default {
           font-size: 12px;
           line-height: 18px;
           color: #454545;
+  }
+
+  .responsive {
+    width: 100%;
+    height: auto;
+  }
+  .modalImage {
+    margin: auto;
+    display: block;
+    width: 50%;
+    height: 60%;
+    max-width: 700px;
   }
   .img1 {
     width: 90px;
