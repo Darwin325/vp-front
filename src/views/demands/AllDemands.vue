@@ -200,6 +200,24 @@
           <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
         </div>
       </div>
+      <div>
+        <b-modal 
+          ref="my-modal" 
+          hide-footer 
+          centered 
+          title="Atención al mensaje:"
+          no-close-on-backdrop
+          @hidden="hideModal">
+          <div class="d-block text-center">
+            <h3>{{this.msjModal}}</h3>
+          </div>
+          <b-button class="mt-3" variant="outline-danger"
+            block 
+            @click="hideModal">
+              Cerrar
+          </b-button>
+        </b-modal>
+      </div>
       <!-- .row -->
       <div class="mb-menu"></div>
     </div>
@@ -211,7 +229,7 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import { mapActions, mapState } from "vuex";
+import { mapActions,mapMutations, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -232,6 +250,8 @@ export default {
       fechaIni: '',
       fechaFin: '',
       estado: [],
+      msjModal: '',
+      flagPath: 0,
       datatable: {
         filter: "",
         perPage: 9,
@@ -325,15 +345,17 @@ export default {
     this.actGetfilterAdv(data).then(() =>{
                    this.loadRows();                   
                 })
-                .catch((response) => {
-                  /*if(response.error.trace.function === "unauthenticated") {
+                .catch((response) => {                  
+                  if(this.demands.error.trace.function == "unauthenticated"){
                     this.setUser('');
                     localStorage.setItem('token', '');
-                    this.showModal('Su sesión ha terminado o se inicio sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
-                  }*/
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio: error: "+response;
+                    this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+                  }
+                  else{
+                    this.error.flag = true;
+                    this.error.class = "is-invalid";
+                    this.error.message = "No se pudo conectar al servicio: error: "+response;
+                  }
                 });
     
   },
@@ -350,6 +372,7 @@ export default {
       //"actGetLicenses",
       "actGetfilterAdv",
     ]),
+    ...mapMutations("modCore", ["setUser"]),
 
     getFilterAdv(){      
       let data     = [];
@@ -445,7 +468,19 @@ export default {
       if(this.user.core_role_id === 3){ // Rol aprobador solicitud
         this.$router.push({ path: '/approverSol/'+row.id })
       }
-    }
+    },
+
+    showModal(msj,flag) {
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs['my-modal'].show()
+    },
+    hideModal() {
+      this.$refs['my-modal'].hide()
+      if(this.flagPath == 1){
+        this.$router.push({ path: '/' });
+      }
+    },
   },
 };
 </script>
