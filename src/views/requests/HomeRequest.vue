@@ -197,12 +197,18 @@
                                   </div>                                  
                                   <div v-show="this.ticket" class="col-5">
                                     <p class="p1">
-                                      <input type="radio" id="destino" 
+                                      <b-form-radio v-model="type" name="some-radios" value="Nacional">
+                                        Nacional
+                                      </b-form-radio>
+                                      <b-form-radio v-model="type" name="some-radios" value="Internacional">
+                                        Internacional
+                                      </b-form-radio>
+                                      <!--input type="radio" id="destino" 
                                         v-model="type" value="Nacional" />
                                       Nacional - 
                                       <input type="radio" id="destino" 
                                         v-model="type" value="Internacional" />
-                                      Internacional
+                                      Internacional -->
                                     </p>
                                   </div>
                                 </div>
@@ -295,7 +301,7 @@
                                         label="name"
                                         :options="workers.data"
                                         v-model="colaboradores[i]" />
-                                    <!--/span-->                                    
+                                    <!--/span-->
                                   </div>
                                   <div class="col-2 pl-0 mt-2 pr-0 center">
                                     <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
