@@ -1,0 +1,11 @@
+<svg width="50" height="8" xmlns="http://www.w3.org/2000/svg">
+
+ <g>
+  <title>background</title>
+  <rect fill="none" id="canvas_background" height="602" width="802" y="-1" x="-1"/>
+ </g>
+ <g>
+  <title>Layer 1</title>
+  <rect x="0" y="0" stroke="null" id="svg_1" fill="#779B49" rx="4" height="8" width="53.99996"/>
+ </g>
+</svg>
