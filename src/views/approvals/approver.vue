@@ -376,18 +376,16 @@ export default {
                 });
 
                 this.request.data.license.license_employees.forEach(colaboradores => {
-
+                    //Precarga información de la solicitud si ya ha sido rechazada o aprobada
                     colaboradores.days.forEach(day =>{
                         this.approvals.push({
                         "sharp_id": colaboradores.sharp_id,
                         "date": day.day,
-                        "status": 'rejected'
-                        //"status": (day.status != 'approved') ? 'rejected' : day.status
+                        "status": (day.status != 'approved') ? 'rejected' : day.status
                       })
-                      this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= false;
-                      if(day.status == 'approved'){ // check personas aprobadas
-                        //this.selectedPersons.push(colaboradores.sharp_id);
-                        
+                      this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= false; // Inicializa objeto con todos rechazados.
+                      if(day.status == 'approved'){ // check personas aprobadas para pintar de verde en la grilla
+                        this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= true;                        
                       }
                     })                    
                   });
@@ -494,7 +492,7 @@ export default {
       });
 
       if(validation > 0){
-        this.showModal("Debe ingresar todos las razones de rechazo",0);
+        this.showModal("Debe ingresar todas las razones de rechazo",0);
         return false;
       }      
 

@@ -322,13 +322,13 @@ export default {
           info.email = this.email;
           
           if(this.tickets){
-            info.docs.push('tickets');
+            info.docs.push('ticket');
           }
           if(this.license){
             info.docs.push('license');
           }
           if(this.approval){
-            info.docs.push('approved');
+            info.docs.push('approval');
           }
 
           data[0] = this.$route.params.id;
