@@ -1,0 +1,14 @@
+<svg width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+
+ <g>
+  <title>background</title>
+  <rect fill="none" id="canvas_background" height="602" width="802" y="-1" x="-1"/>
+ </g>
+ <g>
+  <title>Layer 1</title>
+  <circle id="svg_3" stroke-width="2" stroke="#DDDDDD" fill="white" r="19" cy="20" cx="20"/>  
+  <svg y="11.99997" x="8.00001" width="24" height="12" viewBox="0 0 24 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 7.65169L5.67062 11.9797L14.7761 1.57338L12.9756 0L5.34303 8.72293L1.44904 5.75072L0 7.65169ZM23.1452 1.57338L21.3446 0L13.73 8.7026L12.8297 7.98286L11.3353 9.85035L14.0217 12L23.1452 1.57338Z" fill="#DDDDDD"/>
+  </svg>
+ </g>
+</svg>

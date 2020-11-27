@@ -12,7 +12,7 @@
             Foro de información para el Derecho de petición - DP0012
           </div>
         </div>
-        <div class="container">      
+        <div class="container">
           <div class="row">
             <div class="col-12 col-md-12 col-lg-12 col-xl-12">                            
               <div class="cont-forum-text d-flex flex-column justify-content-around mt-0 mt-md-1">

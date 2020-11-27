@@ -68,7 +68,7 @@ import Settle from '../views/settle/homeSettle.vue'
 /**
  * Right Petition
  */
-import RightPetition from '../views/rightPetition/rightPetition.vue'
+import RightPetition from '../views/responsibles/rightPetition.vue'
 
 /**
  * Informer
