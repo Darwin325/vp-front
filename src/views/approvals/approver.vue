@@ -148,10 +148,10 @@
                                         <td>
                                           <input type="text"
                                             v-model="reason[worker.core_employee.sharp_id]" 
-                                            placeholder="Escribe el motivo..." 
+                                            
                                             class="form-control"
                                             maxlength="40"
-                                            value=""
+                                            value="sss"
                                             required>
                                         </td>
                                       </tr>
@@ -387,7 +387,9 @@ export default {
                       if(day.status == 'approved'){ // check personas aprobadas para pintar de verde en la grilla
                         this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= true;                        
                       }
-                    })                    
+                    })
+                    // Precarga las razones de rechazo
+                    this.reason[colaboradores.core_employee.sharp_id] = colaboradores.reason;
                   });
 
                 //Inicializa arrays
