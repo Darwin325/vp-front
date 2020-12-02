@@ -23,6 +23,10 @@
                 </div>
               </form>
               <div class="mt-5">
+                <h3 class="mt-0 mt-md-3 mt-lg-4">Número de radicado</h3>
+                <input type="text" class="form-control" value="123456789">
+              </div>
+              <div class="mt-0">
                 <h3 class="mt-0 mt-md-3 mt-lg-4">Categoría</h3>
                 <select 
                   v-model="ctgoria"

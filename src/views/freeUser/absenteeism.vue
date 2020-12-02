@@ -306,9 +306,12 @@
                         </b-card>
                         <div class="row">                          
                           <div class="col-12 pt-5" align="center">
-                            <button type="submit" class="button2">
-                            <img class="logoImg" src="@/assets/images/icons/sendM.svg">
-                            Guardar formato
+                            <button 
+                            type="submit" 
+                            class="btn btn-block btn-darkblue-1"
+                            v-on:click="saveObservation"
+                            >
+                              Guardar observacion
                             </button>
                           </div>                          
                         </div>
@@ -396,7 +399,28 @@ export default {
   methods:{
     ...mapActions("modRequest", [
       "actGetAbsenteeism",
+      "actSaveObsAbse",
     ]),
+
+    saveObservation(){
+      let data = [];
+      data = {
+        license_id: this.$route.params.id,
+        sharp_id: this.$route.params.cc,
+        observations: this.observaciones,
+      }
+
+      this.actSaveObsAbse(data).then(() =>{
+                  this.success.flag = true;
+                  this.success.class = "valid";
+                  this.success.message = "El formato se guardó con exito, puede descargarlo";
+
+                }).catch((response) => {
+                  this.error.flag = true;
+                  this.error.class = "is-invalid";
+                  this.error.message = "Ocurrio un error al actualizar los datos: "+response;
+                });      
+    },
 
     formatDate(date) {
       var d = new Date(date),

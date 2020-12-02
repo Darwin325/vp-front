@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <!--HeadingUser/-->
       <div class="page-request py-3">
-        <div v-if="availability.licenses === false">
+        <div v-if="availability.licenses === false || dayBusiness === false">
           <b-modal 
             ref="my-modal-availability" 
             hide-footer 
@@ -12,9 +12,12 @@
             title="Atención al mensaje:"
             no-close-on-backdrop
             @hidden="hideModalAvailability">
-            <div class="d-block text-center">
+            <div v-if="availability.licenses === false" class="d-block text-center">
               <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación.</b></h3>
               <i>Por favor contacte al administrador de Virtual Partner</i>
+            </div>
+            <div v-else-if="dayBusiness === false" class="d-block text-center">
+              <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
             </div>
             <b-button class="mt-3" variant="outline-danger"
               block 
@@ -97,6 +100,7 @@
                                   </div>
                                   <div class="col-4 mb-md-5">
                                     <b-form-datepicker
+                                      :min="minDate"
                                       v-model="fechaIni" 
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
@@ -108,6 +112,7 @@
                                   </div>
                                   <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
                                     <b-form-datepicker
+                                      :min="minDate"
                                       v-model="fechaFin" 
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
@@ -247,14 +252,19 @@
                                   <div class="col-12 text-center">                                    
                                     <small v-show="diffDate > 0 && diffDate <= this.nationalDays && ticket == true && type == 'Nacional'">
                                       <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete nacional con menos
-                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        ATENCIÓN: <li>Estás solicitando un tiquete nacional con menos
+                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.</li>
                                       </b-alert>
                                     </small>
                                     <small v-show="diffDate > 0 && diffDate <= this.internationalDays && ticket == true && type == 'Internacional'">
                                       <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete Internacional con menos
-                                        de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        ATENCIÓN: <li>Estás solicitando un tiquete Internacional con menos
+                                        de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.</li>
+                                      </b-alert>
+                                    </small>
+                                    <small v-show="diffDate > 0 && diffDate < 3">
+                                      <b-alert show variant="danger">
+                                        <li>Estas solicitando un permiso con menos de 3 días de anticipación, esto puede impactar la aprobación.</li>
                                       </b-alert>
                                     </small>
                                   </div>
@@ -488,12 +498,14 @@ export default {
       availabilityTkts: true,
       nationalDays: 0,
       internationalDays: 0,
+      minDate: new Date(),
+      dayBusiness: true,
       //inputs: 1,
     };
   },
   beforeMount() {
     this.actGetAvailability().then(() =>{
-        if(this.availability.licenses === true){
+        if(this.availability.licenses === true && this.dayBusiness === true){
 
           this.availabilityTkts = this.availability.tickets;
 
