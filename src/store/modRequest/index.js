@@ -28,6 +28,7 @@ export default {
     dashboardBar: [],
     modals: [],
     notifications: [],
+    cities: [],
   },
   getters: {     
   },
@@ -88,6 +89,9 @@ export default {
     },
     setNotifications: (state, notifications) => {
       state.notifications = notifications;
+    },
+    setCities: (state, cities) => {
+      state.cities = cities;
     },
   },
   actions: {
@@ -472,5 +476,17 @@ export default {
         return response;
       }
     },
+
+    //Trae ciudades 
+    actGetCities: async ({
+      commit
+      }) => {          
+          let response = await ApiPermisos.getCities();
+          if (response.error) {
+              return response.error;
+          }
+          commit('setCities', response);
+          return true;
+      },
   },
 }

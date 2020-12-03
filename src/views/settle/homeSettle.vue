@@ -13,7 +13,7 @@
                       type="file"
                       id="fileDocu"
                       @change="fileSelected"
-                    />               
+                    />
                     <span v-if="!nameFile">
                       <img src="@/assets/images/settler/uploadFile.jpg" />
                     </span>

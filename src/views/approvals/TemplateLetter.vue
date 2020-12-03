@@ -17,7 +17,7 @@
               <div class="row">            
                 <div class="col-12">
                   <p class="p3"><br>
-                    {{this.bpCity}}, <b class="p1">{{fechaSol}}</b><br>
+                    {{this.bpCity.name}}, <b class="p1">{{fechaSol}}</b><br>
                     Sres.<br>
                     {{this.bpSociety.name}}<br>                
                     <b class="p1">{{bp}}</b><br>
@@ -99,7 +99,7 @@
                   :src="serverPath+'/'+this.bpSociety.header_img" alt="">
                 </div>
                 <p class="p3"><br>
-                {{this.bpCity}}, {{dateString}} <br>
+                {{this.bpCity.name}}, {{dateString}} <br>
                 Señores {{this.laborUnion}} <br>
                 Sr. {{this.petitioner.name}}<br> 
                 Asunto: Respuesta a solicitud permiso sindical del {{fechaSol}} <br><br>

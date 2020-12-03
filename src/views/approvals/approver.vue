@@ -93,13 +93,13 @@
                                         </td>
                                       </tr>
                                     </table>
-                                    <div align="center mt-2">                                     
+                                    <div align="center mt-3">                                     
                                       <button type="button" class="btn btn-darkblue-1" v-on:click="updateState">
                                         Consolidar fechas
                                       </button> 
                                     </div>
-                                    <div class="row">
-                                  <div class="col-12 text-center mt-1">
+                                    <div class="row mt-3">
+                                  <div class="col-12 text-center">
                                     <small v-show="diffDate < 3">
                                       <b-alert show variant="danger">                                        
                                         ATENCIÓN: Esta solicitud se creó con menos de 3 días de anticipación.
