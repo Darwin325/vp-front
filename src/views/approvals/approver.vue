@@ -94,7 +94,7 @@
                                       </tr>
                                     </table>
                                     <div align="center mt-3">                                     
-                                      <button type="button" class="btn btn-darkblue-1" v-on:click="updateState">
+                                      <button type="button" class="btn btn-link" style="text-decoration: underline; font-size: 14px;" v-on:click="updateState">
                                         Consolidar fechas
                                       </button> 
                                     </div>
@@ -244,9 +244,9 @@
                           <div class="row">
                             <div class="col-6 pt-0" align="center">
                             <router-link to="/solicitudes">  
-                              <button class="btn btn-block btn-darkblue-1">
-                                  <img class="img1" src="@/assets/images/icons/exitWhite.svg">
-                                Volver
+                              <button class="btn btn-outline-dark rounded-pill">
+                                  
+                                &lt;&lt;-- Volver
                               </button>
                             </router-link>
                           </div>
