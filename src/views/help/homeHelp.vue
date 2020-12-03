@@ -76,7 +76,7 @@
           <!-- .row -->
           <div class="mb-menu"></div>
         </div>
-        <div class="col-12 col-md-6 col-lg-6 col-xl-6">          
+        <div class="col-12 col-md-6 col-lg-6 col-xl-6 px-5">          
           <span v-html="this.faqDetail[this.cont].text"></span>
         </div>
       </div>

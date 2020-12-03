@@ -17,7 +17,7 @@
             <div class="row">
               <div class="col-12">
                 <p class="p3"><br>
-                  {{this.requestBy.city}}, {{this.template.request_date.substring(0,10)}}<br>
+                  {{this.requestBy.city.name}}, {{this.template.request_date.substring(0,10)}}<br>
                   Sres.<br>
                   Bavaria S.A<br>                
                   <b class="p1">{{this.template.bp_name}}</b><br>
@@ -96,7 +96,7 @@
                   alt="">
                 </div>
               <p class="p3"><br>
-              {{this.requestBy.city}}, {{this.template.request_date.substring(0,10)}} <br>
+              {{this.requestBy.city.name}}, {{this.template.request_date.substring(0,10)}} <br>
               Señores  {{this.requestBy.labor_union}} <br>
               Sr. {{this.requestBy.name}}<br> 
               Asunto: Respuesta a solicitud de permiso sindical del {{this.template.request_date.substring(0,10)}} <br><br>

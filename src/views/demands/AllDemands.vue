@@ -59,7 +59,7 @@
                         type="checkbox"
                         v-model="oneDay"
                         v-on:change="getFilterAdv">
-                      Solo un dia de permiso
+                      Permisos sindicales
                     </p>
                     <!--p class="p2"><input class="form-check-input mycheck" type="checkbox">
                     Derechos de peticion</p>

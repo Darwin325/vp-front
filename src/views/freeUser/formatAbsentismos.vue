@@ -4,7 +4,7 @@
       <div class="row">
           <div class="col-12 pt-0" align="right">
             <a :href="serverPath+'/absenteeismPDF/'+this.id+'/'+this.sharp_id" target="_blank">
-              <b-button class="btn btn-secondary">
+              <b-button class="btn btn-darkblue-1">
                 Descargar PDF
               </b-button>
             </a>
