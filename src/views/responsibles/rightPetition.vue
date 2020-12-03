@@ -37,30 +37,43 @@
                       <div class="row">
                         <div class="col-12 mt-1">
                           <img v-show="stateProcess == 0" src="@/assets/images/icons/bar1.svg">
-                          <img v-show="stateProcess == 1" src="@/assets/images/icons/bar1Green.svg">
+                          <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/bar1Green.svg">
+                          
                           <a href="#" v-on:click="stateProcess = 0">
                             <img v-show="stateProcess == 0" src="@/assets/images/icons/circle1.svg">
-                            <img v-show="stateProcess == 1" src="@/assets/images/icons/circle1Green.svg">
+                            <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/circle1Green.svg">
                           </a>
                           
                           <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">
-                          <img v-show="stateProcess == 1" src="@/assets/images/icons/orangeBar.svg">
-
+                          <img v-show="stateProcess == 1 || stateProcess == 2"  src="@/assets/images/icons/orangeBar.svg">
+                          <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
                           
                           <a href="#" v-on:click="stateProcess = 1">
                             <img v-show="stateProcess == 0" src="@/assets/images/icons/circle2.svg">
                             <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange2.svg">
+                            <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3.svg">
+                            <img v-show="stateProcess == 3" src="@/assets/images/icons/circle2Green.svg">
                           </a>
                           
-                          <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">
-                          <img v-show="stateProcess == 1" src="@/assets/images/icons/orangeBar.svg">
+                          <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">                          
+                          <img v-show="stateProcess == 1  || stateProcess == 2" src="@/assets/images/icons/orangeBar.svg">
+                          <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
                           
-                          <img v-show="stateProcess == 0" src="@/assets/images/icons/circle3.svg">
-                          <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange3.svg">
+                          <a href="#" v-on:click="stateProcess = 2">
+                            <img v-show="stateProcess == 0" src="@/assets/images/icons/circle3.svg">
+                            <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange3.svg">
+                            <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3b.svg">
+                            <img v-show="stateProcess == 3" src="@/assets/images/icons/circleGreen3.svg">
+                          </a>
 
-                          <img src="@/assets/images/icons/grayBar.svg">
-                          <img src="@/assets/images/icons/circle4.svg">
-                          <img src="@/assets/images/icons/grayBarEnd.svg">
+                          <a href="#" v-on:click="stateProcess = 3">
+                            <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBar.svg">
+                            <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBar.svg">
+                            <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/circle4.svg" id="myButton">
+                            <img v-show="stateProcess == 3" src="@/assets/images/icons/circleOrange4.svg" id="myButton">
+                            <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBarEnd.svg">
+                            <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBarEnd.svg">
+                          </a>
                         </div>
                       </div>
                       <div class="row">
@@ -88,16 +101,8 @@
                       <div class="row">
                         <div class="col-12 mt-0">
                           <b-card no-body  class="mb-0" style="width: 470px !important;">
-                            <b-card-header v-show="stateProcess == 0" header-tag="header" class="p-1" role="tab">
-                              <b-button class="button1" block v-b-toggle.accordion-1 variant="info">   
-                                1. Información del derecho de petición
-                                <span class="when-opened">                            
-                                  <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
-                                </span>
-                                <span class="when-closed">                            
-                                  <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
-                                </span>
-                              </b-button>
+                            <b-card-header v-show="stateProcess == 0" header-tag="header" class="p-1" role="tab">                              
+                              <p class="button1">1. Información del derecho de petición</p>                                
                             </b-card-header>
                             
                             <!--b-collapse v-show="stateProcess == 0" id="accordion-1" visible accordion="my-accordion" role="tabpanel"-->
@@ -135,15 +140,7 @@
                             <!--/b-collapse-->
 
                             <b-card-header v-show="stateProcess == 1" header-tag="header" class="p-1" role="tab">
-                              <b-button class="button1" block v-b-toggle.accordion-2 variant="info">                              
-                                2. Información para la respuesta
-                                <span class="when-opened">                            
-                                  <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
-                                </span>
-                                <span class="when-closed">                            
-                                  <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
-                                </span>
-                              </b-button>
+                              <p class="button1">2. Información para la respuesta</p>
                             </b-card-header>
                             <!--b-collapse v-show="stateProcess == 1" visible id="accordion-2" accordion="my-accordion" role="tabpanel"-->
                               <b-card-body v-show="stateProcess == 1">
@@ -179,10 +176,168 @@
                                   <button type="button" class="btn btn-outline-secondary rounded-pill">Ver foro de información</button>
                                 </div>
                               </b-card-body>
+
+
+                            <b-card-header v-show="stateProcess == 2" header-tag="header" class="p-1" role="tab">
+                              <p class="button1">3. Respuesta</p>
+                            </b-card-header>
+                            <!--b-collapse v-show="stateProcess == 1" visible id="accordion-2" accordion="my-accordion" role="tabpanel"-->
+                              <b-card-body v-show="stateProcess == 2">
+                                <div class="row">
+                                  <div class="col-3 text-right">
+                                    <p class="p1"><b>Tipo</b></p>
+                                  </div>
+                                  <div class="col-9 text-left">
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                      <input type="radio" id="rta1" name="customRadio" class="custom-control-input">
+                                      <label class="custom-control-label p1" for="rta1">Respuesta final</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                      <input type="radio" id="rta2" name="customRadio" class="custom-control-input">
+                                      <label class="custom-control-label p1" for="rta2">Respuesta provisional</label>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row">
+                                  <div class="col-3 text-right">
+                                    <p class="p1"><b>Mensaje</b></p>
+                                  </div>
+                                  <div class="col-9 text-left">
+                                    <div class="form-group">
+                                      <textarea class="form-control" id="textarea1" rows="2" placeholder="Escribe el mensaje que acompañará la respuesta al derecho de petición..."></textarea>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="row">
+                                  <div class="col-3 text-right">
+                                    <p class="p1"><b>Archivos adjuntos a la respuesta</b></p>
+                                  </div>
+                                  <div class="col-9 text-left">
+                                    <table class="table table-bordered table-striped table-hover table-sm">
+                                      <thead>
+                                        <tr class="p1">                                                  
+                                          <th>Archivo</th><th>Cargado por</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                        <tr>
+                                          <th>.</th><th></th>
+                                        </tr>
+                                        <tr>
+                                          <th>.</th><th></th>
+                                        </tr>
+                                        <tr>
+                                          <th>.</th><th></th>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </div>
+                                </div>
+                                <div class="row">
+                                  <div class="col-3 text-right">
+                                    
+                                  </div>
+                                  <div class="col-9 text-right" style="text-decoration: underline;">
+                                    <p class="p1">Añadir o quitar archivos</p>
+                                  </div>
+                                </div>
+                                <div class="row mt-2">
+                                  <div class="col-3 text-right">
+                                    <p class="p1"><b>Enviar a</b></p>
+                                  </div>
+                                  <div class="col-6 text-left">
+                                    <input type="text" class="form-control">
+                                  </div>
+                                  <div class="col-3 text-left" style="text-decoration: underline;">
+                                    <p class="p1">Ver historial</p>
+                                  </div>
+                                </div>
+                              </b-card-body>
+
+                            <b-card-header v-show="stateProcess == 3" header-tag="header" class="p-1" role="tab">
+                              <p class="button1">4. Evidencia de cierre</p>
+                            </b-card-header>
+                            <!--b-collapse v-show="stateProcess == 1" visible id="accordion-2" accordion="my-accordion" role="tabpanel"-->
+                              <b-card-body v-show="stateProcess == 3">
+                                <div class="row">
+                                  <div class="col-3 text-right">
+                                    <p class="p1"><b>Cargar evidencia</b></p>
+                                  </div>
+                                  <div class="col-9 text-left">
+                                    <section class="content">
+                                      <div class="container-fluid">
+                                        <div class="card">
+                                          <div class="card-header pt-0 pb-0">
+                                            <div class="row">
+                                              <div class="col-sm-6">
+                                                <h5 class="mb-0"></h5>
+                                              </div>
+                                              <div class="col-sm-6">
+                                                <div class="file-upload-img">
+                                                  <form id="file-upload-form">
+                                                    <input 
+                                                      type="file"
+                                                      id="fileDocu"
+                                                      @change="fileSelected"
+                                                    />
+                                                    <span v-if="!nameFile">
+                                                      <img src="@/assets/images/settler/uploadFile2.jpg" />
+                                                    </span>
+                                                    <span v-else style="display:table; margin:0 auto;">
+                                                      <p class="p3"><b></b></p>
+                                                    </span>
+                                                  </form>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </section>
+                                  </div>
+                                </div>
+                                <div class="row mt-3">
+                                  <div class="col-3 text-right">
+                                    <p class="p1"><b>Solicitar evidencia</b></p>
+                                  </div>
+                                  <div class="col-9 text-left">
+                                    <select                                       
+                                      required
+                                      class="custom-select mb-0"
+                                      >
+                                      <option value="">--Elegir un BP--</option>
+                                    </select>
+                                  </div>
+                                </div>
+                                <div class="row mt-3">
+                                  <div class="col-3 text-right">
+                                    <p class="p1"><b>Cerrar solicitud</b></p>
+                                  </div>
+                                  <div class="col-9 text-left custom-control custom-switch">                                    
+                                    <p class="p1">
+                                      No
+                                      <label class="switch">                                      
+                                        <input type="checkbox">
+                                        <span class="slider round"></span>
+                                      </label>
+                                      Si
+                                    </p>
+                                  </div>
+                                </div>
+                              </b-card-body>
                             <!--/b-collapse-->
                           </b-card>                          
                         </div>
                         <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
+                        <b-tooltip 
+                          target="myButton"                          
+                          placement="top"
+                          :show.sync="show"
+                          >
+                          <b>
+                            Quedan 7 días
+                          </b>
+                        </b-tooltip>
                       </div>
                     </div>
                 </form>          
@@ -251,6 +406,8 @@ export default {
       msjModal: "",
       flagPath: false,
       stateProcess: 0,
+      nameFile: '',
+      show: true,
     };
   },
   computed: {
@@ -262,6 +419,12 @@ export default {
       var d = new Date(date);
       var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
       return datestring;
+    },
+
+    fileSelected() {
+      const dato = document.querySelector('#fileDocu');
+      this.nameFile = dato.files[0].name;
+      //alert(this.header_img)
     },
     
     showModal(msj,flag) {
@@ -319,14 +482,12 @@ export default {
         background: #E9ECEE;
         color: #1C3A4E;
         //border-radius: 50px;
-        height: 32px;
+        height: 25px;
         font-size: 16px;
         text-align: left !important;   
         padding-left: 5%;
         padding-right: 5%;
-        &:hover {
-          background: darken(#cddce6, 5);
-        }
+        
       }       
       .button2 {
         background: #1C3A4E;
@@ -542,6 +703,42 @@ export default {
     overflow: hidden;
     overflow-y: scroll;
     height: calc(30vh - 20px);
-  }  
+  }
+
+  .file-upload-img{
+    width:120px;
+    height:80px;
+    //border-style: dotted;
+    text-align: center;
+    display: flex;
+    align-items: center;
+  }
+  .file-upload-img img{
+      width:100%;
+      height:100%;
+  }
+  input[type="file"]{
+      opacity:0;
+      filter:alpha(opacity=0);
+      display:block;
+      width:360px;
+      height:200px;
+      position:absolute;
+      cursor:pointer;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 19px;
+  }
+
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
 }
 </style>

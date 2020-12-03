@@ -40,7 +40,9 @@ const uri = {
   getModalsUri: '/modals',
   getNotificationsUri: '/notifications',
   updateReadNtftnUri: '/licLicense/view',
-  requestReviewUri: '/licLicense/requestReview'
+  requestReviewUri: '/licLicense/requestReview',
+  saveObsAbseUri: '/absenteeism',
+  getCitiesUri: '/cities'
 }
 
 //all services of Permisos
@@ -219,10 +221,18 @@ export default {
 
   requestReview: async (id) => {   
     return await AxiosPermisos.get(uri.requestReviewUri+'/'+id, true);
-  },  
+  },
+  
+  saveObsAbse: async (data) => {
+    return await AxiosPermisos.post(uri.saveObsAbseUri, {}, data);
+  },
+
+  getCities: async () => {
+    return await AxiosPermisos.get(uri.getCitiesUri, true);
+  },
   
   /* 
-   *
+   * 
    * ALL DEMANDS
    *
    */

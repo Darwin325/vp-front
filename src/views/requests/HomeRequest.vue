@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <!--HeadingUser/-->
       <div class="page-request py-3">
-        <div v-if="availability.licenses === false">
+        <div v-if="availability.licenses === false || dayBusiness === false">
           <b-modal 
             ref="my-modal-availability" 
             hide-footer 
@@ -12,9 +12,12 @@
             title="Atención al mensaje:"
             no-close-on-backdrop
             @hidden="hideModalAvailability">
-            <div class="d-block text-center">
+            <div v-if="availability.licenses === false" class="d-block text-center">
               <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación.</b></h3>
               <i>Por favor contacte al administrador de Virtual Partner</i>
+            </div>
+            <div v-else-if="dayBusiness === false" class="d-block text-center">
+              <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
             </div>
             <b-button class="mt-3" variant="outline-danger"
               block 
@@ -64,7 +67,7 @@
                                       >
                                       <option value="">--Seleccione Business Partner--</option>
                                       <option v-for="bp in bps.data" v-bind:key="bp.id" 
-                                        v-bind:value="{id: bp.id, text: bp.name, sharp_id: bp.sharp_id, city: bp.site.city, society: bp.society.name }">
+                                        v-bind:value="{id: bp.id, text: bp.name, sharp_id: bp.sharp_id, city: bp.site.city.name, society: bp.society.name }">
                                         {{ bp.name }}
                                       </option>
                                     </select>
@@ -97,6 +100,7 @@
                                   </div>
                                   <div class="col-4 mb-md-5">
                                     <b-form-datepicker
+                                      :min="minDate"
                                       v-model="fechaIni" 
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
@@ -108,6 +112,7 @@
                                   </div>
                                   <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
                                     <b-form-datepicker
+                                      :min="minDate"
                                       v-model="fechaFin" 
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
@@ -148,11 +153,27 @@
                                     <p class="p1">Ciudad de la Actividad:</p>
                                   </div>
                                   <div class="col-8 mb-md-5">
-                                    <input type="text"
+                                    <v-select
+                                        class="style-filter"
+                                        label="name"
+                                        :options="cities.data"
+                                        v-model="ciudadActividad" />
+                                    <!--select 
+                                      v-model="ciudadActividad"
+                                      required
+                                      class="custom-select mb-3"
+                                      >
+                                      <option value="">--Seleccione Ciudad--</option>
+                                      <option v-for="city in cities.data" v-bind:key="city.id" 
+                                        v-bind:value="city.id">
+                                        {{ city.name }}
+                                      </option>
+                                    </select-->
+                                    <!--input type="text"
                                     v-model="ciudadActividad" 
                                     placeholder="Escribe el destino..." 
                                     class="form-control"
-                                    required>
+                                    required-->
                                   </div>
                                 </div>
                                 <div class="row">                 
@@ -244,17 +265,24 @@
                                   </div>
                                 </div>  
                                 <div class="row">
-                                  <div class="col-12 text-center">                                    
+                                  <div class="col-12 text-left">                                    
                                     <small v-show="diffDate > 0 && diffDate <= this.nationalDays && ticket == true && type == 'Nacional'">
                                       <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete nacional con menos
-                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        <li>Estás solicitando un tiquete nacional con menos
+                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.</li>
+                                        <li v-show="diffDate > 0 && diffDate < 3">Estás solicitando un permiso con menos de 3 días de anticipación, esto puede impactar la aprobación.</li>
                                       </b-alert>
                                     </small>
                                     <small v-show="diffDate > 0 && diffDate <= this.internationalDays && ticket == true && type == 'Internacional'">
                                       <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete Internacional con menos
-                                        de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        <li>Estás solicitando un tiquete Internacional con menos
+                                        de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.</li>
+                                        <li v-show="diffDate > 0 && diffDate < 3">Estás solicitando un permiso con menos de 3 días de anticipación, esto puede impactar la aprobación.</li>
+                                      </b-alert>
+                                    </small>
+                                    <small v-show="diffDate > 0 && diffDate < 3 && ticket == false">
+                                      <b-alert show variant="danger">
+                                        <li>Estás solicitando un permiso con menos de 3 días de anticipación, esto puede impactar la aprobación.</li>
                                       </b-alert>
                                     </small>
                                   </div>
@@ -310,7 +338,7 @@
                                   </div>
                                   <div class="col-2 pl-0 mt-2 pr-0 center">
                                     <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
-                                      {{colaboradores[i].city}}
+                                      {{colaboradores[i].city.name}}
                                     </p>
                                   </div>
                                   <div class="col-3 pl-0 mt-2 pr-0 center">
@@ -488,12 +516,14 @@ export default {
       availabilityTkts: true,
       nationalDays: 0,
       internationalDays: 0,
+      minDate: new Date(),
+      dayBusiness: true,
       //inputs: 1,
     };
   },
   beforeMount() {
     this.actGetAvailability().then(() =>{
-        if(this.availability.licenses === true){
+        if(this.availability.licenses === true && this.dayBusiness === true){
 
           this.availabilityTkts = this.availability.tickets;
 
@@ -503,6 +533,7 @@ export default {
           });
 
           this.actGetBP();
+          this.actGetCities();
           this.actGetWorkers(this.user.labor_union_admin_id);
         }
         else{
@@ -524,6 +555,7 @@ export default {
       "availability",
       "societiesHours",
       "settings",
+      "cities",
       ]), 
 
     fechaFin2: function() {      
@@ -556,6 +588,7 @@ export default {
       "actGetAvailability",
       "actGetSocietiesInfo",
       "actGetSettings",
+      "actGetCities",
     ]),
 
     async SendRequest() {
@@ -609,7 +642,7 @@ export default {
                   "sharp_id" : this.colaboradores[i].sharp_id,
                   "type" : this.type,
                   "origin" : (this.colaboradores[i].city) ? this.colaboradores[i].city : "Demo",
-                  "destination" : this.ciudadActividad,
+                  "destination_id" : this.ciudadActividad.id,
                   "departureTime" : this.horaIda,
                   "returnTime" : this.horaRegreso,
                   "viaticReminder" : this.viaticos,

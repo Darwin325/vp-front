@@ -28,6 +28,7 @@ export default {
     dashboardBar: [],
     modals: [],
     notifications: [],
+    cities: [],
   },
   getters: {     
   },
@@ -89,6 +90,9 @@ export default {
     setNotifications: (state, notifications) => {
       state.notifications = notifications;
     },
+    setCities: (state, cities) => {
+      state.cities = cities;
+    },
   },
   actions: {
     /*
@@ -134,7 +138,7 @@ export default {
       commit('errorMsj', response);
       commit('setLoading', false); // End loading
       if (response.error) {
-        return response.error;        
+        return response.error;
       }
       else{
         return response;
@@ -459,5 +463,30 @@ export default {
       }
     },
 
+    //Guarda observación del formato de ausentismo
+    actSaveObsAbse: async ({
+      commit
+    }, data) => {      
+      let response = await ApiPermisos.saveObsAbse(data);
+      commit('errorMsj', response);
+      if (response.error) {
+        return response.error;        
+      }
+      else{
+        return response;
+      }
+    },
+
+    //Trae ciudades 
+    actGetCities: async ({
+      commit
+      }) => {          
+          let response = await ApiPermisos.getCities();
+          if (response.error) {
+              return response.error;
+          }
+          commit('setCities', response);
+          return true;
+      },
   },
 }
