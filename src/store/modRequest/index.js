@@ -29,6 +29,7 @@ export default {
     modals: [],
     notifications: [],
     cities: [],
+    holidays: [],
   },
   getters: {     
   },
@@ -92,6 +93,9 @@ export default {
     },
     setCities: (state, cities) => {
       state.cities = cities;
+    },
+    setHolidays: (state, holidays) => {
+      state.holidays = holidays;
     },
   },
   actions: {
@@ -494,6 +498,7 @@ export default {
       commit
       }, date) => {          
           let response = await ApiPermisos.checkHoliday(date);
+          commit('setHolidays', response);
           return response;
       },
   },
