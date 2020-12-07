@@ -532,6 +532,15 @@ export default {
             this.internationalDays = this.settings.data.international_tickets_days;
           });
 
+          this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{
+            //alert(this.formatDate(new Date()));
+            //alert(JSON.stringify(response));
+            let date = new Date();            
+            if(date.getDay() == 6 || date.getDay() == 0 || response.message == true){
+              this.dayBusiness=false;
+            }
+          });
+
           this.actGetBP();
           this.actGetCities();
           this.actGetWorkers(this.user.labor_union_admin_id);
@@ -589,6 +598,7 @@ export default {
       "actGetSocietiesInfo",
       "actGetSettings",
       "actGetCities",
+      "actCheckHoliday",
     ]),
 
     async SendRequest() {
