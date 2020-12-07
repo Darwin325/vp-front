@@ -42,7 +42,8 @@ const uri = {
   updateReadNtftnUri: '/licLicense/view',
   requestReviewUri: '/licLicense/requestReview',
   saveObsAbseUri: '/absenteeism',
-  getCitiesUri: '/cities'
+  getCitiesUri: '/cities',
+  checkHolidayUri: '/holidays/verify'
 }
 
 //all services of Permisos
@@ -229,6 +230,10 @@ export default {
 
   getCities: async () => {
     return await AxiosPermisos.get(uri.getCitiesUri, true);
+  },
+
+  checkHoliday: async (date) => {
+    return await AxiosPermisos.get(uri.checkHolidayUri+"/"+date, true);
   },
   
   /* 
