@@ -81,7 +81,7 @@
                       :page="datatable.page"
                       sort="id:desc"
                     >
-                      <template scope="{ row, columns }">
+                      <template slot-scope="{ row, columns }">
                         <tr @click="funcion(row)">
                           <template>
                             <datatable-cell v-for="(column, j) in columns" 
