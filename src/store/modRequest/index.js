@@ -496,7 +496,8 @@ export default {
     //Valida holidays
     actCheckHoliday: async ({
       commit
-      }, date) => {          
+      }, date) => {
+        //prueba
           let response = await ApiPermisos.checkHoliday(date);
           commit('setHolidays', response);
           return response;
