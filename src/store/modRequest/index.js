@@ -488,5 +488,13 @@ export default {
           commit('setCities', response);
           return true;
       },
+
+    //Valida holidays
+    actCheckHoliday: async ({
+      commit
+      }, date) => {          
+          let response = await ApiPermisos.checkHoliday(date);
+          return response;
+      },
   },
 }
