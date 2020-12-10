@@ -246,7 +246,7 @@ export default {
                   this.bpCity = this.request.data.license.bp_city;
                   this.laborUnion = this.request.data.license.labor_union;
                   this.tiquetes = this.request.data.license.tickets;
-                  this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination;
+                  this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination_city_name;
                   this.loadInfoDates();
                     
                 }).catch((response) => {

@@ -29,7 +29,9 @@ export default {
     modals: [],
     notifications: [],
     cities: [],
-    holidays: [],
+    states: [],
+    countries: [],
+    holidays: [],    
   },
   getters: {     
   },
@@ -96,6 +98,12 @@ export default {
     },
     setHolidays: (state, holidays) => {
       state.holidays = holidays;
+    },
+    setCountries: (state, countries) => {
+      state.countries = countries;
+    },     
+    setStates: (state, states) => {
+      state.states = states;
     },
   },
   actions: {
@@ -490,6 +498,30 @@ export default {
               return response.error;
           }
           commit('setCities', response);
+          return true;
+      },
+
+    //Trae ciudades 
+    actGetStates: async ({
+      commit
+      }) => {          
+          let response = await ApiPermisos.getStates();
+          if (response.error) {
+              return response.error;
+          }
+          commit('setStates', response);
+          return true;
+      },
+
+    //Trae paises 
+    actGetCountries: async ({
+      commit
+      }) => {          
+          let response = await ApiPermisos.getCountries();
+          if (response.error) {
+              return response.error;
+          }
+          commit('setCountries', response);
           return true;
       },
 

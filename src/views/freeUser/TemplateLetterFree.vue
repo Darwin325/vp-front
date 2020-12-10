@@ -37,7 +37,7 @@
                   </b>
                   <span v-show="this.template.tickets == 1">
                     <br><br>
-                    De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.template.license_employees[0].ticket.destination}}.</b>
+                    De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.template.license_employees[0].ticket.destination_city_name}}.</b>
                   </span>
                   <br><br>
                   {{this.template.legalContext}}<br><br>
