@@ -148,35 +148,8 @@
                                     required>
                                   </div>
                                 </div>
-                                <div class="row pt-4">
-                                  <div class="col-4 mb-md-5">
-                                    <p class="p1">Ciudad de la Actividad:</p>
-                                  </div>
-                                  <div class="col-8 mb-md-5">
-                                    <v-select
-                                        class="style-filter"
-                                        label="name"
-                                        :options="cities.data"
-                                        v-model="ciudadActividad" />
-                                    <!--select 
-                                      v-model="ciudadActividad"
-                                      required
-                                      class="custom-select mb-3"
-                                      >
-                                      <option value="">--Seleccione Ciudad--</option>
-                                      <option v-for="city in cities.data" v-bind:key="city.id" 
-                                        v-bind:value="city.id">
-                                        {{ city.name }}
-                                      </option>
-                                    </select-->
-                                    <!--input type="text"
-                                    v-model="ciudadActividad" 
-                                    placeholder="Escribe el destino..." 
-                                    class="form-control"
-                                    required-->
-                                  </div>
-                                </div>
-                                <div class="row">                 
+                                
+                                <div class="row pt-4">                 
                                   <div class="col-4">
                                     <p class="p1">Solicitud de viáticos:</p>
                                   </div>
@@ -218,18 +191,13 @@
                                   </div>                                  
                                   <div v-show="this.ticket" class="col-5">
                                     <p class="p1">
-                                      <b-form-radio v-model="type" name="some-radios" value="Nacional">
+                                      <b-form-radio v-model="type" name="some-radios" value="Nacional" v-on:change="cleanCity">
                                         Nacional
                                       </b-form-radio>
-                                      <b-form-radio v-model="type" name="some-radios" value="Internacional">
+                                      <b-form-radio v-model="type" name="some-radios" value="Internacional" v-on:change="cleanCity">
                                         Internacional
                                       </b-form-radio>
-                                      <!--input type="radio" id="destino" 
-                                        v-model="type" value="Nacional" />
-                                      Nacional - 
-                                      <input type="radio" id="destino" 
-                                        v-model="type" value="Internacional" />
-                                      Internacional -->
+                                      
                                     </p>
                                   </div>
                                 </div>
@@ -285,6 +253,42 @@
                                         <li>Estás solicitando un permiso con menos de 3 días de anticipación, esto puede impactar la aprobación.</li>
                                       </b-alert>
                                     </small>
+                                  </div>
+                                </div>
+                                <div v-show="type=='Nacional'" class="row pt-0">
+                                  <div class="col-4 mb-md-0">
+                                    <p class="p1">Ciudad de la Actividad:</p>
+                                  </div>
+                                  <div class="col-8 mb-md-0">
+                                    <v-select
+                                        class="style-filter"
+                                        label="name"
+                                        :options="cities.data"
+                                        v-model="ciudadActividad" />
+                                  </div>
+                                </div>
+                                <div v-show="type=='Internacional'" class="row pt-4">
+                                  <div class="col-4 mb-md-0">
+                                    <p class="p1">Pais Actividad:</p>
+                                  </div>
+                                  <div class="col-8 mb-md-0">
+                                    <v-select
+                                        class="style-filter"
+                                        label="name"
+                                        :options="countries.data"
+                                        v-model="country" />
+                                  </div>
+                                </div>
+                                <div v-show="type=='Internacional'" class="row pt-0">
+                                  <div class="col-4 mb-md-1">
+                                    <p class="p1">Ciudad de la Actividad:</p>
+                                  </div>
+                                  <div class="col-8 mb-md-0">
+                                    <input type="text"
+                                      v-model="ciudadActividad" 
+                                      placeholder="Escribe la ciudad..." 
+                                      class="form-control"
+                                      required>
                                   </div>
                                 </div>
                               <!--/b-card-text-->
@@ -446,7 +450,7 @@
                 :motivoPermiso= "motivoPermiso"
                 :colaboradores = "colaboradores"
                 :infoAdicional = "infoAdicional"
-                :ciudadActividad = "ciudadActividad"
+                :ciudadActividad = "ciudadActividad2"
                 :tiquetes= "ticket"
                 :horaIni= "startHour"
                 :horaFin= "endHour"
@@ -500,7 +504,12 @@ export default {
       fechaIni: null,
       fechaFin: '',
       motivoPermiso: '',
-      ciudadActividad: '',      
+      ciudadActividad: '',
+      country: {
+        code: 'COL',
+        id: 47,
+        name: 'COLOMBIA'
+      },
       colaboradores: [null],
       colaborador: [],      
       horaIda: '6am',
@@ -543,6 +552,8 @@ export default {
 
           this.actGetBP();
           this.actGetCities();
+          this.actGetStates();
+          this.actGetCountries();
           this.actGetWorkers(this.user.labor_union_admin_id);
         }
         else{
@@ -565,10 +576,16 @@ export default {
       "societiesHours",
       "settings",
       "cities",
+      "countries",
+      "states",
       ]), 
 
     fechaFin2: function() {      
       return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
+    },
+
+    ciudadActividad2: function() {      
+      return (this.type=='Nacional') ? this.ciudadActividad.name : this.ciudadActividad;
     },
 
     diffDate: function(){
@@ -598,6 +615,8 @@ export default {
       "actGetSocietiesInfo",
       "actGetSettings",
       "actGetCities",
+      "actGetStates",
+      "actGetCountries",
       "actCheckHoliday",
     ]),
 
@@ -651,12 +670,13 @@ export default {
                 information.push({
                   "sharp_id" : this.colaboradores[i].sharp_id,
                   "type" : this.type,
-                  "origin_id" : (this.colaboradores[i].city.id) ? this.colaboradores[i].city.id : "1",
-                  "destination_id" : this.ciudadActividad.id,
+                  "approver_id" : approverSel2[i],
+                  "destination_country_id": this.country.id,
+                  "destination_department_id": (this.type=='Nacional') ? this.ciudadActividad.department_id : '100',
+                  "destination_city_name" : this.ciudadActividad2,
                   "departureTime" : this.horaIda,
                   "returnTime" : this.horaRegreso,
-                  "viaticReminder" : this.viaticos,
-                  "approver_id" : approverSel2[i]
+                  "viaticReminder" : this.viaticos
                 })
               }
             }
@@ -672,7 +692,6 @@ export default {
                   };
             //alert(JSON.stringify(data));
             let response = await this.actSaveRequest(data);
-            //console.log("Respuesta de API: "+JSON.stringify(response));          
             if (response.message == true) {            
               this.showModal('La solicitud se envio con exito!',1);
             }     
@@ -732,6 +751,10 @@ export default {
           this.approverSel[i] = undefined;
         }
       });
+    },
+
+    cleanCity(){
+      this.ciudadActividad = '';
     },
 
     formatDate(date) {
