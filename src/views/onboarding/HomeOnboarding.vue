@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row">
-        <div class="col-xs-12 col-md-8 col-lg-8 col-xl-6 mx-auto">
+        <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
           <div v-if="loadingOn" id="loader"></div>
           <div v-else class="cont-carousel">
             <b-carousel
@@ -22,7 +22,7 @@
             >
               <b-carousel-slide img-blank v-for="(data, index) in onboardingData" :key="data.id">
                 <div class="row">
-                  <div class="col-lg-6 col-xl-6 text-center">                    
+                  <div class="col-xs-12 col-lg-6 col-xl-6 text-center">                    
                     <img
                       width="250"
                       height="300"
@@ -31,7 +31,7 @@
                       class="mb-0 mb-md-0"
                     />
                   </div>
-                  <div class="col-lg-6 col-xl-6">
+                  <div class="col-xs-12 col-lg-6 col-xl-6">
                     <h2 class="mb-5">{{data.title}}</h2>
                     <p class="p2" style="">{{data.text}}</p>
                     <div v-if="index+1 == onboardingData.length" class="mt-3 mt-md-5 mb-3" align="right">
@@ -118,7 +118,7 @@ export default {
 /** Carousel */
 #page-onboarding {
   .cont-carousel {
-    height: calc(100vh - 70px);
+    /*height: calc(100vh - 70px);
     padding-top: 50px;
     margin-bottom: 70px;
 
@@ -132,7 +132,7 @@ export default {
 
     @media (min-width: 1200px) {
       padding-top: calc(50% - 300px);
-    }
+    }*/
 
     .carousel-control-next-icon,
     .carousel-control-prev-icon,
