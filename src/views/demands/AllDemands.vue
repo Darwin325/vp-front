@@ -8,7 +8,7 @@
           <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
         </div>
         <!-- .col -->
-        <div class="col-12 col-md-4 text-left text-lg-right">
+        <div class="col-12 col-md-4 text-left text-lg-right mb-3" >
           <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
             <label for="filter d-block">Busca una solicitud por ID</label>
             <div class="cont-input d-flex">
@@ -30,7 +30,7 @@
       </div>
       
      <div v-if="user.core_role_id != '1'">
-      <b-card no-body class="mb-1">
+      <b-card no-body class="mb-1" style="background: #E9ECEE">
         <b-card-header header-tag="header" class="p-1" role="tab">
           <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
             Filtros avanzados
@@ -42,7 +42,7 @@
             </span>
           </b-button>
         </b-card-header>
-        <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="center">
+        <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
           <b-card-body>
             <table class="tabla1" border="0">
               <thead>
@@ -50,12 +50,34 @@
                   <th class="td1">Tipo de solicitud</th>
                   <th class="td1">Rango de tiempo</th>
                   <th class="td1">Estado</th>
-                  <th class="td1"></th>
+                  <th class="td1" rowspan="2">
+                    <table class="tabla1">                      
+                        <tr>
+                          <th class="td3">{{countAllDemands}} registros.</th>                          
+                        </tr>
+                        <tr>
+                          <th class="td4">
+                            <a :href="serverPath+'/licensesExport/'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte por solicitudes</u>
+                            </a><br>
+                            <a :href="serverPath+'/licensesEmployeesExport/'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte por colaboradores</u>
+                            </a><br>
+                            <a :href="serverPath+'/AllLicensesExport/'">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte total</u>
+                            </a>
+                          </th>
+                        </tr>
+                    </table>
+                  </th>
                 </tr>
                 <tr>
                   <td class="td2">
                     <p class="p2"> 
-                      <input class="form-check-input mycheck" 
+                      <input class="mycheck" 
                         type="checkbox"
                         v-model="oneDay"
                         v-on:change="getFilterAdv">
@@ -89,7 +111,7 @@
                   <td class="td2">
                     <p class="p2">
                       <input 
-                        class="form-check-input mycheck"                        
+                        class="mycheck"                        
                         type="checkbox"
                         v-model="estado"
                         v-on:change="getFilterAdv"
@@ -100,7 +122,7 @@
                     </p>
                     <p class="p2">
                       <input 
-                        class="form-check-input mycheck" 
+                        class="mycheck" 
                         type="checkbox"
                         v-model="estado"
                         v-on:change="getFilterAdv"
@@ -121,29 +143,7 @@
                       <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     </p-->
                   </td>
-                  <td>
-                    <table class="tabla1">                      
-                        <tr>
-                          <th class="td3">{{countAllDemands}} registros.</th>                          
-                        </tr>
-                        <tr>
-                          <th class="td4">
-                            <a :href="serverPath+'/licensesExport/'">
-                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte por solicitudes</u>
-                            </a><br>
-                            <a :href="serverPath+'/licensesEmployeesExport/'">
-                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte por colaboradores</u>
-                            </a><br>
-                            <a :href="serverPath+'/AllLicensesExport/'">
-                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte total</u>
-                            </a>
-                          </th>
-                        </tr>
-                    </table>
-                  </td>
+                  
                 </tr>
               </thead>
             </table>
@@ -577,20 +577,21 @@ export default {
     -moz-border-radius: 6px;
     border-collapse: separate;
     border-spacing: 0px;
-    width: 90%;
-    align-self: center;
+    width: 100%;
+    padding-left: 5%;
+    align-self: left;
   }
   .td1 {
     background: #E9ECEE;
     color: #1C3A4E;
     font-family: "Open Sans";
     font-weight: bold;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 19px;
-    padding-left: 1%;
-    padding-right: 1%;
+    padding-left: 0%;
+    padding-right: 3%;
     width: 100px;
-    text-align: center;
+    text-align: left;
   }
   .td2 {
     background: #E9ECEE;
@@ -602,8 +603,9 @@ export default {
     line-height: 14px;
     //width: 50px;
     text-align: left;
-    padding-left: 4%;
-    padding-right: 4%;
+    padding-left: 0%;
+    padding-right: 3%;
+    padding-top: 10px
   }
   .td3 {
     background: #ffffff;
@@ -614,7 +616,7 @@ export default {
     font-size: 13px;
     line-height: 40px;
     //width: 50px;
-    text-align: center;
+    text-align: left;
     padding-left: 4%;
     padding-right: 4%;
   }
@@ -634,7 +636,7 @@ export default {
     font-family: "Open Sans";
     font-style: normal;
     //font-weight: 600;
-    font-size: 10px;
+    font-size: 14px;
     line-height: 15px;
     color: #454545;
     text-align: left !important;

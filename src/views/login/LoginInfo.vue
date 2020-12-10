@@ -1,20 +1,20 @@
 <template>  
-  <div class="cont-login-text d-flex flex-column justify-content-around mt-0 mt-md-5">
+  <div class="cont-login-text d-flex flex-column justify-content-around mt-0 mt-md-0">
     <div class="cont-title">
       <p class="title-1 mb-0">Bienvenido a tu</p>
       <p class="title-2 mb-0">
         <img src="@/assets/images/login/logoVpLong.png" alt="user email" width="100%" />
       </p>
       <p
-        class="desc mt-5 pr-0 pr-md-5"
+        class="desc mt-1 pr-0 pr-md-0"
       >Si quieres información sobre tus permisos sindicales, introduce tu cédula.</p>
     </div>
     <!-- .cont-title -->
     <form 
       @submit="findInfo"
-      class="form-identification mt-5 mb-0 mb-md-5 d-flex flex-column flex-md-row align-items-center"
+      class="form-identification mt-2 mb-0 mb-md-5 d-flex flex-column flex-md-row align-items-center"
     >
-      <div class="form-group position-relative mr-0 mr-md-5 mb-4 mb-md-0">
+      <div class="form-group position-relative mr-0 mr-md-2 mb-2 mb-md-0">
         <label for="identification">Cédula</label>
         <input 
           v-model="cc" 
@@ -23,7 +23,7 @@
           required="required"           
           />
       </div>
-        <button type="submit" class="btn d-flex align-items-center px-4">
+        <button type="submit" class="btn d-flex align-items-center px-2">
         <span class="mr-3">Buscar</span>
         <svg
           width="18"
@@ -39,8 +39,8 @@
         </svg>
         </button>      
     </form>
-    <div class="cont-img text-center mt-0 mt-md-5">
-      <img src="@/assets/images/login/computer.svg" class="mt-5" alt="computer" />
+    <div class="cont-img text-center mt-0 mt-md-0">
+      <img src="@/assets/images/login/computer.svg" class="mt-0" alt="computer" />
     </div>
   </div>            
 </template>
