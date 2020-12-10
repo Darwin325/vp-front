@@ -43,6 +43,8 @@ const uri = {
   requestReviewUri: '/licLicense/requestReview',
   saveObsAbseUri: '/absenteeism',
   getCitiesUri: '/cities',
+  getStatesUri: '/departments',
+  getCountriesUri: '/countries',
   checkHolidayUri: '/holidays/verify'
 }
 
@@ -230,7 +232,15 @@ export default {
 
   getCities: async () => {
     return await AxiosPermisos.get(uri.getCitiesUri, true);
-  },
+  }, 
+
+  getStates: async () => {
+    return await AxiosPermisos.get(uri.getStatesUri, true);
+  }, 
+
+  getCountries: async () => {
+    return await AxiosPermisos.get(uri.getCountriesUri, true);
+  }, 
 
   checkHoliday: async (date) => {
     return await AxiosPermisos.get(uri.checkHolidayUri+"/"+date, true);
