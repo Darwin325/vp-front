@@ -45,7 +45,9 @@ const uri = {
   getCitiesUri: '/cities',
   getStatesUri: '/departments',
   getCountriesUri: '/countries',
-  checkHolidayUri: '/holidays/verify'
+  checkHolidayUri: '/holidays/verify',
+  getCategoriesUri: '/prCategories',
+  saveRightPetitionUri: '/petitionRights'
 }
 
 //all services of Permisos
@@ -303,5 +305,25 @@ export default {
    */
   getFaq: async () => {
     return await AxiosPermisos.get(uri.getFaqUri, true);
+  },
+
+
+/* 
+   *
+   * DERECHOS DE PETICION
+   *
+   */
+
+/* 
+   *
+   * RADICADOR
+   *
+   */
+  getCategories: async () => {
+    return await AxiosPermisos.get(uri.getCategoriesUri, true);
+  },
+
+  saveRightPetition: async (data) => {
+    return await AxiosPermisos.post(uri.saveRightPetitionUri, true, data);
   },
 }

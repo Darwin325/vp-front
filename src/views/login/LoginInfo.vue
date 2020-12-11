@@ -3,10 +3,10 @@
     <div class="cont-title">
       <p class="title-1 mb-0">Bienvenido a tu</p>
       <p class="title-2 mb-0">
-        <img src="@/assets/images/login/logoVpLong.png" alt="user email" width="100%" />
+        <img src="@/assets/images/login/logoVpLong.png" alt="user email" width="50%" />
       </p>
       <p
-        class="desc mt-1 pr-0 pr-md-0"
+        class="desc mt-5 pr-2 pr-md-0"
       >Si quieres información sobre tus permisos sindicales, introduce tu cédula.</p>
     </div>
     <!-- .cont-title -->
@@ -39,8 +39,8 @@
         </svg>
         </button>      
     </form>
-    <div class="cont-img text-center mt-0 mt-md-0">
-      <img src="@/assets/images/login/computer.svg" class="mt-0" alt="computer" />
+    <div class="cont-img text-center mt-md-5">
+      <img src="@/assets/images/login/computer.svg" width="30%" class="mt-0" alt="computer" />
     </div>
   </div>            
 </template>

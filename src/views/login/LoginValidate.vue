@@ -102,12 +102,12 @@ export default {
 
     .title {
       color: #ffffff;
-      font-size: 18px;
-      line-height: 24px;
+      font-size: 14px;
+      line-height: 20px;
 
       @media (min-width: 576px) {
-        font-size: 24px;
-        line-height: 30px;
+        font-size: 18px;
+        line-height: 24px;
       }
     }
 
