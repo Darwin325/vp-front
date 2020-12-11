@@ -550,16 +550,21 @@ export default {
     }
   }
   .button1 {
+    font-family: "Open Sans";
     background: #E9ECEE;
     color: #1C3A4E;
+    font-weight: bold;
     //border-radius: 50px;
-    height: 24px;
-    font-size: 12px;
-    text-align: right !important;   
+    height: 32px;
+    font-size: 14px;
+    text-align: left !important;   
     padding-left: 5%;
     padding-right: 5%;
+    outline: none;
+    border: none;
     &:hover {
       background: darken(#cddce6, 5);
+      border: none;
     }
   }
   .div1 {

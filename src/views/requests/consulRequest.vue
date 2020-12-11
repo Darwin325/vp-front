@@ -13,10 +13,10 @@
                 <!-- .cont-title -->
                 <form
                   action=""
-                  class="form-consulRequest mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
+                  class="form-consulRequest mt-2 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
                     <!--div v-if="loading" id="loader"></div-->
                       <div role="tablist">
-                        <b-card no-body class="mb-1" style="width: 470px">
+                        <b-card no-body class="mb-1 ml-3" style="width: 500px">
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
                                 Datos de aprobación
@@ -29,7 +29,7 @@
                             </b-button>                            
                           </b-card-header>                          
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
-                            <b-card-body>                              
+                            <b-card-body class="px-5">                              
                               <table border="0">
                                 <thead>
                                   <tr>
@@ -81,7 +81,7 @@
                             </b-button>
                           </b-card-header>
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
-                            <b-card-body>
+                            <b-card-body class="px-5">
                               <b-card-text>
                                 <div v-show="this.statusTkts == false">
                                   <div class="row pt-4">                 
@@ -235,7 +235,7 @@
                             </b-button>
                           </b-card-header>
                           <b-collapse id="accordion-3" accordion="my-accordion" role="tabpanel">
-                            <b-card-body>
+                            <b-card-body class="px-5">
                               <b-card-text>    
                                 <div class="row">                 
                                   <div class="col-12 mb-md-1">
@@ -729,16 +729,21 @@ export default {
         }
       }     
       .button1 {
+        font-family: "Open Sans";
         background: #E9ECEE;
         color: #1C3A4E;
+        font-weight: bold;
         //border-radius: 50px;
         height: 32px;
-        font-size: 16px;
+        font-size: 14px;
         text-align: left !important;   
         padding-left: 5%;
         padding-right: 5%;
+        outline: none;
+        border: none;
         &:hover {
           background: darken(#cddce6, 5);
+          border: none;
         }
       }       
       .button2 {
@@ -928,11 +933,11 @@ export default {
   }
 
   input:checked + .slider {
-    background-color: green;
+    background-color: #779B49;
   }
 
   input:focus + .slider {
-    box-shadow: 0 0 1px green;
+    box-shadow: 0 0 1px #779B49;
   }
 
   input:checked + .slider:before {

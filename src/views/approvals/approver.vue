@@ -12,12 +12,12 @@
                 <!-- .cont-title -->
                 <form
                   action=""
-                  class="form-approval mt-0 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
+                  class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
                     <div v-if="loading" id="loader"></div>
                     <div v-if="loadingApproval" id="loader"></div>
                       <div v-else role="tablist">
                         
-                          <b-card no-body class="mb-1" style="width: 470px !important;">
+                          <b-card no-body class="mb-1" style="width: 500px !important;">
                             <b-card-header header-tag="header" class="p-1" role="tab">
                               <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
                                 1. Aprobación de permiso por días
@@ -30,7 +30,7 @@
                               </b-button>                            
                             </b-card-header>
                             <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
-                              <b-card-body>
+                              <b-card-body class="px-5">
                                 <div v-if="statusRequest === 'closed'">
                                   <b-alert show variant="danger">
                                     **Esta solicitud ya fue aprobada y no puede modificarse**
@@ -124,7 +124,7 @@
                               </b-button>                            
                             </b-card-header>
                             <b-collapse id="accordion-2" visible accordion="my-accordion" role="tabpanel">
-                              <b-card-body>
+                              <b-card-body class="px-5">
                                 <div v-if="statusRequest === 'closed'">
                                   <b-alert show variant="danger">
                                     **Esta solicitud ya fue aprobada y no puede modificarse**
@@ -182,7 +182,7 @@
                               </b-button>
                             </b-card-header>
                             <b-collapse id="accordion-3" accordion="my-accordion" role="tabpanel">
-                              <b-card-body>
+                              <b-card-body class="px-5">
                                 <b-card-text>    
                                   <div class="row">                 
                                     <div class="col-12 mb-md-5">
@@ -688,16 +688,21 @@ export default {
         }
       }     
       .button1 {
+        font-family: "Open Sans";
         background: #E9ECEE;
         color: #1C3A4E;
+        font-weight: bold;
         //border-radius: 50px;
         height: 32px;
-        font-size: 16px;
+        font-size: 14px;
         text-align: left !important;   
         padding-left: 5%;
         padding-right: 5%;
+        outline: none;
+        border: none;
         &:hover {
           background: darken(#cddce6, 5);
+          border: none;
         }
       }       
       .button2 {

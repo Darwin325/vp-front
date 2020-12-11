@@ -178,7 +178,7 @@ export default {
   .notification {
     position: relative;
     display: inline-block;
-    border-radius: 2px;
+    border-radius: 0px;
   }
 
   .notification .badge {
@@ -186,9 +186,10 @@ export default {
     top: -10px;
     right: -10px;
     padding: 5px 10px;
-    border-radius: 50%;
+    border-radius: 10%;
     background-color: red;
     color: white;
+    font-size: 12px;
   }
 
   .text {
