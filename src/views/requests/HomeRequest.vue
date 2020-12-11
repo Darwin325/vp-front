@@ -27,9 +27,9 @@
           </b-modal>
         </div>
         <div v-else class="container">
-          <p class="title-3 mb-0">NUEVA SOLICITUD: PERMISO SINDICAL</p>
+          <p class="title-3 mb-3 ml-3">NUEVA SOLICITUD: PERMISO SINDICAL</p>
           <div class="row">
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 mr-0">
               <div v-if="loading" id="loader"></div>
               <div v-else class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
                 <!-- .cont-title  style="width: 50rem"-->
@@ -38,11 +38,11 @@
                   onsubmit="return false"
                   class="form-request mt-0 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">                    
                       <div role="tablist">
-                        <b-card no-body class="mb-1" style="width: 470px">                          
+                        <b-card no-body class="mb-1 ml-3" style="width: 500px">                          
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
-                              <img v-if="this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.ciudadActividad && this.horaIda && this.horaRegreso" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
-                              <img v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
+                              <img class="centerImg2" v-if="this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.ciudadActividad && this.horaIda && this.horaRegreso" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
+                              <img class="centerImg2" v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
                                Datos generales para la Solicitud:
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -53,8 +53,8 @@
                             </b-button>
                           </b-card-header>
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
-                            <b-card-body>
-                                <div class="row">
+                            <b-card-body class="px-5">
+                                <div class="row mt-4">
                                   <div class="col-4 mb-md-5">
                                     <p class="p1">Business Partner:</p>
                                   </div>
@@ -82,6 +82,9 @@
                                   </div>
                                   <div v-show="!unDiaPermiso" class="col-4">
                                     <p class="p1">Fin</p>
+                                  </div>
+                                  <div v-show="unDiaPermiso && societyHour === true" class="col-4">
+                                    <p class="p1">Hora inicio:</p>
                                   </div>
                                 </div>
                                 <div class="row">
@@ -119,8 +122,7 @@
                                       placeholder="AAAA-DD-MM">
                                       </b-form-datepicker>
                                   </div>
-                                  <div v-show="unDiaPermiso && societyHour === true" class="col-4 ml-0 mb-md-5">
-                                    <p class="p1">Hora inicio:</p>
+                                  <div v-show="unDiaPermiso && societyHour === true" class="col-4 ml-0 mb-md-5">                                    
                                     <b-form-timepicker
                                       v-model="startHour"
                                       reset-button
@@ -149,7 +151,7 @@
                                   </div>
                                 </div>
                                 
-                                <div class="row pt-4">                 
+                                <!--div class="row pt-4">                 
                                   <div class="col-4">
                                     <p class="p1">Solicitud de viáticos:</p>
                                   </div>
@@ -163,12 +165,12 @@
                                       Si
                                     </p>
                                   </div>                        
-                                </div>
-                                <div class="row">                                  
+                                </div-->
+                                <!--div class="row">                                  
                                   <div class="col-12">
                                     <p class="p2">Le recordará al colaborador solicitar sus viáticos cuando consulte su Virtual Partner.</p>
                                   </div>                        
-                                </div>
+                                </div-->
                                 <div class="row pt-4">                 
                                   <div class="col-4">
                                     <p class="p1">Solicitud de tiquetes:</p>
@@ -279,7 +281,7 @@
                                         v-model="country" />
                                   </div>
                                 </div>
-                                <div v-show="type=='Internacional'" class="row pt-0">
+                                <div v-show="type=='Internacional'" class="row pt-0 mt-4">
                                   <div class="col-4 mb-md-1">
                                     <p class="p1">Ciudad de la Actividad:</p>
                                   </div>
@@ -297,8 +299,8 @@
                         
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
-                              <img v-if="colaboradores.length>0 && approverSel.length>0" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
-                              <img v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
+                              <img class="centerImg2" v-if="colaboradores.length>0 && approverSel.length>0" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
+                              <img class="centerImg2" v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
                               Para quien solicitas el permiso:
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -309,7 +311,7 @@
                             </b-button>
                           </b-card-header>
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
-                            <b-card-body>
+                            <b-card-body class="px-5">
                               <b-card-text>
                                 <div class="row text-center">
                                   <div class="col-5">
@@ -366,8 +368,8 @@
 
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-4 variant="info">
-                              <img v-if="infoAdicional" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
-                              <img v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
+                              <img class="centerImg2" v-if="infoAdicional" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
+                              <img class="centerImg2" v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
                               Información adicional:
                               <span class="when-opened">                            
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
@@ -378,7 +380,7 @@
                             </b-button>
                           </b-card-header>
                           <b-collapse id="accordion-4" accordion="my-accordion" role="tabpanel">
-                            <b-card-body>
+                            <b-card-body class="px-5">
                               <b-card-text>   
                                 <div class="row">
                                   <div class="col-12 mb-md-5">
@@ -393,9 +395,9 @@
                         <div class="row">
                           <div class="col-6 pt-5" align="center">
                             <router-link to="/solicitudes">  
-                              <button class="btn btn-block btn-darkblue-1">
-                                  <img class="img1" src="@/assets/images/icons/exitWhite.svg">
-                                Volver
+                              <button class="btn btn-block btn-outline-dark rounded-pill">
+                                  <!--img class="img1" src="@/assets/images/icons/exitWhite.svg"-->
+                                &lt;&lt;-- Volver
                               </button>
                             </router-link>
                           </div>
@@ -440,7 +442,7 @@
                 </b-modal>
               </div>
             </div>
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 ml-0 mr-0">
               <TemplateLetter 
                 :bp = "bp.text"
                 :city = "bp.city"
@@ -505,10 +507,10 @@ export default {
       fechaFin: '',
       motivoPermiso: '',
       ciudadActividad: '',
-      country: {
-        code: 'COL',
-        id: 47,
-        name: 'COLOMBIA'
+      country: {//47
+        code: 'ALB',
+        id: 2,
+        name: 'ALBANIA'
       },
       colaboradores: [null],
       colaborador: [],      
@@ -666,18 +668,18 @@ export default {
             let horafin = (this.endHour) ? this.endHour.split(':') : null; 
 
             for(let i=0; i<this.colaboradores.length; i++){
-              if(this.colaboradores[i] != null){
+              if(information.findIndex(x => x.sharp_id === this.colaboradores[i].sharp_id) === -1){ //Valida que no hayan colaboradores repetidos                
                 information.push({
                   "sharp_id" : this.colaboradores[i].sharp_id,
                   "type" : this.type,
                   "approver_id" : approverSel2[i],
-                  "destination_country_id": this.country.id,
+                  "destination_country_id": (this.type=='Nacional') ? '47' : this.country.id,
                   "destination_department_id": (this.type=='Nacional') ? this.ciudadActividad.department_id : '100',
                   "destination_city_name" : this.ciudadActividad2,
                   "departureTime" : this.horaIda,
                   "returnTime" : this.horaRegreso,
                   "viaticReminder" : this.viaticos
-                })
+                })                
               }
             }
             data = {'businessPartner_id': this.bp.id, 
@@ -815,18 +817,24 @@ export default {
     }
     .form-request {         
       .button1 {
+        font-family: "Open Sans";
         background: #E9ECEE;
         color: #1C3A4E;
+        font-weight: bold;
         //border-radius: 50px;
         height: 32px;
-        font-size: 16px;
+        font-size: 14px;
         text-align: left !important;   
         padding-left: 5%;
         padding-right: 5%;
+        outline: none;
+        border: none;
         &:hover {
           background: darken(#cddce6, 5);
+          border: none;
         }
-      } 
+      }
+      
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -892,6 +900,14 @@ export default {
       :not(.collapsed) > .when-closed {
           display: none;
       }
+
+  .centerImg2 {
+    vertical-align: middle;
+    position: relative;
+    bottom: 2px;
+    padding-right: 2%;
+  }
+
   .centerImg1 {
     width: 16px;
     height: 16px;
@@ -905,9 +921,23 @@ export default {
   }
   .mycheck 
   { 
-    vertical-align: middle;
+    /*vertical-align: middle;
     position: relative;
     bottom: 1px;
+    border-radius: 20%;*/
+    width: 1.3em;
+    height: 1.3em;
+    
+    border-radius: 30%;
+    vertical-align: middle;
+    border: 1px solid #ddd;
+    -webkit-appearance: none;
+    //outline: none;
+    //cursor: pointer;
+  }
+
+  .mycheck:checked {
+    background-color: #1C3A4E;
   }
 
     /* The switch - the box around the slider */
@@ -951,11 +981,11 @@ export default {
   }
 
   input:checked + .slider {
-    background-color: green;
+    background-color: #779B49;
   }
 
   input:focus + .slider {
-    box-shadow: 0 0 1px green;
+    box-shadow: 0 0 1px #779B49;
   }
 
   input:checked + .slider:before {

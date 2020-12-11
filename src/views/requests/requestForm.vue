@@ -232,7 +232,7 @@ export default {
 </script>
 
 <style lang="scss">
-.page-login {
+/*.page-login {
   .cont-login-text {
     .cont-title {
       color: #1c3a4e;
@@ -280,6 +280,6 @@ export default {
         }
       }
     }
-  }
+  }*/
 }
 </style>

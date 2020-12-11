@@ -669,11 +669,11 @@ export default {
   }
 
   input:checked + .slider {
-    background-color: green;
+    background-color: #779B49;
   }
 
   input:focus + .slider {
-    box-shadow: 0 0 1px green;
+    box-shadow: 0 0 1px #779B49;
   }
 
   input:checked + .slider:before {

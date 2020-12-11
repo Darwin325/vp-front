@@ -326,7 +326,7 @@ export default {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "Ocurrio un error al actualizar los datos: "+response;
-                });      
+                });
     },
 
     showModal(msj,flag) {

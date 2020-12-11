@@ -22,7 +22,7 @@
                           </b-alert>
                         </div>
                         <div v-show="this.tktsValidate">
-                          <table class="tabla1">
+                          <table class="tabla2">
                             <thead>
                               <tr>
                                 <th class="td1" rowspan="3">INFORMACIÓN DE TIQUETES:</th>                                
@@ -40,7 +40,7 @@
                               </tr>
                             </thead>
                           </table>
-                        <b-card no-body class="mb-1" style="width: 470px !important;">
+                        <b-card no-body class="mb-1" style="width: 500px !important;">
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-1 variant="info">   
                                1. Carga de tiquetes
@@ -54,7 +54,7 @@
                           </b-card-header>
                           
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
-                            <b-card-body>
+                            <b-card-body class="px-5">
                               <b-table 
                                 :items="filas" 
                                 :fields="campos"
@@ -105,7 +105,7 @@
                                 <template v-slot:cell(Acciones)="row">
                                   <div v-if="validateDaysApprovals[row.item.id] > 0" class="row">
                                     <div class="col-6 text-right">
-                                      <label class="custom-file-upload" v-show="listApproveTkt[row.item.id] === 'approved' && user.core_role_id === 7">
+                                      <label class="custom-file-upload" v-show="listApproveTkt[row.item.id] === 'Aprobado' && user.core_role_id === 7">
                                           <input type="file" 
                                             :id="'tkt'+row.item.Tiquetes"
                                             :name="row.item.Tiquetes" 
@@ -116,7 +116,7 @@
                                           </p>
                                       </label>
                                     </div>                                    
-                                    <div class="col-6 text-left" v-show="listFilesTkt[row.item.id] && listApproveTkt[row.item.id] === 'approved'">
+                                    <div class="col-6 text-left" v-show="listFilesTkt[row.item.id] && listApproveTkt[row.item.id] === 'Aprobado'">
                                       <a 
                                         target="_blank" 
                                         :href="serverPath+'/'+listFilesTkt[row.item.id]">
@@ -148,7 +148,7 @@
                             </b-button>
                           </b-card-header>
                           <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
-                            <b-card-body>
+                            <b-card-body class="px-5">
                               <b-card-text>    
                                 <div class="row">                 
                                   <div class="col-12 mb-md-1">
@@ -206,7 +206,7 @@
                             </small>
                           </div>
                         </div>
-                        <div class="row">
+                        <div class="row" align="center">
                           <div class="col-12 text-center">
                             <small v-show="diffDate > 0 && diffDate <= this.nationalDays && this.tktsValidate == 1 && this.type == 'Nacional'">
                               <b-alert show variant="danger">
@@ -335,9 +335,9 @@ export default {
       filas: [],
       //seleccion: 'radio1',
       opcion: [
-        { text: 'No', value: 'rejected', variant: "outline-danger"},
-        { text: '-', value: 'pending', variant: "outline-warning"},
-        { text: 'Si', value: 'approved', variant: "outline-success"},
+        { text: 'No', value: 'Rechazado', variant: "outline-danger"},
+        { text: '-', value: 'Pendiente', variant: "outline-warning"},
+        { text: 'Si', value: 'Aprobado', variant: "outline-success"},
       ],
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
@@ -400,13 +400,13 @@ export default {
           "Colaboradores": this.request.data.license.license_employees[i].core_employee.name,
           "Origen": this.request.data.license.license_employees[i].ticket.origin,
           "Tiquetes": this.request.data.license.license_employees[i].ticket_id,
-          "estado": this.request.data.license.license_employees[i].ticket.status,
+          "estado": this.request.data.license.license_employees[i].ticket.status, // == 'approved') ? 'Aprobado' : (this.request.data.license.license_employees[i].ticket.status == 'rejected') ? 'Rechazado' : 'Pendiente',
           "archivo": this.request.data.license.license_employees[i].ticket.image
         });
         if(this.request.data.license.license_employees[i].ticket.origin == "Tocancipá"){
           this.cityValidation = true;
         }
-        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "pending") ? 'pending' : (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'approved' : 'rejected';
+        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "pending") ? 'Pendiente' : (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'Aprobado' : 'Rechazado';
         this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
 
         for(let j=0; j < this.request.data.license.license_employees[i].days.length; j++){
@@ -420,9 +420,10 @@ export default {
     approveTkt(row,event){      
       //alert(event);
         let data = [];
-        let msjEstado = (event == "approved" ) ? "Aprobado" : (event == "rejected" ) ? "Rechazado" : 'Pendiente';        
+        let msjEstado = event; //(event == "approved" ) ? "Aprobado" : (event == "rejected" ) ? "Rechazado" : 'Pendiente';
+        let estadoTkt = (event == "Aprobado" ) ? "approved" : (event == "Rechazado" ) ? "rejected" : 'pending';
         data[0] = row.item.Tiquetes;
-        data[1] = {status:event};
+        data[1] = {status:estadoTkt};
 
         this.actSaveTktApproval(data).then(() =>{
                     this.actGetRequest(this.$route.params.id).then(() =>{
@@ -568,16 +569,21 @@ export default {
         }
       }     
       .button1 {
+        font-family: "Open Sans";
         background: #E9ECEE;
         color: #1C3A4E;
+        font-weight: bold;
         //border-radius: 50px;
         height: 32px;
-        font-size: 16px;
+        font-size: 14px;
         text-align: left !important;   
         padding-left: 5%;
         padding-right: 5%;
+        outline: none;
+        border: none;
         &:hover {
           background: darken(#cddce6, 5);
+          border: none;
         }
       }       
       .button2 {
@@ -679,14 +685,14 @@ export default {
     font-size: 12px;
     line-height: 12px;
   }
-  .tabla1{
+  .tabla2{
     border-radius: 5px;
     border: 3px solid #1C3A4E;
     border-color: #1C3A4E;  
     -moz-border-radius: 6px;
     border-collapse: separate;
     border-spacing: 0px;
-    width: 470px
+    width: 500px
   }
   .collapsed > .when-opened,
       :not(.collapsed) > .when-closed {

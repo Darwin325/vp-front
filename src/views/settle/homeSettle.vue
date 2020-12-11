@@ -7,12 +7,16 @@
           <div class="row">
             <div class="col-4">
               <h2 class="mt-0 mt-md-3 mt-lg-4">Nuevo Derecho de Petición</h2>
-              <form id="file-upload-form">
+              <form 
+                @submit="saveRightPetition"
+                onsubmit="return false"
+                id="file-upload-form">
                 <div class="file-upload-img">
                     <input 
                       type="file"
                       id="fileDocu"
                       @change="fileSelected"
+                      required
                     />
                     <span v-if="!nameFile">
                       <img src="@/assets/images/settler/uploadFile.jpg" />
@@ -21,30 +25,54 @@
                       <p class="p3"><b>{{ nameFile }}</b></p>
                     </span>
                 </div>
+                <div class="mt-5">
+                  <h3 class="mt-0 mt-md-3 mt-lg-4">Número de radicado</h3>
+                  <input 
+                    v-model="numSettled"
+                    type="number" 
+                    class="form-control"
+                    required
+                    >
+                </div>
+                <div class="mt-0">
+                  <h3 class="mt-0 mt-md-3 mt-lg-4">Categoría</h3>
+                  <b-form-select 
+                    v-model="ctgoria"  
+                    :options="opcionCategories" 
+                    size="lg" 
+                    class="mt-0"
+                    required
+                    >
+                  </b-form-select>
+                </div>
+                <div class="mt-5" align="center">
+                  <button 
+                    type="submit" 
+                    class="btn btn-block btn-darkblue-1">
+                      Cargar
+                  </button>
+                </div>
+                <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
               </form>
-              <div class="mt-5">
-                <h3 class="mt-0 mt-md-3 mt-lg-4">Número de radicado</h3>
-                <input type="text" class="form-control" value="123456789">
-              </div>
-              <div class="mt-0">
-                <h3 class="mt-0 mt-md-3 mt-lg-4">Categoría</h3>
-                <select 
-                  v-model="ctgoria"
-                  required
-                  class="custom-select mb-3"
-                  >
-                  <option value="">--Selecciona una Categoría--</option>
-                  <option value="1">Disciplinario</option>
-                  <option value="2">Normativo</option>              
-                </select>
-              </div>
-              <div class="mt-5" align="center">
-                <button type="submit" class="button2">
-                  <!--img class="logoImg" src="@/assets/images/icons/upWhite.svg"-->
-                  Cargar
-                </button>
-              </div> 
             </div>
+            <div>
+                <b-modal 
+                  ref="my-modal" 
+                  hide-footer
+                  centered
+                  title="Atención al mensaje:"
+                  no-close-on-backdrop
+                  @hidden="hideModal">
+                  <div class="d-block text-center">
+                    <h3>{{this.msjModal}}</h3>
+                  </div>
+                  <b-button class="mt-3" variant="outline-danger"
+                    block 
+                    @click="hideModal">
+                      Cerrar
+                  </b-button>
+                </b-modal>
+              </div>
 
             <div class="col-8">
               <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
@@ -147,8 +175,12 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      msjModal: "",
+      flagPath: "",
       nameFile: '',
+      numSettled: '',
       ctgoria: '',
+      opcionCategories: [],
       cont: 0,
       faqDetail: [],
       datatable: {
@@ -187,35 +219,50 @@ export default {
       },
     };
   },
-  /*beforeMount() {
-    this.actGetFaq().then(() =>{
-                   this.loadRows();
-                   this.faqDetail = this.faq.data;
-                })
-                .catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio: error: "+response;
-                });
-    
-  },*/
+  beforeMount() {
+    this.actGetCategories().then(() =>{
+      this.categories.data.forEach(category => {
+          this.opcionCategories.push({
+            'value': category.id,
+            'text': category.name
+          });
+      });
+    });
+  },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest", ["faq"]),
+    ...mapState("modSettle", ["categories"]),
 
     countAllDemands() {
       return this.datatable.rows.length;
     },
   },
   methods: {
-    ...mapActions("modRequest", [
-      "actGetFaq"
+    ...mapActions("modSettle", [
+      "actGetCategories",
+      "actSaveRightPetition"
     ]),
 
     fileSelected() {
       const dato = document.querySelector('#fileDocu');
       this.nameFile = dato.files[0].name;
-      //alert(this.header_img)
+    },
+
+    saveRightPetition(){      
+      var formData = new FormData();
+
+      const fileSelected = document.querySelector('#fileDocu');
+      formData.append("file", fileSelected.files[0]);
+      formData.append("filing_number", this.numSettled);
+      formData.append("category_id", this.ctgoria);
+
+      this.actSaveRightPetition(formData).then(() =>{
+        this.showModal("El derecho de petición se registró correctamente",0);
+      }).catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "Ocurrio un error al actualizar los datos: "+response;
+      });      
     },
 
     loadRows(){      
@@ -229,7 +276,19 @@ export default {
 
     funcion(row) {      
       this.cont = this.faqDetail.findIndex(faq => faq.id === row.id);
-    }
+    },
+
+    showModal(msj,flag) { 
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs['my-modal'].show()
+    },
+    hideModal() {
+      this.$refs['my-modal'].hide()
+      if(this.flagPath == 1){
+        this.$router.push({ path: '/solicitudes' });
+      }
+    },
   },
 };
 </script>

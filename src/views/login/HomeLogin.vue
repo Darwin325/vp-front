@@ -1,6 +1,6 @@
 <template>
   <div id="app">
-    <div class="page-login py-0">
+    <div class="page-login py-5">
       <div class="container">
         <div class="row">
           <div class="col-12 col-md-6 col-lg-7 col-xl-8">
