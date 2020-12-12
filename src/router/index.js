@@ -76,6 +76,20 @@ import RightPetition from '../views/responsibles/rightPetition.vue'
 import Informer from '../views/informer/informer.vue'
 import Forum from '../views/informer/forum.vue'
 
+/**
+ * 
+ * 
+ * 
+ * DISCIPLINARY PROCESSES
+ * 
+ * 
+ * 
+ */
+/**
+ * HOME
+ */
+import HomeProcesses from '../views/processes/homeProcesses.vue'
+
 
 /**
  * test
@@ -246,6 +260,23 @@ const routes = [
     path: '/forum',
     name: 'forum',
     component: Forum
+  },
+  /**
+   * 
+   * 
+   * 
+   * DISCIPLINARY PROCESSES
+   * 
+   * 
+   * 
+   */
+  /**
+   * HOME
+   */
+  {
+    path: '/homeProcesses',
+    name: 'homeProcesses',
+    component: HomeProcesses
   },
 
   /** 

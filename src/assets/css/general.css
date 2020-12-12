@@ -1,0 +1,135 @@
+/*
+*
+*
+* DISCIPLINARY PROCESSES
+*
+*
+*/
+.processes table {
+    border-radius: 5px;
+}
+
+.processes table thead {
+    color: #1C3A4E;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.processes table tbody {
+    font-size: 12px !important;
+}
+
+.processes table thead td {
+    color: #4e565c;
+}
+
+.processes .formTable td {
+    padding: 10px 0 10px 0;
+}
+
+.processes .n-padding td {
+    padding: 0px 0 0px 10px;
+
+}
+
+.processes .input-1 {
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid;
+    border-color: #454545;
+    font-size: 12px;
+}
+
+.processes .input-2 {
+    text-align: center;
+    border: none;
+    font-style: italic;
+}
+
+.processes .date .input-1 {
+    width: 40px;
+    text-align: center;
+}
+
+.processes .date .input-1:last-child {
+    width: 60px;
+}
+
+.processes .typehead input{
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid;
+    border-color: #454545;
+    border-radius: 0px;
+}
+
+.processes .typehead-n-border input {
+    text-align: left;
+    border: none;
+}
+
+.processes .typehead .list-group {
+    height: 200px;
+    position: absolute;
+    border: none;
+    box-shadow: none!important;
+}
+.processes .typehead-relative .list-group {
+    position: relative;
+    width: 200px!important;
+}
+
+.processes .typehead .list-group .list-group-item {
+    font-size: 12px;
+    padding: 5px 5px;
+}
+
+.processes .icon-orange {
+    color: #E48D3D;
+}
+
+.processes .accordion .card {
+    border-radius: 5px;
+    border-width: 2px;
+    height: auto;
+}
+
+.processes .accordion .card-header {
+    border: none;
+}
+
+.processes .accordion .bg-btn {
+    background-color: #E9ECEE;
+    border: none;
+    text-align: left;
+    color: #1C3A4E;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+.processes .accordion .bg-btn:after {
+    /* symbol for "opening" panels */
+    font-family: 'FontAwesome';
+    content: ">";
+    float: right;
+    color: inherit;
+
+    transform: rotate(-90deg);
+    /* Safari */
+    -webkit-transform: rotate(-90deg);
+    /* Firefox */
+    -moz-transform: rotate(-90deg);
+    /* IE */
+    -ms-transform: rotate(-90deg);
+    /* Opera */
+    -o-transform: rotate(-90deg);
+}
+
+.processes .accordion .collapsed:after {
+    /* symbol for "opening" panels */
+    font-family: 'FontAwesome';
+    rotate: 90;
+    content: "<";
+    float: right;
+    color: inherit;
+}
