@@ -14,7 +14,7 @@
                 @submit="sendLetterChgs"
                 onsubmit="return false"
                 class="form-letter mt-5 mb-5 mb-md-5 align-items-center"
-                >                
+                >
                 
                 <div class="row">
                   <div class="col-12 mb-md-2">                    

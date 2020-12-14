@@ -5,11 +5,15 @@ export default {
   state: {
     errorMsj: '',
     categories: [],
+    rightPetition: [],
   },
   getters: {},
   mutations: {
     setCategories: (state, categories) => {
       state.categories = categories;
+    },
+    setRightPetition: (state, rightPetition) => {
+      state.rightPetition = rightPetition;
     },
   },
   actions: {    
@@ -39,6 +43,20 @@ export default {
       else{
         return response;
       }
+    },  
+
+    //Trae la informacion de las categorias del derecho de petición
+    actGetRightPetition: async ({
+      commit
+    }) => {
+        let response = await ApiPermisos.getRightPetition();
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setRightPetition', response);
+        }
+        return true;
     },
   },
 }

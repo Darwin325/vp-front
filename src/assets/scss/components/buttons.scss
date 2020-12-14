@@ -13,3 +13,18 @@
         background: darken(#1c3a4e, 5);
     }
 }
+
+.btn-white-1 {
+    background: #ffffff;
+    border-radius: 50px;
+    color: #1c3a4e;
+    font-size: 14px;
+    //outline: none;
+    text-decoration: none;
+    border: 2px solid #1c3a4e;
+    &:hover {
+        text-decoration: none;
+        color: #ffffff;
+        background: darken(#1c3a4e, 5);
+    }
+}
