@@ -395,16 +395,16 @@
                         <div class="row">
                           <div class="col-6 pt-5" align="center">
                             <router-link to="/solicitudes">  
-                              <button class="btn btn-block btn-outline-dark rounded-pill">
-                                  <!--img class="img1" src="@/assets/images/icons/exitWhite.svg"-->
-                                &lt;&lt;-- Volver
+                              <button class="btn btn-block btn-white-1">
+                                  <!--img class="img1" src="@/assets/images/icons/exitWhite.svg" btn-lg btn-outline-dark rounded-pill button3-->
+                                &lt;- Volver
                               </button>
                             </router-link>
                           </div>
                           <div class="col-6 pt-5" align="center">
                             <button type="submit" class="btn btn-block btn-darkblue-1">
-                            <img class="logoImg" src="@/assets/images/icons/sendM.svg">
-                            Enviar solicitud
+                              <img class="logoImg" src="@/assets/images/icons/sendM.svg">
+                              Enviar solicitud
                             </button>
                           </div>                          
                         </div>
@@ -850,6 +850,22 @@ export default {
         &:hover {
           background: darken(#7a7c7e, 5);
         }
+
+        .button3{          
+          border-radius: 50px;
+          font-family: "Open Sans";
+          color: #1c3a4e;
+          font-size: 20px;
+          border: 0 none;
+          outline: none;
+          text-decoration: none;
+          border: 2px solid #1c3a4e;
+          /*&:hover {
+              text-decoration: none;
+              color: #ffffff;
+              background: darken(#1c3a4e, 5);
+          }*/
+        }
       }
     }
   }
@@ -877,7 +893,7 @@ export default {
     font-size: 12px;
     line-height: 16px;
     color: #999797;
-  } 
+  }
   .center {
     display: flex;
     align-items: center;

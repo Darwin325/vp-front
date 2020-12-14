@@ -79,7 +79,7 @@
               <!-- .col -->
               <div class="col-12 col-md-0 text-left text-lg-right">
                 <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
-                  <label for="filter d-block">Busca tu pregunta o palabras clave</label>
+                  <label for="filter d-block">Ingresa palabra clave</label>
                   <div class="cont-input d-flex">
                     <input
                       type="text"
@@ -121,7 +121,7 @@
                         </tr>
                       </template>
                     </datatable>
-                    <div class="col-12 col-md-6 cont-pagintation">
+                    <div class="col-12 col-md-12 cont-pagintation text-center">
                       <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
                     </div>
 
@@ -183,6 +183,7 @@ export default {
       opcionCategories: [],
       cont: 0,
       faqDetail: [],
+      rightPetitionRows: [],
       datatable: {
         filter: "",
         perPage: 9,
@@ -190,7 +191,7 @@ export default {
         columns: [
           {
             label: "Categoría",
-            field: "id",
+            field: "category_id", 
             align: "center",
             sortable: true,
             interpolate: true,
@@ -198,20 +199,20 @@ export default {
           },
           {
             label: "ID Solicitud",
-            field: "faq",
-            align: "left",
+            field: "id",
+            align: "center",
             headerClass: "theading",
           },
           {
             label: "Fecha Solicitud",
-            field: "faq",
-            align: "left",
+            field: "date",
+            align: "center",
             headerClass: "theading",
           },
           {
             label: "Estado",
-            field: "faq",
-            align: "left",
+            field: "state",
+            align: "center",
             headerClass: "theading",
           },
         ],
@@ -220,6 +221,10 @@ export default {
     };
   },
   beforeMount() {
+    this.actGetRightPetition().then(() =>{
+      this.loadRows();
+    });
+    
     this.actGetCategories().then(() =>{
       this.categories.data.forEach(category => {
           this.opcionCategories.push({
@@ -231,7 +236,7 @@ export default {
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modSettle", ["categories"]),
+    ...mapState("modSettle", ["categories","rightPetition"]),
 
     countAllDemands() {
       return this.datatable.rows.length;
@@ -240,7 +245,8 @@ export default {
   methods: {
     ...mapActions("modSettle", [
       "actGetCategories",
-      "actSaveRightPetition"
+      "actSaveRightPetition",
+      "actGetRightPetition"
     ]),
 
     fileSelected() {
@@ -257,6 +263,10 @@ export default {
       formData.append("category_id", this.ctgoria);
 
       this.actSaveRightPetition(formData).then(() =>{
+        this.actGetRightPetition().then(() =>{
+          this.datatable.rows = [];
+          this.loadRows();
+        });
         this.showModal("El derecho de petición se registró correctamente",0);
       }).catch((response) => {
         this.error.flag = true;
@@ -266,10 +276,12 @@ export default {
     },
 
     loadRows(){      
-      for(let i=0; i<this.faq.data.length; i++){
-        this.datatable.rows.push({
-          "id": this.faq.data[i].id, 
-          "faq": this.faq.data[i].title,
+      for(let i=this.rightPetition.data.length-1; i>=0; i--){
+        this.datatable.rows.push({     
+          "category_id": this.rightPetition.data[i].category_id, 
+          "id": this.rightPetition.data[i].id,
+          "date": this.rightPetition.data[i].created_at.substring(0,10),
+          "state": this.rightPetition.data[i].status,
         });
       }
     },
