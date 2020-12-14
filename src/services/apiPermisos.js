@@ -325,5 +325,9 @@ export default {
 
   saveRightPetition: async (data) => {
     return await AxiosPermisos.post(uri.saveRightPetitionUri, true, data);
+  }, 
+
+  getRightPetition: async () => {
+    return await AxiosPermisos.get(uri.saveRightPetitionUri, true);
   },
 }

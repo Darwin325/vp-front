@@ -30,7 +30,7 @@
       
       <router-link to="/dashboard" class="menu-button">
         <span class="icon icon-dashboard"></span>
-        <p class="mb-0 d-none d-lg-block">Dashboard</p>
+        <p class="mb-0 d-none d-lg-block">Estadísticas</p>
       </router-link>
       
       <router-link to="/help" class="menu-button">
