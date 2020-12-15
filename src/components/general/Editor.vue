@@ -5,10 +5,7 @@
         <div class="document-editor__toolbar"></div>
         <div class="document-editor__editable-container">
           <div class="header">
-            <img
-              src="@/assets/images/demo/header-bavaria.png"
-              alt=""
-            />
+            <img src="@/assets/images/demo/header-bavaria.png" alt="" />
           </div>
           <ckeditor
             :editor="editor"
@@ -17,10 +14,7 @@
             @ready="onReady"
           ></ckeditor>
           <div class="footer">
-            <img
-              src="@/assets/images/demo/footer-bavaria.png"
-              alt=""
-            />
+            <img src="@/assets/images/demo/footer-bavaria.png" alt="" />
           </div>
         </div>
       </div>
@@ -47,7 +41,9 @@ export default {
       editor: DecoupledEditor,
       editorData:
         '<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu reporte disciplinario…</i></span></p>',
-      editorConfig: {},
+      editorConfig: {
+        removePlugins: ["Link", "BlockQuote", "ImageUpload", "MediaEmbed"],
+      },
     };
   },
   mounted() {},
@@ -58,6 +54,7 @@ export default {
         ".document-editor__toolbar"
       );
       toolbarContainer.appendChild(editor.ui.view.toolbar.element);
+      //console.log(Array.from( editor.ui.componentFactory.names()));
     },
   },
 };
@@ -66,14 +63,13 @@ export default {
 
 
 <style scoped>
-
 .header img {
-  width: 21cm;
+  width: 100%;
   border: 1px hsl(0, 0%, 82.7%) solid;
 }
 
 .footer img {
-  width: 21cm;
+  width: 100%;
   border: 1px hsl(0, 0%, 82.7%) solid;
 }
 .document-editor {
@@ -121,12 +117,12 @@ export default {
 
   /*height: 29.7cm;
   min-height: 29.7cm; */
-  width: 21cm;
-  height: 25.7cm;
-  min-height: 25.7cm;
+  width: 100%;
+  height: 21cm;
+  min-height: 21cm;
 
   /* Keep the "page" off the boundaries of the container. */
-  padding: 0cm 2cm;
+  padding: 0cm 10%;
 
   border: 1px hsl(0, 0%, 82.7%) solid;
   border-radius: var(--ck-border-radius);
