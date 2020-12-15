@@ -87,7 +87,7 @@
               </div>
             </div>
           </b-tab>
-          <b-tab title="Aprobación" active>
+          <b-tab title="Respuesta" active>
             <div class="row layout-content container-fluid d-flex">
               <div class="col-12">
                   <img align="center" width="475" height="100" 

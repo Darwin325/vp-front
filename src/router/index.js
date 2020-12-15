@@ -69,6 +69,7 @@ import Settle from '../views/settle/homeSettle.vue'
  * Right Petition
  */
 import RightPetition from '../views/responsibles/rightPetition.vue'
+import listRP from '../views/responsibles/listRP.vue'
 
 /**
  * Informer
@@ -231,6 +232,11 @@ const routes = [
     path: '/rightpetition',
     name: 'rightpetition',
     component: RightPetition
+  },
+  {
+    path: '/listrp',
+    name: 'listrp',
+    component: listRP    
   },
 
   /**

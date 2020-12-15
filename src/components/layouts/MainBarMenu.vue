@@ -21,6 +21,12 @@
           <p class="mb-0 d-none d-lg-block">Solicitudes</p>
         </router-link>
       </div>
+      <div v-else-if="user.core_role_id == '8'">
+        <router-link to="/listRP" class="menu-button">
+          <span class="icon icon-table"></span>
+          <p class="mb-0 d-none d-lg-block">Solicitudes</p>
+        </router-link>
+      </div>
       <div v-else>
         <router-link to="/solicitudes" class="menu-button">
           <span class="icon icon-table"></span>
