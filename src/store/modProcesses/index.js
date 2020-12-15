@@ -5,7 +5,7 @@ export default {
   state: { 
     processes: [],   
     process: {
-      id: 1,
+      id: 0,
     },
   },
   getters: {

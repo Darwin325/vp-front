@@ -3,7 +3,7 @@
     <MainBarMenu />
     <div class="layout-content container-fluid">
       <div class="row">
-        <div class="col-md-7 pt-4">
+        <div class="col-md-6 pt-4">
           <h2 class="mb-4"><span v-if="process.id == 0">NUEVO</span> REPORTE DISCIPLINARIO - ID001</h2>
           <div class="row process-info mx-1 mb-5" v-if="process.id != 0">
             <div class="col-md-3 p-2">
