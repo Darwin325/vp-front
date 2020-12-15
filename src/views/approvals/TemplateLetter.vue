@@ -87,7 +87,7 @@
                 </div>
               </div>
             </b-tab>
-            <b-tab title="Aprobación" active>                   
+            <b-tab title="Respuesta" active>                   
               <div v-if="this.flagStatus > 0">
                 <b-alert show variant="danger">
                   Esta solicitud tiene aprobaciones pendientes
