@@ -22,22 +22,11 @@ export default {
   name: "Editor",
   components: {},
   props: {
-    /*bannerId: {
-      type: Number,
-      required: true,
-    },
-    legendMobileOutside: {
-      type: Boolean,
-      default: false,
-    },
-    gradient: {
+    fieldDivClass: {
       type: String,
-      default: "none",
+      required: false,
+      default: "col-md-12",
     },
-    ecommerce: {
-      type: Boolean,
-      default: false,
-    },*/
   },
   data() {
     return {
@@ -47,10 +36,8 @@ export default {
       editorConfig: {},
     };
   },
-  mounted() {
-  },
-  computed: {
-  },
+  mounted() {},
+  computed: {},
   methods: {
     onReady(editor) {
       const toolbarContainer = document.querySelector(
