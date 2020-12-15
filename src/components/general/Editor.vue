@@ -1,14 +1,16 @@
 <template>
   <div class="component-banner">
     <div class="form-group row">
-      <div class="document-editor__toolbar"></div>
-      <div class="document-editor__editable-container">
-        <ckeditor
-          :editor="editor"
-          :config="editorConfig"
-          v-model="editorData"
-          @ready="onReady"
-        ></ckeditor>
+      <div :class="fieldDivClass" id="app">
+        <div class="document-editor__toolbar"></div>
+        <div class="document-editor__editable-container">
+          <ckeditor
+            :editor="editor"
+            :config="editorConfig"
+            v-model="editorData"
+            @ready="onReady"
+          ></ckeditor>
+        </div>
       </div>
     </div>
   </div>
