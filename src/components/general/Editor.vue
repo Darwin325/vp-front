@@ -6,7 +6,7 @@
         <div class="document-editor__editable-container">
           <div class="header">
             <img
-              src="https://eaca.eu/wp-content/uploads/2017/05/header.png"
+              src="@/assets/images/demo/header-bavaria.png"
               alt=""
             />
           </div>
@@ -18,7 +18,7 @@
           ></ckeditor>
           <div class="footer">
             <img
-              src="https://eaca.eu/wp-content/uploads/2017/05/header.png"
+              src="@/assets/images/demo/footer-bavaria.png"
               alt=""
             />
           </div>
@@ -66,14 +66,15 @@ export default {
 
 
 <style scoped>
+
 .header img {
   width: 21cm;
-  height: 3cm;
+  border: 1px hsl(0, 0%, 82.7%) solid;
 }
 
 .footer img {
   width: 21cm;
-  height: 2cm;
+  border: 1px hsl(0, 0%, 82.7%) solid;
 }
 .document-editor {
   border: 1px solid var(--ck-color-base-border);
