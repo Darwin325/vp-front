@@ -191,8 +191,8 @@ export default {
         columns: [
           {
             label: "Categoría",
-            field: "category_id", 
-            align: "center",
+            field: "category", 
+            align: "left",
             sortable: true,
             interpolate: true,
             headerClass: "theading",
@@ -278,7 +278,7 @@ export default {
     loadRows(){      
       for(let i=this.rightPetition.data.length-1; i>=0; i--){
         this.datatable.rows.push({     
-          "category_id": this.rightPetition.data[i].category_id, 
+          "category": this.rightPetition.data[i].category.name, 
           "id": this.rightPetition.data[i].id,
           "date": this.rightPetition.data[i].created_at.substring(0,10),
           "state": this.rightPetition.data[i].status,
