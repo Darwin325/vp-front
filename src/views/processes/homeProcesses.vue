@@ -7,17 +7,17 @@
           <h2 class="mb-4"><span v-if="process.id == 0">NUEVO</span> REPORTE DISCIPLINARIO - ID001</h2>
           <div class="row process-info mx-1 mb-5" v-if="process.id != 0">
             <div class="col-md-3 p-2">
-              <span class="icon icon-table mx-1"></span> 
+              <span class="icon icon-table mx-1"></span>
               INFORMACIÓN
             </div>
             <div class="col-md-5 p-2">
               <span class="mx-2"></span>
-              <span class="icon icon-table mx-1"></span> 
+              <span class="icon icon-table mx-1"></span>
               Fecha inicio: 12 de NOV, 2020
             </div>
             <div class="col-md-4 p-2">
-              <span class="icon icon-table mx-1"></span> 
-              Cervecería Tocancipá 
+              <span class="icon icon-table mx-1"></span>
+              Cervecería Tocancipá
             </div>
           </div>
           <template >
@@ -25,8 +25,8 @@
               <b-card no-body class="mb-4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-1>
-                    <span class="mx-4" v-if="process.id != 0"></span> 
-                    <span class="icon icon-table mx-4 icon-orange" v-else></span> 
+                    <span class="mx-4" v-if="process.id != 0"></span>
+                    <span class="icon icon-table mx-4 icon-orange" v-else></span>
                     Datos generales del reporte
                   </b-button>
                 </b-card-header>
@@ -44,7 +44,7 @@
                           </td>
                           <td width="20"></td>
                           <td width="55%" class="text-left">
-                            <span v-if="process.id != 0">Sergio Bolaños</span> 
+                            <span v-if="process.id != 0">Sergio Bolaños</span>
                             <vue-bootstrap-typeahead v-else
                               class="typehead"
                               placeholder="Selecciona un Business Partner"
@@ -73,7 +73,7 @@
                           </td>
                           <td width="30"></td>
                           <td class="text-left date">
-                            <span v-if="process.id != 0">07-Nov-2020</span> 
+                            <span v-if="process.id != 0">07-Nov-2020</span>
                             <div v-else>
                               <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
                               <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="mm">
@@ -87,7 +87,7 @@
                           </td>
                           <td width="20"></td>
                           <td class="text-left">
-                            <span v-if="process.id != 0">Alta</span> 
+                            <span v-if="process.id != 0">Alta</span>
                             <div v-else>
                               <label class="mr-5">
                                 <input name="priority" type="radio">
@@ -126,7 +126,7 @@
                                 </tr>
                                 <tr v-if="process.id == 0">
                                   <td colspan="3">
-                                    <vue-bootstrap-typeahead 
+                                    <vue-bootstrap-typeahead
                                       class="typehead typehead-n-border typehead-relative"
                                       placeholder="Selecciona un Business Partner"
                                       :data="['Canada', 'USA',
@@ -160,8 +160,8 @@
               <b-card no-body class="mb-4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
-                    <span class="mx-4" v-if="process.id != 0"></span> 
-                    <span class="icon icon-table mx-4 icon-orange" v-else></span> 
+                    <span class="mx-4" v-if="process.id != 0"></span>
+                    <span class="icon icon-table mx-4 icon-orange" v-else></span>
                     Evidencias
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -302,9 +302,9 @@
                             </div>
                           </td>
                         </tr>
-                        
-                        
-                        
+
+
+
                       </table>
                     </b-card-text>
                   </b-card-body>
@@ -315,13 +315,13 @@
           <div v-if="process.id == 0">
             <div class="text-center">
               <button class="btn btn-principal" disabled >
-                <span class="icon icon-table mr-4"></span> 
+                <span class="icon icon-table mr-4"></span>
                 Cargar reporte disciplinario
               </button>
             </div>
             <div class="text-center">
               <b-button v-b-modal.modal-1 class="btn btn-principal">
-                <span class="icon icon-table mr-4"></span> 
+                <span class="icon icon-table mr-4"></span>
                 Cargar reporte disciplinario
               </b-button>
               <div>
@@ -344,8 +344,8 @@
           </div>
 
         </div>
-        <div class="col-md-5 pt-3 border-left">
-          Content...
+        <div class="col-md-6 pt-3 border-left">
+          <Editor></Editor>
         </div>
         <!-- .col -->
       </div>
@@ -358,6 +358,7 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import Editor from "@/components/general/Editor.vue";
 import { mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -365,6 +366,7 @@ export default {
   name: "HomeProcesses",
   components: {
     MainBarMenu,
+    Editor
   },
   data() {
     return {
