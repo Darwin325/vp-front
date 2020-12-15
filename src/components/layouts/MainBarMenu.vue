@@ -8,7 +8,7 @@
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
       <!--div class="mb-3 d-none d-lg-block d-xl-table"></div-->
 
-      <div v-if="user.core_role_id == '1'">
+      <div v-if="user.core_role_id != '5'">
         <router-link to="/homerequest" class="menu-button">
           <span class="icon icon-table-edit"></span>
           <p class="mb-0 d-none d-lg-block">Nueva solicitud</p>

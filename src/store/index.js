@@ -7,6 +7,7 @@ import modRequest from './modRequest/index'
 import modDemands from './modDemands/index'
 import modApproval from './modApproval/index'
 import modSettle from './modSettle/index'
+import modProcesses from './modProcesses/index'
 
 
 Vue.use(Vuex)
@@ -19,6 +20,7 @@ export default new Vuex.Store({
     modDemands: modDemands,
     modApproval: modApproval,
     modSettle: modSettle,
+    modProcesses: modProcesses,
   }
 })
 

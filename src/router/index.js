@@ -89,6 +89,7 @@ import Forum from '../views/informer/forum.vue'
  * HOME
  */
 import HomeProcesses from '../views/processes/homeProcesses.vue'
+import Process from '../views/processes/process.vue'
 
 
 /**
@@ -277,6 +278,11 @@ const routes = [
     path: '/homeProcesses',
     name: 'homeProcesses',
     component: HomeProcesses
+  },
+  {
+    path: '/process',
+    name: 'process',
+    component: Process
   },
 
   /** 
