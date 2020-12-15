@@ -1,15 +1,27 @@
 <template>
-  <div class="component-banner">
+  <div class="component-editor">
     <div class="form-group row">
-      <div :class="fieldDivClass" id="app">
+      <div :class="fieldDivClass">
         <div class="document-editor__toolbar"></div>
         <div class="document-editor__editable-container">
+          <div class="header">
+            <img
+              src="https://eaca.eu/wp-content/uploads/2017/05/header.png"
+              alt=""
+            />
+          </div>
           <ckeditor
             :editor="editor"
             :config="editorConfig"
             v-model="editorData"
             @ready="onReady"
           ></ckeditor>
+          <div class="footer">
+            <img
+              src="https://eaca.eu/wp-content/uploads/2017/05/header.png"
+              alt=""
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -34,7 +46,7 @@ export default {
     return {
       editor: DecoupledEditor,
       editorData:
-        "<p>Windows es el nombre de una familia de distribuciones de software para PC, teléfonos inteligentes, servidores y sistemas empotrados, desarrollados y vendidos por Microsoft y disponibles para múltiples arquitecturas, tales como x86, x86-64 y ARM.Desde un punto de vista técnico, no son sistemas operativos, sino que contienen uno (tradicionalmente MS-DOS, o el más actual cuyo núcleo es Windows NT) junto con una amplia variedad de software; no obstante, es usual (aunque no necesariamente correcto) denominar al conjunto como sistema operativo en lugar de distribución. Microsoft introdujo un entorno operativo denominado Windows el 20 de noviembre de 1985 como un complemento para MS-DOS en respuesta al creciente interés en las interfaces gráficas de usuario (GUI).2​ Microsoft Windows llegó a dominar el mercado mundial de computadoras personales, con más del 90 % de la cuota de mercado, superando a Mac OS, que había sido introducido en 1984.</p>",
+        '<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu reporte disciplinario…</i></span></p>',
       editorConfig: {},
     };
   },
@@ -54,6 +66,15 @@ export default {
 
 
 <style scoped>
+.header img {
+  width: 21cm;
+  height: 3cm;
+}
+
+.footer img {
+  width: 21cm;
+  height: 2cm;
+}
 .document-editor {
   border: 1px solid var(--ck-color-base-border);
   border-radius: var(--ck-border-radius);
@@ -94,11 +115,17 @@ export default {
 
 .document-editor__editable-container .ck-editor__editable {
   /* Set the dimensions of the "page". */
-  width: 15.8cm;
-  min-height: 21cm;
+  /* width: 15.8cm;
+    min-height: 21cm; */
+
+  /*height: 29.7cm;
+  min-height: 29.7cm; */
+  width: 21cm;
+  height: 25.7cm;
+  min-height: 25.7cm;
 
   /* Keep the "page" off the boundaries of the container. */
-  padding: 1cm 2cm 2cm;
+  padding: 0cm 2cm;
 
   border: 1px hsl(0, 0%, 82.7%) solid;
   border-radius: var(--ck-border-radius);

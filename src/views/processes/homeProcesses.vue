@@ -3,7 +3,7 @@
     <MainBarMenu />
     <div class="layout-content container-fluid">
       <div class="row">
-        <div class="col-md-7 pt-4">
+        <div class="col-md-6 pt-4">
           <h2 class="mb-5">NUEVO REPORTE DISCIPLINARIO - ID001</h2>
           <template >
             <div class="accordion mx-auto" role="tablist">
@@ -155,7 +155,7 @@
             </div>
           </template>
         </div>
-        <div class="col-md-5 pt-3 border-left">
+        <div class="col-md-6 pt-3 border-left">
           <Editor></Editor>
         </div>
         <!-- .col -->
