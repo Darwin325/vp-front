@@ -156,7 +156,7 @@
           </template>
         </div>
         <div class="col-md-5 pt-3 border-left">
-          Content...
+          <Editor></Editor>
         </div>
         <!-- .col -->
       </div>
@@ -169,6 +169,7 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import Editor from "@/components/general/Editor.vue";
 import { mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -176,6 +177,7 @@ export default {
   name: "HomeProcesses",
   components: {
     MainBarMenu,
+    Editor
   },
   data() {
     return {
