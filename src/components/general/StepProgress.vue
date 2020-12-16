@@ -137,8 +137,8 @@ export default {
   justify-content: center;
   width: 161px;
   height: 38px;
-    left: 50%;
-    transform: translate(-50%, 0);
+  left: 50%;
+  transform: translate(-50%, 0);
   background: #ffffff;
   box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
   border-radius: 2px;
