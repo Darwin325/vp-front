@@ -269,11 +269,11 @@
                                   <td>Diego Camilo Franco C</td>
                                   <td>368293845</td>
                                   <td>Tocancipá</td>
-                                  <td >
-                                    <a href="">
+                                  <td>
+                                    <router-link to="/process">
                                       <span class="icon icon-table mx-1"></span>
                                       Sin iniciar
-                                    </a>
+                                    </router-link>
                                   </td>
                                 </tr>
                                 <tr>
@@ -281,10 +281,10 @@
                                   <td>368293845</td>
                                   <td>Tocancipá</td>
                                   <td >
-                                    <a href="">
+                                    <router-link to="/process">
                                       <span class="icon icon-table mx-1"></span>
                                       Sin iniciar
-                                    </a>
+                                    </router-link>
                                   </td>
                                 </tr>
                               </tbody>
