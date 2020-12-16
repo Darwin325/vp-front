@@ -1,10 +1,14 @@
 <template>
   <div id="page-onboarding" class="processes d-flex">
     <MainBarMenu />
+
     <div class="layout-content container-fluid">
       <div class="row">
         <div class="col-md-6 pt-4">
-          <h2 class="mb-4"><span v-if="process.id == 0">NUEVO</span> REPORTE DISCIPLINARIO - ID001</h2>
+          <h2 class="mb-4">
+            <span v-if="process.id == 0">NUEVO</span> REPORTE DISCIPLINARIO -
+            ID001
+          </h2>
           <div class="row process-info mx-1 mb-5" v-if="process.id != 0">
             <div class="col-md-3 p-2">
               <span class="icon icon-table mx-1"></span>
@@ -20,13 +24,16 @@
               Cervecería Tocancipá
             </div>
           </div>
-          <template >
+          <template>
             <div class="accordion mx-auto" role="tablist">
               <b-card no-body class="mb-4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-1>
                     <span class="mx-4" v-if="process.id != 0"></span>
-                    <span class="icon icon-table mx-4 icon-orange" v-else></span>
+                    <span
+                      class="icon icon-table mx-4 icon-orange"
+                      v-else
+                    ></span>
                     Datos generales del reporte
                   </b-button>
                 </b-card-header>
@@ -39,75 +46,88 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr class="">
-                          <td>
-                            Business Partner
-                          </td>
+                          <td>Business Partner</td>
                           <td width="20"></td>
                           <td width="55%" class="text-left">
                             <span v-if="process.id != 0">Sergio Bolaños</span>
-                            <vue-bootstrap-typeahead v-else
+                            <vue-bootstrap-typeahead
+                              v-else
                               class="typehead"
                               placeholder="Selecciona un Business Partner"
-                              :data="['Canada', 'USA',
-                              'Mexico',
-                              'Mexico2',
-                              'Mexico3',
-                              'Mexico4',
-                              'Mexico5',
-                              'Mexico6',
-                              'Mexico3',
-                              'Mexico4',
-                              'Mexico5',
-                              'Mexico6',
-                              'Mexico3',
-                              'Mexico4',
-                              'Mexico5',
-                              'Mexico6',
+                              :data="[
+                                'Canada',
+                                'USA',
+                                'Mexico',
+                                'Mexico2',
+                                'Mexico3',
+                                'Mexico4',
+                                'Mexico5',
+                                'Mexico6',
+                                'Mexico3',
+                                'Mexico4',
+                                'Mexico5',
+                                'Mexico6',
+                                'Mexico3',
+                                'Mexico4',
+                                'Mexico5',
+                                'Mexico6',
                               ]"
                             />
                           </td>
                         </tr>
                         <tr>
-                          <td>
-                            Fecha de conocimiento de la falta
-                          </td>
+                          <td>Fecha de conocimiento de la falta</td>
                           <td width="30"></td>
                           <td class="text-left date">
                             <span v-if="process.id != 0">07-Nov-2020</span>
                             <div v-else>
-                              <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
-                              <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="mm">
-                              <input minlength="4" maxlength="4" class="input-1" type="text" placeholder="yyyy">
+                              <input
+                                minlength="2"
+                                maxlength="2"
+                                class="input-1"
+                                type="text"
+                                placeholder="dd"
+                              />
+                              <input
+                                minlength="2"
+                                maxlength="2"
+                                class="input-1"
+                                type="text"
+                                placeholder="mm"
+                              />
+                              <input
+                                minlength="4"
+                                maxlength="4"
+                                class="input-1"
+                                type="text"
+                                placeholder="yyyy"
+                              />
                             </div>
                           </td>
                         </tr>
                         <tr>
-                          <td>
-                            Prioridad
-                          </td>
+                          <td>Prioridad</td>
                           <td width="20"></td>
                           <td class="text-left">
                             <span v-if="process.id != 0">Alta</span>
                             <div v-else>
                               <label class="mr-5">
-                                <input name="priority" type="radio">
+                                <input name="priority" type="radio" />
                                 Alta
                               </label>
-                                <label class="mr-5">
-                                <input name="priority" type="radio">
+                              <label class="mr-5">
+                                <input name="priority" type="radio" />
                                 Media
                               </label>
-                                <label class="mr-5">
-                                <input name="priority" type="radio">
+                              <label class="mr-5">
+                                <input name="priority" type="radio" />
                                 Leve
                               </label>
                             </div>
                           </td>
                         </tr>
                         <tr>
-                          <td valign="top">
-                            Colaboradores relacionados
-                          </td>
+                          <td valign="top">Colaboradores relacionados</td>
                           <td width="20"></td>
                           <td class="text-left">
                             <table class="n-padding w-100" border="1">
@@ -129,21 +149,23 @@
                                     <vue-bootstrap-typeahead
                                       class="typehead typehead-n-border typehead-relative"
                                       placeholder="Selecciona un Business Partner"
-                                      :data="['Canada', 'USA',
-                                      'Mexico',
-                                      'Mexico2',
-                                      'Mexico3',
-                                      'Mexico4',
-                                      'Mexico5',
-                                      'Mexico6',
-                                      'Mexico3',
-                                      'Mexico4',
-                                      'Mexico5',
-                                      'Mexico6',
-                                      'Mexico3',
-                                      'Mexico4',
-                                      'Mexico5',
-                                      'Mexico6',
+                                      :data="[
+                                        'Canada',
+                                        'USA',
+                                        'Mexico',
+                                        'Mexico2',
+                                        'Mexico3',
+                                        'Mexico4',
+                                        'Mexico5',
+                                        'Mexico6',
+                                        'Mexico3',
+                                        'Mexico4',
+                                        'Mexico5',
+                                        'Mexico6',
+                                        'Mexico3',
+                                        'Mexico4',
+                                        'Mexico5',
+                                        'Mexico6',
                                       ]"
                                     />
                                   </td>
@@ -161,7 +183,10 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
                     <span class="mx-4" v-if="process.id != 0"></span>
-                    <span class="icon icon-table mx-4 icon-orange" v-else></span>
+                    <span
+                      class="icon icon-table mx-4 icon-orange"
+                      v-else
+                    ></span>
                     Evidencias
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -180,8 +205,15 @@
                           </td>
                           <td v-if="process.id == 0" width="20"></td>
                           <td class="text-left">
-                            <div v-bind:class="(process.id == 0)?'border-gray':''">
-                              <table class="n-padding w-100 no-border" border="1">
+                            <div
+                              v-bind:class="
+                                process.id == 0 ? 'border-gray' : ''
+                              "
+                            >
+                              <table
+                                class="n-padding w-100 no-border"
+                                border="1"
+                              >
                                 <thead>
                                   <tr>
                                     <td>Archivo</td>
@@ -197,13 +229,19 @@
                                     <td v-if="process.id != 0">8 Nov, 2020</td>
                                     <td class="text-center">
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span
+                                          class="icon icon-table mx-1"
+                                        ></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span
+                                          class="icon icon-table mx-1"
+                                        ></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span
+                                          class="icon icon-table mx-1"
+                                        ></span>
                                       </a>
                                     </td>
                                   </tr>
@@ -213,21 +251,37 @@
                                     <td v-if="process.id != 0">8 Nov, 2020</td>
                                     <td class="text-center">
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span
+                                          class="icon icon-table mx-1"
+                                        ></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span
+                                          class="icon icon-table mx-1"
+                                        ></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span
+                                          class="icon icon-table mx-1"
+                                        ></span>
                                       </a>
                                     </td>
                                   </tr>
                                 </tbody>
                               </table>
                             </div>
-                            <div v-bind:class="(process.id == 0)?'text-right':'text-center'">
-                              <button v-bind:class="(process.id == 0)?'add-to-list btn':'btn add-to-list-2'">
+                            <div
+                              v-bind:class="
+                                process.id == 0 ? 'text-right' : 'text-center'
+                              "
+                            >
+                              <button
+                                v-bind:class="
+                                  process.id == 0
+                                    ? 'add-to-list btn'
+                                    : 'btn add-to-list-2'
+                                "
+                              >
                                 Añadir evidencia
                               </button>
                             </div>
@@ -255,7 +309,10 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr class="">
                           <td>
-                            <table class="n-padding w-100 no-border text-left" border="1">
+                            <table
+                              class="n-padding w-100 no-border text-left"
+                              border="1"
+                            >
                               <thead>
                                 <tr>
                                   <td>Nombre</td>
@@ -269,7 +326,7 @@
                                   <td>Diego Camilo Franco C</td>
                                   <td>368293845</td>
                                   <td>Tocancipá</td>
-                                  <td >
+                                  <td>
                                     <a href="">
                                       <span class="icon icon-table mx-1"></span>
                                       Sin iniciar
@@ -280,7 +337,7 @@
                                   <td>Juan David Pérez</td>
                                   <td>368293845</td>
                                   <td>Tocancipá</td>
-                                  <td >
+                                  <td>
                                     <a href="">
                                       <span class="icon icon-table mx-1"></span>
                                       Sin iniciar
@@ -290,21 +347,22 @@
                               </tbody>
                             </table>
                             <div class="well-process m-4 mt-5">
-                              <div>
-                                Concepto de relaciones laborales:
-                              </div>
+                              <div>Concepto de relaciones laborales:</div>
                               <p class="mt-3">
-                                <span class="font-weight-bold">Diego Camilo Franco C:</span> Iniciar proceso disciplinario
+                                <span class="font-weight-bold"
+                                  >Diego Camilo Franco C:</span
+                                >
+                                Iniciar proceso disciplinario
                               </p>
                               <p>
-                                <span class="font-weight-bold">Juan David Pérez:</span> Cerrar proceso disciplinario
+                                <span class="font-weight-bold"
+                                  >Juan David Pérez:</span
+                                >
+                                Cerrar proceso disciplinario
                               </p>
                             </div>
                           </td>
                         </tr>
-
-
-
                       </table>
                     </b-card-text>
                   </b-card-body>
@@ -314,7 +372,7 @@
           </template>
           <div v-if="process.id == 0">
             <div class="text-center">
-              <button class="btn btn-principal" disabled >
+              <button class="btn btn-principal" disabled>
                 <span class="icon icon-table mr-4"></span>
                 Cargar reporte disciplinario
               </button>
@@ -327,22 +385,25 @@
               <div>
                 <b-modal id="modal-1" hide-footer hide-header>
                   <p class="my-4 text-center">
-                    <img class="mb-4" width="70" src="@/assets/images/processes/modal-check.png" alt="check">
-                    <br>
-                    el reporte disciplinario ha sido cargado
-                    con éxito, se te notificará cuando se genere
-                    la citación a la diligencia de descargos
+                    <img
+                      class="mb-4"
+                      width="70"
+                      src="@/assets/images/processes/modal-check.png"
+                      alt="check"
+                    />
+                    <br />
+                    el reporte disciplinario ha sido cargado con éxito, se te
+                    notificará cuando se genere la citación a la diligencia de
+                    descargos
                   </p>
                   <div class="processes text-center mb-5">
-                    <button class="btn btn-principal" >
-                      Continuar
-                    </button>
+                    <button class="btn btn-principal">Continuar</button>
                   </div>
                 </b-modal>
               </div>
             </div>
           </div>
-
+          <StepProgress :step="3"></StepProgress>
         </div>
         <div class="col-md-6 pt-3 border-left">
           <Editor></Editor>
@@ -359,6 +420,7 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import Editor from "@/components/general/Editor.vue";
+import StepProgress from "@/components/general/StepProgress";
 import { mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -366,12 +428,14 @@ export default {
   name: "HomeProcesses",
   components: {
     MainBarMenu,
-    Editor
+    Editor,
+    StepProgress,
   },
   data() {
     return {
       serverPath: serverConfig.permisosURL,
-      text: 'synth nesciunt you probably havent heard of them accusamus labore VHS.',
+      text:
+        "synth nesciunt you probably havent heard of them accusamus labore VHS.",
     };
   },
   beforeMount() {
@@ -387,5 +451,4 @@ export default {
 };
 </script>
 <style scoped>
-
 </style>

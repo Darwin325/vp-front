@@ -1,0 +1,123 @@
+<template>
+  <div class="root">
+    <div class="step-progress-container">
+      <ul class="step-progress-bar">
+        <li v-for="i in steps" :key="i">
+          <span
+            :class="[i.icon, step >= i.step ? [step == i.step ? ['active', 'actual'] : ['active']] : ['']]"
+          ></span>
+          <p>{{ i.name }}</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</template>
+<script>
+export default {
+  name: "StepProgress",
+  props: {
+    step: {
+      type: Number,
+      required: false,
+      default: 1,
+    },
+  },
+  data() {
+    return {
+      steps: [
+        {
+          step: 1,
+          name: "Reporte",
+          icon: "icon-airplane"
+        },
+        {
+          step: 2,
+          name: "Citación",
+          icon: "icon-circle-clock"
+        },
+        {
+          step: 3,
+          name: "Diligencia",
+          icon: "icon-table"
+        },
+        {
+          step: 4,
+          name: "Sanción",
+          icon: "icon-dashboard"
+        },
+        {
+          step: 5,
+          name: "Recursos",
+          icon: "icon-circle-check"
+        },
+      ],
+    };
+  },
+};
+</script>
+
+
+<style scoped>
+.step-progress-container {
+  width: 100%;
+  z-index: 1;
+  margin-top: 20px;
+}
+
+.step-progress-bar li {
+  float: left;
+  width: 18%;
+  position: relative;
+  text-align: center;
+}
+
+.step-progress-bar li span:before {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #bebebe;
+  display: block;
+  margin: 0 auto 15px auto;
+  border-radius: 50%;
+  line-height: 35px;
+  background: white;
+  color: #bebebe;
+  text-align: center;
+  font-weight: bold;
+}
+
+.step-progress-bar li span.actual:before {
+  width: 56px;
+  height: 56px;
+  margin: -10px auto 9px auto;
+  line-height: 50px;
+}
+
+.step-progress-bar li span:after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 8px;
+  background: #979797;
+  top: 16px;
+  left: -50%;
+  z-index: -1;
+}
+
+.step-progress-bar li span.active:before {
+  border-color: #779b49;
+  color: #779b49;
+}
+
+.step-progress-bar li span.actual:before {
+  border-color: #E48D3D;
+  color: #E48D3D;
+}
+
+.step-progress-bar li span.active:after {
+  background: #779b49;
+}
+
+.step-progress-bar li:first-child span:after {
+  content: none;
+}
+</style>
