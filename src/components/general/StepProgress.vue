@@ -4,9 +4,18 @@
       <ul class="step-progress-bar">
         <li v-for="i in steps" :key="i">
           <span
-            :class="[i.icon, step >= i.step ? [step == i.step ? ['active', 'actual'] : ['active']] : ['']]"
+            :class="[
+              i.icon,
+              step >= i.step
+                ? [step == i.step ? ['active', 'actual'] : ['active']]
+                : [''],
+            ]"
           ></span>
           <p>{{ i.name }}</p>
+          <div v-if="step == i.step" class="desc">
+            <span class="icon-circle-clock mr-3"></span>
+            <p>Quedan 6 días</p>
+          </div>
         </li>
       </ul>
     </div>
@@ -28,27 +37,27 @@ export default {
         {
           step: 1,
           name: "Reporte",
-          icon: "icon-airplane"
+          icon: "icon-airplane",
         },
         {
           step: 2,
           name: "Citación",
-          icon: "icon-circle-clock"
+          icon: "icon-circle-clock",
         },
         {
           step: 3,
           name: "Diligencia",
-          icon: "icon-table"
+          icon: "icon-table",
         },
         {
           step: 4,
           name: "Sanción",
-          icon: "icon-dashboard"
+          icon: "icon-dashboard",
         },
         {
           step: 5,
           name: "Recursos",
-          icon: "icon-circle-check"
+          icon: "icon-circle-check",
         },
       ],
     };
@@ -71,7 +80,7 @@ export default {
   text-align: center;
 }
 
-.step-progress-bar li span:before {
+.step-progress-bar li > span:before {
   width: 40px;
   height: 40px;
   border: 2px solid #bebebe;
@@ -85,14 +94,14 @@ export default {
   font-weight: bold;
 }
 
-.step-progress-bar li span.actual:before {
+.step-progress-bar li > span.actual:before {
   width: 56px;
   height: 56px;
   margin: -10px auto 9px auto;
   line-height: 50px;
 }
 
-.step-progress-bar li span:after {
+.step-progress-bar li > span:after {
   content: "";
   position: absolute;
   width: 100%;
@@ -103,21 +112,48 @@ export default {
   z-index: -1;
 }
 
-.step-progress-bar li span.active:before {
+.step-progress-bar li > span.active:before {
   border-color: #779b49;
   color: #779b49;
 }
 
-.step-progress-bar li span.actual:before {
-  border-color: #E48D3D;
-  color: #E48D3D;
+.step-progress-bar li > span.actual:before {
+  border-color: #e48d3d;
+  color: #e48d3d;
 }
 
-.step-progress-bar li span.active:after {
+.step-progress-bar li > span.active:after {
   background: #779b49;
 }
 
 .step-progress-bar li:first-child span:after {
   content: none;
+}
+
+.step-progress-bar li .desc {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 161px;
+  height: 38px;
+  left: -30px;
+  background: #ffffff;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #454545;
+}
+
+.step-progress-bar li .desc p {
+  margin: 0;
+}
+
+.step-progress-bar li .desc span {
+  color: #d64545;
 }
 </style>
