@@ -37,7 +37,7 @@
           <div class="title-status">
             <span class="font-weight-bold">Selecciona cada etapa</span> para ver su documentación
             <div style="position: relative;">
-              <StepProgress :step="process.status"></StepProgress>
+              <StepProgress :step="process.status +1"></StepProgress>
             </div>
           </div>
           <br/>
@@ -46,6 +46,19 @@
           <br/>
           <br/>
           <br/>
+          <div class="alert alert-warning text-center mb-4" v-if="process.status == 4">
+            <div v-if="process.resource != null">
+                Diego presentó un recurso de revisión, Relaciones Laborales enviara la respuesta al mismo en los próximos <span class="font-weight-bold">7 días</span>
+            </div>
+            <div v-else>
+                La notificación de la sanción fue entregada, si en <span class="font-weight-bold">7 días</span> Diego no presenta un recurso de revisión, el Business Partner podrá generar la <span class="font-weight-bold">carta de ejecución de la sanción y cerrar el proceso.</span>
+            </div>
+          </div>
+          <div class="alert alert-warning text-center mb-4" v-if="process.status == 2 && user.core_role_id == '2'">
+            <div>
+                Si necesitas ayuda para construir la entrevista puedes consultar el <b><u>reglamento de trabajo</u></b> o también el <b><u>repositorio de preguntas</u></b>
+            </div>
+          </div>
           <template >
             <div class="accordion mx-auto" role="tablist">
               <b-card no-body class="mb-4" v-if="process.status == 1">
@@ -69,7 +82,7 @@
                           </td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
-                            <span v-if="process.summons != null">22 de Oct, 2020</span>
+                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">22 de Oct, 2020</span>
                             <div v-else>
                               <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
                               <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="mm">
@@ -83,7 +96,7 @@
                           </td>
                           <td width="30"></td>
                           <td class="text-left date">
-                            <span v-if="process.summons != null">08:00 AM</span>
+                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">08:00 AM</span>
                             <div v-else>
                               <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="HH">
                               <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="MM">
@@ -97,12 +110,37 @@
                           </td>
                           <td width="20"></td>
                           <td class="text-left">
-                            <span v-if="process.summons != null">Oficina 213 - Cervecería Tocancipá</span>
+                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
                             <div v-else>
                               <label class="mr-5">
                                 <input name="priority" type="text" class="input-1">
                               </label>
                             </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Soporte
+                          </td>
+                          <td width="20"></td>
+                          <td class="text-left">
+                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
+                            <div v-else>
+                              <label class="mr-5 input-file">
+                                <i><b>Haz clic aquí</b> para cargar el soporte</i> 
+                              </label>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr v-if="user.core_role_id == '2'">
+                          <td colspan="3" class="text-center">
+                            <a href="" class="btn-save" v-if="process.summons != null">
+                              Reagendar
+                            </a>
+                            <a href="" class="btn-save" v-else>
+                              <span class="icon icon-table mx-1"></span>
+                              Guardar
+                            </a>                            
                           </td>
                         </tr>
                       </table>
@@ -114,7 +152,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
                     <span class="mx-4"></span>
-                    Evidencia de entrega de la citación
+                    Historial de citaciones
                     <i class="fa fa-plus-square"></i>
                   </b-button>
                 </b-card-header>
@@ -131,7 +169,12 @@
                             <div >
                               <table class="n-padding w-100 no-border" border="1">
                                 <thead>
-                                  <tr>
+                                  <tr v-if="user.core_role_id == '2'">
+                                    <td>Fecha de cita</td>
+                                    <td>Estado</td>
+                                    <td>Acciones</td>
+                                  </tr>
+                                  <tr v-else>
                                     <td>Archivo</td>
                                     <td>Cargado por</td>
                                     <td>Fecha</td>
@@ -139,7 +182,25 @@
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  <tr>
+                                  <tr v-if="user.core_role_id == '2'">
+                                    <td>8 Nov, 2020</td>
+                                    <td>Agendada</td>
+                                    <td class="text-center">
+                                      <a href="">
+                                        <span class="icon icon-table mx-1"></span>
+                                        <u>Evidencia</u>
+                                      </a>
+                                      <a href="">
+                                        <span class="icon icon-table mx-1 ml-3"></span>
+                                        <u>Cancelar</u>
+                                      </a>
+                                      <a href="">
+                                        <span class="icon icon-table mx-1 ml-3"></span>
+                                        <u>Reagendar</u>
+                                      </a>
+                                    </td>
+                                  </tr>
+                                  <tr v-else>
                                     <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
                                     <td>Sergio Bolaños</td>
                                     <td>8 Nov, 2020</td>
@@ -154,11 +215,6 @@
                                   </tr>
                                 </tbody>
                               </table>
-                            </div>
-                            <div class="text-center">
-                              <button class="btn add-to-list-2">
-                                Añadir evidencia
-                              </button>
                             </div>
                           </td>
                         </tr>
@@ -186,7 +242,7 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div >
+                            <div v-if="process.record != null">
                               <table class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
@@ -213,10 +269,27 @@
                                 </tbody>
                               </table>
                             </div>
-                            <div class="text-center">
-                              <button class="btn add-to-list-2">
-                                Añadir evidencia
-                              </button>
+                            <div v-else>
+                              <div v-if="user.core_role_id == '2'">
+                                <div class="border-gray ">
+                                  <div class="row">
+                                    <div class="col-md-6 pt-3">
+                                      <span class="icon icon-table mx-4 "></span>
+                                      ActaFirmada.pdf
+                                    </div>
+                                    <div class="col-md-6">
+                                      <div class="p-3">
+                                        <div class="input-file-2 text-gray font-size-12px">
+                                          Arrastra el acta de la diligencia o haz <span class="text-blue">click aquí</span>.
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nigún recurso de revisión para este proceso
+                              </div>
                             </div>
                           </td>
                         </tr>
@@ -317,11 +390,6 @@
                                 </tbody>
                               </table>
                             </div>
-                            <div class="text-center">
-                              <button class="btn add-to-list-2">
-                                Añadir evidencia
-                              </button>
-                            </div>
                           </td>
                         </tr>
                       </table>
@@ -329,14 +397,6 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <div class="alert alert-warning text-center mb-4" v-if="process.status == 4">
-                <div v-if="process.resource != null">
-                   Diego presentó un recurso de revisión, Relaciones Laborales enviara la respuesta al mismo en los próximos <span class="font-weight-bold">7 días</span>
-                </div>
-                <div v-else>
-                   La notificación de la sanción fue entregada, si en <span class="font-weight-bold">7 días</span> Diego no presenta un recurso de revisión, el Business Partner podrá generar la <span class="font-weight-bold">carta de ejecución de la sanción y cerrar el proceso.</span>
-                </div>
-              </div>
               <b-card no-body class="mb-4" v-if="process.status == 4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-6>
@@ -464,6 +524,24 @@
 
         </div>
         <div class="col-md-6 pt-3 border-left">
+          <div v-if="process.status == 2">
+            <div class="row">
+              <div class="col-md-4">
+                <h3>
+                  Entrevista
+                </h3>
+              </div>
+              <div class="col-md-8 text-right">
+                <p>Última actualización: 9 de Noviembre, 2020</p>
+              </div>
+            </div>
+            <div class="get-opinion" v-if="user.core_role_id == '2'">
+              <label>
+                <input type="checkbox">
+                Solicitar asesoría para las preguntas:
+              </label>
+            </div>
+          </div>
           <Editor></Editor>
         </div>
         <!-- .col -->

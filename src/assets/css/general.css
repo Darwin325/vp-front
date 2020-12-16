@@ -249,6 +249,48 @@
     padding: 5px 20px;
 }
 
+.processes .btn-save{
+    color: #1C3A4E;
+    text-decoration: underline;
+    font-size: 12px;
+}
+
+.processes .input-file{
+    font-size: 12px;
+}
+
+.processes .input-file b{
+    color: #1C3A4E;
+}
+
+.processes .input-file i{
+    color: #bbb;
+}
+
+.processes .input-file-2{
+    border: 0.5px dashed #888888;
+    padding: 30px 10px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.processes .get-opinion{
+    font-size: 16px;
+    color: #454545;
+    background-color: #DDE8EB;
+    border-radius: 4px;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+.processes .text-gray{
+    color: #BBB;
+}
+
+.processes .text-blue{
+    color: #454545;
+}
+
 .processes .font-size-12px{
     font-size: 12px;
 }
