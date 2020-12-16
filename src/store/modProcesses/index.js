@@ -2,10 +2,10 @@
 
 export default {
   namespaced: true,
-  state: { 
-    processes: [],   
+  state: {
+    processes: [],
     process: {
-      id: 1, // 0 or 1
+      id: 0, // 0 or 1
       status: 4, // 1, 2, 3, 4, 5
       summons: 1, //0 or null
       record: 1,  // 0 or null
@@ -16,12 +16,12 @@ export default {
     },
   },
   getters: {
-    
+
   },
   mutations: {
-    
+
   },
   actions: {
-    
+
   },
 }

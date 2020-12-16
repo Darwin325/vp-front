@@ -148,7 +148,7 @@
                                   <td colspan="3">
                                     <vue-bootstrap-typeahead
                                       class="typehead typehead-n-border typehead-relative"
-                                      placeholder="Selecciona un Business Partner"
+                                      placeholder="Busca un colaborador..."
                                       :data="[
                                         'Canada',
                                         'USA',
@@ -199,6 +199,22 @@
                   <b-card-body>
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
+                        <tr v-if="user.core_role_id == '2'">
+                          <td valign="top">
+                            Solicitar evidencia adicional
+                          </td>
+                          <td width="20"></td>
+                          <td class="text-left">
+                            <div class="form-group">
+                              <textarea
+                                class="form-control border-gray"
+                                rows="4"
+                                placeholder="Detalla el tipo de evidencia que necesitas..."
+                              ></textarea>
+                            </div>
+                            <p>Coordinador: Sergio Bolaños</p>
+                          </td>
+                        </tr>
                         <tr>
                           <td v-if="process.id == 0" valign="top">
                             Evidencias anexas al reporte
@@ -337,7 +353,7 @@
                                   <td>Juan David Pérez</td>
                                   <td>368293845</td>
                                   <td>Tocancipá</td>
-                                  <td >
+                                  <td>
                                     <router-link to="/process">
                                       <span class="icon icon-table mx-1"></span>
                                       Sin iniciar
@@ -405,6 +421,7 @@
           </div>
         </div>
         <div class="col-md-6 pt-3 border-left">
+          <div class="tab">Reporte</div>
           <Editor></Editor>
         </div>
         <!-- .col -->
@@ -448,4 +465,15 @@ export default {
 };
 </script>
 <style scoped>
+.tab {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 2px 20px;
+  margin-bottom: 5px;
+  width: 100px;
+  height: 28px;
+  background: rgba(28, 103, 118, 0.45);
+  border-radius: 5px 5px 0px 0px;
+}
 </style>
