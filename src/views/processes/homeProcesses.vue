@@ -403,7 +403,7 @@
               </div>
             </div>
           </div>
-          <StepProgress :step="3"></StepProgress>
+          <StepProgress :step="4"></StepProgress>
         </div>
         <div class="col-md-6 pt-3 border-left">
           <Editor></Editor>
