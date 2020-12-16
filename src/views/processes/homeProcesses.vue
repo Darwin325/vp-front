@@ -403,7 +403,6 @@
               </div>
             </div>
           </div>
-          <StepProgress :step="4"></StepProgress>
         </div>
         <div class="col-md-6 pt-3 border-left">
           <Editor></Editor>
@@ -420,7 +419,6 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import Editor from "@/components/general/Editor.vue";
-import StepProgress from "@/components/general/StepProgress";
 import { mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -429,7 +427,6 @@ export default {
   components: {
     MainBarMenu,
     Editor,
-    StepProgress,
   },
   data() {
     return {

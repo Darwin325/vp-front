@@ -36,7 +36,16 @@
           </div>
           <div class="title-status">
             <span class="font-weight-bold">Selecciona cada etapa</span> para ver su documentación
+            <div style="position: relative;">
+              <StepProgress :step="process.status"></StepProgress>
+            </div>
           </div>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
+          <br/>
           <template >
             <div class="accordion mx-auto" role="tablist">
               <b-card no-body class="mb-4" v-if="process.status == 1">
@@ -471,12 +480,14 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import Editor from "@/components/general/Editor.vue";
 import { mapState } from "vuex";
 import serverConfig from "./../../services/config";
+import StepProgress from "@/components/general/StepProgress";
 
 export default {
   name: "process",
   components: {
     MainBarMenu,
-    Editor
+    Editor,
+    StepProgress,
   },
   data() {
     return {
