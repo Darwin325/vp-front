@@ -14,6 +14,22 @@
     }
 }
 
+.btn-darkgreen-1 {
+    background: #779B49;
+    border-radius: 50px;
+    color: #ffffff;
+    font-size: 16px;
+    border: 0 none;
+    outline: none;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: none;
+        color: #ffffff;
+        background: darken(#779B49, 5);
+    }
+}
+
 .btn-white-1 {
     background: #ffffff;
     border-radius: 50px;
@@ -26,5 +42,20 @@
         text-decoration: none;
         color: #ffffff;
         background: darken(#1c3a4e, 5);
+    }
+}
+
+.btn-red-1 {
+    background: #ffffff;
+    border-radius: 50px;
+    color: red;
+    font-size: 14px;
+    //outline: none;
+    text-decoration: none;
+    border: 2px solid red;
+    &:hover {
+        text-decoration: none;
+        color: #ffffff;
+        background: darken(red, 5);
     }
 }

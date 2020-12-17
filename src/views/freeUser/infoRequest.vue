@@ -112,7 +112,7 @@
                     </div>
                     <div class="col-3 mb-md-0">
                      <p class="title-3 text-left">
-                        <a :href="serverPath+'/licensePDF/'+this.$route.params.id" target="_blank">                          
+                        <a :href="serverPath+'/licensePDF/'+this.$route.params.id" target="_blank">
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>|                        
@@ -124,7 +124,7 @@
                         >
                       </p>
                       <p class="title-3 text-left">
-                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id" target="_blank">                          
+                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id" target="_blank">
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>|                        
