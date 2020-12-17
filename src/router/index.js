@@ -229,7 +229,7 @@ const routes = [
    * Right Petition
    */
   {
-    path: '/rightpetition',
+    path: '/rightpetition/:id',
     name: 'rightpetition',
     component: RightPetition
   },

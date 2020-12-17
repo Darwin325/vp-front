@@ -16,6 +16,7 @@
                       type="file"
                       id="fileDocu"
                       @change="fileSelected"
+                      accept="application/pdf"
                       required
                     />
                     <span v-if="!nameFile">
@@ -258,21 +259,27 @@ export default {
       var formData = new FormData();
 
       const fileSelected = document.querySelector('#fileDocu');
-      formData.append("file", fileSelected.files[0]);
-      formData.append("filing_number", this.numSettled);
-      formData.append("category_id", this.ctgoria);
+      let extFile = fileSelected.files[0].name.split('.');
+      if(extFile[1].toString().toLowerCase() == 'pdf'){
+        formData.append("file", fileSelected.files[0]);
+        formData.append("filing_number", this.numSettled);
+        formData.append("category_id", this.ctgoria);
 
-      this.actSaveRightPetition(formData).then(() =>{
-        this.actGetRightPetition().then(() =>{
-          this.datatable.rows = [];
-          this.loadRows();
+        this.actSaveRightPetition(formData).then(() =>{
+          this.actGetRightPetition().then(() =>{
+            this.datatable.rows = [];
+            this.loadRows();
+          });
+          this.showModal("El derecho de petición se registró correctamente",0);
+        }).catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "Ocurrio un error al actualizar los datos: "+response;
         });
-        this.showModal("El derecho de petición se registró correctamente",0);
-      }).catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "Ocurrio un error al actualizar los datos: "+response;
-      });      
+      }
+      else{
+        this.showModal("El sistema solo acepta archivos .pdf",0);
+      }
     },
 
     loadRows(){      
