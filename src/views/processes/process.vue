@@ -54,7 +54,7 @@
                 La notificación de la sanción fue entregada, si en <span class="font-weight-bold">7 días</span> Diego no presenta un recurso de revisión, el Business Partner podrá generar la <span class="font-weight-bold">carta de ejecución de la sanción y cerrar el proceso.</span>
             </div>
           </div>
-          <div class="alert alert-warning text-center mb-4" v-if="process.status == 2 && user.core_role_id == '2'">
+          <div class="alert alert-warning text-center mb-4" v-if="process.status == 2 && user.core_role_id != '2'">
             <div>
                 Si necesitas ayuda para construir la entrevista puedes consultar el <b><u>reglamento de trabajo</u></b> o también el <b><u>repositorio de preguntas</u></b>
             </div>
@@ -270,7 +270,7 @@
                               </table>
                             </div>
                             <div v-else>
-                              <div v-if="user.core_role_id == '2'">
+                              <div v-if="user.core_role_id != '2'">
                                 <div class="border-gray ">
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
@@ -535,7 +535,7 @@
                 <p>Última actualización: 9 de Noviembre, 2020</p>
               </div>
             </div>
-            <div class="get-opinion" v-if="user.core_role_id == '2'">
+            <div class="get-opinion" v-if="user.core_role_id != '2'">
               <label>
                 <input type="checkbox">
                 Solicitar asesoría para las preguntas:
