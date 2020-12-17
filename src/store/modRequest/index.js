@@ -231,13 +231,29 @@ export default {
         return true;
     },
 
-    //Actualiza la informacion Solicitud 
-    actUpdateStateRequest: async ({
+    //Actualiza estado de la Solicitud 
+    /*actUpdateStateRequest: async ({
       commit
     }, data) => {
       let id = data[0];
       let status = data[1];
       let response = await ApiPermisos.updateStateRequest(id,status);
+      commit('errorMsj', response);
+      if (response.error) {
+        return response.error;        
+      }
+      else{
+        return response;
+      }
+    },*/
+
+    //Actualiza estado de la Solicitud 
+    actSetRequestStatus: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let status = data[1];
+      let response = await ApiPermisos.setRequestStatus(id,status);
       commit('errorMsj', response);
       if (response.error) {
         return response.error;        
@@ -462,7 +478,7 @@ export default {
     },
 
     //Solicita revision de una solicitud por Notificación
-    actRequestReview: async ({
+    /*actRequestReview: async ({
       commit
     }, id) => {
       let response = await ApiPermisos.requestReview(id);
@@ -473,7 +489,7 @@ export default {
       else{
         return response;
       }
-    },
+    },*/
 
     //Guarda observación del formato de ausentismo
     actSaveObsAbse: async ({

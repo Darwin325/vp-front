@@ -263,7 +263,7 @@
                                     :key="comment.id">
                                     <div class="row">                                      
                                       <div class="col-9 mb-md-0">
-                                        <p class="td5"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
+                                        <p class="p1"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
                                       </div>
                                       <div class="col-3 mb-md-0" align="right">
                                         <p class="p1">{{formatDateShow(comment.created_at)}}</p>
@@ -271,7 +271,7 @@
                                     </div>
                                     <div class="row">
                                       <div class="col-12 mb-md-0"  align="left">
-                                        <p class="td5">{{comment.text}}</p>
+                                        <p class="p1">{{comment.text}}</p>
                                         <img src="@/assets/images/icons/bar.svg">
                                       </div>
                                     </div>
@@ -281,21 +281,24 @@
                             </b-card-body>
                           </b-collapse>
                         </b-card>
-                        <div v-if="this.statusRequest === 'closed'"></div>
-                        <div v-else class="row">
-                          <div class="col-6 pt-5" align="center">
-                            <button type="button" class="btn btn-block btn-darkblue-1" v-on:click="validationRequest()">                            
-                            Solicitar revision
+                        <div class="row" v-show="this.statusRequest != 'canceled' && this.statusRequest != 'closed'">
+                          <div class="col-6 pt-5" align="center" v-if="this.statusRequest === 'review'">
+                            <button type="button" class="btn btn-block btn-white-1" v-on:click="cancelRequest()">                            
+                              Cancelar Permiso
                             </button>
                           </div>
-                          <div v-if="this.flagStatus > 0"></div>
-                          <div v-else class="col-6 pt-5" align="center">
+                          <div class="col-6 pt-5" align="center" v-else-if="this.statusRequest === 'pending'">
+                            <button type="button" class="btn btn-block btn-white-1" v-on:click="validationRequest()">                            
+                              Solicitar revision
+                            </button>
+                          </div>
+                          <div class="col-6 pt-5" align="center" v-if="this.flagStatus == 0">
                             <button type="button" class="btn btn-block btn-darkblue-1" v-on:click="validation()">
-                            <img class="img1" src="@/assets/images/icons/saveWhite.svg">
-                            Cerrar permiso
+                              <img class="img1" src="@/assets/images/icons/saveWhite.svg">
+                              Cerrar permiso
                             </button>
                           </div>
-                        </div>
+                        </div>                        
                       </div>
                 </form>
               </div>
@@ -465,10 +468,11 @@ export default {
     ...mapActions("modRequest", [
       "actGetRequest",
       "actSaveComments",
-      "actUpdateStateRequest",
+      //"actUpdateStateRequest",
       "actUpdateRequestTkts",
-      "actRequestReview",
+      //"actRequestReview",
       "actGetSettings",
+      "actSetRequestStatus",
     ]),    
     updateComment(){
       if(this.comentario){
@@ -508,7 +512,7 @@ export default {
       let data = [];
       data[0] = this.$route.params.id;
       data[1] = {'status': status};
-      this.actUpdateStateRequest(data).then(() =>{       
+      this.actSetRequestStatus(data).then(() =>{
                   this.showModal('La solicitud quedó actualizada con exito.',1);
                 }).catch(() => {
                   this.error.flag = true;
@@ -549,7 +553,7 @@ export default {
         this.filas.push({
           "id": i, 
           "Colaboradores": this.request.data.license.license_employees[i].core_employee.name,
-          "Origen": this.request.data.license.license_employees[i].ticket.origin,
+          "Origen": this.request.data.license.license_employees[i].ticket.origin_city.name,
           "Tiquetes": this.request.data.license.license_employees[i].ticket_id,          
           "estado": this.request.data.license.license_employees[i].ticket.status,
           "archivo": this.request.data.license.license_employees[i].ticket.image
@@ -654,7 +658,30 @@ export default {
         })
         .then(value => {          
           if(value == true){
-            this.actRequestReview(this.$route.params.id);
+            this.updateState('review');
+          }
+        })
+        .catch(err => {
+          console.log(err);
+        })
+    },
+
+    cancelRequest(){            
+      this.$bvModal.msgBoxConfirm('Se cancelará esta Solicitud. ¿Desea continuar?',
+        {
+          title: 'Atención al mensaje:',
+          size: 'lg',
+          buttonSize: 'lg',
+          okVariant: 'danger',
+          okTitle: 'CONTINUAR',
+          cancelTitle: 'CANCELAR',
+          footerClass: 'p-2',
+          hideHeaderClose: false,
+          centered: true
+        })
+        .then(value => {          
+          if(value == true){
+            this.updateState('canceled');
           }
         })
         .catch(err => {

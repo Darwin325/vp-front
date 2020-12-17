@@ -404,11 +404,15 @@ export default {
         
         for(let j=0; j<this.demands.data[i].license_employees.length; j++){          
           if(this.demands.data[i].license_employees[j].ticket.status == "pending"){
-            statusTikets[i] = {
-              icon: "circle-clock",
-              text: "Pendiente",
-            }
-            cont = 1;
+            for(let l=0; l<this.demands.data[i].license_employees[j].days.length; l++){
+              if(this.demands.data[i].license_employees[j].days[l].status != "rejected"){
+                statusTikets[i] = {
+                  icon: "circle-clock",
+                  text: "Pendiente",
+                }
+                cont = 1;
+              }
+            }            
           }
         }
         if(cont == 0){        
@@ -427,6 +431,18 @@ export default {
           statusRequest[i] = {
             icon: "circle-clock",
             text: "Pendiente",
+          }
+        }
+        if(this.demands.data[i].status == "review"){
+          statusRequest[i] = {
+            icon: "eye",
+            text: "En revisión",
+          }
+        }
+        if(this.demands.data[i].status == "canceled"){
+          statusRequest[i] = {
+            icon: "deny",
+            text: "Cancelado",
           }
         }
       }
@@ -459,14 +475,16 @@ export default {
     funcion(row) {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
-      if(this.user.core_role_id === 1){ // Rol Solicitante
-        this.$router.push({ path: '/consulrequest/'+row.id })
-      }
-      if(this.user.core_role_id === 2 || this.user.core_role_id === 7 || this.user.core_role_id === 4){ // Rol RRLL Tiquetes
-        this.$router.push({ path: '/approverTks/'+row.id })
-      }
-      if(this.user.core_role_id === 3){ // Rol aprobador solicitud
-        this.$router.push({ path: '/approverSol/'+row.id })
+      if(row.status.text != 'Cancelado'){
+        if(this.user.core_role_id === 1){ // Rol Solicitante
+          this.$router.push({ path: '/consulrequest/'+row.id })
+        }
+        if(this.user.core_role_id === 2 || this.user.core_role_id === 7 || this.user.core_role_id === 4){ // Rol RRLL Tiquetes
+          this.$router.push({ path: '/approverTks/'+row.id })
+        }
+        if(this.user.core_role_id === 3){ // Rol aprobador solicitud
+          this.$router.push({ path: '/approverSol/'+row.id })
+        }
       }
     },
 

@@ -19,7 +19,7 @@ const uri = {
   getRequestFreeUri: '/licLicense/letter',
   getOnboardingUri: '/onBoardings',
   getDashboardUri: '/licStats',
-  updateStateRequestUri: '/licLicense/licenseStatus',
+  //updateStateRequestUri: '/licLicense/licenseStatus',
   getFilterAdvUri: '/licLicense',
   getApproverSggsted: '/suggestedApprovers',
   getLaborUnionsUri: '/laborUnions',
@@ -40,14 +40,16 @@ const uri = {
   getModalsUri: '/modals',
   getNotificationsUri: '/notifications',
   updateReadNtftnUri: '/licLicense/view',
-  requestReviewUri: '/licLicense/requestReview',
+  //requestReviewUri: '/licLicense/requestReview',
   saveObsAbseUri: '/absenteeism',
   getCitiesUri: '/cities',
   getStatesUri: '/departments',
   getCountriesUri: '/countries',
   checkHolidayUri: '/holidays/verify',
   getCategoriesUri: '/prCategories',
-  saveRightPetitionUri: '/petitionRights'
+  saveRightPetitionUri: '/petitionRights',
+  getResponsiblesUri: '/coreEmployeesFilter?param=core_role_id&key=8',
+  setRequestStatusUri: '/licLicense/status'
 }
 
 //all services of Permisos
@@ -145,9 +147,13 @@ export default {
     return await AxiosPermisos.get(uri.getDashboardUri+"/"+anno+"/"+id_labor_union, true);
   },
 
-  updateStateRequest: async (id,status) => {
+  /*updateStateRequest: async (id,status) => {
     return await AxiosPermisos.post(uri.updateStateRequestUri+'/'+id, true, status);
-  },
+  },*/
+
+  setRequestStatus: async (id,status) => {
+    return await AxiosPermisos.post(uri.setRequestStatusUri+'/'+id, true, status);
+  },  
 
   updateRequestTkts: async (id,data) => {
     return await AxiosPermisos.patch(uri.saveRequestUri+'/'+id, true, data);
@@ -224,9 +230,9 @@ export default {
     return await AxiosPermisos.get(uri.updateReadNtftnUri+'/'+id+'/'+cc, {});
   },
 
-  requestReview: async (id) => {   
+  /*requestReview: async (id) => {   
     return await AxiosPermisos.get(uri.requestReviewUri+'/'+id, true);
-  },
+  },*/
   
   saveObsAbse: async (data) => {
     return await AxiosPermisos.post(uri.saveObsAbseUri, {}, data);
@@ -308,13 +314,13 @@ export default {
   },
 
 
-/* 
+  /* 
    *
    * DERECHOS DE PETICION
    *
    */
 
-/* 
+  /* 
    *
    * RADICADOR
    *
@@ -329,5 +335,19 @@ export default {
 
   getRightPetition: async () => {
     return await AxiosPermisos.get(uri.saveRightPetitionUri, true);
+  },
+
+  /* 
+   *
+   * RESPONSABLE
+   *
+   */
+
+  getInfoRP: async (id) => {
+    return await AxiosPermisos.get(uri.saveRightPetitionUri+'/'+id, true);
+  },
+  
+  getResponsibles: async () => {
+    return await AxiosPermisos.get(uri.getResponsiblesUri, true);
   },
 }

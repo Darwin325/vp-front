@@ -398,7 +398,7 @@ export default {
         this.filas.push({
           "id": i, 
           "Colaboradores": this.request.data.license.license_employees[i].core_employee.name,
-          "Origen": this.request.data.license.license_employees[i].ticket.origin,
+          "Origen": this.request.data.license.license_employees[i].ticket.origin_city.name,
           "Tiquetes": this.request.data.license.license_employees[i].ticket_id,
           "estado": this.request.data.license.license_employees[i].ticket.status, // == 'approved') ? 'Aprobado' : (this.request.data.license.license_employees[i].ticket.status == 'rejected') ? 'Rechazado' : 'Pendiente',
           "archivo": this.request.data.license.license_employees[i].ticket.image

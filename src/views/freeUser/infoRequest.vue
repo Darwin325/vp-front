@@ -139,7 +139,7 @@
                         <a :href="serverPath+'/'+this.tktFile" target="_blank">
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
-                        </a>
+                        </a>|
                           <img class="logoImg" width="15" height="15" src="@/assets/images/icons/mail.svg">
                           <input
                             v-model="tickets"

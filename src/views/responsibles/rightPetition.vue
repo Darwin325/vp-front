@@ -5,7 +5,7 @@
       <!--HeadingUser /-->      
       <div class="page-rightpetition py-0">
         <div class="container">
-          <p class="title-1 mb-0 mt-0">DERECHO DE PETICIÓN - DP0012 </p>
+          <p class="title-1 mb-0 mt-0">DERECHO DE PETICIÓN - {{this.$route.params.id}} </p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="cont-rightpetition-text d-flex flex-column justify-content-around mt-0 mt-md-0">
@@ -20,9 +20,9 @@
                           <thead>
                             <tr>
                               <th class="td1">INFORMACIÓN:</th>                                
-                              <th class="td2">Radicado 79854169 </th>
-                              <th class="td2">12/11/2020</th>
-                              <th class="td2">Cervecería Tocancipá</th>
+                              <th class="td2">Radicado {{this.infoRPl.filing_number}} </th>
+                              <th class="td2">{{this.infoRPl.created_at.substring(0,10)}}</th>
+                              <th class="td2">{{this.infoRPl.uploader.site.city.name}}</th>
                             </tr>
                           </thead>
                         </table>
@@ -122,11 +122,23 @@
                                   </div>
                                   <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Clasificación</b></label>
                                   <div class="col-sm-8 mt-3">
-                                    <input type="text" required class="form-control" id="inputCla" placeholder="">
+                                    <b-form-select 
+                                      v-model="categoria"  
+                                      :options="opcionCategoria" 
+                                      size="lg" 
+                                      class="mt-0"
+                                      >
+                                    </b-form-select>
                                   </div>
                                   <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Responsable</b></label>
                                   <div class="col-sm-8 mt-3">
-                                    <input type="text" required class="form-control" id="inputRes" placeholder="Quién debe responder...">
+                                    <b-form-select 
+                                      v-model="responsable"  
+                                      :options="opcionResponsable" 
+                                      size="lg" 
+                                      class="mt-0"
+                                      >
+                                    </b-form-select>
                                   </div>
                                   <label for="inputDes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Descripcion*</b></label>
                                   <div class="col-sm-8 mt-3">
@@ -335,7 +347,7 @@
                           :show.sync="show"
                           >
                           <b>
-                            Quedan 7 días
+                            Quedan {{diffDate}} días
                           </b>
                         </b-tooltip>
                       </div>
@@ -362,6 +374,7 @@
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+              <iframe width="100%" height="100%" id="pdf-iframe" :src="serverPath+'/'+infoRPl.file"></iframe>
               <!--TemplateLetter 
                 :key="keyComponent"
                 :id = "this.$route.params.id"
@@ -381,7 +394,7 @@
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-import { mapState } from "vuex";
+import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -392,7 +405,7 @@ export default {
   },
   data() {
     return {
-      serverPath: serverConfig.permisosURL,
+      serverPath: serverConfig.permisosURL,      
       error: {
         flag: false,
         class: "", //is-invalid
@@ -403,6 +416,11 @@ export default {
         class: "", //is-valid
         message: "",
       },
+      infoRPl: [],
+      responsable: '',
+      opcionResponsable: [],
+      categoria: '',
+      opcionCategoria: [],
       msjModal: "",
       flagPath: false,
       stateProcess: 0,
@@ -410,11 +428,55 @@ export default {
       show: true,
     };
   },
+  beforeMount() {
+    this.actGetInfoRP(this.$route.params.id).then(() =>{
+      this.infoRPl = this.infoRP.data;
+      this.actGetCategories().then(() =>{
+        this.categories.data.forEach(r => {
+          this.opcionCategoria.push({
+            'value': r.id,
+            'text': r.name
+          });
+        });
+        let categoriaTMP = this.opcionCategoria.find(c => c.value === this.infoRPl.category_id);
+        this.categoria = categoriaTMP.value;
+      });
+    });
+    
+    this.actGetResponsibles().then(() =>{
+      this.responsibles.data.forEach(r => {
+        this.opcionResponsable.push({
+          'value': r.id,
+          'text': r.name
+        });
+      });
+    });
+  },
   computed: {
-    ...mapState("modCore", ["user"]),    
+    ...mapState("modCore", ["user"]),
+    ...mapState("modSettle", ["categories"]),
+    ...mapState("modRightPetition", [
+      "infoRP",
+      "responsibles",
+    ]),
+
+    diffDate: function(){
+      let currentDay = new Date();
+      let fechaInitial = new Date(this.infoRPl.created_at);
+      fechaInitial.setDate(fechaInitial.getDate() + 15);
+      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
+      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
+    },
   },
   methods:{
-    
+    ...mapActions("modRightPetition", [
+      "actGetInfoRP",
+      "actGetResponsibles",
+    ]),
+    ...mapActions("modSettle", [
+      "actGetCategories",
+    ]),
+
     formatDateShow(date){
       var d = new Date(date);
       var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
