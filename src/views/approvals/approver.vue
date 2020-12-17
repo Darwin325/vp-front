@@ -244,9 +244,8 @@
                           <div class="row">
                             <div class="col-6 pt-0" align="center">
                             <router-link to="/solicitudes">  
-                              <button class="btn btn-outline-dark rounded-pill">
-                                  
-                                &lt;&lt;-- Volver
+                              <button class="btn btn-block btn-white-1">                                  
+                                Volver
                               </button>
                             </router-link>
                           </div>

@@ -218,8 +218,8 @@ export default {
     },
 
     funcion(row) {
-      alert(JSON.stringify(row));
-      //this.cont = this.faqDetail.findIndex(faq => faq.id === row.id);
+      //alert(JSON.stringify(row));
+      this.$router.push({ path: '/rightPetition/'+row.id })
     },
 
     showModal(msj,flag) { 

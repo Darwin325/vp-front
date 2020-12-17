@@ -147,14 +147,16 @@ export default {
   beforeMount() {    
     this.actGetRequestsFree({cc: this.$route.params.cc}).then(() =>{                  
                   if(this.requestsFree.data){                    
-                    for(let i=this.requestsFree.data.length-1; i >= 0; i--){                      
-                      this.filas.push({
-                        "idSol": this.requestsFree.data[i].license_id,
-                        "fechaSol": this.requestsFree.data[i].date.substring(0,10),
-                        "fechaPer": this.requestsFree.data[i].license_dates,
-                        "estado": (this.requestsFree.data[i].status=="closed") ? "Cerrado": "Pendiente",
-                        "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Solicitados':'No'
-                      });
+                    for(let i=this.requestsFree.data.length-1; i >= 0; i--){    
+                      if(this.requestsFree.data[i].status == 'closed'){
+                        this.filas.push({
+                          "idSol": this.requestsFree.data[i].license_id,
+                          "fechaSol": this.requestsFree.data[i].date.substring(0,10),
+                          "fechaPer": this.requestsFree.data[i].license_dates,
+                          "estado": (this.requestsFree.data[i].status=="closed") ? "Cerrado": "Pendiente",
+                          "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Solicitados':'No'
+                        });
+                      }
                     }
                     this.name = this.requestsFree.data[0].core_employee.name;
                   }
