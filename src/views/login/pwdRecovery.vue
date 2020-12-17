@@ -32,6 +32,32 @@
             autocomplete="off"            
           />
         </div>
+        <div class="form-group text-left">
+          <div class="form-check form-check-inline">
+            <input
+              type="checkbox"
+              v-model="tratamiento"
+              class="form-control"
+              id="tratamiento"
+              required
+              autocomplete="off"            
+            />
+            <label class="form-check-label" for="tratamiento">Tratamiento de datos</label>
+          </div>
+        </div>
+        <div class="form-group text-left">
+          <div class="form-check form-check-inline">
+            <input
+              type="checkbox"
+              v-model="politica"
+              class="form-control"
+              id="privacidad"
+              required
+              autocomplete="off"            
+            />
+            <label class="form-check-label" for="privacidad">Politica de privacidad</label>
+          </div>
+        </div>
         <button
           type="submit"
           class="mt-5 btn btn-block btn-darkblue-1">
@@ -85,6 +111,8 @@ export default {
       },
       pwd: '',
       pwd2: '',
+      tratamiento: '',
+      politica: ''
     }
   },
   components: {},

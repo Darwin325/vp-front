@@ -1,8 +1,13 @@
 <template>
   <div id="page-letter-request" class="d-flex">
     <div class="layout-content container-fluid d-flex">
-      <!--HeadingUser  h-100 scrollable flex-shrink-0" style="max-height: 85vh/-->
+      <!--HeadingUser  h-100 scrollable flex-shrink-0" style="max-height: 85vh/-->      
       <div class="page-letter-request py-0">
+        <div class="row">
+          <div class="col-12 text-right">
+            
+          </div>
+        </div>
         <div class="container" style="border:1px solid #cecece;">
           <b-tabs content-class="mt-3">
             <b-tab title="Permiso">
@@ -170,6 +175,17 @@
                 </div>
             </div>
             </b-tab>
+            <template #tabs-end>
+              <li v-show="solStatus == 'closed'" role="presentation" class="nav-item align-self-center p4">
+                  Descargar PDFs:
+                <a :href="serverPath+'/licensePDF/'+id" target="_blank" style="text-decoration: underline;">
+                  Permiso
+                </a> - 
+                <a :href="serverPath+'/approvalPDF/'+id" target="_blank" style="text-decoration: underline;">
+                  Respuesta
+                </a>
+              </li>
+            </template>
           </b-tabs>
         </div>
       <!-- .layout-content -->
@@ -215,6 +231,7 @@ export default {
           name: '',
         },
       },
+      solStatus: '',
       laborUnion: "",
       bpCity: "",      
       bpSociety: [],
@@ -247,6 +264,7 @@ export default {
                   this.laborUnion = this.request.data.license.labor_union;
                   this.tiquetes = this.request.data.license.tickets;
                   this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination_city_name;
+                  this.solStatus = this.request.data.license.status;
                   this.loadInfoDates();
                     
                 }).catch((response) => {
@@ -341,7 +359,7 @@ export default {
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-.page-letter-request {
+.page-letter-request {  
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -361,6 +379,16 @@ export default {
     font-size: 12px;
     line-height: 18px;
     color: #454545;
+  }
+  .p4 {
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 10px;
+    line-height: 14px;
+    padding: 1%;
+    //text-decoration: underline;
   }
 
   img {

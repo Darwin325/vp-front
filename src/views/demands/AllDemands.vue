@@ -402,6 +402,7 @@ export default {
       for(let i=0; i<this.demands.data.length; i++){
         let cont = 0;
         
+        // Tiquetes
         for(let j=0; j<this.demands.data[i].license_employees.length; j++){          
           if(this.demands.data[i].license_employees[j].ticket.status == "pending"){
             for(let l=0; l<this.demands.data[i].license_employees[j].days.length; l++){
@@ -421,6 +422,8 @@ export default {
             text: "Gestionado",
           }
         }
+
+        //Estado solicitud
         if(this.demands.data[i].status == "closed"){
           statusRequest[i] = {
             icon: "circle-check",
