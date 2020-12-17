@@ -6,7 +6,7 @@
       <div class="page-consulRequest py-3">
         <div class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
-          <p class="title-2 mb-0">Estado:   {{this.estadoSolicitud}}</p>
+          <p class="title-2 mb-0">Estado:   <b>{{this.estadoSolicitud}}</b></p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="cont-consulRequest-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
@@ -283,7 +283,7 @@
                         </b-card>
                         <div class="row" v-show="this.statusRequest != 'canceled' && this.statusRequest != 'closed'">
                           <div class="col-6 pt-5" align="center" v-if="this.statusRequest === 'review'">
-                            <button type="button" class="btn btn-block btn-white-1" v-on:click="cancelRequest()">                            
+                            <button type="button" class="btn btn-block btn-red-1" v-on:click="cancelRequest()">                            
                               Cancelar Permiso
                             </button>
                           </div>
@@ -293,12 +293,12 @@
                             </button>
                           </div>
                           <div class="col-6 pt-5" align="center" v-if="this.flagStatus == 0">
-                            <button type="button" class="btn btn-block btn-darkblue-1" v-on:click="validation()">
+                            <button type="button" class="btn btn-block btn-darkgreen-1" v-on:click="validation()">
                               <img class="img1" src="@/assets/images/icons/saveWhite.svg">
-                              Cerrar permiso
+                              Aceptar permiso
                             </button>
                           </div>
-                        </div>                        
+                        </div>
                       </div>
                 </form>
               </div>
