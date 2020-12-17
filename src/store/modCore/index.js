@@ -142,7 +142,7 @@ export default {
       commit
     }, data) => {      
       let response = await ApiPermisos.savePwdNew(data);
-      console.log("response: "+JSON.stringify(response));
+      //console.log("response: "+JSON.stringify(response));
       if (response.error) {
         commit('errorMsj', response);
         return response.error;

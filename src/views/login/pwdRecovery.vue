@@ -32,30 +32,46 @@
             autocomplete="off"            
           />
         </div>
-        <div class="form-group text-left">
-          <div class="form-check form-check-inline">
+        <div class="row">
+          <div class="col-1 text-right">
             <input
               type="checkbox"
               v-model="tratamiento"
               class="form-control"
               id="tratamiento"
+              autocomplete="off"
               required
-              autocomplete="off"            
             />
-            <label class="form-check-label" for="tratamiento">Tratamiento de datos</label>
+          </div>
+          <div class="col-10 text-left pl-0">
+            <label class="form-check-label" for="tratamiento">
+              <p class="title2">Tratamiento de datos
+              <b-button v-b-modal.modal-1 class="btn btn-outline-light">
+                ver
+              </b-button>
+              </p>
+            </label>
           </div>
         </div>
-        <div class="form-group text-left">
-          <div class="form-check form-check-inline">
+        <div class="row">
+          <div class="col-1">
             <input
               type="checkbox"
               v-model="politica"
               class="form-control"
               id="privacidad"
+              autocomplete="off"
               required
-              autocomplete="off"            
             />
-            <label class="form-check-label" for="privacidad">Politica de privacidad</label>
+          </div>
+          <div class="col-10 text-left pl-0">
+            <label for="privacidad">
+              <p class="title2">Politica de privacidad
+                <b-button v-b-modal.modal-2 class="btn btn-outline-light"> 
+                  ver
+                </b-button>
+              </p>
+            </label>
           </div>
         </div>
         <button
@@ -72,6 +88,22 @@
         </button>
       </router-link>
       <div>
+        <b-modal id="modal-1" title="Politica de tratamiento de datos" size="xl">
+          <b-img
+            fluid 
+            alt="Responsive image"
+            :src="serverPath+'/docs/data_treatment.pdf'"
+          >
+          </b-img>
+        </b-modal>
+        <b-modal id="modal-2" title="Politica de privacidad de datos" size="xl">
+          <b-img
+            fluid 
+            alt="Responsive image"
+            :src="serverPath+'/docs/privacy_policy.pdf'"
+          >
+          </b-img>
+        </b-modal>
         <b-modal 
           ref="my-modal" 
           hide-footer 
@@ -128,7 +160,9 @@ export default {
         if(this.pwd.length > 7){
           
           let data = {
-            'new_password': this.pwd
+            'new_password': this.pwd,
+            'data_treatment': 1,
+            'privacy_policy': 1
           }
 
           let response = await this.actPwdNew(data);
