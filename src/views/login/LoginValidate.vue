@@ -82,10 +82,10 @@ export default {
         this.error.message = "Los datos ingresados no son correctos";
       } 
       else{
-        if(this.user.new_pass === 0){
+        if(this.user.new_pass === 1){
           this.$router.push({ path: "/pwdrecovery" });
         }
-        if(this.user.new_pass === 1){
+        if(this.user.new_pass === 0){
           this.$router.push({ path: "/on-boarding" });
         }
       }

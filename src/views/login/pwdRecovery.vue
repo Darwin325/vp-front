@@ -8,7 +8,7 @@
       </div>
       <p class="title text-center mb-3"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
       <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
-      <form @submit="validatePwd" onsubmit="return false" class="recovery-form w-100">
+      <form @submit="validatePwd" onsubmit="return false" class="recovery-form w-75">
         <div class="form-group mb-3 text-left">
           <label for="inputCedula">Nueva contraseña</label>
           <input
@@ -67,7 +67,7 @@
       <router-link to="/">
         <button
           type="button"
-          class="mt-5 btn btn-block btn-darkblue-1">
+          class="mt-5 btn btn-block btn-white-1">
           Cancelar
         </button>
       </router-link>
