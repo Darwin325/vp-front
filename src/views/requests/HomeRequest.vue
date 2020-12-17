@@ -111,7 +111,7 @@
                                       required
                                       @input="unDiaPermisoF"
                                       >
-                                    </b-form-datepicker>                          
+                                    </b-form-datepicker>
                                   </div>
                                   <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
                                     <b-form-datepicker
