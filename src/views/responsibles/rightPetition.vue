@@ -107,47 +107,104 @@
                             
                             <!--b-collapse v-show="stateProcess == 0" id="accordion-1" visible accordion="my-accordion" role="tabpanel"-->
                               <b-card-body v-show="stateProcess == 0">
-                                <div class="form-group row">
-                                  <label for="inputName" class="col-sm-4 col-form-label p1 text-right mt-0"><b>Nombre solicitante*</b></label>
-                                  <div class="col-sm-8 mt-1">
-                                    <input type="text" required class="form-control" id="inputName" placeholder="Escribe el nombre del solicitante">
+                                <form 
+                                  @submit="saveInfoRP"
+                                  onsubmit="return false"
+                                >
+                                  <div class="form-group row">
+                                    <label for="inputDate" class="col-sm-4 col-form-label p1 text-right mt-0">
+                                      <b>Fecha recepción*</b></label>
+                                    <div class="col-sm-8 mt-1">
+                                      <b-form-datepicker
+                                        v-model="fecha" 
+                                        class="mb-2"
+                                        :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
+                                        placeholder="AAAA-DD-MM"
+                                        required
+                                        >
+                                      </b-form-datepicker>
+                                    </div>
+                                    <label for="inputName" class="col-sm-4 col-form-label p1 text-right mt-0">
+                                      <b>Nombre solicitante*</b></label>
+                                    <div class="col-sm-8 mt-1">
+                                      <input type="text" 
+                                        v-model="nombreSol"
+                                        required class="form-control" id="inputName" 
+                                        placeholder="Escribe el nombre del solicitante">
+                                    </div>
+                                    <label for="inputPassword" class="col-sm-4 col-form-label p1 text-right mt-2">
+                                      <b>ID solicitante*</b></label>
+                                    <div class="col-sm-8 mt-3">
+                                      <input type="number" 
+                                        v-model="idSol"
+                                        required class="form-control" id="inputPassword" 
+                                        placeholder="Escribe el nit o cédula del solicitante">
+                                    </div>
+                                    <label for="inputBene" class="col-sm-4 col-form-label p1 text-right mt-1">
+                                      <b>Beneficiario de la petición</b></label>
+                                    <div class="col-sm-8 mt-3">
+                                      <input type="text" 
+                                        v-model="Bene"
+                                        class="form-control" id="inputBene" 
+                                        placeholder="Escribe el nombre del beneficiario">
+                                    </div>
+                                    <label for="inputIdBene" class="col-sm-4 col-form-label p1 text-right mt-1">
+                                      <b>ID Beneficiario</b></label>
+                                    <div class="col-sm-8 mt-3">
+                                      <input type="number" 
+                                        v-model="idBene"
+                                        class="form-control" id="inputIdBene" 
+                                        placeholder="Escribe el nombre del beneficiario">
+                                    </div>
+                                    <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
+                                      <b>Categoría</b></label>
+                                    <div class="col-sm-8 mt-3">
+                                      <b-form-select 
+                                        v-model="categoria"  
+                                        :options="opcionCategoria" 
+                                        size="lg" 
+                                        class="mt-0"
+                                        @change="subcategorias"
+                                        >
+                                      </b-form-select>
+                                    </div>
+                                    <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
+                                      <b>Subcategoría*</b></label>
+                                    <div class="col-sm-8 mt-3">
+                                      <b-form-select 
+                                        v-model="subcategoria"  
+                                        :options="opcionSubcategoria" 
+                                        size="lg" 
+                                        class="mt-0"
+                                        required
+                                        >
+                                      </b-form-select>
+                                    </div>
+                                    <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Responsable</b></label>
+                                    <div class="col-sm-8 mt-3">
+                                      <b-form-select 
+                                        v-model="responsable"  
+                                        :options="opcionResponsable" 
+                                        size="lg" 
+                                        class="mt-0"
+                                        >
+                                      </b-form-select>
+                                    </div>
+                                    <label for="inputDes" class="col-sm-4 col-form-label p1 text-right mt-2">
+                                      <b>Descripcion*</b></label>
+                                    <div class="col-sm-8 mt-3">
+                                      <textarea 
+                                        v-model="descripcion"  
+                                        class="form-control" 
+                                        id="inputDes" rows="3" required></textarea>
+                                    </div>
+                                    <div class="col-sm-12 mt-4 mb-0 text-center">
+                                      <button type="submit" class="btn btn-outline-light">
+                                        <p class="p1" style="text-decoration: underline;">Guardar</p>
+                                      </button>
+                                    </div>
                                   </div>
-                                  <label for="inputPassword" class="col-sm-4 col-form-label p1 text-right mt-2"><b>ID solicitante*</b></label>
-                                  <div class="col-sm-8 mt-3">
-                                    <input type="text" required class="form-control" id="inputPassword" placeholder="Escribe el nit o cédula del solicitante">
-                                  </div>
-                                  <label for="inputBene" class="col-sm-4 col-form-label p1 text-right mt-1"><b>Beneficiario de la petición</b></label>
-                                  <div class="col-sm-8 mt-3">
-                                    <input type="text" required class="form-control" id="inputBene" placeholder="Escribe el nit o cédula del beneficiario">
-                                  </div>
-                                  <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Clasificación</b></label>
-                                  <div class="col-sm-8 mt-3">
-                                    <b-form-select 
-                                      v-model="categoria"  
-                                      :options="opcionCategoria" 
-                                      size="lg" 
-                                      class="mt-0"
-                                      >
-                                    </b-form-select>
-                                  </div>
-                                  <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Responsable</b></label>
-                                  <div class="col-sm-8 mt-3">
-                                    <b-form-select 
-                                      v-model="responsable"  
-                                      :options="opcionResponsable" 
-                                      size="lg" 
-                                      class="mt-0"
-                                      >
-                                    </b-form-select>
-                                  </div>
-                                  <label for="inputDes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Descripcion*</b></label>
-                                  <div class="col-sm-8 mt-3">
-                                    <textarea class="form-control" id="inputDes" rows="3"></textarea>
-                                  </div>
-                                  <div class="col-sm-12 mt-4 mb-0 text-center" style="text-decoration: underline;">
-                                    <p class="p1">Guardar</p>
-                                  </div>
-                                </div>
+                                </form>
                               </b-card-body>
                             <!--/b-collapse-->
 
@@ -416,11 +473,19 @@ export default {
         class: "", //is-valid
         message: "",
       },
+      fecha: '',
+      nombreSol: '',
+      idSol: '',
+      Bene: '',
+      idBene: '',
+      descripcion: '',
       infoRPl: [],
       responsable: '',
       opcionResponsable: [],
       categoria: '',
       opcionCategoria: [],
+      subcategoria: '',
+      opcionSubcategoria: [],
       msjModal: "",
       flagPath: false,
       stateProcess: 0,
@@ -437,9 +502,22 @@ export default {
             'value': r.id,
             'text': r.name
           });
+          //alert(JSON.stringify(r.pr_subcategories));          
+          r.pr_subcategories.forEach(s => {
+            //alert(s)
+            if(s.pr_category_id == this.infoRPl.subcategory_id){
+              this.opcionSubcategoria.push({
+                'value': s.id,
+                'text': s.name
+              });
+              this.categoria = r.id;
+              this.subcategoria = this.infoRPl.subcategory_id;
+            }
+          });
         });
-        let categoriaTMP = this.opcionCategoria.find(c => c.value === this.infoRPl.category_id);
-        this.categoria = categoriaTMP.value;
+
+        //let categoriaTMP = this.opcionCategoria.find(c => c.value === this.infoRPl.category_id);
+        //this.categoria = categoriaTMP.value;
       });
     });
     
@@ -458,7 +536,7 @@ export default {
     ...mapState("modRightPetition", [
       "infoRP",
       "responsibles",
-    ]),
+    ]),    
 
     diffDate: function(){
       let currentDay = new Date();
@@ -472,10 +550,42 @@ export default {
     ...mapActions("modRightPetition", [
       "actGetInfoRP",
       "actGetResponsibles",
+      "actSaveInfoRP",
     ]),
     ...mapActions("modSettle", [
       "actGetCategories",
     ]),
+
+    subcategorias(){
+      this.opcionSubcategoria = [];
+      this.subcategoria = '';
+      this.categories.data.forEach(r => {          
+          if(r.id == this.categoria){
+            r.pr_subcategories.forEach(s => {
+              this.opcionSubcategoria.push({
+                'value': s.id,
+                'text': s.name
+              });
+            });
+          }
+        });
+    },
+
+    saveInfoRP(){
+      /*let data = [];
+      data[0] = this.$route.params.id;      
+
+      data[1] = {
+        //fecha:
+        'petitioner_name': this.nombreSol,
+        'petitioner_document': idSol,        
+        'beneficiary_name': this.Bene,
+        'beneficiary_document': this.idBene,
+        'description': this.descripcion,
+        'responsible_id': this.responsable,
+        'subcategory_id': this.subcategoria,
+      }*/
+    },
 
     formatDateShow(date){
       var d = new Date(date);

@@ -116,11 +116,11 @@
                                   <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
                                     <b-form-datepicker
                                       :min="minDate"
-                                      v-model="fechaFin" 
+                                      v-model="fechaFin"
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
                                       placeholder="AAAA-DD-MM">
-                                      </b-form-datepicker>
+                                    </b-form-datepicker>
                                   </div>
                                   <div v-show="unDiaPermiso && societyHour === true" class="col-4 ml-0 mb-md-5">                                    
                                     <b-form-timepicker
@@ -150,27 +150,6 @@
                                     required>
                                   </div>
                                 </div>
-                                
-                                <!--div class="row pt-4">                 
-                                  <div class="col-4">
-                                    <p class="p1">Solicitud de viáticos:</p>
-                                  </div>
-                                  <div class="col-8 custom-control custom-switch">
-                                    <p class="p1">
-                                      No
-                                      <label class="switch">                                      
-                                        <input type="checkbox" v-model="viaticos">
-                                        <span class="slider round"></span>
-                                      </label>
-                                      Si
-                                    </p>
-                                  </div>                        
-                                </div-->
-                                <!--div class="row">                                  
-                                  <div class="col-12">
-                                    <p class="p2">Le recordará al colaborador solicitar sus viáticos cuando consulte su Virtual Partner.</p>
-                                  </div>                        
-                                </div-->
                                 <div class="row pt-4">                 
                                   <div class="col-4">
                                     <p class="p1">Solicitud de tiquetes:</p>
@@ -299,7 +278,7 @@
                         
                           <b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
-                              <img class="centerImg2" v-if="colaboradores.length>0 && approverSel.length>0" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
+                              <img class="centerImg2" v-if="colaboradores.length>0 && approverSel.length == colaboradores.length" v-bind:src="require('@/assets/images/icons/circle-check.svg')"> 
                               <img class="centerImg2" v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')"> 
                               Para quien solicitas el permiso:
                               <span class="when-opened">                            
@@ -327,14 +306,16 @@
                                     <p class="p1">Aprobador</p>
                                   </div>
                                 </div>
-                                <div class="row justify-content-around pl-0" v-for="(input, i) in inputs" :key="i">
+                                <div class="row justify-content-around pl-0" v-for="(input, i) in this.colaboradores.length+1" :key="i">
                                   <div class="col-5 ml-0 mr-0 pl-0 pr-0 mt-2">
                                     <!--span v-if="colaboradores[i] && colaboradores[i] != null"   -->
-                                      <v-select
-                                        class="style-filter"
-                                        label="name"
-                                        :options="workers.data"
-                                        v-model="colaboradores[i]" />
+                                    <v-select
+                                      class="style-filter"
+                                      label="name"
+                                      :options="workers.data"
+                                      v-model="colaboradores[i]"
+                                      @input="validateElement"
+                                    />
                                     <!--/span-->
                                   </div>
                                   <div class="col-2 pl-0 mt-2 pr-0 center">
@@ -587,7 +568,7 @@ export default {
     },
 
     ciudadActividad2: function() {      
-      return (this.type=='Nacional') ? this.ciudadActividad.name : this.ciudadActividad;
+      return (this.type=='Nacional') ? this.ciudadActividad.name : this.ciudadActividad+", "+this.country.name;
     },
 
     diffDate: function(){
@@ -597,15 +578,18 @@ export default {
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
     },
 
-    inputs: function(){
-      var cont=0;
+    /*inputs: function(){
+      //var cont=0;
       for(let i=0; i<this.colaboradores.length; i++){
-        if(this.colaboradores[i] != null){
-          cont += 1;
+        if(this.colaboradores[i] == null){
+          const index = this.colaboradores.indexOf(i);
+          if (index > -1) {
+            this.colaboradores.splice(index, 1);
+          }
         }
       }
-      return cont+1;
-    },
+      return this.colaboradores;
+    },*/
   }, 
   
   methods:{
@@ -716,6 +700,18 @@ export default {
       }
     },
 
+    validateElement(){
+      //alert(JSON.stringify(e));
+      for(let i=0; i<this.colaboradores.length; i++){
+        if(this.colaboradores[i] == null){
+          //const index = this.colaboradores.indexOf(i);
+          //if (index > -1) {
+            this.colaboradores.splice(i, 1);
+          //}
+        }
+      }
+    },
+
     unDiaPermisoF(){
       //alert(this.unDiaPermiso);
       this.fechaFin = (this.unDiaPermiso === true) ? this.fechaIni : this.fechaFin;
@@ -730,7 +726,6 @@ export default {
               this.error.class = "is-invalid";
               this.error.message = "No se pudo conectar al servicio: "+response;
             });
-      
 
     },
 

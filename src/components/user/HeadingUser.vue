@@ -36,31 +36,52 @@
               <div class="px-5 py-5">
                 <div v-for="data in this.notificationRol" :key="data.notification_id">
                   <a href="#" @click="routeTo(data.license_id,data.notification_id)">
-                    <div class="row">                                      
-                      <div class="col-7 mb-md-0">
-                        <p class="text"><b>{{data.time}}</b></p>
+                    <div v-if="data.read_at != 'null'">
+                      <div class="row">                                      
+                        <div class="col-7 mb-md-0">
+                          <p class="text">{{data.time}}</p>
+                        </div>
+                        <div class="col-5 mb-md-0" align="right">
+                          <p class="text">Solicitud: {{data.license_id}}</p>
+                        </div>
                       </div>
-                      <div class="col-5 mb-md-0" align="right">
-                        <p class="text">Solicitud: {{data.license_id}}</p>
+                      <div class="row">
+                        <div class="col-12 mb-md-0"  align="left">
+                          <p class="text">{{data.text}}</p>
+                        </div>
+                      </div>
+                      <div class="col-12 mb-md-0" align="left">
+                        <p class="text"><b>Leido: {{data.read_at}}</b></p>
+                      </div>
+                      <div class="row">
+                        <div class="col-12 mb-md-0" align="left">
+                          <img src="@/assets/images/icons/bar2.svg">
+                        </div>
                       </div>
                     </div>
-                    <div class="row">
-                      <div class="col-12 mb-md-0"  align="left">
-                        <p class="text">{{data.text}}</p>                        
+                    <div v-else>
+                      <div class="row" style="background-color: #eae8e4">
+                        <div class="col-7 mb-md-0 mt-2">
+                          <p class="text2"><b>{{data.time}}</b></p>
+                        </div>
+                        <div class="col-5 mb-md-0" align="right">
+                          <p class="text2"><b><u>Solicitud: {{data.license_id}}</u></b></p>
+                        </div>
+                        <div class="col-12 mb-md-0"  align="left">
+                          <p class="text2">{{data.text}}</p>                        
+                        </div>
+                      </div>                      
+                      <div class="row" style="background-color: #eae8e4">
+                        <div class="col-12 mb-md-0"  align="left">
+                          <p class="text2"><b>**Sin leer**</b></p>
+                        </div>
                       </div>
-                    </div> 
-                    <div class="row" v-if="data.read_at != 'null'">
-                      <div class="col-12 mb-md-0"  align="left">
-                        <p class="text">Leido: <b>{{data.read_at}}</b></p>
-                        <img src="@/assets/images/icons/bar2.svg">
+                      <div class="row">
+                        <div class="col-12 mb-md-0" align="left">
+                          <img src="@/assets/images/icons/bar2.svg">
+                        </div>
                       </div>
                     </div>
-                    <div class="row" v-else>
-                      <div class="col-12 mb-md-0"  align="left">
-                        <p class="text"><b>**Sin leer**</b></p>
-                        <img src="@/assets/images/icons/bar2.svg">
-                      </div>
-                    </div> 
                   </a>
                 </div>                  
               </div>
@@ -194,10 +215,20 @@ export default {
 
   .text {
     background: #ffffff;
-    color: #303030;
+    color: #454545;
     font-family: "Open Sans";
     font-weight: normal;
     font-style: normal;
+    font-size: 12px;
+    line-height: 12px;
+  }
+  .text2 {
+    background-color: #eae8e4;
+    color: #454545;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-weight: bold;
     font-size: 12px;
     line-height: 12px;
   }

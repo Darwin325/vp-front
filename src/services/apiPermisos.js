@@ -49,7 +49,8 @@ const uri = {
   getCategoriesUri: '/prCategories',
   saveRightPetitionUri: '/petitionRights',
   getResponsiblesUri: '/coreEmployeesFilter?param=core_role_id&key=8',
-  setRequestStatusUri: '/licLicense/status'
+  setRequestStatusUri: '/licLicense/status',
+  saveInfoRPUri: '/petitionRights/information'
 }
 
 //all services of Permisos
@@ -349,5 +350,9 @@ export default {
   
   getResponsibles: async () => {
     return await AxiosPermisos.get(uri.getResponsiblesUri, true);
+  },
+  
+  saveInfoRP: async (id,data) => {
+    return await AxiosPermisos.post(uri.saveInfoRPUri+"/"+id, true, data);
   },
 }

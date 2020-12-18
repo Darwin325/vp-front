@@ -377,7 +377,9 @@ export default {
     }, data) => {
       let id = data[0];
       let files = data[1];
+      commit('setLoading', true); // Start loading
       let response = await ApiPermisos.sendEmailDocs(id,files);
+      commit('setLoading', false); // End loading
       commit('errorMsj', response);
       if (response.error) {
         return response.error;        
