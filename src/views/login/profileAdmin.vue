@@ -3,11 +3,11 @@
     <MainBarMenu />
     <div class="layout-content container-fluid div1">
       <HeadingUser />
-      <div class="row col-12 col-md-6 col-lg-6 col-xl-6 mt-5 mt-md-0" align="center">
+      <div class="row col-12 col-md-8 col-lg-8 col-xl-8 mx-auto" align="center">
         <form
           action="#"
-          class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">
-          <div class="row col-12">
+          class="form-approval mt-0 mb-0 mb-md-0">
+          <div class="row col-12  align-items-center">
             <b-card-group deck>
             <b-card
               header="Tu perfil"
@@ -15,30 +15,33 @@
               footer-tag="footer"
               title="Verifica que tu información está correcta:">
               <b-card-text>
-                <table border="0">                
+                <table border="0" width="100%">                
                   <tr>
-                    <td align="right"><h3 class="mt-3 mt-md-3 mt-lg-4 mb-3 pr-3">Nombre:</h3></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.name}}</h3></td>
+                    <td><p class="p1">Nombre:</p></td><td><p class="p3">{{this.user.name}}</p></td>
                   </tr>
                   <tr>
-                    <td align="right"><h3 class="mt-0 mt-md-3 mt-lg-4 pr-3">Cargo:</h3></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.position}}</h3></td>
+                    <td><p class="p1">Cargo:</p></td><td><p class="p3">{{this.user.position}}</p></td>
                   </tr>
                   <tr>
-                    <td align="right"><h3 class="mt-0 mt-md-3 mt-lg-4 pr-3">Rol en Virtual Partner:</h3></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.core_role_name}}</h3></td>
+                    <td><p class="p1">Rol en Virtual Partner:</p></td><td><p class="p3">{{this.user.core_role_name}}</p></td>
                   </tr>
                   <tr>
-                    <td align="right"><h3 class="mt-0 mt-md-3 mt-lg-4 pr-3">Vinculado desde:</h3></td><td><h3 class="mt-0 mt-md-3 mt-lg-4 pl-3">{{this.user.created_at.substring(0,10)}}</h3></td>
+                    <td><p class="p1">Vinculado desde:</p></td><td><p class="p3">{{this.user.created_at.substring(0,10)}}</p></td>
                   </tr>
                   <tr>
-                    <td align="right">
-                      <h2 class="mt-0 mt-md-3 mt-lg-4 pr-3">Firma:</h2>
+                    <td>
+                      <p class="p1">Firma:</p>
                     </td>
                     <td>
                       <img v-show="this.signature && url == null" align="center" width="475" height="100" 
                         :src="serverPath+'/'+this.signature+ '?rand=' + this.rand"
+                        @error="imageLoadError"
                         >
                       <div id="preview">
                         <img v-if="url" align="center" width="475" height="100"
-                        :src="url" />
+                        :src="url" 
+                        @error="imageLoadError"
+                        />
                       </div>
                       <label class="custom-file-upload">
                           <input 
@@ -46,7 +49,7 @@
                             id="idsignature" 
                             name="signature" 
                             @change="uploadSignature"/>
-                          Cargar firma
+                          <p class="p2">Cargar firma</p>
                       </label>                    
                     </td>
                   </tr>
@@ -116,7 +119,7 @@ export default {
       fechaFin: '',
       estado: [],
       rand: 1,
-      url: null,
+      url: null,      
     };
   },
   beforeMount() {    
@@ -153,6 +156,10 @@ export default {
       //let date = new Date();
       //this.rand = date;
     },
+
+    imageLoadError(event) {
+      event.target.src = "";
+    }
   },
 };
 </script>
@@ -233,7 +240,8 @@ export default {
     &:hover {
       background: darken(#cddce6, 5);
     }
-  }
+  }  
+  
   .div1 {
     border: 0px solid black;
     margin-top: 0px;
@@ -302,6 +310,17 @@ export default {
     width: 100px;
     text-align: center;
   }
+  .p1 {
+    font-family: "Open Sans";
+    font-style: normal;
+    color: #454545;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 20px;    
+    text-align: right !important;
+    padding: 1%;
+    margin: 1%;
+  }
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -309,8 +328,17 @@ export default {
     font-size: 10px;
     line-height: 15px;
     color: #454545;
+    text-align: left !important;    
+  }
+  .p3 {
+    font-family: "Open Sans";
+    font-style: normal;
+    color: #454545;
+    font-size: 14px;    
+    line-height: 20px;    
     text-align: left !important;
-    
+    padding: 1%;
+    margin: 1%;
   }
   .collapsed > .when-opened,
       :not(.collapsed) > .when-closed {

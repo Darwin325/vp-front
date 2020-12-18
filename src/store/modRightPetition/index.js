@@ -45,11 +45,13 @@ export default {
         return true;
     },
 
-    // Guarda un derecho de petición
-    /*actSaveRightPetition: async ({
+    // Guarda info asociada a un derecho de petición
+    actSaveInfoRP: async ({
       commit
-    }, data) => {      
-      let response = await ApiPermisos.saveRightPetition(data);
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.saveInfoRP(id,params);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
@@ -60,7 +62,7 @@ export default {
     },  
 
     //Trae la informacion de las categorias del derecho de petición
-    actGetRightPetition: async ({
+    /*actGetRightPetition: async ({
       commit
     }) => {
         let response = await ApiPermisos.getRightPetition();

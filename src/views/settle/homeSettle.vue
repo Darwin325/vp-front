@@ -43,6 +43,18 @@
                     size="lg" 
                     class="mt-0"
                     required
+                    @change="subcategorias"
+                    >
+                  </b-form-select>
+                </div>
+                <div class="mt-0">
+                  <h3 class="mt-0 mt-md-3 mt-lg-4">Subcategoría</h3>
+                  <b-form-select 
+                    v-model="subctgoria"  
+                    :options="opcionSubcategories" 
+                    size="lg" 
+                    class="mt-0"
+                    required
                     >
                   </b-form-select>
                 </div>
@@ -182,6 +194,8 @@ export default {
       numSettled: '',
       ctgoria: '',
       opcionCategories: [],
+      subctgoria: '',
+      opcionSubcategories: [],
       cont: 0,
       faqDetail: [],
       rightPetitionRows: [],
@@ -250,6 +264,21 @@ export default {
       "actGetRightPetition"
     ]),
 
+    subcategorias(){
+      this.opcionSubcategories = [];
+      this.subctgoria = '';
+      this.categories.data.forEach(r => {          
+          if(r.id == this.ctgoria){
+            r.pr_subcategories.forEach(s => {
+              this.opcionSubcategories.push({
+                'value': s.id,
+                'text': s.name
+              });
+            });
+          }
+        });
+    },
+
     fileSelected() {
       const dato = document.querySelector('#fileDocu');
       this.nameFile = dato.files[0].name;
@@ -263,7 +292,7 @@ export default {
       if(extFile[1].toString().toLowerCase() == 'pdf'){
         formData.append("file", fileSelected.files[0]);
         formData.append("filing_number", this.numSettled);
-        formData.append("category_id", this.ctgoria);
+        formData.append("subcategory_id", this.subctgoria);
 
         this.actSaveRightPetition(formData).then(() =>{
           this.actGetRightPetition().then(() =>{
@@ -285,7 +314,7 @@ export default {
     loadRows(){      
       for(let i=this.rightPetition.data.length-1; i>=0; i--){
         this.datatable.rows.push({     
-          "category": this.rightPetition.data[i].category.name, 
+          "category": this.rightPetition.data[i].subcategory_id,
           "id": this.rightPetition.data[i].id,
           "date": this.rightPetition.data[i].created_at.substring(0,10),
           "state": this.rightPetition.data[i].status,

@@ -209,7 +209,7 @@ export default {
     loadRows(){      
       for(let i=this.rightPetition.data.length-1; i>=0; i--){
         this.datatable.rows.push({     
-          "category": this.rightPetition.data[i].category.name, 
+          "category": this.rightPetition.data[i].subcategory_id,
           "id": this.rightPetition.data[i].id,
           "date": this.rightPetition.data[i].created_at.substring(0,10),
           "state": this.rightPetition.data[i].status,

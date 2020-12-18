@@ -1,5 +1,5 @@
 <template>
-  <div id="page-alldemands" class="d-flex">
+  <div id="page-help" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">      
       <h2 class="mt-0 mt-md-3 mt-lg-4">AYUDA</h2>
@@ -28,7 +28,6 @@
           <!-- .row -->
           <div class="data-table row mt-5 mt-md-5">
             <div class="col-12">
-              <!--div v-if="loading" id="loader"></div-->
               <div class="table-responsive">
                 <datatable
                   :columns="datatable.columns"
@@ -108,7 +107,9 @@ export default {
         message: "",
       },
       cont: 0,
-      faqDetail: [],
+      faqDetail: [{
+        text: '',
+      }],
       datatable: {
         filter: "",
         perPage: 9,
@@ -175,7 +176,7 @@ export default {
 </script>
 
 <style lang="scss">
-#page-alldemands {
+#page-help {
   .data-table {
     tr {
       th {
@@ -201,7 +202,7 @@ export default {
 </style>
 
 <style lang="scss" scoped>
-#page-alldemands {
+#page-help {
   .cont-search {
     label {
       font-size: 11px;
