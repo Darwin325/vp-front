@@ -90,123 +90,98 @@
           <!-- .cont-doughnut-chart -->
         </div>                     
         <!-- .col -->
-        <div v-show="user.core_role_id == '1'" class="col-12 col-md-6 mt-5 mt-md-5">
+        <div v-show="user.core_role_id == '1'" class="col-12 col-md-12 mt-5 mt-md-5">
           <div class="cont-title d-flex align-items-center mb-4">
             <span class="icon icon-check-calendar mr-3"></span>
             <h3 class="mb-1">Población del Sindicado</h3>
           </div>
           <!-- .cont-title -->
-          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">            
-            <div class="cont-txt text-center">
-              <!--p class="title">Total población</p-->
-              <p class="number">{{this.population}}</p>
-              <p class="title">Personas</p>              
-              <!-- .cont-desc -->
-            </div>
-            <!-- .cont-txt -->
-          </div>
-          <!-- .cont-doughnut-chart -->
-        </div>
-        
-        <div v-show="user.core_role_id != '1'" class="col-6 col-md-4 mt-5 mt-md-5">
-          
-          <div class="cont-title d-flex align-items-center mb-0">
-            <h3>
-              Selecciona el item del que quieres ver estadísticas
-            </h3>
-          </div>
           <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-            <div class="mt-3">
-            </div>
-            <div class="mt-5">
-              <b-card
-                header="Filtros"
-                header-tag="header"
-              >
-                <p class="mt-3">Año:</p>
-                <b-form-select 
-                  v-model="yearSel2"
-                  @change="findFilterBar($event)">
-                    <option :value="this.year">{{this.year}}</option>
-                    <option :value="this.year-1">{{this.year-1}}</option>
-                    <option :value="this.year-2">{{this.year-2}}</option>
-                </b-form-select>
-                <p class="mt-3">Item</p>
-                <b-form-select 
-                  v-model="item"
-                  :options="opcionItem" 
-                  size="lg" 
-                  class="mt-0"
-                  @change="findItemBar($event)"
-                  >
-                  <!--option value="">--Total--</option-->
-                </b-form-select>
-                <p class="mt-3">Sociedad</p>
-                <b-form-select 
-                  v-model="societySelect"  
-                  :options="opcionSocieties" 
-                  size="lg" 
-                  class="mt-0"
-                  @change="findFilterBar($event)"
-                  >
-                </b-form-select>
-                <p class="mt-3">Site</p>
-                <b-form-select 
-                  v-model="sitesSelect" 
-                  :options="opcionSites" 
-                  size="lg" 
-                  class="mt-0"
-                  @change="findFilterBar($event)"
-                  >
-                </b-form-select>
-              </b-card>
-            </div>
-          </div>
-        </div>
-
-        <div v-show="user.core_role_id != '1'" class="col-12 col-md-8 mt-5 mt-md-5">            
-          <div class="cont-title d-flex align-items-center mb-0">
-            <h3>
-              Grafica
-            </h3>
-          </div>
-          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">            
-            <bar-chart
-              :chart-data="this.chartData"
-              :options="this.options"
-            ></bar-chart>
-          </div>
-        </div>  
-        <!-- .col -->
-        <div class="col-12 mt-5">
-          <div class="cont-title d-flex align-items-center mb-4">
-            <span class="icon icon-check-calendar mr-3"></span>
-            <h3 class="mb-0">Uso de permisos</h3>
-          </div>
-          <div class="shadow-1 p-3 cont-permisions">
             <div class="row">
               <div class="col-12 col-md-6">
-                <div class="d-flex align-items-center">
+                <div class="cont-txt text-center">
+                  <!--p class="title">Total población</p-->
+                  <p class="number">{{this.population}}</p>
+                  <p class="title">Personas</p>              
+                  <!-- .cont-desc -->
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="d-flex align-items-center  cont-permisions">
                   <p class="number mr-3 mr-md-4 mb-0">{{this.halfLicenses}}</p>
                   <p
                     class="txt mb-0"
                   >Permisos solicitados con anticipación contabilizados como 1/2 permiso.</p>
                 </div>
               </div>
-              <!-- .col -->
-              <div class="col-12 col-md-6">
-                <div class="d-flex align-items-center">
-                  <p class="number mr-3 mr-md-4 mb-0">3:1</p>
-                  <p
-                    class="txt mb-0"
-                  >Es la relación Permisos: Tiquetes Por cada 3 permisos solicitados, 1 requiere tiquete</p>
+            </div>
+            <!-- .cont-txt -->
+          </div>
+          <!-- .cont-doughnut-chart -->
+        </div>
+        
+        <div v-show="user.core_role_id != '1'" class="col-12 col-md-12 mt-5 mt-md-5">          
+          <div class="cont-title d-flex align-items-center mb-0">
+            <h3>
+              Selecciona el item del que quieres ver estadísticas
+            </h3>
+          </div>
+          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
+            <div class="row">
+              <div class="col-12 col-md-4">
+                <div class="mt-2">
+                  <b-card
+                    header="Filtros"
+                    header-tag="header"
+                  >
+                    <p class="mt-3">Año:</p>
+                    <b-form-select 
+                      v-model="yearSel2"
+                      @change="findFilterBar($event)">
+                        <option :value="this.year">{{this.year}}</option>
+                        <option :value="this.year-1">{{this.year-1}}</option>
+                        <option :value="this.year-2">{{this.year-2}}</option>
+                    </b-form-select>
+                    <p class="mt-3">Item</p>
+                    <b-form-select 
+                      v-model="item"
+                      :options="opcionItem" 
+                      size="lg" 
+                      class="mt-0"
+                      @change="findItemBar($event)"
+                      >
+                      <!--option value="">--Total--</option-->
+                    </b-form-select>
+                    <p class="mt-3">Sociedad</p>
+                    <b-form-select 
+                      v-model="societySelect"  
+                      :options="opcionSocieties" 
+                      size="lg" 
+                      class="mt-0"
+                      @change="findFilterBar($event)"
+                      >
+                    </b-form-select>
+                    <p class="mt-3">Site</p>
+                    <b-form-select 
+                      v-model="sitesSelect" 
+                      :options="opcionSites" 
+                      size="lg" 
+                      class="mt-0"
+                      @change="findFilterBar($event)"
+                      >
+                    </b-form-select>
+                  </b-card>                  
                 </div>
               </div>
-              <!-- .col -->
+              <div class="col-12 col-md-8">
+                <bar-chart
+                  :chart-data="this.chartData"
+                  :options="this.options"
+                ></bar-chart>
+              </div>
             </div>
-            <!-- .row -->
           </div>
-        </div>
+        </div>        
         <!-- .col -->
       </div>
       <!-- .row -->

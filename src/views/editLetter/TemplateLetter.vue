@@ -7,7 +7,7 @@
           <div class="row">
             <div class="col-12">
               <img align="center" width="475" height="100" 
-                :src="serverPath+'/'+this.routes.header_img"
+                :src="serverPath+'/'+this.routes.header_img+'?'+this.number"
                 @error="imageLoadError"
               >
             </div> 
@@ -39,13 +39,13 @@
           <div class="row">
             <div class="col-6">
               <img align="center" width="150" height="100" 
-                :src="serverPath+'/'+this.routes.signature1"
+                :src="serverPath+'/'+this.routes.signature1+'?'+this.number"
                 @error="imageLoadError"
               >
             </div>
             <div class="col-6">
               <img align="center" width="150" height="100" 
-                :src="serverPath+'/'+this.routes.signature2"
+                :src="serverPath+'/'+this.routes.signature2+'?'+this.number"
                 @error="imageLoadError"
               >
             </div>
@@ -69,7 +69,7 @@
           <div class="row">
             <div class="col-12">
               <img align="center" width="475" height="100" 
-              :src="serverPath+'/'+this.routes.footer_img"
+              :src="serverPath+'/'+this.routes.footer_img+'?'+this.number"
               @error="imageLoadError"
               >
             </div>
@@ -106,7 +106,11 @@ export default {
                 });
   }, 
   computed: {
-    ...mapState("modEditLetter", ["template"]), 
+    ...mapState("modEditLetter", ["template"]),
+
+    number(){
+      return new Date();
+    }
   },
   methods: {
     ...mapActions("modEditLetter", [

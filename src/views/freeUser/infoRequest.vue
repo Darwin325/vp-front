@@ -47,13 +47,18 @@
                         class="form-control"
                         >
                     </div>
-                    <div class="col-3 ml-0 mb-md-5">                      
-                      <b-button 
-                        variant="light"
-                        v-on:click="sendEmail"
-                        >
-                        Enviar archivos
-                      </b-button>
+                    <div class="col-3 ml-0 mb-md-5">
+                      <div v-if="!loading">
+                        <b-button 
+                          variant="light"
+                          v-on:click="sendEmail"
+                          >
+                          Enviar archivos
+                        </b-button>
+                      </div>
+                      <div v-else-if="loading" class="spinner-border" role="status">
+                        <span class="sr-only">Loading...</span>
+                      </div>
                     </div>
                   </div>
                   <div class="row"> 
@@ -170,11 +175,11 @@
                           </tr>
                           <tr>
                             <td class="td1">
-                              <b-button v-b-modal.modal-1 class="btn btn-outline-light">
+                              <b-button v-b-modal.modal-1 class="button1">
                                 <img class="responsive" src="@/assets/images/icons/sam.svg">
                               </b-button>
                                  -
-                              <b-button v-b-modal.modal-2 class="btn btn-outline-light"> 
+                              <b-button v-b-modal.modal-2 class="button1"> 
                                 <img class="responsive" src="@/assets/images/icons/mobilexpense.svg">
                               </b-button>
                             </td>
@@ -302,7 +307,7 @@ export default {
   
   },
   computed: {
-    ...mapState("modRequest", ["requestFree","modals"]),
+    ...mapState("modRequest", ["requestFree","modals","loading"]),
   },
   methods: {
     ...mapActions("modRequest", [
@@ -454,6 +459,22 @@ export default {
         color: #1C3A4E;
       } 
     }
+  }
+  .button1 {
+        background: #ffffff;
+        color: #8d9092;
+        border-color: #ffffff;
+        font-family: "Poppins";        
+        height: 42px;
+        width: 120px;
+        font-size: 14px;
+        text-align: center !important;  
+        padding-left: 2%;
+        padding-right: 2%;
+        border-radius: 4px;
+        &:hover {
+          background: darken(#ffffff, 5);
+        }
   }
   .button2 {
         background: #ffffff;

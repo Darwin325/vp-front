@@ -131,17 +131,17 @@
                       Pendiente
                       <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     </p>
-                    <!--p class="p2">
+                    <p class="p2">
                       <input 
-                        class="form-check-input mycheck" 
+                        class="mycheck" 
                         type="checkbox"
                         v-model="estado"
                         v-on:change="getFilterAdv"
                         value="review"                        
                         >
                       En revisión
-                      <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
-                    </p-->
+                      <img class="leftImg1" src="@/assets/images/icons/eye.svg">
+                    </p>
                   </td>
                   
                 </tr>
@@ -162,8 +162,7 @@
               :data="datatable.rows"
               :filter="datatable.filter"
               :per-page="datatable.perPage"
-              :page="datatable.page"
-              sort="id:desc"
+              :page="datatable.page"              
             >
               <template slot-scope="{ row, columns }">
                 <tr @click="funcion(row)">
@@ -260,9 +259,9 @@ export default {
           {
             label: "ID Solicitud",
             field: "id",
-            align: "center",
+            align: "left",
             sortable: true,
-            interpolate: true,
+            //interpolate: true,
             headerClass: "theading",
             /*representedAs: ({ idBase }) =>
               `<a href="/${idBase.link}">${idBase.id}</a>`,
@@ -272,7 +271,7 @@ export default {
           {
             label: "Fecha",
             field: "dateDemand",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
           {
@@ -299,7 +298,7 @@ export default {
           {
             label: "Fecha de permisos",
             field: "permitDate",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
           {

@@ -23,42 +23,38 @@
                 </div>   
                 <div class="row">
                   <div class="col-1 ml-3 mb-md-0">
-                    <img src="@/assets/images/icons/header.svg">
+                    <img style="width:45px;height:80px;" src="@/assets/images/icons/header.svg">
                   </div>  
                   <div class="col-4 ml-0 mb-md-0">
                     <p class="title-1">Encabezado</p>                    
-                    <p class="p3">
                       <label class="custom-file-upload">
-                          <input type="file" id="header" name="header" @change="headerSelected"/>
-                          <img src="@/assets/images/icons/upheader.svg">
-                          Cargar encabezado
-                          <span v-if="!header_img">
-                            <p class="p3"></p>
-                          </span>
-                          <span v-else>
-                            <p class="p3"><b>{{ header_img }}</b></p>
-                          </span>
+                        <input type="file" id="header" name="header" @change="headerSelected"/>
+                        <img style="width:25px;height:30px;" src="@/assets/images/icons/upheader.svg">
+                        <p class="p3">Cargar encabezado</p>
+                        <span v-if="!header_img">
+                          <p class="p3"></p>
+                        </span>
+                        <span v-else>
+                          <p class="p3"><b>{{ header_img }}</b></p>
+                        </span>
                       </label>
-                    </p>
                   </div>  
                   <div class="col-1 ml-0 mb-md-0">
-                    <img src="@/assets/images/icons/footer.svg">                    
+                    <img style="width:45px;height:80px;" src="@/assets/images/icons/footer.svg">                    
                   </div>
-                  <div class="col-5 ml-0 mb-md-0">                    
+                  <div class="col-5 ml-0 mb-md-0">
                     <p class="title-1">Pie de página</p>                    
-                    <p class="p3">
-                      <label class="custom-file-upload">
-                          <input type="file" id="footer" name="footer" @change="footerSelected"/>
-                          <img src="@/assets/images/icons/upheader.svg">
-                          Cargar pie de página
-                          <span v-if="!footer_img">
-                            <p class="p3"></p>
-                          </span>
-                          <span v-else>
-                            <p class="p3"><b>{{ footer_img }}</b></p>
-                          </span>
-                      </label>
-                    </p>
+                    <label class="custom-file-upload">
+                      <input type="file" id="footer" name="footer" @change="footerSelected"/>
+                      <img style="width:25px;height:30px;" src="@/assets/images/icons/upheader.svg">
+                      <p class="p3">Cargar pie de página</p>
+                      <span v-if="!footer_img">
+                        <p class="p3"></p>
+                      </span>
+                      <span v-else>
+                        <p class="p3"><b>{{ footer_img }}</b></p>
+                      </span>
+                    </label>
                   </div>
                 </div>                            
                 <div class="row pt-3">

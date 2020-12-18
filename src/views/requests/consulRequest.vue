@@ -281,7 +281,7 @@
                             </b-card-body>
                           </b-collapse>
                         </b-card>
-                        <div class="row" v-show="this.statusRequest != 'canceled' && this.statusRequest != 'closed'">
+                        <div class="row" v-show="this.statusRequest != 'canceled' && this.statusRequest != 'closed' && this.flagStatus == 0">
                           <div class="col-6 pt-5" align="center" v-if="this.statusRequest === 'review'">
                             <button type="button" class="btn btn-block btn-red-1" v-on:click="cancelRequest()">                            
                               Cancelar Permiso
@@ -426,8 +426,7 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetRequest(this.$route.params.id).then(() =>{
-                   
+    this.actGetRequest(this.$route.params.id).then(() =>{                   
                    this.loadRows();
                    this.flagStatus = this.validateState();
                    this.horaIda = this.request.data.license.license_employees[0].ticket.departureTime;
