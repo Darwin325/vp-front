@@ -50,7 +50,8 @@ const uri = {
   saveRightPetitionUri: '/petitionRights',
   getResponsiblesUri: '/coreEmployeesFilter?param=core_role_id&key=8',
   setRequestStatusUri: '/licLicense/status',
-  saveInfoRPUri: '/petitionRights/information'
+  saveInfoRPUri: '/petitionRights/information',
+  sendMsjAdminUri: '/dataInconsistency'
 }
 
 //all services of Permisos
@@ -92,6 +93,10 @@ export default {
 
   savePwdNew: async (data) => {
     return await AxiosPermisos.post(uri.savePwdNewUri, true, data);
+  }, 
+
+  sendMsjAdmin: async (data) => {
+    return await AxiosPermisos.post(uri.sendMsjAdminUri, true, data);
   },
 
   /* 
