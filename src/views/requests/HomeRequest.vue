@@ -522,22 +522,22 @@ export default {
           this.actGetSettings().then(() =>{
             this.nationalDays = this.settings.data.national_tickets_days;
             this.internationalDays = this.settings.data.international_tickets_days;
-          });
-
-          this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{
-            //alert(this.formatDate(new Date()));
-            //alert(JSON.stringify(response));
-            let date = new Date();            
-            if(date.getDay() == 6 || date.getDay() == 0 || response.message == true){
-              this.dayBusiness=false;
-            }
-          });
+          });         
 
           this.actGetBP();
           this.actGetCities();
           this.actGetStates();
           this.actGetCountries();
           this.actGetWorkers(this.user.labor_union_admin_id);
+
+          /*this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{
+            //alert(this.formatDate(new Date()));
+            //alert(JSON.stringify(response));
+            let date = new Date();
+            if(date.getDay() == 6 || date.getDay() == 0 || response.message == true){              
+              this.dayBusiness=false;
+            }
+          });*/
         }
         else{
           this.flagPath = 1;
