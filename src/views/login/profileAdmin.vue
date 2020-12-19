@@ -176,12 +176,8 @@ export default {
     },
 
     sendMsj(){
-      this.flagMsj = false;
-      let data = [];
-      data = {
-        message: this.message
-      }
-      this.actSendMsjAdmin(data).then(() =>{
+      this.flagMsj = false;      
+      this.actSendMsjAdmin({ 'message':this.mensaje}).then(() =>{
         this.flagMsj = true;
       });
     },
