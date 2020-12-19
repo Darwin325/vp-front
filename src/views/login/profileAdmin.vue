@@ -78,7 +78,22 @@
             </b-card>
             </b-card-group>
             <b-modal id="modal-1" title="Enviar mensaje">
-              <p class="my-4">Formulario para solicitar cambios</p>
+              <p class="my-4">Este mensaje le llegará al administrador de VirtualPartner</p>
+              <textarea v-model="mensaje"></textarea><br>
+              <div v-if="!loadingOn">
+                <button 
+                  v-on:click="sendMsj"
+                  type="button" 
+                  class="btn btn-darkblue-1">
+                  Enviar
+                </button>
+              </div>
+              <div v-else-if="loadingOn" class="spinner-border" role="status">
+                <span class="sr-only">Loading...</span>
+              </div><br>
+              <div v-show="flagMsj" class="alert alert-success" role="alert">
+                Mensaje enviado con éxito.
+              </div>
             </b-modal>
           </div>
         </form>
@@ -107,11 +122,13 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
+      flagMsj: false,
       error: {
         flag: false,
         class: "", //is-invalid
         message: "",
       },
+      mensaje: '',
       signature: "",
       profileUser: [],
       oneDay: '',
@@ -135,12 +152,13 @@ export default {
 
   },
   computed: {
-    ...mapState("modCore", ["user","profile"]),
+    ...mapState("modCore", ["user","profile","loadingOn"]),
   },
   methods: {
     ...mapActions("modCore", [      
       "actGetProfile",
       "actSaveSignature",
+      "actSendMsjAdmin",
       ]),
 
     uploadSignature(e){      
@@ -155,6 +173,17 @@ export default {
 
       //let date = new Date();
       //this.rand = date;
+    },
+
+    sendMsj(){
+      this.flagMsj = false;
+      let data = [];
+      data = {
+        message: this.message
+      }
+      this.actSendMsjAdmin(data).then(() =>{
+        this.flagMsj = true;
+      });
     },
 
     imageLoadError(event) {

@@ -572,19 +572,32 @@ export default {
     },
 
     saveInfoRP(){
-      /*let data = [];
+      let data = [];
       data[0] = this.$route.params.id;      
 
       data[1] = {
-        //fecha:
+        'reception_date': this.fecha,
         'petitioner_name': this.nombreSol,
-        'petitioner_document': idSol,        
+        'petitioner_document': this.idSol,        
         'beneficiary_name': this.Bene,
         'beneficiary_document': this.idBene,
         'description': this.descripcion,
         'responsible_id': this.responsable,
         'subcategory_id': this.subcategoria,
-      }*/
+      }
+
+      //alert(JSON.stringify(data));
+      this.actSaveInfoRP(data).then(() =>{
+          /*this.actGetRightPetition().then(() =>{
+            this.datatable.rows = [];
+            this.loadRows();
+          });*/
+          this.showModal("La información asociada al derecho de petición se registró correctamente",0);
+        }).catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "Ocurrio un error al actualizar los datos: "+response;
+        });
     },
 
     formatDateShow(date){
