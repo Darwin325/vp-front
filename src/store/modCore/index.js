@@ -149,5 +149,18 @@ export default {
       }
       return response;
     },
+
+    actSendMsjAdmin: async ({
+      commit
+    }, data) => {
+      commit('setLoadingOn', true);
+      let response = await ApiPermisos.sendMsjAdmin(data);
+      commit('setLoadingOn', false);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      return response;
+    },
   },
 }
