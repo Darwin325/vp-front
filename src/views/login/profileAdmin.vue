@@ -36,11 +36,13 @@
                       <img v-show="this.signature && url == null" align="center" width="475" height="100" 
                         :src="serverPath+'/'+this.signature+ '?rand=' + this.rand"
                         @error="imageLoadError"
+                        onerror="this.style.display='none'"
                         >
                       <div id="preview">
                         <img v-if="url" align="center" width="475" height="100"
                         :src="url" 
                         @error="imageLoadError"
+                        onerror="this.style.display='none'"
                         />
                       </div>
                       <label class="custom-file-upload">

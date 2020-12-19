@@ -33,28 +33,28 @@
               <span class="badge" v-show="this.unread>0">{{this.unread}}</span>
             </b-button>
             <b-sidebar id="sidebar-right" title="NOTIFICACIONES" right backdrop shadow>
-              <div class="px-5 py-5">
+              <div class="px-5 py-5" style="background-color: #FFFFFF">
                 <div v-for="data in this.notificationRol" :key="data.notification_id">
                   <a href="#" @click="routeTo(data.license_id,data.notification_id)">
                     <div v-if="data.read_at != 'null'">
-                      <div class="row">                                      
+                      <div class="row" style="background-color: #FFFFFF">
                         <div class="col-7 mb-md-0">
                           <p class="text">{{data.time}}</p>
                         </div>
-                        <div class="col-5 mb-md-0" align="right">
+                        <div class="col-5 mb-md-0" align="right" style="background-color: #FFFFFF">
                           <p class="text">Solicitud: {{data.license_id}}</p>
                         </div>
                       </div>
                       <div class="row">
-                        <div class="col-12 mb-md-0"  align="left">
+                        <div class="col-12 mb-md-0"  align="left" style="background-color: #FFFFFF">
                           <p class="text">{{data.text}}</p>
                         </div>
                       </div>
-                      <div class="col-12 mb-md-0" align="left">
+                      <div class="col-12 mb-md-0" style="background-color: #FFFFFF">
                         <p class="text"><b>Leido: {{data.read_at}}</b></p>
                       </div>
                       <div class="row">
-                        <div class="col-12 mb-md-0" align="left">
+                        <div class="col-12 mb-md-0" align="left" style="background-color: #FFFFFF">
                           <img src="@/assets/images/icons/bar2.svg">
                         </div>
                       </div>
