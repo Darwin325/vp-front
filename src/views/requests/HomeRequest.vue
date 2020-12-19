@@ -2,9 +2,9 @@
   <div id="page-homerequest" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
-      <!--HeadingUser/-->
+      <!--HeadingUser/  v-if="availability.licenses == false || dayBusiness == false" -->
       <div class="page-request py-3">
-        <div v-if="availability.licenses === false || dayBusiness === false">
+        <div>          
           <b-modal 
             ref="my-modal-availability" 
             hide-footer 
@@ -12,11 +12,11 @@
             title="Atención al mensaje:"
             no-close-on-backdrop
             @hidden="hideModalAvailability">
-            <div v-if="availability.licenses === false" class="d-block text-center">
+            <div v-if="availability.licenses == false" class="d-block text-center">
               <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación.</b></h3>
               <i>Por favor contacte al administrador de Virtual Partner</i>
             </div>
-            <div v-else-if="dayBusiness === false" class="d-block text-center">
+            <div v-else-if="dayBusiness == false" class="d-block text-center">
               <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
             </div>
             <b-button class="mt-3" variant="outline-danger"
@@ -26,7 +26,7 @@
             </b-button>
           </b-modal>
         </div>
-        <div v-else class="container">
+        <div class="container">
           <p class="title-3 mb-3 ml-3">NUEVA SOLICITUD: PERMISO SINDICAL</p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6 mr-0">
@@ -515,6 +515,13 @@ export default {
   },
   beforeMount() {
     this.actGetAvailability().then(() =>{
+        
+      this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{            
+        let date = new Date();
+        if(date.getDay() == 6 || date.getDay() == 0 || response.message == true){              
+          this.dayBusiness=false;
+        }
+        
         if(this.availability.licenses === true && this.dayBusiness === true){
 
           this.availabilityTkts = this.availability.tickets;
@@ -529,25 +536,18 @@ export default {
           this.actGetStates();
           this.actGetCountries();
           this.actGetWorkers(this.user.labor_union_admin_id);
-
-          /*this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{
-            //alert(this.formatDate(new Date()));
-            //alert(JSON.stringify(response));
-            let date = new Date();
-            if(date.getDay() == 6 || date.getDay() == 0 || response.message == true){              
-              this.dayBusiness=false;
-            }
-          });*/
         }
         else{
           this.flagPath = 1;
           this.$refs['my-modal-availability'].show();
         }
-      }).catch((response) => {
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "No se pudo conectar al servicio: "+response;
-            });
+      });
+
+    }).catch((response) => {
+      this.error.flag = true;
+      this.error.class = "is-invalid";
+      this.error.message = "No se pudo conectar al servicio: "+response;
+    });
   },
   computed: {    
     ...mapState("modCore", ["user"]),
