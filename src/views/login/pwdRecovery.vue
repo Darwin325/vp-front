@@ -8,7 +8,7 @@
       </div>
       <p class="title text-center mb-3"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
       <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
-      <form @submit="validatePwd" onsubmit="return false" class="recovery-form w-75">
+      <form @submit="validatePwd" onsubmit="return false" class="recovery-form">
         <div class="form-group mb-3 text-left">
           <label for="inputCedula">Nueva contraseña</label>
           <input
@@ -32,12 +32,12 @@
             autocomplete="off"            
           />
         </div>
-        <div class="row">
-          <div class="col-1 text-right">
+        <div class="row pl-4">
+          <div class="col-1 text-right form-check">
             <input
               type="checkbox"
               v-model="tratamiento"
-              class="form-control"
+              class="form-check-input"
               id="tratamiento"
               autocomplete="off"
               required
@@ -53,12 +53,12 @@
             </label>
           </div>
         </div>
-        <div class="row">
-          <div class="col-1">
+        <div class="row pl-4">
+          <div class="col-1 form-check">
             <input
               type="checkbox"
               v-model="politica"
-              class="form-control"
+              class="form-check-input"
               id="privacidad"
               autocomplete="off"
               required
