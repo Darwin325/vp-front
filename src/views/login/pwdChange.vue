@@ -121,12 +121,22 @@ export default {
       "actPwdChange",
     ]),
 
+    checkPassword(inputtxt){
+      var passw=  /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,12}$/;
+      if(inputtxt.match(passw)){       
+        return true;
+      }
+      else{      
+        return false;
+      }
+    },
+
     async validatePwd() {
       this.error.flag = false;
 
       if(this.pwdCurrent.length > 0){
         if(this.pwd == this.pwd2){
-          if(this.pwd.length > 7){
+          if(this.checkPassword(this.pwd) == true){
 
             let data = {
               'current_password': this.pwdCurrent,
