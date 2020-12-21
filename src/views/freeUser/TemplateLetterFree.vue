@@ -28,7 +28,7 @@
                   Cordial saludo,<br>
                   <b class="p1">{{this.requestBy.name}}, {{this.requestBy.position}} del {{this.requestBy.labor_union}}</b>, me dirijo a 
                   ustedes para informarles entre los días<b class="p1"> {{this.template.start_date}} al {{this.template.end_date}}</b> con motivo de
-                  <b class="p1"> {{this.template.reason}} </b> haremos uso de nuestros permisos sindicales para 
+                  <b class="p1"> {{this.template.reason}} </b> solicitamos los permisos sindicales correspondientes para 
                   los siguientes socios:<br><br>                
                   <b class="p1">
                     <span v-for="item in this.template.license_employees" :key="item.core_employee.sharp_id">
@@ -130,7 +130,7 @@
                     </tr>
                   </tbody>
                 </table>
-                <br><br>Por necesidades de la operación no es posible otorgar los siguientes permisos:<br><br>
+                <br><br><b>Por las razones descritas en cada caso, no se pueden otorgar los siguientes permisos:</b><br><br>
                 <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">

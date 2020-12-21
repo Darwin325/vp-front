@@ -358,6 +358,6 @@ export default {
   },
   
   saveInfoRP: async (id,data) => {
-    return await AxiosPermisos.post(uri.saveInfoRPUri+"/"+id, true, data);
+    return await AxiosPermisos.put(uri.saveInfoRPUri+"/"+id, true, data);
   },
 }

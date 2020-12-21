@@ -21,7 +21,7 @@
                             <tr>
                               <th class="td1">INFORMACIÓN:</th>                                
                               <th class="td2">Radicado {{this.infoRPl.filing_number}} </th>
-                              <th class="td2">{{this.infoRPl.created_at}}</th> <!-- .substring(0,10) -->
+                              <th class="td2">{{this.infoRPl.created_at.substring(0,10)}}</th>
                               <th class="td2">{{this.infoRPl.uploader.site.city.name}}</th>
                             </tr>
                           </thead>
@@ -473,7 +473,7 @@ export default {
         class: "", //is-valid
         message: "",
       },
-      fecha: '',
+      fecha: false,
       nombreSol: '',
       idSol: '',
       Bene: '',
@@ -540,7 +540,7 @@ export default {
 
     diffDate: function(){
       let currentDay = new Date();
-      let fechaInitial = new Date(/*this.infoRPl.created_at*/);
+      let fechaInitial = new Date(this.infoRPl.created_at);
       fechaInitial.setDate(fechaInitial.getDate() + 15);
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
@@ -572,32 +572,39 @@ export default {
     },
 
     saveInfoRP(){
-      let data = [];
-      data[0] = this.$route.params.id;      
+      
+      if(this.fecha != false){
+        let data = [];
+        data[0] = this.$route.params.id;      
 
-      data[1] = {
-        'reception_date': this.fecha,
-        'petitioner_name': this.nombreSol,
-        'petitioner_document': this.idSol,        
-        'beneficiary_name': this.Bene,
-        'beneficiary_document': this.idBene,
-        'description': this.descripcion,
-        'responsible_id': this.responsable,
-        'subcategory_id': this.subcategoria,
-      }
+        data[1] = {
+          'reception_date': this.fecha,
+          'petitioner_name': this.nombreSol,
+          'petitioner_document': this.idSol,        
+          'beneficiary_name': this.Bene,
+          'beneficiary_document': this.idBene,
+          'description': this.descripcion,
+          'responsible_id': this.responsable,
+          'subcategory_id': this.subcategoria,
+        }
 
-      //alert(JSON.stringify(data));
-      this.actSaveInfoRP(data).then(() =>{
-          /*this.actGetRightPetition().then(() =>{
-            this.datatable.rows = [];
-            this.loadRows();
-          });*/
-          this.showModal("La información asociada al derecho de petición se registró correctamente",0);
-        }).catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message = "Ocurrio un error al actualizar los datos: "+response;
+        //alert(JSON.stringify(data));
+        this.actSaveInfoRP(data).then(() =>{
+            this.actGetInfoRP(this.$route.params.id).then(() =>{
+              this.infoRPl = [];
+              this.infoRPl = this.infoRP.data;
+            });
+
+            this.showModal("La información asociada al derecho de petición se registró correctamente",0);
+          }).catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "Ocurrio un error al actualizar los datos: "+response;
         });
+      }
+      else{
+        this.showModal("Debe seleccionar la fecha de recepción",0);
+      }
     },
 
     formatDateShow(date){
