@@ -251,6 +251,9 @@ export default {
       estado: [],
       msjModal: '',
       flagPath: 0,
+      days: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+      monthNames: ["cero", "Ene", "Feb", "Mar", "Abr", "May", "Jun",
+      "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
       datatable: {
         filter: "",
         perPage: 9,
@@ -310,24 +313,7 @@ export default {
             interpolate: true,
           },
         ],
-        rows: [],
-          /*{
-            idBase: {
-              id: "PS0001",
-              link: "approval",
-            },
-            id: "PS0001", 
-            dateDemand: "25 Sept 2020",
-            ticketStatus: {
-              icon: "circle-clock",
-              text: "Pendiente",
-            },
-            permitDate: "25 Sept 2020 - 25 Oct 2020",
-            status: {
-              icon: "eye",
-              text: "En revisión",
-            },
-          },*/        
+        rows: [],        
       },
     };
   },
@@ -384,14 +370,14 @@ export default {
       
       //alert(JSON.stringify(data));
       this.actGetfilterAdv(data).then(() =>{
-                  this.datatable.rows = [];
-                  this.loadRows();                   
-                })
-                .catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio: error: "+response;
-                });
+            this.datatable.rows = [];
+            this.loadRows();                   
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response;
+          });
     },
 
     loadRows(){
@@ -453,11 +439,11 @@ export default {
       for(let i=this.demands.data.length-1; i>=0; i--){
         this.datatable.rows.push({
           "id": this.demands.data[i].id, 
-          "dateDemand": this.demands.data[i].created_at.substring(0, 10),
+          "dateDemand": this.formatDateShow(this.demands.data[i].created_at),//.substring(0, 10),
           "laborunion": this.demands.data[i].labor_union.name,
           "petitioner": this.demands.data[i].petitioner.name,
           "ticketStatus": statusTikets[i],
-          "permitDate": this.demands.data[i].startDate+" - "+this.demands.data[i].endDate,
+          "permitDate": this.formatDateShow(this.demands.data[i].startDate)+" a "+this.formatDateShow(this.demands.data[i].endDate),
           "status": statusRequest[i]
         });
       }
@@ -488,6 +474,14 @@ export default {
           this.$router.push({ path: '/approverSol/'+row.id })
         }
       }
+    },
+
+    formatDateShow(date){
+      var d = new Date(date);
+      var anno = d.getFullYear()+"";
+      anno= anno.match(/\d{2}$/);
+      var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ anno;
+      return datestring;
     },
 
     showModal(msj,flag) {
