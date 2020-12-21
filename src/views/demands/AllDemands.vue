@@ -44,19 +44,19 @@
         </b-card-header>
         <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
           <b-card-body>
-            <table class="tabla1" border="0">
+            <table class="tabla1" border="0" width="100%">
               <thead>
                 <tr>                  
                   <th class="td1">Tipo de solicitud</th>
                   <th class="td1">Rango de tiempo</th>
                   <th class="td1">Estado</th>
                   <th class="td1" rowspan="2">
-                    <table class="tabla1">                      
+                    <table class="tabla1" width="250px">                      
                         <tr>
-                          <th class="td3">{{countAllDemands}} registros.</th>                          
+                          <td class="td3">{{countAllDemands}} registros.</td>
                         </tr>
                         <tr>
-                          <th class="td4">
+                          <td class="td4">
                             <a :href="serverPath+'/licensesExport/'">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por solicitudes</u>
@@ -69,7 +69,7 @@
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte total</u>
                             </a>
-                          </th>
+                          </td>
                         </tr>
                     </table>
                   </th>
@@ -563,6 +563,10 @@ export default {
       }
     }
   }
+  a:hover, a:focus, a:active {
+    text-decoration: none;
+    color: inherit;
+  }
   .button1 {
     font-family: "Open Sans";
     background: #E9ECEE;
@@ -595,8 +599,7 @@ export default {
     background: #E9ECEE;
     -moz-border-radius: 6px;
     border-collapse: separate;
-    border-spacing: 0px;
-    width: 100%;
+    border-spacing: 0px;    
     padding-left: 5%;
     align-self: left;
   }
@@ -643,7 +646,7 @@ export default {
     background: #1C3A4E;
     color: #ffffff;
     font-family: "Open Sans";
-    font-weight: bold;
+    //font-weight: bold;
     font-size: 12px;
     line-height: 25px;
     padding-left: 1%;

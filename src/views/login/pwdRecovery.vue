@@ -7,7 +7,7 @@
         <span class="icon-logovp"></span>
       </div>
       <p class="title text-center mb-3"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
-      <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
+      <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 y maximo 12 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
       <form @submit="validatePwd" onsubmit="return false" class="recovery-form">
         <div class="form-group mb-3 text-left">
           <label for="inputCedula">Nueva contraseña</label>
@@ -157,7 +157,7 @@ export default {
       this.error.flag = false;
 
       if(this.pwd == this.pwd2){
-        if(this.pwd.length > 7){
+        if(this.checkPassword(this.pwd) == true){
           
           let data = {
             'new_password': this.pwd,
@@ -182,13 +182,23 @@ export default {
         else{
           this.error.flag = true;
           this.error.class = "is-invalid";
-          this.error.message = "La contraseña debe contener al menos 8 caracteres";
+          this.error.message = "La contraseña no cumple con las reglas";
         }
       }
       else{
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "Las contraseñas no coinciden, por favor rectificar";
+      }
+    },
+
+    checkPassword(inputtxt){
+      var passw=  /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,12}$/;
+      if(inputtxt.match(passw)){       
+        return true;
+      }
+      else{      
+        return false;
       }
     },
 

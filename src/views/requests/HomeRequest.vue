@@ -663,7 +663,7 @@ export default {
                   "departureTime" : this.horaIda,
                   "returnTime" : this.horaRegreso,
                   "viaticReminder" : this.viaticos
-                })                
+                })
               }
             }
             data = {'businessPartner_id': this.bp.id, 
@@ -672,7 +672,7 @@ export default {
                     'startHour': (horaini) ? horaini[0]+':'+horaini[1] : null,
                     'endHour': (horafin) ? horafin[0]+':'+horafin[1] : null,
                     'reason': this.motivoPermiso,
-                    'additionalInfo': (this.infoAdicional != null) ? this.infoAdicional : 'info',
+                    'additionalInfo': this.infoAdicional, // != null) ? this.infoAdicional : 'info',
                     "tickets" : this.ticket,
                     'information': information
                   };
