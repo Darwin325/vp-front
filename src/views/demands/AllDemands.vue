@@ -51,7 +51,7 @@
                   <th class="td1">Rango de tiempo</th>
                   <th class="td1">Estado</th>
                   <th class="td1" rowspan="2">
-                    <table class="tabla1" width="250px">                      
+                    <table class="tabla1" width="220px">                      
                         <tr>
                           <td class="td3">{{countAllDemands}} registros.</td>
                         </tr>

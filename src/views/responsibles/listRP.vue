@@ -211,7 +211,7 @@ export default {
         this.datatable.rows.push({     
           "category": this.rightPetition.data[i].subcategory.name,
           "id": this.rightPetition.data[i].id,
-          "date": this.rightPetition.data[i].created_at,//.substring(0,10),
+          "date": this.rightPetition.data[i].created_at.substring(0,10),
           "state": this.rightPetition.data[i].status,
         });
       }
