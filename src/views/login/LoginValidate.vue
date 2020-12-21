@@ -85,12 +85,12 @@ export default {
         if(this.user.new_pass === 1){
           this.$router.push({ path: "/pwdrecovery" });
         }
-        if(this.user.new_pass === 0 && this.user.on_boarding == true){
+        if(this.user.new_pass === 0){
           this.$router.push({ path: "/on-boarding" });
         }
-        if(this.user.new_pass === 0 && this.user.on_boarding == false){
+        /*if(this.user.new_pass === 0 && this.user.on_boarding == false){
           this.$router.push({ path: "/solicitudes" });
-        }
+        }*/
       }
     }
   },
