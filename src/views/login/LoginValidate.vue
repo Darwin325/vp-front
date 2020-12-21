@@ -29,11 +29,16 @@
           placeholder="Contraseña"          
         />
       </div>
-      <button
-        type="submit"
-        class="mt-5 btn btn-block btn-darkblue-1">
-        Iniciar sesión
-      </button>      
+      <div v-if="!loadingOn">
+        <button
+          type="submit"
+          class="mt-5 btn btn-block btn-darkblue-1">
+          Iniciar sesión
+        </button>
+      </div>
+      <div v-else-if="loadingOn" class="spinner-border" role="status">
+        <span class="sr-only">Loading...</span>
+      </div>            
     </form>
     <router-link to="/emailrecovery" class="mt-3">
       ¿Olvidaste tu contraseña?
@@ -64,7 +69,7 @@ export default {
     }
   },
   computed: {
-    ...mapState("modCore", ["user"]),
+    ...mapState("modCore", ["user","loadingOn"]),
   },
   methods: {
     ...mapActions("modCore", [

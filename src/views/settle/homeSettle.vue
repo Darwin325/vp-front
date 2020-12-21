@@ -205,7 +205,7 @@ export default {
         page: 1,
         columns: [
           {
-            label: "Categoría",
+            label: "Subcategoría",
             field: "category", 
             align: "left",
             sortable: true,
@@ -314,9 +314,9 @@ export default {
     loadRows(){      
       for(let i=this.rightPetition.data.length-1; i>=0; i--){
         this.datatable.rows.push({     
-          "category": this.rightPetition.data[i].subcategory_id,
+          "category": this.rightPetition.data[i].subcategory.name,
           "id": this.rightPetition.data[i].id,
-          "date": this.rightPetition.data[i].created_at.substring(0,10),
+          "date": this.rightPetition.data[i].created_at,//.substring(0,10),
           "state": this.rightPetition.data[i].status,
         });
       }

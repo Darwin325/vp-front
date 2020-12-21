@@ -21,7 +21,7 @@
                             <tr>
                               <th class="td1">INFORMACIÓN:</th>                                
                               <th class="td2">Radicado {{this.infoRPl.filing_number}} </th>
-                              <th class="td2">{{this.infoRPl.created_at.substring(0,10)}}</th>
+                              <th class="td2">{{this.infoRPl.created_at}}</th> <!-- .substring(0,10) -->
                               <th class="td2">{{this.infoRPl.uploader.site.city.name}}</th>
                             </tr>
                           </thead>
@@ -540,7 +540,7 @@ export default {
 
     diffDate: function(){
       let currentDay = new Date();
-      let fechaInitial = new Date(this.infoRPl.created_at);
+      let fechaInitial = new Date(/*this.infoRPl.created_at*/);
       fechaInitial.setDate(fechaInitial.getDate() + 15);
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
