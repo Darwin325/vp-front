@@ -54,7 +54,9 @@ export default {
     actAuthLogin: async ({
       commit
     }, data) => {
+      commit('setLoadingOn', true); // Start loading
       let response = await ApiPermisos.identification_access(data);
+      commit('setLoadingOn', false); // End loading
       //console.log("response: "+JSON.stringify(response));
       if (response.error) {
         return response.error;
