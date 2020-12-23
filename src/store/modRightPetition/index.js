@@ -6,6 +6,8 @@ export default {
     errorMsj: '',
     infoRP: [],
     responsibles: [],
+    files: [],
+    infoForum: [],
   },
   getters: {},
   mutations: {
@@ -14,6 +16,12 @@ export default {
     },
     setResponsibles: (state, responsibles) => {
       state.responsibles = responsibles;
+    },
+    setFiles: (state, files) => {
+      state.files = files;
+    }, 
+    setInfoForum: (state, infoForum) => {
+      state.infoForum = infoForum;
     },
   },
   actions: {    
@@ -59,20 +67,67 @@ export default {
       else{
         return response;
       }
-    },  
+    },
 
-    //Trae la informacion de las categorias del derecho de petición
-    /*actGetRightPetition: async ({
+    // Adiciona participante al foro
+    actAddUserForum: async ({
       commit
-    }) => {
-        let response = await ApiPermisos.getRightPetition();
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.addUserForum(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    //Trae archivos asociados al Derecho peticion
+    actGetfiles: async ({
+      commit
+    }, id) => {
+        let response = await ApiPermisos.getfiles(id);
         if (response.error) {
             return response.error;
         }
         else{
-          commit('setRightPetition', response);
+          commit('setFiles', response);
         }
         return true;
-    },*/
+    },
+
+    // Envia respuesta del DP
+    actSendResponse: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.sendResponse(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    //Trae informacion del Foro
+    actGetInfoForum: async ({
+      commit
+    }, id) => {
+        let response = await ApiPermisos.getInfoForum(id);
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setInfoForum', response);
+        }
+        return true;
+    },
+    
   },
 }

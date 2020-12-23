@@ -215,19 +215,19 @@ export default {
           {
             label: "ID Solicitud",
             field: "id",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
           {
             label: "Fecha Solicitud",
             field: "date",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
           {
             label: "Estado",
             field: "state",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
         ],
@@ -316,7 +316,7 @@ export default {
         this.datatable.rows.push({     
           "category": this.rightPetition.data[i].subcategory.name,
           "id": this.rightPetition.data[i].id,
-          "date": this.rightPetition.data[i].created_at,//.substring(0,10),
+          "date": this.rightPetition.data[i].created_at.substring(0,10),
           "state": this.rightPetition.data[i].status,
         });
       }

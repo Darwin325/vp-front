@@ -51,7 +51,11 @@ const uri = {
   getResponsiblesUri: '/coreEmployeesFilter?param=core_role_id&key=8',
   setRequestStatusUri: '/licLicense/status',
   saveInfoRPUri: '/petitionRights/information',
-  sendMsjAdminUri: '/dataInconsistency'
+  sendMsjAdminUri: '/dataInconsistency',
+  addUserForumUri: '/prForums/participants',
+  getfilesUri: '/prFiles',
+  sendResponseUri: '/prAnswers',
+  getInfoForumUri: '/prForums'
 }
 
 //all services of Permisos
@@ -359,5 +363,21 @@ export default {
   
   saveInfoRP: async (id,data) => {
     return await AxiosPermisos.put(uri.saveInfoRPUri+"/"+id, true, data);
+  }, 
+
+  addUserForum: async (id,data) => {
+    return await AxiosPermisos.post(uri.addUserForumUri+"/"+id, true, data);
+  }, 
+
+  getfiles: async (id) => {
+    return await AxiosPermisos.get(uri.getfilesUri+"/"+id, true);
+  }, 
+
+  sendResponse: async (id,data) => {
+    return await AxiosPermisos.post(uri.sendResponseUri+"/"+id, true, data);
+  }, 
+
+  getInfoForum: async (id) => {
+    return await AxiosPermisos.get(uri.getInfoForumUri+"/"+id, true);
   },
 }

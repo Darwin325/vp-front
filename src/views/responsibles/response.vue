@@ -1,0 +1,566 @@
+<template>
+  <div>
+    <div class="row">
+      <div class="col-12 mt-0">
+        <b-card no-body  class="mb-0" style="width: 470px !important;">
+          <b-card-header header-tag="header" class="p-1" role="tab">
+            <p class="button1">3. Respuesta</p>
+          </b-card-header>                            
+          <b-card-body>
+            <form 
+              @submit="saveResponse"
+              onsubmit="return false"
+            >
+              <div class="row">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Tipo</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta1" 
+                      v-model="type" name="type" value="final" class="custom-control-input"
+                      checked
+                      required
+                      >
+                    <label class="custom-control-label p1" value="final" for="rta1">Respuesta final</label>
+                  </div>
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta2" 
+                    v-model="type" name="type" value="provisional" class="custom-control-input"
+                    required
+                    >
+                    <label class="custom-control-label p1" value="provisional" for="rta2">Respuesta provisional</label>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Mensaje</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <div class="form-group">
+                    <textarea class="form-control" id="textarea1" 
+                      v-model="body" rows="2" placeholder="Escribe el mensaje que acompañará la respuesta al derecho de petición..."
+                      required
+                      >
+                    </textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Sociedad</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <div class="form-group">
+                    <b-form-select 
+                      v-model="societySelect"  
+                      :options="opcionSocieties" 
+                      size="lg" 
+                      class="mt-0"
+                      required
+                      >
+                    </b-form-select>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Archivos adjuntos a la respuesta</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <table class="table table-bordered table-striped table-hover table-sm">
+                    <thead>
+                      <tr class="p1">
+                        <th>Archivo</th>
+                        <th>Cargado por</th>
+                        <th>Adjuntar</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr v-for="(row, index) in this.files.data" :key="index">
+                        <th><p class="p1">{{row.path}}</p></th>
+                        <th><p class="p1">{{row.uploader.core_role.name}}</p></th>
+                        <th align="center"><input type="checkbox" v-model="filesAnswer" :value="row.id"></th>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-3 text-right">
+                  
+                </div>                
+              </div>
+              <div class="row mt-2">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Enviar a</b></p>
+                </div>
+                <div class="col-6 text-left">
+                  <input v-model="para" type="mail" class="form-control" required>
+                </div>
+                <!--div class="col-3 text-left" style="text-decoration: underline;">
+                  <p class="p1">Ver historial</p>
+                </div-->
+              </div>
+              <div class="col-sm-12 mt-4 mb-0 text-center">
+                <button type="submit" class="btn btn-outline-light">
+                  <p class="p1" style="text-decoration: underline;">Enviar</p>
+                </button>
+              </div>
+            </form>
+          </b-card-body>                            
+        </b-card>                          
+      </div>
+      <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
+      <div>
+        <b-modal 
+          ref="my-modal" 
+          hide-footer
+          centered
+          title="Atención al mensaje:"
+          no-close-on-backdrop
+          @hidden="hideModal">
+          <div class="d-block text-center">
+            <h3>{{this.msjModal}}</h3>
+          </div>
+          <b-button class="mt-3" variant="outline-danger"
+            block 
+            @click="hideModal">
+              Cerrar
+          </b-button>
+        </b-modal>
+      </div>
+    </div>            
+  </div>
+</template>
+
+<script>
+import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
+
+export default {
+  name: "Response",
+  components: {
+  },
+  props: {
+    editorData: {
+      type: String
+    },
+  },
+  data() {
+    return {
+      serverPath: serverConfig.permisosURL,      
+      error: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+      success: {
+        flag: false,
+        class: "", //is-valid
+        message: "",
+      },
+
+      infoRPl: [],
+
+      type: '',
+      body: '',
+      para: '',
+      filesAnswer: [],
+
+      msjModal: "",
+      flagPath: false,
+      stateProcess: 0,
+      nameFile: '',
+      show: true,
+
+      societySelect: '',
+      opcionSocieties: [],
+      
+    };
+  },
+  beforeMount() {
+    this.actGetInfoRP(this.$route.params.id).then(() =>{
+      this.infoRPl = this.infoRP.data;
+    });
+
+    this.actGetfiles(this.$route.params.id);
+
+    this.actGetSocieties().then(() =>{
+        this.societies.data.forEach(society => {
+          this.opcionSocieties.push({
+            'value': society.id,
+            'text': society.name
+          });
+      });
+    }); 
+  },
+  computed: {
+    ...mapState("modCore", ["user"]),
+    ...mapState("modRequest",["societies"]),
+    ...mapState("modRightPetition", [
+      "infoRP",
+      "files",
+    ]),    
+
+    diffDate: function(){
+      let currentDay = new Date();
+      let fechaInitial = new Date(this.infoRPl.created_at);
+      fechaInitial.setDate(fechaInitial.getDate() + 15);
+      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
+      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
+    },
+  },
+  methods:{
+    ...mapActions("modRightPetition", [
+      "actGetInfoRP",      
+      "actGetfiles",
+      "actSendResponse"
+    ]),
+
+    ...mapActions("modRequest", ["actGetSocieties",]),
+
+    saveResponse(){
+      let data = [];
+      data[0] = this.$route.params.id;
+      data[1] = {
+        'type': this.type,
+        'message': this.body,
+        'files': this.filesAnswer,
+        'recipient': this.para,
+        'society_id': 1,
+        'letter': this.editorData,
+      }
+
+      //alert(JSON.stringify(data));
+      this.actSendResponse(data);
+    },    
+
+    formatDateShow(date){
+      var d = new Date(date);
+      var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
+      return datestring;
+    },
+
+    fileSelected() {
+      const dato = document.querySelector('#fileDocu');
+      this.nameFile = dato.files[0].name;
+      //alert(this.header_img)
+    },
+    
+    showModal(msj,flag) {
+        this.msjModal = msj;
+        this.flagPath = flag;
+        this.$refs['my-modal'].show()
+      },
+    hideModal() {
+        this.$refs['my-modal'].hide()
+        if(this.flagPath == 1){
+          this.$router.push({ path: '/solicitudes' });
+        }
+     },
+  }
+};
+</script>
+
+<style lang="scss">
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+.page-rightpetition {
+  .title-1 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #1C3A4E;
+      }
+  .cont-rightpetition-text {    
+    .cont-title {
+      color: #1c3a4e;
+      .title-1 {
+        font-size: 20px;
+        font-weight: bold;
+        color: #1c3a4e;
+      }
+      .title-2 {
+        font-weight: bold;
+        font-size: 25px;
+        line-height: 27px;
+
+        @media (min-width: 768px) {
+          font-size: 80px;
+          line-height: 80px;
+        }
+      }
+    }
+    .form-rightpetition {
+      .form-group-req {
+        input[type="text"] {
+          height: 32px;
+          border: 1px solid #454545;
+          border-radius: 4px;
+          padding: 0 10px;
+        }
+      }     
+      .button1 {
+        background: #E9ECEE;
+        color: #1C3A4E;
+        //border-radius: 50px;
+        height: 25px;
+        font-size: 16px;
+        text-align: left !important;   
+        padding-left: 5%;
+        padding-right: 5%;
+        
+      }       
+      .button2 {
+        background: #1C3A4E;
+        color: #ffffff;
+        border-radius: 50px;
+        height: 32px;
+        font-size: 16px;
+        text-align: left !important;   
+        padding-left: 5%;
+        padding-right: 5%;
+        &:hover {
+          background: darken(#cddce6, 5);
+        }
+      }
+      .button3 {
+        border: none;
+        background-color: inherit;
+        padding: 5px 10px;
+        font-size: 11px;
+        cursor: pointer;
+        display: inline-block;
+        text-decoration: underline;
+      }
+      .button4 {
+        background: #99A6AF;
+        color: #ffffff;
+        border-radius: 8px;
+        height: 32px;
+        font-size: 16px;
+        text-align: left !important;   
+        padding-left: 5%;
+        padding-right: 5%;
+        &:hover {
+          background: darken(#99A6AF, 5);
+        }
+      }
+      .button2:hover {background: #eee;}
+      .default {color: black;}         
+    }
+  }
+  .tr1{
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 16px;
+    color: #454545;
+    padding-left: 5%;
+  }   
+  .td1 {
+    background: #1C3A4E;
+    color: #ffffff;
+    font-family: "Open Sans";
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 19px;
+    padding-left: 1%;
+    padding-right: 1%;
+    width: 100px;
+  }
+  .td2 {
+    background: #ffffff;
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 19px;
+    width: 95px;
+    text-align: center;
+  }
+  .td3 {
+    background: #ffffff;
+    color: #303030;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 25px;
+    text-align: center;
+  }
+  .td4 {
+    background: #ffffff;
+    color: #303030;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;    
+  }
+  .td5 {
+    background: #ffffff;
+    color: #303030;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 12px;
+  }  
+  .tabla1{  
+    border-radius: 5px;
+    border: 3px solid #1C3A4E;
+    border-color: #1C3A4E;  
+    -moz-border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0px;
+    width: 470px
+  }
+  .p1 {
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 19px;    
+  }
+  .collapsed > .when-opened,
+      :not(.collapsed) > .when-closed {
+          display: none;
+      }
+  .img1 {
+    width: 18px;
+    height: 18px;    
+    left: 100%;
+    top: 100%;     
+    float: center;    
+  }
+  .centerImg1 {
+    width: 16px;
+    height: 16px;    
+    top: 100%;    
+    float: right;    
+  }
+  .mycheck 
+  { 
+    vertical-align: middle;
+    position: relative;
+    bottom: 1px;
+  }
+  /* The switch - the box around the slider */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 19px;
+  }
+
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  /* The slider */
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #242424;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  input:checked + .slider {
+    background-color: #779B49;
+  }
+
+  input:focus + .slider {
+    box-shadow: 0 0 1px #779B49;
+  }
+
+  input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+  }
+
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+  }
+
+  .slider.round:before {
+    border-radius: 50%;
+  }
+  .custom-file-upload {
+      border: 1px solid #ccc;
+      display: inline-block;
+      padding: 1px 2px;
+      cursor: pointer;
+  }
+  input[type="file"] {
+    display: none;
+  }
+  .scrollable {
+    overflow: hidden;
+    overflow-y: scroll;
+    height: calc(30vh - 20px);
+  }
+
+  .file-upload-img{
+    width:120px;
+    height:80px;
+    //border-style: dotted;
+    text-align: center;
+    display: flex;
+    align-items: center;
+  }
+  .file-upload-img img{
+      width:100%;
+      height:100%;
+  }
+  input[type="file"]{
+      opacity:0;
+      filter:alpha(opacity=0);
+      display:block;
+      width:360px;
+      height:200px;
+      position:absolute;
+      cursor:pointer;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 19px;
+  }
+
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+}
+</style>

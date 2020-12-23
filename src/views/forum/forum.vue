@@ -1,25 +1,21 @@
 <template>
-  <div id="page-forum" class="d-flex">    
+  <div id="page-forum" class="d-flex">
+    <MainBarMenu />
     <div class="layout-content container-fluid">      
-      <div class="page-forum py-0">
-        <div class="row header">
-          <div class="col-3">
-            <div class="cont-first-icon">
-              <span class="icon-logovp"></span>
-            </div>
-          </div>
-          <div class="col-9 center">
-            Foro de información para el Derecho de petición - DP0012
+      <div class="page-forum">
+        <div class="row">
+          <div class="col-12 text-left mb-md-0 mb-0 mt-3 ml-4">
+            <p class="title-3 mb-0 mt-0">FORO DE INFORMACIÓN PARA EL DERECHO DE PETICIÓN - {{this.$route.params.id}}</p>
           </div>
         </div>
         <div class="container">
           <div class="row">
-            <div class="col-12 col-md-12 col-lg-12 col-xl-12">                            
+            <div class="col-12 col-md-12 col-lg-12 col-xl-12">
               <div class="cont-forum-text d-flex flex-column justify-content-around mt-0 mt-md-1">
               <!-- .cont-title> -->
                 <form
                   action="#"
-                  class="form-forum mt-5 mb-2 mb-md-5 align-items-center"
+                  class="form-forum mt-3 mb-2 mb-md-5 align-items-center"
                   >
                   <div class="row">
                     <div class="col-12 mb-md-5">
@@ -139,15 +135,14 @@
 </template>
 
 <script>
+import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
-//import TemplateLetter from "../approvals/TemplateLetter.vue";
-
 
 export default {
-  name: "InfoRequest",
+  name: "Forum",
   components: {
-    
+    MainBarMenu,    
   },
   data() {
     return {
@@ -181,16 +176,18 @@ export default {
     };
   },
   beforeMount(){
+    this.actGetInfoForum(this.$route.params.id_forum);
   },
   computed: {
-    ...mapState("modRequest", ["requestFree","modals"]),
+    ...mapState("modCore", ["user"]),
+    ...mapState("modRightPetition", [
+      "infoForum",
+    ]),
   },
   methods: {
-    ...mapActions("modRequest", [
-    "actGetRequestFree",
-    "actSendEmailDocs",
-    "actGetModals",
-    ]),    
+    ...mapActions("modRightPetition", [
+      "actGetInfoForum",
+    ]),
 
   },
 };
@@ -202,7 +199,7 @@ export default {
   .title-3 {
         font-size: 22px;
         font-weight: bold;
-        text-align: center;
+        text-align: left;
         color: #1C3A4E;
       }
   .cont-forum-text {

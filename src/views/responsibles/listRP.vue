@@ -131,19 +131,19 @@ export default {
           {
             label: "ID Solicitud",
             field: "id",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
           {
             label: "Fecha Solicitud",
             field: "date",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
           {
             label: "Estado",
             field: "state",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
         ],
