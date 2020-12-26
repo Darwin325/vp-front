@@ -37,7 +37,7 @@
           <div class="title-status">
             <span class="font-weight-bold">Selecciona cada etapa</span> para ver su documentación
             <div style="position: relative;">
-              <StepProgress :step="employee.proce_state_id+1"></StepProgress>
+              <StepProgress :state="employee.proce_state" :dateKnowledge="report.date_knowledge"></StepProgress>
             </div>
           </div>
           <br/>
@@ -595,6 +595,7 @@ export default {
     this.reportId = this.$route.params.report;
     this.actGetReport(this.reportId);
     this.actGetEmployee(this.id);
+    console.log(this.employee);
   },
 
   computed: {
