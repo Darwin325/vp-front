@@ -25,11 +25,6 @@
 export default {
   name: "StepProgress",
   props: {
-    /*step: {
-      type: Number,
-      required: false,
-      default: 1,
-    },*/
     state: {
       type: Object,
       required: true,
@@ -40,8 +35,10 @@ export default {
     }
   },
   created(){
-    console.log(this.state);
-    console.log(this.dateKnowledge);
+    if(this.state.id > 4){
+      this.steps[4].step = this.state.id;
+      this.steps[4].name = this.state.name;
+    }
   },
   data() {
     return {

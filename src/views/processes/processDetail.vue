@@ -231,7 +231,7 @@
                                     {{ employee.core_employee.site.name }}
                                   </td>
                                   <td>
-                                    <router-link to="/process">
+                                    <router-link :to="'/process/' + report.id + '/' + employee.id">
                                       <span class="icon icon-table mx-1"></span>
                                       {{ employee.general_state.value }}
                                     </router-link>

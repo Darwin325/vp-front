@@ -601,7 +601,6 @@ export default {
     this.reportId = this.$route.params.report;
     this.actGetReport(this.reportId);
     this.actGetEmployee(this.id);
-    console.log(this.employee);
   },
 
   computed: {
