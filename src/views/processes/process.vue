@@ -82,7 +82,7 @@
                           </td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
-                            <span v-if="this.employee.proce_citations.length != 0 || this.user.core_role_id != '2'">
+                            <span v-if="(employee.proce_citations.length != 0 || user.core_role_id != '2') && citation.reschedule == false">
                               {{ this.employee.proce_citations[this.employee.proce_citations.length -1].day }}
                             </span>
                             <div v-else>
@@ -98,8 +98,8 @@
                           </td>
                           <td width="30"></td>
                           <td class="text-left date">
-                            <span v-if="this.employee.proce_citations.length != 0 || this.user.core_role_id != '2'">
-                              {{ this.employee.proce_citations[this.employee.proce_citations.length -1].hour }}
+                            <span v-if="(employee.proce_citations.length != 0 || user.core_role_id != '2') && citation.reschedule == false">
+                              {{ employee.proce_citations[employee.proce_citations.length -1].hour }}
                             </span>
                             <div v-else>
                               <input v-model="citation.h" minlength="2" maxlength="2" class="input-1" type="text" placeholder="HH">
@@ -114,7 +114,7 @@
                           </td>
                           <td width="20"></td>
                           <td class="text-left">
-                            <span v-if="this.employee.proce_citations.length != 0 || this.user.core_role_id != '2'">
+                            <span v-if="(employee.proce_citations.length != 0 || user.core_role_id != '2') && citation.reschedule == false">
                               {{ this.employee.proce_citations[this.employee.proce_citations.length -1].where }}
                             </span>
                             <div v-else>
@@ -124,7 +124,7 @@
                             </div>
                           </td>
                         </tr>
-                        <tr v-if="employee.proce_state_id == 2">
+                        <tr v-if="employee.proce_state_id <= 2 && citation.reschedule == true">
                           <td>
                             Soporte
                           </td>
@@ -140,13 +140,18 @@
                         </tr>
                         <tr v-if="user.core_role_id == '2'">
                           <td colspan="3" class="text-center">
-                            <a href="" class="btn-save" v-if="process.summons != null">
+                            <a href="javascript:void(0)" @click="citationReschedule()" class="btn-save" v-if="this.employee.proce_citations.length != 0 && citation.reschedule == false">
                               Reagendar
                             </a>
-                            <a href="javascript:void" class="btn-save" @click="saveCitation()" v-else>
-                              <span class="icon icon-table mx-1"></span>
-                              Guardar
-                            </a>                            
+                            <div v-else>
+                              <a href="javascript:void(0)" class="btn-save mr-3 text-red" @click="citationReschedule()" v-if="citation.reschedule == true">
+                                Cancelar
+                              </a>                            
+                              <a href="javascript:void(0)" class="btn-save" @click="citationSave()" >
+                                <span class="icon icon-table mx-1"></span>
+                                Guardar
+                              </a>                            
+                            </div>
                           </td>
                         </tr>
                       </table>
@@ -175,48 +180,43 @@
                             <div >
                               <table class="n-padding w-100 no-border" border="1">
                                 <thead>
-                                  <tr v-if="user.core_role_id == '2'">
-                                    <td>Fecha de cita</td>
-                                    <td>Estado</td>
-                                    <td>Acciones</td>
-                                  </tr>
-                                  <tr v-else>
-                                    <td>Archivo</td>
-                                    <td>Cargado por</td>
+                                  <tr>
+                                    <td v-if="user.core_role_id != '2'">Archivo</td>
+                                    <td v-if="user.core_role_id != '2'">Cargado por</td>
                                     <td>Fecha</td>
+                                    <td v-if="user.core_role_id == '2'">Estado</td>
                                     <td>Acciones</td>
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  <tr v-if="user.core_role_id == '2'">
+                                  <tr>
+                                    <td v-if="user.core_role_id != '2'"><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
+                                    <td v-if="user.core_role_id != '2'">Sergio Bolaños</td>
                                     <td>8 Nov, 2020</td>
-                                    <td>Agendada</td>
+                                    <td v-if="user.core_role_id == '2'">Agendada</td>
                                     <td class="text-center">
-                                      <a href="">
-                                        <span class="icon icon-table mx-1"></span>
-                                        <u>Evidencia</u>
-                                      </a>
-                                      <a href="">
-                                        <span class="icon icon-table mx-1 ml-3"></span>
-                                        <u>Cancelar</u>
-                                      </a>
-                                      <a href="">
-                                        <span class="icon icon-table mx-1 ml-3"></span>
-                                        <u>Reagendar</u>
-                                      </a>
-                                    </td>
-                                  </tr>
-                                  <tr v-else>
-                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
-                                    <td>Sergio Bolaños</td>
-                                    <td>8 Nov, 2020</td>
-                                    <td class="text-center">
-                                      <a href="">
-                                        <span class="icon icon-table mx-1"></span>
-                                      </a>
-                                      <a href="">
-                                        <span class="icon icon-table mx-1"></span>
-                                      </a>
+                                      <div v-if="user.core_role_id == '2'">
+                                        <a href="">
+                                          <span class="icon icon-table mx-1"></span>
+                                          <u>Evidencia</u>
+                                        </a>
+                                        <a href="">
+                                          <span class="icon icon-table mx-1 ml-3"></span>
+                                          <u>Cancelar</u>
+                                        </a>
+                                        <a href="">
+                                          <span class="icon icon-table mx-1 ml-3"></span>
+                                          <u>Reagendar</u>
+                                        </a>
+                                      </div>
+                                      <div v-else>
+                                        <a href="">
+                                          <span class="icon icon-table mx-1"></span>
+                                        </a>
+                                        <a href="">
+                                          <span class="icon icon-table mx-1"></span>
+                                        </a>
+                                      </div>
                                     </td>
                                   </tr>
                                 </tbody>
@@ -592,7 +592,8 @@ export default {
           where: "",
           letter: "** Letter  ** " + Math.random(),
           proce_employee_id: "",
-        }
+        },
+        reschedule: false,
       },
     };
   },
@@ -620,7 +621,7 @@ export default {
                                         "actGetReport",
                                         "actAddCitation",
                                         ]),
-    saveCitation(){
+    citationSave(){
       this.citation.post.proce_employee_id = this.id;
       var hh = this.citation.h + "";
       var pm = this.citation.am_pm;
@@ -630,7 +631,12 @@ export default {
       this.citation.post.date = this.citation.y + '-' + this.citation.m + '-' + this.citation.d + ' ' + hh + ':' + this.citation.s + ':' + this.citation.i;
 
       this.actAddCitation(this.citation.post);
+      this.citationReschedule();
+    },
+    citationReschedule (){
+      this.citation.reschedule = !this.citation.reschedule;
     }
+    
   },
 };
 </script>

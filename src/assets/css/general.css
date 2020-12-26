@@ -291,6 +291,10 @@
     color: #454545;
 }
 
+.processes .text-red{
+    color: #D64545;
+}
+
 .processes .font-size-12px{
     font-size: 12px;
 }

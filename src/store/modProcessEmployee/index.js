@@ -31,9 +31,30 @@ export default {
   mutations: {
     setEmployee: (state, employee) => {
       for (let index = 0; index < employee.proce_citations.length; index++) {
-
-        employee.proce_citations[index]['day'] = 'date';
-        employee.proce_citations[index]['hour'] = 'hour';
+        let h = employee.proce_citations[index]['date'].split(' ');
+        h[0] = h[0].split('-');
+        h[1] = h[1].split(':');
+        h[1][2] = 'am';
+        let month = [
+          "ENE",
+          "FEB",
+          "MAR",
+          "ABR",
+          "MAY",
+          "JUN",
+          "JUL",
+          "AGO",
+          "SEP",
+          "OCT",
+          "NOV",
+          "DIC",
+        ]
+        if(h[1][0] > 12){
+          h[1][2] = 'pm';
+          h[1][0] = h[1][0] - 12;
+        }
+        employee.proce_citations[index]['day'] = h[0][2] + ' de ' + month[h[0][1]-1] + ', ' + h[0][0];
+        employee.proce_citations[index]['hour'] = h[1][0] + ':' + h[1][1] + ' ' + h[1][2];
       }
       state.employee = employee;
     },
