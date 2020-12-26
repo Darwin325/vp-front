@@ -42,9 +42,7 @@
                           <td>Business Partner</td>
                           <td width="20"></td>
                           <td width="55%" class="text-left">
-                            <span>{{
-                              report.coordinator_detail.name
-                            }}</span>
+                            <span>{{ report.coordinator_detail.name }}</span>
                           </td>
                         </tr>
                         <tr>
@@ -242,25 +240,95 @@
                               </tbody>
                             </table>
 
-                            <div v-if="user.core_role_id == '2'" class="well-process m-4 mt-5">
-                                  
-    <input type="checkbox" class="form-check-input" id="requestConcept">
-    <label class="ml-2 form-check-label" for="requestConcept">Solicitar concepto de relaciones laborales:</label>
- 
+                            <div
+                              v-if="user.core_role_id == '2'"
+                              class="well-process m-4 mt-5"
+                            >
+                              <input
+                                type="checkbox"
+                                class="form-check-input"
+                                id="requestConcept"
+                                v-model="requestConcept"
+                                @change="updateProcess"
+                              />
+                              <label
+                                class="ml-2 form-check-label"
+                                for="requestConcept"
+                                >Solicitar concepto de relaciones
+                                laborales:</label
+                              >
                             </div>
-                            <div  v-if="user.core_role_id != '2'" class="well-process m-4 mt-5">
-                              <div>Concepto de relaciones laborales:</div>
-                              <p class="mt-3">
-                                <span class="font-weight-bold"
-                                  >Diego Camilo Franco C:</span
+                            <div
+                              v-if="
+                                user.core_role_id == '4' && isRequestConcept
+                              "
+                            >
+                              <div class="alert-concept m-1 mt-5">
+                                <span
+                                  >El Business Partner solicitó tu concepto
+                                  sobre este proceso:</span
                                 >
+                              </div>
+                              <div
+                                v-for="employee in report.proce_employees"
+                                :key="employee.id"
+                                class="text-center mt-3"
+                              >
+                                {{ employee.core_employee.name }}
+                                
+                                <div class="form-check form-check-inline mx-4">
+                                  <input
+                                    class="form-check-input"
+                                    type="radio"
+                                    name="inlineRadioOptions"
+                                    id="inlineRadio1"
+                                    value="1"
+                                    @change="
+                                      updateProcess2(employee.id, $event)
+                                    "
+                                  />
+                                  <label
+                                    class="form-check-label"
+                                    for="inlineRadio1"
+                                    >Citar</label
+                                  >
+                                </div>
+                                <div class="form-check form-check-inline mx-4">
+                                  <input
+                                    class="form-check-input"
+                                    type="radio"
+                                    name="inlineRadioOptions"
+                                    id="inlineRadio2"
+                                    value="0"
+                                    @change="
+                                      updateProcess2(employee.id, $event)
+                                    "
+                                  />
+                                  <label
+                                    class="form-check-label"
+                                    for="inlineRadio2"
+                                    >No citar</label
+                                  >
+                                </div>
+                              </div>
+                            </div>
+                            <div
+                              v-if="user.core_role_id != '4'"
+                              class="well-process m-4 mt-5"
+                            >
+                              <div class="mb-3">Concepto de relaciones laborales:</div>
+                              <p v-for="employee in report.proce_employees"
+                                :key="employee.id">
+                                <span class="font-weight-bold"
+                                  >{{employee.core_employee.name}}:</span
+                                >
+                                <span v-if="employee.summon == 1">
+
                                 Iniciar proceso disciplinario
-                              </p>
-                              <p>
-                                <span class="font-weight-bold"
-                                  >Juan David Pérez:</span
-                                >
-                                Cerrar proceso disciplinario
+                                </span>
+                                <span v-else>
+Cerrar proceso disciplinario
+                                </span>
                               </p>
                             </div>
                           </td>
@@ -307,18 +375,7 @@ export default {
       employeesCoordinator: [],
       listEmployeesCoordinator: [],
       selectedEmployees: [],
-      report: {
-        id: "",
-        day: "",
-        month: "",
-        year: "",
-        date_knowledge: "",
-        evidence: "*",
-        letter: "*",
-        coordinator: 0,
-        business_partner: 0,
-        util_priority_id: "",
-      },
+      report: {},
       error: {
         flag: false,
         class: "",
@@ -326,6 +383,7 @@ export default {
       },
       msjModal: "",
       selectedFiles: [],
+      requestConcept: undefined,
     };
   },
   created() {
@@ -358,11 +416,24 @@ export default {
         return true;
       }
     },
+    isRequestConcept() {
+      let employeeReqSummon = this.report.proce_employees.filter(
+        (employee) => employee.summon_labor_relations == 1
+      );
+      if (employeeReqSummon.length > 0) {
+        return true;
+      }
+      return false;
+    },
   },
 
   methods: {
     ...mapActions("modCore", ["actUser", "actBP"]),
-    ...mapActions("modProcesses", ["actGetReport", "actSaveReportEvidence"]),
+    ...mapActions("modProcesses", [
+      "actGetReport",
+      "actSaveReportEvidence",
+      "actUpdateProcessEmployee",
+    ]),
     sendReport() {
       this.report.date_knowledge =
         this.report.year + "-" + this.report.month + "-" + this.report.day;
@@ -428,24 +499,20 @@ export default {
           this.error.message =
             "Ocurrio un error al actualizar los datos: " + response;
         });
-      /*this.progressInfos[idx] = { percentage: 0, fileName: file.name };
-
-      UploadService.upload(file, (event) => {
-        this.progressInfos[idx].percentage = Math.round(100 * event.loaded / event.total);
-      })
-        .then((response) => {
-          let prevMessage = this.message ? this.message + "\n" : "";
-          this.message = prevMessage + response.data.message;
-
-          return UploadService.getFiles();
-        })
-        .then((files) => {
-          this.fileInfos = files.data;
-        })
-        .catch(() => {
-          this.progressInfos[idx].percentage = 0;
-          this.message = "Could not upload the file:" + file.name;
-        });*/
+    },
+    async updateProcess() {
+      for (let i = 0; i < this.report.proce_employees.length; i++) {
+        await this.actUpdateProcessEmployee({
+          id: this.report.proce_employees[i].id,
+          summon_labor_relations: (+this.requestConcept).toString(),
+        });
+      }
+    },
+    async updateProcess2(id, event) {
+      await this.actUpdateProcessEmployee({
+        id: id,
+        summon: event.target.value.toString(),
+      });
     },
   },
 };
@@ -471,5 +538,18 @@ input[type="file"] {
   height: 200px;
   position: absolute;
   cursor: pointer;
+}
+
+.alert-concept {
+  text-align: center;
+  padding: 10px 0;
+  background: #fff3cd;
+  border-radius: 4px;
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  color: #816208;
 }
 </style>

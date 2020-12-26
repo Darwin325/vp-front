@@ -23,14 +23,24 @@ export default {
 
   },
   actions: {
+    actCoordinatorsByBP: async ({
+      commit
+    }, id) => {
+      let response = await ApiPermisos.getCoordinatorsByBP(id);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response;
+      }
+      return response.data;
+    },
     actEmployeesByCoordinator: async ({
       commit
     }, id) => {
       let response = await ApiPermisos.getEmployeesByCoordinator(id);
       if (response.error) {
-        commit('setUserData', {});
+        commit('errorMsj', response);
+        return response;
       }
-      //commit('setUserData', response.data);
       return response.data;
     },
     actGetReport: async ({
@@ -73,6 +83,18 @@ export default {
       commit
     }, data) => {
       let response = await ApiPermisos.saveReportEmployees(data);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response;
+      }
+      else {
+        return response;
+      }
+    },
+    actUpdateProcessEmployee: async ({
+      commit
+    }, data) => {
+      let response = await ApiPermisos.updateProcessEmployee(data);
       if (response.error) {
         commit('errorMsj', response);
         return response;
