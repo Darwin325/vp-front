@@ -7,27 +7,27 @@
           <h2 class="mb-4">PROCESO DISCIPLINARIO - RD001</h2>
           <div class="row process-info-2 mx-1 mb-5">
             <p>
-              Información del colaborador
+              Información del colaboradorsd
             </p>
             <div class="col-md-5 p-2">
               <span class="icon icon-table mx-1"></span>
-              Diego Camilo Franco 
+              {{ employee.core_employee.name }}
             </div>
             <div class="col-md-7 p-2">
               <span class="icon icon-table mx-1"></span>
-              Fecha de la presunta falta: 12 de NOV, 2020
+              Fecha de la presunta falta: {{ report.date_knowledge }}
             </div>
             <div class="col-md-2 p-2">
               <span class="icon icon-table mx-1"></span>
-              3854839
+              {{ employee.core_employee.sharp_id }}
             </div>
             <div class="col-md-4 p-2">
               <span class="icon icon-table mx-1"></span>
-              Cervecería Tocancipá
+              {{ employee.site }}
             </div>
             <div class="col-md-4 p-2">
               <span class="icon icon-table mx-1"></span>
-              Sociedad: Bavaria S.A
+              Sociedad: {{ employee.core_employee.society.name }}
             </div>
             <div class="col-md-2 p-2">
               <span class="icon icon-table mx-1"></span>
@@ -37,7 +37,7 @@
           <div class="title-status">
             <span class="font-weight-bold">Selecciona cada etapa</span> para ver su documentación
             <div style="position: relative;">
-              <StepProgress :step="process.status +1"></StepProgress>
+              <StepProgress :step="employee.proce_state_id+1"></StepProgress>
             </div>
           </div>
           <br/>
@@ -82,11 +82,11 @@
                           </td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
-                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">22 de Oct, 2020</span>
+                            <span v-if="citationOnlyData">22 de Oct, 2020</span>
                             <div v-else>
-                              <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
-                              <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="mm">
-                              <input minlength="4" maxlength="4" class="input-1" type="text" placeholder="yyyy">
+                              <input v-model="citation.d" minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
+                              <input v-model="citation.m" minlength="2" maxlength="2" class="input-1" type="text" placeholder="mm">
+                              <input v-model="citation.y" minlength="4" maxlength="4" class="input-1" type="text" placeholder="yyyy">
                             </div>
                           </td>
                         </tr>
@@ -98,9 +98,9 @@
                           <td class="text-left date">
                             <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">08:00 AM</span>
                             <div v-else>
-                              <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="HH">
-                              <input minlength="2" maxlength="2" class="input-1" type="text" placeholder="MM">
-                              <input minlength="4" maxlength="2" class="input-1" type="text" placeholder="AM/PM">
+                              <input v-model="citation.h" minlength="2" maxlength="2" class="input-1" type="text" placeholder="HH">
+                              <input v-model="citation.s" minlength="2" maxlength="2" class="input-1" type="text" placeholder="MM">
+                              <input v-model="citation.am_pm" minlength="4" maxlength="2" class="input-1" type="text" placeholder="AM/PM">
                             </div>
                           </td>
                         </tr>
@@ -113,12 +113,12 @@
                             <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
                             <div v-else>
                               <label class="mr-5">
-                                <input name="priority" type="text" class="input-1">
+                                <input v-model="citation.post.where" name="priority" type="text" class="input-1">
                               </label>
                             </div>
                           </td>
                         </tr>
-                        <tr>
+                        <tr v-if="employee.proce_state_id == 2">
                           <td>
                             Soporte
                           </td>
@@ -137,7 +137,7 @@
                             <a href="" class="btn-save" v-if="process.summons != null">
                               Reagendar
                             </a>
-                            <a href="" class="btn-save" v-else>
+                            <a href="javascript:void" class="btn-save" @click="saveCitation()" v-else>
                               <span class="icon icon-table mx-1"></span>
                               Guardar
                             </a>                            
@@ -556,7 +556,7 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import Editor from "@/components/general/Editor.vue";
-import { mapState } from "vuex";
+import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 import StepProgress from "@/components/general/StepProgress";
 
@@ -571,18 +571,68 @@ export default {
     return {
       serverPath: serverConfig.permisosURL,
       text: 'synth nesciunt you probably havent heard of them accusamus labore VHS.',
+      reportId: 0,
+      id: 0,  
+      citation: {
+        y: "",
+        m: "",
+        d: "",
+        h: "",
+        s: "",
+        i: "00",
+        am_pm: "",
+        post: {
+          date: "",
+          where: "",
+          letter: "** Letter  ** " + Math.random(),
+          proce_employee_id: "",
+        }
+      },
     };
   },
   beforeMount() {
-    // this.user.core_role_id
+    this.id = this.$route.params.id;
+    this.reportId = this.$route.params.report;
+    this.actGetReport(this.reportId);
+    this.actGetEmployee(this.id);
   },
 
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modProcesses", ["process"]),
+    ...mapState("modProcessEmployee", [
+                                    "process", 
+                                    "employee", 
+                                    "report",
+                                    ]),
+    citationOnlyData: () =>{
+      return false;
+      // if(this.employee.proce_citations.length > 0 || this.user.core_role_id != '2'){
+      //   return false;
+      // }
+      // else {
+      //   return true;
+      // }
+    }
   },
 
-  methods: {},
+  methods: {
+    ...mapActions("modProcessEmployee", [
+                                        "actGetEmployee",
+                                        "actGetReport",
+                                        "actAddCitation",
+                                        ]),
+    saveCitation(){
+      this.citation.post.proce_employee_id = this.id;
+      var hh = this.citation.h + "";
+      var pm = this.citation.am_pm;
+      if(pm.toLowerCase() == 'pm'){
+        hh = (hh * 1) + 12;
+      }
+      this.citation.post.date = this.citation.y + '-' + this.citation.m + '-' + this.citation.d + ' ' + hh + ':' + this.citation.s + ':' + this.citation.i;
+
+      this.actAddCitation(this.citation.post);
+    }
+  },
 };
 </script>
 <style scoped>

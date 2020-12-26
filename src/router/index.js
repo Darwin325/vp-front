@@ -278,7 +278,7 @@ const routes = [
     component: HomeProcesses
   },
   {
-    path: '/process',
+    path: '/process/:report/:id',
     name: 'process',
     component: Process
   },
