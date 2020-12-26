@@ -6,13 +6,13 @@
           <span
             :class="[
               i.icon,
-              state.id >= i.step
-                ? [state.id == i.step ? ['active', 'actual'] : ['active']]
+              process.proce_state.id >= i.step
+                ? [process.proce_state.id == i.step ? ['active', 'actual'] : ['active']]
                 : [''],
             ]"
           ></span>
           <p>{{ i.name }}</p>
-          <div v-if="state.id == i.step" class="desc">
+          <div v-if="process.proce_state.id == i.step" class="desc">
             <span class="icon-circle-clock mr-3"></span>
             <p>Quedan 6 días</p>
           </div>
@@ -25,7 +25,7 @@
 export default {
   name: "StepProgress",
   props: {
-    state: {
+    process: {
       type: Object,
       required: true,
     },
@@ -39,6 +39,9 @@ export default {
       this.steps[4].step = this.state.id;
       this.steps[4].name = this.state.name;
     }
+  },
+  updated(){
+    console.log(this.process);
   },
   data() {
     return {
