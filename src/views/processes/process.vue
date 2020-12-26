@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <div class="row">
         <div class="col-md-6 pt-4">
-          <h2 class="mb-4">PROCESO DISCIPLINARIO - RD001</h2>
+          <h2 class="mb-4">PROCESO DISCIPLINARIO - RD001 {{ process }}</h2>
           <div class="row process-info-2 mx-1 mb-5">
             <p>
               Información del colaboradorsd
@@ -115,7 +115,7 @@
                           <td width="20"></td>
                           <td class="text-left">
                             <span v-if="(employee.proce_citations.length != 0 || user.core_role_id != '2') && citation.reschedule == false">
-                              {{ this.employee.proce_citations[this.employee.proce_citations.length -1].where }}
+                              {{ employee.proce_citations[employee.proce_citations.length -1].where }}
                             </span>
                             <div v-else>
                               <label class="mr-5">
@@ -133,7 +133,32 @@
                             <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
                             <div v-else>
                               <label class="mr-5 input-file">
-                                <i><b>Haz clic aquí</b> para cargar el soporte</i> 
+                                <i>
+                                  <span v-if="citation.file == ''">
+                                    <b>Haz clic aquí</b> para cargar el soporte
+                                  </span>
+                                  <span v-else>
+                                    {{ citation.file }}
+                                  </span>
+                                </i>
+                                <input type="file" name="reschedule" id="citationRescheduleFile" @change="citationRescheduleFile(this)">
+                              </label>
+                            </div>
+                          </td>
+                        </tr>
+                        <tr v-else-if="employee.proce_citations[employee.proce_citations.length -1].reschedule != null">
+                          <td>
+                            Soporte
+                          </td>
+                          <td width="20"></td>
+                          <td class="text-left">
+                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
+                            <div v-else>
+                              <label class="mr-5 input-file">
+                                <a href="javascript:void(0)" class="btn-save" @click="citationSave()">
+                                  <span class="icon icon-table mx-1"></span>
+                                  {{ employee.proce_citations[employee.proce_citations.length -1].reschedule_name }}
+                                </a>
                               </label>
                             </div>
                           </td>
@@ -150,7 +175,7 @@
                               <a href="javascript:void(0)" class="btn-save" @click="citationSave()" >
                                 <span class="icon icon-table mx-1"></span>
                                 Guardar
-                              </a>                            
+                              </a>
                             </div>
                           </td>
                         </tr>
@@ -189,24 +214,42 @@
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  <tr>
-                                    <td v-if="user.core_role_id != '2'"><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
-                                    <td v-if="user.core_role_id != '2'">Sergio Bolaños</td>
-                                    <td>8 Nov, 2020</td>
-                                    <td v-if="user.core_role_id == '2'">Agendada</td>
+                                  <tr v-for="item in employee.proce_citations" :key="item.id">
+                                    <td v-if="user.core_role_id != '2'">
+                                      <span class="icon icon-table mx-1" v-if="item.evidence != null"></span> 
+                                      {{ item.evidence_name || 'Sin evidencia' }}
+                                    </td>
+                                    <td v-if="user.core_role_id != '2'">
+                                      {{ item.core_employee.name }}
+                                    </td>
+                                    <td>
+                                      {{ item.day }}
+                                    </td>
+                                    <td v-if="user.core_role_id == '2'">
+                                      {{ item.state_detail.value }}
+                                    </td>
                                     <td class="text-center">
                                       <div v-if="user.core_role_id == '2'">
-                                        <a href="">
-                                          <span class="icon icon-table mx-1"></span>
-                                          <u>Evidencia</u>
+                                        <a class="mr-4" v-if="item.evidence != null" href="javascript:void(0)">
+                                          <u>
+                                            <span class="icon icon-table mx-1"></span> 
+                                            {{ item.evidence_name }}
+                                          </u>
                                         </a>
-                                        <a href="">
+                                        <label class="mr-4 input-file text-center">
+                                          <u>
+                                            <span class="icon icon-table mx-1" v-if="item.evidence == null"></span> 
+                                            <span class="icon icon-table mx-1" v-else></span> 
+                                            <span v-if="item.evidence == null">
+                                              Evidencia
+                                            </span>
+                                            <span v-else>Editar</span>
+                                          </u>
+                                          <input type="file" :id="'citationEvidenceFile' + item.id" @change="citationEvidenceFile(item.id)">
+                                        </label>
+                                        <a href="javascript:void(0)" @click="citationCancel(item.id)" v-if="item.state != 33">
                                           <span class="icon icon-table mx-1 ml-3"></span>
                                           <u>Cancelar</u>
-                                        </a>
-                                        <a href="">
-                                          <span class="icon icon-table mx-1 ml-3"></span>
-                                          <u>Reagendar</u>
                                         </a>
                                       </div>
                                       <div v-else>
@@ -541,7 +584,7 @@
                 <p>Última actualización: 9 de Noviembre, 2020</p>
               </div>
             </div>
-            <div class="get-opinion" v-if="user.core_role_id != '2'">
+            <div class="get-opinion" v-if="user.core_role_id == '2'">
               <label>
                 <input type="checkbox">
                 Solicitar asesoría para las preguntas:
@@ -562,7 +605,7 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import Editor from "@/components/general/Editor.vue";
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapMutations, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 import StepProgress from "@/components/general/StepProgress";
 
@@ -587,6 +630,7 @@ export default {
         s: "",
         i: "00",
         am_pm: "",
+        file: "",
         post: {
           date: "",
           where: "",
@@ -602,6 +646,7 @@ export default {
     this.reportId = this.$route.params.report;
     this.actGetReport(this.reportId);
     this.actGetEmployee(this.id);
+    this.setStatus(2);
   },
 
   computed: {
@@ -619,7 +664,10 @@ export default {
                                         "actGetEmployee",
                                         "actGetReport",
                                         "actAddCitation",
+                                        "actCancelCitation",
+                                        "actUpdCitation",
                                         ]),
+    ...mapMutations("modProcessEmployee", ["setStatus"]),
     citationSave(){
       this.citation.post.proce_employee_id = this.id;
       var hh = this.citation.h + "";
@@ -629,13 +677,42 @@ export default {
       }
       this.citation.post.date = this.citation.y + '-' + this.citation.m + '-' + this.citation.d + ' ' + hh + ':' + this.citation.s + ':' + this.citation.i;
 
-      this.actAddCitation(this.citation.post);
+      let formData = new FormData();
+
+      if(this.citation.file != "" && this.citation.reschedule == true){
+        let file = document.querySelector('#citationRescheduleFile');
+        formData.append('file', file.files[0]);
+      }
+      formData.append("date", this.citation.post.date);
+      formData.append("where", this.citation.post.where);
+      formData.append("letter", this.citation.post.letter);
+      formData.append("proce_employee_id", this.id);
+
+      this.actAddCitation(formData);
       this.citationReschedule();
     },
     citationReschedule (){
       this.citation.reschedule = !this.citation.reschedule;
-    }
-    
+    },
+    citationCancel (id){
+      this.actCancelCitation(id);
+    },
+    citationRescheduleFile(){
+      this.citation.file=document.getElementById('citationRescheduleFile').value;
+    },
+    citationEvidenceFile(id){
+      let formData = new FormData();
+
+      let file = document.querySelector('#citationEvidenceFile' + id);
+
+      formData.append('file', file.files[0]);
+      formData.append("letter", this.citation.post.letter);
+      
+      this.actUpdCitation({
+        id: id,
+        formData: formData,
+      });
+    },
   },
 };
 </script>

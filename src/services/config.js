@@ -1,4 +1,4 @@
-//const permisos = 'http://permisos-sindicalesdev.52.248.91.44.nip.io';
+// const permisos = 'http://permisos-sindicalesdev.52.248.91.44.nip.io';
 //const permisos = 'http://c34a286b5f88.ngrok.io';
 const permisos = 'http://localhost:8000';
 
@@ -7,8 +7,8 @@ export default {
     permisosApi: permisos + '/api/v1',
     axiosConf: (token) => {
         const config = {
-            headers: {
-                'Content-type': 'multipart; form-data; application/json; charset=utf-8',
+            headers: { 
+                'Content-type': 'multipart; form-data; application/json; multipart/form-data; charset=utf-8',
                 'Access-Control-Allow-Origin': '*',
                 'Access-Control-Allow-Methods': 'GET',
                 'Access-Control-Allow-Headers': '*',

@@ -4,7 +4,6 @@ export default {
   namespaced: true,
   state: {
     process: {
-      id: 0, // 0 or 1
       status: 1, // 1, 2, 3, 4, 5
       summons: null, //0 or null
       record: null,  // 0 or null1
@@ -61,6 +60,11 @@ export default {
     setReport: (state, report) => {
       state.report = report;
     },
+    setStatus: (state, status) => {
+      let processTmp = state.process;
+      processTmp.status = status;
+      state.process = processTmp;
+    },
   },
   actions: {
     actGetEmployee: ({
@@ -81,6 +85,20 @@ export default {
       commit,
     }, data) => {
       ApiPermisos.addReportEmployeeCitation(data).then((response) => {
+        commit('setEmployee', response.data);
+      })
+    },
+    actUpdCitation: ({
+      commit,
+    }, data) => {
+      ApiPermisos.updReportEmployeeCitation(data).then((response) => {
+        commit('setEmployee', response.data);
+      })
+    },
+    actCancelCitation: ({
+      commit,
+    }, id) => {
+      ApiPermisos.cancelReportEmployeeCitation(id).then((response) => {
         commit('setEmployee', response.data);
       })
     },

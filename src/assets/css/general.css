@@ -257,6 +257,17 @@
 
 .processes .input-file{
     font-size: 12px;
+    position: relative;
+    cursor: pointer;
+}
+.processes .input-file input{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    opacity: 0;
+    cursor: pointer;
 }
 
 .processes .input-file b{

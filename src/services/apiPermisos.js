@@ -379,4 +379,10 @@ export default {
   addReportEmployeeCitation: async (data) => {
     return await AxiosPermisos.post(uri.proceCitationsUri, true, data);
   },
+  updReportEmployeeCitation: async (data) => {
+    return await AxiosPermisos.post(uri.proceCitationsUri + '/' + data.id, true, data.formData);
+  },
+  cancelReportEmployeeCitation: async (id) => {
+    return await AxiosPermisos.delete(uri.proceCitationsUri + '/' + id, true);
+  },
 }
