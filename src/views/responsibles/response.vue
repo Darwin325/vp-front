@@ -39,7 +39,7 @@
                 </div>
                 <div class="col-9 text-left">
                   <div class="form-group">
-                    <textarea class="form-control" id="textarea1" 
+                    <textarea class="form-control" id="textarea1"
                       v-model="body" rows="2" placeholder="Escribe el mensaje que acompañará la respuesta al derecho de petición..."
                       required
                       >
@@ -58,7 +58,7 @@
                       :options="opcionSocieties" 
                       size="lg" 
                       class="mt-0"
-                      required
+                      
                       >
                     </b-form-select>
                   </div>
@@ -80,7 +80,7 @@
                     <tbody>
                       <tr v-for="(row, index) in this.files.data" :key="index">
                         <th><p class="p1">{{row.path}}</p></th>
-                        <th><p class="p1">{{row.uploader.core_role.name}}</p></th>
+                        <th><p class="p1">{{row.uploader.name}}</p></th>
                         <th align="center"><input type="checkbox" v-model="filesAnswer" :value="row.id"></th>
                       </tr>
                     </tbody>
@@ -234,7 +234,17 @@ export default {
       }
 
       //alert(JSON.stringify(data));
-      this.actSendResponse(data);
+      this.actSendResponse(data).then(() =>{
+            /*this.actGetInfoRP(this.$route.params.id).then(() =>{
+              this.infoRPl = [];
+              this.infoRPl = this.infoRP.data;
+            });*/
+            this.showModal("La respuesta para el derecho de petición se envio correctamente",1);
+          }).catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "Ocurrio un error al actualizar los datos: "+response;
+        });
     },    
 
     formatDateShow(date){
@@ -257,7 +267,7 @@ export default {
     hideModal() {
         this.$refs['my-modal'].hide()
         if(this.flagPath == 1){
-          this.$router.push({ path: '/solicitudes' });
+          this.$router.push({ path: '/listRP' });
         }
      },
   }

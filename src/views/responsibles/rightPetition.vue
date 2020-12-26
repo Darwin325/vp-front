@@ -106,6 +106,9 @@
                       :editorData = "editorData"
                     />
                   </div>
+                  <div class="row" v-show="stateProcess == 3">
+                    <Close />
+                  </div>
                   
                   <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
                   <b-tooltip 
@@ -182,6 +185,7 @@ import serverConfig from "./../../services/config";
 import Reception from "./reception";
 import RequestInfo from "./requestInfo";
 import Response from "./response";
+import Close from "./close";
 import DecoupledEditor from "@ckeditor/ckeditor5-build-decoupled-document";
 
 export default {
@@ -191,6 +195,7 @@ export default {
     Reception,
     RequestInfo,
     Response,
+    Close,
   },
   props: {
     fieldDivClass: {
@@ -230,7 +235,7 @@ export default {
   beforeMount() {
     this.actGetInfoRP(this.$route.params.id).then(() =>{
       this.infoRPl = this.infoRP.data;
-      this.stateProcess = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 1 : 2;      
+      this.stateProcess = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 1 : 3;      
     });    
   },
   computed: {

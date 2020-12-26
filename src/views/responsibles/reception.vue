@@ -274,12 +274,11 @@ export default {
 
         //alert(JSON.stringify(data));
         this.actSaveInfoRP(data).then(() =>{
-            this.actGetInfoRP(this.$route.params.id).then(() =>{
+            /*this.actGetInfoRP(this.$route.params.id).then(() =>{
               this.infoRPl = [];
-              this.infoRPl = this.infoRP.data;
-            });
-
-            this.showModal("La información asociada al derecho de petición se registró correctamente",0);
+              this.infoRPl = this.infoRP.data;              
+            });*/
+            this.showModal("La información asociada al derecho de petición se registró correctamente",1);
           }).catch((response) => {
             this.error.flag = true;
             this.error.class = "is-invalid";
@@ -311,7 +310,7 @@ export default {
     hideModal() {
         this.$refs['my-modal'].hide()
         if(this.flagPath == 1){
-          this.$router.push({ path: '/solicitudes' });
+          this.$router.push({ path: '/listRP' });
         }
      },
   }

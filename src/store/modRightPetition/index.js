@@ -128,6 +128,38 @@ export default {
         }
         return true;
     },
+
+    // Envia comentario padre al foro
+    actSendComment: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.sendComment(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    // Envia archivo al foro
+    actSendFilesForum: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.sendFilesForum(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
     
   },
 }

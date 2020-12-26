@@ -55,7 +55,9 @@ const uri = {
   addUserForumUri: '/prForums/participants',
   getfilesUri: '/prFiles',
   sendResponseUri: '/prAnswers',
-  getInfoForumUri: '/prForums'
+  getInfoForumUri: '/prForums',
+  sendCommentUri: '/prForums/comments',
+  sendFilesForumUri: '/prForums/files'
 }
 
 //all services of Permisos
@@ -379,5 +381,13 @@ export default {
 
   getInfoForum: async (id) => {
     return await AxiosPermisos.get(uri.getInfoForumUri+"/"+id, true);
+  }, 
+
+  sendComment: async (id,data) => {
+    return await AxiosPermisos.post(uri.sendCommentUri+"/"+id, true, data);
+  }, 
+
+  sendFilesForum: async (id,data) => {
+    return await AxiosPermisos.post(uri.sendFilesForumUri+"/"+id, true, data);
   },
 }
