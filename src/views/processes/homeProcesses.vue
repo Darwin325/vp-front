@@ -49,8 +49,8 @@
                           <td>Business Partner</td>
                           <td width="20"></td>
                           <td width="55%" class="text-left">
-                            <span v-if="process.id != 0">Sergio Bolaños</span>
-                            <vue-bootstrap-typeahead
+                            <span>{{ businessPartner.name }}</span>
+                            <!--vue-bootstrap-typeahead
                               v-else
                               class="typehead"
                               placeholder="Selecciona un Business Partner"
@@ -72,7 +72,7 @@
                                 'Mexico5',
                                 'Mexico6',
                               ]"
-                            />
+                            /-->
                           </td>
                         </tr>
                         <tr>
@@ -87,6 +87,7 @@
                                 class="input-1"
                                 type="text"
                                 placeholder="dd"
+                                v-model="report.day"
                               />
                               <input
                                 minlength="2"
@@ -94,6 +95,7 @@
                                 class="input-1"
                                 type="text"
                                 placeholder="mm"
+                                v-model="report.month"
                               />
                               <input
                                 minlength="4"
@@ -101,6 +103,7 @@
                                 class="input-1"
                                 type="text"
                                 placeholder="yyyy"
+                                v-model="report.year"
                               />
                             </div>
                           </td>
@@ -112,15 +115,30 @@
                             <span v-if="process.id != 0">Alta</span>
                             <div v-else>
                               <label class="mr-5">
-                                <input name="priority" type="radio" />
+                                <input
+                                  name="priority"
+                                  type="radio"
+                                  value="13"
+                                  v-model="report.util_priority_id"
+                                />
                                 Alta
                               </label>
                               <label class="mr-5">
-                                <input name="priority" type="radio" />
+                                <input
+                                  name="priority"
+                                  type="radio"
+                                  value="12"
+                                  v-model="report.util_priority_id"
+                                />
                                 Media
                               </label>
                               <label class="mr-5">
-                                <input name="priority" type="radio" />
+                                <input
+                                  name="priority"
+                                  type="radio"
+                                  value="11"
+                                  v-model="report.util_priority_id"
+                                />
                                 Leve
                               </label>
                             </div>
@@ -139,39 +157,27 @@
                                 </tr>
                               </thead>
                               <tbody>
-                                <tr>
-                                  <td>Diego Camilo Franco C</td>
-                                  <td>36805635</td>
-                                  <td>Tocancipá</td>
+                                <tr
+                                  v-for="employee in selectedEmployees"
+                                  :key="employee.id"
+                                >
+                                  <td>{{ employee.name }}</td>
+                                  <td>{{ employee.sharp_id }}</td>
+                                  <td>{{ employee.site.name }}</td>
                                 </tr>
-                                <tr v-if="process.id == 0">
-                                  <td colspan="3">
-                                    <vue-bootstrap-typeahead
-                                      class="typehead typehead-n-border typehead-relative"
-                                      placeholder="Busca un colaborador..."
-                                      :data="[
-                                        'Canada',
-                                        'USA',
-                                        'Mexico',
-                                        'Mexico2',
-                                        'Mexico3',
-                                        'Mexico4',
-                                        'Mexico5',
-                                        'Mexico6',
-                                        'Mexico3',
-                                        'Mexico4',
-                                        'Mexico5',
-                                        'Mexico6',
-                                        'Mexico3',
-                                        'Mexico4',
-                                        'Mexico5',
-                                        'Mexico6',
-                                      ]"
-                                    />
-                                  </td>
-                                </tr>
+                                <!--tr v-if="process.id == 0">
+                                  <td colspan="3"></td>
+                                </tr-->
                               </tbody>
                             </table>
+                            <vue-bootstrap-typeahead
+                              class="typehead typehead-n-border typehead-relative"
+                              placeholder="Busca un colaborador..."
+                              v-model="employeeSearch"
+                              :data="listEmployeesCoordinator"
+                              @hit="selectedEmployee($event)"
+                              ref="employeeAutocomplete"
+                            />
                           </td>
                         </tr>
                       </table>
@@ -200,9 +206,7 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr v-if="user.core_role_id == '2'">
-                          <td valign="top">
-                            Solicitar evidencia adicional
-                          </td>
+                          <td valign="top">Solicitar evidencia adicional</td>
                           <td width="20"></td>
                           <td class="text-left">
                             <div class="form-group">
@@ -239,32 +243,11 @@
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  <tr>
-                                    <td>Evidencia.jpg</td>
-                                    <td>Sergio Bolaños</td>
-                                    <td v-if="process.id != 0">8 Nov, 2020</td>
-                                    <td class="text-center">
-                                      <a href="">
-                                        <span
-                                          class="icon icon-table mx-1"
-                                        ></span>
-                                      </a>
-                                      <a href="">
-                                        <span
-                                          class="icon icon-table mx-1"
-                                        ></span>
-                                      </a>
-                                      <a href="">
-                                        <span
-                                          class="icon icon-table mx-1"
-                                        ></span>
-                                      </a>
-                                    </td>
-                                  </tr>
-                                  <tr>
-                                    <td>Evidencia.mp4</td>
-                                    <td>Sergio Sergio Bolaños Bolaños</td>
-                                    <td v-if="process.id != 0">8 Nov, 2020</td>
+                                  <tr v-for="(file, index) in selectedFiles"
+                                  :key="index">
+                                    <td>{{file.name}}</td>
+                                    <td>{{user.name}}</td>
+                                    <!--td v-if="process.id != 0">8 Nov, 2020</td-->
                                     <td class="text-center">
                                       <a href="">
                                         <span
@@ -291,15 +274,15 @@
                                 process.id == 0 ? 'text-right' : 'text-center'
                               "
                             >
-                              <button
-                                v-bind:class="
+                            <label :class="
                                   process.id == 0
                                     ? 'add-to-list btn'
-                                    : 'btn add-to-list-2'
-                                "
-                              >
+                                    : 'btn add-to-list-2'">
+                            <input 
+                                type="file" @change="selectFile" />
                                 Añadir evidencia
-                              </button>
+                                </label>
+     
                             </div>
                           </td>
                         </tr>
@@ -388,18 +371,17 @@
           </template>
           <div v-if="process.id == 0">
             <div class="text-center">
-              <button class="btn btn-principal" disabled>
-                <span class="icon icon-table mr-4"></span>
-                Cargar reporte disciplinario
-              </button>
-            </div>
-            <div class="text-center">
-              <b-button v-b-modal.modal-1 class="btn btn-principal">
+              <b-button
+                class="btn btn-principal"
+                :disabled="validData === true"
+                @click="sendReport"
+              >
                 <span class="icon icon-table mr-4"></span>
                 Cargar reporte disciplinario
               </b-button>
+
               <div>
-                <b-modal id="modal-1" hide-footer hide-header>
+                <b-modal ref="my-modal" hide-footer hide-header>
                   <p class="my-4 text-center">
                     <img
                       class="mb-4"
@@ -408,15 +390,20 @@
                       alt="check"
                     />
                     <br />
-                    el reporte disciplinario ha sido cargado con éxito, se te
-                    notificará cuando se genere la citación a la diligencia de
-                    descargos
+                    {{ this.msjModal }}
                   </p>
                   <div class="processes text-center mb-5">
-                    <button class="btn btn-principal">Continuar</button>
+                    <button class="btn btn-principal" @click="hideModal">
+                      Continuar
+                    </button>
                   </div>
                 </b-modal>
               </div>
+            </div>
+            <div class="text-center">
+              <small v-show="error.flag" class="alert-danger">{{
+                error.message
+              }}</small>
             </div>
           </div>
         </div>
@@ -436,7 +423,7 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import Editor from "@/components/general/Editor.vue";
-import { mapState } from "vuex";
+import { mapState, mapActions } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -450,18 +437,174 @@ export default {
       serverPath: serverConfig.permisosURL,
       text:
         "synth nesciunt you probably havent heard of them accusamus labore VHS.",
+      employeeSearch: "",
+      employeesCoordinator: [],
+      listEmployeesCoordinator: [],
+      selectedEmployees: [],
+      report: {
+        id:'',
+        day: "",
+        month: "",
+        year: "",
+        date_knowledge: "",
+        evidence: "*",
+        letter: "*",
+        coordinator: 0,
+        business_partner: 0,
+        util_priority_id: "",
+      },
+      error: {
+        flag: false,
+        class: "",
+        message: "",
+      },
+      msjModal: "",
+      selectedFiles: [],
     };
   },
-  beforeMount() {
-    // this.user.core_role_id
+  async created() {
+    this.actBP();
+    this.employeesCoordinator = await this.actEmployeesByCoordinator(
+      this.user.sharp_id
+    );
+    this.listEmployeesCoordinator = this.employeesCoordinator.map(
+      (employee) => {
+        return employee.name;
+      }
+    );
+    this.report.coordinator = this.user.id;
+    this.report.business_partner = this.userData.site.business_partner;
   },
 
   computed: {
-    ...mapState("modCore", ["user"]),
+    ...mapState("modCore", ["user", "userData", "businessPartner"]),
     ...mapState("modProcesses", ["process"]),
+    validData() {
+      if (
+        this.report.util_priority_id &&
+        this.report.day &&
+        this.report.month &&
+        this.report.year  && this.report.year.length === 4 &&
+        this.selectedEmployees.length > 0
+
+      ) {
+        return false;
+      } else {
+        return true;
+      }
+    },
   },
 
-  methods: {},
+  methods: {
+    ...mapActions("modCore", ["actUser", "actBP"]),
+    ...mapActions("modProcesses", [
+      "actEmployeesByCoordinator",
+      "actSaveReport",
+      "actSaveReportEvidence",
+      "actSaveReportEmployees"
+      
+    ]),
+    selectedEmployee(event) {
+      if (!this.selectedEmployees.find((employee) => employee.name === event)) {
+        const employee = this.employeesCoordinator.find(
+          (employee) => employee.name === event
+        );
+        this.selectedEmployees.push(employee);
+      }
+      this.employeeSearch = "";
+      this.$refs.employeeAutocomplete.inputValue = "";
+    },
+    sendReport() {
+      this.report.date_knowledge =
+        this.report.year + "-" + this.report.month + "-" + this.report.day;
+      this.actSaveReport(this.report)
+        .then(async (response) => {
+          if (response.error) {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "Ocurrio un error al guardar los datos";
+          } else {
+            this.report.id = response.data.id;
+            await this.uploadFiles();
+            await this.saveEmployees();
+            this.showModal(
+              "El reporte disciplinario ha sido cargado con éxito, se te notificará cuando se genere la citación a la diligencia de descargos",
+              1
+            );
+          }
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message =
+            "Ocurrio un error al actualizar los datos: " + response;
+        });
+    },
+    showModal(msj, flag) {
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs["my-modal"].show();
+    },
+    hideModal() {
+      this.$refs["my-modal"].hide();
+      if(this.flagPath == 1){
+        this.$router.push({ path: '/processDetail/' + this.report.id });
+      }
+    },
+    selectFile() {
+      //console.log(event.target.files);
+      this.selectedFiles.push(event.target.files[0]);
+    },
+    uploadFiles() {
+      //this.message = "";
+      for (let i = 0; i < this.selectedFiles.length; i++) { 
+        this.upload(i, this.selectedFiles[i]); 
+      }
+    },
+    upload(idx, file) {
+      let formData = new FormData();
+
+    formData.append("file", file);
+    formData.append("proce_report_id", this.report.id);
+    
+
+            this.actSaveReportEvidence(formData)
+        .then(() => {
+          //this.showModal("El derecho de petición se registró correctamente", 0);
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message =
+            "Ocurrio un error al actualizar los datos: " + response;
+        });
+      /*this.progressInfos[idx] = { percentage: 0, fileName: file.name };
+
+      UploadService.upload(file, (event) => {
+        this.progressInfos[idx].percentage = Math.round(100 * event.loaded / event.total);
+      })
+        .then((response) => {
+          let prevMessage = this.message ? this.message + "\n" : "";
+          this.message = prevMessage + response.data.message;
+
+          return UploadService.getFiles();
+        })
+        .then((files) => {
+          this.fileInfos = files.data;
+        })
+        .catch(() => {
+          this.progressInfos[idx].percentage = 0;
+          this.message = "Could not upload the file:" + file.name;
+        });*/
+    },
+    async saveEmployees() {
+      //this.message = "";
+      for (let i = 0; i < this.selectedEmployees.length; i++) { 
+         await this.actSaveReportEmployees({proce_report_id: this.report.id, core_employee_id: this.selectedEmployees[i].id}); 
+      }
+    },
+
+  },
 };
 </script>
 <style scoped>
@@ -476,4 +619,14 @@ export default {
   background: rgba(28, 103, 118, 0.45);
   border-radius: 5px 5px 0px 0px;
 }
+
+  input[type="file"] {
+    opacity: 0;
+    filter: alpha(opacity=0);
+    display: block;
+    width: 360px;
+    height: 200px;
+    position: absolute;
+    cursor: pointer;
+  }
 </style>

@@ -90,6 +90,7 @@ import Forum from '../views/informer/forum.vue'
  */
 import HomeProcesses from '../views/processes/homeProcesses.vue'
 import Process from '../views/processes/process.vue'
+import ProcessDetail from '../views/processes/processDetail.vue'
 
 
 /**
@@ -126,7 +127,7 @@ const routes = [
     name: 'EmailRecovery',
     component: EmailRecovery
   },
-  
+
   /** 
    * On boarding
    */
@@ -135,9 +136,9 @@ const routes = [
     name: 'HomeOnboarding',
     component: HomeOnboarding
   },
-   /**
-   * Requests
-   */
+  /**
+  * Requests
+  */
   {
     path: '/homerequest',
     name: 'HomeRequest',
@@ -173,10 +174,10 @@ const routes = [
     name: 'EditLetter',
     component: EditLetter
   },
-  {  
+  {
     path: '/templateletter',
     name: 'TemplateLetter',
-    component: TemplateLetter    
+    component: TemplateLetter
   },
 
   /**
@@ -211,10 +212,10 @@ const routes = [
     name: 'absenteeism',
     component: Absenteeism
   },
-  
-   /**
-   * Help
-   */
+
+  /**
+  * Help
+  */
   {
     path: '/help',
     name: 'help',
@@ -271,9 +272,6 @@ const routes = [
    * 
    * 
    */
-  /**
-   * HOME
-   */
   {
     path: '/homeProcesses',
     name: 'homeProcesses',
@@ -283,6 +281,11 @@ const routes = [
     path: '/process',
     name: 'process',
     component: Process
+  },
+  {
+    path: '/processDetail/:id',
+    name: 'processDetail',
+    component: ProcessDetail
   },
 
   /** 

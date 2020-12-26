@@ -3,153 +3,178 @@
     <MainBarMenu />
     <div class="layout-content container-fluid div1">
       <HeadingUser />
-        <div class="layout-content container-fluid">
-          <div class="row">
-            <div class="col-4">
-              <h2 class="mt-0 mt-md-3 mt-lg-4">Nuevo Derecho de Petición</h2>
-              <form 
-                @submit="saveRightPetition"
-                onsubmit="return false"
-                id="file-upload-form">
-                <div class="file-upload-img">
-                    <input 
-                      type="file"
-                      id="fileDocu"
-                      @change="fileSelected"
-                      required
-                    />
-                    <span v-if="!nameFile">
-                      <img src="@/assets/images/settler/uploadFile.jpg" />
-                    </span>
-                    <span v-else style="display:table; margin:0 auto;">
-                      <p class="p3"><b>{{ nameFile }}</b></p>
-                    </span>
-                </div>
-                <div class="mt-5">
-                  <h3 class="mt-0 mt-md-3 mt-lg-4">Número de radicado</h3>
-                  <input 
-                    v-model="numSettled"
-                    type="number" 
-                    class="form-control"
-                    required
-                    >
-                </div>
-                <div class="mt-0">
-                  <h3 class="mt-0 mt-md-3 mt-lg-4">Categoría</h3>
-                  <b-form-select 
-                    v-model="ctgoria"  
-                    :options="opcionCategories" 
-                    size="lg" 
-                    class="mt-0"
-                    required
-                    >
-                  </b-form-select>
-                </div>
-                <div class="mt-5" align="center">
-                  <button 
-                    type="submit" 
-                    class="btn btn-block btn-darkblue-1">
-                      Cargar
+      <div class="layout-content container-fluid">
+        <div class="row">
+          <div class="col-4">
+            <h2 class="mt-0 mt-md-3 mt-lg-4">Nuevo Derecho de Petición</h2>
+            <form
+              @submit="saveRightPetition"
+              onsubmit="return false"
+              id="file-upload-form"
+            >
+              <div class="file-upload-img">
+                <input
+                  type="file"
+                  id="fileDocu"
+                  @change="fileSelected"
+                  required
+                />
+                <span v-if="!nameFile">
+                  <img src="@/assets/images/settler/uploadFile.jpg" />
+                </span>
+                <span v-else style="display:table; margin:0 auto;">
+                  <p class="p3">
+                    <b>{{ nameFile }}</b>
+                  </p>
+                </span>
+              </div>
+              <div class="mt-5">
+                <h3 class="mt-0 mt-md-3 mt-lg-4">Número de radicado</h3>
+                <input
+                  v-model="numSettled"
+                  type="number"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="mt-0">
+                <h3 class="mt-0 mt-md-3 mt-lg-4">Categoría</h3>
+                <b-form-select
+                  v-model="ctgoria"
+                  :options="opcionCategories"
+                  size="lg"
+                  class="mt-0"
+                  required
+                >
+                </b-form-select>
+              </div>
+              <div class="mt-5" align="center">
+                <button type="submit" class="btn btn-block btn-darkblue-1">
+                  Cargar
+                </button>
+              </div>
+              <small v-show="error.flag" class="alert-danger">{{
+                error.message
+              }}</small>
+            </form>
+          </div>
+          <div>
+            <b-modal
+              ref="my-modal"
+              hide-footer
+              centered
+              title="Atención al mensaje:"
+              no-close-on-backdrop
+              @hidden="hideModal"
+            >
+              <div class="d-block text-center">
+                <h3>{{ this.msjModal }}</h3>
+              </div>
+              <b-button
+                class="mt-3"
+                variant="outline-danger"
+                block
+                @click="hideModal"
+              >
+                Cerrar
+              </b-button>
+            </b-modal>
+          </div>
+
+          <div class="col-8">
+            <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
+            <!-- .col -->
+            <div class="col-12 col-md-0 text-left text-lg-right">
+              <div
+                class="cont-search d-flex flex-column align-items-start align-items-md-end"
+              >
+                <label for="filter d-block"
+                  >Busca tu pregunta o palabras clave</label
+                >
+                <div class="cont-input d-flex">
+                  <input
+                    type="text"
+                    class="input-text"
+                    v-model="datatable.filter"
+                    placeholder="Introduce tu búsqueda..."
+                    @keydown="$event.stopImmediatePropagation()"
+                  />
+                  <button class="d-flex align-items-center px-3">
+                    <span>Buscar</span>
+                    <span class="icon icon-search ml-3"></span>
                   </button>
                 </div>
-                <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
-              </form>
+              </div>
             </div>
-            <div>
-                <b-modal 
-                  ref="my-modal" 
-                  hide-footer
-                  centered
-                  title="Atención al mensaje:"
-                  no-close-on-backdrop
-                  @hidden="hideModal">
-                  <div class="d-block text-center">
-                    <h3>{{this.msjModal}}</h3>
+            <!-- .col -->
+            <!-- .row -->
+            <div class="data-table row mt-5 mt-md-5">
+              <div class="col-12">
+                <!--div v-if="loading" id="loader"></div-->
+                <div class="table-responsive">
+                  <datatable
+                    :columns="datatable.columns"
+                    :data="datatable.rows"
+                    :filter="datatable.filter"
+                    :per-page="datatable.perPage"
+                    :page="datatable.page"
+                    sort="id:desc"
+                  >
+                    <template slot-scope="{ row, columns }">
+                      <tr @click="funcion(row)">
+                        <template>
+                          <datatable-cell
+                            v-for="(column, j) in columns"
+                            :key="j"
+                            :column="column"
+                            :row="row"
+                          >
+                          </datatable-cell>
+                        </template>
+                      </tr>
+                    </template>
+                  </datatable>
+                  <div class="col-12 col-md-6 cont-pagintation">
+                    <datatable-pager
+                      v-model="datatable.page"
+                      type="long"
+                    ></datatable-pager>
                   </div>
-                  <b-button class="mt-3" variant="outline-danger"
-                    block 
-                    @click="hideModal">
-                      Cerrar
-                  </b-button>
-                </b-modal>
-              </div>
 
-            <div class="col-8">
-              <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
-              <!-- .col -->
-              <div class="col-12 col-md-0 text-left text-lg-right">
-                <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
-                  <label for="filter d-block">Busca tu pregunta o palabras clave</label>
-                  <div class="cont-input d-flex">
-                    <input
-                      type="text"
-                      class="input-text"
-                      v-model="datatable.filter"
-                      placeholder="Introduce tu búsqueda..."
-                      @keydown="$event.stopImmediatePropagation()"
-                    />
-                    <button class="d-flex align-items-center px-3">
-                      <span>Buscar</span>
-                      <span class="icon icon-search ml-3"></span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <!-- .col -->
-              <!-- .row -->
-              <div class="data-table row mt-5 mt-md-5">
-                <div class="col-12">
-                  <!--div v-if="loading" id="loader"></div-->
-                  <div class="table-responsive">
-                    <datatable
-                      :columns="datatable.columns"
-                      :data="datatable.rows"
-                      :filter="datatable.filter"
-                      :per-page="datatable.perPage"
-                      :page="datatable.page"
-                      sort="id:desc"
-                    >
-                      <template slot-scope="{ row, columns }">
-                        <tr @click="funcion(row)">
-                          <template>
-                            <datatable-cell v-for="(column, j) in columns" 
-                              :key="j" 
-                              :column="column" 
-                              :row="row">
-                            </datatable-cell>
-                          </template>
-                        </tr>
-                      </template>
-                    </datatable>
-                    <div class="col-12 col-md-6 cont-pagintation">
-                      <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
-                    </div>
-
-                    <div class="cont-no-data" v-show="datatable.rows.length <= 0">
-                      <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
-                        <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
-                      </div>
+                  <div class="cont-no-data" v-show="datatable.rows.length <= 0">
+                    <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
+                      <img
+                        src="@/assets/images/demands/user-mail.svg"
+                        alt="user email"
+                        width="100%"
+                      />
                     </div>
                   </div>
                 </div>
-                <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
-                <!-- .col-12 -->
-                <div class="col-12 col-md-6 text-left cont-pagintation">
-                  <p
-                    class="text-1"
-                  >Mostrando {{datatable.page}} - {{datatable.perPage}} de {{countAllDemands}} Solicitudes</p>
-                </div>
-                <!-- .col -->
-                <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
-                  <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
-                </div>
-              </div>      
-              <!-- .row -->
-              <div class="mb-menu"></div>
-            </div>        
+              </div>
+              <small v-show="error.flag" class="alert-danger">{{
+                error.message
+              }}</small>
+              <!-- .col-12 -->
+              <div class="col-12 col-md-6 text-left cont-pagintation">
+                <p class="text-1">
+                  Mostrando {{ datatable.page }} - {{ datatable.perPage }} de
+                  {{ countAllDemands }} Solicitudes
+                </p>
+              </div>
+              <!-- .col -->
+              <div
+                class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right"
+              >
+                <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
+              </div>
+            </div>
+            <!-- .row -->
+            <div class="mb-menu"></div>
           </div>
-          <!-- .layout-content -->
         </div>
+        <!-- .layout-content -->
+      </div>
     </div>
   </div>
   <!-- #page-alldemands -->
@@ -177,9 +202,9 @@ export default {
       },
       msjModal: "",
       flagPath: "",
-      nameFile: '',
-      numSettled: '',
-      ctgoria: '',
+      nameFile: "",
+      numSettled: "",
+      ctgoria: "",
       opcionCategories: [],
       cont: 0,
       faqDetail: [],
@@ -220,12 +245,12 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetCategories().then(() =>{
-      this.categories.data.forEach(category => {
-          this.opcionCategories.push({
-            'value': category.id,
-            'text': category.name
-          });
+    this.actGetCategories().then(() => {
+      this.categories.data.forEach((category) => {
+        this.opcionCategories.push({
+          value: category.id,
+          text: category.name,
+        });
       });
     });
   },
@@ -238,55 +263,55 @@ export default {
     },
   },
   methods: {
-    ...mapActions("modSettle", [
-      "actGetCategories",
-      "actSaveRightPetition"
-    ]),
+    ...mapActions("modSettle", ["actGetCategories", "actSaveRightPetition"]),
 
     fileSelected() {
-      const dato = document.querySelector('#fileDocu');
+      const dato = document.querySelector("#fileDocu");
       this.nameFile = dato.files[0].name;
     },
 
-    saveRightPetition(){      
+    saveRightPetition() {
       var formData = new FormData();
 
-      const fileSelected = document.querySelector('#fileDocu');
+      const fileSelected = document.querySelector("#fileDocu");
       formData.append("file", fileSelected.files[0]);
       formData.append("filing_number", this.numSettled);
       formData.append("category_id", this.ctgoria);
 
-      this.actSaveRightPetition(formData).then(() =>{
-        this.showModal("El derecho de petición se registró correctamente",0);
-      }).catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "Ocurrio un error al actualizar los datos: "+response;
-      });      
+      this.actSaveRightPetition(formData)
+        .then(() => {
+          this.showModal("El derecho de petición se registró correctamente", 0);
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message =
+            "Ocurrio un error al actualizar los datos: " + response;
+        });
     },
 
-    loadRows(){      
-      for(let i=0; i<this.faq.data.length; i++){
+    loadRows() {
+      for (let i = 0; i < this.faq.data.length; i++) {
         this.datatable.rows.push({
-          "id": this.faq.data[i].id, 
-          "faq": this.faq.data[i].title,
+          id: this.faq.data[i].id,
+          faq: this.faq.data[i].title,
         });
       }
     },
 
-    funcion(row) {      
-      this.cont = this.faqDetail.findIndex(faq => faq.id === row.id);
+    funcion(row) {
+      this.cont = this.faqDetail.findIndex((faq) => faq.id === row.id);
     },
 
-    showModal(msj,flag) { 
+    showModal(msj, flag) {
       this.msjModal = msj;
       this.flagPath = flag;
-      this.$refs['my-modal'].show()
+      this.$refs["my-modal"].show();
     },
     hideModal() {
-      this.$refs['my-modal'].hide()
-      if(this.flagPath == 1){
-        this.$router.push({ path: '/solicitudes' });
+      this.$refs["my-modal"].hide();
+      if (this.flagPath == 1) {
+        this.$router.push({ path: "/solicitudes" });
       }
     },
   },
@@ -358,37 +383,35 @@ export default {
     }
   }
 
-  .file-upload-img{
-    width:360px;
-    height:200px;
+  .file-upload-img {
+    width: 360px;
+    height: 200px;
     border-style: dashed;
     text-align: center;
     display: flex;
     align-items: center;
   }
-  .file-upload-img img{
-      width:100%;
-      height:100%;
+  .file-upload-img img {
+    width: 100%;
+    height: 100%;
   }
-  input[type="file"]{
-      opacity:0;
-      filter:alpha(opacity=0);
-      display:block;
-      width:360px;
-      height:200px;
-      position:absolute;
-      cursor:pointer;
+  input[type="file"] {
+    opacity: 0;
+    filter: alpha(opacity=0);
+    display: block;
+    width: 360px;
+    height: 200px;
+    position: absolute;
+    cursor: pointer;
   }
-
-
 
   .button1 {
-    background: #E9ECEE;
-    color: #1C3A4E;
+    background: #e9ecee;
+    color: #1c3a4e;
     //border-radius: 50px;
     height: 24px;
     font-size: 12px;
-    text-align: right !important;   
+    text-align: right !important;
     padding-left: 5%;
     padding-right: 5%;
     &:hover {
@@ -404,7 +427,7 @@ export default {
     height: 42px;
     width: 220px;
     font-size: 14px;
-    text-align: center !important;  
+    text-align: center !important;
     padding-left: 2%;
     padding-right: 2%;
     &:hover {
@@ -418,11 +441,11 @@ export default {
     margin-right: 70px;
     margin-left: 70px;    
   }*/
-  .tabla1{  
+  .tabla1 {
     border-radius: 5px;
-    border: 3px solid #E9ECEE;
-    border-color: #E9ECEE;  
-    background: #E9ECEE;
+    border: 3px solid #e9ecee;
+    border-color: #e9ecee;
+    background: #e9ecee;
     -moz-border-radius: 6px;
     border-collapse: separate;
     border-spacing: 0px;
@@ -430,8 +453,8 @@ export default {
     align-self: center;
   }
   .td1 {
-    background: #E9ECEE;
-    color: #1C3A4E;
+    background: #e9ecee;
+    color: #1c3a4e;
     font-family: "Open Sans";
     font-weight: bold;
     font-size: 12px;
@@ -442,8 +465,8 @@ export default {
     text-align: center;
   }
   .td2 {
-    background: #E9ECEE;
-    color: #1C3A4E;
+    background: #e9ecee;
+    color: #1c3a4e;
     font-family: "Open Sans";
     font-weight: normal;
     font-style: normal;
@@ -456,7 +479,7 @@ export default {
   }
   .td3 {
     background: #ffffff;
-    color: #1C3A4E;
+    color: #1c3a4e;
     font-family: "Open Sans";
     font-weight: normal;
     font-style: normal;
@@ -468,7 +491,7 @@ export default {
     padding-right: 4%;
   }
   .td4 {
-    background: #1C3A4E;
+    background: #1c3a4e;
     color: #ffffff;
     font-family: "Open Sans";
     font-weight: bold;
@@ -487,16 +510,15 @@ export default {
     line-height: 15px;
     color: #454545;
     text-align: left !important;
-    
   }
   .collapsed > .when-opened,
-      :not(.collapsed) > .when-closed {
-          display: none;
-      }
+  :not(.collapsed) > .when-closed {
+    display: none;
+  }
   .centerImg1 {
     width: 16px;
     height: 16px;
-    top: 100%; 
+    top: 100%;
     float: right;
   }
   .leftImg1 {
@@ -523,13 +545,21 @@ export default {
   }
 
   @-webkit-keyframes spin {
-    0% { -webkit-transform: rotate(0deg); }
-    100% { -webkit-transform: rotate(360deg); }
+    0% {
+      -webkit-transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
   }
 
   @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
   }
 
   /* Add animation to "page content" */
@@ -538,25 +568,36 @@ export default {
     -webkit-animation-name: animatebottom;
     -webkit-animation-duration: 1s;
     animation-name: animatebottom;
-    animation-duration: 1s
+    animation-duration: 1s;
   }
 
   @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
-    to { bottom:0px; opacity:1 }
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0px;
+      opacity: 1;
+    }
   }
 
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
-    to{ bottom:0; opacity:1 }
+  @keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0;
+      opacity: 1;
+    }
   }
 
   #myDiv {
     display: none;
     text-align: center;
   }
-  .mycheck 
-  { 
+  .mycheck {
     vertical-align: middle;
     position: relative;
     bottom: 1px;

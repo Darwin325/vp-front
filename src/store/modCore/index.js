@@ -2,20 +2,22 @@ import ApiPermisos from './../../services/apiPermisos'
 
 export default {
   namespaced: true,
-  state: {    
+  state: {
     //user: null,
-    user: JSON.parse(localStorage.getItem('user') || "{}"),    
+    user: JSON.parse(localStorage.getItem('user') || "{}"),
     onboarding: '',
     loadingOn: '',
     profile: '',
     errorMsj: '',
+    userData: JSON.parse(localStorage.getItem('userData') || "{}"),
+    businessPartner: ''
   },
   getters: {
     getUser: state => {
       return state.user
     },
     getUsersCustomHome: state => {
-      if(typeof(state.user.custom_home_object) !== 'undefined') {
+      if (typeof (state.user.custom_home_object) !== 'undefined') {
         return JSON.parse(state.user.custom_home_object);
       } else {
         return null;
@@ -27,8 +29,12 @@ export default {
       state.user = user;
       localStorage.setItem('user', JSON.stringify(state.user));
     },
+    setUserData: (state, user) => {
+      state.userData = user;
+      localStorage.setItem('userData', JSON.stringify(state.userData));
+    },
     setOnboarding: (state, onboarding) => {
-      state.onboarding = onboarding;      
+      state.onboarding = onboarding;
     },
     setLoadingOn: (state, loadingOn) => {
       state.loadingOn = loadingOn;
@@ -36,77 +42,77 @@ export default {
     setProfile: (state, profile) => {
       state.profile = profile;
     },
+    setBP: (state, user) => {
+      state.businessPartner = user;
+    },
   },
   actions: {
-    /*actUser: async ({
+    actUser: async ({
       commit,
       state
     }) => {
       let response = await ApiPermisos.core_employee(state.user);
-      console.log("response actUser: "+JSON.stringify(response))
       if (response.error) {
-        commit('setUser', state.userDefault);
+        commit('setUserData', {});
       }
-      commit('setUser', response.data);
+      commit('setUserData', response.data);
       return response.data;
-    },*/
-    
+    },
+
     actAuthLogin: async ({
       commit
     }, data) => {
       let response = await ApiPermisos.identification_access(data);
-      //console.log("response: "+JSON.stringify(response));
       if (response.error) {
         return response.error;
       }
       commit('setUser', response.data.user);
-      commit('setUser', response.data.user);
       localStorage.setItem('token', response.data.api_token);
       return true;
     },
-    
+
     //Trae la informacion del onboarding por rol
     actGetOnboarding: async ({
       commit
     }, rol) => {
-        //console.log(data);
-        commit('setLoadingOn', true); // Start loading
-        let response = await ApiPermisos.getOnboarding(rol);
-        commit('setLoadingOn', false); // End loading
-        if (response.error) {
-            return response.error;
-        }
-        else{
-          commit('setOnboarding', response);
-        }
-        return true;
+      //console.log(data);
+      commit('setLoadingOn', true); // Start loading
+      let response = await ApiPermisos.getOnboarding(rol);
+      commit('setLoadingOn', false); // End loading
+      if (response.error) {
+        return response.error;
+      }
+      else {
+        commit('setOnboarding', response);
+      }
+      return true;
     },
 
     // Trae informacion del perfil y firma
     actGetProfile: async ({
       commit
     }, id) => {
-        //console.log(data);        
-        let response = await ApiPermisos.getProfile(id);
-        if (response.error) {
-            return response.error;
-        }
-        else{
-          commit('setProfile', response);
-        }
-        return true;
+      //console.log(data);        
+      let response = await ApiPermisos.getProfile(id);
+      if (response.error) {
+        return response.error;
+      }
+      else {
+        commit('setProfile', response);
+      }
+      return true;
     },
 
     // Guarda informacion de la firma
     actSaveSignature: async ({
       commit
-    }, signature) => {      
+    }, signature) => {
       let response = await ApiPermisos.saveSignature(signature);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
       }
-      else{
+      else {
         return response;
       }
     },
@@ -114,7 +120,7 @@ export default {
     // Cambiar contraseña
     actPwdChange: async ({
       commit
-    }, data) => {      
+    }, data) => {
       let response = await ApiPermisos.savePwdChange(data);
       if (response.error) {
         commit('errorMsj', response);
@@ -126,13 +132,13 @@ export default {
     // Email recuperar contraseña
     actEmailRecovery: async ({
       commit
-    }, email) => {      
+    }, email) => {
       let response = await ApiPermisos.emailRecovery(email);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
       }
-      else{
+      else {
         return response;
       }
     },
@@ -140,14 +146,26 @@ export default {
     // Nueva contraseña
     actPwdNew: async ({
       commit
-    }, data) => {      
+    }, data) => {
       let response = await ApiPermisos.savePwdNew(data);
-      console.log("response: "+JSON.stringify(response));
+      console.log("response: " + JSON.stringify(response));
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
       }
       return response;
+    },
+    actBP: async ({
+      commit,
+      state
+    }) => {
+      let response = await ApiPermisos.core_employee_bp(state.userData);
+
+      if (response.error) {
+        commit('setBP', {});
+      }
+      commit('setBP', response.data);
+      return response.data;
     },
   },
 }

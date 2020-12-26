@@ -106,7 +106,7 @@
 }
 .processes .typehead-relative .list-group {
     position: relative;
-    width: 200px!important;
+    /*width: 200px!important;*/
 }
 
 .processes .typehead .list-group .list-group-item {

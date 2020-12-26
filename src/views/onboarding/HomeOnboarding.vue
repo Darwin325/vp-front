@@ -16,26 +16,38 @@
               background="#fffff"
               img-width="1024"
               img-height="580"
-              style="text-shadow: #00000;"
+              style="text-shadow: #00000"
               @sliding-start="onSlideStart"
-              @sliding-end="onSlideEnd"              
+              @sliding-end="onSlideEnd"
             >
-              <b-carousel-slide img-blank v-for="(data, index) in onboardingData" :key="data.id">
+              <b-carousel-slide
+                img-blank
+                v-for="(data, index) in onboardingData"
+                :key="data.id"
+              >
                 <div class="row">
-                  <div class="col-xs-12 col-lg-6 col-xl-6 text-center">                    
+                  <div class="col-xs-12 col-lg-6 col-xl-6 text-center">
                     <img
                       width="250"
                       height="300"
-                      :src="serverPath+'/'+data.image"
+                      :src="serverPath + '/' + data.image"
                       alt="user print"
                       class="mb-0 mb-md-0"
                     />
                   </div>
                   <div class="col-xs-12 col-lg-6 col-xl-6">
-                    <h2 class="mb-5">{{data.title}}</h2>
-                    <p class="p2" style="">{{data.text}}</p>
-                    <div v-if="index+1 == onboardingData.length" class="mt-3 mt-md-5 mb-3" align="right">
-                      <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+                    <h2 class="mb-5">{{ data.title }}</h2>
+                    <p class="p2" style="">{{ data.text }}</p>
+                    <div
+                      v-if="index + 1 == onboardingData.length"
+                      class="mt-3 mt-md-5 mb-3"
+                      align="right"
+                    >
+                      <router-link
+                        to="/solicitudes"
+                        class="btn-darkblue-1 px-5 py-2"
+                        >Empezar</router-link
+                      >
                     </div>
                   </div>
                 </div>
@@ -79,36 +91,38 @@ export default {
       },
       slide: 0,
       sliding: null,
-      onboardingData: [],      
+      onboardingData: [],
     };
   },
-  beforeMount() {      // this.user.core_role_id
-    this.actGetOnboarding(this.user.core_role_id).then(() =>{
-                   this.onboardingData = this.onboarding.data;
-                })
-                .catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio: error: "+response;
-                });
+  created() {
+    this.actUser();
+  },
+  beforeMount() {
+    // this.user.core_role_id
+    this.actGetOnboarding(this.user.core_role_id)
+      .then(() => {
+        this.onboardingData = this.onboarding.data;
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message =
+          "No se pudo conectar al servicio: error: " + response;
+      });
   },
 
-  computed: {    
-    ...mapState("modCore", [
-      "user",
-      "onboarding",
-      "loadingOn"
-      ]),
+  computed: {
+    ...mapState("modCore", ["user", "onboarding", "loadingOn"]),
   },
 
   methods: {
-    ...mapActions("modCore", ["actGetOnboarding"]),
-    
+    ...mapActions("modCore", ["actGetOnboarding", "actUser"]),
+
     onSlideStart() {
-      this.sliding = true
+      this.sliding = true;
     },
     onSlideEnd() {
-      this.sliding = false
+      this.sliding = false;
     },
   },
 };
@@ -147,7 +161,7 @@ export default {
     font-weight: normal;
     font-size: 14px;
     line-height: 16px;
-    color: #1C3A4E;
+    color: #1c3a4e;
     padding-left: 5%;
     text-align: justify;
   }
@@ -170,13 +184,21 @@ export default {
   }
 
   @-webkit-keyframes spin {
-    0% { -webkit-transform: rotate(0deg); }
-    100% { -webkit-transform: rotate(360deg); }
+    0% {
+      -webkit-transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
   }
 
   @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
   }
 
   /* Add animation to "page content" */
@@ -185,17 +207,29 @@ export default {
     -webkit-animation-name: animatebottom;
     -webkit-animation-duration: 1s;
     animation-name: animatebottom;
-    animation-duration: 1s
+    animation-duration: 1s;
   }
 
   @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
-    to { bottom:0px; opacity:1 }
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0px;
+      opacity: 1;
+    }
   }
 
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
-    to{ bottom:0; opacity:1 }
+  @keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0;
+      opacity: 1;
+    }
   }
 
   #myDiv {

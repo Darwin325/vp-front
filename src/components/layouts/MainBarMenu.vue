@@ -14,8 +14,7 @@
           <p class="mb-0 d-none d-lg-block">Nueva solicitud</p>
         </router-link>
       </div>
-
-      <div v-if="user.core_role_id == '2'">
+      <div v-if="user.core_role_id != '5'">
         <router-link to="/homeProcesses" class="menu-button">
           <span class="icon icon-table"></span>
           <p class="mb-0 d-none d-lg-block">Nuevo Proceso</p>

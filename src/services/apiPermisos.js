@@ -1,8 +1,8 @@
 import AxiosPermisos from './axiosPermisos'
 
 /* all URI to API */
-const uri = {  
-  //core_employee: '/coreEmployees',
+const uri = {
+  core_employee: '/coreEmployees',
   identification_accessUri: '/identification/access',
   changeLetterUri: '/licTemplate',
   getTemplateUri: '/licTemplate/1',
@@ -47,32 +47,46 @@ const uri = {
   getCountriesUri: '/countries',
   checkHolidayUri: '/holidays/verify',
   getCategoriesUri: '/prCategories',
-  saveRightPetitionUri: '/petitionRights'
+  saveRightPetitionUri: '/petitionRights',
+  coreEmployeesFilterUri: '/coreEmployeesFilter',
+
+  proceReportUri: '/proceReports',
+  proceEvidencesUri: '/proceEvidences',
+  proceEmployeesUri: '/proceEmployees'
 }
 
 //all services of Permisos
-export default {  
+export default {
   /* 
    *
    * CORE AUTENTHICATION 
    *
    */
-  /*core_employee: async (data) => {
-    //validate if the user exists
-    return await AxiosPermisos.get(uri.core_employee + '/' + data.id, true);
-  },*/
-
+  core_employee: async (data) => {
+    return await AxiosPermisos.get(
+      uri.core_employee + "/" + data.id,
+      true,
+      {}
+    );
+  },
+  core_employee_bp: async (data) => {
+    return await AxiosPermisos.get(
+      uri.core_employee + "/" + data.site.business_partner,
+      true,
+      {}
+    );
+  },
   identification_access: async (data) => {
     //validate if the user exists
     return await AxiosPermisos.post(uri.identification_accessUri, false, data);
   },
 
   getOnboarding: async (rol) => {
-    return await AxiosPermisos.get(uri.getOnboardingUri+"/"+rol, true);
+    return await AxiosPermisos.get(uri.getOnboardingUri + "/" + rol, true);
   },
 
   getProfile: async (id) => {
-    return await AxiosPermisos.get(uri.getProfileURI+"/"+id, true);
+    return await AxiosPermisos.get(uri.getProfileURI + "/" + id, true);
   },
 
   saveSignature: async (signature) => {
@@ -118,7 +132,7 @@ export default {
   },
 
   GetRequest: async (data) => {
-    return await AxiosPermisos.get(uri.getRequestUri+"/"+data, true);
+    return await AxiosPermisos.get(uri.getRequestUri + "/" + data, true);
   },
 
   saveComments: async (data) => {
@@ -126,37 +140,37 @@ export default {
   },
 
   getWorkers: async (id) => {
-    return await AxiosPermisos.get(uri.getWorkersUri+"/"+id, true);
+    return await AxiosPermisos.get(uri.getWorkersUri + "/" + id, true);
   },
-  
+
   getRequestFree: async (id) => {
-    return await AxiosPermisos.get(uri.getRequestFreeUri+"/"+id, {});
+    return await AxiosPermisos.get(uri.getRequestFreeUri + "/" + id, {});
     //return await AxiosPermisos.get(uri.getRequestUri+"/"+id, {});
   },
 
   getRequestsFree: async (cc) => {
-    return await AxiosPermisos.post(uri.getRequestsFreeUri, {},cc);
+    return await AxiosPermisos.post(uri.getRequestsFreeUri, {}, cc);
   },
 
   getDashboard: async (data) => {
     let anno = data[0];
     let id_labor_union = data[1];
 
-    return await AxiosPermisos.get(uri.getDashboardUri+"/"+anno+"/"+id_labor_union, true);
+    return await AxiosPermisos.get(uri.getDashboardUri + "/" + anno + "/" + id_labor_union, true);
   },
 
-  updateStateRequest: async (id,status) => {
-    return await AxiosPermisos.post(uri.updateStateRequestUri+'/'+id, true, status);
+  updateStateRequest: async (id, status) => {
+    return await AxiosPermisos.post(uri.updateStateRequestUri + '/' + id, true, status);
   },
 
-  updateRequestTkts: async (id,data) => {
-    return await AxiosPermisos.patch(uri.saveRequestUri+'/'+id, true, data);
+  updateRequestTkts: async (id, data) => {
+    return await AxiosPermisos.patch(uri.saveRequestUri + '/' + id, true, data);
   },
 
   approverSggsted: async (sharp_id) => {
-    return await AxiosPermisos.get(uri.getApproverSggsted+"/"+sharp_id, true);
+    return await AxiosPermisos.get(uri.getApproverSggsted + "/" + sharp_id, true);
   },
-  
+
   getLaborUnions: async () => {
     return await AxiosPermisos.get(uri.getLaborUnionsUri, true);
   },
@@ -166,21 +180,21 @@ export default {
   },
 
   getSocietiesInfo: async (sharp_id) => {
-    return await AxiosPermisos.get(uri.getSocietiesInfoURI+'/'+sharp_id, true);
+    return await AxiosPermisos.get(uri.getSocietiesInfoURI + '/' + sharp_id, true);
   },
 
   getAbsenteeism: async (data) => {
     let id = data[0];
     let cc = data[1];
-    return await AxiosPermisos.get(uri.getAbsenteeismUri+'/'+id+'/'+cc, {});
+    return await AxiosPermisos.get(uri.getAbsenteeismUri + '/' + id + '/' + cc, {});
   },
 
   getSettings: async () => {
     return await AxiosPermisos.get(uri.getSettingsUri, true);
   },
 
-  sendEmailDocs: async (id,files) => {
-    return await AxiosPermisos.post(uri.sendEmailDocsUri+'/'+id, true, files);
+  sendEmailDocs: async (id, files) => {
+    return await AxiosPermisos.post(uri.sendEmailDocsUri + '/' + id, true, files);
   },
 
   getSites: async () => {
@@ -189,27 +203,27 @@ export default {
 
   getSocieties: async () => {
     return await AxiosPermisos.get(uri.getSocietiesUri, true);
-  }, 
+  },
 
   getModals: async () => {
     return await AxiosPermisos.get(uri.getModalsUri, {});
-  }, 
+  },
 
   getDashboardBar: async (data) => {
     let params = "";
     let anno = data[0];
-    if(data.length > 0){
+    if (data.length > 0) {
       params += '?';
-      if(data[1]){
-        params += 'society_id='+data[0]+'&'; 
+      if (data[1]) {
+        params += 'society_id=' + data[0] + '&';
       }
-      if(data[2]){
-        params += 'site_id='+data[1]+'&'; 
+      if (data[2]) {
+        params += 'site_id=' + data[1] + '&';
       }
     }
-    return await AxiosPermisos.get(uri.getDashboardBarUri+'/'+anno+params, true);
+    return await AxiosPermisos.get(uri.getDashboardBarUri + '/' + anno + params, true);
   },
-  
+
   getNotifications: async () => {
     return await AxiosPermisos.get(uri.getNotificationsUri, true);
   },
@@ -221,33 +235,33 @@ export default {
   updateReadNtftn: async (data) => {
     let id = data[0];
     let cc = data[1];
-    return await AxiosPermisos.get(uri.updateReadNtftnUri+'/'+id+'/'+cc, {});
+    return await AxiosPermisos.get(uri.updateReadNtftnUri + '/' + id + '/' + cc, {});
   },
 
-  requestReview: async (id) => {   
-    return await AxiosPermisos.get(uri.requestReviewUri+'/'+id, true);
+  requestReview: async (id) => {
+    return await AxiosPermisos.get(uri.requestReviewUri + '/' + id, true);
   },
-  
+
   saveObsAbse: async (data) => {
     return await AxiosPermisos.post(uri.saveObsAbseUri, {}, data);
   },
 
   getCities: async () => {
     return await AxiosPermisos.get(uri.getCitiesUri, true);
-  }, 
+  },
 
   getStates: async () => {
     return await AxiosPermisos.get(uri.getStatesUri, true);
-  }, 
+  },
 
   getCountries: async () => {
     return await AxiosPermisos.get(uri.getCountriesUri, true);
-  }, 
+  },
 
   checkHoliday: async (date) => {
-    return await AxiosPermisos.get(uri.checkHolidayUri+"/"+date, true);
+    return await AxiosPermisos.get(uri.checkHolidayUri + "/" + date, true);
   },
-  
+
   /* 
    * 
    * ALL DEMANDS
@@ -260,42 +274,42 @@ export default {
 
   GetLicensesAdv: async (data) => {
     let params = '?';
-    if(data.type == true){
-      params += 'type=oneday&'; 
+    if (data.type == true) {
+      params += 'type=oneday&';
     }
-    if(data.range_init){
-      params += 'range_init='+data.range_init+'&'; 
+    if (data.range_init) {
+      params += 'range_init=' + data.range_init + '&';
     }
-    if(data.range_end){
-      params += 'range_end='+data.range_end+'&'; 
+    if (data.range_end) {
+      params += 'range_end=' + data.range_end + '&';
     }
-    if(data.status[0]){
-      params += 'status[]='+data.status[0]+"&";
+    if (data.status[0]) {
+      params += 'status[]=' + data.status[0] + "&";
     }
-    if(data.status[1]){
-      params += 'status[]='+data.status[1]+"&";
+    if (data.status[1]) {
+      params += 'status[]=' + data.status[1] + "&";
     }
-    if(data.status[2]){
-      params += 'status[]='+data.status[2]+"&";
+    if (data.status[2]) {
+      params += 'status[]=' + data.status[2] + "&";
     }
-    return await AxiosPermisos.get(uri.getLicensesUri+params, true);
-  }, 
+    return await AxiosPermisos.get(uri.getLicensesUri + params, true);
+  },
 
   /* 
    *
    * APPROVALS
    *
    */
-  saveTktApproval: async (id,data) => {
-    return await AxiosPermisos.post(uri.saveTktApprovalUri+"/"+id, true, data);
+  saveTktApproval: async (id, data) => {
+    return await AxiosPermisos.post(uri.saveTktApprovalUri + "/" + id, true, data);
   },
 
-  saveTktFile: async (id,file) => {
-    return await AxiosPermisos.post(uri.saveTktFileUri+"/"+id, true, file);
+  saveTktFile: async (id, file) => {
+    return await AxiosPermisos.post(uri.saveTktFileUri + "/" + id, true, file);
   },
 
-  saveApproval: async (id,data) => {
-    return await AxiosPermisos.post(uri.saveApprovalUri+"/"+id, true, data);
+  saveApproval: async (id, data) => {
+    return await AxiosPermisos.post(uri.saveApprovalUri + "/" + id, true, data);
   },
 
   /* 
@@ -308,22 +322,47 @@ export default {
   },
 
 
-/* 
-   *
-   * DERECHOS DE PETICION
-   *
-   */
+  /* 
+     *
+     * DERECHOS DE PETICION
+     *
+     */
 
-/* 
-   *
-   * RADICADOR
-   *
-   */
+  /* 
+     *
+     * RADICADOR
+     *
+     */
   getCategories: async () => {
     return await AxiosPermisos.get(uri.getCategoriesUri, true);
   },
 
   saveRightPetition: async (data) => {
     return await AxiosPermisos.post(uri.saveRightPetitionUri, true, data);
+  },
+  /*
+*
+* DISCIPLINARY PROCESSES
+*
+*/
+  getEmployeesByCoordinator: async (data) => {
+    let params = '?param=boss_id&key=' + data;
+    return await AxiosPermisos.get(
+      uri.coreEmployeesFilterUri + params,
+      true,
+      {}
+    );
+  },
+  getReport: async (id) => {
+    return await AxiosPermisos.get(uri.proceReportUri + '/' + id, true, {});
+  },
+  saveReport: async (data) => {
+    return await AxiosPermisos.post(uri.proceReportUri, true, data);
+  },
+  saveReportEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.proceEvidencesUri, true, data);
+  },
+  saveReportEmployees: async (data) => {
+    return await AxiosPermisos.post(uri.proceEmployeesUri, true, data);
   },
 }

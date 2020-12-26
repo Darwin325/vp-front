@@ -1,11 +1,11 @@
-//import ApiPermisos from './../../services/apiPermisos'
+import ApiPermisos from './../../services/apiPermisos'
 
 export default {
   namespaced: true,
   state: {
     processes: [],
     process: {
-      id: 1, // 0 or 1
+      id: 0, // 0 or 1
       status: 1, // 1, 2, 3, 4, 5
       summons: 1, //0 or null
       record: 1,  // 0 or null1
@@ -14,6 +14,7 @@ export default {
       resource: 1,  // 0 or null
       resourceResponse: 1,// 0 or null
     },
+    errorMsj: '',
   },
   getters: {
 
@@ -22,6 +23,63 @@ export default {
 
   },
   actions: {
-
+    actEmployeesByCoordinator: async ({
+      commit
+    }, id) => {
+      let response = await ApiPermisos.getEmployeesByCoordinator(id);
+      if (response.error) {
+        commit('setUserData', {});
+      }
+      //commit('setUserData', response.data);
+      return response.data;
+    },
+    actGetReport: async ({
+      commit
+    }, id) => {
+      let response = await ApiPermisos.getReport(id);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response;
+      }
+      else {
+        return response;
+      }
+    },
+    actSaveReport: async ({
+      commit
+    }, data) => {
+      let response = await ApiPermisos.saveReport(data);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response;
+      }
+      else {
+        return response;
+      }
+    },
+    actSaveReportEvidence: async ({
+      commit
+    }, data) => {
+      let response = await ApiPermisos.saveReportEvidence(data);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response;
+      }
+      else {
+        return response;
+      }
+    },
+    actSaveReportEmployees: async ({
+      commit
+    }, data) => {
+      let response = await ApiPermisos.saveReportEmployees(data);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response;
+      }
+      else {
+        return response;
+      }
+    },
   },
 }
