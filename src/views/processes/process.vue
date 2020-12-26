@@ -82,7 +82,9 @@
                           </td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
-                            <span v-if="citationOnlyData">22 de Oct, 2020</span>
+                            <span v-if="this.employee.proce_citations.length != 0 || this.user.core_role_id != '2'">
+                              {{ this.employee.proce_citations[this.employee.proce_citations.length -1].day }}
+                            </span>
                             <div v-else>
                               <input v-model="citation.d" minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
                               <input v-model="citation.m" minlength="2" maxlength="2" class="input-1" type="text" placeholder="mm">
@@ -96,7 +98,9 @@
                           </td>
                           <td width="30"></td>
                           <td class="text-left date">
-                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">08:00 AM</span>
+                            <span v-if="this.employee.proce_citations.length != 0 || this.user.core_role_id != '2'">
+                              {{ this.employee.proce_citations[this.employee.proce_citations.length -1].hour }}
+                            </span>
                             <div v-else>
                               <input v-model="citation.h" minlength="2" maxlength="2" class="input-1" type="text" placeholder="HH">
                               <input v-model="citation.s" minlength="2" maxlength="2" class="input-1" type="text" placeholder="MM">
@@ -110,7 +114,9 @@
                           </td>
                           <td width="20"></td>
                           <td class="text-left">
-                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
+                            <span v-if="this.employee.proce_citations.length != 0 || this.user.core_role_id != '2'">
+                              {{ this.employee.proce_citations[this.employee.proce_citations.length -1].where }}
+                            </span>
                             <div v-else>
                               <label class="mr-5">
                                 <input v-model="citation.post.where" name="priority" type="text" class="input-1">
@@ -604,15 +610,7 @@ export default {
                                     "employee", 
                                     "report",
                                     ]),
-    citationOnlyData: () =>{
-      return false;
-      // if(this.employee.proce_citations.length > 0 || this.user.core_role_id != '2'){
-      //   return false;
-      // }
-      // else {
-      //   return true;
-      // }
-    }
+
   },
 
   methods: {

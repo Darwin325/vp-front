@@ -30,6 +30,11 @@ export default {
   },
   mutations: {
     setEmployee: (state, employee) => {
+      for (let index = 0; index < employee.proce_citations.length; index++) {
+
+        employee.proce_citations[index]['day'] = 'date';
+        employee.proce_citations[index]['hour'] = 'hour';
+      }
       state.employee = employee;
     },
     setReport: (state, report) => {
