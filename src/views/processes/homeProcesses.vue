@@ -5,35 +5,13 @@
     <div class="layout-content container-fluid">
       <div class="row">
         <div class="col-md-6 pt-4">
-          <h2 class="mb-4">
-            <span v-if="process.id == 0">NUEVO</span> REPORTE DISCIPLINARIO -
-            ID001
-          </h2>
-          <div class="row process-info mx-1 mb-5" v-if="process.id != 0">
-            <div class="col-md-3 p-2">
-              <span class="icon icon-table mx-1"></span>
-              INFORMACIÓN
-            </div>
-            <div class="col-md-5 p-2">
-              <span class="mx-2"></span>
-              <span class="icon icon-table mx-1"></span>
-              Fecha inicio: 12 de NOV, 2020
-            </div>
-            <div class="col-md-4 p-2">
-              <span class="icon icon-table mx-1"></span>
-              Cervecería Tocancipá
-            </div>
-          </div>
+          <h2 class="mb-4">NUEVO REPORTE DISCIPLINARIO</h2>
           <template>
             <div class="accordion mx-auto" role="tablist">
               <b-card no-body class="mb-4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-1>
-                    <span class="mx-4" v-if="process.id != 0"></span>
-                    <span
-                      class="icon icon-table mx-4 icon-orange"
-                      v-else
-                    ></span>
+                    <span class="icon icon-table mx-4 icon-orange"></span>
                     Datos generales del reporte
                   </b-button>
                 </b-card-header>
@@ -46,33 +24,24 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr class="">
-                          <td>Business Partner</td>
+                          <td>
+                            <span v-if="user.core_role_id != '2'"
+                              >Business Partner</span
+                            ><span v-else>Coordinador</span>
+                          </td>
                           <td width="20"></td>
                           <td width="55%" class="text-left">
-                            <span>{{ businessPartner.name }}</span>
-                            <!--vue-bootstrap-typeahead
+                            <span v-if="user.core_role_id != '2'">{{
+                              businessPartner.name
+                            }}</span>
+                            <vue-bootstrap-typeahead
                               v-else
-                              class="typehead"
-                              placeholder="Selecciona un Business Partner"
-                              :data="[
-                                'Canada',
-                                'USA',
-                                'Mexico',
-                                'Mexico2',
-                                'Mexico3',
-                                'Mexico4',
-                                'Mexico5',
-                                'Mexico6',
-                                'Mexico3',
-                                'Mexico4',
-                                'Mexico5',
-                                'Mexico6',
-                                'Mexico3',
-                                'Mexico4',
-                                'Mexico5',
-                                'Mexico6',
-                              ]"
-                            /-->
+                              class="typehead typehead-n-border typehead-relative"
+                              placeholder="Selecciona un coordinador..."
+                              v-model="coordinatorSearch"
+                              :data="listCoordinators"
+                              @hit="selectedCoordinator($event)"
+                            />
                           </td>
                         </tr>
                         <tr>
@@ -214,9 +183,10 @@
                                 class="form-control border-gray"
                                 rows="4"
                                 placeholder="Detalla el tipo de evidencia que necesitas..."
+                                v-model="report.evidence"
                               ></textarea>
                             </div>
-                            <p>Coordinador: Sergio Bolaños</p>
+                            <p>Coordinador: {{ coordinatorSearch }}</p>
                           </td>
                         </tr>
                         <tr>
@@ -243,10 +213,12 @@
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  <tr v-for="(file, index) in selectedFiles"
-                                  :key="index">
-                                    <td>{{file.name}}</td>
-                                    <td>{{user.name}}</td>
+                                  <tr
+                                    v-for="(file, index) in selectedFiles"
+                                    :key="index"
+                                  >
+                                    <td>{{ file.name }}</td>
+                                    <td>{{ user.name }}</td>
                                     <!--td v-if="process.id != 0">8 Nov, 2020</td-->
                                     <td class="text-center">
                                       <a href="">
@@ -274,15 +246,16 @@
                                 process.id == 0 ? 'text-right' : 'text-center'
                               "
                             >
-                            <label :class="
+                              <label
+                                :class="
                                   process.id == 0
                                     ? 'add-to-list btn'
-                                    : 'btn add-to-list-2'">
-                            <input 
-                                type="file" @change="selectFile" />
+                                    : 'btn add-to-list-2'
+                                "
+                              >
+                                <input type="file" @change="selectFile" />
                                 Añadir evidencia
-                                </label>
-     
+                              </label>
                             </div>
                           </td>
                         </tr>
@@ -437,17 +410,20 @@ export default {
       serverPath: serverConfig.permisosURL,
       text:
         "synth nesciunt you probably havent heard of them accusamus labore VHS.",
+      coordinatorSearch: "",
+      coordinatorsBP: [],
+      listCoordinators: [],
       employeeSearch: "",
       employeesCoordinator: [],
       listEmployeesCoordinator: [],
       selectedEmployees: [],
       report: {
-        id:'',
+        id: "",
         day: "",
         month: "",
         year: "",
         date_knowledge: "",
-        evidence: "*",
+        evidence: "",
         letter: "*",
         coordinator: 0,
         business_partner: 0,
@@ -464,15 +440,20 @@ export default {
   },
   async created() {
     this.actBP();
-    this.employeesCoordinator = await this.actEmployeesByCoordinator(
-      this.user.sharp_id
-    );
-    this.listEmployeesCoordinator = this.employeesCoordinator.map(
-      (employee) => {
+
+    await this.getEmployees(this.user.sharp_id);
+
+    if (this.user.core_role_id == 2) {
+      this.coordinatorsBP = await this.actCoordinatorsByBP(this.user.id);
+      //console.log('coordinator', this.coordinatorsBP);
+
+      this.listCoordinators = this.coordinatorsBP.map((employee) => {
         return employee.name;
-      }
-    );
-    this.report.coordinator = this.user.id;
+      });
+    } else {
+      this.report.coordinator = this.user.id;
+    }
+
     this.report.business_partner = this.userData.site.business_partner;
   },
 
@@ -484,9 +465,10 @@ export default {
         this.report.util_priority_id &&
         this.report.day &&
         this.report.month &&
-        this.report.year  && this.report.year.length === 4 &&
-        this.selectedEmployees.length > 0
-
+        this.report.year &&
+        this.report.year.length === 4 &&
+        this.selectedEmployees.length > 0 &&
+        (this.selectedFiles.length > 0 || this.report.evidence)
       ) {
         return false;
       } else {
@@ -501,9 +483,17 @@ export default {
       "actEmployeesByCoordinator",
       "actSaveReport",
       "actSaveReportEvidence",
-      "actSaveReportEmployees"
-      
+      "actSaveReportEmployees",
+      "actCoordinatorsByBP",
     ]),
+    async getEmployees(id) {
+      this.employeesCoordinator = await this.actEmployeesByCoordinator(id);
+      this.listEmployeesCoordinator = this.employeesCoordinator.map(
+        (employee) => {
+          return employee.name;
+        }
+      );
+    },
     selectedEmployee(event) {
       if (!this.selectedEmployees.find((employee) => employee.name === event)) {
         const employee = this.employeesCoordinator.find(
@@ -514,9 +504,17 @@ export default {
       this.employeeSearch = "";
       this.$refs.employeeAutocomplete.inputValue = "";
     },
+    selectedCoordinator(event) {
+      const employee = this.coordinatorsBP.find(
+        (employee) => employee.name === event
+      );
+      this.report.coordinator = employee.id;
+      this.getEmployees(employee.sharp_id);
+    },
     sendReport() {
       this.report.date_knowledge =
         this.report.year + "-" + this.report.month + "-" + this.report.day;
+      this.report.evidence = this.report.evidence || "*";
       this.actSaveReport(this.report)
         .then(async (response) => {
           if (response.error) {
@@ -547,8 +545,8 @@ export default {
     },
     hideModal() {
       this.$refs["my-modal"].hide();
-      if(this.flagPath == 1){
-        this.$router.push({ path: '/processDetail/' + this.report.id });
+      if (this.flagPath == 1) {
+        this.$router.push({ path: "/processDetail/" + this.report.id });
       }
     },
     selectFile() {
@@ -557,18 +555,17 @@ export default {
     },
     uploadFiles() {
       //this.message = "";
-      for (let i = 0; i < this.selectedFiles.length; i++) { 
-        this.upload(i, this.selectedFiles[i]); 
+      for (let i = 0; i < this.selectedFiles.length; i++) {
+        this.upload(i, this.selectedFiles[i]);
       }
     },
     upload(idx, file) {
       let formData = new FormData();
 
-    formData.append("file", file);
-    formData.append("proce_report_id", this.report.id);
-    
+      formData.append("file", file);
+      formData.append("proce_report_id", this.report.id);
 
-            this.actSaveReportEvidence(formData)
+      this.actSaveReportEvidence(formData)
         .then(() => {
           //this.showModal("El derecho de petición se registró correctamente", 0);
         })
@@ -599,11 +596,13 @@ export default {
     },
     async saveEmployees() {
       //this.message = "";
-      for (let i = 0; i < this.selectedEmployees.length; i++) { 
-         await this.actSaveReportEmployees({proce_report_id: this.report.id, core_employee_id: this.selectedEmployees[i].id}); 
+      for (let i = 0; i < this.selectedEmployees.length; i++) {
+        await this.actSaveReportEmployees({
+          proce_report_id: this.report.id,
+          core_employee_id: this.selectedEmployees[i].id,
+        });
       }
     },
-
   },
 };
 </script>
@@ -620,13 +619,13 @@ export default {
   border-radius: 5px 5px 0px 0px;
 }
 
-  input[type="file"] {
-    opacity: 0;
-    filter: alpha(opacity=0);
-    display: block;
-    width: 360px;
-    height: 200px;
-    position: absolute;
-    cursor: pointer;
-  }
+input[type="file"] {
+  opacity: 0;
+  filter: alpha(opacity=0);
+  display: block;
+  width: 360px;
+  height: 200px;
+  position: absolute;
+  cursor: pointer;
+}
 </style>

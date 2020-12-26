@@ -50,6 +50,7 @@ const uri = {
   saveRightPetitionUri: '/petitionRights',
   coreEmployeesFilterUri: '/coreEmployeesFilter',
 
+  coordinatorsByBPUri: '/coreEmployees/bossesByBP',
   proceReportUri: '/proceReports',
   proceEvidencesUri: '/proceEvidences',
   proceEmployeesUri: '/proceEmployees'
@@ -364,5 +365,11 @@ export default {
   },
   saveReportEmployees: async (data) => {
     return await AxiosPermisos.post(uri.proceEmployeesUri, true, data);
+  },
+  updateProcessEmployee: async (data) => {
+    return await AxiosPermisos.post(uri.proceEmployeesUri + '/' + data.id, true, data);
+  },
+  getCoordinatorsByBP: async (id) => {
+    return await AxiosPermisos.get(uri.coordinatorsByBPUri + '/' + id, true, {});
   },
 }
