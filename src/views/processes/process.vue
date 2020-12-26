@@ -403,6 +403,7 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
+              <QuestionRepository></QuestionRepository>
               <b-card no-body class="mb-4" v-if="process.status == 4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-6>
@@ -565,6 +566,7 @@ import Editor from "@/components/general/Editor.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 import StepProgress from "@/components/general/StepProgress";
+import QuestionRepository from "@/components/general/QuestionRepository";
 
 export default {
   name: "process",
@@ -572,6 +574,7 @@ export default {
     MainBarMenu,
     Editor,
     StepProgress,
+    QuestionRepository
   },
   data() {
     return {

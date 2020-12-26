@@ -42,7 +42,8 @@ export default {
   },
   created() {
     if (this.process.proce_state.id > 4) {
-      this.steps[4].step = this.process.proce_state.id;
+      //this.steps[4].step = this.process.proce_state.id;
+      this.steps[4].step = 4;
       this.steps[4].name = this.process.proce_state.name;
     }
   },

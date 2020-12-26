@@ -55,6 +55,8 @@ const uri = {
   proceEvidencesUri: '/proceEvidences',
   proceEmployeesUri: '/proceEmployees',
   proceCitationsUri: '/proceCitations',
+  proceQuestionCategoriesUri: '/proceQuestionCategories',
+  proceQuestionsUri: '/proceQuestions',
 }
 
 //all services of Permisos
@@ -378,5 +380,12 @@ export default {
   },
   addReportEmployeeCitation: async (data) => {
     return await AxiosPermisos.post(uri.proceCitationsUri, true, data);
+  },
+
+  getQuestionCategories: async () => {
+    return await AxiosPermisos.get(uri.proceQuestionCategoriesUri, true, {});
+  },
+  getQuestions: async () => {
+    return await AxiosPermisos.get(uri.proceQuestionsUri, true, {});
   },
 }
