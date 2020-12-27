@@ -8,7 +8,7 @@
               i.icon,
               process.proce_state.id >= i.step
                 ? [
-                    process.proce_state.id == i.step
+                    process.proce_state.id == i.step || process.proce_state.id > 4 
                       ? ['active', 'actual']
                       : ['active'],
                   ]
@@ -41,13 +41,14 @@ export default {
     },
   },
   created() {
-    if (this.process.proce_state.id > 4) {
-      //this.steps[4].step = this.process.proce_state.id;
-      this.steps[4].step = 4;
-      this.steps[4].name = this.process.proce_state.name;
-    }
+
   },
   updated() {
+        if (this.process.proce_state.id > 4) {
+      this.steps[4].step = this.process.proce_state.id;
+      //this.steps[4].step = 4;
+      this.steps[4].name = this.process.proce_state.name;
+    }
     if (this.process.proce_state.id == 1) {
       let date = new Date(this.dateKnowledge);
       date.setDate(date.getDate() + this.process.proce_state.days);
