@@ -464,12 +464,17 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 4">
+              <b-card no-body class="mb-4" v-if="process.status == 4 || process.status == 5">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-6>
                     <span class="icon icon-table mx-4 icon-green" v-if="process.resource != null"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else></span>
-                      Recurso de revisión
+                      <span v-if="user.core_role_id == '2'">
+                        Cargar apelación
+                      </span>
+                      <span v-else>
+                        Recurso de revisión
+                      </span>
                     <i class="fa fa-plus-square"></i>
                   </b-button>
                 </b-card-header>
@@ -483,10 +488,7 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div class="text-center font-size-12px" v-if="process.resource == null">
-                              Aún no se ha cargado nigún recurso de revisión para este proceso
-                            </div>
-                            <div v-else>
+                            <div v-if="user.core_role_id != '2'">
                               <table class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
@@ -513,10 +515,32 @@
                                 </tbody>
                               </table>
                             </div>
-                            <div class="text-center" v-if="process.resource == null">
-                              <button class="btn add-to-list-2">
-                                Añadir evidencia
-                              </button>
+                            <div v-else>
+                              <div v-if="user.core_role_id == '2'">
+                                <div class="border-gray ">
+                                  <div class="row">
+                                    <div class="col-md-6 pt-3">
+                                      <div v-if="employee.appeal != null">
+                                        <span class="icon icon-table mx-4 "></span>
+                                        <a href="">
+                                          <u>{{ employee.appeal_name }}</u>
+                                        </a>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                      <div class="p-3">
+                                        <div class="input-file-2 text-gray font-size-12px" >
+                                          Arrastra el recurso de revisión o haz <span class="text-blue">click aquí</span>.
+                                          <input type="file" id="appealFileAdd" @change="appealFileAdd()">
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nigún recurso de revisión para este proceso
+                              </div>
                             </div>
                           </td>
                         </tr>
@@ -525,7 +549,7 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 4 && process.resource != null">
+              <b-card no-body class="mb-4" v-if="(process.status == 4 || process.status == 5) && employee.appeal != null">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-7>
                     <span class="icon icon-table mx-4 icon-green" v-if="process.resourceResponse != null"></span>
@@ -544,10 +568,7 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div class="text-center font-size-12px" v-if="process.resourceResponse == null">
-                              Aún no se ha cargado nigún recurso de revisión para este proceso
-                            </div>
-                            <div v-else>
+                            <div v-if="user.core_role_id != '2'">
                               <table class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
@@ -574,10 +595,32 @@
                                 </tbody>
                               </table>
                             </div>
-                            <div class="text-center" v-if="process.resourceResponse == null">
-                              <button class="btn add-to-list-2">
-                                Añadir evidencia
-                              </button>
+                            <div v-else>
+                              <div v-if="user.core_role_id == '2'">
+                                <div class="border-gray ">
+                                  <div class="row">
+                                    <div class="col-md-6 pt-3">
+                                      <div v-if="employee.appeal_response != null">
+                                        <span class="icon icon-table mx-4 "></span>
+                                        <a href="">
+                                          <u>{{ employee.appeal_response_name }}</u>
+                                        </a>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                      <div class="p-3">
+                                        <div class="input-file-2 text-gray font-size-12px" >
+                                          Arrastra el recurso de revisión o haz <span class="text-blue">click aquí</span>.
+                                          <input type="file" id="appealResponseFileAdd" @change="appealResponseFileAdd()">
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nigún recurso de revisión para este proceso
+                              </div>
                             </div>
                           </td>
                         </tr>
@@ -728,7 +771,7 @@ export default {
     this.actGetPenalties();
 
     //select display from status
-    this.setStatus(2);
+    this.setStatus(5);
   },
 
   computed: {
@@ -763,6 +806,7 @@ export default {
                                         "actUdtDiligence",
                                         "actGetPenalties",
                                         "actAddPenaltyEvidence",
+                                        "actUpdPenaltyEvidence",
                                         ]),
     ...mapMutations("modProcessEmployee", ["setStatus"]),
     citationSave(){
@@ -877,8 +921,30 @@ export default {
       
       if(this.employee.proce_penalties_evidence.length == 0){
         this.actAddPenaltyEvidence(formData);
-
+      } else {
+        this.actUpdPenaltyEvidence({
+          id: this.employee.proce_penalties_evidence[0].id,
+          formData: formData,
+        });
       }
+    },
+    appealFileAdd(){
+      let formData = new FormData();
+      let file = document.querySelector('#appealFileAdd');
+      formData.append('appeal', file.files[0]);
+      this.actUptEmployee({
+        id: this.id,
+        formData: formData
+      });
+    },
+    appealResponseFileAdd(){
+      let formData = new FormData();
+      let file = document.querySelector('#appealResponseFileAdd');
+      formData.append('appeal_response', file.files[0]);
+      this.actUptEmployee({
+        id: this.id,
+        formData: formData
+      });
     },
   },
 };

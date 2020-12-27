@@ -157,5 +157,12 @@ export default {
         commit('setEmployee', response.data);
       })
     },
+    actUpdPenaltyEvidence: ({
+      commit,
+    }, data) => {
+      ApiPermisos.updProcePenaltyEvidence(data).then((response) => {
+        commit('setEmployee', response.data);
+      })
+    },
   },
 }

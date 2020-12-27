@@ -414,6 +414,9 @@ export default {
   addProcePenaltyEvidence: async (data) => {
     return await AxiosPermisos.post(uri.procePenaltyEvidenceUri, true, data);
   },
+  updProcePenaltyEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.procePenaltyEvidenceUri + '/' + data.id, true, data.formData);
+  },
   getQuestionCategories: async () => {
     return await AxiosPermisos.get(uri.proceQuestionCategoriesUri, true, {});
   },
