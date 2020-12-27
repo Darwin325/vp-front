@@ -54,10 +54,8 @@
                 La notificación de la sanción fue entregada, si en <span class="font-weight-bold">7 días</span> Diego no presenta un recurso de revisión, el Business Partner podrá generar la <span class="font-weight-bold">carta de ejecución de la sanción y cerrar el proceso.</span>
             </div>
           </div>
-          <div class="alert alert-warning text-center mb-4" v-if="process.status == 2 && user.core_role_id != '2'">
-            <div>
-                Si necesitas ayuda para construir la entrevista puedes consultar el <b><u>reglamento de trabajo</u></b> o también el <b><u>repositorio de preguntas</u></b>
-            </div>
+          <div v-if="process.status == 2 && user.core_role_id == '2'" class="mb-4">
+            <QuestionRepository></QuestionRepository>
           </div>
           <template >
             <div class="accordion mx-auto" role="tablist">
@@ -466,7 +464,6 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <QuestionRepository></QuestionRepository>
               <b-card no-body class="mb-4" v-if="process.status == 4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-6>
@@ -731,7 +728,7 @@ export default {
     this.actGetPenalties();
 
     //select display from status
-    this.setStatus(3);
+    this.setStatus(2);
   },
 
   computed: {
