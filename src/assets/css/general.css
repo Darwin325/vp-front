@@ -285,6 +285,16 @@
     border-radius: 8px;
 }
 
+.processes .input-file-2 input{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    opacity: 0;
+    cursor: pointer;
+}
+
 .processes .get-opinion{
     font-size: 16px;
     color: #454545;
@@ -294,8 +304,38 @@
     margin-bottom: 10px;
 }
 
+.processes .dropdown-comment{
+    width: 300px;
+    white-space: normal;
+    border-bottom: 1px solid #BBBBBB;
+}
+
+.processes .dropdown-comment-text textarea{
+    border-radius: 4px;
+    width: 300px;
+    background: #FFFFFF;
+    border: none;
+    box-shadow: inset 0px 0px 4px rgba(0, 0, 0, 0.25);
+}
+.processes .dropdown-comment-text button{
+    background-color: #1C3A4E;
+    color: #FFF;
+    font-size: 12px;
+    padding: 5px 20px;
+    border-radius: 4px;
+}
+
+.processes .dropdown-comment-content{
+    overflow: hidden;
+    overflow-y: auto;
+    max-height: 300px;
+}
+
 .processes .text-gray{
     color: #BBB;
+}
+.processes .text-dark-gray{
+    color: #303030;
 }
 
 .processes .text-blue{
@@ -308,4 +348,7 @@
 
 .processes .font-size-12px{
     font-size: 12px;
+}
+.processes .font-size-16px{
+    font-size: 16px;
 }

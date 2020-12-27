@@ -15,13 +15,16 @@ export default {
     report: {
       date_knowledge:"",
     },
+    penalties:[],
     employee: {
       core_employee: {
         society: {
           name: ""
         }
       },
-      proce_citations:[]
+      proce_citations:[],
+      proce_labor_relations:[],
+      proce_diligences:[],
     },
   },
   getters: {
@@ -60,6 +63,9 @@ export default {
     setReport: (state, report) => {
       state.report = report;
     },
+    setPenalties: (state, penalties) => {
+      state.penalties = penalties;
+    },
     setStatus: (state, status) => {
       let processTmp = state.process;
       processTmp.status = status;
@@ -71,6 +77,13 @@ export default {
       commit,
     }, id) => {
       ApiPermisos.getProceEmployee(id).then((response) => {
+        commit('setEmployee', response.data);
+      })
+    },
+    actUptEmployee: ({
+      commit,
+    }, data) => {
+      ApiPermisos.uptProceEmployee(data).then((response) => {
         commit('setEmployee', response.data);
       })
     },
@@ -99,6 +112,48 @@ export default {
       commit,
     }, id) => {
       ApiPermisos.cancelReportEmployeeCitation(id).then((response) => {
+        commit('setEmployee', response.data);
+      })
+    },
+    actAddLaborRelations: ({
+      commit,
+    }, data) => {
+      ApiPermisos.addReportLaborRelations(data).then((response) => {
+        commit('setEmployee', response.data);
+      })
+    },
+    actAddLaborRelationsComment: ({
+      commit,
+    }, data) => {
+      ApiPermisos.addReportLaborRelationsComment(data).then((response) => {
+        commit('setEmployee', response.data);
+      })
+    },
+    actAddDiligence: ({
+      commit,
+    }, data) => {
+      ApiPermisos.addReportDiligence(data).then((response) => {
+        commit('setEmployee', response.data);
+      })
+    },
+    actUdtDiligence: ({
+      commit,
+    }, data) => {
+      ApiPermisos.updtReportDiligence(data).then((response) => {
+        commit('setEmployee', response.data);
+      })
+    },
+    actGetPenalties: ({
+      commit,
+    }, data) => {
+      ApiPermisos.getProcePenalties(data).then((response) => {
+        commit('setPenalties', response.data);
+      })
+    },
+    actAddPenaltyEvidence: ({
+      commit,
+    }, data) => {
+      ApiPermisos.addProcePenaltyEvidence(data).then((response) => {
         commit('setEmployee', response.data);
       })
     },

@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <div class="row">
         <div class="col-md-6 pt-4">
-          <h2 class="mb-4">PROCESO DISCIPLINARIO - RD001 {{ process }}</h2>
+          <h2 class="mb-4">PROCESO DISCIPLINARIO - RD001</h2>
           <div class="row process-info-2 mx-1 mb-5">
             <p>
               Información del colaboradorsd
@@ -275,7 +275,7 @@
               <b-card no-body class="mb-4" v-if="process.status == 2">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-3>
-                    <span class="mx-4" v-if="process.record != null"></span>
+                    <span class="mx-4" v-if="employee.proce_diligences.length > 0"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else></span>
                       Acta de descargos firmada
                     <i class="fa fa-plus-square"></i>
@@ -291,7 +291,7 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div v-if="process.record != null">
+                            <div v-if="user.core_role_id != '2'">
                               <table class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
@@ -319,17 +319,22 @@
                               </table>
                             </div>
                             <div v-else>
-                              <div v-if="user.core_role_id != '2'">
+                              <div v-if="user.core_role_id == '2'">
                                 <div class="border-gray ">
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
-                                      <span class="icon icon-table mx-4 "></span>
-                                      ActaFirmada.pdf
+                                      <div v-for="item in employee.proce_diligences" :key="item.id">
+                                        <span class="icon icon-table mx-4 "></span>
+                                        <a href="">
+                                          <u>{{ item.evidence_name }}</u>
+                                        </a>
+                                      </div>
                                     </div>
                                     <div class="col-md-6">
                                       <div class="p-3">
-                                        <div class="input-file-2 text-gray font-size-12px">
-                                          Arrastra el acta de la diligencia o haz <span class="text-blue">click aquí</span>.
+                                        <div class="input-file-2 text-gray font-size-12px" >
+                                          Arrastra el acta de la diligencia o haz** <span class="text-blue">click aquí</span>.
+                                          <input type="file" id="diligenceAdd" @change="diligenceAdd()">
                                         </div>
                                       </div>
                                     </div>
@@ -337,7 +342,7 @@
                                 </div>
                               </div>
                               <div class="text-gray p-4 text-center" v-else>
-                                Aún no se ha cargado nigún recurso de revisión para este proceso
+                                Aún no se ha cargado nigún acta de descargos para este proceso
                               </div>
                             </div>
                           </td>
@@ -369,22 +374,10 @@
                             Tipo de sanción
                           </td>
                           <td width="20"></td>
-                          <td width="55%" class="text-left date">
-                            <label v-bind:class="(process.penalty == null || process.penalty == 1)?'mr-5 w-100':'mr-5 w-100 label-disabled'" >
-                              <input name="penalty" type="radio">
-                              Llamado de atención
-                            </label>
-                            <label v-bind:class="(process.penalty == null || process.penalty == 2)?'mr-5 w-100':'mr-5 w-100 label-disabled'" >
-                              <input name="penalty" type="radio">
-                              Suspensión
-                            </label>
-                            <label v-bind:class="(process.penalty == null || process.penalty == 3)?'mr-5 w-100':'mr-5 w-100 label-disabled'" >
-                              <input name="penalty" type="radio">
-                              Terminación de contrato
-                            </label>
-                            <label v-bind:class="(process.penalty == null || process.penalty == 4)?'mr-5 w-100':'mr-5 w-100 label-disabled'" >
-                              <input name="penalty" type="radio">
-                              Ninguna
+                          <td width="55%" class="text-left date" >
+                            <label v-for="item in penalties" :key="item.id" v-bind:class="(employee.proce_penalty_id == null || employee.proce_penalty_id == item.id)?'mr-5 w-100':'mr-5 w-100 label-disabled'" >
+                              <input name="penaltyRadio" v-model="employee.proce_penalty_id" :value="item.id" type="radio" @change="penaltyRadio(item)">
+                              {{ item.name }}
                             </label>
                           </td>
                         </tr>
@@ -412,7 +405,7 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div >
+                            <div v-if="user.core_role_id != '2'">
                               <table class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
@@ -438,6 +431,33 @@
                                   </tr>
                                 </tbody>
                               </table>
+                            </div>
+                            <div v-else>
+                              <div v-if="user.core_role_id == '2'">
+                                <div class="border-gray ">
+                                  <div class="row">
+                                    <div class="col-md-6 pt-3">
+                                      <div v-for="item in employee.proce_penalties_evidence" :key="item.id">
+                                        <span class="icon icon-table mx-4 "></span>
+                                        <a href="">
+                                          <u>{{ item.name }}</u>
+                                        </a>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                      <div class="p-3">
+                                        <div class="input-file-2 text-gray font-size-12px" >
+                                          Arrastra el acta de la sansión o haz <span class="text-blue">click aquí</span>.
+                                          <input type="file" id="penaltyFileAdd" @change="penaltyFileAdd()">
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nigún acta de descargos para este proceso
+                              </div>
                             </div>
                           </td>
                         </tr>
@@ -573,7 +593,7 @@
 
         </div>
         <div class="col-md-6 pt-3 border-left">
-          <div v-if="process.status == 2">
+          <div v-if="process.status == 3">
             <div class="row">
               <div class="col-md-4">
                 <h3>
@@ -585,9 +605,67 @@
               </div>
             </div>
             <div class="get-opinion" v-if="user.core_role_id == '2'">
-              <label>
-                <input type="checkbox">
-                Solicitar asesoría para las preguntas:
+              <label class="w-100">
+                <table class="w-100">
+                  <tr>
+                    <td>
+                      <input type="checkbox" v-if="laborRelation == null" id="laborRelations" @change="laborRelationsAdd()">
+                      <span v-else class="mr-4"></span>
+                      Solicitar asesoría de relaciones laborales:
+                    </td>
+                    <td class="text-center">
+                      <span v-if="laborRelation != null">
+                        <span class="icon icon-table mx-1 mr-2 icon-orange" v-if="laborRelation.state_desc.id == 41"></span>
+                        <span class="icon icon-table mx-1 mr-2 icon-green" v-else></span>
+                        {{ laborRelation.state_desc.value || '' }}
+                      </span>
+                    </td>
+                    <td class="text-right">
+                      <div v-if="laborRelation != null">
+                         <b-dropdown size="lg" right variant="link" toggle-class="text-decoration-none" no-caret>
+                          <template #button-content>
+                            <span class="icon icon-table mx-1 mr-2 font-size-16px"></span>
+                          </template>
+                          <b-dropdown-text>
+                            <h3>Comentarios</h3>
+                          </b-dropdown-text>
+                          <b-dropdown-text>
+                            <div class="dropdown-comment-content" >
+                              <div v-for="lcomment in laborRelation.proce_comments" :key="lcomment.id">
+                                <table width="300">
+                                  <tr class="font-size-12px text-blue">
+                                    <td>
+                                      {{ lcomment.core_employee.name }}
+                                    </td>
+                                    <td class="text-right text-gray">
+                                      {{ lcomment.created_at }}
+                                    </td>
+                                  </tr>
+                                </table>
+                                <div class="dropdown-comment text-dark-gray mt-2">
+                                  <p>
+                                    {{ lcomment.text }}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </b-dropdown-text>
+                          <b-dropdown-text>
+                            <div class="mt-3 dropdown-comment-text">
+                              <div class="font-size-12px text-gray">
+                                <i>Escribe un nuevo mensaje:</i>
+                              </div>
+                              <textarea rows="5" v-model="laborMessage"></textarea>
+                              <div class="text-right">
+                                <button class="btn" @click="laborRelationsCommentAdd()">Enviar</button>
+                              </div>
+                            </div>
+                          </b-dropdown-text>
+                        </b-dropdown>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
               </label>
             </div>
           </div>
@@ -639,6 +717,7 @@ export default {
         },
         reschedule: false,
       },
+      laborMessage: ""
     };
   },
   beforeMount() {
@@ -646,7 +725,10 @@ export default {
     this.reportId = this.$route.params.report;
     this.actGetReport(this.reportId);
     this.actGetEmployee(this.id);
-    this.setStatus(2);
+    this.actGetPenalties();
+
+    //select display from status
+    this.setStatus(3);
   },
 
   computed: {
@@ -655,17 +737,32 @@ export default {
                                     "process", 
                                     "employee", 
                                     "report",
+                                    "penalties",
                                     ]),
-
+    laborRelation(){
+      for (let i = 0; i < this.employee.proce_labor_relations.length; i++) {
+        if(this.employee.proce_labor_relations[i].proce_state_id == this.process.status){
+          return this.employee.proce_labor_relations[i];
+        }
+      }
+      return null;
+    }
   },
 
   methods: {
     ...mapActions("modProcessEmployee", [
                                         "actGetEmployee",
+                                        "actUptEmployee",
                                         "actGetReport",
                                         "actAddCitation",
                                         "actCancelCitation",
                                         "actUpdCitation",
+                                        "actAddLaborRelations",
+                                        "actAddLaborRelationsComment",
+                                        "actAddDiligence",
+                                        "actUdtDiligence",
+                                        "actGetPenalties",
+                                        "actAddPenaltyEvidence",
                                         ]),
     ...mapMutations("modProcessEmployee", ["setStatus"]),
     citationSave(){
@@ -712,6 +809,76 @@ export default {
         id: id,
         formData: formData,
       });
+    },
+    laborRelationsAdd(){
+      if(document.querySelector('#laborRelations').checked){
+        this.actAddLaborRelations({
+          proce_state_id: this.employee.proce_state_id,
+          proce_employee_id: this.employee.id,
+        });
+      } else {
+        document.querySelector('#laborRelations').checked = true;
+      }
+    },
+    laborRelationsCommentAdd(){
+      if(this.laborMessage != ""){
+      
+        this.actAddLaborRelationsComment({
+          text: this.laborMessage,
+          proce_labor_relation_id: this.laborRelation.id
+        }) .then(() =>{
+          this.laborMessage = "";
+        });
+        
+      }
+    },
+    diligenceAdd(){
+
+      let formData = new FormData();
+
+      let file = document.querySelector('#diligenceAdd');
+
+      formData.append('file', file.files[0]);
+      formData.append("letter", this.citation.post.letter);
+      
+      
+      if(this.employee.proce_diligences.length > 0){
+        this.actUdtDiligence({
+          id: this.employee.proce_diligences[0].id,
+          formData: formData
+        });
+      } else {
+        formData.append("proce_employee_id", this.id);
+        this.actAddDiligence(formData);
+      }
+    },
+    penaltyRadio(penalty){
+      if(penalty.labor_relations == 1){
+        document.querySelector('#laborRelations').checked = true;
+        this.laborRelationsAdd()
+      }
+      this.actUptEmployee({
+        id: this.id,
+        formData: {
+          penalty_text: 'penalty_text penalty_text penalty_text penalty_text',
+          proce_penalty_id: penalty.id
+        }
+      });
+    },
+    penaltyFileAdd(){
+
+      let formData = new FormData();
+
+      let file = document.querySelector('#penaltyFileAdd');
+
+      formData.append('file', file.files[0]);
+      formData.append("proce_employee_id", this.id);
+      
+      
+      if(this.employee.proce_penalties_evidence.length == 0){
+        this.actAddPenaltyEvidence(formData);
+
+      }
     },
   },
 };

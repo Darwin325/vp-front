@@ -55,6 +55,11 @@ const uri = {
   proceEvidencesUri: '/proceEvidences',
   proceEmployeesUri: '/proceEmployees',
   proceCitationsUri: '/proceCitations',
+  proceLaborRelationsUri: '/proceLaborRelations',
+  proceCommentsUri: '/proceComments',
+  proceDiligencesUri: '/proceDiligences',
+  procePenaltiesUri: '/procePenalties',
+  procePenaltyEvidenceUri: '/procePenaltyEvidence',
 }
 
 //all services of Permisos
@@ -376,6 +381,9 @@ export default {
   getProceEmployee: async (id) => {
     return await AxiosPermisos.get(uri.proceEmployeesUri + "/" + id, true, {});
   },
+  uptProceEmployee: async (data) => {
+    return await AxiosPermisos.post(uri.proceEmployeesUri + '/' + data.id, true, data.formData);
+  },
   addReportEmployeeCitation: async (data) => {
     return await AxiosPermisos.post(uri.proceCitationsUri, true, data);
   },
@@ -384,5 +392,23 @@ export default {
   },
   cancelReportEmployeeCitation: async (id) => {
     return await AxiosPermisos.delete(uri.proceCitationsUri + '/' + id, true);
+  },
+  addReportLaborRelations: async (data) => {
+    return await AxiosPermisos.post(uri.proceLaborRelationsUri, true, data);
+  },
+  addReportLaborRelationsComment: async (data) => {
+    return await AxiosPermisos.post(uri.proceCommentsUri, true, data);
+  },
+  addReportDiligence: async (data) => {
+    return await AxiosPermisos.post(uri.proceDiligencesUri, true, data);
+  },
+  updtReportDiligence: async (data) => {
+    return await AxiosPermisos.post(uri.proceDiligencesUri + '/' + data.id, true, data.formData);
+  },
+  getProcePenalties: async () => {
+    return await AxiosPermisos.get(uri.procePenaltiesUri, true, {});
+  },
+  addProcePenaltyEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.procePenaltyEvidenceUri, true, data);
   },
 }
