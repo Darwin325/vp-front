@@ -13,7 +13,7 @@ export default {
       resourceResponse: null,// 0 or null
     },
     report: {
-      date_knowledge:"",
+      date_knowledge: "",
     },
     penalties:[],
     employee: {
@@ -51,11 +51,11 @@ export default {
           "NOV",
           "DIC",
         ]
-        if(h[1][0] > 12){
+        if (h[1][0] > 12) {
           h[1][2] = 'pm';
           h[1][0] = h[1][0] - 12;
         }
-        employee.proce_citations[index]['day'] = h[0][2] + ' de ' + month[h[0][1]-1] + ', ' + h[0][0];
+        employee.proce_citations[index]['day'] = h[0][2] + ' de ' + month[h[0][1] - 1] + ', ' + h[0][0];
         employee.proce_citations[index]['hour'] = h[1][0] + ':' + h[1][1] + ' ' + h[1][2];
       }
       state.employee = employee;

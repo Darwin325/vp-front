@@ -7,14 +7,20 @@
             :class="[
               i.icon,
               process.proce_state.id >= i.step
-                ? [process.proce_state.id == i.step ? ['active', 'actual'] : ['active']]
+                ? [
+                    process.proce_state.id == i.step
+                      ? ['active', 'actual']
+                      : ['active'],
+                  ]
                 : [''],
             ]"
           ></span>
           <p>{{ i.name }}</p>
           <div v-if="process.proce_state.id == i.step" class="desc">
             <span class="icon-circle-clock mr-3"></span>
-            <p>Quedan 6 días</p>
+            <p v-if="time>0">Quedan {{ time }} días</p>
+            <p v-if="time==0">Es hoy... ES HOY!</p>
+            <p v-if="time<0">Vencido</p>
           </div>
         </li>
       </ul>
@@ -32,16 +38,28 @@ export default {
     dateKnowledge: {
       type: String,
       required: true,
+    },
+  },
+  created() {
+    if (this.process.proce_state.id > 4) {
+      //this.steps[4].step = this.process.proce_state.id;
+      this.steps[4].step = 4;
+      this.steps[4].name = this.process.proce_state.name;
     }
   },
-  created(){
-    if(this.state.id > 4){
-      this.steps[4].step = this.state.id;
-      this.steps[4].name = this.state.name;
+  updated() {
+    if (this.process.proce_state.id == 1) {
+      let date = new Date(this.dateKnowledge);
+      date.setDate(date.getDate() + this.process.proce_state.days);
+      let dif = date - new Date();
+      this.time = Math.round(dif / (1000 * 60 * 60 * 24));
     }
-  },
-  updated(){
-    console.log(this.process);
+    if (this.process.proce_state.id > 1) {
+      let date = new Date(this.process.proce_citations[this.process.proce_citations.length -1].date);
+      date.setDate(date.getDate() + this.process.proce_state.days);
+      let dif = date - new Date();
+      this.time = Math.round(dif / (1000 * 60 * 60 * 24));
+    }
   },
   data() {
     return {
@@ -72,6 +90,7 @@ export default {
           icon: "icon-circle-check",
         },
       ],
+      time: 0,
     };
   },
 };

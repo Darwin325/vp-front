@@ -60,6 +60,9 @@ const uri = {
   proceDiligencesUri: '/proceDiligences',
   procePenaltiesUri: '/procePenalties',
   procePenaltyEvidenceUri: '/procePenaltyEvidence',
+  proceQuestionCategoriesUri: '/proceQuestionCategories',
+  proceQuestionsUri: '/proceQuestions',
+
 }
 
 //all services of Permisos
@@ -410,5 +413,11 @@ export default {
   },
   addProcePenaltyEvidence: async (data) => {
     return await AxiosPermisos.post(uri.procePenaltyEvidenceUri, true, data);
+  },
+  getQuestionCategories: async () => {
+    return await AxiosPermisos.get(uri.proceQuestionCategoriesUri, true, {});
+  },
+  getQuestions: async () => {
+    return await AxiosPermisos.get(uri.proceQuestionsUri, true, {});
   },
 }
