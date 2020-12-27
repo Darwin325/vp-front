@@ -37,7 +37,7 @@
           <div class="title-status">
             <span class="font-weight-bold">Selecciona cada etapa</span> para ver su documentación
             <div style="position: relative;">
-              <StepProgress :process="employee" :dateKnowledge="report.date_knowledge"></StepProgress>
+              <StepProgress :processEmployee="employee" :dateKnowledge="report.date_knowledge"></StepProgress>
             </div>
           </div>
           <br/>
