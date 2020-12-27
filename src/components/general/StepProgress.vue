@@ -2,25 +2,14 @@
   <div class="root">
     <div class="step-progress-container">
       <ul class="step-progress-bar">
-        <li v-for="i in steps" :key="i">
-          <span
-            :class="[
-              i.icon,
-              process.proce_state.id >= i.step
-                ? [
-                    process.proce_state.id == i.step
-                      ? ['active', 'actual']
-                      : ['active'],
-                  ]
-                : [''],
-            ]"
-          ></span>
+        <li v-for="i in steps" :key="i" @click="updateStatus(i.step)">
+          <span :class="styleStep(i)"></span>
           <p>{{ i.name }}</p>
-          <div v-if="process.proce_state.id == i.step" class="desc">
+          <div v-if="processEmployee.proce_state.id == i.step" class="desc">
             <span class="icon-circle-clock mr-3"></span>
-            <p v-if="time>0">Quedan {{ time }} días</p>
-            <p v-if="time==0">Es hoy... ES HOY!</p>
-            <p v-if="time<0">Vencido</p>
+            <p v-if="time > 0">Quedan {{ time }} días</p>
+            <p v-if="time == 0">Es hoy... ES HOY!</p>
+            <p v-if="time < 0">Vencido</p>
           </div>
         </li>
       </ul>
@@ -28,10 +17,12 @@
   </div>
 </template>
 <script>
+import { mapMutations, mapState } from "vuex";
+
 export default {
   name: "StepProgress",
   props: {
-    process: {
+    processEmployee: {
       type: Object,
       required: true,
     },
@@ -40,23 +31,25 @@ export default {
       required: true,
     },
   },
-  created() {
-    if (this.process.proce_state.id > 4) {
-      //this.steps[4].step = this.process.proce_state.id;
-      this.steps[4].step = 4;
-      this.steps[4].name = this.process.proce_state.name;
-    }
-  },
+  created() {},
   updated() {
-    if (this.process.proce_state.id == 1) {
+    if (this.processEmployee.proce_state.id > 4) {
+      this.steps[4].step = this.processEmployee.proce_state.id;
+      this.steps[4].name = this.processEmployee.proce_state.name;
+    }
+    if (this.processEmployee.proce_state.id == 1) {
       let date = new Date(this.dateKnowledge);
-      date.setDate(date.getDate() + this.process.proce_state.days);
+      date.setDate(date.getDate() + this.processEmployee.proce_state.days);
       let dif = date - new Date();
       this.time = Math.round(dif / (1000 * 60 * 60 * 24));
     }
-    if (this.process.proce_state.id > 1) {
-      let date = new Date(this.process.proce_citations[this.process.proce_citations.length -1].date);
-      date.setDate(date.getDate() + this.process.proce_state.days);
+    if (this.processEmployee.proce_state.id > 1) {
+      let date = new Date(
+        this.processEmployee.proce_citations[
+          this.processEmployee.proce_citations.length - 1
+        ].date
+      );
+      date.setDate(date.getDate() + this.processEmployee.proce_state.days);
       let dif = date - new Date();
       this.time = Math.round(dif / (1000 * 60 * 60 * 24));
     }
@@ -93,6 +86,29 @@ export default {
       time: 0,
     };
   },
+  computed: {
+    ...mapState("modProcessEmployee", ["process"]),
+  },
+  methods: {
+    ...mapMutations("modProcessEmployee", ["setStatus"]),
+    updateStatus(status) {
+      if (status > 0) {
+        this.setStatus(status);
+      } else {
+        return false;
+      }
+    },
+    styleStep(step) {
+      return [
+        step.icon,
+        {
+          active: this.processEmployee.proce_state.id >= step.step,
+          actual: this.processEmployee.proce_state.id == step.step,
+          actualView: this.process.status == step.step,
+        },
+      ];
+    },
+  },
 };
 </script>
 
@@ -109,6 +125,7 @@ export default {
   width: 18%;
   position: relative;
   text-align: center;
+  cursor: pointer;
 }
 
 .step-progress-bar li > span:before {
@@ -125,7 +142,7 @@ export default {
   font-weight: bold;
 }
 
-.step-progress-bar li > span.actual:before {
+.step-progress-bar li > span.actualView:before {
   width: 56px;
   height: 56px;
   margin: -10px auto 9px auto;
