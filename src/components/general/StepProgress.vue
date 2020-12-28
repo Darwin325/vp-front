@@ -31,7 +31,8 @@ export default {
       required: true,
     },
   },
-  created() {},
+  created() {
+  },
   updated() {
     if (this.processEmployee.proce_state.id > 4) {
       this.steps[4].step = this.processEmployee.proce_state.id;
