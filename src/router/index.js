@@ -72,7 +72,7 @@ import Reception from '../views/responsibles/reception.vue'
 import RequestInfo from '../views/responsibles/requestInfo.vue'
 import Response from '../views/responsibles/response.vue'
 import Close from '../views/responsibles/close.vue'
-import RightPetition from '../views/responsibles/rightpetition.vue'
+import RightPetition from '../views/responsibles/rightPetition.vue'
 import listRP from '../views/responsibles/listRP.vue'
 
 /**
