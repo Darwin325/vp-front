@@ -8,6 +8,9 @@ export default {
     responsibles: [],
     files: [],
     infoForum: [],
+    stateProcess: 0,
+    infoRPl: [],
+    evidences: [],
   },
   getters: {},
   mutations: {
@@ -22,6 +25,15 @@ export default {
     }, 
     setInfoForum: (state, infoForum) => {
       state.infoForum = infoForum;
+    },
+    setStateProcess: (state, stateProcess) => {
+      state.stateProcess = stateProcess;
+    },
+    setInfoRPl: (state, infoRPl) => {
+      state.infoRPl = infoRPl;
+    },
+    setEvidences: (state, evidences) => {
+      state.evidences = evidences;
     },
   },
   actions: {    
@@ -152,6 +164,52 @@ export default {
       let id = data[0];
       let params = data[1];
       let response = await ApiPermisos.sendFilesForum(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    // Listar evidencias del DP
+    actGetEvidencesRP: async ({
+      commit
+    }, id) => {
+        let response = await ApiPermisos.getEvidencesRP(id);
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setEvidences', response);
+        }
+        return true;
+    },
+
+    // Guarda evidencia
+    actSaveEvidenceRP: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.saveEvidenceRP(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    // Guarda evidencia
+    actSendRequestBP: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.sendRequestBP(id,params);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;

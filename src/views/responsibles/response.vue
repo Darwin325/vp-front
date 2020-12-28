@@ -136,7 +136,7 @@
 </template>
 
 <script>
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapState, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -162,7 +162,7 @@ export default {
         message: "",
       },
 
-      infoRPl: [],
+      //infoRPl: [],
 
       type: '',
       body: '',
@@ -181,9 +181,9 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetInfoRP(this.$route.params.id).then(() =>{
+    /*this.actGetInfoRP(this.$route.params.id).then(() =>{
       this.infoRPl = this.infoRP.data;
-    });
+    });*/
 
     this.actGetfiles(this.$route.params.id);
 
@@ -202,15 +202,16 @@ export default {
     ...mapState("modRightPetition", [
       "infoRP",
       "files",
+      "infoRPl",
     ]),    
 
-    diffDate: function(){
+    /*diffDate: function(){
       let currentDay = new Date();
       let fechaInitial = new Date(this.infoRPl.created_at);
       fechaInitial.setDate(fechaInitial.getDate() + 15);
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },
+    },*/
   },
   methods:{
     ...mapActions("modRightPetition", [
@@ -220,6 +221,11 @@ export default {
     ]),
 
     ...mapActions("modRequest", ["actGetSocieties",]),
+
+    ...mapMutations("modRightPetition", [
+      "setStateProcess",
+      "setInfoRPl",
+      ]),
 
     saveResponse(){
       let data = [];
@@ -235,11 +241,11 @@ export default {
 
       //alert(JSON.stringify(data));
       this.actSendResponse(data).then(() =>{
-            /*this.actGetInfoRP(this.$route.params.id).then(() =>{
-              this.infoRPl = [];
-              this.infoRPl = this.infoRP.data;
-            });*/
-            this.showModal("La respuesta para el derecho de petición se envio correctamente",1);
+            this.actGetInfoRP(this.$route.params.id).then(() =>{
+              this.setInfoRPl(this.infoRP.data);
+              this.setStateProcess(3);
+              this.showModal("La respuesta para el derecho de petición se envio correctamente",0);
+            });            
           }).catch((response) => {
             this.error.flag = true;
             this.error.class = "is-invalid";

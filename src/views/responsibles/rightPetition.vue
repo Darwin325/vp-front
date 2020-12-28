@@ -5,7 +5,7 @@
       <!--HeadingUser /-->      
       <div class="page-rightpetition py-0">
         <div class="container">
-          <p class="title-1 mb-0 mt-0">DERECHO DE PETICIÓN - {{this.$route.params.id}} </p>
+          <p class="title-1 mb-0 mt-0">DERECHO DE PETICIÓN - DP{{this.$route.params.id}} </p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="cont-rightpetition-text d-flex flex-column justify-content-around mt-0 mt-md-0">
@@ -35,7 +35,7 @@
                       <img v-show="stateProcess == 0" src="@/assets/images/icons/bar1.svg">
                       <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/bar1Green.svg">
                       
-                      <a href="#" v-on:click="stateProcess = 0">
+                      <a href="#" v-on:click="setStateProcess(0)">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle1.svg">
                         <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/circle1Green.svg">
                       </a>
@@ -44,7 +44,7 @@
                       <img v-show="stateProcess == 1 || stateProcess == 2"  src="@/assets/images/icons/orangeBar.svg">
                       <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
                       
-                      <a href="#" v-on:click="stateProcess = 1">
+                      <a href="#" v-on:click="setStateProcess(1)">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle2.svg">
                         <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange2.svg">
                         <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3.svg">
@@ -55,14 +55,14 @@
                       <img v-show="stateProcess == 1  || stateProcess == 2" src="@/assets/images/icons/orangeBar.svg">
                       <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
                       
-                      <a href="#" v-on:click="stateProcess = 2">
+                      <a href="#" v-on:click="setStateProcess(2)">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle3.svg">
                         <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange3.svg">
                         <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3b.svg">
                         <img v-show="stateProcess == 3" src="@/assets/images/icons/circleGreen3.svg">
                       </a>
 
-                      <a href="#" v-on:click="stateProcess = 3">
+                      <a href="#" v-on:click="setStateProcess(3)">
                         <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBar.svg">
                         <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBar.svg">
                         <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/circle4.svg" id="myButton">
@@ -180,7 +180,7 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapState, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 import Reception from "./reception";
 import RequestInfo from "./requestInfo";
@@ -219,10 +219,10 @@ export default {
       },
       msjModal: "",
       flagPath: false,
-      stateProcess: 0,
+      
       nameFile: "",
       show: true,
-      infoRPl: [],
+      //infoRPl: [],
 
       editor: DecoupledEditor,
       editorData: '',
@@ -234,14 +234,18 @@ export default {
   },
   beforeMount() {
     this.actGetInfoRP(this.$route.params.id).then(() =>{
-      this.infoRPl = this.infoRP.data;
-      this.stateProcess = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 1 : 3;      
+      //this.infoRPl = this.infoRP.data;
+      this.setInfoRPl(this.infoRP.data);
+      let stateProcessTMP = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 1 : 3;      
+       this.setStateProcess(stateProcessTMP);
     });    
   },
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRightPetition", [
       "infoRP",
+      "stateProcess",
+      "infoRPl"
     ]),
 
     diffDate: function(){
@@ -256,6 +260,10 @@ export default {
     ...mapActions("modRightPetition", [
       "actGetInfoRP",
     ]),
+    ...mapMutations("modRightPetition", [
+      "setStateProcess",
+      "setInfoRPl"
+      ]),
 
     onReady(editor) {
       const toolbarContainer = document.querySelector(
@@ -571,8 +579,8 @@ export default {
       opacity:0;
       filter:alpha(opacity=0);
       display:block;
-      width:360px;
-      height:200px;
+      width:160px;
+      height:80px;
       position:absolute;
       cursor:pointer;
   }

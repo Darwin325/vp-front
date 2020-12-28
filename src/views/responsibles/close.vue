@@ -7,60 +7,73 @@
           <p class="button1">4. Evidencia de cierre</p>
         </b-card-header>
         <b-card-body>
-          <div class="row">
-            <div class="col-3 text-right">
-              <p class="p1"><b>Cargar evidencia</b></p>
-            </div>
-            <div class="col-9 text-left">
-              <!--section class="content">
-                <div class="container-fluid">
-                  <div class="card">
-                    <div class="card-header pt-0"-->
-                      <div class="file-upload-img">
-                        <input 
-                          type="file"
-                          id="fileDocu"
-                          @change="fileSelected"
-                          multiple
-                        />
-                        <span v-if="filesSelected.length == 0">
-                          <img src="@/assets/images/settler/uploadFile2.jpg" />
-                        </span>
-                      </div>
-                        <span v-if="filesSelected.length > 0" style="display:table; margin:0 auto;">
-                          <p class="p1" align="left" v-for="(row, index) in this.filesSelected" :key="index">
-                            {{ index+1 }}) {{ row.nombre }}
-                          </p>
-                        </span>
-                      </div>
-                    <!--/div>
-                  </div>
-                </div>
-              </section-->
-            </div>
-          </div>
           <div class="row mt-3">
             <div class="col-3 text-right">
               <p class="p1"><b>Solicitar evidencia</b></p>
             </div>
             <div class="col-9 text-left">
-              <select                                       
+              <select 
+                v-model="bp"
                 required
-                class="custom-select mb-0"
+                class="custom-select mb-3"
+                @change="sendRequest"
                 >
-                <option value="">--Elegir un BP--</option>
+                <option value="">--Seleccione Business Partner--</option>
+                <option v-for="bp in bps.data" v-bind:key="bp.id" 
+                  v-bind:value="bp.id">
+                  {{ bp.name }}
+                </option>
               </select>
             </div>
           </div>
-          <div class="row mt-3">
+          <div class="row">
+            <div class="col-3 text-right">
+              <p class="p1"><b>Cargar evidencia</b></p>
+            </div>
+            <div class="col-5 text-left">
+              <span v-if="evidencesL.length > 0" style="display:table; margin:0 auto;">
+                <table class="table table-bordered table-striped table-hover table-sm">
+                  <thead>
+                    <tr class="p1">
+                      <th>No.</th>
+                      <th>Evidencia</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="(row, index) in this.evidencesL" :key="index">
+                      <th><p class="p1">{{index+1}}</p></th>
+                      <th><p class="p1">{{row.name}}</p></th>
+                    </tr>
+                  </tbody>
+                </table>                
+              </span>
+            </div>
+            <div class="col-4 text-left file-upload-img">
+              <!--div-->
+                <input 
+                  type="file"
+                  id="fileDocu"
+                  @change="fileSelected"
+                  multiple
+                />
+                <span>
+                  <img height="50px" width="120px" src="@/assets/images/settler/uploadFile2.jpg" />
+                </span>
+              <!--/div-->
+            </div>
+          </div>
+          <div class="row mt-3" v-if="evidencesL.length > 0">
             <div class="col-3 text-right">
               <p class="p1"><b>Cerrar solicitud</b></p>
             </div>
-            <div class="col-9 text-left custom-control custom-switch">                                    
+            <div class="col-9 text-left custom-control custom-switch">
               <p class="p1">
                 No
                 <label class="switch">                                      
-                  <input type="checkbox">
+                  <input type="checkbox" 
+                  v-model="stateRP"
+                  v-on:change="closeRP"
+                  >
                   <span class="slider round"></span>
                 </label>
                 Si
@@ -114,48 +127,111 @@ export default {
         class: "", //is-valid
         message: "",
       },
+      bp: '',
+      stateRP: '',
 
       msjModal: "",
       flagPath: false,
       nameFile: '',
       show: true,
 
-      filesSelected: [],
+      //filesSelected: [],
+      evidencesL: [],
       
     };
   },
   beforeMount() {
-    
+    this.actGetEvidencesRP(this.$route.params.id).then(() =>{
+      this.evidencesL = [];
+      this.evidences.data.forEach(row => {
+        let nameFile = row.path.split('/');
+        this.evidencesL.push({
+          'id': row.id,
+          'name': nameFile[2]
+        })
+      });
+    });
+    this.actGetBP();    
   },
   computed: {
     ...mapState("modCore", ["user"]),    
     ...mapState("modRightPetition", [
       "infoRP",
+      "infoRPl",
       "responsibles",
       "files",
-    ]),    
-
-    diffDate: function(){
-      let currentDay = new Date();
-      let fechaInitial = new Date(this.infoRPl.created_at);
-      fechaInitial.setDate(fechaInitial.getDate() + 15);
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },
+      "evidences",
+    ]),
+    ...mapState("modRequest",[
+      "bps",
+    ]),
   },
   methods:{
-    ...mapActions("modRightPetition", [
-      
-      "actGetfiles"
+    ...mapActions("modRightPetition", [      
+      "actGetfiles",
+      "actGetEvidencesRP",
+      "actSaveEvidenceRP",
+      "actSendRequestBP",
+    ]),
+    ...mapActions("modRequest", [
+      "actGetBP",
     ]),
 
     fileSelected() {
-      this.filesSelected = [];
+      //this.filesSelected = [];
+      var data = [];
+      var formData = new FormData();
       const dato = document.querySelector('#fileDocu');
-      //this.nameFile = dato.files[0].name;
-      dato.files.forEach(row => {
-        this.filesSelected.push({'nombre':row.name});
+      formData.append("files[]", dato.files[0]);
+
+      data[0] = this.$route.params.id;
+      data[1] = formData;
+
+      this.actSaveEvidenceRP(data).then(() =>{
+        this.actGetEvidencesRP(this.$route.params.id).then(() =>{
+          this.evidencesL = [];
+          this.evidences.data.forEach(row => {
+            let nameFile = row.path.split('/');
+            this.evidencesL.push({
+              'id': row.id,
+              'name': nameFile[2]
+            })
+          });
+        });
       });
+
+      //this.nameFile = dato.files[0].name;
+      /*dato.files.forEach(row => {
+        this.filesSelected.push({'nombre':row.name});
+      });*/
+    },
+
+    sendRequest(){
+      var data = [];
+      data[0] = this.$route.params.id;
+      data[1] = {
+        "business_partner_id": this.bp
+      }
+
+      this.actSendRequestBP(data).then(() =>{
+        this.showModal("Se envio correctame la notificación de solicitud de evidencia",0);
+      });
+
+    },
+
+    closeRP(){
+      alert(this.stateRP);
+      var data = [];
+
+      data[0] = this.$route.params.id;
+      data[1] = {
+        'close_request': (this.stateRP == true) ? 1 : 0
+      };
+
+      this.actSaveEvidenceRP(data).then(() =>{
+        this.showModal("El Derecho de Peticion se cerró con exito",0);
+      });
+
     },
 
     formatDateShow(date){
@@ -181,7 +257,7 @@ export default {
 
 <style lang="scss">
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-.page-rightpetition {
+.page-closeRP {
   .title-1 {
         font-size: 24px;
         font-weight: bold;
@@ -440,28 +516,6 @@ export default {
     overflow: hidden;
     overflow-y: scroll;
     height: calc(30vh - 20px);
-  }
-
-  .file-upload-img{
-    width:80px;
-    height:40px;
-    //border-style: dotted;
-    text-align: center;
-    display: flex;
-    align-items: center;
-  }
-  .file-upload-img img{
-      width:100%;
-      height:100%;
-  }
-  input[type="file"]{
-      opacity:0;
-      filter:alpha(opacity=0);
-      display:block;
-      width:80px;
-      height:40px;
-      position:absolute;
-      cursor:pointer;
   }
 
   .switch {

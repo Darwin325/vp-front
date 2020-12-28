@@ -66,7 +66,7 @@
                   <div class="col-2 pl-0 mt-0 mb-0 text-right">
                     <p class="p1"><b>Nombre</b></p>
                   </div>
-                  <div class="col-4 pl-0 mt-0 mb-0 text-left">
+                  <div class="col-4 pl-0 mt-0 mb-0 text-left">                    
                     <input type="text" 
                       v-model="nameUser" class="form-control"
                       required>
@@ -87,7 +87,9 @@
                 </div>
                 <div class="row">
                   <div class="col-8 mt-0 mb-0 text-left">
-                    <textarea v-model="msjForum" required></textarea>
+                    <p class="p1">
+                      <textarea v-model="msjForum" required></textarea>
+                    </p>
                   </div>
                 </div>
                 <div class="row">
@@ -136,7 +138,7 @@
 </template>
 
 <script>
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapState, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -165,35 +167,41 @@ export default {
       },
       msjModal: "",
       flagPath: false,
-      infoRPl: [],
+      //infoRPl: [],
       addUserForm: 0,
     };
   },
   beforeMount() {
-    this.actGetInfoRP(this.$route.params.id).then(() =>{
+    /*this.actGetInfoRP(this.$route.params.id).then(() =>{
       this.infoRPl = this.infoRP.data;
-    });
+    });*/
     
   },
   computed: {
     ...mapState("modCore", ["user"]),    
     ...mapState("modRightPetition", [
-      "infoRP",      
+      "infoRP",
+      "infoRPl",
     ]),    
 
-    diffDate: function(){
+    /*diffDate: function(){
       let currentDay = new Date();
       let fechaInitial = new Date(this.infoRPl.created_at);
       fechaInitial.setDate(fechaInitial.getDate() + 15);
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },
+    },*/
   },
   methods:{
     ...mapActions("modRightPetition", [
       "actGetInfoRP",      
       "actAddUserForum",      
     ]),
+
+    ...mapMutations("modRightPetition", [
+      "setStateProcess",
+      "setInfoRPl",
+      ]),
 
     addUserForum(){
       var data = [];
@@ -207,8 +215,7 @@ export default {
 
       this.actAddUserForum(data).then(() =>{
         this.actGetInfoRP(this.$route.params.id).then(() =>{
-              this.infoRPl = [];
-              this.infoRPl = this.infoRP.data;              
+              this.setInfoRPl(this.infoRP.data);
             });
         this.addUserForm=0;
       });

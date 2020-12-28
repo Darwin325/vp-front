@@ -142,8 +142,10 @@ export default {
     // Nueva contraseña
     actPwdNew: async ({
       commit
-    }, data) => {      
+    }, data) => {
+      commit('setLoadingOn', true);
       let response = await ApiPermisos.savePwdNew(data);
+      commit('setLoadingOn', false);
       //console.log("response: "+JSON.stringify(response));
       if (response.error) {
         commit('errorMsj', response);

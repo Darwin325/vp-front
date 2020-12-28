@@ -131,7 +131,7 @@
 </template>
 
 <script>
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapState, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -158,7 +158,7 @@ export default {
       Bene: '',
       idBene: '',
       descripcion: '',
-      infoRPl: [],
+      //infoRPl: [],
       responsable: '',
       opcionResponsable: [],
       categoria: '',
@@ -173,8 +173,7 @@ export default {
   beforeMount() {
     this.actGetInfoRP(this.$route.params.id).then(() =>{
       this.infoRPl = this.infoRP.data;
-
-      //this.stateProcess = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 1 : 2;
+      
       this.actGetCategories().then(() =>{
         this.categories.data.forEach(r => {
           this.opcionCategoria.push({
@@ -218,15 +217,17 @@ export default {
       "infoRP",
       "responsibles",
       "files",
+      "stateProcess",
+      "infoRPl",
     ]),    
 
-    diffDate: function(){
+    /*diffDate: function(){
       let currentDay = new Date();
       let fechaInitial = new Date(this.infoRPl.created_at);
       fechaInitial.setDate(fechaInitial.getDate() + 15);
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },
+    },*/
   },
   methods:{
     ...mapActions("modRightPetition", [
@@ -239,6 +240,11 @@ export default {
     ...mapActions("modSettle", [
       "actGetCategories",
     ]),
+
+    ...mapMutations("modRightPetition", [
+      "setStateProcess",
+      "setInfoRPl",
+      ]),
 
     subcategorias(){
       this.opcionSubcategoria = [];
@@ -255,8 +261,7 @@ export default {
         });
     },
 
-    saveInfoRP(){
-      
+    saveInfoRP(){      
       if(this.fecha != false){
         let data = [];
         data[0] = this.$route.params.id;      
@@ -274,11 +279,14 @@ export default {
 
         //alert(JSON.stringify(data));
         this.actSaveInfoRP(data).then(() =>{
-            /*this.actGetInfoRP(this.$route.params.id).then(() =>{
-              this.infoRPl = [];
-              this.infoRPl = this.infoRP.data;              
-            });*/
-            this.showModal("La información asociada al derecho de petición se registró correctamente",1);
+            this.actGetInfoRP(this.$route.params.id).then(() =>{
+              //this.infoRPl = [];
+              //this.infoRPl = this.infoRP.data;
+              this.setInfoRPl(this.infoRP.data);
+              this.setStateProcess(1);
+            this.showModal("La información asociada al derecho de petición se registró correctamente",0);
+            });
+            
           }).catch((response) => {
             this.error.flag = true;
             this.error.class = "is-invalid";

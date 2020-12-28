@@ -79,6 +79,7 @@ import listRP from '../views/responsibles/listRP.vue'
  * Forum
  */
 import Forum from '../views/forum/forum.vue'
+import Informer from '../views/forum/informer.vue'
 
 
 /**
@@ -269,6 +270,12 @@ const routes = [
     path: '/forum/:id/:id_forum',
     name: 'forum',
     component: Forum
+  },
+
+  {
+    path: '/informer/:email',
+    name: 'informer',
+    component: Informer
   },
 
   /** 
