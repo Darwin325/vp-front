@@ -78,6 +78,8 @@ export default {
     }, id) => {
       ApiPermisos.getProceEmployee(id).then((response) => {
         commit('setEmployee', response.data);
+        alert(response.data.proce_state_id);
+        // commit('setStatus', response.data.proce_state_id);
       })
     },
     actUptEmployee: ({
@@ -162,6 +164,7 @@ export default {
     }, data) => {
       ApiPermisos.updProcePenaltyEvidence(data).then((response) => {
         commit('setEmployee', response.data);
+        return response.data;
       })
     },
   },

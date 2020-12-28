@@ -122,45 +122,47 @@
                             </div>
                           </td>
                         </tr>
-                        <tr v-if="employee.proce_state_id <= 2 && citation.reschedule == true">
-                          <td>
-                            Soporte
-                          </td>
-                          <td width="20"></td>
-                          <td class="text-left">
-                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
-                            <div v-else>
-                              <label class="mr-5 input-file">
-                                <i>
-                                  <span v-if="citation.file == ''">
-                                    <b>Haz clic aquí</b> para cargar el soporte
-                                  </span>
-                                  <span v-else>
-                                    {{ citation.file }}
-                                  </span>
-                                </i>
-                                <input type="file" name="reschedule" id="citationRescheduleFile" @change="citationRescheduleFile(this)">
-                              </label>
-                            </div>
-                          </td>
-                        </tr>
-                        <tr v-else-if="employee.proce_citations[employee.proce_citations.length -1].reschedule != null">
-                          <td>
-                            Soporte
-                          </td>
-                          <td width="20"></td>
-                          <td class="text-left">
-                            <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
-                            <div v-else>
-                              <label class="mr-5 input-file">
-                                <a href="javascript:void(0)" class="btn-save" @click="citationSave()">
-                                  <span class="icon icon-table mx-1"></span>
-                                  {{ employee.proce_citations[employee.proce_citations.length -1].reschedule_name }}
-                                </a>
-                              </label>
-                            </div>
-                          </td>
-                        </tr>
+                        <div v-if="employee.proce_citations.length > 0">
+                          <tr v-if="employee.proce_state_id <= 2 && citation.reschedule == true">
+                            <td>
+                              Soporte
+                            </td>
+                            <td width="20"></td>
+                            <td class="text-left">
+                              <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
+                              <div v-else>
+                                <label class="mr-5 input-file">
+                                  <i>
+                                    <span v-if="citation.file == ''">
+                                      <b>Haz clic aquí</b> para cargar el soporte
+                                    </span>
+                                    <span v-else>
+                                      {{ citation.file }}
+                                    </span>
+                                  </i>
+                                  <input type="file" name="reschedule" id="citationRescheduleFile" @change="citationRescheduleFile(this)">
+                                </label>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr v-else-if="employee.proce_citations[employee.proce_citations.length -1].reschedule != null">
+                            <td>
+                              Soporte
+                            </td>
+                            <td width="20"></td>
+                            <td class="text-left">
+                              <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
+                              <div v-else>
+                                <label class="mr-5 input-file">
+                                  <a href="javascript:void(0)" class="btn-save" @click="citationSave()">
+                                    <span class="icon icon-table mx-1"></span>
+                                    {{ employee.proce_citations[employee.proce_citations.length -1].reschedule_name }}
+                                  </a>
+                                </label>
+                              </div>
+                            </td>
+                          </tr>
+                        </div>
                         <tr v-if="user.core_role_id == '2'">
                           <td colspan="3" class="text-center">
                             <a href="javascript:void(0)" @click="citationReschedule()" class="btn-save" v-if="this.employee.proce_citations.length != 0 && citation.reschedule == false">
@@ -629,6 +631,246 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
+              <b-card no-body class="mb-4" v-if="process.status == 6">
+                <b-card-header header-tag="header" class="p-0" role="tab">
+                  <b-button class="bg-btn" block v-b-toggle.accordion-7>
+                    <span class="icon icon-table mx-4 icon-green" v-if="employee.review != null"></span>
+                    <span class="icon icon-table mx-4 icon-orange" v-else></span>
+                      Cargar revisión
+                    <i class="fa fa-plus-square"></i>
+                  </b-button>
+                </b-card-header>
+                <b-collapse
+                  id="accordion-7"
+                  accordion="my-accordion"
+                  role="tabpanel"
+                >
+                  <b-card-body>
+                    <b-card-text>
+                      <table class="formTable w-100 mx-auto text-right">
+                        <tr>
+                          <td class="text-left">
+                            <div v-if="user.core_role_id != '2'">
+                              <table class="n-padding w-100 no-border" border="1">
+                                <thead>
+                                  <tr>
+                                    <td>Archivo</td>
+                                    <td>Cargado por</td>
+                                    <td>Fecha</td>
+                                    <td>Acciones</td>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
+                                    <td>Sergio Bolaños</td>
+                                    <td>8 Nov, 2020</td>
+                                    <td class="text-center">
+                                      <a href="">
+                                        <span class="icon icon-table mx-1"></span>
+                                      </a>
+                                      <a href="">
+                                        <span class="icon icon-table mx-1"></span>
+                                      </a>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div v-else>
+                              <div v-if="user.core_role_id == '2'">
+                                <div class="border-gray ">
+                                  <div class="row">
+                                    <div class="col-md-6 pt-3">
+                                      <div v-if="employee.review != null">
+                                        <span class="icon icon-table mx-4 "></span>
+                                        <a href="">
+                                          <u>{{ employee.review_name }}</u>
+                                        </a>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                      <div class="p-3">
+                                        <div class="input-file-2 text-gray font-size-12px" >
+                                          Arrastra la revisión o haz <span class="text-blue">click aquí</span>.
+                                          <input type="file" id="reviewFileAdd" @change="reviewFileAdd()">
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado niguna revisión para este proceso
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                    </b-card-text>
+                  </b-card-body>
+                </b-collapse>
+              </b-card>
+              <b-card no-body class="mb-4" v-if="process.status == 6 && employee.review != null">
+                <b-card-header header-tag="header" class="p-0" role="tab">
+                  <b-button class="bg-btn" block v-b-toggle.accordion-7>
+                    <span class="icon icon-table mx-4 icon-green" v-if="employee.review_response != null"></span>
+                    <span class="icon icon-table mx-4 icon-orange" v-else></span>
+                      Cargar respuesta firmada
+                    <i class="fa fa-plus-square"></i>
+                  </b-button>
+                </b-card-header>
+                <b-collapse
+                  id="accordion-7"
+                  accordion="my-accordion"
+                  role="tabpanel"
+                >
+                  <b-card-body>
+                    <b-card-text>
+                      <table class="formTable w-100 mx-auto text-right">
+                        <tr>
+                          <td class="text-left">
+                            <div v-if="user.core_role_id != '2'">
+                              <table class="n-padding w-100 no-border" border="1">
+                                <thead>
+                                  <tr>
+                                    <td>Archivo</td>
+                                    <td>Cargado por</td>
+                                    <td>Fecha</td>
+                                    <td>Acciones</td>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
+                                    <td>Sergio Bolaños</td>
+                                    <td>8 Nov, 2020</td>
+                                    <td class="text-center">
+                                      <a href="">
+                                        <span class="icon icon-table mx-1"></span>
+                                      </a>
+                                      <a href="">
+                                        <span class="icon icon-table mx-1"></span>
+                                      </a>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div v-else>
+                              <div v-if="user.core_role_id == '2'">
+                                <div class="border-gray ">
+                                  <div class="row">
+                                    <div class="col-md-6 pt-3">
+                                      <div v-if="employee.review_response != null">
+                                        <span class="icon icon-table mx-4 "></span>
+                                        <a href="">
+                                          <u>{{ employee.review_response_name }}</u>
+                                        </a>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                      <div class="p-3">
+                                        <div class="input-file-2 text-gray font-size-12px" >
+                                          Arrastra la revisión o haz <span class="text-blue">click aquí</span>.
+                                          <input type="file" id="reviewResponseFileAdd" @change="reviewResponseFileAdd()">
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado niguna revisión para este proceso
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                    </b-card-text>
+                  </b-card-body>
+                </b-collapse>
+              </b-card>
+              <b-card no-body class="mb-4" v-if="process.status == 7">
+                <b-card-header header-tag="header" class="p-0" role="tab">
+                  <b-button class="bg-btn" block v-b-toggle.accordion-7>
+                    <span class="icon icon-table mx-4 icon-green" v-if="employee.closure != null"></span>
+                    <span class="icon icon-table mx-4 icon-orange" v-else></span>
+                      Ejecución de sanción firmada
+                    <i class="fa fa-plus-square"></i>
+                  </b-button>
+                </b-card-header>
+                <b-collapse
+                  id="accordion-7"
+                  accordion="my-accordion"
+                  role="tabpanel"
+                >
+                  <b-card-body>
+                    <b-card-text>
+                      <table class="formTable w-100 mx-auto text-right">
+                        <tr>
+                          <td class="text-left">
+                            <div v-if="user.core_role_id != '2'">
+                              <table class="n-padding w-100 no-border" border="1">
+                                <thead>
+                                  <tr>
+                                    <td>Archivo</td>
+                                    <td>Cargado por</td>
+                                    <td>Fecha</td>
+                                    <td>Acciones</td>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr>
+                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
+                                    <td>Sergio Bolaños</td>
+                                    <td>8 Nov, 2020</td>
+                                    <td class="text-center">
+                                      <a href="">
+                                        <span class="icon icon-table mx-1"></span>
+                                      </a>
+                                      <a href="">
+                                        <span class="icon icon-table mx-1"></span>
+                                      </a>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                            <div v-else>
+                              <div v-if="user.core_role_id == '2'">
+                                <div class="border-gray ">
+                                  <div class="row">
+                                    <div class="col-md-6 pt-3">
+                                      <div v-if="employee.closure != null">
+                                        <span class="icon icon-table mx-4 "></span>
+                                        <a href="">
+                                          <u>{{ employee.closure_name }}</u>
+                                        </a>
+                                      </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                      <div class="p-3">
+                                        <div class="input-file-2 text-gray font-size-12px" >
+                                          Arrastra la revisión o haz <span class="text-blue">click aquí</span>.
+                                          <input type="file" id="closureFileAdd" @change="closureFileAdd()">
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nungún documento de ejecución de la sansión para este proceso
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                    </b-card-text>
+                  </b-card-body>
+                </b-collapse>
+              </b-card>
             </div>
           </template>
 
@@ -771,7 +1013,7 @@ export default {
     this.actGetPenalties();
 
     //select display from status
-    this.setStatus(5);
+    this.setStatus(1);
   },
 
   computed: {
@@ -941,6 +1183,33 @@ export default {
       let formData = new FormData();
       let file = document.querySelector('#appealResponseFileAdd');
       formData.append('appeal_response', file.files[0]);
+      this.actUptEmployee({
+        id: this.id,
+        formData: formData
+      });
+    },
+    reviewFileAdd(){
+      let formData = new FormData();
+      let file = document.querySelector('#reviewFileAdd');
+      formData.append('review', file.files[0]);
+      this.actUptEmployee({
+        id: this.id,
+        formData: formData
+      });
+    },
+    reviewResponseFileAdd(){
+      let formData = new FormData();
+      let file = document.querySelector('#reviewResponseFileAdd');
+      formData.append('review_response', file.files[0]);
+      this.actUptEmployee({
+        id: this.id,
+        formData: formData
+      });
+    },
+    closureFileAdd(){
+      let formData = new FormData();
+      let file = document.querySelector('#closureFileAdd');
+      formData.append('closure', file.files[0]);
       this.actUptEmployee({
         id: this.id,
         formData: formData
