@@ -255,6 +255,7 @@
                                 id="requestConcept"
                                 v-model="requestConcept"
                                 @change="updateProcess"
+                                :disabled="requestConcept"
                               />
                               <label
                                 class="ml-2 form-check-label"
@@ -318,7 +319,7 @@
                               </div>
                             </div>
                             <div
-                              v-if="user.core_role_id != '4'"
+                              v-if="user.core_role_id != '4' && requestConcept"
                               class="well-process m-4 mt-5"
                             >
                               <div class="mb-3">
@@ -334,8 +335,11 @@
                                 <span v-if="employee.summon == 1">
                                   Iniciar proceso disciplinario
                                 </span>
-                                <span v-else>
+                                <span v-else-if="employee.summon == 0">
                                   Cerrar proceso disciplinario
+                                </span>
+                                <span v-else>
+                                  Pendiente
                                 </span>
                               </p>
                             </div>

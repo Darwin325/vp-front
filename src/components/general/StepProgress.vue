@@ -95,7 +95,7 @@ export default {
       if (status > 0) {
         this.setStatus(status);
       } else {
-        return false;
+        this.$router.push("/processDetail/" + this.processEmployee.proce_report_id);
       }
     },
     styleStep(step) {
