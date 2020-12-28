@@ -1,13 +1,13 @@
 <template>
   <div class="page-recovery py-3" align="center">
     <div
-      class="cont-form-recovery w-50 px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
+      class="cont-form-recovery w-50 px-4 px-md-5 py-5 mt-1 mt-md-0 d-flex flex-column justify-content-center align-items-center"
     >
       <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
         <span class="icon-logovp"></span>
       </div>
-      <p class="title text-center mb-3"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
-      <p class="title2 text-center mb-5">Recuerda que debe tener al menos 8 y maximo 12 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
+      <p class="title text-center mb-1"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
+      <p class="title2 text-center mb-2">Recuerda que debe tener al menos 8 y maximo 12 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
       <form @submit="validatePwd" onsubmit="return false" class="recovery-form">
         <div class="form-group mb-3 text-left">
           <label for="inputCedula">Nueva contraseña</label>
@@ -74,16 +74,21 @@
             </label>
           </div>
         </div>
-        <button
-          type="submit"
-          class="mt-5 btn btn-block btn-darkblue-1">
-          Continuar
-        </button>      
+        <div v-if="!loadingOn">
+          <button
+            type="submit"
+            class="mt-1 btn btn-block btn-darkblue-1">
+            Continuar
+          </button>
+        </div>
+        <div v-else-if="loadingOn" class="spinner-border" role="status">
+          <span class="sr-only">Loading...</span>
+        </div>
       </form>
       <router-link to="/">
         <button
           type="button"
-          class="mt-5 btn btn-block btn-white-1">
+          class="mt-1 btn btn-block btn-white-1">
           Cancelar
         </button>
       </router-link>
@@ -127,7 +132,7 @@
 </template>
 
 <script>
-import { mapActions } from "vuex";
+import { mapActions,mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -148,6 +153,9 @@ export default {
     }
   },
   components: {},
+  computed: {
+    ...mapState("modCore", ["user","loadingOn"]),
+  },
   methods: {
     ...mapActions("modCore", [
       "actPwdNew",
@@ -175,7 +183,7 @@ export default {
           else{
             this.error.flag = true;
             this.error.class = "is-invalid";
-            this.error.message = "Error: "+response.message;
+            this.error.message = "Error: "+response.detail.new_password+ " por favor valide que tenga mayusculas, caracter especial y minimo 8 caracteres.";
           }
 
         }

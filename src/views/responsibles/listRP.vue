@@ -52,8 +52,8 @@
                         </tr>
                       </template>
                     </datatable>
-                    <div class="col-12 col-md-12 cont-pagintation text-center">
-                      <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
+                    <div class="col-12 col-md-12 cont-pagination text-left">
+                      <datatable-pager v-model="datatable.page" type="long"></datatable-pager>
                     </div>
 
                     <div class="cont-no-data" v-show="datatable.rows.length <= 0">
@@ -131,19 +131,19 @@ export default {
           {
             label: "ID Solicitud",
             field: "id",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
           {
             label: "Fecha Solicitud",
             field: "date",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
           {
             label: "Estado",
             field: "state",
-            align: "center",
+            align: "left",
             headerClass: "theading",
           },
         ],

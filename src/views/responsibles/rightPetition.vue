@@ -5,411 +5,122 @@
       <!--HeadingUser /-->      
       <div class="page-rightpetition py-0">
         <div class="container">
-          <p class="title-1 mb-0 mt-0">DERECHO DE PETICIÓN - {{this.$route.params.id}} </p>
+          <p class="title-1 mb-0 mt-0">DERECHO DE PETICIÓN - DP{{this.$route.params.id}} </p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="cont-rightpetition-text d-flex flex-column justify-content-around mt-0 mt-md-0">
-                <!-- .cont-title -->
-                <form
-                  action="#"
-                  class="form-rightpetition mt-1 mb-1 mb-md-5 d-flex flex-column flex-md-row align-items-center">
-                    <!--div v-if="loading" id="loader"></div-->
-                    <div role="tablist">
-                      <div class="row col-6">
-                        <table class="tabla1">
-                          <thead>
-                            <tr>
-                              <th class="td1">INFORMACIÓN:</th>                                
-                              <th class="td2">Radicado {{this.infoRPl.filing_number}} </th>
-                              <th class="td2">{{this.infoRPl.created_at.substring(0,10)}}</th>
-                              <th class="td2">{{this.infoRPl.uploader.site.city.name}}</th>
-                            </tr>
-                          </thead>
-                        </table>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mt-2">
-                          <p class="p1">
-                            <b>Selecciona cada etapa</b> para ver su documentación
-                          </p>
-                        </div>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mt-1">
-                          <img v-show="stateProcess == 0" src="@/assets/images/icons/bar1.svg">
-                          <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/bar1Green.svg">
-                          
-                          <a href="#" v-on:click="stateProcess = 0">
-                            <img v-show="stateProcess == 0" src="@/assets/images/icons/circle1.svg">
-                            <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/circle1Green.svg">
-                          </a>
-                          
-                          <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">
-                          <img v-show="stateProcess == 1 || stateProcess == 2"  src="@/assets/images/icons/orangeBar.svg">
-                          <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
-                          
-                          <a href="#" v-on:click="stateProcess = 1">
-                            <img v-show="stateProcess == 0" src="@/assets/images/icons/circle2.svg">
-                            <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange2.svg">
-                            <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3.svg">
-                            <img v-show="stateProcess == 3" src="@/assets/images/icons/circle2Green.svg">
-                          </a>
-                          
-                          <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">                          
-                          <img v-show="stateProcess == 1  || stateProcess == 2" src="@/assets/images/icons/orangeBar.svg">
-                          <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
-                          
-                          <a href="#" v-on:click="stateProcess = 2">
-                            <img v-show="stateProcess == 0" src="@/assets/images/icons/circle3.svg">
-                            <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange3.svg">
-                            <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3b.svg">
-                            <img v-show="stateProcess == 3" src="@/assets/images/icons/circleGreen3.svg">
-                          </a>
-
-                          <a href="#" v-on:click="stateProcess = 3">
-                            <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBar.svg">
-                            <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBar.svg">
-                            <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/circle4.svg" id="myButton">
-                            <img v-show="stateProcess == 3" src="@/assets/images/icons/circleOrange4.svg" id="myButton">
-                            <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBarEnd.svg">
-                            <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBarEnd.svg">
-                          </a>
-                        </div>
-                      </div>
-                      <div class="row">
-                        <div class="col-3 mt-0 text-right">
-                          <p class="p1">
-                            Recepción
-                          </p>
-                        </div>
-                        <div class="col-3 mt-0 text-center">
-                          <p class="p1">
-                            Solicitar información
-                          </p>
-                        </div>
-                        <div class="col-2 mt-0 mr-0 text-center">
-                          <p class="p1">
-                            Respuesta
-                          </p>
-                        </div>
-                        <div class="col-2 mt-0 ml-3">
-                          <p class="p1">
-                            Cierre
-                          </p>
-                        </div>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mt-0">
-                          <b-card no-body  class="mb-0" style="width: 470px !important;">
-                            <b-card-header v-show="stateProcess == 0" header-tag="header" class="p-1" role="tab">                              
-                              <p class="button1">1. Información del derecho de petición</p>                                
-                            </b-card-header>
-                            
-                            <!--b-collapse v-show="stateProcess == 0" id="accordion-1" visible accordion="my-accordion" role="tabpanel"-->
-                              <b-card-body v-show="stateProcess == 0">
-                                <form 
-                                  @submit="saveInfoRP"
-                                  onsubmit="return false"
-                                >
-                                  <div class="form-group row">
-                                    <label for="inputDate" class="col-sm-4 col-form-label p1 text-right mt-0">
-                                      <b>Fecha recepción*</b></label>
-                                    <div class="col-sm-8 mt-1">
-                                      <b-form-datepicker
-                                        v-model="fecha" 
-                                        class="mb-2"
-                                        :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
-                                        placeholder="AAAA-DD-MM"
-                                        required
-                                        >
-                                      </b-form-datepicker>
-                                    </div>
-                                    <label for="inputName" class="col-sm-4 col-form-label p1 text-right mt-0">
-                                      <b>Nombre solicitante*</b></label>
-                                    <div class="col-sm-8 mt-1">
-                                      <input type="text" 
-                                        v-model="nombreSol"
-                                        required class="form-control" id="inputName" 
-                                        placeholder="Escribe el nombre del solicitante">
-                                    </div>
-                                    <label for="inputPassword" class="col-sm-4 col-form-label p1 text-right mt-2">
-                                      <b>ID solicitante*</b></label>
-                                    <div class="col-sm-8 mt-3">
-                                      <input type="number" 
-                                        v-model="idSol"
-                                        required class="form-control" id="inputPassword" 
-                                        placeholder="Escribe el nit o cédula del solicitante">
-                                    </div>
-                                    <label for="inputBene" class="col-sm-4 col-form-label p1 text-right mt-1">
-                                      <b>Beneficiario de la petición</b></label>
-                                    <div class="col-sm-8 mt-3">
-                                      <input type="text" 
-                                        v-model="Bene"
-                                        class="form-control" id="inputBene" 
-                                        placeholder="Escribe el nombre del beneficiario">
-                                    </div>
-                                    <label for="inputIdBene" class="col-sm-4 col-form-label p1 text-right mt-1">
-                                      <b>ID Beneficiario</b></label>
-                                    <div class="col-sm-8 mt-3">
-                                      <input type="number" 
-                                        v-model="idBene"
-                                        class="form-control" id="inputIdBene" 
-                                        placeholder="Escribe el nombre del beneficiario">
-                                    </div>
-                                    <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
-                                      <b>Categoría</b></label>
-                                    <div class="col-sm-8 mt-3">
-                                      <b-form-select 
-                                        v-model="categoria"  
-                                        :options="opcionCategoria" 
-                                        size="lg" 
-                                        class="mt-0"
-                                        @change="subcategorias"
-                                        >
-                                      </b-form-select>
-                                    </div>
-                                    <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
-                                      <b>Subcategoría*</b></label>
-                                    <div class="col-sm-8 mt-3">
-                                      <b-form-select 
-                                        v-model="subcategoria"  
-                                        :options="opcionSubcategoria" 
-                                        size="lg" 
-                                        class="mt-0"
-                                        required
-                                        >
-                                      </b-form-select>
-                                    </div>
-                                    <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Responsable</b></label>
-                                    <div class="col-sm-8 mt-3">
-                                      <b-form-select 
-                                        v-model="responsable"  
-                                        :options="opcionResponsable" 
-                                        size="lg" 
-                                        class="mt-0"
-                                        >
-                                      </b-form-select>
-                                    </div>
-                                    <label for="inputDes" class="col-sm-4 col-form-label p1 text-right mt-2">
-                                      <b>Descripcion*</b></label>
-                                    <div class="col-sm-8 mt-3">
-                                      <textarea 
-                                        v-model="descripcion"  
-                                        class="form-control" 
-                                        id="inputDes" rows="3" required></textarea>
-                                    </div>
-                                    <div class="col-sm-12 mt-4 mb-0 text-center">
-                                      <button type="submit" class="btn btn-outline-light">
-                                        <p class="p1" style="text-decoration: underline;">Guardar</p>
-                                      </button>
-                                    </div>
-                                  </div>
-                                </form>
-                              </b-card-body>
-                            <!--/b-collapse-->
-
-                            <b-card-header v-show="stateProcess == 1" header-tag="header" class="p-1" role="tab">
-                              <p class="button1">2. Información para la respuesta</p>
-                            </b-card-header>
-                            <!--b-collapse v-show="stateProcess == 1" visible id="accordion-2" accordion="my-accordion" role="tabpanel"-->
-                              <b-card-body v-show="stateProcess == 1">
-                                <div class="row text-center">
-                                  <div class="col-4">
-                                    <p class="p1">Colaborador</p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="p1">Cargo</p>
-                                  </div>
-                                  <div class="col-4">
-                                    <p class="p1">Acciones</p>
-                                  </div>
-                                </div>
-                                <div class="row text-center">
-                                  <div class="col-4">
-                                    <input type="text"  class="form-control" id="inputRes" placeholder="">
-                                  </div>
-                                  <div class="col-4">
-                                    <input type="text"  class="form-control" id="inputRes" placeholder="">
-                                  </div>
-                                  <div class="col-4">
-                                    <input type="text"  class="form-control" id="inputRes" placeholder="">
-                                  </div>
-                                </div>                                
-                                <div class="col-12 text-right">
-                                  <p class="p1">0 Colaboradores en el foro</p>
-                                </div>                                
-                                <div class="col-12 mt-0 mb-0 text-right" style="text-decoration: underline;">
-                                  <p class="p1"><b>+ Añadir participante</b></p>
-                                </div>
-                                <div class="col-12 mt-0 mb-0 text-center" style="text-decoration: underline;">
-                                  <button type="button" class="btn btn-outline-secondary rounded-pill">Ver foro de información</button>
-                                </div>
-                              </b-card-body>
-
-
-                            <b-card-header v-show="stateProcess == 2" header-tag="header" class="p-1" role="tab">
-                              <p class="button1">3. Respuesta</p>
-                            </b-card-header>
-                            <!--b-collapse v-show="stateProcess == 1" visible id="accordion-2" accordion="my-accordion" role="tabpanel"-->
-                              <b-card-body v-show="stateProcess == 2">
-                                <div class="row">
-                                  <div class="col-3 text-right">
-                                    <p class="p1"><b>Tipo</b></p>
-                                  </div>
-                                  <div class="col-9 text-left">
-                                    <div class="custom-control custom-radio custom-control-inline">
-                                      <input type="radio" id="rta1" name="customRadio" class="custom-control-input">
-                                      <label class="custom-control-label p1" for="rta1">Respuesta final</label>
-                                    </div>
-                                    <div class="custom-control custom-radio custom-control-inline">
-                                      <input type="radio" id="rta2" name="customRadio" class="custom-control-input">
-                                      <label class="custom-control-label p1" for="rta2">Respuesta provisional</label>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-3 text-right">
-                                    <p class="p1"><b>Mensaje</b></p>
-                                  </div>
-                                  <div class="col-9 text-left">
-                                    <div class="form-group">
-                                      <textarea class="form-control" id="textarea1" rows="2" placeholder="Escribe el mensaje que acompañará la respuesta al derecho de petición..."></textarea>
-                                    </div>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-3 text-right">
-                                    <p class="p1"><b>Archivos adjuntos a la respuesta</b></p>
-                                  </div>
-                                  <div class="col-9 text-left">
-                                    <table class="table table-bordered table-striped table-hover table-sm">
-                                      <thead>
-                                        <tr class="p1">                                                  
-                                          <th>Archivo</th><th>Cargado por</th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        <tr>
-                                          <th>.</th><th></th>
-                                        </tr>
-                                        <tr>
-                                          <th>.</th><th></th>
-                                        </tr>
-                                        <tr>
-                                          <th>.</th><th></th>
-                                        </tr>
-                                      </tbody>
-                                    </table>
-                                  </div>
-                                </div>
-                                <div class="row">
-                                  <div class="col-3 text-right">
-                                    
-                                  </div>
-                                  <div class="col-9 text-right" style="text-decoration: underline;">
-                                    <p class="p1">Añadir o quitar archivos</p>
-                                  </div>
-                                </div>
-                                <div class="row mt-2">
-                                  <div class="col-3 text-right">
-                                    <p class="p1"><b>Enviar a</b></p>
-                                  </div>
-                                  <div class="col-6 text-left">
-                                    <input type="text" class="form-control">
-                                  </div>
-                                  <div class="col-3 text-left" style="text-decoration: underline;">
-                                    <p class="p1">Ver historial</p>
-                                  </div>
-                                </div>
-                              </b-card-body>
-
-                            <b-card-header v-show="stateProcess == 3" header-tag="header" class="p-1" role="tab">
-                              <p class="button1">4. Evidencia de cierre</p>
-                            </b-card-header>
-                            <!--b-collapse v-show="stateProcess == 1" visible id="accordion-2" accordion="my-accordion" role="tabpanel"-->
-                              <b-card-body v-show="stateProcess == 3">
-                                <div class="row">
-                                  <div class="col-3 text-right">
-                                    <p class="p1"><b>Cargar evidencia</b></p>
-                                  </div>
-                                  <div class="col-9 text-left">
-                                    <section class="content">
-                                      <div class="container-fluid">
-                                        <div class="card">
-                                          <div class="card-header pt-0 pb-0">
-                                            <div class="row">
-                                              <div class="col-sm-6">
-                                                <h5 class="mb-0"></h5>
-                                              </div>
-                                              <div class="col-sm-6">
-                                                <div class="file-upload-img">
-                                                  <form id="file-upload-form">
-                                                    <input 
-                                                      type="file"
-                                                      id="fileDocu"
-                                                      @change="fileSelected"
-                                                    />
-                                                    <span v-if="!nameFile">
-                                                      <img src="@/assets/images/settler/uploadFile2.jpg" />
-                                                    </span>
-                                                    <span v-else style="display:table; margin:0 auto;">
-                                                      <p class="p3"><b></b></p>
-                                                    </span>
-                                                  </form>
-                                                </div>
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </section>
-                                  </div>
-                                </div>
-                                <div class="row mt-3">
-                                  <div class="col-3 text-right">
-                                    <p class="p1"><b>Solicitar evidencia</b></p>
-                                  </div>
-                                  <div class="col-9 text-left">
-                                    <select                                       
-                                      required
-                                      class="custom-select mb-0"
-                                      >
-                                      <option value="">--Elegir un BP--</option>
-                                    </select>
-                                  </div>
-                                </div>
-                                <div class="row mt-3">
-                                  <div class="col-3 text-right">
-                                    <p class="p1"><b>Cerrar solicitud</b></p>
-                                  </div>
-                                  <div class="col-9 text-left custom-control custom-switch">                                    
-                                    <p class="p1">
-                                      No
-                                      <label class="switch">                                      
-                                        <input type="checkbox">
-                                        <span class="slider round"></span>
-                                      </label>
-                                      Si
-                                    </p>
-                                  </div>
-                                </div>
-                              </b-card-body>
-                            <!--/b-collapse-->
-                          </b-card>                          
-                        </div>
-                        <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
-                        <b-tooltip 
-                          target="myButton"                          
-                          placement="top"
-                          :show.sync="show"
-                          >
-                          <b>
-                            Quedan {{diffDate}} días
-                          </b>
-                        </b-tooltip>
-                      </div>
+                <!-- .cont-title -->                
+                <div role="tablist">
+                  <div class="row col-6">
+                    <table class="tabla1">
+                      <thead>
+                        <tr>
+                          <th class="td1">INFORMACIÓN:</th>                                
+                          <th class="td2">Radicado {{this.infoRPl.filing_number}} </th>
+                          <th class="td2">{{this.infoRPl.created_at.substring(0,10)}}</th>
+                          <th class="td2">{{this.infoRPl.uploader.site.city.name}}</th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                  <div class="row">
+                    <div class="col-12 mt-2">
+                      <p class="p1">
+                        <b>Selecciona cada etapa</b> para ver su documentación
+                      </p>
                     </div>
-                </form>          
+                  </div>
+                  <div class="row">
+                    <div class="col-12 mt-1">
+                      <img v-show="stateProcess == 0" src="@/assets/images/icons/bar1.svg">
+                      <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/bar1Green.svg">
+                      
+                      <a href="#" v-on:click="setStateProcess(0)">
+                        <img v-show="stateProcess == 0" src="@/assets/images/icons/circle1.svg">
+                        <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/circle1Green.svg">
+                      </a>
+                      
+                      <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">
+                      <img v-show="stateProcess == 1 || stateProcess == 2"  src="@/assets/images/icons/orangeBar.svg">
+                      <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
+                      
+                      <a href="#" v-on:click="setStateProcess(1)">
+                        <img v-show="stateProcess == 0" src="@/assets/images/icons/circle2.svg">
+                        <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange2.svg">
+                        <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3.svg">
+                        <img v-show="stateProcess == 3" src="@/assets/images/icons/circle2Green.svg">
+                      </a>
+                      
+                      <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">                          
+                      <img v-show="stateProcess == 1  || stateProcess == 2" src="@/assets/images/icons/orangeBar.svg">
+                      <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
+                      
+                      <a href="#" v-on:click="setStateProcess(2)">
+                        <img v-show="stateProcess == 0" src="@/assets/images/icons/circle3.svg">
+                        <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange3.svg">
+                        <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3b.svg">
+                        <img v-show="stateProcess == 3" src="@/assets/images/icons/circleGreen3.svg">
+                      </a>
+
+                      <a href="#" v-on:click="setStateProcess(3)">
+                        <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBar.svg">
+                        <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBar.svg">
+                        <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/circle4.svg" id="myButton">
+                        <img v-show="stateProcess == 3" src="@/assets/images/icons/circleOrange4.svg" id="myButton">
+                        <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBarEnd.svg">
+                        <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBarEnd.svg">
+                      </a>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-2 mt-0 pl-5 text-right">
+                      <p class="p1">
+                        Recepción
+                      </p>
+                    </div>
+                    <div class="col-3 mt-0 pl-5 text-center">
+                      <p class="p1">
+                        Solicitar información
+                      </p>
+                    </div>
+                    <div class="col-2 mt-0 mr-0 text-left">
+                      <p class="p1">
+                        Respuesta
+                      </p>
+                    </div>
+                    <div class="col-2 mt-0 ml-3">
+                      <p class="p1">
+                        Cierre
+                      </p>
+                    </div>
+                  </div>
+                  
+                  <div class="row" v-show="stateProcess == 0">
+                    <Reception />
+                  </div>
+                  <div class="row" v-show="stateProcess == 1">
+                    <RequestInfo />
+                  </div>
+                  <div class="row" v-show="stateProcess == 2">
+                    <Response 
+                      :editorData = "editorData"
+                    />
+                  </div>
+                  <div class="row" v-show="stateProcess == 3">
+                    <Close />
+                  </div>
+                  
+                  <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
+                  <b-tooltip 
+                    target="myButton"                          
+                    placement="top"
+                    :show.sync="show"
+                    >
+                    <b>
+                      Quedan {{diffDate}} días
+                    </b>
+                  </b-tooltip>                  
+                </div>                
               </div>
               <div>
                 <b-modal 
@@ -430,12 +141,31 @@
                 </b-modal>
               </div>
             </div>
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+            <div v-show="stateProcess != 2" class="col-12 col-md-6 col-lg-6 col-xl-6">
               <iframe width="100%" height="100%" id="pdf-iframe" :src="serverPath+'/'+infoRPl.file"></iframe>
-              <!--TemplateLetter 
-                :key="keyComponent"
-                :id = "this.$route.params.id"
-              /-->
+            </div>
+            <div v-show="stateProcess == 2" class="col-12 col-md-6 col-lg-6 col-xl-6">
+              <div class="component-editor">
+                <div class="form-group row">
+                  <div :class="fieldDivClass">
+                    <div class="document-editor__toolbar"></div>
+                    <div class="document-editor__editable-container">
+                      <div class="header">
+                        <img src="@/assets/images/demo/header-bavaria.png" alt="" />
+                      </div>
+                      <ckeditor
+                        :editor="editor"
+                        :config="editorConfig"
+                        v-model="editorData"
+                        @ready="onReady"
+                      ></ckeditor>
+                      <div class="footer">
+                        <img src="@/assets/images/demo/footer-bavaria.png" alt="" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           <!-- .col -->
           </div>
@@ -449,16 +179,30 @@
 </template>
 
 <script>
-//import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapState, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
+import Reception from "./reception";
+import RequestInfo from "./requestInfo";
+import Response from "./response";
+import Close from "./close";
+import DecoupledEditor from "@ckeditor/ckeditor5-build-decoupled-document";
 
 export default {
   name: "RightPetition",
   components: {
     MainBarMenu,
-    //TemplateLetter,
+    Reception,
+    RequestInfo,
+    Response,
+    Close,
+  },
+  props: {
+    fieldDivClass: {
+      type: String,
+      required: false,
+      default: "col-md-12",
+    },
   },
   data() {
     return {
@@ -473,70 +217,36 @@ export default {
         class: "", //is-valid
         message: "",
       },
-      fecha: false,
-      nombreSol: '',
-      idSol: '',
-      Bene: '',
-      idBene: '',
-      descripcion: '',
-      infoRPl: [],
-      responsable: '',
-      opcionResponsable: [],
-      categoria: '',
-      opcionCategoria: [],
-      subcategoria: '',
-      opcionSubcategoria: [],
       msjModal: "",
       flagPath: false,
-      stateProcess: 0,
-      nameFile: '',
+      
+      nameFile: "",
       show: true,
+      //infoRPl: [],
+
+      editor: DecoupledEditor,
+      editorData: '',
+        //'<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu reporte disciplinario…</i></span></p>',
+      editorConfig: {
+        removePlugins: ["Link", "BlockQuote", "ImageUpload", "MediaEmbed"],
+      },
     };
   },
   beforeMount() {
     this.actGetInfoRP(this.$route.params.id).then(() =>{
-      this.infoRPl = this.infoRP.data;
-      this.actGetCategories().then(() =>{
-        this.categories.data.forEach(r => {
-          this.opcionCategoria.push({
-            'value': r.id,
-            'text': r.name
-          });
-          //alert(JSON.stringify(r.pr_subcategories));          
-          r.pr_subcategories.forEach(s => {
-            //alert(s)
-            if(s.pr_category_id == this.infoRPl.subcategory_id){
-              this.opcionSubcategoria.push({
-                'value': s.id,
-                'text': s.name
-              });
-              this.categoria = r.id;
-              this.subcategoria = this.infoRPl.subcategory_id;
-            }
-          });
-        });
-
-        //let categoriaTMP = this.opcionCategoria.find(c => c.value === this.infoRPl.category_id);
-        //this.categoria = categoriaTMP.value;
-      });
-    });
-    
-    this.actGetResponsibles().then(() =>{
-      this.responsibles.data.forEach(r => {
-        this.opcionResponsable.push({
-          'value': r.id,
-          'text': r.name
-        });
-      });
-    });
+      //this.infoRPl = this.infoRP.data;
+      this.setInfoRPl(this.infoRP.data);
+      let stateProcessTMP = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 1 : 3;      
+       this.setStateProcess(stateProcessTMP);
+    });    
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modSettle", ["categories"]),
     ...mapState("modRightPetition", [
       "infoRP",
-      "responsibles",
-    ]),    
+      "stateProcess",
+      "infoRPl"
+    ]),
 
     diffDate: function(){
       let currentDay = new Date();
@@ -549,62 +259,18 @@ export default {
   methods:{
     ...mapActions("modRightPetition", [
       "actGetInfoRP",
-      "actGetResponsibles",
-      "actSaveInfoRP",
     ]),
-    ...mapActions("modSettle", [
-      "actGetCategories",
-    ]),
+    ...mapMutations("modRightPetition", [
+      "setStateProcess",
+      "setInfoRPl"
+      ]),
 
-    subcategorias(){
-      this.opcionSubcategoria = [];
-      this.subcategoria = '';
-      this.categories.data.forEach(r => {          
-          if(r.id == this.categoria){
-            r.pr_subcategories.forEach(s => {
-              this.opcionSubcategoria.push({
-                'value': s.id,
-                'text': s.name
-              });
-            });
-          }
-        });
-    },
-
-    saveInfoRP(){
-      
-      if(this.fecha != false){
-        let data = [];
-        data[0] = this.$route.params.id;      
-
-        data[1] = {
-          'reception_date': this.fecha,
-          'petitioner_name': this.nombreSol,
-          'petitioner_document': this.idSol,        
-          'beneficiary_name': this.Bene,
-          'beneficiary_document': this.idBene,
-          'description': this.descripcion,
-          'responsible_id': this.responsable,
-          'subcategory_id': this.subcategoria,
-        }
-
-        //alert(JSON.stringify(data));
-        this.actSaveInfoRP(data).then(() =>{
-            this.actGetInfoRP(this.$route.params.id).then(() =>{
-              this.infoRPl = [];
-              this.infoRPl = this.infoRP.data;
-            });
-
-            this.showModal("La información asociada al derecho de petición se registró correctamente",0);
-          }).catch((response) => {
-            this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message = "Ocurrio un error al actualizar los datos: "+response;
-        });
-      }
-      else{
-        this.showModal("Debe seleccionar la fecha de recepción",0);
-      }
+    onReady(editor) {
+      const toolbarContainer = document.querySelector(
+        ".document-editor__toolbar"
+      );
+      toolbarContainer.appendChild(editor.ui.view.toolbar.element);
+      //console.log(Array.from( editor.ui.componentFactory.names()));
     },
 
     formatDateShow(date){
@@ -913,8 +579,8 @@ export default {
       opacity:0;
       filter:alpha(opacity=0);
       display:block;
-      width:360px;
-      height:200px;
+      width:160px;
+      height:80px;
       position:absolute;
       cursor:pointer;
   }
@@ -931,6 +597,182 @@ export default {
     opacity: 0;
     width: 0;
     height: 0;
+  }
+
+  .header img {
+  width: 100%;
+  border: 1px hsl(0, 0%, 82.7%) solid;
+}
+
+.footer img {
+  width: 100%;
+  border: 1px hsl(0, 0%, 82.7%) solid;
+}
+.document-editor {
+  border: 1px solid var(--ck-color-base-border);
+  border-radius: var(--ck-border-radius);
+
+  /* Set vertical boundaries for the document editor. */
+  max-height: 700px;
+
+  /* This element is a flex container for easier rendering. */
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+.document-editor__toolbar {
+  /* Make sure the toolbar container is always above the editable. */
+  z-index: 1;
+
+  /* Create the illusion of the toolbar floating over the editable. */
+  box-shadow: 0 0 5px hsla(0, 0%, 0%, 0.2);
+
+  /* Use the CKEditor CSS variables to keep the UI consistent. */
+  border-bottom: 1px solid var(--ck-color-toolbar-border);
+}
+
+/* Adjust the look of the toolbar inside the container. */
+.document-editor__toolbar .ck-toolbar {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Make the editable container look like the inside of a native word processor application. */
+.document-editor__editable-container {
+  padding: calc(2 * var(--ck-spacing-large));
+  background: var(--ck-color-base-foreground);
+
+  /* Make it possible to scroll the "page" of the edited content. */
+  overflow-y: scroll;
+}
+
+.document-editor__editable-container .ck-editor__editable {
+  /* Set the dimensions of the "page". */
+  /* width: 15.8cm;
+    min-height: 21cm; */
+
+  /*height: 29.7cm;
+  min-height: 29.7cm; */
+  width: 100%;
+  height: 21cm;
+  min-height: 21cm;
+
+  /* Keep the "page" off the boundaries of the container. */
+  padding: 0cm 10%;
+
+  border: 1px hsl(0, 0%, 82.7%) solid;
+  border-radius: var(--ck-border-radius);
+  background: white;
+
+  /* The "page" should cast a slight shadow (3D illusion). */
+  box-shadow: 0 0 5px hsla(0, 0%, 0%, 0.1);
+
+  /* Center the "page". */
+  margin: 0 auto;
+}
+
+  /* Set the default font for the "page" of the content. */
+  .document-editor .ck-content,
+  .document-editor .ck-heading-dropdown .ck-list .ck-button__label {
+    font: 16px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  /* Adjust the headings dropdown to host some larger heading styles. */
+  .document-editor .ck-heading-dropdown .ck-list .ck-button__label {
+    line-height: calc(
+      1.7 * var(--ck-line-height-base) * var(--ck-font-size-base)
+    );
+    min-width: 6em;
+  }
+
+  /* Scale down all heading previews because they are way too big to be presented in the UI.
+  Preserve the relative scale, though. */
+  .document-editor
+    .ck-heading-dropdown
+    .ck-list
+    .ck-button:not(.ck-heading_paragraph)
+    .ck-button__label {
+    transform: scale(0.8);
+    transform-origin: left;
+  }
+
+  /* Set the styles for "Heading 1". */
+  .document-editor .ck-content h2,
+  .document-editor .ck-heading-dropdown .ck-heading_heading1 .ck-button__label {
+    font-size: 2.18em;
+    font-weight: normal;
+  }
+
+  .document-editor .ck-content h2 {
+    line-height: 1.37em;
+    padding-top: 0.342em;
+    margin-bottom: 0.142em;
+  }
+
+  /* Set the styles for "Heading 2". */
+  .document-editor .ck-content h3,
+  .document-editor .ck-heading-dropdown .ck-heading_heading2 .ck-button__label {
+    font-size: 1.75em;
+    font-weight: normal;
+    color: hsl(203, 100%, 50%);
+  }
+
+  .document-editor
+    .ck-heading-dropdown
+    .ck-heading_heading2.ck-on
+    .ck-button__label {
+    color: var(--ck-color-list-button-on-text);
+  }
+
+  /* Set the styles for "Heading 2". */
+  .document-editor .ck-content h3 {
+    line-height: 1.86em;
+    padding-top: 0.171em;
+    margin-bottom: 0.357em;
+  }
+
+  /* Set the styles for "Heading 3". */
+  .document-editor .ck-content h4,
+  .document-editor .ck-heading-dropdown .ck-heading_heading3 .ck-button__label {
+    font-size: 1.31em;
+    font-weight: bold;
+  }
+
+  .document-editor .ck-content h4 {
+    line-height: 1.24em;
+    padding-top: 0.286em;
+    margin-bottom: 0.952em;
+  }
+
+  /* Set the styles for "Paragraph". */
+  .document-editor .ck-content p {
+    font-size: 1em;
+    line-height: 1.63em;
+    padding-top: 0.5em;
+    margin-bottom: 1.13em;
+  }
+
+  /* Make the block quoted text serif with some additional spacing. */
+  .document-editor .ck-content blockquote {
+    font-family: Georgia, serif;
+    margin-left: calc(2 * var(--ck-spacing-large));
+    margin-right: calc(2 * var(--ck-spacing-large));
+  }
+
+  /* Small devices (landscape phones, 576px and up) */
+  @media (min-width: 576px) {
+  }
+
+  /* Medium devices (tablets, 768px and up) */
+  @media (min-width: 768px) {
+  }
+
+  /* Large devices (desktops, 992px and up) */
+  @media (min-width: 992px) {
+  }
+
+  /* Extra large devices (large desktops, 1200px and up)*/
+  @media (min-width: 1200px) {
   }
 }
 </style>

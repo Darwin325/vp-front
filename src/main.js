@@ -10,6 +10,8 @@ import VueAxios from 'vue-axios'
 //import VueCurrencyFilter from 'vue-currency-filter'
 //import VuePageTransition from 'vue-page-transition'
 
+import CKEditor from '@ckeditor/ckeditor5-vue2';
+
 //bootstrap , IconsPlugin
 import { BootstrapVue } from 'bootstrap-vue'
 
@@ -27,6 +29,8 @@ Vue.use(BootstrapVue)
 
 //Use Datatable
 Vue.use(VuejsDatatableFactory);
+
+Vue.use(CKEditor);
 
 // Use V-Calendar
 Vue.use(VCalendar, {
