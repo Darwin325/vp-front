@@ -318,7 +318,7 @@
                               </div>
                             </div>
                             <div
-                               v-if="user.core_role_id == '2'"
+                              v-if="user.core_role_id != '4'"
                               class="well-process m-4 mt-5"
                             >
                               <div class="mb-3">
@@ -535,7 +535,7 @@ export default {
       if (this.user.core_role_id == "2") {
         this.$router.push("/process/" + report + "/" + process);
       } else {
-        console.log(this.report);
+        console.log(this.report)
       }
     },
   },
