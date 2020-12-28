@@ -338,9 +338,7 @@
                                 <span v-else-if="employee.summon == 0">
                                   Cerrar proceso disciplinario
                                 </span>
-                                <span v-else>
-                                  Pendiente
-                                </span>
+                                <span v-else> Pendiente </span>
                               </p>
                             </div>
                           </td>
@@ -409,6 +407,16 @@ export default {
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: " + response;
       });
+
+
+  },
+  updated(){
+        let employeeReqSummon = this.report.proce_employees.filter(
+      (employee) => employee.summon_labor_relations == 1
+    );
+    if (employeeReqSummon.length > 0) {
+      this.requestConcept = true;
+    }
   },
 
   computed: {
@@ -539,7 +547,7 @@ export default {
       if (this.user.core_role_id == "2") {
         this.$router.push("/process/" + report + "/" + process);
       } else {
-        console.log(this.report)
+        console.log(this.report);
       }
     },
   },
