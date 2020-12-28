@@ -33,42 +33,45 @@
                   <div class="row">
                     <div class="col-12 mt-1">
                       <img v-show="stateProcess == 0" src="@/assets/images/icons/bar1.svg">
-                      <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/bar1Green.svg">
+                      <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/bar1Green.svg">
                       
-                      <a href="#" v-on:click="setStateProcess(0)">
+                      <a href="#" v-on:click="linkProccess = 0">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle1.svg">
-                        <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3" src="@/assets/images/icons/circle1Green.svg">
+                        <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circle1Green.svg">
                       </a>
                       
                       <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">
                       <img v-show="stateProcess == 1 || stateProcess == 2"  src="@/assets/images/icons/orangeBar.svg">
-                      <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
+                      <img v-show="stateProcess == 3  || stateProcess == 4" src="@/assets/images/icons/bar2Green.svg">
                       
-                      <a href="#" v-on:click="setStateProcess(1)">
+                      <a href="#" v-on:click="linkProccess = 1; setStateProcess(1);">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle2.svg">
                         <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange2.svg">
                         <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3.svg">
-                        <img v-show="stateProcess == 3" src="@/assets/images/icons/circle2Green.svg">
+                        <img v-show="stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circle2Green.svg">
                       </a>
                       
                       <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">                          
                       <img v-show="stateProcess == 1  || stateProcess == 2" src="@/assets/images/icons/orangeBar.svg">
-                      <img v-show="stateProcess == 3" src="@/assets/images/icons/bar2Green.svg">
+                      <img v-show="stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/bar2Green.svg">
                       
-                      <a href="#" v-on:click="setStateProcess(2)">
+                      <a href="#" v-on:click="linkProccess = 2; setStateProcess(2);">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle3.svg">
                         <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange3.svg">
                         <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3b.svg">
-                        <img v-show="stateProcess == 3" src="@/assets/images/icons/circleGreen3.svg">
+                        <img v-show="stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circleGreen3.svg">
                       </a>
 
-                      <a href="#" v-on:click="setStateProcess(3)">
+                      <a href="#" v-on:click="linkProccess = 3">
                         <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBar.svg">
                         <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBar.svg">
+                        <img v-show="stateProcess == 4" src="@/assets/images/icons/bar2Green.svg">
                         <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/circle4.svg" id="myButton">
                         <img v-show="stateProcess == 3" src="@/assets/images/icons/circleOrange4.svg" id="myButton">
+                        <img v-show="stateProcess == 4" src="@/assets/images/icons/circle4green.svg" id="myButton">
                         <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBarEnd.svg">
                         <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBarEnd.svg">
+                        <img v-show="stateProcess == 4" src="@/assets/images/icons/greenBarEnd.svg">
                       </a>
                     </div>
                   </div>
@@ -95,18 +98,18 @@
                     </div>
                   </div>
                   
-                  <div class="row" v-show="stateProcess == 0">
+                  <div class="row" v-show="linkProccess == 0">
                     <Reception />
                   </div>
-                  <div class="row" v-show="stateProcess == 1">
+                  <div class="row" v-show="linkProccess == 1">
                     <RequestInfo />
                   </div>
-                  <div class="row" v-show="stateProcess == 2">
+                  <div class="row" v-show="linkProccess == 2">
                     <Response 
                       :editorData = "editorData"
                     />
                   </div>
-                  <div class="row" v-show="stateProcess == 3">
+                  <div class="row" v-show="linkProccess == 3 || linkProccess == 4">
                     <Close />
                   </div>
                   
@@ -222,7 +225,7 @@ export default {
       
       nameFile: "",
       show: true,
-      //infoRPl: [],
+      linkProccess: 0,
 
       editor: DecoupledEditor,
       editorData: '',
@@ -236,8 +239,9 @@ export default {
     this.actGetInfoRP(this.$route.params.id).then(() =>{
       //this.infoRPl = this.infoRP.data;
       this.setInfoRPl(this.infoRP.data);
-      let stateProcessTMP = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 1 : 3;      
-       this.setStateProcess(stateProcessTMP);
+      let stateProcessTMP = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 2 : (this.infoRPl.status == "closing") ? 3 : 4;
+      this.linkProccess = stateProcessTMP;
+      this.setStateProcess(stateProcessTMP);
     });    
   },
   computed: {

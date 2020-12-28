@@ -107,7 +107,7 @@
 </template>
 
 <script>
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapState, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 
 
@@ -151,7 +151,8 @@ export default {
         })
       });
     });
-    this.actGetBP();    
+    this.actGetBP();
+    this.stateRP = (this.infoRPl.status == 'closed') ? true : false;
   },
   computed: {
     ...mapState("modCore", ["user"]),    
@@ -161,6 +162,8 @@ export default {
       "responsibles",
       "files",
       "evidences",
+      "infoRPl",
+      "stateProcess",
     ]),
     ...mapState("modRequest",[
       "bps",
@@ -176,9 +179,12 @@ export default {
     ...mapActions("modRequest", [
       "actGetBP",
     ]),
+    ...mapMutations("modRightPetition", [
+      "setStateProcess",
+      "setInfoRPl",
+      ]),
 
     fileSelected() {
-      //this.filesSelected = [];
       var data = [];
       var formData = new FormData();
       const dato = document.querySelector('#fileDocu');
@@ -199,11 +205,6 @@ export default {
           });
         });
       });
-
-      //this.nameFile = dato.files[0].name;
-      /*dato.files.forEach(row => {
-        this.filesSelected.push({'nombre':row.name});
-      });*/
     },
 
     sendRequest(){
@@ -220,7 +221,6 @@ export default {
     },
 
     closeRP(){
-      alert(this.stateRP);
       var data = [];
 
       data[0] = this.$route.params.id;
@@ -229,7 +229,11 @@ export default {
       };
 
       this.actSaveEvidenceRP(data).then(() =>{
-        this.showModal("El Derecho de Peticion se cerró con exito",0);        
+        this.actGetInfoRP(this.$route.params.id).then(() =>{
+          this.setInfoRPl(this.infoRP.data);
+          this.setStateProcess(4);
+        this.showModal("El Derecho de Peticion se cerró con exito",0);
+        });
       });
     },
 
