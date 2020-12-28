@@ -286,8 +286,8 @@
                                   <input
                                     class="form-check-input"
                                     type="radio"
-                                    :name="'inlineRadioOptions' + employee.id"
-                                    :id="'inlineRadio1' + employee.id"
+                                    :name="'radioOption1' + employee.id"
+                                    :id="'radioOption1' + employee.id"
                                     value="1"
                                     @change="
                                       updateProcess2(employee.id, $event)
@@ -295,7 +295,7 @@
                                   />
                                   <label
                                     class="form-check-label"
-                                    :for="'inlineRadio1' + employee.id"
+                                    :for="'radioOption1' + employee.id"
                                     >Citar</label
                                   >
                                 </div>
@@ -303,8 +303,8 @@
                                   <input
                                     class="form-check-input"
                                     type="radio"
-                                    :name="'inlineRadioOptions' + employee.id"
-                                    :id="'inlineRadio2' + employee.id"
+                                    :name="'radioOption2' + employee.id"
+                                    :id="'radioOption2' + employee.id"
                                     value="0"
                                     @change="
                                       updateProcess2(employee.id, $event)
@@ -312,7 +312,7 @@
                                   />
                                   <label
                                     class="form-check-label"
-                                    :for="'inlineRadio2' + employee.id"
+                                    :for="'radioOption2' + employee.id"
                                     >No citar</label
                                   >
                                 </div>
@@ -407,11 +407,9 @@ export default {
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: " + response;
       });
-
-
   },
-  updated(){
-        let employeeReqSummon = this.report.proce_employees.filter(
+  updated() {
+    let employeeReqSummon = this.report.proce_employees.filter(
       (employee) => employee.summon_labor_relations == 1
     );
     if (employeeReqSummon.length > 0) {
@@ -535,13 +533,17 @@ export default {
       });
     },
     formatDate(date) {
-      const d = new Date(date);
-      const ye = new Intl.DateTimeFormat("es", { year: "numeric" }).format(d);
-      const mo = new Intl.DateTimeFormat("es", { month: "short" })
-        .format(d)
-        .replace(".", "");
-      const da = new Intl.DateTimeFormat("es", { day: "2-digit" }).format(d);
-      return `${da} ${mo.charAt(0).toUpperCase() + mo.slice(1)}, ${ye}`;
+      if (date) {
+        const d = new Date(date);
+        const ye = new Intl.DateTimeFormat("es", { year: "numeric" }).format(d);
+        const mo = new Intl.DateTimeFormat("es", { month: "short" })
+          .format(d)
+          .replace(".", "");
+        const da = new Intl.DateTimeFormat("es", { day: "2-digit" }).format(d);
+        return `${da} ${mo.charAt(0).toUpperCase() + mo.slice(1)}, ${ye}`;
+      } else {
+        return "";
+      }
     },
     redirectToProcess(report, process) {
       if (this.user.core_role_id == "2") {

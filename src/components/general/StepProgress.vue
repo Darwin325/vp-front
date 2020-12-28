@@ -2,10 +2,10 @@
   <div class="root">
     <div class="step-progress-container">
       <ul class="step-progress-bar">
-        <li v-for="i in steps" :key="i" @click="updateStatus(i.step)">
+        <li v-for="i in steps" :key="i.id" @click="updateStatus(i.step)">
           <span :class="styleStep(i)"></span>
           <p>{{ i.name }}</p>
-          <div v-if="processEmployee.proce_state.id == i.step" class="desc">
+          <div v-if="processEmployee.proce_state.id && processEmployee.proce_state.id == i.step" class="desc">
             <span class="icon-circle-clock mr-3"></span>
             <p v-if="time > 0">Quedan {{ time }} días</p>
             <p v-if="time == 0">Es hoy... ES HOY!</p>
@@ -95,18 +95,23 @@ export default {
       if (status > 0) {
         this.setStatus(status);
       } else {
-        this.$router.push("/processDetail/" + this.processEmployee.proce_report_id);
+        this.$router.push(
+          "/processDetail/" + this.processEmployee.proce_report_id
+        );
       }
     },
     styleStep(step) {
-      return [
-        step.icon,
-        {
-          active: this.processEmployee.proce_state.id >= step.step,
-          actual: this.processEmployee.proce_state.id == step.step,
-          actualView: this.process.status == step.step,
-        },
-      ];
+      if (this.processEmployee.proce_state.id) {
+        return [
+          step.icon,
+          {
+            active: this.processEmployee.proce_state.id >= step.step,
+            actual: this.processEmployee.proce_state.id == step.step,
+            actualView: this.process.status == step.step,
+          },
+        ];
+      }
+      return {};
     },
   },
 };
