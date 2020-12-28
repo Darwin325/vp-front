@@ -14,7 +14,7 @@
             <div class="col-md-5 p-2">
               <span class="mx-2"></span>
               <span class="icon icon-table mx-1"></span>
-              Fecha inicio: {{ report.date_knowledge }}
+              Fecha inicio: {{ formatDate(report.date_knowledge) }}
             </div>
             <div class="col-md-4 p-2">
               <span class="icon icon-table mx-1"></span>
@@ -39,7 +39,7 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr class="">
-                          <td>Business Partner</td>
+                          <td>Coordinador</td>
                           <td width="20"></td>
                           <td width="55%" class="text-left">
                             <span>{{ report.coordinator_detail.name }}</span>
@@ -117,10 +117,6 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
-                          <td v-if="process.id == 0" valign="top">
-                            Evidencias anexas al reporte
-                          </td>
-                          <td v-if="process.id == 0" width="20"></td>
                           <td class="text-left">
                             <div
                               v-bind:class="
@@ -135,7 +131,7 @@
                                   <tr>
                                     <td>Archivo</td>
                                     <td>Cargado por</td>
-                                    <td v-if="process.id != 0">Fecha</td>
+                                    <td>Fecha</td>
                                     <td>Acciones</td>
                                   </tr>
                                 </thead>
@@ -146,7 +142,9 @@
                                   >
                                     <td>{{ evidence.name }}</td>
                                     <td>{{ user.name }}</td>
-                                    <!--td v-if="process.id != 0">8 Nov, 2020</td-->
+                                    <td>
+                                      {{ formatDate(evidence.created_at) }}
+                                    </td>
                                     <td class="text-center">
                                       <a href="">
                                         <span
@@ -231,7 +229,14 @@
                                     {{ employee.core_employee.site.name }}
                                   </td>
                                   <td>
-                                    <router-link :to="'/process/' + report.id + '/' + employee.id">
+                                    <router-link
+                                      :to="
+                                        '/process/' +
+                                        report.id +
+                                        '/' +
+                                        employee.id
+                                      "
+                                    >
                                       <span class="icon icon-table mx-1"></span>
                                       {{ employee.general_state.value }}
                                     </router-link>
@@ -275,7 +280,7 @@
                                 class="text-center mt-3"
                               >
                                 {{ employee.core_employee.name }}
-                                
+
                                 <div class="form-check form-check-inline mx-4">
                                   <input
                                     class="form-check-input"
@@ -316,18 +321,21 @@
                               v-if="user.core_role_id != '4'"
                               class="well-process m-4 mt-5"
                             >
-                              <div class="mb-3">Concepto de relaciones laborales:</div>
-                              <p v-for="employee in report.proce_employees"
-                                :key="employee.id">
+                              <div class="mb-3">
+                                Concepto de relaciones laborales:
+                              </div>
+                              <p
+                                v-for="employee in report.proce_employees"
+                                :key="employee.id"
+                              >
                                 <span class="font-weight-bold"
-                                  >{{employee.core_employee.name}}:</span
+                                  >{{ employee.core_employee.name }}:</span
                                 >
                                 <span v-if="employee.summon == 1">
-
-                                Iniciar proceso disciplinario
+                                  Iniciar proceso disciplinario
                                 </span>
                                 <span v-else>
-Cerrar proceso disciplinario
+                                  Cerrar proceso disciplinario
                                 </span>
                               </p>
                             </div>
@@ -513,6 +521,13 @@ export default {
         id: id,
         summon: event.target.value.toString(),
       });
+    },
+    formatDate(date) {
+      const d = new Date(date);
+      const ye = new Intl.DateTimeFormat("es", { year: "numeric" }).format(d);
+      const mo = new Intl.DateTimeFormat("es", { month: "short" }).format(d).replace('.','');
+      const da = new Intl.DateTimeFormat("es", { day: "2-digit" }).format(d);
+      return `${da} ${mo.charAt(0).toUpperCase() + mo.slice(1)}, ${ye}`;
     },
   },
 };
