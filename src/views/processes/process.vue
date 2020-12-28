@@ -966,7 +966,7 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import Editor from "@/components/general/Editor.vue";
-import { mapActions, mapMutations, mapState } from "vuex";
+import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 import StepProgress from "@/components/general/StepProgress";
 import QuestionRepository from "@/components/general/QuestionRepository";
@@ -1013,7 +1013,7 @@ export default {
     this.actGetPenalties();
 
     //select display from status
-    this.setStatus(1);
+    // this.setStatus(1);
   },
 
   computed: {
@@ -1050,7 +1050,6 @@ export default {
                                         "actAddPenaltyEvidence",
                                         "actUpdPenaltyEvidence",
                                         ]),
-    ...mapMutations("modProcessEmployee", ["setStatus"]),
     citationSave(){
       this.citation.post.proce_employee_id = this.id;
       var hh = this.citation.h + "";

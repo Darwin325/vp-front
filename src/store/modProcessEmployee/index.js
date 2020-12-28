@@ -4,7 +4,7 @@ export default {
   namespaced: true,
   state: {
     process: {
-      status: 1, // 1, 2, 3, 4, 5
+      status: 0, // 1, 2, 3, 4, 5
       summons: null, //0 or null
       record: null,  // 0 or null1
       penalty: null,  // 1 or null
@@ -85,8 +85,7 @@ export default {
     }, id) => {
       ApiPermisos.getProceEmployee(id).then((response) => {
         commit('setEmployee', response.data);
-        alert(response.data.proce_state_id);
-        // commit('setStatus', response.data.proce_state_id);
+        commit('setStatus', response.data.proce_state_id);
       })
     },
     actUptEmployee: ({
