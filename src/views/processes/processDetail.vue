@@ -49,7 +49,7 @@
                           <td>Fecha de conocimiento de la falta</td>
                           <td width="30"></td>
                           <td class="text-left date">
-                            <span>{{ report.date_knowledge }}</span>
+                            <span>{{ formatDate(report.date_knowledge) }}</span>
                           </td>
                         </tr>
                         <tr>
