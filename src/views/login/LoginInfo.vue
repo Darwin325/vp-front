@@ -39,7 +39,7 @@
         </svg>
         </button>      
     </form>
-    <form 
+    <!--form 
       @submit="findForum"
       class="form-identification mt-2 mb-0 mb-md-5 d-flex flex-column flex-md-row align-items-center"
     >
@@ -67,7 +67,7 @@
           />
         </svg>
         </button>      
-    </form>
+    </form-->
     <div class="cont-img text-center mt-md-5">
       <img src="@/assets/images/login/computer.svg" width="30%" class="mt-0" alt="computer" />
     </div>

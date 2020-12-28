@@ -98,7 +98,7 @@
                   class="form-control" 
                   id="inputDes" rows="3" required></textarea>
               </div>
-              <div class="col-sm-12 mt-4 mb-0 text-center">
+              <div class="col-sm-12 mt-4 mb-0 text-center" v-if="this.infoRPl.status == 'open'">
                 <button type="submit" class="btn btn-outline-light">
                   <p class="p1" style="text-decoration: underline;">Guardar</p>
                 </button>
@@ -206,9 +206,18 @@ export default {
           'text': r.name
         });
       });
-
-    this.actGetfiles(this.$route.params.id);
+      this.actGetfiles(this.$route.params.id);
     });
+
+    if(this.infoRPl.status != 'open'){
+      this.fecha = this.infoRPl.reception_date;
+      this.nombreSol = this.infoRPl.petitioner_name;
+      this.idSol = this.infoRPl.petitioner_document;
+      this.Bene = this.infoRPl.beneficiary_name;
+      this.idBene = this.infoRPl.beneficiary_document; 
+      this.responsable = this.infoRPl.responsible_id; 
+      this.descripcion = this.infoRPl.description;
+    }
   },
   computed: {
     ...mapState("modCore", ["user"]),
