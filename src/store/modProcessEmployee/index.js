@@ -11,20 +11,24 @@ export default {
       penaltyRecord: null,  // 0 or null
       resource: null,  // 0 or null
       resourceResponse: null,// 0 or null
+      editorData:
+        '<p><u>Comienza a escribir aquí tu reporte disciplinario</u></p>',
+      file: '',
+
     },
     report: {
       date_knowledge: "",
     },
-    penalties:[],
+    penalties: [],
     employee: {
       core_employee: {
         society: {
           name: ""
         }
       },
-      proce_citations:[],
-      proce_labor_relations:[],
-      proce_diligences:[],
+      proce_citations: [],
+      proce_labor_relations: [],
+      proce_diligences: [],
     },
   },
   getters: {
@@ -70,6 +74,9 @@ export default {
       let processTmp = state.process;
       processTmp.status = status;
       state.process = processTmp;
+    },
+    setFile: (state, file) => {
+      state.process.file = file;
     },
   },
   actions: {
@@ -163,6 +170,13 @@ export default {
       ApiPermisos.updProcePenaltyEvidence(data).then((response) => {
         commit('setEmployee', response.data);
       })
+    },
+    actGeneratePDF: async ({
+      commit,
+    }, data) => {
+      let response = await ApiPermisos.generatePDF(data);
+      commit('setFile', response.data.file);
+      return response;
     },
   },
 }

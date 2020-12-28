@@ -423,4 +423,7 @@ export default {
   getQuestions: async () => {
     return await AxiosPermisos.get(uri.proceQuestionsUri, true, {});
   },
+  generatePDF: async (data) => {
+    return await AxiosPermisos.post(uri.proceEvidencesUri + '/pdf/generate', true, data);
+  },
 }

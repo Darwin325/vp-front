@@ -10,12 +10,13 @@
           <ckeditor
             :editor="editor"
             :config="editorConfig"
-            v-model="editorData"
+            v-model="process.editorData"
             @ready="onReady"
           ></ckeditor>
           <div class="footer">
             <img src="@/assets/images/demo/footer-bavaria.png" alt="" />
           </div>
+          <button class="btn btn-primary" @click="download">Descargar PDF</button>
         </div>
       </div>
     </div>
@@ -23,8 +24,9 @@
 </template>
 
 <script>
-//import { mapState, mapGetters, mapActions } from "vuex";
+import { mapState, mapActions } from "vuex";
 import DecoupledEditor from "@ckeditor/ckeditor5-build-decoupled-document";
+import serverConfig from "../../services/config";
 
 export default {
   name: "Editor",
@@ -38,17 +40,26 @@ export default {
   },
   data() {
     return {
+      serverPath: serverConfig.permisosURL,
       editor: DecoupledEditor,
-      editorData:
-        '<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu reporte disciplinario…</i></span></p>',
       editorConfig: {
         removePlugins: ["Link", "BlockQuote", "ImageUpload", "MediaEmbed"],
       },
     };
   },
   mounted() {},
-  computed: {},
+  computed: {
+    ...mapState("modProcessEmployee", ["process"]),
+  },
   methods: {
+    ...mapActions("modProcessEmployee", ["actGeneratePDF"]),
+    async download() {
+      let response = await this.actGeneratePDF({text:this.process.editorData});
+      
+      if(response.data.file){
+        window.open(this.serverPath + '/api/v1/proceEvidences/pdf/download/' + response.data.file);
+      }
+    },
     onReady(editor) {
       const toolbarContainer = document.querySelector(
         ".document-editor__toolbar"
