@@ -286,8 +286,8 @@
                                   <input
                                     class="form-check-input"
                                     type="radio"
-                                    name="inlineRadioOptions"
-                                    id="inlineRadio1"
+                                    :name="'inlineRadioOptions' + employee.id"
+                                    :id="'inlineRadio1' + employee.id"
                                     value="1"
                                     @change="
                                       updateProcess2(employee.id, $event)
@@ -295,7 +295,7 @@
                                   />
                                   <label
                                     class="form-check-label"
-                                    for="inlineRadio1"
+                                    :for="'inlineRadio1' + employee.id"
                                     >Citar</label
                                   >
                                 </div>
@@ -303,8 +303,8 @@
                                   <input
                                     class="form-check-input"
                                     type="radio"
-                                    name="inlineRadioOptions"
-                                    id="inlineRadio2"
+                                    :name="'inlineRadioOptions' + employee.id"
+                                    :id="'inlineRadio2' + employee.id"
                                     value="0"
                                     @change="
                                       updateProcess2(employee.id, $event)
@@ -312,7 +312,7 @@
                                   />
                                   <label
                                     class="form-check-label"
-                                    for="inlineRadio2"
+                                    :for="'inlineRadio2' + employee.id"
                                     >No citar</label
                                   >
                                 </div>
