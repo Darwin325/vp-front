@@ -62,7 +62,9 @@
               <b-card no-body class="mb-4" v-if="process.status == 1">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-1>
-                    <span class="mx-4"></span>
+                    <span class="mx-4" v-if="user.core_role_id != '2'"></span>
+                    <span class="icon icon-table mx-4 icon-orange" v-else-if="employee.proce_citations.length == 0"></span>
+                    <span class="icon icon-table mx-4 icon-green" v-else></span>
                     Datos generales de la citación
                   </b-button>
                 </b-card-header>
@@ -184,10 +186,12 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 1">
+              <b-card no-body class="mb-4" v-if="process.status == 1 && employee.proce_citations.length > 0">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
-                    <span class="mx-4"></span>
+                    <span class="mx-4" v-if="user.core_role_id != '2'"></span>
+                    <span class="icon icon-table mx-4 icon-orange" v-else-if="employee.proce_citations[employee.proce_citations.length -1].evidence == null"></span>
+                    <span class="icon icon-table mx-4 icon-green" v-else></span>
                     Historial de citaciones
                     <i class="fa fa-plus-square"></i>
                   </b-button>
