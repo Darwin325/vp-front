@@ -51,7 +51,15 @@ const uri = {
   getResponsiblesUri: '/coreEmployeesFilter?param=core_role_id&key=8',
   setRequestStatusUri: '/licLicense/status',
   saveInfoRPUri: '/petitionRights/information',
-  sendMsjAdminUri: '/dataInconsistency'
+  sendMsjAdminUri: '/dataInconsistency',
+  addUserForumUri: '/prForums/participants',
+  getfilesUri: '/prFiles',
+  sendResponseUri: '/prAnswers',
+  getInfoForumUri: '/prForums',
+  sendCommentUri: '/prForums/comments',
+  sendFilesForumUri: '/prForums/files',
+  getEvidencesRPUri: '/prEvidences',
+  sendRequestBPUri: '/prEvidences/request'
 }
 
 //all services of Permisos
@@ -359,5 +367,41 @@ export default {
   
   saveInfoRP: async (id,data) => {
     return await AxiosPermisos.put(uri.saveInfoRPUri+"/"+id, true, data);
+  }, 
+
+  addUserForum: async (id,data) => {
+    return await AxiosPermisos.post(uri.addUserForumUri+"/"+id, true, data);
+  }, 
+
+  getfiles: async (id) => {
+    return await AxiosPermisos.get(uri.getfilesUri+"/"+id, true);
+  }, 
+
+  sendResponse: async (id,data) => {
+    return await AxiosPermisos.post(uri.sendResponseUri+"/"+id, true, data);
+  }, 
+
+  getInfoForum: async (id) => {
+    return await AxiosPermisos.get(uri.getInfoForumUri+"/"+id, true);
+  }, 
+
+  sendComment: async (id,data) => {
+    return await AxiosPermisos.post(uri.sendCommentUri+"/"+id, true, data);
+  }, 
+
+  sendFilesForum: async (id,data) => {
+    return await AxiosPermisos.post(uri.sendFilesForumUri+"/"+id, true, data);
+  }, 
+
+  getEvidencesRP: async (id) => {
+    return await AxiosPermisos.get(uri.getEvidencesRPUri+"/"+id, true);
+  },
+
+  saveEvidenceRP: async (id,data) => {
+    return await AxiosPermisos.post(uri.getEvidencesRPUri+"/"+id, true, data);
+  },
+
+  sendRequestBP: async (id,data) => {
+    return await AxiosPermisos.post(uri.sendRequestBPUri+"/"+id, true, data);
   },
 }

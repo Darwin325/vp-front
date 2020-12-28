@@ -37,7 +37,7 @@
             <span class="when-opened">                            
               <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
             </span>
-            <span class="when-closed">                            
+            <span class="when-closed">
               <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
             </span>
           </b-button>
@@ -47,35 +47,35 @@
             <table class="tabla1" border="0" width="100%">
               <thead>
                 <tr>                  
-                  <th class="td1">Tipo de solicitud</th>
-                  <th class="td1">Rango de tiempo</th>
-                  <th class="td1">Estado</th>
-                  <th class="td1" rowspan="2">
-                    <table class="tabla1" width="220px">                      
+                  <td class="td1">Tipo de solicitud</td>
+                  <td class="td1">Rango de tiempo</td>
+                  <td class="td1">Estado</td>
+                  <td class="td1" rowspan="2">
+                    <table class="tabla1" width="220px">
                         <tr>
                           <td class="td3">{{countAllDemands}} registros.</td>
                         </tr>
                         <tr>
                           <td class="td4">
-                            <a :href="serverPath+'/licensesExport/'">
+                            <a :href="serverPath+'/licensesExport/'" target="_self">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por solicitudes</u>
                             </a><br>
-                            <a :href="serverPath+'/licensesEmployeesExport/'">
+                            <a :href="serverPath+'/licensesEmployeesExport/'" target="_self">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por colaboradores</u>
                             </a><br>
-                            <a :href="serverPath+'/AllLicensesExport/'">
+                            <a :href="serverPath+'/AllLicensesExport/'" target="_self">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte total</u>
                             </a>
                           </td>
                         </tr>
                     </table>
-                  </th>
+                  </td>
                 </tr>
                 <tr>
-                  <td class="td2">
+                  <td class="td2" width="120px">
                     <p class="p2"> 
                       <input class="mycheck" 
                         type="checkbox"
@@ -88,7 +88,7 @@
                     <p class="p2"><input class="form-check-input mycheck" type="checkbox">
                     Procesos disciplinarios</p-->
                   </td>
-                  <td class="td2">
+                  <td class="td2" width="120px">
                       <p class="p2">Inicio:
                         <b-form-datepicker
                           v-model="fechaIni"
@@ -108,7 +108,7 @@
                         </b-form-datepicker>
                       </p>
                   </td>
-                  <td class="td2">
+                  <td class="td2" width="120px">
                     <p class="p2">
                       <input 
                         class="mycheck"                        
@@ -143,7 +143,6 @@
                       <img class="leftImg1" src="@/assets/images/icons/eye.svg">
                     </p>
                   </td>
-                  
                 </tr>
               </thead>
             </table>

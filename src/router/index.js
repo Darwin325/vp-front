@@ -68,14 +68,18 @@ import Settle from '../views/settle/homeSettle.vue'
 /**
  * Right Petition
  */
-import RightPetition from '../views/responsibles/rightPetition.vue'
+import Reception from '../views/responsibles/reception.vue'
+import RequestInfo from '../views/responsibles/requestInfo.vue'
+import Response from '../views/responsibles/response.vue'
+import Close from '../views/responsibles/close.vue'
+import RightPetition from '../views/responsibles/rightpetition.vue'
 import listRP from '../views/responsibles/listRP.vue'
 
 /**
- * Informer
+ * Forum
  */
-import Informer from '../views/informer/informer.vue'
-import Forum from '../views/informer/forum.vue'
+import Forum from '../views/forum/forum.vue'
+import Informer from '../views/forum/informer.vue'
 
 
 /**
@@ -234,24 +238,44 @@ const routes = [
     component: RightPetition
   },
   {
+    path: '/reception',
+    name: 'reception',
+    component: Reception
+  },
+  {
+    path: '/requestInfo',
+    name: 'requestInfo',
+    component: RequestInfo
+  },
+  {
+    path: '/response',
+    name: 'response',
+    component: Response
+  },
+  {
+    path: '/close',
+    name: 'close',
+    component: Close
+  },
+  {
     path: '/listrp',
     name: 'listrp',
     component: listRP    
   },
 
   /**
-   * Informer
-   */
+   * Forum
+   */  
   {
-    path: '/informer',
-    name: 'informer',
-    component: Informer
+    path: '/forum/:id/:id_forum',
+    name: 'forum',
+    component: Forum
   },
 
   {
-    path: '/forum',
-    name: 'forum',
-    component: Forum
+    path: '/informer/:email',
+    name: 'informer',
+    component: Informer
   },
 
   /** 
