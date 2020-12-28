@@ -229,17 +229,17 @@
                                     {{ employee.core_employee.site.name }}
                                   </td>
                                   <td>
-                                    <router-link
-                                      :to="
-                                        '/process/' +
-                                        report.id +
-                                        '/' +
-                                        employee.id
+                                    <a
+                                      class="link"
+                                      @click="
+                                        redirectToProcess(
+                                          report.id,
+                                          employee.id
+                                        )
                                       "
+                                      ><span class="icon icon-table mx-1"></span
+                                      >{{ employee.general_state.value }}</a
                                     >
-                                      <span class="icon icon-table mx-1"></span>
-                                      {{ employee.general_state.value }}
-                                    </router-link>
                                   </td>
                                 </tr>
                               </tbody>
@@ -318,7 +318,7 @@
                               </div>
                             </div>
                             <div
-                              v-if="user.core_role_id != '4'"
+                               v-if="user.core_role_id == '2'"
                               class="well-process m-4 mt-5"
                             >
                               <div class="mb-3">
@@ -525,9 +525,18 @@ export default {
     formatDate(date) {
       const d = new Date(date);
       const ye = new Intl.DateTimeFormat("es", { year: "numeric" }).format(d);
-      const mo = new Intl.DateTimeFormat("es", { month: "short" }).format(d).replace('.','');
+      const mo = new Intl.DateTimeFormat("es", { month: "short" })
+        .format(d)
+        .replace(".", "");
       const da = new Intl.DateTimeFormat("es", { day: "2-digit" }).format(d);
       return `${da} ${mo.charAt(0).toUpperCase() + mo.slice(1)}, ${ye}`;
+    },
+    redirectToProcess(report, process) {
+      if (this.user.core_role_id == "2") {
+        this.$router.push("/process/" + report + "/" + process);
+      } else {
+        console.log(this.report);
+      }
     },
   },
 };
@@ -566,5 +575,9 @@ input[type="file"] {
   font-size: 16px;
   line-height: 22px;
   color: #816208;
+}
+
+.link {
+  cursor: pointer;
 }
 </style>
