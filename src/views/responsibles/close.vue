@@ -230,6 +230,7 @@ export default {
 
       this.actSaveEvidenceRP(data).then(() =>{
         this.showModal("El Derecho de Peticion se cerró con exito",0);
+        
       });
 
     },
