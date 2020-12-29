@@ -2,7 +2,10 @@
   <div class="rectangle">
     <p>
       Si necesitas ayuda para construir la entrevista puedes consultar el
-      <span class="link-questions">reglamento de trabajo</span> también el <span class="link-questions" @click="$bvModal.show('modal-1')">repositorio de preguntas</span>
+      <span class="link-questions">reglamento de trabajo</span> también el
+      <span class="link-questions" @click="$bvModal.show('modal-1')"
+        >repositorio de preguntas</span
+      >
     </p>
 
     <b-modal
@@ -45,11 +48,12 @@
               v-for="question in filterQuestions"
               :key="question.id"
             >
-            <div class="question d-flex justify-content-between">
+              <div class="question d-flex justify-content-between">
                 <p>{{ question.question }}</p>
-                <button class="btn btn-outline-info"><span class="icon icon-table mx-1"></span>Anadir</button>
-            </div>
-              
+                <button class="btn btn-outline-info">
+                  <span class="icon icon-table mx-1"></span>Anadir
+                </button>
+              </div>
             </li>
           </ul>
         </div>
@@ -66,22 +70,21 @@ export default {
   data() {
     return {
       selectedCategory: 0,
-      textFilter:'',
+      textFilter: "",
     };
   },
   computed: {
     ...mapState("modProcesses", ["categories", "questions"]),
     filterQuestions() {
       if (this.selectedCategory == 0) {
-        
-        return this.questions.filter(
-          (question) =>
-            question.question.includes(this.textFilter)
+        return this.questions.filter((question) =>
+          question.question.includes(this.textFilter)
         );
       } else {
         return this.questions.filter(
           (question) =>
-            question.proce_question_category_id == this.selectedCategory && question.question.includes(this.textFilter)
+            question.proce_question_category_id == this.selectedCategory &&
+            question.question.includes(this.textFilter)
         );
       }
     },
@@ -112,28 +115,28 @@ export default {
   text-align: center;
   color: #816208;
 }
-.link-questions{
-    text-decoration: underline;
-    font-weight: bold;
-    cursor: pointer;
+.link-questions {
+  text-decoration: underline;
+  font-weight: bold;
+  cursor: pointer;
 }
-.question p{
-    font-family: Open Sans;
-font-style: normal;
-font-weight: normal;
-font-size: 14px;
-line-height: 19px;
-color: #454545;
+.question p {
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 19px;
+  color: #454545;
 }
-.btn-outline-info{
-color: #1C3A4E !important;
-border-color: #1C3A4E !important;
-font-size: 14px;
-line-height: 21px;
+.btn-outline-info {
+  color: #1c3a4e !important;
+  border-color: #1c3a4e !important;
+  font-size: 14px;
+  line-height: 21px;
 }
 
-.btn-outline-info:hover{
-    background-color: #1C3A4E !important;
-    color: #fff !important;
+.btn-outline-info:hover {
+  background-color: #1c3a4e !important;
+  color: #fff !important;
 }
 </style>

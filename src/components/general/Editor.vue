@@ -16,7 +16,7 @@
           <div class="footer">
             <img src="@/assets/images/demo/footer-bavaria.png" alt="" />
           </div>
-          <button class="btn btn-primary" @click="download">Descargar PDF</button>
+          <button class="btn btn-outline-info mt-4 float-right" @click="download">Descargar PDF</button>
         </div>
       </div>
     </div>
@@ -231,6 +231,18 @@ Preserve the relative scale, though. */
   font-family: Georgia, serif;
   margin-left: calc(2 * var(--ck-spacing-large));
   margin-right: calc(2 * var(--ck-spacing-large));
+}
+
+.btn-outline-info{
+color: #1C3A4E !important;
+border-color: #1C3A4E !important;
+font-size: 14px;
+line-height: 21px;
+}
+
+.btn-outline-info:hover{
+    background-color: #1C3A4E !important;
+    color: #fff !important;
 }
 
 /* Small devices (landscape phones, 576px and up) */
