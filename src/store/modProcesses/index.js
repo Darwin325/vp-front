@@ -3,6 +3,7 @@ import ApiPermisos from './../../services/apiPermisos'
 export default {
   namespaced: true,
   state: {
+    report: {},
     processes: [],
     process: {
       id: 0, // 0 or 1
@@ -22,6 +23,9 @@ export default {
 
   },
   mutations: {
+    setReport: (state, report) => {
+      state.report = report;
+    },
     setQuestionCategories: (state, categories) => {
       state.categories = categories;
     },
@@ -51,7 +55,7 @@ export default {
       }
       return response.data;
     },
-    actGetReport: async ({
+    /*actGetReport: async ({
       commit
     }, id) => {
       let response = await ApiPermisos.getReport(id);
@@ -62,6 +66,13 @@ export default {
       else {
         return response;
       }
+    },*/
+    actGetReport: async ({
+      commit,
+    }, id) => {
+      await ApiPermisos.getReport(id).then((response) => {
+        commit('setReport', response.data);
+      })
     },
     actSaveReport: async ({
       commit
@@ -84,6 +95,7 @@ export default {
         return response;
       }
       else {
+        commit('setReport', response.data);
         return response;
       }
     },
@@ -124,6 +136,19 @@ export default {
       ApiPermisos.getQuestions().then((response) => {
         commit('setQuestions', response.data);
       })
+    },
+    actSaveRequestEvidence: async ({
+      commit
+    }, data) => {
+      let response = await ApiPermisos.saveRequestEvidence(data);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response;
+      }
+      else {
+        commit('setReport', response.data);
+        return response;
+      }
     },
   },
 }

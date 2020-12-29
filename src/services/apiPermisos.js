@@ -62,6 +62,7 @@ const uri = {
   procePenaltyEvidenceUri: '/procePenaltyEvidence',
   proceQuestionCategoriesUri: '/proceQuestionCategories',
   proceQuestionsUri: '/proceQuestions',
+  proceRequestEvidenceUri: '/proceRequestEvidences',
 
 }
 
@@ -425,5 +426,8 @@ export default {
   },
   generatePDF: async (data) => {
     return await AxiosPermisos.post(uri.proceEvidencesUri + '/pdf/generate', true, data);
+  },
+  saveRequestEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.proceRequestEvidenceUri, true, data);
   },
 }

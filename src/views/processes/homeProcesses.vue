@@ -187,7 +187,7 @@
                                 v-model="report.evidence"
                               ></textarea>
                             </div>
-                            <p>Coordinador: {{ coordinatorSearch }}</p>
+                            <small>Coordinador: {{ coordinatorSearch }}</small>
                           </td>
                         </tr>
                         <tr>
@@ -411,8 +411,6 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
-      text:
-        "synth nesciunt you probably havent heard of them accusamus labore VHS.",
       coordinatorSearch: "",
       coordinatorsBP: [],
       listCoordinators: [],
@@ -442,21 +440,17 @@ export default {
     };
   },
   async created() {
-    this.actBP();
-
+    await this.actBP();
     await this.getEmployees(this.user.sharp_id);
 
     if (this.user.core_role_id == 2) {
       this.coordinatorsBP = await this.actCoordinatorsByBP(this.user.id);
-      //console.log('coordinator', this.coordinatorsBP);
-
       this.listCoordinators = this.coordinatorsBP.map((employee) => {
         return employee.name;
       });
     } else {
       this.report.coordinator = this.user.id;
     }
-
     this.report.business_partner = this.userData.site.business_partner;
   },
 
@@ -486,6 +480,7 @@ export default {
       "actEmployeesByCoordinator",
       "actSaveReport",
       "actSaveReportEvidence",
+      "actSaveRequestEvidence",
       "actSaveReportEmployees",
       "actCoordinatorsByBP",
     ]),
@@ -507,39 +502,34 @@ export default {
       this.employeeSearch = "";
       this.$refs.employeeAutocomplete.inputValue = "";
     },
-    selectedCoordinator(event) {
+    async selectedCoordinator(event) {
       const employee = this.coordinatorsBP.find(
         (employee) => employee.name === event
       );
       this.report.coordinator = employee.id;
-      this.getEmployees(employee.sharp_id);
+      await this.getEmployees(employee.sharp_id);
     },
-    sendReport() {
+    async sendReport() {
       this.report.date_knowledge =
         this.report.year + "-" + this.report.month + "-" + this.report.day;
-      this.report.evidence = this.report.evidence || "*";
-      this.actSaveReport(this.report)
-        .then(async (response) => {
-          if (response.error) {
-            this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message = "Ocurrio un error al guardar los datos";
-          } else {
-            this.report.id = response.data.id;
-            await this.uploadFiles();
-            await this.saveEmployees();
-            this.showModal(
-              "El reporte disciplinario ha sido cargado con éxito, se te notificará cuando se genere la citación a la diligencia de descargos",
-              1
-            );
-          }
-        })
-        .catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message =
-            "Ocurrio un error al actualizar los datos: " + response;
-        });
+        this.report.evidence = this.report.evidence || "*";
+      let response = await this.actSaveReport(this.report);
+      if (response.error) {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "Ocurrio un error al guardar los datos";
+      } else {
+        this.report.id = response.data.id;
+        await this.uploadFiles();
+        await this.saveEmployees();
+        if(this.report.evidence != "*"){
+          await this.saveReqEvidence();
+        }
+        this.showModal(
+          "El reporte disciplinario ha sido cargado con éxito, se te notificará cuando se genere la citación a la diligencia de descargos",
+          1
+        );
+      }
     },
     showModal(msj, flag) {
       this.msjModal = msj;
@@ -553,58 +543,36 @@ export default {
       }
     },
     selectFile() {
-      //console.log(event.target.files);
       this.selectedFiles.push(event.target.files[0]);
     },
-    uploadFiles() {
-      //this.message = "";
+    async uploadFiles() {
       for (let i = 0; i < this.selectedFiles.length; i++) {
-        this.upload(i, this.selectedFiles[i]);
+        await this.upload(i, this.selectedFiles[i]);
       }
+      return true;
     },
-    upload(idx, file) {
+    async upload(idx, file) {
       let formData = new FormData();
-
       formData.append("file", file);
       formData.append("proce_report_id", this.report.id);
-
-      this.actSaveReportEvidence(formData)
-        .then(() => {
-          //this.showModal("El derecho de petición se registró correctamente", 0);
-        })
-        .catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message =
-            "Ocurrio un error al actualizar los datos: " + response;
-        });
-      /*this.progressInfos[idx] = { percentage: 0, fileName: file.name };
-
-      UploadService.upload(file, (event) => {
-        this.progressInfos[idx].percentage = Math.round(100 * event.loaded / event.total);
-      })
-        .then((response) => {
-          let prevMessage = this.message ? this.message + "\n" : "";
-          this.message = prevMessage + response.data.message;
-
-          return UploadService.getFiles();
-        })
-        .then((files) => {
-          this.fileInfos = files.data;
-        })
-        .catch(() => {
-          this.progressInfos[idx].percentage = 0;
-          this.message = "Could not upload the file:" + file.name;
-        });*/
+      await this.actSaveReportEvidence(formData);
+      return true;
     },
     async saveEmployees() {
-      //this.message = "";
       for (let i = 0; i < this.selectedEmployees.length; i++) {
         await this.actSaveReportEmployees({
           proce_report_id: this.report.id,
           core_employee_id: this.selectedEmployees[i].id,
         });
       }
+      return true;
+    },
+    async saveReqEvidence() {
+      await this.actSaveRequestEvidence({
+        proce_report_id: this.report.id,
+        text: this.report.evidence,
+      });
+      return true;
     },
   },
 };

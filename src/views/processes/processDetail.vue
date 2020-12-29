@@ -117,6 +117,91 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
+                          <td valign="top">
+                            <p>Solicitar evidencia adicional</p>
+                            <small
+                              class="link-history"
+                              @click="$bvModal.show('modalHistory')"
+                              >Ver historial</small
+                            >
+
+                            <b-modal
+                              id="modalHistory"
+                              scrollable
+                              hide-footer
+                              title="Historial evidencias adicionales"
+                              class="modalHistory"
+                            >
+                            
+                              <table class="formTable w-100 mx-auto text-right">
+                                <tr>
+                                  <td class="text-left">
+                                    <div class="border-gray">
+                                      <table
+                                        class="n-padding w-100 no-border"
+                                        border="1"
+                                      >
+                                        <thead>
+                                          <tr>
+                                            <td>Solicitado por</td>
+                                            <td>Fecha</td>
+                                            <td>Comentario</td>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          <tr
+                                            v-for="evidenceReq in report.proce_request_evidences"
+                                            :key="evidenceReq.id"
+                                          >
+                                            <td>
+                                              {{
+                                                evidenceReq.core_employee.name
+                                              }}
+                                            </td>
+                                            <td>
+                                              {{
+                                                formatDate(
+                                                  evidenceReq.created_at
+                                                )
+                                              }}
+                                            </td>
+                                            <td>
+                                              {{ evidenceReq.text }}
+                                            </td>
+                                          </tr>
+                                        </tbody>
+                                      </table>
+                                    </div>
+                                  </td>
+                                </tr>
+                              </table>
+                            </b-modal>
+                          </td>
+                          <td width="20"></td>
+                          <td class="text-left">
+                            <div class="form-group">
+                              <textarea
+                                class="form-control border-gray"
+                                rows="4"
+                                placeholder="Detalla el tipo de evidencia que necesitas..."
+                                v-model="reqEvidence"
+                              ></textarea>
+                            </div>
+                            <small
+                              >Coordinador:
+                              {{ report.coordinator_detail.name }}</small
+                            >
+                            <button
+                              class="btn btn-dark float-right"
+                              @click="saveReqEvidence"
+                            >
+                              Solicitar
+                            </button>
+                          </td>
+                        </tr>
+                      </table>
+                      <table class="formTable w-100 mx-auto text-right">
+                        <tr>
                           <td class="text-left">
                             <div
                               v-bind:class="
@@ -146,12 +231,7 @@
                                       {{ formatDate(evidence.created_at) }}
                                     </td>
                                     <td class="text-center">
-                                      <a href="">
-                                        <span
-                                          class="icon icon-table mx-1"
-                                        ></span>
-                                      </a>
-                                      <a href="">
+                                      <a :href="serverPath + '/' + evidence.file" target="_blank">
                                         <span
                                           class="icon icon-table mx-1"
                                         ></span>
@@ -379,13 +459,11 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
-      text:
-        "synth nesciunt you probably havent heard of them accusamus labore VHS.",
+      reqEvidence: "",
       employeeSearch: "",
       employeesCoordinator: [],
       listEmployeesCoordinator: [],
       selectedEmployees: [],
-      report: {},
       error: {
         flag: false,
         class: "",
@@ -396,17 +474,8 @@ export default {
       requestConcept: undefined,
     };
   },
-  created() {
-    this.actGetReport(this.$route.params.id)
-      .then((response) => {
-        //console.log(response);
-        this.report = response.data;
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: " + response;
-      });
+  async created() {
+    await this.actGetReport(this.$route.params.id);
   },
   updated() {
     let employeeReqSummon = this.report.proce_employees.filter(
@@ -419,21 +488,7 @@ export default {
 
   computed: {
     ...mapState("modCore", ["user", "userData", "businessPartner"]),
-    ...mapState("modProcesses", ["process"]),
-    validData() {
-      if (
-        this.report.util_priority_id &&
-        this.report.day &&
-        this.report.month &&
-        this.report.year &&
-        this.report.year.length === 4 &&
-        this.selectedEmployees.length > 0
-      ) {
-        return false;
-      } else {
-        return true;
-      }
-    },
+    ...mapState("modProcesses", ["process", "report"]),
     isRequestConcept() {
       let employeeReqSummon = this.report.proce_employees.filter(
         (employee) => employee.summon_labor_relations == 1
@@ -450,73 +505,26 @@ export default {
     ...mapActions("modProcesses", [
       "actGetReport",
       "actSaveReportEvidence",
+      "actSaveRequestEvidence",
       "actUpdateProcessEmployee",
     ]),
-    sendReport() {
-      this.report.date_knowledge =
-        this.report.year + "-" + this.report.month + "-" + this.report.day;
-      this.actSaveReport(this.report)
-        .then((response) => {
-          if (response.error) {
-            this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message = "Ocurrio un error al guardar los datos";
-          } else {
-            this.report.id = response.data.id;
-            this.uploadFiles();
-            this.showModal(
-              "El reporte disciplinario ha sido cargado con éxito, se te notificará cuando se genere la citación a la diligencia de descargos",
-              0
-            );
-          }
-        })
-        .catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message =
-            "Ocurrio un error al actualizar los datos: " + response;
-        });
-    },
-    showModal(msj, flag) {
-      this.msjModal = msj;
-      this.flagPath = flag;
-      this.$refs["my-modal"].show();
-    },
-    hideModal() {
-      this.$refs["my-modal"].hide();
-      /*if(this.flagPath == 1){
-        this.$router.push({ path: '/solicitudes' });
-      }*/
-    },
     selectFile() {
-      //console.log(event.target.files);
       this.selectedFiles = [];
       this.selectedFiles.push(event.target.files[0]);
       this.uploadFiles();
-      //window.location.reload();
     },
-    uploadFiles() {
-      //this.message = "";
+    async uploadFiles() {
       for (let i = 0; i < this.selectedFiles.length; i++) {
-        this.upload(i, this.selectedFiles[i]);
+        await this.upload(i, this.selectedFiles[i]);
       }
     },
-    upload(idx, file) {
-      let formData = new FormData();
 
+    async upload(idx, file) {
+      let formData = new FormData();
       formData.append("file", file);
       formData.append("proce_report_id", this.report.id);
-
-      this.actSaveReportEvidence(formData)
-        .then(() => {
-          //this.showModal("El derecho de petición se registró correctamente", 0);
-        })
-        .catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message =
-            "Ocurrio un error al actualizar los datos: " + response;
-        });
+      await this.actSaveReportEvidence(formData);
+      return true;
     },
     async updateProcess() {
       for (let i = 0; i < this.report.proce_employees.length; i++) {
@@ -551,6 +559,14 @@ export default {
       } else {
         console.log(this.report);
       }
+    },
+    async saveReqEvidence() {
+      await this.actSaveRequestEvidence({
+        proce_report_id: this.report.id,
+        text: this.reqEvidence,
+      });
+      console.log(this.report);
+      return true;
     },
   },
 };
@@ -594,4 +610,70 @@ input[type="file"] {
 .link {
   cursor: pointer;
 }
+.link-history{
+    text-decoration: underline;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+.modal-body table {
+    border-radius: 5px;
+}
+
+.modal-body table thead {
+    color: #1C3A4E;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.modal-body table tbody {
+    font-size: 12px !important;
+    color: #4e565c;
+}
+
+.modal-body table tbody td a{
+    color: #4e565c;
+}
+
+.modal-body table thead td {
+    color: #4e565c;
+}
+
+.modal-body .formTable td {
+    padding: 10px 0 10px 0;
+}
+
+.modal-body .n-padding td {
+    padding: 0px 0 0px 10px;
+}
+
+.modal-body .border-gray {
+    border: #BBBBBB 2px solid;
+    border-radius: 4px;
+    padding: 1px 4px 0px 4px;
+}
+
+.modal-body .no-border{
+    border: none;
+}
+
+.modal-body .formTable table{
+    margin-top: -2px;
+    margin-bottom: -1px;
+}
+
+.modal-body .formTable table tr td{
+    border: #DDD 1px solid;
+    border-radius: 5px;
+}
+.modal-body .formTable table tr td:first-child{
+    border-left: none;
+}
+.modal-body .formTable table tr td:last-child{
+    border-right: none;
+}
+
+
 </style>
