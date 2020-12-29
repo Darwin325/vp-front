@@ -5,11 +5,17 @@
         <li v-for="i in steps" :key="i.id" @click="updateStatus(i.step)">
           <span :class="styleStep(i)"></span>
           <p>{{ i.name }}</p>
-          <div v-if="processEmployee.proce_state.id && processEmployee.proce_state.id == i.step" class="desc">
+          <div
+            v-if="
+              processEmployee.proce_state.id &&
+              processEmployee.proce_state.id == i.step
+            "
+            class="desc"
+          >
             <span class="icon-circle-clock mr-3"></span>
-            <p v-if="time > 0">Quedan {{ time }} días</p>
-            <p v-if="time == 0">Es hoy... ES HOY!</p>
-            <p v-if="time < 0">Vencido</p>
+            <p v-if="timeCalculate > 0">Quedan {{ timeCalculate }} días</p>
+            <p v-if="timeCalculate == 0">Es hoy... ES HOY!</p>
+            <p v-if="timeCalculate < 0">Vencido</p>
           </div>
         </li>
       </ul>
@@ -32,27 +38,15 @@ export default {
     },
   },
   created() {
+    if (this.processEmployee.proce_state.id > 4) {
+      this.steps[4].step = this.processEmployee.proce_state.id;
+      this.steps[4].name = this.processEmployee.proce_state.name;
+    }
   },
   updated() {
     if (this.processEmployee.proce_state.id > 4) {
       this.steps[4].step = this.processEmployee.proce_state.id;
       this.steps[4].name = this.processEmployee.proce_state.name;
-    }
-    if (this.processEmployee.proce_state.id == 1) {
-      let date = new Date(this.dateKnowledge);
-      date.setDate(date.getDate() + this.processEmployee.proce_state.days);
-      let dif = date - new Date();
-      this.time = Math.round(dif / (1000 * 60 * 60 * 24));
-    }
-    if (this.processEmployee.proce_state.id > 1) {
-      let date = new Date(
-        this.processEmployee.proce_citations[
-          this.processEmployee.proce_citations.length - 1
-        ].date
-      );
-      date.setDate(date.getDate() + this.processEmployee.proce_state.days);
-      let dif = date - new Date();
-      this.time = Math.round(dif / (1000 * 60 * 60 * 24));
     }
   },
   data() {
@@ -84,11 +78,30 @@ export default {
           icon: "icon-circle-check",
         },
       ],
-      time: 0,
     };
   },
   computed: {
     ...mapState("modProcessEmployee", ["process"]),
+    timeCalculate() {
+      let time = 0;
+      if (this.processEmployee.proce_state.id == 1) {
+        let date = new Date(this.dateKnowledge);
+        date.setDate(date.getDate() + this.processEmployee.proce_state.days);
+        let dif = date - new Date();
+        time = Math.round(dif / (1000 * 60 * 60 * 24));
+      }
+      if (this.processEmployee.proce_state.id > 1) {
+        let date = new Date(
+          this.processEmployee.proce_citations[
+            this.processEmployee.proce_citations.length - 1
+          ].date
+        );
+        date.setDate(date.getDate() + this.processEmployee.proce_state.days);
+        let dif = date - new Date();
+        time = Math.round(dif / (1000 * 60 * 60 * 24));
+      }
+      return time;
+    },
   },
   methods: {
     ...mapMutations("modProcessEmployee", ["setStatus"]),
