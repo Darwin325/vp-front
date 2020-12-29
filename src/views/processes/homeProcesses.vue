@@ -3,6 +3,7 @@
     <MainBarMenu />
 
     <div class="layout-content container-fluid">
+      <!--HeadingUser></HeadingUser-->
       <div class="row">
         <div class="col-md-6 pt-4">
           <h2 class="mb-4">NUEVO REPORTE DISCIPLINARIO</h2>
@@ -398,12 +399,14 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import Editor from "@/components/general/Editor.vue";
 import { mapState, mapActions } from "vuex";
 import serverConfig from "./../../services/config";
+//import HeadingUser from "@/components/user/HeadingUser.vue";
 
 export default {
   name: "HomeProcesses",
   components: {
     MainBarMenu,
     Editor,
+    //HeadingUser,
   },
   data() {
     return {
