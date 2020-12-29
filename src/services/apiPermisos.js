@@ -425,7 +425,7 @@ export default {
     return await AxiosPermisos.get(uri.proceQuestionsUri, true, {});
   },
   generatePDF: async (data) => {
-    return await AxiosPermisos.post(uri.proceEvidencesUri + '/pdf/generate', true, data);
+    return await AxiosPermisos.post(uri.proceReportUri + '/pdf/generate', true, data);
   },
   saveRequestEvidence: async (data) => {
     return await AxiosPermisos.post(uri.proceRequestEvidenceUri, true, data);

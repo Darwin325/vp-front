@@ -55,9 +55,8 @@ export default {
     ...mapActions("modProcessEmployee", ["actGeneratePDF"]),
     async download() {
       let response = await this.actGeneratePDF({text:this.process.editorData});
-      
       if(response.data.file){
-        window.open(this.serverPath + '/api/v1/proceEvidences/pdf/download/' + response.data.file);
+        window.open(this.serverPath + '/api/v1/proceReports/file/download?file=' + response.data.file);
       }
     },
     onReady(editor) {

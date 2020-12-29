@@ -239,7 +239,7 @@
                                           class="icon icon-table mx-1"
                                         ></span>
                                       </a>
-                                      <a href="">
+                                      <a :href="serverPath + '/api/v1/proceReports/file/download?file=' + evidence.file">
                                         <span
                                           class="icon icon-table mx-1"
                                         ></span>
