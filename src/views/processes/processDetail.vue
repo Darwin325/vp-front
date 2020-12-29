@@ -132,7 +132,6 @@
                               title="Historial evidencias adicionales"
                               class="modalHistory"
                             >
-                            
                               <table class="formTable w-100 mx-auto text-right">
                                 <tr>
                                   <td class="text-left">
@@ -194,6 +193,7 @@
                             <button
                               class="btn btn-dark float-right"
                               @click="saveReqEvidence"
+                              :disabled="reqEvidence == ''"
                             >
                               Solicitar
                             </button>
@@ -231,7 +231,10 @@
                                       {{ formatDate(evidence.created_at) }}
                                     </td>
                                     <td class="text-center">
-                                      <a :href="serverPath + '/' + evidence.file" target="_blank">
+                                      <a
+                                        :href="serverPath + '/' + evidence.file"
+                                        target="_blank"
+                                      >
                                         <span
                                           class="icon icon-table mx-1"
                                         ></span>
@@ -561,11 +564,13 @@ export default {
       }
     },
     async saveReqEvidence() {
-      await this.actSaveRequestEvidence({
-        proce_report_id: this.report.id,
-        text: this.reqEvidence,
-      });
-      console.log(this.report);
+      if (this.reqEvidence) {
+        await this.actSaveRequestEvidence({
+          proce_report_id: this.report.id,
+          text: this.reqEvidence,
+        });
+      }
+      //console.log(this.report);
       return true;
     },
   },
@@ -610,70 +615,66 @@ input[type="file"] {
 .link {
   cursor: pointer;
 }
-.link-history{
-    text-decoration: underline;
-    font-weight: bold;
-    cursor: pointer;
+.link-history {
+  text-decoration: underline;
+  font-weight: bold;
+  cursor: pointer;
 }
 
-
-
 .modal-body table {
-    border-radius: 5px;
+  border-radius: 5px;
 }
 
 .modal-body table thead {
-    color: #1C3A4E;
-    font-size: 14px;
-    font-weight: normal;
+  color: #1c3a4e;
+  font-size: 14px;
+  font-weight: normal;
 }
 
 .modal-body table tbody {
-    font-size: 12px !important;
-    color: #4e565c;
+  font-size: 12px !important;
+  color: #4e565c;
 }
 
-.modal-body table tbody td a{
-    color: #4e565c;
+.modal-body table tbody td a {
+  color: #4e565c;
 }
 
 .modal-body table thead td {
-    color: #4e565c;
+  color: #4e565c;
 }
 
 .modal-body .formTable td {
-    padding: 10px 0 10px 0;
+  padding: 10px 0 10px 0;
 }
 
 .modal-body .n-padding td {
-    padding: 0px 0 0px 10px;
+  padding: 0px 0 0px 10px;
 }
 
 .modal-body .border-gray {
-    border: #BBBBBB 2px solid;
-    border-radius: 4px;
-    padding: 1px 4px 0px 4px;
+  border: #bbbbbb 2px solid;
+  border-radius: 4px;
+  padding: 1px 4px 0px 4px;
 }
 
-.modal-body .no-border{
-    border: none;
+.modal-body .no-border {
+  border: none;
 }
 
-.modal-body .formTable table{
-    margin-top: -2px;
-    margin-bottom: -1px;
+.modal-body .formTable table {
+  margin-top: -2px;
+  margin-bottom: -1px;
 }
 
-.modal-body .formTable table tr td{
-    border: #DDD 1px solid;
-    border-radius: 5px;
+.modal-body .formTable table tr td {
+  border: #ddd 1px solid;
+  border-radius: 5px;
 }
-.modal-body .formTable table tr td:first-child{
-    border-left: none;
+.modal-body .formTable table tr td:first-child {
+  border-left: none;
 }
-.modal-body .formTable table tr td:last-child{
-    border-right: none;
+.modal-body .formTable table tr td:last-child {
+  border-right: none;
 }
-
-
 </style>
