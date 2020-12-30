@@ -145,7 +145,7 @@ export default {
      },
   },
   beforeMount() {    
-    this.actGetRequestsFree({cc: this.$route.params.cc}).then(() =>{                  
+    this.actGetRequestsFree({cc: this.$route.params.cc}).then(() =>{
                   if(this.requestsFree.data){                    
                     for(let i=this.requestsFree.data.length-1; i >= 0; i--){    
                       if(this.requestsFree.data[i].status == 'closed'){

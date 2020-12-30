@@ -7,7 +7,7 @@
           <p class="button1">4. Evidencia de cierre</p>
         </b-card-header>
         <b-card-body>
-          <div class="row mt-3">
+          <div class="row mt-3" v-if="this.user.core_role_id==8">
             <div class="col-3 text-right">
               <p class="p1"><b>Solicitar evidencia</b></p>
             </div>
@@ -37,12 +37,22 @@
                     <tr class="p1">
                       <th>No.</th>
                       <th>Evidencia</th>
+                      <th></th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr v-for="(row, index) in this.evidencesL" :key="index">
                       <th><p class="p1">{{index+1}}</p></th>
                       <th><p class="p1">{{row.name}}</p></th>
+                      <th>
+                        <button 
+                          type="button" 
+                          class="btn btn-light"
+                          v-on:click="deleteEvidence(row.id)"
+                          >
+                          <img src="@/assets/images/icons/trash.svg" />
+                        </button>
+                      </th>
                     </tr>
                   </tbody>
                 </table>                
@@ -62,7 +72,7 @@
               <!--/div-->
             </div>
           </div>
-          <div class="row mt-3" v-if="evidencesL.length > 0">
+          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id==8">
             <div class="col-3 text-right">
               <p class="p1"><b>Cerrar solicitud</b></p>
             </div>
@@ -157,13 +167,13 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]),    
     ...mapState("modRightPetition", [
-      "infoRP",
-      "infoRPl",
+      "infoRP",      
       "responsibles",
       "files",
       "evidences",
       "infoRPl",
       "stateProcess",
+      "linkProccess",
     ]),
     ...mapState("modRequest",[
       "bps",
@@ -175,6 +185,8 @@ export default {
       "actGetEvidencesRP",
       "actSaveEvidenceRP",
       "actSendRequestBP",
+      "actGetInfoRP",
+      "actDeleteFileEvidence",
     ]),
     ...mapActions("modRequest", [
       "actGetBP",
@@ -182,6 +194,7 @@ export default {
     ...mapMutations("modRightPetition", [
       "setStateProcess",
       "setInfoRPl",
+      "setLinkProccess",
       ]),
 
     fileSelected() {
@@ -228,11 +241,38 @@ export default {
         'close_request': (this.stateRP == true) ? 1 : 0
       };
 
+      //this.setStateProcess(4);
+      //alert(JSON.stringify(data));
+
       this.actSaveEvidenceRP(data).then(() =>{
         this.actGetInfoRP(this.$route.params.id).then(() =>{
           this.setInfoRPl(this.infoRP.data);
-          this.setStateProcess(4);
-        this.showModal("El Derecho de Peticion se cerró con exito",0);
+          if(this.stateRP == true){
+            this.setStateProcess(4);
+            this.setLinkProccess(4);
+            //this.showModal("El Derecho de Peticion se cerró con exito",0);
+          }
+          else{
+            this.setStateProcess(3);
+            this.setLinkProccess(3);
+            //this.showModal("El Derecho de Peticion actualizó",0);
+          }
+
+        });
+      });
+    },
+
+    deleteEvidence(id){      
+      this.actDeleteFileEvidence(id).then(() =>{
+        this.actGetEvidencesRP(this.$route.params.id).then(() =>{
+          this.evidencesL = [];
+          this.evidences.data.forEach(row => {
+            let nameFile = row.path.split('/');
+            this.evidencesL.push({
+              'id': row.id,
+              'name': nameFile[2]
+            })
+          });
         });
       });
     },

@@ -54,11 +54,11 @@
                 <div class="col-9 text-left">
                   <div class="form-group">
                     <b-form-select 
-                      v-model="societySelect"  
+                      v-model="society"  
                       :options="opcionSocieties" 
                       size="lg" 
                       class="mt-0"
-                      
+                      required                      
                       >
                     </b-form-select>
                   </div>
@@ -171,11 +171,11 @@ export default {
 
       msjModal: "",
       flagPath: false,
-      stateProcess: 0,
+      
       nameFile: '',
       show: true,
 
-      societySelect: '',
+      society: '',
       opcionSocieties: [],
       
     };
@@ -202,7 +202,9 @@ export default {
     ...mapState("modRightPetition", [
       "infoRP",
       "files",
+      "stateProcess",
       "infoRPl",
+      "linkProccess"
     ]),    
 
     /*diffDate: function(){
@@ -225,6 +227,7 @@ export default {
     ...mapMutations("modRightPetition", [
       "setStateProcess",
       "setInfoRPl",
+      "setLinkProccess",
       ]),
 
     saveResponse(){
@@ -235,7 +238,7 @@ export default {
         'message': this.body,
         'files': this.filesAnswer,
         'recipient': this.para,
-        'society_id': 1,
+        'society_id': this.society,
         'letter': this.editorData,
       }
 
@@ -244,7 +247,8 @@ export default {
             this.actGetInfoRP(this.$route.params.id).then(() =>{
               this.setInfoRPl(this.infoRP.data);
               this.setStateProcess(3);
-              this.showModal("La respuesta para el derecho de petición se envio correctamente",0);
+              this.setLinkProccess(3);
+              //this.showModal("La respuesta para el derecho de petición se envio correctamente",0);
             });            
           }).catch((response) => {
             this.error.flag = true;

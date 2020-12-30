@@ -45,7 +45,7 @@ export default {
       }
     },  
 
-    //Trae la informacion de las categorias del derecho de petición
+    //Trae listado de derechos de petición
     actGetRightPetition: async ({
       commit
     }) => {

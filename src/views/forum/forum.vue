@@ -1,11 +1,26 @@
 <template>
   <div id="page-forum" class="d-flex">
+    <div v-if="user!=''">
     <MainBarMenu />
+    </div>
     <div class="layout-content container-fluid">      
       <div class="page-forum">
-        <div class="row">
-          <div class="col-12 text-left mb-md-0 mb-0 mt-3 ml-4">
-            <p class="title-3 mb-0 mt-0">FORO DE INFORMACIÓN PARA EL DERECHO DE PETICIÓN - {{this.$route.params.id}}</p>
+        <div class="row mb-md-0 mb-0 mt-3 ml-4">
+          <div class="col-10 text-left">
+            <p class="title-3">FORO DE INFORMACIÓN PARA EL DERECHO DE PETICIÓN - {{this.$route.params.id}}</p>
+          </div>
+          <div class="col-2 text-left" v-if="user.core_role_id==8">
+            <p class="p3">
+              <b>Estado Foro</b>
+            <select 
+              class="custom-select my-1 mr-sm-2" 
+              v-model="statusForum"
+              @change="putStatusForum"
+              >
+              <option value="open">Activo</option>
+              <option value="closed">Cerrado</option>
+            </select>
+            </p>
           </div>
         </div>
         <div class="container">
@@ -41,7 +56,7 @@
                           class="btn btn-outline-light"
                           v-on:click="flagForo = true"
                           >
-                          <p class="p1" style="text-decoration: underline;"  v-show="flagForo == false">Nueva respuesta</p>
+                          <p class="p1" style="text-decoration: underline;"  v-show="flagForo == false">+Nueva respuesta</p>
                         </button>
                         <button type="button" 
                           class="btn btn-outline-light"
@@ -52,7 +67,7 @@
                       </p>
                     </div>
                   </div>
-                  <div class="row">
+                  <div class="row jumbotron jumbotron-fluid">
                     <div class="col-12 col-lg-8 pr-0 pl-5" v-show="flagForo == true">
                       <b-card-group deck>
                         <b-card
@@ -63,7 +78,7 @@
                           title=""
                         >
                           <template #header>
-                              <p class="title-1"><b>{{foroContenido.responsible.name}}</b></p>
+                              <p class="title-1"><b>{{nameParticipant}} - {{positionParticipant}}</b></p>
                           </template>
                           <b-card-text>
                             <textarea class="p1" v-model="msjForo" cols="85"></textarea>
@@ -92,22 +107,48 @@
                               <p class="title-1" align="center"><b>Adjuntar archivos ({{filesSelected.length}})</b></p>
                             </template>
                             <b-card-text>
-                              <div class="file-upload-img">
-                                <input 
-                                  type="file"
-                                  id="fileDocu"
-                                  @change="fileSelected"
-                                  multiple
-                                  required
-                                />
-                                <span v-if="filesSelected.length == 0">
-                                  <img src="@/assets/images/settler/uploadFile.jpg" />
-                                </span>
-                                <span v-else style="display:table; margin:0 auto;">
-                                  <p class="p1" align="left" v-for="(row, index) in this.filesSelected" :key="index">
-                                    <b>{{ index+1 }}) {{ row.nombre }}</b>
-                                  </p>
-                                </span>
+                              <div class="row">
+                                <div class="col-8 text-left">
+                                  <table class="table table-bordered table-striped table-hover table-sm text-left">
+                                    <thead>
+                                      <tr class="p1">
+                                        <th>No.</th>
+                                        <th>Nombre</th>
+                                        <th></th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr v-for="(row, index) in this.filesSelected" :key="index">
+                                        <th><p class="p1">{{index+1}}</p></th>
+                                        <th><p class="p1">{{row.nombre}}</p></th>
+                                        <th>
+                                          <p class="p1">
+                                            <button 
+                                              type="button" 
+                                              class="btn btn-light"
+                                              v-on:click="deleteFileL(row.id)"
+                                              >
+                                                <img src="@/assets/images/icons/trash.svg" />
+                                            </button>
+                                          </p>
+                                        </th>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                                <div class="col-4 text-left">
+                                  <div class="file-upload-img">
+                                    <input 
+                                      type="file"
+                                      id="fileDocu"
+                                      @change="fileSelected"
+                                      multiple
+                                      required
+                                    />
+                                    <p class="p1">+Subir archivos</p>
+                                    <!--img src="@/assets/images/settler/uploadFile.jpg" /-->
+                                  </div>
+                                </div>
                               </div>
                             </b-card-text>
                         </b-card>
@@ -120,7 +161,7 @@
                     </div>  
                   </div>
                   
-                  <div class="row" v-for="(row, index) in foroContenido.comments" :key="index">
+                  <div class="row jumbotron jumbotron-fluid" v-for="(row, index) in foroContenido.comments" :key="index">
                     <div class="col-12 col-lg-8 pr-0 pl-5 mt-4">
                       <b-card-group deck>
                         <b-card
@@ -180,20 +221,20 @@
 
                           <template #footer>
                             <p class="title-1" align="center">
-                                {{row.comments.length}}
-                                Respuestas | 
-                                <button type="button" v-show="flagResponse[row.id] == false"                              
-                                  class="btn btn-outline-link btn-lg"
-                                  v-on:click="showResponse(row.id,'true')"
-                                  >
-                                  ver
-                                </button>
-                                <button type="button" v-show="flagResponse[row.id] == true"                              
-                                  class="btn btn-outline-link btn-lg"
-                                  v-on:click="showResponse(row.id,'false')"
-                                  >
-                                  Ocultar
-                                </button>
+                              {{row.comments.length}}
+                              Respuestas | 
+                              <button type="button" v-show="flagResponse[row.id] == false"                              
+                                class="btn btn-outline-link btn-lg"
+                                v-on:click="showResponse(row.id,'true')"
+                                >
+                                ver
+                              </button>
+                              <button type="button" v-show="flagResponse[row.id] == true"                              
+                                class="btn btn-outline-link btn-lg"
+                                v-on:click="showResponse(row.id,'false')"
+                                >
+                                Ocultar
+                              </button>
                             </p>
                           </template>
                         </b-card>
@@ -210,7 +251,50 @@
                               <p class="title-1" align="center"><b>Archivos Adjuntos ({{row.files.length}})</b></p>
                             </template>
                             <b-card-text>
-                              <p class="p3" align="left" v-for="(file, index) in row.files" :key="index">
+                              <div class="row">
+                                <div class="col-8 text-left">
+                                  <table class="table table-bordered table-striped table-hover table-sm text-left">
+                                    <thead>
+                                      <tr class="p1">
+                                        <th>No.</th>
+                                        <th>Nombre</th>
+                                        <th></th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr v-for="(file, index) in row.files" :key="index">
+                                        <th><p class="p1">{{index+1}}</p></th>
+                                        <th><p class="p1">{{file.path}}</p></th>
+                                        <th>
+                                          <p class="p1">
+                                            <button 
+                                              type="button" 
+                                              class="btn btn-light"
+                                              v-on:click="deleteFileS(file.id)"
+                                              >
+                                                <img src="@/assets/images/icons/trash.svg" />
+                                            </button>
+                                          </p>
+                                        </th>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                                <div class="col-4 text-left">
+                                  <div class="file-upload-img">
+                                    <input 
+                                      type="file"
+                                      :id="'fileDocu'+row.id"
+                                      @change="Sendfile(row.id)"
+                                      required
+                                    />
+                                    <p class="p3" align="right">+Subir archivo</p>
+                                    <!--img src="@/assets/images/settler/uploadFile.jpg" /-->
+                                  </div>
+                                </div>
+                              </div>
+
+                              <!--p class="p3" align="left" v-for="(file, index) in row.files" :key="index">
                                 <b>{{ index+1 }}) {{ file.path }}</b>
                               </p>
                               <div class="file-upload-text">
@@ -221,7 +305,8 @@
                                   required
                                 />
                                 <p class="p3" align="right">+Subir archivo</p>
-                              </div>
+                              </div-->
+
                             </b-card-text>
                         </b-card>
                       </b-card-group>
@@ -265,48 +350,37 @@ export default {
         class: "", //is-valid
         message: "",
       },
+      nameParticipant: '',
+      positionParticipant: '',
       flagForo: false,
       flagResponse: [],
       idResponse: '',
       email: '',
-      statusSolicitud: '',
-      iconSol: 'circle-check.svg',
-      statusTicket: '',
-      iconTkt: 'circle-check.svg',      
-      tiquetes: false,
-      permiso: false,
-      aprobacion: false,
-      tktFile: "",
-      sharp_id: "",
-      tickets: "",
-      license: "",
-      approval: "",
-      validationEmail: false,
-      validationSendEmail: false,
+      statusSolicitud: '',      
       modalsLocal: [],
       msjForo: '',
 
-      /*participantes: [
-        { id:1, nombre:'Jorge Beltran', cargo:'Desarrollador Front' },
-        { id:2, nombre:'Eduardo Aguilar', cargo:'Diseñador' },
-        { id:3, nombre:'Andres Garcia', cargo:'Desarrollador Back' },
-        { id:4, nombre:'Pedro Perez', cargo:'Abogado'  }
-      ],*/
-      //responsable: {id:1, nombre:'Andrea Parra', cargo:'Relaciones Laborales'},
       peticionForo: {id:1, nombre:'Jorge Beltran', body:'Se requiere evidencia para responder este derecho de petición'},
       nameFile: '',
       filesSelected: [],
 
       responseForo: [],
       foroContenido: [],
+      statusForum: '',
     };
   },
   beforeMount(){
     this.actGetInfoForum(this.$route.params.id_forum).then(() =>{
       this.foroContenido = this.infoForum.data;
+      this.statusForum = this.infoForum.data.status;
       this.foroContenido.comments.forEach(row => {
         this.flagResponse[row.id] = false;
       });
+    });
+
+    this.actGetInformerInfo(this.$route.params.email).then(() =>{
+      this.nameParticipant = this.informerInfo.data[0][0].participant.name;
+      this.positionParticipant = this.informerInfo.data[0][0].participant.position;
     });
    
   },
@@ -314,6 +388,7 @@ export default {
     ...mapState("modCore", ["user"]),
     ...mapState("modRightPetition", [
       "infoForum",
+      "informerInfo",
     ]),
     
   },
@@ -322,6 +397,9 @@ export default {
       "actGetInfoForum",
       "actSendComment",
       "actSendFilesForum",
+      "actDeleteFileForum",
+      "actGetInformerInfo",
+      "actPutStatusForum",
     ]),
 
     addInfoForo(){
@@ -329,14 +407,16 @@ export default {
       var data = [];
       const files = document.querySelector('#fileDocu');
 
-      formData.append("email", this.foroContenido.responsible.email);
+      formData.append("email", this.$route.params.email);
       formData.append("message", this.msjForo);
       for(let i=0; i<files.files.length; i++){
-        formData.append("files[]", files.files[i]);      
-      }
-      
+        formData.append("files[]", files.files[i]);
+      }      
       data[0] = this.$route.params.id_forum;
       data[1] = formData;
+
+      //alert(this.$route.params.email);
+      
       
       this.actSendComment(data).then(() =>{
         this.actGetInfoForum(this.$route.params.id_forum).then(() =>{
@@ -350,43 +430,13 @@ export default {
       this.msjForo = '';
       this.filesSelected = [];
       this.flagForo = false;
-
-      /*var archivos = [];
-      this.filesSelected.forEach((nombre, index) => {
-        archivos.push({
-          'id': index,
-          'nombre': nombre.nombre
-        })        
-      });
-
-      var idForo = this.foroContenido.length;
-      
-      this.foroContenido.push({
-        'id': idForo, 
-        'participante': 'Eduardo Aguilar',
-        'fecha': '12/24/2020',
-        'texto': this.msjForo,
-        'archivos': archivos,
-        'respuestas':[],
-      });*/
-      
     },
 
     addResponse(id){
-      //alert(this.responseForo[id]);
-      //var formData = new FormData();
-      var data = [];
-      /*const files = document.querySelector('#fileDocu');
-
-      formData.append("email", 'mauroreina@gmail.com');
-      formData.append("message", this.msjForo);
-      for(let i=0; i<files.files.length; i++){
-        formData.append("files[]", files.files[i]);      
-      }*/
-      
+      var data = [];      
       data[0] = this.$route.params.id_forum;
       data[1] = {
-        "email": 'mauroreina@gmail.com',
+        "email": this.$route.params.email,
         "message": this.responseForo[id],
         "forum_comment_id": id
       };
@@ -396,34 +446,21 @@ export default {
           this.foroContenido = this.infoForum.data;
           this.responseForo[id] = '';
         });
-      });
-      
-      /*for(let i=0; i<this.foroContenido.length; i++){
-        if(this.foroContenido[i].id == id){
-          var id_respuesta = this.foroContenido[i].respuestas.length+1;
-          this.foroContenido[i].respuestas.push({
-            'id': id_respuesta,
-            'fecha': '12/24/2020',
-            'texto': this.responseForo[id],
-          })
-        }
-      }
-      this.responseForo[id] = '';*/
+      });      
     },
 
     showResponse(id,flag){
       this.$set(this.flagResponse, id, (flag == 'true') ? true : false);
     },
 
-    Sendfile(idComment){
-      
+    Sendfile(idComment){      
       var formData = new FormData();
       var data = [];
       const file = document.querySelector('#fileDocu'+idComment);
       this.nameFile = file.files[0].name;
       //alert(file.files[0].name);
       formData.append("file[]", file.files[0]);
-      formData.append("email", 'mauroreina@gmail.com');
+      formData.append("email", this.$route.params.email);
 
       data[0] = idComment;
       data[1] = formData
@@ -442,11 +479,41 @@ export default {
       this.filesSelected = [];
       const dato = document.querySelector('#fileDocu');
       //this.nameFile = dato.files[0].name;
-      dato.files.forEach(row => {
-        this.filesSelected.push({'nombre':row.name});
+      dato.files.forEach((row, index) => {
+        this.filesSelected.push({
+          'id': index,
+          'nombre':row.name
+        });
       });
     },
 
+    deleteFileL(id){ // Borrado local
+      this.filesSelected = this.filesSelected.filter((item) => item.id !== id);
+    },
+
+    deleteFileS(id){ // Borrado Servidor
+      var data = [];
+      data[0] = this.$route.params.id_forum;
+      data[1] = {
+        'email': this.$route.params.email,
+        'file_id': id
+      }
+
+      this.actDeleteFileForum(data).then(() =>{
+        this.actGetInfoForum(this.$route.params.id_forum).then(() =>{
+          this.foroContenido = this.infoForum.data;
+        });
+      });
+    },
+
+    putStatusForum(){
+      let data = [];
+      data[0] = this.$route.params.id_forum;
+      data[1] = {
+        'status': this.statusForum
+      }
+      this.actPutStatusForum(data);
+    }
   },
 };
 </script>
