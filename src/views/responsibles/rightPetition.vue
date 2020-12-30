@@ -17,7 +17,11 @@
                         <tr>
                           <th class="td1">INFORMACIÓN:</th>                                
                           <th class="td2">Radicado {{this.infoRPl.filing_number}} </th>
-                          <th class="td2">{{this.infoRPl.reception_date.substring(0,10)}}</th>
+                          <th class="td2">
+                            <span v-if="this.infoRPl.reception_date">
+                            {{this.infoRPl.reception_date.substring(0,10)}}
+                            </span>
+                          </th>
                           <th class="td2">{{this.infoRPl.uploader.site.city.name}}</th>
                         </tr>
                       </thead>
