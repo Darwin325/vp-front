@@ -63,7 +63,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-1>
                     <span class="mx-4" v-if="user.core_role_id != '2'"></span>
-                    <span class="icon icon-table mx-4 icon-orange" v-else-if="employee.proce_citations.length == 0"></span>
+                    <span class="icon icon-table mx-4 icon-orange" v-else-if="employee.proce_citations.length == 0 || citation.reschedule == true"></span>
                     <span class="icon icon-table mx-4 icon-green" v-else></span>
                     Datos generales de la citación
                   </b-button>
@@ -83,7 +83,7 @@
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
                             <span v-if="(employee.proce_citations.length != 0 || user.core_role_id != '2') && citation.reschedule == false">
-                              {{ this.employee.proce_citations[this.employee.proce_citations.length -1].day }}
+                              <u>{{ this.employee.proce_citations[this.employee.proce_citations.length -1].day }}</u>
                             </span>
                             <div v-else>
                               <input v-model="citation.d" minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
@@ -99,7 +99,7 @@
                           <td width="30"></td>
                           <td class="text-left date">
                             <span v-if="(employee.proce_citations.length != 0 || user.core_role_id != '2') && citation.reschedule == false">
-                              {{ employee.proce_citations[employee.proce_citations.length -1].hour }}
+                              <u>{{ employee.proce_citations[employee.proce_citations.length -1].hour }}</u>
                             </span>
                             <div v-else>
                               <input v-model="citation.h" minlength="2" maxlength="2" class="input-1" type="text" placeholder="HH">
@@ -115,7 +115,7 @@
                           <td width="20"></td>
                           <td class="text-left">
                             <span v-if="(employee.proce_citations.length != 0 || user.core_role_id != '2') && citation.reschedule == false">
-                              {{ employee.proce_citations[employee.proce_citations.length -1].where }}
+                              <u>{{ employee.proce_citations[employee.proce_citations.length -1].where }}</u>
                             </span>
                             <div v-else>
                               <label class="mr-5">
@@ -124,51 +124,36 @@
                             </div>
                           </td>
                         </tr>
-                        <div v-if="employee.proce_citations.length > 0">
-                          <tr v-if="employee.proce_state_id <= 2 && citation.reschedule == true">
-                            <td>
-                              Soporte
-                            </td>
-                            <td width="20"></td>
-                            <td class="text-left">
-                              <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
-                              <div v-else>
-                                <label class="mr-5 input-file">
-                                  <i>
-                                    <span v-if="citation.file == ''">
-                                      <b>Haz clic aquí</b> para cargar el soporte
-                                    </span>
-                                    <span v-else>
-                                      {{ citation.file }}
-                                    </span>
-                                  </i>
-                                  <input type="file" name="reschedule" id="citationRescheduleFile" @change="citationRescheduleFile(this)">
-                                </label>
-                              </div>
-                            </td>
-                          </tr>
-                          <tr v-else-if="employee.proce_citations[employee.proce_citations.length -1].reschedule != null">
-                            <td>
-                              Soporte
-                            </td>
-                            <td width="20"></td>
-                            <td class="text-left">
-                              <span v-if="process.summons != null || (user.core_role_id != '5' && user.core_role_id != '2')">Oficina 213 - Cervecería Tocancipá</span>
-                              <div v-else>
-                                <label class="mr-5 input-file">
-                                  <a href="javascript:void(0)" class="btn-save" @click="citationSave()">
-                                    <span class="icon icon-table mx-1"></span>
-                                    {{ employee.proce_citations[employee.proce_citations.length -1].reschedule_name }}
-                                  </a>
-                                </label>
-                              </div>
-                            </td>
-                          </tr>
-                        </div>
+                        <tr v-if="employee.proce_citations.length > 0">
+                          <td v-if="employee.proce_citations[employee.proce_citations.length -1].reschedule != null || citation.reschedule == true">
+                            Soporte
+                          </td>
+                          <td width="20" v-if="employee.proce_citations[employee.proce_citations.length -1].reschedule != null || citation.reschedule == true"></td>
+                          <td class="text-left" v-if="employee.proce_citations[employee.proce_citations.length -1].reschedule != null || citation.reschedule == true">
+                            <div v-if="employee.proce_state_id <= 2 && citation.reschedule == true">
+                              <label class="mr-5 input-file">
+                                <i>
+                                  <span v-if="citation.file == ''">
+                                    <b>Haz clic aquí</b> para cargar el soporte
+                                  </span>
+                                  <span v-else>
+                                    {{ citation.file }}
+                                  </span>
+                                </i>
+                                <input type="file" name="reschedule" id="citationRescheduleFile" @change="citationRescheduleFile(this)">
+                              </label>
+                            </div>
+                            <div v-else-if="employee.proce_citations[employee.proce_citations.length -1].reschedule != null">
+                              <a href="" class="text-blue">
+                                <u>{{ employee.proce_citations[employee.proce_citations.length -1].reschedule_name }}</u>
+                              </a>
+                            </div>
+                          </td>
+                        </tr>
                         <tr v-if="user.core_role_id == '2'">
                           <td colspan="3" class="text-center">
-                            <a href="javascript:void(0)" @click="citationReschedule()" class="btn-save" v-if="this.employee.proce_citations.length != 0 && citation.reschedule == false">
-                              Reagendar
+                            <a href="javascript:void(0)" @click="citationReschedule()" class="btn-save" v-if="this.employee.proce_citations.length > 0 && citation.reschedule == false">
+                              + Nueva citación
                             </a>
                             <div v-else>
                               <a href="javascript:void(0)" class="btn-save mr-3 text-red" @click="citationReschedule()" v-if="citation.reschedule == true">
@@ -192,7 +177,7 @@
                     <span class="mx-4" v-if="user.core_role_id != '2'"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else-if="employee.proce_citations[employee.proce_citations.length -1].evidence == null"></span>
                     <span class="icon icon-table mx-4 icon-green" v-else></span>
-                    Historial de citaciones
+                    Evidencia de entrega de la citación
                     <i class="fa fa-plus-square"></i>
                   </b-button>
                 </b-card-header>
@@ -1075,7 +1060,9 @@ export default {
       formData.append("proce_employee_id", this.id);
 
       this.actAddCitation(formData);
-      this.citationReschedule();
+      if(this.citation.reschedule){
+        this.citationReschedule();
+      }
     },
     citationReschedule (){
       this.citation.reschedule = !this.citation.reschedule;
