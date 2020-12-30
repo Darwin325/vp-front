@@ -76,15 +76,16 @@
                   :options="opcionSubcategoria" 
                   size="lg" 
                   class="mt-0"
+                  @change="subresponsables"
                   required
                   >
                 </b-form-select>
               </div>
-              <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Responsable</b></label>
+              <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Subresponsable</b></label>
               <div class="col-sm-8 mt-3">
                 <b-form-select 
-                  v-model="responsable"  
-                  :options="opcionResponsable" 
+                  v-model="subresponsable"  
+                  :options="opcionSubresponsable" 
                   size="lg" 
                   class="mt-0"
                   >
@@ -165,6 +166,8 @@ export default {
       opcionCategoria: [],
       subcategoria: '',
       opcionSubcategoria: [],
+      subresponsable: '',
+      opcionSubresponsable: [],
 
       msjModal: "",
       flagPath: false,      
@@ -172,7 +175,7 @@ export default {
   },
   beforeMount() {
     this.actGetInfoRP(this.$route.params.id).then(() =>{
-      this.infoRPl = this.infoRP.data;
+      this.setInfoRPl(this.infoRP.data);
       
       this.actGetCategories().then(() =>{
         this.categories.data.forEach(r => {
@@ -206,7 +209,7 @@ export default {
           'text': r.name
         });
       });
-      this.actGetfiles(this.$route.params.id);
+      //this.actGetfiles(this.$route.params.id);
     });
 
     if(this.infoRPl.status != 'open'){
@@ -215,7 +218,7 @@ export default {
       this.idSol = this.infoRPl.petitioner_document;
       this.Bene = this.infoRPl.beneficiary_name;
       this.idBene = this.infoRPl.beneficiary_document; 
-      this.responsable = this.infoRPl.responsible_id; 
+      this.subresponsable = this.infoRPl.responsible_id; 
       this.descripcion = this.infoRPl.description;
     }
   },
@@ -228,15 +231,8 @@ export default {
       "files",
       "stateProcess",
       "infoRPl",
+      "linkProccess",
     ]),    
-
-    /*diffDate: function(){
-      let currentDay = new Date();
-      let fechaInitial = new Date(this.infoRPl.created_at);
-      fechaInitial.setDate(fechaInitial.getDate() + 15);
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },*/
   },
   methods:{
     ...mapActions("modRightPetition", [
@@ -253,12 +249,13 @@ export default {
     ...mapMutations("modRightPetition", [
       "setStateProcess",
       "setInfoRPl",
+      "setLinkProccess",
       ]),
 
     subcategorias(){
       this.opcionSubcategoria = [];
       this.subcategoria = '';
-      this.categories.data.forEach(r => {          
+      this.categories.data.forEach(r => {
           if(r.id == this.categoria){
             r.pr_subcategories.forEach(s => {
               this.opcionSubcategoria.push({
@@ -270,6 +267,25 @@ export default {
         });
     },
 
+    subresponsables(){
+      this.opcionSubresponsable = [];
+      this.subresponsable = '';
+      this.categories.data.forEach(r => {          
+        if(r.id == this.categoria){
+          r.pr_subcategories.forEach(s => {
+            if(s.id == this.subcategoria){
+              s.responsibles.forEach(t => {
+                this.opcionSubresponsable.push({
+                  'value': t.id,
+                  'text': t.core_role.name
+                });
+              });
+            }
+          });
+        }
+      });
+    },
+
     saveInfoRP(){      
       if(this.fecha != false){
         let data = [];
@@ -278,22 +294,20 @@ export default {
         data[1] = {
           'reception_date': this.fecha,
           'petitioner_name': this.nombreSol,
-          'petitioner_document': this.idSol,        
+          'petitioner_document': this.idSol,
           'beneficiary_name': this.Bene,
           'beneficiary_document': this.idBene,
           'description': this.descripcion,
-          'responsible_id': this.responsable,
+          'subresponsible_id': this.subresponsable,
           'subcategory_id': this.subcategoria,
         }
 
         //alert(JSON.stringify(data));
         this.actSaveInfoRP(data).then(() =>{
             this.actGetInfoRP(this.$route.params.id).then(() =>{
-              //this.infoRPl = [];
-              //this.infoRPl = this.infoRP.data;
               this.setInfoRPl(this.infoRP.data);
               this.setStateProcess(1);
-            this.showModal("La información asociada al derecho de petición se registró correctamente",0);
+              this.setLinkProccess(1);
             });
             
           }).catch((response) => {

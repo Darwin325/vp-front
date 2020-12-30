@@ -267,7 +267,7 @@ const routes = [
    * Forum
    */  
   {
-    path: '/forum/:id/:id_forum',
+    path: '/forum/:id/:id_forum/:email',
     name: 'forum',
     component: Forum
   },

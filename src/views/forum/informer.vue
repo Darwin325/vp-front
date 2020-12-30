@@ -15,14 +15,14 @@
           <div class="col-12 col-md-6 col-lg-12 col-xl-12">           
             <div class="cont-freeUser-text d-flex flex-column justify-content-around mt-5 mt-md-5">
               <div class="cont-title">
-                <p class="title-1 mb-0">¡Bienvenido a tu Virtual Partner!</p>
-                <p class="title-1 mb-0"><b>Diego Franco</b></p>
+                <p class="title-1 mb-0">¡Bienvenido a tu Virtual Partner Foros!</p>
+                <p class="title-1 mb-0"><b>{{this.name}}</b> - {{this.position}}</p>
                 <p
                   class="desc mt-5 pr-0 pr-md-5"
-                >Selecciona una solicitud para ver su detalle</p>
+                >Selecciona un foro para ingresar</p>
               </div>
-              <div v-if="loading" id="loader"></div>
-              <div v-else>
+              <!--div v-if="loading" id="loader"></div-->
+              <div>
               <!-- .cont-title -->                
                 <b-table
                   id="my-table"
@@ -40,14 +40,7 @@
                   :per-page="perPage"
                   aria-controls="my-table"
                   align="center"
-                ></b-pagination>                
-
-                <!--router-link to="/">  
-                  <button class="button1">
-                      <img class="img1" src="@/assets/images/icons/exitWhite.svg">
-                    Volver
-                  </button>
-                </router-link-->
+                ></b-pagination>
               </div>
               <div class="footer1">
                 <p class="p1">Powered</p>
@@ -80,10 +73,10 @@
 </template>
 
 <script>
-import { mapActions } from "vuex";
+import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 export default {
-  name: "FreeUser",
+  name: "Informer",
   components: {},
   data() {
     return {
@@ -99,38 +92,60 @@ export default {
         message: "",
       },
       name: "",
+      position: "",
+      participant: "",
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
       msjModal: '',
       flagPath: 0,
       campos: [ 
-        { key: 'idSol', label:'ID de la solicitud', class: 'text-left'  }, 
-        { key: 'fechaSol', label: 'Fecha de la solicitud', class: 'text-center'   }, 
-        { key: 'fechaPer', label: 'Fechas del permiso', class: 'text-center'  }, 
-        { key: 'estado', label: 'Estado de la solicitud', class: 'text-center'  },
-        { key: 'tiquetes', label: 'Tiquetes', class: 'text-center'  }
+        { key: 'idForum', label:'ID del foro', class: 'text-left'  }, 
+        { key: 'fecha', label: 'Fecha', class: 'text-left'   },         
+        { key: 'estado', label: 'Estado del foro', class: 'text-left'  },
+        { key: 'idDP', label: 'ID del DP', class: 'text-left'  },
+        { key: 'estadoDP', label: 'Estado del DP', class: 'text-left'  }
       ],
       filas: [],
       perPage: 5,
       currentPage: 1,
     };
   },
+  beforeMount(){
+    this.actGetInformerInfo(this.$route.params.email).then(() =>{
+      if(this.informerInfo.data){                    
+        for(let i=this.informerInfo.data.length-1; i >= 0; i--){    
+          if(this.informerInfo.data[i][0].participant.forum.status == 'open'){
+            this.filas.push({
+              "idForum": this.informerInfo.data[i][0].participant.forum.id,
+              "fecha": this.informerInfo.data[i][0].participant.forum.petition_right.created_at.substring(0,10),            
+              "estado": this.informerInfo.data[i][0].participant.forum.status,
+              "idDP": this.informerInfo.data[i][0].participant.forum.petition_right.id,
+              "estadoDP": this.informerInfo.data[i][0].participant.forum.petition_right.status
+            });
+          }
+        }
+        this.name = this.informerInfo.data[0][0].participant.name;
+        this.position = this.informerInfo.data[0][0].participant.position;
+      }
+    });
+  },
+  computed: {    
+    ...mapState("modRightPetition", [
+      "informerInfo",
+    ]),
+
+    rows(){
+      return this.filas.length
+    }
+  },
   methods: {
-    ...mapActions("modRequest", [
-      "actGetRequestsFree",
+    ...mapActions("modRightPetition", [
+      "actGetInformerInfo",
     ]),
     selected(record) {
-      // 'record' will be the row data from items
-      // `index` will be the visible row number (available in the v-model 'shownItems')      
-      //this.$router.push({ path: '/details/:recordId' }) {{}}
       //alert(JSON.stringify(record))
-      //alert(record.idSol)
-      if(record.estado == 'Cerrado'){
-        this.$router.push({ path: '/inforequest/'+record.idSol+'/'+this.$route.params.cc })
-      }
-      else{
-        this.showModal("Esta solicitud aún está en proceso, no se puede visualizar.",0);        
-      }
+      //alert(record.idSol)      
+      this.$router.push({ path: '/forum/'+record.idDP+'/'+record.idForum+'/'+this.$route.params.email });      
     },
     showModal(msj,flag) {
         this.msjModal = msj;
@@ -143,16 +158,7 @@ export default {
           this.$router.push({ path: '/solicitudes' });
         }
      },
-  },
-  beforeMount() {    
-  },
-  computed: {    
-    //...mapState("modRequest",["requestsFree","loading"]),
-
-    rows() {
-        return this.filas.length
-      }
-  },
+  },  
 };
 </script>
 

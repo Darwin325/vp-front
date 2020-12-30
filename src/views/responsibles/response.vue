@@ -171,7 +171,7 @@ export default {
 
       msjModal: "",
       flagPath: false,
-      stateProcess: 0,
+      
       nameFile: '',
       show: true,
 
@@ -202,7 +202,9 @@ export default {
     ...mapState("modRightPetition", [
       "infoRP",
       "files",
+      "stateProcess",
       "infoRPl",
+      "linkProccess"
     ]),    
 
     /*diffDate: function(){
@@ -225,6 +227,7 @@ export default {
     ...mapMutations("modRightPetition", [
       "setStateProcess",
       "setInfoRPl",
+      "setLinkProccess",
       ]),
 
     saveResponse(){
@@ -244,7 +247,8 @@ export default {
             this.actGetInfoRP(this.$route.params.id).then(() =>{
               this.setInfoRPl(this.infoRP.data);
               this.setStateProcess(3);
-              this.showModal("La respuesta para el derecho de petición se envio correctamente",0);
+              this.setLinkProccess(3);
+              //this.showModal("La respuesta para el derecho de petición se envio correctamente",0);
             });            
           }).catch((response) => {
             this.error.flag = true;
