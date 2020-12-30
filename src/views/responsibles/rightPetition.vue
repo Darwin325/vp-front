@@ -17,7 +17,7 @@
                         <tr>
                           <th class="td1">INFORMACIÓN:</th>                                
                           <th class="td2">Radicado {{this.infoRPl.filing_number}} </th>
-                          <th class="td2">{{this.infoRPl.created_at.substring(0,10)}}</th>
+                          <th class="td2">{{this.infoRPl.reception_date.substring(0,10)}}</th>
                           <th class="td2">{{this.infoRPl.uploader.site.city.name}}</th>
                         </tr>
                       </thead>
@@ -145,10 +145,10 @@
                 </b-modal>
               </div>
             </div>
-            <div v-show="stateProcess != 2" class="col-12 col-md-6 col-lg-6 col-xl-6">
+            <div v-show="linkProccess < 2" class="col-12 col-md-6 col-lg-6 col-xl-6">
               <iframe width="100%" height="100%" id="pdf-iframe" :src="serverPath+'/'+infoRPl.file"></iframe>
             </div>
-            <div v-show="stateProcess == 2" class="col-12 col-md-6 col-lg-6 col-xl-6">
+            <div v-show="linkProccess >= 2" class="col-12 col-md-6 col-lg-6 col-xl-6">
               <div class="component-editor">
                 <div class="form-group row">
                   <div :class="fieldDivClass">
@@ -162,6 +162,7 @@
                         :config="editorConfig"
                         v-model="editorData"
                         @ready="onReady"
+                        :disabled="editorDisabled"
                       ></ckeditor>
                       <div class="footer">
                         <img src="@/assets/images/demo/footer-bavaria.png" alt="" />
@@ -230,6 +231,7 @@ export default {
 
       editor: DecoupledEditor,
       editorData: '',
+      editorDisabled: false,
         //'<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu reporte disciplinario…</i></span></p>',
       editorConfig: {
         removePlugins: ["Link", "BlockQuote", "ImageUpload", "MediaEmbed"],
@@ -242,6 +244,13 @@ export default {
       let stateProcessTMP = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 2 : (this.infoRPl.status == "closing") ? 3 : 4;
       this.setLinkProccess(stateProcessTMP);
       this.setStateProcess(stateProcessTMP);
+      this.infoRPl.answers.forEach(r => {
+        if(r.type == 'final'){
+          this.editorData = r.letter;
+          this.editorDisabled = true;
+        }
+      });
+      
     });    
   },
   computed: {

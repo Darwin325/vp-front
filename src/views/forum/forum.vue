@@ -9,11 +9,15 @@
           <div class="col-10 text-left">
             <p class="title-3">FORO DE INFORMACIÓN PARA EL DERECHO DE PETICIÓN - {{this.$route.params.id}}</p>
           </div>
-          <div class="col-2 text-left">
+          <div class="col-2 text-left" v-if="user.core_role_id==8">
             <p class="p3">
               <b>Estado Foro</b>
-            <select class="custom-select my-1 mr-sm-2" id="inlineFormCustomSelectPref">
-              <option value="open" selected>Activo</option>
+            <select 
+              class="custom-select my-1 mr-sm-2" 
+              v-model="statusForum"
+              @change="putStatusForum"
+              >
+              <option value="open">Activo</option>
               <option value="closed">Cerrado</option>
             </select>
             </p>
@@ -362,11 +366,13 @@ export default {
 
       responseForo: [],
       foroContenido: [],
+      statusForum: '',
     };
   },
   beforeMount(){
     this.actGetInfoForum(this.$route.params.id_forum).then(() =>{
       this.foroContenido = this.infoForum.data;
+      this.statusForum = this.infoForum.data.status;
       this.foroContenido.comments.forEach(row => {
         this.flagResponse[row.id] = false;
       });
@@ -393,6 +399,7 @@ export default {
       "actSendFilesForum",
       "actDeleteFileForum",
       "actGetInformerInfo",
+      "actPutStatusForum",
     ]),
 
     addInfoForo(){
@@ -497,6 +504,15 @@ export default {
           this.foroContenido = this.infoForum.data;
         });
       });
+    },
+
+    putStatusForum(){
+      let data = [];
+      data[0] = this.$route.params.id_forum;
+      data[1] = {
+        'status': this.statusForum
+      }
+      this.actPutStatusForum(data);
     }
   },
 };

@@ -64,7 +64,8 @@ const uri = {
   getInformerInfoUri: '/prForums/list',
   //deleteFileForumUri: '/prFiles',
   deleteFileForumUri: '/prForums/removeFile',
-  deleteFileEvidenceUri: '/prEvidences/delete'
+  deleteFileEvidenceUri: '/prEvidences/delete',
+  putStatusForumUri: '/prForums/status'
 }
 
 //all services of Permisos
@@ -420,6 +421,10 @@ export default {
 
   deleteFileEvidence: async (id) => {
     return await AxiosPermisos.post(uri.deleteFileEvidenceUri+"/"+id, true);
+  }, 
+
+  putStatusForum: async (id,params) => {
+    return await AxiosPermisos.post(uri.putStatusForumUri+"/"+id, true, params);
   },
    
 }

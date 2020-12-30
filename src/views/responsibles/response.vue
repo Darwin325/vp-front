@@ -54,11 +54,11 @@
                 <div class="col-9 text-left">
                   <div class="form-group">
                     <b-form-select 
-                      v-model="societySelect"  
+                      v-model="society"  
                       :options="opcionSocieties" 
                       size="lg" 
                       class="mt-0"
-                      
+                      required                      
                       >
                     </b-form-select>
                   </div>
@@ -175,7 +175,7 @@ export default {
       nameFile: '',
       show: true,
 
-      societySelect: '',
+      society: '',
       opcionSocieties: [],
       
     };
@@ -238,7 +238,7 @@ export default {
         'message': this.body,
         'files': this.filesAnswer,
         'recipient': this.para,
-        'society_id': 1,
+        'society_id': this.society,
         'letter': this.editorData,
       }
 

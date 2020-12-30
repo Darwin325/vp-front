@@ -270,6 +270,22 @@ export default {
         return response;
       }
     },
+
+    // Actualiza el estado de Foro
+    actPutStatusForum: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.putStatusForum(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
     
   },
 }
