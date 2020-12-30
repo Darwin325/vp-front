@@ -46,11 +46,11 @@
           <br/>
           <br/>
           <br/>
-          <div class="alert alert-warning text-center mb-4" v-if="process.status == 4">
-            <div v-if="process.resource != null">
-                Diego presentó un recurso de revisión, Relaciones Laborales enviara la respuesta al mismo en los próximos <span class="font-weight-bold">7 días</span>
+          <div class="alert alert-warning text-center mb-4" v-if="process.status == 5 && employee.appeal_response == null">
+            <div v-if="employee.appeal != null && employee.appeal_response == null">
+                Diego presentó un recurso de apelación, la dirección de soporte y la gerencia de relaciones laborales te enviarán su respuesta en los próximos <span class="font-weight-bold">4 días</span>
             </div>
-            <div v-else>
+            <div v-else-if="employee.appeal == null">
                 La notificación de la sanción fue entregada, si en <span class="font-weight-bold">7 días</span> Diego no presenta un recurso de revisión, el Business Partner podrá generar la <span class="font-weight-bold">carta de ejecución de la sanción y cerrar el proceso.</span>
             </div>
           </div>
@@ -490,7 +490,7 @@
               <b-card no-body class="mb-4" v-if="process.status == 4 || process.status == 5">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-6>
-                    <span class="icon icon-table mx-4 icon-green" v-if="process.resource != null"></span>
+                    <span class="icon icon-table mx-4 icon-green" v-if="employee.appeal != null"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else></span>
                       <span v-if="user.core_role_id == '2'">
                         Cargar apelación
@@ -511,8 +511,8 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div v-if="user.core_role_id != '2'">
-                              <table class="n-padding w-100 no-border" border="1">
+                            <div v-if="user.core_role_id != '2' && user.core_role_id != '4'">
+                              <table v-if="employee.appeal != null" class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
                                     <td>Archivo</td>
@@ -537,9 +537,12 @@
                                   </tr>
                                 </tbody>
                               </table>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nigún recurso de revisión para este proceso
+                              </div>
                             </div>
                             <div v-else>
-                              <div v-if="user.core_role_id == '2'">
+                              <div v-if="user.core_role_id == '2' || user.core_role_id == '4'">
                                 <div class="border-gray ">
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
@@ -575,7 +578,7 @@
               <b-card no-body class="mb-4" v-if="(process.status == 4 || process.status == 5) && employee.appeal != null">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-7>
-                    <span class="icon icon-table mx-4 icon-green" v-if="process.resourceResponse != null"></span>
+                    <span class="icon icon-table mx-4 icon-green" v-if="employee.appeal_response != null"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else></span>
                       Entrega de respuesta
                     <i class="fa fa-plus-square"></i>
@@ -654,7 +657,7 @@
               </b-card>
               <b-card no-body class="mb-4" v-if="process.status == 6">
                 <b-card-header header-tag="header" class="p-0" role="tab">
-                  <b-button class="bg-btn" block v-b-toggle.accordion-7>
+                  <b-button class="bg-btn" block v-b-toggle.accordion-8>
                     <span class="icon icon-table mx-4 icon-green" v-if="employee.review != null"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else></span>
                       Cargar revisión
@@ -662,7 +665,7 @@
                   </b-button>
                 </b-card-header>
                 <b-collapse
-                  id="accordion-7"
+                  id="accordion-8"
                   accordion="my-accordion"
                   role="tabpanel"
                 >
@@ -734,7 +737,7 @@
               </b-card>
               <b-card no-body class="mb-4" v-if="process.status == 6 && employee.review != null">
                 <b-card-header header-tag="header" class="p-0" role="tab">
-                  <b-button class="bg-btn" block v-b-toggle.accordion-7>
+                  <b-button class="bg-btn" block v-b-toggle.accordion-9>
                     <span class="icon icon-table mx-4 icon-green" v-if="employee.review_response != null"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else></span>
                       Cargar respuesta firmada
@@ -742,7 +745,7 @@
                   </b-button>
                 </b-card-header>
                 <b-collapse
-                  id="accordion-7"
+                  id="accordion-9"
                   accordion="my-accordion"
                   role="tabpanel"
                 >
@@ -814,7 +817,7 @@
               </b-card>
               <b-card no-body class="mb-4" v-if="process.status == 7">
                 <b-card-header header-tag="header" class="p-0" role="tab">
-                  <b-button class="bg-btn" block v-b-toggle.accordion-7>
+                  <b-button class="bg-btn" block v-b-toggle.accordion-10>
                     <span class="icon icon-table mx-4 icon-green" v-if="employee.closure != null"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else></span>
                       Ejecución de sanción firmada
@@ -822,7 +825,7 @@
                   </b-button>
                 </b-card-header>
                 <b-collapse
-                  id="accordion-7"
+                  id="accordion-10"
                   accordion="my-accordion"
                   role="tabpanel"
                 >
