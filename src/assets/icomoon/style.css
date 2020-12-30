@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?e19mii');
-  src:  url('fonts/icomoon.eot?e19mii#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?e19mii') format('truetype'),
-    url('fonts/icomoon.woff?e19mii') format('woff'),
-    url('fonts/icomoon.svg?e19mii#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?1ssx1k');
+  src:  url('fonts/icomoon.eot?1ssx1k#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?1ssx1k') format('truetype'),
+    url('fonts/icomoon.woff?1ssx1k') format('woff'),
+    url('fonts/icomoon.svg?1ssx1k#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -25,48 +25,297 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.icon-logovp:before {
-  content: "\e90e";
-}
 .icon-airplane:before {
-  content: "\e90b";
-}
-.icon-check-calendar:before {
-  content: "\e90c";
-}
-.icon-wait-clock:before {
-  content: "\e90d";
-}
-.icon-circle-clock:before {
-  content: "\e908";
-}
-.icon-eye:before {
-  content: "\e909";
-}
-.icon-table:before {
-  content: "\e907";
-}
-.icon-table-edit:before {
-  content: "\e906";
-}
-.icon-search:before {
-  content: "\e905";
-}
-.icon-layout-edit:before {
-  content: "\e904";
-}
-.icon-happy-message:before {
-  content: "\e903";
-}
-.icon-dashboard:before {
-  content: "\e902";
-}
-.icon-circle-help:before {
-  content: "\e901";
-}
-.icon-bell:before {
   content: "\e900";
 }
-.icon-circle-check:before {
+.icon-alert-2:before {
+  content: "\e901";
+}
+.icon-alert:before {
+  content: "\e902";
+}
+.icon-anadir:before {
+  content: "\e903";
+}
+.icon-bell:before {
+  content: "\e904";
+}
+.icon-calendario:before {
+  content: "\e905";
+}
+.icon-cancel:before {
+  content: "\e906";
+}
+.icon-cerrar:before {
+  content: "\e907";
+}
+.icon-check-calendar:before {
+  content: "\e908";
+}
+.icon-check:before {
+  content: "\e909";
+}
+.icon-cierre:before {
   content: "\e90a";
+}
+.icon-circle-check:before {
+  content: "\e90b";
+  color: #779b49;
+}
+.icon-circle-clock:before {
+  content: "\e90c";
+  color: #e48d3d;
+}
+.icon-circle-help:before {
+  content: "\e90d";
+  color: #fff;
+}
+.icon-circulo:before {
+  content: "\e90e";
+}
+.icon-comentarios:before {
+  content: "\e90f";
+}
+.icon-dashboard:before {
+  content: "\e910";
+  color: #fff;
+}
+.icon-descargar:before {
+  content: "\e911";
+}
+.icon-diligencia:before {
+  content: "\e912";
+}
+.icon-editar:before {
+  content: "\e913";
+}
+.icon-editarfecha:before {
+  content: "\e914";
+}
+.icon-eliminar-2:before {
+  content: "\e915";
+}
+.icon-eliminar:before {
+  content: "\e916";
+}
+.icon-excel:before {
+  content: "\e917";
+}
+.icon-eye-2:before {
+  content: "\e918";
+}
+.icon-eye:before {
+  content: "\e919";
+  color: #1c6776;
+}
+.icon-filtro:before {
+  content: "\e91a";
+}
+.icon-flechatab:before {
+  content: "\e91b";
+}
+.icon-fullcheck:before {
+  content: "\e91c";
+}
+.icon-guardar:before {
+  content: "\e91d";
+}
+.icon-happy-message:before {
+  content: "\e91e";
+  color: #fff;
+}
+.icon-hojaconcheck:before {
+  content: "\e91f";
+}
+.icon-hojasincheck:before {
+  content: "\e920";
+}
+.icon-id:before {
+  content: "\e921";
+}
+.icon-info:before {
+  content: "\e922";
+}
+.icon-layout-edit:before {
+  content: "\e923";
+  color: #fff;
+}
+.icon-logovp .path1:before {
+  content: "\e924";
+  color: rgb(35, 95, 112);
+}
+.icon-logovp .path2:before {
+  content: "\e925";
+  margin-left: -1.0126953125em;
+  color: rgb(18, 58, 80);
+}
+.icon-logovp .path3:before {
+  content: "\e926";
+  margin-left: -1.0126953125em;
+  color: rgb(2, 21, 35);
+}
+.icon-logovp .path4:before {
+  content: "\e927";
+  margin-left: -1.0126953125em;
+  color: rgb(255, 255, 255);
+}
+.icon-logovp .path5:before {
+  content: "\e928";
+  margin-left: -1.0126953125em;
+  color: rgb(255, 255, 255);
+}
+.icon-logovp .path6:before {
+  content: "\e929";
+  margin-left: -1.0126953125em;
+  color: rgb(255, 255, 255);
+}
+.icon-logovp .path7:before {
+  content: "\e92a";
+  margin-left: -1.0126953125em;
+  color: rgb(255, 255, 255);
+}
+.icon-logovp .path8:before {
+  content: "\e92b";
+  margin-left: -1.0126953125em;
+  color: rgb(255, 255, 255);
+}
+.icon-logovp .path9:before {
+  content: "\e92c";
+  margin-left: -1.0126953125em;
+  color: rgb(18, 58, 80);
+}
+.icon-logovp .path10:before {
+  content: "\e92d";
+  margin-left: -1.0126953125em;
+  color: rgb(18, 58, 80);
+}
+.icon-logovp .path11:before {
+  content: "\e92e";
+  margin-left: -1.0126953125em;
+  color: rgb(18, 58, 80);
+}
+.icon-logovp .path12:before {
+  content: "\e92f";
+  margin-left: -1.0126953125em;
+  color: rgb(18, 58, 80);
+}
+.icon-logovp .path13:before {
+  content: "\e930";
+  margin-left: -1.0126953125em;
+  color: rgb(18, 58, 80);
+}
+.icon-logovp .path14:before {
+  content: "\e931";
+  margin-left: -1.0126953125em;
+  color: rgb(18, 58, 80);
+}
+.icon-logovp .path15:before {
+  content: "\e932";
+  margin-left: -1.0126953125em;
+  color: rgb(18, 58, 80);
+}
+.icon-logovp .path16:before {
+  content: "\e933";
+  margin-left: -1.0126953125em;
+  color: rgb(39, 104, 120);
+}
+.icon-logovp .path17:before {
+  content: "\e934";
+  margin-left: -1.0126953125em;
+  color: rgb(39, 104, 120);
+}
+.icon-logovp .path18:before {
+  content: "\e935";
+  margin-left: -1.0126953125em;
+  color: rgb(39, 104, 120);
+}
+.icon-logovp .path19:before {
+  content: "\e936";
+  margin-left: -1.0126953125em;
+  color: rgb(39, 104, 120);
+}
+.icon-logovp .path20:before {
+  content: "\e937";
+  margin-left: -1.0126953125em;
+  color: rgb(39, 104, 120);
+}
+.icon-logovp .path21:before {
+  content: "\e938";
+  margin-left: -1.0126953125em;
+  color: rgb(39, 104, 120);
+}
+.icon-logovp .path22:before {
+  content: "\e939";
+  margin-left: -1.0126953125em;
+  color: rgb(39, 104, 120);
+}
+.icon-lupa-2:before {
+  content: "\e93a";
+}
+.icon-lupa:before {
+  content: "\e93b";
+}
+.icon-notificaciones:before {
+  content: "\e93c";
+}
+.icon-pendiente:before {
+  content: "\e93d";
+}
+.icon-persona:before {
+  content: "\e93e";
+}
+.icon-place:before {
+  content: "\e93f";
+}
+.icon-revision:before {
+  content: "\e940";
+}
+.icon-search:before {
+  content: "\e941";
+  color: #fff;
+}
+.icon-sindicato:before {
+  content: "\e942";
+}
+.icon-table-edit .path1:before {
+  content: "\e943";
+  color: rgb(255, 255, 255);
+}
+.icon-table-edit .path2:before {
+  content: "\e944";
+  margin-left: -0.947265625em;
+  color: rgb(255, 255, 255);
+}
+.icon-table-edit .path3:before {
+  content: "\e945";
+  margin-left: -0.947265625em;
+  color: rgb(255, 255, 255);
+}
+.icon-table-edit .path4:before {
+  content: "\e946";
+  margin-left: -0.947265625em;
+  color: rgb(28, 58, 78);
+}
+.icon-table-edit .path5:before {
+  content: "\e947";
+  margin-left: -0.947265625em;
+  color: rgb(255, 255, 255);
+}
+.icon-table-edit .path6:before {
+  content: "\e948";
+  margin-left: -0.947265625em;
+  color: rgb(255, 255, 255);
+}
+.icon-table:before {
+  content: "\e949";
+  color: #fff;
+}
+.icon-tablesorting:before {
+  content: "\e94a";
+}
+.icon-upload:before {
+  content: "\e94b";
+}
+.icon-wait-clock:before {
+  content: "\e94c";
 }
