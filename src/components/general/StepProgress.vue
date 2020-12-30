@@ -12,7 +12,7 @@
             "
             class="desc"
           >
-            <span class="icon-circle-clock mr-3"></span>
+            <span class="icon-alert mr-3"></span>
             <p v-if="timeCalculate > 0">Quedan {{ timeCalculate }} días</p>
             <p v-if="timeCalculate == 0">Es hoy... ES HOY!</p>
             <p v-if="timeCalculate < 0">Vencido</p>
@@ -55,27 +55,27 @@ export default {
         {
           step: -1,
           name: "Reporte",
-          icon: "icon-airplane",
+          icon: "icon-lupa-2",
         },
         {
           step: 1,
           name: "Citación",
-          icon: "icon-circle-clock",
+          icon: "icon-hojasincheck",
         },
         {
           step: 2,
           name: "Diligencia",
-          icon: "icon-table",
+          icon: "icon-diligencia",
         },
         {
           step: 3,
           name: "Sanción",
-          icon: "icon-dashboard",
+          icon: "icon-info",
         },
         {
           step: 4,
           name: "Recursos",
-          icon: "icon-circle-check",
+          icon: "icon-revision",
         },
       ],
     };

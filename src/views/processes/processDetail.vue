@@ -8,16 +8,16 @@
           <h2 class="mb-4">REPORTE DISCIPLINARIO - RD{{ report.id }}</h2>
           <div class="row process-info mx-1 mb-5">
             <div class="col-md-3 p-2">
-              <span class="icon icon-table mx-1"></span>
+              <span class="icon icon-info mx-1"></span>
               INFORMACIÓN
             </div>
             <div class="col-md-5 p-2">
               <span class="mx-2"></span>
-              <span class="icon icon-table mx-1"></span>
+              <span class="icon icon-calendario mx-1"></span>
               Fecha inicio: {{ formatDate(report.date_knowledge) }}
             </div>
             <div class="col-md-4 p-2">
-              <span class="icon icon-table mx-1"></span>
+              <span class="icon icon-place mx-1"></span>
               Cervecería Tocancipá {{ report.site }}
             </div>
           </div>
@@ -236,12 +236,12 @@
                                         target="_blank"
                                       >
                                         <span
-                                          class="icon icon-table mx-1"
+                                          class="icon icon-descargar mx-2"
                                         ></span>
                                       </a>
                                       <a :href="serverPath + '/api/v1/proceReports/file/download?file=' + evidence.file">
                                         <span
-                                          class="icon icon-table mx-1"
+                                          class="icon icon-eye-2 mx-2"
                                         ></span>
                                       </a>
                                     </td>

@@ -12,7 +12,7 @@
               <b-card no-body class="mb-4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-1>
-                    <span class="icon icon-table mx-4 icon-orange"></span>
+                    <span class="icon icon-circle-check mx-4 icon-orange"></span>
                     Datos generales del reporte
                   </b-button>
                 </b-card-header>
@@ -160,7 +160,7 @@
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
                     <span class="mx-4" v-if="process.id != 0"></span>
                     <span
-                      class="icon icon-table mx-4 icon-orange"
+                      class="icon icon-circle-clock mx-4 icon-orange"
                       v-else
                     ></span>
                     Evidencias
@@ -350,7 +350,7 @@
                 :disabled="validData === true"
                 @click="sendReport"
               >
-                <span class="icon icon-table mr-4"></span>
+                <span class="icon icon-upload mr-4"></span>
                 Cargar reporte disciplinario
               </b-button>
 
