@@ -11,8 +11,8 @@ export default {
       penaltyRecord: null,  // 0 or null
       resource: null,  // 0 or null
       resourceResponse: null,// 0 or null
-      editorData:
-        '<p>Coordinador: <span id="coordinator"></span></p>',
+      //editorData:'<p>Coordinador: <span id="coordinator"></span></p>',
+      editorData: '<p>Coordinador: $coordinator</p>',
       file: '',
 
     },
