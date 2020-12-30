@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <div class="row">
         <div class="col-md-6 pt-4">
-          <h2 class="mb-4">PROCESO DISCIPLINARIO - RD001</h2>
+          <h2 class="mb-4">PROCESO DISCIPLINARIO - RD{{ id }}</h2>
           <div class="row process-info-2 mx-1 mb-5">
             <p>
               Información del colaboradorsd
@@ -54,7 +54,7 @@
                 La notificación de la sanción fue entregada, si en <span class="font-weight-bold">7 días</span> Diego no presenta un recurso de revisión, el Business Partner podrá generar la <span class="font-weight-bold">carta de ejecución de la sanción y cerrar el proceso.</span>
             </div>
           </div>
-          <div v-if="process.status == 2 && user.core_role_id == '2'" class="mb-4">
+          <div v-if="process.status == 2 && (user.core_role_id == '2' || user.core_role_id == '4')" class="mb-4">
             <QuestionRepository></QuestionRepository>
           </div>
           <template >
@@ -281,7 +281,7 @@
                         <tr>
                           <td class="text-left">
                             <div v-if="user.core_role_id != '2'">
-                              <table class="n-padding w-100 no-border" border="1">
+                              <table v-if="employee.proce_diligences.length > 0" class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
                                     <td>Archivo</td>
@@ -291,10 +291,19 @@
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  <tr>
-                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
-                                    <td>Sergio Bolaños</td>
-                                    <td>8 Nov, 2020</td>
+                                  <tr v-for="item in employee.proce_diligences" :key="item.id">
+                                    <td>
+                                      <a href="">
+                                          <span class="icon icon-table mx-1"></span> 
+                                          {{ item.evidence_name }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                      {{item.core_employee.name}}
+                                    </td>
+                                    <td>
+                                      {{ item.created_at }}
+                                    </td>
                                     <td class="text-center">
                                       <a href="">
                                         <span class="icon icon-table mx-1"></span>
@@ -306,6 +315,9 @@
                                   </tr>
                                 </tbody>
                               </table>
+                              <div v-else class="text-gray p-4 text-center" >
+                                Aún no se ha cargado nigún acta de descargos para este proceso
+                              </div>
                             </div>
                             <div v-else>
                               <div v-if="user.core_role_id == '2'">
@@ -344,7 +356,7 @@
               <b-card no-body class="mb-4" v-if="process.status == 3">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-4>
-                    <span class="icon icon-table mx-4 icon-green" v-if="process.penalty != null"></span>
+                    <span class="icon icon-table mx-4 icon-green" v-if="employee.proce_penalty_id != null"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else></span>
                       Sanción
                     <i class="fa fa-plus-square"></i>
@@ -364,10 +376,18 @@
                           </td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date" >
-                            <label v-for="item in penalties" :key="item.id" v-bind:class="(employee.proce_penalty_id == null || employee.proce_penalty_id == item.id)?'mr-5 w-100':'mr-5 w-100 label-disabled'" >
-                              <input name="penaltyRadio" v-model="employee.proce_penalty_id" :value="item.id" type="radio" @change="penaltyRadio(item)">
-                              {{ item.name }}
-                            </label>
+                            <div v-if="user.core_role_id == '2'">
+                              <label v-for="item in penalties" :key="item.id" v-bind:class="(employee.proce_penalty_id == null || employee.proce_penalty_id == item.id)?'mr-5 w-100':'mr-5 w-100 label-disabled'" >
+                                <input name="penaltyRadio" v-model="employee.proce_penalty_id" :value="item.id" type="radio" @change="penaltyRadio(item)">
+                                {{ item.name }}
+                              </label>
+                            </div>
+                            <div class="text-gray text-center" v-else-if="employee.proce_penalty_id == null">
+                                Aún no se ha sugerido ninguna sanción para este proceso
+                            </div>
+                            <div class="text-blue text-center" v-else>
+                              {{ employee.proce_penalty.name }}
+                            </div>
                           </td>
                         </tr>
                       </table>
@@ -378,7 +398,7 @@
               <b-card no-body class="mb-4" v-if="process.status == 3">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-5>
-                    <span class="icon icon-table mx-4 icon-green" v-if="process.penaltyRecord != null"></span>
+                    <span class="icon icon-table mx-4 icon-green" v-if="employee.proce_penalties_evidence.length > 0"></span>
                     <span class="icon icon-table mx-4 icon-orange" v-else></span>
                       Evidencia de entrega de la sanción
                     <i class="fa fa-plus-square"></i>
@@ -395,7 +415,7 @@
                         <tr>
                           <td class="text-left">
                             <div v-if="user.core_role_id != '2'">
-                              <table class="n-padding w-100 no-border" border="1">
+                              <table v-if="employee.proce_penalties_evidence.length > 0" class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
                                     <td>Archivo</td>
@@ -405,10 +425,19 @@
                                   </tr>
                                 </thead>
                                 <tbody>
-                                  <tr>
-                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
-                                    <td>Sergio Bolaños</td>
-                                    <td>8 Nov, 2020</td>
+                                  <tr v-for="item in employee.proce_penalties_evidence" :key="item.id">
+                                    <td>
+                                      <a href="">
+                                          <span class="icon icon-table mx-1"></span> 
+                                          {{ item.evidence_name }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                      {{item.core_employee.name}}
+                                    </td>
+                                    <td>
+                                      {{ item.created_at }}
+                                    </td>
                                     <td class="text-center">
                                       <a href="">
                                         <span class="icon icon-table mx-1"></span>
@@ -420,6 +449,9 @@
                                   </tr>
                                 </tbody>
                               </table>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado niguna evidencia de la entrega de la sanción
+                              </div>
                             </div>
                             <div v-else>
                               <div v-if="user.core_role_id == '2'">
