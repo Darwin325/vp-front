@@ -46,12 +46,20 @@
           <br/>
           <br/>
           <br/>
-          <div class="alert alert-warning text-center mb-4" v-if="process.status == 4">
-            <div v-if="process.resource != null">
-                Diego presentó un recurso de revisión, Relaciones Laborales enviara la respuesta al mismo en los próximos <span class="font-weight-bold">7 días</span>
+          <div class="alert alert-warning text-center mb-4" v-if="process.status == 5 && employee.appeal_response == null">
+            <div v-if="employee.appeal != null && employee.appeal_response == null">
+                Diego presentó un recurso de apelación, la dirección de soporte y la gerencia de relaciones laborales te enviarán su respuesta en los próximos <span class="font-weight-bold">4 días</span>
             </div>
-            <div v-else>
+            <div v-else-if="employee.appeal == null">
                 La notificación de la sanción fue entregada, si en <span class="font-weight-bold">7 días</span> Diego no presenta un recurso de revisión, el Business Partner podrá generar la <span class="font-weight-bold">carta de ejecución de la sanción y cerrar el proceso.</span>
+            </div>
+          </div>
+          <div class="alert alert-warning text-center mb-4" v-if="process.status == 6 && employee.review_response == null">
+            <div v-if="employee.review != null && employee.review_response == null">
+              Diego presentó un recurso de revisión, la dirección de soporte y la gerencia de relaciones laborales te enviarán su respuesta en los próximos <span class="font-weight-bold">4 días</span>.
+            </div>
+            <div v-else-if="employee.review == null">
+              La respuesta a la apelación fue entregada, si en <span class="font-weight-bold">7 días</span> Diego no presenta un recurso de revisión, podrás generar la carta de ejecución de la sanción y cerrar el proceso.
             </div>
           </div>
           <div v-if="process.status == 2 && (user.core_role_id == '2' || user.core_role_id == '4')" class="mb-4">
@@ -158,7 +166,7 @@
                             <div v-else>
                               <a href="javascript:void(0)" class="btn-save mr-3 text-red" @click="citationReschedule()" v-if="citation.reschedule == true">
                                 Cancelar
-                              </a>                            
+                              </a>
                               <a href="javascript:void(0)" class="btn-save" @click="citationSave()" >
                                 <span class="icon icon-guardar mx-1"></span>
                                 Guardar
@@ -205,7 +213,7 @@
                                 <tbody>
                                   <tr v-for="item in employee.proce_citations" :key="item.id">
                                     <td v-if="user.core_role_id != '2'">
-                                      <span class="icon icon-table mx-1" v-if="item.evidence != null"></span> 
+                                      <span class="icon icon-table mx-1" v-if="item.evidence != null"></span>
                                       {{ item.evidence_name || 'Sin evidencia' }}
                                     </td>
                                     <td v-if="user.core_role_id != '2'">
@@ -221,14 +229,14 @@
                                       <div v-if="user.core_role_id == '2'">
                                         <a class="mr-4" v-if="item.evidence != null" href="javascript:void(0)">
                                           <u>
-                                            <span class="icon icon-table mx-1"></span> 
+                                            <span class="icon icon-table mx-1"></span>
                                             {{ item.evidence_name }}
                                           </u>
                                         </a>
                                         <label class="mr-4 input-file text-center">
                                           <u>
-                                            <span class="icon icon-table mx-1" v-if="item.evidence == null"></span> 
-                                            <span class="icon icon-table mx-1" v-else></span> 
+                                            <span class="icon icon-table mx-1" v-if="item.evidence == null"></span>
+                                            <span class="icon icon-table mx-1" v-else></span>
                                             <span v-if="item.evidence == null">
                                               Evidencia
                                             </span>
@@ -294,7 +302,7 @@
                                   <tr v-for="item in employee.proce_diligences" :key="item.id">
                                     <td>
                                       <a href="">
-                                          <span class="icon icon-table mx-1"></span> 
+                                          <span class="icon icon-table mx-1"></span>
                                           {{ item.evidence_name }}
                                         </a>
                                     </td>
@@ -428,7 +436,7 @@
                                   <tr v-for="item in employee.proce_penalties_evidence" :key="item.id">
                                     <td>
                                       <a href="">
-                                          <span class="icon icon-table mx-1"></span> 
+                                          <span class="icon icon-table mx-1"></span>
                                           {{ item.evidence_name }}
                                         </a>
                                     </td>
@@ -490,8 +498,8 @@
               <b-card no-body class="mb-4" v-if="process.status == 4 || process.status == 5">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-6>
-                    <span class="icon icon-circle-check  mx-4 icon-green" v-if="process.resource != null"></span>
-                    <span class="icon icon-circle-check  mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.appeal != null"></span>
+                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
                       <span v-if="user.core_role_id == '2'">
                         Cargar apelación
                       </span>
@@ -511,8 +519,8 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div v-if="user.core_role_id != '2'">
-                              <table class="n-padding w-100 no-border" border="1">
+                            <div v-if="user.core_role_id != '2' && user.core_role_id != '4'">
+                              <table v-if="employee.appeal != null" class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
                                     <td>Archivo</td>
@@ -523,9 +531,18 @@
                                 </thead>
                                 <tbody>
                                   <tr>
-                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
-                                    <td>Sergio Bolaños</td>
-                                    <td>8 Nov, 2020</td>
+                                    <td>
+                                      <a href="">
+                                          <span class="icon icon-table mx-1"></span>
+                                          {{ employee.appeal_name }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                      {{employee.appeal_user.name}}
+                                    </td>
+                                    <td>
+                                      {{ employee.appeal_date }}
+                                    </td>
                                     <td class="text-center">
                                       <a href="">
                                         <span class="icon icon-table mx-1"></span>
@@ -537,9 +554,12 @@
                                   </tr>
                                 </tbody>
                               </table>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nigún recurso de revisión para este proceso
+                              </div>
                             </div>
                             <div v-else>
-                              <div v-if="user.core_role_id == '2'">
+                              <div v-if="user.core_role_id == '2' || user.core_role_id == '4'">
                                 <div class="border-gray ">
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
@@ -575,8 +595,8 @@
               <b-card no-body class="mb-4" v-if="(process.status == 4 || process.status == 5) && employee.appeal != null">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-7>
-                    <span class="icon icon-circle-check  mx-4 icon-green" v-if="process.resourceResponse != null"></span>
-                    <span class="icon icon-circle-check  mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.appeal_response != null"></span>
+                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
                       Entrega de respuesta
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -591,8 +611,8 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div v-if="user.core_role_id != '2'">
-                              <table class="n-padding w-100 no-border" border="1">
+                            <div v-if="user.core_role_id != '2' && user.core_role_id != '4'">
+                              <table v-if="employee.appeal_response != null" class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
                                     <td>Archivo</td>
@@ -603,9 +623,18 @@
                                 </thead>
                                 <tbody>
                                   <tr>
-                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
-                                    <td>Sergio Bolaños</td>
-                                    <td>8 Nov, 2020</td>
+                                    <td>
+                                      <a href="">
+                                          <span class="icon icon-table mx-1"></span>
+                                          {{ employee.appeal_response_name }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                      {{employee.appeal_response_user.name}}
+                                    </td>
+                                    <td>
+                                      {{ employee.appeal_response_date }}
+                                    </td>
                                     <td class="text-center">
                                       <a href="">
                                         <span class="icon icon-table mx-1"></span>
@@ -617,9 +646,12 @@
                                   </tr>
                                 </tbody>
                               </table>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nigún recurso de revisión para este proceso
+                              </div>
                             </div>
                             <div v-else>
-                              <div v-if="user.core_role_id == '2'">
+                              <div v-if="user.core_role_id == '2' || user.core_role_id == '4'">
                                 <div class="border-gray ">
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
@@ -654,15 +686,15 @@
               </b-card>
               <b-card no-body class="mb-4" v-if="process.status == 6">
                 <b-card-header header-tag="header" class="p-0" role="tab">
-                  <b-button class="bg-btn" block v-b-toggle.accordion-7>
-                    <span class="icon icon-circle-check  mx-4 icon-green" v-if="employee.review != null"></span>
-                    <span class="icon icon-circle-check  mx-4 icon-orange" v-else></span>
+                  <b-button class="bg-btn" block v-b-toggle.accordion-8>
+                    <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.review != null"></span>
+                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
                       Cargar revisión
                     <i class="fa fa-plus-square"></i>
                   </b-button>
                 </b-card-header>
                 <b-collapse
-                  id="accordion-7"
+                  id="accordion-8"
                   accordion="my-accordion"
                   role="tabpanel"
                 >
@@ -671,8 +703,8 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div v-if="user.core_role_id != '2'">
-                              <table class="n-padding w-100 no-border" border="1">
+                            <div v-if="user.core_role_id != '2' && user.core_role_id != '4'">
+                              <table v-if="employee.review != null" class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
                                     <td>Archivo</td>
@@ -683,9 +715,18 @@
                                 </thead>
                                 <tbody>
                                   <tr>
-                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
-                                    <td>Sergio Bolaños</td>
-                                    <td>8 Nov, 2020</td>
+                                    <td>
+                                      <a href="">
+                                          <span class="icon icon-table mx-1"></span>
+                                          {{ employee.review_name }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                      {{employee.review_user.name}}
+                                    </td>
+                                    <td>
+                                      {{ employee.review_date }}
+                                    </td>
                                     <td class="text-center">
                                       <a href="">
                                         <span class="icon icon-table mx-1"></span>
@@ -697,9 +738,12 @@
                                   </tr>
                                 </tbody>
                               </table>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nigún recurso de revisión para este proceso
+                              </div>
                             </div>
                             <div v-else>
-                              <div v-if="user.core_role_id == '2'">
+                              <div v-if="user.core_role_id == '2' || user.core_role_id == '4'">
                                 <div class="border-gray ">
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
@@ -713,7 +757,7 @@
                                     <div class="col-md-6">
                                       <div class="p-3">
                                         <div class="input-file-2 text-gray font-size-12px" >
-                                          Arrastra la revisión o haz <span class="text-blue">click aquí</span>.
+                                          Arrastra el recurso de revisión o haz <span class="text-blue">click aquí</span>.
                                           <input type="file" id="reviewFileAdd" @change="reviewFileAdd()">
                                         </div>
                                       </div>
@@ -722,7 +766,7 @@
                                 </div>
                               </div>
                               <div class="text-gray p-4 text-center" v-else>
-                                Aún no se ha cargado niguna revisión para este proceso
+                                Aún no se ha cargado nigún recurso de revisión para este proceso
                               </div>
                             </div>
                           </td>
@@ -734,15 +778,15 @@
               </b-card>
               <b-card no-body class="mb-4" v-if="process.status == 6 && employee.review != null">
                 <b-card-header header-tag="header" class="p-0" role="tab">
-                  <b-button class="bg-btn" block v-b-toggle.accordion-7>
-                    <span class="icon icon-circle-check  mx-4 icon-green" v-if="employee.review_response != null"></span>
-                    <span class="icon icon-circle-check  mx-4 icon-orange" v-else></span>
+                  <b-button class="bg-btn" block v-b-toggle.accordion-9>
+                    <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.review_response != null"></span>
+                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
                       Cargar respuesta firmada
                     <i class="fa fa-plus-square"></i>
                   </b-button>
                 </b-card-header>
                 <b-collapse
-                  id="accordion-7"
+                  id="accordion-9"
                   accordion="my-accordion"
                   role="tabpanel"
                 >
@@ -751,8 +795,8 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div v-if="user.core_role_id != '2'">
-                              <table class="n-padding w-100 no-border" border="1">
+                            <div v-if="user.core_role_id != '2' && user.core_role_id != '4'">
+                              <table v-if="employee.review_response != null" class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
                                     <td>Archivo</td>
@@ -763,9 +807,18 @@
                                 </thead>
                                 <tbody>
                                   <tr>
-                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
-                                    <td>Sergio Bolaños</td>
-                                    <td>8 Nov, 2020</td>
+                                    <td>
+                                      <a href="">
+                                          <span class="icon icon-table mx-1"></span>
+                                          {{ employee.review_response_name }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                      {{employee.review_response_user.name}}
+                                    </td>
+                                    <td>
+                                      {{ employee.review_response_date }}
+                                    </td>
                                     <td class="text-center">
                                       <a href="">
                                         <span class="icon icon-table mx-1"></span>
@@ -777,9 +830,12 @@
                                   </tr>
                                 </tbody>
                               </table>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado niguna revisión para este proceso
+                              </div>
                             </div>
                             <div v-else>
-                              <div v-if="user.core_role_id == '2'">
+                              <div v-if="user.core_role_id == '2' || user.core_role_id == '4'">
                                 <div class="border-gray ">
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
@@ -793,7 +849,7 @@
                                     <div class="col-md-6">
                                       <div class="p-3">
                                         <div class="input-file-2 text-gray font-size-12px" >
-                                          Arrastra la revisión o haz <span class="text-blue">click aquí</span>.
+                                          Arrastra el recurso de revisión o haz <span class="text-blue">click aquí</span>.
                                           <input type="file" id="reviewResponseFileAdd" @change="reviewResponseFileAdd()">
                                         </div>
                                       </div>
@@ -812,17 +868,38 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
               <b-card no-body class="mb-4" v-if="process.status == 7">
                 <b-card-header header-tag="header" class="p-0" role="tab">
-                  <b-button class="bg-btn" block v-b-toggle.accordion-7>
-                    <span class="icon icon-circle-check  mx-4 icon-green" v-if="employee.closure != null"></span>
-                    <span class="icon icon-circle-check  mx-4 icon-orange" v-else></span>
+                  <b-button class="bg-btn" block v-b-toggle.accordion-10>
+                    <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.closure != null"></span>
+                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
                       Ejecución de sanción firmada
                     <i class="fa fa-plus-square"></i>
                   </b-button>
                 </b-card-header>
                 <b-collapse
-                  id="accordion-7"
+                  id="accordion-10"
                   accordion="my-accordion"
                   role="tabpanel"
                 >
@@ -832,7 +909,7 @@
                         <tr>
                           <td class="text-left">
                             <div v-if="user.core_role_id != '2'">
-                              <table class="n-padding w-100 no-border" border="1">
+                              <table v-if="employee.closure != null" class="n-padding w-100 no-border" border="1">
                                 <thead>
                                   <tr>
                                     <td>Archivo</td>
@@ -843,9 +920,18 @@
                                 </thead>
                                 <tbody>
                                   <tr>
-                                    <td><span class="icon icon-table mx-1"></span> Evidencia.pdf</td>
-                                    <td>Sergio Bolaños</td>
-                                    <td>8 Nov, 2020</td>
+                                    <td>
+                                      <a href="">
+                                          <span class="icon icon-table mx-1"></span>
+                                          {{ employee.closure_name }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                      {{employee.closure_user.name}}
+                                    </td>
+                                    <td>
+                                      {{ employee.closure_date }}
+                                    </td>
                                     <td class="text-center">
                                       <a href="">
                                         <span class="icon icon-table mx-1"></span>
@@ -857,6 +943,9 @@
                                   </tr>
                                 </tbody>
                               </table>
+                              <div class="text-gray p-4 text-center" v-else>
+                                Aún no se ha cargado nungún documento de ejecución de la sansión para este proceso
+                              </div>
                             </div>
                             <div v-else>
                               <div v-if="user.core_role_id == '2'">
@@ -873,7 +962,7 @@
                                     <div class="col-md-6">
                                       <div class="p-3">
                                         <div class="input-file-2 text-gray font-size-12px" >
-                                          Arrastra la revisión o haz <span class="text-blue">click aquí</span>.
+                                          Arrastra el documento de ejecución de la sanción o haz <span class="text-blue">click aquí</span>.
                                           <input type="file" id="closureFileAdd" @change="closureFileAdd()">
                                         </div>
                                       </div>
@@ -892,6 +981,29 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
             </div>
           </template>
 
@@ -939,7 +1051,7 @@
                           <b-dropdown-text>
                             <h3>Comentarios</h3>
                           </b-dropdown-text>
-                          <b-dropdown-text> 
+                          <b-dropdown-text>
                             <div class="dropdown-comment-content" >
                               <div v-for="lcomment in employee.proce_comments" :key="lcomment.id">
                                 <table width="300">
@@ -1011,7 +1123,7 @@ export default {
       serverPath: serverConfig.permisosURL,
       text: 'synth nesciunt you probably havent heard of them accusamus labore VHS.',
       reportId: 0,
-      id: 0,  
+      id: 0,
       citation: {
         y: "",
         m: "",
@@ -1046,8 +1158,8 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modProcessEmployee", [
-                                    "process", 
-                                    "employee", 
+                                    "process",
+                                    "employee",
                                     "report",
                                     "penalties",
                                     ]),
@@ -1118,7 +1230,7 @@ export default {
 
       formData.append('file', file.files[0]);
       formData.append("letter", this.citation.post.letter);
-      
+
       this.actUpdCitation({
         id: id,
         formData: formData,
@@ -1136,7 +1248,7 @@ export default {
     },
     laborRelationsCommentAdd(){
       if(this.laborMessage != ""){
-      
+
         let proce_labor_relation_id = '';
         if(this.laborRelation != null){
           proce_labor_relation_id = this.laborRelation.id;
@@ -1148,7 +1260,7 @@ export default {
         }) .then(() =>{
           this.laborMessage = "";
         });
-        
+
       }
     },
     diligenceAdd(){
@@ -1159,8 +1271,8 @@ export default {
 
       formData.append('file', file.files[0]);
       formData.append("letter", this.citation.post.letter);
-      
-      
+
+
       if(this.employee.proce_diligences.length > 0){
         this.actUdtDiligence({
           id: this.employee.proce_diligences[0].id,
@@ -1192,8 +1304,8 @@ export default {
 
       formData.append('file', file.files[0]);
       formData.append("proce_employee_id", this.id);
-      
-      
+
+
       if(this.employee.proce_penalties_evidence.length == 0){
         this.actAddPenaltyEvidence(formData);
       } else {
