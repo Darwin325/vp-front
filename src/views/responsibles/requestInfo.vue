@@ -103,7 +103,7 @@
             </div>
 
             <div class="col-12 mt-0 mb-0 text-center" style="text-decoration: underline;">
-              <router-link :to='"/forum/"+this.$route.params.id+"/"+this.infoRPl.forum.id'>
+              <router-link :to='"/forum/"+this.$route.params.id+"/"+this.infoRPl.forum.id+"/"+this.infoRPl.forum.participants[0].email'>
                 <button type="button" 
                   class="btn btn-outline-secondary rounded-pill">
                   Ver foro de información

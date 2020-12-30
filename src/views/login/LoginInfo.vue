@@ -7,7 +7,7 @@
       </p>
       <p
         class="desc mt-5 pr-2 pr-md-0"
-      >Si quieres información sobre tus permisos sindicales, introduce tu cédula.</p>
+      >Para consultar <b>Permisos Sindicales</b> ingresa tu <b>cédula</b> y para consultar Foros sobre <span style="color: black"><b>Derechos de Petición</b></span> ingresa tu <span style="color: black"><b>correo</b></span>.</p>
     </div>
     <!-- .cont-title -->
     <form 
@@ -15,12 +15,12 @@
       class="form-identification mt-2 mb-0 mb-md-5 d-flex flex-column flex-md-row align-items-center"
     >
       <div class="form-group position-relative mr-0 mr-md-2 mb-2 mb-md-0">
-        <label for="identification">Cédula</label>
-        <input 
-          v-model="cc" 
-          id="identification" 
-          type="number" 
-          required="required"           
+        <label for="identification">Cédula ó Email</label>
+        <input
+          v-model="info"
+          id="identification"
+          type="text"
+          required="required"
           />
       </div>
         <button type="submit" class="btn d-flex align-items-center px-2">
@@ -39,35 +39,6 @@
         </svg>
         </button>      
     </form>
-    <!--form 
-      @submit="findForum"
-      class="form-identification mt-2 mb-0 mb-md-5 d-flex flex-column flex-md-row align-items-center"
-    >
-      <div class="form-group position-relative mr-0 mr-md-2 mb-2 mb-md-0">
-        <label for="email">Email</label>
-        <input 
-          v-model="email" 
-          id="email" 
-          type="email" 
-          required="required"           
-          />
-      </div>
-        <button type="submit" class="btn d-flex align-items-center px-2">
-        <span class="mr-3">Ver foro</span>
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 18 18"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M17.0909 15.9075L13.9992 12.8409C15.1993 11.3445 15.7804 9.44527 15.6232 7.5336C15.466 5.62194 14.5822 3.84317 13.1538 2.56306C11.7253 1.28294 9.86069 0.59878 7.94329 0.651247C6.02589 0.703714 4.20146 1.48882 2.84514 2.84514C1.48882 4.20146 0.703714 6.02589 0.651247 7.94329C0.59878 9.86069 1.28294 11.7253 2.56306 13.1538C3.84317 14.5822 5.62194 15.466 7.5336 15.6232C9.44527 15.7804 11.3445 15.1993 12.8409 13.9992L15.9075 17.0659C15.985 17.144 16.0772 17.206 16.1787 17.2483C16.2803 17.2906 16.3892 17.3124 16.4992 17.3124C16.6092 17.3124 16.7181 17.2906 16.8197 17.2483C16.9212 17.206 17.0134 17.144 17.0909 17.0659C17.2411 16.9105 17.325 16.7028 17.325 16.4867C17.325 16.2706 17.2411 16.0629 17.0909 15.9075ZM8.16585 13.9992C7.01213 13.9992 5.88432 13.6571 4.92503 13.0161C3.96574 12.3751 3.21807 11.4641 2.77656 10.3982C2.33505 9.33227 2.21953 8.15938 2.44461 7.02783C2.66969 5.89627 3.22526 4.85687 4.04106 4.04107C4.85687 3.22526 5.89627 2.66969 7.02783 2.44461C8.15938 2.21953 9.33227 2.33505 10.3982 2.77656C11.4641 3.21807 12.3751 3.96574 13.0161 4.92503C13.6571 5.88432 13.9992 7.01213 13.9992 8.16585C13.9992 9.71295 13.3846 11.1967 12.2906 12.2906C11.1967 13.3846 9.71295 13.9992 8.16585 13.9992Z"
-            fill="white"
-          />
-        </svg>
-        </button>      
-    </form-->
     <div class="cont-img text-center mt-md-5">
       <img src="@/assets/images/login/computer.svg" width="30%" class="mt-0" alt="computer" />
     </div>
@@ -80,17 +51,19 @@ export default {
   components: {},
    data() {
     return {
-      cc: '',
-      email: '',
+      info: '',
+      
     }
   },
   methods:{
-    findInfo(){      
-        this.$router.push('/freeuser/'+this.cc);
+    findInfo(){
+      if(isNaN(this.info)){
+        this.$router.push('/informer/'+this.info);
+      }
+      else{
+        this.$router.push('/freeuser/'+this.info);
+      }
     },
-    findForum(){      
-        this.$router.push('/informer/'+this.email);
-    }
   }
 };
 </script>
@@ -125,18 +98,12 @@ export default {
           top: -16px;
           left: 10px;
         }
-        input[type="number"] {
+        input[type="text"] {
           height: 36px;
           border: 1px solid #454545;
           border-radius: 4px;
           padding: 0 10px;
-        }
-        input[type="email"] {
-          height: 36px;
-          border: 1px solid #454545;
-          border-radius: 4px;
-          padding: 0 10px;
-        }
+        }        
       }
       button {
         background: #269887;

@@ -59,7 +59,13 @@ const uri = {
   sendCommentUri: '/prForums/comments',
   sendFilesForumUri: '/prForums/files',
   getEvidencesRPUri: '/prEvidences',
-  sendRequestBPUri: '/prEvidences/request'
+  sendRequestBPUri: '/prEvidences/request',
+  //getInformerInfoUri: '/coreEmployees/consult'
+  getInformerInfoUri: '/prForums/list',
+  //deleteFileForumUri: '/prFiles',
+  deleteFileForumUri: '/prForums/removeFile',
+  deleteFileEvidenceUri: '/prEvidences/delete',
+  putStatusForumUri: '/prForums/status'
 }
 
 //all services of Permisos
@@ -378,19 +384,19 @@ export default {
   }, 
 
   sendResponse: async (id,data) => {
-    return await AxiosPermisos.post(uri.sendResponseUri+"/"+id, true, data);
+    return await AxiosPermisos.post(uri.sendResponseUri+"/"+id, {}, data);
   }, 
 
   getInfoForum: async (id) => {
-    return await AxiosPermisos.get(uri.getInfoForumUri+"/"+id, true);
+    return await AxiosPermisos.get(uri.getInfoForumUri+"/"+id, {});
   }, 
 
   sendComment: async (id,data) => {
-    return await AxiosPermisos.post(uri.sendCommentUri+"/"+id, true, data);
+    return await AxiosPermisos.post(uri.sendCommentUri+"/"+id, {}, data);
   }, 
 
   sendFilesForum: async (id,data) => {
-    return await AxiosPermisos.post(uri.sendFilesForumUri+"/"+id, true, data);
+    return await AxiosPermisos.post(uri.sendFilesForumUri+"/"+id, {}, data);
   }, 
 
   getEvidencesRP: async (id) => {
@@ -404,4 +410,21 @@ export default {
   sendRequestBP: async (id,data) => {
     return await AxiosPermisos.post(uri.sendRequestBPUri+"/"+id, true, data);
   },
+
+  getInformerInfo: async (email) => {
+    return await AxiosPermisos.get(uri.getInformerInfoUri+"/"+email, {});
+  },
+
+  deleteFileForum: async (id,params) => {
+    return await AxiosPermisos.post(uri.deleteFileForumUri+"/"+id, {},params);
+  },
+
+  deleteFileEvidence: async (id) => {
+    return await AxiosPermisos.post(uri.deleteFileEvidenceUri+"/"+id, true);
+  }, 
+
+  putStatusForum: async (id,params) => {
+    return await AxiosPermisos.post(uri.putStatusForumUri+"/"+id, true, params);
+  },
+   
 }

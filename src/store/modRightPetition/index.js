@@ -9,8 +9,10 @@ export default {
     files: [],
     infoForum: [],
     stateProcess: 0,
+    linkProccess: 0,
     infoRPl: [],
     evidences: [],
+    informerInfo: [],
   },
   getters: {},
   mutations: {
@@ -34,6 +36,12 @@ export default {
     },
     setEvidences: (state, evidences) => {
       state.evidences = evidences;
+    },
+    setLinkProccess: (state, linkProccess) => {
+      state.linkProccess = linkProccess;
+    }, 
+    setInformerInfo: (state, informerInfo) => {
+      state.informerInfo = informerInfo;
     },
   },
   actions: {    
@@ -210,6 +218,66 @@ export default {
       let id = data[0];
       let params = data[1];
       let response = await ApiPermisos.sendRequestBP(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    // Carga toda la información del rol informador
+    actGetInformerInfo: async ({
+      commit
+    }, email) => {
+        let response = await ApiPermisos.getInformerInfo(email);
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setInformerInfo', response);
+        }
+        return true;
+    },
+
+    // Borra archivo del foro
+    actDeleteFileForum: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.deleteFileForum(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    // Borra archivo evidencia DP
+    actDeleteFileEvidence: async ({
+      commit
+    }, id) => {      
+      let response = await ApiPermisos.deleteFileEvidence(id);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },
+
+    // Actualiza el estado de Foro
+    actPutStatusForum: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.putStatusForum(id,params);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
