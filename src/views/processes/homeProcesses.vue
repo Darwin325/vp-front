@@ -383,7 +383,7 @@
         </div>
         <div class="col-md-6 pt-3 border-left">
           <div class="tab">Reporte</div>
-          <Editor :edit="edit"></Editor>
+          <Editor></Editor>
         </div>
         <!-- .col -->
       </div>
