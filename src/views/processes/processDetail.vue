@@ -239,7 +239,13 @@
                                           class="icon icon-descargar mx-2"
                                         ></span>
                                       </a>
-                                      <a :href="serverPath + '/api/v1/proceReports/file/download?file=' + evidence.file">
+                                      <a
+                                        :href="
+                                          serverPath +
+                                          '/api/v1/proceReports/file/download?file=' +
+                                          evidence.file
+                                        "
+                                      >
                                         <span
                                           class="icon icon-eye-2 mx-2"
                                         ></span>
@@ -315,10 +321,7 @@
                                     <a
                                       class="link"
                                       @click="
-                                        redirectToProcess(
-                                          report.id,
-                                          employee.id
-                                        )
+                                        redirectToProcess(report.id, employee)
                                       "
                                       ><span class="icon icon-table mx-1"></span
                                       >{{ employee.general_state.value }}</a
@@ -561,10 +564,12 @@ export default {
       }
     },
     redirectToProcess(report, process) {
-      if (this.user.core_role_id == "2") {
-        this.$router.push("/process/" + report + "/" + process);
+      if (this.user.core_role_id == "2" && process.proce_state_id == 1) {
+        this.$router.push("/process/" + report + "/" + process.id);
+      } else if (this.user.core_role_id != "2" && process.proce_state_id > 1) {
+        this.$router.push("/process/" + report + "/" + process.id);
       } else {
-        console.log(this.report);
+        return false;
       }
     },
     async saveReqEvidence() {
