@@ -564,7 +564,7 @@ export default {
       }
     },
     redirectToProcess(report, process) {
-      if (this.user.core_role_id == "2" && process.proce_state_id == 1) {
+      if (this.user.core_role_id == "2") {
         this.$router.push("/process/" + report + "/" + process.id);
       } else if (this.user.core_role_id != "2" && process.proce_state_id > 1) {
         this.$router.push("/process/" + report + "/" + process.id);
