@@ -865,25 +865,31 @@
 
         </div>
         <div class="col-md-6 pt-3 border-left">
-          <div v-if="process.status == 3">
+          <div>
             <div class="row">
               <div class="col-md-4">
                 <h3>
-                  Entrevista
+                  {{ employee.proce_state.name }}
                 </h3>
               </div>
               <div class="col-md-8 text-right">
-                <p>Última actualización: 9 de Noviembre, 2020</p>
+                <p>Última actualización: {{ employee.updated_at }}</p>
               </div>
             </div>
-            <div class="get-opinion" v-if="user.core_role_id == '2'">
-              <label class="w-100">
-                <table class="w-100">
+            <div class="get-opinion m-0 p-0 mb-3" v-if="user.core_role_id == '2' || user.core_role_id == '4'">
+              <label class="w-100 m-0 p-0">
+                <table class="w-100 m-0 p-0">
                   <tr>
-                    <td>
-                      <input type="checkbox" v-if="laborRelation == null" id="laborRelations" @change="laborRelationsAdd()">
-                      <span v-else class="mr-4"></span>
-                      Solicitar asesoría de relaciones laborales:
+                    <td v-if="process.status == 2 || process.status == 3">
+                      <div v-if="user.core_role_id == '2'">
+                        <input type="checkbox" v-if="laborRelation == null" id="laborRelations" @change="laborRelationsAdd()">
+                        <span v-else class="mr-4"></span>
+                        Solicitar asesoría de relaciones laborales:
+                      </div>
+                      <div v-else-if="laborRelation != null">
+                        <span class="mr-4"></span>
+                        El Business Partner solicitó tu asesoría con la entrevista
+                      </div>
                     </td>
                     <td class="text-center">
                       <span v-if="laborRelation != null">
@@ -893,7 +899,7 @@
                       </span>
                     </td>
                     <td class="text-right">
-                      <div v-if="laborRelation != null">
+                      <div>
                          <b-dropdown size="lg" right variant="link" toggle-class="text-decoration-none" no-caret>
                           <template #button-content>
                             <span class="icon icon-table mx-1 mr-2 font-size-16px"></span>
@@ -901,9 +907,9 @@
                           <b-dropdown-text>
                             <h3>Comentarios</h3>
                           </b-dropdown-text>
-                          <b-dropdown-text>
+                          <b-dropdown-text> 
                             <div class="dropdown-comment-content" >
-                              <div v-for="lcomment in laborRelation.proce_comments" :key="lcomment.id">
+                              <div v-for="lcomment in employee.proce_comments" :key="lcomment.id">
                                 <table width="300">
                                   <tr class="font-size-12px text-blue">
                                     <td>
@@ -1099,9 +1105,14 @@ export default {
     laborRelationsCommentAdd(){
       if(this.laborMessage != ""){
       
+        let proce_labor_relation_id = '';
+        if(this.laborRelation != null){
+          proce_labor_relation_id = this.laborRelation.id;
+        }
         this.actAddLaborRelationsComment({
           text: this.laborMessage,
-          proce_labor_relation_id: this.laborRelation.id
+          proce_employee_id: this.employee.id,
+          proce_labor_relation_id: proce_labor_relation_id,
         }) .then(() =>{
           this.laborMessage = "";
         });

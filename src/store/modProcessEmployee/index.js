@@ -29,6 +29,7 @@ export default {
       proce_citations: [],
       proce_labor_relations: [],
       proce_diligences: [],
+      proce_comments: [],
     },
   },
   getters: {
