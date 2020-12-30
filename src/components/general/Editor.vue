@@ -36,7 +36,8 @@ export default {
       type: String,
       required: false,
       default: "col-md-12",
-    },
+    }
+    
   },
   data() {
     return {
@@ -48,9 +49,11 @@ export default {
     };
   },
   mounted() {},
+  updated(){
+  },
   computed: {
     ...mapState("modProcessEmployee", ["process"]),
-  },
+  },  
   methods: {
     ...mapActions("modProcessEmployee", ["actGeneratePDF"]),
     async download() {

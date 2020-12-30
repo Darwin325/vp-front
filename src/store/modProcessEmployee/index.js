@@ -11,8 +11,8 @@ export default {
       penaltyRecord: null,  // 0 or null
       resource: null,  // 0 or null
       resourceResponse: null,// 0 or null
-      editorData:
-        '<p><u>Comienza a escribir aquí tu reporte disciplinario</u></p>',
+      //editorData:'<p>Coordinador: <span id="coordinator"></span></p>',
+      editorData: '<p>Coordinador: $coordinator</p>',
       file: '',
 
     },
@@ -78,6 +78,18 @@ export default {
     },
     setFile: (state, file) => {
       state.process.file = file;
+    },
+    setEditorData: (state, obj) => {
+      let editorData = state.process.editorData;
+      state.process.editorData = editorData.replace("$" + obj.key, obj.value);
+      //htmlObject.innerHTML = s;
+      //var dom = document.createElement('div');
+      //dom.innerHTML = state.process.editorData;
+
+      //let content = state.process.editorData.innerHTML;
+      //console.log(document.querySelector(obj.key));
+      //dom.querySelector(obj.key).innerHTML = obj.value;
+      //state.process.editorData = dom;
     },
   },
   actions: {

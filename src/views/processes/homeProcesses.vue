@@ -383,7 +383,7 @@
         </div>
         <div class="col-md-6 pt-3 border-left">
           <div class="tab">Reporte</div>
-          <Editor></Editor>
+          <Editor :edit="edit"></Editor>
         </div>
         <!-- .col -->
       </div>
@@ -397,7 +397,7 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import Editor from "@/components/general/Editor.vue";
-import { mapState, mapActions } from "vuex";
+import { mapState, mapActions, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 //import HeadingUser from "@/components/user/HeadingUser.vue";
 
@@ -475,6 +475,7 @@ export default {
   },
 
   methods: {
+    ...mapMutations("modProcessEmployee", ["setEditorData"]),
     ...mapActions("modCore", ["actUser", "actBP"]),
     ...mapActions("modProcesses", [
       "actEmployeesByCoordinator",
@@ -507,6 +508,7 @@ export default {
         (employee) => employee.name === event
       );
       this.report.coordinator = employee.id;
+      this.setEditorData({key:"coordinator", value: employee.name});
       await this.getEmployees(employee.sharp_id);
     },
     async sendReport() {

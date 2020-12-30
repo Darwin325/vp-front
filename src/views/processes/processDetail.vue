@@ -369,9 +369,11 @@
                                   <input
                                     class="form-check-input"
                                     type="radio"
-                                    :name="'radioOption1' + employee.id"
+                                    :name="'radioOption' + employee.id"
                                     :id="'radioOption1' + employee.id"
                                     value="1"
+                                    :checked="employee.summon == 1"
+                                    :disabled="employee.summon"
                                     @change="
                                       updateProcess2(employee.id, $event)
                                     "
@@ -386,9 +388,11 @@
                                   <input
                                     class="form-check-input"
                                     type="radio"
-                                    :name="'radioOption2' + employee.id"
+                                    :name="'radioOption' + employee.id"
                                     :id="'radioOption2' + employee.id"
                                     value="0"
+                                    :checked="employee.summon == 0"
+                                    :disabled="employee.summon"
                                     @change="
                                       updateProcess2(employee.id, $event)
                                     "
@@ -569,6 +573,7 @@ export default {
           proce_report_id: this.report.id,
           text: this.reqEvidence,
         });
+        this.reqEvidence = "";
       }
       //console.log(this.report);
       return true;
