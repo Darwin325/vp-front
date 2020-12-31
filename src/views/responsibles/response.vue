@@ -21,6 +21,7 @@
                       v-model="type" name="type" value="final" class="custom-control-input"
                       checked
                       required
+                      :disabled="canEdit ? '' : disabled"
                       >
                     <label class="custom-control-label p1" value="final" for="rta1">Respuesta final</label>
                   </div>
@@ -28,6 +29,7 @@
                     <input type="radio" id="rta2" 
                     v-model="type" name="type" value="provisional" class="custom-control-input"
                     required
+                    :disabled="canEdit ? '' : disabled"
                     >
                     <label class="custom-control-label p1" value="provisional" for="rta2">Respuesta provisional</label>
                   </div>
@@ -42,6 +44,7 @@
                     <textarea class="form-control" id="textarea1"
                       v-model="body" rows="2" placeholder="Escribe el mensaje que acompañará la respuesta al derecho de petición..."
                       required
+                      :disabled="canEdit ? '' : disabled"
                       >
                     </textarea>
                   </div>
@@ -58,7 +61,9 @@
                       :options="opcionSocieties" 
                       size="lg" 
                       class="mt-0"
-                      required                      
+                      @change="setImages"
+                      required
+                      :disabled="canEdit ? '' : disabled"
                       >
                     </b-form-select>
                   </div>
@@ -97,16 +102,26 @@
                   <p class="p1"><b>Enviar a</b></p>
                 </div>
                 <div class="col-6 text-left">
-                  <input v-model="para" type="mail" class="form-control" required>
+                  <input 
+                    v-model="para" 
+                    type="mail" 
+                    class="form-control" 
+                    required
+                    :disabled="canEdit ? '' : disabled">
                 </div>
                 <!--div class="col-3 text-left" style="text-decoration: underline;">
                   <p class="p1">Ver historial</p>
                 </div-->
               </div>
-              <div class="col-sm-12 mt-4 mb-0 text-center">
-                <button type="submit" class="btn btn-outline-light">
-                  <p class="p1" style="text-decoration: underline;">Enviar</p>
-                </button>
+              <div class="col-sm-12 mt-4 mb-0 text-center" v-show="canEdit != 1">
+                <div v-if="!loading">
+                  <button type="submit" class="btn btn-outline-light">
+                    <p class="p1" style="text-decoration: underline;">Enviar</p>
+                  </button>
+                </div>
+                <div v-else-if="loading" class="spinner-border" role="status">
+                  <span class="sr-only">Loading...</span>
+                </div>
               </div>
             </form>
           </b-card-body>                            
@@ -177,13 +192,19 @@ export default {
 
       society: '',
       opcionSocieties: [],
+
+      canEdit: '',
       
     };
   },
   beforeMount() {
-    /*this.actGetInfoRP(this.$route.params.id).then(() =>{
-      this.infoRPl = this.infoRP.data;
-    });*/
+    this.canEdit = '';
+    this.actGetInfoRP(this.$route.params.id).then(() =>{
+      this.setInfoRPl(this.infoRP.data);
+      if(this.infoRPl.status == 'closing' || this.infoRPl.status == 'closed'){
+        this.canEdit = 1;
+      }
+    });
 
     this.actGetfiles(this.$route.params.id);
 
@@ -204,7 +225,10 @@ export default {
       "files",
       "stateProcess",
       "infoRPl",
-      "linkProccess"
+      "linkProccess",
+      "headerLetter",
+      "footerLetter",
+      "loading"
     ]),    
 
     /*diffDate: function(){
@@ -228,6 +252,8 @@ export default {
       "setStateProcess",
       "setInfoRPl",
       "setLinkProccess",
+      "setHeader",
+      "setFooter",
       ]),
 
     saveResponse(){
@@ -246,9 +272,13 @@ export default {
       this.actSendResponse(data).then(() =>{
             this.actGetInfoRP(this.$route.params.id).then(() =>{
               this.setInfoRPl(this.infoRP.data);
-              this.setStateProcess(3);
-              this.setLinkProccess(3);
-              //this.showModal("La respuesta para el derecho de petición se envio correctamente",0);
+              if(this.type == 'final'){
+                this.setStateProcess(3);
+                this.setLinkProccess(3);
+              }
+              else{
+                this.showModal("Se envio correctamente la respuesta provisional",0);
+              }              
             });            
           }).catch((response) => {
             this.error.flag = true;
@@ -267,6 +297,15 @@ export default {
       const dato = document.querySelector('#fileDocu');
       this.nameFile = dato.files[0].name;
       //alert(this.header_img)
+    },
+
+    setImages(){
+      this.societies.data.forEach(r => {
+        if(r.id == this.society){
+          this.setHeader(r.header_img);
+          this.setFooter(r.footer_img);
+        }        
+      });
     },
     
     showModal(msj,flag) {

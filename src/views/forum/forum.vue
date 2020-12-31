@@ -1,9 +1,27 @@
 <template>
   <div id="page-forum" class="d-flex">
     <div v-if="user!=''">
-    <MainBarMenu />
+      <MainBarMenu />      
     </div>
-    <div class="layout-content container-fluid">      
+    <div class="layout-content container-fluid">
+      <div class="row">
+        <div class="col-12 pt-1" align="left">
+          <div v-if="user!=''">
+            <router-link :to='"/rightPetition/"+this.$route.params.id'>
+              <b-button variant="light">
+                &lt;&lt;&lt;--- Volver atras
+              </b-button>
+            </router-link>
+          </div>
+          <div v-else>
+            <router-link :to='"/informer/"+this.$route.params.email'>
+              <b-button variant="light">
+                &lt;&lt;&lt;--- Volver atras
+              </b-button>
+            </router-link>
+          </div>
+        </div>
+      </div>
       <div class="page-forum">
         <div class="row mb-md-0 mb-0 mt-3 ml-4">
           <div class="col-10 text-left">
@@ -144,7 +162,7 @@
                                       @change="fileSelected"
                                       multiple
                                       required
-                                    />
+                                    />                                    
                                     <p class="p1">+Subir archivos</p>
                                     <!--img src="@/assets/images/settler/uploadFile.jpg" /-->
                                   </div>
@@ -288,7 +306,12 @@
                                       @change="Sendfile(row.id)"
                                       required
                                     />
-                                    <p class="p3" align="right">+Subir archivo</p>
+                                    <div v-if="!loading">
+                                      <p class="p3" align="right">+Subir archivo</p>
+                                    </div>
+                                    <div v-else-if="loading" class="spinner-border" role="status">
+                                      <span class="sr-only">Loading...</span>
+                                    </div>
                                     <!--img src="@/assets/images/settler/uploadFile.jpg" /-->
                                   </div>
                                 </div>
@@ -389,6 +412,7 @@ export default {
     ...mapState("modRightPetition", [
       "infoForum",
       "informerInfo",
+      "loading"
     ]),
     
   },

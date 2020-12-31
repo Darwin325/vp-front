@@ -7,7 +7,7 @@
           <p class="button1">4. Evidencia de cierre</p>
         </b-card-header>
         <b-card-body>
-          <div class="row mt-3" v-if="this.user.core_role_id==8">
+          <div class="row mt-3" v-if="this.user.core_role_id==8 && stateRP!=true">
             <div class="col-3 text-right">
               <p class="p1"><b>Solicitar evidencia</b></p>
             </div>
@@ -45,13 +45,15 @@
                       <th><p class="p1">{{index+1}}</p></th>
                       <th><p class="p1">{{row.name}}</p></th>
                       <th>
-                        <button 
-                          type="button" 
-                          class="btn btn-light"
-                          v-on:click="deleteEvidence(row.id)"
-                          >
-                          <img src="@/assets/images/icons/trash.svg" />
-                        </button>
+                        <div v-if="stateRP!=true">
+                          <button 
+                            type="button" 
+                            class="btn btn-light"
+                            v-on:click="deleteEvidence(row.id)"
+                            >
+                            <img src="@/assets/images/icons/trash.svg" />
+                          </button>
+                        </div>
                       </th>
                     </tr>
                   </tbody>
@@ -59,17 +61,22 @@
               </span>
             </div>
             <div class="col-4 text-left file-upload-img">
-              <!--div-->
+              <div v-if="stateRP!=true">
                 <input 
                   type="file"
                   id="fileDocu"
                   @change="fileSelected"
                   multiple
                 />
-                <span>
-                  <img height="50px" width="120px" src="@/assets/images/settler/uploadFile2.jpg" />
-                </span>
-              <!--/div-->
+                <div v-if="!loading">
+                  <span>
+                    <img height="50px" width="120px" src="@/assets/images/settler/uploadFile2.jpg" />
+                  </span>
+                </div>
+                <div v-else-if="loading" class="spinner-border" role="status">
+                  <span class="sr-only">Loading...</span>
+                </div>
+              </div>
             </div>
           </div>
           <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id==8">
@@ -174,6 +181,7 @@ export default {
       "infoRPl",
       "stateProcess",
       "linkProccess",
+      "loading",
     ]),
     ...mapState("modRequest",[
       "bps",
