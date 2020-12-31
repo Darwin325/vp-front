@@ -118,7 +118,8 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td valign="top">
-                            <p>Solicitar evidencia adicional</p>
+                            <p v-if="user.core_role_id == '2' || user.core_role_id == '4'">Solicitar evidencia adicional</p>
+                            <p v-else>Mensajes business partner</p>
                             <small
                               class="link-history"
                               @click="$bvModal.show('modalHistory')"
@@ -186,8 +187,8 @@
                                 v-model="reqEvidence"
                               ></textarea>
                             </div>
-                            <small
-                              >Coordinador:
+                            <small v-if="user.core_role_id == '2' || user.core_role_id == '4'">
+                              Coordinador:
                               {{ report.coordinator_detail.name }}</small
                             >
                             <button
@@ -195,7 +196,7 @@
                               @click="saveReqEvidence"
                               :disabled="reqEvidence == ''"
                             >
-                              Solicitar
+                              Enviar
                             </button>
                           </td>
                         </tr>
@@ -566,7 +567,7 @@ export default {
     redirectToProcess(report, process) {
       if (this.user.core_role_id == "2") {
         this.$router.push("/process/" + report + "/" + process.id);
-      } else if (this.user.core_role_id != "2" && process.proce_state_id > 1) {
+      } else if (process.proce_state_id > 1) {
         this.$router.push("/process/" + report + "/" + process.id);
       } else {
         return false;

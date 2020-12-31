@@ -71,7 +71,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-1>
                     <span class="mx-4" v-if="user.core_role_id != '2'"></span>
-                    <span class="icon icon-circle-check mx-4 icon-orange" v-else-if="employee.proce_citations.length == 0 || citation.reschedule == true"></span>
+                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else-if="employee.proce_citations.length == 0 || citation.reschedule == true"></span>
                     <span class="icon icon-circle-check mx-4 icon-green" v-else></span>
                     Datos generales de la citación
                   </b-button>
@@ -183,8 +183,8 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
                     <span class="mx-4" v-if="user.core_role_id != '2'"></span>
-                    <span class="icon icon-table mx-4 icon-orange" v-else-if="employee.proce_citations[employee.proce_citations.length -1].evidence == null"></span>
-                    <span class="icon icon-table mx-4 icon-green" v-else></span>
+                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else-if="employee.proce_citations[employee.proce_citations.length -1].evidence == null"></span>
+                    <span class="icon icon-circle-check mx-4 icon-green" v-else></span>
                     Evidencia de entrega de la citación
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -273,7 +273,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-3>
                     <span class="mx-4" v-if="employee.proce_diligences.length > 0"></span>
-                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else></span>
                       Acta de descargos firmada
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -342,7 +342,7 @@
                                     <div class="col-md-6">
                                       <div class="p-3">
                                         <div class="input-file-2 text-gray font-size-12px" >
-                                          Arrastra el acta de la diligencia o haz** <span class="text-blue">click aquí</span>.
+                                          Arrastra el acta de la diligencia o haz <span class="text-blue">click aquí</span>.
                                           <input type="file" id="diligenceAdd" @change="diligenceAdd()">
                                         </div>
                                       </div>
@@ -365,7 +365,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-4>
                     <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.proce_penalty_id != null"></span>
-                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else></span>
                       Sanción
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -407,7 +407,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-5>
                     <span class="icon icon-circle-check  mx-4 icon-green" v-if="employee.proce_penalties_evidence.length > 0"></span>
-                    <span class="icon icon-circle-check  mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-clock  mx-4 icon-orange" v-else></span>
                       Evidencia de entrega de la sanción
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -437,7 +437,7 @@
                                     <td>
                                       <a href="">
                                           <span class="icon icon-table mx-1"></span>
-                                          {{ item.evidence_name }}
+                                          {{ item.name }}
                                         </a>
                                     </td>
                                     <td>
@@ -499,7 +499,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-6>
                     <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.appeal != null"></span>
-                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else></span>
                       <span v-if="user.core_role_id == '2'">
                         Cargar apelación
                       </span>
@@ -596,7 +596,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-7>
                     <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.appeal_response != null"></span>
-                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else></span>
                       Entrega de respuesta
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -688,7 +688,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-8>
                     <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.review != null"></span>
-                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else></span>
                       Cargar revisión
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -780,7 +780,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-9>
                     <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.review_response != null"></span>
-                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else></span>
                       Cargar respuesta firmada
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -893,7 +893,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-10>
                     <span class="icon icon-circle-check mx-4 icon-green" v-if="employee.closure != null"></span>
-                    <span class="icon icon-circle-check mx-4 icon-orange" v-else></span>
+                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else></span>
                       Ejecución de sanción firmada
                     <i class="fa fa-plus-square"></i>
                   </b-button>
@@ -1032,12 +1032,12 @@
                       </div>
                       <div v-else-if="laborRelation != null">
                         <span class="mr-4"></span>
-                        El Business Partner solicitó tu asesoría con la entrevista
+                        El Business Partner solicitó tu asesoría 
                       </div>
                     </td>
                     <td class="text-center">
                       <span v-if="laborRelation != null">
-                        <span class="icon icon-circle-check  mx-1 mr-2 icon-orange" v-if="laborRelation.state_desc.id == 41"></span>
+                        <span class="icon icon-circle-clock  mx-1 mr-2 icon-orange" v-if="laborRelation.state_desc.id == 41"></span>
                         <span class="icon icon-circle-check  mx-1 mr-2 icon-green" v-else></span>
                         {{ laborRelation.state_desc.value || '' }}
                       </span>
@@ -1057,10 +1057,20 @@
                                 <table width="300">
                                   <tr class="font-size-12px text-blue">
                                     <td>
-                                      {{ lcomment.core_employee.name }}
+                                      <span v-if="lcomment.core_employee.core_role.id != '4'">
+                                        {{ lcomment.core_employee.name }}
+                                      </span>
+                                      <strong class="text-orange" v-else>
+                                        {{ lcomment.core_employee.name }}
+                                      </strong>
                                     </td>
                                     <td class="text-right text-gray">
-                                      {{ lcomment.created_at }}
+                                      <span v-if="lcomment.core_employee.core_role.id != '4'">
+                                        {{ lcomment.created_at }}
+                                      </span>
+                                      <strong class="text-orange" v-else>
+                                        {{ lcomment.created_at }}
+                                      </strong>
                                     </td>
                                   </tr>
                                 </table>

@@ -25,7 +25,7 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr class="">
-                          <td>
+                          <td valign="top">
                             <span v-if="user.core_role_id != '2'"
                               >Business Partner</span
                             ><span v-else>Coordinador</span>
