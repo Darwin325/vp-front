@@ -233,7 +233,7 @@ export default {
       data[0] = this.$route.params.id;
       data[1] = {
         "business_partner_id": this.bp
-      }
+      }     
 
       this.actSendRequestBP(data).then(() =>{
         this.showModal("Se envio correctame la notificación de solicitud de evidencia",0);
@@ -245,12 +245,9 @@ export default {
       var data = [];
 
       data[0] = this.$route.params.id;
-      data[1] = {
-        'close_request': (this.stateRP == true) ? 1 : 0
-      };
-
-      //this.setStateProcess(4);
-      //alert(JSON.stringify(data));
+      var formData = new FormData();
+      formData.append("close_request", (this.stateRP == true) ? 1 : 0);
+      data[1] = formData;
 
       this.actSaveEvidenceRP(data).then(() =>{
         this.actGetInfoRP(this.$route.params.id).then(() =>{
@@ -258,7 +255,6 @@ export default {
           if(this.stateRP == true){
             this.setStateProcess(4);
             this.setLinkProccess(4);
-            //this.showModal("El Derecho de Peticion se cerró con exito",0);
           }
           else{
             this.setStateProcess(3);

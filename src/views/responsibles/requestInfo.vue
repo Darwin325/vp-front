@@ -185,7 +185,7 @@ export default {
     this.canEdit = '';
     this.actGetInfoRP(this.$route.params.id).then(() =>{
       this.setInfoRPl(this.infoRP.data);
-      if(this.infoRPl.status == 'closing' || this.infoRPl.status == 'closed'){
+      if(this.infoRPl.status == 'closed'){
         this.canEdit = 1;
       }
     });
