@@ -13,6 +13,10 @@ export default {
     infoRPl: [],
     evidences: [],
     informerInfo: [],
+    loading: false,
+    headerLetter: '',
+    footerLetter: '',
+    dashboard: [],
   },
   getters: {},
   mutations: {
@@ -42,6 +46,18 @@ export default {
     }, 
     setInformerInfo: (state, informerInfo) => {
       state.informerInfo = informerInfo;
+    },
+    setLoading: (state, loading) => {
+      state.loading = loading;
+    },
+    setHeader: (state, headerLetter) => {
+      state.headerLetter = headerLetter;
+    },
+    setFooter: (state, footerLetter) => {
+      state.footerLetter = footerLetter;
+    },
+    setDashboard: (state, dashboard) => {
+      state.dashboard = dashboard;
     },
   },
   actions: {    
@@ -125,7 +141,9 @@ export default {
     }, data) => {
       let id = data[0];
       let params = data[1];
+      commit('setLoading', true);
       let response = await ApiPermisos.sendResponse(id,params);
+      commit('setLoading', false);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
@@ -171,7 +189,9 @@ export default {
     }, data) => {
       let id = data[0];
       let params = data[1];
+      commit('setLoading', true);
       let response = await ApiPermisos.sendFilesForum(id,params);
+      commit('setLoading', false);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
@@ -201,7 +221,9 @@ export default {
     }, data) => {
       let id = data[0];
       let params = data[1];
+      commit('setLoading', true);
       let response = await ApiPermisos.saveEvidenceRP(id,params);
+      commit('setLoading', false);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
@@ -247,7 +269,9 @@ export default {
     }, data) => {
       let id = data[0];
       let params = data[1];
+      commit('setLoading', true);
       let response = await ApiPermisos.deleteFileForum(id,params);
+      commit('setLoading', false);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
@@ -260,8 +284,10 @@ export default {
     // Borra archivo evidencia DP
     actDeleteFileEvidence: async ({
       commit
-    }, id) => {      
+    }, id) => {
+      commit('setLoading', true);
       let response = await ApiPermisos.deleteFileEvidence(id);
+      commit('setLoading', false);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
@@ -285,6 +311,20 @@ export default {
       else{
         return response;
       }
+    },
+
+    // Carga informacion del Dashboard
+    actGetDashboardRP: async ({
+      commit
+    }, year) => {
+        let response = await ApiPermisos.getDashboardRP(year);
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setDashboard', response);
+        }
+        return true;
     },
     
   },

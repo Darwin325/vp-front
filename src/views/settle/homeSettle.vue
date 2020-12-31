@@ -59,11 +59,16 @@
                   </b-form-select>
                 </div>
                 <div class="mt-5" align="center">
-                  <button 
-                    type="submit" 
-                    class="btn btn-block btn-darkblue-1">
-                      Cargar
-                  </button>
+                  <div v-if="!loading">
+                    <button 
+                      type="submit" 
+                      class="btn btn-block btn-darkblue-1">
+                        Cargar
+                    </button>
+                  </div>
+                  <div v-else-if="loading" class="spinner-border" role="status">
+                    <span class="sr-only">Loading...</span>
+                  </div>
                 </div>
                 <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
               </form>
@@ -251,7 +256,11 @@ export default {
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modSettle", ["categories","rightPetition"]),
+    ...mapState("modSettle", [
+      "categories",
+      "rightPetition",
+      "loading"
+      ]),
 
     countAllDemands() {
       return this.datatable.rows.length;
@@ -299,6 +308,11 @@ export default {
             this.datatable.rows = [];
             this.loadRows();
           });
+          this.nameFile = '';
+          this.numSettled = '';
+          this.subctgoria = '';
+          this.ctgoria = '';
+
           this.showModal("El derecho de petición se registró correctamente",0);
         }).catch((response) => {
           this.error.flag = true;

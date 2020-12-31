@@ -42,7 +42,10 @@
               <p class="p1">{{this.infoRPl.forum.participants.length}} Colaboradores en el foro</p>
             </div>                                
             <div v-show="addUserForm==0" class="col-12 mt-0 mb-0 text-right" style="text-decoration: underline;">
-              <button type="button" class="btn btn-outline-light" v-on:click="addUserForm = 1">
+              <button v-show="canEdit != 1"
+                type="button" class="btn btn-outline-light" 
+                v-on:click="addUserForm = 1"
+                :readonly="canEdit ? '' : disabled">
                 <p class="p1"><b>+ Añadir participante</b></p>
               </button>
             </div>
@@ -59,7 +62,8 @@
                   <div class="col-8 mt-0 mb-0 text-left">
                     <input type="email" 
                       v-model="email" class="form-control"
-                      required>
+                      required
+                      :readonly="canEdit ? '' : disabled">
                   </div>
                 </div>
                 <div class="row">
@@ -69,15 +73,17 @@
                   <div class="col-4 pl-0 mt-0 mb-0 text-left">                    
                     <input type="text" 
                       v-model="nameUser" class="form-control"
-                      required>
+                      required
+                      :readonly="canEdit ? '' : disabled">
                   </div>
                   <div class="col-2 pl-0 mt-0 mb-0 text-right">
                     <p class="p1"><b>Cargo</b></p>
                   </div>
                   <div class="col-4 pl-0 mt-0 mb-0 text-left">
                     <input type="text" 
-                      v-model="namePosition" class="form-control" 
-                      required>
+                      v-model="namePosition" class="form-control"
+                      :readonly="canEdit ? '' : disabled"
+                      >
                   </div>
                 </div>
                 <div class="row">
@@ -94,7 +100,10 @@
                 </div>
                 <div class="row">
                   <div class="col-12 mt-0 mb-0 text-right"  style="text-decoration: underline;">
-                    <button type="submit" class="btn btn-outline-light">
+                    <button 
+                      type="submit" 
+                      class="btn btn-outline-light"
+                      :readonly="canEdit ? '' : disabled">
                       <p class="p1"><b>+Invitar al foro</b></p>
                     </button>
                   </div>
@@ -102,10 +111,11 @@
               </form>
             </div>
 
-            <div class="col-12 mt-0 mb-0 text-center" style="text-decoration: underline;">
+            <div class="col-12 mt-0 mb-0 text-center" style="text-decoration: underline;"  v-show="canEdit != 1">
               <router-link :to='"/forum/"+this.$route.params.id+"/"+this.infoRPl.forum.id+"/"+this.infoRPl.forum.participants[0].email'>
                 <button type="button" 
-                  class="btn btn-outline-secondary rounded-pill">
+                  class="btn btn-outline-secondary rounded-pill"
+                  :readonly="canEdit ? '' : disabled">
                   Ver foro de información
                 </button>
               </router-link>
@@ -167,14 +177,18 @@ export default {
       },
       msjModal: "",
       flagPath: false,
-      //infoRPl: [],
       addUserForm: 0,
-    };
+      canEdit: '',
+    };    
   },
   beforeMount() {
-    /*this.actGetInfoRP(this.$route.params.id).then(() =>{
-      this.infoRPl = this.infoRP.data;
-    });*/
+    this.canEdit = '';
+    this.actGetInfoRP(this.$route.params.id).then(() =>{
+      this.setInfoRPl(this.infoRP.data);
+      if(this.infoRPl.status == 'closing' || this.infoRPl.status == 'closed'){
+        this.canEdit = 1;
+      }
+    });
     
   },
   computed: {
@@ -182,15 +196,7 @@ export default {
     ...mapState("modRightPetition", [
       "infoRP",
       "infoRPl",
-    ]),    
-
-    /*diffDate: function(){
-      let currentDay = new Date();
-      let fechaInitial = new Date(this.infoRPl.created_at);
-      fechaInitial.setDate(fechaInitial.getDate() + 15);
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },*/
+    ]),
   },
   methods:{
     ...mapActions("modRightPetition", [
