@@ -30,6 +30,8 @@ import AllDemands from '../views/demands/AllDemands.vue'
  * Dashboard 
  */
 import Dashboard from '../views/dashboard/Dashboard.vue'
+import DashboardPermisos from '../views/dashboard/DashboardPermisos.vue'
+import DashboardDerechos from '../views/dashboard/DashboardDerechos.vue'
 
 /**
  * Letter 
@@ -153,6 +155,16 @@ const routes = [
     path: '/dashboard',
     name: 'Dashboard',
     component: Dashboard
+  },
+  {
+    path: '/dashboardPermisos',
+    name: 'dashboardPermisos',
+    component: DashboardPermisos
+  },
+  {
+    path: '/dashboardDerechos',
+    name: 'DashboardDerechos',
+    component: DashboardDerechos
   },
 
   /**

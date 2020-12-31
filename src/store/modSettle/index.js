@@ -6,6 +6,7 @@ export default {
     errorMsj: '',
     categories: [],
     rightPetition: [],
+    loading: false,
   },
   getters: {},
   mutations: {
@@ -14,6 +15,9 @@ export default {
     },
     setRightPetition: (state, rightPetition) => {
       state.rightPetition = rightPetition;
+    },
+    setLoading: (state, loading) => {
+      state.loading = loading;
     },
   },
   actions: {    
@@ -34,8 +38,10 @@ export default {
     // Guarda un derecho de petición
     actSaveRightPetition: async ({
       commit
-    }, data) => {      
+    }, data) => {
+      commit('setLoading', true);
       let response = await ApiPermisos.saveRightPetition(data);
+      commit('setLoading', false);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;

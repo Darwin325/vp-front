@@ -21,6 +21,7 @@
                   :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
                   placeholder="AAAA-DD-MM"
                   required
+                  :readonly="canEdit ? '' : disabled"
                   >
                 </b-form-datepicker>
               </div>
@@ -30,7 +31,8 @@
                 <input type="text" 
                   v-model="nombreSol"
                   required class="form-control" id="inputName" 
-                  placeholder="Escribe el nombre del solicitante">
+                  placeholder="Escribe el nombre del solicitante"
+                  :disabled="canEdit ? '' : disabled">
               </div>
               <label for="inputPassword" class="col-sm-4 col-form-label p1 text-right mt-2">
                 <b>ID solicitante*</b></label>
@@ -38,7 +40,8 @@
                 <input type="number" 
                   v-model="idSol"
                   required class="form-control" id="inputPassword" 
-                  placeholder="Escribe el nit o cédula del solicitante">
+                  placeholder="Escribe el nit o cédula del solicitante"
+                  :disabled="canEdit ? '' : disabled">
               </div>
               <label for="inputBene" class="col-sm-4 col-form-label p1 text-right mt-1">
                 <b>Beneficiario de la petición</b></label>
@@ -46,7 +49,8 @@
                 <input type="text" 
                   v-model="Bene"
                   class="form-control" id="inputBene" 
-                  placeholder="Escribe el nombre del beneficiario">
+                  placeholder="Escribe el nombre del beneficiario"
+                  :disabled="canEdit ? '' : disabled">
               </div>
               <label for="inputIdBene" class="col-sm-4 col-form-label p1 text-right mt-1">
                 <b>ID Beneficiario</b></label>
@@ -54,7 +58,8 @@
                 <input type="number" 
                   v-model="idBene"
                   class="form-control" id="inputIdBene" 
-                  placeholder="Escribe el nombre del beneficiario">
+                  placeholder="Escribe el nombre del beneficiario"
+                  :disabled="canEdit ? '' : disabled">
               </div>
               <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
                 <b>Categoría</b></label>
@@ -65,6 +70,7 @@
                   size="lg" 
                   class="mt-0"
                   @change="subcategorias"
+                  :disabled="canEdit ? '' : disabled"
                   >
                 </b-form-select>
               </div>
@@ -78,6 +84,7 @@
                   class="mt-0"
                   @change="subresponsables"
                   required
+                  :disabled="canEdit ? '' : disabled"
                   >
                 </b-form-select>
               </div>
@@ -88,6 +95,7 @@
                   :options="opcionSubresponsable" 
                   size="lg" 
                   class="mt-0"
+                  :disabled="canEdit ? '' : disabled"
                   >
                 </b-form-select>
               </div>
@@ -97,10 +105,14 @@
                 <textarea 
                   v-model="descripcion"  
                   class="form-control" 
-                  id="inputDes" rows="3" required></textarea>
+                  id="inputDes" rows="3" required
+                  :disabled="canEdit ? '' : disabled"></textarea>
               </div>
               <div class="col-sm-12 mt-4 mb-0 text-center" v-if="this.infoRPl.status == 'open'">
-                <button type="submit" class="btn btn-outline-light">
+                <button 
+                  type="submit" 
+                  class="btn btn-outline-light"
+                  :disabled="canEdit ? '' : disabled">
                   <p class="p1" style="text-decoration: underline;">Guardar</p>
                 </button>
               </div>
@@ -139,6 +151,11 @@ export default {
   name: "Reception",
   components: {    
   },
+  props: {
+    flagComponent: {
+      type: Number,      
+    },
+  },
   data() {
     return {
       serverPath: serverConfig.permisosURL,      
@@ -170,13 +187,15 @@ export default {
       opcionSubresponsable: [],
 
       msjModal: "",
-      flagPath: false,      
+      flagPath: false,
+      
+      canEdit: '',
     };
   },
   beforeMount() {
+    this.canEdit = '';
     this.actGetInfoRP(this.$route.params.id).then(() =>{
       this.setInfoRPl(this.infoRP.data);
-      
       this.actGetCategories().then(() =>{
         this.categories.data.forEach(r => {
           this.opcionCategoria.push({
@@ -220,6 +239,8 @@ export default {
       this.idBene = this.infoRPl.beneficiary_document; 
       this.subresponsable = this.infoRPl.responsible_id; 
       this.descripcion = this.infoRPl.description;
+
+      this.canEdit = 1; // deshabilita todos los campos    
     }
   },
   computed: {

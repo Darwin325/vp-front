@@ -19,7 +19,7 @@
                           <th class="td2">Radicado {{this.infoRPl.filing_number}} </th>
                           <th class="td2">
                             <span v-if="this.infoRPl.reception_date">
-                            {{this.infoRPl.reception_date.substring(0,10)}}
+                              {{this.infoRPl.reception_date.substring(0,10)}}
                             </span>
                           </th>
                           <th class="td2">{{this.infoRPl.uploader.site.city.name}}</th>
@@ -39,7 +39,7 @@
                       <img v-show="stateProcess == 0" src="@/assets/images/icons/bar1.svg">
                       <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/bar1Green.svg">
                       
-                      <a href="#" v-on:click="setLinkProccess(0)">
+                      <a href="#" v-on:click="selectOptions(0)">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle1.svg">
                         <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circle1Green.svg">
                       </a>
@@ -48,7 +48,7 @@
                       <img v-show="stateProcess == 1 || stateProcess == 2"  src="@/assets/images/icons/orangeBar.svg">
                       <img v-show="stateProcess == 3  || stateProcess == 4" src="@/assets/images/icons/bar2Green.svg">
                       
-                      <a href="#" v-on:click="setLinkProccess(1)">
+                      <a href="#" v-on:click="selectOptions(1)">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle2.svg">
                         <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange2.svg">
                         <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3.svg">
@@ -59,14 +59,14 @@
                       <img v-show="stateProcess == 1  || stateProcess == 2" src="@/assets/images/icons/orangeBar.svg">
                       <img v-show="stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/bar2Green.svg">
                       
-                      <a href="#" v-on:click="setLinkProccess(2)">
+                      <a href="#" v-on:click="selectOptions(2)">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle3.svg">
                         <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange3.svg">
                         <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3b.svg">
                         <img v-show="stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circleGreen3.svg">
                       </a>
 
-                      <a href="#" v-on:click="setLinkProccess(3)">
+                      <a href="#" v-on:click="selectOptions(3)">
                         <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBar.svg">
                         <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBar.svg">
                         <img v-show="stateProcess == 4" src="@/assets/images/icons/bar2Green.svg">
@@ -104,18 +104,25 @@
                   </div>
                   
                   <div class="row" v-show="linkProccess == 0">
-                    <Reception />
+                    <Reception 
+                      :key = "flagComponent"
+                    />
                   </div>
                   <div class="row" v-show="linkProccess == 1 && infoRPl.status != 'open'">
-                    <RequestInfo />
+                    <RequestInfo 
+                      :key = "flagComponent"
+                    />
                   </div>
                   <div class="row" v-show="linkProccess == 2 && infoRPl.status != 'open'">
                     <Response 
                       :editorData = "editorData"
+                      :key = "flagComponent"
                     />
                   </div>
                   <div class="row" v-show="(linkProccess == 3 || linkProccess == 4) && infoRPl.status != 'open' && infoRPl.status != 'pending'">
-                    <Close />
+                    <Close 
+                      :key = "flagComponent"
+                    />
                   </div>
                   
                   <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
@@ -159,7 +166,7 @@
                     <div class="document-editor__toolbar"></div>
                     <div class="document-editor__editable-container">
                       <div class="header">
-                        <img src="@/assets/images/demo/header-bavaria.png" alt="" />
+                        <img :src="serverPath+'/'+headerLetter" alt="" />
                       </div>
                       <ckeditor
                         :editor="editor"
@@ -169,7 +176,7 @@
                         :disabled="editorDisabled"
                       ></ckeditor>
                       <div class="footer">
-                        <img src="@/assets/images/demo/footer-bavaria.png" alt="" />
+                        <img :src="serverPath+'/'+footerLetter" alt="" />
                       </div>
                     </div>
                   </div>
@@ -231,27 +238,35 @@ export default {
       
       nameFile: "",
       show: true,
-      //linkProccess: 0,
+      flagComponent: 0,
 
-      editor: DecoupledEditor,
-      editorData: '',
+      editor: DecoupledEditor,      
       editorDisabled: false,
-        //'<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu reporte disciplinario…</i></span></p>',
+      editorData: 
+        '<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu respuesta al Derecho de Petición…</i></span></p>',
       editorConfig: {
         removePlugins: ["Link", "BlockQuote", "ImageUpload", "MediaEmbed"],
       },
     };
   },
-  beforeMount() {
+  beforeMount() {    
+    this.actGetSocieties();
     this.actGetInfoRP(this.$route.params.id).then(() =>{
       this.setInfoRPl(this.infoRP.data);
       let stateProcessTMP = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 2 : (this.infoRPl.status == "closing") ? 3 : 4;
       this.setLinkProccess(stateProcessTMP);
       this.setStateProcess(stateProcessTMP);
+      this.flagComponent += 1;
       this.infoRPl.answers.forEach(r => {
         if(r.type == 'final'){
           this.editorData = r.letter;
           this.editorDisabled = true;
+          this.societies.data.forEach(s => {
+            if(s.id == r.society_id){
+              this.setHeader(s.header_img);
+              this.setFooter(s.footer_img);
+            }        
+          });
         }
       });
       
@@ -259,11 +274,14 @@ export default {
   },
   computed: {
     ...mapState("modCore", ["user"]),
+    ...mapState("modRequest",["societies"]),
     ...mapState("modRightPetition", [
       "infoRP",
       "stateProcess",
       "infoRPl",
-      "linkProccess"
+      "linkProccess",
+      "headerLetter",
+      "footerLetter",      
     ]),
 
     diffDate: function(){
@@ -278,10 +296,13 @@ export default {
     ...mapActions("modRightPetition", [
       "actGetInfoRP",
     ]),
+    ...mapActions("modRequest", ["actGetSocieties",]),
     ...mapMutations("modRightPetition", [
       "setStateProcess",
       "setInfoRPl",
       "setLinkProccess",
+      "setHeader",
+      "setFooter",
       ]),
 
     onReady(editor) {
@@ -290,6 +311,11 @@ export default {
       );
       toolbarContainer.appendChild(editor.ui.view.toolbar.element);
       //console.log(Array.from( editor.ui.componentFactory.names()));
+    },
+
+    selectOptions(id){
+      this.setLinkProccess(id);
+      this.flagComponent+=1;
     },
 
     formatDateShow(date){

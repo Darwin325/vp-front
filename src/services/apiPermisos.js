@@ -65,7 +65,8 @@ const uri = {
   //deleteFileForumUri: '/prFiles',
   deleteFileForumUri: '/prForums/removeFile',
   deleteFileEvidenceUri: '/prEvidences/delete',
-  putStatusForumUri: '/prForums/status'
+  putStatusForumUri: '/prForums/status',
+  getDashboardRPUri: '/prStats'
 }
 
 //all services of Permisos
@@ -425,6 +426,10 @@ export default {
 
   putStatusForum: async (id,params) => {
     return await AxiosPermisos.post(uri.putStatusForumUri+"/"+id, true, params);
+  }, 
+
+  getDashboardRP: async (year) => {
+    return await AxiosPermisos.get(uri.getDashboardRPUri+"/"+year, true);
   },
    
 }
