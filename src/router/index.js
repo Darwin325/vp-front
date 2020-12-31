@@ -91,6 +91,7 @@ import Forum from '../views/informer/forum.vue'
 import HomeProcesses from '../views/processes/homeProcesses.vue'
 import Process from '../views/processes/process.vue'
 import ProcessDetail from '../views/processes/processDetail.vue'
+import ProcessDashboard from '../views/processes/processDashboard.vue'
 
 
 /**
@@ -286,6 +287,11 @@ const routes = [
     path: '/processDetail/:id',
     name: 'processDetail',
     component: ProcessDetail
+  },
+  {
+    path: '/processDashboard',
+    name: 'ProcessDashboard',
+    component: ProcessDashboard
   },
 
   /** 
