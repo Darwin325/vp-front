@@ -19,11 +19,6 @@
                   <option :value="this.year-1">Año {{this.year-1}}</option>
                   <option :value="this.year-2">Año {{this.year-2}}</option>
               </select>
-              <select 
-                v-model="monthsel"
-                class="chart-select">
-                  <option v-for="item in months" :key="item.id" :value="item.id"  >{{ item.name }}</option>
-              </select>
             </div>
             <div v-if="user.core_role_id != '1'" class="w-100 d-flex justify-content-end">
               <select 
@@ -242,24 +237,6 @@ export default {
   },
   data() {
     return {
-      monthsel: 0,
-      months: [
-        { id: 0, name: "Todos los meses", active: false },
-        { id: 1, name: "Mes ENE", active: false },
-        { id: 2, name: "Mes FEB", active: false },
-        { id: 3, name: "Mes MAR", active: false },
-        { id: 4, name: "Mes ABR", active: false },
-        { id: 5, name: "Mes MAY", active: false },
-        { id: 6, name: "Mes JUN", active: false },
-        { id: 7, name: "Mes JUL", active: false },
-        { id: 8, name: "Mes AGO", active: false },
-        { id: 9, name: "Mes SEP", active: false },
-        { id: 10, name: "Mes OCT", active: false },
-        { id: 11, name: "Mes NOV", active: false },
-        { id: 12, name: "Mes DIC", active: false },
-      ],
-
-
       serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
