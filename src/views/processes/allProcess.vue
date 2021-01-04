@@ -52,7 +52,14 @@
                     <td>{{ process.created_at.substring(0, 10) }}</td>
                     <td>{{ process.core_employee.cc }}</td>
                     <td>{{ process.core_employee.name }}</td>
-                    <td>{{ process.proce_state.name }}</td>
+                    <td>
+                      <router-link v-if="process.proce_state.id > 1" :to="'/process/' + process.proce_report_id + '/' + process.id">
+                        {{ process.proce_state.name }}
+                      </router-link>
+                      <span v-else>
+                        {{ process.proce_state.name }}
+                      </span>
+                    </td>
                   </tr>
                 </tbody>
               </table>

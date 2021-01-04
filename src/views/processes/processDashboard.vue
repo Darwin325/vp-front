@@ -7,7 +7,10 @@
         <div class="col-12 mb-3 mb-md-5">
           <div class="cont-title d-flex align-items-center mb-4">
             <span class="icon icon-wait-clock mr-3"></span>
-            <h3 class="mb-0">Uso de permisos y tiquetes en el tiempo</h3>
+            <h3 class="mb-0">Desarrollo de procesos en el tiempo</h3>
+          </div>
+          <div class="text-right mb-3">
+            <router-link to="/allProcess" class="text-blue">Procesos por colaborador</router-link>
           </div>
           <!-- .cont-title -->
           <div class="shadow-1 cont-chart p-1 p-md-3">
@@ -232,8 +235,17 @@ export default {
   },
 };
 </script>
-
+<style scoped>
+a {
+  color: #454545;
+  text-decoration: underline;
+}
+a:hover {
+  color: #454545;
+}
+</style>
 <style lang="scss">
+
 #page-dashboard {
   .cont-title {
     h3 {
