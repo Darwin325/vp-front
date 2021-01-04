@@ -51,6 +51,16 @@
                   <option value="1">Con revisión</option>
                   <option value="0">Sin revisión</option>
               </select>
+              <select 
+                v-model="stateSel"
+                @change="updataDataProcesses()"
+                class="chart-select"
+                >
+                  <option value="">--Filtrar Estado--</option>
+                  <option v-for="item in states" :key="item.id" :value="item.id">
+                    {{ item.name }}
+                  </option>
+              </select>
             </div>
             <div class="w-100 d-flex justify-content-end">
               <select 
@@ -89,88 +99,6 @@
           </div>
           <!-- .cont-chart -->
         </div>
-        <!-- .col -->
-        <div class="col-12 col-md-6">
-          <div class="cont-title d-flex align-items-center mb-4">
-            <span class="icon icon-check-calendar mr-3"></span>
-            <h3 class="mb-0">Disponibilidad de permisos</h3>
-          </div>
-          <!-- .cont-title -->
-          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-            <!-- <availability-permissions-chart
-              :chart-data="availabilityPermisionsChartdatacollection"
-              :options="availabilityPermisionChartOptions"
-            /> -->
-            <div class="cont-txt position-absolute text-center">
-              <p class="title">Total permisos</p>
-              <p class="number">{{this.available_licenses}}</p>
-              <div class="cont-desc">
-                <p>Convención</p>
-                <p>{{this.yearSel}}</p>
-              </div>
-              <!-- .cont-desc -->
-            </div>
-            <!-- .cont-txt -->
-          </div>
-          <!-- .cont-doughnut-chart -->
-        </div>
-        <!-- .col -->
-        <div class="col-12 col-md-6 mt-4 mt-md-0">
-          <div class="cont-title d-flex align-items-center mb-4">
-            <span class="icon icon-airplane mr-3"></span>
-            <h3 class="mb-0">Disponibilidad de tiquetes</h3>
-          </div>
-          <!-- .cont-title -->
-          <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-            <!-- <availability-permissions-chart
-              :chart-data="availabilityTicketsChartdatacollection"
-              :options="availabilityTicketsChartOptions"
-            /> -->
-            <div class="cont-txt position-absolute text-center">
-              <p class="title">Total de tiquetes</p>
-              <p class="number">{{this.available_tickets}}</p>
-              <div class="cont-desc">
-                <p>Convención</p>
-                <p>{{this.yearSel}}</p>
-              </div>
-              <!-- .cont-desc -->
-            </div>
-            <!-- .cont-txt -->
-          </div>
-          <!-- .cont-doughnut-chart -->
-        </div>                     
-        
-        <!-- .col -->
-        <div class="col-12 mt-5">
-          <div class="cont-title d-flex align-items-center mb-4">
-            <span class="icon icon-check-calendar mr-3"></span>
-            <h3 class="mb-0">Uso de permisos</h3>
-          </div>
-          <div class="shadow-1 p-3 cont-permisions">
-            <div class="row">
-              <div class="col-12 col-md-6">
-                <div class="d-flex align-items-center">
-                  <p class="number mr-3 mr-md-4 mb-0">{{this.halfLicenses}}</p>
-                  <p
-                    class="txt mb-0"
-                  >Permisos solicitados con anticipación contabilizados como 1/2 permiso.</p>
-                </div>
-              </div>
-              <!-- .col -->
-              <div class="col-12 col-md-6">
-                <div class="d-flex align-items-center">
-                  <p class="number mr-3 mr-md-4 mb-0">3:1</p>
-                  <p
-                    class="txt mb-0"
-                  >Es la relación Permisos: Tiquetes Por cada 3 permisos solicitados, 1 requiere tiquete</p>
-                </div>
-              </div>
-              <!-- .col -->
-            </div>
-            <!-- .row -->
-          </div>
-        </div>
-        <!-- .col -->
       </div>
       <!-- .row -->
       <div class="mb-menu"></div>
@@ -214,6 +142,7 @@ export default {
       prioritySel: "",
       appealSel: "",
       reviewSel: "",
+      stateSel: "",
       
       yearSel: "",
       year: "",
@@ -252,6 +181,7 @@ export default {
     this.actGetSites();
     this.actGetSocieties();
     this.actGetPenalties();
+    this.actGetStates();
 
     let date = new Date();
     this.year = date.getFullYear();
@@ -267,6 +197,7 @@ export default {
       "processes",
       "processLineChartdatacollection",
       "refresh",
+      "states",
     ]),
     ...mapState("modProcessEmployee", [
       "penalties",
@@ -277,6 +208,7 @@ export default {
       "actGetSites",
       "actGetSocieties",
       "actGetProcesses",
+      "actGetStates",
     ]),
     ...mapActions("modProcessEmployee", [
                                         "actGetPenalties",
@@ -294,6 +226,7 @@ export default {
         priority: this.prioritySel,
         appeal: this.appealSel,
         review: this.reviewSel,
+        state: this.stateSel,
         });
     },
   },

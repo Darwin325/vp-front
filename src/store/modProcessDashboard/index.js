@@ -7,6 +7,7 @@ export default {
     sites: [],
     societies: [],
     processes: [],
+    states: [],
     processLineChartdatacollection: {
       labels: [
         "Enero",
@@ -59,6 +60,9 @@ export default {
     setSocieties: (state, societies) => {
       state.societies = societies;
     },
+    setStates: (state, states) => {
+      state.states = states;
+    },
     setProcesses: (state, processes) => {
       state.processes = processes;
 
@@ -101,6 +105,15 @@ export default {
         model: 'societies', 
       }).then((response) => {
         commit('setSocieties', response.data);
+      })
+    },
+    actGetStates: ({
+      commit,
+    },) => {
+      ApiPermisos.getProceDashboard({
+        model: 'states', 
+      }).then((response) => {
+        commit('setStates', response.data);
       })
     },
     actGetProcesses: ({
