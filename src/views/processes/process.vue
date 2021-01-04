@@ -15,7 +15,7 @@
             </div>
             <div class="col-md-7 p-2">
               <span class="icon icon-calendario mx-1"></span>
-              Fecha de la presunta falta: {{ report.date_knowledge }}
+              Fecha de la presunta falta: {{ formatDate(report.date_knowledge) }}
             </div>
             <div class="col-md-2 p-2">
               <span class="icon icon-id mx-1"></span>
@@ -183,7 +183,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
                     <span class="mx-4" v-if="user.core_role_id != '2'"></span>
-                    <span class="icon icon-circle-clock mx-4 icon-orange" v-else-if="employee.proce_citations[employee.proce_citations.length -1].evidence == null"></span>
+                    <span class="icon icon-circle-check mx-4 icon-orange" v-else-if="employee.proce_citations[employee.proce_citations.length -1].evidence == null"></span>
                     <span class="icon icon-circle-check mx-4 icon-green" v-else></span>
                     Evidencia de entrega de la citación
                     <i class="fa fa-plus-square"></i>
@@ -213,7 +213,7 @@
                                 <tbody>
                                   <tr v-for="item in employee.proce_citations" :key="item.id">
                                     <td v-if="user.core_role_id != '2'">
-                                      <span class="icon icon-table mx-1" v-if="item.evidence != null"></span>
+                                      <span class="icon icon-upload mx-1" v-if="item.evidence != null"></span>
                                       {{ item.evidence_name || 'Sin evidencia' }}
                                     </td>
                                     <td v-if="user.core_role_id != '2'">
@@ -227,16 +227,18 @@
                                     </td>
                                     <td class="text-center">
                                       <div v-if="user.core_role_id == '2'">
-                                        <a class="mr-4" v-if="item.evidence != null" href="javascript:void(0)">
+                                        <a class="mr-4" v-if="item.evidence != null" :href="serverPath +
+                                          '/api/v1/proceReports/file/download?file=' +
+                                          item.evidence">
                                           <u>
-                                            <span class="icon icon-table mx-1"></span>
+                                            <span class="icon icon-descargar mx-1"></span>
                                             {{ item.evidence_name }}
                                           </u>
                                         </a>
                                         <label class="mr-4 input-file text-center">
                                           <u>
-                                            <span class="icon icon-table mx-1" v-if="item.evidence == null"></span>
-                                            <span class="icon icon-table mx-1" v-else></span>
+                                            <span class="icon icon-upload mx-1" v-if="item.evidence == null"></span>
+                                            <span class="icon icon-upload mx-1" v-else></span>
                                             <span v-if="item.evidence == null">
                                               Evidencia
                                             </span>
@@ -245,16 +247,16 @@
                                           <input type="file" :id="'citationEvidenceFile' + item.id" @change="citationEvidenceFile(item.id)">
                                         </label>
                                         <a href="javascript:void(0)" @click="citationCancel(item.id)" v-if="item.state != 33">
-                                          <span class="icon icon-table mx-1 ml-3"></span>
+                                          <span class="icon icon-upload mx-1 ml-3"></span>
                                           <u>Cancelar</u>
                                         </a>
                                       </div>
                                       <div v-else>
                                         <a href="">
-                                          <span class="icon icon-table mx-1"></span>
+                                          <span class="icon icon-upload mx-1"></span>
                                         </a>
                                         <a href="">
-                                          <span class="icon icon-table mx-1"></span>
+                                          <span class="icon icon-upload mx-1"></span>
                                         </a>
                                       </div>
                                     </td>
@@ -302,7 +304,7 @@
                                   <tr v-for="item in employee.proce_diligences" :key="item.id">
                                     <td>
                                       <a href="">
-                                          <span class="icon icon-table mx-1"></span>
+                                          <span class="icon icon-upload mx-1"></span>
                                           {{ item.evidence_name }}
                                         </a>
                                     </td>
@@ -314,10 +316,10 @@
                                     </td>
                                     <td class="text-center">
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                     </td>
                                   </tr>
@@ -333,8 +335,10 @@
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
                                       <div v-for="item in employee.proce_diligences" :key="item.id">
-                                        <span class="icon icon-table mx-4 "></span>
-                                        <a href="">
+                                        <span class="icon icon-descargar mx-4 "></span>
+                                        <a :href="serverPath +
+                                          '/api/v1/proceReports/file/download?file=' +
+                                          item.evidence">
                                           <u>{{ item.evidence_name }}</u>
                                         </a>
                                       </div>
@@ -436,8 +440,8 @@
                                   <tr v-for="item in employee.proce_penalties_evidence" :key="item.id">
                                     <td>
                                       <a href="">
-                                          <span class="icon icon-table mx-1"></span>
-                                          {{ item.name }}
+                                          <span class="icon icon-upload mx-1"></span>
+                                          {{ item.evidence_name }}
                                         </a>
                                     </td>
                                     <td>
@@ -448,10 +452,10 @@
                                     </td>
                                     <td class="text-center">
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                     </td>
                                   </tr>
@@ -467,7 +471,7 @@
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
                                       <div v-for="item in employee.proce_penalties_evidence" :key="item.id">
-                                        <span class="icon icon-table mx-4 "></span>
+                                        <span class="icon icon-upload mx-4 "></span>
                                         <a href="">
                                           <u>{{ item.name }}</u>
                                         </a>
@@ -533,7 +537,7 @@
                                   <tr>
                                     <td>
                                       <a href="">
-                                          <span class="icon icon-table mx-1"></span>
+                                          <span class="icon icon-upload mx-1"></span>
                                           {{ employee.appeal_name }}
                                         </a>
                                     </td>
@@ -545,10 +549,10 @@
                                     </td>
                                     <td class="text-center">
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                     </td>
                                   </tr>
@@ -564,7 +568,7 @@
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
                                       <div v-if="employee.appeal != null">
-                                        <span class="icon icon-table mx-4 "></span>
+                                        <span class="icon icon-upload mx-4 "></span>
                                         <a href="">
                                           <u>{{ employee.appeal_name }}</u>
                                         </a>
@@ -625,7 +629,7 @@
                                   <tr>
                                     <td>
                                       <a href="">
-                                          <span class="icon icon-table mx-1"></span>
+                                          <span class="icon icon-upload mx-1"></span>
                                           {{ employee.appeal_response_name }}
                                         </a>
                                     </td>
@@ -637,10 +641,10 @@
                                     </td>
                                     <td class="text-center">
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                     </td>
                                   </tr>
@@ -656,7 +660,7 @@
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
                                       <div v-if="employee.appeal_response != null">
-                                        <span class="icon icon-table mx-4 "></span>
+                                        <span class="icon icon-upload mx-4 "></span>
                                         <a href="">
                                           <u>{{ employee.appeal_response_name }}</u>
                                         </a>
@@ -717,7 +721,7 @@
                                   <tr>
                                     <td>
                                       <a href="">
-                                          <span class="icon icon-table mx-1"></span>
+                                          <span class="icon icon-upload mx-1"></span>
                                           {{ employee.review_name }}
                                         </a>
                                     </td>
@@ -729,10 +733,10 @@
                                     </td>
                                     <td class="text-center">
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                     </td>
                                   </tr>
@@ -748,7 +752,7 @@
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
                                       <div v-if="employee.review != null">
-                                        <span class="icon icon-table mx-4 "></span>
+                                        <span class="icon icon-upload mx-4 "></span>
                                         <a href="">
                                           <u>{{ employee.review_name }}</u>
                                         </a>
@@ -809,7 +813,7 @@
                                   <tr>
                                     <td>
                                       <a href="">
-                                          <span class="icon icon-table mx-1"></span>
+                                          <span class="icon icon-upload mx-1"></span>
                                           {{ employee.review_response_name }}
                                         </a>
                                     </td>
@@ -821,10 +825,10 @@
                                     </td>
                                     <td class="text-center">
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                     </td>
                                   </tr>
@@ -840,7 +844,7 @@
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
                                       <div v-if="employee.review_response != null">
-                                        <span class="icon icon-table mx-4 "></span>
+                                        <span class="icon icon-upload mx-4 "></span>
                                         <a href="">
                                           <u>{{ employee.review_response_name }}</u>
                                         </a>
@@ -922,7 +926,7 @@
                                   <tr>
                                     <td>
                                       <a href="">
-                                          <span class="icon icon-table mx-1"></span>
+                                          <span class="icon icon-upload mx-1"></span>
                                           {{ employee.closure_name }}
                                         </a>
                                     </td>
@@ -934,10 +938,10 @@
                                     </td>
                                     <td class="text-center">
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                       <a href="">
-                                        <span class="icon icon-table mx-1"></span>
+                                        <span class="icon icon-upload mx-1"></span>
                                       </a>
                                     </td>
                                   </tr>
@@ -953,7 +957,7 @@
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
                                       <div v-if="employee.closure != null">
-                                        <span class="icon icon-table mx-4 "></span>
+                                        <span class="icon icon-upload mx-4 "></span>
                                         <a href="">
                                           <u>{{ employee.closure_name }}</u>
                                         </a>
@@ -981,29 +985,6 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
             </div>
           </template>
 
@@ -1017,7 +998,7 @@
                 </h3>
               </div>
               <div class="col-md-8 text-right">
-                <p>Última actualización: {{ employee.updated_at }}</p>
+                <p>Última actualización: {{ formatDate(employee.updated_at) }}</p>
               </div>
             </div>
             <div class="get-opinion m-0 p-0 mb-3" v-if="user.core_role_id == '2' || user.core_role_id == '4'">
@@ -1032,7 +1013,7 @@
                       </div>
                       <div v-else-if="laborRelation != null">
                         <span class="mr-4"></span>
-                        El Business Partner solicitó tu asesoría 
+                        El Business Partner solicitó tu asesoría
                       </div>
                     </td>
                     <td class="text-center">
@@ -1046,7 +1027,7 @@
                       <div>
                          <b-dropdown size="lg" right variant="link" toggle-class="text-decoration-none" no-caret>
                           <template #button-content>
-                            <span class="icon icon-table mx-1 mr-2 font-size-16px"></span>
+                            <span class="icon icon-comentarios mx-1 mr-2 font-size-16px"></span>
                           </template>
                           <b-dropdown-text>
                             <h3>Comentarios</h3>
@@ -1369,6 +1350,19 @@ export default {
         id: this.id,
         formData: formData
       });
+    },
+        formatDate(date) {
+      if (date) {
+        const d = new Date(date);
+        const ye = new Intl.DateTimeFormat("es", { year: "numeric" }).format(d);
+        const mo = new Intl.DateTimeFormat("es", { month: "short" })
+          .format(d)
+          .replace(".", "");
+        const da = new Intl.DateTimeFormat("es", { day: "2-digit" }).format(d);
+        return `${da} ${mo.charAt(0).toUpperCase() + mo.slice(1)}, ${ye}`;
+      } else {
+        return "";
+      }
     },
   },
 };

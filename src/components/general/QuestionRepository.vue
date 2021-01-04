@@ -51,7 +51,7 @@
               <div class="question d-flex justify-content-between">
                 <p>{{ question.question }}</p>
                 <button class="btn btn-outline-info">
-                  <span class="icon icon-table mx-1"></span>Anadir
+                  <span class="icon icon-anadir mx-2"></span>Anadir
                 </button>
               </div>
             </li>
@@ -99,6 +99,7 @@ export default {
     this.actGetQuestionCategories();
     this.actGetQuestions();
   },
+
 };
 </script>
 <style scoped>
@@ -139,4 +140,11 @@ export default {
   background-color: #1c3a4e !important;
   color: #fff !important;
 }
+
+.btn-outline-info:active {
+  background-color: #779B49 !important;
+  color: #fff !important;
+}
+
+
 </style>

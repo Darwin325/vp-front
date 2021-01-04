@@ -49,8 +49,7 @@
                           <td>Fecha de conocimiento de la falta</td>
                           <td width="30"></td>
                           <td class="text-left date">
-                            <span v-if="process.id != 0">07-Nov-2020</span>
-                            <div v-else>
+                            <div>
                               <input
                                 minlength="2"
                                 maxlength="2"
@@ -74,6 +73,38 @@
                                 type="text"
                                 placeholder="yyyy"
                                 v-model="report.year"
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Fecha de la presunta falta</td>
+                          <td width="30"></td>
+                          <td class="text-left date">
+                            <div>
+                              <input
+                                minlength="2"
+                                maxlength="2"
+                                class="input-1"
+                                type="text"
+                                placeholder="dd"
+                                v-model="report.dayFailure"
+                              />
+                              <input
+                                minlength="2"
+                                maxlength="2"
+                                class="input-1"
+                                type="text"
+                                placeholder="mm"
+                                v-model="report.monthFailure"
+                              />
+                              <input
+                                minlength="4"
+                                maxlength="4"
+                                class="input-1"
+                                type="text"
+                                placeholder="yyyy"
+                                v-model="report.yearFailure"
                               />
                             </div>
                           </td>
@@ -163,7 +194,7 @@
                       class="icon icon-circle-clock mx-4 icon-orange"
                       v-else
                     ></span>
-                    Evidencias
+                    Soportes
                     <i class="fa fa-plus-square"></i>
                   </b-button>
                 </b-card-header>
@@ -176,7 +207,7 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr v-if="user.core_role_id == '2'">
-                          <td valign="top">Solicitar evidencia adicional</td>
+                          <td valign="top">Solicitar soporte adicional</td>
                           <td width="20"></td>
                           <td class="text-left">
                             <div class="form-group">
@@ -192,7 +223,7 @@
                         </tr>
                         <tr>
                           <td v-if="process.id == 0" valign="top">
-                            Evidencias anexas al reporte
+                            Soportes anexos al reporte
                           </td>
                           <td v-if="process.id == 0" width="20"></td>
                           <td class="text-left">
@@ -429,6 +460,10 @@ export default {
         coordinator: 0,
         business_partner: 0,
         util_priority_id: "",
+        data_alleged_failure:"",
+        dayFailure: "",
+        monthFailure: "",
+        yearFailure: "",
       },
       error: {
         flag: false,
@@ -465,7 +500,12 @@ export default {
         this.report.year &&
         this.report.year.length === 4 &&
         this.selectedEmployees.length > 0 &&
-        (this.selectedFiles.length > 0 || this.report.evidence)
+        (this.selectedFiles.length > 0 || this.report.evidence) &&
+        this.report.dayFailure &&
+        this.report.monthFailure &&
+        this.report.yearFailure &&
+        this.report.yearFailure.length === 4 
+
       ) {
         return false;
       } else {
@@ -514,6 +554,7 @@ export default {
     async sendReport() {
       this.report.date_knowledge =
         this.report.year + "-" + this.report.month + "-" + this.report.day;
+        this.report.data_alleged_failure = this.report.yearFailure + "-" + this.report.monthFailure + "-" + this.report.dayFailure;
         this.report.evidence = this.report.evidence || "*";
       let response = await this.actSaveReport(this.report);
       if (response.error) {

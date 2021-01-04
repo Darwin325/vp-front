@@ -437,4 +437,7 @@ export default {
   postProceDashboard: async (data) => {
     return await AxiosPermisos.post(uri.proceDashboardControllerUri + '/' + data.model , true, data.data);
   },
+  getProcesses: async () => {
+    return await AxiosPermisos.get(uri.proceEmployeesUri, true, {});
+  },
 }

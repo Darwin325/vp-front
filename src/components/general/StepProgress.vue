@@ -12,6 +12,7 @@
             "
             class="desc"
           >
+          <div class="arrow"></div>
             <span class="icon-alert mr-3"></span>
             <p v-if="timeCalculate > 0">Quedan {{ timeCalculate }} días</p>
             <p v-if="timeCalculate == 0">Es hoy... ES HOY!</p>
@@ -206,7 +207,7 @@ export default {
   height: 38px;
   left: 50%;
   transform: translate(-50%, 0);
-  background: #ffffff;
+  background:transparent;
   box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
   border-radius: 2px;
   font-family: Open Sans;
@@ -214,14 +215,45 @@ export default {
   font-weight: 600;
   font-size: 14px;
   line-height: 19px;
-  color: #454545;
+  z-index: 1;
+  margin-top: 5px;
+}
+
+.step-progress-bar li .desc::before {
+  position: absolute;
+  content: '';
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  border-radius: 10px;
 }
 
 .step-progress-bar li .desc p {
+  color: #d64545;
   margin: 0;
+  z-index: 1;
 }
 
 .step-progress-bar li .desc span {
   color: #d64545;
+  z-index: 1;
+}
+
+.step-progress-bar li .desc .arrow {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border:0;
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
+  background:#fff;
+  transform:rotate(45deg);
+  z-index:-1;
+  top: -8px;
+  left: calc(50% - 8px);
+     
 }
 </style>

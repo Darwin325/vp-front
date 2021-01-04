@@ -27,24 +27,24 @@ import ConsulRequest from '../views/requests/consulRequest.vue'
 import AllDemands from '../views/demands/AllDemands.vue'
 
 /**
- * Dashboard 
+ * Dashboard
  */
 import Dashboard from '../views/dashboard/Dashboard.vue'
 
 /**
- * Letter 
+ * Letter
  */
 import EditLetter from '../views/editLetter/homeLetter.vue'
 import TemplateLetter from '../views/editLetter/TemplateLetter.vue'
 
 /**
- * Approval 
+ * Approval
  */
 import Approval from '../views/approvals/HomeApproval.vue'
 import Approver from '../views/approvals/approver.vue'
 
 /**
- * Free User 
+ * Free User
  */
 import FreeUser from '../views/freeUser/freeUser.vue'
 import InfoRequest from '../views/freeUser/infoRequest.vue'
@@ -77,13 +77,13 @@ import Informer from '../views/informer/informer.vue'
 import Forum from '../views/informer/forum.vue'
 
 /**
- * 
- * 
- * 
+ *
+ *
+ *
  * DISCIPLINARY PROCESSES
- * 
- * 
- * 
+ *
+ *
+ *
  */
 /**
  * HOME
@@ -92,7 +92,7 @@ import HomeProcesses from '../views/processes/homeProcesses.vue'
 import Process from '../views/processes/process.vue'
 import ProcessDetail from '../views/processes/processDetail.vue'
 import ProcessDashboard from '../views/processes/processDashboard.vue'
-
+import AllProcess from '../views/processes/allProcess.vue'
 
 /**
  * test
@@ -129,7 +129,7 @@ const routes = [
     component: EmailRecovery
   },
 
-  /** 
+  /**
    * On boarding
    */
   {
@@ -265,13 +265,13 @@ const routes = [
     component: Forum
   },
   /**
-   * 
-   * 
-   * 
+   *
+   *
+   *
    * DISCIPLINARY PROCESSES
-   * 
-   * 
-   * 
+   *
+   *
+   *
    */
   {
     path: '/homeProcesses',
@@ -293,8 +293,13 @@ const routes = [
     name: 'ProcessDashboard',
     component: ProcessDashboard
   },
+  {
+    path: '/allProcess',
+    name: 'allProcess',
+    component: AllProcess
+  },
 
-  /** 
+  /**
    * Test
    */
   {
