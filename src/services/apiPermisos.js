@@ -63,6 +63,7 @@ const uri = {
   proceQuestionCategoriesUri: '/proceQuestionCategories',
   proceQuestionsUri: '/proceQuestions',
   proceRequestEvidenceUri: '/proceRequestEvidences',
+  proceDashboardControllerUri: '/proceDashboardController',
 
 }
 
@@ -429,5 +430,11 @@ export default {
   },
   saveRequestEvidence: async (data) => {
     return await AxiosPermisos.post(uri.proceRequestEvidenceUri, true, data);
+  },
+  getProceDashboard: async (data) => {
+    return await AxiosPermisos.get(uri.proceDashboardControllerUri + '/' + data.model , true, {});
+  },
+  postProceDashboard: async (data) => {
+    return await AxiosPermisos.post(uri.proceDashboardControllerUri + '/' + data.model , true, data.data);
   },
 }
