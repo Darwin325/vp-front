@@ -12,7 +12,7 @@ export default {
       resource: null,  // 0 or null
       resourceResponse: null,// 0 or null
       //editorData:'<p>Coordinador: <span id="coordinator"></span></p>',
-      editorData: '<p>Coordinador: $coordinator</p>',
+      editorData: '<p>Coordinador: <span class="coordinator"></span></p>',
       file: '',
 
     },
@@ -31,6 +31,8 @@ export default {
       proce_diligences: [],
       proce_comments: [],
     },
+    processes: [],
+    loading: false,
   },
   getters: {
 
@@ -80,16 +82,26 @@ export default {
       state.process.file = file;
     },
     setEditorData: (state, obj) => {
-      let editorData = state.process.editorData;
-      state.process.editorData = editorData.replace("$" + obj.key, obj.value);
+      //let editorData = state.process.editorData;
+      //state.process.editorData = editorData.replace("$" + obj.key, obj.value);
       //htmlObject.innerHTML = s;
-      //var dom = document.createElement('div');
-      //dom.innerHTML = state.process.editorData;
-
+      var dom = document.createElement('div');
+      dom.innerHTML = state.process.editorData;
+      //dom.innerHTML = "**" + Math.random();
+      //alert(dom.querySelector("." + obj.key).innerHTML);
+      dom.querySelector("." + obj.key).innerHTML = '<span attr="' + obj.key + '">' + obj.value + '</span>';
+      state.process.editorData = dom.innerHTML;
+      console.log(obj);
       //let content = state.process.editorData.innerHTML;
       //console.log(document.querySelector(obj.key));
       //dom.querySelector(obj.key).innerHTML = obj.value;
       //state.process.editorData = dom;
+    },
+    setProcesses: (state, processes) => {
+      state.processes = processes;
+    },
+    setLoading: (state, loading) => {
+      state.loading = loading;
     },
   },
   actions: {
@@ -192,6 +204,15 @@ export default {
       let response = await ApiPermisos.generatePDF(data);
       commit('setFile', response.data.file);
       return response;
+    },
+    actGetProcesses: ({
+      commit,
+    }) => {
+      commit('setLoading', true); // Start loading
+      ApiPermisos.getProcesses().then((response) => {
+        commit('setProcesses', response.data);
+        commit('setLoading', false); // End loading
+      })
     },
   },
 }

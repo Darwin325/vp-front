@@ -71,6 +71,7 @@ export default {
       commit,
     }, id) => {
       await ApiPermisos.getReport(id).then((response) => {
+        console.log(response);
         commit('setReport', response.data);
       })
     },

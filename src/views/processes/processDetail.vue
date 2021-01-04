@@ -53,6 +53,15 @@
                           </td>
                         </tr>
                         <tr>
+                          <td>Fecha de la presunta falta</td>
+                          <td width="30"></td>
+                          <td class="text-left date">
+                            <span>{{
+                              formatDate(report.data_alleged_failure)
+                            }}</span>
+                          </td>
+                        </tr>
+                        <tr>
                           <td>Prioridad</td>
                           <td width="20"></td>
                           <td class="text-left">
@@ -104,7 +113,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
                     <span class="mx-4"></span>
-                    Evidencias
+                    Soportes
                     <i class="fa fa-plus-square"></i>
                   </b-button>
                 </b-card-header>
@@ -118,7 +127,7 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td valign="top">
-                            <p>Solicitar evidencia adicional</p>
+                            <p>Solicitar soporte adicional</p>
                             <small
                               class="link-history"
                               @click="$bvModal.show('modalHistory')"
@@ -129,7 +138,7 @@
                               id="modalHistory"
                               scrollable
                               hide-footer
-                              title="Historial evidencias adicionales"
+                              title="Historial de soportes adicionales"
                               class="modalHistory"
                             >
                               <table class="formTable w-100 mx-auto text-right">
@@ -361,7 +370,68 @@
                                   sobre este proceso:</span
                                 >
                               </div>
-                              <div
+                              <table
+                                class="table n-padding w-100 no-border text-left no-border-table mt-4"
+                              >
+                                <tbody class="no-border-table">
+                                  <tr
+                                    class="no-border-table"
+                                    v-for="employee in report.proce_employees"
+                                    :key="employee.id"
+                                  >
+                                    <td class="no-border-table">
+                                      {{ employee.core_employee.name }}
+                                    </td>
+                                    <td class="no-border-table">
+                                      <div
+                                        class="form-check form-check-inline mx-4"
+                                      >
+                                        <input
+                                          class="form-check-input"
+                                          type="radio"
+                                          :name="'radioOption' + employee.id"
+                                          :id="'radioOption1' + employee.id"
+                                          value="1"
+                                          :checked="employee.summon == 1"
+                                          :disabled="employee.summon"
+                                          @change="
+                                            updateProcess2(employee.id, $event)
+                                          "
+                                        />
+                                        <label
+                                          class="form-check-label"
+                                          :for="'radioOption1' + employee.id"
+                                          >Citar</label
+                                        >
+                                      </div>
+                                    </td>
+                                    <td class="no-border-table">
+                                      <div
+                                        class="form-check form-check-inline mx-4"
+                                      >
+                                        <input
+                                          class="form-check-input"
+                                          type="radio"
+                                          :name="'radioOption' + employee.id"
+                                          :id="'radioOption2' + employee.id"
+                                          value="0"
+                                          :checked="employee.summon == 0"
+                                          :disabled="employee.summon"
+                                          @change="
+                                            updateProcess2(employee.id, $event)
+                                          "
+                                        />
+                                        <label
+                                          class="form-check-label"
+                                          :for="'radioOption2' + employee.id"
+                                          >No citar</label
+                                        >
+                                      </div>
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                              <!--div
                                 v-for="employee in report.proce_employees"
                                 :key="employee.id"
                                 class="text-center mt-3"
@@ -406,7 +476,7 @@
                                     >No citar</label
                                   >
                                 </div>
-                              </div>
+                              </div-->
                             </div>
                             <div
                               v-if="user.core_role_id != '4' && requestConcept"
@@ -686,5 +756,10 @@ input[type="file"] {
 }
 .modal-body .formTable table tr td:last-child {
   border-right: none;
+}
+
+.no-border-table {
+  border: hidden !important;
+  border-color: #fff !important;
 }
 </style>

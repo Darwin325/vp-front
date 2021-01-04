@@ -430,4 +430,7 @@ export default {
   saveRequestEvidence: async (data) => {
     return await AxiosPermisos.post(uri.proceRequestEvidenceUri, true, data);
   },
+  getProcesses: async () => {
+    return await AxiosPermisos.get(uri.proceEmployeesUri, true, {});
+  },
 }
