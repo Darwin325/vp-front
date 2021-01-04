@@ -8,11 +8,11 @@
           <div
             v-if="
               processEmployee.proce_state.id &&
-              processEmployee.proce_state.id == i.step
+              processEmployee.proce_state.id == i.step && processEmployee.proce_state.id != 8
             "
             class="desc"
           >
-          <div class="arrow"></div>
+            <div class="arrow"></div>
             <span class="icon-alert mr-3"></span>
             <p v-if="timeCalculate > 0">Quedan {{ timeCalculate }} días</p>
             <p v-if="timeCalculate == 0">Es hoy... ES HOY!</p>
@@ -207,7 +207,7 @@ export default {
   height: 38px;
   left: 50%;
   transform: translate(-50%, 0);
-  background:transparent;
+  background: transparent;
   box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
   border-radius: 2px;
   font-family: Open Sans;
@@ -221,7 +221,7 @@ export default {
 
 .step-progress-bar li .desc::before {
   position: absolute;
-  content: '';
+  content: "";
   top: 0;
   left: 0;
   width: 100%;
@@ -242,18 +242,17 @@ export default {
 }
 
 .step-progress-bar li .desc .arrow {
-  content: '';
+  content: "";
   display: block;
   position: absolute;
   width: 16px;
   height: 16px;
-  border:0;
+  border: 0;
   box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.25);
-  background:#fff;
-  transform:rotate(45deg);
-  z-index:-1;
+  background: #fff;
+  transform: rotate(45deg);
+  z-index: -1;
   top: -8px;
   left: calc(50% - 8px);
-     
 }
 </style>

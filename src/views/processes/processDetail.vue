@@ -127,7 +127,14 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td valign="top">
-                            <p v-if="user.core_role_id == '2' || user.core_role_id == '4'">Solicitar soporte adicional</p>
+                            <p
+                              v-if="
+                                user.core_role_id == '2' ||
+                                user.core_role_id == '4'
+                              "
+                            >
+                              Solicitar soporte adicional
+                            </p>
                             <p v-else>Mensajes business partner</p>
                             <small
                               class="link-history"
@@ -192,11 +199,16 @@
                               <textarea
                                 class="form-control border-gray"
                                 rows="4"
-                                placeholder="Detalla el tipo de evidencia que necesitas..."
+                                placeholder="Detalla el tipo de soporte que necesitas..."
                                 v-model="reqEvidence"
                               ></textarea>
                             </div>
-                            <small v-if="user.core_role_id == '2' || user.core_role_id == '4'">
+                            <small
+                              v-if="
+                                user.core_role_id == '2' ||
+                                user.core_role_id == '4'
+                              "
+                            >
                               Coordinador:
                               {{ report.coordinator_detail.name }}</small
                             >
@@ -246,7 +258,7 @@
                                         target="_blank"
                                       >
                                         <span
-                                          class="icon icon-descargar mx-2"
+                                          class="icon icon-eye-2 mx-2"
                                         ></span>
                                       </a>
                                       <a
@@ -257,7 +269,7 @@
                                         "
                                       >
                                         <span
-                                          class="icon icon-eye-2 mx-2"
+                                          class="icon icon-descargar mx-2"
                                         ></span>
                                       </a>
                                     </td>
@@ -278,7 +290,7 @@
                                 "
                               >
                                 <input type="file" @change="selectFile" />
-                                Añadir evidencia
+                                Añadir soporte
                               </label>
                             </div>
                           </td>
@@ -292,7 +304,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-3>
                     <span class="mx-4"></span>
-                    Procesos disciplinarios asociados
+                    Colaboradores relacionados
                   </b-button>
                 </b-card-header>
                 <b-collapse

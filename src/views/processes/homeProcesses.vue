@@ -12,7 +12,9 @@
               <b-card no-body class="mb-4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-1>
-                    <span class="icon icon-circle-check mx-4 icon-orange"></span>
+                    <span
+                      class="icon icon-circle-check mx-4 icon-orange"
+                    ></span>
                     Datos generales del reporte
                   </b-button>
                 </b-card-header>
@@ -28,7 +30,7 @@
                           <td valign="top">
                             <span v-if="user.core_role_id != '2'"
                               >Business Partner</span
-                            ><span v-else>Coordinador</span>
+                            ><span v-else>Coordinador *</span>
                           </td>
                           <td width="20"></td>
                           <td width="55%" class="text-left">
@@ -46,7 +48,7 @@
                           </td>
                         </tr>
                         <tr>
-                          <td>Fecha de conocimiento de la falta</td>
+                          <td>Fecha de conocimiento de la falta *</td>
                           <td width="30"></td>
                           <td class="text-left date">
                             <div>
@@ -110,7 +112,7 @@
                           </td>
                         </tr>
                         <tr>
-                          <td>Prioridad</td>
+                          <td>Prioridad *</td>
                           <td width="20"></td>
                           <td class="text-left">
                             <span v-if="process.id != 0">Alta</span>
@@ -146,7 +148,7 @@
                           </td>
                         </tr>
                         <tr>
-                          <td valign="top">Colaboradores relacionados</td>
+                          <td valign="top">Colaboradores relacionados *</td>
                           <td width="20"></td>
                           <td class="text-left">
                             <table class="n-padding w-100" border="1">
@@ -181,6 +183,8 @@
                             />
                           </td>
                         </tr>
+                        <tr class="legend">* Campos obligatorios
+                        </tr>
                       </table>
                     </b-card-text>
                   </b-card-body>
@@ -214,7 +218,7 @@
                               <textarea
                                 class="form-control border-gray"
                                 rows="4"
-                                placeholder="Detalla el tipo de evidencia que necesitas..."
+                                placeholder="Detalla el tipo de soporte que necesitas..."
                                 v-model="report.evidence"
                               ></textarea>
                             </div>
@@ -286,7 +290,7 @@
                                 "
                               >
                                 <input type="file" @change="selectFile" />
-                                Añadir evidencia
+                                Añadir soporte
                               </label>
                             </div>
                           </td>
@@ -460,7 +464,7 @@ export default {
         coordinator: 0,
         business_partner: 0,
         util_priority_id: "",
-        data_alleged_failure:"",
+        data_alleged_failure: "",
         dayFailure: "",
         monthFailure: "",
         yearFailure: "",
@@ -501,11 +505,13 @@ export default {
         this.report.year.length === 4 &&
         this.selectedEmployees.length > 0 &&
         (this.selectedFiles.length > 0 || this.report.evidence) &&
-        this.report.dayFailure &&
-        this.report.monthFailure &&
-        this.report.yearFailure &&
-        this.report.yearFailure.length === 4 
-
+        ((this.report.dayFailure &&
+          this.report.monthFailure &&
+          this.report.yearFailure &&
+          this.report.yearFailure.length === 4) ||
+          (!this.report.dayFailure &&
+            !this.report.monthFailure &&
+            !this.report.yearFailure))
       ) {
         return false;
       } else {
@@ -548,14 +554,21 @@ export default {
         (employee) => employee.name === event
       );
       this.report.coordinator = employee.id;
-      this.setEditorData({key:"coordinator", value: employee.name});
+      this.setEditorData({ key: "coordinator", value: employee.name });
       await this.getEmployees(employee.sharp_id);
     },
     async sendReport() {
       this.report.date_knowledge =
         this.report.year + "-" + this.report.month + "-" + this.report.day;
-        this.report.data_alleged_failure = this.report.yearFailure + "-" + this.report.monthFailure + "-" + this.report.dayFailure;
-        this.report.evidence = this.report.evidence || "*";
+      if(this.report.yearFailure && this.report.monthFailure && this.report.dayFailure)  {
+              this.report.data_alleged_failure =
+        this.report.yearFailure +
+        "-" +
+        this.report.monthFailure +
+        "-" +
+        this.report.dayFailure;
+      }
+      this.report.evidence = this.report.evidence || "*";
       let response = await this.actSaveReport(this.report);
       if (response.error) {
         this.error.flag = true;
@@ -565,7 +578,7 @@ export default {
         this.report.id = response.data.id;
         await this.uploadFiles();
         await this.saveEmployees();
-        if(this.report.evidence != "*"){
+        if (this.report.evidence != "*") {
           await this.saveReqEvidence();
         }
         this.showModal(
@@ -642,4 +655,11 @@ input[type="file"] {
   position: absolute;
   cursor: pointer;
 }
+
+  .legend{
+
+  font-style: italic;
+  font-size: 12px;
+  color: #808080;
+  }
 </style>

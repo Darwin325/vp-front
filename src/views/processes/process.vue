@@ -7,7 +7,7 @@
           <h2 class="mb-4">PROCESO DISCIPLINARIO - RD{{ id }}</h2>
           <div class="row process-info-2 mx-1 mb-5">
             <p>
-              Información del colaboradorsd
+              Información del colaborador
             </p>
             <div class="col-md-5 p-2">
               <span class="icon icon-persona mx-1"></span>
