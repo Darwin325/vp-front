@@ -10,13 +10,14 @@
           <!-- .cont-title -->
           <div class="shadow-1 cont-chart p-1 p-md-3">
             <div class="w-100 d-flex justify-content-end">
+              Año:
               <select 
                 v-model="yearSel"
                 class="chart-select"
                 @change="findDashboard">
-                  <option :value="this.year">Año {{this.year}}</option>
-                  <option :value="this.year-1">Año {{this.year-1}}</option>
-                  <option :value="this.year-2">Año {{this.year-2}}</option>
+                  <option :value="this.year">{{this.year}}</option>
+                  <option :value="this.year-1">{{this.year-1}}</option>
+                  <option :value="this.year-2">{{this.year-2}}</option>
               </select>
             </div>
             <time-tickets-chart
@@ -25,7 +26,7 @@
             />
           </div>
 
-          <div class="cont-title d-flex align-items-center mt-4">
+          <div class="cont-title d-flex align-items-center mt-5">
             <span class="icon icon-wait-clock mr-3"></span>
             <h3 class="mb-0">Derechos de petición por categorías</h3>
           </div>
@@ -132,13 +133,13 @@ export default {
         },
       },
 
-      item: 'Permisos',
+      /*item: 'Permisos',
       opcionItem: [
         { value: 'Permisos', text: 'Permisos'},          
         { value: 'TiquetesNacionales', text: 'Tiquetes nacionales'},
         { value: 'TiquetesInternacionales', text: 'Tiquetes internacionales'},
         { value: 'Viaticos', text: 'Viáticos'},
-      ],
+      ],*/
 
       sitesSelect: '',
       opcionSites: [{
@@ -197,8 +198,9 @@ export default {
     ]),
 
     findDashboard(){
-      this.actGetDashboardRP(this.year).then(() =>{
-        this.fillTicketsLineChartData(this.year);
+      this.actGetDashboardRP(this.yearSel).then(() =>{
+        this.fillTicketsLineChartData(this.yearSel);
+        this.findItemBar(this.yearSel);
       });
     },
 
@@ -283,138 +285,13 @@ export default {
           },
         ],
       };
-    },
-    fillAvailabilityPermisionsChart(year) {
-      //let numPermisos = 0;
-      /*this.ticketsLineChartdatacollection.datasets[0].data.forEach(num => {
-        numPermisos += num;
-      });*/
-      let numPermisos = 
-              this.dashboard.data[year].monthly_report[0].January.Licenses+
-              this.dashboard.data[year].monthly_report[1].February.Licenses+
-              this.dashboard.data[year].monthly_report[2].March.Licenses+
-              this.dashboard.data[year].monthly_report[3].April.Licenses+
-              this.dashboard.data[year].monthly_report[4].May.Licenses+
-              this.dashboard.data[year].monthly_report[5].June.Licenses+
-              this.dashboard.data[year].monthly_report[6].July.Licenses+
-              this.dashboard.data[year].monthly_report[7].August.Licenses+
-              this.dashboard.data[year].monthly_report[8].September.Licenses+
-              this.dashboard.data[year].monthly_report[9].October.Licenses+
-              this.dashboard.data[year].monthly_report[10].November.Licenses+
-              this.dashboard.data[year].monthly_report[11].December.Licenses;
-      
-      //alert(numPermisos);
-      
-      this.availabilityPermisionsChartdatacollection = {
-        datasets: [
-          {
-            backgroundColor: ["#4F656E", "#8196AA"],
-            data: [
-              numPermisos, 
-              this.dashboard.data[year].available_licenses - numPermisos
-              ],
-          },
-        ],
-
-        labels: ["Utilizados", "Disponibles"],
-      };
-    },
-    fillAvailabilityTicketsChart(year) {
-      
-      let numTickets = 
-      this.dashboard.data[year].monthly_report[0].January.Tickets+
-      this.dashboard.data[year].monthly_report[1].February.Tickets+
-      this.dashboard.data[year].monthly_report[2].March.Tickets+
-      this.dashboard.data[year].monthly_report[3].April.Tickets+
-      this.dashboard.data[year].monthly_report[4].May.Tickets+
-      this.dashboard.data[year].monthly_report[5].June.Tickets+
-      this.dashboard.data[year].monthly_report[6].July.Tickets+
-      this.dashboard.data[year].monthly_report[7].August.Tickets+
-      this.dashboard.data[year].monthly_report[8].September.Tickets+
-      this.dashboard.data[year].monthly_report[9].October.Tickets+
-      this.dashboard.data[year].monthly_report[10].November.Tickets+
-      this.dashboard.data[year].monthly_report[11].December.Tickets;
-
-      this.availabilityTicketsChartdatacollection = {
-        datasets: [
-          {
-            backgroundColor: ["#4F656E", "#8196AA"],
-            data: [
-              numTickets, 
-              this.dashboard.data[year].available_tickets - numTickets
-              ],
-          },
-        ],
-
-        labels: ["Utilizados", "Disponibles"],
-      };
-    },
-    fillAvailabilityViaticsChart(year) {
-      
-      let numTickets = 
-      this.dashboard.data[year].monthly_report[0].January.Tickets+
-      this.dashboard.data[year].monthly_report[1].February.Tickets+
-      this.dashboard.data[year].monthly_report[2].March.Tickets+
-      this.dashboard.data[year].monthly_report[3].April.Tickets+
-      this.dashboard.data[year].monthly_report[4].May.Tickets+
-      this.dashboard.data[year].monthly_report[5].June.Tickets+
-      this.dashboard.data[year].monthly_report[6].July.Tickets+
-      this.dashboard.data[year].monthly_report[7].August.Tickets+
-      this.dashboard.data[year].monthly_report[8].September.Tickets+
-      this.dashboard.data[year].monthly_report[9].October.Tickets+
-      this.dashboard.data[year].monthly_report[10].November.Tickets+
-      this.dashboard.data[year].monthly_report[11].December.Tickets;
-
-      this.availabilityViaticsChartdatacollection = {
-        datasets: [
-          {
-            backgroundColor: ["#4F656E", "#8196AA"],
-            data: [
-              numTickets, 
-              this.dashboard.data[year].available_tickets - numTickets
-              ],
-          },
-        ],
-
-        labels: ["Utilizados", "Disponibles"],
-      };
-    },
-
-    /*findFilterBar(){
-      let data = [];
-      data[0] = this.yearSel2;
-      data[1] = this.societySelect;
-      data[2] = this.sitesSelect;
-      this.actGetDashboardBar(data).then(() =>{
-        this.findItemBar(this.item);      
-      });
-    },*/
+    },    
         
     findItemBar(year){
       let labels = [];
       let data = [];
       let fondo = [];
       let border = [];
-
-      /*for(let anno in this.dashboardBar.data){
-        for(let i=0; i<this.dashboardBar.data[anno].length; i++){
-          let nameTmp = this.dashboardBar.data[anno][i].name.replace('SINDICALIZADOS','');          
-          let name = nameTmp.replace('Sindicato','');
-          labels.push(this.stringConvert(name));
-          if(e == 'Permisos'){
-            data.push(this.dashboardBar.data[anno][i].licenses_days);
-          }
-          if(e == 'TiquetesNacionales'){
-            data.push(this.dashboardBar.data[anno][i].national_tickets);
-          }
-          if(e == 'TiquetesInternacionales'){
-            data.push(this.dashboardBar.data[anno][i].international_tickets);
-          }
-          if(e == 'Viaticos'){
-            data.push(this.dashboardBar.data[anno][i].viatics);
-          }
-        }
-      }*/
 
       this.dashboard.data[year].categories_report.forEach((row) => {        
         let categoria = Object.keys(row);
@@ -432,28 +309,8 @@ export default {
           datasets: [{
             label: year,
             borderWidth: 1,
-            backgroundColor: fondo,/*[
-              'rgba(255, 99, 132, 0.2)',
-              'rgba(54, 162, 235, 0.2)',
-              'rgba(255, 206, 86, 0.2)',
-              'rgba(75, 192, 192, 0.2)',
-              'rgba(153, 102, 255, 0.2)',
-              'rgba(255, 159, 64, 0.2)',
-              'rgba(255, 99, 132, 0.2)',
-              'rgba(54, 162, 235, 0.2)',
-              'rgba(255, 206, 86, 0.2)',
-            ],*/
-            borderColor: border,/* [
-              'rgba(255,99,132,1)',
-              'rgba(54, 162, 235, 1)',
-              'rgba(255, 206, 86, 1)',
-              'rgba(75, 192, 192, 1)',
-              'rgba(153, 102, 255, 1)',
-              'rgba(255, 159, 64, 1)',
-              'rgba(255,99,132,1)',
-              'rgba(54, 162, 235, 1)',
-              'rgba(255, 206, 86, 1)',
-            ],*/
+            backgroundColor: fondo,
+            borderColor: border,
             pointBorderColor: '#2554FF',
             data: data
           }]
