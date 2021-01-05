@@ -20,11 +20,12 @@
                 v-model="ccFilter"
                 placeholder="Introduce tu búsqueda..."
               />
-              <button class="d-flex align-items-center px-3">
+              <button class="d-flex align-items-center px-3" @click="search">
                 <span>Buscar</span>
                 <span class="icon icon-search ml-3"></span>
               </button>
             </div>
+            <button class="btn btn-link" @click="restore">Mostrar todos</button>
           </div>
         </div>
         <!-- .col -->
@@ -53,7 +54,15 @@
                     <td>{{ process.core_employee.cc }}</td>
                     <td>{{ process.core_employee.name }}</td>
                     <td>
-                      <router-link v-if="process.proce_state.id > 1" :to="'/process/' + process.proce_report_id + '/' + process.id">
+                      <router-link
+                        v-if="process.proce_state.id > 1"
+                        :to="
+                          '/process/' +
+                          process.proce_report_id +
+                          '/' +
+                          process.id
+                        "
+                      >
                         {{ process.proce_state.name }}
                       </router-link>
                       <span v-else>
@@ -70,7 +79,7 @@
           <div class="col">
             <p class="text-1">
               Mostrando {{ actualPage }} - {{ processesPerPage }} de
-              {{ processes.length }} Solicitudes
+              {{ processesFilter2.length }} Solicitudes
             </p>
           </div>
         </div>
@@ -123,6 +132,8 @@ export default {
       ccFilter: "",
       processesPerPage: 5,
       actualPage: 1,
+      processFilter: [],
+      isFilter: false,
     };
   },
   beforeMount() {
@@ -131,11 +142,17 @@ export default {
   computed: {
     ...mapState("modProcessEmployee", ["processes", "loading"]),
     processesFilter2() {
-      return this.processes.filter((process) => {
-        return (
-          process.core_employee.cc.includes(this.ccFilter) || !this.ccFilter
-        );
-      });
+      
+      if (this.isFilter) {
+
+        return this.processes.filter((process) => {
+          return (
+            process.core_employee.cc.includes(this.ccFilter) || !this.ccFilter
+          );
+        });
+      } else {
+        return this.processes;
+      }
     },
     processesFilter() {
       let start = (this.actualPage - 1) * this.processesPerPage;
@@ -162,6 +179,18 @@ export default {
     nextPage() {
       if (this.isNext) {
         this.actualPage = this.actualPage + 1;
+      }
+    },
+    search() {
+      if (this.ccFilter) {
+        this.actualPage = 1;
+        this.isFilter = true;
+      }
+    },
+    restore() {
+      if (this.ccFilter) {
+        this.actualPage = 1;
+        this.isFilter = false;
       }
     },
   },
