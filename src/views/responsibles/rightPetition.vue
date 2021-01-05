@@ -285,11 +285,16 @@ export default {
     ]),
 
     diffDate: function(){
-      let currentDay = new Date();
-      let fechaInitial = new Date(this.infoRPl.created_at);
-      fechaInitial.setDate(fechaInitial.getDate() + 15);
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
+      if(this.infoRPl.reception_date){
+        let currentDay = new Date();
+        let fechaInitial = new Date(this.infoRPl.reception_date);
+        fechaInitial.setDate(fechaInitial.getDate() + 15);      
+        var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
+        return Math.ceil(timeDiff / (1000 * 3600 * 24));
+      }
+      else{
+        return '';
+      }
     },
   },
   methods:{
