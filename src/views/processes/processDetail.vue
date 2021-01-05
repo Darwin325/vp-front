@@ -21,6 +21,11 @@
               Cervecería Tocancipá {{ report.site }}
             </div>
           </div>
+          <div class="alert alert-warning text-center mb-4">
+            <div>
+                El <span class="font-weight-bold">copy</span> de creación del reporte nuevo va acá
+            </div>
+          </div>
           <template>
             <div class="accordion mx-auto" role="tablist">
               <b-card no-body class="mb-4">
@@ -78,7 +83,7 @@
                           </td>
                         </tr>
                         <tr>
-                          <td valign="top">Colaboradores relacionados</td>
+                          <td valign="top">Personas asociadas al reporte</td>
                           <td width="20"></td>
                           <td class="text-left">
                             <table class="n-padding w-100" border="1">
@@ -304,7 +309,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-3>
                     <span class="mx-4"></span>
-                    Colaboradores relacionados
+                    Personas asociadas al reporte
                   </b-button>
                 </b-card-header>
                 <b-collapse

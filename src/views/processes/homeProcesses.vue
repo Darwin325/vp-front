@@ -7,6 +7,11 @@
       <div class="row">
         <div class="col-md-6 pt-4">
           <h2 class="mb-4">NUEVO REPORTE DISCIPLINARIO</h2>
+          <div class="alert alert-warning text-center mb-4">
+            <div>
+                El <span class="font-weight-bold">copy</span> de creación del reporte nuevo va acá
+            </div>
+          </div>
           <template>
             <div class="accordion mx-auto" role="tablist">
               <b-card no-body class="mb-4">
@@ -55,27 +60,27 @@
                               <input
                                 minlength="2"
                                 maxlength="2"
+                                min="1"
+                                max="31"
                                 class="input-1"
                                 type="text"
                                 placeholder="dd"
                                 v-model="report.day"
+                                @change="valDay('knowledge')"
                               />
-                              <input
-                                minlength="2"
-                                maxlength="2"
-                                class="input-1"
-                                type="text"
-                                placeholder="mm"
-                                v-model="report.month"
-                              />
-                              <input
-                                minlength="4"
-                                maxlength="4"
-                                class="input-1"
-                                type="text"
-                                placeholder="yyyy"
-                                v-model="report.year"
-                              />
+                              <select v-model="report.month" class="select-1">
+                                <option v-for="item in months" :value="item.id" :key="item.id">
+                                  {{ item.name }}
+                                </option>
+                              </select>
+                              <select v-model="report.year" class="select-1">
+                                <option :value="report.year">
+                                  {{ report.year }}
+                                </option>
+                                <option :value="report.year -1">
+                                  {{ report.year - 1 }}
+                                </option>
+                              </select>
                             </div>
                           </td>
                         </tr>
@@ -84,6 +89,7 @@
                           <td width="30"></td>
                           <td class="text-left date">
                             <div>
+                              
                               <input
                                 minlength="2"
                                 maxlength="2"
@@ -91,23 +97,21 @@
                                 type="text"
                                 placeholder="dd"
                                 v-model="report.dayFailure"
+                                @change="valDay('failure')"
                               />
-                              <input
-                                minlength="2"
-                                maxlength="2"
-                                class="input-1"
-                                type="text"
-                                placeholder="mm"
-                                v-model="report.monthFailure"
-                              />
-                              <input
-                                minlength="4"
-                                maxlength="4"
-                                class="input-1"
-                                type="text"
-                                placeholder="yyyy"
-                                v-model="report.yearFailure"
-                              />
+                              <select v-model="report.monthFailure" class="select-1">
+                                <option v-for="item in months" :value="item.id" :key="item.id">
+                                  {{ item.name }}
+                                </option>
+                              </select>
+                              <select v-model="report.yearFailure" class="select-1">
+                                <option :value="report.yearFailure">
+                                  {{ report.yearFailure }}
+                                </option>
+                                <option :value="report.yearFailure -1">
+                                  {{ report.yearFailure - 1 }}
+                                </option>
+                              </select>
                             </div>
                           </td>
                         </tr>
@@ -148,7 +152,7 @@
                           </td>
                         </tr>
                         <tr>
-                          <td valign="top">Colaboradores relacionados *</td>
+                          <td valign="top">Personas asociadas al reporte *</td>
                           <td width="20"></td>
                           <td class="text-left">
                             <table class="n-padding w-100" border="1">
@@ -476,7 +480,33 @@ export default {
       },
       msjModal: "",
       selectedFiles: [],
+      months: [
+        {id: '01', name: 'ENE'},
+        {id: '02', name: 'FEB'},
+        {id: '03', name: 'MAR'},
+        {id: '04', name: 'ABR'},
+        {id: '05', name: 'MAY'},
+        {id: '06', name: 'JUN'},
+        {id: '07', name: 'JUL'},
+        {id: '08', name: 'AGO'},
+        {id: '09', name: 'SEP'},
+        {id: '10', name: 'OCT'},
+        {id: '11', name: 'NOV'},
+        {id: '12', name: 'DIC'},
+      ]
     };
+  },
+  beforeMount() {
+    let date = new Date();
+    this.report.yearFailure = date.getFullYear();
+    this.report.year = date.getFullYear();
+    this.report.month = date.getMonth() + 1;
+    if(this.report.month < 10){
+      this.report.month = '0' + this.report.month;
+    } else{
+      this.report.month = '' + this.report.month;
+    }
+    this.report.monthFailure = this.report.month;
   },
   async created() {
     await this.actBP();
@@ -531,6 +561,24 @@ export default {
       "actSaveReportEmployees",
       "actCoordinatorsByBP",
     ]),
+    valDay(type){
+      if(type == 'knowledge'){
+        if(this.report.day > 31){
+          this.report.day = 31;
+        }
+        if(this.report.day < 10){
+          this.report.day = '0' + this.report.day;
+        }
+      }
+      if(type == 'failure'){
+        if(this.report.dayFailure > 31){
+          this.report.dayFailure = 31;
+        }
+        if(this.report.dayFailure < 10){
+          this.report.dayFailure = '0' + this.report.dayFailure;
+        }
+      }
+    },
     async getEmployees(id) {
       this.employeesCoordinator = await this.actEmployeesByCoordinator(id);
       this.listEmployeesCoordinator = this.employeesCoordinator.map(
