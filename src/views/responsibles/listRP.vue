@@ -106,6 +106,9 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      days: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+      monthNames: ["cero", "Ene", "Feb", "Mar", "Abr", "May", "Jun",
+      "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
       msjModal: "",
       flagPath: "",
       nameFile: '',
@@ -211,8 +214,8 @@ export default {
         this.datatable.rows.push({     
           "category": this.rightPetition.data[i].subcategory.name,
           "id": this.rightPetition.data[i].id,
-          "date": this.rightPetition.data[i].created_at.substring(0,10),
-          "state": this.rightPetition.data[i].status,
+          "date": this.formatDateShow(this.rightPetition.data[i].created_at),
+          "state": (this.rightPetition.data[i].status == 'open') ? 'Abierto' : (this.rightPetition.data[i].status == 'pending') ? 'Pendiente' : (this.rightPetition.data[i].status == 'closing') ? 'Cerrando' : 'Cerrado',
         });
       }
     },
@@ -220,6 +223,14 @@ export default {
     funcion(row) {
       //alert(JSON.stringify(row));
       this.$router.push({ path: '/rightPetition/'+row.id })
+    },
+
+    formatDateShow(date){
+      var d = new Date(date);
+      var anno = d.getFullYear()+"";
+      anno= anno.match(/\d{2}$/);
+      var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ anno;
+      return datestring;
     },
 
     showModal(msj,flag) { 
