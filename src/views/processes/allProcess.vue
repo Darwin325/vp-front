@@ -79,7 +79,7 @@
           <div class="col">
             <p class="text-1">
               Mostrando {{ actualPage }} - {{ processesPerPage }} de
-              {{ processesFilter2.length }} Solicitudes
+              {{ processFilter.length }} Solicitudes
             </p>
           </div>
         </div>
@@ -130,41 +130,35 @@ export default {
     return {
       serverPath: serverConfig.permisosURL,
       ccFilter: "",
-      processesPerPage: 5,
+      processesPerPage: 10,
       actualPage: 1,
       processFilter: [],
-      isFilter: false,
     };
   },
-  beforeMount() {
-    this.actGetProcesses();
+  async beforeMount() {
+    await this.actGetProcesses();
+    this.processFilter = this.processes;
   },
   computed: {
     ...mapState("modProcessEmployee", ["processes", "loading"]),
     processesFilter2() {
-      
-      if (this.isFilter) {
-
-        return this.processes.filter((process) => {
-          return (
-            process.core_employee.cc.includes(this.ccFilter) || !this.ccFilter
-          );
-        });
-      } else {
-        return this.processes;
-      }
+      return this.processes.filter((process) => {
+        return (
+          process.core_employee.cc.includes(this.ccFilter) || !this.ccFilter
+        );
+      });
     },
     processesFilter() {
       let start = (this.actualPage - 1) * this.processesPerPage;
       let end = start + this.processesPerPage;
-      return this.processesFilter2.slice(start, end);
+      return this.processFilter.slice(start, end);
     },
     isPrevious() {
       return this.actualPage !== 1;
     },
     isNext() {
       let lastPage = Math.ceil(
-        this.processesFilter2.length / this.processesPerPage
+        this.processFilter.length / this.processesPerPage
       );
       return this.actualPage !== lastPage;
     },
@@ -184,14 +178,17 @@ export default {
     search() {
       if (this.ccFilter) {
         this.actualPage = 1;
-        this.isFilter = true;
+        this.processFilter = this.processes.filter((process) => {
+          return (
+            process.core_employee.cc.includes(this.ccFilter) || !this.ccFilter
+          );
+        });
       }
     },
     restore() {
-      if (this.ccFilter) {
-        this.actualPage = 1;
-        this.isFilter = false;
-      }
+      this.actualPage = 1;
+      this.processFilter = this.processes;
+      this.ccFilter = "";
     },
   },
 };
