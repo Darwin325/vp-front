@@ -207,7 +207,7 @@ export default {
 
       let data = XLSX.utils.json_to_sheet(json);
       const workbook = XLSX.utils.book_new();
-      const filename = "devschile-admins";
+      const filename = "processes";
       XLSX.utils.book_append_sheet(workbook, data, filename);
       XLSX.writeFile(workbook, `${filename}.xlsx`);
     },
