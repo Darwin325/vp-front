@@ -85,7 +85,7 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr class="">
-                          <td>
+                          <td valign="top">
                             Fecha de la citación
                           </td>
                           <td width="20"></td>
@@ -94,9 +94,24 @@
                               <u>{{ this.employee.proce_citations[this.employee.proce_citations.length -1].day }}</u>
                             </span>
                             <div v-else>
-                              <input v-model="citation.d" minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
-                              <input v-model="citation.m" minlength="2" maxlength="2" class="input-1" type="text" placeholder="mm">
-                              <input v-model="citation.y" minlength="4" maxlength="4" class="input-1" type="text" placeholder="yyyy">
+                              <input @change="valDay()" v-model="citation.d" minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
+
+                              <select v-model="citation.m" class="select-1">
+                                <option v-for="item in months" :value="item.id" :key="item.id">
+                                  {{ item.name }}
+                                </option>
+                              </select>
+                              <select v-model="citation.y" class="select-1">
+                                <option :value="y">
+                                  {{ y }}
+                                </option>
+                                <option :value="y + 1">
+                                  {{ y + 1 }}
+                                </option>
+                              </select>
+                            </div>
+                            <div class="alert alert-danger text-center mb-2" v-if="currentDate > (citation.y + '-' + citation.m + '-' + citation.d) && citation.d != ''" >
+                              Solo puede seleccionar fechas en el futuro, contando 2 días a partir de hoy 
                             </div>
                           </td>
                         </tr>
@@ -110,9 +125,9 @@
                               <u>{{ employee.proce_citations[employee.proce_citations.length -1].hour }}</u>
                             </span>
                             <div v-else>
-                              <input v-model="citation.h" minlength="2" maxlength="2" class="input-1" type="text" placeholder="HH">
-                              <input v-model="citation.s" minlength="2" maxlength="2" class="input-1" type="text" placeholder="MM">
-                              <input v-model="citation.am_pm" minlength="4" maxlength="2" class="input-1" type="text" placeholder="AM/PM">
+                              <input @change="valHHMM('h')" v-model="citation.h" minlength="2" maxlength="2" class="input-1" type="text" placeholder="HH">
+                              <input @change="valHHMM('m')" v-model="citation.s" minlength="2" maxlength="2" class="input-1" type="text" placeholder="MM">
+                              <span @click="setAmPm()" class="am-pm">{{ citation.am_pm }}</span>
                             </div>
                           </td>
                         </tr>
@@ -1113,8 +1128,24 @@ export default {
     return {
       serverPath: serverConfig.permisosURL,
       text: 'synth nesciunt you probably havent heard of them accusamus labore VHS.',
+      currentDate: '',
       reportId: 0,
       id: 0,
+      y: "",
+      months: [
+        {id: '01', name: 'ENE'},
+        {id: '02', name: 'FEB'},
+        {id: '03', name: 'MAR'},
+        {id: '04', name: 'ABR'},
+        {id: '05', name: 'MAY'},
+        {id: '06', name: 'JUN'},
+        {id: '07', name: 'JUL'},
+        {id: '08', name: 'AGO'},
+        {id: '09', name: 'SEP'},
+        {id: '10', name: 'OCT'},
+        {id: '11', name: 'NOV'},
+        {id: '12', name: 'DIC'},
+      ],
       citation: {
         y: "",
         m: "",
@@ -1122,7 +1153,7 @@ export default {
         h: "",
         s: "",
         i: "00",
-        am_pm: "",
+        am_pm: "am",
         file: "",
         post: {
           date: "",
@@ -1142,8 +1173,19 @@ export default {
     this.actGetEmployee(this.id);
     this.actGetPenalties();
 
-    //select display from status
-    // this.setStatus(1);
+    let date = new Date();
+    this.y = date.getFullYear();
+    this.citation.y = this.y;
+    this.citation.m = date.getMonth() + 1;
+    if(this.citation.m < 10){
+      this.citation.m = '0' + this.citation.m;
+    } else{
+      this.citation.m = '' + this.citation.m;
+    }
+
+    this.currentDate = date;
+    this.currentDate.setDate(this.currentDate.getDate() + 2);
+    this.currentDate = '' + this.currentDate.getFullYear() + '-' + String(this.currentDate.getMonth()+1).padStart(2, '0') + '-' + String(this.currentDate.getDate()).padStart(2, '0')
   },
 
   computed: {
@@ -1180,6 +1222,42 @@ export default {
                                         "actAddPenaltyEvidence",
                                         "actUpdPenaltyEvidence",
                                         ]),
+    setAmPm(){
+      if(this.citation.am_pm == 'pm'){
+        this.citation.am_pm = 'am'
+      } else {
+        this.citation.am_pm = 'pm'
+      }
+    },
+    valDay(){
+      if(this.citation.d > 31){
+        this.citation.d = 31;
+      }
+      if(this.citation.d <= 0){
+        this.citation.d = 1;
+      }
+      this.citation.d = String(this.citation.d).padStart(2, '0');
+    },
+    valHHMM(type){
+      if(type == 'h'){
+        if(this.citation.h > 12){
+          this.citation.h = 12;
+        }
+        if(this.citation.h < 0){
+          this.citation.h = 0;
+        }
+        this.citation.h = String(this.citation.h).padStart(2, '0');
+      }
+      if(type == 'm'){
+        if(this.citation.s > 59){
+          this.citation.s = 59 ;
+        }
+        if(this.citation.s < 0){
+          this.citation.s = 0 ;
+        }
+        this.citation.s = String(this.citation.s).padStart(2, '0');
+      }
+    },
     citationSave(){
       this.citation.post.proce_employee_id = this.id;
       var hh = this.citation.h + "";
@@ -1370,5 +1448,8 @@ export default {
 <style scoped>
 .title-status{
   font-size: 14px;
+}
+.am-pm{
+  cursor: pointer;
 }
 </style>
