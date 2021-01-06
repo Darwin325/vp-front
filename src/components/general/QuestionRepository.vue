@@ -3,13 +3,14 @@
     <p>
       Si necesitas ayuda para construir la entrevista puedes consultar el
       <span class="link-questions">reglamento de trabajo</span> también el
-      <span class="link-questions" @click="$bvModal.show('modal-1')"
+      <span class="link-questions" @click="showModal"
         >repositorio de preguntas</span
       >
     </p>
 
     <b-modal
       id="modal-1"
+      ref="modal-1"
       scrollable
       hide-footer
       size="lg"
@@ -107,6 +108,12 @@ export default {
       this.activeQuestion = false;
       this.questions.find((question) => question.id === id).enabled = true;
       this.activeQuestion = true;
+    },
+    showModal() {
+      this.activeQuestion = false;
+      this.questions.forEach((question) => question.enabled = false);
+      this.activeQuestion = true;
+      this.$refs["modal-1"].show();
     },
   },
   beforeMount() {
