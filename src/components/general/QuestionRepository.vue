@@ -50,7 +50,11 @@
             >
               <div class="question d-flex justify-content-between">
                 <p>{{ question.question }}</p>
-                <button class="btn btn-outline-info">
+                <button
+                  class="btn btn-outline-info"
+                  :class="{ 'btn-active': question.enabled }"
+                  @click="changeState(question.id)"
+                >
                   <span class="icon icon-anadir mx-2"></span>Anadir
                 </button>
               </div>
@@ -71,21 +75,26 @@ export default {
     return {
       selectedCategory: 0,
       textFilter: "",
+      activeQuestion: true,
     };
   },
   computed: {
     ...mapState("modProcesses", ["categories", "questions"]),
     filterQuestions() {
-      if (this.selectedCategory == 0) {
-        return this.questions.filter((question) =>
-          question.question.includes(this.textFilter)
-        );
-      } else {
-        return this.questions.filter(
-          (question) =>
-            question.proce_question_category_id == this.selectedCategory &&
+      if (this.activeQuestion) {
+        if (this.selectedCategory == 0) {
+          return this.questions.filter((question) =>
             question.question.includes(this.textFilter)
-        );
+          );
+        } else {
+          return this.questions.filter(
+            (question) =>
+              question.proce_question_category_id == this.selectedCategory &&
+              question.question.includes(this.textFilter)
+          );
+        }
+      } else {
+        return this.questions;
       }
     },
   },
@@ -94,12 +103,16 @@ export default {
       "actGetQuestionCategories",
       "actGetQuestions",
     ]),
+    changeState(id) {
+      this.activeQuestion = false;
+      this.questions.find((question) => question.id === id).enabled = true;
+      this.activeQuestion = true;
+    },
   },
   beforeMount() {
     this.actGetQuestionCategories();
     this.actGetQuestions();
   },
-
 };
 </script>
 <style scoped>
@@ -141,10 +154,8 @@ export default {
   color: #fff !important;
 }
 
-.btn-outline-info:active {
-  background-color: #779B49 !important;
+.btn-active {
+  background-color: #779b49 !important;
   color: #fff !important;
 }
-
-
 </style>
