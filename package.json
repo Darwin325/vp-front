@@ -32,7 +32,8 @@
     "vue-select": "^3.10.8",
     "vuejs-datatable": "^2.0.0-alpha.7",
     "vuex": "^3.4.0",
-    "weekstart": "^1.0.1"
+    "weekstart": "^1.0.1",
+    "xlsx": "^0.16.9"
   },
   "devDependencies": {
     "@vue/cli-plugin-babel": "~4.4.0",
