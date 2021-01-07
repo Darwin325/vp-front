@@ -17,7 +17,7 @@
               <span class="icon icon-calendario mx-1"></span>
               Fecha de la presunta falta: {{ formatDate(report.date_knowledge) }}
             </div>
-            <div class="col-md-2 p-2">
+            <div class="col-md-4 p-2">
               <span class="icon icon-id mx-1"></span>
               {{ employee.core_employee.sharp_id }}
             </div>
@@ -29,9 +29,14 @@
               <span class="icon icon-sindicato mx-1"></span>
               Sociedad: {{ employee.core_employee.society.name }}
             </div>
-            <div class="col-md-2 p-2">
+            <div class="col-md-12 p-2">
               <span class="icon icon-sindicato mx-1"></span>
-              UTIBAC
+              <span v-if="employee.core_employee.labor_unions.length == 0">
+                Pactado
+              </span>
+              <span v-else v-for="item in employee.core_employee.labor_unions" :key="item.id">
+                {{ item.name }} <span v-if="item.id != employee.core_employee.labor_unions[employee.core_employee.labor_unions.length - 1].id"> | </span>
+              </span>
             </div>
           </div>
           <div class="title-status">
@@ -1016,7 +1021,7 @@
                 <p>Última actualización: {{ formatDate(employee.updated_at) }}</p>
               </div>
             </div>
-            <div class="get-opinion m-0 p-0 mb-3" v-if="user.core_role_id == '2' || user.core_role_id == '4'">
+            <div v-bind:class="[ laborRelation != null &&  user.core_role_id == '4'? 'alert-warning alert-warning m-0 p-0 mb-3' : 'get-opinion alert-warning m-0 p-0 mb-3']" v-if="user.core_role_id == '2' || user.core_role_id == '4'">
               <label class="w-100 m-0 p-0">
                 <table class="w-100 m-0 p-0">
                   <tr>
