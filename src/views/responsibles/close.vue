@@ -339,56 +339,57 @@ export default {
           padding: 0 10px;
         }
       }     
-      .button1 {
-        background: #E9ECEE;
-        color: #1C3A4E;
-        //border-radius: 50px;
-        height: 25px;
-        font-size: 16px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        
-      }       
-      .button2 {
-        background: #1C3A4E;
-        color: #ffffff;
-        border-radius: 50px;
-        height: 32px;
-        font-size: 16px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        &:hover {
-          background: darken(#cddce6, 5);
-        }
-      }
-      .button3 {
-        border: none;
-        background-color: inherit;
-        padding: 5px 10px;
-        font-size: 11px;
-        cursor: pointer;
-        display: inline-block;
-        text-decoration: underline;
-      }
-      .button4 {
-        background: #99A6AF;
-        color: #ffffff;
-        border-radius: 8px;
-        height: 32px;
-        font-size: 16px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        &:hover {
-          background: darken(#99A6AF, 5);
-        }
-      }
-      .button2:hover {background: #eee;}
-      .default {color: black;}         
+            
     }
   }
+  .button1 {
+    background: #E9ECEE;
+    color: #1C3A4E;
+    //border-radius: 50px;
+    height: 25px;
+    font-size: 16px;
+    text-align: left !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    
+  }       
+  .button2 {
+    background: #1C3A4E;
+    color: #ffffff;
+    border-radius: 50px;
+    height: 32px;
+    font-size: 16px;
+    text-align: left !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    &:hover {
+      background: darken(#cddce6, 5);
+    }
+  }
+  .button3 {
+    border: none;
+    background-color: inherit;
+    padding: 5px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: underline;
+  }
+  .button4 {
+    background: #99A6AF;
+    color: #ffffff;
+    border-radius: 8px;
+    height: 32px;
+    font-size: 16px;
+    text-align: left !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    &:hover {
+      background: darken(#99A6AF, 5);
+    }
+  }
+  .button2:hover {background: #eee;}
+  .default {color: black;}   
   .tr1{
     font-family: "Open Sans";
     font-style: normal;

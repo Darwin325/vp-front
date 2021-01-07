@@ -42,6 +42,7 @@
                       <a href="#" v-on:click="selectOptions(0)">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle1.svg">
                         <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circle1Green.svg">
+                        <img v-show="stateProcess == 5" src="@/assets/images/icons/circle1GreenBig.svg">
                       </a>
                       
                       <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">
@@ -103,30 +104,38 @@
                     </div>
                   </div>
                   
-                  <div class="row" v-show="linkProccess == 0">
+                  <div class="row" v-if="linkProccess == 0">
                     <Reception 
                       :key = "flagComponent"
                     />
                   </div>
-                  <div class="row" v-show="linkProccess == 1 && infoRPl.status != 'open'">
+                  <div class="row" v-if="linkProccess == 1 && infoRPl.status != 'open'">
                     <RequestInfo 
                       :key = "flagComponent"
                     />
                   </div>
-                  <div class="row" v-show="linkProccess == 2 && infoRPl.status != 'open'">
+                  <div class="row" v-if="linkProccess == 2 && infoRPl.status != 'open'">
                     <Response 
                       :editorData = "editorData"
                       :key = "flagComponent"
                     />
                   </div>
-                  <div class="row" v-show="(linkProccess == 3 || linkProccess == 4) && infoRPl.status != 'open' && infoRPl.status != 'pending'">
+                  <div class="row" v-if="(linkProccess == 3 || linkProccess == 4) && infoRPl.status != 'open' && infoRPl.status != 'pending'">
                     <Close 
                       :key = "flagComponent"
                     />
                   </div>
                   
                   <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
-                  <b-tooltip 
+                  <b-popover show 
+                    target="myButton" 
+                    title="Atención"
+                    placement="top">
+                    <b>
+                      Quedan {{diffDate}} días
+                    </b>
+                  </b-popover>
+                  <!--b-tooltip 
                     target="myButton"                          
                     placement="top"
                     :show.sync="show"
@@ -134,7 +143,7 @@
                     <b>
                       Quedan {{diffDate}} días
                     </b>
-                  </b-tooltip>                  
+                  </b-tooltip-->                  
                 </div>                
               </div>
               <div>
@@ -289,9 +298,14 @@ export default {
       if(this.infoRPl.reception_date){
         let currentDay = new Date();
         let fechaInitial = new Date(this.infoRPl.reception_date);
-        fechaInitial.setDate(fechaInitial.getDate() + 15);      
-        var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-        return Math.ceil(timeDiff / (1000 * 3600 * 24));
+        fechaInitial.setDate(fechaInitial.getDate() + 15);
+        if(fechaInitial.getTime() <= currentDay.getTime()){
+          return 0;
+        }
+        else{
+          var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
+          return Math.ceil(timeDiff / (1000 * 3600 * 24));
+        }        
       }
       else{
         return '';
@@ -320,7 +334,14 @@ export default {
     },
 
     selectOptions(id){
+      
       this.setLinkProccess(id);
+      if(id==1 && this.infoRPl.status == "pending"){
+        this.setStateProcess(1);
+      }
+      if(id==2 && this.infoRPl.status == "pending"){
+        this.setStateProcess(2);
+      }
       this.flagComponent+=1;
     },
 
@@ -387,56 +408,58 @@ export default {
           padding: 0 10px;
         }
       }     
-      .button1 {
-        background: #E9ECEE;
-        color: #1C3A4E;
-        //border-radius: 50px;
-        height: 25px;
-        font-size: 16px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        
-      }       
-      .button2 {
-        background: #1C3A4E;
-        color: #ffffff;
-        border-radius: 50px;
-        height: 32px;
-        font-size: 16px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        &:hover {
-          background: darken(#cddce6, 5);
-        }
-      }
-      .button3 {
-        border: none;
-        background-color: inherit;
-        padding: 5px 10px;
-        font-size: 11px;
-        cursor: pointer;
-        display: inline-block;
-        text-decoration: underline;
-      }
-      .button4 {
-        background: #99A6AF;
-        color: #ffffff;
-        border-radius: 8px;
-        height: 32px;
-        font-size: 16px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        &:hover {
-          background: darken(#99A6AF, 5);
-        }
-      }
-      .button2:hover {background: #eee;}
-      .default {color: black;}         
+           
     }
   }
+  .button1 {
+    background: #E9ECEE;
+    font-family: "Open Sans";
+    color: #1C3A4E;
+    //border-radius: 50px;
+    height: 25px;
+    font-size: 16px;
+    text-align: left !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    
+  }       
+  .button2 {
+    background: #1C3A4E;
+    color: #ffffff;
+    border-radius: 50px;
+    height: 32px;
+    font-size: 16px;
+    text-align: left !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    &:hover {
+      background: darken(#cddce6, 5);
+    }
+  }
+  .button3 {
+    border: none;
+    background-color: inherit;
+    padding: 5px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: underline;
+  }
+  .button4 {
+    background: #99A6AF;
+    color: #ffffff;
+    border-radius: 8px;
+    height: 32px;
+    font-size: 16px;
+    text-align: left !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    &:hover {
+      background: darken(#99A6AF, 5);
+    }
+  }
+  .button2:hover {background: #eee;}
+  .default {color: black;}    
   .tr1{
     font-family: "Open Sans";
     font-style: normal;
