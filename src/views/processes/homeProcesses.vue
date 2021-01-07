@@ -74,11 +74,11 @@
                                 </option>
                               </select>
                               <select v-model="report.year" class="select-1">
-                                <option :value="report.year">
-                                  {{ report.year }}
+                                <option :value="year">
+                                  {{ year }}
                                 </option>
-                                <option :value="report.year -1">
-                                  {{ report.year - 1 }}
+                                <option :value="year -1">
+                                  {{ year - 1 }}
                                 </option>
                               </select>
                             </div>
@@ -105,11 +105,11 @@
                                 </option>
                               </select>
                               <select v-model="report.yearFailure" class="select-1">
-                                <option :value="report.yearFailure">
-                                  {{ report.yearFailure }}
+                                <option :value="year">
+                                  {{ year }}
                                 </option>
-                                <option :value="report.yearFailure -1">
-                                  {{ report.yearFailure - 1 }}
+                                <option :value="year -1">
+                                  {{ year - 1 }}
                                 </option>
                               </select>
                             </div>
@@ -457,6 +457,7 @@ export default {
       employeesCoordinator: [],
       listEmployeesCoordinator: [],
       selectedEmployees: [],
+      year: "",
       report: {
         id: "",
         day: "",
@@ -498,8 +499,9 @@ export default {
   },
   beforeMount() {
     let date = new Date();
-    this.report.yearFailure = date.getFullYear();
-    this.report.year = date.getFullYear();
+    this.year = date.getFullYear();
+    this.report.yearFailure = this.year;
+    this.report.year = this.year;
     this.report.month = date.getMonth() + 1;
     if(this.report.month < 10){
       this.report.month = '0' + this.report.month;
