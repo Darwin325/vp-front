@@ -108,7 +108,10 @@ export default {
     ...mapMutations("modProcessEmployee", ["setStatus"]),
     updateStatus(status) {
       if (status > 0) {
-        this.setStatus(status);
+        if(status <= this.processEmployee.proce_state.id){
+          this.setStatus(status);
+        }
+        
       } else {
         this.$router.push(
           "/processDetail/" + this.processEmployee.proce_report_id
