@@ -56,10 +56,10 @@
               onsubmit="return false"
               >
                 <div class="row">
-                  <div class="col-2 pl-0 mt-0 mb-0 text-right">
+                  <div class="col-2 mt-0 mb-0 text-left">
                     <p class="p1"><b>Correo</b></p>
                   </div>
-                  <div class="col-8 mt-0 mb-0 text-left">
+                  <div class="col-10 mt-0 mb-0 text-left">
                     <input type="email" 
                       v-model="email" class="form-control"
                       required
@@ -67,10 +67,10 @@
                   </div>
                 </div>
                 <div class="row">
-                  <div class="col-2 pl-0 mt-0 mb-0 text-right">
+                  <div class="col-2 mt-0 mb-0 pr-0 text-left">
                     <p class="p1"><b>Nombre</b></p>
                   </div>
-                  <div class="col-4 pl-0 mt-0 mb-0 text-left">                    
+                  <div class="col-4 mt-0 mb-0 ml-0 text-left">                    
                     <input type="text" 
                       v-model="nameUser" class="form-control"
                       required
@@ -94,7 +94,7 @@
                 <div class="row">
                   <div class="col-8 mt-0 mb-0 text-left">
                     <p class="p1">
-                      <textarea v-model="msjForum" required></textarea>
+                      <textarea v-model="msjForum" required cols="53"></textarea>
                     </p>
                   </div>
                 </div>

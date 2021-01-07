@@ -240,12 +240,13 @@ export default {
       show: true,
       flagComponent: 0,
 
-      editor: DecoupledEditor,      
+      editor: DecoupledEditor,
       editorDisabled: false,
-      editorData: 
-        '<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu respuesta al Derecho de Petición…</i></span></p>',
+      editorData: '',
+        //'<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu respuesta al Derecho de Petición…</i></span></p>',
       editorConfig: {
         removePlugins: ["Link", "BlockQuote", "ImageUpload", "MediaEmbed"],
+        placeholder:'Comienza a escribir aquí tu respuesta al Derecho de Petición…',
       },
     };
   },
@@ -626,15 +627,16 @@ export default {
     align-items: center;
   }
   .file-upload-img img{
-      width:100%;
-      height:100%;
+      width:60px;
+      height:60px;
+      align-items: center;
   }
   input[type="file"]{
       opacity:0;
       filter:alpha(opacity=0);
       display:block;
-      width:160px;
-      height:80px;
+      width:150px;
+      height:120px;
       position:absolute;
       cursor:pointer;
   }

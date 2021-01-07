@@ -5,7 +5,7 @@
       <HeadingUser />
         <div class="layout-content container-fluid">
           <div class="row">
-            <div class="col-4">
+            <div class="col-4" style="border-right: 1px solid black;" align='center'>
               <h2 class="mt-0 mt-md-3 mt-lg-4">Nuevo Derecho de Petición</h2>
               <form 
                 @submit="saveRightPetition"
@@ -20,23 +20,23 @@
                       required
                     />
                     <span v-if="!nameFile">
-                      <img src="@/assets/images/settler/uploadFile.jpg" />
+                      <img src="@/assets/images/settler/uploadFile.jpg"/>
                     </span>
                     <span v-else style="display:table; margin:0 auto;">
                       <p class="p3"><b>{{ nameFile }}</b></p>
                     </span>
                 </div>
                 <div class="mt-5">
-                  <h3 class="mt-0 mt-md-3 mt-lg-4">Número de radicado</h3>
+                  <h3 class="mt-0 mt-md-3 mt-lg-4 text-left">Número de radicado</h3>
                   <input 
                     v-model="numSettled"
-                    type="number" 
+                    type="text" 
                     class="form-control"
                     required
                     >
                 </div>
                 <div class="mt-0">
-                  <h3 class="mt-0 mt-md-3 mt-lg-4">Categoría</h3>
+                  <h3 class="mt-0 mt-md-3 mt-lg-4 text-left">Categoría</h3>
                   <b-form-select 
                     v-model="ctgoria"  
                     :options="opcionCategories" 
@@ -48,7 +48,7 @@
                   </b-form-select>
                 </div>
                 <div class="mt-0">
-                  <h3 class="mt-0 mt-md-3 mt-lg-4">Subcategoría</h3>
+                  <h3 class="mt-0 mt-md-3 mt-lg-4 text-left">Subcategoría</h3>
                   <b-form-select 
                     v-model="subctgoria"  
                     :options="opcionSubcategories" 
@@ -62,7 +62,7 @@
                   <div v-if="!loading">
                     <button 
                       type="submit" 
-                      class="btn btn-block btn-darkblue-1">
+                      class="btn btn-darkblue-1">
                         Cargar
                     </button>
                   </div>
@@ -140,7 +140,7 @@
                       </template>
                     </datatable>
                     <div class="col-12 col-md-12 cont-pagination text-center">
-                      <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
+                      <datatable-pager v-model="datatable.page" type="short" :per-page="per_page"></datatable-pager>
                     </div>
 
                     <div class="cont-no-data" v-show="datatable.rows.length <= 0">
@@ -432,9 +432,10 @@ export default {
   }
 
   .file-upload-img{
-    width:360px;
+    width:340px;
     height:200px;
     border-style: dashed;
+    border-radius: 25px;
     text-align: center;
     display: flex;
     align-items: center;
