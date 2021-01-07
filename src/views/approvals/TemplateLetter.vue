@@ -118,7 +118,7 @@
                 <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
-                      <td><b class="p1">ID Sharp</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td>
+                      <td><b class="p1">ID Sharp</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Firma aprobador</b></td>
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
@@ -134,7 +134,12 @@
                       <td>
                         {{colaborador.approvalString}}
                       </td>
-                      
+                      <td>
+                        <img align="center" width="50" height="25" 
+                          :src="serverPath+colaborador.approver.signature"
+                          
+                        >
+                      </td>                      
                     </tr>
                   </tbody>
                 </table>
@@ -164,6 +169,10 @@
                     </tr>
                   </tbody>
                 </table>
+                <br><br><b>Los permisos sindicales aprobados deben ser gestionados directamente por cada trabajador a través de                  
+                          la plataforma CARO agradecemos que como se ausentaran de la Empresa en la fecha correspondiente
+                          de manera previa deben enterarse con sus jefes inmediatos sobre el siguiente turno programado por la
+                          compañía en el cuál deberán laborar.</b><br><br>
               </p>
               </div>
               <div class="row">

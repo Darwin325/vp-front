@@ -138,15 +138,15 @@
                                       </tr>
                                     </thead>
                                     <tbody>
-                                      <tr v-for="(row, index) in this.filesSelected" :key="index">
+                                      <tr v-for="(row, index) in this.filesResponse" :key="index">
                                         <th><p class="p1">{{index+1}}</p></th>
-                                        <th><p class="p1">{{row.nombre}}</p></th>
+                                        <th><p class="p1">{{row.name}}</p></th>
                                         <th>
                                           <p class="p1">
                                             <button 
                                               type="button" 
                                               class="btn btn-light"
-                                              v-on:click="deleteFileL(row.id)"
+                                              v-on:click="deleteFileL(index)"
                                               >
                                                 <img src="@/assets/images/icons/trash.svg" />
                                             </button>
@@ -161,7 +161,8 @@
                                     <input 
                                       type="file"
                                       id="fileDocu"
-                                      @change="fileSelected"                                      
+                                      @change="fileSelected"
+                                      multiple
                                       required
                                     />                                    
                                     <p class="p1">+Subir archivos</p>
@@ -380,6 +381,7 @@ export default {
       flagResponse: [],
       idResponse: '',
       email: '',
+      filesResponse:  [],
       statusSolicitud: '',      
       modalsLocal: [],
       msjForo: '',
@@ -434,8 +436,8 @@ export default {
 
       formData.append("email", this.$route.params.email);
       formData.append("message", this.msjForo);
-      for(let i=0; i<files.files.length; i++){
-        formData.append("files[]", files.files[i]);
+      for(let i=0; i<this.filesResponse.length; i++){
+        formData.append("files[]", this.filesResponse[i]);
       }      
       data[0] = this.$route.params.id_forum;
       data[1] = formData;
@@ -502,17 +504,20 @@ export default {
       const dato = document.querySelector('#fileDocu');
       //alert(JSON.stringify(dato.files[0]));
       //this.nameFile = dato.files[0].name;
-      dato.files.forEach((row, index) => {
+      /*dato.files.forEach((row, index) => {
         this.filesSelected.push({
           'id': index,
-          'nombre':row.name,
-          'file': dato.files[0]
-        });
-      });
+          'nombre':row.name,          
+        });        
+      });*/      
+      for(let i=0; i<dato.files.length; i++){
+        this.filesResponse.push(dato.files[i]);
+      }
     },
 
-    deleteFileL(id){ // Borrado local
-      this.filesSelected = this.filesSelected.filter((item) => item.id !== id);
+    deleteFileL(key){ // Borrado local
+      this.filesResponse.splice( key, 1 );
+      //this.filesSelected = this.filesSelected.filter((item) => item.id !== id);
     },
 
     deleteFileS(id){ // Borrado Servidor
