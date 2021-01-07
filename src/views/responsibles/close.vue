@@ -68,9 +68,10 @@
                   @change="fileSelected"
                   multiple
                 />
-                <div v-if="!loading">
+                <div v-if="!loading" align='center'>
                   <span>
-                    <img height="50px" width="120px" src="@/assets/images/settler/uploadFile2.jpg" />
+                    <img height="50px" width="120px" src="@/assets/images/settler/uploadFile3.jpg" />
+                    <p class="p1 text-center">Arrastra el archivo o dar <b><u>click</u></b> para buscarlo</p>
                   </span>
                 </div>
                 <div v-else-if="loading" class="spinner-border" role="status">

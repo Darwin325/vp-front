@@ -13,7 +13,8 @@
             <b>Permisos Sindicales</b>
           </button>
           <button 
-            type="button" 
+            type="button"
+            v-show="user.core_role_id == 2 || user.core_role_id == 8"
             class="btn btn-outline-secondary btn-lg ml-3"
             v-on:click="selectOption(2)"
             >

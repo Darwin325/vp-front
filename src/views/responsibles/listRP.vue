@@ -53,7 +53,7 @@
                       </template>
                     </datatable>
                     <div class="col-12 col-md-12 cont-pagination text-left">
-                      <datatable-pager v-model="datatable.page" type="long"></datatable-pager>
+                      <datatable-pager v-model="datatable.page" type="short" :per-page="per_page"></datatable-pager>
                     </div>
 
                     <div class="cont-no-data" v-show="datatable.rows.length <= 0">
