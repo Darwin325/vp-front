@@ -427,7 +427,7 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 3">
+              <b-card no-body class="mb-4" v-if="process.status == 3 && employee.proce_penalty_id != null">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-5>
                     <span class="icon icon-circle-check  mx-4 icon-green" v-if="employee.proce_penalties_evidence.length > 0"></span>
@@ -487,7 +487,10 @@
                             </div>
                             <div v-else>
                               <div v-if="user.core_role_id == '2'">
-                                <div class="border-gray ">
+                                <div class="alert alert-warning text-center mb-4" v-if="employee.proce_penalty.labor_relations == 1 && laborRelation.state != 42">
+                                  Debe esperar al concepto de relaciones laborales
+                                </div>
+                                <div class="border-gray " v-else>
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
                                       <div v-for="item in employee.proce_penalties_evidence" :key="item.id">
@@ -892,27 +895,6 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
               <b-card no-body class="mb-4" v-if="process.status == 7">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-10>
@@ -1358,7 +1340,7 @@ export default {
       }
     },
     penaltyRadio(penalty){
-      if(penalty.labor_relations == 1){
+      if(penalty.labor_relations == 1 && this.laborRelation == null){
         document.querySelector('#laborRelations').checked = true;
         this.laborRelationsAdd()
       }

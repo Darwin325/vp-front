@@ -31,6 +31,9 @@ export default {
       proce_labor_relations: [],
       proce_diligences: [],
       proce_comments: [],
+      proce_penalty:{
+        labor_relations: 0
+      }
     },
     processes: [],
     loading: false,
