@@ -62,31 +62,33 @@
                   </div>
                   <div class="row">
                     <div class="col-12 mb-md-0">
-                      <b-alert show><b>Petición: </b>
+                      <!--b-alert show><b>Petición: </b>
                         {{peticionForo.nombre}}: {{peticionForo.body}}
-                      </b-alert>
+                      </b-alert-->
                     </div>  
                   </div>
                   <div class="row">
                     <div class="col-12 mb-md-2 mt-4 mx-5">
-                      <p class="title-1">
-                        <button type="button" 
+                      <p class="title-1"><b>Nueva Respuesta:</b>                      
+                        <button type="button"
+                           v-show="flagForo == false"
                           class="btn btn-outline-light"
                           v-on:click="flagForo = true"
                           >
-                          <p class="p1" style="text-decoration: underline;"  v-show="flagForo == false">+Nueva respuesta</p>
+                          <p class="p1 mt-3">Mostrar 	<b>&#x2228;</b></p>
                         </button>
                         <button type="button" 
+                          v-show="flagForo == true"
                           class="btn btn-outline-light"
                           v-on:click="flagForo = false"
                           >
-                          <p class="p1" style="text-decoration: underline;"  v-show="flagForo == true">Ocultar</p>
+                          <p class="p1 mt-3">Ocultar 	<b>&#x2227;</b></p>
                         </button>
                       </p>
                     </div>
                   </div>
-                  <div class="row jumbotron jumbotron-fluid">
-                    <div class="col-12 col-lg-8 pr-0 pl-5" v-show="flagForo == true">
+                  <div class="row jumbotron jumbotron-fluid" v-show="flagForo == true">
+                    <div class="col-12 col-lg-8 pr-0 pl-5">
                       <b-card-group deck>
                         <b-card
                           header=""
@@ -114,7 +116,7 @@
                         </b-card>
                       </b-card-group>
                     </div>
-                    <div class="col-12 col-lg-4 pr-0 pr-5" v-show="flagForo == true">
+                    <div class="col-12 col-lg-4 pr-0 pr-5" >
                       <b-card-group>
                         <b-card 
                           title="" 
@@ -159,8 +161,7 @@
                                     <input 
                                       type="file"
                                       id="fileDocu"
-                                      @change="fileSelected"
-                                      multiple
+                                      @change="fileSelected"                                      
                                       required
                                     />                                    
                                     <p class="p1">+Subir archivos</p>
@@ -375,7 +376,7 @@ export default {
       },
       nameParticipant: '',
       positionParticipant: '',
-      flagForo: false,
+      flagForo: true,
       flagResponse: [],
       idResponse: '',
       email: '',
@@ -438,9 +439,6 @@ export default {
       }      
       data[0] = this.$route.params.id_forum;
       data[1] = formData;
-
-      //alert(this.$route.params.email);
-      
       
       this.actSendComment(data).then(() =>{
         this.actGetInfoForum(this.$route.params.id_forum).then(() =>{
@@ -500,13 +498,15 @@ export default {
     },
 
     fileSelected() {      
-      this.filesSelected = [];
+      //this.filesSelected = [];
       const dato = document.querySelector('#fileDocu');
+      //alert(JSON.stringify(dato.files[0]));
       //this.nameFile = dato.files[0].name;
       dato.files.forEach((row, index) => {
         this.filesSelected.push({
           'id': index,
-          'nombre':row.name
+          'nombre':row.name,
+          'file': dato.files[0]
         });
       });
     },

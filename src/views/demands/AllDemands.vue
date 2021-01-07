@@ -571,7 +571,7 @@ export default {
           "laborunion": this.demands.data[i].labor_union.name,
           "petitioner": this.demands.data[i].petitioner.name,
           "ticketStatus": statusTikets[i],
-          "permitDate": this.formatDateShow(this.demands.data[i].startDate)+" a "+this.formatDateShow(this.demands.data[i].endDate),
+          "permitDate": this.formatDateString(this.demands.data[i].startDate)+" a "+this.formatDateString(this.demands.data[i].endDate),
           "status": statusRequest[i]
         });
       }
@@ -637,7 +637,7 @@ export default {
 
     funcion(row) {
       // 'record' will be the row data from items
-      // `index` will be the visible row number (available in the v-model 'shownItems')      
+      // `index` will be the visible row number (available in the v-model 'shownItems')
       if(row.status.text != 'Cancelado'){
         if(this.user.core_role_id === 1){ // Rol Solicitante
           this.$router.push({ path: '/consulrequest/'+row.id })
@@ -660,6 +660,15 @@ export default {
       var anno = d.getFullYear()+"";
       anno= anno.match(/\d{2}$/);
       var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ anno;
+      return datestring;
+    },
+
+    formatDateString(date){
+      var d = date.split('-')      
+      var anno = d[0];
+      anno= anno.substring(0,2);
+      let mes = parseInt(d[1]);
+      var datestring = d[2]+" "+this.monthNames[mes] +" "+ anno;
       return datestring;
     },
 
