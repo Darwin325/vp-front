@@ -23,7 +23,8 @@ export default {
     employee: {
       core_employee: {
         society: {
-          name: ""
+          name: "",
+          work_regulations: ''
         },
         labor_unions: []
       },
@@ -33,7 +34,7 @@ export default {
       proce_comments: [],
       proce_penalty:{
         labor_relations: 0
-      }
+      },
     },
     processes: [],
     loading: false,

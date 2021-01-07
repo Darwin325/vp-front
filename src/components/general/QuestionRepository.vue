@@ -2,7 +2,10 @@
   <div class="rectangle">
     <p>
       Si necesitas ayuda para construir la entrevista puedes consultar el
-      <span class="link-questions">reglamento de trabajo</span> también el
+      <a :href="serverPath + employee.core_employee.society.work_regulations" target="_blank">
+        <span class="link-questions">reglamento de trabajo</span>
+      </a>
+      también el
       <span class="link-questions" @click="$bvModal.show('modal-1')"
         >repositorio de preguntas</span
       >
@@ -63,18 +66,21 @@
 </template>
 <script>
 import { mapActions, mapState } from "vuex";
+import serverConfig from "./../../services/config";
 
 export default {
   name: "QuestionRepository",
   props: {},
   data() {
     return {
+      serverPath: serverConfig.permisosURL,
       selectedCategory: 0,
       textFilter: "",
     };
   },
   computed: {
     ...mapState("modProcesses", ["categories", "questions"]),
+    ...mapState("modProcessEmployee", ["employee"]),
     filterQuestions() {
       if (this.selectedCategory == 0) {
         return this.questions.filter((question) =>
@@ -120,6 +126,7 @@ export default {
   text-decoration: underline;
   font-weight: bold;
   cursor: pointer;
+  color: #816208;
 }
 .question p {
   font-family: Open Sans;
