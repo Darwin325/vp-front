@@ -341,6 +341,7 @@
                                           item.evidence">
                                           <u>{{ item.evidence_name }}</u>
                                         </a>
+                                        <span class="icon icon-eliminar-2 icon-red mx-4 "></span>
                                       </div>
                                     </div>
                                     <div class="col-md-6">

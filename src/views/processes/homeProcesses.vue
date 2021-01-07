@@ -573,13 +573,11 @@ export default {
         this.report.day &&
         this.report.month &&
         this.report.year &&
-        this.report.year.length === 4 &&
         this.selectedEmployees.length > 0 &&
         (this.selectedFiles.length > 0 || this.report.evidence) &&
         ((this.report.dayFailure &&
           this.report.monthFailure &&
-          this.report.yearFailure &&
-          this.report.yearFailure.length === 4) ||
+          this.report.yearFailure) ||
           (!this.report.dayFailure &&
             !this.report.monthFailure &&
             !this.report.yearFailure))
