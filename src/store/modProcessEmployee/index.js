@@ -24,7 +24,8 @@ export default {
       core_employee: {
         society: {
           name: ""
-        }
+        },
+        labor_unions: []
       },
       proce_citations: [],
       proce_labor_relations: [],
