@@ -447,19 +447,17 @@
           <b-modal
             id="modalHelp"
             ref="modalHelp"
+            class="modal-help"
             hide-footer
-            size="lg"
+            size="md"
             title="Para que el proceso sea fluido, tu reporte debe..."
           >
-            <p class="my-4 text-center">
+            <p class="text-center">
               <img
-                class="mb-4"
                 width="100%"
-                src="@/assets/images/processes/help.jpg"
+                src="@/assets/images/processes/help.jpeg"
                 alt="check"
               />
-              <br />
-              {{ this.msjModal }}
             </p>
           </b-modal>
         </div>
@@ -770,5 +768,12 @@ input[type="file"] {
   text-decoration: underline;
   font-weight: bold;
   cursor: pointer;
+}
+
+@media (min-width: 992px)
+{
+.modal-help {
+    max-width: 700px !important;
+}
 }
 </style>
