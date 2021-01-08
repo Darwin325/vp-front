@@ -210,11 +210,11 @@ export default {
       commit('setFile', response.data.file);
       return response;
     },
-    actGetProcesses: ({
+    actGetProcesses: async ({
       commit,
     }) => {
       commit('setLoading', true); // Start loading
-      ApiPermisos.getProcesses().then((response) => {
+      await ApiPermisos.getProcesses().then((response) => {
         commit('setProcesses', response.data);
         commit('setLoading', false); // End loading
       })

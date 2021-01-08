@@ -131,8 +131,9 @@
 
 .processes .icon-green {
     color: #779B49;
-
-    ;
+}
+.processes .icon-red {
+    color: #D64545;
 }
 
 .processes .accordion .card {

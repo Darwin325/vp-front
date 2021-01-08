@@ -9,7 +9,8 @@
           <h2 class="mb-4">NUEVO REPORTE DISCIPLINARIO</h2>
           <div class="alert alert-warning text-center mb-4">
             <div>
-                El <span class="font-weight-bold">copy</span> de creación del reporte nuevo va acá
+              El <span class="font-weight-bold">copy</span> de creación del
+              reporte nuevo va acá
             </div>
           </div>
           <template>
@@ -69,7 +70,11 @@
                                 @change="valDay('knowledge')"
                               />
                               <select v-model="report.month" class="select-1">
-                                <option v-for="item in months" :value="item.id" :key="item.id">
+                                <option
+                                  v-for="item in months"
+                                  :value="item.id"
+                                  :key="item.id"
+                                >
                                   {{ item.name }}
                                 </option>
                               </select>
@@ -89,7 +94,6 @@
                           <td width="30"></td>
                           <td class="text-left date">
                             <div>
-                              
                               <input
                                 minlength="2"
                                 maxlength="2"
@@ -99,8 +103,15 @@
                                 v-model="report.dayFailure"
                                 @change="valDay('failure')"
                               />
-                              <select v-model="report.monthFailure" class="select-1">
-                                <option v-for="item in months" :value="item.id" :key="item.id">
+                              <select
+                                v-model="report.monthFailure"
+                                class="select-1"
+                              >
+                                <option
+                                  v-for="item in months"
+                                  :value="item.id"
+                                  :key="item.id"
+                                >
                                   {{ item.name }}
                                 </option>
                               </select>
@@ -187,7 +198,8 @@
                             />
                           </td>
                         </tr>
-                        <tr class="legend">* Campos obligatorios
+                        <tr class="legend">
+                          * Campos obligatorios
                         </tr>
                       </table>
                     </b-card-text>
@@ -382,6 +394,7 @@
               </b-card>
             </div>
           </template>
+
           <div v-if="process.id == 0">
             <div class="text-center">
               <b-button
@@ -419,6 +432,31 @@
               }}</small>
             </div>
           </div>
+          <div class="text-center mt-4">
+            <p class="copy">
+              ¿Cómo puedes escribir un reporte eficiente?
+              <span class="link-copy" @click="$bvModal.show('modalHelp')"
+                >haz clic aquí</span
+              >
+            </p>
+          </div>
+
+          <b-modal
+            id="modalHelp"
+            ref="modalHelp"
+            class="modal-help"
+            hide-footer
+            size="md"
+            title="Para que el proceso sea fluido, tu reporte debe..."
+          >
+            <p class="text-center">
+              <img
+                width="100%"
+                src="@/assets/images/processes/help.jpeg"
+                alt="check"
+              />
+            </p>
+          </b-modal>
         </div>
         <div class="col-md-6 pt-3 border-left">
           <div class="tab">Reporte</div>
@@ -482,19 +520,19 @@ export default {
       msjModal: "",
       selectedFiles: [],
       months: [
-        {id: '01', name: 'ENE'},
-        {id: '02', name: 'FEB'},
-        {id: '03', name: 'MAR'},
-        {id: '04', name: 'ABR'},
-        {id: '05', name: 'MAY'},
-        {id: '06', name: 'JUN'},
-        {id: '07', name: 'JUL'},
-        {id: '08', name: 'AGO'},
-        {id: '09', name: 'SEP'},
-        {id: '10', name: 'OCT'},
-        {id: '11', name: 'NOV'},
-        {id: '12', name: 'DIC'},
-      ]
+        { id: "01", name: "ENE" },
+        { id: "02", name: "FEB" },
+        { id: "03", name: "MAR" },
+        { id: "04", name: "ABR" },
+        { id: "05", name: "MAY" },
+        { id: "06", name: "JUN" },
+        { id: "07", name: "JUL" },
+        { id: "08", name: "AGO" },
+        { id: "09", name: "SEP" },
+        { id: "10", name: "OCT" },
+        { id: "11", name: "NOV" },
+        { id: "12", name: "DIC" },
+      ],
     };
   },
   beforeMount() {
@@ -503,10 +541,10 @@ export default {
     this.report.yearFailure = this.year;
     this.report.year = this.year;
     this.report.month = date.getMonth() + 1;
-    if(this.report.month < 10){
-      this.report.month = '0' + this.report.month;
-    } else{
-      this.report.month = '' + this.report.month;
+    if (this.report.month < 10) {
+      this.report.month = "0" + this.report.month;
+    } else {
+      this.report.month = "" + this.report.month;
     }
     this.report.monthFailure = this.report.month;
   },
@@ -534,13 +572,11 @@ export default {
         this.report.day &&
         this.report.month &&
         this.report.year &&
-        this.report.year.length === 4 &&
         this.selectedEmployees.length > 0 &&
         (this.selectedFiles.length > 0 || this.report.evidence) &&
         ((this.report.dayFailure &&
           this.report.monthFailure &&
-          this.report.yearFailure &&
-          this.report.yearFailure.length === 4) ||
+          this.report.yearFailure) ||
           (!this.report.dayFailure &&
             !this.report.monthFailure &&
             !this.report.yearFailure))
@@ -563,21 +599,21 @@ export default {
       "actSaveReportEmployees",
       "actCoordinatorsByBP",
     ]),
-    valDay(type){
-      if(type == 'knowledge'){
-        if(this.report.day > 31){
+    valDay(type) {
+      if (type == "knowledge") {
+        if (this.report.day > 31) {
           this.report.day = 31;
         }
-        if(this.report.day < 10){
-          this.report.day = '0' + this.report.day;
+        if (this.report.day < 10) {
+          this.report.day = "0" + this.report.day;
         }
       }
-      if(type == 'failure'){
-        if(this.report.dayFailure > 31){
+      if (type == "failure") {
+        if (this.report.dayFailure > 31) {
           this.report.dayFailure = 31;
         }
-        if(this.report.dayFailure < 10){
-          this.report.dayFailure = '0' + this.report.dayFailure;
+        if (this.report.dayFailure < 10) {
+          this.report.dayFailure = "0" + this.report.dayFailure;
         }
       }
     },
@@ -610,13 +646,17 @@ export default {
     async sendReport() {
       this.report.date_knowledge =
         this.report.year + "-" + this.report.month + "-" + this.report.day;
-      if(this.report.yearFailure && this.report.monthFailure && this.report.dayFailure)  {
-              this.report.data_alleged_failure =
-        this.report.yearFailure +
-        "-" +
-        this.report.monthFailure +
-        "-" +
-        this.report.dayFailure;
+      if (
+        this.report.yearFailure &&
+        this.report.monthFailure &&
+        this.report.dayFailure
+      ) {
+        this.report.data_alleged_failure =
+          this.report.yearFailure +
+          "-" +
+          this.report.monthFailure +
+          "-" +
+          this.report.dayFailure;
       }
       this.report.evidence = this.report.evidence || "*";
       let response = await this.actSaveReport(this.report);
@@ -706,10 +746,31 @@ input[type="file"] {
   cursor: pointer;
 }
 
-  .legend{
-
+.legend {
   font-style: italic;
   font-size: 12px;
   color: #808080;
-  }
+}
+
+.copy {
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 16px;
+  line-height: 22px;
+  color: #1c3a4e;
+}
+
+.link-copy {
+  text-decoration: underline;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media (min-width: 992px)
+{
+.modal-help {
+    max-width: 700px !important;
+}
+}
 </style>

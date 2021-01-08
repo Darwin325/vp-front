@@ -20,11 +20,15 @@
                 v-model="ccFilter"
                 placeholder="Introduce tu búsqueda..."
               />
-              <button class="d-flex align-items-center px-3">
+              <button class="d-flex align-items-center px-3" @click="search">
                 <span>Buscar</span>
                 <span class="icon icon-search ml-3"></span>
               </button>
             </div>
+            <button class="btn btn-link" @click="restore">Mostrar todos</button>
+            <button class="btn btn-link" @click="exportExcel">
+              Exportar a excel
+            </button>
           </div>
         </div>
         <!-- .col -->
@@ -53,7 +57,15 @@
                     <td>{{ process.core_employee.cc }}</td>
                     <td>{{ process.core_employee.name }}</td>
                     <td>
-                      <router-link v-if="process.proce_state.id > 1" :to="'/process/' + process.proce_report_id + '/' + process.id">
+                      <router-link
+                        v-if="process.proce_state.id > 1"
+                        :to="
+                          '/process/' +
+                          process.proce_report_id +
+                          '/' +
+                          process.id
+                        "
+                      >
                         {{ process.proce_state.name }}
                       </router-link>
                       <span v-else>
@@ -70,7 +82,7 @@
           <div class="col">
             <p class="text-1">
               Mostrando {{ actualPage }} - {{ processesPerPage }} de
-              {{ processes.length }} Solicitudes
+              {{ processFilter.length }} Solicitudes
             </p>
           </div>
         </div>
@@ -110,6 +122,7 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
+import XLSX from "xlsx";
 
 export default {
   name: "AllProcess",
@@ -121,12 +134,14 @@ export default {
     return {
       serverPath: serverConfig.permisosURL,
       ccFilter: "",
-      processesPerPage: 5,
+      processesPerPage: 10,
       actualPage: 1,
+      processFilter: [],
     };
   },
-  beforeMount() {
-    this.actGetProcesses();
+  async beforeMount() {
+    await this.actGetProcesses();
+    this.processFilter = this.processes;
   },
   computed: {
     ...mapState("modProcessEmployee", ["processes", "loading"]),
@@ -140,14 +155,14 @@ export default {
     processesFilter() {
       let start = (this.actualPage - 1) * this.processesPerPage;
       let end = start + this.processesPerPage;
-      return this.processesFilter2.slice(start, end);
+      return this.processFilter.slice(start, end);
     },
     isPrevious() {
       return this.actualPage !== 1;
     },
     isNext() {
       let lastPage = Math.ceil(
-        this.processesFilter2.length / this.processesPerPage
+        this.processFilter.length / this.processesPerPage
       );
       return this.actualPage !== lastPage;
     },
@@ -163,6 +178,38 @@ export default {
       if (this.isNext) {
         this.actualPage = this.actualPage + 1;
       }
+    },
+    search() {
+      if (this.ccFilter) {
+        this.actualPage = 1;
+        this.processFilter = this.processes.filter((process) => {
+          return (
+            process.core_employee.cc.includes(this.ccFilter) || !this.ccFilter
+          );
+        });
+      }
+    },
+    restore() {
+      this.actualPage = 1;
+      this.processFilter = this.processes;
+      this.ccFilter = "";
+    },
+    exportExcel: function () {
+      let json = this.processFilter.map((employee) => {
+        return {
+          id: employee.id,
+          created_at: employee.created_at.substring(0, 10),
+          cc: employee.core_employee.cc,
+          name: employee.core_employee.name,
+          state: employee.proce_state.name,
+        };
+      });
+
+      let data = XLSX.utils.json_to_sheet(json);
+      const workbook = XLSX.utils.book_new();
+      const filename = "processes";
+      XLSX.utils.book_append_sheet(workbook, data, filename);
+      XLSX.writeFile(workbook, `${filename}.xlsx`);
     },
   },
 };

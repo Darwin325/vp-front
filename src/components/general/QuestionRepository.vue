@@ -6,13 +6,14 @@
         <span class="link-questions">reglamento de trabajo</span>
       </a>
       también el
-      <span class="link-questions" @click="$bvModal.show('modal-1')"
+      <span class="link-questions" @click="showModal"
         >repositorio de preguntas</span
       >
     </p>
 
     <b-modal
       id="modal-1"
+      ref="modal-1"
       scrollable
       hide-footer
       size="lg"
@@ -53,7 +54,11 @@
             >
               <div class="question d-flex justify-content-between">
                 <p>{{ question.question }}</p>
-                <button class="btn btn-outline-info">
+                <button
+                  class="btn btn-outline-info"
+                  :class="{ 'btn-active': question.enabled }"
+                  @click="changeState(question.id)"
+                >
                   <span class="icon icon-anadir mx-2"></span>Anadir
                 </button>
               </div>
@@ -76,22 +81,27 @@ export default {
       serverPath: serverConfig.permisosURL,
       selectedCategory: 0,
       textFilter: "",
+      activeQuestion: true,
     };
   },
   computed: {
     ...mapState("modProcesses", ["categories", "questions"]),
     ...mapState("modProcessEmployee", ["employee"]),
     filterQuestions() {
-      if (this.selectedCategory == 0) {
-        return this.questions.filter((question) =>
-          question.question.includes(this.textFilter)
-        );
-      } else {
-        return this.questions.filter(
-          (question) =>
-            question.proce_question_category_id == this.selectedCategory &&
+      if (this.activeQuestion) {
+        if (this.selectedCategory == 0) {
+          return this.questions.filter((question) =>
             question.question.includes(this.textFilter)
-        );
+          );
+        } else {
+          return this.questions.filter(
+            (question) =>
+              question.proce_question_category_id == this.selectedCategory &&
+              question.question.includes(this.textFilter)
+          );
+        }
+      } else {
+        return this.questions;
       }
     },
   },
@@ -100,12 +110,22 @@ export default {
       "actGetQuestionCategories",
       "actGetQuestions",
     ]),
+    changeState(id) {
+      this.activeQuestion = false;
+      this.questions.find((question) => question.id === id).enabled = true;
+      this.activeQuestion = true;
+    },
+    showModal() {
+      this.activeQuestion = false;
+      this.questions.forEach((question) => question.enabled = false);
+      this.activeQuestion = true;
+      this.$refs["modal-1"].show();
+    },
   },
   beforeMount() {
     this.actGetQuestionCategories();
     this.actGetQuestions();
   },
-
 };
 </script>
 <style scoped>
@@ -148,10 +168,8 @@ export default {
   color: #fff !important;
 }
 
-.btn-outline-info:active {
-  background-color: #779B49 !important;
+.btn-active {
+  background-color: #779b49 !important;
   color: #fff !important;
 }
-
-
 </style>
