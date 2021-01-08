@@ -347,18 +347,19 @@ export default {
             interpolate: true,*/
           },
           {
-            label: "Fecha",
-            field: "dateDemand",
-            align: "left",            
-            headerClass: "theading",
-          },
-          {
             label: "Sindicato",
             field: "laborunion",
             align: "left",            
             headerClass: "theading",
             
           },
+          {
+            label: "Fecha",
+            field: "dateDemand",
+            align: "left",            
+            headerClass: "theading",
+          },
+          
           {
             label: "Solicitante",
             field: "petitioner",
