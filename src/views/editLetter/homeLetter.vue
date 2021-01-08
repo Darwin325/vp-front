@@ -65,7 +65,7 @@
                 <div class="row">
                   <div class="col-11 ml-3 mb-md-0">                    
                     <textarea class="form-control" 
-                    v-model="template.data.legalContext" 
+                    v-model="legalContext" 
                     placeholder="Redacta el contexto legal..." 
                     rows="4" cols="35"
                     value="sass">
@@ -142,12 +142,12 @@
                 <div class="row">
                   <div class="col-5 ml-3 mb-md-2">
                     <input type="text" 
-                      v-model="template.data.name1"                       
+                      v-model="name1"                       
                       class="form-control" id="name1">
                   </div>
                   <div class="col-5 ml-3 mb-md-2">
                     <input type="text" 
-                      v-model="template.data.name2" 
+                      v-model="name2" 
                       class="form-control" id="name2">
                   </div>
                 </div>
@@ -162,12 +162,12 @@
                 <div class="row">
                   <div class="col-5 ml-3 mb-md-2">
                     <input type="text" 
-                      v-model="template.data.position1" 
+                      v-model="position1" 
                       class="form-control" id="position1">
                   </div>
                   <div class="col-5 ml-3 mb-md-3">
                     <input type="text" 
-                      v-model="template.data.position2" 
+                      v-model="position2" 
                       class="form-control" id="position2">
                   </div>
                 </div>
@@ -257,10 +257,24 @@ export default {
       signature1: '',
       signature2: "",
       keyComponent: 0,
+      templateLocal: [],
+      legalContext: '',
+      name1: '',
+      name2: '',
+      position1: '',
+      position2: '',
+      msjModal: '',
     };
   },
   beforeMount() {
-    this.actGetTemplate();
+    this.actGetTemplate().then(() =>{
+      this.templateLocal = this.template.data;
+      this.legalContext = this.template.data.legalContext;
+      this.name1 = this.template.data.name1;
+      this.name2 = this.template.data.name2;
+      this.position1 = this.template.data.position1;
+      this.position2 = this.template.data.position2;
+    });
   }, 
   computed: {
     ...mapState("modCore", ["user"]),
@@ -293,6 +307,11 @@ export default {
     async sendLetterChgs() {
       this.error.flag = false;
       this.error.class = "";
+      let legal_context = (this.legalContext == '') ? '.' : this.legalContext;
+      let name1L = (this.name1 == '') ? '.' : this.name1;
+      let name2L = (this.name2 == '') ? '.' : this.name2;
+      let position1L = (this.position1 == '') ? '.' : this.position1;
+      let position2L = (this.position2 == '') ? '.' : this.position2;      
 
       var formData = new FormData();
       
@@ -308,11 +327,11 @@ export default {
       var signature2 = document.querySelector('#signature2');
       formData.append("signature2", signature2.files[0]);
 
-      formData.append("legalContext", this.template.data.legalContext);
-      formData.append("name1", this.template.data.name1);
-      formData.append("name2", this.template.data.name2);
-      formData.append("position1", this.template.data.position1);
-      formData.append("position2", this.template.data.position2);
+      formData.append("legal_context", legal_context);
+      formData.append("name1", name1L);
+      formData.append("name2", name2L);
+      formData.append("position1", position1L);
+      formData.append("position2", position2L);
 
       await this.actChangeLetter(formData).then(() =>{
                   this.showModal("La plantilla se actualizó correctamente",0);
