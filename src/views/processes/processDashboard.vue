@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <HeadingUser title="Dashboard" />
       <div class="row mt-3 mt-md-5">
-        <div class="col-12 mb-3 mb-md-5">
+        <div class="col-md-12 mb-3">
           <div class="cont-title d-flex align-items-center mb-4">
             <span class="icon icon-wait-clock mr-3"></span>
             <h3 class="mb-0">Desarrollo de procesos en el tiempo</h3>
@@ -13,92 +13,108 @@
             <router-link to="/allProcess" class="text-blue">Procesos por colaborador</router-link>
           </div>
           <!-- .cont-title -->
-          <div class="shadow-1 cont-chart p-1 p-md-3">
-            <div class="w-100 d-flex justify-content-end">
-              
-              <select 
-                v-model="penaltySel"
-                @change="updataDataProcesses()"
-                class="chart-select"
-                >
-                  <option value="">--Filtrar Sanción--</option>
-                  <option v-for="item in penalties" :key="item.id" :value="item.id">
-                    {{ item.name }}
-                  </option>
-              </select>
-              <select 
-                v-model="prioritySel"
-                @change="updataDataProcesses()"
-                class="chart-select"
-                >
-                  <option value="">--Filtrar Categoría--</option>
-                  <option value="11">Baja</option>
-                  <option value="12">Media</option>
-                  <option value="13">Alta</option>
-              </select>
-              <select 
-                v-model="appealSel"
-                @change="updataDataProcesses()"
-                class="chart-select"
-                >
-                  <option value="">--Filtrar Apelación--</option>
-                  <option value="1">Con apelación</option>
-                  <option value="0">Sin apelación</option>
-              </select>
-              <select 
-                v-model="reviewSel"
-                @change="updataDataProcesses()"
-                class="chart-select"
-                >
-                  <option value="">--Filtrar Revisión--</option>
-                  <option value="1">Con revisión</option>
-                  <option value="0">Sin revisión</option>
-              </select>
-              <select 
-                v-model="stateSel"
-                @change="updataDataProcesses()"
-                class="chart-select"
-                >
-                  <option value="">--Filtrar Estado--</option>
-                  <option v-for="item in states" :key="item.id" :value="item.id">
-                    {{ item.name }}
-                  </option>
-              </select>
+          <div class="row">
+            <div class="col-md-4">
+              <!-- .cont-title -->
+              <div class="position-relative cont-doughnut-chart">
+                <div>
+                  <b-card
+                    header="Filtros"
+                    header-tag="header"
+                  >
+
+
+
+
+                    <p class="mt-3">Sanción:</p>
+                    <b-form-select 
+                      v-model="penaltySel"
+                      @change="updataDataProcesses()">
+                        <option value="">--</option>
+                        <option v-for="item in penalties" :key="item.id" :value="item.id">
+                          {{ item.name }}
+                        </option>
+                    </b-form-select>
+                    
+                    <p class="mt-3">Categoría:</p>
+                    <b-form-select 
+                      v-model="prioritySel"
+                      @change="updataDataProcesses()">
+                        <option value="">--</option>
+                        <option value="11">Baja</option>
+                        <option value="12">Media</option>
+                        <option value="13">Alta</option>
+                    </b-form-select>
+
+                    <p class="mt-3">Apelación:</p>
+                    <b-form-select 
+                      v-model="appealSel"
+                      @change="updataDataProcesses()">
+                        <option value="">--</option>
+                        <option value="1">Con apelación</option>
+                        <option value="0">Sin apelación</option>
+                    </b-form-select>
+
+                    <p class="mt-3">Revisión:</p>
+                    <b-form-select 
+                      v-model="reviewSel"
+                      @change="updataDataProcesses()">
+                        <option value="">--</option>
+                        <option value="1">Con revisión</option>
+                        <option value="0">Sin revisión</option>
+                    </b-form-select>
+
+                    <p class="mt-3">Estado:</p>
+                    <b-form-select 
+                      v-model="stateSel"
+                      @change="updataDataProcesses()">
+                        <option value="">--</option>
+                        <option v-for="item in states" :key="item.id" :value="item.id">
+                          {{ item.name }}
+                        </option>
+                    </b-form-select>
+
+                    <p class="mt-3">Año:</p>
+                    <b-form-select 
+                      v-model="yearSel"
+                      @change="updataDataProcesses()">
+                        <option :value="this.year">Año {{this.year}}</option>
+                        <option :value="this.year-1">Año {{this.year-1}}</option>
+                        <option :value="this.year-2">Año {{this.year-2}}</option>
+                    </b-form-select>
+
+                    <p class="mt-3">Sociedad:</p>
+                    <b-form-select 
+                      v-model="societySel"
+                      @change="updataDataProcesses()">
+                        <option value="">--</option>
+                        <option v-for="item in societies" :key="item.id" :value="item.id">
+                          {{ item.name }}
+                        </option>
+                    </b-form-select>
+
+                    <p class="mt-3">Site:</p>
+                    <b-form-select 
+                      v-model="siteSel"
+                      @change="updataDataProcesses()">
+                        <option value="">--</option>
+                        <option v-for="item in sites" :key="item.id" :value="item.id">
+                          {{ item.name }}
+                        </option>
+                    </b-form-select>
+                    
+                  </b-card>
+                </div>
+              </div>
             </div>
-            <div class="w-100 d-flex justify-content-end">
-              <select 
-                v-model="yearSel"
-                @change="updataDataProcesses()"
-                class="chart-select">
-                  <option :value="this.year">Año {{this.year}}</option>
-                  <option :value="this.year-1">Año {{this.year-1}}</option>
-                  <option :value="this.year-2">Año {{this.year-2}}</option>
-              </select>
-              <select 
-                v-model="societySel"
-                @change="updataDataProcesses()"
-                class="chart-select"
-                >
-                  <option value="">--Filtrar Sociedad--</option>
-                  <option v-for="item in societies" :key="item.id" :value="item.id">
-                    {{ item.name }}
-                  </option>
-              </select>
-              <select 
-                v-model="siteSel"
-                @change="updataDataProcesses()"
-                class="chart-select"
-                >
-                  <option value="">--Filtrar Site--</option>
-                  <option v-for="item in sites" :key="item.id" :value="item.id">
-                    {{ item.name }}
-                  </option>
-              </select>
+            <div class="col-md-8">
+              <div class="shadow-1 cont-chart p-1">
+                <time-tickets-chart v-if="refresh"
+                  :chart-data="processLineChartdatacollection"
+                  :options="processLineChartOptions"
+                />
+              </div>
             </div>
-            <time-tickets-chart v-if="refresh"
-              :chart-data="processLineChartdatacollection"
-              :options="processLineChartOptions"
-            />
           </div>
           <!-- .cont-chart -->
         </div>

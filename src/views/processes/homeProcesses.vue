@@ -541,11 +541,7 @@ export default {
     this.report.yearFailure = this.year;
     this.report.year = this.year;
     this.report.month = date.getMonth() + 1;
-    if (this.report.month < 10) {
-      this.report.month = "0" + this.report.month;
-    } else {
-      this.report.month = "" + this.report.month;
-    }
+    this.report.month = String(this.report.month).padStart(2, '0');
     this.report.monthFailure = this.report.month;
   },
   async created() {
@@ -604,17 +600,13 @@ export default {
         if (this.report.day > 31) {
           this.report.day = 31;
         }
-        if (this.report.day < 10) {
-          this.report.day = "0" + this.report.day;
-        }
+        this.report.day = String(this.report.day).padStart(2, '0');
       }
       if (type == "failure") {
         if (this.report.dayFailure > 31) {
           this.report.dayFailure = 31;
         }
-        if (this.report.dayFailure < 10) {
-          this.report.dayFailure = "0" + this.report.dayFailure;
-        }
+        this.report.dayFailure = String(this.report.dayFailure).padStart(2, '0');
       }
     },
     async getEmployees(id) {
