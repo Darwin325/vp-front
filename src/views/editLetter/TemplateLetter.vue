@@ -38,13 +38,13 @@
           </div>
           <div class="row">
             <div class="col-6">
-              <img align="center" width="150" height="100" 
+              <img align="center" style="width:100px;height:100px;"
                 :src="serverPath+'/'+this.routes.signature1+'?'+this.number"
                 @error="imageLoadError"
               >
             </div>
             <div class="col-6">
-              <img align="center" width="150" height="100" 
+              <img align="center" style="width:100px;height:100px;"
                 :src="serverPath+'/'+this.routes.signature2+'?'+this.number"
                 @error="imageLoadError"
               >

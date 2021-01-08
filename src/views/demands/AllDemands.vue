@@ -202,7 +202,7 @@
               </template>
             </datatable>
             <div class="col-12 col-md-6 cont-pagination">
-              <datatable-pager v-model="datatable.page" type="long" ></datatable-pager>
+              <datatable-pager v-model="datatable.page" type="short" :per-page="per_page"></datatable-pager>
             </div>
 
             <div class="cont-no-data" v-show="datatable.rows.length <= 0">
@@ -249,7 +249,7 @@
               </template>
             </datatable>
             <div class="col-12 col-md-6 cont-pagination">
-              <datatable-pager v-model="datatableDP.page" type="long" ></datatable-pager>
+              <datatable-pager v-model="datatableDP.page" type="short" :per-page="per_page"></datatable-pager>
             </div>
 
             <div class="cont-no-data" v-show="datatableDP.rows.length <= 0">
@@ -340,7 +340,7 @@ export default {
             align: "left",
             sortable: true,
             //interpolate: true,
-            headerClass: "theading",
+            headerClass: "theading",            
             /*representedAs: ({ idBase }) =>
               `<a href="/${idBase.link}">${idBase.id}</a>`,
               //`<button onclick="this.funcion">${idBase.id}</button>`,
@@ -349,25 +349,26 @@ export default {
           {
             label: "Fecha",
             field: "dateDemand",
-            align: "left",
+            align: "left",            
             headerClass: "theading",
           },
           {
             label: "Sindicato",
             field: "laborunion",
-            align: "left",
+            align: "left",            
             headerClass: "theading",
+            
           },
           {
             label: "Solicitante",
             field: "petitioner",
-            align: "left",
+            align: "left",            
             headerClass: "theading",
           },
 
           {
             label: "Tiquetes",
-            align: "left",
+            align: "left",            
             headerClass: "theading",
             representedAs: ({ ticketStatus }) =>
               `<span class="icon icon-${ticketStatus.icon}"></span> ${ticketStatus.text}`,

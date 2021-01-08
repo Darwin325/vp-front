@@ -50,13 +50,13 @@
             </div>
             <div class="row">
               <div class="col-6">
-                <img align="center" width="150" height="50" 
+                <img align="center" style="width:100px;height:100px;"
                   :src="serverPath+'/'+template.template.signature1"
                   @error="imageLoadError"
                 >
               </div>
               <div class="col-6">
-                <img align="center" width="150" height="50" 
+                <img align="center" style="width:100px;height:100px;"
                   :src="serverPath+'/'+template.template.signature2"
                   @error="imageLoadError"
                 >

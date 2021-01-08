@@ -5,7 +5,7 @@
       <HeadingUser />
         <div class="layout-content container-fluid">
           <div class="row">
-            <div class="col-4" style="border-right: 1px solid black;" align='center'>
+            <div class="col-4" style="border-right: 1px solid; color:#1C3A4E;" align='center'>
               <h2 class="mt-0 mt-md-3 mt-lg-4">Nuevo Derecho de Petición</h2>
               <form 
                 @submit="saveRightPetition"

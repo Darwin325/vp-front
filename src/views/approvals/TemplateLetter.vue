@@ -55,13 +55,13 @@
               </div>
               <div class="row">
                 <div class="col-6">
-                  <img align="center" width="150" height="50" 
+                  <img align="center" style="width:100px;height:100px;"
                     :src="serverPath+'/'+template.data.signature1"
                     @error="imageLoadError"
                   >
                 </div>
                 <div class="col-6">
-                  <img align="center" width="150" height="50" 
+                  <img align="center" style="width:100px;height:100px;"
                     :src="serverPath+'/'+template.data.signature2"
                     @error="imageLoadError"
                   >
@@ -135,9 +135,9 @@
                         {{colaborador.approvalString}}
                       </td>
                       <td>
-                        <img align="center" width="50" height="25" 
+                        <img align="center" style="width:50px;height:25px;"
                           :src="serverPath+colaborador.approver.signature"
-                          
+                           @error="imageLoadError"
                         >
                       </td>                      
                     </tr>
@@ -174,6 +174,20 @@
                           de manera previa deben enterarse con sus jefes inmediatos sobre el siguiente turno programado por la
                           compañía en el cuál deberán laborar.</b><br><br>
               </p>
+              </div>
+              
+              <div class="row mb-0">
+                <div class="col-6">
+                  <img align="center" style="width:100px;height:100px;"
+                  :src="serverPath+'/'+this.firmaBP"
+                  @error="imageLoadError"
+                  >
+                </div>
+              </div>
+              <div class="row mt-0">
+                <div class="col-6">
+                  <p class="p3">Firma Business Partner</p>
+                </div>                
               </div>
               <div class="row">
                 <div class="col-12">
@@ -251,6 +265,7 @@ export default {
       colaboradores: '',
       infoAdicional: '',
       tiquetes: '',
+      firmaBP: '',
       ciudadActividad: '',
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
@@ -268,12 +283,13 @@ export default {
                   this.infoAdicional = this.request.data.license.additionalInfo;
                   this.template.data = this.request.data.license.template;
                   this.petitioner = this.request.data.license.petitioner;
-                  this.bpSociety = this.request.data.license.bp_society;
+                  this.bpSociety = this.request.data.license.petitioner_society;
                   this.bpCity = this.request.data.license.bp_city;
                   this.laborUnion = this.request.data.license.labor_union;
                   this.tiquetes = this.request.data.license.tickets;
                   this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination_city_name;
                   this.solStatus = this.request.data.license.status;
+                  this.firmaBP = this.request.data.license.bp_signature;
                   this.loadInfoDates();
                     
                 }).catch((response) => {

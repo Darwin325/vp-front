@@ -432,7 +432,7 @@ export default {
     addInfoForo(){
       var formData = new FormData();
       var data = [];
-      const files = document.querySelector('#fileDocu');
+      //const files = document.querySelector('#fileDocu');
 
       formData.append("email", this.$route.params.email);
       formData.append("message", this.msjForo);
@@ -452,7 +452,7 @@ export default {
       });
 
       this.msjForo = '';
-      this.filesSelected = [];
+      //this.filesSelected = [];
       this.flagForo = false;
     },
 
