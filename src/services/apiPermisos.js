@@ -64,6 +64,7 @@ const uri = {
   proceQuestionsUri: '/proceQuestions',
   proceRequestEvidenceUri: '/proceRequestEvidences',
   proceDashboardControllerUri: '/proceDashboardController',
+  proceHolidaysUri: '/holidaysVerify',
 
 }
 
@@ -432,12 +433,15 @@ export default {
     return await AxiosPermisos.post(uri.proceRequestEvidenceUri, true, data);
   },
   getProceDashboard: async (data) => {
-    return await AxiosPermisos.get(uri.proceDashboardControllerUri + '/' + data.model , true, {});
+    return await AxiosPermisos.get(uri.proceDashboardControllerUri + '/' + data.model, true, {});
   },
   postProceDashboard: async (data) => {
-    return await AxiosPermisos.post(uri.proceDashboardControllerUri + '/' + data.model , true, data.data);
+    return await AxiosPermisos.post(uri.proceDashboardControllerUri + '/' + data.model, true, data.data);
   },
   getProcesses: async () => {
     return await AxiosPermisos.get(uri.proceEmployeesUri, true, {});
+  },
+  getCalendarDays: async (data) => {
+    return await AxiosPermisos.post(uri.proceHolidaysUri, true, data);
   },
 }

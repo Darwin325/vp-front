@@ -33,8 +33,22 @@
               <span v-if="employee.core_employee.labor_unions.length == 0">
                 Pactado
               </span>
-              <span v-else v-for="item in employee.core_employee.labor_unions" :key="item.id">
-                {{ item.name }} <span v-if="item.id != employee.core_employee.labor_unions[employee.core_employee.labor_unions.length - 1].id"> | </span>
+              <span
+                v-else
+                v-for="item in employee.core_employee.labor_unions"
+                :key="item.id"
+              >
+                {{ item.name }}
+                <span
+                  v-if="
+                    item.id !=
+                    employee.core_employee.labor_unions[
+                      employee.core_employee.labor_unions.length - 1
+                    ].id
+                  "
+                >
+                  |
+                </span>
               </span>
             </div>
           </div>
@@ -130,9 +144,7 @@
                     <b-card-text>
                       <table class="formTable w-100 mx-auto text-right">
                         <tr class="">
-                          <td valign="top">
-                            Fecha de la citación
-                          </td>
+                          <td valign="top">Fecha de la citación</td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
                             <span
@@ -149,10 +161,22 @@
                               }}</u>
                             </span>
                             <div v-else>
-                              <input @change="valDay()" v-model="citation.d" minlength="2" maxlength="2" class="input-1" type="text" placeholder="dd">
+                              <input
+                                @change="valDay()"
+                                v-model="citation.d"
+                                minlength="2"
+                                maxlength="2"
+                                class="input-1"
+                                type="text"
+                                placeholder="dd"
+                              />
 
                               <select v-model="citation.m" class="select-1">
-                                <option v-for="item in months" :value="item.id" :key="item.id">
+                                <option
+                                  v-for="item in months"
+                                  :value="item.id"
+                                  :key="item.id"
+                                >
                                   {{ item.name }}
                                 </option>
                               </select>
@@ -165,8 +189,19 @@
                                 </option>
                               </select>
                             </div>
-                            <div class="alert alert-danger text-center mb-2" v-if="currentDate > (citation.y + '-' + citation.m + '-' + citation.d) && citation.d != ''" >
-                              Solo puede seleccionar fechas en el futuro, contando 2 días a partir de hoy
+                            <div
+                              class="alert alert-danger text-center mb-2"
+                              v-if="
+                                currentDate >
+                                  citation.y +
+                                    '-' +
+                                    citation.m +
+                                    '-' +
+                                    citation.d && citation.d != ''
+                              "
+                            >
+                              Solo puede seleccionar fechas en el futuro,
+                              contando 2 días a partir de hoy
                             </div>
                           </td>
                         </tr>
@@ -188,9 +223,27 @@
                               }}</u>
                             </span>
                             <div v-else>
-                              <input @change="valHHMM('h')" v-model="citation.h" minlength="2" maxlength="2" class="input-1" type="text" placeholder="HH">
-                              <input @change="valHHMM('m')" v-model="citation.s" minlength="2" maxlength="2" class="input-1" type="text" placeholder="MM">
-                              <span @click="setAmPm()" class="am-pm">{{ citation.am_pm }}</span>
+                              <input
+                                @change="valHHMM('h')"
+                                v-model="citation.h"
+                                minlength="2"
+                                maxlength="2"
+                                class="input-1"
+                                type="text"
+                                placeholder="HH"
+                              />
+                              <input
+                                @change="valHHMM('m')"
+                                v-model="citation.s"
+                                minlength="2"
+                                maxlength="2"
+                                class="input-1"
+                                type="text"
+                                placeholder="MM"
+                              />
+                              <span @click="setAmPm()" class="am-pm">{{
+                                citation.am_pm
+                              }}</span>
                             </div>
                           </td>
                         </tr>
@@ -694,7 +747,11 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 3 && employee.proce_penalty_id != null">
+              <b-card
+                no-body
+                class="mb-4"
+                v-if="process.status == 3 && employee.proce_penalty_id != null"
+              >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-5>
                     <span
@@ -776,10 +833,17 @@
                             </div>
                             <div v-else>
                               <div v-if="user.core_role_id == '2'">
-                                <div class="alert alert-warning text-center mb-4" v-if="employee.proce_penalty.labor_relations == 1 && laborRelation.state != 42">
-                                  Debe esperar al concepto de relaciones laborales
+                                <div
+                                  class="alert alert-warning text-center mb-4"
+                                  v-if="
+                                    employee.proce_penalty.labor_relations ==
+                                      1 && laborRelation.state != 42
+                                  "
+                                >
+                                  Debe esperar al concepto de relaciones
+                                  laborales
                                 </div>
-                                <div class="border-gray " v-else>
+                                <div class="border-gray" v-else>
                                   <div class="row">
                                     <div class="col-md-6 pt-3">
                                       <div
@@ -1600,7 +1664,14 @@
                 </p>
               </div>
             </div>
-            <div v-bind:class="[ laborRelation != null &&  user.core_role_id == '4'? 'alert-warning alert-warning m-0 p-0 mb-3' : 'get-opinion alert-warning m-0 p-0 mb-3']" v-if="user.core_role_id == '2' || user.core_role_id == '4'">
+            <div
+              v-bind:class="[
+                laborRelation != null && user.core_role_id == '4'
+                  ? 'alert-warning alert-warning m-0 p-0 mb-3'
+                  : 'get-opinion alert-warning m-0 p-0 mb-3',
+              ]"
+              v-if="user.core_role_id == '2' || user.core_role_id == '4'"
+            >
               <label class="w-100 m-0 p-0">
                 <table class="w-100 m-0 p-0">
                   <tr>
@@ -1753,24 +1824,25 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
-      text: 'synth nesciunt you probably havent heard of them accusamus labore VHS.',
-      currentDate: '',
+      text:
+        "synth nesciunt you probably havent heard of them accusamus labore VHS.",
+      currentDate: "",
       reportId: 0,
       id: 0,
       y: "",
       months: [
-        {id: '01', name: 'ENE'},
-        {id: '02', name: 'FEB'},
-        {id: '03', name: 'MAR'},
-        {id: '04', name: 'ABR'},
-        {id: '05', name: 'MAY'},
-        {id: '06', name: 'JUN'},
-        {id: '07', name: 'JUL'},
-        {id: '08', name: 'AGO'},
-        {id: '09', name: 'SEP'},
-        {id: '10', name: 'OCT'},
-        {id: '11', name: 'NOV'},
-        {id: '12', name: 'DIC'},
+        { id: "01", name: "ENE" },
+        { id: "02", name: "FEB" },
+        { id: "03", name: "MAR" },
+        { id: "04", name: "ABR" },
+        { id: "05", name: "MAY" },
+        { id: "06", name: "JUN" },
+        { id: "07", name: "JUL" },
+        { id: "08", name: "AGO" },
+        { id: "09", name: "SEP" },
+        { id: "10", name: "OCT" },
+        { id: "11", name: "NOV" },
+        { id: "12", name: "DIC" },
       ],
       citation: {
         y: "",
@@ -1792,26 +1864,33 @@ export default {
       laborMessage: "",
     };
   },
-  beforeMount() {
+  async beforeMount() {
     this.id = this.$route.params.id;
     this.reportId = this.$route.params.report;
-    this.actGetReport(this.reportId);
-    this.actGetEmployee(this.id);
+    await this.actGetReport(this.reportId);
+    await this.actGetEmployee(this.id);
     this.actGetPenalties();
+    await this.calendarDaysOfState();
 
     let date = new Date();
     this.y = date.getFullYear();
     this.citation.y = this.y;
     this.citation.m = date.getMonth() + 1;
-    if(this.citation.m < 10){
-      this.citation.m = '0' + this.citation.m;
-    } else{
-      this.citation.m = '' + this.citation.m;
+    if (this.citation.m < 10) {
+      this.citation.m = "0" + this.citation.m;
+    } else {
+      this.citation.m = "" + this.citation.m;
     }
 
     this.currentDate = date;
     this.currentDate.setDate(this.currentDate.getDate() + 2);
-    this.currentDate = '' + this.currentDate.getFullYear() + '-' + String(this.currentDate.getMonth()+1).padStart(2, '0') + '-' + String(this.currentDate.getDate()).padStart(2, '0')
+    this.currentDate =
+      "" +
+      this.currentDate.getFullYear() +
+      "-" +
+      String(this.currentDate.getMonth() + 1).padStart(2, "0") +
+      "-" +
+      String(this.currentDate.getDate()).padStart(2, "0");
   },
 
   computed: {
@@ -1837,57 +1916,58 @@ export default {
 
   methods: {
     ...mapActions("modProcessEmployee", [
-                                        "actGetEmployee",
-                                        "actUptEmployee",
-                                        "actGetReport",
-                                        "actAddCitation",
-                                        "actCancelCitation",
-                                        "actUpdCitation",
-                                        "actAddLaborRelations",
-                                        "actAddLaborRelationsComment",
-                                        "actAddDiligence",
-                                        "actUdtDiligence",
-                                        "actGetPenalties",
-                                        "actAddPenaltyEvidence",
-                                        "actUpdPenaltyEvidence",
-                                        ]),
-    setAmPm(){
-      if(this.citation.am_pm == 'pm'){
-        this.citation.am_pm = 'am'
+      "actGetEmployee",
+      "actUptEmployee",
+      "actGetReport",
+      "actAddCitation",
+      "actCancelCitation",
+      "actUpdCitation",
+      "actAddLaborRelations",
+      "actAddLaborRelationsComment",
+      "actAddDiligence",
+      "actUdtDiligence",
+      "actGetPenalties",
+      "actAddPenaltyEvidence",
+      "actUpdPenaltyEvidence",
+      "actGetCalendarDays",
+    ]),
+    setAmPm() {
+      if (this.citation.am_pm == "pm") {
+        this.citation.am_pm = "am";
       } else {
-        this.citation.am_pm = 'pm'
+        this.citation.am_pm = "pm";
       }
     },
-    valDay(){
-      if(this.citation.d > 31){
+    valDay() {
+      if (this.citation.d > 31) {
         this.citation.d = 31;
       }
-      if(this.citation.d <= 0){
+      if (this.citation.d <= 0) {
         this.citation.d = 1;
       }
-      this.citation.d = String(this.citation.d).padStart(2, '0');
+      this.citation.d = String(this.citation.d).padStart(2, "0");
     },
-    valHHMM(type){
-      if(type == 'h'){
-        if(this.citation.h > 12){
+    valHHMM(type) {
+      if (type == "h") {
+        if (this.citation.h > 12) {
           this.citation.h = 12;
         }
-        if(this.citation.h < 0){
+        if (this.citation.h < 0) {
           this.citation.h = 0;
         }
-        this.citation.h = String(this.citation.h).padStart(2, '0');
+        this.citation.h = String(this.citation.h).padStart(2, "0");
       }
-      if(type == 'm'){
-        if(this.citation.s > 59){
-          this.citation.s = 59 ;
+      if (type == "m") {
+        if (this.citation.s > 59) {
+          this.citation.s = 59;
         }
-        if(this.citation.s < 0){
-          this.citation.s = 0 ;
+        if (this.citation.s < 0) {
+          this.citation.s = 0;
         }
-        this.citation.s = String(this.citation.s).padStart(2, '0');
+        this.citation.s = String(this.citation.s).padStart(2, "0");
       }
     },
-    citationSave(){
+    citationSave() {
       this.citation.post.proce_employee_id = this.id;
       var hh = this.citation.h + "";
       var pm = this.citation.am_pm;
@@ -2006,7 +2086,7 @@ export default {
     },
     penaltyRadio(penalty) {
       if (penalty.labor_relations == 1) {
-        if(this.laborRelation == null){
+        if (this.laborRelation == null) {
           document.querySelector("#laborRelations").checked = true;
         }
         this.laborRelationsAdd();
@@ -2147,6 +2227,28 @@ export default {
         return "";
       }
     },
+    async calendarDaysOfState() {
+      let stateSociety = this.employee.core_employee.society.proce_states.find(
+        (state) => state.proce_state_id === this.employee.proce_state.id
+      );
+
+      let startDate;
+
+      if (this.employee.proce_state.id == 1) {
+        startDate = new Date(this.dateKnowledge);
+      }
+      if (this.employee.proce_state.id > 1) {
+        startDate = new Date(
+          this.employee.proce_citations[
+            this.employee.proce_citations.length - 1
+          ].date
+        );
+      }
+      await this.actGetCalendarDays({
+        startDate: startDate,
+        workingDays: stateSociety.days,
+      });
+    },
   },
 };
 </script>
@@ -2154,7 +2256,7 @@ export default {
 .title-status {
   font-size: 14px;
 }
-.am-pm{
+.am-pm {
   cursor: pointer;
 }
 </style>

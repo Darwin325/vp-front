@@ -87,7 +87,8 @@ export default {
       let time = 0;
       if (this.processEmployee.proce_state.id == 1) {
         let date = new Date(this.dateKnowledge);
-        date.setDate(date.getDate() + this.processEmployee.proce_state.days);
+        //date.setDate(date.getDate() + this.processEmployee.proce_state.days);
+        date.setDate(date.getDate() + this.process.daysLimitState);
         let dif = date - new Date();
         time = Math.round(dif / (1000 * 60 * 60 * 24));
       }
@@ -97,7 +98,8 @@ export default {
             this.processEmployee.proce_citations.length - 1
           ].date
         );
-        date.setDate(date.getDate() + this.processEmployee.proce_state.days);
+        //date.setDate(date.getDate() + this.processEmployee.proce_state.days);
+        date.setDate(date.getDate() + this.process.daysLimitState);
         let dif = date - new Date();
         time = Math.round(dif / (1000 * 60 * 60 * 24));
       }

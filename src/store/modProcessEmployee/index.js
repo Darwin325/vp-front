@@ -11,9 +11,10 @@ export default {
       penaltyRecord: null,  // 0 or null
       resource: null,  // 0 or null
       resourceResponse: null,// 0 or null
-      //editorData:'<p>Coordinador: <span id="coordinator"></span></p>',
       editorData: '<p>Coordinador: <span class="coordinator"></span></p>',
       file: '',
+      dateLimitState: null,
+      daysLimitState: null
 
     },
     report: {
@@ -32,7 +33,7 @@ export default {
       proce_labor_relations: [],
       proce_diligences: [],
       proce_comments: [],
-      proce_penalty:{
+      proce_penalty: {
         labor_relations: 0
       },
     },
@@ -108,12 +109,18 @@ export default {
     setLoading: (state, loading) => {
       state.loading = loading;
     },
+    setDateLimitState: (state, date) => {
+      state.process.dateLimitState = date;
+    },
+    setDaysLimitState: (state, days) => {
+      state.process.daysLimitState = days;
+    },
   },
   actions: {
-    actGetEmployee: ({
+    actGetEmployee: async ({
       commit,
     }, id) => {
-      ApiPermisos.getProceEmployee(id).then((response) => {
+      await ApiPermisos.getProceEmployee(id).then((response) => {
         commit('setEmployee', response.data);
         commit('setStatus', response.data.proce_state_id);
       })
@@ -125,10 +132,10 @@ export default {
         commit('setEmployee', response.data);
       })
     },
-    actGetReport: ({
+    actGetReport: async ({
       commit,
     }, id) => {
-      ApiPermisos.getReport(id).then((response) => {
+      await ApiPermisos.getReport(id).then((response) => {
         commit('setReport', response.data);
       })
     },
@@ -217,6 +224,14 @@ export default {
       await ApiPermisos.getProcesses().then((response) => {
         commit('setProcesses', response.data);
         commit('setLoading', false); // End loading
+      })
+    },
+    actGetCalendarDays: ({
+      commit,
+    }, data) => {
+      ApiPermisos.getCalendarDays(data).then((response) => {
+        commit('setDateLimitState', response.data.endDate);
+        commit('setDaysLimitState', response.data.calendarDays);
       })
     },
   },
