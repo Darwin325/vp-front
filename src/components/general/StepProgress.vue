@@ -1,6 +1,6 @@
 <template>
   <div class="root">
-    <div class="step-progress-container">
+    <div class="step-progress-container" v-if="processEmployee">
       <ul class="step-progress-bar">
         <li v-for="i in steps" :key="i.id" @click="updateStatus(i.step)">
           <span :class="styleStep(i)"></span>
