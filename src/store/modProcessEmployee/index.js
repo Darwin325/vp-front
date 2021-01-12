@@ -97,7 +97,7 @@ export default {
       //alert(dom.querySelector("." + obj.key).innerHTML);
       dom.querySelector("." + obj.key).innerHTML = '<span attr="' + obj.key + '">' + obj.value + '</span>';
       state.process.editorData = dom.innerHTML;
-      console.log(obj);
+      //console.log(obj);
       //let content = state.process.editorData.innerHTML;
       //console.log(document.querySelector(obj.key));
       //dom.querySelector(obj.key).innerHTML = obj.value;

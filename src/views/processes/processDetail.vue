@@ -1,5 +1,5 @@
 <template>
-  <div id="page-onboarding" class="processes d-flex">
+  <div id="page-onboarding" class="processes d-flex" v-if="report">
     <MainBarMenu />
 
     <div class="layout-content container-fluid">
@@ -585,7 +585,7 @@ export default {
   },
 
   computed: {
-    ...mapState("modCore", ["user", "userData", "businessPartner"]),
+    ...mapState("modCore", ["user", "userData"]),
     ...mapState("modProcesses", ["process", "report"]),
     isRequestConcept() {
       let employeeReqSummon = this.report.proce_employees.filter(
@@ -668,7 +668,6 @@ export default {
         });
         this.reqEvidence = "";
       }
-      //console.log(this.report);
       return true;
     },
   },
