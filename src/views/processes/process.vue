@@ -345,14 +345,14 @@
                             </div>
                           </td>
                         </tr>
-                        <tr v-if="user.core_role_id == '2'">
+                        <tr v-if="user.core_role_id == '2' && employee.proce_diligences.length == 0">
                           <td colspan="3" class="text-center">
                             <a
                               href="javascript:void(0)"
                               @click="citationReschedule()"
                               class="btn-save"
                               v-if="
-                                this.employee.proce_citations.length > 0 &&
+                                employee.proce_citations.length > 0 &&
                                 citation.reschedule == false
                               "
                             >
@@ -482,6 +482,7 @@
                                         </a>
                                         <label
                                           class="mr-4 input-file text-center"
+                                          v-if="employee.proce_diligences.length == 0"
                                         >
                                           <u>
                                             <span
@@ -510,7 +511,7 @@
                                         <a
                                           href="javascript:void(0)"
                                           @click="citationCancel(item.id)"
-                                          v-if="item.state != 33"
+                                          v-if="item.state != 33 && employee.proce_diligences.length == 0"
                                         >
                                           <span
                                             class="icon icon-upload mx-1 ml-3"
@@ -546,7 +547,7 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-3>
                     <span
-                      class="mx-4"
+                      class="icon icon-circle-check mx-4 icon-orange"
                       v-if="employee.proce_diligences.length > 0"
                     ></span>
                     <span
@@ -645,6 +646,7 @@
                                         <span
                                           class="icon icon-eliminar-2 icon-red mx-4"
                                           @click="clearDiligenceFile()"
+                                          v-if="employee.proce_penalty_id == null"
                                         ></span>
                                         <!--/div-->
                                       </div>
@@ -653,6 +655,7 @@
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
+                                          v-if="employee.proce_penalty_id == null"
                                         >
                                           Arrastra el acta de la diligencia o
                                           haz
@@ -709,7 +712,7 @@
                           <td valign="top">Tipo de sanción</td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
-                            <div v-if="user.core_role_id == '2'">
+                            <div v-if="user.core_role_id == '2' && employee.proce_penalties_evidence.length == 0">
                               <label
                                 v-for="item in penalties"
                                 :key="item.id"
@@ -866,15 +869,16 @@
                                         <span
                                           class="icon icon-eliminar-2 icon-red mx-4"
                                           @click="clearPenaltyFile()"
+                                          v-if="employee.appeal == null"
                                         ></span>
                                       </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div v-if="employee.appeal == null" class="col-md-6">
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
                                         >
-                                          Arrastra el acta de la sansión o haz
+                                          Arrastra el acta de la sanción o haz
                                           <span class="text-blue"
                                             >click aquí</span
                                           >.
@@ -1014,10 +1018,11 @@
                                         <span
                                           class="icon icon-eliminar-2 icon-red mx-4"
                                           @click="clearAppealFile()"
+                                          v-if="employee.appeal_response == null"
                                         ></span>
                                       </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div v-if="employee.appeal_response == null" class="col-md-6">
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
@@ -1041,6 +1046,74 @@
                                 Aún no se ha cargado nigún recurso de revisión
                                 para este proceso
                               </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                    </b-card-text>
+                  </b-card-body>
+                </b-collapse>
+              </b-card>
+              <b-card no-body class="mb-4" v-if="
+                  (process.status == 4 || process.status == 5) &&
+                  employee.appeal != null
+                  ">
+                <b-card-header header-tag="header" class="p-0" role="tab">
+                  <b-button class="bg-btn" block v-b-toggle.accordion-4>
+                    <span
+                      class="icon icon-circle-check mx-4 icon-green"
+                      v-if="employee.appeal_response != null"
+                    ></span>
+                    <span
+                      class="icon icon-circle-clock mx-4 icon-orange"
+                      v-else
+                    ></span>
+                    Cambiar sanción
+                    <i class="fa fa-plus-square"></i>
+                  </b-button>
+                </b-card-header>
+                <b-collapse
+                  id="accordion-4"
+                  accordion="my-accordion"
+                  role="tabpanel"
+                >
+                  <b-card-body>
+                    <b-card-text>
+                      <table class="formTable w-100 mx-auto text-right">
+                        <tr class="">
+                          <td valign="top">Tipo de sanción</td>
+                          <td width="20"></td>
+                          <td width="55%" class="text-left date">
+                            <div v-if="user.core_role_id == '2' && employee.appeal_response == null">
+                              <label
+                                v-for="item in penalties"
+                                :key="item.id"
+                                v-bind:class="
+                                  employee.proce_penalty_id == null ||
+                                  employee.proce_penalty_id == item.id
+                                    ? 'mr-5 w-100'
+                                    : 'mr-5 w-100 label-disabled'
+                                "
+                              >
+                                <input
+                                  name="penaltyRadio"
+                                  v-model="employee.proce_penalty_id"
+                                  :value="item.id"
+                                  type="radio"
+                                  @change="penaltyRadio(item)"
+                                />
+                                {{ item.name }}
+                              </label>
+                            </div>
+                            <div
+                              class="text-gray text-center"
+                              v-else-if="employee.proce_penalty_id == null"
+                            >
+                              Aún no se ha sugerido ninguna sanción para este
+                              proceso
+                            </div>
+                            <div class="text-blue text-center" v-else>
+                              {{ employee.proce_penalty.name }}
                             </div>
                           </td>
                         </tr>
@@ -1172,10 +1245,11 @@
                                         <span
                                           class="icon icon-eliminar-2 icon-red mx-4"
                                           @click="clearAppealResponseFile()"
+                                          v-if="employee.review == null"
                                         ></span>
                                       </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div v-if="employee.review == null" class="col-md-6">
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
@@ -1319,10 +1393,11 @@
                                         <span
                                           class="icon icon-eliminar-2 icon-red mx-4"
                                           @click="clearReviewFile()"
+                                          v-if="employee.review_response == null"
                                         ></span>
                                       </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div v-if="employee.review_response == null" class="col-md-6">
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
@@ -1346,6 +1421,71 @@
                                 Aún no se ha cargado nigún recurso de revisión
                                 para este proceso
                               </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </table>
+                    </b-card-text>
+                  </b-card-body>
+                </b-collapse>
+              </b-card>
+              <b-card no-body class="mb-4" v-if="process.status == 6 && employee.review != null">
+                <b-card-header header-tag="header" class="p-0" role="tab">
+                  <b-button class="bg-btn" block v-b-toggle.accordion-4>
+                    <span
+                      class="icon icon-circle-check mx-4 icon-green"
+                      v-if="employee.review_response != null"
+                    ></span>
+                    <span
+                      class="icon icon-circle-clock mx-4 icon-orange"
+                      v-else
+                    ></span>
+                    Cambiar sanción
+                    <i class="fa fa-plus-square"></i>
+                  </b-button>
+                </b-card-header>
+                <b-collapse
+                  id="accordion-4"
+                  accordion="my-accordion"
+                  role="tabpanel"
+                >
+                  <b-card-body>
+                    <b-card-text>
+                      <table class="formTable w-100 mx-auto text-right">
+                        <tr class="">
+                          <td valign="top">Tipo de sanción</td>
+                          <td width="20"></td>
+                          <td width="55%" class="text-left date">
+                            <div v-if="user.core_role_id == '2' && employee.review_response == null">
+                              <label
+                                v-for="item in penalties"
+                                :key="item.id"
+                                v-bind:class="
+                                  employee.proce_penalty_id == null ||
+                                  employee.proce_penalty_id == item.id
+                                    ? 'mr-5 w-100'
+                                    : 'mr-5 w-100 label-disabled'
+                                "
+                              >
+                                <input
+                                  name="penaltyRadio"
+                                  v-model="employee.proce_penalty_id"
+                                  :value="item.id"
+                                  type="radio"
+                                  @change="penaltyRadio(item)"
+                                />
+                                {{ item.name }}
+                              </label>
+                            </div>
+                            <div
+                              class="text-gray text-center"
+                              v-else-if="employee.proce_penalty_id == null"
+                            >
+                              Aún no se ha sugerido ninguna sanción para este
+                              proceso
+                            </div>
+                            <div class="text-blue text-center" v-else>
+                              {{ employee.proce_penalty.name }}
                             </div>
                           </td>
                         </tr>
@@ -1587,7 +1727,7 @@
                               </table>
                               <div class="text-gray p-4 text-center" v-else>
                                 Aún no se ha cargado nungún documento de
-                                ejecución de la sansión para este proceso
+                                ejecución de la sanción para este proceso
                               </div>
                             </div>
                             <div v-else>
@@ -1637,7 +1777,7 @@
                               </div>
                               <div class="text-gray p-4 text-center" v-else>
                                 Aún no se ha cargado nungún documento de
-                                ejecución de la sansión para este proceso
+                                ejecución de la sanción para este proceso
                               </div>
                             </div>
                           </td>
@@ -2085,7 +2225,7 @@ export default {
       }
     },
     penaltyRadio(penalty) {
-      if (penalty.labor_relations == 1) {
+      if (penalty.labor_relations == 1 && this.employee.proce_penalties_evidence.length == 0) {
         if (this.laborRelation == null) {
           document.querySelector("#laborRelations").checked = true;
         }
