@@ -14,7 +14,7 @@
                     <tr>
                       <th><p class="p1">Colaborador</p></th>
                       <th><p class="p1">Cargo</p></th>
-                      <th><p class="p1">Acciones</p></th>
+                      <th colspan="2"><p class="p1">Acciones</p></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -28,9 +28,18 @@
                       <td> <!--@click="deleteItem('tipoSelected',row.id)"-->
                         <button
                           type="button"
-                          class="btn btn-sm btn-danger"
+                          class="btn btn-light"
+                          @click="sendPush(row.id)"
                         >
-                          <i class="fas fa-trash-alt"></i>
+                          <img src="@/assets/images/icons/push.svg" />
+                        </button>
+                      </td>
+                      <td> 
+                        <button
+                          type="button"
+                          class="btn btn-light"
+                        >
+                          <img src="@/assets/images/icons/trash.svg" />
                         </button>
                       </td>
                     </tr>
@@ -201,7 +210,8 @@ export default {
   methods:{
     ...mapActions("modRightPetition", [
       "actGetInfoRP",      
-      "actAddUserForum",      
+      "actAddUserForum",
+      "actSendPush"
     ]),
 
     ...mapMutations("modRightPetition", [
@@ -225,8 +235,13 @@ export default {
             });
         this.addUserForm=0;
       });
-
     },
+
+    sendPush(id){
+      this.actSendPush(id).then(() =>{
+        this.showModal("El push se envio con exito",0);
+      });
+    },   
 
     formatDateShow(date){
       var d = new Date(date);
