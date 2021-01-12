@@ -12,6 +12,42 @@
             onsubmit="return false"
           >
             <div class="form-group row">
+              <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
+                <b>Categoría</b></label>
+              <div class="col-sm-5 mt-3">
+                <b-form-select 
+                  v-model="categoria"  
+                  :options="opcionCategoria" 
+                  size="lg" 
+                  class="mt-0"
+                  @change="subcategorias"
+                  :disabled="canEdit ? '' : disabled"
+                  >
+                </b-form-select>
+              </div>
+              <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
+                <b>Subcategoría*</b></label>
+              <div class="col-sm-5 mt-3">
+                <b-form-select 
+                  v-model="subcategoria"  
+                  :options="opcionSubcategoria" 
+                  size="lg" 
+                  class="mt-0"
+                  @change="subresponsables"
+                  required
+                  :disabled="canEdit ? '' : disabled"
+                  >
+                </b-form-select>
+              </div>
+              <label class="col-sm-3 col-form-label text-left mt-2">
+                <button 
+                  v-on:click="recategorizar()"
+                  type="button" 
+                  class="btn btn-link">
+                  ReCategorizar
+                </button>
+              </label>
+
               <label for="inputDate" class="col-sm-4 col-form-label p1 text-right mt-0">
                 <b>Fecha recepción*</b></label>
               <div class="col-sm-8 mt-1">
@@ -60,34 +96,7 @@
                   class="form-control" id="inputIdBene" 
                   placeholder="Escribe el nombre del beneficiario"
                   :disabled="canEdit ? '' : disabled">
-              </div>
-              <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
-                <b>Categoría</b></label>
-              <div class="col-sm-8 mt-3">
-                <b-form-select 
-                  v-model="categoria"  
-                  :options="opcionCategoria" 
-                  size="lg" 
-                  class="mt-0"
-                  @change="subcategorias"
-                  :disabled="canEdit ? '' : disabled"
-                  >
-                </b-form-select>
-              </div>
-              <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
-                <b>Subcategoría*</b></label>
-              <div class="col-sm-8 mt-3">
-                <b-form-select 
-                  v-model="subcategoria"  
-                  :options="opcionSubcategoria" 
-                  size="lg" 
-                  class="mt-0"
-                  @change="subresponsables"
-                  required
-                  :disabled="canEdit ? '' : disabled"
-                  >
-                </b-form-select>
-              </div>
+              </div>              
               <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Subresponsable</b></label>
               <div class="col-sm-8 mt-3">
                 <b-form-select 
@@ -185,6 +194,7 @@ export default {
       opcionSubcategoria: [],
       subresponsable: '',
       opcionSubresponsable: [],
+      disabled: false,
 
       msjModal: "",
       flagPath: false,
@@ -261,7 +271,8 @@ export default {
       "actGetResponsibles",
       "actSaveInfoRP",
       "actAddUserForum",
-      "actGetfiles"
+      "actGetfiles",
+      "actRecategorize"
     ]),
     ...mapActions("modSettle", [
       "actGetCategories",
@@ -340,6 +351,36 @@ export default {
       else{
         this.showModal("Debe seleccionar la fecha de recepción",0);
       }
+    },
+
+    recategorizar(){
+      this.$bvModal.msgBoxConfirm('Sí recategoriza, podría no volver a ingresar a este derecho de petición. ¿Desea continuar?',
+        {
+          title: 'Atención al mensaje:',
+          size: 'lg',
+          buttonSize: 'lg',
+          okVariant: 'danger',
+          okTitle: 'CONTINUAR',
+          cancelTitle: 'CANCELAR',
+          footerClass: 'p-2',
+          hideHeaderClose: false,
+          centered: true
+        })
+        .then(value => {          
+          if(value == true){
+            var data = [];
+            data[0] = this.$route.params.id;
+            data[1] = {
+              'subcategory_id': this.subcategoria
+            }
+            this.actRecategorize(data).then(() =>{
+              this.$router.push({ path: '/listRP' });
+            });
+          }
+        })
+        .catch(err => {
+          console.log(err);
+        })
     },
 
     formatDateShow(date){
