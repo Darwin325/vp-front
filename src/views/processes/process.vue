@@ -2103,7 +2103,6 @@ export default {
       let formData = new FormData();
 
       let file = document.querySelector("#penaltyFileAdd");
-
       formData.append("file", file.files[0]);
       formData.append("proce_employee_id", this.id);
 
