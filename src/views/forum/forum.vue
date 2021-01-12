@@ -30,15 +30,19 @@
           <div class="col-2 text-left" v-if="user.core_role_id==8">
             <p class="p3">
               <b>Estado Foro</b>
-            <select 
-              class="custom-select my-1 mr-sm-2" 
-              v-model="statusForum"
-              @change="putStatusForum"
-              >
-              <option value="open">Activo</option>
-              <option value="closed">Cerrado</option>
-            </select>
             </p>
+            <div class="d-flex p-2">
+              <span v-if="statusForum=='open'" class="dotGreen"></span>
+              <span v-else class="dotRed"></span>
+              <select 
+                class="custom-select my-1 mr-sm-2" 
+                v-model="statusForum"
+                @change="putStatusForum"
+                >
+                <option value="open">Activado</option>
+                <option value="closed">Cerrado</option>
+              </select>
+            </div>            
           </div>
         </div>
         <div class="container">
@@ -83,8 +87,11 @@
                           v-on:click="flagForo = false"
                           >
                           <p class="p1 mt-3">Ocultar 	<b>&#x2227;</b></p>
-                        </button>
+                        </button>                        
                       </p>
+                      <div v-if="loading" class="spinner-border" role="status">
+                        <span class="sr-only">Loading...</span>
+                      </div>
                     </div>
                   </div>
                   <div class="row jumbotron jumbotron-fluid" v-show="flagForo == true">
@@ -108,10 +115,14 @@
                               <button type="button" 
                                 class="btn btn-darkblue-1"
                                 v-on:click="addInfoForo"
+                                :disabled="(msjForo == '') ? true : false"
                                 >
                                 Añadir respuesta
                               </button>
                             </p>
+                            <div v-if="loading" class="spinner-border" role="status">
+                              <span class="sr-only">Loading...</span>
+                            </div>
                           </template>
                         </b-card>
                       </b-card-group>
@@ -124,11 +135,11 @@
                           header-tag="header" 
                           footer-tag="footer">
                             <template #header>
-                              <p class="title-1" align="center"><b>Adjuntar archivos ({{filesSelected.length}})</b></p>
+                              <p class="title-1" align="center"><b>Adjuntar archivos ({{filesResponse.length}})</b></p>
                             </template>
                             <b-card-text>
                               <div class="row">
-                                <div class="col-8 text-left">
+                                <div class="col-8 text-center">
                                   <table class="table table-bordered table-striped table-hover table-sm text-left">
                                     <thead>
                                       <tr class="p1">
@@ -153,22 +164,27 @@
                                           </p>
                                         </th>
                                       </tr>
+                                      <tr>
+                                        <td colspan="3">
+                                          <div class="file-upload-img">
+                                            <input 
+                                              type="file"
+                                              id="fileDocu"
+                                              @change="fileSelected"
+                                              multiple
+                                              required
+                                            />                                    
+                                            <p class="p1">+Subir archivos</p>
+                                            <!--img src="@/assets/images/settler/uploadFile.jpg" /-->
+                                          </div>
+                                        </td>
+                                      </tr>
                                     </tbody>
                                   </table>
                                 </div>
-                                <div class="col-4 text-left">
-                                  <div class="file-upload-img">
-                                    <input 
-                                      type="file"
-                                      id="fileDocu"
-                                      @change="fileSelected"
-                                      multiple
-                                      required
-                                    />                                    
-                                    <p class="p1">+Subir archivos</p>
-                                    <!--img src="@/assets/images/settler/uploadFile.jpg" /-->
-                                  </div>
-                                </div>
+                                <!--div class="col-4 text-left">
+                                  
+                                </div-->
                               </div>
                             </b-card-text>
                         </b-card>
@@ -232,6 +248,7 @@
                                 <button type="button" 
                                   class="btn btn-outline-light"
                                   v-on:click="addResponse(row.id)"
+                                  :disabled="(responseForo[row.id] == '') ? true : false"
                                   >
                                   <p class="p1" style="text-decoration: underline;">Añadir respuesta</p>
                                 </button>
@@ -272,7 +289,7 @@
                             </template>
                             <b-card-text>
                               <div class="row">
-                                <div class="col-8 text-left">
+                                <div class="col-8 text-center">
                                   <table class="table table-bordered table-striped table-hover table-sm text-left">
                                     <thead>
                                       <tr class="p1">
@@ -297,26 +314,28 @@
                                           </p>
                                         </th>
                                       </tr>
+                                      <tr>
+                                        <td colspan="3">
+                                          <div class="file-upload-img">
+                                            <input 
+                                              type="file"
+                                              :id="'fileDocu'+row.id"
+                                              @change="Sendfile(row.id)"
+                                              required
+                                            />
+                                            <div v-if="!loading">
+                                              <p class="p3" align="right">+Subir archivo</p>
+                                            </div>
+                                            <div v-else-if="loading" class="spinner-border" role="status">
+                                              <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <!--img src="@/assets/images/settler/uploadFile.jpg" /-->
+                                          </div>
+                                        </td>
+                                      </tr>
                                     </tbody>
                                   </table>
-                                </div>
-                                <div class="col-4 text-left">
-                                  <div class="file-upload-img">
-                                    <input 
-                                      type="file"
-                                      :id="'fileDocu'+row.id"
-                                      @change="Sendfile(row.id)"
-                                      required
-                                    />
-                                    <div v-if="!loading">
-                                      <p class="p3" align="right">+Subir archivo</p>
-                                    </div>
-                                    <div v-else-if="loading" class="spinner-border" role="status">
-                                      <span class="sr-only">Loading...</span>
-                                    </div>
-                                    <!--img src="@/assets/images/settler/uploadFile.jpg" /-->
-                                  </div>
-                                </div>
+                                </div>                                
                               </div>
 
                               <!--p class="p3" align="left" v-for="(file, index) in row.files" :key="index">
@@ -452,7 +471,7 @@ export default {
       });
 
       this.msjForo = '';
-      //this.filesSelected = [];
+      this.filesResponse = [];
       this.flagForo = false;
     },
 
@@ -775,6 +794,20 @@ export default {
       height:100px;
       position:absolute;
       cursor:pointer;
+  }
+  .dotGreen {
+    height: 25px;
+    width: 30px;
+    background-color: green;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dotRed {
+    height: 25px;
+    width: 30px;
+    background-color: Red;
+    border-radius: 50%;
+    display: inline-block;
   }
 }
 

@@ -52,7 +52,7 @@
                       <a href="#" v-on:click="selectOptions(1)">
                         <img v-show="stateProcess == 0" src="@/assets/images/icons/circle2.svg">
                         <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange2.svg">
-                        <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3.svg">
+                        <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange2b.svg">
                         <img v-show="stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circle2Green.svg">
                       </a>
                       
@@ -128,8 +128,7 @@
                   
                   <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
                   <b-popover show 
-                    target="myButton" 
-                    title="Atención"
+                    target="myButton"                    
                     placement="top">
                     <b>
                       Quedan {{diffDate}} días

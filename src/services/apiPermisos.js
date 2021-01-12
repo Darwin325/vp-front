@@ -66,7 +66,11 @@ const uri = {
   deleteFileForumUri: '/prForums/removeFile',
   deleteFileEvidenceUri: '/prEvidences/delete',
   putStatusForumUri: '/prForums/status',
-  getDashboardRPUri: '/prStats'
+  getDashboardRPUri: '/prStats',
+  sendPushUri: '/prForums/participants/push',
+  deleteFileResUri: '/prFiles/delete',
+  recategorizeUri: '/petitionRights/recategorize'
+
 }
 
 //all services of Permisos
@@ -430,6 +434,22 @@ export default {
 
   getDashboardRP: async (year) => {
     return await AxiosPermisos.get(uri.getDashboardRPUri+"/"+year, true);
+  }, 
+
+  sendPush: async (id) => {
+    return await AxiosPermisos.post(uri.sendPushUri+"/"+id, true);
+  }, 
+
+  deleteFileRes: async (id,params) => {
+    return await AxiosPermisos.post(uri.deleteFileResUri+"/"+id, true, params);
+  }, 
+
+  uploadFileRes: async (id,params) => {
+    return await AxiosPermisos.post(uri.getfilesUri+"/"+id, true, params);
+  }, 
+
+  recategorize: async (id,params) => {
+    return await AxiosPermisos.post(uri.recategorizeUri+"/"+id, true, params);
   },
    
 }

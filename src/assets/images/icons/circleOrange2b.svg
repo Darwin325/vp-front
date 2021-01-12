@@ -1,0 +1,19 @@
+<svg width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+
+ <g>
+  <title>background</title>
+  <rect fill="none" id="canvas_background" height="602" width="802" y="-1" x="-1"/>
+ </g>
+ <g>
+  <title>Layer 1</title>
+  <circle id="svg_3" stroke-width="2" stroke="#E48D3D" fill="white" r="19" cy="20" cx="20"/>
+  <svg y="10.99997" x="6.00001" id="svg_4" viewBox="0 0 12 12" height="12" width="32">
+   <path fill="#FFFFFF" id="svg_5" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="#E48D3D" d="m10.9999,10.7778l-2.66662,-2.66669l-6.22222,0c-0.23575,0 -0.46184,-0.09365 -0.62854,-0.26035c-0.1667,-0.1667 -0.26035,-0.39279 -0.26035,-0.62854l0,-5.33333c0,-0.23575 0.09365,-0.46184 0.26035,-0.62854c0.1667,-0.1667 0.39279,-0.26035 0.62854,-0.26035l8.00004,0c0.2357,0 0.4618,0.09365 0.6285,0.26035c0.1667,0.1667 0.2603,0.39279 0.2603,0.62854l0,8.88891z"/>
+  </svg>
+  <svg y="17" x="10.99999" id="svg_6" viewBox="0 0 12 12" height="12" width="12">
+   <path fill="#FFFFFF" id="svg_7" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="#E48D3D" d="m10.7778,5.66661l0,1.77778c0,0.23575 -0.0937,0.46184 -0.2604,0.62854c-0.1667,0.1667 -0.3928,0.26035 -0.62851,0.26035l-6.22222,0l-2.66667,2.66662l0,-8.88884c0,-0.23575 0.09365,-0.46184 0.26035,-0.62854c0.1667,-0.1667 0.39279,-0.26035 0.62854,-0.26035l1.77778,0"/>
+  </svg>
+ </g>
+</svg>
+
+

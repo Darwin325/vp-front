@@ -173,7 +173,9 @@ export default {
     }, data) => {
       let id = data[0];
       let params = data[1];
+      commit('setLoading', true);
       let response = await ApiPermisos.sendComment(id,params);
+      commit('setLoading', false);
       if (response.error) {
         commit('errorMsj', response);
         return response.error;
@@ -325,6 +327,64 @@ export default {
           commit('setDashboard', response);
         }
         return true;
+    }, 
+
+    actSendPush: async ({
+      commit
+    }, id) => {
+        let response = await ApiPermisos.sendPush(id);
+        if (response.error) {
+          commit('errorMsj', response);
+          return response.error;
+        }
+        else{
+          return response;
+        }
+    }, 
+
+    actDeleteFileRes: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.deleteFileRes(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    }, 
+
+    actUploadFileRes: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.uploadFileRes(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    }, 
+
+    actRecategorize: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      let response = await ApiPermisos.recategorize(id,params);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
     },
     
   },

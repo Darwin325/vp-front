@@ -80,6 +80,7 @@
                         <th>Archivo</th>
                         <th>Cargado por</th>
                         <th>Adjuntar</th>
+                        <th>Acción</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -87,6 +88,29 @@
                         <th><p class="p1">{{row.path}}</p></th>
                         <th><p class="p1">{{row.uploader.name}}</p></th>
                         <th align="center"><input type="checkbox" v-model="filesAnswer" :value="row.id"></th>
+                        <th> 
+                          <button
+                            type="button"
+                            class="btn btn-light"
+                            @click="deleteFileRes(row.uploader.id,row.id)"
+                          >
+                            <img src="@/assets/images/icons/trash.svg" />
+                          </button>
+                        </th>
+                      </tr>
+                      <tr>
+                        <td colspan="4">
+                          <div class="file-upload-img">
+                            <input 
+                              type="file"
+                              id="fileDocu"
+                              @change="uploadfile"
+                              multiple
+                              required
+                            />                                    
+                            <p class="p1">+Subir archivos</p>
+                          </div>
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -194,6 +218,7 @@ export default {
       opcionSocieties: [],
 
       canEdit: '',
+      disabled: false,
       
     };
   },
@@ -243,7 +268,9 @@ export default {
     ...mapActions("modRightPetition", [
       "actGetInfoRP",      
       "actGetfiles",
-      "actSendResponse"
+      "actSendResponse",
+      "actDeleteFileRes",
+      "actUploadFileRes"
     ]),
 
     ...mapActions("modRequest", ["actGetSocieties",]),
@@ -305,6 +332,34 @@ export default {
           this.setHeader(r.header_img);
           this.setFooter(r.footer_img);
         }        
+      });
+    },
+
+    uploadfile(){
+      var formData = new FormData();
+      var data = [];
+      const file = document.querySelector('#fileDocu');
+      
+      formData.append("file", file.files[0]);
+      formData.append("email", this.infoRPl.forum.participants[0].email);
+
+      data[0] = this.$route.params.id;
+      data[1] = formData;
+      
+      this.actUploadFileRes(data).then(() =>{
+        this.actGetfiles(this.$route.params.id);
+      });
+    },
+
+    deleteFileRes(idRes,idFile){
+      var data = [];
+      data[0] = idFile;
+      data[1] = {
+        'participant_id': idRes
+      }
+
+      this.actDeleteFileRes(data).then(() =>{
+        this.actGetfiles(this.$route.params.id);
       });
     },
     

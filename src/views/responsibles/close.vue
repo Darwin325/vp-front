@@ -57,10 +57,10 @@
                       </th>
                     </tr>
                   </tbody>
-                </table>                
+                </table>
               </span>
             </div>
-            <div class="col-4 text-left file-upload-img">
+            <div class="col-4 text-left file-upload-img mt-5">
               <div v-if="stateRP!=true">
                 <input 
                   type="file"
@@ -78,6 +78,24 @@
                   <span class="sr-only">Loading...</span>
                 </div>
               </div>
+            </div>
+          </div>
+          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id==8">
+            <div class="col-3 text-right">
+              <p class="p1"><b>Fecha de cierre</b></p>
+            </div>
+            <div class="col-9 text-left custom-control custom-switch" v-if="infoRPl.status != 'closed'">
+              <b-form-datepicker
+                v-model="fechaCierre" 
+                class="mb-2"
+                :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
+                placeholder="AAAA-DD-MM"
+                required
+              >
+              </b-form-datepicker>
+            </div>
+            <div class="col-9 text-left custom-control custom-switch" v-else>
+              <p class="p1"><b>{{infoRPl.close_date}}</b></p>
             </div>
           </div>
           <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id==8">
@@ -147,6 +165,7 @@ export default {
       },
       bp: '',
       stateRP: '',
+      fechaCierre: '',
 
       msjModal: "",
       flagPath: false,
@@ -159,6 +178,10 @@ export default {
     };
   },
   beforeMount() {
+    this.actGetInfoRP(this.$route.params.id).then(() =>{
+      this.setInfoRPl(this.infoRP.data);
+      this.stateRP = (this.infoRPl.status == 'closed') ? true : false;
+    });
     this.actGetEvidencesRP(this.$route.params.id).then(() =>{
       this.evidencesL = [];
       this.evidences.data.forEach(row => {
@@ -170,7 +193,7 @@ export default {
       });
     });
     this.actGetBP();
-    this.stateRP = (this.infoRPl.status == 'closed') ? true : false;
+   
   },
   computed: {
     ...mapState("modCore", ["user"]),    
@@ -248,6 +271,7 @@ export default {
       data[0] = this.$route.params.id;
       var formData = new FormData();
       formData.append("close_request", (this.stateRP == true) ? 1 : 0);
+      formData.append("close_date", this.fechaCierre);
       data[1] = formData;
 
       this.actSaveEvidenceRP(data).then(() =>{
