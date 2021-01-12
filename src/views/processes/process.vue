@@ -75,13 +75,13 @@
             <div
               v-if="employee.appeal != null && employee.appeal_response == null"
             >
-              Diego presentó un recurso de apelación, la dirección de soporte y
+              {{ employee.core_employee.name }} presentó un recurso de apelación, la dirección de soporte y
               la gerencia de relaciones laborales te enviarán su respuesta en
               los próximos <span class="font-weight-bold">4 días</span>
             </div>
             <div v-else-if="employee.appeal == null">
               La notificación de la sanción fue entregada, si en
-              <span class="font-weight-bold">7 días</span> Diego no presenta un
+              <span class="font-weight-bold">7 días</span> {{ employee.core_employee.name }} no presenta un
               recurso de revisión, el Business Partner podrá generar la
               <span class="font-weight-bold"
                 >carta de ejecución de la sanción y cerrar el proceso.</span
@@ -95,13 +95,13 @@
             <div
               v-if="employee.review != null && employee.review_response == null"
             >
-              Diego presentó un recurso de revisión, la dirección de soporte y
+              {{ employee.core_employee.name }} presentó un recurso de revisión, la dirección de soporte y
               la gerencia de relaciones laborales te enviarán su respuesta en
               los próximos <span class="font-weight-bold">4 días</span>.
             </div>
             <div v-else-if="employee.review == null">
               La respuesta a la apelación fue entregada, si en
-              <span class="font-weight-bold">7 días</span> Diego no presenta un
+              <span class="font-weight-bold">7 días</span> {{ employee.core_employee.name }} no presenta un
               recurso de revisión, podrás generar la carta de ejecución de la
               sanción y cerrar el proceso.
             </div>
