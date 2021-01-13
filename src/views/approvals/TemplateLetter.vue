@@ -281,7 +281,7 @@ export default {
                   this.motivoPermiso = this.request.data.license.reason;
                   this.colaboradores = this.request.data.license.license_employees;
                   this.infoAdicional = this.request.data.license.additionalInfo;
-                  this.template.data = this.request.data.license.template;
+                  this.template.data = (this.request.data.license.template) ? this.request.data.license.template : [];
                   this.petitioner = this.request.data.license.petitioner;
                   this.bpSociety = this.request.data.license.petitioner_society;
                   this.bpCity = this.request.data.license.bp_city;
@@ -316,13 +316,15 @@ export default {
 
     validateState(){
       let cont = 0;
-      this.request.data.license.license_employees.forEach(worker =>{
-        worker.days.forEach(day => {
-          if(day.status == 'pending'){
-            cont+=1;
-          }
+      if(this.user.core_role_id != 3){
+        this.request.data.license.license_employees.forEach(worker =>{
+          worker.days.forEach(day => {
+            if(day.status == 'pending'){
+              cont+=1;
+            }
+          })
         })
-      })
+      }
       return cont;
     },
     
