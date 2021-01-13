@@ -126,7 +126,7 @@ export default {
           step.icon,
           {
             active: this.processEmployee.proce_state.id >= step.step,
-            actual: this.processEmployee.proce_state.id == step.step,
+            actual: this.processEmployee.proce_state.id == step.step && this.processEmployee.proce_state.id != 8,
             actualView: this.process.status == step.step,
           },
         ];

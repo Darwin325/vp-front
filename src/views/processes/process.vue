@@ -2200,15 +2200,16 @@ export default {
       formData.append("file", file.files[0]);
       formData.append("letter", this.citation.post.letter);
 
-      if (this.employee.proce_diligences.length > 0) {
+      /*if (this.employee.proce_diligences.length > 0) {
         this.actUdtDiligence({
           id: this.employee.proce_diligences[0].id,
           formData: formData,
         });
-      } else {
+      } else {*/
         formData.append("proce_employee_id", this.id);
         this.actAddDiligence(formData);
-      }
+      /*}*/
+
     },
     clearDiligenceFile() {
       let formData = new FormData();
