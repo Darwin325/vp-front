@@ -249,10 +249,16 @@
                               </button>
                             </router-link>
                           </div>
-                            <div v-show="statusRequest != 'closed'" class="col-6 pt-0" align="center">                            
-                              <button type="button" class="btn btn-block btn-darkblue-1" v-on:click="approvalDates">
+                            <div v-show="statusRequest != 'closed'" class="col-6 pt-0" align="center">
+                              <div v-if="!loadingApproval">
+                              <button 
+                                type="button" class="btn btn-block btn-darkblue-1" v-on:click="approvalDates">
                                 Guardar fechas
-                              </button>                            
+                              </button>
+                              </div>
+                              <div class="spinner-border" role="status" align="center" v-else-if="loadingApproval">
+                                <span class="sr-only">Loading...</span>
+                              </div>
                             </div>
                           </div>
                       <!--/div-->

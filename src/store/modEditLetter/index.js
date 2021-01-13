@@ -10,6 +10,7 @@ export default {
   state: {
     template: '',
     errorMsj: '',
+    loading: '',
   },
   getters: {},
   mutations: {
@@ -18,6 +19,9 @@ export default {
     },
     SetErrorMsj:(state, errorMsj) => {
       state.errorMsj = errorMsj;
+    },
+    setLoading: (state, loading) => {
+      state.loading = loading;
     },
   },
   actions: {
@@ -42,7 +46,9 @@ export default {
     actChangeLetter: async ({
       commit
     }, data) => {
+      commit('setLoading', true); // Start loading
       let response = await ApiPermisos.changeLetter(data);
+      commit('setLoading', false); // Start loading
       commit('SetErrorMsj', response);
       if (response.error) {
         return response.error;
