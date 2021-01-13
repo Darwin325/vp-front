@@ -9,12 +9,12 @@ export default {
   // getters
   state: {
     errorMsj: '',
-    loading: false,
+    loadingApproval: false,
   },
   getters: {},
   mutations: {
-    setLoading: (state, loading) => {
-      state.loading = loading;
+    setLoading: (state, loadingApproval) => {
+      state.loadingApproval = loadingApproval;
     },
   },
   actions: {
@@ -70,8 +70,8 @@ export default {
       let info = data[1];      
       commit('setLoading', true); // Start loading
       let response = await ApiPermisos.saveApproval(id,info);
-      commit('errorMsj', response);
       commit('setLoading', false); // End loading
+      commit('errorMsj', response);      
       if (response.error) {
         return response.error;
       }
