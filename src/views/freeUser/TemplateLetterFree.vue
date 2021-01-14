@@ -40,7 +40,7 @@
                     De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.template.license_employees[0].ticket.destination_city_name}}.</b>
                   </span>
                   <br><br>
-                  {{this.template.legalContext}}<br><br>
+                  {{this.template.legal_context}}<br><br>
                   <b class="p1">{{this.template.aditional_info}}</b><br><br>
                   Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
                   Cordialmente.

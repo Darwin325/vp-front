@@ -357,7 +357,7 @@ export default {
       this.$bvModal.msgBoxConfirm('Sí recategoriza, podría no volver a ingresar a este derecho de petición. ¿Desea continuar?',
         {
           title: 'Atención al mensaje:',
-          size: 'lg',
+          size: 'sm',
           buttonSize: 'lg',
           okVariant: 'danger',
           okTitle: 'CONTINUAR',
@@ -366,13 +366,15 @@ export default {
           hideHeaderClose: false,
           centered: true
         })
-        .then(value => {          
+        .then(value => {
           if(value == true){
+            var formData = new FormData();
             var data = [];
+
             data[0] = this.$route.params.id;
-            data[1] = {
-              'subcategory_id': this.subcategoria
-            }
+            formData.append("subcategory_id", this.subcategoria);
+            data[1] = formData;
+
             this.actRecategorize(data).then(() =>{
               this.$router.push({ path: '/listRP' });
             });

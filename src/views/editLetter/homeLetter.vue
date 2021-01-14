@@ -274,7 +274,7 @@ export default {
   beforeMount() {
     this.actGetTemplate().then(() =>{
       this.templateLocal = this.template.data;
-      this.legalContext = this.template.data.legalContext;
+      this.legalContext = this.template.data.legal_context;
       this.name1 = this.template.data.name1;
       this.name2 = this.template.data.name2;
       this.position1 = this.template.data.position1;
