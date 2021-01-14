@@ -240,7 +240,9 @@ export default {
             'text': society.name
           });
       });
-    }); 
+    });
+
+    this.actGetAnswers(this.$route.params.id);
   },
   computed: {
     ...mapState("modCore", ["user"]),
@@ -253,16 +255,10 @@ export default {
       "linkProccess",
       "headerLetter",
       "footerLetter",
-      "loading"
-    ]),    
-
-    /*diffDate: function(){
-      let currentDay = new Date();
-      let fechaInitial = new Date(this.infoRPl.created_at);
-      fechaInitial.setDate(fechaInitial.getDate() + 15);
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },*/
+      "loading",
+      "answers"
+    ]),
+    
   },
   methods:{
     ...mapActions("modRightPetition", [
@@ -270,7 +266,8 @@ export default {
       "actGetfiles",
       "actSendResponse",
       "actDeleteFileRes",
-      "actUploadFileRes"
+      "actUploadFileRes",
+      "actGetAnswers"
     ]),
 
     ...mapActions("modRequest", ["actGetSocieties",]),
@@ -352,15 +349,34 @@ export default {
     },
 
     deleteFileRes(idRes,idFile){
-      var data = [];
-      data[0] = idFile;
-      data[1] = {
-        'participant_id': idRes
-      }
+      this.$bvModal.msgBoxConfirm('¿Desea borrar este archivo del servidor?',
+        {
+          title: 'Atención al mensaje:',
+          size: 'sm',
+          buttonSize: 'lg',
+          okVariant: 'danger',
+          okTitle: 'CONTINUAR',
+          cancelTitle: 'CANCELAR',
+          footerClass: 'p-2',
+          hideHeaderClose: false,
+          centered: true
+        })
+        .then(value => {
+          if(value == true){
+            var data = [];
+            data[0] = idFile;
+            data[1] = {
+              'participant_id': idRes
+            }
 
-      this.actDeleteFileRes(data).then(() =>{
-        this.actGetfiles(this.$route.params.id);
-      });
+            this.actDeleteFileRes(data).then(() =>{
+              this.actGetfiles(this.$route.params.id);
+            });
+          }
+        })
+        .catch(err => {
+          console.log(err);
+        })
     },
     
     showModal(msj,flag) {

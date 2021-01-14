@@ -17,6 +17,7 @@ export default {
     headerLetter: '',
     footerLetter: '',
     dashboard: [],
+    answers: [],
   },
   getters: {},
   mutations: {
@@ -58,6 +59,9 @@ export default {
     },
     setDashboard: (state, dashboard) => {
       state.dashboard = dashboard;
+    },
+    setAnswers: (state, answers) => {
+      state.answers = answers;
     },
   },
   actions: {    
@@ -385,6 +389,19 @@ export default {
       else{
         return response;
       }
+    },
+
+    actGetAnswers: async ({
+      commit
+    }, id) => {
+      let response = await ApiPermisos.getAnswers(id);
+      if (response.error) {
+          return response.error;
+      }
+      else{
+        commit('setAnswers', response);
+      }
+      return true;
     },
     
   },

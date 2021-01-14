@@ -45,7 +45,7 @@
                       De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.ciudadActividad}}.</b>                      
                     </span>
                     <br><br>
-                    {{template.data.legalContext}}<br><br>
+                    {{template.data.legal_context}}<br><br>
                     <b class="p1">{{infoAdicional}}</b><br><br>
                     Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
                     Cordialmente.

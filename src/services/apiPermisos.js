@@ -69,8 +69,8 @@ const uri = {
   getDashboardRPUri: '/prStats',
   sendPushUri: '/prForums/participants/push',
   deleteFileResUri: '/prFiles/delete',
-  recategorizeUri: '/petitionRights/recategorize'
-
+  recategorizeUri: '/petitionRights/recategorize',
+  getAnswersUri: '/prAnswers'
 }
 
 //all services of Permisos
@@ -450,6 +450,10 @@ export default {
 
   recategorize: async (id,params) => {
     return await AxiosPermisos.post(uri.recategorizeUri+"/"+id, true, params);
+  },  
+
+  getAnswers: async (id) => {
+    return await AxiosPermisos.get(uri.getAnswersUri+"/"+id, true);
   },
    
 }

@@ -60,7 +60,7 @@
                 </table>
               </span>
             </div>
-            <div class="col-4 text-left file-upload-img mt-5">
+            <div class="col-4 text-left file-upload-img mt-5 mb-4">
               <div v-if="stateRP!=true">
                 <input 
                   type="file"
@@ -291,19 +291,38 @@ export default {
       });
     },
 
-    deleteEvidence(id){      
-      this.actDeleteFileEvidence(id).then(() =>{
-        this.actGetEvidencesRP(this.$route.params.id).then(() =>{
-          this.evidencesL = [];
-          this.evidences.data.forEach(row => {
-            let nameFile = row.path.split('/');
-            this.evidencesL.push({
-              'id': row.id,
-              'name': nameFile[2]
-            })
-          });
-        });
-      });
+    deleteEvidence(id){
+      this.$bvModal.msgBoxConfirm('¿Desea borrar este archivo del servidor?',
+        {
+          title: 'Atención al mensaje:',
+          size: 'sm',
+          buttonSize: 'lg',
+          okVariant: 'danger',
+          okTitle: 'CONTINUAR',
+          cancelTitle: 'CANCELAR',
+          footerClass: 'p-2',
+          hideHeaderClose: false,
+          centered: true
+        })
+        .then(value => {
+          if(value == true){
+            this.actDeleteFileEvidence(id).then(() =>{
+              this.actGetEvidencesRP(this.$route.params.id).then(() =>{
+                this.evidencesL = [];
+                this.evidences.data.forEach(row => {
+                  let nameFile = row.path.split('/');
+                  this.evidencesL.push({
+                    'id': row.id,
+                    'name': nameFile[2]
+                  })
+                });
+              });
+            });
+          }
+        })
+        .catch(err => {
+          console.log(err);
+        })
     },
 
     formatDateShow(date){

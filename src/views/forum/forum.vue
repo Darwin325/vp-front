@@ -518,17 +518,8 @@ export default {
       });
     },
 
-    fileSelected() {      
-      //this.filesSelected = [];
-      const dato = document.querySelector('#fileDocu');
-      //alert(JSON.stringify(dato.files[0]));
-      //this.nameFile = dato.files[0].name;
-      /*dato.files.forEach((row, index) => {
-        this.filesSelected.push({
-          'id': index,
-          'nombre':row.name,          
-        });        
-      });*/      
+    fileSelected(){
+      const dato = document.querySelector('#fileDocu');      
       for(let i=0; i<dato.files.length; i++){
         this.filesResponse.push(dato.files[i]);
       }
@@ -540,18 +531,37 @@ export default {
     },
 
     deleteFileS(id){ // Borrado Servidor
-      var data = [];
-      data[0] = this.$route.params.id_forum;
-      data[1] = {
-        'email': this.$route.params.email,
-        'file_id': id
-      }
+      this.$bvModal.msgBoxConfirm('¿Desea borrar este archivo del servidor?',
+        {
+          title: 'Atención al mensaje:',
+          size: 'sm',
+          buttonSize: 'lg',
+          okVariant: 'danger',
+          okTitle: 'CONTINUAR',
+          cancelTitle: 'CANCELAR',
+          footerClass: 'p-2',
+          hideHeaderClose: false,
+          centered: true
+        })
+        .then(value => {
+          if(value == true){
+            var data = [];
+            data[0] = this.$route.params.id_forum;
+            data[1] = {
+              'email': this.$route.params.email,
+              'file_id': id
+            }
 
-      this.actDeleteFileForum(data).then(() =>{
-        this.actGetInfoForum(this.$route.params.id_forum).then(() =>{
-          this.foroContenido = this.infoForum.data;
-        });
-      });
+            this.actDeleteFileForum(data).then(() =>{
+              this.actGetInfoForum(this.$route.params.id_forum).then(() =>{
+                this.foroContenido = this.infoForum.data;
+              });
+            });
+          }
+        })
+        .catch(err => {
+          console.log(err);
+        })
     },
 
     putStatusForum(){

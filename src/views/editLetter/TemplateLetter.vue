@@ -28,7 +28,7 @@
                 ustedes para informarles que el día</b><i> /Fecha1/</i><b> con motivo de</b><i> /motivo del permiso/ </i>
                 <b>haremos uso de nuestros permisos sindicales para los siguientes socios: </b><br><br>
                 <i>/colaborador uno/, /colaborador dos/...</i><br><br>
-                <b>{{this.routes.legalContext}}</b><br><br>
+                <b>{{this.routes.legal_context}}</b><br><br>
                 <i>/Información Adicional/</i><br><br>
                 <b>Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
                 Cordialmente</b>
