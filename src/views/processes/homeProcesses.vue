@@ -54,7 +54,16 @@
                           </td>
                         </tr>
                         <tr>
-                          <td>Fecha de conocimiento de la falta *</td>
+                          <td>
+                            Fecha de conocimiento de la falta *
+                            <br />
+                            <small
+                              v-if="!validDateKnowledge"
+                              class="alert-danger"
+                              >Fecha invalida</small
+                            >
+                          </td>
+
                           <td width="30"></td>
                           <td class="text-left date">
                             <div>
@@ -82,7 +91,7 @@
                                 <option :value="year">
                                   {{ year }}
                                 </option>
-                                <option :value="year -1">
+                                <option :value="year - 1">
                                   {{ year - 1 }}
                                 </option>
                               </select>
@@ -90,7 +99,13 @@
                           </td>
                         </tr>
                         <tr>
-                          <td>Fecha de la presunta falta</td>
+                          <td>
+                            Fecha de la presunta falta
+                            <br />
+                            <small v-if="!validDateFailure" class="alert-danger"
+                              >Fecha invalida</small
+                            >
+                          </td>
                           <td width="30"></td>
                           <td class="text-left date">
                             <div>
@@ -106,7 +121,11 @@
                               <select
                                 v-model="report.monthFailure"
                                 class="select-1"
+                                required
                               >
+                                <option value="" hidden disabled selected>
+                                  mm
+                                </option>
                                 <option
                                   v-for="item in months"
                                   :value="item.id"
@@ -115,11 +134,14 @@
                                   {{ item.name }}
                                 </option>
                               </select>
-                              <select v-model="report.yearFailure" class="select-1">
+                              <select
+                                v-model="report.yearFailure"
+                                class="select-1"
+                              >
                                 <option :value="year">
                                   {{ year }}
                                 </option>
-                                <option :value="year -1">
+                                <option :value="year - 1">
                                   {{ year - 1 }}
                                 </option>
                               </select>
@@ -541,8 +563,8 @@ export default {
     this.report.yearFailure = this.year;
     this.report.year = this.year;
     this.report.month = date.getMonth() + 1;
-    this.report.month = String(this.report.month).padStart(2, '0');
-    this.report.monthFailure = this.report.month;
+    this.report.month = String(this.report.month).padStart(2, "0");
+    //this.report.monthFailure = this.report.month;
   },
   async created() {
     await this.actBP();
@@ -568,19 +590,50 @@ export default {
         this.report.day &&
         this.report.month &&
         this.report.year &&
+        this.report.dayFailure &&
+        this.report.monthFailure &&
+        this.report.yearFailure &&
+        this.validDateKnowledge &&
+        this.validDateFailure &&
         this.selectedEmployees.length > 0 &&
-        (this.selectedFiles.length > 0 || this.report.evidence) &&
-        ((this.report.dayFailure &&
-          this.report.monthFailure &&
-          this.report.yearFailure) ||
-          (!this.report.dayFailure &&
-            !this.report.monthFailure &&
-            !this.report.yearFailure))
+        (this.selectedFiles.length > 0 || this.report.evidence)
       ) {
         return false;
       } else {
         return true;
       }
+    },
+    validDateKnowledge() {
+      if (this.report.day && this.report.month && this.report.year) {
+        let date = new Date(
+          this.report.year + "-" + this.report.month + "-" + this.report.day
+        );
+        if (date > new Date()) {
+          return false;
+        }
+        return true;
+      }
+      return true;
+    },
+    validDateFailure() {
+      if (
+        this.report.dayFailure &&
+        this.report.monthFailure &&
+        this.report.yearFailure
+      ) {
+        let date = new Date(
+          this.report.yearFailure +
+            "-" +
+            this.report.monthFailure +
+            "-" +
+            this.report.dayFailure
+        );
+        if (date > new Date()) {
+          return false;
+        }
+        return true;
+      }
+      return true;
     },
   },
 
@@ -600,13 +653,16 @@ export default {
         if (this.report.day > 31) {
           this.report.day = 31;
         }
-        this.report.day = String(this.report.day).padStart(2, '0');
+        this.report.day = String(this.report.day).padStart(2, "0");
       }
       if (type == "failure") {
         if (this.report.dayFailure > 31) {
           this.report.dayFailure = 31;
         }
-        this.report.dayFailure = String(this.report.dayFailure).padStart(2, '0');
+        this.report.dayFailure = String(this.report.dayFailure).padStart(
+          2,
+          "0"
+        );
       }
     },
     async getEmployees(id) {
@@ -759,10 +815,13 @@ input[type="file"] {
   cursor: pointer;
 }
 
-@media (min-width: 992px)
-{
-.modal-help {
-    max-width: 700px !important;
+select:required:invalid {
+  color: gray !important;
 }
+
+@media (min-width: 992px) {
+  .modal-help {
+    max-width: 700px !important;
+  }
 }
 </style>

@@ -8,7 +8,8 @@
           <div
             v-if="
               processEmployee.proce_state.id &&
-              processEmployee.proce_state.id == i.step && processEmployee.proce_state.id != 8
+              processEmployee.proce_state.id == i.step &&
+              processEmployee.proce_state.id != 8
             "
             class="desc"
           >
@@ -110,10 +111,9 @@ export default {
     ...mapMutations("modProcessEmployee", ["setStatus"]),
     updateStatus(status) {
       if (status > 0) {
-        if(status <= this.processEmployee.proce_state.id){
+        if (status <= this.processEmployee.proce_state.id) {
           this.setStatus(status);
         }
-        
       } else {
         this.$router.push(
           "/processDetail/" + this.processEmployee.proce_report_id
@@ -126,7 +126,9 @@ export default {
           step.icon,
           {
             active: this.processEmployee.proce_state.id >= step.step,
-            actual: this.processEmployee.proce_state.id == step.step && this.processEmployee.proce_state.id != 8,
+            actual:
+              this.processEmployee.proce_state.id == step.step &&
+              this.processEmployee.proce_state.id != 8,
             actualView: this.process.status == step.step,
           },
         ];
