@@ -128,8 +128,10 @@ export default {
     // Email recuperar contraseña
     actEmailRecovery: async ({
       commit
-    }, email) => {      
+    }, email) => {
+      commit('setLoadingOn', true);
       let response = await ApiPermisos.emailRecovery(email);
+      commit('setLoadingOn', false); 
       if (response.error) {
         commit('errorMsj', response);
         return response.error;

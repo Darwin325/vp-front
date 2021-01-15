@@ -21,11 +21,16 @@
             autocomplete="off"
           />
         </div>
+        <div v-if="!loadingOn">
         <button
           type="submit"
           class="mt-5 btn btn-block btn-darkblue-1">
           Recuperar
-        </button>      
+        </button>
+        </div>
+        <div v-else-if="loadingOn" class="spinner-border" role="status">
+          <span class="sr-only">Loading...</span>
+        </div>
       </form>
       <router-link to="/">
         <button
@@ -36,11 +41,29 @@
       </router-link>
       <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
     </div>
+    <div>
+      <b-modal 
+        ref="my-modal" 
+        hide-footer 
+        centered 
+        title="Atención al mensaje:"
+        no-close-on-backdrop
+        @hidden="hideModal">
+        <div class="d-block text-center">
+          <h3>{{this.msjModal}}</h3>
+        </div>
+        <b-button class="mt-3" variant="outline-danger"
+          block 
+          @click="hideModal">
+            Cerrar
+        </b-button>
+      </b-modal>
+    </div>
   </div>
 </template>
 
 <script>
-import { mapActions } from "vuex";
+import { mapActions,mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -59,9 +82,13 @@ export default {
         message: "",
       },
       email: '',
+      msjModal: '',
     }
   },
   components: {},
+  computed: {
+    ...mapState("modCore", ["loadingOn"]),
+  },
   methods: {
     ...mapActions("modCore", [
       "actEmailRecovery",
@@ -74,23 +101,30 @@ export default {
             };
 
       this.actEmailRecovery(data).then((response) =>{
-                if(response.status == '500'){
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "Error: "+response.message;
-                }
-                if(response.status == '200'){
-                  this.success.flag = true;
-                  this.success.class = "is-invalid";                  
-                  this.success.message = "La contraseña quedó actualizada";
-                }
-                //alert(JSON.stringify(response));
-              }).catch((response) => {
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "No se pudo conectar al servicio: "+response;
-            });
-    }
+          if(response.status == '500'){
+            this.showModal('¡Correo no encontrado!, por favor revisar o informar al administrador de VirtualPartner',0);
+          }
+          if(response.status == '200'){
+            this.showModal('Se envio a su correo una contraseña temporal, por favor revise su buzon',1);
+          }                
+        }).catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: "+response;
+      });
+    },
+
+    showModal(msj,flag) {
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs['my-modal'].show()
+    },
+    hideModal() {
+      this.$refs['my-modal'].hide()
+      if(this.flagPath == 1){
+        this.$router.push({ path: '/' });
+      }
+    },
   },
 };
 </script>

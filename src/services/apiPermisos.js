@@ -70,7 +70,9 @@ const uri = {
   sendPushUri: '/prForums/participants/push',
   deleteFileResUri: '/prFiles/delete',
   recategorizeUri: '/petitionRights/recategorize',
-  getAnswersUri: '/prAnswers'
+  getAnswersUri: '/prAnswers',
+  setStatusUserFrmUri: '/prForums/participants',
+  validateUserFrmUri: '/prForums/validateParticipant'
 }
 
 //all services of Permisos
@@ -454,6 +456,14 @@ export default {
 
   getAnswers: async (id) => {
     return await AxiosPermisos.get(uri.getAnswersUri+"/"+id, true);
+  },  
+
+  setStatusUserFrm: async (id,params) => {
+    return await AxiosPermisos.patch(uri.setStatusUserFrmUri+"/"+id, true, params);
+  }, 
+
+  validateUserFrm: async (idDP,idForum,params) => {
+    return await AxiosPermisos.post(uri.validateUserFrmUri+"/"+idDP+"/"+idForum, true, params);
   },
    
 }
