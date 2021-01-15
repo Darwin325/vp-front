@@ -6,7 +6,8 @@
       <div class="row mt-3 mt-md-5">
         <div class="col-12 mb-3 mb-md-5 text-center">
           <button 
-            type="button" 
+            type="button"
+            v-show="user.core_role_id != 6"
             class="btn btn-outline-secondary btn-lg mr-3"
             v-on:click="selectOption(1)"
           >
@@ -14,7 +15,7 @@
           </button>
           <button 
             type="button"
-            v-show="user.core_role_id == 2 || user.core_role_id == 8"
+            v-show="user.core_role_id == 2 || user.core_role_id == 8 || user.core_role_id == 6"
             class="btn btn-outline-secondary btn-lg ml-3"
             v-on:click="selectOption(2)"
             >
@@ -76,7 +77,9 @@ export default {
     };
   },
   beforeMount() {
-    
+    if(this.user.core_role_id == 6){
+      this.selectOption(2)
+    }    
   },
   computed: {    
     ...mapState("modCore", ["user"]),    
