@@ -134,15 +134,6 @@
                       Quedan {{diffDate}} días
                     </b>
                   </b-popover>
-                  <!--b-tooltip 
-                    target="myButton"                          
-                    placement="top"
-                    :show.sync="show"
-                    >
-                    <b>
-                      Quedan {{diffDate}} días
-                    </b>
-                  </b-tooltip-->                  
                 </div>                
               </div>
               <div>
@@ -164,10 +155,10 @@
                 </b-modal>
               </div>
             </div>
-            <div v-show="linkProccess < 2" class="col-12 col-md-6 col-lg-6 col-xl-6">
+            <div v-show="linkProccess < 2" class="col-12 col-md-6 col-lg-6 col-xl-6" style="height: 800px;">
               <iframe width="100%" height="100%" id="pdf-iframe" :src="serverPath+'/'+infoRPl.file"></iframe>
             </div>
-            <div v-show="linkProccess >= 2" class="col-12 col-md-6 col-lg-6 col-xl-6">
+            <div v-show="linkProccess >= 2" class="col-12 col-md-6 col-lg-6 col-xl-6" style="height: 800px;">
               <div class="component-editor">
                 <div class="form-group row">
                   <div :class="fieldDivClass">

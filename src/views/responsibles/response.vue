@@ -78,15 +78,16 @@
                     <thead>
                       <tr class="p1">
                         <th>Archivo</th>
-                        <th>Cargado por</th>
-                        <th>Adjuntar</th>
+                        <th>Cargado por</th>                        
                         <th>Acción</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr v-for="(row, index) in this.files.data" :key="index">
-                        <th><p class="p1">{{row.path}}</p></th>
-                        <th><p class="p1">{{row.uploader.name}}</p></th>
+                        <a :href="serverPath+'/'+row.path" target="_blank">
+                          <th><p class="p1">{{row.name}}</p></th>
+                          <th><p class="p1">{{row.uploader.name}}</p></th>
+                        </a>
                         <th align="center"><input type="checkbox" v-model="filesAnswer" :value="row.id"></th>
                         <th> 
                           <button
@@ -106,7 +107,6 @@
                               id="fileDocu"
                               @change="uploadfile"
                               multiple
-                              required
                             />                                    
                             <p class="p1">+Subir archivos</p>
                           </div>
@@ -133,9 +133,11 @@
                     required
                     :disabled="canEdit ? '' : disabled">
                 </div>
-                <!--div class="col-3 text-left" style="text-decoration: underline;">
-                  <p class="p1">Ver historial</p>
-                </div-->
+                <div class="col-3 text-right">
+                  <b-button type="button" variant="link" v-b-modal.answers >
+                    <b>Ver historial</b>
+                  </b-button>
+                </div>
               </div>
               <div class="col-sm-12 mt-4 mb-0 text-center" v-show="canEdit != 1">
                 <div v-if="!loading">
@@ -169,6 +171,52 @@
               Cerrar
           </b-button>
         </b-modal>
+        
+        <b-modal id="answers" title="Historial de respuestas enviadas del derecho de petición" size="xl">
+          <table class="table table-bordered table-striped table-hover table-sm">
+            <thead>
+              <tr class="p1">
+                <th class="text-center">No.</th>
+                <th class="text-center">Fecha envio</th>
+                <th class="text-center">Correo</th>
+                <th class="text-center">Mensaje</th>
+              </tr>
+            </thead>
+            <tbody v-for="(row, index) in this.respuestas" :key="index">
+              <tr>
+                <td rowspan="3" class="text-center">{{index+1}}</td>
+                <td><p class="p1">{{row.created_at.substring(0,10)}}</p></td>
+                <td>{{row.recipient}}</td>
+                <td>{{row.message}}</td>
+              </tr>
+              <tr>                
+                <td colspan="3" align="center" v-if="showResponse != index">
+                  <button 
+                    type="button" 
+                    class="btn btn-link"
+                    v-on:click="responseShow(index)"
+                    >
+                    <b>Ver respuesta enviada</b>
+                  </button>
+                </td>
+                <td colspan="3" align="center" v-if="showResponse == index">
+                  <button 
+                    type="button" 
+                    class="btn btn-link"
+                    v-on:click="showResponse = null"
+                    >
+                    <b>Ocultar respuesta</b>
+                  </button>
+                </td>
+              </tr>
+              <tr>                
+                <td colspan="3" v-if="showResponse == index">
+                  <span v-html="row.letter"></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </b-modal>
       </div>
     </div>            
   </div>
@@ -201,7 +249,7 @@ export default {
         message: "",
       },
 
-      //infoRPl: [],
+      showResponse: '',
 
       type: '',
       body: '',
@@ -219,6 +267,7 @@ export default {
 
       canEdit: '',
       disabled: false,
+      respuestas: [],
       
     };
   },
@@ -242,7 +291,12 @@ export default {
       });
     });
 
-    this.actGetAnswers(this.$route.params.id);
+    this.actGetAnswers(this.$route.params.id).then(() =>{
+      if(this.answers.data){
+        this.respuestas = this.answers.data;
+      }
+
+    });
   },
   computed: {
     ...mapState("modCore", ["user"]),
@@ -377,6 +431,10 @@ export default {
         .catch(err => {
           console.log(err);
         })
+    },
+
+    responseShow(id){      
+      this.showResponse = id;      
     },
     
     showModal(msj,flag) {
