@@ -402,7 +402,42 @@ export default {
         commit('setAnswers', response);
       }
       return true;
+    },  
+
+    actSetStatusUserFrm: async ({
+      commit
+    }, data) => {
+      let id = data[0];
+      let params = data[1];
+      commit('setLoading', true);
+      let response = await ApiPermisos.setStatusUserFrm(id,params);
+      commit('setLoading', false);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
     },
+
+    actValidateUserFrm: async ({
+      commit
+    }, data) => {
+      let idDP = data[0];
+      let idForum = data[1];
+      let params = data[2];
+      commit('setLoading', true);
+      let response = await ApiPermisos.validateUserFrm(idDP,idForum,params);
+      commit('setLoading', false);
+      if (response.error) {
+        commit('errorMsj', response);
+        return response.error;
+      }
+      else{
+        return response;
+      }
+    },   
     
   },
 }

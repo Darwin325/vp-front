@@ -300,8 +300,10 @@
                                     </thead>
                                     <tbody>
                                       <tr v-for="(file, index) in row.files" :key="index">
-                                        <th><p class="p1">{{index+1}}</p></th>
-                                        <th><p class="p1">{{file.path}}</p></th>
+                                        <a :href="serverPath+'/'+file.path" target="_blank">
+                                          <th><p class="p1">{{index+1}}</p></th>
+                                          <th><p class="p1">{{file.path}}</p></th>
+                                        </a>
                                         <th>
                                           <p class="p1">
                                             <button 
@@ -415,6 +417,12 @@ export default {
     };
   },
   beforeMount(){
+    var data = [];
+    data[0] = this.$route.params.id;
+    data[1] = this.$route.params.id_forum;
+    data[2] = {'email':this.$route.params.email}
+
+    this.actValidateUserFrm(data);
     this.actGetInfoForum(this.$route.params.id_forum).then(() =>{
       this.foroContenido = this.infoForum.data;
       this.statusForum = this.infoForum.data.status;
@@ -446,6 +454,7 @@ export default {
       "actDeleteFileForum",
       "actGetInformerInfo",
       "actPutStatusForum",
+      "actValidateUserFrm",
     ]),
 
     addInfoForo(){

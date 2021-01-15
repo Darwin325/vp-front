@@ -39,14 +39,30 @@
                   >
                 </b-form-select>
               </div>
-              <label class="col-sm-3 col-form-label text-left mt-2">
+              <label class="col-sm-3 col-form-label text-left mt-2">                
                 <button 
                   v-on:click="recategorizar()"
                   type="button" 
-                  class="btn btn-link">
+                  class="btn btn-link"
+                  :disabled="canEdit ? '' : disabled">
                   ReCategorizar
                 </button>
               </label>
+              <label for="inputCla" class="col-sm-4 col-form-label p1 text-right mt-2">
+                <b>Business Partner</b></label>
+              <div class="col-sm-5 mt-3">
+                <select 
+                  v-model="bp"
+                  required
+                  class="custom-select mb-3"
+                  >
+                  <option value="">--Seleccione Business Partner--</option>
+                  <option v-for="bp in bps.data" v-bind:key="bp.id" 
+                    v-bind:value="bp.id">
+                    {{ bp.name }}
+                  </option>
+                </select>
+              </div>
 
               <label for="inputDate" class="col-sm-4 col-form-label p1 text-right mt-0">
                 <b>Fecha recepción*</b></label>
@@ -185,6 +201,7 @@ export default {
       Bene: '',
       idBene: '',
       descripcion: '',
+      bp: '',
       //infoRPl: [],
       responsable: '',
       opcionResponsable: [],
@@ -203,6 +220,7 @@ export default {
     };
   },
   beforeMount() {
+    this.actGetBP();
     this.canEdit = '';
     this.actGetInfoRP(this.$route.params.id).then(() =>{
       this.setInfoRPl(this.infoRP.data);
@@ -255,6 +273,7 @@ export default {
   },
   computed: {
     ...mapState("modCore", ["user"]),
+    ...mapState("modRequest",["bps",]),
     ...mapState("modSettle", ["categories"]),
     ...mapState("modRightPetition", [
       "infoRP",
@@ -277,7 +296,9 @@ export default {
     ...mapActions("modSettle", [
       "actGetCategories",
     ]),
-
+    ...mapActions("modRequest", [
+      "actGetBP",
+    ]),
     ...mapMutations("modRightPetition", [
       "setStateProcess",
       "setInfoRPl",
@@ -321,9 +342,10 @@ export default {
     saveInfoRP(){      
       if(this.fecha != false){
         let data = [];
-        data[0] = this.$route.params.id;      
+        data[0] = this.$route.params.id;
 
         data[1] = {
+          'business_partner_id': this.bp,
           'reception_date': this.fecha,
           'petitioner_name': this.nombreSol,
           'petitioner_document': this.idSol,

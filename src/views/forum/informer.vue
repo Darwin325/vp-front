@@ -114,7 +114,7 @@ export default {
     this.actGetInformerInfo(this.$route.params.email).then(() =>{
       if(this.informerInfo.data){                    
         for(let i=this.informerInfo.data.length-1; i >= 0; i--){    
-          if(this.informerInfo.data[i][0].participant.forum.status == 'open'){
+          if(this.informerInfo.data[i][0].participant.forum.status == 'open' && this.informerInfo.data[i][0].participant.status == 1){
             this.filas.push({
               "idForum": this.informerInfo.data[i][0].participant.forum.id,
               "fecha": this.informerInfo.data[i][0].participant.forum.petition_right.created_at.substring(0,10),            

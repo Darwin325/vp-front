@@ -14,7 +14,8 @@
                     <tr>
                       <th><p class="p1">Colaborador</p></th>
                       <th><p class="p1">Cargo</p></th>
-                      <th colspan="2"><p class="p1">Acciones</p></th>
+                      <th><p class="p1">Push</p></th>
+                      <th><p class="p1">Activo</p></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -27,6 +28,7 @@
                       </td>
                       <td> <!--@click="deleteItem('tipoSelected',row.id)"-->
                         <button
+                          v-show="row.status == 1"
                           type="button"
                           class="btn btn-light"
                           @click="sendPush(row.id)"
@@ -35,12 +37,21 @@
                         </button>
                       </td>
                       <td> 
-                        <button
-                          type="button"
-                          class="btn btn-light"
+                        <b-form-radio-group
+                          id="btn-radios-status"
+                          v-model="statusUser[row.id]"
+                          buttons
                         >
-                          <img src="@/assets/images/icons/trash.svg" />
-                        </button>
+                          <b-form-radio
+                            v-for="option in optionStatus"
+                            :key="option.text"
+                            :value="option.value"
+                            :button-variant="option.variant"
+                            @change="statusUserForum(row.id,$event)"
+                          >                          
+                            {{ option.text }}
+                            </b-form-radio>
+                        </b-form-radio-group> <!--  -->
                       </td>
                     </tr>
                   </tbody>
@@ -177,6 +188,7 @@ export default {
         class: "", //is-valid
         message: "",
       },
+      disabled: false,
       email: '',
       nameUser: '',
       namePosition: '',
@@ -188,6 +200,12 @@ export default {
       flagPath: false,
       addUserForm: 0,
       canEdit: '',
+
+      statusUser: {},
+      optionStatus: [
+        { text: 'No', value: 0, variant: "outline-danger"},
+        { text: 'Si', value: 1, variant: "outline-success"}
+      ]
     };    
   },
   beforeMount() {
@@ -197,6 +215,9 @@ export default {
       if(this.infoRPl.status == 'closed'){
         this.canEdit = 1;
       }
+      this.infoRPl.forum.participants.forEach(r => {
+        this.statusUser[r.id] = r.status;        
+      });
     });
     
   },
@@ -211,7 +232,8 @@ export default {
     ...mapActions("modRightPetition", [
       "actGetInfoRP",      
       "actAddUserForum",
-      "actSendPush"
+      "actSendPush",
+      "actSetStatusUserFrm"
     ]),
 
     ...mapMutations("modRightPetition", [
@@ -232,6 +254,9 @@ export default {
       this.actAddUserForum(data).then(() =>{
         this.actGetInfoRP(this.$route.params.id).then(() =>{
               this.setInfoRPl(this.infoRP.data);
+              this.infoRPl.forum.participants.forEach(r => {
+                this.statusUser[r.id] = r.status;
+              });
             });
         this.addUserForm=0;
       });
@@ -242,6 +267,23 @@ export default {
         this.showModal("El push se envio con exito",0);
       });
     },   
+
+    statusUserForum(idUser,e){      
+      var data = [];      
+      data[0] = idUser;
+      data[1] = {
+        'status': e
+      }
+      this.actSetStatusUserFrm(data).then(() =>{
+        this.actGetInfoRP(this.$route.params.id).then(() =>{
+          this.setInfoRPl(this.infoRP.data);
+          this.statusUser = [];
+          this.infoRPl.forum.participants.forEach(r => {
+            this.statusUser[r.id] = r.status;        
+          });
+        });
+      });
+    },
 
     formatDateShow(date){
       var d = new Date(date);
