@@ -1,7 +1,7 @@
 <template>
   <div class="component-editor">
     <div class="form-group row">
-      <div :class="fieldDivClass">
+      <div class="col-md-12">
         <div class="document-editor__toolbar"></div>
         <div class="document-editor__editable-container">
           <div class="header">
@@ -10,13 +10,20 @@
           <ckeditor
             :editor="editor"
             :config="editorConfig"
-            v-model="process.editorData"
+            v-model="value.template"
             @ready="onReady"
+            :disabled="false"
           ></ckeditor>
+
           <div class="footer">
             <img src="@/assets/images/demo/footer-bavaria.png" alt="" />
           </div>
-          <button class="btn btn-outline-info mt-4 float-right" @click="download">Descargar PDF</button>
+          <button
+            class="btn btn-outline-info mt-4 float-right"
+            @click="download"
+          >
+            Descargar PDF
+          </button>
         </div>
       </div>
     </div>
@@ -32,12 +39,10 @@ export default {
   name: "Editor",
   components: {},
   props: {
-    fieldDivClass: {
-      type: String,
-      required: false,
-      default: "col-md-12",
-    }
-    
+    value: {
+      type: Object,
+      required: true,
+    },
   },
   data() {
     return {
@@ -48,18 +53,28 @@ export default {
       },
     };
   },
-  mounted() {},
-  updated(){
+  watch: {
+    value() {
+      this.$emit("input", this.value);
+    },
   },
+  mounted() {},
+  updated() {},
   computed: {
     ...mapState("modProcessEmployee", ["process"]),
-  },  
+  },
   methods: {
     ...mapActions("modProcessEmployee", ["actGeneratePDF"]),
     async download() {
-      let response = await this.actGeneratePDF({text:this.process.editorData});
-      if(response.data.file){
-        window.open(this.serverPath + '/api/v1/proceReports/file/download?file=' + response.data.file);
+      let response = await this.actGeneratePDF({
+        text: this.process.editorData,
+      });
+      if (response.data.file) {
+        window.open(
+          this.serverPath +
+            "/api/v1/proceReports/file/download?file=" +
+            response.data.file
+        );
       }
     },
     onReady(editor) {
@@ -236,16 +251,16 @@ Preserve the relative scale, though. */
   margin-right: calc(2 * var(--ck-spacing-large));
 }
 
-.btn-outline-info{
-color: #1C3A4E !important;
-border-color: #1C3A4E !important;
-font-size: 14px;
-line-height: 21px;
+.btn-outline-info {
+  color: #1c3a4e !important;
+  border-color: #1c3a4e !important;
+  font-size: 14px;
+  line-height: 21px;
 }
 
-.btn-outline-info:hover{
-    background-color: #1C3A4E !important;
-    color: #fff !important;
+.btn-outline-info:hover {
+  background-color: #1c3a4e !important;
+  color: #fff !important;
 }
 
 /* Small devices (landscape phones, 576px and up) */

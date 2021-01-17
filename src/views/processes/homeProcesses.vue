@@ -78,7 +78,10 @@
                                 v-model="report.day"
                                 @change="valDay('knowledge')"
                               />
-                              <select v-model="report.month" class="select-1 px-1">
+                              <select
+                                v-model="report.month"
+                                class="select-1 px-1"
+                              >
                                 <option
                                   v-for="item in months"
                                   :value="item.id"
@@ -87,7 +90,10 @@
                                   {{ item.name }}
                                 </option>
                               </select>
-                              <select v-model="report.year" class="select-1 px-1">
+                              <select
+                                v-model="report.year"
+                                class="select-1 px-1"
+                              >
                                 <option :value="year">
                                   {{ year }}
                                 </option>
@@ -139,7 +145,7 @@
                                 class="select-1 px-1"
                                 required
                               >
-                              <option value="" hidden disabled selected>
+                                <option value="" hidden disabled selected>
                                   yyyy
                                 </option>
                                 <option :value="year">
@@ -486,7 +492,7 @@
         </div>
         <div class="col-md-6 pt-3 border-left">
           <div class="tab">Reporte</div>
-          <Editor></Editor>
+          <Editor v-model="content"></Editor>
         </div>
         <!-- .col -->
       </div>
@@ -513,6 +519,14 @@ export default {
   },
   data() {
     return {
+      content: {
+        template: "<p>Coordinador: {{COORDINADOR}}</p><p>Fecha conocimiento: {{FECHA_CONOCIMIENTO}}</p><p>Fecha falta: {{FECHA_FALTA}}</p>",
+        variables: {
+          coordinador: "{{COORDINADOR}}",
+          fechaConocimiento: "{{FECHA_CONOCIMIENTO}}",
+          fechaFalta: "{{FECHA_FALTA}}"
+        }
+      },
       serverPath: serverConfig.permisosURL,
       coordinatorSearch: "",
       coordinatorsBP: [],
@@ -593,10 +607,11 @@ export default {
         this.report.month &&
         this.report.year &&
         ((this.report.dayFailure &&
-        this.report.monthFailure &&
-        this.report.yearFailure) || (!this.report.dayFailure &&
-        !this.report.monthFailure &&
-        !this.report.yearFailure)) &&
+          this.report.monthFailure &&
+          this.report.yearFailure) ||
+          (!this.report.dayFailure &&
+            !this.report.monthFailure &&
+            !this.report.yearFailure)) &&
         this.validDateKnowledge &&
         this.validDateFailure &&
         this.selectedEmployees.length > 0 &&
@@ -638,6 +653,26 @@ export default {
         return true;
       }
       return true;
+    },
+  },
+  watch:{
+    'report.day'(){
+      this.setVariableTemplate('fechaConocimiento', this.report.day + "-" + this.report.month + "-" + this.report.year);
+    },
+    'report.month'(){
+      this.setVariableTemplate('fechaConocimiento', this.report.day + "-" + this.report.month + "-" + this.report.year);
+    },
+    'report.year'(){
+      this.setVariableTemplate('fechaConocimiento', this.report.day + "-" + this.report.month + "-" + this.report.year);
+    },
+    'report.dayFailure'(){
+      this.setVariableTemplate('fechaFalta', this.report.dayFailure + "-" + this.report.monthFailure + "-" + this.report.yearFailure);
+    },
+    'report.monthFailure'(){
+      this.setVariableTemplate('fechaFalta', this.report.dayFailure + "-" + this.report.monthFailure + "-" + this.report.yearFailure);
+    },
+    'report.yearFailure'(){
+      this.setVariableTemplate('fechaFalta', this.report.dayFailure + "-" + this.report.monthFailure + "-" + this.report.yearFailure);
     },
   },
 
@@ -692,8 +727,14 @@ export default {
         (employee) => employee.name === event
       );
       this.report.coordinator = employee.id;
-      this.setEditorData({ key: "coordinator", value: employee.name });
+      
+      this.setVariableTemplate('coordinador', employee.name);
+      
       await this.getEmployees(employee.sharp_id);
+    },
+    setVariableTemplate(key, value){
+      this.content.template = this.content.template.replace(this.content.variables[key], value);
+      this.content.variables[key] = value;
     },
     async sendReport() {
       this.report.date_knowledge =
