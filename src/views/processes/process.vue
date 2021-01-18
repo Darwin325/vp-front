@@ -908,7 +908,7 @@
               <b-card
                 no-body
                 class="mb-4"
-                v-if="process.status == 4 || process.status == 5"
+                v-if="process.status == 4 || process.status == 5 || (process.status == 8 && employee.appeal != null)"
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-6>
@@ -939,8 +939,9 @@
                           <td class="text-left">
                             <div
                               v-if="
-                                user.core_role_id != '2' &&
-                                user.core_role_id != '4'
+                                (user.core_role_id != '2' &&
+                                user.core_role_id != '4') ||
+                                process.status == 8
                               "
                             >
                               <table
@@ -1055,8 +1056,8 @@
                 </b-collapse>
               </b-card>
               <b-card no-body class="mb-4" v-if="
-                  (process.status == 4 || process.status == 5) &&
-                  employee.appeal != null
+                  ((process.status == 4 || process.status == 5) &&
+                  employee.appeal != null)
                   ">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-4>
@@ -1127,7 +1128,7 @@
                 class="mb-4"
                 v-if="
                   (process.status == 4 || process.status == 5) &&
-                  employee.appeal != null
+                  employee.appeal != null || (process.status == 8 && employee.appeal_response != null)
                 "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
@@ -1156,8 +1157,9 @@
                           <td class="text-left">
                             <div
                               v-if="
-                                user.core_role_id != '2' &&
-                                user.core_role_id != '4'
+                                (user.core_role_id != '2' &&
+                                user.core_role_id != '4') ||
+                                process.status == 8
                               "
                             >
                               <table
@@ -1281,7 +1283,7 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 6">
+              <b-card no-body class="mb-4" v-if="process.status == 6 || (process.status == 8 && employee.review != null)">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-8>
                     <span
@@ -1308,8 +1310,9 @@
                           <td class="text-left">
                             <div
                               v-if="
-                                user.core_role_id != '2' &&
-                                user.core_role_id != '4'
+                                (user.core_role_id != '2' &&
+                                user.core_role_id != '4') ||
+                                process.status == 8
                               "
                             >
                               <table
@@ -1497,7 +1500,7 @@
               <b-card
                 no-body
                 class="mb-4"
-                v-if="process.status == 6 && employee.review != null"
+                v-if="(process.status == 6 && employee.review != null) || (process.status == 8 && employee.review_response != null)"
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-9>
@@ -1525,8 +1528,9 @@
                           <td class="text-left">
                             <div
                               v-if="
-                                user.core_role_id != '2' &&
-                                user.core_role_id != '4'
+                                (user.core_role_id != '2' &&
+                                user.core_role_id != '4') ||
+                                process.status == 8
                               "
                             >
                               <table
@@ -1649,7 +1653,7 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 7">
+              <b-card no-body class="mb-4" v-if="process.status == 7 || (process.status == 8 && employee.closure != null)">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-10>
                     <span
@@ -1674,7 +1678,7 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div v-if="user.core_role_id != '2'">
+                            <div v-if="user.core_role_id != '2' || process.status == 8">
                               <table
                                 v-if="employee.closure != null"
                                 class="n-padding w-100 no-border"
