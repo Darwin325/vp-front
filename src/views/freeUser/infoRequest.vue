@@ -129,7 +129,7 @@
                         >
                       </p>
                       <p class="title-3 text-left">
-                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id" target="_blank">
+                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id+'/'+this.$route.params.idUser" target="_blank">
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>|                        

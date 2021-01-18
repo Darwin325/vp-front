@@ -34,7 +34,7 @@
                     <b class="p1">{{this.petitioner.name}}, {{this.petitioner.core_role.name}} de {{this.laborUnion}}</b>, me dirijo a 
                     ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
                     <b class="p1"> {{motivoPermiso}} </b> solicitamos los permisos sindicales correspondientes para 
-                    los siguientes socios:<br><br>                
+                    los siguientes socios:<br><br>
                     <b class="p1">
                       <span v-for="item in colaboradores" :key="item.core_employee.sharp_id">
                         {{ item.core_employee.name }},
@@ -204,7 +204,7 @@
                 <a :href="serverPath+'/licensePDF/'+id" target="_blank" style="text-decoration: underline;">
                   Permiso
                 </a> - 
-                <a :href="serverPath+'/approvalPDF/'+id" target="_blank" style="text-decoration: underline;">
+                <a :href="serverPath+'/approvalPDF/'+id+'/0'" target="_blank" style="text-decoration: underline;">
                   Respuesta
                 </a>
               </li>

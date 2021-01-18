@@ -113,7 +113,41 @@ export default {
       filas: [],
       perPage: 5,
       currentPage: 1,
+      idUser: '',
     };
+  },
+  beforeMount() {    
+    this.actGetRequestsFree({cc: this.$route.params.cc}).then(() =>{
+          if(this.requestsFree.data){
+            this.idUser = this.requestsFree.data[0].core_employee.id;
+            for(let i=this.requestsFree.data.length-1; i >= 0; i--){    
+              if(this.requestsFree.data[i].status == 'closed'){
+                this.filas.push({
+                  "idSol": this.requestsFree.data[i].license_id,
+                  "fechaSol": this.requestsFree.data[i].date.substring(0,10),
+                  "fechaPer": this.requestsFree.data[i].license_dates,
+                  "estado": (this.requestsFree.data[i].status=="closed") ? "Cerrado": "Pendiente",
+                  "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Solicitados':'No'
+                });
+              }
+            }
+            this.name = this.requestsFree.data[0].core_employee.name;
+          }
+          else{
+            this.name = "No existen solicitudes asociadas al numero de cedula: "+this.$route.params.cc;
+          }
+        }).catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "No se pudo conectar al servicio: "+response;
+        });
+  },
+  computed: {    
+    ...mapState("modRequest",["requestsFree","loading"]),
+
+    rows() {
+        return this.filas.length
+      }
   },
   methods: {
     ...mapActions("modRequest", [
@@ -123,10 +157,9 @@ export default {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')      
       //this.$router.push({ path: '/details/:recordId' }) {{}}
-      //alert(JSON.stringify(record))
-      //alert(record.idSol)
+      //alert(this.idUser)
       if(record.estado == 'Cerrado'){
-        this.$router.push({ path: '/inforequest/'+record.idSol+'/'+this.$route.params.cc })
+        this.$router.push({ path: '/inforequest/'+record.idSol+'/'+this.$route.params.cc+'/'+this.idUser })
       }
       else{
         this.showModal("Esta solicitud aún está en proceso, no se puede visualizar.",0);        
@@ -144,38 +177,7 @@ export default {
         }
      },
   },
-  beforeMount() {    
-    this.actGetRequestsFree({cc: this.$route.params.cc}).then(() =>{
-                  if(this.requestsFree.data){                    
-                    for(let i=this.requestsFree.data.length-1; i >= 0; i--){    
-                      if(this.requestsFree.data[i].status == 'closed'){
-                        this.filas.push({
-                          "idSol": this.requestsFree.data[i].license_id,
-                          "fechaSol": this.requestsFree.data[i].date.substring(0,10),
-                          "fechaPer": this.requestsFree.data[i].license_dates,
-                          "estado": (this.requestsFree.data[i].status=="closed") ? "Cerrado": "Pendiente",
-                          "tiquetes": (this.requestsFree.data[i].tickets == 1) ? 'Solicitados':'No'
-                        });
-                      }
-                    }
-                    this.name = this.requestsFree.data[0].core_employee.name;
-                  }
-                  else{
-                    this.name = "No existen solicitudes asociadas al numero de cedula: "+this.$route.params.cc;
-                  }
-                }).catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio: "+response;
-                });
-  },
-  computed: {    
-    ...mapState("modRequest",["requestsFree","loading"]),
-
-    rows() {
-        return this.filas.length
-      }
-  },
+  
 };
 </script>
 
