@@ -492,7 +492,7 @@
         </div>
         <div class="col-md-6 pt-3 border-left">
           <div class="tab">Reporte</div>
-          <Editor v-model="content"></Editor>
+          <Editor v-model="template"></Editor>
         </div>
         <!-- .col -->
       </div>
@@ -519,14 +519,12 @@ export default {
   },
   data() {
     return {
-      content: {
-        template: "<p>Coordinador: {{COORDINADOR}}</p><p>Fecha conocimiento: {{FECHA_CONOCIMIENTO}}</p><p>Fecha falta: {{FECHA_FALTA}}</p>",
-        variables: {
+      template: "<p>Coordinador: {{COORDINADOR}}</p><p>Fecha conocimiento: {{FECHA_CONOCIMIENTO}}</p><p>Fecha falta: {{FECHA_FALTA}}</p>",  
+      variables: {
           coordinador: "{{COORDINADOR}}",
           fechaConocimiento: "{{FECHA_CONOCIMIENTO}}",
           fechaFalta: "{{FECHA_FALTA}}"
-        }
-      },
+        },
       serverPath: serverConfig.permisosURL,
       coordinatorSearch: "",
       coordinatorsBP: [],
@@ -733,8 +731,8 @@ export default {
       await this.getEmployees(employee.sharp_id);
     },
     setVariableTemplate(key, value){
-      this.content.template = this.content.template.replace(this.content.variables[key], value);
-      this.content.variables[key] = value;
+      this.template = this.template.replace(this.variables[key], value);
+      this.variables[key] = value;
     },
     async sendReport() {
       this.report.date_knowledge =
