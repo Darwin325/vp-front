@@ -10,7 +10,7 @@
           <ckeditor
             :editor="editor"
             :config="editorConfig"
-            v-model="value.template"
+            v-model="value"
             @ready="onReady"
             :disabled="false"
           ></ckeditor>
@@ -40,7 +40,7 @@ export default {
   components: {},
   props: {
     value: {
-      type: Object,
+      type: String,
       required: true,
     },
   },

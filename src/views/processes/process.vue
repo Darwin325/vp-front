@@ -1934,7 +1934,7 @@
               </label>
             </div>
           </div>
-          <Editor></Editor>
+          <Editor v-model="employee.proce_state.template"></Editor>
         </div>
         <!-- .col -->
       </div>
@@ -2012,6 +2012,9 @@ export default {
     this.actGetPenalties();
     await this.calendarDaysOfState();
 
+    //console.log(this.employee);
+
+    
     let date = new Date();
     this.y = date.getFullYear();
     this.citation.y = this.y;
