@@ -2371,6 +2371,14 @@ export default {
         return "";
       }
     },
+    saveLetter(field, content) {
+      let formData = new FormData();
+      formData.append(field, content);
+      this.actUptEmployee({
+        id: this.id,
+        formData: formData,
+      });
+    },
     async calendarDaysOfState() {
       let stateSociety = this.employee.core_employee.society.proce_states.find(
         (state) => state.proce_state_id === this.employee.proce_state.id
