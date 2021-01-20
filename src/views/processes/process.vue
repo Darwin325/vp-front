@@ -2543,7 +2543,6 @@ export default {
 
       if (this.template) {
         let formData = new FormData();
-        console.log(restore);
         formData.append(field, restore ? "" : this.template);
         this.actUptEmployee({
           id: this.id,
