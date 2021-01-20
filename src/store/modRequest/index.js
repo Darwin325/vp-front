@@ -185,10 +185,11 @@ export default {
     //Trae la informacion de una solicitud del free user (usuario sin credenciales)
     actGetRequestFree: async ({
       commit
-    }, id) => {
-        //console.log(data);
+    }, data) => {
+        let id = data[0];
+        let idUser = data[1];        
         commit('setLoading', true); // Start loading
-        let response = await ApiPermisos.getRequestFree(id);
+        let response = await ApiPermisos.getRequestFree(id,idUser);
         commit('setLoading', false); // End loading
         if (response.error) {
             return response.error;

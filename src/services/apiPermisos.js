@@ -158,8 +158,8 @@ export default {
     return await AxiosPermisos.get(uri.getWorkersUri+"/"+id, true);
   },
   
-  getRequestFree: async (id) => {
-    return await AxiosPermisos.get(uri.getRequestFreeUri+"/"+id, {});
+  getRequestFree: async (id,idUser) => {
+    return await AxiosPermisos.get(uri.getRequestFreeUri+"/"+id+'/'+idUser, {});
     //return await AxiosPermisos.get(uri.getRequestUri+"/"+id, {});
   },
 
