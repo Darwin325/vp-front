@@ -2152,6 +2152,7 @@ export default {
   },
   watch: {
     employee() {
+      //cargar template
       if (this.employee.proce_state_id === 1 && this.employee.letter_citation) {
         this.process.template = this.employee.letter_citation;
       } else if (
@@ -2191,6 +2192,16 @@ export default {
         this.process.template = this.employee.letter_finished;
       } else {
         this.process.template = this.employee.proce_state.template;
+      }
+
+      //actualizar variables template
+        if (this.employee.proce_state_id === 1) {
+          let date = new Intl.DateTimeFormat("es", { day: "2-digit", month: "long", year: "numeric"}).format(new Date());
+        this.process.template = this.process.template.replace("{{FECHA_ACTUAL}}", date);
+        this.process.template = this.process.template.replaceAll("{{NOMBRE_COLABORADOR}}", this.employee.core_employee.name);
+        
+      } else if (this.employee.proce_state_id === 2 ) {
+        this.process.template = this.process.template.replace("{{FECHA_ACTUAL}}", "20 de enero de 2021");
       }
     },
   },
@@ -2571,7 +2582,7 @@ export default {
         startDate: startDate,
         workingDays: stateSociety.days,
       });
-    },
+    }
   },
 };
 </script>
