@@ -15,8 +15,6 @@ export default {
       resource: 1,  // 0 or null
       resourceResponse: 1,// 0 or null
     },
-    categories: [],
-    questions: [],
     errorMsj: '',
   },
   getters: {
@@ -26,13 +24,6 @@ export default {
     setReport: (state, report) => {
       state.report = report;
     },
-    setQuestionCategories: (state, categories) => {
-      state.categories = categories;
-    },
-    setQuestions: (state, questions) => {
-      state.questions = questions;
-    },
-
   },
   actions: {
     actCoordinatorsByBP: async ({
@@ -122,20 +113,6 @@ export default {
       else {
         return response;
       }
-    },
-    actGetQuestionCategories: ({
-      commit,
-    }) => {
-      ApiPermisos.getQuestionCategories().then((response) => {
-        commit('setQuestionCategories', response.data);
-      })
-    },
-    actGetQuestions: ({
-      commit,
-    }) => {
-      ApiPermisos.getQuestions().then((response) => {
-        commit('setQuestions', response.data);
-      })
     },
     actSaveRequestEvidence: async ({
       commit

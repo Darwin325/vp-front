@@ -2031,7 +2031,7 @@
             Guardar
           </button>
           </div>
-          <Editor v-model="template"></Editor>
+          <Editor v-model="process.template"></Editor>
         </div>
         <!-- .col -->
       </div>
@@ -2099,7 +2099,6 @@ export default {
         reschedule: false,
       },
       laborMessage: "",
-      template: "",
     };
   },
   async beforeMount() {
@@ -2154,44 +2153,44 @@ export default {
   watch: {
     employee() {
       if (this.employee.proce_state_id === 1 && this.employee.letter_citation) {
-        this.template = this.employee.letter_citation;
+        this.process.template = this.employee.letter_citation;
       } else if (
         this.employee.proce_state_id === 2 &&
         this.employee.letter_diligence
       ) {
-        this.template = this.employee.letter_diligence;
+        this.process.template = this.employee.letter_diligence;
       } else if (
         this.employee.proce_state_id === 3 &&
         this.employee.letter_penalty
       ) {
-        this.template = this.employee.letter_penalty;
+        this.process.template = this.employee.letter_penalty;
       } else if (
         this.employee.proce_state_id === 4 &&
         this.employee.letter_resource
       ) {
-        this.template = this.employee.letter_resource;
+        this.process.template = this.employee.letter_resource;
       } else if (
         this.employee.proce_state_id === 5 &&
         this.employee.letter_appeal
       ) {
-        this.template = this.employee.letter_appeal;
+        this.process.template = this.employee.letter_appeal;
       } else if (
         this.employee.proce_state_id === 6 &&
         this.employee.letter_review
       ) {
-        this.template = this.employee.letter_review;
+        this.process.template = this.employee.letter_review;
       } else if (
         this.employee.proce_state_id === 7 &&
         this.employee.letter_clousure
       ) {
-        this.template = this.employee.letter_clousure;
+        this.process.template = this.employee.letter_clousure;
       } else if (
         this.employee.proce_state_id === 8 &&
         this.employee.letter_finished
       ) {
-        this.template = this.employee.letter_finished;
+        this.process.template = this.employee.letter_finished;
       } else {
-        this.template = this.employee.proce_state.template;
+        this.process.template = this.employee.proce_state.template;
       }
     },
   },
@@ -2541,9 +2540,9 @@ export default {
           break;
       }
 
-      if (this.template) {
+      if (this.process.template) {
         let formData = new FormData();
-        formData.append(field, restore ? "" : this.template);
+        formData.append(field, restore ? "" : this.process.template);
         this.actUptEmployee({
           id: this.id,
           formData: formData,

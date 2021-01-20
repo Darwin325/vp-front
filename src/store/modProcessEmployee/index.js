@@ -11,7 +11,7 @@ export default {
       penaltyRecord: null,  // 0 or null
       resource: null,  // 0 or null
       resourceResponse: null,// 0 or null
-      editorData: '<p>Coordinador: <span class="coordinator"></span></p>',
+      template: '',
       file: '',
       dateLimitState: null,
       daysLimitState: null
@@ -39,6 +39,8 @@ export default {
     },
     processes: [],
     loading: false,
+    categories: [],
+    questions: [],
   },
   getters: {
 
@@ -114,6 +116,12 @@ export default {
     },
     setDaysLimitState: (state, days) => {
       state.process.daysLimitState = days;
+    },
+    setQuestionCategories: (state, categories) => {
+      state.categories = categories;
+    },
+    setQuestions: (state, questions) => {
+      state.questions = questions;
     },
   },
   actions: {
@@ -232,6 +240,20 @@ export default {
       ApiPermisos.getCalendarDays(data).then((response) => {
         commit('setDateLimitState', response.data.endDate);
         commit('setDaysLimitState', response.data.calendarDays);
+      })
+    },
+    actGetQuestionCategories: ({
+      commit,
+    }) => {
+      ApiPermisos.getQuestionCategories().then((response) => {
+        commit('setQuestionCategories', response.data);
+      })
+    },
+    actGetQuestions: ({
+      commit,
+    }) => {
+      ApiPermisos.getQuestions().then((response) => {
+        commit('setQuestions', response.data);
       })
     },
   },

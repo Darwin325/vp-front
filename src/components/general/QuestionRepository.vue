@@ -85,8 +85,7 @@ export default {
     };
   },
   computed: {
-    ...mapState("modProcesses", ["categories", "questions"]),
-    ...mapState("modProcessEmployee", ["employee"]),
+    ...mapState("modProcessEmployee", ["process","employee","categories", "questions"]),
     filterQuestions() {
       if (this.activeQuestion) {
         if (this.selectedCategory == 0) {
@@ -106,13 +105,17 @@ export default {
     },
   },
   methods: {
-    ...mapActions("modProcesses", [
+    ...mapActions("modProcessEmployee", [
       "actGetQuestionCategories",
       "actGetQuestions",
     ]),
     changeState(id) {
       this.activeQuestion = false;
-      this.questions.find((question) => question.id === id).enabled = true;
+      let questionSelected = this.questions.find((question) => question.id === id)
+      if(!questionSelected.enabled){
+        this.process.template = this.process.template.replace("{{***}}", `<p style="text-align:justify;"><strong>PREGUNTA:&nbsp;</strong><span>${questionSelected.question}</span></p><p style="text-align:justify;"><strong>RESPUESTA:</strong></p><p style="text-align:justify;">{{***}}</p>`);
+      }
+      questionSelected.enabled = true;
       this.activeQuestion = true;
     },
     showModal() {
