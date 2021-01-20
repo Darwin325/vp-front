@@ -75,14 +75,16 @@
             <div
               v-if="employee.appeal != null && employee.appeal_response == null"
             >
-              {{ employee.core_employee.name }} presentó un recurso de apelación, la dirección de soporte y
-              la gerencia de relaciones laborales te enviarán su respuesta en
-              los próximos <span class="font-weight-bold">4 días</span>
+              {{ employee.core_employee.name }} presentó un recurso de
+              apelación, la dirección de soporte y la gerencia de relaciones
+              laborales te enviarán su respuesta en los próximos
+              <span class="font-weight-bold">4 días</span>
             </div>
             <div v-else-if="employee.appeal == null">
               La notificación de la sanción fue entregada, si en
-              <span class="font-weight-bold">7 días</span> {{ employee.core_employee.name }} no presenta un
-              recurso de revisión, el Business Partner podrá generar la
+              <span class="font-weight-bold">7 días</span>
+              {{ employee.core_employee.name }} no presenta un recurso de
+              revisión, el Business Partner podrá generar la
               <span class="font-weight-bold"
                 >carta de ejecución de la sanción y cerrar el proceso.</span
               >
@@ -95,15 +97,17 @@
             <div
               v-if="employee.review != null && employee.review_response == null"
             >
-              {{ employee.core_employee.name }} presentó un recurso de revisión, la dirección de soporte y
-              la gerencia de relaciones laborales te enviarán su respuesta en
-              los próximos <span class="font-weight-bold">4 días</span>.
+              {{ employee.core_employee.name }} presentó un recurso de revisión,
+              la dirección de soporte y la gerencia de relaciones laborales te
+              enviarán su respuesta en los próximos
+              <span class="font-weight-bold">4 días</span>.
             </div>
             <div v-else-if="employee.review == null">
               La respuesta a la apelación fue entregada, si en
-              <span class="font-weight-bold">7 días</span> {{ employee.core_employee.name }} no presenta un
-              recurso de revisión, podrás generar la carta de ejecución de la
-              sanción y cerrar el proceso.
+              <span class="font-weight-bold">7 días</span>
+              {{ employee.core_employee.name }} no presenta un recurso de
+              revisión, podrás generar la carta de ejecución de la sanción y
+              cerrar el proceso.
             </div>
           </div>
           <div
@@ -345,7 +349,12 @@
                             </div>
                           </td>
                         </tr>
-                        <tr v-if="user.core_role_id == '2' && employee.proce_diligences.length == 0">
+                        <tr
+                          v-if="
+                            user.core_role_id == '2' &&
+                            employee.proce_diligences.length == 0
+                          "
+                        >
                           <td colspan="3" class="text-center">
                             <a
                               href="javascript:void(0)"
@@ -482,7 +491,10 @@
                                         </a>
                                         <label
                                           class="mr-4 input-file text-center"
-                                          v-if="employee.proce_diligences.length == 0"
+                                          v-if="
+                                            employee.proce_diligences.length ==
+                                            0
+                                          "
                                         >
                                           <u>
                                             <span
@@ -511,7 +523,11 @@
                                         <a
                                           href="javascript:void(0)"
                                           @click="citationCancel(item.id)"
-                                          v-if="item.state != 33 && employee.proce_diligences.length == 0"
+                                          v-if="
+                                            item.state != 33 &&
+                                            employee.proce_diligences.length ==
+                                              0
+                                          "
                                         >
                                           <span
                                             class="icon icon-upload mx-1 ml-3"
@@ -646,7 +662,9 @@
                                         <span
                                           class="icon icon-eliminar-2 icon-red mx-4"
                                           @click="clearDiligenceFile()"
-                                          v-if="employee.proce_penalty_id == null"
+                                          v-if="
+                                            employee.proce_penalty_id == null
+                                          "
                                         ></span>
                                         <!--/div-->
                                       </div>
@@ -655,7 +673,9 @@
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
-                                          v-if="employee.proce_penalty_id == null"
+                                          v-if="
+                                            employee.proce_penalty_id == null
+                                          "
                                         >
                                           Arrastra el acta de la diligencia o
                                           haz
@@ -712,7 +732,12 @@
                           <td valign="top">Tipo de sanción</td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
-                            <div v-if="user.core_role_id == '2' && employee.proce_penalties_evidence.length == 0">
+                            <div
+                              v-if="
+                                user.core_role_id == '2' &&
+                                employee.proce_penalties_evidence.length == 0
+                              "
+                            >
                               <label
                                 v-for="item in penalties"
                                 :key="item.id"
@@ -873,7 +898,10 @@
                                         ></span>
                                       </div>
                                     </div>
-                                    <div v-if="employee.appeal == null" class="col-md-6">
+                                    <div
+                                      v-if="employee.appeal == null"
+                                      class="col-md-6"
+                                    >
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
@@ -908,7 +936,11 @@
               <b-card
                 no-body
                 class="mb-4"
-                v-if="process.status == 4 || process.status == 5 || (process.status == 8 && employee.appeal != null)"
+                v-if="
+                  process.status == 4 ||
+                  process.status == 5 ||
+                  (process.status == 8 && employee.appeal != null)
+                "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-6>
@@ -940,7 +972,7 @@
                             <div
                               v-if="
                                 (user.core_role_id != '2' &&
-                                user.core_role_id != '4') ||
+                                  user.core_role_id != '4') ||
                                 process.status == 8
                               "
                             >
@@ -1019,11 +1051,16 @@
                                         <span
                                           class="icon icon-eliminar-2 icon-red mx-4"
                                           @click="clearAppealFile()"
-                                          v-if="employee.appeal_response == null"
+                                          v-if="
+                                            employee.appeal_response == null
+                                          "
                                         ></span>
                                       </div>
                                     </div>
-                                    <div v-if="employee.appeal_response == null" class="col-md-6">
+                                    <div
+                                      v-if="employee.appeal_response == null"
+                                      class="col-md-6"
+                                    >
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
@@ -1055,10 +1092,14 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="
-                  ((process.status == 4 || process.status == 5) &&
-                  employee.appeal != null)
-                  ">
+              <b-card
+                no-body
+                class="mb-4"
+                v-if="
+                  (process.status == 4 || process.status == 5) &&
+                  employee.appeal != null
+                "
+              >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-4>
                     <span
@@ -1085,7 +1126,12 @@
                           <td valign="top">Tipo de sanción</td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
-                            <div v-if="user.core_role_id == '2' && employee.appeal_response == null">
+                            <div
+                              v-if="
+                                user.core_role_id == '2' &&
+                                employee.appeal_response == null
+                              "
+                            >
                               <label
                                 v-for="item in penalties"
                                 :key="item.id"
@@ -1127,8 +1173,9 @@
                 no-body
                 class="mb-4"
                 v-if="
-                  (process.status == 4 || process.status == 5) &&
-                  employee.appeal != null || (process.status == 8 && employee.appeal_response != null)
+                  ((process.status == 4 || process.status == 5) &&
+                    employee.appeal != null) ||
+                  (process.status == 8 && employee.appeal_response != null)
                 "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
@@ -1158,7 +1205,7 @@
                             <div
                               v-if="
                                 (user.core_role_id != '2' &&
-                                user.core_role_id != '4') ||
+                                  user.core_role_id != '4') ||
                                 process.status == 8
                               "
                             >
@@ -1251,7 +1298,10 @@
                                         ></span>
                                       </div>
                                     </div>
-                                    <div v-if="employee.review == null" class="col-md-6">
+                                    <div
+                                      v-if="employee.review == null"
+                                      class="col-md-6"
+                                    >
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
@@ -1283,7 +1333,14 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 6 || (process.status == 8 && employee.review != null)">
+              <b-card
+                no-body
+                class="mb-4"
+                v-if="
+                  process.status == 6 ||
+                  (process.status == 8 && employee.review != null)
+                "
+              >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-8>
                     <span
@@ -1311,7 +1368,7 @@
                             <div
                               v-if="
                                 (user.core_role_id != '2' &&
-                                user.core_role_id != '4') ||
+                                  user.core_role_id != '4') ||
                                 process.status == 8
                               "
                             >
@@ -1396,11 +1453,16 @@
                                         <span
                                           class="icon icon-eliminar-2 icon-red mx-4"
                                           @click="clearReviewFile()"
-                                          v-if="employee.review_response == null"
+                                          v-if="
+                                            employee.review_response == null
+                                          "
                                         ></span>
                                       </div>
                                     </div>
-                                    <div v-if="employee.review_response == null" class="col-md-6">
+                                    <div
+                                      v-if="employee.review_response == null"
+                                      class="col-md-6"
+                                    >
                                       <div class="p-3">
                                         <div
                                           class="input-file-2 text-gray font-size-12px"
@@ -1432,7 +1494,11 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 6 && employee.review != null">
+              <b-card
+                no-body
+                class="mb-4"
+                v-if="process.status == 6 && employee.review != null"
+              >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-4>
                     <span
@@ -1459,7 +1525,12 @@
                           <td valign="top">Tipo de sanción</td>
                           <td width="20"></td>
                           <td width="55%" class="text-left date">
-                            <div v-if="user.core_role_id == '2' && employee.review_response == null">
+                            <div
+                              v-if="
+                                user.core_role_id == '2' &&
+                                employee.review_response == null
+                              "
+                            >
                               <label
                                 v-for="item in penalties"
                                 :key="item.id"
@@ -1500,7 +1571,10 @@
               <b-card
                 no-body
                 class="mb-4"
-                v-if="(process.status == 6 && employee.review != null) || (process.status == 8 && employee.review_response != null)"
+                v-if="
+                  (process.status == 6 && employee.review != null) ||
+                  (process.status == 8 && employee.review_response != null)
+                "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-9>
@@ -1529,7 +1603,7 @@
                             <div
                               v-if="
                                 (user.core_role_id != '2' &&
-                                user.core_role_id != '4') ||
+                                  user.core_role_id != '4') ||
                                 process.status == 8
                               "
                             >
@@ -1653,7 +1727,14 @@
                   </b-card-body>
                 </b-collapse>
               </b-card>
-              <b-card no-body class="mb-4" v-if="process.status == 7 || (process.status == 8 && employee.closure != null)">
+              <b-card
+                no-body
+                class="mb-4"
+                v-if="
+                  process.status == 7 ||
+                  (process.status == 8 && employee.closure != null)
+                "
+              >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-10>
                     <span
@@ -1678,7 +1759,11 @@
                       <table class="formTable w-100 mx-auto text-right">
                         <tr>
                           <td class="text-left">
-                            <div v-if="user.core_role_id != '2' || process.status == 8">
+                            <div
+                              v-if="
+                                user.core_role_id != '2' || process.status == 8
+                              "
+                            >
                               <table
                                 v-if="employee.closure != null"
                                 class="n-padding w-100 no-border"
@@ -1938,7 +2023,15 @@
               </label>
             </div>
           </div>
-          <Editor v-model="employee.proce_state.template"></Editor>
+          <div>
+          <button
+            class="btn btn-outline-info my-1"
+            @click="saveLetter()"
+          >
+            Guardar
+          </button>
+          </div>
+          <Editor v-model="template"></Editor>
         </div>
         <!-- .col -->
       </div>
@@ -2006,6 +2099,7 @@ export default {
         reschedule: false,
       },
       laborMessage: "",
+      template: "",
     };
   },
   async beforeMount() {
@@ -2016,9 +2110,6 @@ export default {
     this.actGetPenalties();
     await this.calendarDaysOfState();
 
-    //console.log(this.employee);
-
-    
     let date = new Date();
     this.y = date.getFullYear();
     this.citation.y = this.y;
@@ -2060,7 +2151,50 @@ export default {
       return null;
     },
   },
-
+  watch: {
+    employee() {
+      if (this.employee.proce_state_id === 1 && this.employee.letter_citation) {
+        this.template = this.employee.letter_citation;
+      } else if (
+        this.employee.proce_state_id === 2 &&
+        this.employee.letter_diligence
+      ) {
+        this.template = this.employee.letter_diligence;
+      } else if (
+        this.employee.proce_state_id === 3 &&
+        this.employee.letter_penalty
+      ) {
+        this.template = this.employee.letter_penalty;
+      } else if (
+        this.employee.proce_state_id === 4 &&
+        this.employee.letter_resource
+      ) {
+        this.template = this.employee.letter_resource;
+      } else if (
+        this.employee.proce_state_id === 5 &&
+        this.employee.letter_appeal
+      ) {
+        this.template = this.employee.letter_appeal;
+      } else if (
+        this.employee.proce_state_id === 6 &&
+        this.employee.letter_review
+      ) {
+        this.template = this.employee.letter_review;
+      } else if (
+        this.employee.proce_state_id === 7 &&
+        this.employee.letter_clousure
+      ) {
+        this.template = this.employee.letter_clousure;
+      } else if (
+        this.employee.proce_state_id === 8 &&
+        this.employee.letter_finished
+      ) {
+        this.template = this.employee.letter_finished;
+      } else {
+        this.template = this.employee.proce_state.template;
+      }
+    },
+  },
   methods: {
     ...mapActions("modProcessEmployee", [
       "actGetEmployee",
@@ -2213,10 +2347,9 @@ export default {
           formData: formData,
         });
       } else {*/
-        formData.append("proce_employee_id", this.id);
-        this.actAddDiligence(formData);
+      formData.append("proce_employee_id", this.id);
+      this.actAddDiligence(formData);
       /*}*/
-
     },
     clearDiligenceFile() {
       let formData = new FormData();
@@ -2233,7 +2366,10 @@ export default {
       }
     },
     penaltyRadio(penalty) {
-      if (penalty.labor_relations == 1 && this.employee.proce_penalties_evidence.length == 0) {
+      if (
+        penalty.labor_relations == 1 &&
+        this.employee.proce_penalties_evidence.length == 0
+      ) {
         if (this.laborRelation == null) {
           document.querySelector("#laborRelations").checked = true;
         }
@@ -2374,13 +2510,47 @@ export default {
         return "";
       }
     },
-    saveLetter(field, content) {
-      let formData = new FormData();
-      formData.append(field, content);
-      this.actUptEmployee({
-        id: this.id,
-        formData: formData,
-      });
+    saveLetter(restore = false) {
+      let field;
+      switch (this.employee.proce_state_id) {
+        case 1:
+          field = "letter_citation";
+          break;
+        case 2:
+          field = "letter_diligence";
+          break;
+        case 3:
+          field = "letter_penalty’";
+          break;
+        case 4:
+          field = "letter_resource";
+          break;
+        case 5:
+          field = "letter_appeal";
+          break;
+        case 6:
+          field = "letter_review";
+          break;
+        case 7:
+          field = "letter_clousure";
+          break;
+        case 8:
+          field = "letter_finished";
+          break;
+        default:
+          break;
+      }
+
+      if (this.template) {
+        let formData = new FormData();
+        console.log(restore);
+        formData.append(field, restore ? "" : this.template);
+        this.actUptEmployee({
+          id: this.id,
+          formData: formData,
+        });
+      }
+      return;
     },
     async calendarDaysOfState() {
       let stateSociety = this.employee.core_employee.society.proce_states.find(
@@ -2413,5 +2583,17 @@ export default {
 }
 .am-pm {
   cursor: pointer;
+}
+
+.btn-outline-info {
+  color: #1c3a4e !important;
+  border-color: #1c3a4e !important;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.btn-outline-info:hover {
+  background-color: #1c3a4e !important;
+  color: #fff !important;
 }
 </style>
