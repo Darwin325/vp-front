@@ -531,7 +531,7 @@
         </div>
         <div class="col-md-6 pt-3 border-left">
           <div class="tab">Reporte</div>
-          <Editor></Editor>
+          <Editor v-model="report.letter" disabled></Editor>
         </div>
         <!-- .col -->
       </div>

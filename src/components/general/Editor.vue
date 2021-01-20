@@ -12,7 +12,7 @@
             :config="editorConfig"
             v-model="value"
             @ready="onReady"
-            :disabled="false"
+            :disabled="disabled"
           ></ckeditor>
 
           <div class="footer">
@@ -42,6 +42,11 @@ export default {
     value: {
       type: String,
       required: true,
+    },
+    disabled: {
+      type: Boolean,
+      required: false,
+      default: false
     },
   },
   data() {

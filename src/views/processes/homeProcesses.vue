@@ -492,7 +492,7 @@
         </div>
         <div class="col-md-6 pt-3 border-left">
           <div class="tab">Reporte</div>
-          <Editor v-model="template"></Editor>
+          <Editor v-model="report.letter"></Editor>
         </div>
         <!-- .col -->
       </div>
@@ -520,11 +520,6 @@ export default {
   data() {
     return {
       template: "<p>Coordinador: {{COORDINADOR}}</p><p>Fecha conocimiento: {{FECHA_CONOCIMIENTO}}</p><p>Fecha falta: {{FECHA_FALTA}}</p>",  
-      variables: {
-          coordinador: "{{COORDINADOR}}",
-          fechaConocimiento: "{{FECHA_CONOCIMIENTO}}",
-          fechaFalta: "{{FECHA_FALTA}}"
-        },
       serverPath: serverConfig.permisosURL,
       coordinatorSearch: "",
       coordinatorsBP: [],
@@ -541,7 +536,7 @@ export default {
         year: "",
         date_knowledge: "",
         evidence: "",
-        letter: "*",
+        letter: "Escribe aqui tu reporte",
         coordinator: 0,
         business_partner: 0,
         util_priority_id: "",
@@ -654,7 +649,7 @@ export default {
     },
   },
   watch:{
-    'report.day'(){
+    /*'report.day'(){
       this.setVariableTemplate('fechaConocimiento', this.report.day + "-" + this.report.month + "-" + this.report.year);
     },
     'report.month'(){
@@ -671,7 +666,7 @@ export default {
     },
     'report.yearFailure'(){
       this.setVariableTemplate('fechaFalta', this.report.dayFailure + "-" + this.report.monthFailure + "-" + this.report.yearFailure);
-    },
+    },*/
   },
 
   methods: {
@@ -725,9 +720,7 @@ export default {
         (employee) => employee.name === event
       );
       this.report.coordinator = employee.id;
-      
-      this.setVariableTemplate('coordinador', employee.name);
-      
+      //this.setVariableTemplate('coordinador', employee.name);
       await this.getEmployees(employee.sharp_id);
     },
     setVariableTemplate(key, value){
@@ -750,6 +743,7 @@ export default {
           this.report.dayFailure;
       }
       this.report.evidence = this.report.evidence || "*";
+      this.report.letter = this.report.letter || "Escribe aqui tu reporte";
       let response = await this.actSaveReport(this.report);
       if (response.error) {
         this.error.flag = true;
