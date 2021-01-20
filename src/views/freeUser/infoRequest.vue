@@ -269,8 +269,11 @@ export default {
       modalsLocal: [],
     };
   },
-  beforeMount() {     
-    this.actGetRequestFree(this.$route.params.id).then(() =>{
+  beforeMount() {
+    var data2 = [];
+    data2[0] = this.$route.params.id;
+    data2[1] = this.$route.params.idUser;
+    this.actGetRequestFree(data2).then(() =>{
               this.statusSolicitud = 'Aprobado';
               this.iconSol = "circle-check.svg";
                 let cont2 = 0;
