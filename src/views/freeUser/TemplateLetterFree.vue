@@ -211,9 +211,12 @@ export default {
       requestBy: [],
     };
   },
-  beforeMount() {     
-    this.actGetRequestFree(this.$route.params.id).then(() =>{
-                  
+  beforeMount() {
+    var data = [];
+    data[0] = this.$route.params.id;
+    data[1] = this.$route.params.idUser;
+    
+    this.actGetRequestFree(data).then(() =>{                  
                   this.template = this.requestFree.data;
                   this.requestBy = this.requestFree.data.requested_by;
                   this.colaboradores = this.requestFree.data.license_employees;
