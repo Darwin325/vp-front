@@ -11,13 +11,13 @@
             centered 
             title="Atención al mensaje:"
             no-close-on-backdrop
-            @hidden="hideModalAvailability">
-            <div v-if="availability.licenses == false" class="d-block text-center">
+            @hidden="hideModalAvailability">            
+            <div v-if="dayBusiness == false" class="d-block text-center">
+              <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
+            </div>
+            <div v-else class="d-block text-center">
               <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación.</b></h3>
               <i>Por favor contacte al administrador de Virtual Partner</i>
-            </div>
-            <div v-else-if="dayBusiness == false" class="d-block text-center">
-              <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
             </div>
             <b-button class="mt-3" variant="outline-danger"
               block 
