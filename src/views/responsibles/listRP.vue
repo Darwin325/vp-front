@@ -30,8 +30,8 @@
               <!-- .row -->
               <div class="data-table row mt-5 mt-md-5">
                 <div class="col-12">
-                  <!--div v-if="loading" id="loader"></div-->
-                  <div class="table-responsive">
+                  <div v-if="loading" id="loader"></div>
+                  <div v-else class="table-responsive">
                     <datatable
                       :columns="datatable.columns"
                       :data="datatable.rows"
@@ -170,7 +170,11 @@ export default {
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modSettle", ["categories","rightPetition"]),
+    ...mapState("modSettle", [
+      "categories",
+      "rightPetition",
+      "loading"
+      ]),
 
     countAllDemands() {
       return this.datatable.rows.length;
