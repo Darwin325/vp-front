@@ -55,7 +55,9 @@ export default {
     actGetRightPetition: async ({
       commit
     }) => {
+        commit('setLoading', true);
         let response = await ApiPermisos.getRightPetition();
+        commit('setLoading', false);
         if (response.error) {
             return response.error;
         }

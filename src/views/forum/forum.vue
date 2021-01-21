@@ -417,12 +417,12 @@ export default {
     };
   },
   beforeMount(){
-    var data = [];
+    /*var data = [];
     data[0] = this.$route.params.id;
     data[1] = this.$route.params.id_forum;
     data[2] = {'email':this.$route.params.email}
 
-    this.actValidateUserFrm(data);
+    this.actValidateUserFrm(data);*/
     this.actGetInfoForum(this.$route.params.id_forum).then(() =>{
       this.foroContenido = this.infoForum.data;
       this.statusForum = this.infoForum.data.status;

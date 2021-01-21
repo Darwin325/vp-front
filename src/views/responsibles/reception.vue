@@ -55,6 +55,7 @@
                   v-model="bp"
                   required
                   class="custom-select mb-3"
+                  :disabled="canEdit ? '' : disabled"
                   >
                   <option value="">--Seleccione Business Partner--</option>
                   <option v-for="bp in bps.data" v-bind:key="bp.id" 
@@ -261,6 +262,7 @@ export default {
 
     if(this.infoRPl.status != 'open'){
       this.fecha = this.infoRPl.reception_date;
+      this.bp = this.infoRPl.business_partner_id;
       this.nombreSol = this.infoRPl.petitioner_name;
       this.idSol = this.infoRPl.petitioner_document;
       this.Bene = this.infoRPl.beneficiary_name;
