@@ -390,24 +390,29 @@ export default {
                 });
 
                 this.request.data.license.license_employees.forEach(colaboradores => {
-                    //Precarga información de la solicitud si ya ha sido rechazada o aprobada
-                    colaboradores.days.forEach(day =>{
-                        this.approvals.push({
-                        "sharp_id": colaboradores.sharp_id,
-                        "date": day.day,
-                        "status": (day.status != 'approved') ? 'rejected' : day.status
-                      })
-                      this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= false; // Inicializa objeto con todos rechazados.
-                      if(day.status == 'approved'){ // check personas aprobadas para pintar de verde en la grilla
-                        this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= true;                        
-                      }
+                  //Precarga información de la solicitud si ya ha sido rechazada o aprobada
+                  colaboradores.days.forEach(day =>{
+                      this.approvals.push({
+                      "sharp_id": colaboradores.sharp_id,
+                      "date": day.day,
+                      "status": (day.status != 'approved') ? 'rejected' : day.status
                     })
-                    // Precarga las razones de rechazo
-                    this.reason[colaboradores.core_employee.sharp_id] = colaboradores.reason;
-                  });
+                    this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= false; // Inicializa objeto con todos rechazados.
+                    if(day.status == 'approved'){ // check personas aprobadas para pintar de verde en la grilla
+                      this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= true;                        
+                    }
+                  })
+                  // Precarga las razones de rechazo
+                  this.reason[colaboradores.core_employee.sharp_id] = colaboradores.reason;
+                });
 
-                //Inicializa arrays
-                this.employees=this.request.data.license.license_employees;
+                //Inicializa arrays para que a los aprobadores solo les aparezca su equipo a cargo
+                this.request.data.license.license_employees.forEach(row => {
+                  //alert(row.id);
+                  if(row.approver_id == this.user.id){                    
+                    this.employees.push(row);
+                  }                  
+                });
                 this.comments=this.request.data.license.lic_comments;
                 this.statusRequest=this.request.data.license.status;
                 //this.keyComponent += 1;
