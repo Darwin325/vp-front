@@ -25,7 +25,7 @@
                 Ref: Permisos Sindicales<br>
                 <br>
                 Cordial saludo,<br>
-                <b class="p1">{{this.user.name}}, {{this.user.position}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
+                <b class="p1">{{this.user.name}}, {{this.user.core_role_name}} de {{this.user.labor_union_admin_name}}</b>, me dirijo a 
                 ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> 
                 <span v-show="unDiaPermiso"> entre las horas {{horaIni}} a {{horaFin}} (Formato 24H),</span>
                 con motivo de <b class="p1"> {{motivoPermiso}} </b> solicitamos los permisos sindicales correspondientes para 
