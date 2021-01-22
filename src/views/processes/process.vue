@@ -2023,15 +2023,15 @@
               </label>
             </div>
           </div>
-          <div>
-          <button
-            class="btn btn-outline-info my-1"
-            @click="saveLetter()"
-          >
-            Guardar
-          </button>
-          </div>
           <Editor v-model="process.template"></Editor>
+          <div class="d-flex flex-row justify-content-center">
+            <button class="btn btn-outline-info mx-2" @click="saveLetter()">
+              Guardar
+            </button>
+            <button class="btn btn-outline-info mx-2" @click="download()">
+              Descargar PDF
+            </button>
+          </div>
         </div>
         <!-- .col -->
       </div>
@@ -2099,6 +2099,12 @@ export default {
         reschedule: false,
       },
       laborMessage: "",
+      variablesTemplate: {
+        citation: {
+          fechaCitacion: "{{FECHA_CITACION}}",
+          horaCitacion: "{{HORA_CITACION}}",
+        },
+      },
     };
   },
   async beforeMount() {
@@ -2195,14 +2201,102 @@ export default {
       }
 
       //actualizar variables template
-        if (this.employee.proce_state_id === 1) {
-          let date = new Intl.DateTimeFormat("es", { day: "2-digit", month: "long", year: "numeric"}).format(new Date());
-        this.process.template = this.process.template.replace("{{FECHA_ACTUAL}}", date);
-        this.process.template = this.process.template.replaceAll("{{NOMBRE_COLABORADOR}}", this.employee.core_employee.name);
-        
-      } else if (this.employee.proce_state_id === 2 ) {
-        this.process.template = this.process.template.replace("{{FECHA_ACTUAL}}", "20 de enero de 2021");
+
+      if (this.employee.proce_state_id === 1) {
+        let date = new Intl.DateTimeFormat("es", {
+          day: "2-digit",
+          month: "long",
+          year: "numeric",
+        }).format(new Date());
+        this.process.template = this.process.template.replaceAll(
+          "{{FECHA_ACTUAL}}",
+          date
+        );
+        this.process.template = this.process.template.replaceAll(
+          "{{NOMBRE_COLABORADOR}}",
+          this.employee.core_employee.name
+        );
+        this.process.template = this.process.template.replaceAll(
+          "{{CC_COLABORADOR}}",
+          this.employee.core_employee.cc
+        );
+      } else if (this.employee.proce_state_id === 2) {
+        this.process.template = this.process.template.replaceAll(
+          "{{NOMBRE_COLABORADOR}}",
+          this.employee.core_employee.name
+        );
+        this.process.template = this.process.template.replaceAll(
+          "{{CC_COLABORADOR}}",
+          this.employee.core_employee.cc
+        );
       }
+    },
+    "citation.d"() {
+      let date = new Intl.DateTimeFormat("es", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }).format(
+        new Date(this.citation.y, this.citation.m - 1, this.citation.d)
+      );
+
+      this.process.template = this.process.template.replace(
+        this.variablesTemplate.citation.fechaCitacion,
+        date
+      );
+      this.variablesTemplate.citation.fechaCitacion = date;
+    },
+    "citation.m"() {
+      let date = new Intl.DateTimeFormat("es", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }).format(
+        new Date(this.citation.y, this.citation.m - 1, this.citation.d)
+      );
+      this.process.template = this.process.template.replace(
+        this.variablesTemplate.citation.fechaCitacion,
+        date
+      );
+      this.variablesTemplate.citation.fechaCitacion = date;
+    },
+    "citation.y"() {
+      let date = new Intl.DateTimeFormat("es", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }).format(
+        new Date(this.citation.y, this.citation.m - 1, this.citation.d)
+      );
+      this.process.template = this.process.template.replace(
+        this.variablesTemplate.citation.fechaCitacion,
+        date
+      );
+      this.variablesTemplate.citation.fechaCitacion = date;
+    },
+    "citation.h"() {
+      let time = `${this.citation.h}:${this.citation.s} ${this.citation.am_pm}`;
+      this.process.template = this.process.template.replace(
+        this.variablesTemplate.citation.horaCitacion,
+        time
+      );
+      this.variablesTemplate.citation.horaCitacion = time;
+    },
+    "citation.s"() {
+      let time = `${this.citation.h}:${this.citation.s} ${this.citation.am_pm}`;
+      this.process.template = this.process.template.replace(
+        this.variablesTemplate.citation.horaCitacion,
+        time
+      );
+      this.variablesTemplate.citation.horaCitacion = time;
+    },
+    "citation.am_pm"() {
+      let time = `${this.citation.h}:${this.citation.s} ${this.citation.am_pm}`;
+      this.process.template = this.process.template.replace(
+        this.variablesTemplate.citation.horaCitacion,
+        time
+      );
+      this.variablesTemplate.citation.horaCitacion = time;
     },
   },
   methods: {
@@ -2221,6 +2315,7 @@ export default {
       "actAddPenaltyEvidence",
       "actUpdPenaltyEvidence",
       "actGetCalendarDays",
+      "actGeneratePDF",
     ]),
     setAmPm() {
       if (this.citation.am_pm == "pm") {
@@ -2289,6 +2384,7 @@ export default {
       formData.append("letter", this.citation.post.letter);
       formData.append("proce_employee_id", this.id);
 
+      this.saveLetter();
       this.actAddCitation(formData);
       if (this.citation.reschedule) {
         this.citationReschedule();
@@ -2582,7 +2678,20 @@ export default {
         startDate: startDate,
         workingDays: stateSociety.days,
       });
-    }
+    },
+
+    async download() {
+      let response = await this.actGeneratePDF({
+        text: this.process.template,
+      });
+      if (response.data.file) {
+        window.open(
+          this.serverPath +
+            "/api/v1/proceReports/file/download?file=" +
+            response.data.file
+        );
+      }
+    },
   },
 };
 </script>

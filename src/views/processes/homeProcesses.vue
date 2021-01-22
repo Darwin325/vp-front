@@ -19,7 +19,12 @@
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-1>
                     <span
-                      class="icon icon-circle-check mx-4 icon-orange"
+                      class="icon icon-circle-check mx-4 icon-green"
+                      v-if="validGeneralData"
+                    ></span>
+                    <span
+                      class="icon icon-circle-clock mx-4 icon-orange"
+                      v-else
                     ></span>
                     Datos generales del reporte
                   </b-button>
@@ -45,8 +50,8 @@
                             }}</span>
                             <vue-bootstrap-typeahead
                               v-else
-                              class="typehead typehead-n-border typehead-relative"
-                              placeholder="Selecciona un coordinador..."
+                              class="typehead typehead-relative"
+                              placeholder="Escribe el nombre del coordinador..."
                               v-model="coordinatorSearch"
                               :data="listCoordinators"
                               @hit="selectedCoordinator($event)"
@@ -241,7 +246,10 @@
               <b-card no-body class="mb-4">
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
-                    <span class="mx-4" v-if="process.id != 0"></span>
+                    <span
+                      class="icon icon-circle-check mx-4 icon-green"
+                      v-if="validSupports"
+                    ></span>
                     <span
                       class="icon icon-circle-clock mx-4 icon-orange"
                       v-else
@@ -305,19 +313,14 @@
                                     <td>{{ user.name }}</td>
                                     <!--td v-if="process.id != 0">8 Nov, 2020</td-->
                                     <td class="text-center">
-                                      <a href="">
+                                      <!--a href="">
                                         <span
-                                          class="icon icon-table mx-1"
+                                          class="icon icon-descargar mx-1"
                                         ></span>
-                                      </a>
-                                      <a href="">
+                                      </a-->
+                                      <a @click="deleteFile(file.name)">
                                         <span
-                                          class="icon icon-table mx-1"
-                                        ></span>
-                                      </a>
-                                      <a href="">
-                                        <span
-                                          class="icon icon-table mx-1"
+                                          class="icon icon-eliminar-2 icon-red mx-1"
                                         ></span>
                                       </a>
                                     </td>
@@ -431,7 +434,7 @@
             <div class="text-center">
               <b-button
                 class="btn btn-principal"
-                :disabled="validData === true"
+                :disabled="!validGeneralData || !validSupports"
                 @click="sendReport"
               >
                 <span class="icon icon-upload mr-4"></span>
@@ -439,7 +442,7 @@
               </b-button>
 
               <div>
-                <b-modal ref="my-modal" hide-footer hide-header>
+                <b-modal ref="my-modal" hide-footer hide-header centered>
                   <p class="my-4 text-center">
                     <img
                       class="mb-4"
@@ -519,7 +522,8 @@ export default {
   },
   data() {
     return {
-      template: "<p>Coordinador: {{COORDINADOR}}</p><p>Fecha conocimiento: {{FECHA_CONOCIMIENTO}}</p><p>Fecha falta: {{FECHA_FALTA}}</p>",  
+      template:
+        "<p>Coordinador: {{COORDINADOR}}</p><p>Fecha conocimiento: {{FECHA_CONOCIMIENTO}}</p><p>Fecha falta: {{FECHA_FALTA}}</p>",
       serverPath: serverConfig.permisosURL,
       coordinatorSearch: "",
       coordinatorsBP: [],
@@ -536,7 +540,7 @@ export default {
         year: "",
         date_knowledge: "",
         evidence: "",
-        letter: "Escribe aqui tu reporte",
+        letter: "<p><span style='color:hsl(0, 0%, 60%)'><i>Escribe aquí tu reporte…</i></span></p>",
         coordinator: 0,
         business_partner: 0,
         util_priority_id: "",
@@ -593,7 +597,7 @@ export default {
   computed: {
     ...mapState("modCore", ["user", "userData", "businessPartner"]),
     ...mapState("modProcesses", ["process"]),
-    validData() {
+    validGeneralData() {
       if (
         this.report.util_priority_id &&
         this.report.day &&
@@ -607,13 +611,15 @@ export default {
             !this.report.yearFailure)) &&
         this.validDateKnowledge &&
         this.validDateFailure &&
-        this.selectedEmployees.length > 0 &&
-        (this.selectedFiles.length > 0 || this.report.evidence)
+        this.selectedEmployees.length > 0
       ) {
-        return false;
-      } else {
         return true;
+      } else {
+        return false;
       }
+    },
+    validSupports() {
+      return this.selectedFiles.length > 0 || this.report.evidence;
     },
     validDateKnowledge() {
       if (this.report.day && this.report.month && this.report.year) {
@@ -648,7 +654,7 @@ export default {
       return true;
     },
   },
-  watch:{
+  watch: {
     /*'report.day'(){
       this.setVariableTemplate('fechaConocimiento', this.report.day + "-" + this.report.month + "-" + this.report.year);
     },
@@ -723,7 +729,7 @@ export default {
       //this.setVariableTemplate('coordinador', employee.name);
       await this.getEmployees(employee.sharp_id);
     },
-    setVariableTemplate(key, value){
+    setVariableTemplate(key, value) {
       this.template = this.template.replace(this.variables[key], value);
       this.variables[key] = value;
     },
@@ -775,6 +781,9 @@ export default {
     },
     selectFile() {
       this.selectedFiles.push(event.target.files[0]);
+    },
+    deleteFile(name) {
+      this.selectedFiles = this.selectedFiles.filter((file) => file.name != name );
     },
     async uploadFiles() {
       for (let i = 0; i < this.selectedFiles.length; i++) {
