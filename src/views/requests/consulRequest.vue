@@ -29,39 +29,49 @@
                             </b-button>                            
                           </b-card-header>                          
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
-                            <b-card-body class="px-5">                              
-                              <table border="0">
+                            <b-card-body class="px-1">
+                              <table class="table table-bordered table-striped table-hover table-lg">
                                 <thead>
                                   <tr>
-                                    <td align="left" width="200px">
-                                      <p class="p3"><b>Colaboradores</b></p>
+                                    <td align="left" width="100px">
+                                      <p class="p3"><b>Colaborador</b></p>
                                     </td>
-                                    <td align="center" width="150px">
+                                    <td align="center" width="180px">
                                       <p class="p3">
-                                        <b>Aprobado</b>
+                                        Aprobado
                                         <img class="centerImg1" src="@/assets/images/icons/circle-check.svg">
+                                      </p>
+                                    </td>
+                                    <td  align="center" width="180px">
+                                      <p class="p3">
+                                        Rechazado
+                                        <img class="centerImg1" src="@/assets/images/icons/deny.svg">
                                       </p>
                                     </td>
                                     <td  align="center" width="150px">
                                       <p class="p3">
-                                        <b>Rechazado</b>
-                                        <img class="centerImg1" src="@/assets/images/icons/deny.svg">
+                                        <b>Aprobador</b>                                        
                                       </p>
                                     </td>
                                   </tr>
                                 </thead>
                                 <tbody v-for="worker in this.colaboradores" v-bind:key="worker.core_employee.sharp_id">
                                   <tr>
-                                    <td valign="top" border="1">
+                                    <td valign="top">
                                       <p class="p1">
                                         {{ worker.core_employee.name }}
                                       </p>
                                     </td>
                                     <td bgcolor="#E4EBDB">
-                                      {{worker.approvalString}}                                      
+                                      {{worker.approvalString}}
                                     </td>
                                     <td bgcolor="#F7DADA">
                                       {{worker.rejectedString}}                                      
+                                    </td>
+                                    <td>
+                                      <p class="p1">
+                                      {{worker.approver.name}}
+                                      </p>
                                     </td>                                                                   
                                   </tr>
                                 </tbody>
