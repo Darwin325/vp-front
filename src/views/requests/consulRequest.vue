@@ -13,7 +13,7 @@
                 <!-- .cont-title -->
                 <form
                   action=""
-                  class="form-consulRequest mt-2 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"          >
+                  class="form-consulRequest mt-2 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">
                     <!--div v-if="loading" id="loader"></div-->
                       <div role="tablist">
                         <b-card no-body class="mb-1 ml-3" style="width: 500px">
