@@ -5,25 +5,20 @@
         <div class="document-editor__toolbar"></div>
         <div class="document-editor__editable-container">
           <div class="header">
-            <img src="@/assets/images/demo/header-bavaria.png" alt="" />
+            <img :src="serverPath + '/' + header" alt="" />
           </div>
           <ckeditor
             :editor="editor"
             :config="editorConfig"
             v-model="value"
             @ready="onReady"
+            @focus="clearPlaceholder()"
             :disabled="disabled"
           ></ckeditor>
 
           <div class="footer">
-            <img src="@/assets/images/demo/footer-bavaria.png" alt="" />
+            <img :src="serverPath + '/' + footer" alt="" />
           </div>
-          <button
-            class="btn btn-outline-info mt-4 float-right"
-            @click="download"
-          >
-            Descargar PDF
-          </button>
         </div>
       </div>
     </div>
@@ -31,7 +26,7 @@
 </template>
 
 <script>
-import { mapState, mapActions } from "vuex";
+import { mapState } from "vuex";
 import DecoupledEditor from "@ckeditor/ckeditor5-build-decoupled-document";
 import serverConfig from "../../services/config";
 
@@ -48,6 +43,14 @@ export default {
       required: false,
       default: false
     },
+    header:{
+      type: String,
+      required: false 
+    },
+    footer:{
+      type: String,
+      required: false 
+    }
   },
   data() {
     return {
@@ -69,19 +72,6 @@ export default {
     ...mapState("modProcessEmployee", ["process"]),
   },
   methods: {
-    ...mapActions("modProcessEmployee", ["actGeneratePDF"]),
-    async download() {
-      let response = await this.actGeneratePDF({
-        text: this.value.template,
-      });
-      if (response.data.file) {
-        window.open(
-          this.serverPath +
-            "/api/v1/proceReports/file/download?file=" +
-            response.data.file
-        );
-      }
-    },
     onReady(editor) {
       const toolbarContainer = document.querySelector(
         ".document-editor__toolbar"
@@ -89,6 +79,9 @@ export default {
       toolbarContainer.appendChild(editor.ui.view.toolbar.element);
       //console.log(Array.from( editor.ui.componentFactory.names()));
     },
+    clearPlaceholder(){
+      this.value = this.value.includes("Escribe aquí tu reporte…") ? "" : this.value;
+    }
   },
 };
 </script>

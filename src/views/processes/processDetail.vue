@@ -345,14 +345,15 @@
                                     {{ employee.core_employee.site.name }}
                                   </td>
                                   <td>
+                                    {{ employee.general_state.value }}
                                     <a
-                                      class="link"
+                                      class="link-action mx-2"
                                       @click="
                                         redirectToProcess(report.id, employee)
                                       "
-                                      ><span class="icon icon-table mx-1"></span
-                                      >{{ employee.general_state.value }}</a
+                                      >{{employee.general_state.id === 21 ? "Iniciar": "Ver"}}</a
                                     >
+                                    
                                   </td>
                                 </tr>
                               </tbody>
@@ -709,9 +710,12 @@ input[type="file"] {
   color: #816208;
 }
 
-.link {
+.link-action {
   cursor: pointer;
+  text-decoration: underline;
+  color: #779B49;
 }
+
 .link-history {
   text-decoration: underline;
   font-weight: bold;

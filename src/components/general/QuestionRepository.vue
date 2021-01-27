@@ -59,7 +59,7 @@
                   :class="{ 'btn-active': question.enabled }"
                   @click="changeState(question.id)"
                 >
-                  <span class="icon icon-anadir mx-2"></span>Anadir
+                  <span class="icon icon-anadir mx-2"></span>{{question.enabled ? "Añadida" : "Añadir"}}
                 </button>
               </div>
             </li>
