@@ -401,10 +401,9 @@
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
                   <b-button class="bg-btn" block v-b-toggle.accordion-2>
-                    <span class="mx-4" v-if="user.core_role_id != '2'"></span>
                     <span
-                      class="icon icon-circle-check mx-4 icon-orange"
-                      v-else-if="
+                      class="icon icon-circle-clock mx-4 icon-orange"
+                      v-if="
                         employee.proce_citations[
                           employee.proce_citations.length - 1
                         ].evidence == null
