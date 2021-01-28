@@ -2701,6 +2701,8 @@ export default {
     async download() {
       let response = await this.actGeneratePDF({
         text: this.process.template,
+        header: this.employee.core_employee.society.header_img,
+        footer: this.employee.core_employee.society.footer_img
       });
       if (response.data.file) {
         window.open(
