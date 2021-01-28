@@ -5,7 +5,7 @@
         <div class="document-editor__toolbar"></div>
         <div class="document-editor__editable-container">
           <div class="header">
-            <img :src="serverPath + '/' + header" alt="" />
+            <img :src="serverPath + header" alt="" />
           </div>
           <ckeditor
             :editor="editor"
@@ -17,7 +17,7 @@
           ></ckeditor>
 
           <div class="footer">
-            <img :src="serverPath + '/' + footer" alt="" />
+            <img :src="serverPath + footer" alt="" />
           </div>
         </div>
       </div>

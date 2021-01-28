@@ -42,9 +42,9 @@
                 <span
                   v-if="
                     item.id !=
-                    employee.core_employee.labor_unions[
-                      employee.core_employee.labor_unions.length - 1
-                    ].id
+                      employee.core_employee.labor_unions[
+                        employee.core_employee.labor_unions.length - 1
+                      ].id
                   "
                 >
                   |
@@ -113,7 +113,7 @@
           <div
             v-if="
               process.status == 2 &&
-              (user.core_role_id == '2' || user.core_role_id == '4')
+                (user.core_role_id == '2' || user.core_role_id == '4')
             "
             class="mb-4"
           >
@@ -129,7 +129,7 @@
                       class="icon icon-circle-clock mx-4 icon-orange"
                       v-else-if="
                         employee.proce_citations.length == 0 ||
-                        citation.reschedule == true
+                          citation.reschedule == true
                       "
                     ></span>
                     <span
@@ -155,7 +155,7 @@
                               v-if="
                                 (employee.proce_citations.length != 0 ||
                                   user.core_role_id != '2') &&
-                                citation.reschedule == false
+                                  citation.reschedule == false
                               "
                             >
                               <u>{{
@@ -217,7 +217,7 @@
                               v-if="
                                 (employee.proce_citations.length != 0 ||
                                   user.core_role_id != '2') &&
-                                citation.reschedule == false
+                                  citation.reschedule == false
                               "
                             >
                               <u>{{
@@ -259,7 +259,7 @@
                               v-if="
                                 (employee.proce_citations.length != 0 ||
                                   user.core_role_id != '2') &&
-                                citation.reschedule == false
+                                  citation.reschedule == false
                               "
                             >
                               <u>{{
@@ -286,7 +286,7 @@
                               employee.proce_citations[
                                 employee.proce_citations.length - 1
                               ].reschedule != null ||
-                              citation.reschedule == true
+                                citation.reschedule == true
                             "
                           >
                             Soporte
@@ -297,7 +297,7 @@
                               employee.proce_citations[
                                 employee.proce_citations.length - 1
                               ].reschedule != null ||
-                              citation.reschedule == true
+                                citation.reschedule == true
                             "
                           ></td>
                           <td
@@ -306,13 +306,13 @@
                               employee.proce_citations[
                                 employee.proce_citations.length - 1
                               ].reschedule != null ||
-                              citation.reschedule == true
+                                citation.reschedule == true
                             "
                           >
                             <div
                               v-if="
                                 employee.proce_state_id <= 2 &&
-                                citation.reschedule == true
+                                  citation.reschedule == true
                               "
                             >
                               <label class="mr-5 input-file">
@@ -352,7 +352,7 @@
                         <tr
                           v-if="
                             user.core_role_id == '2' &&
-                            employee.proce_diligences.length == 0
+                              employee.proce_diligences.length == 0
                           "
                         >
                           <td colspan="3" class="text-center">
@@ -362,7 +362,7 @@
                               class="btn-save"
                               v-if="
                                 employee.proce_citations.length > 0 &&
-                                citation.reschedule == false
+                                  citation.reschedule == false
                               "
                             >
                               + Nueva citación
@@ -478,8 +478,8 @@
                                           v-if="item.evidence != null"
                                           :href="
                                             serverPath +
-                                            '/api/v1/proceReports/file/download?file=' +
-                                            item.evidence
+                                              '/api/v1/proceReports/file/download?file=' +
+                                              item.evidence
                                           "
                                         >
                                           <u>
@@ -493,7 +493,7 @@
                                           class="mr-4 input-file text-center"
                                           v-if="
                                             employee.proce_diligences.length ==
-                                            0
+                                              0
                                           "
                                         >
                                           <u>
@@ -525,8 +525,8 @@
                                           @click="citationCancel(item.id)"
                                           v-if="
                                             item.state != 33 &&
-                                            employee.proce_diligences.length ==
-                                              0
+                                              employee.proce_diligences
+                                                .length == 0
                                           "
                                         >
                                           <span
@@ -653,8 +653,8 @@
                                         <a
                                           :href="
                                             serverPath +
-                                            '/api/v1/proceReports/file/download?file=' +
-                                            item.evidence
+                                              '/api/v1/proceReports/file/download?file=' +
+                                              item.evidence
                                           "
                                         >
                                           <u>{{ item.evidence_name }}</u>
@@ -735,7 +735,7 @@
                             <div
                               v-if="
                                 user.core_role_id == '2' &&
-                                employee.proce_penalties_evidence.length == 0
+                                  employee.proce_penalties_evidence.length == 0
                               "
                             >
                               <label
@@ -884,8 +884,8 @@
                                         <a
                                           :href="
                                             serverPath +
-                                            '/api/v1/proceReports/file/download?file=' +
-                                            item.file
+                                              '/api/v1/proceReports/file/download?file=' +
+                                              item.file
                                           "
                                         >
                                           <u>{{ item.name }}</u>
@@ -938,8 +938,8 @@
                 class="mb-4"
                 v-if="
                   process.status == 4 ||
-                  process.status == 5 ||
-                  (process.status == 8 && employee.appeal != null)
+                    process.status == 5 ||
+                    (process.status == 8 && employee.appeal != null)
                 "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
@@ -973,7 +973,7 @@
                               v-if="
                                 (user.core_role_id != '2' &&
                                   user.core_role_id != '4') ||
-                                process.status == 8
+                                  process.status == 8
                               "
                             >
                               <table
@@ -1029,7 +1029,7 @@
                               <div
                                 v-if="
                                   user.core_role_id == '2' ||
-                                  user.core_role_id == '4'
+                                    user.core_role_id == '4'
                                 "
                               >
                                 <div class="border-gray">
@@ -1042,8 +1042,8 @@
                                         <a
                                           :href="
                                             serverPath +
-                                            '/api/v1/proceReports/file/download?file=' +
-                                            employee.appeal
+                                              '/api/v1/proceReports/file/download?file=' +
+                                              employee.appeal
                                           "
                                         >
                                           <u>{{ employee.appeal_name }}</u>
@@ -1097,7 +1097,7 @@
                 class="mb-4"
                 v-if="
                   (process.status == 4 || process.status == 5) &&
-                  employee.appeal != null
+                    employee.appeal != null
                 "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
@@ -1129,7 +1129,7 @@
                             <div
                               v-if="
                                 user.core_role_id == '2' &&
-                                employee.appeal_response == null
+                                  employee.appeal_response == null
                               "
                             >
                               <label
@@ -1175,7 +1175,7 @@
                 v-if="
                   ((process.status == 4 || process.status == 5) &&
                     employee.appeal != null) ||
-                  (process.status == 8 && employee.appeal_response != null)
+                    (process.status == 8 && employee.appeal_response != null)
                 "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
@@ -1206,7 +1206,7 @@
                               v-if="
                                 (user.core_role_id != '2' &&
                                   user.core_role_id != '4') ||
-                                process.status == 8
+                                  process.status == 8
                               "
                             >
                               <table
@@ -1228,8 +1228,8 @@
                                       <a
                                         :href="
                                           serverPath +
-                                          '/api/v1/proceReports/file/download?file=' +
-                                          employee.appeal_response
+                                            '/api/v1/proceReports/file/download?file=' +
+                                            employee.appeal_response
                                         "
                                       >
                                         <span
@@ -1268,7 +1268,7 @@
                               <div
                                 v-if="
                                   user.core_role_id == '2' ||
-                                  user.core_role_id == '4'
+                                    user.core_role_id == '4'
                                 "
                               >
                                 <div class="border-gray">
@@ -1283,8 +1283,8 @@
                                         <a
                                           :href="
                                             serverPath +
-                                            '/api/v1/proceReports/file/download?file=' +
-                                            employee.appeal_response
+                                              '/api/v1/proceReports/file/download?file=' +
+                                              employee.appeal_response
                                           "
                                         >
                                           <u>{{
@@ -1338,7 +1338,7 @@
                 class="mb-4"
                 v-if="
                   process.status == 6 ||
-                  (process.status == 8 && employee.review != null)
+                    (process.status == 8 && employee.review != null)
                 "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
@@ -1369,7 +1369,7 @@
                               v-if="
                                 (user.core_role_id != '2' &&
                                   user.core_role_id != '4') ||
-                                process.status == 8
+                                  process.status == 8
                               "
                             >
                               <table
@@ -1391,8 +1391,8 @@
                                       <a
                                         :href="
                                           serverPath +
-                                          '/api/v1/proceReports/file/download?file=' +
-                                          employee.review
+                                            '/api/v1/proceReports/file/download?file=' +
+                                            employee.review
                                         "
                                       >
                                         <span
@@ -1431,7 +1431,7 @@
                               <div
                                 v-if="
                                   user.core_role_id == '2' ||
-                                  user.core_role_id == '4'
+                                    user.core_role_id == '4'
                                 "
                               >
                                 <div class="border-gray">
@@ -1444,8 +1444,8 @@
                                         <a
                                           :href="
                                             serverPath +
-                                            '/api/v1/proceReports/file/download?file=' +
-                                            employee.review
+                                              '/api/v1/proceReports/file/download?file=' +
+                                              employee.review
                                           "
                                         >
                                           <u>{{ employee.review_name }}</u>
@@ -1528,7 +1528,7 @@
                             <div
                               v-if="
                                 user.core_role_id == '2' &&
-                                employee.review_response == null
+                                  employee.review_response == null
                               "
                             >
                               <label
@@ -1573,7 +1573,7 @@
                 class="mb-4"
                 v-if="
                   (process.status == 6 && employee.review != null) ||
-                  (process.status == 8 && employee.review_response != null)
+                    (process.status == 8 && employee.review_response != null)
                 "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
@@ -1604,7 +1604,7 @@
                               v-if="
                                 (user.core_role_id != '2' &&
                                   user.core_role_id != '4') ||
-                                process.status == 8
+                                  process.status == 8
                               "
                             >
                               <table
@@ -1626,8 +1626,8 @@
                                       <a
                                         :href="
                                           serverPath +
-                                          '/api/v1/proceReports/file/download?file=' +
-                                          employee.review_response
+                                            '/api/v1/proceReports/file/download?file=' +
+                                            employee.review_response
                                         "
                                       >
                                         <span
@@ -1666,7 +1666,7 @@
                               <div
                                 v-if="
                                   user.core_role_id == '2' ||
-                                  user.core_role_id == '4'
+                                    user.core_role_id == '4'
                                 "
                               >
                                 <div class="border-gray">
@@ -1681,8 +1681,8 @@
                                         <a
                                           :href="
                                             serverPath +
-                                            '/api/v1/proceReports/file/download?file=' +
-                                            employee.review_response
+                                              '/api/v1/proceReports/file/download?file=' +
+                                              employee.review_response
                                           "
                                         >
                                           <u>{{
@@ -1732,7 +1732,7 @@
                 class="mb-4"
                 v-if="
                   process.status == 7 ||
-                  (process.status == 8 && employee.closure != null)
+                    (process.status == 8 && employee.closure != null)
                 "
               >
                 <b-card-header header-tag="header" class="p-0" role="tab">
@@ -1783,8 +1783,8 @@
                                       <a
                                         :href="
                                           serverPath +
-                                          '/api/v1/proceReports/file/download?file=' +
-                                          employee.closure
+                                            '/api/v1/proceReports/file/download?file=' +
+                                            employee.closure
                                         "
                                       >
                                         <span
@@ -1831,8 +1831,8 @@
                                         <a
                                           :href="
                                             serverPath +
-                                            '/api/v1/proceReports/file/download?file=' +
-                                            employee.closure
+                                              '/api/v1/proceReports/file/download?file=' +
+                                              employee.closure
                                           "
                                         >
                                           <u>{{ employee.closure_name }}</u>
@@ -1962,7 +1962,7 @@
                                       <span
                                         v-if="
                                           lcomment.core_employee.core_role.id !=
-                                          '4'
+                                            '4'
                                         "
                                       >
                                         {{ lcomment.core_employee.name }}
@@ -1975,7 +1975,7 @@
                                       <span
                                         v-if="
                                           lcomment.core_employee.core_role.id !=
-                                          '4'
+                                            '4'
                                         "
                                       >
                                         {{ lcomment.created_at }}
@@ -1986,6 +1986,7 @@
                                     </td>
                                   </tr>
                                 </table>
+
                                 <div
                                   class="dropdown-comment text-dark-gray mt-2"
                                 >
@@ -2023,7 +2024,12 @@
               </label>
             </div>
           </div>
-          <Editor v-model="process.template"></Editor>
+          <Editor
+            v-model="process.template"
+            :disabled="editorDisabled"
+            :header="employee.core_employee.society.header_img"
+            :footer="employee.core_employee.society.header_img"
+          ></Editor>
           <div class="d-flex flex-row justify-content-center">
             <button class="btn btn-outline-info mx-2" @click="saveLetter()">
               Guardar
@@ -2110,9 +2116,9 @@ export default {
   async beforeMount() {
     this.id = this.$route.params.id;
     this.reportId = this.$route.params.report;
+    await this.actGetPenalties();
     await this.actGetReport(this.reportId);
     await this.actGetEmployee(this.id);
-    this.actGetPenalties();
     await this.calendarDaysOfState();
 
     let date = new Date();
@@ -2155,6 +2161,11 @@ export default {
       }
       return null;
     },
+    editorDisabled() {
+      return this.employee.proce_state_id === 4 && this.user.core_role_id !== 4
+        ? true
+        : false;
+    },
   },
   watch: {
     employee() {
@@ -2166,11 +2177,14 @@ export default {
         this.employee.letter_diligence
       ) {
         this.process.template = this.employee.letter_diligence;
-      } else if (
-        this.employee.proce_state_id === 3 &&
-        this.employee.letter_penalty
-      ) {
-        this.process.template = this.employee.letter_penalty;
+      } else if (this.employee.proce_state_id === 3) {
+        if (this.employee.letter_penalty) {
+          this.process.template = this.employee.letter_penalty;
+        } else {
+          this.process.template = this.penalties.find(
+            (penalty) => penalty.id === this.employee.proce_penalty_id
+          ).template;
+        }
       } else if (
         this.employee.proce_state_id === 4 &&
         this.employee.letter_resource
@@ -2202,7 +2216,7 @@ export default {
 
       //actualizar variables template
 
-      if (this.employee.proce_state_id === 1) {
+      if (this.employee.proce_state_id === 1 || this.employee.proce_state_id === 3) {
         let date = new Intl.DateTimeFormat("es", {
           day: "2-digit",
           month: "long",
@@ -2415,13 +2429,15 @@ export default {
       });
     },
     laborRelationsAdd() {
-      if (document.querySelector("#laborRelations").checked) {
-        this.actAddLaborRelations({
-          proce_state_id: this.employee.proce_state_id,
-          proce_employee_id: this.employee.id,
-        });
-      } else {
-        document.querySelector("#laborRelations").checked = true;
+      if (document.querySelector("#laborRelations")) {
+        if (document.querySelector("#laborRelations").checked) {
+          this.actAddLaborRelations({
+            proce_state_id: this.employee.proce_state_id,
+            proce_employee_id: this.employee.id,
+          });
+        } else {
+          document.querySelector("#laborRelations").checked = true;
+        }
       }
     },
     laborRelationsCommentAdd() {
@@ -2476,7 +2492,10 @@ export default {
         penalty.labor_relations == 1 &&
         this.employee.proce_penalties_evidence.length == 0
       ) {
-        if (this.laborRelation == null) {
+        if (
+          this.laborRelation == null &&
+          document.querySelector("#laborRelations")
+        ) {
           document.querySelector("#laborRelations").checked = true;
         }
         this.laborRelationsAdd();
