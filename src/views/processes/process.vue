@@ -2027,7 +2027,7 @@
             v-model="process.template"
             :disabled="editorDisabled"
             :header="employee.core_employee.society.header_img"
-            :footer="employee.core_employee.society.header_img"
+            :footer="employee.core_employee.society.footer_img"
           ></Editor>
           <div class="d-flex flex-row justify-content-center">
             <button class="btn btn-outline-info mx-2" @click="saveLetter()">
