@@ -438,7 +438,7 @@ export default {
     };
   },
   beforeMount() {
-    let data     = [];
+    let data = [];
     data = {
             'type': this.oneDay,
             'range_init': this.fechaIni,
@@ -641,10 +641,10 @@ export default {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')
       if(row.status.text != 'Cancelado'){
-        if(this.user.core_role_id === 1){ // Rol Solicitante
+        if(this.user.core_role_id === 2 || this.user.core_role_id === 1){ // Rol Solicitante y BP
           this.$router.push({ path: '/consulrequest/'+row.id })
         }
-        if(this.user.core_role_id === 2 || this.user.core_role_id === 7 || this.user.core_role_id === 4){ // Rol RRLL Tiquetes
+        if(this.user.core_role_id === 7 || this.user.core_role_id === 4){ // Rol RRLL Tiquetes
           this.$router.push({ path: '/approverTks/'+row.id })
         }
         if(this.user.core_role_id === 3){ // Rol aprobador solicitud

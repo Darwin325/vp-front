@@ -143,7 +143,7 @@
                                       v-model="horaRegreso" placeholder="00:00pm - 00:0pm" class="form-control" id="">
                                     </div>
                                   </div>
-                                  <div class="row">
+                                  <div class="row" v-if="this.user.core_role_id == 1">
                                     <div class="col-12">
                                       <p class="mb-md-0" align="center">
                                         <button 
@@ -291,7 +291,7 @@
                             </b-card-body>
                           </b-collapse>
                         </b-card>
-                        <div class="row" v-show="this.statusRequest != 'canceled' && this.statusRequest != 'closed' && this.flagStatus == 0">
+                        <div class="row" v-show="this.statusRequest != 'canceled' && this.statusRequest != 'closed' && this.flagStatus == 0 && this.user.core_role_id == 1">
                           <div class="col-6 pt-5" align="center" v-if="this.statusRequest === 'review'">
                             <button type="button" class="btn btn-block btn-red-1" v-on:click="cancelRequest()">                            
                               Cancelar Permiso
