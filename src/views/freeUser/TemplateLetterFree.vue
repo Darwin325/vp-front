@@ -110,14 +110,14 @@
               <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
-                      <td><b class="p1">ID Sharp</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td>
+                      <td><b class="p1">ID HCM</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td>
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
                     <tr v-if="colaborador.approvalString">
                       
                       <td>
-                        {{colaborador.core_employee.sharp_id}}
+                        {{colaborador.core_employee.hcm_id}}
                       </td>
                       
                       <td>
@@ -134,13 +134,13 @@
                 <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
-                      <td><b class="p1">ID Sharp</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Motivo</b></td>
+                      <td><b class="p1">ID HCM</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Motivo</b></td>
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
                     <tr v-if="colaborador.rejectedString">
                       <td>
-                        {{colaborador.core_employee.sharp_id}}
+                        {{colaborador.core_employee.hcm_id}}
                       </td>                      
                       <td>
                         {{colaborador.core_employee.name}}
