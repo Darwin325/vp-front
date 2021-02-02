@@ -57,7 +57,7 @@
                         </tr>
                         <tr>
                           <td class="td4">
-                            <a :href="serverPath+'/LicensesByBpExport/'" target="_self">
+                            <a :href="serverPath+'/LicensesByBpExport'" target="_self">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por BP</u>
                             </a><br>
