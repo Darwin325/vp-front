@@ -465,5 +465,9 @@ export default {
   validateUserFrm: async (idDP,idForum,params) => {
     return await AxiosPermisos.post(uri.validateUserFrmUri+"/"+idDP+"/"+idForum, true, params);
   },
+
+  /*downloadFile: async (link) => {
+    return await AxiosPermisos.get2(link, false, {responseType:"blob"});
+  },*/
    
 }

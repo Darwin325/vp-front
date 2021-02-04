@@ -57,5 +57,14 @@ export default {
         
         return true;
     },
+
+    /*actDownloadFile: async ({
+      commit
+      }, link) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.downloadFile(link);
+        commit('setLoading', false);
+        return response;
+    },*/ 
   },
 }
