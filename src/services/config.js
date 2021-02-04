@@ -1,5 +1,6 @@
 const beerOffice = process.env.VUE_APP_URL_API;
 
+
 export default {
     permisosURL: permisos,
     permisosApi: permisos + '/api/v1',
