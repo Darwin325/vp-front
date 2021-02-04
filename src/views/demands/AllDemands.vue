@@ -57,19 +57,23 @@
                         </tr>
                         <tr>
                           <td class="td4">
-                            <a :href="serverPath+'/LicensesByBpExport'" target="_self">
+                            <a :href="serverPath+'/LicensesByBpExport'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por BP</u>
                             </a><br>
-                            <a :href="serverPath+'/licensesExport/'" target="_self">
+                            <!--a href="#" @click="downloadFile(serverPath+'/LicensesByBpExport')">
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte por BP</u>
+                            </a><br-->
+                            <a :href="serverPath+'/licensesExport/'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por solicitudes</u>
                             </a><br>
-                            <a :href="serverPath+'/licensesEmployeesExport/'" target="_self">
+                            <a :href="serverPath+'/licensesEmployeesExport/'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por colaboradores</u>
                             </a><br>
-                            <a :href="serverPath+'/AllLicensesExport/'" target="_self">
+                            <a :href="serverPath+'/AllLicensesExport/'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte total</u>
                             </a>
@@ -206,7 +210,7 @@
               </template>
             </datatable>
             <div class="col-12 col-md-6 cont-pagination">
-              <datatable-pager v-model="datatable.page" type="short" :per-page="per_page"></datatable-pager>
+              <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager>
             </div>
 
             <div class="cont-no-data" v-show="datatable.rows.length <= 0">
@@ -253,7 +257,7 @@
               </template>
             </datatable>
             <div class="col-12 col-md-6 cont-pagination">
-              <datatable-pager v-model="datatableDP.page" type="short" :per-page="per_page"></datatable-pager>
+              <datatable-pager v-model="datatableDP.page" type="short" :per-page="datatable.perPage"></datatable-pager>
             </div>
 
             <div class="cont-no-data" v-show="datatableDP.rows.length <= 0">
@@ -487,6 +491,7 @@ export default {
     ...mapActions("modDemands", [
       //"actGetLicenses",
       "actGetfilterAdv",
+      //"actDownloadFile"
     ]),
     ...mapActions("modSettle", [     
       "actGetRightPetition"
@@ -655,6 +660,22 @@ export default {
           this.$router.push({ path: '/approverSol/'+row.id })
         }
       }
+    },
+
+    downloadFile(link){
+      //alert(link);
+      this.actDownloadFile(link).then((response)=>{
+        //alert(response);
+        this.file = response;
+
+        const link = document.createElement('a');
+        link.href = window.URL.createObjectURL(
+            new Blob([this.file],{type: 'application/xlsx'})
+        );
+        link.setAttribute('download', 'reporte.xlsx');
+        document.body.appendChild(link);
+        link.click();
+      });
     },
 
     funcion2(row) {
