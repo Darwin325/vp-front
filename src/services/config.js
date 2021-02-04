@@ -1,6 +1,4 @@
-const permisos = 'http://permisos-sindicalesdev.52.248.91.44.nip.io';
-//const permisos = 'http://c34a286b5f88.ngrok.io';
-//const permisos = 'http://localhost:8000';
+const beerOffice = process.env.VUE_APP_URL_API;
 
 export default {
     permisosURL: permisos,
