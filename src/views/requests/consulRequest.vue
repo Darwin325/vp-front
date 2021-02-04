@@ -297,11 +297,11 @@
                               Cancelar Permiso
                             </button>
                           </div>
-                          <div class="col-6 pt-5" align="center" v-else-if="this.statusRequest === 'pending'">
+                          <!--div class="col-6 pt-5" align="center" v-else-if="this.statusRequest === 'pending'">
                             <button type="button" class="btn btn-block btn-white-1" v-on:click="validationRequest()">                            
                               Solicitar revision
                             </button>
-                          </div>
+                          </div-->
                           <div class="col-6 pt-5" align="center" v-if="this.flagStatus == 0">
                             <button type="button" class="btn btn-block btn-darkgreen-1" v-on:click="validation()">
                               <img class="img1" src="@/assets/images/icons/saveWhite.svg">
