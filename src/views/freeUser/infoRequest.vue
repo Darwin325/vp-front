@@ -129,7 +129,7 @@
                         >
                       </p>
                       <p class="title-3 text-left">
-                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id+'/'+this.$route.params.idUser" target="_blank">
+                        <a :href="serverPath+'/approvalPDF/'+this.$route.params.id+'/'+this.society" target="_blank">
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>|                        
@@ -267,6 +267,7 @@ export default {
       validationEmail: false,
       validationSendEmail: false,
       modalsLocal: [],
+      society: '',
     };
   },
   beforeMount() {
@@ -293,6 +294,8 @@ export default {
                     this.sharp_id = this.requestFree.data.license_employees[i].core_employee.sharp_id;
                   }
                 }
+                this.society = this.requestFree.data.society.name.id;
+
                 }).catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
