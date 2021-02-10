@@ -92,6 +92,7 @@
                 </div>
               </div>
             </b-tab>
+
             <b-tab title="Respuesta" active>                   
               <div v-if="this.flagStatus > 0">
                 <b-alert show variant="danger">
@@ -99,9 +100,27 @@
                 </b-alert>
               </div>
               <div v-else class="row layout-content container-fluid d-flex">
+                <div class="col-12 text-center">
+                  <span v-for="society in societiesLicense" :key="society.id">
+                    <div class="form-check form-check-inline">
+                      <p class="p3">
+                        <input type="radio" 
+                          v-model="societySelected"
+                          :value="society.id"
+                          v-on:change="loadImgs"
+                          name="sociedad"
+                          class="form-check-input" 
+                          :id="society.id">
+                        <label class="form-check-label" :for="society.id">
+                          {{society.name}}
+                        </label>
+                      </p>
+                    </div>
+                  </span>
+                </div>
                 <div class="col-12">
                   <img align="center" width="475" height="100" 
-                  :src="serverPath+'/'+this.bpSociety.header_img" alt="">
+                  :src="serverPath+this.bpSociety.header_img" alt="">
                 </div>
                 <p class="p3"><br>
                 {{this.bpCity.name}}, {{dateString}} <br>
@@ -122,7 +141,7 @@
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
-                    <tr v-if="colaborador.approvalString">
+                    <tr v-if="colaborador.approvalString && colaborador.core_employee.society.id == societySelected">
                       
                       <td>
                         {{colaborador.core_employee.hcm_id}}
@@ -151,7 +170,7 @@
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
-                    <tr v-if="colaborador.rejectedString">                      
+                    <tr v-if="colaborador.rejectedString && colaborador.core_employee.society.id == societySelected">                      
                       <td>
                         {{colaborador.core_employee.hcm_id}}
                       </td>                      
@@ -192,7 +211,7 @@
               <div class="row">
                 <div class="col-12">
                   <img align="center" width="475" height="100" 
-                  :src="serverPath+'/'+this.bpSociety.footer_img"
+                  :src="serverPath+this.bpSociety.footer_img"
                   @error="imageLoadError"
                   >
                 </div>
@@ -204,7 +223,7 @@
                 <a :href="serverPath+'/licensePDF/'+id" target="_blank" style="text-decoration: underline;">
                   Permiso
                 </a> - 
-                <a :href="serverPath+'/approvalPDF/'+id+'/0'" target="_blank" style="text-decoration: underline;">
+                <a :href="serverPath+'/approvalPDF/'+id+'/'+societySelected" target="_blank" style="text-decoration: underline;">
                   Respuesta
                 </a>
               </li>
@@ -269,34 +288,37 @@ export default {
       ciudadActividad: '',
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
+      societiesLicense: [],
+      societySelected: '',
     };
   },
   beforeMount() {
     this.actGetRequest(this.$route.params.id).then(() =>{
-                  this.flagStatus = this.validateState();
-                  this.fechaSol = this.request.data.license.created_at.substring(0,10);
-                  this.bp = this.request.data.license.bp_name;
-                  this.fechaIni = this.request.data.license.startDate;
-                  this.fechaFin = this.request.data.license.endDate;
-                  this.motivoPermiso = this.request.data.license.reason;
-                  this.colaboradores = this.request.data.license.license_employees;
-                  this.infoAdicional = this.request.data.license.additionalInfo;
-                  this.template.data = (this.request.data.license.template) ? this.request.data.license.template : [];
-                  this.petitioner = this.request.data.license.petitioner;
-                  this.bpSociety = this.request.data.license.petitioner_society;
-                  this.bpCity = this.request.data.license.bp_city;
-                  this.laborUnion = this.request.data.license.labor_union;
-                  this.tiquetes = this.request.data.license.tickets;
-                  this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination_city_name;
-                  this.solStatus = this.request.data.license.status;
-                  this.firmaBP = this.request.data.license.bp_signature;
-                  this.loadInfoDates();
-                    
-                }).catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "No se pudo conectar al servicio: "+response;
-                });
+        this.flagStatus = this.validateState();
+        this.fechaSol = this.request.data.license.created_at.substring(0,10);
+        this.bp = this.request.data.license.bp_name;
+        this.fechaIni = this.request.data.license.startDate;
+        this.fechaFin = this.request.data.license.endDate;
+        this.motivoPermiso = this.request.data.license.reason;
+        this.colaboradores = this.request.data.license.license_employees;
+        this.infoAdicional = this.request.data.license.additionalInfo;
+        this.template.data = (this.request.data.license.template) ? this.request.data.license.template : [];
+        this.petitioner = this.request.data.license.petitioner;
+        this.bpSociety = this.request.data.license.petitioner_society;
+        this.bpCity = this.request.data.license.bp_city;
+        this.laborUnion = this.request.data.license.labor_union;
+        this.tiquetes = this.request.data.license.tickets;
+        this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination_city_name;
+        this.solStatus = this.request.data.license.status;
+        this.firmaBP = this.request.data.license.bp_signature;
+        this.loadInfoDates();
+        this.findSocieties();
+          
+      }).catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: "+response;
+      });
   
   }, 
   computed: {
@@ -360,6 +382,37 @@ export default {
           });          
         }
       }
+    },
+
+    findSocieties(){      
+      this.request.data.license.license_employees.forEach(row => {
+        this.societiesLicense.push({
+          'id': row.core_employee.society.id,
+          'name': row.core_employee.society.name,
+          'header': row.core_employee.society.header_img,
+          'footer': row.core_employee.society.footer_img,
+        })
+      });
+
+      const uniqueArray = this.societiesLicense.filter((r, index) => {
+        const _r = JSON.stringify(r);
+        return index === this.societiesLicense.findIndex(obj => {
+          return JSON.stringify(obj) === _r;
+        });
+      });
+
+      this.societiesLicense = uniqueArray;
+      this.societySelected = this.societiesLicense[0].id;
+      this.loadImgs();
+    },
+
+    loadImgs(){
+      this.societiesLicense.forEach(r => {
+        if(r.id == this.societySelected){
+          this.bpSociety.header_img = r.header;
+          this.bpSociety.footer_img = r.footer;
+        }
+      });
     },
     
     imageLoadError(event) {
