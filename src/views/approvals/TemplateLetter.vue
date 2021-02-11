@@ -42,9 +42,12 @@
                     </b>                    
                     <span v-show="tiquetes">
                       <br><br>
-                      De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.ciudadActividad}}.</b>                      
+                      De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes.
                     </span>
-                    <br><br>
+                    <br>
+                    Ciudad de la actividad: <b class="p1">{{this.ciudadActividad}}</b>.
+                    <br>
+                    <br>
                     {{template.data.legal_context}}<br><br>
                     <b class="p1">{{infoAdicional}}</b><br><br>
                     Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 

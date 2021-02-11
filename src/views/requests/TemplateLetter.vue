@@ -29,7 +29,7 @@
                 ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> 
                 <span v-show="unDiaPermiso"> entre las horas {{horaIni}} a {{horaFin}} (Formato 24H),</span>
                 con motivo de <b class="p1"> {{motivoPermiso}} </b> solicitamos los permisos sindicales correspondientes para 
-                los siguientes socios:<br><br>                
+                los siguientes socios:<br>
                 <b class="p1">
                   <span v-for="(colaborador, index) in colaboradores" :key="index">
                     <span v-if="colaborador && colaborador != null">
@@ -39,10 +39,14 @@
                 </b>
                 <br>
                 <span v-show="tiquetes">
-                  <br><br>
-                  De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.ciudadActividad}}.</b>
-                  <br><br>
-                </span>
+                  <br>
+                  De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes.
+                  <br>
+                </span>                
+                <br>
+                Ciudad de la actividad: <b class="p1">{{this.ciudadActividad}}</b>.
+                <br>
+                <br>
                 {{templateLetter.legal_context}}<br><br>
                 <b class="p1">{{infoAdicional}}</b><br><br>
                 Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
