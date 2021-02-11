@@ -37,8 +37,10 @@
                   </b>
                   <span v-show="this.template.tickets == 1">
                     <br><br>
-                    De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes hacia <b class="p1">{{this.template.license_employees[0].ticket.destination_city_name}}.</b>
+                    De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes.
                   </span>
+                  <br>
+                  Ciudad de la actividad: <b class="p1">{{this.template.license_employees[0].ticket.destination_city_name}}.</b>
                   <br><br>
                   {{this.template.legal_context}}<br><br>
                   <b class="p1">{{this.template.aditional_info}}</b><br><br>
@@ -91,7 +93,7 @@
             <div class="row layout-content container-fluid d-flex">
               <div class="col-12">
                   <img align="center" width="475" height="100" 
-                  :src="serverPath+'/'+this.bpSociety.name.header_img" 
+                  :src="serverPath+this.bpSociety.name.header_img" 
                   @error="imageLoadError"
                   alt="">
                 </div>
@@ -161,7 +163,7 @@
             <div class="row">
                 <div class="col-12">
                   <img align="center" width="475" height="100" 
-                  :src="serverPath+'/'+this.bpSociety.name.footer_img"
+                  :src="serverPath+this.bpSociety.name.footer_img"
                   @error="imageLoadError"
                   >
                 </div>
