@@ -1,20 +1,23 @@
 <template>
   <div class="component-editor">
     <div class="form-group row">
-      <div :class="fieldDivClass">
+      <div class="col-md-12">
         <div class="document-editor__toolbar"></div>
         <div class="document-editor__editable-container">
           <div class="header">
-            <img src="@/assets/images/demo/header-bavaria.png" alt="" />
+            <img :src="serverPath + header" alt="" />
           </div>
           <ckeditor
             :editor="editor"
             :config="editorConfig"
-            v-model="editorData"
+            v-model="value"
             @ready="onReady"
+            @focus="clearPlaceholder()"
+            :disabled="disabled"
           ></ckeditor>
+
           <div class="footer">
-            <img src="@/assets/images/demo/footer-bavaria.png" alt="" />
+            <img :src="serverPath + footer" alt="" />
           </div>
         </div>
       </div>
@@ -23,31 +26,51 @@
 </template>
 
 <script>
-//import { mapState, mapGetters, mapActions } from "vuex";
+import { mapState } from "vuex";
 import DecoupledEditor from "@ckeditor/ckeditor5-build-decoupled-document";
+import serverConfig from "../../services/config";
 
 export default {
   name: "Editor",
   components: {},
   props: {
-    fieldDivClass: {
+    value: {
       type: String,
-      required: false,
-      default: "col-md-12",
+      required: true,
     },
+    disabled: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    header:{
+      type: String,
+      required: false 
+    },
+    footer:{
+      type: String,
+      required: false 
+    }
   },
   data() {
     return {
+      serverPath: serverConfig.permisosURL,
       editor: DecoupledEditor,
-      editorData: '',
-        //'<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu reporte disciplinario…</i></span></p>',
       editorConfig: {
         removePlugins: ["Link", "BlockQuote", "ImageUpload", "MediaEmbed"],
       },
     };
   },
+  watch: {
+    value() {
+      this.$emit("input", this.value);
+    },
+  },
   mounted() {},
-  computed: {},
+  updated() {},
+  computed: {
+    ...mapState("modProcessEmployee", ["process"]),
+  },
   methods: {
     onReady(editor) {
       const toolbarContainer = document.querySelector(
@@ -56,6 +79,9 @@ export default {
       toolbarContainer.appendChild(editor.ui.view.toolbar.element);
       //console.log(Array.from( editor.ui.componentFactory.names()));
     },
+    clearPlaceholder(){
+      this.value = this.value.includes("Escribe aquí tu reporte…") ? "" : this.value;
+    }
   },
 };
 </script>
@@ -221,6 +247,18 @@ Preserve the relative scale, though. */
   font-family: Georgia, serif;
   margin-left: calc(2 * var(--ck-spacing-large));
   margin-right: calc(2 * var(--ck-spacing-large));
+}
+
+.btn-outline-info {
+  color: #1c3a4e !important;
+  border-color: #1c3a4e !important;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.btn-outline-info:hover {
+  background-color: #1c3a4e !important;
+  color: #fff !important;
 }
 
 /* Small devices (landscape phones, 576px and up) */

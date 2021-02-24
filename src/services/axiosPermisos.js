@@ -38,8 +38,8 @@ export default {
             .then(callback.success)
             .catch(callback.errorConn);
     },
-    delete: (uri, token, data) => {
-        const request = Axios.delete(config.permisosApi + uri, data, config.axiosConf(token));
+    delete: (uri, token) => {
+        const request = Axios.delete(config.permisosApi + uri, config.axiosConf(token));
         return request
             .then(callback.success)
             .catch(callback.errorConn);

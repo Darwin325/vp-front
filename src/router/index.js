@@ -27,26 +27,26 @@ import ConsulRequest from '../views/requests/consulRequest.vue'
 import AllDemands from '../views/demands/AllDemands.vue'
 
 /**
- * Dashboard 
+ * Dashboard
  */
 import Dashboard from '../views/dashboard/Dashboard.vue'
 import DashboardPermisos from '../views/dashboard/DashboardPermisos.vue'
 import DashboardDerechos from '../views/dashboard/DashboardDerechos.vue'
 
 /**
- * Letter 
+ * Letter
  */
 import EditLetter from '../views/editLetter/homeLetter.vue'
 import TemplateLetter from '../views/editLetter/TemplateLetter.vue'
 
 /**
- * Approval 
+ * Approval
  */
 import Approval from '../views/approvals/HomeApproval.vue'
 import Approver from '../views/approvals/approver.vue'
 
 /**
- * Free User 
+ * Free User
  */
 import FreeUser from '../views/freeUser/freeUser.vue'
 import InfoRequest from '../views/freeUser/infoRequest.vue'
@@ -135,8 +135,8 @@ const routes = [
     name: 'EmailRecovery',
     component: EmailRecovery
   },
-  
-  /** 
+
+  /**
    * On boarding
    */
   {
@@ -144,9 +144,9 @@ const routes = [
     name: 'HomeOnboarding',
     component: HomeOnboarding
   },
-   /**
-   * Requests
-   */
+  /**
+  * Requests
+  */
   {
     path: '/homerequest',
     name: 'HomeRequest',
@@ -192,10 +192,10 @@ const routes = [
     name: 'EditLetter',
     component: EditLetter
   },
-  {  
+  {
     path: '/templateletter',
     name: 'TemplateLetter',
-    component: TemplateLetter    
+    component: TemplateLetter
   },
 
   /**
@@ -230,10 +230,10 @@ const routes = [
     name: 'absenteeism',
     component: Absenteeism
   },
-  
-   /**
-   * Help
-   */
+
+  /**
+  * Help
+  */
   {
     path: '/help',
     name: 'help',
@@ -341,8 +341,42 @@ const routes = [
     name: 'allProcess',
     component: AllProcess
   },
+  /**
+   *
+   *
+   *
+   * DISCIPLINARY PROCESSES
+   *
+   *
+   *
+   */
+  {
+    path: '/homeProcesses',
+    name: 'homeProcesses',
+    component: HomeProcesses
+  },
+  {
+    path: '/process/:report/:id',
+    name: 'process',
+    component: Process
+  },
+  {
+    path: '/processDetail/:id',
+    name: 'processDetail',
+    component: ProcessDetail
+  },
+  {
+    path: '/processDashboard',
+    name: 'ProcessDashboard',
+    component: ProcessDashboard
+  },
+  {
+    path: '/allProcess',
+    name: 'allProcess',
+    component: AllProcess
+  },
 
-  /** 
+  /**
    * Test
    */
   {
