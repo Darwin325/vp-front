@@ -83,6 +83,23 @@ import listRP from '../views/responsibles/listRP.vue'
 import Forum from '../views/forum/forum.vue'
 import Informer from '../views/forum/informer.vue'
 
+/**
+ *
+ *
+ *
+ * DISCIPLINARY PROCESSES
+ *
+ *
+ *
+ */
+/**
+ * HOME
+ */
+import HomeProcesses from '../views/processes/homeProcesses.vue'
+import Process from '../views/processes/process.vue'
+import ProcessDetail from '../views/processes/processDetail.vue'
+import ProcessDashboard from '../views/processes/processDashboard.vue'
+import AllProcess from '../views/processes/allProcess.vue'
 
 /**
  * test
@@ -288,6 +305,41 @@ const routes = [
     path: '/informer/:email',
     name: 'informer',
     component: Informer
+  },
+
+  /**
+   *
+   *
+   *
+   * DISCIPLINARY PROCESSES
+   *
+   *
+   *
+   */
+  {
+    path: '/homeProcesses',
+    name: 'homeProcesses',
+    component: HomeProcesses
+  },
+  {
+    path: '/process/:report/:id',
+    name: 'process',
+    component: Process
+  },
+  {
+    path: '/processDetail/:id',
+    name: 'processDetail',
+    component: ProcessDetail
+  },
+  {
+    path: '/processDashboard',
+    name: 'ProcessDashboard',
+    component: ProcessDashboard
+  },
+  {
+    path: '/allProcess',
+    name: 'allProcess',
+    component: AllProcess
   },
 
   /** 

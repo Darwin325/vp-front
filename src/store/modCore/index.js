@@ -9,6 +9,8 @@ export default {
     loadingOn: '',
     profile: '',
     errorMsj: '',
+    userData: JSON.parse(localStorage.getItem('userData') || "{}"),
+    businessPartner: ''
   },
   getters: {
     getUser: state => {
@@ -27,6 +29,10 @@ export default {
       state.user = user;
       localStorage.setItem('user', JSON.stringify(state.user));
     },
+    setUserData: (state, user) => {
+      state.userData = user;
+      localStorage.setItem('userData', JSON.stringify(state.userData));
+    },
     setOnboarding: (state, onboarding) => {
       state.onboarding = onboarding;      
     },
@@ -36,20 +42,22 @@ export default {
     setProfile: (state, profile) => {
       state.profile = profile;
     },
+    setBP: (state, user) => {
+      state.businessPartner = user;
+    },
   },
   actions: {
-    /*actUser: async ({
+    actUser: async ({
       commit,
       state
     }) => {
       let response = await ApiPermisos.core_employee(state.user);
-      console.log("response actUser: "+JSON.stringify(response))
       if (response.error) {
-        commit('setUser', state.userDefault);
+        commit('setUserData', {});
       }
-      commit('setUser', response.data);
+      commit('setUserData', response.data);
       return response.data;
-    },*/
+    },
     
     actAuthLogin: async ({
       commit
@@ -167,6 +175,19 @@ export default {
         return response.error;
       }
       return response;
+    },
+
+    actBP: async ({
+      commit,
+      state
+    }) => {
+      let response = await ApiPermisos.core_employee_bp(state.userData);
+
+      if (response.error) {
+        commit('setBP', {});
+      }
+      commit('setBP', response.data);
+      return response.data;
     },
   },
 }

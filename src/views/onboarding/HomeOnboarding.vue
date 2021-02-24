@@ -85,6 +85,9 @@ export default {
       onboardingData: [],      
     };
   },
+  created() {
+    this.actUser();
+  },
   beforeMount() {      // this.user.core_role_id
     this.actGetOnboarding(this.user.core_role_id).then(() =>{
                    this.onboardingData = this.onboarding.data;
@@ -105,7 +108,7 @@ export default {
   },
 
   methods: {
-    ...mapActions("modCore", ["actGetOnboarding"]),
+    ...mapActions("modCore", ["actGetOnboarding", "actUser"]),
     
     onSlideStart() {
       this.sliding = true

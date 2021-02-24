@@ -7,9 +7,9 @@ import vSelect from 'vue-select' // Revisar para package.json vue-select@3.10.8
 import store from './store'
 import axios from 'axios'
 import VueAxios from 'vue-axios'
+import VueBootstrapTypeahead from 'vue-bootstrap-typeahead'
 //import VueCurrencyFilter from 'vue-currency-filter'
 //import VuePageTransition from 'vue-page-transition'
-
 import CKEditor from '@ckeditor/ckeditor5-vue2';
 
 //bootstrap , IconsPlugin
@@ -20,6 +20,9 @@ import { VuejsDatatableFactory } from 'vuejs-datatable';
 
 //Styles
 import '@/assets/scss/app.scss'
+
+//general css
+import "@/assets/css/general.css";
 
 //load axios
 Vue.use(VueAxios, axios)
@@ -40,6 +43,7 @@ Vue.use(VCalendar, {
 
 // Use searchable filter select
 Vue.component('v-select', vSelect)
+Vue.component('vue-bootstrap-typeahead', VueBootstrapTypeahead)
 
 new Vue({
   router,
