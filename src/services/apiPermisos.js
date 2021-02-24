@@ -2,7 +2,7 @@ import AxiosPermisos from './axiosPermisos'
 
 /* all URI to API */
 const uri = {  
-  //core_employee: '/coreEmployees',
+  core_employee: '/coreEmployees',
   identification_accessUri: '/identification/access',
   changeLetterUri: '/licTemplate',
   getTemplateUri: '/licTemplate/1',
@@ -72,7 +72,24 @@ const uri = {
   recategorizeUri: '/petitionRights/recategorize',
   getAnswersUri: '/prAnswers',
   setStatusUserFrmUri: '/prForums/participants',
-  validateUserFrmUri: '/prForums/validateParticipant'
+  validateUserFrmUri: '/prForums/validateParticipant',
+  coreEmployeesFilterUri: '/coreEmployeesFilter',
+
+  coordinatorsByBPUri: '/coreEmployees/bossesByBP',
+  proceReportUri: '/proceReports',
+  proceEvidencesUri: '/proceEvidences',
+  proceEmployeesUri: '/proceEmployees',
+  proceCitationsUri: '/proceCitations',
+  proceLaborRelationsUri: '/proceLaborRelations',
+  proceCommentsUri: '/proceComments',
+  proceDiligencesUri: '/proceDiligences',
+  procePenaltiesUri: '/procePenalties',
+  procePenaltyEvidenceUri: '/procePenaltyEvidence',
+  proceQuestionCategoriesUri: '/proceQuestionCategories',
+  proceQuestionsUri: '/proceQuestions',
+  proceRequestEvidenceUri: '/proceRequestEvidences',
+  proceDashboardControllerUri: '/proceDashboardController',
+  proceHolidaysUri: '/holidaysVerify',
 }
 
 //all services of Permisos
@@ -82,10 +99,20 @@ export default {
    * CORE AUTENTHICATION 
    *
    */
-  /*core_employee: async (data) => {
-    //validate if the user exists
-    return await AxiosPermisos.get(uri.core_employee + '/' + data.id, true);
-  },*/
+  core_employee: async (data) => {
+    return await AxiosPermisos.get(
+      uri.core_employee + "/" + data.id,
+      true,
+      {}
+    );
+  },
+  core_employee_bp: async (data) => {
+    return await AxiosPermisos.get(
+      uri.core_employee + "/" + data.site.business_partner,
+      true,
+      {}
+    );
+  },
 
   identification_access: async (data) => {
     //validate if the user exists
@@ -469,5 +496,97 @@ export default {
   /*downloadFile: async (link) => {
     return await AxiosPermisos.get2(link, false, {responseType:"blob"});
   },*/
+
+  /*
+  *
+  * DISCIPLINARY PROCESSES
+  *
+  */
+  getEmployeesByCoordinator: async (data) => {
+    let params = '?param=boss_id&key=' + data;
+    return await AxiosPermisos.get(
+      uri.coreEmployeesFilterUri + params,
+      true,
+      {}
+    );
+  },
+  getReport: async (id) => {
+    return await AxiosPermisos.get(uri.proceReportUri + '/' + id, true, {});
+  },
+  saveReport: async (data) => {
+    return await AxiosPermisos.post(uri.proceReportUri, true, data);
+  },
+  saveReportEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.proceEvidencesUri, true, data);
+  },
+  saveReportEmployees: async (data) => {
+    return await AxiosPermisos.post(uri.proceEmployeesUri, true, data);
+  },
+  updateProcessEmployee: async (data) => {
+    return await AxiosPermisos.post(uri.proceEmployeesUri + '/' + data.id, true, data);
+  },
+  getCoordinatorsByBP: async (id) => {
+    return await AxiosPermisos.get(uri.coordinatorsByBPUri + '/' + id, true, {});
+  },
+  getProceEmployee: async (id) => {
+    return await AxiosPermisos.get(uri.proceEmployeesUri + "/" + id, true, {});
+  },
+  uptProceEmployee: async (data) => {
+    return await AxiosPermisos.post(uri.proceEmployeesUri + '/' + data.id, true, data.formData);
+  },
+  addReportEmployeeCitation: async (data) => {
+    return await AxiosPermisos.post(uri.proceCitationsUri, true, data);
+  },
+  updReportEmployeeCitation: async (data) => {
+    return await AxiosPermisos.post(uri.proceCitationsUri + '/' + data.id, true, data.formData);
+  },
+  cancelReportEmployeeCitation: async (id) => {
+    return await AxiosPermisos.delete(uri.proceCitationsUri + '/' + id, true);
+  },
+  addReportLaborRelations: async (data) => {
+    return await AxiosPermisos.post(uri.proceLaborRelationsUri, true, data);
+  },
+  addReportLaborRelationsComment: async (data) => {
+    return await AxiosPermisos.post(uri.proceCommentsUri, true, data);
+  },
+  addReportDiligence: async (data) => {
+    return await AxiosPermisos.post(uri.proceDiligencesUri, true, data);
+  },
+  updtReportDiligence: async (data) => {
+    return await AxiosPermisos.post(uri.proceDiligencesUri + '/' + data.id, true, data.formData);
+  },
+  getProcePenalties: async () => {
+    return await AxiosPermisos.get(uri.procePenaltiesUri, true, {});
+  },
+  addProcePenaltyEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.procePenaltyEvidenceUri, true, data);
+  },
+  updProcePenaltyEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.procePenaltyEvidenceUri + '/' + data.id, true, data.formData);
+  },
+  getQuestionCategories: async () => {
+    return await AxiosPermisos.get(uri.proceQuestionCategoriesUri, true, {});
+  },
+  getQuestions: async () => {
+    return await AxiosPermisos.get(uri.proceQuestionsUri, true, {});
+  },
+  generatePDF: async (data) => {
+    return await AxiosPermisos.post(uri.proceReportUri + '/pdf/generate', true, data);
+  },
+  saveRequestEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.proceRequestEvidenceUri, true, data);
+  },
+  getProceDashboard: async (data) => {
+    return await AxiosPermisos.get(uri.proceDashboardControllerUri + '/' + data.model, true, {});
+  },
+  postProceDashboard: async (data) => {
+    return await AxiosPermisos.post(uri.proceDashboardControllerUri + '/' + data.model, true, data.data);
+  },
+  getProcesses: async () => {
+    return await AxiosPermisos.get(uri.proceEmployeesUri, true, {});
+  },
+  getCalendarDays: async (data) => {
+    return await AxiosPermisos.post(uri.proceHolidaysUri, true, data);
+  },
    
 }
