@@ -136,7 +136,7 @@
                 entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos 
                 bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
                 ejercicio de su actividad sindical, <b>se han aprobado tal y como se indica a continuación:</b><br><br>
-                
+                Ciudad de la actividad: <b class="p1">{{this.ciudadActividad}}</b><br><br>
                 <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
