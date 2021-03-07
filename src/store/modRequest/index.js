@@ -31,7 +31,8 @@ export default {
     cities: [],
     states: [],
     countries: [],
-    holidays: [],    
+    holidays: [],
+    allSites: [],
   },
   getters: {     
   },
@@ -105,6 +106,9 @@ export default {
     setStates: (state, states) => {
       state.states = states;
     },
+    setAllSites: (state, allSites) => {
+      state.allSites = allSites;
+    },
   },
   actions: {
     /*
@@ -173,8 +177,8 @@ export default {
     //Trae todos los Business Partner
     actGetWorkers: async ({
       commit
-      }, id) => {        
-        let response = await ApiPermisos.getWorkers(id);
+      }, data) => {        
+        let response = await ApiPermisos.getWorkers(data);
         if (response.error) {
             return response.error;
         }
@@ -406,8 +410,7 @@ export default {
     //Trae todos los Sociedades
     actGetSocieties: async ({
     commit
-    }, data) => {
-        console.log(data);
+    }) => {        
         let response = await ApiPermisos.getSocieties();
         if (response.error) {
             return response.error;
@@ -415,6 +418,18 @@ export default {
         commit('setSocieties', response);
         return true;
     },
+
+    //Trae todos los Sites
+    actGetAllSitesBP: async ({
+      commit
+      }, id_bp) => {        
+          let response = await ApiPermisos.getAllSitesBP(id_bp);
+          if (response.error) {
+              return response.error;
+          }
+          commit('setAllSites', response);
+          return true;
+      },
 
     //Trae el dashboardBar
     actGetDashboardBar: async ({

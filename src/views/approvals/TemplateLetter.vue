@@ -200,7 +200,7 @@
               
               <div class="row mb-0">
                 <div class="col-6">
-                  <img align="center" style="width:100px;height:100px;"
+                  <img align="center" style="width:250px;height:100px;"
                   :src="serverPath+'/'+this.firmaBP"
                   @error="imageLoadError"
                   >
@@ -208,7 +208,8 @@
               </div>
               <div class="row mt-0">
                 <div class="col-6">
-                  <p class="p3">Firma Business Partner</p>
+                  <p class="p3">{{bp}}</p>
+                  <p class="p3">Business Partner</p>
                 </div>                
               </div>
               <div class="row">

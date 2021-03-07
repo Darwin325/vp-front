@@ -55,10 +55,10 @@
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                             <b-card-body class="px-5">
                                 <div class="row mt-4">
-                                  <div class="col-4 mb-md-5">
+                                  <div class="col-4 mb-md-0">
                                     <p class="p1">Business Partner:</p>
                                   </div>
-                                  <div class="col-8 mb-md-5">
+                                  <div class="col-8 mb-md-0">
                                     <select 
                                       v-model="bp"
                                       required
@@ -69,6 +69,40 @@
                                       <option v-for="bp in bps.data" v-bind:key="bp.id" 
                                         v-bind:value="{id: bp.id, text: bp.name, sharp_id: bp.sharp_id, city: bp.site.city.name, society: bp.society.name }">
                                         {{ bp.name }}
+                                      </option>
+                                    </select>
+                                  </div>
+                                  <div class="col-4 mb-md-0">
+                                    <p class="p1">Sociedad:</p>
+                                  </div>
+                                  <div class="col-8 mb-md-0">
+                                    <select 
+                                      v-model="society"
+                                      required
+                                      class="custom-select mb-3"
+                                      @change="SocietiesInfo"
+                                      >
+                                      <option value="">--Seleccione Sociedad--</option>
+                                      <option v-for="society in societies.data" v-bind:key="society.id" 
+                                        v-bind:value="{id: society.id}">
+                                        {{ society.name }}
+                                      </option>
+                                    </select>
+                                  </div>
+                                  <div class="col-4 mb-md-0">
+                                    <p class="p1">Site:</p>
+                                  </div>
+                                  <div class="col-8 mb-md-5">
+                                    <select 
+                                      v-model="site"
+                                      required
+                                      class="custom-select mb-3"
+                                      @change="SocietiesInfo"
+                                      >
+                                      <option value="">--Seleccione Site--</option>
+                                      <option v-for="site in allSites.data" v-bind:key="site.id" 
+                                        v-bind:value="{id: site.id}">
+                                        {{ site.name }}
                                       </option>
                                     </select>
                                   </div>
@@ -511,6 +545,8 @@ export default {
       minDate: new Date(),
       dayBusiness: true,
       //inputs: 1,
+      society: '',
+      site: '',
     };
   },
   beforeMount() {
@@ -532,10 +568,10 @@ export default {
           });         
 
           this.actGetBP();
+          this.actGetSocieties();          
           this.actGetCities();
           this.actGetStates();
-          this.actGetCountries();
-          this.actGetWorkers(this.user.labor_union_admin_id);
+          this.actGetCountries();          
         }
         else{
           this.flagPath = 1;
@@ -561,6 +597,8 @@ export default {
       "cities",
       "countries",
       "states",
+      "societies",
+      "allSites"
       ]), 
 
     fechaFin2: function() {      
@@ -599,11 +637,13 @@ export default {
       "actGetWorkers",
       "actGetAvailability",
       "actGetSocietiesInfo",
+      "actGetSocieties",
       "actGetSettings",
       "actGetCities",
       "actGetStates",
       "actGetCountries",
       "actCheckHoliday",
+      "actGetAllSitesBP"
     ]),
 
     async SendRequest() {
@@ -730,7 +770,11 @@ export default {
     },
 
     SocietiesInfo(){
-      //alert(this.bp.sharp_id);
+      var data = [];
+      this.colaboradores = [null];
+      this.approverSel = [];
+
+      this.actGetAllSitesBP(this.bp.id);
       this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
                   this.societyHour = this.societiesHours.message;
                   
@@ -739,6 +783,11 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "Ocurrio un error al actualizar los datos: "+response;
                 });
+      data[0] = this.user.labor_union_admin_id;
+      data[1] = this.society.id;
+      data[2] = this.site.id;
+      //alert(JSON.stringify(data));
+      this.actGetWorkers(data);
 
     },
 

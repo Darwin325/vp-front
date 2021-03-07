@@ -136,7 +136,7 @@
                             </b-card-body>
                           </b-collapse>
                         
-                          <b-card-header header-tag="header" class="p-1" role="tab">
+                          <!--b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-2 variant="info">                              
                               2. Comentarios
                               <span class="when-opened">                            
@@ -192,7 +192,7 @@
                                 </div>
                               </b-card-text>                  
                             </b-card-body>
-                          </b-collapse>                          
+                          </b-collapse-->                          
                         </b-card>
                         <div class="row">
                           <div class="col-12 pt-5" align="center">

@@ -13,7 +13,7 @@ const uri = {
   saveTktApprovalUri: '/licTickets/status',
   saveTktFileUri: '/licTickets/charge',
   saveCommentsUri: '/licComments',
-  getWorkersUri: '/laborUnionsFilter',
+  getWorkersUri: '/workersLicense',
   saveApprovalUri: '/licLicense/employeesStatus', //'/licEmployeeDays',
   getRequestsFreeUri: '/licLicense/freeUser',
   getRequestFreeUri: '/licLicense/letter',
@@ -35,7 +35,8 @@ const uri = {
   getSettingsUri: '/settings',
   sendEmailDocsUri: '/licLicense/mail',
   getSitesUri: '/sites',
-  getSocietiesUri: '/societies',
+  getSocietiesUri: '/allSocieties',
+  getAllSitesBPUri: '/allSitesBP',
   getDashboardBarUri: '/licLicense/stats',
   getModalsUri: '/modals',
   getNotificationsUri: '/notifications',
@@ -154,8 +155,8 @@ export default {
     return await AxiosPermisos.post(uri.saveCommentsUri, true, data);
   },
 
-  getWorkers: async (id) => {
-    return await AxiosPermisos.get(uri.getWorkersUri+"/"+id, true);
+  getWorkers: async (data) => {
+    return await AxiosPermisos.get(uri.getWorkersUri+"/"+data[0]+"/"+data[1]+"/"+data[2], true);
   },
   
   getRequestFree: async (id,idUser) => {
@@ -218,6 +219,10 @@ export default {
 
   getSites: async () => {
     return await AxiosPermisos.get(uri.getSitesUri, true);
+  },
+  
+  getAllSitesBP: async (id_bp) => {
+    return await AxiosPermisos.get(uri.getAllSitesBPUri+'/'+id_bp, true);
   },
 
   getSocieties: async () => {

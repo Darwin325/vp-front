@@ -233,7 +233,7 @@
                             </b-card-body>
                           </b-collapse>
 
-                          <b-card-header header-tag="header" class="p-1" role="tab">
+                          <!--b-card-header header-tag="header" class="p-1" role="tab">
                             <b-button class="button1" block v-b-toggle.accordion-3 variant="info">                              
                               Comentarios
                               <span class="when-opened">                            
@@ -289,7 +289,7 @@
                                 </div>
                               </b-card-text>
                             </b-card-body>
-                          </b-collapse>
+                          </b-collapse-->
                         </b-card>
                         <div class="row" v-show="this.statusRequest != 'canceled' && this.statusRequest != 'closed' && this.flagStatus == 0 && this.user.core_role_id == 1">
                           <div class="col-6 pt-5" align="center" v-if="this.statusRequest === 'review'">
