@@ -136,11 +136,14 @@
                 entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos 
                 bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
                 ejercicio de su actividad sindical, <b>se han aprobado tal y como se indica a continuación:</b><br><br>
-                Ciudad de la actividad: <b class="p1">{{this.ciudadActividad}}</b><br><br>
+                <span v-show="tiquetes">
+                  De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes para:
+                </span>
+                Ciudad de la actividad <b class="p1">{{this.ciudadActividad}}</b><br><br>
                 <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
-                      <td><b class="p1">ID HCM</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Firma aprobador</b></td>
+                      <td><b class="p1">ID HCM</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Tiquetes</b></td><td><b class="p1">Firma aprobador</b></td>
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
@@ -155,6 +158,9 @@
                       </td>
                       <td>
                         {{colaborador.approvalString}}
+                      </td>
+                      <td>
+                        {{((colaborador.ticket.status == 'approved') ? 'Aprobado' : (colaborador.ticket.status == 'rejected') ? 'Rechazado' : 'Pendiente')}}
                       </td>
                       <td>
                         <img align="center" style="width:50px;height:25px;"

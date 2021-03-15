@@ -16,7 +16,11 @@
                     <div v-if="loading" id="loader"></div>
                     <div v-if="loadingApproval" id="loader"></div>
                       <div v-else role="tablist">
-                        
+                          <small v-show="tickets == 1">
+                            <b-alert show variant="info">
+                              Esta solicitud tiene tiquetes aereos por aprobar, por favor aprobar/rechazar.
+                            </b-alert>
+                          </small>
                           <b-card no-body class="mb-1" style="width: 500px !important;">
                             <b-card-header header-tag="header" class="p-1" role="tab">
                               <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
@@ -58,6 +62,14 @@
                                       <tr v-for="worker in this.employees" v-bind:key="worker.core_employee.sharp_id">
                                         <td>                                          
                                           <b>{{ worker.core_employee.name }}</b><br>
+                                          <label v-if="tickets == 1">
+                                            <input 
+                                              class="mycheck"
+                                              type="checkbox"
+                                              v-model="tiquetes[worker.sharp_id]"
+                                              >
+                                              Aprueba tiquetes aereos
+                                          </label><br>
                                           <label>
                                             <input 
                                               class="mycheck"
@@ -94,14 +106,15 @@
                                       </tr>
                                     </table>
                                     <div align="center mt-3">                                     
-                                      <button type="button" class="btn btn-link" style="text-decoration: underline; font-size: 14px;" v-on:click="updateState">
+                                      <button type="button" 
+                                        class="btn btn-link" style="text-decoration: underline; font-size: 14px;" v-on:click="updateState">
                                         Consolidar fechas
                                       </button> 
                                     </div>
                                     <div class="row mt-3">
                                   <div class="col-12 text-center">
                                     <small v-show="diffDate < 3">
-                                      <b-alert show variant="danger">                                        
+                                      <b-alert show variant="danger">
                                         ATENCIÓN: Esta solicitud se creó con menos de 3 días de anticipación.
                                       </b-alert>
                                     </small>
@@ -170,7 +183,7 @@
                               </b-card-body>
                             </b-collapse>
                           
-                            <b-card-header header-tag="header" class="p-1" role="tab">
+                            <!--b-card-header header-tag="header" class="p-1" role="tab">
                               <b-button class="button1" block v-b-toggle.accordion-3 variant="info">                              
                                 3. Comentarios
                                 <span class="when-opened">                            
@@ -212,9 +225,9 @@
                                         <div class="col-9 mb-md-0">
                                           <p class="td5"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
                                         </div>
-                                        <div class="col-3 mb-md-0" align="right">
+                                        <div class="col-3 mb-md-0" align="right"-->
                                           <!--p class="p1">{{comment.created_at.substring(0,10)}}</p-->
-                                          <p class="p1">{{formatDateShow(comment.created_at)}}</p>
+                                          <!--p class="p1">{{formatDateShow(comment.created_at)}}</p>
                                         </div>
                                       </div>
                                       <div class="row">
@@ -227,7 +240,7 @@
                                   </div>
                                 </b-card-text>                  
                               </b-card-body>
-                            </b-collapse>                          
+                            </b-collapse-->                          
                           </b-card>
                           <div class="row">
                             <div class="col-12 pt-5" align="center">
@@ -339,6 +352,8 @@ export default {
       reason: {},
       turns: [],
       turnos: {},
+      tiquetes: {},
+      ticketsApprobals: [],
       reasons: [],
 
       isDisabled: false,
@@ -348,6 +363,7 @@ export default {
       contPos: 0,
       keyComponent: 0,
       approvals: [],
+      tickets: '',
       
       msjModal: '',
       flagPath: 0,
@@ -367,6 +383,7 @@ export default {
                 //this.date = new Date(this.request.data.license.startDate.replace(/-/g, ',')); // Fecha inicial para aprobar
                 this.datesOpen[0].start = this.request.data.license.startDate.replace(/-/g, ','); // Fecha inicial del permiso
                 this.datesOpen[0].end = this.request.data.license.endDate.replace(/-/g, ','); // Fecha final del permiso
+                this.tickets = this.request.data.license.tickets;
 
                 // Calcula las fechas dentro del rango seleccionado en la solicitud de permiso sindical
                 let dates = []
@@ -390,26 +407,31 @@ export default {
                 });
 
                 this.request.data.license.license_employees.forEach(colaboradores => {
+                  if(colaboradores.ticket.status == "approved"){
+                    this.tiquetes[colaboradores.sharp_id] = true;
+                  }
                   //Precarga información de la solicitud si ya ha sido rechazada o aprobada
-                  colaboradores.days.forEach(day =>{
-                      this.approvals.push({
-                      "sharp_id": colaboradores.sharp_id,
-                      "date": day.day,
-                      "status": (day.status != 'approved') ? 'rejected' : day.status
+                  if(colaboradores.approver_id == this.user.id){//Inicializa arrays para que a los aprobadores    solo les aparezca su equipo a cargo
+                    colaboradores.days.forEach(day =>{
+                        this.approvals.push({
+                        "sharp_id": colaboradores.sharp_id,
+                        "date": day.day,
+                        "status": (day.status != 'approved') ? 'rejected' : day.status
+                      })
+                      this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= false; // Inicializa objeto con todos rechazados.
+                      if(day.status == 'approved'){ // check personas aprobadas para pintar de verde en la grilla
+                        this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= true;                        
+                      }
                     })
-                    this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= false; // Inicializa objeto con todos rechazados.
-                    if(day.status == 'approved'){ // check personas aprobadas para pintar de verde en la grilla
-                      this.selectedPersons[colaboradores.sharp_id+'/'+day.day]= true;                        
-                    }
-                  })
-                  // Precarga las razones de rechazo
-                  this.reason[colaboradores.core_employee.sharp_id] = colaboradores.reason;
+                    // Precarga las razones de rechazo
+                    this.reason[colaboradores.core_employee.sharp_id] = colaboradores.reason;
+                  }
                 });
 
                 //Inicializa arrays para que a los aprobadores solo les aparezca su equipo a cargo
                 this.request.data.license.license_employees.forEach(row => {
                   //alert(row.id);
-                  if(row.approver_id == this.user.id){                    
+                  if(row.approver_id == this.user.id){
                     this.employees.push(row);
                   }                  
                 });
@@ -508,15 +530,21 @@ export default {
             
     },
 
-    approvalDates(){           
+    approvalDates(){
+      this.turns = [];
+      this.reasons = [];
+      this.ticketsApprobals = [];
+
       // Controla que se hayan ingresado todas las razones de rechazo
       let validation = 0;
       this.approvals.forEach(worker => {
+        //alert(worker.status);
         if(worker.status == 'rejected'){
-          if(typeof this.reason[worker.sharp_id] === 'undefined'){
+          //alert(this.reason[worker.sharp_id]);
+          if(typeof this.reason[worker.sharp_id] === 'undefined' || this.reason[worker.sharp_id]=='' || this.reason[worker.sharp_id]== null){            
             validation += 1;
           }
-        }
+        }        
       });
 
       if(validation > 0){
@@ -530,6 +558,19 @@ export default {
           "sharp_id": motivo,
           "reason": this.reason[motivo]
           });
+
+        if(this.tiquetes[motivo] == true){
+          this.ticketsApprobals.push({
+            "sharp_id": motivo,
+            "status": 'approved'
+            });
+        }
+        else{
+          this.ticketsApprobals.push({
+            "sharp_id": motivo,
+            "status": 'rejected'
+            });
+        }
       }
       /*this.employees.forEach(worker => {
         if(this.reason[worker.sharp_id]){
@@ -544,17 +585,19 @@ export default {
       for(let turno in this.turnos){
         if(this.turnos[turno] == true){
           this.turns.push({
-            "sharp_id": turno,          
+            "sharp_id": turno,
             });
-        }
-      }
+        }        
+      }     
       
       let data = [];
       data[0] = this.$route.params.id;  
       data[1] = {
                   'status': this.approvals,
                   'reasons': this.reasons,
-                  'night_shifts': this.turns
+                  'night_shifts': this.turns,
+                  'tickets': this.tickets,
+                  'ticketsApprobals': this.ticketsApprobals,
                 };
 
       //alert(JSON.stringify(data));      

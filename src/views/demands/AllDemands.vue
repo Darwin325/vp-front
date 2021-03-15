@@ -693,7 +693,7 @@ export default {
     formatDateString(date){
       var d = date.split('-')      
       var anno = d[0];
-      anno= anno.substring(0,2);
+      anno= anno.substring(2,4);
       let mes = parseInt(d[1]);
       var datestring = d[2]+" "+this.monthNames[mes] +" "+ anno;
       return datestring;

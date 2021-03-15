@@ -15,13 +15,27 @@
             <div v-if="dayBusiness == false" class="d-block text-center">
               <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
             </div>
-            <div v-else class="d-block text-center">
-              <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación.</b></h3>
+            <b-button class="mt-3" variant="outline-danger"
+              block 
+              @click="hideModalAvailability">
+                Aceptar
+            </b-button>
+          </b-modal>
+
+          <b-modal 
+            ref="my-modal-society" 
+            hide-footer 
+            centered 
+            title="Atención al mensaje:"
+            no-close-on-backdrop
+            @hidden="hideModalSociety">            
+            <div class="d-block text-center">
+              <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación para esta Sociedad.</b></h3>
               <i>Por favor contacte al administrador de Virtual Partner</i>
             </div>
             <b-button class="mt-3" variant="outline-danger"
               block 
-              @click="hideModalAvailability">
+              @click="hideModalSociety">
                 Aceptar
             </b-button>
           </b-modal>
@@ -63,7 +77,7 @@
                                       v-model="bp"
                                       required
                                       class="custom-select mb-3"
-                                      @change="SocietiesInfo"
+                                      @change="bpInfo"
                                       >
                                       <option value="">--Seleccione Business Partner--</option>
                                       <option v-for="bp in bps.data" v-bind:key="bp.id" 
@@ -75,7 +89,7 @@
                                   <div class="col-4 mb-md-0">
                                     <p class="p1">Sociedad:</p>
                                   </div>
-                                  <div class="col-8 mb-md-0">
+                                  <div class="col-8 mb-md-2">
                                     <select 
                                       v-model="society"
                                       required
@@ -89,7 +103,7 @@
                                       </option>
                                     </select>
                                   </div>
-                                  <div class="col-4 mb-md-0">
+                                  <!--div class="col-4 mb-md-0">
                                     <p class="p1">Site:</p>
                                   </div>
                                   <div class="col-8 mb-md-5">
@@ -105,7 +119,7 @@
                                         {{ site.name }}
                                       </option>
                                     </select>
-                                  </div>
+                                  </div-->
                                 </div>
                                 <div class="row">
                                   <div class="col-4">
@@ -550,7 +564,7 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetAvailability().then(() =>{
+    //this.actGetAvailability().then(() =>{
         
       this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{            
         let date = new Date();
@@ -558,7 +572,7 @@ export default {
           this.dayBusiness=false;
         }
         
-        if(this.availability.licenses === true && this.dayBusiness === true){
+        if(/*this.availability.licenses === true &&*/ this.dayBusiness === true){
 
           this.availabilityTkts = this.availability.tickets;
 
@@ -579,11 +593,11 @@ export default {
         }
       });
 
-    }).catch((response) => {
+    /*}).catch((response) => {
       this.error.flag = true;
       this.error.class = "is-invalid";
       this.error.message = "No se pudo conectar al servicio: "+response;
-    });
+    });*/
   },
   computed: {    
     ...mapState("modCore", ["user"]),
@@ -706,7 +720,9 @@ export default {
                 })
               }
             }
-            data = {'businessPartner_id': this.bp.id, 
+            data = {
+                    'society_id': this.society.id,
+                    'businessPartner_id': this.bp.id, 
                     'startDate': this.fechaIni,
                     'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
                     'startHour': (horaini) ? horaini[0]+':'+horaini[1] : null,
@@ -769,25 +785,40 @@ export default {
 
     },
 
+    bpInfo(){
+      var data = [];
+      this.colaboradores = [null];
+      this.approverSel = [];
+      this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
+        this.societyHour = this.societiesHours.message;
+      });
+      data[0] = this.user.labor_union_admin_id;
+      data[1] = this.society.id;
+      data[2] = this.bp.id;
+      this.actGetWorkers(data);
+    },
+
     SocietiesInfo(){
       var data = [];
       this.colaboradores = [null];
       this.approverSel = [];
 
-      this.actGetAllSitesBP(this.bp.id);
-      this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
-                  this.societyHour = this.societiesHours.message;
-                  
-                }).catch((response) => {
-                  this.error.flag = true;
-                  this.error.class = "is-invalid";
-                  this.error.message = "Ocurrio un error al actualizar los datos: "+response;
-                });
-      data[0] = this.user.labor_union_admin_id;
-      data[1] = this.society.id;
-      data[2] = this.site.id;
-      //alert(JSON.stringify(data));
-      this.actGetWorkers(data);
+      this.actGetAvailability(this.society.id).then(() =>{
+          if(this.availability.licenses === true){
+            //this.actGetAllSitesBP(this.bp.id);
+            this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
+                        this.societyHour = this.societiesHours.message;
+                      });
+            data[0] = this.user.labor_union_admin_id;
+            data[1] = this.society.id;
+            data[2] = this.bp.id;
+            this.actGetWorkers(data);
+          }
+          else{
+            this.flagPath = 0;
+            this.$refs['my-modal-society'].show();
+          }
+      });
 
     },
 
@@ -828,6 +859,10 @@ export default {
      },
      hideModalAvailability(){
        this.$router.push({ path: '/solicitudes' });
+     },
+     hideModalSociety(){
+       this.society = [];
+       this.$refs['my-modal-society'].hide();
      }
   }  
 };

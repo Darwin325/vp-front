@@ -324,9 +324,8 @@ export default {
     //Analiza la viabilidad de seguir creando solicitudes de permiso.
     actGetAvailability: async ({
       commit
-    }, data) => {
-        console.log(data);
-        let response = await ApiPermisos.getAvailability();
+    }, society) => {        
+        let response = await ApiPermisos.getAvailability(society);
         commit('setAvailability', response);
         if (response.error) {
             return response.error;
