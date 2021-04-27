@@ -27,6 +27,13 @@
                     </span>
                 </div>
                 <div class="mt-5">
+                  <h3 class="mt-0 mt-md-3 mt-lg-4 text-left"> 
+                    <label for="checked_radicado">¿Requiere radicado?  
+                      <input type="checkbox" id="checked_radicado"  v-model="reqFiling">
+                    </label>
+                  </h3>
+                </div>
+                <div class="mt-5" v-if="reqFiling">
                   <h3 class="mt-0 mt-md-3 mt-lg-4 text-left">Número de radicado</h3>
                   <input 
                     v-model="numSettled"
@@ -34,7 +41,7 @@
                     class="form-control"
                     required
                     >
-                </div>
+                </div>                
                 <div class="mt-0">
                   <h3 class="mt-0 mt-md-3 mt-lg-4 text-left">Categoría</h3>
                   <b-form-select 
@@ -200,6 +207,7 @@ export default {
       flagPath: "",
       nameFile: '',
       numSettled: '',
+      reqFiling: true,
       ctgoria: '',
       opcionCategories: [],
       subctgoria: '',
@@ -304,6 +312,7 @@ export default {
       if(extFile[1].toString().toLowerCase() == 'pdf'){
         formData.append("file", fileSelected.files[0]);
         formData.append("filing_number", this.numSettled);
+        formData.append("reqFiling", this.reqFiling);
         formData.append("subcategory_id", this.subctgoria);
 
         this.actSaveRightPetition(formData).then(() =>{
@@ -313,6 +322,7 @@ export default {
           });
           this.nameFile = '';
           this.numSettled = '';
+          this.reqFiling = '';
           this.subctgoria = '';
           this.ctgoria = '';
 
