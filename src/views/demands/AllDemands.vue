@@ -57,7 +57,7 @@
                         </tr>
                         <tr>
                           <td v-if="typeReport == 2" class="td4">
-                            <a v-if="typeReport == 2" :href="serverPath+'/LicensesByBpExport'" download>
+                            <a v-if="typeReport == 2" :href="serverPath+'/petitionRightsExport'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte Consolidado DP</u>
                             </a>
