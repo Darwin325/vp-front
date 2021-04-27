@@ -56,7 +56,13 @@
                           <td class="td3">{{countAllDemands}} registros.</td>
                         </tr>
                         <tr>
-                          <td class="td4">
+                          <td v-if="typeReport == 2" class="td4">
+                            <a v-if="typeReport == 2" :href="serverPath+'/LicensesByBpExport'" download>
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte Consolidado DP</u>
+                            </a>
+                          </td>
+                          <td v-if="typeReport == 1" class="td4">
                             <a :href="serverPath+'/LicensesByBpExport'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por BP</u>
@@ -93,14 +99,14 @@
                         v-on:change="tipoSolicitud(1)">
                       <label class="custom-control-label" for="id1"><p class="p2">Permisos sindicales</p></label>
                     </div>
-                    <div class="custom-control custom-radio custom-control-inline" v-if="this.user.core_role_id==2">
+                    <div class="custom-control custom-radio custom-control-inline">
                       <input 
                         class="custom-control-input"
                         type="radio"
                         name="tipoSol"
                         id="id2"
                         v-on:change="tipoSolicitud(2)">
-                      <label class="custom-control-label" for="id2"><p class="p2">Derechos de peticion</p></label>
+                      <label class="custom-control-label" for="id2"><p class="p2">Derechos de petición</p></label>
                     </div>
                     <!--p class="p2"><input class="form-check-input mycheck" type="checkbox">
                     Derechos de peticion</p>
