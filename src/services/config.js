@@ -1,5 +1,5 @@
-const permisos = process.env.VUE_APP_URL_API;
-
+//const permisos = process.env.VUE_APP_URL_API;
+const permisos = "https://api-dev.virtualpartner.com.co";
 
 export default {
     permisosURL: permisos,
