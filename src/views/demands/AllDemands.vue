@@ -106,7 +106,7 @@
                         name="tipoSol"
                         id="id2"
                         v-on:change="tipoSolicitud(2)">
-                      <label class="custom-control-label" for="id2"><p class="p2">Derechos de peticion</p></label>
+                      <label class="custom-control-label" for="id2"><p class="p2">Derechos de petición</p></label>
                     </div>
                     <!--p class="p2"><input class="form-check-input mycheck" type="checkbox">
                     Derechos de peticion</p>
