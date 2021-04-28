@@ -28,12 +28,24 @@
                 </div>
                 <div class="mt-5">
                   <h3 class="mt-0 mt-md-3 mt-lg-4 text-left"> 
-                    <label for="checked_radicado">¿Requiere radicado?  
-                      <input type="checkbox" id="checked_radicado"  v-model="reqFiling">
+                    <label for="checked_radicado">¿Como recibió el derecho de petición?  
+                      <!--<input type="checkbox" id="checked_radicado"  v-model="reqFiling">-->
+                      <div class="form-check">
+                        <input class="form-check-input" v-model="reqFiling" type="radio" value="1" id="flexRadioDefault1" selected>
+                        <label class="form-check-label" for="flexRadioDefault1">
+                          Física
+                        </label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" v-model="reqFiling" value="0" id="flexRadioDefault2" checked>
+                        <label class="form-check-label" for="flexRadioDefault2">
+                          Correo
+                        </label>
+                      </div>
                     </label>
                   </h3>
                 </div>
-                <div class="mt-5" v-if="reqFiling">
+                <div class="mt-5" v-if="reqFiling==1">
                   <h3 class="mt-0 mt-md-3 mt-lg-4 text-left">Número de radicado</h3>
                   <input 
                     v-model="numSettled"
@@ -207,7 +219,7 @@ export default {
       flagPath: "",
       nameFile: '',
       numSettled: '',
-      reqFiling: true,
+      reqFiling: 1,
       ctgoria: '',
       opcionCategories: [],
       subctgoria: '',
@@ -312,7 +324,7 @@ export default {
       if(extFile[1].toString().toLowerCase() == 'pdf'){
         formData.append("file", fileSelected.files[0]);
         formData.append("filing_number", this.numSettled);
-        formData.append("reqFiling", this.reqFiling);
+        formData.append("require_filing", this.reqFiling);
         formData.append("subcategory_id", this.subctgoria);
 
         this.actSaveRightPetition(formData).then(() =>{
@@ -322,7 +334,7 @@ export default {
           });
           this.nameFile = '';
           this.numSettled = '';
-          this.reqFiling = '';
+          this.reqFiling = 1;
           this.subctgoria = '';
           this.ctgoria = '';
 
