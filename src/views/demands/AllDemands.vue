@@ -28,6 +28,10 @@
         </div>
         <!-- .col -->
       </div>
+
+      <div class="alert alert-danger" role="alert" v-if="rightPetition.message">
+       {{rightPetition.message}}
+      </div>
       
      <div v-if="user.core_role_id != '1'">
       <b-card no-body class="mb-1" style="background: #E9ECEE">
@@ -57,7 +61,7 @@
                         </tr>
                         <tr>
                           <td v-if="typeReport == 2" class="td4">
-                            <a v-if="typeReport == 2" :href="serverPath+'/LicensesByBpExport'" download>
+                            <a v-if="typeReport == 2" :href="serverPath+'/petitionRightsExport'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte Consolidado DP</u>
                             </a>
@@ -65,12 +69,12 @@
                           <td v-if="typeReport == 1" class="td4">
                             <a :href="serverPath+'/LicensesByBpExport'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte por BP</u>
+                              <u> Reporte Consolidado PS</u>
                             </a><br>
                             <!--a href="#" @click="downloadFile(serverPath+'/LicensesByBpExport')">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por BP</u>
-                            </a><br-->
+                            </a><br
                             <a :href="serverPath+'/licensesExport/'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por solicitudes</u>
@@ -82,7 +86,7 @@
                             <a :href="serverPath+'/AllLicensesExport/'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte total</u>
-                            </a>
+                            </a> -->
                           </td>
                         </tr>
                     </table>
