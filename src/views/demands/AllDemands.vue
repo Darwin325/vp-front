@@ -65,12 +65,12 @@
                           <td v-if="typeReport == 1" class="td4">
                             <a :href="serverPath+'/LicensesByBpExport'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte por BP</u>
+                              <u> Reporte Consolidado PS</u>
                             </a><br>
                             <!--a href="#" @click="downloadFile(serverPath+'/LicensesByBpExport')">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por BP</u>
-                            </a><br-->
+                            </a><br
                             <a :href="serverPath+'/licensesExport/'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte por solicitudes</u>
@@ -82,7 +82,7 @@
                             <a :href="serverPath+'/AllLicensesExport/'" download>
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte total</u>
-                            </a>
+                            </a> -->
                           </td>
                         </tr>
                     </table>

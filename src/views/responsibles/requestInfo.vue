@@ -69,7 +69,6 @@
                 <p class="p1"><b>+ Añadir participante</b></p>
               </button>
             </div>
-            
             <div v-show="addUserForm==1">
               <form 
               @submit="addUserForum"
@@ -249,6 +248,7 @@ export default {
         'position': this.namePosition,
         'email': this.email,        
         'message': this.msjForum,
+        'pdf': '/storage/petition_rights/' + this.infoRPl.id + '.pdf',
       }
 
       this.actAddUserForum(data).then(() =>{
