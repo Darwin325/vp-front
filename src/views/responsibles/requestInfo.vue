@@ -248,7 +248,7 @@ export default {
         'position': this.namePosition,
         'email': this.email,        
         'message': this.msjForum,
-        'pdf': '/storage/petition_rights/' + this.infoRPl.id + '.pdf',
+        'pdf': 'storage/petition_rights/' + this.infoRPl.id + '.pdf',
       }
 
       this.actAddUserForum(data).then(() =>{
