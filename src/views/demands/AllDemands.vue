@@ -28,6 +28,10 @@
         </div>
         <!-- .col -->
       </div>
+
+      <div class="alert alert-danger" role="alert" v-if="rightPetition.message">
+       {{rightPetition.message}}
+      </div>
       
      <div v-if="user.core_role_id != '1'">
       <b-card no-body class="mb-1" style="background: #E9ECEE">
