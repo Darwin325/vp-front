@@ -29,7 +29,7 @@
         <!-- .col -->
       </div>
 
-      <div class="alert alert-danger" role="alert" v-if="rightPetition.message">
+      <div class="alert alert-danger" role="alert" v-if="this.user.core_role_id === 4 || rightPetition.message">
        {{rightPetition.message}}
       </div>
       
