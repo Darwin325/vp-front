@@ -6,8 +6,7 @@
       <div class="layout-content container-fluid">
         <div class="row">
           <div
-            class="col-4"
-            style="border-right: 2px solid; border-right-color: darkblue"
+            class="col-m-12 col-lg-4 charge-file"
             align="center"
           >
             <h2 class="mt-0 mt-md-3 mt-lg-4">Nuevo Derecho de Petición</h2>
@@ -141,7 +140,7 @@
             </b-modal>
           </div>
 
-          <div class="col-8">
+          <div class="col-md-12 col-lg-8 py-4">
             <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
             <!-- .col -->
             <div class="col-12 col-md-0 text-left text-lg-right">
@@ -521,7 +520,20 @@ export default {
       }
     }
   }
-
+  .charge-file{
+    border-right: 0;
+    border-bottom: 2px solid;
+    border-bottom-color: darkblue;
+    padding: 20px 0;
+  }
+  @media (min-width: 768px) {
+    .charge-file{
+    border-right: 2px solid;
+    border-right-color: darkblue;
+    border-bottom:0px;
+    padding: 0 0;
+  }
+      }
   .file-upload-img {
     width: 340px;
     height: 200px;

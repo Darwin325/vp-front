@@ -291,7 +291,7 @@
                             </b-card-body>
                           </b-collapse>
                         </b-card>
-                        <div class="row" v-show="this.statusRequest != 'canceled' && this.statusRequest != 'closed' && this.user.core_role_id == 1">
+                        <div class="row" v-show="this.statusRequest != 'cancelled' && this.statusRequest != 'closed' && this.user.core_role_id == 1">
                           <div class="col-6 pt-5" align="center" v-if="this.statusRequest === 'pending'">
                             <button type="button" class="btn btn-block btn-red-1" v-on:click="cancelRequest()">                            
                               Cancelar Permiso
@@ -690,7 +690,7 @@ export default {
         })
         .then(value => {          
           if(value == true){
-            this.updateState('canceled');
+            this.updateState('cancelled');
           }
         })
         .catch(err => {
