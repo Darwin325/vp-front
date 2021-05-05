@@ -2,7 +2,8 @@
   <div id="page-homerequest" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
-      <!--HeadingUser/  v-if="availability.licenses == false || dayBusiness == false" -->
+
+      <HeadingUser />
       <div class="page-request py-3">
         <div>          
           <b-modal 
@@ -455,6 +456,7 @@
 <script>
 import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -463,7 +465,7 @@ export default {
   components: {
     MainBarMenu,
     TemplateLetter,
-    //HeadingUser,    
+    HeadingUser,    
   },
   data() {
     return {

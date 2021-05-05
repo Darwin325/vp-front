@@ -2,9 +2,12 @@
   <div id="page-consulRequest" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
+      <HeadingUser />
       <!--HeadingUser /-->
+      
       <div class="page-consulRequest py-3">
-        <div class="container">
+        <div v-if="loading" id="loader"></div>
+        <div v-if="loading = true" class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
           <p class="title-2 mb-0">Estado:   <b>{{this.estadoSolicitud}}</b></p>
           <div class="row">
@@ -14,7 +17,6 @@
                 <form
                   action=""
                   class="form-consulRequest mt-2 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">
-                    <!--div v-if="loading" id="loader"></div-->
                       <div role="tablist">
                         <b-card no-body class="mb-1 ml-3" style="width: 500px">
                           <b-card-header header-tag="header" class="p-1" role="tab">
@@ -369,6 +371,7 @@
 <script>
 import TemplateLetter from "../approvals/TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -377,6 +380,7 @@ export default {
   components: {
     MainBarMenu,
     TemplateLetter,
+    HeadingUser
   },
   data() {
     return {   
@@ -989,6 +993,32 @@ export default {
 
   .slider.round:before {
     border-radius: 50%;
+  }
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: 85px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
 }
 </style>

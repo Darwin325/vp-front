@@ -582,6 +582,12 @@ export default {
             text: "Cancelado",
           }
         }
+        if(this.demands.data[i].status == "cancelled"){
+          statusRequest[i] = {
+            icon: "deny",
+            text: "Cancelado",
+          }
+        }
       }
       
       //Orden Descendente
