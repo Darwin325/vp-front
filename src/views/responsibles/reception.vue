@@ -322,7 +322,7 @@ export default {
         });
     },
 
-    subresponsables(){
+    /* subresponsables(){
       this.opcionSubresponsable = [];
       this.subresponsable = '';
       this.categories.data.forEach(r => {          
@@ -338,6 +338,17 @@ export default {
             }
           });
         }
+      });
+    }, */
+
+    subresponsables(){
+      this.opcionSubresponsable = [];
+      this.subresponsable = '';
+      this.categories.data.infoRP.data.subResponsable.forEach(r => {          
+                this.opcionSubresponsable.push({
+                  'id': r.core_employees.name,
+                  'name': r.core_employees.id
+                });
       });
     },
 
