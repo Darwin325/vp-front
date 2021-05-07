@@ -147,7 +147,8 @@
         </b-card-body>
       </b-card>
     </div>
-  </div>      
+  </div>
+  <p>{{opcionSubresponsable}}</p>
   <div>
     <b-modal 
       ref="my-modal" 
@@ -333,7 +334,7 @@ export default {
                 this.opcionSubresponsable.push({
                   'value': t.id,
                   'text': t.core_role.name
-                });
+                });this.infoRP.data.subResponsable[1].core_employees.name
               });
             }
           });
@@ -344,7 +345,7 @@ export default {
     subresponsables(){
       this.opcionSubresponsable = [];
       this.subresponsable = '';
-      this.categories.data.infoRP.data.subResponsable.forEach(r => {          
+      this.infoRP.data.subResponsable.forEach(r => {          
                 this.opcionSubresponsable.push({
                   'id': r.core_employees.name,
                   'name': r.core_employees.id
