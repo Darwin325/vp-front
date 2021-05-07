@@ -147,7 +147,7 @@
         </b-card-body>
       </b-card>
     </div>
-  </div>      
+  </div>
   <div>
     <b-modal 
       ref="my-modal" 

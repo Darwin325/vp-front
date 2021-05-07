@@ -216,7 +216,7 @@ export default {
     loadRows(){      
       for(let i=this.rightPetition.data.length-1; i>=0; i--){
         this.datatable.rows.push({     
-          "category": this.rightPetition.data[i].subcategory.name,
+          "category": this.rightPetition.data[i].category.name,
           "id": this.rightPetition.data[i].id,
           "date": this.formatDateShow(this.rightPetition.data[i].created_at),
           "state": (this.rightPetition.data[i].status == 'open') ? 'Abierto' : (this.rightPetition.data[i].status == 'pending') ? 'Pendiente' : (this.rightPetition.data[i].status == 'closing') ? 'Cerrando' : 'Cerrado',
