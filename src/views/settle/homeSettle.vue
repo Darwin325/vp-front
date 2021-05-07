@@ -92,7 +92,7 @@
                 >
                 </b-form-select>
               </div>
-              <div class="mt-0">
+              <!--<div class="mt-0">
                 <h3 class="mt-0 mt-md-3 mt-lg-4 text-left">Subcategoría</h3>
                 <b-form-select
                   v-model="subctgoria"
@@ -102,7 +102,7 @@
                   required
                 >
                 </b-form-select>
-              </div>
+              </div>-->
               <div class="mt-5" align="center">
                 <div v-if="!loading">
                   <button type="submit" class="btn btn-darkblue-1">
@@ -293,7 +293,7 @@ export default {
         page: 1,
         columns: [
           {
-            label: "Subcategoría",
+            label: "Categoría",
             field: "category",
             align: "left",
             sortable: true,
@@ -381,7 +381,8 @@ export default {
         formData.append("file", fileSelected.files[0]);
         formData.append("filing_number", this.numSettled);
         formData.append("require_filing", this.reqFiling);
-        formData.append("subcategory_id", this.subctgoria);
+        formData.append("subcategory_id", 0);
+        formData.append("category_id", this.ctgoria);
 
         this.actSaveRightPetition(formData)
           .then(() => {
@@ -414,7 +415,7 @@ export default {
     loadRows() {
       for (let i = this.rightPetition.data.length - 1; i >= 0; i--) {
         this.datatable.rows.push({
-          category: this.rightPetition.data[i].subcategory.name,
+          category: (this.rightPetition.data[i].category == null)? '' : this.rightPetition.data[i].category.name,
           id: this.rightPetition.data[i].id,
           date: this.formatDateShow(this.rightPetition.data[i].created_at),
           state:
