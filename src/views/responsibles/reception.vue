@@ -231,9 +231,8 @@ export default {
             'value': r.id,
             'text': r.name
           });
-          //alert(JSON.stringify(r.pr_subcategories));          
           r.pr_subcategories.forEach(s => {
-            //alert(s)
+            
             if(s.pr_category_id == this.infoRPl.subcategory_id){
               this.opcionSubcategoria.push({
                 'value': s.id,
@@ -244,9 +243,12 @@ export default {
             }
           });
         });
+        //console.log(this.categoria);
 
-        //let categoriaTMP = this.opcionCategoria.find(c => c.value === this.infoRPl.category_id);
-        //this.categoria = categoriaTMP.value;
+
+        let categoriaTMP = this.opcionCategoria.find(c => c.value === this.infoRPl.category_id);
+        this.categoria = categoriaTMP.value;
+        this.subcategorias();
       });
     });
     
@@ -325,19 +327,13 @@ export default {
     subresponsables(){
       this.opcionSubresponsable = [];
       this.subresponsable = '';
-      this.categories.data.forEach(r => {          
-        if(r.id == this.categoria){
-          r.pr_subcategories.forEach(s => {
-            if(s.id == this.subcategoria){
-              s.responsibles.forEach(t => {
+      this.infoRP.data.subResponsable.forEach(r => {   
                 this.opcionSubresponsable.push({
-                  'value': t.id,
-                  'text': t.core_role.name
+                  'id': r.core_employees.name,
+                  'name': r.core_employees.id,
+                  'value': r.core_employees.id,
+                  'text': r.core_employees.name
                 });
-              });
-            }
-          });
-        }
       });
     },
 
