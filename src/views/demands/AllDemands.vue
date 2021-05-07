@@ -431,8 +431,8 @@ export default {
             headerClass: "theading",
           },
           {
-            label: "Subcategoria",
-            field: "subcategory",
+            label: "Categoria",
+            field: "category",
             align: "left",
             headerClass: "theading",
           },
@@ -651,7 +651,7 @@ export default {
         this.datatableDP.rows.push({
           "id": this.rightPetition.data[i].id, 
           "dateDP": this.formatDateShow(this.rightPetition.data[i].created_at),//.substring(0, 10),
-          "subcategory": this.rightPetition.data[i].subcategory.name,
+          "category": this.rightPetition.data[i].category.name,
           "uploader": this.rightPetition.data[i].uploader.core_role.name,
           "status": statusRequest[i]
         });
