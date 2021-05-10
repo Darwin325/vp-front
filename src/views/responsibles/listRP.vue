@@ -124,30 +124,44 @@ export default {
         page: 1,
         columns: [
           {
-            label: "Categoría",
-            field: "category", 
-            align: "left",
-            sortable: true,
-            interpolate: true,
-            headerClass: "theading",
-          },
-          {
             label: "ID Solicitud",
             field: "id",
             align: "left",
+            sortable: true,            
             headerClass: "theading",
           },
           {
-            label: "Fecha Solicitud",
-            field: "date",
+            label: "Fecha",
+            field: "dateDP",
             align: "left",
             headerClass: "theading",
+          },
+          {
+            label: "Categoria",
+            field: "category",
+            align: "left",
+            headerClass: "theading",
+          },
+          {
+            label: "Solicitante",
+            field: "uploader",
+            align: "left",
+            headerClass: "theading",
+          },
+          {
+            label: "Subresponsable",
+            align: "left",
+            headerClass: "theading",
+            representedAs: ({subresponsable}) => `<span style="color:${subresponsable.color}">${subresponsable.text}</span>`,
+            interpolate: true,
           },
           {
             label: "Estado",
-            field: "state",
             align: "left",
             headerClass: "theading",
+            representedAs: ({ status }) =>
+              `<span class="icon icon-${status.icon}"></span> ${status.text}`,
+            interpolate: true,
           },
         ],
         rows: [],
@@ -214,12 +228,59 @@ export default {
     },
 
     loadRows(){      
+      let statusRequest = [];
+      let statusSubresponsible = [];
+
+      for(let i=0; i<this.rightPetition.data.length; i++){
+        //Estado Subresponsable
+        if(this.rightPetition.data[i].subresponsible == null){
+          statusSubresponsible[i] = {
+            color: "#cccccc",
+            text: "Sin Asignar",
+          }
+        }else{
+          statusSubresponsible[i] = {
+            color: "black",
+            text: this.rightPetition.data[i].subresponsible.name,
+          }
+        }
+      }
+      for(let i=0; i<this.rightPetition.data.length; i++){
+        //Estado solicitud
+        if(this.rightPetition.data[i].status == "closed"){
+          statusRequest[i] = {
+            icon: "circle-check",
+            text: "Cerrado",
+          }
+        }
+        if(this.rightPetition.data[i].status == "open"){
+          statusRequest[i] = {
+            icon: "circle-clock",
+            text: "Abierta",
+          }
+        }
+        if(this.rightPetition.data[i].status == "pending"){
+          statusRequest[i] = {
+            icon: "circle-clock",
+            text: "Pendiente",
+          }
+        }
+        if(this.rightPetition.data[i].status == "closing"){
+          statusRequest[i] = {
+            icon: "eye",
+            text: "Cerrando",
+          }
+        }        
+      }
+
       for(let i=this.rightPetition.data.length-1; i>=0; i--){
         this.datatable.rows.push({     
+          "id": this.rightPetition.data[i].id, 
+          "dateDP": this.formatDateShow(this.rightPetition.data[i].created_at),//.substring(0, 10),
           "category": this.rightPetition.data[i].category.name,
-          "id": this.rightPetition.data[i].id,
-          "date": this.formatDateShow(this.rightPetition.data[i].created_at),
-          "state": (this.rightPetition.data[i].status == 'open') ? 'Abierto' : (this.rightPetition.data[i].status == 'pending') ? 'Pendiente' : (this.rightPetition.data[i].status == 'closing') ? 'Cerrando' : 'Cerrado',
+          "uploader": this.rightPetition.data[i].uploader.core_role.name,
+          "subresponsable": statusSubresponsible[i],
+          "status": statusRequest[i]
         });
       }
     },

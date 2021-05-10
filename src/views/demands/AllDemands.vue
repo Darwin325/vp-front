@@ -94,7 +94,7 @@
                 </tr>
                 <tr>
                   <td width="120px">
-                    <div class="custom-control custom-radio custom-control-inline">
+                    <div class="custom-control custom-radio">
                       <input 
                         class="custom-control-input"
                         type="radio"
@@ -103,7 +103,7 @@
                         v-on:change="tipoSolicitud(1)">
                       <label class="custom-control-label" for="id1"><p class="p2">Permisos sindicales</p></label>
                     </div>
-                    <div class="custom-control custom-radio custom-control-inline">
+                    <div class="custom-control custom-radio">
                       <input 
                         class="custom-control-input"
                         type="radio"
@@ -443,6 +443,13 @@ export default {
             headerClass: "theading",
           },
           {
+            label: "Subresponsable",
+            align: "left",
+            headerClass: "theading",
+            representedAs: ({subresponsable}) => `<span style="color:${subresponsable.color}">${subresponsable.text}</span>`,
+            interpolate: true,
+          },
+          {
             label: "Estado",
             align: "left",
             headerClass: "theading",
@@ -616,7 +623,23 @@ export default {
     },
 
     loadRowsDP(){      
+      let statusSubresponsible = [];
       let statusRequest = [];
+
+      for(let i=0; i<this.rightPetition.data.length; i++){
+        //Estado Subresponsable
+        if(this.rightPetition.data[i].subresponsible == null){
+          statusSubresponsible[i] = {
+            color: "#cccccc",
+            text: "Sin Asignar",
+          }
+        }else{
+          statusSubresponsible[i] = {
+            color: "black",
+            text: this.rightPetition.data[i].subresponsible.name,
+          }
+        }
+      }
 
       for(let i=0; i<this.rightPetition.data.length; i++){
         //Estado solicitud
@@ -653,6 +676,7 @@ export default {
           "dateDP": this.formatDateShow(this.rightPetition.data[i].created_at),//.substring(0, 10),
           "category": this.rightPetition.data[i].category.name,
           "uploader": this.rightPetition.data[i].uploader.core_role.name,
+          "subresponsable": statusSubresponsible[i],
           "status": statusRequest[i]
         });
       }      
@@ -660,6 +684,7 @@ export default {
 
     tipoSolicitud(id){
      this.typeReport=id;
+     this.getFilterAdv()
     },
 
     funcion(row) {

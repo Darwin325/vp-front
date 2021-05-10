@@ -269,7 +269,7 @@ export default {
       this.idSol = this.infoRPl.petitioner_document;
       this.Bene = this.infoRPl.beneficiary_name;
       this.idBene = this.infoRPl.beneficiary_document; 
-      this.subresponsable = this.infoRPl.responsible_id; 
+      this.subresponsable = this.infoRPl.subresponsible_id; 
       this.descripcion = this.infoRPl.description;
 
       this.canEdit = 1; // deshabilita todos los campos    
