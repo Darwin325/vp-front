@@ -243,23 +243,24 @@ export default {
             }
           });
         });
-        //console.log(this.categoria);
-
-
         let categoriaTMP = this.opcionCategoria.find(c => c.value === this.infoRPl.category_id);
         this.categoria = categoriaTMP.value;
         this.subcategorias();
+
+        let subcategoriaTemp = this.opcionSubcategoria.find(c => c.value === this.infoRPl.subcategory_id);
+        this.subcategoria = subcategoriaTemp.value;
       });
     });
     
     this.actGetResponsibles().then(() =>{
       this.responsibles.data.forEach(r => {
-        this.opcionResponsable.push({
+        this.opcionSubresponsable.push({
           'value': r.id,
           'text': r.name
         });
       });
-      //this.actGetfiles(this.$route.params.id);
+      let subresponsableTemp = this.opcionSubresponsable.find(c => c.value === this.infoRPl.subresponsible_id);
+      this.subresponsable = (subresponsableTemp != undefined)?subresponsableTemp.value: null;
     });
 
     if(this.infoRPl.status != 'open'){
@@ -335,6 +336,7 @@ export default {
                   'text': r.core_employees.name
                 });
       });
+
     },
 
     saveInfoRP(){      
