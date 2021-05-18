@@ -469,6 +469,7 @@ export default {
   },
   data() {
     return {
+      prueba:'',
       serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
@@ -516,14 +517,12 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetAvailability().then(() =>{
-        
+    this.actGetAvailability(this.userData.society_id).then(() =>{
       this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{            
         let date = new Date();
         if(date.getDay() == 6 || date.getDay() == 0 || response.message == true){              
           this.dayBusiness=false;
         }
-        
         if(this.availability.licenses === true && this.dayBusiness === true){
 
           this.availabilityTkts = this.availability.tickets;
@@ -552,7 +551,7 @@ export default {
     });
   },
   computed: {    
-    ...mapState("modCore", ["user"]),
+    ...mapState("modCore", ["user", "userData"]),
     ...mapState("modRequest",[
       "bps",
       "workers",
@@ -676,7 +675,8 @@ export default {
                     'reason': this.motivoPermiso,
                     'additionalInfo': this.infoAdicional, // != null) ? this.infoAdicional : 'info',
                     "tickets" : this.ticket,
-                    'information': information
+                    'information': information,
+                    'society_id':this.userData.society_id
                   };
             //alert(JSON.stringify(data));
             let response = await this.actSaveRequest(data);
