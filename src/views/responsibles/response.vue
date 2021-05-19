@@ -34,7 +34,7 @@
                     <label class="custom-control-label p1" value="provisional" for="rta2">Respuesta provisional</label>
                   </div>
                 </div>
-              </div>
+              </div>            
               <div class="row">
                 <div class="col-3 text-right">
                   <p class="p1"><b>Mensaje</b></p>
@@ -69,6 +69,73 @@
                   </div>
                 </div>
               </div>
+
+ <!-- Tipo respuesta -->
+              <div class="row">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Tipo envío de la respuesta</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta1Envio" 
+                      v-model="typeShipping" name="typeShipping" value="correo" class="custom-control-input"
+                      checked
+                      required
+                      :disabled="canEdit ? '' : disabled"
+                      >
+                    <label class="custom-control-label p1" value="correo" for="rta1Envio">Correo</label>
+                  </div>
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta2Envio" 
+                    v-model="typeShipping" name="typeShipping" value="fisica" class="custom-control-input"
+                    required
+                    :disabled="canEdit ? '' : disabled"
+                    >
+                    <label class="custom-control-label p1" value="fisica" for="rta2Envio">Fisica</label>
+                  </div>
+                </div>
+              </div>
+              <div class="row" v-if="this.typeShipping=='fisica'">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Dirección</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <input 
+                    v-model="addressShipping" 
+                    type="text" 
+                    class="form-control" 
+                    required
+                    :disabled="canEdit ? '' : disabled">
+                </div>
+              </div>
+              <div class="row" v-if="this.typeShipping=='fisica'">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Guía</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <input 
+                    v-model="guide" 
+                    type="text" 
+                    class="form-control" 
+                    required
+                    :disabled="canEdit ? '' : disabled">
+                </div>
+              </div>
+              <div class="row" v-if="this.typeShipping=='fisica'">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Empresa Transportadora</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <input 
+                    v-model="business" 
+                    type="text" 
+                    class="form-control" 
+                    required
+                    :disabled="canEdit ? '' : disabled">
+                </div>
+              </div>
+              <!--FIn Tipo respuesta -->  
+
               <div class="row">
                 <div class="col-3 text-right">
                   <p class="p1"><b>Archivos adjuntos a la respuesta</b></p>
@@ -178,19 +245,25 @@
               <tr class="p1">
                 <th class="text-center">No.</th>
                 <th class="text-center">Fecha envio</th>
+                <th class="text-center">Tipo envío de la respuesta</th>
                 <th class="text-center">Correo</th>
                 <th class="text-center">Mensaje</th>
+                <th class="text-center">Descripcion</th>
+                <th class="text-center">Descargar PDF</th>
               </tr>
             </thead>
             <tbody v-for="(row, index) in this.respuestas" :key="index">
               <tr>
                 <td rowspan="3" class="text-center">{{index+1}}</td>
                 <td><p class="p1">{{row.created_at.substring(0,10)}}</p></td>
+                <td>{{(row.typeShipping==1)? 'Física':'Correo'}}</td>
                 <td>{{row.recipient}}</td>
-                <td>{{row.message}}</td>
+                <td>{{row.message}}</td>     
+                <td>{{row.addressShipping}} {{row.guide}} {{row.business}}</td>
+                <td>Descargar pdf</td>
               </tr>
               <tr>                
-                <td colspan="3" align="center" v-if="showResponse != index">
+                <td colspan="6" align="center" v-if="showResponse != index">
                   <button 
                     type="button" 
                     class="btn btn-link"
@@ -199,7 +272,7 @@
                     <b>Ver respuesta enviada</b>
                   </button>
                 </td>
-                <td colspan="3" align="center" v-if="showResponse == index">
+                <td colspan="6" align="center" v-if="showResponse == index">
                   <button 
                     type="button" 
                     class="btn btn-link"
@@ -210,7 +283,7 @@
                 </td>
               </tr>
               <tr>                
-                <td colspan="3" v-if="showResponse == index">
+                <td colspan="6" v-if="showResponse == index">
                   <span v-html="row.letter"></span>
                 </td>
               </tr>
@@ -255,6 +328,10 @@ export default {
       body: '',
       para: '',
       filesAnswer: [],
+      typeShipping: '',
+      addressShipping: '',
+      guide: '',
+      business: '',
 
       msjModal: "",
       flagPath: false,
@@ -344,6 +421,10 @@ export default {
         'recipient': this.para,
         'society_id': this.society,
         'letter': this.editorData,
+        'typeShipping': (this.typeShipping == 'fisica')? 1 : 0,
+        'addressShipping': this.addressShipping,
+        'guide': this.guide,
+        'business': this.business,
       }
 
       //alert(JSON.stringify(data));
