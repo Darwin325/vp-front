@@ -322,7 +322,7 @@ export default {
       commit
     }, data) => {
         console.log(data);
-        let response = await ApiPermisos.getAvailability();
+        let response = await ApiPermisos.getAvailability(data);
         commit('setAvailability', response);
         if (response.error) {
             return response.error;

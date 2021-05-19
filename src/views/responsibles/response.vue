@@ -153,6 +153,17 @@
           </b-card-body>                            
         </b-card>                          
       </div>
+      <!-- Modal de aviso que la respuesta no ha sido diligenciada -->
+      <b-modal 
+          ref="bv-modal-aviso" 
+          hide-footer
+          centered
+          title="Atención al mensaje:"
+          no-close-on-backdrop>
+          <div class="d-block text-center">
+            <h3>Diligencia la respuesta al derecho de Petición antes de enviar</h3>
+          </div>
+        </b-modal>
       <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
       <div>
         <b-modal 
@@ -237,6 +248,7 @@ export default {
   },
   data() {
     return {
+      finalButton: false,
       serverPath: serverConfig.permisosURL,      
       error: {
         flag: false,
@@ -335,6 +347,10 @@ export default {
       ]),
 
     saveResponse(){
+      if(this.editorData ===  ''){
+        this.$refs['bv-modal-aviso'].show()
+        return
+      }
       let data = [];
       data[0] = this.$route.params.id;
       data[1] = {

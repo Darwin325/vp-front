@@ -135,10 +135,11 @@
                   :disabled="canEdit ? '' : disabled"></textarea>
               </div>
               <div class="col-sm-12 mt-4 mb-0 text-center" v-if="this.infoRPl.status == 'open'">
+                <p v-if="recategorizarValue">Si cambias la categoria, recuerda darle click a <b>Recategorizar</b></p>
                 <button 
                   type="submit" 
                   class="btn btn-outline-light"
-                  :disabled="canEdit ? '' : disabled">
+                  :disabled="canEdit || recategorizarValue ? '' : disabled">
                   <p class="p1" style="text-decoration: underline;">Guardar</p>
                 </button>
               </div>
@@ -184,6 +185,7 @@ export default {
   },
   data() {
     return {
+      recategorizarValue:false,
       serverPath: serverConfig.permisosURL,      
       error: {
         flag: false,
@@ -311,6 +313,11 @@ export default {
       ]),
 
     subcategorias(){
+      if(this.categoria != this.infoRPl.category_id){
+         this.recategorizarValue = true
+         return
+       }
+      this.recategorizarValue = false
       this.opcionSubcategoria = [];
       this.subcategoria = '';
       this.categories.data.forEach(r => {
@@ -394,7 +401,7 @@ export default {
             var data = [];
 
             data[0] = this.$route.params.id;
-            formData.append("subcategory_id", this.subcategoria);
+            formData.append("category_id", this.categoria);
             data[1] = formData;
 
             this.actRecategorize(data).then(() =>{

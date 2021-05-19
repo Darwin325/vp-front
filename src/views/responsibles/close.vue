@@ -7,7 +7,7 @@
           <p class="button1">4. Evidencia de cierre</p>
         </b-card-header>
         <b-card-body>
-          <div class="row mt-3" v-if="this.user.core_role_id==8 && stateRP!=true">
+          <div class="row mt-3" v-if="this.user.core_role_id != 2 && stateRP !=true">
             <div class="col-3 text-right">
               <p class="p1"><b>Solicitar evidencia</b></p>
             </div>
@@ -82,7 +82,7 @@
               </div>
             </div>
           </div>
-          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id==8">
+          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id !=2">
             <div class="col-3 text-right">
               <p class="p1"><b>Fecha de cierre</b></p>
             </div>
@@ -100,7 +100,7 @@
               <p class="p1"><b>{{infoRPl.close_date}}</b></p>
             </div>
           </div>
-          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id==8">
+          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id!=2">
             <div class="col-3 text-right">
               <p class="p1"><b>Cerrar solicitud</b></p>
             </div>

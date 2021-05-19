@@ -221,8 +221,9 @@ export default {
     return await AxiosPermisos.get(uri.getLaborUnionsUri, true);
   },
 
-  getAvailability: async () => {
-    return await AxiosPermisos.get(uri.getAvailabilityUri, true);
+  getAvailability: async (societyID) => {
+    return await AxiosPermisos.get(uri.getAvailabilityUri +"/"+ societyID, true);
+    //+"/"+societyID
   },
 
   getSocietiesInfo: async (sharp_id) => {

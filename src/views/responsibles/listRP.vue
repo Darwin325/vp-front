@@ -19,7 +19,8 @@
                       placeholder="Introduce tu búsqueda..."
                       @keydown="$event.stopImmediatePropagation()"
                     />
-                    <button class="d-flex align-items-center px-3">
+                    <button
+                      class="d-flex align-items-center px-3">
                       <span>Buscar</span>
                       <span class="icon icon-search ml-3"></span>
                     </button>
@@ -27,6 +28,168 @@
                 </div>
               </div>
               <!-- .col -->
+              <div v-if="user.core_role_id != '1'">
+      <b-card no-body class="mb-1 my-5" style="background: #E9ECEE">
+        <b-card-header header-tag="header" class="p-1" role="tab">
+          <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
+            Filtros avanzados
+            <span class="when-opened">                            
+              <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
+            </span>
+            <span class="when-closed">
+              <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+            </span>
+          </b-button>
+        </b-card-header>
+        <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
+          <b-card-body>
+            <table class="tabla1" border="0" width="100%">
+              <thead>
+                <tr>
+                  <td class="td1 text-left">Filtrar por Id</td>                 
+                  <td class="td1 text-left">Filtrar por estado</td>
+                  <td class="td1 text-left">Reporte</td>
+                </tr>
+                <!-- Filtro por Id -->
+                <tr>
+                  <td class="td2">
+                    <div class="custom-control custom-radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.id"
+                        v-on:change="filterPr()"
+                        :value="user.id"
+                        id="Check1"
+                        >
+                      <label class="custom-control-label" for="Check1">
+                        <p>Mis derechos de Petición</p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.id"
+                        v-on:change="filterPr"
+                        value=""
+                        id="Check2"
+                        >
+                      <label class="custom-control-label" for="Check2">
+                        <p>Todos los Derechos Petición</p>
+                      </label>
+                    </div>
+                  </td>
+
+                  <!-- Filtro por Estado -->
+
+                  <td class="td2 d-lg-flex flex-lg-wrap mt-lg-5">
+                    
+                    <div class="custom-control custom-radio radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value="pending"
+                        id="Check4"
+                        >
+                      <label class="custom-control-label" for="Check4">
+                        <p class="p2">
+                          Pendiente
+                          <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value="open"
+                        id="Check5"
+                        >
+                      <label class="custom-control-label" for="Check5">
+                        <p class="p2">
+                          Abierto
+                          <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio radio">                    
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value="closing"
+                        id="Check6"
+                        >
+                      <label class="custom-control-label" for="Check6">
+                        <p class="p2">
+                          Cerrando
+                          <img class="leftImg1" src="@/assets/images/icons/eye.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value="closed"
+                        id="Check7"
+                        >
+                      <label class="custom-control-label" for="Check7">
+                        <p class="p2">
+                          Cerrado                    
+                          <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value=""
+                        id="Check8"
+                        >
+                      <label class="custom-control-label" for="Check8">
+                        <p class="p2">
+                          Todos 
+                        </p>
+                      </label>
+                    </div>
+                  </td>
+
+                  <!-- Reporte Consolidado -->
+                  
+                  <td>
+                    <table class="tabla1" width="220px">
+                        <tr>
+                          <td class="td3">{{countAllDemands}} registros.</td>
+                        </tr>
+                        <tr>
+                          <td class="td4">
+                            <a :href="serverPath+'/petitionRightsExport'" download>
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte Consolidado DP</u>
+                            </a>
+                          </td>
+                        </tr>
+                    </table>
+                  </td>
+                </tr>
+                </thead>
+            </table>
+          </b-card-body>
+        </b-collapse>
+      </b-card>
+     </div>
               <!-- .row -->
               <div class="data-table row mt-5 mt-md-5">
                 <div class="col-12">
@@ -118,6 +281,11 @@ export default {
       cont: 0,
       faqDetail: [],
       rightPetitionRows: [],
+      tablas: [],
+      filterDP:{
+        'id':'',
+        'state':''
+      },
       datatable: {
         filter: "",
         perPage: 9,
@@ -169,6 +337,7 @@ export default {
     };
   },
   beforeMount() {
+
     this.actGetRightPetition().then(() =>{
       this.loadRows();
     });
@@ -198,7 +367,8 @@ export default {
     ...mapActions("modSettle", [
       "actGetCategories",
       "actSaveRightPetition",
-      "actGetRightPetition"
+      "actGetRightPetition",
+      "actFilterRightPetition"
     ]),
 
     fileSelected() {
@@ -225,6 +395,14 @@ export default {
         this.error.class = "is-invalid";
         this.error.message = "Ocurrio un error al actualizar los datos: "+response;
       });      
+    },
+
+    filterPr(){
+      this.datatable.rows = []
+      console.log(this.filterDP)
+      this.actFilterRightPetition(this.filterDP).then(() =>{
+      this.loadRows();
+      });
     },
 
     loadRows(){      
@@ -405,6 +583,7 @@ export default {
   .button1 {
     background: #E9ECEE;
     color: #1C3A4E;
+    border:none;
     //border-radius: 50px;
     height: 24px;
     font-size: 12px;
@@ -454,7 +633,7 @@ export default {
     color: #1C3A4E;
     font-family: "Open Sans";
     font-weight: bold;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 19px;
     padding-left: 1%;
     padding-right: 1%;
@@ -462,6 +641,7 @@ export default {
     text-align: center;
   }
   .td2 {
+    width: auto;
     background: #E9ECEE;
     color: #1C3A4E;
     font-family: "Open Sans";
@@ -473,6 +653,9 @@ export default {
     text-align: left;
     padding-left: 4%;
     padding-right: 4%;
+  }
+  .td2 label p{
+    font-size: 14px;
   }
   .td3 {
     background: #ffffff;
@@ -541,7 +724,10 @@ export default {
     -webkit-animation: spin 2s linear infinite;
     animation: spin 2s linear infinite;
   }
-
+  .radio{
+    width: 40%;
+    margin: 0 5%;
+  }
   @-webkit-keyframes spin {
     0% { -webkit-transform: rotate(0deg); }
     100% { -webkit-transform: rotate(360deg); }
@@ -581,5 +767,10 @@ export default {
     position: relative;
     bottom: 1px;
   }
+  @media only screen and (max-width: 600px) {
+  .td2 {
+    width: 33%;
+  }
+}
 }
 </style>

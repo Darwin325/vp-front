@@ -52,7 +52,8 @@
               <thead>
                 <tr>                  
                   <td class="td1">Tipo de solicitud</td>
-                  <td class="td1">Rango de tiempo</td>
+                  <td v-if="typeReport == 2" class="td1 text-left">Filtrar por usuario</td>
+                  <!-- <td class="td1">Rango de tiempo</td> -->
                   <td class="td1">Estado</td>
                   <td class="td1" rowspan="2">
                     <table class="tabla1" width="220px">
@@ -93,7 +94,7 @@
                   </td>
                 </tr>
                 <tr>
-                  <td width="120px">
+                  <td width="120px" class="px-0 my-5">
                     <div class="custom-control custom-radio">
                       <input 
                         class="custom-control-input"
@@ -117,7 +118,7 @@
                     <p class="p2"><input class="form-check-input mycheck" type="checkbox">
                     Procesos disciplinarios</p-->
                   </td>
-                  <td class="td2" width="120px">
+                  <!-- <td class="td2" width="120px">
                       <p class="p2">Inicio:
                         <b-form-datepicker
                           v-model="fechaIni"
@@ -136,8 +137,120 @@
                           class="mb-2">
                         </b-form-datepicker>
                       </p>
+                  </td> -->
+                  <td v-if="typeReport == 2" class="td2 px-0 my-5">
+                    <div class="custom-control custom-radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.id"
+                        v-on:change="filterPr"
+                        :value="user.id"
+                        id="Check1"
+                        >
+                      <label class="custom-control-label" for="Check1">
+                        <p>Mis derechos de Petición</p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.id"
+                        v-on:change="filterPr"
+                        value=""
+                        id="Check2"
+                        >
+                      <label class="custom-control-label" for="Check2">
+                        <p>Todos los Derechos Petición</p>
+                      </label>
+                    </div>
                   </td>
-                  <td class="td2" width="120px">
+                  <!-- Filtro por Estado del Derecho de Peticion-->
+
+                  <td v-if="typeReport == 2" class="td2 px-0 d-lg-flex flex-lg-wrap my-5">
+                    
+                    <div class="custom-control custom-radio radio col-lg-4">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value="pending"
+                        id="Check4"
+                        >
+                      <label class="custom-control-label" for="Check4">
+                        <p class="p2">
+                          Pendiente
+                          <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio radio col-lg-4">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value="open"
+                        id="Check5"
+                        >
+                      <label class="custom-control-label" for="Check5">
+                        <p class="p2">
+                          Abierto
+                          <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio radio col-lg-4">                    
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value="closing"
+                        id="Check6"
+                        >
+                      <label class="custom-control-label" for="Check6">
+                        <p class="p2">
+                          Cerrando
+                          <img class="leftImg1" src="@/assets/images/icons/eye.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio radio col-lg-4">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value="closed"
+                        id="Check7"
+                        >
+                      <label class="custom-control-label" for="Check7">
+                        <p class="p2">
+                          Cerrado                    
+                          <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio radio col-lg-4">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.state"
+                        v-on:change="filterPr"
+                        value=""
+                        id="Check8"
+                        >
+                      <label class="custom-control-label" for="Check8">
+                        <p class="p2">
+                          Todos 
+                        </p>
+                      </label>
+                    </div>
+                  </td>
+                  <td v-if="typeReport == 1" class="td2 px-0 my-5" width="120px">
                     <div class="custom-control custom-checkbox">
                       <input 
                         class="custom-control-input"
@@ -336,6 +449,10 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      filterDP:{
+        'id':'',
+        'state':''
+      },
       typeReport: 1,      
       typeSol: '',
       oneDay: '',
@@ -511,9 +628,17 @@ export default {
       //"actDownloadFile"
     ]),
     ...mapActions("modSettle", [     
-      "actGetRightPetition"
+      "actGetRightPetition",
+      "actFilterRightPetition"
     ]),
     ...mapMutations("modCore", ["setUser"]),
+
+    filterPr(){
+      this.datatableDP.rows = []
+      this.actFilterRightPetition(this.filterDP).then(() =>{
+      this.loadRowsDP();
+      });
+    },
 
     getFilterAdv(){      
       let data     = [];
@@ -872,6 +997,7 @@ export default {
     text-align: left;
   }
   .td2 {
+    width: auto;
     background: #E9ECEE;
     color: #1C3A4E;
     font-family: "Open Sans";
@@ -881,9 +1007,8 @@ export default {
     line-height: 14px;
     //width: 50px;
     text-align: left;
-    padding-left: 0%;
-    padding-right: 3%;
-    padding-top: 10px
+    padding-left: 4%;
+    padding-right: 4%;
   }
   .td3 {
     background: #ffffff;
@@ -991,6 +1116,11 @@ export default {
     vertical-align: middle;
     position: relative;
     bottom: 1px;
+  }
+  @media only screen and (max-width: 600px) {
+  .td2 {
+    width: 33%;
+  }
   }
 }
 </style>
