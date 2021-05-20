@@ -271,7 +271,14 @@
                 <td>{{row.recipient}}</td>
                 <td>{{row.message}}</td>     
                 <td>{{row.addressShipping}} {{row.guide}} {{row.business}}</td>
-                <td>Descargar pdf</td>
+                <td>
+                  <div class="td4" style="background-color:#1C3A4E">
+                    <a :href="serverPath+'/PrAnswerLetterExport/'+row.id" download>
+                      <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                      <u>Descagar</u>
+                    </a>
+                  </div>
+                </td>
               </tr>
               <tr>                
                 <td colspan="6" align="center" v-if="showResponse != index">
@@ -847,6 +854,25 @@ export default {
     opacity: 0;
     width: 0;
     height: 0;
+  }
+
+  .td4 {
+    background: #1C3A4E;
+    color: #ffffff;
+    font-family: "Open Sans";
+    //font-weight: bold;
+    font-size: 12px;
+    line-height: 25px;
+    padding-left: 1%;
+    padding-right: 1%;
+    width: 100px;
+    text-align: left;
+  }
+
+  .leftImg1 {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
   }
 }
 </style>
