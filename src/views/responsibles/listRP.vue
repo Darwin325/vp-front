@@ -317,7 +317,7 @@ export default {
             headerClass: "theading",
           },
           {
-            label: "Subresponsable",
+            label: "Asignado",
             align: "left",
             headerClass: "theading",
             representedAs: ({subresponsable}) => `<span style="color:${subresponsable.color}">${subresponsable.text}</span>`,

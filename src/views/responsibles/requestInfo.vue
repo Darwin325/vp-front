@@ -147,7 +147,9 @@
     </div>                    
     <div>
       <b-modal 
-        ref="my-modal" 
+        ref="my-modal"
+        scrollable
+        class="col-6"
         hide-footer
         centered
         title="Atención al mensaje:"
@@ -225,6 +227,7 @@ export default {
     ...mapState("modRightPetition", [
       "infoRP",
       "infoRPl",
+      "responsePush"
     ]),
   },
   methods:{
@@ -264,7 +267,13 @@ export default {
 
     sendPush(id){
       this.actSendPush(id).then(() =>{
-        this.showModal("El push se envio con exito",0);
+        if(this.responsePush.message == true){
+          this.showModal("El push se envio con exito",0);
+        }
+        else{
+            this.showModal("Este usuario ya ha sido notificado el día de hoy, inténtalo nuevamente mañana",0);
+        }
+        
       });
     },   
 
