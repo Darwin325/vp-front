@@ -270,7 +270,7 @@
                 <td>{{(row.typeShipping==1)? 'Física':'Correo'}}</td>
                 <td>{{row.recipient}}</td>
                 <td>{{row.message}}</td>     
-                <td>{{row.addressShipping}} {{row.guide}} {{row.business}}</td>
+                <td>{{row.addressShipping}}<br>{{row.guide}}<br>{{row.business}}</td>
                 <td>
                   <div class="td4" style="background-color:#1C3A4E">
                     <a :href="serverPath+'/PrAnswerLetterExport/'+row.id" download>

@@ -3,6 +3,7 @@ import ApiPermisos from './../../services/apiPermisos'
 export default {
   namespaced: true,
   state: {
+    responsePush:{},
     errorMsj: '',
     infoRP: [],
     responsibles: [],
@@ -63,6 +64,9 @@ export default {
     setAnswers: (state, answers) => {
       state.answers = answers;
     },
+    responsePush:(state, response) =>{
+      state.responsePush = response
+    }
   },
   actions: {    
     //Trae la informacion del derecho de peticion
@@ -342,7 +346,8 @@ export default {
           return response.error;
         }
         else{
-          return response;
+          commit('responsePush', response);
+          
         }
     }, 
 

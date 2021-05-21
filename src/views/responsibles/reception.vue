@@ -33,7 +33,6 @@
                   :options="opcionSubcategoria" 
                   size="lg" 
                   class="mt-0"
-                  @change="subresponsables"
                   required
                   :disabled="canEdit ? '' : disabled"
                   >
@@ -114,11 +113,12 @@
                   placeholder="Escribe el nombre del beneficiario"
                   :disabled="canEdit ? '' : disabled">
               </div>              
-              <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Subresponsable</b></label>
+              <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Asignado</b></label>
               <div class="col-sm-8 mt-3">
                 <b-form-select 
                   v-model="subresponsable"  
                   :options="opcionSubresponsable" 
+                  required
                   size="lg" 
                   class="mt-0"
                   :disabled="canEdit ? '' : disabled"
@@ -253,17 +253,19 @@ export default {
         this.subcategoria = subcategoriaTemp.value;
       });
     });
+
+    this.pushSubresponsables()
     
-    this.actGetResponsibles().then(() =>{
-      this.responsibles.data.forEach(r => {
-        this.opcionSubresponsable.push({
-          'value': r.id,
-          'text': r.name
-        });
-      });
-      let subresponsableTemp = this.opcionSubresponsable.find(c => c.value === this.infoRPl.subresponsible_id);
-      this.subresponsable = (subresponsableTemp != undefined)?subresponsableTemp.value: null;
-    });
+    // this.actGetResponsibles().then(() =>{
+    //   this.responsibles.data.forEach(r => {
+    //     this.opcionSubresponsable.push({
+    //       'value': r.id,
+    //       'text': r.name
+    //     });
+    //   });
+    //   let subresponsableTemp = this.opcionSubresponsable.find(c => c.value === this.infoRPl.subresponsible_id);
+    //   this.subresponsable = (subresponsableTemp != undefined)?subresponsableTemp.value: null;
+    // });
 
     if(this.infoRPl.status != 'open'){
       this.fecha = this.infoRPl.reception_date;
@@ -311,6 +313,19 @@ export default {
       "setInfoRPl",
       "setLinkProccess",
       ]),
+
+    pushSubresponsables(){
+      this.opcionSubresponsable.push({
+      'value': this.infoRP.data.responsible.id,
+      'text': this.infoRP.data.responsible.name
+      })
+      this.infoRP.data.subResponsable.forEach(r => {
+         this.opcionSubresponsable.push({
+           'value': r.id,
+           'text': r.name
+         })
+      })
+    },
 
     subcategorias(){
       if(this.categoria != this.infoRPl.category_id){
