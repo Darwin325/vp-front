@@ -59,6 +59,7 @@ const uri = {
   sendCommentUri: '/prForums/comments',
   sendFilesForumUri: '/prForums/files',
   getEvidencesRPUri: '/prEvidences',
+  getEvidencesTemporalRPUri: '/temporalPrEvidences',
   sendRequestBPUri: '/prEvidences/request',
   //getInformerInfoUri: '/coreEmployees/consult'
   getInformerInfoUri: '/prForums/list',
@@ -439,6 +440,14 @@ export default {
   },
 
   saveEvidenceRP: async (id,data) => {
+    return await AxiosPermisos.post(uri.getEvidencesRPUri+"/"+id, true, data);
+  },
+
+  getTemporalEvidencesRP: async (id) => {
+    return await AxiosPermisos.get(uri.getEvidencesRPUri+"/"+id, true);
+  },
+
+  saveTemporalEvidenceRP: async (id,data) => {
     return await AxiosPermisos.post(uri.getEvidencesRPUri+"/"+id, true, data);
   },
 
