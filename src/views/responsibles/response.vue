@@ -189,18 +189,18 @@
                 </div>                
               </div>
               <div class="row mt-2">
-                <div class="col-3 text-right">
-                  <p class="p1"><b>Enviar a</b></p>
+                <div class="col-3 text-right" >
+                  <p class="p1" v-if="this.typeShipping!='fisica'"><b>Enviar a</b></p>
                 </div>
-                <div class="col-6 text-left">
+                <div class="col-6 text-left" >
                   <input 
                     v-model="para" 
                     type="mail" 
                     class="form-control" 
                     required
-                    :disabled="canEdit ? '' : disabled">
+                    :disabled="canEdit ? '' : disabled" v-if="this.typeShipping!='fisica'">
                 </div>
-                <div class="col-3 text-right">
+                <div class="col-3 text-right" >
                   <b-button type="button" variant="link" v-b-modal.answers >
                     <b>Ver historial</b>
                   </b-button>
@@ -254,10 +254,11 @@
           <table class="table table-bordered table-striped table-hover table-sm">
             <thead>
               <tr class="p1">
+                <th class="text-center">id</th>
                 <th class="text-center">No.</th>
                 <th class="text-center">Fecha envio</th>
                 <th class="text-center">Tipo envío de la respuesta</th>
-                <th class="text-center">Correo</th>
+                <th class="text-center">Tipo de respuesta</th>
                 <th class="text-center">Mensaje</th>
                 <th class="text-center">Descripcion</th>
                 <th class="text-center">Descargar PDF</th>
@@ -266,12 +267,13 @@
             </thead>
             <tbody v-for="(row, index) in this.respuestas" :key="index">
               <tr>
+                <th class="text-center">row.id</th>
                 <td rowspan="3" class="text-center">{{index+1}}</td>
                 <td><p class="p1">{{row.created_at.substring(0,10)}}</p></td>
                 <td>{{(row.typeShipping==1)? 'Física':'Correo'}}</td>
-                <td>{{row.recipient}}</td>
+                <td>{{(row.type=='final')? 'Respuesta final':'Respuesta provisional'}}</td>
                 <td>{{row.message}}</td>     
-                <td>{{row.addressShipping}}<br>{{row.guide}}<br>{{row.business}}</td>
+                <td>{{row.recipient}} {{row.addressShipping}} {{row.guide}} {{row.business}}</td>
                 <td>
                   <div class="td4" style="background-color:#1C3A4E">
                     <a :href="serverPath+'/PrAnswerLetterExport/'+row.id" download>
@@ -295,31 +297,6 @@
                       <u>Descagar</u>
                     </a>
                   </div> -->
-                </td>
-              </tr>
-              <tr>                
-                <td colspan="6" align="center" v-if="showResponse != index">
-                  <button 
-                    type="button" 
-                    class="btn btn-link"
-                    v-on:click="responseShow(index)"
-                    >
-                    <b>Ver respuesta enviada</b>
-                  </button>
-                </td>
-                <td colspan="6" align="center" v-if="showResponse == index">
-                  <button 
-                    type="button" 
-                    class="btn btn-link"
-                    v-on:click="showResponse = null"
-                    >
-                    <b>Ocultar respuesta</b>
-                  </button>
-                </td>
-              </tr>
-              <tr>                
-                <td colspan="6" v-if="showResponse == index">
-                  <span v-html="row.letter"></span>
                 </td>
               </tr>
             </tbody>
