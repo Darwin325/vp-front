@@ -266,7 +266,7 @@
             </thead>
             <tbody v-for="(row, index) in this.respuestas" :key="index">
               <tr>
-                <th class="text-center">row.id</th>
+                <th class="text-center">{{row.id}}</th>
                 <td rowspan="3" class="text-center">{{index+1}}</td>
                 <td><p class="p1">{{row.created_at.substring(0,10)}}</p></td>
                 <td>{{(row.typeShipping==1)? 'Física':'Correo'}}</td>
