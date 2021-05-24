@@ -567,6 +567,7 @@ export default {
         if(this.flagPath == 1){
           this.$router.push({ path: '/listRP' });
         }
+        this.$router.go(0);
      },
   }
 };
