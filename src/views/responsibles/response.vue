@@ -261,6 +261,7 @@
                 <th class="text-center">Mensaje</th>
                 <th class="text-center">Descripcion</th>
                 <th class="text-center">Descargar PDF</th>
+                <th class="text-center">Evidencia de envio</th>
               </tr>
             </thead>
             <tbody v-for="(row, index) in this.respuestas" :key="index">
@@ -278,6 +279,22 @@
                       <u>Descagar</u>
                     </a>
                   </div>
+                </td>
+                <td>
+                  <div class="file-upload-img">
+                            <input 
+                              type="file"
+                              id="fileDocuRT"
+                              @change="uploadfileTemporalRP"
+                              multiple
+                            />                                    
+                          </div>
+                  <!-- <div class="td4" style="background-color:#1C3A4E">
+                    <a :href="serverPath+'/PrAnswerLetterExport/'+row.id" download>
+                      <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                      <u>Descagar</u>
+                    </a>
+                  </div> -->
                 </td>
               </tr>
               <tr>                
@@ -417,7 +434,9 @@ export default {
       "actSendResponse",
       "actDeleteFileRes",
       "actUploadFileRes",
-      "actGetAnswers"
+      "actGetAnswers",
+      "actGetEvidencesRP",
+      "actSaveEvidenceRP"
     ]),
 
     ...mapActions("modRequest", ["actGetSocieties",]),
@@ -537,8 +556,27 @@ export default {
         })
     },
 
-    responseShow(id){      
-      this.showResponse = id;      
+    uploadfileTemporalRP() {
+      var data = [];
+      var formData = new FormData();
+      const dato = document.querySelector('#fileDocuRT');
+      formData.append("files[]", dato.files[0]);
+
+      data[0] = 't' + this.$route.params.id;
+      data[1] = formData;
+
+      this.actSaveEvidenceRP(data).then(() =>{
+        this.actGetEvidencesRP(this.$route.params.id).then(() =>{
+          this.evidencesL = [];
+          this.evidences.data.forEach(row => {
+            let nameFile = row.path.split('/');
+            this.evidencesL.push({
+              'id': row.id,
+              'name': nameFile[2]
+            })
+          });
+        });
+      });
     },
     
     showModal(msj,flag) {
