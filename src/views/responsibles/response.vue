@@ -533,13 +533,18 @@ export default {
         })
     },
 
-    uploadfileTemporalRP() {
+    uploadfileTemporalRP(row_id) {
       var data = [];
       var formData = new FormData();
       const dato = document.querySelector('#fileDocuRT');
       formData.append("files[]", dato.files[0]);
+      formData.append("answer_id", row_id);
 
+<<<<<<< HEAD
       data[0] = this.row.id;
+=======
+      data[0] = this.$route.params.id;
+>>>>>>> 2e4e9e8e8a74391b22fa1117327c22d27b17a720
       data[1] = formData;
 
       this.actSaveEvidenceRP(data).then(() =>{
