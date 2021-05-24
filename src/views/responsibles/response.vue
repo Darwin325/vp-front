@@ -287,7 +287,7 @@
                             <input 
                               type="file"
                               id="fileDocuRT"
-                              @change="uploadfileTemporalRP"
+                              @change="uploadfileTemporalRP(row.id)"
                               multiple
                             />                                    
                           </div>
@@ -533,13 +533,14 @@ export default {
         })
     },
 
-    uploadfileTemporalRP() {
+    uploadfileTemporalRP(row_id) {
       var data = [];
       var formData = new FormData();
       const dato = document.querySelector('#fileDocuRT');
       formData.append("files[]", dato.files[0]);
+      formData.append("answer_id", row_id);
 
-      data[0] = 't' + this.$route.params.id;
+      data[0] = this.$route.params.id;
       data[1] = formData;
 
       this.actSaveEvidenceRP(data).then(() =>{
