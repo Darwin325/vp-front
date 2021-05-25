@@ -1,9 +1,8 @@
 <template>
   <div id="page-onboarding" class="processes d-flex">
     <MainBarMenu />
-
     <div class="layout-content container-fluid">
-      <!--HeadingUser></HeadingUser-->
+      <HeadingUser />
       <div class="row">
         <div class="col-md-6 pt-4">
           <h2 class="mb-4">NUEVO REPORTE DISCIPLINARIO</h2>
@@ -508,6 +507,7 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
 import Editor from "@/components/general/Editor.vue";
 import { mapState, mapActions, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
@@ -517,6 +517,7 @@ export default {
   name: "HomeProcesses",
   components: {
     MainBarMenu,
+    HeadingUser,
     Editor,
     //HeadingUser,
   },
