@@ -2,7 +2,7 @@
   <div id="page-rightpetition" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
-      <!--HeadingUser /-->      
+      <HeadingUser />     
       <div class="page-rightpetition py-0">
         <div class="container">
           <p class="title-1 mb-0 mt-0">DERECHO DE PETICIÓN - DP{{this.$route.params.id}} </p>
@@ -104,26 +104,27 @@
                     </div>
                   </div>
                   
-                  <div class="row" v-if="linkProccess == 0">
+                  <div v-if="loading" id="loader"></div>
+                  <div class="row" v-if="linkProccess == 0">                    
                     <Reception 
-                      :key = "flagComponent"
+                      :key = "flagComponent" v-if="!loading"
                     />
                   </div>
                   <div class="row" v-if="linkProccess == 1 && infoRPl.status != 'open'">
                     <RequestInfo 
-                      :key = "flagComponent"
+                      :key = "flagComponent" v-if="!loading"
                     />
                   </div>
                   <div class="row" v-if="linkProccess == 2 && infoRPl.status != 'open'">
                     <Response 
                       :editorData = "editorData"
-                      :key = "flagComponent"
+                      :key = "flagComponent" v-if="!loading"
                     />
                   </div>
                   <div class="row" v-if="(linkProccess == 3 || linkProccess == 4) && infoRPl.status != 'open' && infoRPl.status != 'pending'">
                     <Close 
-                      :key = "flagComponent"
-                    />
+                      :key = "flagComponent" v-if="!loading"
+                     />
                   </div>
                   
                   <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
@@ -195,6 +196,7 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 import Reception from "./reception";
@@ -207,6 +209,7 @@ export default {
   name: "RightPetition",
   components: {
     MainBarMenu,
+    HeadingUser,
     Reception,
     RequestInfo,
     Response,
@@ -274,7 +277,7 @@ export default {
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest",["societies"]),
+    ...mapState("modRequest",["societies", "loading"]),
     ...mapState("modRightPetition", [
       "infoRP",
       "stateProcess",
