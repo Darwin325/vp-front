@@ -195,7 +195,7 @@
                 <div class="col-6 text-left" >
                   <input 
                     v-model="para" 
-                    type="mail" 
+                    type="email" 
                     class="form-control" 
                     required
                     :disabled="canEdit ? '' : disabled" v-if="this.typeShipping!='fisica'">
