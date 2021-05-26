@@ -349,6 +349,7 @@
           <p
             class="text-1"
           >Mostrando {{datatable.page}} - {{datatable.perPage}} de {{countAllDemands}} Solicitudes</p>
+          <pagination :data="laravelData" @pagination-change-page="getResults" />
         </div>
         <!-- .col -->
         <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
@@ -400,6 +401,7 @@
         <!-- .col -->
         <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
           <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
+        <pagination :data="datatableDP" @pagination-change-page="getResults" />
         </div>
       </div>
 
@@ -434,12 +436,14 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions,mapMutations, mapState } from "vuex";
 import serverConfig from "./../../services/config";
+import pagination from 'C:\Users\Usuario\Documents\virtual-partner\Front-end-Virtual-Partner\permisos-sindicales-front\node_modules\laravel-vue-pagination';
 
 export default {
   name: "AllDemands",
   components: {
     MainBarMenu,
     HeadingUser,
+    pagination,
   },
   data() {
     return {
@@ -466,8 +470,10 @@ export default {
       "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
       datatable: {
         filter: "",
+        total: 18,
         perPage: 9,
         page: 1,
+        last_page: 2,
         columns: [
           {
             label: "ID Solicitud",
@@ -530,8 +536,10 @@ export default {
 
       
       datatableDP: {
+        total: 18,
         filter: "",
         perPage: 9,
+        last_page: 2,
         page: 1,
         columns: [
           {
@@ -585,7 +593,11 @@ export default {
             'type': this.oneDay,
             'range_init': this.fechaIni,
             'range_end': this.fechaFin,
-            'status': this.estado
+            'status': this.estado,
+            'total':this.datatable.total,
+            'per_page':this.datatable.perPage,
+            'last_page':this.datatable.last_page,
+            'page':this.datatable.page
             };
 
     //alert(JSON.stringify(data));
@@ -643,10 +655,14 @@ export default {
     getFilterAdv(){      
       let data     = [];
       data = {
-              'type': this.oneDay,
-              'range_init': this.fechaIni,
-              'range_end': this.fechaFin,
-              'status': this.estado
+            'type': this.oneDay,
+            'range_init': this.fechaIni,
+            'range_end': this.fechaFin,
+            'status': this.estado,
+            'total':this.datatable.total,
+            'per_page':this.datatable.perPage,
+            'last_page':this.datatable.last_page,
+            'page':this.datatable.page
               };
       
       //alert(JSON.stringify(data));

@@ -321,7 +321,8 @@ export default {
   },
 
   GetLicensesAdv: async (data) => {
-    let params = '?';
+    let params1 = `?per_page=${data.per_page}&current_page=${data.page}&last_page=${data.last_page}`;
+    let params = '&';
     if(data.type == true){
       params += 'type=oneday&'; 
     }
@@ -340,7 +341,7 @@ export default {
     if(data.status[2]){
       params += 'status[]='+data.status[2]+"&";
     }
-    return await AxiosPermisos.get(uri.getLicensesUri+params, true);
+    return await AxiosPermisos.get(uri.getLicensesUri+params1+params, true);
   }, 
 
   /* 
