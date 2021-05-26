@@ -251,7 +251,7 @@
         </b-modal>
         
         <b-modal id="answers" title="Historial de respuestas enviadas del derecho de petición" size="xl">
-          <table class="table table-bordered table-striped table-hover table-sm">
+          <table class="table table-bordered table-striped table-hover table-sm table-responsive">
             <thead>
               <tr class="p1">
                 <th class="text-center">id</th>
@@ -261,42 +261,40 @@
                 <th class="text-center">Tipo de respuesta</th>
                 <th class="text-center">Mensaje</th>
                 <th class="text-center">Descripcion</th>
-                <th class="text-center">Descargar PDF</th>
+                <th class="text-center">Respuesta</th>
                 <th class="text-center">Evidencia de envio</th>
               </tr>
             </thead>
             <tbody v-for="(row, index) in this.respuestas" :key="index">
               <tr>
                 <th class="text-center">{{row.id}}</th>
-                <td rowspan="3" class="text-center">{{index+1}}</td>
+                <td class="text-center">{{index+1}}</td>
                 <td><p class="p1">{{row.created_at.substring(0,10)}}</p></td>
                 <td>{{(row.typeShipping==1)? 'Física':'Correo'}}</td>
-                <td>{{(row.type=='final')? 'Respuesta final':'Respuesta provisional'}}</td>
+                <td>{{(row.type=='final')? 'Final':'Provisional'}}</td>
                 <td>{{row.message}}</td>     
                 <td>{{row.recipient}} {{row.addressShipping}} {{row.guide}} {{row.business}}</td>
                 <td>
-                  <div class="td4" style="background-color:#1C3A4E">
+                  <div class="td4 btn" style="background-color:#1C3A4E">
                     <a :href="serverPath+'/PrAnswerLetterExport/'+row.id" download>
-                      <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                      <u>Descagar</u>
+                      <u style="color:white;text-decoration:none">Descagar PDF</u>
                     </a>
                   </div>
                 </td>
                 <td>
-                  <div class="file-upload-img">
+                  <div v-if="row.evidencia_id === null" class="file-upload-img">
                             <input 
                               type="file"
                               id="fileDocuRT"
                               @change="uploadfileTemporalRP(row.id)"
                               multiple
                             />                                    
-                          </div>
-                  <!-- <div class="td4" style="background-color:#1C3A4E">
-                    <a :href="serverPath+'/PrAnswerLetterExport/'+row.id" download>
-                      <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                      <u>Descagar</u>
+                  </div>
+                  <div v-if="row.evidencia_id" class="td4 btn" style="background-color:#1C3A4E">
+                    <a :href="serverPath + '/' + row.evidencia_path" download>
+                      <u style="color:white;text-decoration:none">Descagar Evidencia</u>
                     </a>
-                  </div> -->
+                  </div>
                 </td>
               </tr>
             </tbody>
@@ -555,6 +553,13 @@ export default {
           });
         });
       });
+
+      this.actGetAnswers(this.$route.params.id).then(() =>{
+      if(this.answers.data){
+        this.respuestas = this.answers.data;
+      }
+
+    });
     },
     
     showModal(msj,flag) {
@@ -612,6 +617,7 @@ export default {
                
     }
   }
+
   .button1 {
     //background: #E9ECEE;
     color: #1C3A4E;
@@ -890,6 +896,11 @@ export default {
     width: 16px;
     height: 16px;
     vertical-align: middle;
+  }
+  .btn-table, .btn-table:link, .btn-table:hover{
+    color:white;
+    text-decoration: none;
+    font-size: 15px;
   }
 }
 </style>

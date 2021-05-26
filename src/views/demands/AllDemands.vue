@@ -332,8 +332,8 @@
                 </tr>
               </template>
             </datatable>
-            <div class="col-12 col-md-6 cont-pagination">
-              <Pagination :data="demands.data" @pagination-change-page="getFilterAdv"></Pagination>
+            <div class="col-12 col-md-6 cont-pagination my-5">
+              <Pagination :data="demands.data" @pagination-change-page="getFilterAdv" :align="center"></Pagination>
               <!-- <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager> -->
             </div>
 
@@ -363,7 +363,7 @@
         <div class="col-12">
           <div v-if="loading" id="loader"></div>
           <div v-else class="table-responsive">
-             <!-- <datatable
+             <datatable
               :columns="datatableDP.columns"
               :data="datatableDP.rows"
               :filter="datatableDP.filter"
@@ -382,7 +382,7 @@
                 </tr>
               </template>
             </datatable>-->
-            <!-- <div class="col-12 col-md-6 cont-pagination">
+            <div class="col-12 col-md-6 cont-pagination">
               <datatable-pager v-model="datatableDP.page" type="short" :per-page="datatable.perPage"></datatable-pager>
             </div> -->
 
@@ -401,6 +401,7 @@
         <!-- .col -->
         <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
           <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
+        <pagination :data="datatableDP" @pagination-change-page="getResults" />
         </div>
       </div>
 
@@ -469,8 +470,10 @@ export default {
       "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
       datatable: {
         filter: "",
+        total: 18,
         perPage: 9,
         page: 1,
+        last_page: 2,
         columns: [
           {
             label: "ID Solicitud",
@@ -533,8 +536,10 @@ export default {
 
       
       datatableDP: {
+        total: 18,
         filter: "",
         perPage: 9,
+        last_page: 2,
         page: 1,
         columns: [
           {
@@ -588,7 +593,11 @@ export default {
             'type': this.oneDay,
             'range_init': this.fechaIni,
             'range_end': this.fechaFin,
-            'status': this.estado
+            'status': this.estado,
+            'total':this.datatable.total,
+            'per_page':this.datatable.perPage,
+            'last_page':this.datatable.last_page,
+            'page':this.datatable.page
             };
 
     //alert(JSON.stringify(data));
@@ -730,7 +739,20 @@ export default {
       }
       
       //Orden Descendente
-      for(let i=dataService.data.length-1; i>=0; i--){
+      /*for(let i=dataService.data.length-1; i>=0; i--){
+        this.datatable.rows.push({
+          "id": dataService.data[i].id,
+          "dateDemand": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "laborunion": dataService.data[i].labor_union.name,
+          "petitioner": dataService.data[i].petitioner.name,
+          "ticketStatus": statusTikets[i],
+          "permitDate": this.formatDateString(dataService.data[i].startDate)+" a "+this.formatDateString(dataService.data[i].endDate),
+          "status": statusRequest[i]
+        });
+      }*/
+
+      //Orden Ascendente
+      for(let i=0; i<dataService.data.length; i++){
         this.datatable.rows.push({
           "id": dataService.data[i].id,
           "dateDemand": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
@@ -741,17 +763,6 @@ export default {
           "status": statusRequest[i]
         });
       }
-
-      //Orden Ascendente
-      /*for(let i=0; i<dataService.data.length; i++){
-        this.datatable.rows.push({
-          "id": dataService.data[i].id,
-          "dateDemand": dataService.data[i].created_at.substring(0, 10),
-          "ticketStatus": statusTikets[i],
-          "permitDate": dataService.data[i].startDate+" - "+dataService.data[i].endDate,
-          "status": statusRequest[i]
-        });
-      }*/
     },
 
     loadRowsDP(){      
@@ -888,6 +899,14 @@ export default {
 </script>
 
 <style lang="scss">
+.page-item.active .page-link {
+    color: #fff !important;
+    background-color:#1c6776 !important;
+    border-color:#1c6776 !important;
+}
+.page-link {
+    color: #1c6776 !important;
+}
 #page-alldemands {
   .data-table {
     tr {
@@ -914,6 +933,7 @@ export default {
 </style>
 
 <style lang="scss" scoped>
+
 #page-alldemands {
   .cont-search {
     label {
