@@ -209,9 +209,9 @@
                 </tr>
               </template>
             </datatable>
-            <div class="col-12 col-md-6 cont-pagination">
-              <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager>
-            </div>
+            <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+          <Pagination :data="demands.data" @pagination-change-page="getFilterAdv" :align="center"></Pagination>
+        </div>
 
             <div class="cont-no-data" v-show="datatable.rows.length <= 0">
               <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
@@ -222,11 +222,6 @@
         </div>
         <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
         <!-- .col-12 -->
-        <div class="col-12 col-md-6 text-left cont-pagintation">
-          <p
-            class="text-1"
-          >Mostrando {{datatable.page}} - {{datatable.perPage}} de {{countAllDemands}} Solicitudes</p>
-        </div>
         <!-- .col -->
         <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
           <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
@@ -311,12 +306,14 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions,mapMutations, mapState } from "vuex";
 import serverConfig from "./../../services/config";
+import Pagination from "laravel-vue-pagination";
 
 export default {
   name: "AllDemands",
   components: {
     MainBarMenu,
     HeadingUser,
+    Pagination
   },
   data() {
     return {
@@ -498,19 +495,20 @@ export default {
     ]),
     ...mapMutations("modCore", ["setUser"]),
 
-    getFilterAdv(){      
-      let data     = [];
+    getFilterAdv(page = 1){
+      let data = [];
       data = {
-              'type': this.oneDay,
-              'range_init': this.fechaIni,
-              'range_end': this.fechaFin,
-              'status': this.estado
-              };
+        'type': this.oneDay,
+        'range_init': this.fechaIni,
+        'range_end': this.fechaFin,
+        'status': this.estado,
+        'page': page
+      };
       
       //alert(JSON.stringify(data));
       this.actGetfilterAdv(data).then(() =>{
             this.datatable.rows = [];
-            this.loadRows();                   
+            this.loadRows();
           })
           .catch((response) => {
             this.error.flag = true;
@@ -523,14 +521,16 @@ export default {
       let statusTikets = [];
       let statusRequest = [];
 
-      for(let i=0; i<this.demands.data.length; i++){
+      const dataService = this.demands.data;
+      this.$store.state.demands = this.demands.data;
+      for(let i=0; i<dataService.data.length; i++){
         let cont = 0;
         
         // Tiquetes
-        for(let j=0; j<this.demands.data[i].license_employees.length; j++){          
-          if(this.demands.data[i].license_employees[j].ticket.status == "pending"){
-            for(let l=0; l<this.demands.data[i].license_employees[j].days.length; l++){
-              if(this.demands.data[i].license_employees[j].days[l].status != "rejected"){
+        for(let j=0; j<dataService.data[i].license_employees.length; j++){
+          if(dataService.data[i].license_employees[j].ticket.status == "pending"){
+            for(let l=0; l<dataService.data[i].license_employees[j].days.length; l++){
+              if(dataService.data[i].license_employees[j].days[l].status != "rejected"){
                 statusTikets[i] = {
                   icon: "circle-clock",
                   text: "Pendiente",
@@ -548,25 +548,31 @@ export default {
         }
 
         //Estado solicitud
-        if(this.demands.data[i].status == "closed"){
+        if(dataService.data[i].status == "closed"){
           statusRequest[i] = {
             icon: "circle-check",
             text: "Cerrado",
           }
         }
-        if(this.demands.data[i].status == "pending"){
+        if(dataService.data[i].status == "pending"){
           statusRequest[i] = {
             icon: "circle-clock",
             text: "Pendiente",
           }
         }
-        if(this.demands.data[i].status == "review"){
+        if(dataService.data[i].status == "review"){
           statusRequest[i] = {
             icon: "eye",
             text: "En revisión",
           }
         }
-        if(this.demands.data[i].status == "canceled"){
+        if(dataService.data[i].status == "canceled"){
+          statusRequest[i] = {
+            icon: "deny",
+            text: "Cancelado",
+          }
+        }
+        if(dataService.data[i].status == "cancelled"){
           statusRequest[i] = {
             icon: "deny",
             text: "Cancelado",
@@ -575,28 +581,30 @@ export default {
       }
       
       //Orden Descendente
-      for(let i=this.demands.data.length-1; i>=0; i--){
+      /*for(let i=dataService.data.length-1; i>=0; i--){
         this.datatable.rows.push({
-          "id": this.demands.data[i].id, 
-          "dateDemand": this.formatDateShow(this.demands.data[i].created_at),//.substring(0, 10),
-          "laborunion": this.demands.data[i].labor_union.name,
-          "petitioner": this.demands.data[i].petitioner.name,
+          "id": dataService.data[i].id,
+          "dateDemand": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "laborunion": dataService.data[i].labor_union.name,
+          "petitioner": dataService.data[i].petitioner.name,
           "ticketStatus": statusTikets[i],
-          "permitDate": this.formatDateString(this.demands.data[i].startDate)+" a "+this.formatDateString(this.demands.data[i].endDate),
-          "status": statusRequest[i]
-        });
-      }
-
-      //Orden Ascendente
-      /*for(let i=0; i<this.demands.data.length; i++){
-        this.datatable.rows.push({
-          "id": this.demands.data[i].id, 
-          "dateDemand": this.demands.data[i].created_at.substring(0, 10),
-          "ticketStatus": statusTikets[i],
-          "permitDate": this.demands.data[i].startDate+" - "+this.demands.data[i].endDate,
+          "permitDate": this.formatDateString(dataService.data[i].startDate)+" a "+this.formatDateString(dataService.data[i].endDate),
           "status": statusRequest[i]
         });
       }*/
+
+      //Orden Ascendente
+      for(let i=0; i<dataService.data.length; i++){
+        this.datatable.rows.push({
+          "id": dataService.data[i].id,
+          "dateDemand": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "laborunion": dataService.data[i].labor_union.name,
+          "petitioner": dataService.data[i].petitioner.name,
+          "ticketStatus": statusTikets[i],
+          "permitDate": this.formatDateString(dataService.data[i].startDate)+" a "+this.formatDateString(dataService.data[i].endDate),
+          "status": statusRequest[i]
+        });
+      }
     },
 
     loadRowsDP(){      
@@ -715,6 +723,14 @@ export default {
 </script>
 
 <style lang="scss">
+.page-item.active .page-link {
+    color: #fff !important;
+    background-color:#1c6776 !important;
+    border-color:#1c6776 !important;
+}
+.page-link {
+    color: #1c6776 !important;
+}
 #page-alldemands {
   .data-table {
     tr {
