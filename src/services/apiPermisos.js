@@ -321,13 +321,16 @@ export default {
   },
 
   GetLicensesAdv: async (data) => {
-    let params1 = `?per_page=${data.per_page}&current_page=${data.page}&last_page=${data.last_page}`;
-    let params = '&';
+    let params = '?';
+    console.log=(data)
     if(data.type == true){
       params += 'type=oneday&'; 
     }
     if(data.range_init){
       params += 'range_init='+data.range_init+'&'; 
+    }
+    if(data.filter){
+      params += 'filter='+data.filter+'&'; 
     }
     if(data.range_end){
       params += 'range_end='+data.range_end+'&';
@@ -344,7 +347,7 @@ export default {
     if(data.status[2]){
       params += 'status[]='+data.status[2]+"&";
     }
-    return await AxiosPermisos.get(uri.getLicensesUri+params1+params, true);
+    return await AxiosPermisos.get(uri.getLicensesUri + params, true);
   }, 
 
   /* 
@@ -393,8 +396,15 @@ export default {
     return await AxiosPermisos.post(uri.saveRightPetitionUri, true, data);
   }, 
 
-  getRightPetition: async () => {
-    return await AxiosPermisos.get(uri.saveRightPetitionUri, true);
+  getRightPetition: async (data) => {
+    let params = '?'
+    if(data.status){
+      params += 'status='+data.status+'&';
+    }
+    if(data.page){
+      params += 'page='+data.page+'&';
+    }
+    return await AxiosPermisos.get(uri.saveRightPetitionUri + params, true);
   },
 
   /* 

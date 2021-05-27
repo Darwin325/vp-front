@@ -12,12 +12,23 @@
           <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
             <label for="filter d-block">Busca una solicitud por ID</label>
             <div class="cont-input d-flex">
+              <!-- filtrar permisos sindicales -->
               <input
+                v-if="typeReport == 1"
                 type="text"
                 class="input-text"
                 v-model="datatable.filter"
                 placeholder="Introduce tu búsqueda..."
-                @keydown="$event.stopImmediatePropagation()"
+                @keyup="$event.stopImmediatePropagation(),getFilterAdv()"
+              />
+              <!-- filtrar permisos sindicales -->
+              <input
+                v-if="typeReport == 2"
+                type="text"
+                class="input-text"
+                v-model="datatableDP.filter"
+                placeholder="Introduce tu búsqueda..."
+                @keyup="$event.stopImmediatePropagation(),getFilterDp()"
               />
               <button class="d-flex align-items-center px-3">
                 <span>Buscar</span>
@@ -175,7 +186,7 @@
                         class="custom-control-input"
                         type="radio"
                         v-model="filterDP.state"
-                        v-on:change="filterPr"
+                        v-on:change="getFilterDp"
                         value="pending"
                         id="Check4"
                         >
@@ -191,7 +202,7 @@
                         class="custom-control-input"
                         type="radio"
                         v-model="filterDP.state"
-                        v-on:change="filterPr"
+                        v-on:change="getFilterDp"
                         value="open"
                         id="Check5"
                         >
@@ -207,7 +218,7 @@
                         class="custom-control-input"
                         type="radio"
                         v-model="filterDP.state"
-                        v-on:change="filterPr"
+                        v-on:change="getFilterDp"
                         value="closing"
                         id="Check6"
                         >
@@ -223,7 +234,7 @@
                         class="custom-control-input"
                         type="radio"
                         v-model="filterDP.state"
-                        v-on:change="filterPr"
+                        v-on:change="getFilterDp"
                         value="closed"
                         id="Check7"
                         >
@@ -239,7 +250,7 @@
                         class="custom-control-input"
                         type="radio"
                         v-model="filterDP.state"
-                        v-on:change="filterPr"
+                        v-on:change="getFilterDp"
                         value=""
                         id="Check8"
                         >
@@ -332,7 +343,7 @@
                 </tr>
               </template>
             </datatable>
-            <div class="col-12 col-md-6 cont-pagination my-5">
+            <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
               <Pagination :data="demands.data" @pagination-change-page="getFilterAdv" :align="center"></Pagination>
               <!-- <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager> -->
             </div>
@@ -381,8 +392,11 @@
                   </template>
                 </tr>
               </template>
-            </datatable>-->
-            <div class="col-12 col-md-6 cont-pagination">
+            </datatable>
+            <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+              <Pagination :data="rightPetition.data" @pagination-change-page="getFilterDp" :align="center"></Pagination>
+            </div>
+            <!-- <div class="col-12 col-md-6 cont-pagination">
               <datatable-pager v-model="datatableDP.page" type="short" :per-page="datatable.perPage"></datatable-pager>
             </div> -->
 
@@ -401,7 +415,6 @@
         <!-- .col -->
         <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
           <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
-        <pagination :data="datatableDP" @pagination-change-page="getResults" />
         </div>
       </div>
 
@@ -455,7 +468,8 @@ export default {
       },
       filterDP:{
         'id':'',
-        'state':''
+        'state':'',
+        'page': 1
       },
       typeReport: 1,      
       typeSol: '',
@@ -616,8 +630,12 @@ export default {
         this.error.message = "No se pudo conectar al servicio: error: "+response;
       }
     });
-
-    this.actGetRightPetition().then(() =>{
+    let data2 = [];
+    data2 = {
+            'status': this.filterDP.state,
+            'page':this.datatable.page
+            };
+    this.actGetRightPetition(data2).then(() =>{
         this.loadRowsDP();                   
     })
   },
@@ -646,13 +664,26 @@ export default {
     ]),
     ...mapMutations("modCore", ["setUser"]),
 
-    filterPr(){
-      this.datatableDP.rows = []
-      this.actFilterRightPetition(this.filterDP).then(() =>{
-      this.loadRowsDP();
-      });
+    getFilterDp(page = 1){
+    let data2 = [];
+    data2 = {
+            'status': this.filterDP.state,
+            'page':page,
+            'filter': this.datatableDP.filter
+            };
+      
+      //alert(JSON.stringify(data));
+     this.actGetRightPetition(data2).then(() =>{
+            this.datatableDP.rows = []
+            this.loadRowsDP();
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response;
+          });
     },
-
+    
     getFilterAdv(page = 1){
       let data = [];
       data = {
@@ -660,7 +691,8 @@ export default {
         'range_init': this.fechaIni,
         'range_end': this.fechaFin,
         'status': this.estado,
-        'page': page
+        'page': page,
+        'filter': this.datatable.filter
       };
       
       //alert(JSON.stringify(data));
@@ -768,10 +800,11 @@ export default {
     loadRowsDP(){      
       let statusSubresponsible = [];
       let statusRequest = [];
+      const dataService = this.rightPetition.data;
 
-      for(let i=0; i<this.rightPetition.data.length; i++){
+      for(let i=0; i<dataService.data.length; i++){
         //Estado Subresponsable
-        if(this.rightPetition.data[i].subresponsible == null){
+        if(dataService.data[i].subresponsible == null){
           statusSubresponsible[i] = {
             color: "#cccccc",
             text: "Sin Asignar",
@@ -779,32 +812,32 @@ export default {
         }else{
           statusSubresponsible[i] = {
             color: "black",
-            text: this.rightPetition.data[i].subresponsible.name,
+            text: dataService.data[i].subresponsible.name,
           }
         }
       }
 
-      for(let i=0; i<this.rightPetition.data.length; i++){
+      for(let i=0; i<dataService.data.length; i++){
         //Estado solicitud
-        if(this.rightPetition.data[i].status == "closed"){
+        if(dataService.data[i].status == "closed"){
           statusRequest[i] = {
             icon: "circle-check",
             text: "Cerrado",
           }
         }
-        if(this.rightPetition.data[i].status == "open"){
+        if(dataService.data[i].status == "open"){
           statusRequest[i] = {
             icon: "circle-clock",
             text: "Abierta",
           }
         }
-        if(this.rightPetition.data[i].status == "pending"){
+        if(dataService.data[i].status == "pending"){
           statusRequest[i] = {
             icon: "circle-clock",
             text: "Pendiente",
           }
         }
-        if(this.rightPetition.data[i].status == "closing"){
+        if(dataService.data[i].status == "closing"){
           statusRequest[i] = {
             icon: "eye",
             text: "Cerrando",
@@ -813,12 +846,12 @@ export default {
       }
       
       //Orden Descendente      
-      for(let i=this.rightPetition.data.length-1; i>=0; i--){
+      for(let i=dataService.data.length-1; i>=0; i--){
         this.datatableDP.rows.push({
-          "id": this.rightPetition.data[i].id, 
-          "dateDP": this.formatDateShow(this.rightPetition.data[i].created_at),//.substring(0, 10),
-          "category": this.rightPetition.data[i].category.name,
-          "uploader": this.rightPetition.data[i].uploader.core_role.name,
+          "id": dataService.data[i].id, 
+          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "category": dataService.data[i].category.name,
+          "uploader": dataService.data[i].uploader.core_role.name,
           "subresponsable": statusSubresponsible[i],
           "status": statusRequest[i]
         });
