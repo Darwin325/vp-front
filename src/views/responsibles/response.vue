@@ -95,6 +95,19 @@
                   </div>
                 </div>
               </div>
+              <div class="row">
+                <div class="col-3 text-right" >
+                  <p class="p1" v-if="this.typeShipping!='fisica'"><b>Enviar a</b></p>
+                </div>
+                <div class="col-9 text-left" >
+                  <input 
+                    v-model="para" 
+                    type="email" 
+                    class="form-control" 
+                    required
+                    :disabled="canEdit ? '' : disabled" v-if="this.typeShipping!='fisica'">
+                </div>
+              </div>
               <div class="row" v-if="this.typeShipping=='fisica'">
                 <div class="col-3 text-right">
                   <p class="p1"><b>Dirección</b></p>
@@ -183,22 +196,30 @@
                   </table>
                 </div>
               </div>
-              <div class="row">
-                <div class="col-3 text-right">
-                  
-                </div>                
-              </div>
+
+              <!-- Opción con copia -->
               <div class="row mt-2">
-                <div class="col-3 text-right" >
-                  <p class="p1" v-if="this.typeShipping!='fisica'"><b>Enviar a</b></p>
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Con copia a Bussines partner</b></p>
                 </div>
-                <div class="col-6 text-left" >
-                  <input 
-                    v-model="para" 
-                    type="email" 
-                    class="form-control" 
+                <div class="col-6 text-left">
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta1ConCopia" 
+                      v-model="withCopy" name="withCopy" value="si" class="custom-control-input"
+                      checked
+                      required
+                      :disabled="canEdit ? '' : disabled"
+                      >
+                    <label class="custom-control-label p1" value="correo" for="rta1ConCopia">si</label>
+                  </div>
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta2ConCopia" 
+                    v-model="withCopy" name="withCopy" value="no" class="custom-control-input"
                     required
-                    :disabled="canEdit ? '' : disabled" v-if="this.typeShipping!='fisica'">
+                    :disabled="canEdit ? '' : disabled"
+                    >
+                    <label class="custom-control-label p1" value="fisica" for="rta2ConCopia">no</label>
+                  </div>
                 </div>
                 <div class="col-3 text-right" >
                   <b-button type="button" variant="link" v-b-modal.answers >
@@ -206,6 +227,7 @@
                   </b-button>
                 </div>
               </div>
+              
               <div class="col-sm-12 mt-4 mb-0 text-center" v-show="canEdit != 1">
                 <div v-if="!loading">
                   <button type="submit" class="btn btn-outline-light">
@@ -339,7 +361,8 @@ export default {
       body: '',
       para: '',
       filesAnswer: [],
-      typeShipping: '',
+      typeShipping: 'correo',
+      withCopy: 'si',
       addressShipping: '',
       guide: '',
       business: '',
@@ -439,6 +462,7 @@ export default {
         'society_id': this.society,
         'letter': this.editorData,
         'typeShipping': (this.typeShipping == 'fisica')? 1 : 0,
+        'withCopy': (this.withCopy == 'si')? 1 : 0,
         'addressShipping': this.addressShipping,
         'guide': this.guide,
         'business': this.business,
