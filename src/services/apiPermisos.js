@@ -307,6 +307,9 @@ export default {
     if(data.range_end){
       params += 'range_end='+data.range_end+'&'; 
     }
+    if(data.page){
+      params += 'page='+data.page+'&';
+    }
     if(data.status[0]){
       params += 'status[]='+data.status[0]+"&";
     }
