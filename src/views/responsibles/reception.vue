@@ -250,7 +250,7 @@ export default {
         this.subcategorias();
 
         let subcategoriaTemp = this.opcionSubcategoria.find(c => c.value === this.infoRPl.subcategory_id);
-        this.subcategoria = subcategoriaTemp.value;
+        this.subcategoria = (subcategoriaTemp == undefined)? null : subcategoriaTemp.value;
       });
     });
 

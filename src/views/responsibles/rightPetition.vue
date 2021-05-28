@@ -107,23 +107,23 @@
                   <div v-if="loading" id="loader"></div>
                   <div class="row" v-if="linkProccess == 0">                    
                     <Reception 
-                      :key = "flagComponent" v-if="!loading"
+                      :key = "flagComponent" 
                     />
                   </div>
                   <div class="row" v-if="linkProccess == 1 && infoRPl.status != 'open'">
                     <RequestInfo 
-                      :key = "flagComponent" v-if="!loading"
+                      :key = "flagComponent" 
                     />
                   </div>
                   <div class="row" v-if="linkProccess == 2 && infoRPl.status != 'open'">
                     <Response 
                       :editorData = "editorData"
-                      :key = "flagComponent" v-if="!loading"
+                      :key = "flagComponent" 
                     />
                   </div>
                   <div class="row" v-if="(linkProccess == 3 || linkProccess == 4) && infoRPl.status != 'open' && infoRPl.status != 'pending'">
                     <Close 
-                      :key = "flagComponent" v-if="!loading"
+                      :key = "flagComponent" 
                      />
                   </div>
                   
@@ -829,6 +829,33 @@ export default {
     font-family: Georgia, serif;
     margin-left: calc(2 * var(--ck-spacing-large));
     margin-right: calc(2 * var(--ck-spacing-large));
+  }
+
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: 85px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
 
   /* Small devices (landscape phones, 576px and up) */
