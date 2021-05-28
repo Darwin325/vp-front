@@ -81,7 +81,7 @@
                                       >
                                       <option value="">--Seleccione Business Partner--</option>
                                       <option v-for="bp in bps.data" v-bind:key="bp.id" 
-                                        v-bind:value="{id: bp.id, text: bp.name, sharp_id: bp.sharp_id, city: bp.site.city.name, society: bp.society.name }">
+                                        v-bind:value="{id: bp.id, text: bp.name, sharp_id: bp.sharp_id, city: bp.site.city.name, society: bp.society.name,society_id:bp.society_id }">
                                         {{ bp.name }}
                                       </option>
                                     </select>
@@ -91,16 +91,13 @@
                                   </div>
                                   <div class="col-8 mb-md-2">
                                     <select 
-                                      v-model="society"
-                                      required
                                       class="custom-select mb-3"
-                                      @change="SocietiesInfo"
-                                      >
-                                      <option value="">--Seleccione Sociedad--</option>
-                                      <option v-for="society in societies.data" v-bind:key="society.id" 
+                                      disabled>
+                                      <option :value="society.id">{{ society.name }}</option>
+                                      <!-- <option v-for="society in societies.data" v-bind:key="society.id" 
                                         v-bind:value="{id: society.id}">
                                         {{ society.name }}
-                                      </option>
+                                      </option> -->
                                     </select>
                                   </div>
                                   <!--div class="col-4 mb-md-0">
@@ -559,13 +556,15 @@ export default {
       minDate: new Date(),
       dayBusiness: true,
       //inputs: 1,
-      society: '',
+      society: {
+        id: 0,
+        name: ''
+      },
       site: '',
     };
   },
   beforeMount() {
     //this.actGetAvailability().then(() =>{
-        
       this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{            
         let date = new Date();
         if(date.getDay() == 6 || date.getDay() == 0 || response.message == true){              
@@ -786,6 +785,7 @@ export default {
     },
 
     bpInfo(){
+      console.log(this.bp)
       var data = [];
       this.colaboradores = [null];
       this.approverSel = [];
@@ -793,9 +793,14 @@ export default {
         this.societyHour = this.societiesHours.message;
       });
       data[0] = this.user.labor_union_admin_id;
-      data[1] = this.society.id;
+      data[1] = this.bp.society_id;
       data[2] = this.bp.id;
       this.actGetWorkers(data);
+      
+      this.society = {
+        name:this.bp.society,
+        id:this.bp.society_id
+      }
     },
 
     SocietiesInfo(){
@@ -812,6 +817,8 @@ export default {
             data[0] = this.user.labor_union_admin_id;
             data[1] = this.society.id;
             data[2] = this.bp.id;
+            console.log('data - que envia')
+            console.log(data)
             this.actGetWorkers(data);
           }
           else{
