@@ -154,7 +154,7 @@
                     class="input-text"
                     v-model="datatable.filter"
                     placeholder="Introduce tu búsqueda..."
-                    @keydown="$event.stopImmediatePropagation()"
+                    @keyup="$event.stopImmediatePropagation(),getFilterDp()"
                   />
                   <button class="d-flex align-items-center px-3">
                     <span>Buscar</span>
@@ -191,13 +191,13 @@
                       </tr>
                     </template>
                   </datatable>
-                  <div class="col-12 col-md-12 cont-pagination text-center">
+                  <!-- <div class="col-12 col-md-12 cont-pagination text-center">
                     <datatable-pager
                       v-model="datatable.page"
                       type="short"
                       :per-page="per_page"
                     ></datatable-pager>
-                  </div>
+                  </div> -->
 
                   <div class="cont-no-data" v-show="datatable.rows.length <= 0">
                     <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
@@ -214,12 +214,8 @@
                 error.message
               }}</small>
               <!-- .col-12 -->
-              <div class="col-12 col-md-6 text-left cont-pagintation">
+              <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
                 <Pagination :data="rightPetition.data" @pagination-change-page="getFilterDp"></Pagination>
-                <!-- <p class="text-1">
-                  Mostrando {{ datatable.page }} - {{ datatable.perPage }} de
-                  {{ countAllDemands }} Solicitudes
-                </p> -->
               </div>
               <!-- .col -->
               <div
@@ -319,6 +315,7 @@ export default {
             field: "state",
             align: "left",
             headerClass: "theading",
+            interpolate: true,
           },
         ],
         rows: [],
@@ -327,8 +324,7 @@ export default {
   },
   beforeMount() {
     let data2 = {
-            'status': this.filterDP.state,
-            'page':this.datatable.page
+            'page':1
             };
     this.actGetRightPetition(data2).then(() => {
       this.loadRows();
@@ -361,15 +357,13 @@ export default {
     getFilterDp(page = 1){
     let data2 = [];
     data2 = {
-            'status': this.filterDP.state,
-            'page':page,
-            'filter': this.datatableDP.filter,
-            'id':this.filterDP.id
+            'page': page,
+            'filter': this.datatable.filter,
             };
       //alert(JSON.stringify(data));
      this.actGetRightPetition(data2).then(() =>{
-            this.datatableDP.rows = []
-            this.loadRowsDP();
+            this.datatable.rows = []
+            this.loadRows();
           })
           .catch((response) => {
             this.error.flag = true;
@@ -439,26 +433,9 @@ export default {
     },
 
     loadRows() {
-      let statusSubresponsible = [];
-      let statusRequest = [];
-      const dataService = this.rightPetition.data;
-
-      for(let i=0; i<dataService.data.length; i++){
-        //Estado Subresponsable
-        if(dataService.data[i].subresponsible == null){
-          statusSubresponsible[i] = {
-            color: "#cccccc",
-            text: "Sin Asignar",
-          }
-        }else{
-          statusSubresponsible[i] = {
-            color: "black",
-            text: dataService.data[i].subresponsible,
-          }
-        }
-      }
-
-      for(let i=0; i<dataService.data.length; i++){
+    const dataService = this.rightPetition.data;
+    let statusRequest = [];
+    for(let i=0; i<dataService.data.length; i++){
         //Estado solicitud
         if(dataService.data[i].status == "closed"){
           statusRequest[i] = {
@@ -485,30 +462,15 @@ export default {
           }
         }        
       }
-      
-      //Orden Descendente      
-      /*for(let i=dataService.data.length-1; i>=0; i--){
-        this.datatableDP.rows.push({
-          "id": dataService.data[i].id, 
-          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
-          "category": dataService.data[i].category_name,
-          "uploader": dataService.data[i].core_role_name,
-          "subresponsable": statusSubresponsible[i],
-          "status": statusRequest[i]
-        });
-      }*/
-      //Orden Acendente      
-      for(let i=0; i<dataService.data.length; i++){
-        this.datatableDP.rows.push({
-          "id": dataService.data[i].id, 
-          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
-          "category": dataService.data[i].category_name,
-          "uploader": dataService.data[i].core_role_name,
-          "subresponsable": statusSubresponsible[i],
-          "status": statusRequest[i]
-        });
-      } 
-    },
+    for(let i=0; i<dataService.data.length; i++){
+      this.datatable.rows.push({
+        category: (dataService.data[i].category_name == null)? '' : dataService.data[i].category_name,
+        id: dataService.data[i].id,
+        date: this.formatDateShow(dataService.data[i].created_at),
+        state: `<span class="icon icon-${statusRequest[i].icon}"></span> ${statusRequest[i].text}`
+      });
+    }
+},
 
     funcion(row) {
       this.cont = this.faqDetail.findIndex((faq) => faq.id === row.id);
@@ -539,7 +501,16 @@ export default {
 </script>
 
 <style lang="scss">
+
 #page-Settle {
+  .page-item.active .page-link {
+    color: #fff !important;
+    background-color:#1c6776 !important;
+    border-color:#1c6776 !important;
+}
+.page-link {
+    color: #1c6776 !important;
+}
   .data-table {
     tr {
       th {
