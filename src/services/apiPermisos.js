@@ -398,8 +398,14 @@ export default {
 
   getRightPetition: async (data) => {
     let params = '?'
+    if(data.id){
+      params += 'filter_user=true&';
+    }
     if(data.status){
-      params += 'status='+data.status+'&';
+      params += 'status=['+data.status+']&';
+    }
+    if(data.filter){
+      params += 'filter='+data.filter+'&';
     }
     if(data.page){
       params += 'page='+data.page+'&';

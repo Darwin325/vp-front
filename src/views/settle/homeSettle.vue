@@ -215,10 +215,11 @@
               }}</small>
               <!-- .col-12 -->
               <div class="col-12 col-md-6 text-left cont-pagintation">
-                <p class="text-1">
+                <Pagination :data="rightPetition.data" @pagination-change-page="getFilterDp"></Pagination>
+                <!-- <p class="text-1">
                   Mostrando {{ datatable.page }} - {{ datatable.perPage }} de
                   {{ countAllDemands }} Solicitudes
-                </p>
+                </p> -->
               </div>
               <!-- .col -->
               <div
@@ -243,12 +244,14 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
+import Pagination from "laravel-vue-pagination";
 
 export default {
   name: "Settle",
   components: {
     MainBarMenu,
     HeadingUser,
+    Pagination
   },
   data() {
     return {
@@ -323,7 +326,11 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetRightPetition().then(() => {
+    let data2 = {
+            'status': this.filterDP.state,
+            'page':this.datatable.page
+            };
+    this.actGetRightPetition(data2).then(() => {
       this.loadRows();
     });
 
@@ -350,6 +357,26 @@ export default {
       "actSaveRightPetition",
       "actGetRightPetition",
     ]),
+
+    getFilterDp(page = 1){
+    let data2 = [];
+    data2 = {
+            'status': this.filterDP.state,
+            'page':page,
+            'filter': this.datatableDP.filter,
+            'id':this.filterDP.id
+            };
+      //alert(JSON.stringify(data));
+     this.actGetRightPetition(data2).then(() =>{
+            this.datatableDP.rows = []
+            this.loadRowsDP();
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response;
+          });
+    },
 
     subcategorias() {
       this.opcionSubcategories = [];
@@ -412,21 +439,75 @@ export default {
     },
 
     loadRows() {
-      for (let i = this.rightPetition.data.length - 1; i >= 0; i--) {
-        this.datatable.rows.push({
-          category: (this.rightPetition.data[i].category == null)? '' : this.rightPetition.data[i].category.name,
-          id: this.rightPetition.data[i].id,
-          date: this.formatDateShow(this.rightPetition.data[i].created_at),
-          state:
-            this.rightPetition.data[i].status == "open"
-              ? "Abierto"
-              : this.rightPetition.data[i].status == "pending"
-              ? "Pendiente"
-              : this.rightPetition.data[i].status == "closing"
-              ? "Cerrando"
-              : "Cerrado",
-        });
+      let statusSubresponsible = [];
+      let statusRequest = [];
+      const dataService = this.rightPetition.data;
+
+      for(let i=0; i<dataService.data.length; i++){
+        //Estado Subresponsable
+        if(dataService.data[i].subresponsible == null){
+          statusSubresponsible[i] = {
+            color: "#cccccc",
+            text: "Sin Asignar",
+          }
+        }else{
+          statusSubresponsible[i] = {
+            color: "black",
+            text: dataService.data[i].subresponsible,
+          }
+        }
       }
+
+      for(let i=0; i<dataService.data.length; i++){
+        //Estado solicitud
+        if(dataService.data[i].status == "closed"){
+          statusRequest[i] = {
+            icon: "circle-check",
+            text: "Cerrado",
+          }
+        }
+        if(dataService.data[i].status == "open"){
+          statusRequest[i] = {
+            icon: "circle-clock",
+            text: "Abierta",
+          }
+        }
+        if(dataService.data[i].status == "pending"){
+          statusRequest[i] = {
+            icon: "circle-clock",
+            text: "Pendiente",
+          }
+        }
+        if(dataService.data[i].status == "closing"){
+          statusRequest[i] = {
+            icon: "eye",
+            text: "Cerrando",
+          }
+        }        
+      }
+      
+      //Orden Descendente      
+      /*for(let i=dataService.data.length-1; i>=0; i--){
+        this.datatableDP.rows.push({
+          "id": dataService.data[i].id, 
+          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "category": dataService.data[i].category_name,
+          "uploader": dataService.data[i].core_role_name,
+          "subresponsable": statusSubresponsible[i],
+          "status": statusRequest[i]
+        });
+      }*/
+      //Orden Acendente      
+      for(let i=0; i<dataService.data.length; i++){
+        this.datatableDP.rows.push({
+          "id": dataService.data[i].id, 
+          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "category": dataService.data[i].category_name,
+          "uploader": dataService.data[i].core_role_name,
+          "subresponsable": statusSubresponsible[i],
+          "status": statusRequest[i]
+        });
+      } 
     },
 
     funcion(row) {

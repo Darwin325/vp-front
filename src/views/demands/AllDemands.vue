@@ -155,8 +155,8 @@
                         class="custom-control-input"
                         type="radio"
                         v-model="filterDP.id"
-                        v-on:change="filterPr"
-                        :value="user.id"
+                        v-on:change="getFilterDp"
+                        :value="true"
                         id="Check1"
                         >
                       <label class="custom-control-label" for="Check1">
@@ -168,8 +168,8 @@
                         class="custom-control-input"
                         type="radio"
                         v-model="filterDP.id"
-                        v-on:change="filterPr"
-                        value=""
+                        v-on:change="getFilterDp"
+                        :value="false"
                         id="Check2"
                         >
                       <label class="custom-control-label" for="Check2">
@@ -181,14 +181,15 @@
 
                   <td v-if="typeReport == 2" class="td2 px-0 d-lg-flex flex-lg-wrap my-5">
                     
-                    <div class="custom-control custom-radio radio col-lg-4">
+                    <div class="custom-control custom-checkbox col-lg-4">
                       <input 
                         class="custom-control-input"
-                        type="radio"
+                        type="checkbox"
                         v-model="filterDP.state"
                         v-on:change="getFilterDp"
                         value="pending"
                         id="Check4"
+                        for="stateDP"
                         >
                       <label class="custom-control-label" for="Check4">
                         <p class="p2">
@@ -197,14 +198,15 @@
                         </p>
                       </label>
                     </div>
-                    <div class="custom-control custom-radio radio col-lg-4">
+                    <div class="custom-control custom-checkbox col-lg-4">
                       <input 
                         class="custom-control-input"
-                        type="radio"
+                        type="checkbox"
                         v-model="filterDP.state"
                         v-on:change="getFilterDp"
                         value="open"
                         id="Check5"
+                        for="stateDP"
                         >
                       <label class="custom-control-label" for="Check5">
                         <p class="p2">
@@ -213,14 +215,15 @@
                         </p>
                       </label>
                     </div>
-                    <div class="custom-control custom-radio radio col-lg-4">                    
+                    <div class="custom-control custom-checkbox col-lg-4">                    
                       <input 
                         class="custom-control-input"
-                        type="radio"
+                        type="checkbox"
                         v-model="filterDP.state"
                         v-on:change="getFilterDp"
                         value="closing"
                         id="Check6"
+                        for="stateDP"
                         >
                       <label class="custom-control-label" for="Check6">
                         <p class="p2">
@@ -229,34 +232,20 @@
                         </p>
                       </label>
                     </div>
-                    <div class="custom-control custom-radio radio col-lg-4">
+                    <div class="custom-control custom-checkbox col-lg-4">
                       <input 
                         class="custom-control-input"
-                        type="radio"
+                        type="checkbox"
                         v-model="filterDP.state"
                         v-on:change="getFilterDp"
                         value="closed"
                         id="Check7"
+                        for="stateDP"
                         >
                       <label class="custom-control-label" for="Check7">
                         <p class="p2">
                           Cerrado                    
                           <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
-                        </p>
-                      </label>
-                    </div>
-                    <div class="custom-control custom-radio radio col-lg-4">
-                      <input 
-                        class="custom-control-input"
-                        type="radio"
-                        v-model="filterDP.state"
-                        v-on:change="getFilterDp"
-                        value=""
-                        id="Check8"
-                        >
-                      <label class="custom-control-label" for="Check8">
-                        <p class="p2">
-                          Todos 
                         </p>
                       </label>
                     </div>
@@ -344,7 +333,7 @@
               </template>
             </datatable>
             <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-              <Pagination :data="demands.data" @pagination-change-page="getFilterAdv" :align="center"></Pagination>
+              <Pagination :data="demands.data" @pagination-change-page="getFilterAdv"></Pagination>
               <!-- <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager> -->
             </div>
 
@@ -394,7 +383,7 @@
               </template>
             </datatable>
             <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-              <Pagination :data="rightPetition.data" @pagination-change-page="getFilterDp" :align="center"></Pagination>
+              <Pagination :data="rightPetition.data" @pagination-change-page="getFilterDp"></Pagination>
             </div>
             <!-- <div class="col-12 col-md-6 cont-pagination">
               <datatable-pager v-model="datatableDP.page" type="short" :per-page="datatable.perPage"></datatable-pager>
@@ -467,8 +456,8 @@ export default {
         message: "",
       },
       filterDP:{
-        'id':'',
-        'state':'',
+        'id':false,
+        'state':[],
         'page': 1
       },
       typeReport: 1,      
@@ -669,7 +658,8 @@ export default {
     data2 = {
             'status': this.filterDP.state,
             'page':page,
-            'filter': this.datatableDP.filter
+            'filter': this.datatableDP.filter,
+            'id':this.filterDP.id
             };
       
       //alert(JSON.stringify(data));
@@ -788,8 +778,8 @@ export default {
         this.datatable.rows.push({
           "id": dataService.data[i].id,
           "dateDemand": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
-          "laborunion": dataService.data[i].labor_union.name,
-          "petitioner": dataService.data[i].petitioner.name,
+          "laborunion": dataService.data[i].labor_union_name,
+          "petitioner": dataService.data[i].petitioner_name,
           "ticketStatus": statusTikets[i],
           "permitDate": this.formatDateString(dataService.data[i].startDate)+" a "+this.formatDateString(dataService.data[i].endDate),
           "status": statusRequest[i]
@@ -812,7 +802,7 @@ export default {
         }else{
           statusSubresponsible[i] = {
             color: "black",
-            text: dataService.data[i].subresponsible.name,
+            text: dataService.data[i].subresponsible,
           }
         }
       }
@@ -846,12 +836,23 @@ export default {
       }
       
       //Orden Descendente      
-      for(let i=dataService.data.length-1; i>=0; i--){
+      /*for(let i=dataService.data.length-1; i>=0; i--){
         this.datatableDP.rows.push({
           "id": dataService.data[i].id, 
           "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
-          "category": dataService.data[i].category.name,
-          "uploader": dataService.data[i].uploader.core_role.name,
+          "category": dataService.data[i].category_name,
+          "uploader": dataService.data[i].core_role_name,
+          "subresponsable": statusSubresponsible[i],
+          "status": statusRequest[i]
+        });
+      }*/
+      //Orden Acendente      
+      for(let i=0; i<dataService.data.length; i++){
+        this.datatableDP.rows.push({
+          "id": dataService.data[i].id, 
+          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "category": dataService.data[i].category_name,
+          "uploader": dataService.data[i].core_role_name,
           "subresponsable": statusSubresponsible[i],
           "status": statusRequest[i]
         });
