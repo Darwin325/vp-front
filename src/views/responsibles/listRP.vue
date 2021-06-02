@@ -17,7 +17,7 @@
                       class="input-text"
                       v-model="datatable.filter"
                       placeholder="Introduce tu búsqueda..."
-                      @keydown="$event.stopImmediatePropagation()"
+                      @keyup="$event.stopImmediatePropagation(),getFilterDp()"
                     />
                     <button
                       class="d-flex align-items-center px-3">
@@ -58,8 +58,8 @@
                         class="custom-control-input"
                         type="radio"
                         v-model="filterDP.id"
-                        v-on:change="filterPr()"
-                        :value="user.id"
+                        v-on:change="getFilterDp"
+                        :value="true"
                         id="Check1"
                         >
                       <label class="custom-control-label" for="Check1">
@@ -71,8 +71,8 @@
                         class="custom-control-input"
                         type="radio"
                         v-model="filterDP.id"
-                        v-on:change="filterPr"
-                        value=""
+                        v-on:change="getFilterDp"
+                        :value="false"
                         id="Check2"
                         >
                       <label class="custom-control-label" for="Check2">
@@ -85,14 +85,15 @@
 
                   <td class="td2 d-lg-flex flex-lg-wrap mt-lg-5">
                     
-                    <div class="custom-control custom-radio radio">
+                    <div class="custom-control custom-checkbox col-lg-4">
                       <input 
                         class="custom-control-input"
-                        type="radio"
+                        type="checkbox"
                         v-model="filterDP.state"
-                        v-on:change="filterPr"
+                        v-on:change="getFilterDp"
                         value="pending"
                         id="Check4"
+                        for="stateDP"
                         >
                       <label class="custom-control-label" for="Check4">
                         <p class="p2">
@@ -101,14 +102,15 @@
                         </p>
                       </label>
                     </div>
-                    <div class="custom-control custom-radio radio">
+                    <div class="custom-control custom-checkbox col-lg-4">
                       <input 
                         class="custom-control-input"
-                        type="radio"
+                        type="checkbox"
                         v-model="filterDP.state"
-                        v-on:change="filterPr"
+                        v-on:change="getFilterDp"
                         value="open"
                         id="Check5"
+                        for="stateDP"
                         >
                       <label class="custom-control-label" for="Check5">
                         <p class="p2">
@@ -117,14 +119,15 @@
                         </p>
                       </label>
                     </div>
-                    <div class="custom-control custom-radio radio">                    
+                    <div class="custom-control custom-checkbox col-lg-4">                    
                       <input 
                         class="custom-control-input"
-                        type="radio"
+                        type="checkbox"
                         v-model="filterDP.state"
-                        v-on:change="filterPr"
+                        v-on:change="getFilterDp"
                         value="closing"
                         id="Check6"
+                        for="stateDP"
                         >
                       <label class="custom-control-label" for="Check6">
                         <p class="p2">
@@ -133,34 +136,20 @@
                         </p>
                       </label>
                     </div>
-                    <div class="custom-control custom-radio radio">
+                    <div class="custom-control custom-checkbox col-lg-4">
                       <input 
                         class="custom-control-input"
-                        type="radio"
+                        type="checkbox"
                         v-model="filterDP.state"
-                        v-on:change="filterPr"
+                        v-on:change="getFilterDp"
                         value="closed"
                         id="Check7"
+                        for="stateDP"
                         >
                       <label class="custom-control-label" for="Check7">
                         <p class="p2">
                           Cerrado                    
                           <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
-                        </p>
-                      </label>
-                    </div>
-                    <div class="custom-control custom-radio radio">
-                      <input 
-                        class="custom-control-input"
-                        type="radio"
-                        v-model="filterDP.state"
-                        v-on:change="filterPr"
-                        value=""
-                        id="Check8"
-                        >
-                      <label class="custom-control-label" for="Check8">
-                        <p class="p2">
-                          Todos 
                         </p>
                       </label>
                     </div>
@@ -215,8 +204,9 @@
                         </tr>
                       </template>
                     </datatable>
-                    <div class="col-12 col-md-12 cont-pagination text-left">
-                      <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager>
+                    <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                      <Pagination :data="rightPetition.data" @pagination-change-page="getFilterDp"></Pagination>
+                      <!-- <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager> -->
                     </div>
 
                     <div class="cont-no-data" v-show="datatable.rows.length <= 0">
@@ -254,12 +244,14 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
+import Pagination from "laravel-vue-pagination";
 
 export default {
   name: "listRP",
   components: {
     MainBarMenu,
     HeadingUser,
+    Pagination
   },
   data() {
     return {
@@ -268,6 +260,11 @@ export default {
         flag: false,
         class: "", //is-invalid
         message: "",
+      },
+      filterDP:{
+        'id':false,
+        'state':[],
+        'page': 1
       },
       days: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
       monthNames: ["cero", "Ene", "Feb", "Mar", "Abr", "May", "Jun",
@@ -282,10 +279,6 @@ export default {
       faqDetail: [],
       rightPetitionRows: [],
       tablas: [],
-      filterDP:{
-        'id':'',
-        'state':''
-      },
       datatable: {
         filter: "",
         perPage: 9,
@@ -338,9 +331,14 @@ export default {
   },
   beforeMount() {
 
-    this.actGetRightPetition().then(() =>{
-      this.loadRows();
-    });
+    let data2 = [];
+    data2 = {
+            'status': this.filterDP.state,
+            'page':1
+            };
+    this.actGetRightPetition(data2).then(() =>{
+        this.loadRows();                   
+    })
     
     this.actGetCategories().then(() =>{
       this.categories.data.forEach(category => {
@@ -370,6 +368,27 @@ export default {
       "actGetRightPetition",
       "actFilterRightPetition"
     ]),
+
+    getFilterDp(page = 1){
+    let data2 = [];
+    data2 = {
+            'status': this.filterDP.state,
+            'page':page,
+            'filter': this.datatable.filter,
+            'id':this.filterDP.id
+            };
+      
+      //alert(JSON.stringify(data));
+     this.actGetRightPetition(data2).then(() =>{
+            this.datatable.rows = []
+            this.loadRows();
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response;
+          });
+    },
 
     fileSelected() {
       const dato = document.querySelector('#fileDocu');
@@ -406,12 +425,13 @@ export default {
     },
 
     loadRows(){      
-      let statusRequest = [];
       let statusSubresponsible = [];
+      let statusRequest = [];
+      const dataService = this.rightPetition.data;
 
-      for(let i=0; i<this.rightPetition.data.length; i++){
+      for(let i=0; i<dataService.data.length; i++){
         //Estado Subresponsable
-        if(this.rightPetition.data[i].subresponsible == null){
+        if(dataService.data[i].subresponsible == null){
           statusSubresponsible[i] = {
             color: "#cccccc",
             text: "Sin Asignar",
@@ -419,44 +439,57 @@ export default {
         }else{
           statusSubresponsible[i] = {
             color: "black",
-            text: this.rightPetition.data[i].subresponsible.name,
+            text: dataService.data[i].subresponsible,
           }
         }
       }
-      for(let i=0; i<this.rightPetition.data.length; i++){
+
+      for(let i=0; i<dataService.data.length; i++){
         //Estado solicitud
-        if(this.rightPetition.data[i].status == "closed"){
+        if(dataService.data[i].status == "closed"){
           statusRequest[i] = {
             icon: "circle-check",
             text: "Cerrado",
           }
         }
-        if(this.rightPetition.data[i].status == "open"){
+        if(dataService.data[i].status == "open"){
           statusRequest[i] = {
             icon: "circle-clock",
             text: "Abierta",
           }
         }
-        if(this.rightPetition.data[i].status == "pending"){
+        if(dataService.data[i].status == "pending"){
           statusRequest[i] = {
             icon: "circle-clock",
             text: "Pendiente",
           }
         }
-        if(this.rightPetition.data[i].status == "closing"){
+        if(dataService.data[i].status == "closing"){
           statusRequest[i] = {
             icon: "eye",
             text: "Cerrando",
           }
         }        
       }
-
-      for(let i=this.rightPetition.data.length-1; i>=0; i--){
-        this.datatable.rows.push({     
-          "id": this.rightPetition.data[i].id, 
-          "dateDP": this.formatDateShow(this.rightPetition.data[i].created_at),//.substring(0, 10),
-          "category": this.rightPetition.data[i].category.name,
-          "uploader": this.rightPetition.data[i].uploader.core_role.name,
+      
+      //Orden Descendente      
+      /*for(let i=dataService.data.length-1; i>=0; i--){
+        this.datatableDP.rows.push({
+          "id": dataService.data[i].id, 
+          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "category": dataService.data[i].category_name,
+          "uploader": dataService.data[i].core_role_name,
+          "subresponsable": statusSubresponsible[i],
+          "status": statusRequest[i]
+        });
+      }*/
+      //Orden Acendente      
+      for(let i=0; i<dataService.data.length; i++){
+        this.datatable.rows.push({
+          "id": dataService.data[i].id, 
+          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "category": dataService.data[i].category_name,
+          "uploader": dataService.data[i].core_role_name,
           "subresponsable": statusSubresponsible[i],
           "status": statusRequest[i]
         });

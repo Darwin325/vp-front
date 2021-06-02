@@ -406,8 +406,7 @@ export default {
     //Trae todos los Sociedades
     actGetSocieties: async ({
     commit
-    }, data) => {
-        console.log(data);
+    }) => {
         let response = await ApiPermisos.getSocieties();
         if (response.error) {
             return response.error;

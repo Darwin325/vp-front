@@ -406,7 +406,10 @@ export default {
 
         this.actSaveRightPetition(formData)
           .then(() => {
-            this.actGetRightPetition().then(() => {
+            let data2 = {
+            'page':1
+            };
+            this.actGetRightPetition(data2).then(() => {
               this.datatable.rows = [];
               this.loadRows();
             });

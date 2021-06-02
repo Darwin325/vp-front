@@ -304,18 +304,22 @@
                   </div>
                 </td>
                 <td>
-                  <div v-if="row.evidencia_id === null" class="file-upload-img">
+                  <div style="width:25%, padding:2%">
+                    <a :href="serverPath + '/' + row.evidencia_path" download style="font-size:12px">
+                      <u style="color:gray;text-decoration:none,padding:0 5px">Descagar Evidencia</u>
+                    </a>
+                    <a href="" style="margin:0 10px"> 
+                      <img height="12px" src="@/assets/images/icons/trash.svg" />
+                    </a>
+                  </div>
+                  <div class="file-upload-img">
                             <input 
                               type="file"
+                              style="font-size:10px"
                               id="fileDocuRT"
                               @change="uploadfileTemporalRP(row.id)"
                               multiple
                             />                                    
-                  </div>
-                  <div v-if="row.evidencia_id" class="td4 btn" style="background-color:#1C3A4E">
-                    <a :href="serverPath + '/' + row.evidencia_path" download>
-                      <u style="color:white;text-decoration:none">Descagar Evidencia</u>
-                    </a>
                   </div>
                 </td>
               </tr>

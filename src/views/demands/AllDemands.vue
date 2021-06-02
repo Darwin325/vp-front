@@ -21,7 +21,7 @@
                 placeholder="Introduce tu búsqueda..."
                 @keyup="$event.stopImmediatePropagation(),getFilterAdv()"
               />
-              <!-- filtrar permisos sindicales -->
+              <!-- filtrar Drechos de Petición -->
               <input
                 v-if="typeReport == 2"
                 type="text"
