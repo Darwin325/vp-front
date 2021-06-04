@@ -66,18 +66,20 @@ export default {
     },
     responsePush:(state, response) =>{
       state.responsePush = response
-    }
+    },
   },
   actions: {    
     //Trae la informacion del derecho de peticion
     actGetInfoRP: async ({
       commit
     }, id) => {
+        commit('setLoading', true);
         let response = await ApiPermisos.getInfoRP(id);
         if (response.error) {
             return response.error;
         }
         else{
+          commit('setLoading', false);
           commit('setInfoRP', response);
         }
         return true;
@@ -442,7 +444,20 @@ export default {
       else{
         return response;
       }
-    },   
+    },
+
+    //Elimina Evidencias de respuesta temporal
+
+    actDeleteFileTemporalEvidence: async ({
+      commit
+    }, id) => {
+      try{
+        await ApiPermisos.deleteFileTemporalEvidence(id);
+        commit('setLoading', true);
+      }catch(error){
+        console.log(error)
+      }
+    },
     
   },
 }

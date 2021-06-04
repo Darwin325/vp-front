@@ -26,11 +26,13 @@ export default {
     actGetCategories: async ({
       commit
     }) => {
+        commit('setLoading', true);
         let response = await ApiPermisos.getCategories();
         if (response.error) {
             return response.error;
         }
         else{
+          commit('setLoading', false);
           commit('setCategories', response);
         }
         return true;
@@ -58,11 +60,11 @@ export default {
     }, data) => {
         commit('setLoading', true);
         let response = await ApiPermisos.getRightPetition(data);
-        commit('setLoading', false);
         if (response.error) {
             return response.error;
         }
         else{
+          commit('setLoading', false);
           commit('setRightPetition', response);
         }
         return true;

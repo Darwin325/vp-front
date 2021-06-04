@@ -1,6 +1,7 @@
 <template>
   <div>
-    <div class="row">
+    <div v-if="loading" id="loader"></div>
+    <div v-else class="row">
       <div class="col-12 mt-0">
         <b-card no-body  class="mb-0" style="width: 470px !important;">
           <b-card-header header-tag="header" class="p-1" role="tab">
@@ -21,7 +22,7 @@
                       v-model="type" name="type" value="final" class="custom-control-input"
                       checked
                       required
-                      :disabled="canEdit ? '' : disabled"
+                      :disabled="finalAnswer || canEdit ? '' : disabled"
                       >
                     <label class="custom-control-label p1" value="final" for="rta1">Respuesta final</label>
                   </div>
@@ -80,6 +81,7 @@
                     <input type="radio" id="rta1Envio" 
                       v-model="typeShipping" name="typeShipping" value="correo" class="custom-control-input"
                       checked
+                      @click="cleanData"
                       required
                       :disabled="canEdit ? '' : disabled"
                       >
@@ -87,9 +89,10 @@
                   </div>
                   <div class="custom-control custom-radio custom-control-inline">
                     <input type="radio" id="rta2Envio" 
-                    v-model="typeShipping" name="typeShipping" value="fisica" class="custom-control-input"
-                    required
-                    :disabled="canEdit ? '' : disabled"
+                      v-model="typeShipping" name="typeShipping" value="fisica" class="custom-control-input"
+                      @click="cleanData"
+                      required
+                      :disabled="canEdit ? '' : disabled"
                     >
                     <label class="custom-control-label p1" value="fisica" for="rta2Envio">Fisica</label>
                   </div>
@@ -298,25 +301,31 @@
                 <td>{{row.recipient}} {{row.addressShipping}} {{row.guide}} {{row.business}}</td>
                 <td>
                   <div class="td4 btn" style="background-color:#1C3A4E">
-                    <a :href="serverPath+'/PrAnswerLetterExport/'+row.id" download>
+                    <a :href="serverPath+'/PrAnswerLetterExport/'+row.id" download target="_blank">
                       <u style="color:white;text-decoration:none">Descagar PDF</u>
                     </a>
                   </div>
                 </td>
                 <td>
                   <div style="width:25%, padding:2%">
-                    <a :href="serverPath + '/' + row.evidencia_path" download style="font-size:12px">
-                      <u style="color:gray;text-decoration:none,padding:0 5px">Descagar Evidencia</u>
-                    </a>
-                    <a href="" style="margin:0 10px"> 
-                      <img height="12px" src="@/assets/images/icons/trash.svg" />
-                    </a>
+                    <div v-for="evidence in row.evidences" :key="evidence.evidence_id">
+                      <a :href="serverPath + '/' + evidence.evidence_path" download style="font-size:12px" target="_blank">
+                        <u style="color:gray;text-decoration:none,padding:0 5px">{{evidence.evidence_name}}</u>
+                      </a>
+                      <a style="margin:0 10px"> 
+                        <img 
+                          class="can"
+                          @click="deleteTemporalEvidence(evidence.evidence_id)"
+                          src="@/assets/images/icons/trash.svg"
+                          />
+                      </a>
+                    </div>
                   </div>
                   <div class="file-upload-img">
                             <input 
                               type="file"
                               style="font-size:10px"
-                              id="fileDocuRT"
+                              :id="'fileDocuRT' + row.id"
                               @change="uploadfileTemporalRP(row.id)"
                               multiple
                             />                                    
@@ -346,6 +355,7 @@ export default {
   },
   data() {
     return {
+      finalAnswer:false,
       finalButton: false,
       serverPath: serverConfig.permisosURL,      
       error: {
@@ -407,10 +417,7 @@ export default {
     });
 
     this.actGetAnswers(this.$route.params.id).then(() =>{
-      if(this.answers.data){
-        this.respuestas = this.answers.data;
-      }
-
+      this.checkTemporalEvidence()
     });
   },
   computed: {
@@ -438,7 +445,8 @@ export default {
       "actUploadFileRes",
       "actGetAnswers",
       "actGetEvidencesRP",
-      "actSaveEvidenceRP"
+      "actSaveEvidenceRP",
+      "actDeleteFileTemporalEvidence"
     ]),
 
     ...mapActions("modRequest", ["actGetSocieties",]),
@@ -450,7 +458,25 @@ export default {
       "setHeader",
       "setFooter",
       ]),
-
+    cleanData(){
+      if(this.typeShipping === 'correo'){
+        this.para = ''
+      }else{
+        this.addressShipping = ''
+        this.guide = ''
+        this.business = ''
+      }
+    },
+    checkTemporalEvidence(){
+      if(this.answers.data){
+        this.respuestas = this.answers.data;
+        const temporalResponse = this.respuestas[this.respuestas.length - 1]
+        if(temporalResponse.evidences.length === 0){
+          this.finalAnswer = true
+        }else{
+          this.finalAnswer = false
+        }}
+    },
     saveResponse(){
       if(this.editorData ===  ''){
         this.$refs['bv-modal-aviso'].show()
@@ -490,7 +516,13 @@ export default {
             this.error.message = "Ocurrio un error al actualizar los datos: "+response;
         });
     },    
-
+    deleteTemporalEvidence(id){
+      this.actDeleteFileTemporalEvidence(id).then(() =>{
+        this.actGetAnswers(this.$route.params.id).then(() =>{
+          this.checkTemporalEvidence()
+        });
+      });
+    },
     formatDateShow(date){
       var d = new Date(date);
       var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
@@ -561,8 +593,9 @@ export default {
 
     uploadfileTemporalRP(row_id) {
       var data = [];
+      var id = '#fileDocuRT' + row_id
       var formData = new FormData();
-      const dato = document.querySelector('#fileDocuRT');
+      const dato = document.querySelector(id);
       formData.append("files[]", dato.files[0]);
       formData.append("answer_id", row_id);
 
@@ -570,23 +603,18 @@ export default {
       data[1] = formData;
 
       this.actSaveEvidenceRP(data).then(() =>{
-        this.actGetEvidencesRP(this.$route.params.id).then(() =>{
-          this.evidencesL = [];
-          this.evidences.data.forEach(row => {
-            let nameFile = row.path.split('/');
-            this.evidencesL.push({
-              'id': row.id,
-              'name': nameFile[2]
-            })
-          });
+        this.actGetAnswers(this.$route.params.id).then(() =>{
+          this.checkTemporalEvidence()
         });
       });
 
+      dato.value = '';
+
       this.actGetAnswers(this.$route.params.id).then(() =>{
       if(this.answers.data){
-        this.respuestas = this.answers.data;
-      }
-
+          this.respuestas = this.answers.data;
+          this.checkTemporalEvidence()
+        }
     });
     },
     
@@ -608,6 +636,17 @@ export default {
 
 <style lang="scss">
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+.can{
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 2px;
+  }
+  .can:hover{
+    background-color: #ccc;
+  }
+  .can img{
+    height:10px
+  }
 .page-rightpetition {
   .title-1 {
         font-size: 24px;

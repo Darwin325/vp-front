@@ -72,6 +72,7 @@ const uri = {
   deleteFileResUri: '/prFiles/delete',
   recategorizeUri: '/petitionRights/recategorize',
   getAnswersUri: '/prAnswers',
+  deleteTemporalEvidenceUri:'/prAnswers/removeEvidence',
   setStatusUserFrmUri: '/prForums/participants',
   validateUserFrmUri: '/prForums/validateParticipant',
   coreEmployeesFilterUri: '/coreEmployeesFilter',
@@ -457,6 +458,10 @@ export default {
 
   getEvidencesRP: async (id) => {
     return await AxiosPermisos.get(uri.getEvidencesRPUri+"/"+id, true);
+  },
+
+  deleteFileTemporalEvidence: async (id) => {
+    return await AxiosPermisos.delete(uri.deleteTemporalEvidenceUri+"/"+id, true);
   },
 
   saveEvidenceRP: async (id,data) => {

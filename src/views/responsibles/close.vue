@@ -1,6 +1,7 @@
 <template>
 <div>
-  <div class="row">
+  <div v-if="loading" id="loader"></div>
+  <div v-else class="row">
     <div class="col-12 mt-0">
       <b-card no-body  class="mb-0" style="width: 470px !important;">
         <b-card-header header-tag="header" class="p-1" role="tab">
@@ -387,6 +388,22 @@ export default {
       }     
             
     }
+  }
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: 85px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
   }
   .button1 {
     background: #E9ECEE;
