@@ -1,7 +1,8 @@
 <template>
 <div>
   <div class="row">
-    <div class="col-12 mt-0">
+    <div v-if="loading" id="loader"></div>
+    <div v-else class="col-12 mt-0">
       <b-card no-body  class="mb-0" style="width: 470px !important;">
         <b-card-header header-tag="header" class="p-1" role="tab">                              
           <p class="button1">1. Información del derecho de petición</p>                                
@@ -33,7 +34,6 @@
                   :options="opcionSubcategoria" 
                   size="lg" 
                   class="mt-0"
-                  @change="subresponsables"
                   required
                   :disabled="canEdit ? '' : disabled"
                   >
@@ -114,11 +114,12 @@
                   placeholder="Escribe el nombre del beneficiario"
                   :disabled="canEdit ? '' : disabled">
               </div>              
-              <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Subresponsable</b></label>
+              <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Asignado</b></label>
               <div class="col-sm-8 mt-3">
                 <b-form-select 
                   v-model="subresponsable"  
                   :options="opcionSubresponsable" 
+                  required
                   size="lg" 
                   class="mt-0"
                   :disabled="canEdit ? '' : disabled"
@@ -135,10 +136,11 @@
                   :disabled="canEdit ? '' : disabled"></textarea>
               </div>
               <div class="col-sm-12 mt-4 mb-0 text-center" v-if="this.infoRPl.status == 'open'">
+                <p v-if="recategorizarValue">Si cambias la categoria, recuerda darle click a <b>Recategorizar</b></p>
                 <button 
                   type="submit" 
                   class="btn btn-outline-light"
-                  :disabled="canEdit ? '' : disabled">
+                  :disabled="canEdit || recategorizarValue ? '' : disabled">
                   <p class="p1" style="text-decoration: underline;">Guardar</p>
                 </button>
               </div>
@@ -147,7 +149,7 @@
         </b-card-body>
       </b-card>
     </div>
-  </div>      
+  </div>
   <div>
     <b-modal 
       ref="my-modal" 
@@ -184,6 +186,7 @@ export default {
   },
   data() {
     return {
+      recategorizarValue:false,
       serverPath: serverConfig.permisosURL,      
       error: {
         flag: false,
@@ -231,9 +234,8 @@ export default {
             'value': r.id,
             'text': r.name
           });
-          //alert(JSON.stringify(r.pr_subcategories));          
           r.pr_subcategories.forEach(s => {
-            //alert(s)
+            
             if(s.pr_category_id == this.infoRPl.subcategory_id){
               this.opcionSubcategoria.push({
                 'value': s.id,
@@ -244,21 +246,27 @@ export default {
             }
           });
         });
+        let categoriaTMP = this.opcionCategoria.find(c => c.value === this.infoRPl.category_id);
+        this.categoria = categoriaTMP.value;
+        this.subcategorias();
 
-        //let categoriaTMP = this.opcionCategoria.find(c => c.value === this.infoRPl.category_id);
-        //this.categoria = categoriaTMP.value;
+        let subcategoriaTemp = this.opcionSubcategoria.find(c => c.value === this.infoRPl.subcategory_id);
+        this.subcategoria = (subcategoriaTemp == undefined)? null : subcategoriaTemp.value;
       });
     });
+
+    this.pushSubresponsables()
     
-    this.actGetResponsibles().then(() =>{
-      this.responsibles.data.forEach(r => {
-        this.opcionResponsable.push({
-          'value': r.id,
-          'text': r.name
-        });
-      });
-      //this.actGetfiles(this.$route.params.id);
-    });
+    // this.actGetResponsibles().then(() =>{
+    //   this.responsibles.data.forEach(r => {
+    //     this.opcionSubresponsable.push({
+    //       'value': r.id,
+    //       'text': r.name
+    //     });
+    //   });
+    //   let subresponsableTemp = this.opcionSubresponsable.find(c => c.value === this.infoRPl.subresponsible_id);
+    //   this.subresponsable = (subresponsableTemp != undefined)?subresponsableTemp.value: null;
+    // });
 
     if(this.infoRPl.status != 'open'){
       this.fecha = this.infoRPl.reception_date;
@@ -267,7 +275,7 @@ export default {
       this.idSol = this.infoRPl.petitioner_document;
       this.Bene = this.infoRPl.beneficiary_name;
       this.idBene = this.infoRPl.beneficiary_document; 
-      this.subresponsable = this.infoRPl.responsible_id; 
+      this.subresponsable = this.infoRPl.subresponsible_id; 
       this.descripcion = this.infoRPl.description;
 
       this.canEdit = 1; // deshabilita todos los campos    
@@ -276,7 +284,7 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest",["bps",]),
-    ...mapState("modSettle", ["categories"]),
+    ...mapState("modSettle", ["categories","loading"]),
     ...mapState("modRightPetition", [
       "infoRP",
       "responsibles",
@@ -284,6 +292,7 @@ export default {
       "stateProcess",
       "infoRPl",
       "linkProccess",
+      "loading",
     ]),    
   },
   methods:{
@@ -307,7 +316,25 @@ export default {
       "setLinkProccess",
       ]),
 
+    pushSubresponsables(){
+      this.opcionSubresponsable.push({
+      'value': this.infoRP.data.responsible.id,
+      'text': this.infoRP.data.responsible.name
+      })
+      this.infoRP.data.subResponsable.forEach(r => {
+         this.opcionSubresponsable.push({
+           'value': r.id,
+           'text': r.name
+         })
+      })
+    },
+
     subcategorias(){
+      if(this.categoria != this.infoRPl.category_id){
+         this.recategorizarValue = true
+         return
+       }
+      this.recategorizarValue = false
       this.opcionSubcategoria = [];
       this.subcategoria = '';
       this.categories.data.forEach(r => {
@@ -325,20 +352,15 @@ export default {
     subresponsables(){
       this.opcionSubresponsable = [];
       this.subresponsable = '';
-      this.categories.data.forEach(r => {          
-        if(r.id == this.categoria){
-          r.pr_subcategories.forEach(s => {
-            if(s.id == this.subcategoria){
-              s.responsibles.forEach(t => {
+      this.infoRP.data.subResponsable.forEach(r => {   
                 this.opcionSubresponsable.push({
-                  'value': t.id,
-                  'text': t.core_role.name
+                  'id': r.core_employees.name,
+                  'name': r.core_employees.id,
+                  'value': r.core_employees.id,
+                  'text': r.core_employees.name
                 });
-              });
-            }
-          });
-        }
       });
+
     },
 
     saveInfoRP(){      
@@ -396,7 +418,7 @@ export default {
             var data = [];
 
             data[0] = this.$route.params.id;
-            formData.append("subcategory_id", this.subcategoria);
+            formData.append("category_id", this.categoria);
             data[1] = formData;
 
             this.actRecategorize(data).then(() =>{
@@ -474,6 +496,22 @@ export default {
       }     
            
     }
+  }
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: 85px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
   }
   .button1 {
     color: #1C3A4E;

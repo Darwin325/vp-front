@@ -69,7 +69,6 @@
                 <p class="p1"><b>+ Añadir participante</b></p>
               </button>
             </div>
-            
             <div v-show="addUserForm==1">
               <form 
               @submit="addUserForum"
@@ -148,7 +147,9 @@
     </div>                    
     <div>
       <b-modal 
-        ref="my-modal" 
+        ref="my-modal"
+        scrollable
+        class="col-6"
         hide-footer
         centered
         title="Atención al mensaje:"
@@ -226,6 +227,7 @@ export default {
     ...mapState("modRightPetition", [
       "infoRP",
       "infoRPl",
+      "responsePush"
     ]),
   },
   methods:{
@@ -249,6 +251,7 @@ export default {
         'position': this.namePosition,
         'email': this.email,        
         'message': this.msjForum,
+        'pdf': 'storage/petition_rights/' + this.infoRPl.id + '.pdf',
       }
 
       this.actAddUserForum(data).then(() =>{
@@ -264,7 +267,13 @@ export default {
 
     sendPush(id){
       this.actSendPush(id).then(() =>{
-        this.showModal("El push se envio con exito",0);
+        if(this.responsePush.message == true){
+          this.showModal("El push se envio con exito",0);
+        }
+        else{
+            this.showModal("Este usuario ya ha sido notificado el día de hoy, inténtalo nuevamente mañana",0);
+        }
+        
       });
     },   
 

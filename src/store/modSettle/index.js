@@ -14,6 +14,7 @@ export default {
       state.categories = categories;
     },
     setRightPetition: (state, rightPetition) => {
+      state.rightPetition = [];
       state.rightPetition = rightPetition;
     },
     setLoading: (state, loading) => {
@@ -25,11 +26,13 @@ export default {
     actGetCategories: async ({
       commit
     }) => {
+        commit('setLoading', true);
         let response = await ApiPermisos.getCategories();
         if (response.error) {
             return response.error;
         }
         else{
+          commit('setLoading', false);
           commit('setCategories', response);
         }
         return true;
@@ -54,14 +57,14 @@ export default {
     //Trae listado de derechos de petición
     actGetRightPetition: async ({
       commit
-    }) => {
+    }, data) => {
         commit('setLoading', true);
-        let response = await ApiPermisos.getRightPetition();
-        commit('setLoading', false);
+        let response = await ApiPermisos.getRightPetition(data);
         if (response.error) {
             return response.error;
         }
         else{
+          commit('setLoading', false);
           commit('setRightPetition', response);
         }
         return true;

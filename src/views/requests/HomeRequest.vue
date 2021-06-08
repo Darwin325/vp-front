@@ -2,7 +2,8 @@
   <div id="page-homerequest" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
-      <!--HeadingUser/  v-if="availability.licenses == false || dayBusiness == false" -->
+
+      <HeadingUser />
       <div class="page-request py-3">
         <div>          
           <b-modal 
@@ -16,19 +17,19 @@
               <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
             </div>
             <b-button class="mt-3" variant="outline-danger"
-              block 
+              block
               @click="hideModalAvailability">
                 Aceptar
             </b-button>
           </b-modal>
 
-          <b-modal 
-            ref="my-modal-society" 
-            hide-footer 
-            centered 
+          <b-modal
+            ref="my-modal-society"
+            hide-footer
+            centered
             title="Atención al mensaje:"
             no-close-on-backdrop
-            @hidden="hideModalSociety">            
+            @hidden="hideModalSociety">
             <div class="d-block text-center">
               <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación para esta Sociedad.</b></h3>
               <i>Por favor contacte al administrador de Virtual Partner</i>
@@ -90,11 +91,11 @@
                                     <p class="p1">Sociedad:</p>
                                   </div>
                                   <div class="col-8 mb-md-2">
-                                    <select 
+                                    <select
                                       class="custom-select mb-3"
                                       disabled>
                                       <option :value="society.id">{{ society.name }}</option>
-                                      <!-- <option v-for="society in societies.data" v-bind:key="society.id" 
+                                      <!-- <option v-for="society in societies.data" v-bind:key="society.id"
                                         v-bind:value="{id: society.id}">
                                         {{ society.name }}
                                       </option> -->
@@ -104,14 +105,14 @@
                                     <p class="p1">Site:</p>
                                   </div>
                                   <div class="col-8 mb-md-5">
-                                    <select 
+                                    <select
                                       v-model="site"
                                       required
                                       class="custom-select mb-3"
                                       @change="SocietiesInfo"
                                       >
                                       <option value="">--Seleccione Site--</option>
-                                      <option v-for="site in allSites.data" v-bind:key="site.id" 
+                                      <option v-for="site in allSites.data" v-bind:key="site.id"
                                         v-bind:value="{id: site.id}">
                                         {{ site.name }}
                                       </option>
@@ -581,10 +582,10 @@ export default {
           });         
 
           this.actGetBP();
-          this.actGetSocieties();          
+          this.actGetSocieties();
           this.actGetCities();
           this.actGetStates();
-          this.actGetCountries();          
+          this.actGetCountries();
         }
         else{
           this.flagPath = 1;
@@ -599,7 +600,7 @@ export default {
     });*/
   },
   computed: {    
-    ...mapState("modCore", ["user"]),
+    ...mapState("modCore", ["user", "userData"]),
     ...mapState("modRequest",[
       "bps",
       "workers",
@@ -612,7 +613,7 @@ export default {
       "states",
       "societies",
       "allSites"
-      ]), 
+      ]),
 
     fechaFin2: function() {      
       return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
@@ -721,7 +722,7 @@ export default {
             }
             data = {
                     'society_id': this.society.id,
-                    'businessPartner_id': this.bp.id, 
+                    'businessPartner_id': this.bp.id,
                     'startDate': this.fechaIni,
                     'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
                     'startHour': (horaini) ? horaini[0]+':'+horaini[1] : null,
@@ -796,7 +797,7 @@ export default {
       data[1] = this.bp.society_id;
       data[2] = this.bp.id;
       this.actGetWorkers(data);
-      
+
       this.society = {
         name:this.bp.society,
         id:this.bp.society_id

@@ -17,9 +17,10 @@
                       class="input-text"
                       v-model="datatable.filter"
                       placeholder="Introduce tu búsqueda..."
-                      @keydown="$event.stopImmediatePropagation()"
+                      @keyup="$event.stopImmediatePropagation(),getFilterDp()"
                     />
-                    <button class="d-flex align-items-center px-3">
+                    <button
+                      class="d-flex align-items-center px-3">
                       <span>Buscar</span>
                       <span class="icon icon-search ml-3"></span>
                     </button>
@@ -27,6 +28,157 @@
                 </div>
               </div>
               <!-- .col -->
+              <div v-if="user.core_role_id != '1'">
+      <b-card no-body class="mb-1 my-5" style="background: #E9ECEE">
+        <b-card-header header-tag="header" class="p-1" role="tab">
+          <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
+            Filtros avanzados
+            <span class="when-opened">                            
+              <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
+            </span>
+            <span class="when-closed">
+              <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+            </span>
+          </b-button>
+        </b-card-header>
+        <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
+          <b-card-body>
+            <table class="tabla1" border="0" width="100%">
+              <thead>
+                <tr>
+                  <td class="td1 text-left">Filtrar por Id</td>                 
+                  <td class="td1 text-left">Filtrar por estado</td>
+                  <td class="td1 text-left">Reporte</td>
+                </tr>
+                <!-- Filtro por Id -->
+                <tr>
+                  <td class="td2">
+                    <div class="custom-control custom-radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.id"
+                        v-on:change="getFilterDp"
+                        :value="true"
+                        id="Check1"
+                        >
+                      <label class="custom-control-label" for="Check1">
+                        <p>Mis derechos de Petición</p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio">
+                      <input 
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.id"
+                        v-on:change="getFilterDp"
+                        :value="false"
+                        id="Check2"
+                        >
+                      <label class="custom-control-label" for="Check2">
+                        <p>Todos los Derechos Petición</p>
+                      </label>
+                    </div>
+                  </td>
+
+                  <!-- Filtro por Estado -->
+
+                  <td class="td2 d-lg-flex flex-lg-wrap mt-lg-5">
+                    
+                    <div class="custom-control custom-checkbox col-lg-4">
+                      <input 
+                        class="custom-control-input"
+                        type="checkbox"
+                        v-model="filterDP.state"
+                        v-on:change="getFilterDp"
+                        value="pending"
+                        id="Check4"
+                        for="stateDP"
+                        >
+                      <label class="custom-control-label" for="Check4">
+                        <p class="p2">
+                          Pendiente
+                          <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-checkbox col-lg-4">
+                      <input 
+                        class="custom-control-input"
+                        type="checkbox"
+                        v-model="filterDP.state"
+                        v-on:change="getFilterDp"
+                        value="open"
+                        id="Check5"
+                        for="stateDP"
+                        >
+                      <label class="custom-control-label" for="Check5">
+                        <p class="p2">
+                          Abierto
+                          <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-checkbox col-lg-4">                    
+                      <input 
+                        class="custom-control-input"
+                        type="checkbox"
+                        v-model="filterDP.state"
+                        v-on:change="getFilterDp"
+                        value="closing"
+                        id="Check6"
+                        for="stateDP"
+                        >
+                      <label class="custom-control-label" for="Check6">
+                        <p class="p2">
+                          Cerrando
+                          <img class="leftImg1" src="@/assets/images/icons/eye.svg">
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-checkbox col-lg-4">
+                      <input 
+                        class="custom-control-input"
+                        type="checkbox"
+                        v-model="filterDP.state"
+                        v-on:change="getFilterDp"
+                        value="closed"
+                        id="Check7"
+                        for="stateDP"
+                        >
+                      <label class="custom-control-label" for="Check7">
+                        <p class="p2">
+                          Cerrado                    
+                          <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
+                        </p>
+                      </label>
+                    </div>
+                  </td>
+
+                  <!-- Reporte Consolidado -->
+                  
+                  <td>
+                    <table class="tabla1" width="220px">
+                        <tr>
+                          <td class="td3">{{countAllDemands}} registros.</td>
+                        </tr>
+                        <tr>
+                          <td class="td4">
+                            <a :href="serverPath+'/petitionRightsExport'" download>
+                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
+                              <u> Reporte Consolidado DP</u>
+                            </a>
+                          </td>
+                        </tr>
+                    </table>
+                  </td>
+                </tr>
+                </thead>
+            </table>
+          </b-card-body>
+        </b-collapse>
+      </b-card>
+     </div>
               <!-- .row -->
               <div class="data-table row mt-5 mt-md-5">
                 <div class="col-12">
@@ -52,8 +204,9 @@
                         </tr>
                       </template>
                     </datatable>
-                    <div class="col-12 col-md-12 cont-pagination text-left">
-                      <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager>
+                    <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                      <Pagination :data="rightPetition.data" @pagination-change-page="getFilterDp"></Pagination>
+                      <!-- <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager> -->
                     </div>
 
                     <div class="cont-no-data" v-show="datatable.rows.length <= 0">
@@ -91,12 +244,14 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
+import Pagination from "laravel-vue-pagination";
 
 export default {
   name: "listRP",
   components: {
     MainBarMenu,
     HeadingUser,
+    Pagination
   },
   data() {
     return {
@@ -105,6 +260,11 @@ export default {
         flag: false,
         class: "", //is-invalid
         message: "",
+      },
+      filterDP:{
+        'id':false,
+        'state':[],
+        'page': 1
       },
       days: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
       monthNames: ["cero", "Ene", "Feb", "Mar", "Abr", "May", "Jun",
@@ -118,36 +278,51 @@ export default {
       cont: 0,
       faqDetail: [],
       rightPetitionRows: [],
+      tablas: [],
       datatable: {
         filter: "",
         perPage: 9,
         page: 1,
         columns: [
           {
-            label: "Categoría",
-            field: "category", 
-            align: "left",
-            sortable: true,
-            interpolate: true,
-            headerClass: "theading",
-          },
-          {
             label: "ID Solicitud",
             field: "id",
             align: "left",
+            sortable: true,            
             headerClass: "theading",
           },
           {
-            label: "Fecha Solicitud",
-            field: "date",
+            label: "Fecha",
+            field: "dateDP",
             align: "left",
             headerClass: "theading",
+          },
+          {
+            label: "Categoria",
+            field: "category",
+            align: "left",
+            headerClass: "theading",
+          },
+          {
+            label: "Solicitante",
+            field: "uploader",
+            align: "left",
+            headerClass: "theading",
+          },
+          {
+            label: "Asignado",
+            align: "left",
+            headerClass: "theading",
+            representedAs: ({subresponsable}) => `<span style="color:${subresponsable.color}">${subresponsable.text}</span>`,
+            interpolate: true,
           },
           {
             label: "Estado",
-            field: "state",
             align: "left",
             headerClass: "theading",
+            representedAs: ({ status }) =>
+              `<span class="icon icon-${status.icon}"></span> ${status.text}`,
+            interpolate: true,
           },
         ],
         rows: [],
@@ -155,9 +330,15 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetRightPetition().then(() =>{
-      this.loadRows();
-    });
+
+    let data2 = [];
+    data2 = {
+            'status': this.filterDP.state,
+            'page':1
+            };
+    this.actGetRightPetition(data2).then(() =>{
+        this.loadRows();                   
+    })
     
     this.actGetCategories().then(() =>{
       this.categories.data.forEach(category => {
@@ -184,8 +365,30 @@ export default {
     ...mapActions("modSettle", [
       "actGetCategories",
       "actSaveRightPetition",
-      "actGetRightPetition"
+      "actGetRightPetition",
+      "actFilterRightPetition"
     ]),
+
+    getFilterDp(page = 1){
+    let data2 = [];
+    data2 = {
+            'status': this.filterDP.state,
+            'page':page,
+            'filter': this.datatable.filter,
+            'id':this.filterDP.id
+            };
+      
+      //alert(JSON.stringify(data));
+     this.actGetRightPetition(data2).then(() =>{
+            this.datatable.rows = []
+            this.loadRows();
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response;
+          });
+    },
 
     fileSelected() {
       const dato = document.querySelector('#fileDocu');
@@ -213,13 +416,82 @@ export default {
       });      
     },
 
+    filterPr(){
+      this.datatable.rows = []
+      console.log(this.filterDP)
+      this.actFilterRightPetition(this.filterDP).then(() =>{
+      this.loadRows();
+      });
+    },
+
     loadRows(){      
-      for(let i=this.rightPetition.data.length-1; i>=0; i--){
-        this.datatable.rows.push({     
-          "category": this.rightPetition.data[i].subcategory.name,
-          "id": this.rightPetition.data[i].id,
-          "date": this.formatDateShow(this.rightPetition.data[i].created_at),
-          "state": (this.rightPetition.data[i].status == 'open') ? 'Abierto' : (this.rightPetition.data[i].status == 'pending') ? 'Pendiente' : (this.rightPetition.data[i].status == 'closing') ? 'Cerrando' : 'Cerrado',
+      let statusSubresponsible = [];
+      let statusRequest = [];
+      const dataService = this.rightPetition.data;
+
+      for(let i=0; i<dataService.data.length; i++){
+        //Estado Subresponsable
+        if(dataService.data[i].subresponsible == null){
+          statusSubresponsible[i] = {
+            color: "#cccccc",
+            text: "Sin Asignar",
+          }
+        }else{
+          statusSubresponsible[i] = {
+            color: "black",
+            text: dataService.data[i].subresponsible,
+          }
+        }
+      }
+
+      for(let i=0; i<dataService.data.length; i++){
+        //Estado solicitud
+        if(dataService.data[i].status == "closed"){
+          statusRequest[i] = {
+            icon: "circle-check",
+            text: "Cerrado",
+          }
+        }
+        if(dataService.data[i].status == "open"){
+          statusRequest[i] = {
+            icon: "circle-clock",
+            text: "Abierta",
+          }
+        }
+        if(dataService.data[i].status == "pending"){
+          statusRequest[i] = {
+            icon: "circle-clock",
+            text: "Pendiente",
+          }
+        }
+        if(dataService.data[i].status == "closing"){
+          statusRequest[i] = {
+            icon: "eye",
+            text: "Cerrando",
+          }
+        }        
+      }
+      
+      //Orden Descendente      
+      /*for(let i=dataService.data.length-1; i>=0; i--){
+        this.datatableDP.rows.push({
+          "id": dataService.data[i].id, 
+          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "category": dataService.data[i].category_name,
+          "uploader": dataService.data[i].core_role_name,
+          "subresponsable": statusSubresponsible[i],
+          "status": statusRequest[i]
+        });
+      }*/
+      //Orden Acendente      
+      for(let i=0; i<dataService.data.length; i++){
+        this.datatable.rows.push({
+          "id": dataService.data[i].id, 
+          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "category": dataService.data[i].category_name,
+          "uploader": dataService.data[i].core_role_name,
+          "subresponsable": statusSubresponsible[i],
+          "status": statusRequest[i]
         });
       }
     },
@@ -344,6 +616,7 @@ export default {
   .button1 {
     background: #E9ECEE;
     color: #1C3A4E;
+    border:none;
     //border-radius: 50px;
     height: 24px;
     font-size: 12px;
@@ -393,7 +666,7 @@ export default {
     color: #1C3A4E;
     font-family: "Open Sans";
     font-weight: bold;
-    font-size: 12px;
+    font-size: 16px;
     line-height: 19px;
     padding-left: 1%;
     padding-right: 1%;
@@ -401,6 +674,7 @@ export default {
     text-align: center;
   }
   .td2 {
+    width: auto;
     background: #E9ECEE;
     color: #1C3A4E;
     font-family: "Open Sans";
@@ -412,6 +686,9 @@ export default {
     text-align: left;
     padding-left: 4%;
     padding-right: 4%;
+  }
+  .td2 label p{
+    font-size: 14px;
   }
   .td3 {
     background: #ffffff;
@@ -480,7 +757,10 @@ export default {
     -webkit-animation: spin 2s linear infinite;
     animation: spin 2s linear infinite;
   }
-
+  .radio{
+    width: 40%;
+    margin: 0 5%;
+  }
   @-webkit-keyframes spin {
     0% { -webkit-transform: rotate(0deg); }
     100% { -webkit-transform: rotate(360deg); }
@@ -520,5 +800,10 @@ export default {
     position: relative;
     bottom: 1px;
   }
+  @media only screen and (max-width: 600px) {
+  .td2 {
+    width: 33%;
+  }
+}
 }
 </style>

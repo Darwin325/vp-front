@@ -1,6 +1,7 @@
 <template>
   <div>
-    <div class="row">
+    <div v-if="loading" id="loader"></div>
+    <div v-else class="row">
       <div class="col-12 mt-0">
         <b-card no-body  class="mb-0" style="width: 470px !important;">
           <b-card-header header-tag="header" class="p-1" role="tab">
@@ -21,7 +22,7 @@
                       v-model="type" name="type" value="final" class="custom-control-input"
                       checked
                       required
-                      :disabled="canEdit ? '' : disabled"
+                      :disabled="finalAnswer || canEdit ? '' : disabled"
                       >
                     <label class="custom-control-label p1" value="final" for="rta1">Respuesta final</label>
                   </div>
@@ -34,7 +35,7 @@
                     <label class="custom-control-label p1" value="provisional" for="rta2">Respuesta provisional</label>
                   </div>
                 </div>
-              </div>
+              </div>            
               <div class="row">
                 <div class="col-3 text-right">
                   <p class="p1"><b>Mensaje</b></p>
@@ -69,6 +70,88 @@
                   </div>
                 </div>
               </div>
+
+ <!-- Tipo respuesta -->
+              <div class="row">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Tipo envío de la respuesta</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta1Envio" 
+                      v-model="typeShipping" name="typeShipping" value="correo" class="custom-control-input"
+                      checked
+                      @click="cleanData"
+                      required
+                      :disabled="canEdit ? '' : disabled"
+                      >
+                    <label class="custom-control-label p1" value="correo" for="rta1Envio">Correo</label>
+                  </div>
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta2Envio" 
+                      v-model="typeShipping" name="typeShipping" value="fisica" class="custom-control-input"
+                      @click="cleanData"
+                      required
+                      :disabled="canEdit ? '' : disabled"
+                    >
+                    <label class="custom-control-label p1" value="fisica" for="rta2Envio">Fisica</label>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-3 text-right" >
+                  <p class="p1" v-if="this.typeShipping!='fisica'"><b>Enviar a</b></p>
+                </div>
+                <div class="col-9 text-left" >
+                  <input 
+                    v-model="para" 
+                    type="email" 
+                    class="form-control" 
+                    required
+                    :disabled="canEdit ? '' : disabled" v-if="this.typeShipping!='fisica'">
+                </div>
+              </div>
+              <div class="row" v-if="this.typeShipping=='fisica'">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Dirección</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <input 
+                    v-model="addressShipping" 
+                    type="text" 
+                    class="form-control" 
+                    required
+                    :disabled="canEdit ? '' : disabled">
+                </div>
+              </div>
+              <div class="row" v-if="this.typeShipping=='fisica'">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Guía</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <input 
+                    v-model="guide" 
+                    type="text" 
+                    class="form-control" 
+                    required
+                    :disabled="canEdit ? '' : disabled">
+                </div>
+              </div>
+              <div class="row" v-if="this.typeShipping=='fisica'">
+                <div class="col-3 text-right">
+                  <p class="p1"><b>Empresa Transportadora</b></p>
+                </div>
+                <div class="col-9 text-left">
+                  <input 
+                    v-model="business" 
+                    type="text" 
+                    class="form-control" 
+                    required
+                    :disabled="canEdit ? '' : disabled">
+                </div>
+              </div>
+              <!--FIn Tipo respuesta -->  
+
               <div class="row">
                 <div class="col-3 text-right">
                   <p class="p1"><b>Archivos adjuntos a la respuesta</b></p>
@@ -116,29 +199,38 @@
                   </table>
                 </div>
               </div>
-              <div class="row">
-                <div class="col-3 text-right">
-                  
-                </div>                
-              </div>
+
+              <!-- Opción con copia -->
               <div class="row mt-2">
                 <div class="col-3 text-right">
-                  <p class="p1"><b>Enviar a</b></p>
+                  <p class="p1"><b>Con copia a Bussines partner</b></p>
                 </div>
                 <div class="col-6 text-left">
-                  <input 
-                    v-model="para" 
-                    type="mail" 
-                    class="form-control" 
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta1ConCopia" 
+                      v-model="withCopy" name="withCopy" value="si" class="custom-control-input"
+                      checked
+                      required
+                      :disabled="canEdit ? '' : disabled"
+                      >
+                    <label class="custom-control-label p1" value="correo" for="rta1ConCopia">si</label>
+                  </div>
+                  <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" id="rta2ConCopia" 
+                    v-model="withCopy" name="withCopy" value="no" class="custom-control-input"
                     required
-                    :disabled="canEdit ? '' : disabled">
+                    :disabled="canEdit ? '' : disabled"
+                    >
+                    <label class="custom-control-label p1" value="fisica" for="rta2ConCopia">no</label>
+                  </div>
                 </div>
-                <div class="col-3 text-right">
+                <div class="col-3 text-right" >
                   <b-button type="button" variant="link" v-b-modal.answers >
                     <b>Ver historial</b>
                   </b-button>
                 </div>
               </div>
+              
               <div class="col-sm-12 mt-4 mb-0 text-center" v-show="canEdit != 1">
                 <div v-if="!loading">
                   <button type="submit" class="btn btn-outline-light">
@@ -153,6 +245,17 @@
           </b-card-body>                            
         </b-card>                          
       </div>
+      <!-- Modal de aviso que la respuesta no ha sido diligenciada -->
+      <b-modal 
+          ref="bv-modal-aviso" 
+          hide-footer
+          centered
+          title="Atención al mensaje:"
+          no-close-on-backdrop>
+          <div class="d-block text-center">
+            <h3>Diligencia la respuesta al derecho de Petición antes de enviar</h3>
+          </div>
+        </b-modal>
       <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
       <div>
         <b-modal 
@@ -173,45 +276,60 @@
         </b-modal>
         
         <b-modal id="answers" title="Historial de respuestas enviadas del derecho de petición" size="xl">
-          <table class="table table-bordered table-striped table-hover table-sm">
+          <table class="table table-bordered table-striped table-hover table-sm table-responsive">
             <thead>
               <tr class="p1">
+                <th class="text-center">id</th>
                 <th class="text-center">No.</th>
                 <th class="text-center">Fecha envio</th>
-                <th class="text-center">Correo</th>
+                <th class="text-center">Tipo envío de la respuesta</th>
+                <th class="text-center">Tipo de respuesta</th>
                 <th class="text-center">Mensaje</th>
+                <th class="text-center">Descripcion</th>
+                <th class="text-center">Respuesta</th>
+                <th class="text-center">Evidencia de envio</th>
               </tr>
             </thead>
             <tbody v-for="(row, index) in this.respuestas" :key="index">
               <tr>
-                <td rowspan="3" class="text-center">{{index+1}}</td>
+                <th class="text-center">{{row.id}}</th>
+                <td class="text-center">{{index+1}}</td>
                 <td><p class="p1">{{row.created_at.substring(0,10)}}</p></td>
-                <td>{{row.recipient}}</td>
-                <td>{{row.message}}</td>
-              </tr>
-              <tr>                
-                <td colspan="3" align="center" v-if="showResponse != index">
-                  <button 
-                    type="button" 
-                    class="btn btn-link"
-                    v-on:click="responseShow(index)"
-                    >
-                    <b>Ver respuesta enviada</b>
-                  </button>
+                <td>{{(row.typeShipping==1)? 'Física':'Correo'}}</td>
+                <td>{{(row.type=='final')? 'Final':'Provisional'}}</td>
+                <td>{{row.message}}</td>     
+                <td>{{row.recipient}} {{row.addressShipping}} {{row.guide}} {{row.business}}</td>
+                <td>
+                  <div class="td4 btn" style="background-color:#1C3A4E">
+                    <a :href="serverPath+'/PrAnswerLetterExport/'+row.id" download target="_blank">
+                      <u style="color:white;text-decoration:none">Descagar PDF</u>
+                    </a>
+                  </div>
                 </td>
-                <td colspan="3" align="center" v-if="showResponse == index">
-                  <button 
-                    type="button" 
-                    class="btn btn-link"
-                    v-on:click="showResponse = null"
-                    >
-                    <b>Ocultar respuesta</b>
-                  </button>
-                </td>
-              </tr>
-              <tr>                
-                <td colspan="3" v-if="showResponse == index">
-                  <span v-html="row.letter"></span>
+                <td>
+                  <div style="width:25%, padding:2%">
+                    <div v-for="evidence in row.evidences" :key="evidence.evidence_id">
+                      <a :href="serverPath + '/' + evidence.evidence_path" download style="font-size:12px" target="_blank">
+                        <u style="color:gray;text-decoration:none,padding:0 5px">{{evidence.evidence_name}}</u>
+                      </a>
+                      <a style="margin:0 10px"> 
+                        <img 
+                          class="can"
+                          @click="deleteTemporalEvidence(evidence.evidence_id)"
+                          src="@/assets/images/icons/trash.svg"
+                          />
+                      </a>
+                    </div>
+                  </div>
+                  <div class="file-upload-img">
+                            <input 
+                              type="file"
+                              style="font-size:10px"
+                              :id="'fileDocuRT' + row.id"
+                              @change="uploadfileTemporalRP(row.id)"
+                              multiple
+                            />                                    
+                  </div>
                 </td>
               </tr>
             </tbody>
@@ -237,6 +355,8 @@ export default {
   },
   data() {
     return {
+      finalAnswer:false,
+      finalButton: false,
       serverPath: serverConfig.permisosURL,      
       error: {
         flag: false,
@@ -255,6 +375,11 @@ export default {
       body: '',
       para: '',
       filesAnswer: [],
+      typeShipping: 'correo',
+      withCopy: 'si',
+      addressShipping: '',
+      guide: '',
+      business: '',
 
       msjModal: "",
       flagPath: false,
@@ -292,10 +417,7 @@ export default {
     });
 
     this.actGetAnswers(this.$route.params.id).then(() =>{
-      if(this.answers.data){
-        this.respuestas = this.answers.data;
-      }
-
+      this.checkTemporalEvidence()
     });
   },
   computed: {
@@ -321,7 +443,10 @@ export default {
       "actSendResponse",
       "actDeleteFileRes",
       "actUploadFileRes",
-      "actGetAnswers"
+      "actGetAnswers",
+      "actGetEvidencesRP",
+      "actSaveEvidenceRP",
+      "actDeleteFileTemporalEvidence"
     ]),
 
     ...mapActions("modRequest", ["actGetSocieties",]),
@@ -333,8 +458,30 @@ export default {
       "setHeader",
       "setFooter",
       ]),
-
+    cleanData(){
+      if(this.typeShipping === 'correo'){
+        this.para = ''
+      }else{
+        this.addressShipping = ''
+        this.guide = ''
+        this.business = ''
+      }
+    },
+    checkTemporalEvidence(){
+      if(this.answers.data){
+        this.respuestas = this.answers.data;
+        const temporalResponse = this.respuestas[this.respuestas.length - 1]
+        if(temporalResponse.evidences.length === 0){
+          this.finalAnswer = true
+        }else{
+          this.finalAnswer = false
+        }}
+    },
     saveResponse(){
+      if(this.editorData ===  ''){
+        this.$refs['bv-modal-aviso'].show()
+        return
+      }
       let data = [];
       data[0] = this.$route.params.id;
       data[1] = {
@@ -344,6 +491,11 @@ export default {
         'recipient': this.para,
         'society_id': this.society,
         'letter': this.editorData,
+        'typeShipping': (this.typeShipping == 'fisica')? 1 : 0,
+        'withCopy': (this.withCopy == 'si')? 1 : 0,
+        'addressShipping': this.addressShipping,
+        'guide': this.guide,
+        'business': this.business,
       }
 
       //alert(JSON.stringify(data));
@@ -364,7 +516,13 @@ export default {
             this.error.message = "Ocurrio un error al actualizar los datos: "+response;
         });
     },    
-
+    deleteTemporalEvidence(id){
+      this.actDeleteFileTemporalEvidence(id).then(() =>{
+        this.actGetAnswers(this.$route.params.id).then(() =>{
+          this.checkTemporalEvidence()
+        });
+      });
+    },
     formatDateShow(date){
       var d = new Date(date);
       var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
@@ -433,8 +591,31 @@ export default {
         })
     },
 
-    responseShow(id){      
-      this.showResponse = id;      
+    uploadfileTemporalRP(row_id) {
+      var data = [];
+      var id = '#fileDocuRT' + row_id
+      var formData = new FormData();
+      const dato = document.querySelector(id);
+      formData.append("files[]", dato.files[0]);
+      formData.append("answer_id", row_id);
+
+      data[0] = this.$route.params.id;
+      data[1] = formData;
+
+      this.actSaveEvidenceRP(data).then(() =>{
+        this.actGetAnswers(this.$route.params.id).then(() =>{
+          this.checkTemporalEvidence()
+        });
+      });
+
+      dato.value = '';
+
+      this.actGetAnswers(this.$route.params.id).then(() =>{
+      if(this.answers.data){
+          this.respuestas = this.answers.data;
+          this.checkTemporalEvidence()
+        }
+    });
     },
     
     showModal(msj,flag) {
@@ -447,6 +628,7 @@ export default {
         if(this.flagPath == 1){
           this.$router.push({ path: '/listRP' });
         }
+        this.$router.go(0);
      },
   }
 };
@@ -454,6 +636,17 @@ export default {
 
 <style lang="scss">
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+.can{
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 2px;
+  }
+  .can:hover{
+    background-color: #ccc;
+  }
+  .can img{
+    height:10px
+  }
 .page-rightpetition {
   .title-1 {
         font-size: 24px;
@@ -491,6 +684,7 @@ export default {
                
     }
   }
+
   .button1 {
     //background: #E9ECEE;
     color: #1C3A4E;
@@ -750,6 +944,30 @@ export default {
     opacity: 0;
     width: 0;
     height: 0;
+  }
+
+  .td4 {
+    background: #1C3A4E;
+    color: #ffffff;
+    font-family: "Open Sans";
+    //font-weight: bold;
+    font-size: 12px;
+    line-height: 25px;
+    padding-left: 1%;
+    padding-right: 1%;
+    width: 100px;
+    text-align: left;
+  }
+
+  .leftImg1 {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+  }
+  .btn-table, .btn-table:link, .btn-table:hover{
+    color:white;
+    text-decoration: none;
+    font-size: 15px;
   }
 }
 </style>

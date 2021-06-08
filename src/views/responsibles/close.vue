@@ -1,13 +1,14 @@
 <template>
 <div>
-  <div class="row">
+  <div v-if="loading" id="loader"></div>
+  <div v-else class="row">
     <div class="col-12 mt-0">
       <b-card no-body  class="mb-0" style="width: 470px !important;">
         <b-card-header header-tag="header" class="p-1" role="tab">
           <p class="button1">4. Evidencia de cierre</p>
         </b-card-header>
         <b-card-body>
-          <div class="row mt-3" v-if="this.user.core_role_id==8 && stateRP!=true">
+          <div class="row mt-3" v-if="this.user.core_role_id != 2 && stateRP !=true">
             <div class="col-3 text-right">
               <p class="p1"><b>Solicitar evidencia</b></p>
             </div>
@@ -82,7 +83,7 @@
               </div>
             </div>
           </div>
-          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id==8">
+          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id !=2">
             <div class="col-3 text-right">
               <p class="p1"><b>Fecha de cierre</b></p>
             </div>
@@ -100,7 +101,7 @@
               <p class="p1"><b>{{infoRPl.close_date}}</b></p>
             </div>
           </div>
-          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id==8">
+          <div class="row mt-3" v-if="evidencesL.length > 0 && this.user.core_role_id!=2">
             <div class="col-3 text-right">
               <p class="p1"><b>Cerrar solicitud</b></p>
             </div>
@@ -387,6 +388,22 @@ export default {
       }     
             
     }
+  }
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: 85px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
   }
   .button1 {
     background: #E9ECEE;

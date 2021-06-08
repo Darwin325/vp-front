@@ -2,7 +2,7 @@
   <div id="page-homeapproval" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
-      <!--HeadingUser /-->      
+      <HeadingUser />      
       <div class="page-approval py-3">
         <div class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
@@ -284,6 +284,7 @@
 <script>
 import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -291,6 +292,7 @@ export default {
   name: "HomeApproval",
   components: {
     MainBarMenu,
+    HeadingUser,
     TemplateLetter,
   },
   data() {

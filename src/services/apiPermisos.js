@@ -2,7 +2,7 @@ import AxiosPermisos from './axiosPermisos'
 
 /* all URI to API */
 const uri = {  
-  //core_employee: '/coreEmployees',
+  core_employee: '/coreEmployees',
   identification_accessUri: '/identification/access',
   changeLetterUri: '/licTemplate',
   getTemplateUri: '/licTemplate/1',
@@ -60,6 +60,7 @@ const uri = {
   sendCommentUri: '/prForums/comments',
   sendFilesForumUri: '/prForums/files',
   getEvidencesRPUri: '/prEvidences',
+  getEvidencesTemporalRPUri: '/temporalPrEvidences',
   sendRequestBPUri: '/prEvidences/request',
   //getInformerInfoUri: '/coreEmployees/consult'
   getInformerInfoUri: '/prForums/list',
@@ -72,8 +73,26 @@ const uri = {
   deleteFileResUri: '/prFiles/delete',
   recategorizeUri: '/petitionRights/recategorize',
   getAnswersUri: '/prAnswers',
+  deleteTemporalEvidenceUri:'/prAnswers/removeEvidence',
   setStatusUserFrmUri: '/prForums/participants',
-  validateUserFrmUri: '/prForums/validateParticipant'
+  validateUserFrmUri: '/prForums/validateParticipant',
+  coreEmployeesFilterUri: '/coreEmployeesFilter',
+
+  coordinatorsByBPUri: '/coreEmployees/bossesByBP',
+  proceReportUri: '/proceReports',
+  proceEvidencesUri: '/proceEvidences',
+  proceEmployeesUri: '/proceEmployees',
+  proceCitationsUri: '/proceCitations',
+  proceLaborRelationsUri: '/proceLaborRelations',
+  proceCommentsUri: '/proceComments',
+  proceDiligencesUri: '/proceDiligences',
+  procePenaltiesUri: '/procePenalties',
+  procePenaltyEvidenceUri: '/procePenaltyEvidence',
+  proceQuestionCategoriesUri: '/proceQuestionCategories',
+  proceQuestionsUri: '/proceQuestions',
+  proceRequestEvidenceUri: '/proceRequestEvidences',
+  proceDashboardControllerUri: '/proceDashboardController',
+  proceHolidaysUri: '/holidaysVerify',
 }
 
 //all services of Permisos
@@ -83,10 +102,20 @@ export default {
    * CORE AUTENTHICATION 
    *
    */
-  /*core_employee: async (data) => {
-    //validate if the user exists
-    return await AxiosPermisos.get(uri.core_employee + '/' + data.id, true);
-  },*/
+  core_employee: async (data) => {
+    return await AxiosPermisos.get(
+      uri.core_employee + "/" + data.id,
+      true,
+      {}
+    );
+  },
+  core_employee_bp: async (data) => {
+    return await AxiosPermisos.get(
+      uri.core_employee + "/" + data.site.business_partner,
+      true,
+      {}
+    );
+  },
 
   identification_access: async (data) => {
     //validate if the user exists
@@ -195,8 +224,9 @@ export default {
     return await AxiosPermisos.get(uri.getLaborUnionsUri, true);
   },
 
-  getAvailability: async (society) => {
-    return await AxiosPermisos.get(uri.getAvailabilityUri+"/"+society, true);
+  getAvailability: async (societyID) => {
+    return await AxiosPermisos.get(uri.getAvailabilityUri +"/"+ societyID, true);
+    //+"/"+societyID
   },
 
   getSocietiesInfo: async (sharp_id) => {
@@ -220,7 +250,7 @@ export default {
   getSites: async () => {
     return await AxiosPermisos.get(uri.getSitesUri, true);
   },
-  
+
   getAllSitesBP: async (id_bp) => {
     return await AxiosPermisos.get(uri.getAllSitesBPUri+'/'+id_bp, true);
   },
@@ -304,8 +334,11 @@ export default {
     if(data.range_init){
       params += 'range_init='+data.range_init+'&'; 
     }
+    if(data.filter){
+      params += 'filter='+data.filter+'&';
+    }
     if(data.range_end){
-      params += 'range_end='+data.range_end+'&'; 
+      params += 'range_end='+data.range_end+'&';
     }
     if(data.page){
       params += 'page='+data.page+'&';
@@ -319,7 +352,7 @@ export default {
     if(data.status[2]){
       params += 'status[]='+data.status[2]+"&";
     }
-    return await AxiosPermisos.get(uri.getLicensesUri+params, true);
+    return await AxiosPermisos.get(uri.getLicensesUri + params, true);
   }, 
 
   /* 
@@ -368,8 +401,21 @@ export default {
     return await AxiosPermisos.post(uri.saveRightPetitionUri, true, data);
   }, 
 
-  getRightPetition: async () => {
-    return await AxiosPermisos.get(uri.saveRightPetitionUri, true);
+  getRightPetition: async (data) => {
+    let params = '?'
+    if(data.id){
+      params += 'filter_user=true&';
+    }
+    if(data.status){
+      params += 'status=['+data.status+']&';
+    }
+    if(data.filter){
+      params += 'filter='+data.filter+'&';
+    }
+    if(data.page){
+      params += 'page='+data.page+'&';
+    }
+    return await AxiosPermisos.get(uri.saveRightPetitionUri + params, true);
   },
 
   /* 
@@ -418,7 +464,19 @@ export default {
     return await AxiosPermisos.get(uri.getEvidencesRPUri+"/"+id, true);
   },
 
+  deleteFileTemporalEvidence: async (id) => {
+    return await AxiosPermisos.delete(uri.deleteTemporalEvidenceUri+"/"+id, true);
+  },
+
   saveEvidenceRP: async (id,data) => {
+    return await AxiosPermisos.post(uri.getEvidencesRPUri+"/"+id, true, data);
+  },
+
+  getTemporalEvidencesRP: async (id) => {
+    return await AxiosPermisos.get(uri.getEvidencesRPUri+"/"+id, true);
+  },
+
+  saveTemporalEvidenceRP: async (id,data) => {
     return await AxiosPermisos.post(uri.getEvidencesRPUri+"/"+id, true, data);
   },
 
@@ -477,5 +535,97 @@ export default {
   /*downloadFile: async (link) => {
     return await AxiosPermisos.get2(link, false, {responseType:"blob"});
   },*/
-   
+
+  /*
+  *
+  * DISCIPLINARY PROCESSES
+  *
+  */
+  getEmployeesByCoordinator: async (data) => {
+    let params = '?param=boss_id&key=' + data;
+    return await AxiosPermisos.get(
+      uri.coreEmployeesFilterUri + params,
+      true,
+      {}
+    );
+  },
+  getReport: async (id) => {
+    return await AxiosPermisos.get(uri.proceReportUri + '/' + id, true, {});
+  },
+  saveReport: async (data) => {
+    return await AxiosPermisos.post(uri.proceReportUri, true, data);
+  },
+  saveReportEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.proceEvidencesUri, true, data);
+  },
+  saveReportEmployees: async (data) => {
+    return await AxiosPermisos.post(uri.proceEmployeesUri, true, data);
+  },
+  updateProcessEmployee: async (data) => {
+    return await AxiosPermisos.post(uri.proceEmployeesUri + '/' + data.id, true, data);
+  },
+  getCoordinatorsByBP: async (id) => {
+    return await AxiosPermisos.get(uri.coordinatorsByBPUri + '/' + id, true, {});
+  },
+  getProceEmployee: async (id) => {
+    return await AxiosPermisos.get(uri.proceEmployeesUri + "/" + id, true, {});
+  },
+  uptProceEmployee: async (data) => {
+    return await AxiosPermisos.post(uri.proceEmployeesUri + '/' + data.id, true, data.formData);
+  },
+  addReportEmployeeCitation: async (data) => {
+    return await AxiosPermisos.post(uri.proceCitationsUri, true, data);
+  },
+  updReportEmployeeCitation: async (data) => {
+    return await AxiosPermisos.post(uri.proceCitationsUri + '/' + data.id, true, data.formData);
+  },
+  cancelReportEmployeeCitation: async (id) => {
+    return await AxiosPermisos.delete(uri.proceCitationsUri + '/' + id, true);
+  },
+  addReportLaborRelations: async (data) => {
+    return await AxiosPermisos.post(uri.proceLaborRelationsUri, true, data);
+  },
+  addReportLaborRelationsComment: async (data) => {
+    return await AxiosPermisos.post(uri.proceCommentsUri, true, data);
+  },
+  addReportDiligence: async (data) => {
+    return await AxiosPermisos.post(uri.proceDiligencesUri, true, data);
+  },
+  updtReportDiligence: async (data) => {
+    return await AxiosPermisos.post(uri.proceDiligencesUri + '/' + data.id, true, data.formData);
+  },
+  getProcePenalties: async () => {
+    return await AxiosPermisos.get(uri.procePenaltiesUri, true, {});
+  },
+  addProcePenaltyEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.procePenaltyEvidenceUri, true, data);
+  },
+  updProcePenaltyEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.procePenaltyEvidenceUri + '/' + data.id, true, data.formData);
+  },
+  getQuestionCategories: async () => {
+    return await AxiosPermisos.get(uri.proceQuestionCategoriesUri, true, {});
+  },
+  getQuestions: async () => {
+    return await AxiosPermisos.get(uri.proceQuestionsUri, true, {});
+  },
+  generatePDF: async (data) => {
+    return await AxiosPermisos.post(uri.proceReportUri + '/pdf/generate', true, data);
+  },
+  saveRequestEvidence: async (data) => {
+    return await AxiosPermisos.post(uri.proceRequestEvidenceUri, true, data);
+  },
+  getProceDashboard: async (data) => {
+    return await AxiosPermisos.get(uri.proceDashboardControllerUri + '/' + data.model, true, {});
+  },
+  postProceDashboard: async (data) => {
+    return await AxiosPermisos.post(uri.proceDashboardControllerUri + '/' + data.model, true, data.data);
+  },
+  getProcesses: async () => {
+    return await AxiosPermisos.get(uri.proceEmployeesUri, true, {});
+  },
+  getCalendarDays: async (data) => {
+    return await AxiosPermisos.post(uri.proceHolidaysUri, true, data);
+  },
+
 }

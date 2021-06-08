@@ -72,7 +72,7 @@
                     </div>  
                   </div>
                   <div class="row">
-                    <div class="col-12 mb-md-2 mt-4 mx-5">
+                    <div class="col-12 mb-md-0 mt-4 mx-0">
                       <p class="title-1"><b>Nueva Respuesta:</b>                      
                         <button type="button"
                            v-show="flagForo == false"
@@ -127,7 +127,7 @@
                         </b-card>
                       </b-card-group>
                     </div>
-                    <div class="col-12 col-lg-4 px-0" >
+                    <div class="col-12 col-lg-4 pr-0 pr-0" >
                       <b-card-group>
                         <b-card 
                           title="" 
@@ -193,7 +193,7 @@
                   </div>
                   <div class="row">
                     <div class="col-12 mb-md-0 mt-5 mx-0">
-                      <p class="title-1"><b>Conversación</b></p>
+                      <p class="title-1"><b>Conversación:</b></p>
                     </div>  
                   </div>
                   
