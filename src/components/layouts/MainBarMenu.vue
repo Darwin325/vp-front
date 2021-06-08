@@ -15,12 +15,12 @@
         </router-link>
       </div>
 
-      <div v-if="user.core_role_id == '2' || user.core_role_id == '3' || user.core_role_id == '4'">
+      <!-- <div v-if="user.core_role_id == '2' || user.core_role_id == '3' || user.core_role_id == '4'">
         <router-link to="/homeProcesses" class="menu-button">
           <span class="icon icon-table"></span>
           <p class="mb-0 d-none d-lg-block">Nuevo Proceso</p>
         </router-link>
-      </div>
+      </div> -->
 
       <div v-if="user.core_role_id == '6'">
         <router-link to="/settle" class="menu-button">

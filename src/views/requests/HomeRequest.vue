@@ -92,13 +92,14 @@
                                   </div>
                                   <div class="col-8 mb-md-2">
                                     <select
-                                      class="custom-select mb-3"
-                                      disabled>
-                                      <option :value="society.id">{{ society.name }}</option>
-                                      <!-- <option v-for="society in societies.data" v-bind:key="society.id"
+                                      v-model="society"
+                                      @change="SocietiesInfo"
+                                      class="custom-select mb-3">
+                                      <option :value="{id:society.id,name:society.name}">{{ society.name }}</option>
+                                      <option v-for="society in societies.data" v-bind:key="society.id"
                                         v-bind:value="{id: society.id}">
                                         {{ society.name }}
-                                      </option> -->
+                                      </option>
                                     </select>
                                   </div>
                                   <!--div class="col-4 mb-md-0">
@@ -500,6 +501,7 @@
 
 <script>
 import TemplateLetter from "./TemplateLetter.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
@@ -509,7 +511,7 @@ export default {
   components: {
     MainBarMenu,
     TemplateLetter,
-    //HeadingUser,    
+    HeadingUser,    
   },
   data() {
     return {

@@ -40,11 +40,7 @@
         <!-- .col -->
       </div>
 
-      <div class="alert alert-danger" role="alert" v-if="this.user.core_role_id === 4 && rightPetition.message">
-       {{rightPetition.message}}
-      </div>
-
-     <div v-if="user.core_role_id != '1'">
+     <div v-if="userRolView">
       <b-card no-body class="mb-1" style="background: #E9ECEE">
         <b-card-header header-tag="header" class="p-1" role="tab">
           <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
@@ -62,7 +58,7 @@
             <table class="tabla1" border="0" width="100%">
               <thead>
                 <tr>                  
-                  <td class="td1">Tipo de solicitud</td>
+                  <td v-if="userRolView2" class="td1">Tipo de solicitud</td>
                   <td v-if="typeReport == 2" class="td1 text-left">Filtrar por usuario</td>
                   <!-- <td class="td1">Rango de tiempo</td> -->
                   <td class="td1">Estado</td>
@@ -455,6 +451,8 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      userRolView: false,
+      userRolView2: false,
       filterDP:{
         'id':false,
         'state':[],
@@ -627,6 +625,7 @@ export default {
     this.actGetRightPetition(data2).then(() =>{
         this.loadRowsDP();                   
     })
+    this.userPermissions()
   },
   computed: {
     ...mapState("modCore", ["user"]),
@@ -653,6 +652,16 @@ export default {
     ]),
     ...mapMutations("modCore", ["setUser"]),
 
+    userPermissions () {
+      if(this.user.core_role_id === 4 || this.user.core_role_id === 8 || this.user.core_role_id === 9 || this.user.core_role_id === 10){
+        this.userRolView = true
+        if(this.user.core_role_id === 4 || this.user.core_role_id === 10){
+          this.userRolView2 = true
+        }
+      }else{
+        this.userRolView = false
+      }
+    },
     getFilterDp(page = 1){
     let data2 = [];
     data2 = {
