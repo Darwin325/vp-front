@@ -1,7 +1,6 @@
 <template>
   <div>
-    <div v-if="loading" id="loader"></div>
-    <div v-else class="row">
+    <div class="row">
       <div class="col-12 mt-0">
         <b-card no-body  class="mb-0" style="width: 470px !important;">
           <b-card-header header-tag="header" class="p-1" role="tab">
@@ -238,7 +237,7 @@
                   </button>
                 </div>
                 <div v-else-if="loading" class="spinner-border" role="status">
-                  <span class="sr-only">Loading...</span>
+                  <span class="sr-only">Cargando...</span>
                 </div>
               </div>
             </form>

@@ -357,7 +357,8 @@
 
       <div class="data-table row mt-5 mt-md-5" v-if="typeReport == 2">
         <div class="col-12">
-          <div v-if="loading" id="loader"></div>
+          {{loading2}}
+          <div v-if="loading2" id="loader"></div>
           <div v-else class="table-responsive">
              <datatable
               :columns="datatableDP.columns"
@@ -458,6 +459,7 @@ export default {
         'state':[],
         'page': 1
       },
+      loading2: false,
       typeReport: 1,
       typeSol: '',
       oneDay: '',
@@ -653,9 +655,9 @@ export default {
     ...mapMutations("modCore", ["setUser"]),
 
     userPermissions () {
-      if(this.user.core_role_id === 4 || this.user.core_role_id === 8 || this.user.core_role_id === 9 || this.user.core_role_id === 10){
+      if(this.user.core_role_id === 4 || this.user.core_role_id === 8 || this.user.core_role_id === 9 || this.user.core_role_id === 10 || this.user.core_role_id === 2){
         this.userRolView = true
-        if(this.user.core_role_id === 4 || this.user.core_role_id === 10){
+        if(this.user.core_role_id === 4 || this.user.core_role_id === 10 || this.user.core_role_id === 2){
           this.userRolView2 = true
         }
       }else{
@@ -869,7 +871,41 @@ export default {
     },
 
     tipoSolicitud(id){
-     this.typeReport=id;
+     this.typeReport = id;
+     this.loading2 = true;
+     this.datatableDP.rows = [];
+      if (this.typeReport === 2){
+        let data2 = [];
+        data2 = {
+            'status': this.filterDP.state,
+            'page':1,
+            'filter': this.datatableDP.filter,
+            'id':this.filterDP.id
+            };
+       this.actGetRightPetition(data2).then(() => {
+          this.loadRowsDP();               
+          this.loading2 = false;
+        })
+
+      } else{
+        let data = [];
+        data = {
+            'type': this.oneDay,
+            'range_init': this.fechaIni,
+            'range_end': this.fechaFin,
+            'status': this.estado,
+            'total':this.datatable.total,
+            'per_page':this.datatable.perPage,
+            'last_page':this.datatable.last_page,
+            'page':this.datatable.page
+            };
+
+        //alert(JSON.stringify(data));
+        this.actGetfilterAdv(data).then(() =>{
+          this.datatableDP.rows = []
+          this.loadRows();
+        })
+      }
     },
 
     funcion(row) {
