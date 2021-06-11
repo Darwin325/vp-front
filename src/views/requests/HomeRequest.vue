@@ -73,8 +73,15 @@
                                   <div class="col-4 mb-md-0">
                                     <p class="p1">Business Partner:</p>
                                   </div>
-                                  <div class="col-8 mb-md-0">
-                                    <select 
+                                  <div class="col-8 mb-md-2">
+                                    <v-select
+                                      @input="setBp"
+                                      :options="bpsNames"
+                                      v-model="bpName"
+                                      class="style-filter"
+                                      required
+                                    />
+                                    <!-- <select 
                                       v-model="bp"
                                       required
                                       class="custom-select mb-3"
@@ -85,7 +92,7 @@
                                         v-bind:value="{id: bp.id, text: bp.name, sharp_id: bp.sharp_id, city: bp.site.city.name, society: bp.society.name,society_id:bp.society_id }">
                                         {{ bp.name }}
                                       </option>
-                                    </select>
+                                    </select> -->
                                   </div>
                                   <div class="col-4 mb-md-0">
                                     <p class="p1">Sociedad:</p>
@@ -340,21 +347,21 @@
                             <b-card-body class="px-5">
                               <b-card-text>
                                 <div class="row text-center">
-                                  <div class="col-5">
+                                  <div class="col-4">
                                     <p class="p1">Colaborador</p>
                                   </div>
-                                  <div class="col-2 ml-0 mr-0 pl-0">
+                                  <div class="col-2 ml-0 mr-0 p-0 d-flex justify-content-center">
                                     <p class="p1">ID Sharp</p>
                                   </div>
-                                  <div class="col-2 ml-0 mr-0 pl-0">
+                                  <div class="col-2 ml-0 mr-0 p-0 d-flex justify-content-center">
                                     <p class="p1">Origen</p>
                                   </div>
-                                  <div class="col-3 ml-0 mr-0 pl-0">
+                                  <div class="col-4 ml-0 mr-0 p-0">
                                     <p class="p1">Aprobador</p>
                                   </div>
                                 </div>
                                 <div class="row justify-content-around pl-0" v-for="(input, i) in this.colaboradores.length+1" :key="i">
-                                  <div class="col-5 ml-0 mr-0 pl-0 pr-0 mt-2">
+                                  <div class="col-4 ml-0 mr-0 pl-0 pr-0 mt-2">
                                     <!--span v-if="colaboradores[i] && colaboradores[i] != null"   -->
                                     <v-select
                                       class="style-filter"
@@ -365,19 +372,35 @@
                                     />
                                     <!--/span-->
                                   </div>
-                                  <div class="col-2 pl-0 mt-2 pr-0 center">
+                                  <div class="col-2 pl-0 mt-2 pr-0 center d-flex justify-content-center">
                                     <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
                                       {{colaboradores[i].sharp_id}}
                                     </p>
                                   </div>
-                                  <div class="col-2 pl-0 mt-2 pr-0 center">
+                                  <div class="col-2 pl-0 mt-2 pr-0 center d-flex justify-content-center">
                                     <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
                                       {{colaboradores[i].city.name}}
                                     </p>
                                   </div>
-                                  <div class="col-3 pl-0 mt-2 pr-0 center">
-                                    <span v-if="colaboradores[i] && colaboradores[i] != null">
-                                      <select 
+                                  <div class="col-4 pl-0 mt-2 pr-0 center">
+                                    <span class="col-12" v-if="colaboradores[i] && colaboradores[i] != null">
+                                      <v-select
+                                      @input="setApprovers(i)"
+                                      :options="workers.approvers"
+                                      label="name"
+                                      v-model="approversSelect[i]"
+                                      class="style-filter"
+                                      required
+                                    />
+                                    <!-- <span v-if="colaboradores[i] && colaboradores[i] != null">
+                                      <v-select
+                                      @input="setApprovers(i)"
+                                      :options="approversName"
+                                      v-model="approversSelect[i]"
+                                      class="style-filter"
+                                      required
+                                    /> -->
+                                      <!-- <select 
                                         v-model="approverSel[i]"
                                         class="custom-select mb-0"
                                         @change="validateSel"
@@ -386,7 +409,7 @@
                                           :key="aprobador.id" :value="aprobador.id">
                                           {{ aprobador.name }}
                                         </option>
-                                      </select>
+                                      </select> -->
                                     </span>
                                   </div>
                                 </div>
@@ -542,7 +565,11 @@ export default {
         name: 'ALBANIA'
       },
       colaboradores: [null],
-      colaborador: [],      
+      colaborador: [],
+      approversName:[],
+      approversSelect:[],
+      bpsNames:[],
+      bpName:'',   
       horaIda: '6am',
       horaRegreso: '6pm',
       ticket: false,
@@ -583,7 +610,9 @@ export default {
             this.internationalDays = this.settings.data.international_tickets_days;
           });         
 
-          this.actGetBP();
+          this.actGetBP().then(() =>{
+            this.bps.data.forEach(x => this.bpsNames.push(x.name))
+          });
           this.actGetSocieties();
           this.actGetCities();
           this.actGetStates();
@@ -786,9 +815,22 @@ export default {
             });
 
     },
+    setBp(){
+      this.bps.data.forEach(x => {
+        if(x.name === this.bpName){
+          this.bp = {
+            id: x.id,
+            text: x.name,
+            sharp_id: x.sharp_id,
+            city: x.site.city.name,
+            society: x.society.name,
+            society_id:x.society_id} 
+        }
+      })
+      this.bpInfo()
+    },
 
     bpInfo(){
-      console.log(this.bp)
       var data = [];
       this.colaboradores = [null];
       this.approverSel = [];
@@ -798,7 +840,10 @@ export default {
       data[0] = this.user.labor_union_admin_id;
       data[1] = this.bp.society_id;
       data[2] = this.bp.id;
-      this.actGetWorkers(data);
+
+      this.actGetWorkers(data).then(() =>{
+        this.workers.approvers.forEach(x => this.approversName.push(x.name))
+      });
 
       this.society = {
         name:this.bp.society,
@@ -830,6 +875,14 @@ export default {
           }
       });
 
+    },
+
+    setApprovers(i){
+      this.workers.approvers.forEach(x => {
+        if(x.name === this.approversSelect[i]){
+          this.approverSel[i] = x.id
+        }
+      })
     },
 
     validateSel(){

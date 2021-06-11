@@ -11,12 +11,12 @@
               <div class="cont-rightpetition-text d-flex flex-column justify-content-around mt-0 mt-md-0">
                 <!-- .cont-title -->                
                 <div role="tablist">
-                  <div class="row col-6">
+                  <div class="row col-11">
                     <table class="tabla1">
                       <thead>
                         <tr>
                           <th class="td1">INFORMACIÓN:</th>                                
-                          <th class="td2">Radicado {{this.infoRPl.filing_number}} </th>
+                          <th class="td2">Radicado <b>{{this.infoRPl.filing_number}}</b> </th>
                           <th class="td2">
                             <span v-if="this.infoRPl.reception_date">
                               {{this.infoRPl.reception_date.substring(0,10)}}

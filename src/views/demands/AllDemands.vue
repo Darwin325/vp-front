@@ -357,7 +357,6 @@
 
       <div class="data-table row mt-5 mt-md-5" v-if="typeReport == 2">
         <div class="col-12">
-          {{loading2}}
           <div v-if="loading2" id="loader"></div>
           <div v-else class="table-responsive">
              <datatable
