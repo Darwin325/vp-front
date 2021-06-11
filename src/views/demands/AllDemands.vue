@@ -329,7 +329,7 @@
               </template>
             </datatable>
             <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-              <Pagination :data="demands.data" @pagination-change-page="getFilterAdv"></Pagination>
+              <Pagination :data="demands.data" :limit="10" @pagination-change-page="getFilterAdv"></Pagination>
               <!-- <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager> -->
             </div>
 
@@ -379,7 +379,7 @@
               </template>
             </datatable>
             <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-              <Pagination :data="rightPetition.data" @pagination-change-page="getFilterDp"></Pagination>
+              <Pagination :data="rightPetition.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
             </div>
             <!-- <div class="col-12 col-md-6 cont-pagination">
               <datatable-pager v-model="datatableDP.page" type="short" :per-page="datatable.perPage"></datatable-pager>
@@ -618,14 +618,14 @@ export default {
         this.error.message = "No se pudo conectar al servicio: error: "+response;
       }
     });
-    let data2 = [];
-    data2 = {
-            'status': this.filterDP.state,
-            'page':this.datatable.page
-            };
-    this.actGetRightPetition(data2).then(() =>{
-        this.loadRowsDP();                   
-    })
+    // let data2 = [];
+    // data2 = {
+    //         'status': this.filterDP.state,
+    //         'page':this.datatable.page
+    //         };
+    // this.actGetRightPetition(data2).then(() =>{
+    //     this.loadRowsDP();                   
+    // })
     this.userPermissions()
   },
   computed: {
