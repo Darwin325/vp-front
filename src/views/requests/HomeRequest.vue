@@ -104,7 +104,7 @@
                                       class="custom-select mb-3">
                                       <option :value="{id:society.id,name:society.name}">{{ society.name }}</option>
                                       <option v-for="society in societies.data" v-bind:key="society.id"
-                                        v-bind:value="{id: society.id}">
+                                        v-bind:value="{id:society.id,name:society.name}">
                                         {{ society.name }}
                                       </option>
                                     </select>
@@ -385,10 +385,9 @@
                                   <div class="col-4 pl-0 mt-2 pr-0 center">
                                     <span class="col-12" v-if="colaboradores[i] && colaboradores[i] != null">
                                       <v-select
-                                      @input="setApprovers(i)"
                                       :options="workers.approvers"
                                       label="name"
-                                      v-model="approversSelect[i]"
+                                      v-model="approverSel[i]"
                                       class="style-filter"
                                       required
                                     />
@@ -567,7 +566,6 @@ export default {
       colaboradores: [null],
       colaborador: [],
       approversName:[],
-      approversSelect:[],
       bpsNames:[],
       bpName:'',   
       horaIda: '6am',
@@ -741,7 +739,7 @@ export default {
                 information.push({
                   "sharp_id" : this.colaboradores[i].sharp_id,
                   "type" : this.type,
-                  "approver_id" : approverSel2[i],
+                  "approver_id" : approverSel2[i].id,
                   "destination_country_id": (this.type=='Nacional') ? '47' : this.country.id,
                   "destination_department_id": (this.type=='Nacional') ? this.ciudadActividad.department_id : '100',
                   "destination_city_name" : this.ciudadActividad2,
@@ -865,9 +863,10 @@ export default {
             data[0] = this.user.labor_union_admin_id;
             data[1] = this.society.id;
             data[2] = this.bp.id;
-            console.log('data - que envia')
-            console.log(data)
+
             this.actGetWorkers(data);
+
+            this.bp.society = this.society.name
           }
           else{
             this.flagPath = 0;
@@ -877,13 +876,14 @@ export default {
 
     },
 
-    setApprovers(i){
-      this.workers.approvers.forEach(x => {
-        if(x.name === this.approversSelect[i]){
-          this.approverSel[i] = x.id
-        }
-      })
-    },
+    // setApprovers(i){
+    //   console.log(this.approversSelect)
+    //   this.workers.approvers.forEach(x => {
+    //     if(x.name === this.approversSelect[i].name){
+    //       this.approverSel[i] = x.id
+    //     }
+    //   })
+    // },
 
     validateSel(){
       this.colaboradores.forEach((worker,i) => {
