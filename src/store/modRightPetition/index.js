@@ -452,8 +452,9 @@ export default {
       commit
     }, id) => {
       try{
-        await ApiPermisos.deleteFileTemporalEvidence(id);
         commit('setLoading', true);
+        await ApiPermisos.deleteFileTemporalEvidence(id);
+        commit('setLoading', false);
       }catch(error){
         console.log(error)
       }

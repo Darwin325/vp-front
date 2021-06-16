@@ -521,6 +521,7 @@ export default {
           this.checkTemporalEvidence()
         });
       });
+
     },
     formatDateShow(date){
       var d = new Date(date);
@@ -609,12 +610,12 @@ export default {
 
       dato.value = '';
 
-      this.actGetAnswers(this.$route.params.id).then(() =>{
-      if(this.answers.data){
-          this.respuestas = this.answers.data;
-          this.checkTemporalEvidence()
-        }
-    });
+    //   this.actGetAnswers(this.$route.params.id).then(() =>{
+    //   if(this.answers.data){
+    //       this.respuestas = this.answers.data;
+    //       this.checkTemporalEvidence()
+    //     }
+    // });
     },
     
     showModal(msj,flag) {
