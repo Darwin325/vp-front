@@ -5,7 +5,7 @@
       <img src="@/assets/images/icons/logovp.svg" width="100%" />
     </div>
     
-    <div class="cont-buttons d-flex flex-lg-column justify-content-around">
+    <div class="cont-buttons d-flex flex-lg-column justify-content-around" v-if="user.core_role_id != '12'">
       <!--div class="mb-3 d-none d-lg-block d-xl-table"></div-->
 
       <div v-if="user.core_role_id == '1'">
@@ -62,6 +62,43 @@
           <p class="mb-0 d-none d-lg-block">Derechos</p>
         </router-link>
       </div-->
+      <footer class="w-100 position-absolute d-none d-lg-block">
+        <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
+      </footer>   
+    </div>
+
+
+    <!-- Propinas -->
+    <div class="cont-buttons d-flex flex-lg-column justify-content-around" 
+      v-if="user.core_role_id == '12'">
+
+      <div>
+        <router-link to="/homerequest" class="menu-button">
+          <span class="icon icon-table-edit"></span>
+          <p class="mb-0 d-none d-lg-block">Reporte de turnos</p>
+        </router-link>
+      </div>
+
+      <div>
+        <router-link to="/homerequest" class="menu-button">
+          <span class="icon icon-table-edit"></span>
+          <p class="mb-0 d-none d-lg-block">Historial de reportes</p>
+        </router-link>
+      </div>
+
+      <div>
+        <router-link to="/homerequest" class="menu-button">
+          <span class="icon icon-table-edit"></span>
+          <p class="mb-0 d-none d-lg-block">Mis propinas</p>
+        </router-link>
+      </div>
+      
+      
+      <router-link to="/help" class="menu-button">
+        <span class="icon icon-circle-help"></span>
+        <p class="mb-0 d-none d-lg-block">Ayuda</p>
+      </router-link>
+      
       <footer class="w-100 position-absolute d-none d-lg-block">
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
       </footer>   
