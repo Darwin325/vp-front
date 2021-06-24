@@ -15,7 +15,7 @@
           </button>
           <button 
             type="button"
-            v-show="user.core_role_id == 2 || user.core_role_id == 8 || user.core_role_id == 6"
+            v-show="user.core_role_id == 2 || user.core_role_id == 8 || user.core_role_id == 6 || user.core_role_id == 4 || user.core_role_id == 9 || user.core_role_id == 10"
             class="btn btn-outline-secondary btn-lg ml-3"
             v-on:click="selectOption(2)"
             >

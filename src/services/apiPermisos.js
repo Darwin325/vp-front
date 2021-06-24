@@ -6,7 +6,7 @@ const uri = {
   identification_accessUri: '/identification/access',
   changeLetterUri: '/licTemplate',
   getTemplateUri: '/licTemplate/1',
-  getBPUri: '/coreEmployeesFilter?param=core_role_id&key=2', // Trae todos los Business Partners
+  getBPUri: '/coreEmployeesFilter', // Trae todos los Business Partners
   saveRequestUri: '/licLicense',
   getLicensesUri: '/licLicense',
   getRequestUri: '/licLicense',
@@ -127,7 +127,7 @@ export default {
   },
 
   getProfile: async (id) => {
-    return await AxiosPermisos.get(uri.getProfileURI+"/"+id, true);
+    return await AxiosPermisos.get(uri.getProfileUri+"/"+id, true);
   },
 
   saveSignature: async (signature) => {
@@ -172,8 +172,13 @@ export default {
     return await AxiosPermisos.post(uri.saveRequestUri, true, data);
   },
 
-  GetBP: async () => {
-    return await AxiosPermisos.get(uri.getBPUri, true);
+  GetBP: async (data) => {
+    let DP= ''
+    if(data){
+      DP = '&origin=dp'
+    }
+    let filter = '?param=core_role_id&key=2'
+    return await AxiosPermisos.get(uri.getBPUri + filter + DP, true);
   },
 
   GetRequest: async (data) => {
@@ -444,6 +449,10 @@ export default {
     return await AxiosPermisos.get(uri.getfilesUri+"/"+id, true);
   }, 
 
+  getDraft: async (id) => {
+    return await AxiosPermisos.get(uri.getAnswersUri+"/temporal/"+id, true);
+  },
+
   sendResponse: async (id,data) => {
     return await AxiosPermisos.post(uri.sendResponseUri+"/"+id, {}, data);
   }, 
@@ -454,7 +463,11 @@ export default {
 
   sendComment: async (id,data) => {
     return await AxiosPermisos.post(uri.sendCommentUri+"/"+id, {}, data);
-  }, 
+  },
+
+  actPhisicalResponse: async (id,data) => {
+    return await AxiosPermisos.put(uri.sendResponseUri+"/"+id, {}, data);
+  },
 
   sendFilesForum: async (id,data) => {
     return await AxiosPermisos.post(uri.sendFilesForumUri+"/"+id, {}, data);

@@ -121,7 +121,7 @@ export default {
     commit
     }, data) => {
         console.log(data);
-        let response = await ApiPermisos.GetBP();
+        let response = await ApiPermisos.GetBP(data);
         //console.log(JSON.stringify(response));
         /*if (response.error) {
             return response;
