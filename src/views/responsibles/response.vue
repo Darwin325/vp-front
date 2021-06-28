@@ -682,7 +682,6 @@ export default {
     ]),
 
     setPreviusDraft(){
-      this.editorData = ''
       if(this.draft !== ""){
         this.editorData = this.draft
       }else if(this.draft === null){
