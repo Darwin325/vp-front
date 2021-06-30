@@ -473,7 +473,7 @@ export default {
        <div class="row mb-0">    
                  <div class="col-6 mt-6">
                    <img align="center" style="width:250px;height:100px;"
-                   src="${this.serverPath+'/'+this.bpSignature.signature}"
+                   src="${this.serverPath + this.bpSignature.signature}"
                    >
                  </div>
                </div>
@@ -484,8 +484,26 @@ export default {
                  </div>                          
         </div>
        `
-      if(this.editorData === '' && this.bpSignature.name !== undefined){
+       let signature2 = `
+      <br><br><br>
+       <div class="row mb-0">    
+                 <div class="col-6 mt-6">
+                   <img align="center" style="width:250px;height:100px;"
+                   src="${this.serverPath + this.user.signature}"
+                   >
+                 </div>
+               </div>
+               <div class="row mt-0">
+                 <div class="col-6">
+                   <p class="p3">${this.user.name}</p>
+                   <p class="p3">Business Partner</p>
+                 </div>                          
+        </div>
+       `
+      if(this.editorData === '' && this.infoRPl.business_partner_id !== null){
         this.editorData += signature 
+      }else if (this.editorData === '' && this.infoRPl.business_partner_id == null){
+        this.editorData += signature2 
       }
 
     },
