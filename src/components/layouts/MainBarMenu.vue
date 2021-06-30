@@ -73,22 +73,22 @@
       v-if="user.core_role_id == '12'">
 
       <div>
-        <router-link to="/homerequest" class="menu-button">
-          <span class="icon icon-table-edit"></span>
+        <router-link to="/tipshiftReport" class="menu-button">
+          <span class="icon icon-users"></span>
           <p class="mb-0 d-none d-lg-block">Reporte de turnos</p>
         </router-link>
       </div>
 
       <div>
-        <router-link to="/homerequest" class="menu-button">
-          <span class="icon icon-table-edit"></span>
+        <router-link to="/tipsreporthistory" class="menu-button">
+          <span class="icon icon-history"></span>
           <p class="mb-0 d-none d-lg-block">Historial de reportes</p>
         </router-link>
       </div>
 
       <div>
         <router-link to="/homerequest" class="menu-button">
-          <span class="icon icon-table-edit"></span>
+          <span class="icon icon-money"></span>
           <p class="mb-0 d-none d-lg-block">Mis propinas</p>
         </router-link>
       </div>
