@@ -27,15 +27,15 @@
                         <tr>
                           <th class="td1">INFORMACIÓN:</th>
                           <th class="td2">
-                            Radicado <b>{{ this.infoRPl.filing_number }}</b>
+                            Radicado <b>{{ infoRPl.filing_number }}</b>
                           </th>
                           <th class="td2">
-                            <span v-if="this.infoRPl.reception_date">
-                              {{ this.infoRPl.reception_date.substring(0, 10) }}
+                            <span v-if="infoRPl.reception_date">
+                              {{ infoRPl.reception_date.substring(0, 10) }}
                             </span>
                           </th>
                           <th class="td2">
-                            {{ this.infoRPl.uploader.site.city.name }}
+                            {{ infoRPl.uploader.site.city.name }}
                           </th>
                         </tr>
                       </thead>
@@ -172,17 +172,15 @@
                             stateProcess == 2
                           "
                           src="@/assets/images/icons/circle4.svg"
-                          id="myButton"
+                          id="stagesOfWork"
                         />
                         <img
                           v-show="stateProcess == 3"
                           src="@/assets/images/icons/circleOrange4.svg"
-                          id="myButton"
                         />
                         <img
                           v-show="stateProcess == 4"
                           src="@/assets/images/icons/circle4green.svg"
-                          id="myButton"
                         />
                         <img
                           v-show="
@@ -199,6 +197,7 @@
                         <img
                           v-show="stateProcess == 4"
                           src="@/assets/images/icons/greenBarEnd.svg"
+                          id="stagesOfWork"
                         />
                       </a>
                       <img src="@/assets/images/icons/circleWhite.svg" />
@@ -248,8 +247,8 @@
                   <small v-show="error.flag" class="alert-danger">{{
                     error.message
                   }}</small>
-                  <b-popover show target="myButton" placement="top">
-                    <b> Quedan {{ diffDate }} días </b>
+                  <b-popover show target="stagesOfWork" triggers="hover" placement="top">
+                    <b> Quedan {{ infoRP.data.remaining_days }} días </b>
                   </b-popover>
                 </div>
               </div>
@@ -432,23 +431,23 @@ export default {
        "loading"
     ]),
 
-    diffDate: function () {
-      if (this.infoRPl.reception_date) {
-        let currentDay = new Date();
-        let fechaInitial = new Date(this.infoRPl.reception_date);
-        fechaInitial.setDate(fechaInitial.getDate() + 15);
-        if (fechaInitial.getTime() <= currentDay.getTime()) {
-          return 0;
-        } else {
-          var timeDiff = Math.abs(
-            fechaInitial.getTime() - currentDay.getTime()
-          );
-          return Math.ceil(timeDiff / (1000 * 3600 * 24));
-        }
-      } else {
-        return "";
-      }
-    },
+    // diffDate: function () {
+    //   if (this.infoRPl.reception_date) {
+    //     let currentDay = new Date();
+    //     let fechaInitial = new Date(this.infoRPl.reception_date);
+    //     fechaInitial.setDate(fechaInitial.getDate() + 15);
+    //     if (fechaInitial.getTime() <= currentDay.getTime()) {
+    //       return 0;
+    //     } else {
+    //       var timeDiff = Math.abs(
+    //         fechaInitial.getTime() - currentDay.getTime()
+    //       );
+    //       return Math.ceil(timeDiff / (1000 * 3600 * 24));
+    //     }
+    //   } else {
+    //     return "";
+    //   }
+    // },
   },
   methods: {
     ...mapActions("modRightPetition", ["actGetInfoRP","actSetSignatureBP","setDraft"]),
@@ -474,7 +473,7 @@ export default {
        <div class="row mb-0">    
                  <div class="col-6 mt-6">
                    <img align="center" style="width:250px;height:100px;"
-                   src="${this.serverPath+'/'+this.bpSignature.signature}"
+                   src="${this.serverPath + this.bpSignature.signature}"
                    >
                  </div>
                </div>
@@ -485,8 +484,26 @@ export default {
                  </div>                          
         </div>
        `
-      if(this.editorData === '' && this.bpSignature.name !== undefined){
+       let signature2 = `
+      <br><br><br>
+       <div class="row mb-0">    
+                 <div class="col-6 mt-6">
+                   <img align="center" style="width:250px;height:100px;"
+                   src="${this.serverPath + this.user.signature}"
+                   >
+                 </div>
+               </div>
+               <div class="row mt-0">
+                 <div class="col-6">
+                   <p class="p3">${this.user.name}</p>
+                   <p class="p3">Business Partner</p>
+                 </div>                          
+        </div>
+       `
+      if(this.editorData === '' && this.infoRPl.business_partner_id !== null){
         this.editorData += signature 
+      }else if (this.editorData === '' && this.infoRPl.business_partner_id == null){
+        this.editorData += signature2 
       }
 
     },

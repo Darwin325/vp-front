@@ -477,7 +477,6 @@ export default {
         this.employees[i]['approvalString'] = "";
         this.employees[i]['rejectedString'] = "";
         for(let j=0; j<this.approvals.length; j++){        
-          
           if(this.employees[i].sharp_id == this.approvals[j].sharp_id && this.approvals[j].status == 'approved'){          
             this.employees[i]['approvalString'] += this.approvals[j].date.substring(8,10)+ ', ';
             //alert("Aprobado "+this.approvals[j].date);

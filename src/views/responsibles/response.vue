@@ -1,7 +1,8 @@
 <template>
   <div>
     <div class="row">
-      <div class="col-12 mt-0">
+      <div v-if="loading" id="loader"></div>
+      <div v-else class="col-12 mt-0">
         <b-card no-body class="mb-0" style="width: 470px !important">
           <b-card-header header-tag="header" class="p-1" role="tab">
             <p class="button1">3. Respuesta</p>
@@ -612,6 +613,11 @@ export default {
     };
   },
   beforeMount() {
+
+    this.actGetAnswers(this.$route.params.id).then(() => {
+      this.checkTemporalEvidence();
+    });
+
     this.canEdit = "";
     this.setDraft(this.$route.params.id);
     this.setPreviusDraft();
@@ -632,10 +638,6 @@ export default {
           text: society.name,
         });
       });
-    });
-
-    this.actGetAnswers(this.$route.params.id).then(() => {
-      this.checkTemporalEvidence();
     });
   },
   computed: {
@@ -682,7 +684,6 @@ export default {
     ]),
 
     setPreviusDraft(){
-      this.editorData = ''
       if(this.draft !== ""){
         this.editorData = this.draft
       }else if(this.draft === null){
@@ -741,11 +742,17 @@ export default {
         this.respuestas = this.answers.data;
         const temporalResponse = this.respuestas[this.respuestas.length - 1];
         if (
-          temporalResponse.evidences.length === 0 ||
+          temporalResponse.typeShipping === 1 &&
+          (temporalResponse.evidences.length === 0 ||
           temporalResponse.addressShipping == null ||
           temporalResponse.guide == null ||
-          temporalResponse.business == null
+          temporalResponse.business == null)
         ) {
+          this.finalAnswer = true;
+        }else if (
+          temporalResponse.typeShipping === 0 && 
+          temporalResponse.evidences.length === 0
+        ){
           this.finalAnswer = true;
         } else {
           this.finalAnswer = false;

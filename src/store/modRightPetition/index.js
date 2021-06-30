@@ -143,11 +143,13 @@ export default {
     actGetfiles: async ({
       commit
     }, id) => {
+        commit('setLoading', true);
         let response = await ApiPermisos.getfiles(id);
         if (response.error) {
             return response.error;
         }
         else{
+          commit('setLoading', false);
           commit('setFiles', response);
         }
         return true;
