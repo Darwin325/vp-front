@@ -3,6 +3,7 @@ import ApiPermisos from './../../services/apiPermisos'
 export default {
   namespaced: true,
   state: {
+    draft:'',
     responsePush:{},
     errorMsj: '',
     infoRP: [],
@@ -19,6 +20,7 @@ export default {
     footerLetter: '',
     dashboard: [],
     answers: [],
+    bpSignature: {}
   },
   getters: {},
   mutations: {
@@ -67,6 +69,12 @@ export default {
     responsePush:(state, response) =>{
       state.responsePush = response
     },
+    setBpSignature:(state, response) =>{
+      state.bpSignature = response
+    },
+    setDraft:(state,response) =>{
+      state.draft = response
+    }
   },
   actions: {    
     //Trae la informacion del derecho de peticion
@@ -459,6 +467,54 @@ export default {
         console.log(error)
       }
     },
+
+    //Agrega firma del BP a la respuesta
+
+    actSetSignatureBP: async ({
+      commit
+    }, id) => {
+      try{
+        let bp = await ApiPermisos.getProfile(id);
+        let response = {
+          'name': bp.data.name,
+          'signature': bp.data.signature
+        }
+        commit('setBpSignature', response);
+      }catch(error){
+        console.log(error)
+      }
+    },
+
+    actSaveDataPhisicalResponse: async ({
+      commit
+    }, data) => {
+      try{
+        commit('setLoading', true);
+        let id = data[0];
+        let params = data[1];
+        ApiPermisos.actPhisicalResponse(id,params);
+        commit('setLoading', false);
+      }catch(error){
+        console.log(error)
+      }
+    },
+
+    setDraft: async ({
+      commit
+    },id) => {
+      try{
+        let res = await ApiPermisos.getDraft(id);
+        let response = ""
+        if(res.data === null){
+          response = ""
+        }else{
+          response = res.data.letter
+        }
+        commit('setDraft', response);
+      }catch(error){
+        console.log(error)
+      }
+    }
     
   },
 }

@@ -224,7 +224,8 @@ export default {
     };
   },
   beforeMount() {
-    this.actGetBP();
+    let x = true
+    this.actGetBP(x);
     this.canEdit = '';
     this.actGetInfoRP(this.$route.params.id).then(() =>{
       this.setInfoRPl(this.infoRP.data);

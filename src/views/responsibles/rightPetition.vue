@@ -2,27 +2,41 @@
   <div id="page-rightpetition" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
-      <HeadingUser />     
+      <HeadingUser />
       <div class="page-rightpetition py-0">
         <div class="container">
-          <p class="title-1 mb-0 mt-0">DERECHO DE PETICIÓN - DP{{this.$route.params.id}} </p>
+          <p class="title-1 mb-0 mt-0">
+            DERECHO DE PETICIÓN - DP{{ this.$route.params.id }}
+          </p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="cont-rightpetition-text d-flex flex-column justify-content-around mt-0 mt-md-0">
-                <!-- .cont-title -->                
+              <div
+                class="
+                  cont-rightpetition-text
+                  d-flex
+                  flex-column
+                  justify-content-around
+                  mt-0 mt-md-0
+                "
+              >
+                <!-- .cont-title -->
                 <div role="tablist">
                   <div class="row col-11">
                     <table class="tabla1">
                       <thead>
                         <tr>
-                          <th class="td1">INFORMACIÓN:</th>                                
-                          <th class="td2">Radicado <b>{{this.infoRPl.filing_number}}</b> </th>
+                          <th class="td1">INFORMACIÓN:</th>
+                          <th class="td2">
+                            Radicado <b>{{ this.infoRPl.filing_number }}</b>
+                          </th>
                           <th class="td2">
                             <span v-if="this.infoRPl.reception_date">
-                              {{this.infoRPl.reception_date.substring(0,10)}}
+                              {{ this.infoRPl.reception_date.substring(0, 10) }}
                             </span>
                           </th>
-                          <th class="td2">{{this.infoRPl.uploader.site.city.name}}</th>
+                          <th class="td2">
+                            {{ this.infoRPl.uploader.site.city.name }}
+                          </th>
                         </tr>
                       </thead>
                     </table>
@@ -36,158 +50,278 @@
                   </div>
                   <div class="row">
                     <div class="col-12 div1 mt-3">
-                      <img v-show="stateProcess == 0" src="@/assets/images/icons/bar1.svg">
-                      <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/bar1Green.svg">
-                      
+                      <img
+                        v-show="stateProcess == 0"
+                        src="@/assets/images/icons/bar1.svg"
+                      />
+                      <img
+                        v-show="
+                          stateProcess == 1 ||
+                          stateProcess == 2 ||
+                          stateProcess == 3 ||
+                          stateProcess == 4
+                        "
+                        src="@/assets/images/icons/bar1Green.svg"
+                      />
+
                       <a href="#" v-on:click="selectOptions(0)">
-                        <img v-show="stateProcess == 0" src="@/assets/images/icons/circle1.svg">
-                        <img v-show="stateProcess == 1 || stateProcess == 2 || stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circle1Green.svg">
-                        <img v-show="stateProcess == 5" src="@/assets/images/icons/circle1GreenBig.svg">
+                        <img
+                          v-show="stateProcess == 0"
+                          src="@/assets/images/icons/circle1.svg"
+                        />
+                        <img
+                          v-show="
+                            stateProcess == 1 ||
+                            stateProcess == 2 ||
+                            stateProcess == 3 ||
+                            stateProcess == 4
+                          "
+                          src="@/assets/images/icons/circle1Green.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 5"
+                          src="@/assets/images/icons/circle1GreenBig.svg"
+                        />
                       </a>
-                      
-                      <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">
-                      <img v-show="stateProcess == 1 || stateProcess == 2"  src="@/assets/images/icons/orangeBar.svg">
-                      <img v-show="stateProcess == 3  || stateProcess == 4" src="@/assets/images/icons/bar2Green.svg">
-                      
+
+                      <img
+                        v-show="stateProcess == 0"
+                        src="@/assets/images/icons/grayBar.svg"
+                      />
+                      <img
+                        v-show="stateProcess == 1 || stateProcess == 2"
+                        src="@/assets/images/icons/orangeBar.svg"
+                      />
+                      <img
+                        v-show="stateProcess == 3 || stateProcess == 4"
+                        src="@/assets/images/icons/bar2Green.svg"
+                      />
+
                       <a href="#" v-on:click="selectOptions(1)">
-                        <img v-show="stateProcess == 0" src="@/assets/images/icons/circle2.svg">
-                        <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange2.svg">
-                        <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange2b.svg">
-                        <img v-show="stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circle2Green.svg">
+                        <img
+                          v-show="stateProcess == 0"
+                          src="@/assets/images/icons/circle2.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 1"
+                          src="@/assets/images/icons/circleOrange2.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 2"
+                          src="@/assets/images/icons/circleOrange2b.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 3 || stateProcess == 4"
+                          src="@/assets/images/icons/circle2Green.svg"
+                        />
                       </a>
-                      
-                      <img v-show="stateProcess == 0" src="@/assets/images/icons/grayBar.svg">                          
-                      <img v-show="stateProcess == 1  || stateProcess == 2" src="@/assets/images/icons/orangeBar.svg">
-                      <img v-show="stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/bar2Green.svg">
-                      
+
+                      <img
+                        v-show="stateProcess == 0"
+                        src="@/assets/images/icons/grayBar.svg"
+                      />
+                      <img
+                        v-show="stateProcess == 1 || stateProcess == 2"
+                        src="@/assets/images/icons/orangeBar.svg"
+                      />
+                      <img
+                        v-show="stateProcess == 3 || stateProcess == 4"
+                        src="@/assets/images/icons/bar2Green.svg"
+                      />
+
                       <a href="#" v-on:click="selectOptions(2)">
-                        <img v-show="stateProcess == 0" src="@/assets/images/icons/circle3.svg">
-                        <img v-show="stateProcess == 1" src="@/assets/images/icons/circleOrange3.svg">
-                        <img v-show="stateProcess == 2" src="@/assets/images/icons/circleOrange3b.svg">
-                        <img v-show="stateProcess == 3 || stateProcess == 4" src="@/assets/images/icons/circleGreen3.svg">
+                        <img
+                          v-show="stateProcess == 0"
+                          src="@/assets/images/icons/circle3.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 1"
+                          src="@/assets/images/icons/circleOrange3.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 2"
+                          src="@/assets/images/icons/circleOrange3b.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 3 || stateProcess == 4"
+                          src="@/assets/images/icons/circleGreen3.svg"
+                        />
                       </a>
 
                       <a href="#" v-on:click="selectOptions(3)">
-                        <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBar.svg">
-                        <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBar.svg">
-                        <img v-show="stateProcess == 4" src="@/assets/images/icons/bar2Green.svg">
-                        <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/circle4.svg" id="myButton">
-                        <img v-show="stateProcess == 3" src="@/assets/images/icons/circleOrange4.svg" id="myButton">
-                        <img v-show="stateProcess == 4" src="@/assets/images/icons/circle4green.svg" id="myButton">
-                        <img v-show="stateProcess == 0 || stateProcess == 1 || stateProcess == 2" src="@/assets/images/icons/grayBarEnd.svg">
-                        <img v-show="stateProcess == 3" src="@/assets/images/icons/orangeBarEnd.svg">
-                        <img v-show="stateProcess == 4" src="@/assets/images/icons/greenBarEnd.svg">
+                        <img
+                          v-show="
+                            stateProcess == 0 ||
+                            stateProcess == 1 ||
+                            stateProcess == 2
+                          "
+                          src="@/assets/images/icons/grayBar.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 3"
+                          src="@/assets/images/icons/orangeBar.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 4"
+                          src="@/assets/images/icons/bar2Green.svg"
+                        />
+                        <img
+                          v-show="
+                            stateProcess == 0 ||
+                            stateProcess == 1 ||
+                            stateProcess == 2
+                          "
+                          src="@/assets/images/icons/circle4.svg"
+                          id="myButton"
+                        />
+                        <img
+                          v-show="stateProcess == 3"
+                          src="@/assets/images/icons/circleOrange4.svg"
+                          id="myButton"
+                        />
+                        <img
+                          v-show="stateProcess == 4"
+                          src="@/assets/images/icons/circle4green.svg"
+                          id="myButton"
+                        />
+                        <img
+                          v-show="
+                            stateProcess == 0 ||
+                            stateProcess == 1 ||
+                            stateProcess == 2
+                          "
+                          src="@/assets/images/icons/grayBarEnd.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 3"
+                          src="@/assets/images/icons/orangeBarEnd.svg"
+                        />
+                        <img
+                          v-show="stateProcess == 4"
+                          src="@/assets/images/icons/greenBarEnd.svg"
+                        />
                       </a>
-                      <img src="@/assets/images/icons/circleWhite.svg">
+                      <img src="@/assets/images/icons/circleWhite.svg" />
                     </div>
                   </div>
                   <div class="row">
                     <div class="col-2 mt-0 pl-5 text-right">
-                      <p class="p1">
-                        Recepción
-                      </p>
+                      <p class="p1">Recepción</p>
                     </div>
                     <div class="col-3 mt-0 pl-5 text-center">
-                      <p class="p1">
-                        Solicitar información
-                      </p>
+                      <p class="p1">Solicitar información</p>
                     </div>
                     <div class="col-2 mt-0 mr-0 text-left">
-                      <p class="p1">
-                        Respuesta
-                      </p>
+                      <p class="p1">Respuesta</p>
                     </div>
                     <div class="col-2 mt-0 ml-3">
-                      <p class="p1">
-                        Cierre
-                      </p>
+                      <p class="p1">Cierre</p>
                     </div>
                   </div>
-                  
-                  <div v-if="loading" id="loader"></div>
-                  <div class="row" v-if="linkProccess == 0">                    
-                    <Reception 
-                      :key = "flagComponent" 
-                    />
-                  </div>
-                  <div class="row" v-if="linkProccess == 1 && infoRPl.status != 'open'">
-                    <RequestInfo 
-                      :key = "flagComponent" 
-                    />
-                  </div>
-                  <div class="row" v-if="linkProccess == 2 && infoRPl.status != 'open'">
-                    <Response 
-                      :editorData = "editorData"
-                      :key = "flagComponent" 
-                    />
-                  </div>
-                  <div class="row" v-if="(linkProccess == 3 || linkProccess == 4) && infoRPl.status != 'open' && infoRPl.status != 'pending'">
-                    <Close 
-                      :key = "flagComponent" 
-                     />
-                  </div>
-                  
-                  <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
-                  <b-popover show 
-                    target="myButton"                    
-                    placement="top">
-                    <b>
-                      Quedan {{diffDate}} días
-                    </b>
+
+                    <div class="row" v-if="linkProccess == 0">
+                      <Reception :key="flagComponent" />
+                    </div>
+                    <div
+                      class="row"
+                      v-if="linkProccess == 1 && infoRPl.status != 'open'"
+                    >
+                      <RequestInfo :key="flagComponent" />
+                    </div>
+                    <div
+                      class="row"
+                      v-if="linkProccess == 2 && infoRPl.status != 'open'"
+                    >
+                      <Response :editorData="editorData" :key="flagComponent" />
+                    </div>
+                    <div
+                      class="row"
+                      v-if="
+                        (linkProccess == 3 || linkProccess == 4) &&
+                        infoRPl.status != 'open' &&
+                        infoRPl.status != 'pending'
+                      "
+                    >
+                      <Close :key="flagComponent" />
+                    </div>
+
+                  <small v-show="error.flag" class="alert-danger">{{
+                    error.message
+                  }}</small>
+                  <b-popover show target="myButton" placement="top">
+                    <b> Quedan {{ diffDate }} días </b>
                   </b-popover>
-                </div>                
+                </div>
               </div>
               <div>
-                <b-modal 
-                  ref="my-modal" 
+                <b-modal
+                  ref="my-modal"
                   hide-footer
                   centered
                   title="Atención al mensaje:"
                   no-close-on-backdrop
-                  @hidden="hideModal">
+                  @hidden="hideModal"
+                >
                   <div class="d-block text-center">
-                    <h3>{{this.msjModal}}</h3>
+                    <h3>{{ this.msjModal }}</h3>
                   </div>
-                  <b-button class="mt-3" variant="outline-danger"
-                    block 
-                    @click="hideModal">
-                      Cerrar
+                  <b-button
+                    class="mt-3"
+                    variant="outline-danger"
+                    block
+                    @click="hideModal"
+                  >
+                    Cerrar
                   </b-button>
                 </b-modal>
               </div>
             </div>
-            <div v-show="linkProccess < 2" class="col-12 col-md-6 col-lg-6 col-xl-6" style="height: 800px;">
-              <iframe width="100%" height="100%" id="pdf-iframe" :src="serverPath+'/'+infoRPl.file"></iframe>
+            <div
+              v-show="linkProccess < 2"
+              class="col-12 col-md-6 col-lg-6 col-xl-6"
+              style="height: 800px"
+            >
+              <iframe
+                width="100%"
+                height="100%"
+                id="pdf-iframe"
+                :src="serverPath + '/' + infoRPl.file"
+              ></iframe>
             </div>
-            <div v-show="linkProccess >= 2" class="col-12 col-md-6 col-lg-6 col-xl-6" style="height: 800px;">
+            <div
+              v-show="linkProccess >= 2"
+              class="col-12 col-md-6 col-lg-6 col-xl-6"
+              style="height: 800px"
+            >
               <div class="component-editor">
                 <div class="form-group row">
                   <div :class="fieldDivClass">
                     <div class="document-editor__toolbar"></div>
                     <div class="document-editor__editable-container">
                       <div class="header">
-                        <img :src="serverPath+'/'+headerLetter" alt="" />
+                        <img :src="serverPath + '/' + headerLetter" alt="" />
                       </div>
                       <ckeditor
                         :editor="editor"
                         :config="editorConfig"
                         v-model="editorData"
+                        @focus="setSignatureBP"
                         @ready="onReady"
                         :disabled="editorDisabled"
                       ></ckeditor>
                       <div class="footer">
-                        <img :src="serverPath+'/'+footerLetter" alt="" />
+                        <img :src="serverPath + '/' + footerLetter" alt="" />
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          <!-- .col -->
+            <!-- .col -->
           </div>
-        <!-- .row -->
+          <!-- .row -->
         </div>
-      <!-- .layout-content -->
+        <!-- .layout-content -->
       </div>
     </div>
   </div>
@@ -224,7 +358,7 @@ export default {
   },
   data() {
     return {
-      serverPath: serverConfig.permisosURL,      
+      serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
         class: "", //is-invalid
@@ -237,87 +371,125 @@ export default {
       },
       msjModal: "",
       flagPath: false,
-      
+
       nameFile: "",
       show: true,
       flagComponent: 0,
 
       editor: DecoupledEditor,
       editorDisabled: false,
-      editorData: '',
-        //'<p><span style="color:hsl(0, 0%, 60%);"><i>Comienza a escribir aquí tu respuesta al Derecho de Petición…</i></span></p>',
+      editorData:"",
       editorConfig: {
         removePlugins: ["Link", "BlockQuote", "ImageUpload", "MediaEmbed"],
-        placeholder:'Comienza a escribir aquí tu respuesta al Derecho de Petición…',
+        placeholder:
+          "Comienza a escribir aquí tu respuesta al Derecho de Petición…",
       },
     };
   },
-  beforeMount() {    
+  beforeMount() {
     this.actGetSocieties();
-    this.actGetInfoRP(this.$route.params.id).then(() =>{
+    this.setDraft(this.$route.params.id)
+    this.actGetInfoRP(this.$route.params.id).then(() => {
       this.setInfoRPl(this.infoRP.data);
-      let stateProcessTMP = (this.infoRPl.status == "open") ? 0 : (this.infoRPl.status == "pending") ? 2 : (this.infoRPl.status == "closing") ? 3 : 4;
+      let stateProcessTMP =
+        this.infoRPl.status == "open"
+          ? 0
+          : this.infoRPl.status == "pending"
+          ? 2
+          : this.infoRPl.status == "closing"
+          ? 3
+          : 4;
       this.setLinkProccess(stateProcessTMP);
       this.setStateProcess(stateProcessTMP);
+      this.setPreviusDraft();
       this.flagComponent += 1;
-      this.infoRPl.answers.forEach(r => {
-        if(r.type == 'final'){
+      this.infoRPl.answers.forEach((r) => {
+        if (r.type == "final") {
           this.editorData = r.letter;
           this.editorDisabled = true;
-          this.societies.data.forEach(s => {
-            if(s.id == r.society_id){
+          this.societies.data.forEach((s) => {
+            if (s.id == r.society_id) {
               this.setHeader(s.header_img);
               this.setFooter(s.footer_img);
-            }        
+            }
           });
         }
       });
-      
-    });    
+    });
   },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest",["societies", "loading"]),
+    ...mapState("modRequest", ["societies"]),
     ...mapState("modRightPetition", [
       "infoRP",
       "stateProcess",
       "infoRPl",
       "linkProccess",
       "headerLetter",
-      "footerLetter",      
+      "footerLetter",
+      "bpSignature",
+      "draft",
+       "loading"
     ]),
 
-    diffDate: function(){
-      if(this.infoRPl.reception_date){
+    diffDate: function () {
+      if (this.infoRPl.reception_date) {
         let currentDay = new Date();
         let fechaInitial = new Date(this.infoRPl.reception_date);
         fechaInitial.setDate(fechaInitial.getDate() + 15);
-        if(fechaInitial.getTime() <= currentDay.getTime()){
+        if (fechaInitial.getTime() <= currentDay.getTime()) {
           return 0;
-        }
-        else{
-          var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
+        } else {
+          var timeDiff = Math.abs(
+            fechaInitial.getTime() - currentDay.getTime()
+          );
           return Math.ceil(timeDiff / (1000 * 3600 * 24));
-        }        
-      }
-      else{
-        return '';
+        }
+      } else {
+        return "";
       }
     },
   },
-  methods:{
-    ...mapActions("modRightPetition", [
-      "actGetInfoRP",
-    ]),
-    ...mapActions("modRequest", ["actGetSocieties",]),
+  methods: {
+    ...mapActions("modRightPetition", ["actGetInfoRP","actSetSignatureBP","setDraft"]),
+    ...mapActions("modRequest", ["actGetSocieties"]),
     ...mapMutations("modRightPetition", [
       "setStateProcess",
       "setInfoRPl",
       "setLinkProccess",
       "setHeader",
-      "setFooter",
-      ]),
+      "setFooter"
+    ]),
+    setPreviusDraft(){
+      this.editorData = ''
+      if(this.draft !== ""){
+        this.editorData = this.draft
+      }else if(this.draft === null){
+        this.editorData = ''
+      }
+    },
+    setSignatureBP(){
+      let signature = `
+      <br><br><br>
+       <div class="row mb-0">    
+                 <div class="col-6 mt-6">
+                   <img align="center" style="width:250px;height:100px;"
+                   src="${this.serverPath+'/'+this.bpSignature.signature}"
+                   >
+                 </div>
+               </div>
+               <div class="row mt-0">
+                 <div class="col-6">
+                   <p class="p3">${this.bpSignature.name}</p>
+                   <p class="p3">Business Partner</p>
+                 </div>                          
+        </div>
+       `
+      if(this.editorData === '' && this.bpSignature.name !== undefined){
+        this.editorData += signature 
+      }
 
+    },
     onReady(editor) {
       const toolbarContainer = document.querySelector(
         ".document-editor__toolbar"
@@ -326,42 +498,46 @@ export default {
       //console.log(Array.from( editor.ui.componentFactory.names()));
     },
 
-    selectOptions(id){
-      
+    selectOptions(id) {
       this.setLinkProccess(id);
-      if(id==1 && this.infoRPl.status == "pending"){
+      if (id == 1 && this.infoRPl.status == "pending") {
         this.setStateProcess(1);
       }
-      if(id==2 && this.infoRPl.status == "pending"){
+      if (id == 2 && this.infoRPl.status == "pending") {
         this.setStateProcess(2);
       }
-      this.flagComponent+=1;
+      this.flagComponent += 1;
     },
 
-    formatDateShow(date){
+    formatDateShow(date) {
       var d = new Date(date);
-      var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
+      var datestring =
+        d.getDate() +
+        " " +
+        this.monthNames[d.getMonth() + 1] +
+        " " +
+        d.getFullYear();
       return datestring;
     },
 
     fileSelected() {
-      const dato = document.querySelector('#fileDocu');
+      const dato = document.querySelector("#fileDocu");
       this.nameFile = dato.files[0].name;
       //alert(this.header_img)
     },
-    
-    showModal(msj,flag) {
-        this.msjModal = msj;
-        this.flagPath = flag;
-        this.$refs['my-modal'].show()
-      },
+
+    showModal(msj, flag) {
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs["my-modal"].show();
+    },
     hideModal() {
-        this.$refs['my-modal'].hide()
-        if(this.flagPath == 1){
-          this.$router.push({ path: '/solicitudes' });
-        }
-     },
-  }
+      this.$refs["my-modal"].hide();
+      if (this.flagPath == 1) {
+        this.$router.push({ path: "/solicitudes" });
+      }
+    },
+  },
 };
 </script>
 
@@ -369,11 +545,11 @@ export default {
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-rightpetition {
   .title-1 {
-        font-size: 24px;
-        font-weight: bold;
-        color: #1C3A4E;
-      }
-  .cont-rightpetition-text {    
+    font-size: 24px;
+    font-weight: bold;
+    color: #1c3a4e;
+  }
+  .cont-rightpetition-text {
     .cont-title {
       color: #1c3a4e;
       .title-1 {
@@ -400,29 +576,27 @@ export default {
           border-radius: 4px;
           padding: 0 10px;
         }
-      }     
-           
+      }
     }
   }
   .button1 {
-    background: #E9ECEE;
+    background: #e9ecee;
     font-family: "Open Sans";
-    color: #1C3A4E;
+    color: #1c3a4e;
     //border-radius: 50px;
     height: 25px;
     font-size: 16px;
-    text-align: left !important;   
+    text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
-    
-  }       
+  }
   .button2 {
-    background: #1C3A4E;
+    background: #1c3a4e;
     color: #ffffff;
     border-radius: 50px;
     height: 32px;
     font-size: 16px;
-    text-align: left !important;   
+    text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
     &:hover {
@@ -439,21 +613,25 @@ export default {
     text-decoration: underline;
   }
   .button4 {
-    background: #99A6AF;
+    background: #99a6af;
     color: #ffffff;
     border-radius: 8px;
     height: 32px;
     font-size: 16px;
-    text-align: left !important;   
+    text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
     &:hover {
-      background: darken(#99A6AF, 5);
+      background: darken(#99a6af, 5);
     }
   }
-  .button2:hover {background: #eee;}
-  .default {color: black;}    
-  .tr1{
+  .button2:hover {
+    background: #eee;
+  }
+  .default {
+    color: black;
+  }
+  .tr1 {
     font-family: "Open Sans";
     font-style: normal;
     font-weight: normal;
@@ -461,9 +639,9 @@ export default {
     line-height: 16px;
     color: #454545;
     padding-left: 5%;
-  }   
+  }
   .td1 {
-    background: #1C3A4E;
+    background: #1c3a4e;
     color: #ffffff;
     font-family: "Open Sans";
     font-weight: bold;
@@ -475,7 +653,7 @@ export default {
   }
   .td2 {
     background: #ffffff;
-    color: #1C3A4E;
+    color: #1c3a4e;
     font-family: "Open Sans";
     font-weight: normal;
     font-style: normal;
@@ -502,7 +680,7 @@ export default {
     font-style: normal;
     font-size: 10px;
     line-height: 12px;
-    text-align: center;    
+    text-align: center;
   }
   .td5 {
     background: #ffffff;
@@ -512,47 +690,46 @@ export default {
     font-style: normal;
     font-size: 12px;
     line-height: 12px;
-  }  
-  .tabla1{  
+  }
+  .tabla1 {
     border-radius: 5px;
-    border: 3px solid #1C3A4E;
-    border-color: #1C3A4E;  
+    border: 3px solid #1c3a4e;
+    border-color: #1c3a4e;
     -moz-border-radius: 6px;
     border-collapse: separate;
     border-spacing: 0px;
-    width: 470px
+    width: 470px;
   }
   .p1 {
-    color: #1C3A4E;
+    color: #1c3a4e;
     font-family: "Open Sans";
     font-weight: normal;
     font-style: normal;
     font-size: 13px;
-    line-height: 19px;    
+    line-height: 19px;
   }
   .div1 {
-    height: 70px;    
+    height: 70px;
   }
-  
+
   .collapsed > .when-opened,
-      :not(.collapsed) > .when-closed {
-          display: none;
-      }
+  :not(.collapsed) > .when-closed {
+    display: none;
+  }
   .img1 {
     width: 18px;
-    height: 18px;    
+    height: 18px;
     left: 100%;
-    top: 100%;     
-    float: center;    
+    top: 100%;
+    float: center;
   }
   .centerImg1 {
     width: 16px;
-    height: 16px;    
-    top: 100%;    
-    float: right;    
+    height: 16px;
+    top: 100%;
+    float: right;
   }
-  .mycheck 
-  { 
+  .mycheck {
     vertical-align: middle;
     position: relative;
     bottom: 1px;
@@ -581,8 +758,8 @@ export default {
     right: 0;
     bottom: 0;
     background-color: #ccc;
-    -webkit-transition: .4s;
-    transition: .4s;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
   }
 
   .slider:before {
@@ -593,16 +770,16 @@ export default {
     left: 4px;
     bottom: 4px;
     background-color: #242424;
-    -webkit-transition: .4s;
-    transition: .4s;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
   }
 
   input:checked + .slider {
-    background-color: #779B49;
+    background-color: #779b49;
   }
 
   input:focus + .slider {
-    box-shadow: 0 0 1px #779B49;
+    box-shadow: 0 0 1px #779b49;
   }
 
   input:checked + .slider:before {
@@ -620,10 +797,10 @@ export default {
     border-radius: 50%;
   }
   .custom-file-upload {
-      border: 1px solid #ccc;
-      display: inline-block;
-      padding: 1px 2px;
-      cursor: pointer;
+    border: 1px solid #ccc;
+    display: inline-block;
+    padding: 1px 2px;
+    cursor: pointer;
   }
   input[type="file"] {
     display: none;
@@ -634,27 +811,27 @@ export default {
     height: calc(30vh - 20px);
   }
 
-  .file-upload-img{
-    width:120px;
-    height:80px;
+  .file-upload-img {
+    width: 120px;
+    height: 80px;
     //border-style: dotted;
     text-align: center;
     display: flex;
     align-items: center;
   }
-  .file-upload-img img{
-      width:60px;
-      height:60px;
-      align-items: center;
+  .file-upload-img img {
+    width: 60px;
+    height: 60px;
+    align-items: center;
   }
-  input[type="file"]{
-      opacity:0;
-      filter:alpha(opacity=0);
-      display:block;
-      width:150px;
-      height:120px;
-      position:absolute;
-      cursor:pointer;
+  input[type="file"] {
+    opacity: 0;
+    filter: alpha(opacity=0);
+    display: block;
+    width: 150px;
+    height: 120px;
+    position: absolute;
+    cursor: pointer;
   }
 
   .switch {
@@ -672,76 +849,76 @@ export default {
   }
 
   .header img {
-  width: 100%;
-  border: 1px hsl(0, 0%, 82.7%) solid;
-}
+    width: 100%;
+    border: 1px hsl(0, 0%, 82.7%) solid;
+  }
 
-.footer img {
-  width: 100%;
-  border: 1px hsl(0, 0%, 82.7%) solid;
-}
-.document-editor {
-  border: 1px solid var(--ck-color-base-border);
-  border-radius: var(--ck-border-radius);
+  .footer img {
+    width: 100%;
+    border: 1px hsl(0, 0%, 82.7%) solid;
+  }
+  .document-editor {
+    border: 1px solid var(--ck-color-base-border);
+    border-radius: var(--ck-border-radius);
 
-  /* Set vertical boundaries for the document editor. */
-  max-height: 700px;
+    /* Set vertical boundaries for the document editor. */
+    max-height: 700px;
 
-  /* This element is a flex container for easier rendering. */
-  display: flex;
-  flex-flow: column nowrap;
-}
+    /* This element is a flex container for easier rendering. */
+    display: flex;
+    flex-flow: column nowrap;
+  }
 
-.document-editor__toolbar {
-  /* Make sure the toolbar container is always above the editable. */
-  z-index: 1;
+  .document-editor__toolbar {
+    /* Make sure the toolbar container is always above the editable. */
+    z-index: 1;
 
-  /* Create the illusion of the toolbar floating over the editable. */
-  box-shadow: 0 0 5px hsla(0, 0%, 0%, 0.2);
+    /* Create the illusion of the toolbar floating over the editable. */
+    box-shadow: 0 0 5px hsla(0, 0%, 0%, 0.2);
 
-  /* Use the CKEditor CSS variables to keep the UI consistent. */
-  border-bottom: 1px solid var(--ck-color-toolbar-border);
-}
+    /* Use the CKEditor CSS variables to keep the UI consistent. */
+    border-bottom: 1px solid var(--ck-color-toolbar-border);
+  }
 
-/* Adjust the look of the toolbar inside the container. */
-.document-editor__toolbar .ck-toolbar {
-  border: 0;
-  border-radius: 0;
-}
+  /* Adjust the look of the toolbar inside the container. */
+  .document-editor__toolbar .ck-toolbar {
+    border: 0;
+    border-radius: 0;
+  }
 
-/* Make the editable container look like the inside of a native word processor application. */
-.document-editor__editable-container {
-  padding: calc(2 * var(--ck-spacing-large));
-  background: var(--ck-color-base-foreground);
+  /* Make the editable container look like the inside of a native word processor application. */
+  .document-editor__editable-container {
+    padding: calc(2 * var(--ck-spacing-large));
+    background: var(--ck-color-base-foreground);
 
-  /* Make it possible to scroll the "page" of the edited content. */
-  overflow-y: scroll;
-}
+    /* Make it possible to scroll the "page" of the edited content. */
+    overflow-y: scroll;
+  }
 
-.document-editor__editable-container .ck-editor__editable {
-  /* Set the dimensions of the "page". */
-  /* width: 15.8cm;
+  .document-editor__editable-container .ck-editor__editable {
+    /* Set the dimensions of the "page". */
+    /* width: 15.8cm;
     min-height: 21cm; */
 
-  /*height: 29.7cm;
+    /*height: 29.7cm;
   min-height: 29.7cm; */
-  width: 100%;
-  height: 21cm;
-  min-height: 21cm;
+    width: 100%;
+    height: 21cm;
+    min-height: 21cm;
 
-  /* Keep the "page" off the boundaries of the container. */
-  padding: 0cm 10%;
+    /* Keep the "page" off the boundaries of the container. */
+    padding: 0cm 10%;
 
-  border: 1px hsl(0, 0%, 82.7%) solid;
-  border-radius: var(--ck-border-radius);
-  background: white;
+    border: 1px hsl(0, 0%, 82.7%) solid;
+    border-radius: var(--ck-border-radius);
+    background: white;
 
-  /* The "page" should cast a slight shadow (3D illusion). */
-  box-shadow: 0 0 5px hsla(0, 0%, 0%, 0.1);
+    /* The "page" should cast a slight shadow (3D illusion). */
+    box-shadow: 0 0 5px hsla(0, 0%, 0%, 0.1);
 
-  /* Center the "page". */
-  margin: 0 auto;
-}
+    /* Center the "page". */
+    margin: 0 auto;
+  }
 
   /* Set the default font for the "page" of the content. */
   .document-editor .ck-content,
@@ -849,13 +1026,21 @@ export default {
   }
 
   @-webkit-keyframes spin {
-    0% { -webkit-transform: rotate(0deg); }
-    100% { -webkit-transform: rotate(360deg); }
+    0% {
+      -webkit-transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
   }
 
   @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
   }
 
   /* Small devices (landscape phones, 576px and up) */

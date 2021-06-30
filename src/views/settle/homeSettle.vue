@@ -305,6 +305,19 @@ export default {
             headerClass: "theading",
           },
           {
+            label: "Beneficiario",
+            field: "beneficiary",
+            align: "left",
+            headerClass: "theading",
+            interpolate: true,
+          },
+          {
+            label: "N° de Radicado",
+            field: "number",
+            align: "left",
+            headerClass: "theading",
+          },
+          {
             label: "Fecha Solicitud",
             field: "date",
             align: "left",
@@ -469,6 +482,8 @@ export default {
       this.datatable.rows.push({
         category: (dataService.data[i].category_name == null)? '' : dataService.data[i].category_name,
         id: dataService.data[i].id,
+        beneficiary:(dataService.data[i].beneficiary_name == null)? `<span style="color:#e0e0e0">Sin Diligenciar</span>`:dataService.data[i].beneficiary_name,
+        number:dataService.data[i].filing_number,
         date: this.formatDateShow(dataService.data[i].created_at),
         state: `<span class="icon icon-${statusRequest[i].icon}"></span> ${statusRequest[i].text}`
       });
