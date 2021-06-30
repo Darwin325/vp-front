@@ -147,6 +147,7 @@
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
+                    <p>{{colaborador.approvalString}}</p>
                     <tr v-if="colaborador.approvalString && colaborador.core_employee.society.id == societySelected">
                       
                       <td>
