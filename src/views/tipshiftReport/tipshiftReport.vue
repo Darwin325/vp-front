@@ -40,103 +40,27 @@
                 Aceptar
             </b-button>
           </b-modal>
+
         </div>
         <div class="container">
           <p class="title-4 mb-4 ml-4"><b>Tienes pendiente por hacer tu reporte de turnos</b></p>
           <div class="row">
-            <div class="col-md-8">
+            <div class="col-md-7">
 
 
             <div class="table-responsive">
               <datatable
                 :columns="datatableDP.columns"
-                :data="datatableDP.rows"
-                :filter="datatableDP.filter"
-                :per-page="datatableDP.perPage"
-                :page="datatableDP.page"              
+                :data="this.tipshift"
+                class="table table-hover"              
               >
-                <template slot-scope="{ row, columns }">
-                  <tr @click="funcion2(row)">
-                    <template>
-                      <datatable-cell v-for="(column, j) in columns" 
-                        :key="j" 
-                        :column="column" 
-                        :row="row">
-                      </datatable-cell>
-                    </template>
-                  </tr>
-                </template>
               </datatable>
             </div>
 
-
-
-              <div class="table-responsive">
-                <table class="table table-hover">
-                <thead class="table-light">
-                  <tr>
-                    <th scope="col"></th>
-                    <th scope="col">Nombres y apellidos</th>
-                    <th scope="col">Cargo</th>
-                  </tr>
-                </thead>
-                  <tbody>
-                    <tr for="check1">
-                      <td class="text-center">
-                        <input class="form-check-input" type="checkbox" value="" id="check1">
-                      </td>
-                      <td>Laura Castellanos</td>
-                      <td>Mesera</td>
-                    </tr>
-                    <tr for="check2">
-                      <td class="text-center">
-                        <input class="form-check-input" type="checkbox" value="" id="check2">
-                      </td>
-                      <td>Luis Díaz Ortíz</td>
-                      <td>Barman</td>
-                    </tr>
-                    <tr for="check3">
-                      <td class="text-center">
-                        <input class="form-check-input" type="checkbox" value="" id="check3">
-                      </td>
-                      <td>Luz Estela Lopéz</td>
-                      <td>Mesera</td>
-                    </tr>
-                    <tr for="check3">
-                      <td class="text-center">
-                        <input class="form-check-input" type="checkbox" value="" id="check3">
-                      </td>
-                      <td>Viviana Torres Cardenas</td>
-                      <td>Mesera</td>
-                    </tr>
-                    <tr for="check3">
-                      <td class="text-center">
-                        <input class="form-check-input" type="checkbox" value="" id="check3">
-                      </td>
-                      <td>Juan David Martines</td>
-                      <td>Barman</td>
-                    </tr>
-                    <tr for="check3">
-                      <td class="text-center">
-                        <input class="form-check-input" type="checkbox" value="" id="check3">
-                      </td>
-                      <td>Cristian Leon</td>
-                      <td>Mesero</td>
-                    </tr>
-                    <tr for="check3">
-                      <td class="text-center">
-                        <input class="form-check-input" type="checkbox" value="" id="check3">
-                      </td>
-                      <td>Junior Alejandro Torres</td>
-                      <td>Barman</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
               <div class="card">
                 <div class="row">
-                  <div class="col-md-9 mb-3 mt-3">
-                    <b-form-checkbox v-model="checked" name="check-button" switch size="lg">
+                  <div class="col-md-8 mb-3 mt-3 ml-3">
+                    <b-form-checkbox v-model="checkedNovedad" name="check-button" switch size="lg" @change="emitChecked">
                       ¿Tienes por hacer un reporte de novedad de nómina?
                     </b-form-checkbox>
                   </div>
@@ -146,25 +70,43 @@
                 </div>   
               </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-5">
               <div class="card">
                 <div class="card-header">
                   <b>Lista de seleccionados:</b>
                 </div>
                 <div class="card-body">
-                  <h5 class="card-title"><em>Aún no has seleccionado ningún empleado.</em></h5>
-                  <p class="card-text"></p>
+                  <!--<h5 class="card-title">
+                    <em>Aún no has seleccionado ningún empleado.</em>
+                  </h5>-->
+                  <div class="col-md-12">
+                    <ul class="text-left list-group list-group-flush">
+                      <div v-for="row in tipshift" :key="row.id">
+                        <li v-if="row.selected">
+                          <div class="badge badge-dark bg-secondary">
+                              <div class="d-flex align-items-left justify-content-between">
+                                  <span class="pr-1 elipsisNombre">{{row.nombre}}</span>
+                                  <span class="elipsisCargo"> - {{row.cargo}}</span>
+                                  <a v-on:click="seleccionarRow(row,false)">
+                                    <i class="icon icon-users "><em><u> Eliminar</u></em></i>
+                                  </a>
+                              </div>
+                          </div>
+                        </li>
+                      </div>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
           <hr>
           <div class="row">  
-            <div class="col-md-12" v-if="checked">
+            <div class="col-md-12" v-if="checkedNovedad">
               <h4> Seleccionar tipo de nómina a reportar</h4>
             </div>
 
-            <div class="col-md-12" v-if="checked">
+            <div class="col-md-12" v-if="checkedNovedad">
               <b-card no-body>
                 <b-tabs pills card vertical nav-wrapper-class="w-25">
                   <b-tab title="Reemplazos" class="text-center" active>
@@ -178,14 +120,19 @@
                             <b-input-group
                               class="mb-3"
                             >
-                              <b-form-input></b-form-input>
+                              <b-form-input list="my-list-id" type="search" v-model="buscarNovedad"></b-form-input>
                               <b-input-group-append>
                                 <b-button size="sm" text="Button" variant="outline-secondary">
                                   <span class="icon icon-search"></span>
                                   </b-button>
                               </b-input-group-append>
+                              <datalist id="my-list-id">
+                                <option>Manual Option</option>
+                                <option v-for="size in sizes" :key="size">{{ size }}</option>
+                              </datalist>
                             </b-input-group>
                           </div>
+                          <p>{{ buscadorNovedad }}</p>
 
                           <table class="table table-hover">
                             <thead class="table-light">
@@ -224,6 +171,7 @@
                     </b-card-text>
                   </b-tab>
                   <b-tab title="Rotativos" disabled><b-card-text></b-card-text></b-tab>
+                  <b-tab title="Nomina" disabled><b-card-text></b-card-text></b-tab>
                 </b-tabs>
               </b-card>
             </div>
@@ -264,19 +212,23 @@
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-import { mapActions, mapState } from "vuex";
+import SelectRow from "@/components/datatables/SelectRow.vue";
+import SelectAll from "@/components/datatables/SelectAll.vue";
+
+import { mapActions, mapState, mapGetters } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
   name: "tipshiftReport",
   components: {
     MainBarMenu,
-    //TemplateLetter,
-    HeadingUser,    
+    HeadingUser
   },
   data() {
     return {
-      checked: false, 
+      sizes: ['Small', 'Medium', 'Large', 'Extra Large'],
+      buscarNovedad: this.buscadorNovedad,
+      checkedNovedad: false, 
       text: '',
       serverPath: serverConfig.permisosURL,
       error: {
@@ -290,7 +242,7 @@ export default {
         message: "",
       },
       dayBusiness: true,
-
+      selected: false,
       // Datatable 
       datatableDP: {
         total: 18,
@@ -299,43 +251,69 @@ export default {
         last_page: 2,
         page: 1,
         columns: [
-          {
-            label: "",
-            field: "id",
-            align: "left",
-            sortable: true,            
-            headerClass: "theading",
+          { 
+            label: '', 
+            align: "left", 
+            headerClass: "theading text-left", 
+            sortable: false,
+            component: SelectRow, 
+            headerComponent: SelectAll 
           },
           {
             label: "Nombres y apellidos",
-            field: "core_employees_id",
+            field: "nombre",
             align: "left",
             headerClass: "theading",
           },
           {
             label: "Cargo",
-            field: "pro_point_sale_id",
+            field: "cargo",
             align: "left",
             headerClass: "theading",
           }
         ],
-        rows: [],        
+        rows: [],      
       },
+      selected_rows: [],  
     };
   },
-  beforeMount() {
-    let data;
-      data = 13;
+  watch: {
+    // Generar cambios para la novedad.
+    tieneNovedad: function(newVal) {
+      this.checkedNovedad = newVal;
+    },
+    // Obtener cambios en el buscador
+    buscarNovedad: function(newVal) {
+      this.actSetBuscardorNovedad(newVal).then(() =>{
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "No se pudo seleccionar todos los registros: "+response;
+      });
+    },
+    buscadorNovedad: function(newVal){
+      // Buscar autocomplete
+      console.log(newVal);
+    }
+  },
+  updated(){
+
+  },
+  created: function(){
       
+  },
+  beforeMount(){
+    let data;
+    data = this.user.id;
     this.actGetTipshift(data).then(() =>{
-        this.loadRows();
+      this.loadRows();
     })
     .catch((response) => {
       this.error.flag = true;
       this.error.class = "is-invalid";
       this.error.message = "No se pudo conectar al servicio: error: "+response;
     });
-
   },
   computed: {    
     ...mapState("modCore", ["user", "userData"]),
@@ -344,9 +322,16 @@ export default {
       "loading",
       "availability",
       ]),
-      countAllDemandsDP() {
-        return this.datatableDP.rows.length;
-      },
+      ...mapState("modTipshiftReport", 
+        [
+          "tipshift",
+          "selectAll", 
+          "tieneNovedad", 
+          "buscadorNovedad"
+        ]
+      ),
+      ...mapGetters('modTipshiftReport',["getAllSelected"])
+
   }, 
   
   methods:{
@@ -365,90 +350,37 @@ export default {
 
     ...mapActions("modTipshiftReport", [
       "actSaveTipshift",
-      "actGetTipshift"
+      "actGetTipshift",
+      "actGetSelectAll",
+      "actSelectRow",
+      "actCheckedNovedad",
+      'actSetBuscardorNovedad'
     ]),
 
-    getFilterDp(){      
-      let data;
-      data = 13;
-      
-    this.actGetTipshift(data).then(() =>{
-        this.loadRows();
-    })
-    .catch((response) => {                  
-      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
-        this.setUser('');
-        localStorage.setItem('token', '');
-        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
-      }
-      else{
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      }
-    });
-
+    emitChecked: function(){
+        this.actCheckedNovedad(this.checkedNovedad).then(() =>{
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "No se pudo seleccionar todos los registros: "+response;
+        });
+    },
+    
+    loadRows(){  
+      this.datatableDP.rows = this.tipshift;      
     },
 
-    loadRowsDP(){      
-      let statusSubresponsible = [];
-      let statusRequest = [];
-      const dataService = this.rightPetition.data;
+    seleccionarRow(row, selected){
+      row.selected = selected;
+      this.actSelectRow(row).then(() =>{
 
-      for(let i=0; i<dataService.data.length; i++){
-        //Estado Subresponsable
-        if(dataService.data[i].subresponsible == null){
-          statusSubresponsible[i] = {
-            color: "#cccccc",
-            text: "Sin Asignar",
-          }
-        }else{
-          statusSubresponsible[i] = {
-            color: "black",
-            text: dataService.data[i].subresponsible,
-          }
-        }
-      }
-
-      for(let i=0; i<dataService.data.length; i++){
-        //Estado solicitud
-        if(dataService.data[i].status == "closed"){
-          statusRequest[i] = {
-            icon: "circle-check",
-            text: "Cerrado",
-          }
-        }
-        if(dataService.data[i].status == "open"){
-          statusRequest[i] = {
-            icon: "circle-clock",
-            text: "Abierta",
-          }
-        }
-        if(dataService.data[i].status == "pending"){
-          statusRequest[i] = {
-            icon: "circle-clock",
-            text: "Pendiente",
-          }
-        }
-        if(dataService.data[i].status == "closing"){
-          statusRequest[i] = {
-            icon: "eye",
-            text: "Cerrando",
-          }
-        }        
-      }
-
-      //Orden Acendente
-      for(let i=0; i<dataService.data.length; i++){
-        this.datatableDP.rows.push({
-          "id": dataService.data[i].id,
-          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
-          "category": dataService.data[i].category_name,
-          "uploader": dataService.data[i].core_role_name,
-          "subresponsable": statusSubresponsible[i],
-          "status": statusRequest[i]
-        });
-      }      
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo seleccionar todos los registros: "+response;
+      });
     },
 
     confirmar_reporte(){
@@ -513,7 +445,6 @@ export default {
         background: #E9ECEE;
         color: #1C3A4E;
         font-weight: bold;
-        //border-radius: 50px;
         height: 32px;
         font-size: 14px;
         text-align: left !important;   
@@ -552,11 +483,6 @@ export default {
           outline: none;
           text-decoration: none;
           border: 2px solid #1c3a4e;
-          /*&:hover {
-              text-decoration: none;
-              color: #ffffff;
-              background: darken(#1c3a4e, 5);
-          }*/
         }
       }
     }
@@ -789,6 +715,20 @@ export default {
 
   .card-header{
     background-color: none !important;
+  }
+
+  .elipsisNombre{
+    width: 150px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .elipsisCargo{
+    width: 150px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
   }
 }
 </style>
