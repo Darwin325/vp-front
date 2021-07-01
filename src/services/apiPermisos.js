@@ -93,6 +93,10 @@ const uri = {
   proceRequestEvidenceUri: '/proceRequestEvidences',
   proceDashboardControllerUri: '/proceDashboardController',
   proceHolidaysUri: '/holidaysVerify',
+
+  // Virtual Partner V 2.0
+  getTipshiftReport: '/propinas/collaborator/index',
+
 }
 
 //all services of Permisos
@@ -640,5 +644,17 @@ export default {
   getCalendarDays: async (data) => {
     return await AxiosPermisos.post(uri.proceHolidaysUri, true, data);
   },
+
+  /*** Virtual Partner V 2.0 ***/
+
+  /**
+   * 
+   * Reportes de turnos V 2.0
+  */
+   getTipshift: async (data) => {
+     console.log('getTipshift...', data);
+    return await AxiosPermisos.get(uri.getTipshiftReport + '/' + data, true, 'v2');
+  },
+
 
 }

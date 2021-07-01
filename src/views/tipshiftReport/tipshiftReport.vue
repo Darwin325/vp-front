@@ -45,6 +45,32 @@
           <p class="title-4 mb-4 ml-4"><b>Tienes pendiente por hacer tu reporte de turnos</b></p>
           <div class="row">
             <div class="col-md-8">
+
+
+            <div class="table-responsive">
+              <datatable
+                :columns="datatableDP.columns"
+                :data="datatableDP.rows"
+                :filter="datatableDP.filter"
+                :per-page="datatableDP.perPage"
+                :page="datatableDP.page"              
+              >
+                <template slot-scope="{ row, columns }">
+                  <tr @click="funcion2(row)">
+                    <template>
+                      <datatable-cell v-for="(column, j) in columns" 
+                        :key="j" 
+                        :column="column" 
+                        :row="row">
+                      </datatable-cell>
+                    </template>
+                  </tr>
+                </template>
+              </datatable>
+            </div>
+
+
+
               <div class="table-responsive">
                 <table class="table table-hover">
                 <thead class="table-light">
@@ -160,6 +186,7 @@
                               </b-input-group-append>
                             </b-input-group>
                           </div>
+
                           <table class="table table-hover">
                             <thead class="table-light">
                               <tr>
@@ -177,7 +204,7 @@
                                   <td>Andino</td>
                                 </tr>
                               </tbody>
-                            </table>
+                          </table>
                           <h5 class="card-title"><em>Aún no has seleccionado ningún empleado.</em></h5>
                           <p class="card-text"></p>
                         </div>
@@ -262,362 +289,170 @@ export default {
         class: "", //is-invalid
         message: "",
       },
-      startHour: null,
-      endHour: null,
-      bp: '',
-      msjModal: '',
-      flagPath: 0,
-      unDiaPermiso: '',
-      fechaIni: null,
-      fechaFin: '',
-      motivoPermiso: '',
-      ciudadActividad: '',
-      country: {//47
-        code: 'ALB',
-        id: 2,
-        name: 'ALBANIA'
-      },
-      colaboradores: [null],
-      colaborador: [],
-      approversName:[],
-      bpsNames:[],
-      bpName:'',   
-      horaIda: '6am',
-      horaRegreso: '6pm',
-      ticket: false,
-      type: 'Nacional',
-      viaticos: false,
-      infoAdicional: null,
-      trabajadores: [],
-      aprobadores: [],
-      approverSel: [],
-      societyHour: false,
-      availabilityTkts: true,
-      nationalDays: 0,
-      internationalDays: 0,
-      minDate: new Date(),
       dayBusiness: true,
-      //inputs: 1,
-      society: {
-        id: 0,
-        name: ''
+
+      // Datatable 
+      datatableDP: {
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          {
+            label: "",
+            field: "id",
+            align: "left",
+            sortable: true,            
+            headerClass: "theading",
+          },
+          {
+            label: "Nombres y apellidos",
+            field: "core_employees_id",
+            align: "left",
+            headerClass: "theading",
+          },
+          {
+            label: "Cargo",
+            field: "pro_point_sale_id",
+            align: "left",
+            headerClass: "theading",
+          }
+        ],
+        rows: [],        
       },
-      site: '',
     };
   },
   beforeMount() {
-    //this.actGetAvailability().then(() =>{
-      this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{            
-        let date = new Date();
-        if(date.getDay() == 6 || date.getDay() == 0 || response.message == true){              
-          this.dayBusiness=false;
-        }
-        
-        if(/*this.availability.licenses === true &&*/ this.dayBusiness === true){
-
-          this.availabilityTkts = this.availability.tickets;
-
-          this.actGetSettings().then(() =>{
-            this.nationalDays = this.settings.data.national_tickets_days;
-            this.internationalDays = this.settings.data.international_tickets_days;
-          });         
-
-          this.actGetBP().then(() =>{
-            this.bps.data.forEach(x => this.bpsNames.push(x.name))
-          });
-          this.actGetSocieties();
-          this.actGetCities();
-          this.actGetStates();
-          this.actGetCountries();
-        }
-        else{
-          this.flagPath = 1;
-          this.$refs['my-modal-availability'].show();
-        }
-      });
-
-    /*}).catch((response) => {
+    let data;
+      data = 13;
+      
+    this.actGetTipshift(data).then(() =>{
+        this.loadRows();
+    })
+    .catch((response) => {
       this.error.flag = true;
       this.error.class = "is-invalid";
-      this.error.message = "No se pudo conectar al servicio: "+response;
-    });*/
+      this.error.message = "No se pudo conectar al servicio: error: "+response;
+    });
+
   },
   computed: {    
     ...mapState("modCore", ["user", "userData"]),
     ...mapState("modRequest",[
-      "bps",
       "workers",
       "loading",
       "availability",
-      "societiesHours",
-      "settings",
-      "cities",
-      "countries",
-      "states",
-      "societies",
-      "allSites"
       ]),
-
-    fechaFin2: function() {      
-      return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
-    },
-
-    ciudadActividad2: function() {      
-      return (this.type=='Nacional') ? this.ciudadActividad.name : this.ciudadActividad+", "+this.country.name;
-    },
-
-    diffDate: function(){
-      let currentDay = new Date();
-      let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },
-
-    /*inputs: function(){
-      //var cont=0;
-      for(let i=0; i<this.colaboradores.length; i++){
-        if(this.colaboradores[i] == null){
-          const index = this.colaboradores.indexOf(i);
-          if (index > -1) {
-            this.colaboradores.splice(index, 1);
-          }
-        }
-      }
-      return this.colaboradores;
-    },*/
+      countAllDemandsDP() {
+        return this.datatableDP.rows.length;
+      },
   }, 
   
   methods:{
     ...mapActions("modRequest", [
       "actSaveRequest",
-      "actGetBP",
       "actGetWorkers",
       "actGetAvailability",
-      "actGetSocietiesInfo",
-      "actGetSocieties",
-      "actGetSettings",
-      "actGetCities",
-      "actGetStates",
-      "actGetCountries",
-      "actCheckHoliday",
-      "actGetAllSitesBP"
     ]),
+    ...mapActions("modSettle", [     
+      "actGetRightPetition",
+      "actFilterRightPetition"
+    ]),
+    ...mapActions("modDemands", [
+      "actGetfilterAdv",
+    ]),
+
+    ...mapActions("modTipshiftReport", [
+      "actSaveTipshift",
+      "actGetTipshift"
+    ]),
+
+    getFilterDp(){      
+      let data;
+      data = 13;
+      
+    this.actGetTipshift(data).then(() =>{
+        this.loadRows();
+    })
+    .catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
+
+    },
+
+    loadRowsDP(){      
+      let statusSubresponsible = [];
+      let statusRequest = [];
+      const dataService = this.rightPetition.data;
+
+      for(let i=0; i<dataService.data.length; i++){
+        //Estado Subresponsable
+        if(dataService.data[i].subresponsible == null){
+          statusSubresponsible[i] = {
+            color: "#cccccc",
+            text: "Sin Asignar",
+          }
+        }else{
+          statusSubresponsible[i] = {
+            color: "black",
+            text: dataService.data[i].subresponsible,
+          }
+        }
+      }
+
+      for(let i=0; i<dataService.data.length; i++){
+        //Estado solicitud
+        if(dataService.data[i].status == "closed"){
+          statusRequest[i] = {
+            icon: "circle-check",
+            text: "Cerrado",
+          }
+        }
+        if(dataService.data[i].status == "open"){
+          statusRequest[i] = {
+            icon: "circle-clock",
+            text: "Abierta",
+          }
+        }
+        if(dataService.data[i].status == "pending"){
+          statusRequest[i] = {
+            icon: "circle-clock",
+            text: "Pendiente",
+          }
+        }
+        if(dataService.data[i].status == "closing"){
+          statusRequest[i] = {
+            icon: "eye",
+            text: "Cerrando",
+          }
+        }        
+      }
+
+      //Orden Acendente
+      for(let i=0; i<dataService.data.length; i++){
+        this.datatableDP.rows.push({
+          "id": dataService.data[i].id,
+          "dateDP": this.formatDateShow(dataService.data[i].created_at),//.substring(0, 10),
+          "category": dataService.data[i].category_name,
+          "uploader": dataService.data[i].core_role_name,
+          "subresponsable": statusSubresponsible[i],
+          "status": statusRequest[i]
+        });
+      }      
+    },
 
     confirmar_reporte(){
       this.$bvModal.show('modal-scoped');
-    },
-
-    async SendRequest() {
-
-      this.validateSel(); // Controla que los aprobadores correspondan a cada colaborador.
-
-      // Elimina null del listado de colaboradores.
-      var colaboradoresTmp = this.colaboradores;
-      this.colaboradores = colaboradoresTmp.filter(function(x) {
-            return x !== null;
-          });
-
-      if(this.unDiaPermiso == true){
-        if(!this.startHour){
-          this.showModal('Debe seleccionar una hora de inicio.',0);
-          return false;
-        }
-        if(!this.endHour){
-          this.showModal('Debe seleccionar una hora de fin.',0);
-          return false;
-        }
-        if(this.endHour < this.endHour){
-          this.showModal('La hora fin no puede ser menor a la hora de inicio.',0);
-          return false;
-        }
-      }
-
-      this.fechaFin = (this.unDiaPermiso == true) ? this.fechaIni : this.fechaFin;
-      
-      if(this.fechaIni <= this.fechaFin){
-        if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 /*&& this.infoAdicional*/){
-          let data = null;
-          let information = [];
-          this.error.flag = false;
-          this.error.class = "";
-
-          // Elimina valores undefined del array
-          var approverSel2 = this.approverSel.filter(function(x) {
-            return x !== undefined;
-          });
-          //alert(JSON.stringify(approverSel2));
-          //Valida que todos los colaboradores tengan seleccionado un Aprobador
-          if(approverSel2.length >= this.colaboradores.length){
-
-            let horaini = (this.startHour) ? this.startHour.split(':') : null;
-            let horafin = (this.endHour) ? this.endHour.split(':') : null; 
-
-            for(let i=0; i<this.colaboradores.length; i++){
-              if(information.findIndex(x => x.sharp_id === this.colaboradores[i].sharp_id) === -1){ //Valida que no hayan colaboradores repetidos                
-                information.push({
-                  "sharp_id" : this.colaboradores[i].sharp_id,
-                  "type" : this.type,
-                  "approver_id" : approverSel2[i].id,
-                  "destination_country_id": (this.type=='Nacional') ? '47' : this.country.id,
-                  "destination_department_id": (this.type=='Nacional') ? this.ciudadActividad.department_id : '100',
-                  "destination_city_name" : this.ciudadActividad2,
-                  "departureTime" : this.horaIda,
-                  "returnTime" : this.horaRegreso,
-                  "viaticReminder" : this.viaticos
-                })
-              }
-            }
-            data = {
-                    'society_id': this.society.id,
-                    'businessPartner_id': this.bp.id,
-                    'startDate': this.fechaIni,
-                    'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
-                    'startHour': (horaini) ? horaini[0]+':'+horaini[1] : null,
-                    'endHour': (horafin) ? horafin[0]+':'+horafin[1] : null,
-                    'reason': this.motivoPermiso,
-                    'additionalInfo': this.infoAdicional, // != null) ? this.infoAdicional : 'info',
-                    "tickets" : this.ticket,
-                    'information': information
-                  };
-            //alert(JSON.stringify(data));
-            let response = await this.actSaveRequest(data);
-            if (response.message == true) {            
-              this.showModal('La solicitud se envio con exito!',1);
-            }     
-            else{
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "Los datos no se guardaron correctamente: "+JSON.stringify(response);        
-            }
-          }
-          else{
-            this.showModal('Debe seleccionar todos los aprobadores.',0);
-          }
-        }            
-        else{
-          this.showModal('Existen campos sin diligenciar (FECHAS, COLABORADORES',0);
-        }
-      }  
-      else{
-        this.showModal('La fecha Inicial no puede ser menor a la fecha Final.',0);
-      }
-    },
-
-    validateElement(){
-      //alert(JSON.stringify(e));
-      for(let i=0; i<this.colaboradores.length; i++){
-        if(this.colaboradores[i] == null){
-          //const index = this.colaboradores.indexOf(i);
-          //if (index > -1) {
-            this.colaboradores.splice(i, 1);
-          //}
-        }
-      }
-    },
-
-    unDiaPermisoF(){
-      //alert(this.unDiaPermiso);
-      this.fechaFin = (this.unDiaPermiso === true) ? this.fechaIni : this.fechaFin;
-    },
-
-    loadApprovers(data){
-      //alert(JSON.stringify(data[data.length-1].sharp_id));      
-      this.actApproverSggsted(data[data.length-1].sharp_id).then(() =>{
-        this.colaboradores[data.length-1]['approvers'] = this.approvers.data;
-      }).catch((response) => {
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "No se pudo conectar al servicio: "+response;
-            });
-
-    },
-
-    setBp(){
-      this.bps.data.forEach(x => {
-        if(x.name === this.bpName){
-          this.bp = {
-            id: x.id,
-            text: x.name,
-            sharp_id: x.sharp_id,
-            city: x.site.city.name,
-            society: x.society.name,
-            society_id:x.society_id} 
-        }
-      })
-      this.bpInfo()
-    },
-
-    bpInfo(){
-      var data = [];
-      this.colaboradores = [null];
-      this.approverSel = [];
-      this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
-        this.societyHour = this.societiesHours.message;
-      });
-      data[0] = this.user.labor_union_admin_id;
-      data[1] = this.bp.society_id;
-      data[2] = this.bp.id;
-
-      this.actGetWorkers(data).then(() =>{
-        this.workers.approvers.forEach(x => this.approversName.push(x.name))
-      });
-
-      this.society = {
-        name:this.bp.society,
-        id:this.bp.society_id
-      }
-    },
-
-    SocietiesInfo(){
-      var data = [];
-      this.colaboradores = [null];
-      this.approverSel = [];
-
-      this.actGetAvailability(this.society.id).then(() =>{
-          if(this.availability.licenses === true){
-            //this.actGetAllSitesBP(this.bp.id);
-            this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
-                        this.societyHour = this.societiesHours.message;
-                      });
-            data[0] = this.user.labor_union_admin_id;
-            data[1] = this.society.id;
-            data[2] = this.bp.id;
-
-            this.actGetWorkers(data);
-
-            this.bp.society = this.society.name
-          }
-          else{
-            this.flagPath = 0;
-            this.$refs['my-modal-society'].show();
-          }
-      });
-
-    },
-
-    validateSel(){
-      this.colaboradores.forEach((worker,i) => {
-        if(worker == null){
-          this.approverSel[i] = undefined;
-        }
-      });
-    },
-
-    cleanCity(){
-      this.ciudadActividad = '';
-    },
-
-    formatDate(date) {
-      var d = new Date(date),
-      month = '' + (d.getMonth() + 1),
-      day = '' + d.getDate(),
-      year = d.getFullYear();
-
-      if (month.length < 2) 
-        month = '0' + month;
-      if (day.length < 2) 
-        day = '0' + day;
-      return [year, month, day].join('-');
     },
 
     showModal(msj,flag) {

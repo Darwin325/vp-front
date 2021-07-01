@@ -11,6 +11,7 @@ import modRightPetition from './modRightPetition/index'
 import modProcesses from './modProcesses/index'
 import modProcessEmployee from './modProcessEmployee/index'
 import modProcessDashboard from './modProcessDashboard/index'
+import modTipshiftReport from './modTipshiftReport/index'
 
 
 Vue.use(Vuex)
@@ -27,6 +28,7 @@ export default new Vuex.Store({
     modProcesses: modProcesses,
     modProcessEmployee: modProcessEmployee,
     modProcessDashboard: modProcessDashboard,
+    modTipshiftReport: modTipshiftReport,
   }
 })
 

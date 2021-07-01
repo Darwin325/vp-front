@@ -106,6 +106,17 @@ import AllProcess from '../views/processes/allProcess.vue'
  */
 import Test from '../views/test.vue'
 
+/**
+ * tipshiftReport
+ */
+ import tipshiftReport from '../views/tipshiftReport/tipshiftReport.vue'
+
+ /**
+ * Request
+ */
+  import tipsreporthistory from '../views/tipsreporthistory/tipsreporthistory.vue'
+ 
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -384,6 +395,22 @@ const routes = [
     name: 'Test',
     component: Test
   },
+   /**
+  * ShiftReport
+  */
+    {
+      path: '/tipshiftReport',
+      name: 'tipshiftReport',
+      component: tipshiftReport
+    },
+    /**
+  * ShiftReport
+  */
+     {
+      path: '/tipsreporthistory',
+      name: 'tipsreporthistory',
+      component: tipsreporthistory
+    },
 ]
 
 const router = new VueRouter({
