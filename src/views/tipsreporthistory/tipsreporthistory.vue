@@ -5,42 +5,6 @@
 
       <HeadingUser />
       <div class="page-request py-3">
-        <div>          
-          <b-modal 
-            ref="my-modal-availability" 
-            hide-footer 
-            centered 
-            title="Atención al mensaje:"
-            no-close-on-backdrop
-            @hidden="hideModalAvailability">            
-            <div v-if="dayBusiness == false" class="d-block text-center">
-              <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
-            </div>
-            <b-button class="mt-3" variant="outline-danger"
-              block
-              @click="hideModalAvailability">
-                Aceptar
-            </b-button>
-          </b-modal>
-
-          <b-modal
-            ref="my-modal-society"
-            hide-footer
-            centered
-            title="Atención al mensaje:"
-            no-close-on-backdrop
-            @hidden="hideModalSociety">
-            <div class="d-block text-center">
-              <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación para esta Sociedad.</b></h3>
-              <i>Por favor contacte al administrador de Virtual Partner</i>
-            </div>
-            <b-button class="mt-3" variant="outline-danger"
-              block 
-              @click="hideModalSociety">
-                Aceptar
-            </b-button>
-          </b-modal>
-        </div>
         <div class="container">
           <div class="row">
             <div class="col-md-3">
@@ -62,41 +26,106 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-9">
               <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
                 <b-card-body class="card bg-light mb-3">
                 <div class="row">
                   <div class="col-md-4">
-                    <b-form-group label="Using opciones array:" v-slot="{ ariaDescribedby }">
-                      <b-form-checkbox-group
-                        label="asassooopciones"
-                        id="checkbox-group-1"
-                        v-model="selected"
-                        :options="opciones"
-                        :aria-describedby="ariaDescribedby"
-                        name="flavour-1"
-                      ></b-form-checkbox-group>
-                    </b-form-group>
-
-                    <b-form-group label="Using sub-components:" v-slot="{ ariaDescribedby }">
-                      <b-form-checkbox-group
-                        id="checkbox-group-2"
-                        v-model="selected"
-                        :aria-describedby="ariaDescribedby"
-                        name="flavour-2"
-                      >
-                        <b-form-checkbox value="orange">Orange</b-form-checkbox>
-                        <b-form-checkbox value="apple">Apple</b-form-checkbox>
-                        <b-form-checkbox value="pineapple">Pineapple</b-form-checkbox>
-                        <b-form-checkbox value="grape">Grape</b-form-checkbox>
-                      </b-form-checkbox-group>
-                    </b-form-group>
-
-                    <div>Selected: <strong>{{ selected }}</strong></div>
+                    <h5 class="td1">Rango de tiempo</h5>
+                    <b-form-datepicker locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>
+                    <b-form-datepicker locale="es" v-model="fechaFin" size="lg" class="mb-2" :min="fechaIni"></b-form-datepicker>
+                  </div>
+                  <div class="col-md-4">
+                    <h5 class="td1">Estado</h5>
+                    <div class="custom-control custom-checkbox">
+                      <input
+                        class="custom-control-input"
+                        type="checkbox"
+                        v-model="estado"
+                        v-on:change="getFilterEstado"
+                        value="closing"
+                        id="Check6"
+                        for="stateDP"
+                        >
+                      <label class="custom-control-label" for="Check6">
+                        <p class="p2">
+                          <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
+                          Cerrando                          
+                        </p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-checkbox">
+                      <input
+                        class="custom-control-input"
+                        type="checkbox"
+                        v-model="estado"
+                        v-on:change="getFilterEstado"
+                        value="pending"
+                        id="Check4"
+                        for="stateDP"
+                        >
+                      <label class="custom-control-label" for="Check4">
+                        <p class="p2">
+                          <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                          Pendiente                          
+                        </p>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success">
+                      Aplicar filtro
+                    </b-button>
+                    <br>
+                    <b-button pill class="text-center" size="lg" variant="outline-primary" style="border:none">
+                      Limpiar filtro <span class="icon icon-bin"></span>
+                    </b-button>
                   </div>
                 </div>
                 </b-card-body>
               </b-collapse>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-8">
+              <div class="table-responsive">
+                <datatable
+                  :columns="datatable.columns"
+                  :data="datatable.rows"
+                  :filter="datatable.filter"
+                  :per-page="datatable.perPage"
+                  :page="datatable.page"  
+                  class="table table-hover"  
+                  id="my-table"           
+                >
+                  <template slot-scope="{ row, columns }">
+                    <tr @click="verRegistro(row)">
+                      <template>
+                        <datatable-cell v-for="(column, j) in columns" 
+                          :key="j" 
+                          :column="column" 
+                          :row="row">
+                        </datatable-cell>
+                      </template>
+                    </tr>
+                  </template>
+                </datatable>
+                <div class="col-12">
+                  <b-pagination
+                    align="center"
+                    v-model="pagina"
+                    :total-rows="datatable.total"
+                    :per-page="datatable.per_page"
+                    aria-controls="my-table"
+                  ></b-pagination>
+                </div>
+
+                <div class="cont-no-data" v-show="datatable.rows.length <= 0">
+                  <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
+                    <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         <!-- .row -->
@@ -113,6 +142,7 @@
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
@@ -125,13 +155,45 @@ export default {
   },
   data() {
     return {
+      fechaIni:'',
+      fechaFin:'',
+      estado:null,
+      pagina: null,
+
+      // Listado de turnos
+      datatable: {
+        filter: "",
+        total: 18,
+        per_page: 9,
+        page: 1,
+        last_page: 2,
+        columns: [
+          {
+            label: "fecha",
+            field: "fecha",
+            align: "left",
+            sortable: true,
+            headerClass: "text-left",
+          },
+          {
+            label: "Novedades",
+            field: "novedades",
+            align: "left",            
+            headerClass: "text-left",
+            
+          },
+          {
+            label: "Estado de novedad",
+            field: "estado_novedades",
+            align: "right",            
+            headerClass: "text-right",
+            component: EstadoNovedad
+          }
+        ],
+        rows: [],
+      },
+
       selected: [], // Must be an array reference!
-      opciones: [
-        { text: 'Orange', value: 'orange' },
-        { text: 'Apple', value: 'apple' },
-        { text: 'Pineapple', value: 'pineapple' },
-        { text: 'Grape', value: 'grape' }
-      ],
       checked: false, 
       text: '',
       serverPath: serverConfig.permisosURL,
@@ -145,385 +207,97 @@ export default {
         class: "", //is-invalid
         message: "",
       },
-      startHour: null,
-      endHour: null,
-      bp: '',
-      msjModal: '',
-      flagPath: 0,
-      unDiaPermiso: '',
-      fechaIni: null,
-      fechaFin: '',
-      motivoPermiso: '',
-      ciudadActividad: '',
-      country: {//47
-        code: 'ALB',
-        id: 2,
-        name: 'ALBANIA'
-      },
-      colaboradores: [null],
-      colaborador: [],
-      approversName:[],
-      bpsNames:[],
-      bpName:'',   
-      horaIda: '6am',
-      horaRegreso: '6pm',
-      ticket: false,
-      type: 'Nacional',
-      viaticos: false,
-      infoAdicional: null,
-      trabajadores: [],
-      aprobadores: [],
-      approverSel: [],
-      societyHour: false,
-      availabilityTkts: true,
-      nationalDays: 0,
-      internationalDays: 0,
-      minDate: new Date(),
-      dayBusiness: true,
-      //inputs: 1,
-      society: {
-        id: 0,
-        name: ''
-      },
-      site: '',
     };
   },
-  beforeMount() {
-    //this.actGetAvailability().then(() =>{
-      this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{            
-        let date = new Date();
-        if(date.getDay() == 6 || date.getDay() == 0 || response.message == true){              
-          this.dayBusiness=false;
-        }
-        
-        if(/*this.availability.licenses === true &&*/ this.dayBusiness === true){
 
-          this.availabilityTkts = this.availability.tickets;
-
-          this.actGetSettings().then(() =>{
-            this.nationalDays = this.settings.data.national_tickets_days;
-            this.internationalDays = this.settings.data.international_tickets_days;
-          });         
-
-          this.actGetBP().then(() =>{
-            this.bps.data.forEach(x => this.bpsNames.push(x.name))
-          });
-          this.actGetSocieties();
-          this.actGetCities();
-          this.actGetStates();
-          this.actGetCountries();
-        }
-        else{
-          this.flagPath = 1;
-          this.$refs['my-modal-availability'].show();
-        }
+  watch: {
+    pagina: function(pagina){
+      let data = [];
+      data = {
+        'range_init': this.fechaIni,
+        'range_end': this.fechaFin,
+        'status': this.estado,
+        'page': pagina,
+        'filter': this.datatable.filter
+      };
+      
+      this.actGetTurnos(data).then((response) =>{
+        this.actualizarTabla(response);
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
       });
+    }
+  },
 
-    /*}).catch((response) => {
-      this.error.flag = true;
-      this.error.class = "is-invalid";
-      this.error.message = "No se pudo conectar al servicio: "+response;
-    });*/
+  beforeMount() {
+    // Obtener el listado de turnos
+    let data = {
+      "fecha_inicio": this.fechaIni,
+      "fecha_fin": this.fechaFin,
+      "estado": this.estado
+    }
+    this.actGetTurnos(data).then((response) =>{
+      this.actualizarTabla(response);
+    });
   },
   computed: {    
-    ...mapState("modCore", ["user", "userData"]),
-    ...mapState("modRequest",[
-      "bps",
-      "workers",
-      "loading",
-      "availability",
-      "societiesHours",
-      "settings",
-      "cities",
-      "countries",
-      "states",
-      "societies",
-      "allSites"
-      ]),
-
-    fechaFin2: function() {      
-      return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
-    },
-
-    ciudadActividad2: function() {      
-      return (this.type=='Nacional') ? this.ciudadActividad.name : this.ciudadActividad+", "+this.country.name;
-    },
-
-    diffDate: function(){
-      let currentDay = new Date();
-      let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },
-
-    /*inputs: function(){
-      //var cont=0;
-      for(let i=0; i<this.colaboradores.length; i++){
-        if(this.colaboradores[i] == null){
-          const index = this.colaboradores.indexOf(i);
-          if (index > -1) {
-            this.colaboradores.splice(index, 1);
-          }
-        }
-      }
-      return this.colaboradores;
-    },*/
+    ...mapState("modCore", [
+      "user", "userData"
+    ]),
+    ...mapState("modTipshiftReportHistory", [
+      "turnos", "loading"
+    ]),
   }, 
   
   methods:{
     ...mapActions("modRequest", [
-      "actSaveRequest",
-      "actGetBP",
-      "actGetWorkers",
-      "actGetAvailability",
-      "actGetSocietiesInfo",
-      "actGetSocieties",
       "actGetSettings",
-      "actGetCities",
-      "actGetStates",
-      "actGetCountries",
-      "actCheckHoliday",
-      "actGetAllSitesBP"
     ]),
 
-    confirmar_reporte(){
-      this.$bvModal.show('modal-scoped');
+    ...mapActions("modTipshiftReportHistory",[
+      "actGetTurnos"
+    ]),
+
+    verRegistro(row){
+      this.$router.push('/tipsreporthistory/'+row.id)
     },
 
-    async SendRequest() {
+    actualizarTabla(response){
+      this.datatable.rows = response.data.data;
+      this.datatable.last_page = response.data.last_page;
+      this.datatable.per_page = response.data.per_page;
+      this.datatable.total = response.data.total;
+    },
 
-      this.validateSel(); // Controla que los aprobadores correspondan a cada colaborador.
+    getFilterAdv(page = 1){
+      let data = [];
+      data = {
+        'type': this.oneDay,
+        'fecha_inicio': this.fechaIni,
+        'fecha_fin': this.fechaFin,
+        'estado': this.estado,
+        'page': page,
+        'filter': this.datatable.filter
+      };
 
-      // Elimina null del listado de colaboradores.
-      var colaboradoresTmp = this.colaboradores;
-      this.colaboradores = colaboradoresTmp.filter(function(x) {
-            return x !== null;
-          });
-
-      if(this.unDiaPermiso == true){
-        if(!this.startHour){
-          this.showModal('Debe seleccionar una hora de inicio.',0);
-          return false;
-        }
-        if(!this.endHour){
-          this.showModal('Debe seleccionar una hora de fin.',0);
-          return false;
-        }
-        if(this.endHour < this.endHour){
-          this.showModal('La hora fin no puede ser menor a la hora de inicio.',0);
-          return false;
-        }
-      }
-
-      this.fechaFin = (this.unDiaPermiso == true) ? this.fechaIni : this.fechaFin;
+      console.log(page, data);
       
-      if(this.fechaIni <= this.fechaFin){
-        if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 /*&& this.infoAdicional*/){
-          let data = null;
-          let information = [];
-          this.error.flag = false;
-          this.error.class = "";
-
-          // Elimina valores undefined del array
-          var approverSel2 = this.approverSel.filter(function(x) {
-            return x !== undefined;
-          });
-          //alert(JSON.stringify(approverSel2));
-          //Valida que todos los colaboradores tengan seleccionado un Aprobador
-          if(approverSel2.length >= this.colaboradores.length){
-
-            let horaini = (this.startHour) ? this.startHour.split(':') : null;
-            let horafin = (this.endHour) ? this.endHour.split(':') : null; 
-
-            for(let i=0; i<this.colaboradores.length; i++){
-              if(information.findIndex(x => x.sharp_id === this.colaboradores[i].sharp_id) === -1){ //Valida que no hayan colaboradores repetidos                
-                information.push({
-                  "sharp_id" : this.colaboradores[i].sharp_id,
-                  "type" : this.type,
-                  "approver_id" : approverSel2[i].id,
-                  "destination_country_id": (this.type=='Nacional') ? '47' : this.country.id,
-                  "destination_department_id": (this.type=='Nacional') ? this.ciudadActividad.department_id : '100',
-                  "destination_city_name" : this.ciudadActividad2,
-                  "departureTime" : this.horaIda,
-                  "returnTime" : this.horaRegreso,
-                  "viaticReminder" : this.viaticos
-                })
-              }
-            }
-            data = {
-                    'society_id': this.society.id,
-                    'businessPartner_id': this.bp.id,
-                    'startDate': this.fechaIni,
-                    'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
-                    'startHour': (horaini) ? horaini[0]+':'+horaini[1] : null,
-                    'endHour': (horafin) ? horafin[0]+':'+horafin[1] : null,
-                    'reason': this.motivoPermiso,
-                    'additionalInfo': this.infoAdicional, // != null) ? this.infoAdicional : 'info',
-                    "tickets" : this.ticket,
-                    'information': information
-                  };
-            //alert(JSON.stringify(data));
-            let response = await this.actSaveRequest(data);
-            if (response.message == true) {            
-              this.showModal('La solicitud se envio con exito!',1);
-            }     
-            else{
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "Los datos no se guardaron correctamente: "+JSON.stringify(response);        
-            }
-          }
-          else{
-            this.showModal('Debe seleccionar todos los aprobadores.',0);
-          }
-        }            
-        else{
-          this.showModal('Existen campos sin diligenciar (FECHAS, COLABORADORES',0);
-        }
-      }  
-      else{
-        this.showModal('La fecha Inicial no puede ser menor a la fecha Final.',0);
-      }
-    },
-
-    validateElement(){
-      //alert(JSON.stringify(e));
-      for(let i=0; i<this.colaboradores.length; i++){
-        if(this.colaboradores[i] == null){
-          //const index = this.colaboradores.indexOf(i);
-          //if (index > -1) {
-            this.colaboradores.splice(i, 1);
-          //}
-        }
-      }
-    },
-
-    unDiaPermisoF(){
-      //alert(this.unDiaPermiso);
-      this.fechaFin = (this.unDiaPermiso === true) ? this.fechaIni : this.fechaFin;
-    },
-
-    loadApprovers(data){
-      //alert(JSON.stringify(data[data.length-1].sharp_id));      
-      this.actApproverSggsted(data[data.length-1].sharp_id).then(() =>{
-        this.colaboradores[data.length-1]['approvers'] = this.approvers.data;
-      }).catch((response) => {
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "No se pudo conectar al servicio: "+response;
-            });
-
-    },
-
-    setBp(){
-      this.bps.data.forEach(x => {
-        if(x.name === this.bpName){
-          this.bp = {
-            id: x.id,
-            text: x.name,
-            sharp_id: x.sharp_id,
-            city: x.site.city.name,
-            society: x.society.name,
-            society_id:x.society_id} 
-        }
+      this.actGetTurnos(data).then((response) =>{
+        this.datatable.rows = response.data.data;
       })
-      this.bpInfo()
-    },
-
-    bpInfo(){
-      var data = [];
-      this.colaboradores = [null];
-      this.approverSel = [];
-      this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
-        this.societyHour = this.societiesHours.message;
-      });
-      data[0] = this.user.labor_union_admin_id;
-      data[1] = this.bp.society_id;
-      data[2] = this.bp.id;
-
-      this.actGetWorkers(data).then(() =>{
-        this.workers.approvers.forEach(x => this.approversName.push(x.name))
-      });
-
-      this.society = {
-        name:this.bp.society,
-        id:this.bp.society_id
-      }
-    },
-
-    SocietiesInfo(){
-      var data = [];
-      this.colaboradores = [null];
-      this.approverSel = [];
-
-      this.actGetAvailability(this.society.id).then(() =>{
-          if(this.availability.licenses === true){
-            //this.actGetAllSitesBP(this.bp.id);
-            this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
-                        this.societyHour = this.societiesHours.message;
-                      });
-            data[0] = this.user.labor_union_admin_id;
-            data[1] = this.society.id;
-            data[2] = this.bp.id;
-
-            this.actGetWorkers(data);
-
-            this.bp.society = this.society.name
-          }
-          else{
-            this.flagPath = 0;
-            this.$refs['my-modal-society'].show();
-          }
-      });
-
-    },
-
-    validateSel(){
-      this.colaboradores.forEach((worker,i) => {
-        if(worker == null){
-          this.approverSel[i] = undefined;
-        }
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
       });
     },
 
-    cleanCity(){
-      this.ciudadActividad = '';
+    getFilterEstado(a,b){
+      console.log(a,b);
     },
-
-    formatDate(date) {
-      var d = new Date(date),
-      month = '' + (d.getMonth() + 1),
-      day = '' + d.getDate(),
-      year = d.getFullYear();
-
-      if (month.length < 2) 
-        month = '0' + month;
-      if (day.length < 2) 
-        day = '0' + day;
-      return [year, month, day].join('-');
-    },
-
-    showModal(msj,flag) {
-        this.msjModal = msj;
-        this.flagPath = flag;
-        this.$refs['my-modal'].show()
-      },
-
-    hideModal() {
-        this.$refs['my-modal'].hide()
-        if(this.flagPath == 1){
-          this.$router.push({ path: '/solicitudes' });
-        }
-     },
-
-     hideModalAvailability(){
-       this.$router.push({ path: '/solicitudes' });
-     },
-
-     hideModalSociety(){
-       this.society = [];
-       this.$refs['my-modal-society'].hide();
-     }
 
   }  
 };
@@ -532,6 +306,12 @@ export default {
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-request {
+  .table tbody tr td {
+    font-size: 10px;
+    color: #454545;
+  }
+  
+  
   .title-3 {
         font-size: 24px;
         font-weight: bold;
@@ -623,7 +403,7 @@ export default {
     font-weight: 600;
     font-size: 10px;
     line-height: 15px;
-    color: #979494;
+    //color: #979494;
     text-align: center !important;  
   } 
   .p3 {
@@ -667,20 +447,11 @@ export default {
   .centerImg1 {
     width: 16px;
     height: 16px;
-    //position: absolute;
-    //left: 50%;
     top: 100%; 
-    //margin-left: -8px;
-    //margin-top: 8px;
     float: right;
-    //clear: right;
   }
   .mycheck 
   { 
-    /*vertical-align: middle;
-    position: relative;
-    bottom: 1px;
-    border-radius: 20%;*/
     width: 1.3em;
     height: 1.3em;
     
@@ -688,8 +459,6 @@ export default {
     vertical-align: middle;
     border: 1px solid #ddd;
     -webkit-appearance: none;
-    //outline: none;
-    //cursor: pointer;
   }
 
   .mycheck:checked {
@@ -837,6 +606,217 @@ export default {
 
   .card-header{
     background-color: none !important;
+  }
+
+  .cont-search {
+      label {
+        font-size: 11px;
+        color: #454545;
+      }
+      .cont-input {
+        background: #1c3a4e;
+        border-radius: 4px;
+        padding: 1px;
+        width: fit-content;
+        float: left;
+
+        .input-text {
+          padding: 8px;
+          min-width: 160px;
+          border-radius: 4px;
+          font-style: italic;
+          font-weight: 300;
+          font-size: 12px;
+          color: #bbbbbb;
+          border: 0 none;
+          &:focus {
+            outline: none;
+          }
+        }
+        button {
+          background: transparent;
+          border: 0 none;
+          color: #ffffff;
+        }
+
+        @media (min-width: 768px) {
+          float: right;
+        }
+      }
+    }
+    a:hover, a:focus, a:active {
+      text-decoration: none;
+      color: inherit;
+    }
+    .button1 {
+      font-family: "Open Sans";
+      background: #E9ECEE;
+      color: #1C3A4E;
+      font-weight: bold;
+      //border-radius: 50px;
+      height: 32px;
+      font-size: 14px;
+      text-align: left !important;   
+      padding-left: 5%;
+      padding-right: 5%;
+      outline: none;
+      border: none;
+      &:hover {
+        background: darken(#cddce6, 5);
+        border: none;
+      }
+    }
+    .div1 {
+      border: 0px solid black;
+      margin-top: 0px;
+      margin-bottom: 0px;
+      margin-right: 40px;
+      margin-left: 40px;    
+    }
+    .tabla1{  
+      border-radius: 5px;
+      border: 3px solid #E9ECEE;
+      border-color: #E9ECEE;  
+      background: #E9ECEE;
+      -moz-border-radius: 6px;
+      border-collapse: separate;
+      border-spacing: 0px;    
+      padding-left: 5%;
+      align-self: left;
+    }
+    .td1 {
+      color: #1C3A4E;
+      font-family: "Open Sans";
+      font-weight: bold;
+      font-size: 16px;
+      line-height: 19px;
+      padding-left: 0%;
+      padding-right: 3%;
+      text-align: left;
+    }
+    .td2 {
+      background: #E9ECEE;
+      color: #1C3A4E;
+      font-family: "Open Sans";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 13px;
+      line-height: 14px;
+      text-align: left;
+      padding-left: 4%;
+      padding-right: 4%;
+    }
+    .td3 {
+      background: #ffffff;
+      color: #1C3A4E;
+      font-family: "Open Sans";
+      font-weight: normal;
+      font-style: normal;
+      font-size: 13px;
+      line-height: 40px;
+      //width: 50px;
+      text-align: left;
+      padding-left: 4%;
+      padding-right: 4%;
+    }
+    .td4 {
+      background: #1C3A4E;
+      color: #ffffff;
+      font-family: "Open Sans";
+      //font-weight: bold;
+      font-size: 12px;
+      line-height: 25px;
+      padding-left: 1%;
+      padding-right: 1%;
+      width: 100px;
+      text-align: left;
+    }
+    .p2 {
+      font-family: "Open Sans";
+      font-style: normal;
+      //font-weight: 600;
+      font-size: 14px;
+      line-height: 15px;
+      //color: #454545;
+      text-align: left !important;
+      
+    }
+    .collapsed > .when-opened,
+        :not(.collapsed) > .when-closed {
+            display: none;
+        }
+    .centerImg1 {
+      width: 16px;
+      height: 16px;
+      top: 100%; 
+      float: right;
+    }
+    .leftImg1 {
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+    }
+    /* Center the loader */
+    #loader {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      width: 150px;
+      height: 150px;
+      margin: 85px 0 0 -75px;
+      border: 16px solid #f3f3f3;
+      border-radius: 50%;
+      border-top: 16px solid #3498db;
+      width: 120px;
+      height: 120px;
+      -webkit-animation: spin 2s linear infinite;
+      animation: spin 2s linear infinite;
+    }
+
+    @-webkit-keyframes spin {
+      0% { -webkit-transform: rotate(0deg); }
+      100% { -webkit-transform: rotate(360deg); }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Add animation to "page content" */
+    .animate-bottom {
+      position: relative;
+      -webkit-animation-name: animatebottom;
+      -webkit-animation-duration: 1s;
+      animation-name: animatebottom;
+      animation-duration: 1s
+    }
+
+    @-webkit-keyframes animatebottom {
+      from { bottom:-100px; opacity:0 } 
+      to { bottom:0px; opacity:1 }
+    }
+
+    @keyframes animatebottom { 
+      from{ bottom:-100px; opacity:0 } 
+      to{ bottom:0; opacity:1 }
+    }
+
+    #myDiv {
+      display: none;
+      text-align: center;
+    }
+    .mycheck 
+    { 
+      vertical-align: middle;
+      position: relative;
+      bottom: 1px;
+    }
+    @media only screen and (max-width: 600px) {
+    .td2 {
+      width: 33%;
+    }
   }
 }
 </style>

@@ -1,95 +1,98 @@
 <template>
-  <div id="page-request" class="d-flex">
+  <div id="page-tips-shift" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
 
       <HeadingUser />
-      <div class="page-request py-3">
-        <div>          
-          <b-modal 
-            ref="my-modal-availability" 
-            hide-footer 
-            centered 
-            title="Atención al mensaje:"
-            no-close-on-backdrop
-            @hidden="hideModalAvailability">            
-            <div v-if="dayBusiness == false" class="d-block text-center">
-              <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
-            </div>
-            <b-button class="mt-3" variant="outline-danger"
-              block
-              @click="hideModalAvailability">
-                Aceptar
-            </b-button>
-          </b-modal>
-
-          <b-modal
-            ref="my-modal-society"
-            hide-footer
-            centered
-            title="Atención al mensaje:"
-            no-close-on-backdrop
-            @hidden="hideModalSociety">
-            <div class="d-block text-center">
-              <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación para esta Sociedad.</b></h3>
-              <i>Por favor contacte al administrador de Virtual Partner</i>
-            </div>
-            <b-button class="mt-3" variant="outline-danger"
-              block 
-              @click="hideModalSociety">
-                Aceptar
-            </b-button>
-          </b-modal>
-
-        </div>
+      <div class="page-tips-shift py-3">
         <div class="container">
-          <p class="title-4 mb-4 ml-4"><b>Tienes pendiente por hacer tu reporte de turnos</b></p>
+          <p class="title-4 mb-4 ml-4"><span class="titulo-pagina">Gestiona aquí tu reporte de turnos</span></p>
           <div class="row">
-            <div class="col-md-7">
 
-
-            <div class="table-responsive">
-              <datatable
-                :columns="datatableDP.columns"
-                :data="this.tipshift"
-                class="table table-hover"              
-              >
-              </datatable>
-            </div>
-
-              <div class="card">
+            <div class="col-md-8">
+              <div class="card mb-4 card-personalizada">
+                <div class="card-header card-header-left">
+                  <span class="card-left-titulo">Reporte de turnos</span>
+                </div>
+                <div class="card-body">
+                  <div class="col-6">
+                    <div class="input-group text-buscar mt-4 mb-4">
+                      <div class="input-group-prepend">
+                        <span class="icon icon-search1"></span>
+                      </div>
+                      <input 
+                        type="search" 
+                        placeholder="Aún no has buscado ningún empleado" 
+                        aria-label="Aún no has buscado ningún empleado" 
+                        autocomplete="off" 
+                        class="form-control"
+                        v-model="searchTips"
+                      >
+                    </div>
+                  </div>
+                  <div class="ml-4 mt-2 mb-1 mr-1">
+                    <datatable
+                      :columns="datatableDP.columns"
+                      :data="this.filteredTipshift"
+                      class="table table-hover table-borderless rounded-circle"              
+                    >
+                      <template scope="{ row, columns }">
+                        <tr :class="[(row.selected)?'selection-table':'']" v-on:click="seleccionarRow(row,!row.selected)">
+                            <template>
+                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
+                            </template>
+                        </tr>
+                      </template>
+                    </datatable>
+                  </div>
+                </div>
+              </div>
+              <div class="card card-personalizada mb-4">
                 <div class="row">
                   <div class="col-md-8 mb-3 mt-3 ml-3">
                     <b-form-checkbox v-model="checkedNovedad" name="check-button" switch size="lg" @change="emitChecked">
-                      ¿Tienes por hacer un reporte de novedad de nómina?
+                      ¿Tienes alguna novedad de nómina por reportar?
                     </b-form-checkbox>
                   </div>
                   <div class="col-md-3 text-center mb-3 mt-3">
-                    <b>ver información</b>
+                    <div class="text-novedad-info">
+                      Ver información 
+                      <span class="icon icon-info ml-2 mt-1"></span>
+                    </div>
                   </div>
                 </div>   
               </div>
             </div>
-            <div class="col-md-5">
-              <div class="card">
+
+            <div class="col-md-4">
+              <div class="row">
+                <div class="col-12 mb-4">
+                  <img class="img-fluid" alt="Responsive image" src="@/assets/images/tipshift/desktop.png" />
+                  <span class="reloj-letras">
+                      {{ timestamp  }}
+                  </span>
+                </div>
+              </div>
+              <div class="card card-personalizada">
                 <div class="card-header">
-                  <b>Lista de seleccionados:</b>
+                  <b class="card-header-text">Empleados seleccionados</b>
                 </div>
                 <div class="card-body">
-                  <!--<h5 class="card-title">
-                    <em>Aún no has seleccionado ningún empleado.</em>
-                  </h5>-->
-                  <div class="col-md-12">
+                  <h5 class="card-title" v-if="this.algunSeleccionado">
+                    <em class="ml-3">Aún no has seleccionado ningún empleado.</em>
+                  </h5>
+                  <div class="col-md-12" style="padding: 0;">
                     <ul class="text-left list-group list-group-flush">
                       <div v-for="row in tipshift" :key="row.id">
-                        <li v-if="row.selected">
-                          <div class="badge badge-dark bg-secondary">
-                              <div class="d-flex align-items-left justify-content-between">
-                                  <span class="pr-1 elipsisNombre">{{row.nombre}}</span>
-                                  <span class="elipsisCargo"> - {{row.cargo}}</span>
-                                  <a v-on:click="seleccionarRow(row,false)">
-                                    <i class="icon icon-users "><em><u> Eliminar</u></em></i>
-                                  </a>
+                        <li v-if="row.selected" class="text-left">
+                          <div class="badge">
+                              <div class="btn-group">
+                                  <span v-on:click="seleccionarRow(row,false)" class="chips">
+                                    <span class="icon icon-cross iconClose mr-1"></span>
+                                    <span class="textClose ml-1">Quitar</span>
+                                  </span>
+                                  <h6 class="card-text-name" v-b-tooltip.hover v-bind:title="row.nombre">{{ row.nombre | capitalize }}</h6>
+                                  <h6 class="card-text-cargo" v-b-tooltip.hover v-bind:title="row.cargo"> | {{ row.cargo | capitalize }}</h6>
                               </div>
                           </div>
                         </li>
@@ -99,93 +102,115 @@
                 </div>
               </div>
             </div>
+
           </div>
-          <hr>
-          <div class="row">  
+          
+          <div class="row">
             <div class="col-md-12" v-if="checkedNovedad">
-              <h4> Seleccionar tipo de nómina a reportar</h4>
-            </div>
-
-            <div class="col-md-12" v-if="checkedNovedad">
-              <b-card no-body>
-                <b-tabs pills card vertical nav-wrapper-class="w-25">
-                  <b-tab title="Reemplazos" class="text-center" active>
-                    <b-card-text>
-                      <div class="card">
-                        <div class="card-header text-left">
-                          <b>Persona que realiza el reemplazo</b>
-                        </div>
-                        <div class="card-body mb-4">
-                          <div>
-                            <b-input-group
-                              class="mb-3"
+              <h4> Seleccionar tipo de nómina a reportar:</h4>
+              <b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
+                <b-tab class="text-center" active>
+                  <template #title>
+                    <div class="tab-title-content">
+                      <ul class="tab-title-muted-ul">
+                        <li>Reemplazos</li>
+                        <li class="tab-title-muted" v-if="novedades.length > 0">{{ novedades.length }} novedades</li>
+                      </ul> 
+                      <span class="icon icon-ctrl-r tab-title-r"></span>
+                    </div>                    
+                  </template>
+                  <b-card-text>
+                    <div class="card card-personalizada">
+                      <div class="card-header text-left card-header-novedad">
+                        <b>Persona que realiza el reemplazo</b>
+                      </div>
+                      <div class="card-body ml-3">
+                        <div class="row">
+                          <div class="mt-3 mb-4 col-6">
+                            <vue-bootstrap-typeahead
+                              class="typehead typehead-n-border typehead-relative text-buscar"
+                              v-model="buscarNovedad"
+                              :data="listAutocompleteNovedad"
+                              :serializer="item => item.name"
+                              @hit="colaboradorSeleccionado = $event"
+                              placeholder="Aún no has buscado ningún empleado"
                             >
-                              <b-form-input list="my-list-id" type="search" v-model="buscarNovedad"></b-form-input>
-                              <b-input-group-append>
-                                <b-button size="sm" text="Button" variant="outline-secondary">
-                                  <span class="icon icon-search"></span>
-                                  </b-button>
-                              </b-input-group-append>
-                              <datalist id="my-list-id">
-                                <option>Manual Option</option>
-                                <option v-for="size in sizes" :key="size">{{ size }}</option>
-                              </datalist>
-                            </b-input-group>
+                              <!-- Append a button -->
+                              <template slot="prepend">
+                                <span class="icon icon-search1"></span>
+                              </template>
+                            </vue-bootstrap-typeahead>
                           </div>
-                          <p>{{ buscadorNovedad }}</p>
-
-                          <table class="table table-hover">
-                            <thead class="table-light">
-                              <tr>
-                                <th scope="col">Nombres y apellidos</th>
-                                <th scope="col">Cédula</th>
-                                <th scope="col">Cargo</th>
-                                <th scope="col">Punto de venta</th>
-                              </tr>
-                            </thead>
-                              <tbody>
-                                <tr for="check1">
-                                  <td>Luis Fernando Ortiz</td>
-                                  <td>321654987</td>
-                                  <td>Mesera <span class="icon icon-layout-edit success"></span></td>
-                                  <td>Andino</td>
-                                </tr>
-                              </tbody>
-                          </table>
-                          <h5 class="card-title"><em>Aún no has seleccionado ningún empleado.</em></h5>
-                          <p class="card-text"></p>
+                          <div class="col-6 mt-3" v-if="this.novedades.length == 0">
+                              <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                          </div>
                         </div>
-                        <div class="card-header text-left mt-4">
-                          <b>Cuentanos a cerca de la novedad</b>
-                        </div>
-                        <div class="card-body">
-                          <b-form-textarea
-                            id="textarea"
-                            v-model="text"
-                            placeholder="Descripción de la novedad..."
-                            rows="3"
-                            max-rows="6"
-                          ></b-form-textarea>
+                        <div class="table-responsive">
+                          <datatable
+                            :columns="datatableNovedad.columns"
+                            :data="this.novedades"
+                            class="table table-hover table-borderless rounded-circle"              
+                          >
+                          </datatable>
                         </div>
                       </div>
-                    </b-card-text>
-                  </b-tab>
-                  <b-tab title="Rotativos" disabled><b-card-text></b-card-text></b-tab>
-                  <b-tab title="Nomina" disabled><b-card-text></b-card-text></b-tab>
-                </b-tabs>
-              </b-card>
+                      <div class="card-body">
+                        <div class="text-left ml-4 text-novedad-descripcion">
+                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                        </div>
+                        <b-form-group
+                          label="Descripción de la novedad"
+                          label-for="textarea"
+                          class="mb-0 label-textarea"
+                        >
+                          <b-form-textarea
+                            id="textarea"
+                            v-model="descripcion"
+                            class="ml-4 textarea-novedad"
+                          ></b-form-textarea>
+                        </b-form-group>
+                      </div>
+                    </div>
+                  </b-card-text>
+                </b-tab>
+                <b-tab>
+                  <template #title>
+                    <div class="tab-title-content">
+                      <ul class="tab-title-muted-ul">
+                        <li>Rotativos</li>
+                        <li class="tab-title-muted" v-if="novedades.length > 0">{{ novedades.length }} novedades</li>
+                      </ul> 
+                      <span class="icon icon-ctrl-r tab-title-r"></span>
+                    </div>                    
+                  </template>
+                  <b-card-text></b-card-text>
+                </b-tab>
+                <b-tab>
+                  <template #title>
+                    <div class="tab-title-content">
+                      <ul class="tab-title-muted-ul">
+                        <li>Editar puntaje</li>
+                      </ul> 
+                      <span class="icon icon-ctrl-r tab-title-r"></span>
+                    </div>                    
+                  </template>
+                  <b-card-text></b-card-text>
+                </b-tab>
+              </b-tabs>
             </div>
 
             <div class="col-md-12 mt-3 text-center">
-                <b-button variant="success" pill v-on:click="confirmar_reporte" size="lg">Confirmar reporte</b-button>
+                <b-button variant="success" pill v-on:click="confirmar_reporte" size="lg">
+                  Confirmar reporte <span class="icon icon-checkmark"></span>
+                </b-button>
             </div>
 
             <b-modal id="modal-scoped" centered>
               <template>
                 <div class="col-12 text-center">
-                  <h1 class="display-1"><span class="icon icon-layout-edit"></span></h1>
-                  <h3><b>¡Tu reporte se ha realizado exitosamente!</b></h3>
-                  <p>¡No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona!</p>
+                  <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
+                  <h3><b>{{modal_title}}</b></h3>
+                  <p>{{modal_msg}}</p>
                 </div>
               </template>
               
@@ -203,8 +228,7 @@
       <!-- .layout-content -->
       </div>
     </div>
-  </div>
-  
+  </div>  
   <!-- #page-request -->
 </template>
 
@@ -214,8 +238,11 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import SelectRow from "@/components/datatables/SelectRow.vue";
 import SelectAll from "@/components/datatables/SelectAll.vue";
+import EditField from "@/components/datatables/EditField.vue";
+import EditFieldDelete from "@/components/datatables/EditFieldDelete.vue";
+//import moment from 'moment';
 
-import { mapActions, mapState, mapGetters } from "vuex";
+import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -226,10 +253,22 @@ export default {
   },
   data() {
     return {
-      sizes: ['Small', 'Medium', 'Large', 'Extra Large'],
-      buscarNovedad: this.buscadorNovedad,
-      checkedNovedad: false, 
-      text: '',
+      // Autocomplete novedades
+      buscarNovedad: '',
+      colaboradorSeleccionado: null,
+      novedadColaboradores: [],
+
+      timestamp: this.$moment().format("LL"),
+
+      // Modal
+      modal_title: '¡Tu reporte se ha realizado exitosamente!',
+      modal_msg: '¡No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona!',
+      modal_class: 'icon icon-success text-success',
+
+      // response guardado
+      response: [],
+      checkedNovedad: this.tieneNovedad, 
+      descripcion: '',
       serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
@@ -243,7 +282,7 @@ export default {
       },
       dayBusiness: true,
       selected: false,
-      // Datatable 
+      // Datatable  reporte de turnos
       datatableDP: {
         total: 18,
         filter: "",
@@ -254,7 +293,7 @@ export default {
           { 
             label: '', 
             align: "left", 
-            headerClass: "theading text-left", 
+            headerClass: "text-left", 
             sortable: false,
             component: SelectRow, 
             headerComponent: SelectAll 
@@ -263,45 +302,107 @@ export default {
             label: "Nombres y apellidos",
             field: "nombre",
             align: "left",
-            headerClass: "theading",
+            headerClass: "text-left",
           },
           {
             label: "Cargo",
             field: "cargo",
             align: "left",
-            headerClass: "theading",
+            headerClass: "text-left",
           }
         ],
         rows: [],      
       },
+
+      // Datatable novedades
+      datatableNovedad: {
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          {
+            label: "Nombres y apellidos",
+            field: "name",
+            align: "right",
+            component: EditFieldDelete, 
+            headerClass: "text-right",
+          },
+          {
+            label: "Cédula",
+            field: "cc",
+            align: "right",
+            headerClass: "text-right",
+          },
+          {
+            label: "Cargo",
+            field: "position.name",
+            align: "left",
+            component: EditField, 
+            headerClass: "text-left",
+          }
+          ,
+          {
+            label: "Punto de venta",
+            field: "site.name",
+            align: "left",
+            headerClass: "text-left",
+          }
+        ],
+        rows: [],      
+      },
+
       selected_rows: [],  
     };
   },
+  
   watch: {
+
     // Generar cambios para la novedad.
     tieneNovedad: function(newVal) {
       this.checkedNovedad = newVal;
     },
     // Obtener cambios en el buscador
     buscarNovedad: function(newVal) {
-      this.actSetBuscardorNovedad(newVal).then(() =>{
-        })
-        .catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message = "No se pudo seleccionar todos los registros: "+response;
+      // Buscar autocomplete
+      this.actGetNovedades(newVal).then(() =>{
+
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo seleccionar todos los registros: "+response;
       });
     },
-    buscadorNovedad: function(newVal){
-      // Buscar autocomplete
-      console.log(newVal);
-    }
-  },
-  updated(){
+    colaboradorSeleccionado:function(a){
+      // validar que no este repetido
+      console.log(a);
+      let nombre = a.name, 
+      cargo = (a.position == null)? '':a.position.name;
 
-  },
-  created: function(){
+      nombre = nombre.toString();
+      cargo = cargo.toString();
+
+      nombre = nombre.toLowerCase();
+      cargo = cargo.toLowerCase();
+
+      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1)
+      cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1)
+
+      a.name = nombre;
+      a.position == null ? {id:"",name:""} : a.position.name = cargo;
+      if(this.novedades.length == 0){
+        this.novedades.push(a);
+      }else{
+        let encontrado = null;
+        encontrado = this.novedades.find(row => row.id === a.id);
+        if(encontrado == null){
+            this.actPushTableNovedades(a);
+        }
+      }
       
+    },
   },
   beforeMount(){
     let data;
@@ -315,46 +416,78 @@ export default {
       this.error.message = "No se pudo conectar al servicio: error: "+response;
     });
   },
+  beforeDestroy (){
+    this.actGetTipshift([]);
+    this.actCheckedNovedad(false);
+    this.actGetNovedades('');
+    this.actSetTableNovedades([]);
+  },
   computed: {    
     ...mapState("modCore", ["user", "userData"]),
-    ...mapState("modRequest",[
-      "workers",
-      "loading",
-      "availability",
-      ]),
-      ...mapState("modTipshiftReport", 
-        [
-          "tipshift",
-          "selectAll", 
-          "tieneNovedad", 
-          "buscadorNovedad"
-        ]
-      ),
-      ...mapGetters('modTipshiftReport',["getAllSelected"])
+    ...mapState("modTipshiftReport", 
+      [
+        "tipshift",
+        "selectAll", 
+        "tieneNovedad", 
+        "buscadorNovedad",
+        "novedades",
+        "listAutocompleteNovedad",
+        "algunSeleccionado",
+        "loading",
+        "filterTipshift"
+      ]
+    ),
+    ...mapGetters('modTipshiftReport',[
+      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift"
+    ]),
 
+    ...mapMutations("modTipshiftReport",[
+      'SET_QUERY'
+    ]),
+
+    searchTips: {
+        get(){
+          return this.filterTipshift.query;
+        },
+        set(val){
+          this.actSetFilterTipshift(val);
+        }
+    }
+
+  }, 
+
+  mounted() {
+    this.$root.$on('bv::modal::hidden', (bvEvent) => {
+      if(bvEvent.componentId=='modal-scoped'){
+        if(this.response.status == 'success'){
+          this.$router.push('/tipsreporthistory/'+this.response.cierre.id)
+        }
+      }
+    })
+  },
+
+  filters: {
+    capitalize: function (value) {
+      if (!value) return ''
+      value = value.toString();
+      value = value.toLowerCase();
+      return value.charAt(0).toUpperCase() + value.slice(1)
+    }
   }, 
   
   methods:{
-    ...mapActions("modRequest", [
-      "actSaveRequest",
-      "actGetWorkers",
-      "actGetAvailability",
-    ]),
-    ...mapActions("modSettle", [     
-      "actGetRightPetition",
-      "actFilterRightPetition"
-    ]),
-    ...mapActions("modDemands", [
-      "actGetfilterAdv",
-    ]),
-
     ...mapActions("modTipshiftReport", [
       "actSaveTipshift",
       "actGetTipshift",
       "actGetSelectAll",
       "actSelectRow",
       "actCheckedNovedad",
-      'actSetBuscardorNovedad'
+      'actSetBuscardorNovedad',
+      "actGetNovedades",
+      "actPushTableNovedades",
+      "actSetTableNovedades",
+      "actSaveTurnosNovedades",
+      "actSetFilterTipshift",
     ]),
 
     emitChecked: function(){
@@ -383,8 +516,41 @@ export default {
       });
     },
 
+    // Confirmar y guardar reporte
     confirmar_reporte(){
-      this.$bvModal.show('modal-scoped');
+      let data = {};
+      let configData = {
+        type: 1,
+        description:this.descripcion,
+      };
+      let turnos_seleccionado = this.getAllSelected(true);
+      let novedades = this.getAllNovedades(configData);
+      if(turnos_seleccionado.length == 0){
+        this.modal_title = "¡Selecciona un turno!"
+        this.modal_msg = ""
+        this.modal_class = "icon icon-deny text-danger"
+      }
+
+      data = {
+          punto_venta_id: this.tipshift[0].pro_point_sale_id,
+          colaboradores: turnos_seleccionado,
+          novedadesNomina: novedades
+      };
+
+      this.actSaveTurnosNovedades(data).then((response) =>{
+        this.response = response;
+        this.$bvModal.show('modal-scoped');
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+
+        this.modal_title = "¡Error guardando los turnos!"
+        this.modal_msg = ""
+        this.modal_class = "icon icon-deny text-danger"
+        this.$bvModal.show('modal-scoped');
+      });      
     },
 
     showModal(msj,flag) {
@@ -409,13 +575,14 @@ export default {
        this.$refs['my-modal-society'].hide();
      }
 
-  }  
+  }, 
+
 };
 </script>
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-.page-request {
+.page-tips-shift {
   .title-3 {
         font-size: 24px;
         font-weight: bold;
@@ -545,20 +712,11 @@ export default {
   .centerImg1 {
     width: 16px;
     height: 16px;
-    //position: absolute;
-    //left: 50%;
     top: 100%; 
-    //margin-left: -8px;
-    //margin-top: 8px;
     float: right;
-    //clear: right;
   }
   .mycheck 
   { 
-    /*vertical-align: middle;
-    position: relative;
-    bottom: 1px;
-    border-radius: 20%;*/
     width: 1.3em;
     height: 1.3em;
     
@@ -566,8 +724,6 @@ export default {
     vertical-align: middle;
     border: 1px solid #ddd;
     -webkit-appearance: none;
-    //outline: none;
-    //cursor: pointer;
   }
 
   .mycheck:checked {
@@ -706,29 +862,525 @@ export default {
     text-align: center;
   }
 
-  .nav-item{
-    text-decoration-color: #1c6776 !important;
-    border-left-color:#1c6776 !important;
-    border-left-width: thick !important;
-    background-color: rgba(0, 0, 0, 0.03) !important;
-  }
-
   .card-header{
     background-color: none !important;
   }
 
-  .elipsisNombre{
-    width: 150px;
+  .chips{
+    /* Auto Layout */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    position: static;
+    width: 61px;
+    left: calc(50% - 61px/2 - 127.5px);
+    top: 0%;
+    bottom: 0%;
+    /* Alert / Error Bg */
+    background: #FEEFEF;
+    border-radius: 4px;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 16px;
+  }
+
+  .iconClose{
+    /* Alert/Error */
+    color: #DA1414;
+  }
+
+  .textClose{
+    position: static;
+    height: 16px;
+    left: 22px;
+    right: 4px;
+    top: calc(50% - 16px/2);
+    /* Placeholder */
+    font-family: Open Sans;
+    font-style: italic;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 16px;
+    display: flex;
+    align-items: center;
+    /* Alert/Error */
+    color: #DA1414;
+  }
+
+  .card-header{
+    background: #EDF9F0;
+    border-bottom: none;
+  }
+
+  .card-header-left{
+    /* Neutral / Gray blue light */
+    background: #F5F5F5;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    border-bottom: none;
+  }
+
+  .card-header-text{
+    /* Header Tablas */
+    font-family: Open Sans;
+    font-style: normal;
+
+    font-size: 16px;
+    /* identical to box height */
+    /* Alert/Succes */
+    color: #0C9E42;
+  }
+
+  .card-personalizada{
+    flex-direction: column;
+    background: #FFFFFF;
+    /* Neutral / Gray 3 */
+
+    border: 1px solid #DDDDDD;
+    box-sizing: border-box;
+    /* leve */
+    box-shadow: 0px 0px 6px rgba(110, 116, 134, 0.12);
+    border-radius: 8px;
+
+  }
+  .card-left{
+    /* Auto Layout */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 0px 16px;
+    /* Neutral / White */
+    background: #FFFFFF;
+    /* Neutral / Gray 3 */
+    border: 1px solid #DDDDDD;
+    box-sizing: border-box;
+    /* up extra */
+    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+    border-radius: 8px;
+  }
+
+  .card-text-name{
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    display: flex;
+    align-items: center;
+    /* Neutral / Gray 1 */
+    color: #454545;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 1;
+    margin: 0px 4px;
+
+    /* Elipsis nombre */
+    width: 120px;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
   }
 
-  .elipsisCargo{
-    width: 150px;
+  .card-body{
+    padding-top: 10px;
+    padding-left: 0px;
+    padding-bottom: 10px;
+  }
+
+  .card-text-cargo{
+    /* Body Tablas - Párrafo mediano */
+
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    display: flex;
+    align-items: center;
+    text-align: right;
+
+    /* Neutral / Gray 1 */
+
+    color: #454545;
+
+
+    /* Inside Auto Layout */
+
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+    margin: 0px 4px;
+
+    // Elipsis cargo
+    width: 100px;
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
   }
+
+  .titulo-pagina{
+    /* Subtítulos */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+    /* identical to box height */
+    /* Primary / 1 */
+    color: #1C3A4E;
+  }
+
+  .card-left-titulo{
+    /* Header Tablas */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    /* Primary / 1 */
+    color: #1C3A4E;
+  }
+
+  table {
+    //border-collapse: collapse;
+    border-radius: 8px !important;
+  }
+
+  thead > tr{
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0px;
+      /* Alert / Info Bg */
+      background: #EEF2FA;
+      flex: none;
+      order: 0;
+      align-self: stretch;
+      flex-grow: 0;
+      margin: 0px 0px;
+
+      /* Body Tablas - Párrafo mediano */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 14px;
+      line-height: 19px;
+      /* Neutral / Black */
+      color: #000000;
+  }
+
+  tbody > tr{
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    /* Neutral / Gray 1 */
+    color: #454545;
+  }
+
+  table > input {
+    border: 1px solid #AAAAAA;
+    box-sizing: border-box;
+    border-radius: 2px;
+    background: #269887;
+  }
+
+  .selection-table{
+    /* Neutral / Gray blue light */
+    background: #F5F5F5;
+    border-radius: 8px;
+  }
+
+  .custom-control-input:checked ~ .custom-control-label::before {
+      color: #fff;
+      border-color: #269887;
+      background-color: #269887;
+  }
+
+  .checkbox-blue:checked ~ .checkbox-blue::before {
+      color: #fff;
+      border-color: #269887;
+      background-color: #269887;
+  }
+
+  .btn{
+    background: #269887;
+    border: transparent;
+  }
+
+  .btn:hover{
+    background: #1C6776;
+    border: transparent;
+    padding-top: 0px;
+  }
+
+  .text-novedad-info{
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    /* identical to box height */
+    display: flex;
+    align-items: center;
+    text-align: center;
+    /* Primary / 3 */
+    color: #269887;
+  }
+
+  // Tabla de reemplazos, rotativos, editar puntaje
+  .tabs-novedades{
+    .col-auto{
+      background-color: transparent;
+    }
+    ul {
+      background-color: transparent;
+    }
+    .nav-item{
+      background-color: transparent;
+      border-bottom: 1px solid #E9ECEE;
+      width: 180px;
+      a{
+        color:black;
+      }
+    }
+
+    .nav-pills{
+      margin-left: 0px;
+      padding-left:0px;
+      margin-top: 10px;
+    }
+
+    .nav-link{
+      height: 80px;
+      margin-left: 0px;
+      padding-left: 0px;
+      background-color: transparent;
+      /* Botón */
+      font-family: Poppins;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      /* identical to box height */
+      letter-spacing: 0.02em;
+    }
+
+    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+        color: black;
+        background-color: white;
+        /* Neutral / Black */
+        color: #000000;
+    }
+
+    .page-tips-shift .tabs .nav-link {        
+      /* Botón */
+      font-family: Poppins;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      /* identical to box height */
+      letter-spacing: 0.02em;
+      /* Neutral / Black */
+      color: #000000;
+      background-color: white;
+    }
+
+    .tab-title-content{
+      height: 60px;
+      padding-left: 5px;
+      //border-left: 4px solid transparent;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-link.active > .tab-title-content{
+      border-left: 4px solid #269887;
+    }
+
+    .tab-title-muted-ul{
+      margin: 0px;
+      padding: 0px;
+    }
+
+    .tab-title-muted{
+      /* Body Semibold */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 19px;
+      /* Primary / 3 */
+      color: #269887;
+    }
+
+    .tab-title-r{
+      color: #269887;
+      //margin-top: 15px;
+      vertical-align: middle;
+    }
+
+    .tab-title-r-10{
+      color: #269887;
+      margin-top: 3px;
+      
+    }
+
+    .card-header-novedad{
+      /* Header Tablas */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      /* identical to box height */
+      color: #2f3d46;
+      background: #F5F5F5;
+    }
+
+    .text-novedad-descripcion{
+      /* Header Tablas */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      /* Neutral / Gray 1 */
+      color: #454545;
+    }
+
+    .text-novedad-buscar{
+      /* Body Tablas - Párrafo mediano */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      /* identical to box height */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Neutral / Gray 1 */
+      color: #454545;
+    }
+}
+
+.text-buscar{
+  background: #FFFFFF;
+  /* Neutral / Gray 3 */
+  border: 1px solid #DDDDDD;
+  box-sizing: border-box;
+  border-radius: 8px;
+
+  .input-group-prepend{
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-search1{
+    color: #DADADA;        
+  }
+
+  .icon-search1::before{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: center;
+  }
+  input{
+    height: 40px;
+    border:0px;
+    margin-left: -10px;
+  }
+
+  ::placeholder{
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    color: #AAAAAA;
+  }
+}
+
+.label-textarea{
+  margin-top:0px;
+}
+
+.label-textarea label{
+  width: 150px;
+  position: relative;
+  top: 20px; left: 30px;
+  margin-top: 0px;
+  border-radius: 1px;
+  background: white;
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  /* Neutral / Gray 2 */
+  color: #AAAAAA;
+  text-align: left;
+}
+
+.textarea-novedad{
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #454545;
+
+  background: #FFFFFF;
+  border: 1px solid #AAAAAA;
+  box-sizing: border-box;
+  border-radius: 8px;
+  width:98%;
+  height: 92px;
+  margin-top: 10px;
+  padding-top: 10px;
+  scroll-behavior: auto;
+
+  ::placeholder{
+    margin-top: 100px;
+  }
+}
+
+.reloj-letras{
+  position: absolute;
+  top: 31%;
+  left: 20%;
+
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  /* Neutral / White */
+  color: #FFFFFF;
+}
+
+.contenedor-quitar{
+  width: 100%;
+}
+  
+
+
+  
 }
 </style>

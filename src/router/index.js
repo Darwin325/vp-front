@@ -112,9 +112,10 @@ import Test from '../views/test.vue'
  import tipshiftReport from '../views/tipshiftReport/tipshiftReport.vue'
 
  /**
- * Request
+ * tipsreporthistory
  */
   import tipsreporthistory from '../views/tipsreporthistory/tipsreporthistory.vue'
+  import tipsreporthistorydetail from '../views/tipsreporthistory/tipsreporthistorydetail.vue'
  
 
 Vue.use(VueRouter)
@@ -403,7 +404,7 @@ const routes = [
       name: 'tipshiftReport',
       component: tipshiftReport
     },
-    /**
+  /**
   * ShiftReport
   */
      {
@@ -411,6 +412,14 @@ const routes = [
       name: 'tipsreporthistory',
       component: tipsreporthistory
     },
+  /**
+  * ShiftReport - Item
+  */
+   {
+    path: '/tipsreporthistory/:id',
+    name: 'tipsreporthistory_item',
+    component: tipsreporthistorydetail
+  }
 ]
 
 const router = new VueRouter({

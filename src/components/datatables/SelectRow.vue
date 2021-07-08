@@ -1,5 +1,5 @@
 <template>  
-  <input type="checkbox" v-model="row.selected" @change="emitSelected">
+  <input type="checkbox" class="ml-2" v-model="row.selected" @change="emitSelected">
 </template>
 
 <script>
@@ -28,19 +28,9 @@ export default {
       "actSelectRow"
     ]),
     
-
     emitSelected: function () {
-      //this.row.selected = this.selected;
-      console.log('emitSelected', this.row.selected, this.selected);
-      this.actSelectRow(this.row).then(() =>{
-        console.log(this.row);
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo seleccionar todos los registros: "+response;
-      });
-      }
+      this.actSelectRow(this.row);
+    }
   },
   updated: function () {
     

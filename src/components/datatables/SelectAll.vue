@@ -1,5 +1,5 @@
 <template>  
-  <input type="checkbox" v-model="selected" @change="emitSelection">
+  <input type="checkbox" class="ml-2 checkbox-blue" v-model="selected" @change="emitSelection">
 </template>
 
 <script>
@@ -54,5 +54,5 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-
+  
 </style>

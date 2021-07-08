@@ -96,7 +96,11 @@ const uri = {
 
   // Virtual Partner V 2.0
   getTipshiftReport: '/propinas/collaborator/index',
-
+  getAutocompleteNovedadesUrl: '/autocomplete/',
+  SetNovedadesUrl: '/propinas/closeCollaborator/create',
+  getReportPropinas: '/propinas/report/search',
+  getReportColaboradoresNovedades: '/propinas/report/show',
+  
 }
 
 //all services of Permisos
@@ -654,6 +658,42 @@ export default {
    getTipshift: async (data) => {
     return await AxiosPermisos.get(uri.getTipshiftReport + '/' + data, true, 'v2');
   },
+
+  /**
+   * 
+   * Obtener autocomplete novedades V 2.0
+  */
+   getAutocompleteNovedades: async (data) => {
+     data = {
+       "data": data
+     };
+    return await AxiosPermisos.post(uri.getAutocompleteNovedadesUrl + '0', true, data);
+  },
+
+  /**
+   * Guardar turnos y novedades
+  */
+   saveNovedades: async (data) => {
+   return await AxiosPermisos.post(uri.SetNovedadesUrl, true, data, 'v2');
+ },
+
+ /**
+   * 
+   * Obtener autocomplete novedades V 2.0
+  */
+  getReportPropinas: async (data) => {
+   return await AxiosPermisos.post(uri.getReportPropinas, true, data, 'v2');
+ },
+
+ /**
+   * 
+   * Obtener autocomplete novedades V 2.0
+  */
+  getReportColaboradoresNovedades: async (data) => {
+    return await AxiosPermisos.post(uri.getReportColaboradoresNovedades, true, data, 'v2');
+  },
+
+ 
 
 
 }
