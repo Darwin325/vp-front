@@ -655,8 +655,16 @@ export default {
    * 
    * Reportes de turnos V 2.0
   */
-   getTipshift: async (data) => {
-    return await AxiosPermisos.get(uri.getTipshiftReport + '/' + data, true, 'v2');
+   getTipshift: async (id, fecha, editar) => {
+     let data = {
+       id:id,
+       fecha:fecha
+    }
+     if(editar){
+      return await AxiosPermisos.post(uri.getReportColaboradoresNovedades, true, data, 'v2');
+     }else{
+      return await AxiosPermisos.get(uri.getTipshiftReport + '/' + id, true, 'v2');   
+     }
   },
 
   /**

@@ -10,76 +10,30 @@
             <div class="col-md-12">
               <p class="title-4 mb-4 ml-4">
                 <b class="mr-4">Detalle de tu reporte</b>   
-                <span class="icon icon-check-calendar ml-4"></span> 7 de Julio del 2021
-                <img data-v-7b041c48="" src="/img/circle-clock.539e33f2.svg" class="leftImg1 ml-5"> Pendiente
-                <b-button pill class="text-center ml-5" size="lg" variant="success">
-                    Modificar reporte 
-                    <span class="icon icon-layout-edit"></span>
-                </b-button>
+                <span class="span-reloj pr-4 mr-4 ml-4"><span class="icon icon-check-calendar ml-4"></span>{{ this.$moment().format("LL") }}</span>
+                <span class="span-icon-pendiente ml-4 pl-2 pr-2"><img data-v-7b041c48="" src="/img/circle-clock.539e33f2.svg" class="leftImg1 ml-1 mr-1"> Pendiente</span>
               </p>
             </div>
           </div>
           <div class="row">
             <div class="col-8">
-              <div class="alert alert-dark alert-sm" role="alert">
-                <h5><span class="icon icon-info text-info"></span> Recuerda que tienes máximo 3 días hábiles para realizar la modificación de tu reporte.</h5>
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert">
+                <h5><span class="icon icon-info text-primary mr-2"></span> Recuerda que tienes máximo 3 días hábiles para realizar la modificación de tu reporte.</h5>
               </div>
-              <div class="card" style="border:none">
-                <!-- Colabradores --->
-                <div class="card-header text-left" style="border:none">
-                  <b>El personal de tu punto de venta</b>
+              <div class="card mb-4 card-personalizada">
+                <div class="card-header text-left card-header-left">
+                  <span class="card-left-titulo">Reporte de turnos</span>
                 </div>
                 <div class="card-body">
-                  <div class="table-responsive">
+                  <div class="ml-4 mt-2 mb-1 mr-1">
                     <datatable
                       :columns="datatable.columns"
                       :data="colaboradores"
-                      class="table table-hover table-sm"              
+                      class="table table-hover table-borderless rounded-circle"         
                     >
                     </datatable>
                   </div>
-                  <div class="col-12">
-                      <b-button pill class="text-center text-success" size="lg" variant="light" style="border:none; background:none;">
-                        Agregar colaborador<span class="icon icon-plus ml-2"></span>
-                      </b-button>
-                  </div>
                 </div>
-
-                <!-- novedades --->
-                <div class="card-header text-left mt-4" style="border:none">
-                  <b>Novedades que has reportado</b>
-                </div>
-                <div class="card-body">
-                  <div class="table-responsive">
-                    <datatable
-                      :columns="datatable.columns"
-                      :data="novedades"
-                      class="table table-hover table-sm"              
-                    >
-                    </datatable>
-                  </div>
-                  <div class="col-12">
-                      <b-button pill class="text-center text-success" size="lg" variant="light" style="border:none; background:none;">
-                        Agregar novedad<span class="icon icon-plus ml-2"></span>
-                      </b-button>
-                  </div>
-                  <div class="col-12 mt-4" style="padding-left: 0px;">
-                    <b>Descripción de la novedad</b>
-                    <b-form-textarea
-                      id="textarea"
-                      v-model="descripcion"
-                      placeholder="Descripción de la novedad..."
-                      rows="3"
-                      max-rows="6"
-                    ></b-form-textarea>
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-12 mt-3 text-center">
-                <b-button variant="success" pill v-on:click="confirmar_reporte" size="lg">
-                  Guardar cambios
-                  <span class="icon icon-checkmark"></span>
-                </b-button>
               </div>
             </div>
 
@@ -88,7 +42,7 @@
                 <div class="card-header">
                   <b><span class="icon icon-money mr-2 text-success"></span> Ganancias del día PUB BBC </b>
                 </div>
-                <div class="card-body">
+                <div class="card-body pl-4">
                   <div class="row">
                     <div class="col-8">
                       <h6>Propinas totales del día</h6>
@@ -141,11 +95,94 @@
                 </div>
               </div>
               <div class="col-12" style="padding-left: 0px;">
-                <b-button pill class="text-center text-success mt-2" variant="light" style="border:none; background:none;">
-                  Ver historial de modificaciones en el reporte <span class="icon icon-eye1 ml-2"></span>
+                <b-button pill class="text-center text-ver-historial mt-2" variant="light" style="border:none; background:none;">
+                  Ver historial de modificaciones en el reporte <span class="icon icon-eye1 ml-2 mt-1"></span>
                 </b-button>
               </div>
             </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-12">
+              <h4> Novedades reportadas:</h4>
+              <b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
+                <b-tab class="text-center" active>
+                  <template #title>
+                    <div class="tab-title-content">
+                      <ul class="tab-title-muted-ul">
+                        <li>Reemplazos</li>
+                        <li class="tab-title-muted" v-if="novedades.length > 0">{{ novedades.length }} novedades</li>
+                      </ul> 
+                      <span class="icon icon-ctrl-r tab-title-r"></span>
+                    </div>                    
+                  </template>
+                  <b-card-text>
+                    <div class="card card-personalizada">
+                      <div class="card-header text-left card-header-novedad">
+                        <b>Persona que realiza el reemplazo</b>
+                      </div>
+                      <div class="card-body ml-3">
+                        <div class="table-responsive">
+                          <datatable
+                            :columns="datatableNovedad.columns"
+                            :data="this.novedades"
+                            class="table table-hover table-borderless rounded-circle"              
+                          >
+                          </datatable>
+                        </div>
+                      </div>
+                      <div class="card-body">
+                        <div class="text-left ml-4 text-novedad-descripcion">
+                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                        </div>
+                        <b-form-group
+                          label="Descripción de la novedad"
+                          label-for="textarea"
+                          class="mb-0 label-textarea"
+                        >
+                          <b-form-textarea
+                            id="textarea"
+                            v-model="descripcion"
+                            class="ml-4 textarea-novedad"
+                            readonly
+                          ></b-form-textarea>
+                        </b-form-group>
+                      </div>
+                    </div>
+                  </b-card-text>
+                </b-tab>
+                <b-tab>
+                  <template #title>
+                    <div class="tab-title-content">
+                      <ul class="tab-title-muted-ul">
+                        <li>Rotativos</li>
+                        <li class="tab-title-muted" v-if="novedades.length > 0">{{ novedades.length }} novedades</li>
+                      </ul> 
+                      <span class="icon icon-ctrl-r tab-title-r"></span>
+                    </div>                    
+                  </template>
+                  <b-card-text></b-card-text>
+                </b-tab>
+                <b-tab>
+                  <template #title>
+                    <div class="tab-title-content">
+                      <ul class="tab-title-muted-ul">
+                        <li>Editar puntaje</li>
+                      </ul> 
+                      <span class="icon icon-ctrl-r tab-title-r"></span>
+                    </div>                    
+                  </template>
+                  <b-card-text></b-card-text>
+                </b-tab>
+              </b-tabs>
+            </div>
+
+            <div class="col-md-12 mt-3 text-center">
+                <b-button variant="success" pill v-on:click="editar_reporte" size="lg">
+                  Editar reporte
+                  <span class="icon icon-checkmark"></span>
+                </b-button>
+              </div>
           </div>
         <!-- .row -->
         </div>
@@ -161,7 +198,7 @@
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
 import serverConfig from "../../services/config";
 
 export default {
@@ -174,6 +211,7 @@ export default {
   data() {
     return {
       id: this.$route.params.id,
+      fecha: this.$route.params.fecha,
       descripcion: '',
       selected: [], // Must be an array reference!
       checked: false, 
@@ -208,29 +246,60 @@ export default {
             field: "core_employee.position.name",
             align: "center",
             headerClass: "text-center",
-          },
-          {
-            label: "Liquidación",
-            field: "id",
-            align: "right",
-            headerClass: "text-right",
-            representedAs: function () {
-              return "$ 0";
-            }
           }
         ],
         rows: [],      
-      },     
+      }, 
+      
+      // Datatable novedades
+      datatableNovedad: {
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          {
+            label: "Nombres y apellidos",
+            field: "core_employee.name",
+            align: "right",
+            headerClass: "text-right",
+          },
+          {
+            label: "Cédula",
+            field: "core_employee.cc",
+            align: "right",
+            headerClass: "text-right",
+          },
+          {
+            label: "Cargo",
+            field: "core_employee.position.name",
+            align: "left",
+            headerClass: "text-left",
+          }
+          ,
+          {
+            label: "Punto de venta",
+            field: "core_employee.site.name",
+            align: "left",
+            headerClass: "text-left",
+          }
+        ],
+        rows: [],      
+      },
     };
   },
   beforeMount() {
     // Obtener data
     let data = {
       id: this.id,
-      fecha: '2021-07-06',
+      fecha: this.fecha
     }
-    this.actGetColaboradoresNovedades(data).then(() =>{
-      //console.log(this.colaboradores, this.novedades, data)
+    this.actGetColaboradoresNovedades(data).then((res) =>{
+      console.log(res.data.novedades.length > 0);
+      if(res.data.novedades.length > 0){
+        this.descripcion = res.data.novedades[0].description;
+      }
     })
     .catch((response) => {
       this.error.flag = true;
@@ -244,6 +313,26 @@ export default {
     ...mapState("modTipshiftReportHistory", [
       "turnos", "loading", "colaboradores", "novedades"
     ]),
+
+    ...mapState("modTipshiftReport", 
+      [
+        "tipshift",
+        "selectAll", 
+        "tieneNovedad", 
+        "buscadorNovedad",
+        "listAutocompleteNovedad",
+        "algunSeleccionado",
+        "loading",
+        "filterTipshift"
+      ]
+    ),
+    ...mapGetters('modTipshiftReport',[
+      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift"
+    ]),
+
+    ...mapMutations("modTipshiftReport",[
+      'SET_QUERY'
+    ]),
     
   }, 
   
@@ -253,9 +342,35 @@ export default {
       "actGetColaboradoresNovedades"
     ]),
 
-    confirmar_reporte(){
+    ...mapActions("modTipshiftReport", [
+      "actSaveTipshift",
+      "actGetTipshift",
+      "actGetSelectAll",
+      "actSelectRow",
+      "actCheckedNovedad",
+      'actSetBuscardorNovedad',
+      "actGetNovedades",
+      "actPushTableNovedades",
+      "actSetTableNovedades",
+      "actSaveTurnosNovedades",
+      "actSetFilterTipshift",
+    ]),
 
-    }
+    editar_reporte(){
+      this.$router.push('/tipshiftReport/'+this.id+'/'+this.fecha)
+    },
+
+    seleccionarRow(row, selected){
+      row.selected = selected;
+      this.actSelectRow(row).then(() =>{
+
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo seleccionar todos los registros: "+response;
+      });
+    },
 
   }  
 };
@@ -575,6 +690,567 @@ export default {
   .card-header{
     background-color: none !important;
   }
+
+  .chips{
+    /* Auto Layout */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    position: static;
+    width: 61px;
+    left: calc(50% - 61px/2 - 127.5px);
+    top: 0%;
+    bottom: 0%;
+    /* Alert / Error Bg */
+    background: #FEEFEF;
+    border-radius: 4px;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 16px;
+  }
+
+  .iconClose{
+    /* Alert/Error */
+    color: #DA1414;
+  }
+
+  .textClose{
+    position: static;
+    height: 16px;
+    left: 22px;
+    right: 4px;
+    top: calc(50% - 16px/2);
+    /* Placeholder */
+    font-family: Open Sans;
+    font-style: italic;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 16px;
+    display: flex;
+    align-items: center;
+    /* Alert/Error */
+    color: #DA1414;
+  }
+
+  .card-header{
+    background: #EDF9F0;
+    border-bottom: none;
+  }
+
+  .card-header-left{
+    /* Neutral / Gray blue light */
+    background: #F5F5F5;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    border-bottom: none;
+  }
+
+  .card-header-text{
+    /* Header Tablas */
+    font-family: Open Sans;
+    font-style: normal;
+
+    font-size: 16px;
+    /* identical to box height */
+    /* Alert/Succes */
+    color: #0C9E42;
+  }
+
+  .card-personalizada{
+    flex-direction: column;
+    background: #FFFFFF;
+    /* Neutral / Gray 3 */
+
+    border: 1px solid #DDDDDD;
+    box-sizing: border-box;
+    /* leve */
+    box-shadow: 0px 6px 24px rgb(110 116 134 / 12%);
+    border-radius: 8px;
+
+  }
+  .card-left{
+    /* Auto Layout */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 0px 16px;
+    /* Neutral / White */
+    background: #FFFFFF;
+    /* Neutral / Gray 3 */
+    border: 1px solid #DDDDDD;
+    box-sizing: border-box;
+    /* up extra */
+    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+    border-radius: 8px;
+  }
+
+  .card-text-name{
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    display: flex;
+    align-items: center;
+    /* Neutral / Gray 1 */
+    color: #454545;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 1;
+    margin: 0px 4px;
+
+    /* Elipsis nombre */
+    width: 120px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .card-body{
+    padding-top: 10px;
+    padding-left: 0px;
+    padding-bottom: 10px;
+  }
+
+  .card-text-cargo{
+    /* Body Tablas - Párrafo mediano */
+
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    display: flex;
+    align-items: center;
+    text-align: right;
+
+    /* Neutral / Gray 1 */
+
+    color: #454545;
+
+
+    /* Inside Auto Layout */
+
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+    margin: 0px 4px;
+
+    // Elipsis cargo
+    width: 100px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .titulo-pagina{
+    /* Subtítulos */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+    /* identical to box height */
+    /* Primary / 1 */
+    color: #1C3A4E;
+  }
+
+  .card-left-titulo{
+    /* Header Tablas */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    /* Primary / 1 */
+    color: #1C3A4E;
+  }
+
+  table {
+    //border-collapse: collapse;
+    border-radius: 8px !important;
+  }
+
+  thead > tr{
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0px;
+      /* Alert / Info Bg */
+      background: #EEF2FA;
+      flex: none;
+      order: 0;
+      align-self: stretch;
+      flex-grow: 0;
+      margin: 0px 0px;
+
+      /* Body Tablas - Párrafo mediano */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 14px;
+      line-height: 19px;
+      /* Neutral / Black */
+      color: #000000;
+  }
+
+  tbody > tr{
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    /* Neutral / Gray 1 */
+    color: #454545;
+  }
+
+  table > input {
+    border: 1px solid #AAAAAA;
+    box-sizing: border-box;
+    border-radius: 2px;
+    background: #269887;
+  }
+
+  .selection-table{
+    /* Neutral / Gray blue light */
+    background: #F5F5F5;
+    border-radius: 8px;
+  }
+
+  .custom-control-input:checked ~ .custom-control-label::before {
+      color: #fff;
+      border-color: #269887;
+      background-color: #269887;
+  }
+
+  .checkbox-blue:checked ~ .checkbox-blue::before {
+      color: #fff;
+      border-color: #269887;
+      background-color: #269887;
+  }
+
+  .btn{
+    background: #269887;
+    border: transparent;
+  }
+
+  .btn:hover{
+    background: #1C6776;
+    border: transparent;
+  }
+
+  .text-novedad-info{
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    /* identical to box height */
+    display: flex;
+    align-items: center;
+    text-align: center;
+    /* Primary / 3 */
+    color: #269887;
+  }
+
+  // Tabla de reemplazos, rotativos, editar puntaje
+  .tabs-novedades{
+    .col-auto{
+      background-color: transparent;
+    }
+    ul {
+      background-color: transparent;
+    }
+    .nav-item{
+      background-color: transparent;
+      border-bottom: 1px solid #E9ECEE;
+      width: 180px;
+      a{
+        color:black;
+      }
+    }
+
+    .nav-pills{
+      margin-left: 0px;
+      padding-left:0px;
+      margin-top: 10px;
+    }
+
+    .nav-link{
+      height: 80px;
+      margin-left: 0px;
+      padding-left: 0px;
+      background-color: transparent;
+      /* Botón */
+      font-family: Poppins;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      /* identical to box height */
+      letter-spacing: 0.02em;
+    }
+
+    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+        color: black;
+        background-color: white;
+        /* Neutral / Black */
+        color: #000000;
+    }
+
+    .page-tips-shift .tabs .nav-link {        
+      /* Botón */
+      font-family: Poppins;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      /* identical to box height */
+      letter-spacing: 0.02em;
+      /* Neutral / Black */
+      color: #000000;
+      background-color: white;
+    }
+
+    .tab-title-content{
+      height: 60px;
+      padding-left: 5px;
+      //border-left: 4px solid transparent;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-link.active > .tab-title-content{
+      border-left: 4px solid #269887;
+    }
+
+    .tab-title-muted-ul{
+      margin: 0px;
+      padding: 0px;
+    }
+
+    .tab-title-muted{
+      /* Body Semibold */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 19px;
+      /* Primary / 3 */
+      color: #269887;
+    }
+
+    .tab-title-r{
+      color: #269887;
+      //margin-top: 15px;
+      vertical-align: middle;
+    }
+
+    .tab-title-r-10{
+      color: #269887;
+      margin-top: 3px;
+      
+    }
+
+    .card-header-novedad{
+      /* Header Tablas */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      /* identical to box height */
+      color: #2f3d46;
+      background: #F5F5F5;
+    }
+
+    .text-novedad-descripcion{
+      /* Header Tablas */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      /* Neutral / Gray 1 */
+      color: #454545;
+    }
+
+    .text-novedad-buscar{
+      /* Body Tablas - Párrafo mediano */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      /* identical to box height */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Neutral / Gray 1 */
+      color: #454545;
+    }
+}
+
+.text-buscar{
+  background: #FFFFFF;
+  /* Neutral / Gray 3 */
+  border: 1px solid #DDDDDD;
+  box-sizing: border-box;
+  border-radius: 8px;
+
+  .input-group-prepend{
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-search1{
+    color: #DADADA;        
+  }
+
+  .icon-search1::before{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: center;
+  }
+  input{
+    height: 40px;
+    border:0px;
+    margin-left: -10px;
+  }
+
+  ::placeholder{
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    color: #AAAAAA;
+  }
+}
+
+.label-textarea{
+  margin-top:0px;
+}
+
+.label-textarea label{
+  width: 150px;
+  position: relative;
+  top: 20px; left: 30px;
+  margin-top: 0px;
+  border-radius: 1px;
+  background: white;
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  /* Neutral / Gray 2 */
+  color: #AAAAAA;
+  text-align: left;
+}
+
+.textarea-novedad{
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #454545;
+
+  background: #FFFFFF;
+  border: 1px solid #AAAAAA;
+  box-sizing: border-box;
+  border-radius: 8px;
+  width:98%;
+  height: 92px;
+  margin-top: 10px;
+  padding-top: 10px;
+  scroll-behavior: auto;
+
+  ::placeholder{
+    margin-top: 100px;
+  }
+}
+
+.reloj-letras{
+  position: absolute;
+  top: 31%;
+  left: 20%;
+
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  /* Neutral / White */
+  color: #FFFFFF;
+}
+
+.contenedor-quitar{
+  width: 100%;
+}
+
+.alert-info-custom{
+  /* Alert / Info Bg */
+  background: #EEF2FA;
+  border-radius: 8px;
+  /* Body Tablas - Párrafo mediano */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 19px;
+  /* identical to box height */
+  /* Neutral / Black */
+  color: #000000;
+}
+
+.span-reloj{
+  /* Alert / Info Bg */
+  background: #EEF2FA;
+  border-radius: 20px;
+}
+
+.span-icon-pendiente{
+  /* Alert / Warning Bg */
+  background: #FFF4EC;
+  border-radius: 20px;
+}
+
+.text-ver-historial{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
+
+.text-ver-historial:hover{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
 
   
 }

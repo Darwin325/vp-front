@@ -6,9 +6,19 @@
       <HeadingUser />
       <div class="page-tips-shift py-3">
         <div class="container">
-          <p class="title-4 mb-4 ml-4"><span class="titulo-pagina">Gestiona aquí tu reporte de turnos</span></p>
-          <div class="row">
+          <p class="mb-4 ml-4" v-if="id==null">
+            <span class="titulo-pagina">Gestiona aquí tu reporte de turnos</span>
+          </p>
+          <div class="titutlo-editar" v-if="id>0">
+              <b-button pill class="text-center ver-historial mt-2" variant="light" style="border:none; background:none;">
+                <span class="icon icon-arrow-left2 ml-2 mt-1"></span> Ver historial
+              </b-button>
+              <p class="mb-4 ml-4">
+                <span class="titulo-pagina">Editar Reporte</span>
+              </p>
+          </div>
 
+          <div class="row">
             <div class="col-md-8">
               <div class="card mb-4 card-personalizada">
                 <div class="card-header card-header-left">
@@ -34,7 +44,7 @@
                     <datatable
                       :columns="datatableDP.columns"
                       :data="this.filteredTipshift"
-                      class="table table-hover table-borderless rounded-circle"              
+                      class="table table-hover table-borderless rounded-circle"
                     >
                       <template scope="{ row, columns }">
                         <tr :class="[(row.selected)?'selection-table':'']" v-on:click="seleccionarRow(row,!row.selected)">
@@ -200,8 +210,14 @@
             </div>
 
             <div class="col-md-12 mt-3 text-center">
-                <b-button variant="success" pill v-on:click="confirmar_reporte" size="lg">
-                  Confirmar reporte <span class="icon icon-checkmark"></span>
+                <b-button variant="success" class="btn-descartar" pill v-on:click="descartar_reporte" size="lg" v-if="id>0">
+                  Descartar cambios <span class="icon icon-cross"></span>
+                </b-button>
+                <b-button variant="success" pill v-on:click="guardar_reporte" size="lg" v-if="id>0">
+                  Guardar Cambios <span class="icon icon-checkmark"></span>
+                </b-button>
+
+                <b-button variant="success" pill v-on:click="confirmar_reporte" size="lg" v-if="id==null">                  Confirmar reporte <span class="icon icon-checkmark"></span>
                 </b-button>
             </div>
 
@@ -253,6 +269,8 @@ export default {
   },
   data() {
     return {
+      id: (this.$route.params.id == undefined)? null : this.$route.params.id,
+      fecha: (this.$route.params.fecha == undefined)? null : this.$route.params.fecha,
       // Autocomplete novedades
       buscarNovedad: '',
       colaboradorSeleccionado: null,
@@ -405,9 +423,16 @@ export default {
     },
   },
   beforeMount(){
-    let data;
-    data = this.user.id;
-    this.actGetTipshift(data).then(() =>{
+    let datos, id, editar, fecha;
+    id = (this.id == null)?this.user.id: this.id;
+    editar = (this.id == null)?false: true;
+    fecha = (this.fecha == null)?null: this.fecha;
+    datos = {
+        id:id,
+        fecha: fecha,
+        editar:editar
+    }
+    this.actGetTipshift(datos).then(() =>{
       this.loadRows();
     })
     .catch((response) => {
@@ -514,6 +539,47 @@ export default {
         this.error.class = "is-invalid";
         this.error.message = "No se pudo seleccionar todos los registros: "+response;
       });
+    },
+
+    descartar_reporte(){
+      this.$router.push('/tipsreporthistory');
+    },
+
+    // Guardar cambios reporte
+    guardar_reporte(){
+      let data = {};
+      let configData = {
+        type: 1,
+        description:this.descripcion,
+      };
+      let turnos_seleccionado = this.getAllSelected(true);
+      let novedades = this.getAllNovedades(configData);
+      if(turnos_seleccionado.length == 0){
+        this.modal_title = "¡Selecciona un turno!"
+        this.modal_msg = ""
+        this.modal_class = "icon icon-deny text-danger"
+      }
+
+      data = {
+          punto_venta_id: this.tipshift[0].pro_point_sale_id,
+          colaboradores: turnos_seleccionado,
+          novedadesNomina: novedades
+      };
+
+      this.actSaveTurnosNovedades(data).then((response) =>{
+        this.response = response;
+        this.$bvModal.show('modal-scoped');
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+
+        this.modal_title = "¡Error guardando los turnos!"
+        this.modal_msg = ""
+        this.modal_class = "icon icon-deny text-danger"
+        this.$bvModal.show('modal-scoped');
+      });      
     },
 
     // Confirmar y guardar reporte
@@ -945,7 +1011,7 @@ export default {
     border: 1px solid #DDDDDD;
     box-sizing: border-box;
     /* leve */
-    box-shadow: 0px 0px 6px rgba(110, 116, 134, 0.12);
+    box-shadow: 0px 6px 24px rgb(110 116 134 / 12%);
     border-radius: 8px;
 
   }
@@ -1028,14 +1094,14 @@ export default {
 
   .titulo-pagina{
     /* Subtítulos */
-    font-family: Poppins;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 30px;
-    /* identical to box height */
-    /* Primary / 1 */
-    color: #1C3A4E;
+      font-family: Poppins;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 30px;
+      /* identical to box height */
+      /* Primary / 1 */
+      color: #1C3A4E;
   }
 
   .card-left-titulo{
@@ -1120,7 +1186,6 @@ export default {
   .btn:hover{
     background: #1C6776;
     border: transparent;
-    padding-top: 0px;
   }
 
   .text-novedad-info{
@@ -1377,6 +1442,47 @@ export default {
 
 .contenedor-quitar{
   width: 100%;
+}
+
+.titutlo-editar{
+
+}
+
+.ver-historial{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
+
+.btn-descartar{
+  /* Primary / 3 */
+  background: white;
+  border-radius: 100px;
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #DA1414;
+}
+
+.btn-descartar:hover{
+  /* Primary / 3 */
+  background: white;
+  border-radius: 100px;
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #DA1414;
 }
   
 

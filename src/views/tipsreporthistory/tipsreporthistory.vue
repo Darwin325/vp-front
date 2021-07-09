@@ -28,7 +28,7 @@
           <div class="row">
             <div class="col-md-9">
               <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
-                <b-card-body class="card bg-light mb-3">
+                <b-card-body class="card bg-light mb-3 tab-filtros">
                 <div class="row">
                   <div class="col-md-4">
                     <h5 class="td1">Rango de tiempo</h5>
@@ -95,7 +95,7 @@
                   :filter="datatable.filter"
                   :per-page="datatable.perPage"
                   :page="datatable.page"  
-                  class="table table-hover"  
+                  class="table table-hover table-borderless rounded-circle"  
                   id="my-table"           
                 >
                   <template slot-scope="{ row, columns }">
@@ -262,7 +262,7 @@ export default {
     ]),
 
     verRegistro(row){
-      this.$router.push('/tipsreporthistory/'+row.id)
+      this.$router.push('/tipsreporthistory/'+row.id+'/'+row.fecha)
     },
 
     actualizarTabla(response){
@@ -817,6 +817,62 @@ export default {
     .td2 {
       width: 33%;
     }
+  }
+
+  .tab-filtros{
+    /* Neutral / Gray blue light */
+    background: #F5F5F5;
+    /* Neutral / Gray 3 */
+    border: 1px solid #DDDDDD;
+    box-sizing: border-box;
+    /* up leve */
+    box-shadow: 0px 8px 8px rgba(110, 116, 134, 0.16);
+    border-radius: 8px;
+  }
+
+  table {
+    //border-collapse: collapse;
+    border-radius: 8px !important;
+  }
+
+  thead > tr{
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0px;
+      /* Alert / Info Bg */
+      background: #EEF2FA;
+      flex: none;
+      order: 0;
+      align-self: stretch;
+      flex-grow: 0;
+      margin: 0px 0px;
+
+      /* Body Tablas - Párrafo mediano */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 14px;
+      line-height: 19px;
+      /* Neutral / Black */
+      color: #000000;
+  }
+
+  tbody > tr{
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    /* Neutral / Gray 1 */
+    color: #454545;
+  }
+
+  table > input {
+    border: 1px solid #AAAAAA;
+    box-sizing: border-box;
+    border-radius: 2px;
+    background: #269887;
   }
 }
 </style>

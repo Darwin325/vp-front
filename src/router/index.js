@@ -404,6 +404,12 @@ const routes = [
       name: 'tipshiftReport',
       component: tipshiftReport
     },
+
+    {
+      path: '/tipshiftReport/:id/:fecha',
+      name: 'tipshiftReport',
+      component: tipshiftReport
+    },
   /**
   * ShiftReport
   */
@@ -416,7 +422,7 @@ const routes = [
   * ShiftReport - Item
   */
    {
-    path: '/tipsreporthistory/:id',
+    path: '/tipsreporthistory/:id/:fecha',
     name: 'tipsreporthistory_item',
     component: tipsreporthistorydetail
   }

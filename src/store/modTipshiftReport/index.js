@@ -163,18 +163,27 @@ export default {
       commit
     }, data) => {
         commit('setLoading', true);
-        let response = await ApiPermisos.getTipshift(data);
+        let response = await ApiPermisos.getTipshift(data.id, data.fecha, data.editar);
         if (response.error) {
             return response.error;
         }
         else{
           commit('setLoading', false);
+            // data
+            let datos;
+            if(data.editar){
+              // editar
+              datos = response.data;
+            }else{
+              // crear
+              datos = response.data.data;
+            }
             //Orden Acendente
             let datatable = [];
-            for(let i=0; i<response.data.data.length; i++){
+            for(let i=0; i<datos.length; i++){
               // formatear cadenas
-                let nombre = response.data.data[i].core_employee.name, 
-                cargo = response.data.data[i].core_employee.position.name;
+                let nombre = datos[i].core_employee.name, 
+                cargo = datos[i].core_employee.position.name;
 
                 nombre = nombre.toString();
                 cargo = cargo.toString();
@@ -186,15 +195,15 @@ export default {
                 cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1)
 
                 datatable.push({
-                "id": response.data.data[i].id,
+                "id": datos[i].id,
                 "nombre": nombre,
-                "core_role_id": (response.data.data[i].core_employee.core_role.id == null)? null :response.data.data[i].core_employee.core_role.id,
-                "cargo_id": (response.data.data[i].core_employee.position == null)? null :response.data.data[i].core_employee.position.id,
-                "cargo": (response.data.data[i].core_employee.position == null)? 'No se encontró el cargo' : cargo,
-                "tiene_novedad": response.data.data[i].tiene_novedad,
-                "is_direct": response.data.data[i].is_direct,
-                "pro_point_sale_id": response.data.data[i].pro_point_sale_id,
-                "core_employee_id":response.data.data[i].core_employees_id,
+                "core_role_id": (datos[i].core_employee.core_role.id == null)? null :datos[i].core_employee.core_role.id,
+                "cargo_id": (datos[i].core_employee.position == null)? null :datos[i].core_employee.position.id,
+                "cargo": (datos[i].core_employee.position == null)? 'No se encontró el cargo' : cargo,
+                "tiene_novedad": datos[i].tiene_novedad,
+                "is_direct": datos[i].is_direct,
+                "pro_point_sale_id": datos[i].pro_point_sale_id,
+                "core_employee_id":datos[i].core_employees_id,
                 "selected": false
                 });
             } 
