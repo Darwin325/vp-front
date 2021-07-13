@@ -33,8 +33,6 @@ export default {
     
 
     emitSelected: function () {
-      //this.row.selected = this.selected;
-      console.log('emitSelected', this.row.selected, this.selected);
       this.actSelectRow(this.row).then(() =>{
         console.log(this.row);
       })

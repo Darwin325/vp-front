@@ -6,26 +6,40 @@ export default {
     errorMsj: '',
     categories: [],
     tipshift: [],
+    tipshiftCopia: [],
     loading: false,
     selectAll: false, // select-all - deselect-all
     novedades: [],
+    novedadesCopia: [],
+    puntoVenta: null,
     filterTipshift:{
       query:''
     },
     listAutocompleteNovedad: [],
-    tieneNovedad: true,
+    checkedNovedad: true,
     buscadorNovedad: '',
     algunSeleccionado: true, // False => ninguno, true => alguno
+    bodegas: [],
+    bodegaSelected: null
   },
   getters: {
-    getAllSelected: (state) => (selected) => {
+    getAllSelected: (state) => (selected, editar, date) => {
         let turnos = [];
         turnos = state.tipshift.filter(row => row.selected === selected)
         turnos = turnos.map(function(turno){
-            return {
-                position_id: turno.core_role_id,
-                is_direct: turno.is_direct,
-                core_employee_id: turno.core_employee_id
+            if(editar){
+              return {
+                  position_id: turno.position_id,
+                  is_direct: turno.is_direct,
+                  core_employee_id: turno.core_employee_id,
+                  date : date
+              }
+            }else{
+              return {
+                  position_id: turno.position_id,
+                  is_direct: turno.is_direct,
+                  core_employee_id: turno.core_employee_id
+              }
             }
         });
         return turnos;
@@ -36,7 +50,8 @@ export default {
                 type: data.type,
                 description:data.description,
                 core_employee_id:novedad.id,
-                core_role_id:novedad.core_role.id
+                position_id:novedad.position_id,
+                status: novedad.status
             }
         },data);
       },
@@ -63,9 +78,26 @@ export default {
 
 
   mutations: {
+
+    setPuntoVenta: (state, puntoVenta) => {
+      state.puntoVenta = [];
+      state.puntoVenta = puntoVenta;
+    },
+
+    setBodegas: (state, bodegas) => {
+      state.bodegas = [];
+      state.bodegas = bodegas;
+    },
     setTipshift: (state, tipshift) => {
       state.tipshift = [];
+      state.tipshiftCopia = [];
       state.tipshift = tipshift;
+      state.tipshiftCopia = tipshift;
+    },
+    setNovedades: (state, novedades) => {
+      state.novedades = [];
+      state.novedades = novedades;
+      state.novedadesCopia = novedades;
     },
     setLoading: (state, loading) => {
       state.loading = loading;
@@ -82,6 +114,8 @@ export default {
       },
     // Cambiar el estado del registro
     setToggleSelectRow: (state, tipshift) => {
+        let copiaTipshift = state.tipshift;
+        state.tipshift = [];
         let row = {};
         let row_selected = null;
         // Deseleccionar todos
@@ -89,26 +123,28 @@ export default {
             state.selectAll = false;
         }else{
             // Seleccionar todos
-            row_selected = state.tipshift.find(row => row.selected == false);
+            row_selected = copiaTipshift.find(row => row.selected == false);
             if(row_selected == null){
                 state.selectAll = true;
             }
         }
-        row = state.tipshift.find(row => row.id === tipshift.id);
+        row = copiaTipshift.find(row => row.id === tipshift.id);
         row.selected = tipshift.selected;
 
         // validar si todos estan deseleccionados
-        row_selected = state.tipshift.find(row => row.selected == true);
+        row_selected = copiaTipshift.find(row => row.selected == true);
         if(row_selected == null){
             state.algunSeleccionado = true;
         }else{
             state.algunSeleccionado = false;
         }
+
+        state.tipshift = copiaTipshift;
       },
 
     // Setear el estado de la novedad
     setToggleSelectNovedad:(state, novedad) => {
-        state.tieneNovedad = novedad;
+        state.checkedNovedad = novedad;
     },
 
     // Setear el buscador de la novedad
@@ -127,7 +163,13 @@ export default {
     },
 
     // Setear el listado del autocomplete
+    setCheckedNovedad:(state, checkedNovedad) => {
+      state.checkedNovedad = checkedNovedad;
+    },
+
+    // Setear el listado del autocomplete
     setNovedad:(state, novedades) => {
+        state.novedadesCopia = novedades;
         state.novedades = novedades;
     },
     // Eliminar un dato de la lista
@@ -163,27 +205,30 @@ export default {
       commit
     }, data) => {
         commit('setLoading', true);
-        let response = await ApiPermisos.getTipshift(data.id, data.fecha, data.editar);
+        
+        let response = await ApiPermisos.getTipshift(data.id_user);
+        commit('setPuntoVenta', response.pro_point_sale);
+        let responseEditar;
+        let datos;
+        let datosDefault;
+
+        if(data.editar){
+          responseEditar = await ApiPermisos.getTipshiftEditar(data);
+          datos = responseEditar.data;
+        }
         if (response.error) {
             return response.error;
         }
         else{
-          commit('setLoading', false);
             // data
-            let datos;
-            if(data.editar){
-              // editar
-              datos = response.data;
-            }else{
-              // crear
-              datos = response.data.data;
-            }
-            //Orden Acendente
             let datatable = [];
-            for(let i=0; i<datos.length; i++){
+            let datatableNovedades = [];
+            // crear
+            datosDefault = response.data.data;
+            for(let i=0; i<datosDefault.length; i++){
               // formatear cadenas
-                let nombre = datos[i].core_employee.name, 
-                cargo = datos[i].core_employee.position.name;
+                let nombre = datosDefault[i].core_employee.name, 
+                cargo = datosDefault[i].core_employee.position.name;
 
                 nombre = nombre.toString();
                 cargo = cargo.toString();
@@ -194,20 +239,64 @@ export default {
                 nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1)
                 cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1)
 
+                // Calcular los sleccionados 
+                let colaboradorSelected = false;
+                if(data.editar){
+                  colaboradorSelected = datos.colaboradores.find(colaborador => colaborador.core_employee_id == datosDefault[i].core_employees_id);
+                  colaboradorSelected = (colaboradorSelected != null)? true: false;
+                }
+
                 datatable.push({
-                "id": datos[i].id,
-                "nombre": nombre,
-                "core_role_id": (datos[i].core_employee.core_role.id == null)? null :datos[i].core_employee.core_role.id,
-                "cargo_id": (datos[i].core_employee.position == null)? null :datos[i].core_employee.position.id,
-                "cargo": (datos[i].core_employee.position == null)? 'No se encontró el cargo' : cargo,
-                "tiene_novedad": datos[i].tiene_novedad,
-                "is_direct": datos[i].is_direct,
-                "pro_point_sale_id": datos[i].pro_point_sale_id,
-                "core_employee_id":datos[i].core_employees_id,
-                "selected": false
+                  "id": datosDefault[i].id,
+                  "nombre": nombre,
+                  "core_role_id": (datosDefault[i].core_employee.core_role.id == null)? null :datosDefault[i].core_employee.core_role.id,
+                  "cargo_id": (datosDefault[i].core_employee.position == null)? null :datosDefault[i].core_employee.position.id,
+                  "cargo": (datosDefault[i].core_employee.position == null)? 'No se encontró el cargo' : cargo,
+                  "tiene_novedad": datosDefault[i].tiene_novedad,
+                  "is_direct": datosDefault[i].is_direct,
+                  "pro_point_sale_id": datosDefault[i].pro_point_sale_id,
+                  "pro_point_sale_name": (datosDefault[i].pro_points_sale !=undefined) ? datosDefault[i].pro_points_sale.name : response.pro_point_sale.name,
+                  "core_employee_id":datosDefault[i].core_employees_id,
+                  "position_id": datosDefault[i].core_employee.position_id,
+                  "selected": colaboradorSelected
                 });
-            } 
-          commit('setTipshift', datatable);
+
+            }
+            commit('setTipshift', datatable); 
+
+            // validar si es para editar
+            if(data.editar){
+              // Llenar novedades
+              for(let i=0; i<datos.novedades.length; i++){
+                // formatear cadenas
+                  let nombre = datos.novedades[i].core_employee.name, 
+                  cargo = datos.novedades[i].core_employee.position.name;
+                  nombre = nombre.toString();
+                  cargo = cargo.toString();
+                  nombre = nombre.toLowerCase();
+                  cargo = cargo.toLowerCase();
+                  nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1)
+                  cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1)
+                  let core_employe = datos.novedades[i].core_employee;
+                    core_employe.name = nombre;
+                    core_employe.position.name = cargo;
+                    core_employe.id_item= datos.novedades[i].id;
+                    core_employe.core_employee_id= 13;
+                    core_employe.core_role= datos.novedades[i].core_role;
+                    core_employe.date= datos.novedades[i].date;
+                    core_employe.description= datos.novedades[i].description;
+                    core_employe.points= datos.novedades[i].points;
+                    core_employe.position_id= datos.novedades[i].position_id;
+                    core_employe.pro_close_point= datos.novedades[i].pro_close_point;
+                    core_employe.pro_close_point_sale_id= datos.novedades[i].pro_close_point_sale_id;
+                    core_employe.pro_point_sale_id= datos.novedades[i].pro_point_sale_id;
+                    core_employe.status= datos.novedades[i].status;
+                    core_employe.type= datos.novedades[i].type;
+                    datatableNovedades.push(core_employe);
+              } 
+              commit('setNovedad', datatableNovedades);
+            }
+            commit('setLoading', false);
         }
         return true;
     },
@@ -313,6 +402,19 @@ export default {
         }
     },
 
+    actUpdateTurnosNovedades: async ({
+      commit
+    }, data) => {
+        try{
+            commit('setLoading', true); 
+            let response = ApiPermisos.updateNovedades(data);
+            commit('setLoading', false);
+            return response;
+        }catch(error){
+            console.log(error)
+        }
+    },
+
     capitalize: async ({
         commit
     }, value) => {
@@ -328,6 +430,31 @@ export default {
         commit('setLoading', true); 
         commit('SET_QUERY',value);
         commit('setLoading', false);        
+    },
+
+    actSetTipshift: async ({commit},value) => {
+      commit('setLoading', true); 
+      commit('setTipshift',value);
+      commit('setLoading', false); 
+    },
+
+    actSetNovedades: async ({commit},value) => {
+      commit('setLoading', true); 
+      commit('setNovedades',value);
+      commit('setLoading', false); 
+    },
+
+    actLoadBodegas:async({commit}) =>{
+      commit('setLoading', true);
+      let response = await ApiPermisos.getBodegasSupervisor();
+      if (response.error) {
+          return response.error;
+      }
+      else{
+        commit('setLoading', false);
+        commit('setBodegas', response.data);
+      }
+      return true;
     }
 
     

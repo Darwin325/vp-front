@@ -98,8 +98,11 @@ const uri = {
   getTipshiftReport: '/propinas/collaborator/index',
   getAutocompleteNovedadesUrl: '/autocomplete/',
   SetNovedadesUrl: '/propinas/closeCollaborator/create',
+  SetUpdateNovedadesUrl: '/propinas/closeCollaborator/update',
   getReportPropinas: '/propinas/report/search',
   getReportColaboradoresNovedades: '/propinas/report/show',
+  getBodegasSupervisorUrl: '/propinas/supervisor/points',
+  
   
 }
 
@@ -655,17 +658,17 @@ export default {
    * 
    * Reportes de turnos V 2.0
   */
-   getTipshift: async (id, fecha, editar) => {
-     let data = {
-       id:id,
-       fecha:fecha
-    }
-     if(editar){
-      return await AxiosPermisos.post(uri.getReportColaboradoresNovedades, true, data, 'v2');
-     }else{
+   getTipshift: async (id) => {
       return await AxiosPermisos.get(uri.getTipshiftReport + '/' + id, true, 'v2');   
-     }
   },
+
+  /**
+   * 
+   * Reportes de turnos V 2.0
+  */
+   getTipshiftEditar: async (data) => {
+     return await AxiosPermisos.post(uri.getReportColaboradoresNovedades, true, data, 'v2');
+ },
 
   /**
    * 
@@ -686,6 +689,15 @@ export default {
  },
 
  /**
+   * Guardar turnos y novedades
+  */
+  updateNovedades: async (data) => {
+    return await AxiosPermisos.post(uri.SetUpdateNovedadesUrl, true, data, 'v2');
+  },
+
+ 
+
+ /**
    * 
    * Obtener autocomplete novedades V 2.0
   */
@@ -699,6 +711,14 @@ export default {
   */
   getReportColaboradoresNovedades: async (data) => {
     return await AxiosPermisos.post(uri.getReportColaboradoresNovedades, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Obtner bodegas por supervisor
+  */
+   getBodegasSupervisor: async () => {
+    return await AxiosPermisos.get(uri.getBodegasSupervisorUrl, true, 'v2');   
   },
 
  

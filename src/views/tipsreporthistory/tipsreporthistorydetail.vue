@@ -296,7 +296,6 @@ export default {
       fecha: this.fecha
     }
     this.actGetColaboradoresNovedades(data).then((res) =>{
-      console.log(res.data.novedades.length > 0);
       if(res.data.novedades.length > 0){
         this.descripcion = res.data.novedades[0].description;
       }
@@ -306,6 +305,12 @@ export default {
       this.error.class = "is-invalid";
       this.error.message = "No se pudo conectar al servicio: error: "+response;
     });
+  },
+  beforeDestroy (){
+    this.actGetNovedades('');
+    this.actSetTableNovedades([]);
+    this.actSetTipshift([]);
+    this.actSetNovedades([]);
   },
   computed: {    
     ...mapState("modCore", ["user", "userData"]),
@@ -354,6 +359,8 @@ export default {
       "actSetTableNovedades",
       "actSaveTurnosNovedades",
       "actSetFilterTipshift",
+      "actSetTipshift",
+      "actSetNovedades"
     ]),
 
     editar_reporte(){

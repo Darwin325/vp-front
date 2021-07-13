@@ -1,5 +1,5 @@
 <template>  
-  <input type="checkbox" class="ml-2" v-model="row.selected" @change="emitSelected">
+  <input type="checkbox" class="ml-2" v-model="row.selected">
 </template>
 
 <script>
@@ -28,9 +28,6 @@ export default {
       "actSelectRow"
     ]),
     
-    emitSelected: function () {
-      this.actSelectRow(this.row);
-    }
   },
   updated: function () {
     
