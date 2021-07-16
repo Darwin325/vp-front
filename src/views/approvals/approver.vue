@@ -105,12 +105,12 @@
                                         </td>
                                       </tr>
                                     </table>
-                                    <div align="center mt-3">                                     
+                                    <!-- <div align="center mt-3">                                     
                                       <button type="button" 
                                         class="btn btn-link" style="text-decoration: underline; font-size: 14px;" v-on:click="updateState">
                                         Consolidar fechas
                                       </button> 
-                                    </div>
+                                    </div> -->
                                     <div class="row mt-3">
                                   <div class="col-12 text-center">
                                     <small v-show="diffDate < 3">

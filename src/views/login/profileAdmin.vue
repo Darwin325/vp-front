@@ -173,7 +173,8 @@ export default {
 
       const image = e.target.files[0];
       this.url = URL.createObjectURL(image);
-
+      console.log(this.url)
+      
       //let date = new Date();
       //this.rand = date;
     },

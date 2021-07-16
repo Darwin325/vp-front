@@ -1,5 +1,5 @@
-const permisos = process.env.VUE_APP_URL_API;
-//const permisos = "http://localhost:8000";
+//const permisos = process.env.VUE_APP_URL_API;
+const permisos = "http://127.0.0.1:8000";
 
 
 export default {

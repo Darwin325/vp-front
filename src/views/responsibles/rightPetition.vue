@@ -280,12 +280,12 @@
               class="col-12 col-md-6 col-lg-6 col-xl-6"
               style="height: 800px"
             >
-              <iframe
+             <embed
                 width="100%"
                 height="100%"
                 id="pdf-iframe"
                 :src="serverPath + '/' + infoRPl.file"
-              ></iframe>
+              >
             </div>
             <div
               v-show="linkProccess >= 2"
@@ -472,7 +472,7 @@ export default {
       <br><br><br>
        <div class="row mb-0">    
                  <div class="col-6 mt-6">
-                   <img align="center" style="width:250px;height:100px;"
+                   <img width="250" align="center" style="width:250px;height:100px;"
                    src="${this.serverPath + this.bpSignature.signature}"
                    >
                  </div>
@@ -488,7 +488,7 @@ export default {
       <br><br><br>
        <div class="row mb-0">    
                  <div class="col-6 mt-6">
-                   <img align="center" style="width:250px;height:100px;"
+                   <img width="250" align="center" style="width:250px;height:100px;"
                    src="${this.serverPath + this.user.signature}"
                    >
                  </div>
