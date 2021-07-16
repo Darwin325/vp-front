@@ -4,9 +4,9 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="page-tips-shift py-3">
-        <!--<div class="content-loader" v-if="loading">
+        <div class="content-loader" v-if="getLoading">
           <div id="loader"></div>
-        </div>-->
+        </div>
         <div class="container">
           <p class="mb-4 ml-4" v-if="id==null">
             <span class="titulo-pagina">Gestiona aquí tu reporte de turnos
@@ -175,7 +175,7 @@
                   <b-card-text>
                     <div class="card card-personalizada">
                       <div class="card-header text-left card-header-novedad">
-                        <b>Persona que realiza el reemplazo</b>
+                        <b>¿Quién realizó el turno rotativo?</b>
                       </div>
                       <div class="card-body ml-3">
                         <div class="row">
@@ -207,7 +207,7 @@
                               <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
                           </div>
                         </div>
-                        <div class="table-responsive">
+                        <div class="table-responsive" v-if="this.novedades.length > 0">
                           <datatable
                             :columns="datatableNovedad.columns"
                             :data="this.novedades"
@@ -216,7 +216,7 @@
                           </datatable>
                         </div>
                       </div>
-                      <div class="card-body">
+                      <div class="card-body" v-if="this.novedades.length > 0">
                         <div class="text-left ml-4 text-novedad-descripcion">
                           <b>¿Tienes algo por contar acerca de esta novedad?</b>
                         </div>
@@ -240,7 +240,7 @@
                     <div class="tab-title-content">
                       <ul class="tab-title-muted-ul">
                         <li>Rotativos</li>
-                        <li class="tab-title-muted" v-if="novedades.length > 0">{{ novedades.length }} novedades</li>
+                        <li class="tab-title-muted" v-if="novedades.length > 10000">{{ novedades.length }} novedades</li>
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
@@ -311,7 +311,7 @@ import EditField from "@/components/datatables/EditField.vue";
 import EditFieldDelete from "@/components/datatables/EditFieldDelete.vue";
 //import moment from 'moment';
 
-import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
+import { mapActions, mapState, mapGetters } from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -436,13 +436,18 @@ export default {
   
   watch: {
 
+    loading: function(val){
+      console.log('tips => loading', val);
+    },
+
     bodegaSelected: function(newVal){
       console.log(newVal);
     },
     // Obtener cambios en el buscador
     buscarNovedad: function(newVal) {
       // Buscar autocomplete
-      console.log('zzzz', newVal, newVal.length);
+      newVal = newVal.trim();
+      console.log();
       if(newVal.length > 0){
         this.actGetNovedades(newVal).then(() =>{
 
@@ -513,7 +518,7 @@ export default {
 
   },
   beforeDestroy (){
-    this.actGetNovedades('');
+    this.actSetNullNovedades();
     this.actSetTableNovedades([]);
     this.actSetTipshift([]);
     this.actSetNovedades([]);
@@ -538,12 +543,12 @@ export default {
       ]
     ),
     ...mapGetters('modTipshiftReport',[
-      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift"
+      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", "getLoading"
     ]),
 
-    ...mapMutations("modTipshiftReport",[
-      'SET_QUERY'
-    ]),
+    /*...mapMutations("modTipshiftReport",[
+      'setLoading'
+    ]),*/
 
     searchTips: {
         get(){
@@ -558,10 +563,17 @@ export default {
 
   mounted() {
     this.$root.$on('bv::modal::hidden', (bvEvent) => {
-      if(bvEvent.componentId=='modal-scoped'){
-        if(this.response.status == 'success'){
-          this.$router.push('/tipsreporthistory/'+this.response.cierre.id+'/'+this.response.cierre.date)
-        }
+      console.log(bvEvent,'kkoko');
+      if(bvEvent){
+          if(bvEvent.componentId=='modal-scoped'){
+            if(this.id == null){
+              if(this.response.status == 'success'){
+                this.$router.push({ path:'/tipsreporthistory/'+this.response.cierre.id+'/'+this.response.cierre.date})
+              }
+            }else{
+                this.$router.push({ path:'/tipsreporthistory'})
+            }
+          }
       }
     })
   },
@@ -584,6 +596,7 @@ export default {
       "actCheckedNovedad",
       'actSetBuscardorNovedad',
       "actGetNovedades",
+      "actSetNullNovedades",
       "actPushTableNovedades",
       "actSetTableNovedades",
       "actSaveTurnosNovedades",
@@ -617,13 +630,14 @@ export default {
 
     // update cambios reporte
     update_reporte(){
+      this.keyAlert = false;
       let data = {};
       let configData = {
         type: 1,
         description:this.descripcion,
       };
       let turnos_seleccionado = this.getAllSelected(true,true,this.$moment().format("YYYY-MM-DD"));
-      let novedades = this.getAllNovedades(configData);
+      let novedades = this.getAllNovedades(configData, this.$moment().format("YYYY-MM-DD"));
       if(turnos_seleccionado.length == 0){
         this.modal_title = "¡Selecciona un turno!"
         this.modal_msg = ""
@@ -632,7 +646,7 @@ export default {
 
       data = {
           punto_venta_id: this.tipshift[0].pro_point_sale_id,
-          pro_close_point_sale_id: this.puntoVenta.id,
+          pro_close_point_sale_id: parseInt(this.id),
           colaboradores: turnos_seleccionado,
           novedadesNomina: novedades
       };
@@ -645,7 +659,6 @@ export default {
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
         }else if(response.status == 'error'){
-          console.log(response, 'error');
           if(response.key == 0){
             this.modal_title = response.message;
             this.modal_msg = ""
@@ -653,7 +666,6 @@ export default {
           }else if(response.key == 1){
             this.keyAlert = true;
             this.msgAlertColaborador = response.collaborator.name
-            console.log(response, 'error');
           }
         }
       })
@@ -677,7 +689,7 @@ export default {
         description:this.descripcion,
       };
       let turnos_seleccionado = this.getAllSelected(true, false, null);
-      let novedades = this.getAllNovedades(configData);
+      let novedades = this.getAllNovedades(configData, null);
       if(turnos_seleccionado.length == 0){
         this.modal_title = "¡Selecciona un turno!"
         this.modal_msg = ""

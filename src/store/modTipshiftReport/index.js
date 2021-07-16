@@ -27,7 +27,7 @@ export default {
         let turnos = [];
         turnos = state.tipshift.filter(row => row.selected === selected)
         turnos = turnos.map(function(turno){
-            if(editar){
+            if(editar != null){
               return {
                   position_id: turno.position_id,
                   is_direct: turno.is_direct,
@@ -44,15 +44,28 @@ export default {
         });
         return turnos;
       },
-    getAllNovedades: (state) => (data) =>{
+    getAllNovedades: (state) => (data, date) =>{
         return state.novedades.map(function(novedad){
+          console.log(date == null);
+          if(date == null){
             return {
                 type: data.type,
                 description:data.description,
                 core_employee_id:novedad.id,
                 position_id:novedad.position_id,
-                status: novedad.status
+                status: (novedad.status == undefined)? 1:novedad.status
             }
+          }else{
+            return {
+                type: data.type,
+                description:data.description,
+                core_employee_id:novedad.id,
+                position_id:novedad.position_id,
+                date: date,
+                status: (novedad.status == undefined)? 1:novedad.status,
+                
+            }
+          }
         },data);
       },
     getAll: (state) =>{
@@ -72,6 +85,11 @@ export default {
         });
       }
       return tipshift;
+    },
+
+    getLoading (state){
+      console.log('getLoading', state.loading);
+      return state.loading;
     }
 
   },
@@ -100,6 +118,7 @@ export default {
       state.novedadesCopia = novedades;
     },
     setLoading: (state, loading) => {
+      console.log('setLoading', loading);
       state.loading = loading;
     },
     setSelectAll: (state, selectAll) => {
@@ -360,6 +379,15 @@ export default {
           }
           return true;
       },
+
+    // Act limpiar novedades
+    actSetNullNovedades: async ({
+      commit
+    }) => {
+        commit('setLoading', true);
+        commit('setAutocompleteNovedad', []);
+        commit('setLoading', false);
+    },
 
     // Setear la tabla de novedades
     actSetTableNovedades: async ({

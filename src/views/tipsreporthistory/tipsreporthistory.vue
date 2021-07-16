@@ -5,6 +5,9 @@
 
       <HeadingUser />
       <div class="page-request py-3">
+        <div class="content-loader" v-if="loadingH">
+          <div id="loader"></div>
+        </div>
         <div class="container">
           <div class="row">
             <div class="col-md-3">
@@ -248,7 +251,7 @@ export default {
       "user", "userData"
     ]),
     ...mapState("modTipshiftReportHistory", [
-      "turnos", "loading"
+      "turnos", "loadingH"
     ]),
   }, 
   
@@ -262,7 +265,7 @@ export default {
     ]),
 
     verRegistro(row){
-      this.$router.push('/tipsreporthistory/'+row.id+'/'+row.fecha)
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
     },
 
     actualizarTabla(response){
@@ -547,12 +550,12 @@ export default {
 
   /* Center the loader */
   #loader {
-    position: absolute;
+    position: relative;
+    z-index: 1072;
     left: 50%;
     top: 50%;
-    z-index: 1;
-    width: 150px;
-    height: 150px;
+    z-index: 1;    
+    
     margin: -75px 0 0 -75px;
     border: 16px solid #f3f3f3;
     border-radius: 50%;
@@ -563,6 +566,14 @@ export default {
     animation: spin 2s linear infinite;
   }
 
+  .content-loader{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1071;
+    background-color: #fff;
+    opacity: 0.9;
+  }
   @-webkit-keyframes spin {
     0% { -webkit-transform: rotate(0deg); }
     100% { -webkit-transform: rotate(360deg); }

@@ -5,6 +5,9 @@
 
       <HeadingUser />
       <div class="page-request py-3">
+        <div class="content-loader" v-if="loadingH">
+          <div id="loader"></div>
+        </div>
         <div class="container">
           <div class="row">
             <div class="col-md-12">
@@ -95,7 +98,7 @@
                 </div>
               </div>
               <div class="col-12" style="padding-left: 0px;">
-                <b-button pill class="text-center text-ver-historial mt-2" variant="light" style="border:none; background:none;">
+                <b-button pill v-on:click="ver_historial" class="text-center text-ver-historial mt-2" variant="light" style="border:none; background:none;">
                   Ver historial de modificaciones en el reporte <span class="icon icon-eye1 ml-2 mt-1"></span>
                 </b-button>
               </div>
@@ -156,7 +159,7 @@
                     <div class="tab-title-content">
                       <ul class="tab-title-muted-ul">
                         <li>Rotativos</li>
-                        <li class="tab-title-muted" v-if="novedades.length > 0">{{ novedades.length }} novedades</li>
+                        <li class="tab-title-muted" v-if="novedades.length > 10000">{{ novedades.length }} novedades</li>
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
@@ -189,8 +192,31 @@
       <!-- .layout-content -->
       </div>
     </div>
+    <b-modal id="modal-historial" size="lg" centered>
+        <template>
+          <div class="col-12 text-center">
+            <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
+            <h3><b>Historial del modificaciones realizadas</b></h3>
+          </div>
+          <div class="col-12">
+            <datatable
+              :columns="datatableHistorial.columns"
+              :data="this.historial"
+              class="table table-hover table-borderless rounded-circle"
+            >
+            </datatable>
+          </div>
+        </template>
+        
+        <template #modal-footer="{ ok }" class="text-center">
+          <div class="col-12 text-center">
+            <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
+              Volver
+            </b-button>
+          </div>
+        </template>
+      </b-modal>
   </div>
-  
   <!-- #page-request -->
 </template>
 
@@ -212,6 +238,12 @@ export default {
     return {
       id: this.$route.params.id,
       fecha: this.$route.params.fecha,
+      // Modal
+      modal_title: '',
+      modal_msg: '',
+      modal_class: 'icon icon-success text-success',
+
+      historial: [],
       descripcion: '',
       selected: [], // Must be an array reference!
       checked: false, 
@@ -250,6 +282,39 @@ export default {
         ],
         rows: [],      
       }, 
+
+      // Datatable historial
+      datatableHistorial: {
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          { 
+            label: 'Manager', 
+            align: "left",  
+            field: "manager",
+            sortable: false,
+          },
+          {
+            label: "Tipo de modificación",
+            field: "accion",
+            align: "left",
+          },
+          {
+            label: "Origen",
+            field: "origen",
+            align: "left",
+          },
+          {
+            label: "Fecha y hora",
+            field: "fecha",
+            align: "right",
+          }
+        ],
+        rows: [],      
+      },
       
       // Datatable novedades
       datatableNovedad: {
@@ -316,7 +381,7 @@ export default {
     ...mapState("modCore", ["user", "userData"]),
 
     ...mapState("modTipshiftReportHistory", [
-      "turnos", "loading", "colaboradores", "novedades"
+      "turnos", "loadingH", "colaboradores", "novedades"
     ]),
 
     ...mapState("modTipshiftReport", 
@@ -325,9 +390,8 @@ export default {
         "selectAll", 
         "tieneNovedad", 
         "buscadorNovedad",
-        "listAutocompleteNovedad",
+        //"listAutocompleteNovedad",
         "algunSeleccionado",
-        "loading",
         "filterTipshift"
       ]
     ),
@@ -364,7 +428,11 @@ export default {
     ]),
 
     editar_reporte(){
-      this.$router.push('/tipshiftReport/'+this.id+'/'+this.fecha)
+      this.$router.push({ path:'/tipshiftReport/'+this.id+'/'+this.fecha})
+    },
+
+    ver_historial(){
+      this.$bvModal.show('modal-historial');
     },
 
     seleccionarRow(row, selected){
@@ -1261,4 +1329,39 @@ export default {
 
   
 }
+
+/* Center the loader */
+  #loader {
+    position: relative;
+    z-index: 1072;
+    left: 50%;
+    top: 50%;
+    z-index: 1;    
+    
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .content-loader{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1071;
+    background-color: #fff;
+    opacity: 0.9;
+  }
+
+.modal-content{
+    /* Neutral / White */
+    background: #FFFFFF;
+    /* up extra */
+    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+    border-radius: 16px !important;
+  }
 </style>

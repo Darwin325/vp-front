@@ -5,7 +5,7 @@ export default {
   state: {
     errorMsj: '',
     categories: [],
-    loading: false,
+    loadingH: false,
     turnos: [],
     colaboradores: [],
     novedades: [],
@@ -34,8 +34,8 @@ export default {
       state.novedades = [];
       state.novedades = novedades;
     },
-    setLoading: (state, loading) => {
-      state.loading = loading;
+    setLoading: (state, loadingH) => {
+      state.loadingH = loadingH;
     },
     
   },
