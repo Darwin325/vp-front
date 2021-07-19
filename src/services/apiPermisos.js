@@ -411,7 +411,7 @@ export default {
     if(data.id){
       params += 'filter_user=true&';
     }
-    if(data.bp !== 0){
+    if(data.bp && data.bp !== 0){
       params += 'bpId='+data.bp+'&';
     }
     if(data.status){
