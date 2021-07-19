@@ -280,13 +280,13 @@
               class="col-12 col-md-6 col-lg-6 col-xl-6"
               style="height: 800px"
             >
-             <!-- <embed
+            <embed
                 width="100%"
                 height="100%"
                 id="pdf-iframe"
                 :src="serverPath + '/' + infoRPl.file"
-              > -->
-              <pdf :src="serverPath + '/' + infoRPl.file"></pdf>
+              >
+              <!-- <pdf :src="serverPath + '/' + infoRPl.file"></pdf> -->
             </div>
             <div
               v-show="linkProccess >= 2"
@@ -338,7 +338,6 @@ import RequestInfo from "./requestInfo";
 import Response from "./response";
 import Close from "./close";
 import DecoupledEditor from "@ckeditor/ckeditor5-build-decoupled-document";
-import pdf from 'vue-pdf'
 
 export default {
   name: "RightPetition",
@@ -349,7 +348,6 @@ export default {
     RequestInfo,
     Response,
     Close,
-    pdf
   },
   props: {
     fieldDivClass: {
