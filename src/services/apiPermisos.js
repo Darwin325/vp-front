@@ -93,6 +93,17 @@ const uri = {
   proceRequestEvidenceUri: '/proceRequestEvidences',
   proceDashboardControllerUri: '/proceDashboardController',
   proceHolidaysUri: '/holidaysVerify',
+
+  // Virtual Partner V 2.0
+  getTipshiftReport: '/propinas/collaborator/index',
+  getAutocompleteNovedadesUrl: '/autocomplete/',
+  SetNovedadesUrl: '/propinas/closeCollaborator/create',
+  SetUpdateNovedadesUrl: '/propinas/closeCollaborator/update',
+  getReportPropinas: '/propinas/report/search',
+  getReportColaboradoresNovedades: '/propinas/report/show',
+  getBodegasSupervisorUrl: '/propinas/supervisor/points',
+  
+  
 }
 
 //all services of Permisos
@@ -643,5 +654,77 @@ export default {
   getCalendarDays: async (data) => {
     return await AxiosPermisos.post(uri.proceHolidaysUri, true, data);
   },
+
+  /*** Virtual Partner V 2.0 ***/
+
+  /**
+   * 
+   * Reportes de turnos V 2.0
+  */
+   getTipshift: async (id) => {
+      return await AxiosPermisos.get(uri.getTipshiftReport + '/' + id, true, 'v2');   
+  },
+
+  /**
+   * 
+   * Reportes de turnos V 2.0
+  */
+   getTipshiftEditar: async (data) => {
+     return await AxiosPermisos.post(uri.getReportColaboradoresNovedades, true, data, 'v2');
+ },
+
+  /**
+   * 
+   * Obtener autocomplete novedades V 2.0
+  */
+   getAutocompleteNovedades: async (data) => {
+     data = {
+       "data": data
+     };
+    return await AxiosPermisos.post(uri.getAutocompleteNovedadesUrl + '0', true, data);
+  },
+
+  /**
+   * Guardar turnos y novedades
+  */
+   saveNovedades: async (data) => {
+   return await AxiosPermisos.post(uri.SetNovedadesUrl, true, data, 'v2');
+ },
+
+ /**
+   * Guardar turnos y novedades
+  */
+  updateNovedades: async (data) => {
+    return await AxiosPermisos.post(uri.SetUpdateNovedadesUrl, true, data, 'v2');
+  },
+
+ 
+
+ /**
+   * 
+   * Obtener autocomplete novedades V 2.0
+  */
+  getReportPropinas: async (data) => {
+   return await AxiosPermisos.post(uri.getReportPropinas, true, data, 'v2');
+ },
+
+ /**
+   * 
+   * Obtener autocomplete novedades V 2.0
+  */
+  getReportColaboradoresNovedades: async (data) => {
+    return await AxiosPermisos.post(uri.getReportColaboradoresNovedades, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Obtner bodegas por supervisor
+  */
+   getBodegasSupervisor: async () => {
+    return await AxiosPermisos.get(uri.getBodegasSupervisorUrl, true, 'v2');   
+  },
+
+ 
+
 
 }
