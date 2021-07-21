@@ -275,19 +275,23 @@
                 </b-modal>
               </div>
             </div>
-            <div
-              v-show="linkProccess < 2"
-              class="col-12 col-md-6 col-lg-6 col-xl-6"
-              style="height: 800px"
+            <a
+              v-if="linkProccess < 2"
+              class="col-12 col-md-6 col-lg-6 col-xl-6 d-flex align-items-center justify-content-center"
+              style="height: 800px; background-color:#e5e5e5"
+              :href="serverPath + '/' + infoRPl.file"
+              target="blanck"
             >
-            <embed
+              
+                <p class="btn-pdf">Ver PDF</p>
+            <!-- <embed
                 width="100%"
                 height="100%"
                 id="pdf-iframe"
                 :src="serverPath + '/' + infoRPl.file"
               >
-              <!-- <pdf :src="serverPath + '/' + infoRPl.file"></pdf> -->
-            </div>
+              <pdf :src="serverPath + '/' + infoRPl.file"></pdf> -->
+            </a>
             <div
               v-show="linkProccess >= 2"
               class="col-12 col-md-6 col-lg-6 col-xl-6"
@@ -596,6 +600,11 @@ export default {
         }
       }
     }
+  }
+  .btn-pdf{
+    color: gray;
+    font-size: 24px;
+    font-weight: 500;
   }
   .button1 {
     background: #e9ecee;
