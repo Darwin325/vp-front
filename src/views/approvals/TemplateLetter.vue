@@ -147,9 +147,7 @@
                     </tr>
                   </thead>
                   <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
-                    <p>{{colaborador.approvalString}}</p>
-                    <tr v-if="colaborador.approvalString && colaborador.core_employee.society.id == societySelected">
-                      
+                    <tr v-if="colaborador.approvalString && colaborador.core_employee.society.id == societySelected">    
                       <td>
                         {{colaborador.core_employee.hcm_id}}
                       </td>
@@ -198,6 +196,8 @@
                     </tr>
                   </tbody>
                 </table>
+                <br><br><b>Comentarios:</b><br>{{comentarios}}
+
                 <br><br><b>Los permisos sindicales aprobados deben ser gestionados directamente por cada trabajador a través de                  
                           la plataforma CARO agradecemos que como se ausentaran de la Empresa en la fecha correspondiente
                           de manera previa deben enterarse con sus jefes inmediatos sobre el siguiente turno programado por la
@@ -297,6 +297,7 @@ export default {
       tiquetes: '',
       firmaBP: '',
       ciudadActividad: '',
+      comentarios:'',
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
       societiesLicense: [],
@@ -322,6 +323,11 @@ export default {
         this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination_city_name;
         this.solStatus = this.request.data.license.status;
         this.firmaBP = this.request.data.license.bp_signature;
+        if (this.request.data.license.lic_comments !== null){
+        this.comentarios = this.request.data.license.lic_comments.text
+        }else{
+          this.comentarios = ""
+        }
         this.loadInfoDates();
         this.findSocieties();
           
