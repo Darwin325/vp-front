@@ -949,7 +949,7 @@ export default {
         if(this.user.core_role_id === 2 || this.user.core_role_id === 1){ // Rol Solicitante y BP
           this.$router.push({ path: '/consulrequest/'+row.id })
         }
-        if(this.user.core_role_id === 7 || this.user.core_role_id === 4){ // Rol RRLL Tiquetes
+        if(this.user.core_role_id === 7 || this.user.core_role_id === 4 || this.user.core_role_id === 10){ // Rol RRLL Tiquetes
           this.$router.push({ path: '/approverTks/'+row.id })
         }
         if(this.user.core_role_id === 3){ // Rol aprobador solicitud

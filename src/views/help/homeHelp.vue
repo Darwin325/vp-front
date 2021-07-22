@@ -71,6 +71,13 @@
             <div class="col-12 col-md-6 form-inline cont-pagintation text-left text-md-right">
               <!--datatable-pager v-model="datatable.page" type="abbreviated" :per-page="datatable.perPage"></datatable-pager-->
             </div>
+            <div class="col-12 d-flex justify-content-center">
+              <a 
+              class="btn-apoyo"
+              href="https://anheuserbuschinbev.sharepoint.com/sites/VIRTUALPARTNER"
+              target="blanck"
+              >Archivos de Apoyo</a>
+            </div>
           </div>      
           <!-- .row -->
           <div class="mb-menu"></div>
@@ -238,6 +245,16 @@ export default {
         float: right;
       }
     }
+  }
+  .btn-apoyo{
+    background-color: #1c6776;
+    padding: 10px;
+    border-radius: 5px;
+    transition: 0.5s;
+    color: white;
+  }
+  .btn-apoyo:hover{
+    background-color: #134953;
   }
   .button1 {
     background: #E9ECEE;
