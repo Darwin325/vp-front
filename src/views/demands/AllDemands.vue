@@ -147,7 +147,7 @@
                   </td> -->
 
                   <!-- Filtro por Usuario (Respondables y subresponsables Relaciones Laborales-->
-                  <td v-if="typeReport == 2 && user.core_role_id == (4 || 10)" class="td2 px-0 my-5">
+                  <td v-if="typeReport == 2 && (user.core_role_id == 4 || user.core_role_id == 10)" class="td2 px-0 my-5">
                     <div class="custom-control custom-radio">
                       <input
                         class="custom-control-input"

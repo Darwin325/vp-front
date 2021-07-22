@@ -842,6 +842,7 @@ export default {
       for (var x = 0; x < array.length - 1; x++){
          message += (array[x] + '"')
       }
+      
       this.editorData = message
     },
     

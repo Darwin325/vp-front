@@ -1570,10 +1570,6 @@ export default {
   width: 100%;
 }
 
-.titutlo-editar{
-
-}
-
 .ver-historial{
   /* Body Semibold */
   font-family: Open Sans;
