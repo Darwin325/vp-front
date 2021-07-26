@@ -436,7 +436,11 @@ export default {
                     this.employees.push(row);
                   }                  
                 });
-                this.comments=this.request.data.license.lic_comments.text;
+                if (this.request.data.license.lic_comments !== null){
+                  this.comments = this.request.data.license.lic_comments.text
+                }else{
+                  this.comments = ""
+                }
                 this.statusRequest=this.request.data.license.status;
                 //this.keyComponent += 1;
 
@@ -591,7 +595,10 @@ export default {
       }     
       
       let data = [];
-      data[0] = this.$route.params.id;  
+      data[0] = this.$route.params.id;
+      if(this.comments === ''){
+        this.comments = 'Sin comentarios'
+      }
       data[1] = {
                   'lic_comments': {
                     'license_id': this.$route.params.id,

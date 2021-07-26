@@ -324,7 +324,7 @@ export default {
         this.solStatus = this.request.data.license.status;
         this.firmaBP = this.request.data.license.bp_signature;
         if (this.request.data.license.lic_comments !== null){
-        this.comentarios = this.request.data.license.lic_comments.text
+          this.comentarios = this.request.data.license.lic_comments.text
         }else{
           this.comentarios = ""
         }
