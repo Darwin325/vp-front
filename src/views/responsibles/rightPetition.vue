@@ -275,18 +275,23 @@
                 </b-modal>
               </div>
             </div>
-            <div
-              v-show="linkProccess < 2"
-              class="col-12 col-md-6 col-lg-6 col-xl-6"
-              style="height: 800px"
+            <a
+              v-if="linkProccess < 2"
+              class="col-12 col-md-6 col-lg-6 col-xl-6 d-flex align-items-center justify-content-center"
+              style="height: 800px; background-color:#e5e5e5"
+              :href="serverPath + '/' + infoRPl.file"
+              target="blanck"
             >
-              <iframe
+              
+                <p class="btn-pdf">Ver PDF</p>
+            <!-- <embed
                 width="100%"
                 height="100%"
                 id="pdf-iframe"
                 :src="serverPath + '/' + infoRPl.file"
-              ></iframe>
-            </div>
+              >
+              <pdf :src="serverPath + '/' + infoRPl.file"></pdf> -->
+            </a>
             <div
               v-show="linkProccess >= 2"
               class="col-12 col-md-6 col-lg-6 col-xl-6"
@@ -472,7 +477,7 @@ export default {
       <br><br><br>
        <div class="row mb-0">    
                  <div class="col-6 mt-6">
-                   <img align="center" style="width:250px;height:100px;"
+                   <img width="250" align="left" style="width:250px;height:100px;"
                    src="${this.serverPath + this.bpSignature.signature}"
                    >
                  </div>
@@ -488,7 +493,7 @@ export default {
       <br><br><br>
        <div class="row mb-0">    
                  <div class="col-6 mt-6">
-                   <img align="center" style="width:250px;height:100px;"
+                   <img width="250" align="left" style="width:250px;height:100px;"
                    src="${this.serverPath + this.user.signature}"
                    >
                  </div>
@@ -595,6 +600,11 @@ export default {
         }
       }
     }
+  }
+  .btn-pdf{
+    color: gray;
+    font-size: 24px;
+    font-weight: 500;
   }
   .button1 {
     background: #e9ecee;

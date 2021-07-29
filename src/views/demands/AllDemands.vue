@@ -145,7 +145,9 @@
                         </b-form-datepicker>
                       </p>
                   </td> -->
-                  <td v-if="typeReport == 2" class="td2 px-0 my-5">
+
+                  <!-- Filtro por Usuario (Respondables y subresponsables Relaciones Laborales-->
+                  <td v-if="typeReport == 2 && (user.core_role_id == 4 || user.core_role_id == 10)" class="td2 px-0 my-5">
                     <div class="custom-control custom-radio">
                       <input
                         class="custom-control-input"
@@ -169,6 +171,36 @@
                         id="Check2"
                         >
                       <label class="custom-control-label" for="Check2">
+                        <p>Todos los Derechos Petición</p>
+                      </label>
+                    </div>
+                  </td>
+
+                  <!-- Filtro por Usuario (Business Partner)-->
+                  <td v-if="typeReport == 2 && user.core_role_id == 2" class="td2 px-0 my-5">
+                    <div class="custom-control custom-radio">
+                      <input
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.bp"
+                        v-on:change="getFilterDp"
+                        :value="user.id"
+                        id="Check1bp"
+                        >
+                      <label class="custom-control-label" for="Check1bp">
+                        <p>Mis derechos de Petición</p>
+                      </label>
+                    </div>
+                    <div class="custom-control custom-radio">
+                      <input
+                        class="custom-control-input"
+                        type="radio"
+                        v-model="filterDP.bp"
+                        v-on:change="getFilterDp"
+                        :value="0"
+                        id="Check2bp"
+                        >
+                      <label class="custom-control-label" for="Check2bp">
                         <p>Todos los Derechos Petición</p>
                       </label>
                     </div>
@@ -456,7 +488,8 @@ export default {
       filterDP:{
         'id':false,
         'state':[],
-        'page': 1
+        'page': 1,
+        'bp':0
       },
       loading2: false,
       typeReport: 1,
@@ -669,7 +702,8 @@ export default {
             'status': this.filterDP.state,
             'page':page,
             'filter': this.datatableDP.filter,
-            'id':this.filterDP.id
+            'id':this.filterDP.id,
+            'bp':this.filterDP.bp
             };
 
       //alert(JSON.stringify(data));
@@ -879,7 +913,8 @@ export default {
             'status': this.filterDP.state,
             'page':1,
             'filter': this.datatableDP.filter,
-            'id':this.filterDP.id
+            'id':this.filterDP.id,
+            'bp':this.filterDP.bp
             };
        this.actGetRightPetition(data2).then(() => {
           this.loadRowsDP();               
@@ -914,7 +949,7 @@ export default {
         if(this.user.core_role_id === 2 || this.user.core_role_id === 1){ // Rol Solicitante y BP
           this.$router.push({ path: '/consulrequest/'+row.id })
         }
-        if(this.user.core_role_id === 7 || this.user.core_role_id === 4){ // Rol RRLL Tiquetes
+        if(this.user.core_role_id === 7 || this.user.core_role_id === 4 || this.user.core_role_id === 10){ // Rol RRLL Tiquetes
           this.$router.push({ path: '/approverTks/'+row.id })
         }
         if(this.user.core_role_id === 3){ // Rol aprobador solicitud

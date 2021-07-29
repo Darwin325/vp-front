@@ -25,6 +25,7 @@ Axios.interceptors.response.use(
 //all services of Permisos , data
 export default {
     get: (uri, token/*, data*/, version = 'v1') => {
+        version = typeof version === 'object' ? 'v1':version;
         const request = Axios.get(config.permisosApi + version  + uri, config.axiosConf(token));
         return request
             .then(callback.success)

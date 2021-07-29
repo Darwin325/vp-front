@@ -170,7 +170,6 @@
                                         <td>
                                           <input type="text"
                                             v-model="reason[worker.core_employee.sharp_id]" 
-                                            
                                             class="form-control"
                                             maxlength="40"
                                             value="sss"
@@ -183,7 +182,7 @@
                               </b-card-body>
                             </b-collapse>
                           
-                            <!--b-card-header header-tag="header" class="p-1" role="tab">
+                            <b-card-header header-tag="header" class="p-1" role="tab">
                               <b-button class="button1" block v-b-toggle.accordion-3 variant="info">                              
                                 3. Comentarios
                                 <span class="when-opened">                            
@@ -200,14 +199,14 @@
                                   <div class="row">                 
                                     <div class="col-12 mb-md-5">
                                       <textarea class="form-control"
-                                        v-model="comentario"
+                                        v-model="comments"
                                         placeholder="Ingresar comentario..."               
                                         ref="input"
                                         rows="5">
                                       </textarea>
                                     </div>
                                   </div>
-                                  <div class="row" align="right">
+                                  <!-- <div class="row" align="right">
                                     <div class="col-12 mb-md-5">                                    
                                       <button 
                                           type="button"
@@ -216,8 +215,8 @@
                                         Guardar
                                       </button>
                                     </div>
-                                  </div>
-                                  <div class="content scrollable">
+                                  </div> -->
+                                  <!-- <div class="content scrollable">
                                     <div 
                                       v-for="comment in this.comments.slice().reverse()" 
                                       :key="comment.id">
@@ -225,9 +224,9 @@
                                         <div class="col-9 mb-md-0">
                                           <p class="td5"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
                                         </div>
-                                        <div class="col-3 mb-md-0" align="right"-->
-                                          <!--p class="p1">{{comment.created_at.substring(0,10)}}</p-->
-                                          <!--p class="p1">{{formatDateShow(comment.created_at)}}</p>
+                                        <div class="col-3 mb-md-0" align="right">
+                                          <p class="p1">{{comment.created_at.substring(0,10)}}</p>
+                                          <p class="p1">{{formatDateShow(comment.created_at)}}</p>
                                         </div>
                                       </div>
                                       <div class="row">
@@ -237,10 +236,10 @@
                                         </div>
                                       </div>                                    
                                     </div>                                  
-                                  </div>
+                                  </div> -->
                                 </b-card-text>                  
                               </b-card-body>
-                            </b-collapse-->                          
+                            </b-collapse>                      
                           </b-card>
                           <div class="row">
                             <div class="col-12 pt-5" align="center">
@@ -360,7 +359,7 @@ export default {
 
       isDisabled: false,
       employees: [],
-      comments: [],
+      comments: '',
       comentario: '',
       contPos: 0,
       keyComponent: 0,
@@ -437,7 +436,11 @@ export default {
                     this.employees.push(row);
                   }                  
                 });
-                this.comments=this.request.data.license.lic_comments;
+                if (this.request.data.license.lic_comments !== null){
+                  this.comments = this.request.data.license.lic_comments.text
+                }else{
+                  this.comments = ""
+                }
                 this.statusRequest=this.request.data.license.status;
                 //this.keyComponent += 1;
 
@@ -592,8 +595,15 @@ export default {
       }     
       
       let data = [];
-      data[0] = this.$route.params.id;  
+      data[0] = this.$route.params.id;
+      if(this.comments === ''){
+        this.comments = 'Sin comentarios'
+      }
       data[1] = {
+                  'lic_comments': {
+                    'license_id': this.$route.params.id,
+                    'text': this.comments
+                  },
                   'status': this.approvals,
                   'reasons': this.reasons,
                   'night_shifts': this.turns,

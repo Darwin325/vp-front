@@ -252,11 +252,11 @@
               </div>
 
               <!-- Opción con copia -->
-              <div class="row mt-2">
-                <div class="col-3 text-right">
+              <div class="row mt-2 d-flex justify-content-end">
+                <div v-if="user.core_role_id !== 2" class="col-3 text-right">
                   <p class="p1"><b>Con copia a Bussines partner</b></p>
                 </div>
-                <div class="col-6 text-left">
+                <div v-if="user.core_role_id !== 2" class="col-6 text-left">
                   <div
                     class="custom-control custom-radio custom-control-inline"
                   >
@@ -593,7 +593,7 @@ export default {
       para: "",
       filesAnswer: [],
       typeShipping: "correo",
-      withCopy: "si",
+      withCopy: "no",
       addressShipping: "",
       guide: "",
       business: "",
@@ -775,6 +775,9 @@ export default {
         this.$refs["confirmation-draft-modal"].show();
         return;
       }
+      if(this.type !== 'borrador'){
+        this.changeLinkOfSignature()
+      }
       let data = [];
       data[0] = this.$route.params.id;
       data[1] = {
@@ -823,6 +826,26 @@ export default {
             "Ocurrio un error al actualizar los datos: " + response;
         });
     },
+
+    changeLinkOfSignature(){
+      let message = ''
+      let array = this.editorData.split('"')
+      for (var i = 0; i < array.length; i++){
+          if(array[i].includes("http")){
+          if(this.infoRPl.business_partner_id !== null){
+            array[i] = `firmaPdf.${this.bpSignature.signature}`
+          }else if (this.infoRPl.business_partner_id == null){
+            array[i] = `firmaPdf.${this.user.signature}`
+          }
+        }
+      }
+      for (var x = 0; x < array.length - 1; x++){
+         message += (array[x] + '"')
+      }
+      
+      this.editorData = message
+    },
+    
     deleteTemporalEvidence(id) {
       this.actDeleteFileTemporalEvidence(id).then(() => {
         this.actGetAnswers(this.$route.params.id).then(() => {

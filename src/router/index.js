@@ -117,6 +117,12 @@ import Test from '../views/test.vue'
   import tipsreporthistory from '../views/tipsreporthistory/tipsreporthistory.vue'
   import tipsreporthistorydetail from '../views/tipsreporthistory/tipsreporthistorydetail.vue'
  
+  /**
+ * tipsreporthistory
+ */
+   import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
+
+  
 
 Vue.use(VueRouter)
 
@@ -425,7 +431,14 @@ const routes = [
     path: '/tipsreporthistory/:id/:fecha',
     name: 'tipsreporthistory_item',
     component: tipsreporthistorydetail
-  }
+  },
+
+  {
+    path: '/pointsale',
+    name: 'pointsale',
+    component: tipspointsale
+  },
+
 ]
 
 const router = new VueRouter({

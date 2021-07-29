@@ -1,10 +1,10 @@
 <template>
-  <div id="page-request" class="d-flex">
-    <MainBarMenu />
+  <div id="page-history-detail" class="d-flex">
+    <MainBarMenuV2 />
     <div class="layout-content container-fluid">
 
       <HeadingUser />
-      <div class="page-request py-3">
+      <div class="page-history-detail py-3">
         <div class="content-loader" v-if="loadingH">
           <div id="loader"></div>
         </div>
@@ -217,20 +217,20 @@
         </template>
       </b-modal>
   </div>
-  <!-- #page-request -->
+  <!-- #page-history-detail -->
 </template>
 
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
 import serverConfig from "../../services/config";
 
 export default {
   name: "tipsreporthistory",
   components: {
-    MainBarMenu,
+    MainBarMenuV2,
     //TemplateLetter,
     HeadingUser,    
   },
@@ -275,6 +275,12 @@ export default {
           },
           {
             label: "Cargo",
+            field: "core_employee.position.name",
+            align: "center",
+            headerClass: "text-center",
+          },
+          {
+            label: "Liquidación",
             field: "core_employee.position.name",
             align: "center",
             headerClass: "text-center",
@@ -453,7 +459,7 @@ export default {
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-.page-request {
+.page-history-detail {
   .table tbody tr td {
     font-size: 10px;
     color: #454545;
@@ -790,6 +796,16 @@ export default {
   .iconClose{
     /* Alert/Error */
     color: #DA1414;
+  }
+
+  .iconPendiente{
+    /* Alert/Error */
+    color: #E06100;
+  }
+
+  .iconProceso{
+    /* Alert/Error */
+    color: #2E5AAC;
   }
 
   .textClose{
