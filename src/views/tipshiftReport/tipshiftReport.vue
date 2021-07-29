@@ -1,6 +1,6 @@
 <template>
   <div id="page-tips-shift" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="page-tips-shift py-3">
@@ -10,7 +10,7 @@
         <div class="container">
           <p class="mb-4 ml-4" v-if="id==null">
             <span class="titulo-pagina">Gestiona aquí tu reporte de turnos
-              <h1>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</h1>
+              <h1>{{ this.puntoVenta != null ? this.puntoVenta.name: this.nombreBodega }}</h1>
             </span>
           </p>
           <div class="titutlo-editar" v-if="id>0">
@@ -48,7 +48,7 @@
                   </div>
                   <!-- Supervisor -->
                   <div class="col-6" v-if="user.core_role_id == 16">
-                    <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name"> 
+                    <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
                       <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
                     </b-form-select>
                   </div>
@@ -131,21 +131,21 @@
                   <b class="card-header-text">Puntos de venta</b>
                 </div>
                 <div class="card-body">
-                  <h5 class="card-title" v-if="this.algunSeleccionado">
-                    <em class="ml-3">Aún no has seleccionado ningún empleado.</em>
-                  </h5>
                   <div class="col-md-12" style="padding: 0;">
                     <ul class="text-left list-group list-group-flush">
-                      <div v-for="row in tipshift" :key="row.id">
-                        <li v-if="row.selected" class="text-left">
-                          <div class="badge">
-                              <div class="btn-group">
-                                  <span v-on:click="seleccionarRow(row,false)" class="chips">
-                                    <span class="icon icon-cross iconClose mr-1"></span>
-                                    <span class="textClose ml-1">Quitar</span>
+                      <div v-for="bodega in bodegas" :key="bodega.id">
+                        <li class="text-left">
+                          <div class="badge ancho-completo">
+                              <div class="btn-group ancho-completo">
+                                  <h6 class="card-text-name-bodega" v-b-tooltip.hover v-bind:title="bodega.name">{{ bodega.name | capitalize }}</h6>
+                                  <span class="chips-bodega-proceso" v-if="bodegaSelected == bodega.id">
+                                    <span class="icon icon-spinner9 iconProceso mr-1"></span>
+                                    <span class="ml-1 text-proceso"> En proceso</span>
                                   </span>
-                                  <h6 class="card-text-name" v-b-tooltip.hover v-bind:title="row.nombre">{{ row.nombre | capitalize }}</h6>
-                                  <h6 class="card-text-cargo" v-b-tooltip.hover v-bind:title="row.cargo"> | {{ row.cargo | capitalize }}</h6>
+                                  <span class="chips-bodega-pendiente" v-if="bodegaSelected != bodega.id">
+                                    <span class="icon icon-circle-clock iconPendiente mr-1"></span>
+                                    <span class="ml-1 text-pendiente"> Pendiente</span>
+                                  </span>
                               </div>
                           </div>
                         </li>
@@ -304,7 +304,7 @@
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import SelectRow from "@/components/datatables/SelectRow.vue";
 import SelectAll from "@/components/datatables/SelectAll.vue";
 import EditField from "@/components/datatables/EditField.vue";
@@ -317,7 +317,7 @@ import serverConfig from "./../../services/config";
 export default {
   name: "tipshiftReport",
   components: {
-    MainBarMenu,
+    MainBarMenuV2,
     HeadingUser
   },
   data() {
@@ -333,13 +333,14 @@ export default {
       validated:false,
       bodegaSelected: null,
       keyAlert : false,
+      nombreBodega: '',
 
       // Mensajes alert
       msgAlertColaborador : '',
 
       // Modal
       modal_title: '¡Tu reporte se ha realizado exitosamente!',
-      modal_msg: '¡No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona!',
+      modal_msg: 'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona',
       modal_class: 'icon icon-success text-success',
 
       // response guardado
@@ -436,18 +437,10 @@ export default {
   
   watch: {
 
-    loading: function(val){
-      console.log('tips => loading', val);
-    },
-
-    bodegaSelected: function(newVal){
-      console.log(newVal);
-    },
     // Obtener cambios en el buscador
     buscarNovedad: function(newVal) {
       // Buscar autocomplete
       newVal = newVal.trim();
-      console.log();
       if(newVal.length > 0){
         this.actGetNovedades(newVal).then(() =>{
 
@@ -489,33 +482,12 @@ export default {
     },
   },
   beforeMount(){
-    let datos, id, editar, fecha, id_user;
-    id = (this.id == null)?this.user.id: this.id;
-    id_user = this.user.id
-    editar = (this.id == null)?false: true;
-    fecha = (this.fecha == null)?null: this.fecha;
-    datos = {
-        id:id,
-        id_user: id_user,
-        fecha: fecha,
-        editar:editar
-    }
-    this.actGetTipshift(datos).then(() =>{
-      // calcular cantidad de novedades
-      this.checkedNovedad = (this.novedades.length > 0)? true: false;
-      this.descripcion = (this.novedades.length > 0)? this.novedades[0].description: "";
-    })
-    .catch((response) => {
-      this.error.flag = true;
-      this.error.class = "is-invalid";
-      this.error.message = "No se pudo conectar al servicio: error: "+response;
-    });
-
-    // Obtener bodegas
     if(this.user.core_role_id == 16){
       this.actLoadBodegas();
+    }else{
+      this.obtenerData();
+      
     }
-
   },
   beforeDestroy (){
     this.actSetNullNovedades();
@@ -563,7 +535,6 @@ export default {
 
   mounted() {
     this.$root.$on('bv::modal::hidden', (bvEvent) => {
-      console.log(bvEvent,'kkoko');
       if(bvEvent){
           if(bvEvent.componentId=='modal-scoped'){
             if(this.id == null){
@@ -607,9 +578,42 @@ export default {
       "actLoadBodegas"
     ]),
 
-    cambioBodega(e){
-      // Obtener listado de turnos por bodega.
-      console.log(e);
+    cargarBodega(e){
+      let bodega = null;
+      bodega = this.bodegas.find(bodega => bodega.id == e);
+      this.nombreBodega = bodega != null ? bodega.name : '';
+      if(this.bodegaSelected != null){
+        this.obtenerData();
+      }
+    },
+
+    obtenerData(){
+      let datos, id, editar, fecha, id_user;
+      id = (this.id == null)?this.user.id: this.id;
+      id_user = this.user.id
+      editar = (this.id == null)?false: true;
+      fecha = (this.fecha == null)?null: this.fecha;
+      datos = {
+          id:id,
+          id_user: id_user,
+          fecha: fecha,
+          editar:editar,
+          rol:this.user.core_role_id,
+          point_sale_id: this.bodegaSelected,
+          date: fecha,
+          
+      }
+      this.actGetTipshift(datos).then(() =>{
+        // calcular cantidad de novedades
+        this.checkedNovedad = (this.novedades.length > 0)? true: false;
+        this.descripcion = (this.novedades.length > 0)? this.novedades[0].description: "";
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      });
+
     },
 
     seleccionarRow(row, selected){
@@ -655,7 +659,7 @@ export default {
         this.response = response;
         if(response.status == 'success'){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
-          this.modal_msg =  '¡No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona!';
+          this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
         }else if(response.status == 'error'){
@@ -697,7 +701,7 @@ export default {
       }
 
       data = {
-          punto_venta_id: this.tipshift[0].pro_point_sale_id,
+          punto_venta_id: (this.tipshift[0].pro_point_sale_id != undefined)? this.tipshift[0].pro_point_sale_id: this.bodegaSelected,
           colaboradores: turnos_seleccionado,
           novedadesNomina: novedades
       };
@@ -705,20 +709,17 @@ export default {
       this.actSaveTurnosNovedades(data).then((response) =>{
         this.response = response;
         if(response.status == 'success'){
-          console.log('success');
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
-          this.modal_msg =  '¡No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona!';
+          this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
         }else if(response.status == 'error'){
-          console.log('error');
           if(response.key == 0){
             this.modal_title = response.message;
             this.modal_msg = ""
             this.modal_class = "icon icon-deny text-danger"
           }else if(response.key == 1){
             this.keyAlert = true;
-            console.log(response);
           }
         }
 
@@ -1084,6 +1085,18 @@ export default {
     color: #DA1414;
   }
 
+  .iconPendiente{
+    /* Alert/Error */
+    color: #E06100;
+  }
+
+  .iconProceso{
+    /* Alert/Error */
+    color: #2E5AAC;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
   .textClose{
     position: static;
     height: 16px;
@@ -1179,6 +1192,97 @@ export default {
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
+  }
+
+  .ancho-completo{
+    width: 100%
+  }
+
+  .card-text-name-bodega{
+    /* Body Tablas - Párrafo mediano */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    display: flex;
+    align-items: center;
+    /* Neutral / Gray 1 */
+    color: #454545;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 1;
+    margin: 0px 4px;
+
+    /* Elipsis nombre */
+    width: 50%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .text-proceso{
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    color: #1C3A4E;
+  }
+
+  .text-pendiente{
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    color: #1C3A4E;
+  }
+
+  .chips-bodega-pendiente{
+    /* Auto Layout */
+    text-align: right;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    position: static;
+    left: calc(50% - 61px/2 - 127.5px);
+    top: 0%;
+    bottom: 0%;
+    width: 100px;
+    /* Alert / Error Bg */
+    background: #FFF4EC;
+    border-radius: 20px;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 16px;
+  }
+
+  .chips-bodega-proceso{
+    /* Auto Layout */
+    text-align: right;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    position: static;
+    left: calc(50% - 61px/2 - 127.5px);
+    top: 0%;
+    bottom: 0%;
+    width: 100px;
+    /* Alert / Error Bg */
+    background: #EEF2FA;
+    border-radius: 20px;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 16px;
   }
 
   .card-body{
@@ -1568,6 +1672,10 @@ export default {
 
 .contenedor-quitar{
   width: 100%;
+}
+
+.titutlo-editar{
+
 }
 
 .ver-historial{
