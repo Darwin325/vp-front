@@ -123,6 +123,12 @@ import Test from '../views/test.vue'
 
   import Allsettings from '../views/platformsettings/allsettings.vue'
  
+  /**
+ * tipsreporthistory
+ */
+   import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
+
+  
 
 Vue.use(VueRouter)
 
@@ -439,7 +445,14 @@ const routes = [
     path: '/allsettings',
     name: 'allsettings',
     component: Allsettings
-  }
+  },
+
+  {
+    path: '/pointsale',
+    name: 'pointsale',
+    component: tipspointsale
+  },
+
 ]
 
 const router = new VueRouter({

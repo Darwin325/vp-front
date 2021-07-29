@@ -26,6 +26,7 @@ export default {
     getAllSelected: (state) => (selected, editar, date) => {
         let turnos = [];
         turnos = state.tipshift.filter(row => row.selected === selected)
+        console.log(turnos);
         turnos = turnos.map(function(turno){
             if(editar != null){
               return {
@@ -46,7 +47,6 @@ export default {
       },
     getAllNovedades: (state) => (data, date) =>{
         return state.novedades.map(function(novedad){
-          console.log(date == null);
           if(date == null){
             return {
                 type: data.type,
@@ -88,7 +88,6 @@ export default {
     },
 
     getLoading (state){
-      console.log('getLoading', state.loading);
       return state.loading;
     }
 
@@ -118,7 +117,6 @@ export default {
       state.novedadesCopia = novedades;
     },
     setLoading: (state, loading) => {
-      console.log('setLoading', loading);
       state.loading = loading;
     },
     setSelectAll: (state, selectAll) => {
@@ -223,14 +221,20 @@ export default {
     actGetTipshift: async ({
       commit
     }, data) => {
-        commit('setLoading', true);
-        
-        let response = await ApiPermisos.getTipshift(data.id_user);
+      try{
+        let response;
+        if(data.rol == 16){
+          // Obtener por bodegas
+          response = await ApiPermisos.getTipshiftBodega(data);
+        }else{
+          // Obtener por usuario
+          response = await ApiPermisos.getTipshift(data.id_user);
+        }
+
         commit('setPuntoVenta', response.pro_point_sale);
         let responseEditar;
         let datos;
         let datosDefault;
-
         if(data.editar){
           responseEditar = await ApiPermisos.getTipshiftEditar(data);
           datos = responseEditar.data;
@@ -264,7 +268,6 @@ export default {
                   colaboradorSelected = datos.colaboradores.find(colaborador => colaborador.core_employee_id == datosDefault[i].core_employees_id);
                   colaboradorSelected = (colaboradorSelected != null)? true: false;
                 }
-
                 datatable.push({
                   "id": datosDefault[i].id,
                   "nombre": nombre,
@@ -273,14 +276,15 @@ export default {
                   "cargo": (datosDefault[i].core_employee.position == null)? 'No se encontró el cargo' : cargo,
                   "tiene_novedad": datosDefault[i].tiene_novedad,
                   "is_direct": datosDefault[i].is_direct,
-                  "pro_point_sale_id": datosDefault[i].pro_point_sale_id,
+                  "pro_point_sale_id": response.pro_point_sale.id,
                   "pro_point_sale_name": (datosDefault[i].pro_points_sale !=undefined) ? datosDefault[i].pro_points_sale.name : response.pro_point_sale.name,
-                  "core_employee_id":datosDefault[i].core_employees_id,
-                  "position_id": datosDefault[i].core_employee.position_id,
+                  "core_employee_id":datosDefault[i].core_employee.id,
+                  "position_id": datosDefault[i].core_employee.position.id,
                   "selected": colaboradorSelected
                 });
 
             }
+            console.log(datatable);
             commit('setTipshift', datatable); 
 
             // validar si es para editar
@@ -318,6 +322,9 @@ export default {
             commit('setLoading', false);
         }
         return true;
+      }catch(error){
+        console.log(error)
+      }
     },
 
     //Selecciona o delesecciona el contenido del datatable

@@ -1,6 +1,6 @@
 <template>
   <div id="page-request" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 />
     <div class="layout-content container-fluid">
 
       <HeadingUser />
@@ -40,47 +40,33 @@
                   </div>
                   <div class="col-md-4">
                     <h5 class="td1">Estado</h5>
-                    <div class="custom-control custom-checkbox">
-                      <input
-                        class="custom-control-input"
-                        type="checkbox"
-                        v-model="estado"
-                        v-on:change="getFilterEstado"
-                        value="closing"
-                        id="Check6"
-                        for="stateDP"
-                        >
-                      <label class="custom-control-label" for="Check6">
-                        <p class="p2">
-                          <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
-                          Cerrando                          
-                        </p>
-                      </label>
-                    </div>
-                    <div class="custom-control custom-checkbox">
-                      <input
-                        class="custom-control-input"
-                        type="checkbox"
-                        v-model="estado"
-                        v-on:change="getFilterEstado"
-                        value="pending"
-                        id="Check4"
-                        for="stateDP"
-                        >
-                      <label class="custom-control-label" for="Check4">
-                        <p class="p2">
-                          <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
-                          Pendiente                          
-                        </p>
-                      </label>
-                    </div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="estado"
+                      name="checkbox-1"
+                      value="cerrado"
+                      @change="getFilterEstado"
+                    >
+                    <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
+                    Cerrado
+                    </b-form-checkbox>
+                    <b-form-checkbox
+                      id="checkbox-2"
+                      v-model="estado"
+                      name="checkbox-2"
+                      value="abierto"
+                      @change="getFilterEstado"
+                    >
+                    <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                    Pendiente
+                    </b-form-checkbox>
                   </div>
                   <div class="col-md-4">
                     <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success">
                       Aplicar filtro
                     </b-button>
                     <br>
-                    <b-button pill class="text-center" size="lg" variant="outline-primary" style="border:none">
+                    <b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none">
                       Limpiar filtro <span class="icon icon-bin"></span>
                     </b-button>
                   </div>
@@ -144,7 +130,7 @@
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
@@ -152,7 +138,7 @@ import serverConfig from "../../services/config";
 export default {
   name: "tipsreporthistory",
   components: {
-    MainBarMenu,
+    MainBarMenuV2,
     //TemplateLetter,
     HeadingUser,    
   },

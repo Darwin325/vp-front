@@ -66,50 +66,6 @@
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
       </footer>   
     </div>
-
-
-    <!-- Propinas -->
-    <div class="cont-buttons d-flex flex-lg-column justify-content-around" 
-      v-if="user.core_role_id > '10' && user.core_role_id < 17">
-
-      <div>
-        <router-link to="/tipshiftReport" class="menu-button">
-          <span class="icon icon-users"></span>
-          <p class="mb-0 d-none d-lg-block">Reporte de turnos</p>
-        </router-link>
-      </div>
-
-      <div>
-        <router-link to="/tipsreporthistory" class="menu-button">
-          <span class="icon icon-history"></span>
-          <p class="mb-0 d-none d-lg-block">Historial de reportes</p>
-        </router-link>
-      </div>
-
-      <div>
-        <router-link to="/tips" class="menu-button">
-          <span class="icon icon-money"></span>
-          <p class="mb-0 d-none d-lg-block">Mis propinas</p>
-        </router-link>
-      </div>
-
-      <div>
-        <router-link to="/pointsale" class="menu-button" v-if="user.core_role_id==16">
-          <span class="icon icon-office"></span>
-          <p class="mb-0 d-none d-lg-block">Punto de venta</p>
-        </router-link>
-      </div>
-      
-      
-      <router-link to="/help" class="menu-button">
-        <span class="icon icon-circle-help"></span>
-        <p class="mb-0 d-none d-lg-block">Ayuda</p>
-      </router-link>
-      
-      <footer class="w-100 position-absolute d-none d-lg-block">
-        <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
-      </footer>   
-    </div>
   </div>  
   <!-- #main-menu-bar -->  
 </template>
