@@ -102,6 +102,10 @@ const uri = {
   getReportPropinas: '/propinas/report/search',
   getReportColaboradoresNovedades: '/propinas/report/show',
   getBodegasSupervisorUrl: '/propinas/supervisor/points',
+  getLineDeal:'/propinas/lineDeal/list',
+  saveLineDeal:'/propinas/lineDeal/create',
+  actLineDeal:'/propinas/lineDeal/update',
+  delLineDeal:'/propinas/lineDeal/delete'
   
   
 }
@@ -714,6 +718,44 @@ export default {
   */
    getBodegasSupervisor: async () => {
     return await AxiosPermisos.get(uri.getBodegasSupervisorUrl, true, 'v2');   
+  },
+
+
+  /**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener lista de linea de Negocio
+  */
+   getLineDeal: async () => {
+    return await AxiosPermisos.get(uri.getLineDeal, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Crear una nueva linea de Negocio
+  */
+
+  saveLineDeal: async (data) => {
+    return await AxiosPermisos.post(uri.saveLineDeal, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Editar puntos de venta
+  */
+   uptLineDeal: async (data) => { 
+    let data1 = {
+      "name" : data.name,
+    }
+    return await AxiosPermisos.put(uri.actLineDeal + '/' + data.id, true, data1, 'v2'); 
+  },
+
+  /**
+   * 
+   * Eliminar puntos de venta
+  */
+   delLineDeal: async (id) => {
+    return await AxiosPermisos.delete(uri.delLineDeal + '/' + id, true, 'v2'); 
   },
 
  
