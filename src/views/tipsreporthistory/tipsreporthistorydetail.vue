@@ -1,10 +1,10 @@
 <template>
-  <div id="page-request" class="d-flex">
+  <div id="page-history-detail" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
 
       <HeadingUser />
-      <div class="page-request py-3">
+      <div class="page-history-detail py-3">
         <div class="content-loader" v-if="loadingH">
           <div id="loader"></div>
         </div>
@@ -217,7 +217,7 @@
         </template>
       </b-modal>
   </div>
-  <!-- #page-request -->
+  <!-- #page-history-detail -->
 </template>
 
 <script>
@@ -275,6 +275,12 @@ export default {
           },
           {
             label: "Cargo",
+            field: "core_employee.position.name",
+            align: "center",
+            headerClass: "text-center",
+          },
+          {
+            label: "Liquidación",
             field: "core_employee.position.name",
             align: "center",
             headerClass: "text-center",
@@ -453,7 +459,7 @@ export default {
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-.page-request {
+.page-history-detail {
   .table tbody tr td {
     font-size: 10px;
     color: #454545;
@@ -790,6 +796,16 @@ export default {
   .iconClose{
     /* Alert/Error */
     color: #DA1414;
+  }
+
+  .iconPendiente{
+    /* Alert/Error */
+    color: #E06100;
+  }
+
+  .iconProceso{
+    /* Alert/Error */
+    color: #2E5AAC;
   }
 
   .textClose{

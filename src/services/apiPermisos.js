@@ -96,6 +96,7 @@ const uri = {
 
   // Virtual Partner V 2.0
   getTipshiftReport: '/propinas/collaborator/index',
+  getTipshiftReportBodega: '/propinas/supervisor/index',
   getAutocompleteNovedadesUrl: '/autocomplete/',
   SetNovedadesUrl: '/propinas/closeCollaborator/create',
   SetUpdateNovedadesUrl: '/propinas/closeCollaborator/update',
@@ -660,6 +661,14 @@ export default {
   */
    getTipshift: async (id) => {
       return await AxiosPermisos.get(uri.getTipshiftReport + '/' + id, true, 'v2');   
+  },
+
+  /**
+   * 
+   * Reportes de turnos V 2.0 por bodega
+  */
+   getTipshiftBodega: async (data) => {
+    return await AxiosPermisos.post(uri.getTipshiftReportBodega, true, data, 'v2');
   },
 
   /**
