@@ -116,6 +116,12 @@ import Test from '../views/test.vue'
  */
   import tipsreporthistory from '../views/tipsreporthistory/tipsreporthistory.vue'
   import tipsreporthistorydetail from '../views/tipsreporthistory/tipsreporthistorydetail.vue'
+
+ /**
+ * Platform Settings
+ */
+
+  import Allsettings from '../views/platformsettings/allsettings.vue'
  
   /**
  * tipsreporthistory
@@ -431,6 +437,14 @@ const routes = [
     path: '/tipsreporthistory/:id/:fecha',
     name: 'tipsreporthistory_item',
     component: tipsreporthistorydetail
+  },
+  /**
+  * Platform Setting
+  */
+   {
+    path: '/allsettings',
+    name: 'allsettings',
+    component: Allsettings
   },
 
   {
