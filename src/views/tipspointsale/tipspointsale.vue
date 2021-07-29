@@ -1,6 +1,6 @@
 <template>
   <div id="page-tips-pint-sale" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 />
     <div class="layout-content container-fluid">
 
       <HeadingUser />
@@ -164,7 +164,7 @@
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
@@ -172,7 +172,7 @@ import serverConfig from "../../services/config";
 export default {
   name: "tipspointsale",
   components: {
-    MainBarMenu,
+    MainBarMenuV2,
     //TemplateLetter,
     HeadingUser,    
   },

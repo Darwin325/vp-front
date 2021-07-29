@@ -1,6 +1,6 @@
 <template>
   <div id="page-tips-shift" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="page-tips-shift py-3">
@@ -304,7 +304,7 @@
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import SelectRow from "@/components/datatables/SelectRow.vue";
 import SelectAll from "@/components/datatables/SelectAll.vue";
 import EditField from "@/components/datatables/EditField.vue";
@@ -317,7 +317,7 @@ import serverConfig from "./../../services/config";
 export default {
   name: "tipshiftReport",
   components: {
-    MainBarMenu,
+    MainBarMenuV2,
     HeadingUser
   },
   data() {
