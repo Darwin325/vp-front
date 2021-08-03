@@ -103,12 +103,31 @@ const uri = {
   getReportPropinas: '/propinas/report/search',
   getReportColaboradoresNovedades: '/propinas/report/show',
   getBodegasSupervisorUrl: '/propinas/supervisor/points',
+
+  //////////// PERFIL DE NOMINA
+  
   getLineDeal:'/propinas/lineDeal/list',
   saveLineDeal:'/propinas/lineDeal/create',
   actLineDeal:'/propinas/lineDeal/update',
-  delLineDeal:'/propinas/lineDeal/delete'
+  delLineDeal:'/propinas/lineDeal/delete',
   
-  
+  getSupportBags:'/propinas/support-bags',
+  saveSupportBag:'/propinas/support-bags/store',
+
+  getScenario:'/propinas/scenarios',
+  saveScenario:'/propinas/scenarios/store',
+
+  getPointsSales:'/propinas/points-sale',
+  savePointSale:'/propinas/points-sale/store',
+  actPointSale:'/propinas/points-sale/update',
+  delPointSale:'/propinas/points-sale',
+
+  getGroupOfCharges:'/propinas/sections/index',
+  saveGroupOfCharges:'/propinas/sections/create',
+  actGroupOfCharges:'/propinas/sections/update',
+  delGroupOfCharges:'/propinas/sections/delete',
+
+
 }
 
 //all services of Permisos
@@ -750,7 +769,7 @@ export default {
 
   /**
    * 
-   * Editar puntos de venta
+   * Editar linea de Negocio
   */
    uptLineDeal: async (data) => { 
     let data1 = {
@@ -761,13 +780,226 @@ export default {
 
   /**
    * 
-   * Eliminar puntos de venta
+   * Eliminar linea de Negocio
   */
    delLineDeal: async (id) => {
     return await AxiosPermisos.delete(uri.delLineDeal + '/' + id, true, 'v2'); 
   },
 
- 
+  /**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener lista de Bolsas de Apoyo
+   */
+   getSupportBags: async (page) => {
+      let params = '?'
+    if(page.page){
+      params += 'page='+page.page+'&';
+    }
+    return await AxiosPermisos.get(uri.getSupportBags + params, true, 'v2'); 
+  },
 
+  // / */ * 
+  //  * Crear una nueva Bolsas de Apoyo
+  // */
+
+   saveSupportBag: async (data) => {
+    return await AxiosPermisos.post(uri.saveSupportBag, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Editar bolsa de apoyo
+  */
+   uptSupportBag: async (data) => { 
+    let data1 = {
+      "name" : data.name,
+      "pro_line_deals": data.pro_line_deals
+    }
+    return await AxiosPermisos.put(uri.getSupportBags + '/' + data.id, true, data1, 'v2'); 
+  },
+  /**
+   * 
+   * Eliminar bolsa de apoyo
+  */
+   delSupportBag: async (id) => {
+    return await AxiosPermisos.delete(uri.getSupportBags + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener lista de escenario
+  */
+   getScenario: async (page) => {
+    let params = '?'
+  if(page.page){
+    params += 'page='+page.page+'&';
+  }
+  return await AxiosPermisos.get(uri.getScenario + params, true, 'v2'); 
+},
+
+/**
+ * 
+ * Crear una nueva escenario
+*/
+
+ saveScenario: async (data) => {
+  return await AxiosPermisos.post(uri.saveScenario, true, data, 'v2');
+},
+
+/**
+ * 
+ * Editar escenario
+*/
+ uptScenario: async (data) => { 
+  let data1 = {
+    "name" : data.name,
+    "pro_line_deal_id": data.pro_line_deal_id
+  }
+  return await AxiosPermisos.put(uri.getScenario + '/' + data.id, true, data1, 'v2'); 
+},
+/**
+ * 
+ * Eliminar escenario
+*/
+ delScenario: async (id) => {
+  return await AxiosPermisos.delete(uri.getScenario + '/' + id, true, 'v2'); 
+},
+
+/**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener lista de Cargos
+  */
+ getCharges: async (page) => {
+  let params = '?'
+if(page.page){
+  params += 'page='+page.page+'&';
+}
+return await AxiosPermisos.get(uri.getCharges + params, true, 'v2'); 
+},
+
+/**
+* 
+* Obtener Servicios
+*/
+
+getServices: async () => {
+return await AxiosPermisos.get(uri.getServices , true, 'v2'); 
+},
+
+/**
+* 
+* Crear un nuevo Cargo
+*/
+
+saveCharge: async (data) => {
+return await AxiosPermisos.post(uri.saveCharge, true, data, 'v2');
+},
+
+/**
+* 
+* Editar Cargo
+*/
+uptCharge: async (data) => { 
+let data1 = {
+  "name" : data.name,
+  "pro_line_deal_id": data.pro_line_deal_id
+}
+return await AxiosPermisos.put(uri.getCharge + '/' + data.id, true, data1, 'v2'); 
+},
+/**
+* 
+* Eliminar Cargo
+*/
+delCharge: async (id) => {
+return await AxiosPermisos.delete(uri.getCharge + '/' + id, true, 'v2'); 
+},
+
+/**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener Puntos de Venta
+  */
+ getPointsSales: async (page) => {
+  let params = '?'
+if(page.page){
+  params += 'page='+page.page+'&';
+}
+return await AxiosPermisos.get(uri.getPointsSales + params, true, 'v2'); 
+},
+
+
+/**
+* 
+* Crear un Punto de Venta
+*/
+
+savePointSale: async (data) => {
+return await AxiosPermisos.post(uri.savePointSale, true, data, 'v2');
+},
+
+/**
+* 
+* Editar un punto de Venta
+*/
+uptPointSale: async (data) => { 
+let data1 = {
+  "name" : data.name,
+  "pro_line_deal_id": data.pro_line_deal_id,
+  "code": data.code,
+  "status": 1,
+}
+return await AxiosPermisos.put(uri.actPointSale + '/' + data.id, true, data1, 'v2'); 
+},
+/**
+* 
+* Eliminar Punto de Venta
+*/
+delPointSale: async (id) => {
+return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2'); 
+},
+
+  /**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener Grupo de Cargos
+  */
+   getGroupOfCharges: async (page) => {
+    let params = '?'
+    if(page.page){
+      params += 'page='+page.page+'&';
+    }
+    return await AxiosPermisos.get(uri.getGroupOfCharges + params, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Crear un Grupo de Cargos
+  */
+
+  saveGroupOfCharges: async (data) => {
+    return await AxiosPermisos.post(uri.saveGroupOfCharges, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Editar Grupo de Cargos
+  */
+   uptGroupOfCharges: async (data) => { 
+    let data1 = {
+      "name" : data.name,
+    }
+    return await AxiosPermisos.put(uri.actGroupOfCharges + '/' + data.id, true, data1, 'v2'); 
+  },
+
+  /**
+   * 
+   * Eliminar Grupo de Cargos
+  */
+   delGroupOfCharges: async (id) => {
+    return await AxiosPermisos.delete(uri.delGroupOfCharges + '/' + id, true, 'v2'); 
+  },
 
 }

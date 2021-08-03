@@ -1,0 +1,447 @@
+<template>
+<div id="pointsSales" class="col-12 p-0">
+    <div class="row">
+        <div>
+            <!-- CREAR -->
+
+            <!-- 1 MODAL CREACIÓN BOLSA DE APOYO -->
+
+        <b-modal id="modal-create-ps" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                <h2 class="text-uppercase font-weight-bold">agregar Punto de Venta</h2>
+                <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Punto de Venta">
+                <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb"></b-form-select> 
+                <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
+                <button :disabled="code == '' || nameLN == '' || selectedlb.name == 'default'" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1PS('next')">Guardar Cambios</button>
+                <button class="regular" @click="$bvModal.hide('modal-create-ps')">Cancelar</button>
+            </div>
+        </b-modal>
+
+            <!-- 2 MODAL CREACIÓN BOLSA DE APOYO -->
+
+        <b-modal id="modal-create2-ps" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de guardar este Punto de Venta?</h3>
+                <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedlb.name}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Código: </span>{{code}}</p>
+                <button class="regular mt-3" @click="nextStep1PS('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1PS('save')">Guardar Cambios</button>
+            </div>
+        </b-modal>
+
+            <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
+
+        <b-modal id="modal-create3-ps" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
+                <p class="pt-5">{{message.message}}</p>
+                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-create3-ps')">Entendido</button>
+            </div>
+        </b-modal>
+
+        <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
+
+        <b-modal v-if="error.trace" id="modal-fail-ps" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
+                <p class="pt-5">{{error.trace.message[0]}}</p>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail-ps')">Entendido</button>
+            </div>
+        </b-modal>
+
+        <!-- EDITAR/ELIMINAR -->
+
+        <!-- 1 MODAL EDICIÓN LINEA DE NEGOCIO -->
+
+        <b-modal id="modal-edit-ps" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                <h2 class="text-uppercase font-weight-bold">Editar Punto de Venta</h2>
+                <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Punto de Venta">
+                <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb"></b-form-select> 
+                <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
+                <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2PS('next')">Guardar Cambios</button>
+                <button class="delete" @click="nextStep2PS('nextD')">Borrar Punto de Venta <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
+            </div>
+        </b-modal>
+
+        <!-- 2 MODAL EDICIÓN LINEA DE NEGOCIO -->
+
+        <b-modal id="modal-edit2-ps" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Punto de Venta?</h3>
+                <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedlb.name}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Código: </span>{{code}}</p>
+                <button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2PS('edit')">Guardar Cambios</button>
+            </div>
+        </b-modal>
+
+            <!-- 3 MODAL EDICIÓN LINEA DE NEGOCIO -->
+
+        <b-modal id="modal-edit3-ps" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
+                <p class="pt-5">{{message.message}}</p>
+                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-edit3-ps')">Entendido</button>
+            </div>
+        </b-modal>
+
+        <!-- 4 MODAL ELIMINAR LINEA DE NEGOCIO -->
+
+       <b-modal id="modal-delete-ps" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de eliminar el Escenario?</h3>
+                <p class="pt-5 text-danger">Al confirmar no podrás recuperar los cambios.</p>
+                <p class="pt-5"><span class="text-uppercase">{{nameLN}}</span></p>
+                <button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2PS('delete')">Borrar línea de negocio</button>
+            </div>
+        </b-modal>
+
+        <!-- 5 MODAL EDICIÓN LINEA DE NEGOCIO -->
+
+        <b-modal id="modal-delete2-ps" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
+                <p class="pt-5">{{message.message}}</p>
+                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-delete2-ps')">Entendido</button>
+            </div>
+        </b-modal>
+</div>
+    </div>
+    
+    <div class="row">
+        <div class="mt-5" v-if="loading" id="loader"></div>
+        <div v-else class="col-8 table-views">
+          <div class="table-responsive">
+              <div class="t-head">
+                  <p>Lista de Puntos de Venta</p>
+              </div>
+              <div class="px-3">
+              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Punto de Venta">
+              </div>
+              <div class="mx-3">
+                <datatable
+                :columns="datatable.columns"
+                :data="datatable.rows"
+                :filter="datatable.filter"
+                :per-page="datatable.perPage"
+                :page="datatable.page"
+                class="col-12 mt-5"
+                >
+                <template slot-scope="{ row, columns }">
+                    <tr @click="editSalesPoints(row)">
+                    <template>
+                        <datatable-cell v-for="(column, j) in columns"
+                        :key="j"
+                        :column="column"
+                        :row="row">
+                        </datatable-cell>
+                    </template>
+                    </tr>
+                </template>
+                </datatable>
+                <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                    <Pagination :data="pointsSales.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                </div>
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+</template>
+
+<script>
+import { mapActions, mapState } from "vuex";
+import Pagination from "laravel-vue-pagination";
+export default {
+    name: "LineBusiness",
+    components: { Pagination },
+    data() {
+        return {
+            selectedlb:{name:'default',pro_line_deals:0},
+            optionslb:[{ value: {name:'default',pro_line_deals:0}, text: 'Asigna una categoria' }],
+            code:'',
+            indexRow:0,
+            nameLN:'',
+            modalCreateNew:'',
+            datatable: {
+                total: 18,
+                filter: "",
+                perPage: 9,
+                last_page: 2,
+                page: 1,
+                columns: [],
+                rows: [],
+            },
+        }
+    },
+    beforeMount() {
+        this.loadRows()
+    },
+    computed: {
+    ...mapState("modPlatformSettings", [
+        "lineDeals",
+        "pointsSales",
+        "loading",
+        "error",
+        "message"
+      ]),
+    
+    checkEdit: function () {
+        return this.nameLN === ''
+    }
+  },
+    methods: {
+
+    ...mapActions("modPlatformSettings", [
+        'actLineDeal',
+      'actPointsSales',
+      'actSavePointSale',
+      'actUpdatePointSale',
+      'actDeletePointSale'
+      ]),
+
+        validateForm(){
+
+        },
+        nextStep1PS(x){
+            let data = {
+                        "name" : this.nameLN,
+                        "pro_line_deal_id": this.selectedlb.id,
+                        "code": this.code,
+                        "status": 1
+                    }
+            switch (x) {
+                case 'next':
+                    this.$root.$emit('bv::hide::modal','modal-create-ps')
+                    this.$root.$emit('bv::show::modal','modal-create2-ps')
+                    break;
+                case 'previous':
+                    this.$root.$emit('bv::hide::modal','modal-create2-ps')
+                    this.$root.$emit('bv::show::modal','modal-create-ps')
+                    break;
+                case 'save':
+                    this.actSavePointSale(data).then(() =>{
+                        if(this.error.data){
+                            this.$root.$emit('bv::hide::modal','modal-create2-ps')
+                            this.$root.$emit('bv::show::modal','modal-fail-ps')
+                            return                 
+                        }else{
+                            this.nameLN = ''
+                            this.selectedsc = {name:'default',pro_line_deals:0}
+                            this.optionssc=[{ value: null, text: 'Asigna una linea de Negocio' }]
+                            this.$root.$emit('bv::hide::modal','modal-create2-ps')
+                            this.$root.$emit('bv::show::modal','modal-create3-ps')
+                            this.loadRows()
+                        }
+                        })
+                    break;
+                default:
+            }
+        },
+        loadRows(){
+            this.actLineDeal().then(() => {
+                this.lineDeals.data.data.forEach(x => {
+                this.optionslb.push({
+                        value: {
+                            'id':x.id,
+                            'name':x.name
+                        },
+                        text: x.name
+                    })
+                })
+            })
+            this.datatable = {
+                total: 18,
+                filter: "",
+                perPage: 9,
+                last_page: 2,
+                page: 1,
+                columns: [],
+                rows: [],
+            }
+            this.datatable.columns =  [
+                    {
+                        label: "Punto de Venta",
+                        field: "name",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Linea de Negocio",
+                        field: "line_deal_name",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Código",
+                        field: "code",
+                        align: "left",
+                        headerClass: "theading",
+                    }
+                ];
+
+            let page = [];
+            page = {
+                    'page':this.datatable.page,
+                    };
+
+            this.actPointsSales(page).then(() => {
+                 if(this.lineDeals.data.data){
+                     this.pointsSales.data.data.forEach(x => {
+                     this.datatable.rows.push({
+                            id:x.id,
+                            code: x.code,
+                            name: x.name,
+                            line_deal_name: x.line_deal_name
+                         })  
+                     })
+                 }      
+            })
+        },
+        editSalesPoints(row){
+            this.nameLN = row.name
+            this.code = row.code
+            this.optionslb.forEach(x => {
+                   if(x.text === row.line_deal_name){
+                       this.selectedlb = x.value
+                   }
+            })
+            this.indexRow = row.id - 1
+            this.$root.$emit('bv::show::modal','modal-edit-ps')
+        },
+        nextStep2PS(x){
+            let id = (this.indexRow + 1)
+            let data = {
+                        "name" : this.nameLN,
+                        "pro_line_deal_id": this.selectedlb.id,
+                        "code": this.code,
+                        "status": 1,
+                        "id": id
+                    }
+          switch (x) {
+                case 'next':
+                    this.$root.$emit('bv::hide::modal','modal-edit-ps')
+                    this.$root.$emit('bv::show::modal','modal-edit2-ps')
+                    break;
+                case 'previous':
+                    this.$root.$emit('bv::hide::modal','modal-edit2-ps')
+                    this.$root.$emit('bv::hide::modal','modal-delete-ps')
+                    this.$root.$emit('bv::show::modal','modal-edit-ps')
+                    break;
+                case 'edit':                 
+                            this.actUpdatePointSale(data).then(() =>{
+                                if(this.error.data){
+                                    this.nameLN = ''
+                                    this.selectedlb = {name:'default',pro_line_deals:0}
+                                    this.code = ''
+                                    this.$root.$emit('bv::hide::modal','modal-create2-ps')
+                                    this.$root.$emit('bv::show::modal','modal-fail-ps')
+                                    return                 
+                                }else{
+                                    this.nameLN = ''
+                                    this.selectedlb = {name:'default',pro_line_deals:0}
+                                    this.code = ''
+                                    this.$root.$emit('bv::hide::modal','modal-edit2-ps')
+                                    this.$root.$emit('bv::show::modal','modal-edit3-ps')
+                                    this.loadRows()
+                                }
+                            })
+                    break;
+                case 'nextD':
+                    this.$root.$emit('bv::hide::modal','modal-edit-ps')
+                    this.$root.$emit('bv::show::modal','modal-delete-ps')
+                    break;
+                case 'delete':
+                    this.actDeletePointSale(id).then(() => {
+                        this.nameLN = ''
+                        this.selectedlb = {name:'default',pro_line_deals:0}
+                        this.code = ''
+                        this.$root.$emit('bv::hide::modal','modal-delete-ps')
+                        this.$root.$emit('bv::show::modal','modal-delete2-ps')
+                        this.loadRows()
+                    }).catch((response) => {
+                        this.$root.$emit('bv::hide::modal','modal-delete-ps')
+                        this.$root.$emit('bv::show::modal','modal-fail-ps')
+                        this.error.flag = true;
+                        this.error.class = "is-invalid";
+                        this.error.message = "No se pudo conectar al servicio: error: "+response;
+          });
+                    break;
+                default:
+            }  
+        },
+
+        getFilterDp(page = 1){
+            let data2 = [];
+            data2 = {
+                    'page':page,
+                    };
+
+            //alert(JSON.stringify(data));
+            this.actScenarios(data2).then(() =>{
+                    this.loadRows()
+                })
+            },
+
+
+    },
+}
+  
+</script>
+<style lang="scss">
+#pointsSales{
+    .table-views{
+        box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+        border-radius: 8px;
+        padding: 0;
+        margin: 30px 5px;
+        .t-head{
+            background-color: #F5F5F5;
+            padding: 5px 15px;
+            text-align: left;
+        }
+        input{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
+        thead tr{
+            background-color: #EEF2FA;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .theading{
+            padding: 15px 15px;
+        }
+        tbody tr {
+            border-radius: 10px;
+        }
+        tbody tr td{
+            padding: 15px 15px;
+            cursor: pointer;
+        }
+        tbody tr:hover{
+            background-color: #F5F5F5;
+        }
+    }
+}
+select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
+
+</style>

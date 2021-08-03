@@ -1,5 +1,5 @@
 <template>
-<div id="updateInfo" class="col-12 p-0">
+<div id="lineBusiness" class="col-12 p-0">
     <div class="row">
         <div>
             <!-- CREAR -->
@@ -27,14 +27,25 @@
             </div>
         </b-modal>
 
-            <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -->
+            <!-- 3 MODAL PROCESO EXITOSO -->
 
-        <b-modal id="modal-create3" hide-footer centered>
+        <b-modal id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">Has agregado la nueva línea de negocio <span class="text-uppercase">{{nameLN}}</span></p>
-                <button class="mt-2 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-create3')">Entendido</button>
+                <p class="pt-5">{{message.message}}</p>
+                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
+            </div>
+        </b-modal>
+
+            <!-- 3 MODAL PROCESO FALLIDO -->
+
+        <b-modal v-if="error.trace" id="modal-fail" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
+                <p class="pt-5">{{error.trace.message[0]}}</p>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
             </div>
         </b-modal>
 
@@ -63,16 +74,6 @@
             </div>
         </b-modal>
 
-            <!-- 3 MODAL EDICIÓN LINEA DE NEGOCIO -->
-
-        <b-modal id="modal-edit3" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">Los cambios de la línea de negocio han sido guardados</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-edit3')">Entendido</button>
-            </div>
-        </b-modal>
 
         <!-- 4 MODAL ELIMINAR LINEA DE NEGOCIO -->
 
@@ -87,20 +88,11 @@
             </div>
         </b-modal>
 
-        <!-- 5 MODAL EDICIÓN LINEA DE NEGOCIO -->
-
-        <b-modal id="modal-delete2" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">Has borrado la Línea de Negocio</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-delete2')">Entendido</button>
-            </div>
-        </b-modal>
 </div>
     </div>
     <div class="row">
-        <div class="col-8 table-views">
+        <div class="mt-5" v-if="loading" id="loader"></div>
+        <div v-else class="col-8 table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Líneas de Negocio</p>
@@ -144,18 +136,7 @@ export default {
         return {
             indexRow:0,
             nameLN:'',
-            create: false,
             modalCreateNew:'',
-            options:[
-                {value: null, text:'Eliga una categoria'},
-                {value: 'lineas-negocios', text:'Lineas de Negocios'},
-                {value: 'escenarios', text:'Escenarios'},
-                {value: 'bolsas-apoyo', text:'Bolsas de Apoyo'},
-                {value: 'punto-ventas', text:'Punto de ventas'},
-                {value: 'cargos', text:'Cargos'},
-                {value: 'empleados', text:'Empleados'},
-
-            ],
             datatable: {
                 total: 18,
                 filter: "",
@@ -173,7 +154,9 @@ export default {
     computed: {
     ...mapState("modPlatformSettings", [
       "lineDeals",
-      "loading"
+      "loading",
+      "error",
+      "message"
       ]),
     
     checkEdit: function () {
@@ -186,52 +169,11 @@ export default {
       'actLineDeal',
       'actSaveLineDeal',
       'actUpdateLineDeal',
-      'actDeleteLineDeal'
+      'actDeleteLineDeal',
+      'actSetMessage',
+      'actSetError'
       ]),
 
-        chargeTables(){
-            switch (this.selected) {
-                case 'lineas-negocios':
-                    this.lineOfbusiness()
-                    break;
-                case 'escenarios':
-                    this.scenarios()
-                    break;
-                case 'bolsas-apoyo':
-                    this.supportBags()
-                    break;
-                case 'punto-ventas':
-                    this.sellingsPoints()
-                    break;
-                case 'cargos':
-                    this.charges()
-                    break;
-                case 'empleados':
-                    this.employees()
-                    break;
-                default:
-            }
-        },
-
-        lineOfbusiness(){
-            this.create = true
-            this.loadRows()
-        },
-        scenarios(){
-            console.log('Escenarios')
-        },
-        supportBags(){
-            console.log('Bolsas de Apoyo')
-        },
-        sellingsPoints(){
-            console.log('Puntos de venta')
-        },
-        charges(){
-            console.log('Cargos')
-        },
-        employees(){
-            console.log('Empleados')
-        },
         nextStep1LN(x){
             let data = {
                         "name" : this.nameLN,
@@ -246,11 +188,20 @@ export default {
                     this.$root.$emit('bv::show::modal','modal-create')
                     break;
                 case 'save':
-                    this.actSaveLineDeal(data)
-                    this.nameLN = ''
-                    this.$root.$emit('bv::hide::modal','modal-create2')
-                    this.$root.$emit('bv::show::modal','modal-create3')
-                    this.loadRows()
+                    this.actSaveLineDeal(data).then(()=>{
+                       if(this.error.data){
+                          this.nameLN = ''
+                            this.$root.$emit('bv::hide::modal','modal-create2')
+                            this.$root.$emit('bv::show::modal','modal-fail')
+                            this.loadRows()
+                       }else{
+                           this.nameLN = ''
+                            this.$root.$emit('bv::hide::modal','modal-create2')
+                            this.$root.$emit('bv::show::modal','modal-success')
+                            this.loadRows()
+                       }
+                    })
+                    
                     break;
                 default:
             }
@@ -289,11 +240,11 @@ export default {
             console.log('primero')
         },
         nextStep2LN(x){
+            let id = (this.indexRow + 1)
             let data = {
-                        "id" : (this.indexRow + 1),
+                        "id" : id,
                         "name" : this.nameLN,
                     }
-             let id = (this.indexRow + 1)
 
           switch (x) {
                 case 'next':
@@ -306,22 +257,45 @@ export default {
                     this.$root.$emit('bv::show::modal','modal-edit')
                     break;
                 case 'edit':
-                     this.actUpdateLineDeal(data)
-                     this.nameLN = ''
-                     this.$root.$emit('bv::hide::modal','modal-edit2')
-                     this.$root.$emit('bv::show::modal','modal-edit3')
-                     this.loadRows()
+                     this.actUpdateLineDeal(data).then(() =>{
+                            this.nameLN = ''
+                            this.$root.$emit('bv::hide::modal','modal-edit2')
+                            this.$root.$emit('bv::show::modal','modal-success')
+                            this.loadRows()
+                     }).catch((response) =>{
+                            this.nameLN = ''
+                            this.actSetMessage(response).then(()=>{
+                                this.$root.$emit('bv::hide::modal','modal-edit2')
+                                this.$root.$emit('bv::show::modal','modal-fail')
+                                this.loadRows()
+                            })
+                     })
                     break;
                 case 'nextD':
                     this.$root.$emit('bv::hide::modal','modal-edit')
                     this.$root.$emit('bv::show::modal','modal-delete')
                     break;
                 case 'delete':
-                    this.actDeleteLineDeal(id)
-                    this.nameLN = ''
-                    this.$root.$emit('bv::hide::modal','modal-delete')
-                    this.$root.$emit('bv::show::modal','modal-delete2')
-                    this.loadRows()
+                    this.actDeleteLineDeal(id).then(() =>{
+                        console.log('mensaje' +this.message)
+                        this.nameLN = ''
+                        this.$root.$emit('bv::hide::modal','modal-delete')
+                        this.$root.$emit('bv::show::modal','modal-success')
+                        this.loadRows()
+                    }).catch((error2) =>{
+                            console.log()
+                            let error = {
+                                trace:{                               
+                                        message:[error2.response.data.message]
+                                }
+                            }
+                            this.nameLN = ''
+                            this.actSetError(error).then(()=>{
+                                this.$root.$emit('bv::hide::modal','modal-delete')
+                                this.$root.$emit('bv::show::modal','modal-fail')
+                                this.loadRows()
+                            })
+                     })
                     break;
                 default:
             }  
@@ -334,7 +308,7 @@ export default {
 </script>
 
 <style lang="scss">
-#updateInfo{
+#lineBusiness{
     .custom-select{
         padding: 10px 10px;
         font-size: 15px;
