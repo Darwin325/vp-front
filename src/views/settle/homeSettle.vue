@@ -20,7 +20,7 @@
                   type="file"
                   id="fileDocu"
                   @change="fileSelected"
-                  accept="application/pdf"
+                  accept=".tif, .pdf"
                   required
                 />
                 <span v-if="!nameFile">
