@@ -31,6 +31,9 @@
     </div>
         <div v-if="selected == null" class="mt-5 px-4 row col-12">
         <p class="alert alert-warning col-12" role="alert">Aún no has elegido una categoría</p>
+        <div class="row col-12 d-flex justify-content-center">
+            <img src="@/assets/images/platformSettings/undraw_Dropdown_menu_re_jqqs 1.svg" alt="" class="col-5 mt-5">
+        </div>
         </div>
         <div class="row" v-if="selected === 'lineas-negocios'">
                 <LineBusiness/>
