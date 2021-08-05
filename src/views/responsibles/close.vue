@@ -42,7 +42,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <tr v-for="(row, index) in this.evidencesL" :key="index"> 
+                    <tr v-for="(row, index) in evidencesL" :key="index"> 
                       <a :href="serverPath+'/'+row.path" target="_blank">
                         <th><p class="p1">{{index+1}}</p></th>
                         <th><p class="p1">{{row.name}}</p></th>
@@ -249,7 +249,8 @@ export default {
             let nameFile = row.path.split('/');
             this.evidencesL.push({
               'id': row.id,
-              'name': nameFile[2]
+              'name': nameFile[2],
+              'path': row.path
             })
           });
         });

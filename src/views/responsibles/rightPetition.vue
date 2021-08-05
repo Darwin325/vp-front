@@ -283,7 +283,7 @@
               target="blanck"
             >
               
-                <p class="btn-pdf">Ver PDF</p>
+                <p class="btn-pdf">Ver Derecho de Petición</p>
             <!-- <embed
                 width="100%"
                 height="100%"
@@ -477,7 +477,7 @@ export default {
       <br><br><br>
        <div class="row mb-0">    
                  <div class="col-6 mt-6">
-                   <img width="250" align="left" style="width:250px;height:100px;"
+                   <img width="250px" align="left" style="width:250px;height:100px;"
                    src="${this.serverPath + this.bpSignature.signature}"
                    >
                  </div>
@@ -493,7 +493,7 @@ export default {
       <br><br><br>
        <div class="row mb-0">    
                  <div class="col-6 mt-6">
-                   <img width="250" align="left" style="width:250px;height:100px;"
+                   <img width="250px" align="left" style="width:250px;height:100px;"
                    src="${this.serverPath + this.user.signature}"
                    >
                  </div>
@@ -566,6 +566,9 @@ export default {
 <style lang="scss">
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-rightpetition {
+  .ck-content .image img {
+    max-width: 250px;
+    }
   .title-1 {
     font-size: 24px;
     font-weight: bold;

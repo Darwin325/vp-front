@@ -410,7 +410,7 @@ export default {
 
       const fileSelected = document.querySelector("#fileDocu");
       let extFile = fileSelected.files[0].name.split(".");
-      if (extFile[1].toString().toLowerCase() == "pdf") {
+      if (extFile[1].toString().toLowerCase() == "pdf" || extFile[1].toString().toLowerCase() == "tif") {
         formData.append("file", fileSelected.files[0]);
         formData.append("filing_number", this.numSettled);
         formData.append("require_filing", this.reqFiling);
