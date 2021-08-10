@@ -91,6 +91,13 @@
 </div>
     </div>
     <div class="row">
+        <SelectSettings/>
+        <!-- Boton Crear Grupo de Cargos-->
+        <div class="col-lg-4 col-sm-12 mt-4">
+            <button class="btn-create" @click="create">Agregar Grupo de Cargos <span>+</span></button>
+    </div>
+    </div>
+    <div class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
         <div v-else class="col-8 table-views">
           <div class="table-responsive">
@@ -121,6 +128,9 @@
                     </tr>
                 </template>
                 </datatable>
+                <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                    <Pagination :data="groupOfCharges.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                </div>
             </div>
           </div>
         </div>
@@ -130,8 +140,14 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
+import SelectSettings from "@/components/platformSettings/selectSettings.vue"
+import Pagination from "laravel-vue-pagination";
 export default {
-    name: "LineBusiness",
+    name: "groupOfCahrges",
+    components:{
+        SelectSettings,
+        Pagination
+    },
     data() {
         return {
             indexRow:0,
@@ -174,6 +190,22 @@ export default {
       'actSetError'
       ]),
 
+        create(){
+            this.nameLN = ''
+            this.$root.$emit('bv::show::modal','modal-create-gc')
+        },
+        getFilterDp(page = 1){
+            let data2 = [];
+            data2 = {
+                    'page':page,
+                    };
+
+            //alert(JSON.stringify(data));
+            this.actGroupOfCharges(data2).then(() =>{
+                    this.loadRows()
+                })
+        },
+
         nextStep1GC(x){
             let data = {
                         "name" : this.nameLN,
@@ -195,7 +227,6 @@ export default {
                             this.$root.$emit('bv::show::modal','modal-fail-gc')
                             this.loadRows()
                        }else{
-                           console.log(this.message)
                            this.nameLN = ''
                             this.$root.$emit('bv::hide::modal','modal-create2-gc')
                             this.$root.$emit('bv::show::modal','modal-success-gc')

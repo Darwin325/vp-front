@@ -118,7 +118,13 @@
         </b-modal>
 </div>
     </div>
-    
+    <div class="row">
+        <SelectSettings/>
+        <!-- Boton Crear Punto de venta -->
+        <div class="col-lg-4 col-sm-12 mt-4">
+            <button class="btn-create" @click="create">Agregar Punto de Venta <span>+</span></button>
+    </div>
+    </div>
     <div class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
         <div v-else class="col-8 table-views">
@@ -163,13 +169,14 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
+import SelectSettings from "@/components/platformSettings/selectSettings.vue"
 export default {
     name: "LineBusiness",
-    components: { Pagination },
+    components: { Pagination,SelectSettings },
     data() {
         return {
-            selectedlb:{name:'default',pro_line_deals:0},
-            optionslb:[{ value: {name:'default',pro_line_deals:0}, text: 'Asigna una categoria' }],
+            selectedlb:{id:0,name:'default'},
+            optionslb:[{ value: {id:0,name:'default'}, text: 'Asigna una categoria' }],
             code:'',
             indexRow:0,
             nameLN:'',
@@ -211,8 +218,12 @@ export default {
       'actDeletePointSale'
       ]),
 
-        validateForm(){
-
+        create(){
+            this.nameLN = ''
+            this.code = ''
+            this.selectedlb = {id:0,name:'default'}
+            console.log(this.nameLN)
+            this.$root.$emit('bv::show::modal','modal-create-ps')
         },
         nextStep1PS(x){
             let data = {
@@ -238,8 +249,8 @@ export default {
                             return                 
                         }else{
                             this.nameLN = ''
-                            this.selectedsc = {name:'default',pro_line_deals:0}
-                            this.optionssc=[{ value: null, text: 'Asigna una linea de Negocio' }]
+                            this.selectedlb = {id:0,name:'default'}
+                            this.optionssc=[{ value: {id:0,name:'default'}, text: 'Asigna una linea de Negocio' }]
                             this.$root.$emit('bv::hide::modal','modal-create2-ps')
                             this.$root.$emit('bv::show::modal','modal-create3-ps')
                             this.loadRows()
@@ -343,14 +354,14 @@ export default {
                             this.actUpdatePointSale(data).then(() =>{
                                 if(this.error.data){
                                     this.nameLN = ''
-                                    this.selectedlb = {name:'default',pro_line_deals:0}
+                                    this.selectedlb = {id:0,name:'default'}
                                     this.code = ''
                                     this.$root.$emit('bv::hide::modal','modal-create2-ps')
                                     this.$root.$emit('bv::show::modal','modal-fail-ps')
                                     return                 
                                 }else{
                                     this.nameLN = ''
-                                    this.selectedlb = {name:'default',pro_line_deals:0}
+                                    this.selectedlb = {id:0,name:'default'}
                                     this.code = ''
                                     this.$root.$emit('bv::hide::modal','modal-edit2-ps')
                                     this.$root.$emit('bv::show::modal','modal-edit3-ps')
@@ -365,7 +376,7 @@ export default {
                 case 'delete':
                     this.actDeletePointSale(id).then(() => {
                         this.nameLN = ''
-                        this.selectedlb = {name:'default',pro_line_deals:0}
+                        this.selectedlb = {id:0,name:'default'}
                         this.code = ''
                         this.$root.$emit('bv::hide::modal','modal-delete-ps')
                         this.$root.$emit('bv::show::modal','modal-delete2-ps')

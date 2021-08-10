@@ -114,7 +114,13 @@
         </b-modal>
 </div>
     </div>
-    
+    <div class="row">
+        <SelectSettings/>
+        <!-- Boton Crear Escenario -->
+        <div class="col-lg-4 col-sm-12 mt-4">
+            <button class="btn-create" @click="create">Agregar Escenario <span>+</span></button>
+        </div>
+    </div>
     <div class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
         <div v-else class="col-8 table-views">
@@ -159,13 +165,14 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
+import SelectSettings from "@/components/platformSettings/selectSettings.vue"
 export default {
     name: "LineBusiness",
-    components: { Pagination },
+    components: { Pagination,SelectSettings },
     data() {
         return {
-            selectedsc: {name:'default',pro_line_deals:0},
-            optionssc:[{ value: {name:'default',pro_line_deals:0}, text: 'Asigna una linea de Negocio' }],
+            selectedsc: {id:0,name:'default'},
+            optionssc:[{ value: {id:0,name:'default'}, text: 'Asigna una linea de Negocio' }],
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
@@ -205,7 +212,12 @@ export default {
       'actUpdateScenario',
       'actDeleteScenario'
       ]),
-
+    
+    create(){
+        this.nameLN = ''
+        this.selectedsc = {id:0,name:'default'},
+        this.$root.$emit('bv::show::modal','modal-create-sc')
+    },
 
         nextStep1SC(x){
             let data = {
@@ -242,6 +254,7 @@ export default {
         },
         loadRows(){
             this.actLineDeal().then(() => {
+                this.optionssc=[{ value: {id:0,name:'default'}, text: 'Asigna una linea de Negocio' }]
                 this.lineDeals.data.data.forEach(x => {
                 this.optionssc.push({
                         value: {
@@ -295,6 +308,7 @@ export default {
             })
         },
         editScenarios(row){
+            this.selectedsc = {id:0,name:'default'}
             this.nameLN = row.text
             this.optionssc.forEach(x => {
                    if(x.text === row.lineDeals){

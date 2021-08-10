@@ -105,6 +105,11 @@ const uri = {
   getBodegasSupervisorUrl: '/propinas/supervisor/points',
 
   //////////// PERFIL DE NOMINA
+
+  getSelectionsData:'/general/lists/index',
+
+  getBanks:'/general/lists',
+  saveBank:'/general/lists/store',
   
   getLineDeal:'/propinas/lineDeal/list',
   saveLineDeal:'/propinas/lineDeal/create',
@@ -675,7 +680,57 @@ export default {
 
   /**
    * 
-   * Reportes de turnos V 2.0
+   * Obtener opticiones para varios select dependendiendo si ID
+  */
+   getSelectById: async (data) => {
+    let params = '?'
+    if(data.page){
+      params += 'page='+data.page+'&';
+    }
+    return await AxiosPermisos.get(uri.getSelectionsData + '/' + data.type_list_id + params, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Obtene Banco
+  */
+   getBank: async (id) => {
+    return await AxiosPermisos.get(uri.getBanks + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Crear un Banco
+  */
+
+  saveBank: async (data) => {
+    return await AxiosPermisos.post(uri.saveBank, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Editar un Banco
+  */
+   uptBank: async (data) => { 
+    let data1 = {
+      "name" : data.name,
+      "type_list_id": data.type_list_id,
+      "code": data.code,
+    }
+    return await AxiosPermisos.put(uri.getBanks + '/' + data.id, true, data1, 'v2'); 
+  },
+
+  /**
+   * 
+   * Eliminar un Banco
+  */
+   delBank: async (id) => {
+    return await AxiosPermisos.delete(uri.getBanks + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Reportes de turnos V 2.0 ---------------------------------------------------------------------
   */
    getTipshift: async (id) => {
       return await AxiosPermisos.get(uri.getTipshiftReport + '/' + id, true, 'v2');   

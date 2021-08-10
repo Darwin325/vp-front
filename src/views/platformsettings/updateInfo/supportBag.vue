@@ -118,6 +118,13 @@
         </b-modal>
 </div>
     </div>
+    <div class="row">
+        <SelectSettings/>
+        <!-- Boton Crear Bolsa de Apoyo -->
+        <div class="col-lg-4 col-sm-12 mt-4">
+            <button class="btn-create" @click="create">Agregar Bolsa de Apoyo <span>+</span></button>
+        </div>
+    </div>
     
     <div  class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
@@ -164,9 +171,10 @@
 import { mapActions, mapState } from "vuex";
 import Multiselect from 'vue-multiselect'
 import Pagination from "laravel-vue-pagination";
+import SelectSettings from "@/components/platformSettings/selectSettings.vue"
 export default {
     name: "LineBusiness",
-    components: { Multiselect,Pagination },
+    components: { Multiselect,Pagination , SelectSettings},
     data() {
         return {
             selectedlb:[],
@@ -211,6 +219,12 @@ export default {
       'actDeleteSupportBag'
       ]),
 
+    create(){
+        this.nameLN = ''
+        this.selectedlb =[]
+        this.$root.$emit('bv::show::modal','modal-create-sb')
+    },
+
     addTag (newTag) {
       const tag = {
         item: newTag + Math.floor((Math.random() * 10000000)),
@@ -227,7 +241,6 @@ export default {
                         "name" : this.nameLN,
                         "pro_line_deals": array
                     }
-            console.log(data)
             switch (x) {
                 case 'next':
                     this.$root.$emit('bv::hide::modal','modal-create-sb')
@@ -257,6 +270,7 @@ export default {
             }
         },
         loadRows(){
+            this.optionslb = []
             this.actLineDeal().then(() => {
                 this.lineDeals.data.data.forEach(x => {
                 this.optionslb.push({
@@ -298,11 +312,13 @@ export default {
             this.actSupportBags(page).then(() => {
                 if(this.lineDeals.data.data){
                     this.supportBags.data.data.forEach(x => {
-                    var lineDeal = x.pro_line_deals.replace(",", "<br>")
-                    this.datatable.rows.push({
-                            id: x.id,
-                            name: x.name,
-                            lineDeals: lineDeal
+                        var array = x.pro_line_deals.split(",")
+                        let lineDeal = ''
+                        array.forEach(x => {lineDeal += (x + '<br>')})
+                        this.datatable.rows.push({
+                                id: x.id,
+                                name: x.name,
+                                lineDeals: lineDeal
                         })  
                     })
                 }      
@@ -321,7 +337,6 @@ export default {
             })
             this.indexRow = row.id - 1
             this.$root.$emit('bv::show::modal','modal-edit-sb')
-            console.log('primero')
         },
         nextStep2SB(x){
             let array = []

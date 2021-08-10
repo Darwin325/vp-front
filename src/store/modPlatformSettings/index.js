@@ -3,6 +3,7 @@ import ApiPermisos from './../../services/apiPermisos'
 export default {
   namespaced: true,
   state: {
+    selected:null,      
     loading: false,
     lineDeals: [],
     supportBags:[],
@@ -11,11 +12,19 @@ export default {
     charges:[],
     pointsSales:[],
     services:{},
+    banks:[],
+    bank:{},
     error:{},
-    message:{}
+    message:{},
+    typeOfList:{
+      banks:1
+    }
   },
   getters: {},
   mutations: {
+    setSelect:(state, selected) => {
+      state.selected = selected
+    },
     setLoading: (state, loading) => {
       state.loading = loading;
     },
@@ -50,8 +59,20 @@ export default {
     setGroupOfCharges:(state, groupOfCharges) => {
       state.groupOfCharges = groupOfCharges
     },
+    setBanks:(state, banks) => {
+      state.banks = banks
+    },
+    setBank:(state, bank) => {
+      state.bank = bank.data
+    },
   },
   actions: {    
+    // Guarda la selección
+
+    actSelected({commit},selection) {
+      commit('setSelect',selection)
+    },
+
     // Guarda error
 
     actSetError({commit},error) {
@@ -438,6 +459,7 @@ export default {
         commit('setLoading', true);
         let response = await ApiPermisos.getGroupOfCharges(page);
         if (response.error) {
+          commit('setError', response.error);
             return response.error;
         }
         else{
@@ -501,5 +523,91 @@ export default {
          return response;
        }
     },
+
+    //Trae las categorias por ID de lsa opciones de los select general
+    actSelectOptions: async ({
+      commit
+    }, data) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getSelectById(data);
+        commit('setLoading', false);
+        if (response.error) {
+           commit('setError', response.error);
+            return response.error;
+        }else{
+          if(data.type_list_id == 1)
+          commit('setBanks', response);
+        }
+        return true;
+    },
+    // Guarda un banco
+
+    actSaveBank: async ({
+      commit
+    }, data) => {
+      commit('setLoading', true);
+      let response = await ApiPermisos.saveBank(data);
+      commit('setLoading', false);
+      if (response.error) {
+        commit('setError', response.error);
+        return response.error;
+      }
+      else{
+        commit('setMessage', response);
+        return response;
+      }
+    },
+
+    //Trae los datos del Banco a editar
+    actGetBank: async ({
+      commit
+    }, id) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getBank(id);
+        if (response.error) {
+          commit('setError', response.error);
+            return response.error;
+        }
+        else{
+          commit('setLoading', false);
+          commit('setBank', response);
+        }
+        return true;
+    },
+    //Actualiza un banco
+
+    actActBank: async ({
+      commit
+    }, data) => {
+      commit('setLoading', true);
+      let response = await ApiPermisos.uptBank(data);
+      commit('setLoading', false);
+      if (response.error) {
+        commit('setError', response.error);
+        return response.error;
+      }
+      else{
+        commit('setMessage', response);
+        return response;
+      }
+    },
+
+     // Elimina un banco
+
+     actDelBank: async ({
+      commit
+  }, id) => {
+     commit('setLoading', true);
+     let response = await ApiPermisos.delBank(id);
+     commit('setLoading', false);
+     if (response.error) {
+      commit('setError', response.error);
+       return response.error;
+     }
+     else{
+      commit('setMessage', response);
+       return response;
+     }
+  },
   },
 }

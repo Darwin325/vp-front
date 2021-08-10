@@ -1,33 +1,7 @@
 <template>
 <div id="updateInfo" class="col-12 p-0">
     <div class="row">
-        <div class="col-lg-4 col-sm-12 mt-4">
-            <b-form-select v-model="selected" :options="options"></b-form-select>
-        </div>
-        <!-- Boton Crear Linea de Negocio -->
-        <div v-if="selected === 'lineas-negocios'" class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="$bvModal.show('modal-create-lb')">Agregar Línea de Negocio <span>+</span></button>
-        </div>
-        <!-- Boton Crear Bolsa de Apoyo -->
-        <div v-if="selected === 'bolsas-apoyo'" class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="$bvModal.show('modal-create-sb')">Agregar Bolsa de Apoyo <span>+</span></button>
-        </div>
-        <!-- Boton Crear Escenario -->
-        <div v-if="selected === 'escenarios'" class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="$bvModal.show('modal-create-sc')">Agregar Escenario <span>+</span></button>
-        </div>
-        <!-- Boton Grupo de Cargos -->
-        <div v-if="selected === 'grupo-cargos'" class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="$bvModal.show('modal-create-gc')">Agregar Grupo de Cargos <span>+</span></button>
-        </div>
-        <!-- Boton Crear Cargo -->
-        <div v-if="selected === 'cargos'" class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="$bvModal.show('modal-create-ch')">Agregar Cargo <span>+</span></button>
-        </div>
-        <!-- Boton Punto de Venta -->
-        <div v-if="selected === 'punto-ventas'" class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="$bvModal.show('modal-create-ps')">Agregar Punto de Venta <span>+</span></button>
-        </div>
+        <SelectSettings v-if="selected === null"/>
     </div>
         <div v-if="selected == null" class="mt-5 px-4 row col-12">
         <p class="alert alert-warning col-12" role="alert">Aún no has elegido una categoría</p>
@@ -58,46 +32,42 @@
         <div class="row" v-if="selected === 'grupo-cargos'">
                 <GroupOfCharges/>
         </div>
+        <div class="row" v-if="selected === 'bancos'">
+                <Banks/>
+        </div>
 </div>
 </template>
 
 <script>
 import { mapState } from "vuex";
+import SelectSettings from "@/components/platformSettings/selectSettings.vue"
 import LineBusiness from './updateInfo/lineBusiness.vue'
 import SupportBag from './updateInfo/supportBag.vue'
 import Scenarios from './updateInfo/scenarios.vue'
 import Charges from './updateInfo/charges.vue'
 import PointSales from './updateInfo/pointsSales.vue'
 import GroupOfCharges from './updateInfo/groupOfCharges.vue'
+import Banks from './updateInfo/banks.vue'
 
 export default {
     name: "UpdateInfo",
     components: {
+        SelectSettings,
         LineBusiness,
         SupportBag,
         Scenarios,
         Charges,
         PointSales,
-        GroupOfCharges
+        GroupOfCharges,
+        Banks
     },
     data() {
         return {
-            selected:null,
-            options:[
-                {value: null, text:'Eliga una categoria'},
-                {value: 'lineas-negocios', text:'Lineas de Negocios'},
-                {value: 'escenarios', text:'Escenarios'},
-                {value: 'bolsas-apoyo', text:'Bolsas de Apoyo'},
-                {value: 'punto-ventas', text:'Punto de ventas'},
-                {value: 'grupo-cargos', text:'Grupo de Cargos'},
-                {value: 'cargos', text:'Cargos'},
-                {value: 'empleados', text:'Empleados'},
-
-            ],
         }
     },
     computed: {
     ...mapState("modPlatformSettings", [
+        "selected",
       "loading"
       ]),
   },

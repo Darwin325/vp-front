@@ -114,7 +114,13 @@
         </b-modal> -->
 </div>
     </div>
-    
+    <div class="row">
+        <SelectSettings/>
+        <!-- Boton Crear Cargo -->
+        <div class="col-lg-4 col-sm-12 mt-4">
+            <button class="btn-create" @click="$bvModal.show('modal-create-ch')">Agregar Cargo <span>+</span></button>
+        </div>
+    </div>
     <div class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
         <div v-else class="col-8 table-views">
@@ -159,9 +165,10 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
+import SelectSettings from "@/components/platformSettings/selectSettings.vue"
 export default {
     name: "LineBusiness",
-    components: { Pagination },
+    components: { Pagination, SelectSettings },
     data() {
         return {
             selectedch: {name:'default',pro_line_deals:0},
@@ -394,7 +401,7 @@ export default {
             this.actScenarios(data2).then(() =>{
                     this.loadRows()
                 })
-            },
+        },
 
 
     },

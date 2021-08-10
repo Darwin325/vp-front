@@ -91,6 +91,13 @@
 </div>
     </div>
     <div class="row">
+        <SelectSettings/>
+        <!-- Boton Crear Linea de Negocio -->
+        <div class="col-lg-4 col-sm-12 mt-4">
+            <button class="btn-create" @click="create">Agregar Línea de Negocio <span>+</span></button>
+    </div>
+    </div>
+    <div class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
         <div v-else class="col-8 table-views">
           <div class="table-responsive">
@@ -130,8 +137,12 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
+import SelectSettings from "@/components/platformSettings/selectSettings.vue"
 export default {
     name: "LineBusiness",
+    components:{
+        SelectSettings
+    },
     data() {
         return {
             indexRow:0,
@@ -173,6 +184,11 @@ export default {
       'actSetMessage',
       'actSetError'
       ]),
+
+      create(){
+          this.nameLN = ''
+          this.$root.$emit('bv::show::modal','modal-create-lb')
+      },
 
         nextStep1LN(x){
             let data = {
@@ -233,6 +249,11 @@ export default {
             })
             })
         },
+        newLineDeal(){
+            this.nameLN = ''
+            this.$root.$emit('bv::show::modal','modal-create-lb')
+        },
+
         editLineOfBussiness(row){
             this.nameLN = row.name
             this.indexRow = row.id - 1
@@ -283,7 +304,6 @@ export default {
                         this.$root.$emit('bv::show::modal','modal-success')
                         this.loadRows()
                     }).catch((error2) =>{
-                            console.log()
                             let error = {
                                 trace:{                               
                                         message:[error2.response.data.message]
