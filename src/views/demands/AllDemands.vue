@@ -98,6 +98,7 @@
                               </div>
                               <div class="text-center my-5">
                                 <a 
+                                v-show="reportTo != ''"
                                 class="btn btn-success p-3" 
                                 :href="`${serverPath}/LicensesByBpExport?start_date=${reportFrom}&end_date=${reportTo}`"
                                 target="blanck"
