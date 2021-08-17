@@ -10,6 +10,10 @@
             <div class="col-12 d-flex flex-column align-items-center">
                 <h2 class="text-uppercase font-weight-bold">agregar línea de negocio</h2>
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre de la línea de negocio">
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿Cuantos puntos de venta va tener la línea de negocio?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="selected" :options="options"></b-form-select> 
                 <button :disabled="nameLN === ''" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1LN('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create')">Cancelar</button>
             </div>
@@ -21,7 +25,11 @@
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de guardar está línea de negocio?</h3>
-                <p class="pt-5">Línea de negocio <span class="text-uppercase">{{nameLN}}</span></p>
+                <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Puntos de Venta: </span>
+                    <span v-if="selected == true">Uno solo</span>
+                    <span v-if="selected == false">Varios</span>
+                </p>
                 <button class="regular mt-3" @click="nextStep1LN('previous')">Seguir Editando</button>
                 <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1LN('save')">Guardar Cambios</button>
             </div>
@@ -57,6 +65,10 @@
             <div class="col-12 d-flex flex-column align-items-center">
                 <h2 class="text-uppercase font-weight-bold">Editar LÍNEA DE NEGOCIO</h2>
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre de la línea de negocio">
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿Cuantos puntos de venta va tener la línea de negocio?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="selected" :options="options"></b-form-select> 
                 <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2LN('next')">Guardar Cambios</button>
                 <button class="delete" @click="nextStep2LN('nextD')">Borrar línea de negocio <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
             </div>
@@ -68,7 +80,11 @@
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar la línea de negocio?</h3>
-                <p class="pt-5"><span class="text-uppercase">{{nameLN}}</span></p>
+                <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Puntos de Venta: </span>
+                    <span v-if="selected == true">Uno solo</span>
+                    <span v-if="selected == false">Varios</span>
+                </p>
                 <button class="regular mt-3" @click="nextStep2LN('previous')">Seguir Editando</button>
                 <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2LN('edit')">Guardar Cambios</button>
             </div>
@@ -128,6 +144,9 @@
                     </tr>
                 </template>
                 </datatable>
+                <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                    <Pagination :data="lineDeals.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                </div>
             </div>
           </div>
         </div>
@@ -137,14 +156,32 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
+import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue"
 export default {
     name: "LineBusiness",
     components:{
-        SelectSettings
+        SelectSettings,
+        Pagination
     },
     data() {
         return {
+            selected:null,
+            options:[
+                {
+                 value: null, 
+                 text: 'Selecciona una opción' 
+                 },
+                {
+                 value: true, 
+                 text: 'Un solo punto de venta' 
+                 },
+                {
+                 value: false, 
+                 text: 'Varios puntos de venta' 
+                 },
+
+            ],
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
@@ -161,10 +198,13 @@ export default {
     },
     beforeMount() {
         this.loadRows()
+        this.callData()
+        
     },
     computed: {
     ...mapState("modPlatformSettings", [
       "lineDeals",
+      "lineDeal",
       "loading",
       "error",
       "message"
@@ -177,6 +217,7 @@ export default {
     methods: {
 
     ...mapActions("modPlatformSettings", [
+      'actLineDeals',
       'actLineDeal',
       'actSaveLineDeal',
       'actUpdateLineDeal',
@@ -184,6 +225,22 @@ export default {
       'actSetMessage',
       'actSetError'
       ]),
+
+      callData(data){
+          if(data == undefined){
+                data = {
+                    'page':this.datatable.page,
+                    };
+          }
+          this.actLineDeals(data).then(() => {
+                this.lineDeals.data.data.forEach(x => {
+                this.datatable.rows.push({
+                        id: x.id,
+                        name: x.name
+                })
+            })
+        })
+      },
 
       create(){
           this.nameLN = ''
@@ -193,6 +250,7 @@ export default {
         nextStep1LN(x){
             let data = {
                         "name" : this.nameLN,
+                        "only_point_sale" : this.selected
                     }
             switch (x) {
                 case 'next':
@@ -201,22 +259,29 @@ export default {
                     break;
                 case 'previous':
                     this.$root.$emit('bv::hide::modal','modal-create2')
-                    this.$root.$emit('bv::show::modal','modal-create')
+                    this.$root.$emit('bv::show::modal','modal-create-lb')
                     break;
                 case 'save':
                     this.actSaveLineDeal(data).then(()=>{
-                       if(this.error.data){
                           this.nameLN = ''
-                            this.$root.$emit('bv::hide::modal','modal-create2')
-                            this.$root.$emit('bv::show::modal','modal-fail')
-                            this.loadRows()
-                       }else{
-                           this.nameLN = ''
                             this.$root.$emit('bv::hide::modal','modal-create2')
                             this.$root.$emit('bv::show::modal','modal-success')
                             this.loadRows()
+                            this.callData()
+                       }).catch((error2) =>{
+                            let error = {
+                                trace:{                               
+                                        message:[error2.response.data.message]
+                                }
+                            }
+                           this.actSetError(error).then(()=>{
+                                this.$root.$emit('bv::hide::modal','modal-delete')
+                                this.$root.$emit('bv::show::modal','modal-fail')
+                                this.loadRows()
+                                this.callData()
+                            })
                        }
-                    })
+                    )
                     
                     break;
                 default:
@@ -239,32 +304,36 @@ export default {
                         align: "left",
                         headerClass: "theading",
                     }
-                ],
-            this.actLineDeal().then(() => {
-                this.lineDeals.data.data.forEach(x => {
-                this.datatable.rows.push({
-                        id: x.id,
-                        name: x.name
-                })
-            })
-            })
+                ]
         },
+
         newLineDeal(){
             this.nameLN = ''
             this.$root.$emit('bv::show::modal','modal-create-lb')
         },
 
         editLineOfBussiness(row){
-            this.nameLN = row.name
-            this.indexRow = row.id - 1
+            this.actLineDeal(row.id).then(() => {
+               this.nameLN = this.lineDeal.name
+               switch (this.lineDeal.only_point_sale){
+                case null:
+                   this.selected = null 
+                   break;
+                case 0:
+                   this.selected = false 
+                   break;
+                case 1:
+                   this.selected = true 
+                   break;
+               }
+            })
             this.$root.$emit('bv::show::modal','modal-edit')
-            console.log('primero')
         },
         nextStep2LN(x){
-            let id = (this.indexRow + 1)
             let data = {
-                        "id" : id,
+                        "id" : this.lineDeal.id,
                         "name" : this.nameLN,
+                        "only_point_sale" : this.selected
                     }
 
           switch (x) {
@@ -283,12 +352,14 @@ export default {
                             this.$root.$emit('bv::hide::modal','modal-edit2')
                             this.$root.$emit('bv::show::modal','modal-success')
                             this.loadRows()
+                            this.callData()
                      }).catch((response) =>{
                             this.nameLN = ''
                             this.actSetMessage(response).then(()=>{
                                 this.$root.$emit('bv::hide::modal','modal-edit2')
                                 this.$root.$emit('bv::show::modal','modal-fail')
                                 this.loadRows()
+                                this.callData()
                             })
                      })
                     break;
@@ -297,12 +368,12 @@ export default {
                     this.$root.$emit('bv::show::modal','modal-delete')
                     break;
                 case 'delete':
-                    this.actDeleteLineDeal(id).then(() =>{
-                        console.log('mensaje' +this.message)
+                    this.actDeleteLineDeal(data.id).then(() =>{
                         this.nameLN = ''
                         this.$root.$emit('bv::hide::modal','modal-delete')
                         this.$root.$emit('bv::show::modal','modal-success')
                         this.loadRows()
+                        this.callData()
                     }).catch((error2) =>{
                             let error = {
                                 trace:{                               
@@ -314,12 +385,20 @@ export default {
                                 this.$root.$emit('bv::hide::modal','modal-delete')
                                 this.$root.$emit('bv::show::modal','modal-fail')
                                 this.loadRows()
+                                this.callData()
                             })
                      })
                     break;
                 default:
             }  
-        }
+        },
+        getFilterDp(page = 1){
+            let data = {
+                    'page': page
+                    };
+            this.loadRows()
+            this.callData(data)        
+        },
 
 
     },

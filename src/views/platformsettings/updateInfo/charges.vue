@@ -249,7 +249,6 @@ export default {
         },
         loadRows(){
             this.actServices().then(() => {
-                console.log(this.services)
                 let line_deals = []
                 let support_bags = []
                 this.services.line_deal.forEach(x => {

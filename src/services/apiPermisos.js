@@ -110,8 +110,8 @@ const uri = {
 
   getBanks:'/general/lists',
   saveBank:'/general/lists/store',
-  
-  getLineDeal:'/propinas/lineDeal/list',
+
+  getLineDeal:'/propinas/lineDeal',
   saveLineDeal:'/propinas/lineDeal/create',
   actLineDeal:'/propinas/lineDeal/update',
   delLineDeal:'/propinas/lineDeal/delete',
@@ -121,6 +121,11 @@ const uri = {
 
   getScenario:'/propinas/scenarios',
   saveScenario:'/propinas/scenarios/store',
+  
+  getServices:'/propinas/charges/list',
+  getCharges:'/propinas/charges/index',
+  saveCharge:'/propinas/charges/store',
+  getCharge:'/propinas/charges',
 
   getPointsSales:'/propinas/points-sale',
   savePointSale:'/propinas/points-sale/store',
@@ -132,7 +137,10 @@ const uri = {
   actGroupOfCharges:'/propinas/sections/update',
   delGroupOfCharges:'/propinas/sections/delete',
 
-
+  getZones:'/propinas/zones/index',
+  saveZone:'/propinas/zones/store',
+  getZone:'/propinas/zones',
+  getZoneByLB:'/propinas/zones/by-line-deal'
 }
 
 //all services of Permisos
@@ -809,8 +817,27 @@ export default {
    * 
    * Obtener lista de linea de Negocio
   */
-   getLineDeal: async () => {
-    return await AxiosPermisos.get(uri.getLineDeal, true, 'v2'); 
+   getLineDeals: async (page) => {
+    let params = ''
+    console.log(page)
+    if(page == undefined){
+      params = ''
+    }else if(page.page){
+        params = 'list/?'
+        params += 'page='+page.page+'&';
+    }else if(page.filter){
+      params = page.filter
+    }  
+    return await AxiosPermisos.get(uri.getLineDeal + '/' + params, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Crear una nueva linea de Negocio
+  */
+
+  getLineDeal: async (id) => {
+    return await AxiosPermisos.get(uri.getLineDeal + '/' + id, true, 'v2'); 
   },
 
   /**
@@ -829,6 +856,7 @@ export default {
    uptLineDeal: async (data) => { 
     let data1 = {
       "name" : data.name,
+      "only_point_sale": data.only_point_sale
     }
     return await AxiosPermisos.put(uri.actLineDeal + '/' + data.id, true, data1, 'v2'); 
   },
@@ -936,6 +964,14 @@ return await AxiosPermisos.get(uri.getCharges + params, true, 'v2');
 },
 
 /**
+   * 
+   * Obtener cargo por ID
+  */
+ getCharge: async (id) => {
+return await AxiosPermisos.get(uri.getCharges + '/' + id, true, 'v2'); 
+},
+
+/**
 * 
 * Obtener Servicios
 */
@@ -985,6 +1021,13 @@ if(page.page){
 return await AxiosPermisos.get(uri.getPointsSales + params, true, 'v2'); 
 },
 
+/**
+   * 
+   * Obtener Punto de Venta por ID
+  */
+ getPointSales: async (id) => {
+return await AxiosPermisos.get(uri.getPointsSales + '/' + id, true, 'v2'); 
+},
 
 /**
 * 
@@ -1004,6 +1047,7 @@ let data1 = {
   "name" : data.name,
   "pro_line_deal_id": data.pro_line_deal_id,
   "code": data.code,
+  "pro_zone_id": data.pro_zone_id,
   "status": 1,
 }
 return await AxiosPermisos.put(uri.actPointSale + '/' + data.id, true, data1, 'v2'); 
@@ -1055,6 +1099,65 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
   */
    delGroupOfCharges: async (id) => {
     return await AxiosPermisos.delete(uri.delGroupOfCharges + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener Zonas
+  */
+   getZones: async (page) => {
+    let params = '?'
+    if(page.page){
+      params += 'page='+page.page+'&';
+    }
+    return await AxiosPermisos.get(uri.getZones + params, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Obtener Zona por ID
+  */
+   getZone: async (id) => { 
+    return await AxiosPermisos.get(uri.getZone + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Obtener Zona por Linea de Negocio
+  */
+   getZoneByLB: async (id) => { 
+    return await AxiosPermisos.get(uri.getZoneByLB + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Crear un Zona
+  */
+
+  saveZone: async (data) => {
+    return await AxiosPermisos.post(uri.saveZone, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Editar Zona
+  */
+   uptZone: async (data) => { 
+    let data1 = {
+      "name" : data.name,
+      "pro_line_deal_id" : data.pro_line_deal_id
+      
+    }
+    return await AxiosPermisos.put(uri.getZone + '/' + data.id, true, data1, 'v2'); 
+  },
+
+  /**
+   * 
+   * Eliminar Zona
+  */
+   delZone: async (id) => {
+    return await AxiosPermisos.delete(uri.getZone + '/' + id, true, 'v2'); 
   },
 
 }

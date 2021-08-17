@@ -35,6 +35,9 @@
         <div class="row" v-if="selected === 'bancos'">
                 <Banks/>
         </div>
+        <div class="row" v-if="selected === 'zonas'">
+                <Zones/>
+        </div>
 </div>
 </template>
 
@@ -48,6 +51,7 @@ import Charges from './updateInfo/charges.vue'
 import PointSales from './updateInfo/pointsSales.vue'
 import GroupOfCharges from './updateInfo/groupOfCharges.vue'
 import Banks from './updateInfo/banks.vue'
+import Zones from './updateInfo/zones.vue'
 
 export default {
     name: "UpdateInfo",
@@ -59,7 +63,8 @@ export default {
         Charges,
         PointSales,
         GroupOfCharges,
-        Banks
+        Banks,
+        Zones
     },
     data() {
         return {

@@ -15,6 +15,7 @@ export default {
                 {value: null, text:'Eliga una categoria'},
                 {value: 'bancos', text:'Bancos'},
                 {value: 'lineas-negocios', text:'Lineas de Negocios'},
+                {value: 'zonas', text:'Zonas'},
                 {value: 'escenarios', text:'Escenarios'},
                 {value: 'bolsas-apoyo', text:'Bolsas de Apoyo'},
                 {value: 'punto-ventas', text:'Punto de ventas'},

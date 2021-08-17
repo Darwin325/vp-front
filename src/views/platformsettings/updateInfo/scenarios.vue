@@ -206,7 +206,7 @@ export default {
     methods: {
 
     ...mapActions("modPlatformSettings", [
-        'actLineDeal',
+        'actLineDeals',
       'actScenarios',
       'actSaveScenario',
       'actUpdateScenario',
@@ -253,9 +253,12 @@ export default {
             }
         },
         loadRows(){
-            this.actLineDeal().then(() => {
+            let filter = {
+                filter:'filter/false'
+            }
+            this.actLineDeals(filter).then(() => {
                 this.optionssc=[{ value: {id:0,name:'default'}, text: 'Asigna una linea de Negocio' }]
-                this.lineDeals.data.data.forEach(x => {
+                this.lineDeals.data.forEach(x => {
                 this.optionssc.push({
                         value: {
                             'id':x.id,
@@ -296,7 +299,7 @@ export default {
                     };
 
             this.actScenarios(page).then(() => {
-                if(this.lineDeals.data.data){
+                if(this.lineDeals.data){
                     this.scenarios.data.data.forEach(x => {
                     this.datatable.rows.push({
                             value: x.id,
@@ -326,7 +329,6 @@ export default {
                         "id": id
                     }
              
-            console.log(data)
           switch (x) {
                 case 'next':
                     this.$root.$emit('bv::hide::modal','modal-edit-sc')

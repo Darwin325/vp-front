@@ -10,9 +10,10 @@
             <div class="col-12 d-flex flex-column align-items-center">
                 <h2 class="text-uppercase font-weight-bold">agregar Punto de Venta</h2>
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Punto de Venta">
-                <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb"></b-form-select> 
                 <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
-                <button :disabled="code == '' || nameLN == '' || selectedlb.name == 'default'" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1PS('next')">Guardar Cambios</button>
+                <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb" @change="getZones"></b-form-select>
+                <b-form-select v-if="optionsZ[1]" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select> 
+                <button :disabled="code == '' || nameLN == '' || selectedlb.name == 'default' || (optionsZ[1]? selectedZ.id == null : false)" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1PS('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create-ps')">Cancelar</button>
             </div>
         </b-modal>
@@ -24,8 +25,9 @@
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de guardar este Punto de Venta?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
-                <p style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedlb.name}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Código: </span>{{code}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedlb.name}}</p>
+                <p v-if="selectedZ.id" style="font-size:16px;"><span class="font-weight-bold">Zona: </span>{{selectedZ.name}}</p>
                 <button class="regular mt-3" @click="nextStep1PS('previous')">Seguir Editando</button>
                 <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1PS('save')">Guardar Cambios</button>
             </div>
@@ -57,13 +59,14 @@
 
         <!-- 1 MODAL EDICIÓN LINEA DE NEGOCIO -->
 
-        <b-modal id="modal-edit-ps" hide-footer centered>
+        <b-modal v-if="pointsSale" id="modal-edit-ps" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                 <h2 class="text-uppercase font-weight-bold">Editar Punto de Venta</h2>
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Punto de Venta">
-                <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb"></b-form-select> 
                 <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
-                <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2PS('next')">Guardar Cambios</button>
+                <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb" @change="getZones"></b-form-select>
+                <b-form-select v-if="optionsZ[1]" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+                <button :disabled="code == '' || nameLN == '' || selectedlb.name == 'default' || (optionsZ[1]? selectedZ.id == null : false)" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2PS('next')">Guardar Cambios</button>
                 <button class="delete" @click="nextStep2PS('nextD')">Borrar Punto de Venta <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
             </div>
         </b-modal>
@@ -75,8 +78,9 @@
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Punto de Venta?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
-                <p style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedlb.name}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Código: </span>{{code}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedlb.name}}</p>
+                <p v-if="selectedZ.id" style="font-size:16px;"><span class="font-weight-bold">Zona: </span>{{selectedZ.name}}</p>
                 <button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
                 <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2PS('edit')">Guardar Cambios</button>
             </div>
@@ -145,7 +149,7 @@
                 class="col-12 mt-5"
                 >
                 <template slot-scope="{ row, columns }">
-                    <tr @click="editSalesPoints(row)">
+                    <tr @click="editPointsSales(row)">
                     <template>
                         <datatable-cell v-for="(column, j) in columns"
                         :key="j"
@@ -176,7 +180,11 @@ export default {
     data() {
         return {
             selectedlb:{id:0,name:'default'},
-            optionslb:[{ value: {id:0,name:'default'}, text: 'Asigna una categoria' }],
+            selectedZ:{id:null,name:''},
+            optionslb:[{ value:{id:0,name:'default'}, text: 'Asigna una categoria' }],
+            optionsZ:[
+                {value:{id:null,name:''}, text:'Seleccione una Zona'}
+            ],
             code:'',
             indexRow:0,
             nameLN:'',
@@ -198,7 +206,9 @@ export default {
     computed: {
     ...mapState("modPlatformSettings", [
         "lineDeals",
+        "zones",
         "pointsSales",
+        "pointsSale",
         "loading",
         "error",
         "message"
@@ -211,8 +221,10 @@ export default {
     methods: {
 
     ...mapActions("modPlatformSettings", [
-        'actLineDeal',
+     'actLineDeals',
+      'actGetZonesByLB',
       'actPointsSales',
+      'actPointSales',
       'actSavePointSale',
       'actUpdatePointSale',
       'actDeletePointSale'
@@ -222,18 +234,46 @@ export default {
             this.nameLN = ''
             this.code = ''
             this.selectedlb = {id:0,name:'default'}
-            console.log(this.nameLN)
+            this.selectedZ = {id:null,name:''}
+            this.optionsZ = [{value:{id:null,name:''}, text:'Seleccione una Zona'}]
             this.$root.$emit('bv::show::modal','modal-create-ps')
+        },
+
+        getZones(){
+          this.selectedZ = {id:null,name:''}
+          this.optionsZ = [{value:{id:null,name:''}, text:'Seleccione una Zona'}]
+
+          this.actGetZonesByLB(this.selectedlb.id).then(() =>{
+              this.zones.data.forEach((x) =>{
+                  this.optionsZ.push(
+                      {value:{id:x.id,name:x.name}, text:x.name}
+                  )
+              if(this.pointsSale.pro_zone_id){
+                 this.optionsZ.forEach(x => {
+                    if(x.value.id === this.pointsSale.pro_zone_id){
+                        this.selectedZ = x.value
+                     }
+                  })
+              }
+          })
+          }).catch(() =>{
+              this.selectedZ = {id:null,name:''}
+              this.optionsZ = [{value:{id:null,name:''}, text:'Seleccione una Zona'}]
+          })
         },
         nextStep1PS(x){
             let data = {
                         "name" : this.nameLN,
-                        "pro_line_deal_id": this.selectedlb.id,
                         "code": this.code,
+                        "pro_line_deal_id": this.selectedlb.id,
+                        "pro_zone_id": this.selectedZ.id ,
                         "status": 1
                     }
             switch (x) {
                 case 'next':
+                    if(!this.optionsZ[1]){
+                        this.selectedZ = {id:null,name:''}
+                    }
                     this.$root.$emit('bv::hide::modal','modal-create-ps')
                     this.$root.$emit('bv::show::modal','modal-create2-ps')
                     break;
@@ -261,8 +301,12 @@ export default {
             }
         },
         loadRows(){
-            this.actLineDeal().then(() => {
-                this.lineDeals.data.data.forEach(x => {
+            this.optionslb = [{ value:{id:0,name:'default'}, text: 'Asigna una categoria' }]
+            let filter = {
+                filter:'filter/'
+            }
+            this.actLineDeals(filter).then(() => {
+                this.lineDeals.data.forEach(x => {
                 this.optionslb.push({
                         value: {
                             'id':x.id,
@@ -308,7 +352,7 @@ export default {
                     };
 
             this.actPointsSales(page).then(() => {
-                 if(this.lineDeals.data.data){
+                 if(this.lineDeals.data){
                      this.pointsSales.data.data.forEach(x => {
                      this.datatable.rows.push({
                             id:x.id,
@@ -320,25 +364,31 @@ export default {
                  }      
             })
         },
-        editSalesPoints(row){
-            this.nameLN = row.name
-            this.code = row.code
-            this.optionslb.forEach(x => {
-                   if(x.text === row.line_deal_name){
+        editPointsSales(row){
+            this.nameLN = ''
+            this.code = ''
+            this.selectedlb = {id:0,name:'default'}
+            this.selectedZ = {id:null,name:''}
+            this.actPointSales(row.id).then(() =>{
+                this.nameLN = this.pointsSale.name
+                this.code = this.pointsSale.code
+                this.optionslb.forEach(x => {
+                   if(x.value.id === this.pointsSale.pro_line_deal_id){
                        this.selectedlb = x.value
+                       this.getZones()
                    }
+                })
             })
-            this.indexRow = row.id - 1
             this.$root.$emit('bv::show::modal','modal-edit-ps')
         },
         nextStep2PS(x){
-            let id = (this.indexRow + 1)
             let data = {
                         "name" : this.nameLN,
-                        "pro_line_deal_id": this.selectedlb.id,
                         "code": this.code,
+                        "pro_line_deal_id": this.selectedlb.id,
+                        "pro_zone_id": this.selectedZ.id,
                         "status": 1,
-                        "id": id
+                        "id": this.pointsSale.id
                     }
           switch (x) {
                 case 'next':
@@ -374,19 +424,24 @@ export default {
                     this.$root.$emit('bv::show::modal','modal-delete-ps')
                     break;
                 case 'delete':
-                    this.actDeletePointSale(id).then(() => {
+                    this.actDeletePointSale(this.pointsSale.id).then(() => {
                         this.nameLN = ''
                         this.selectedlb = {id:0,name:'default'}
                         this.code = ''
                         this.$root.$emit('bv::hide::modal','modal-delete-ps')
                         this.$root.$emit('bv::show::modal','modal-delete2-ps')
                         this.loadRows()
-                    }).catch((response) => {
-                        this.$root.$emit('bv::hide::modal','modal-delete-ps')
-                        this.$root.$emit('bv::show::modal','modal-fail-ps')
-                        this.error.flag = true;
-                        this.error.class = "is-invalid";
-                        this.error.message = "No se pudo conectar al servicio: error: "+response;
+                    }).catch((error2) => {
+                        let error = {
+                                trace:{                               
+                                        message:[error2.response.data.message]
+                                }
+                            }
+                           this.actSetError(error).then(()=>{
+                                this.$root.$emit('bv::hide::modal','modal-delete-ps')
+                                this.$root.$emit('bv::show::modal','modal-fail')
+                                this.loadRows()
+                            })
           });
                     break;
                 default:

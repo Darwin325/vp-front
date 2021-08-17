@@ -212,7 +212,7 @@ export default {
     methods: {
 
     ...mapActions("modPlatformSettings", [
-        'actLineDeal',
+    'actLineDeals',
       'actSupportBags',
       'actSaveSupportBag',
       'actUpdateSupportBag',
@@ -271,8 +271,11 @@ export default {
         },
         loadRows(){
             this.optionslb = []
-            this.actLineDeal().then(() => {
-                this.lineDeals.data.data.forEach(x => {
+            let filter = {
+                filter:'filter/'
+            }
+            this.actLineDeals(filter).then(() => {
+                this.lineDeals.data.forEach(x => {
                 this.optionslb.push({
                         item: x.id,
                         name: x.name
@@ -310,7 +313,7 @@ export default {
                     };
 
             this.actSupportBags(page).then(() => {
-                if(this.lineDeals.data.data){
+                if(this.lineDeals.data){
                     this.supportBags.data.data.forEach(x => {
                         var array = x.pro_line_deals.split(",")
                         let lineDeal = ''

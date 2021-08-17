@@ -169,6 +169,23 @@ export default {
         }
     },
     beforeMount() {
+        let data = [];
+            data = {
+                    'page':this.datatable.page,
+                    'type_list_id':this.typeOfList.banks
+                    };
+
+            this.actSelectOptions(data).then(() => {
+                 if(this.banks.data.data){
+                     this.banks.data.data.forEach(x => {
+                     this.datatable.rows.push({
+                            id:x.id,
+                            code: x.code,
+                            name: x.name,
+                         })  
+                     })
+                 }      
+            })
         this.loadRows()
     },
     computed: {
@@ -258,24 +275,6 @@ export default {
                         headerClass: "theading",
                     }
                 ];
-
-            let data = [];
-            data = {
-                    'page':this.datatable.page,
-                    'type_list_id':this.typeOfList.banks
-                    };
-
-            this.actSelectOptions(data).then(() => {
-                 if(this.banks.data.data){
-                     this.banks.data.data.forEach(x => {
-                     this.datatable.rows.push({
-                            id:x.id,
-                            code: x.code,
-                            name: x.name,
-                         })  
-                     })
-                 }      
-            })
         },
         editBank(row){
             this.actGetBank(row.id).then(()=>{
@@ -352,16 +351,24 @@ export default {
         },
 
         getFilterDp(page = 1){
-            let data2 = [];
-            data2 = {
-                    'page':page,
+            let data = {
+                    'type_list_id':this.typeOfList.banks,
+                    'page': page
                     };
 
-            //alert(JSON.stringify(data));
-            this.actScenarios(data2).then(() =>{
+            this.actSelectOptions(data).then(() =>{
                     this.loadRows()
+                    if(this.banks.data.data){
+                     this.banks.data.data.forEach(x => {
+                     this.datatable.rows.push({
+                            id:x.id,
+                            code: x.code,
+                            name: x.name,
+                         })  
+                     })
+                 }
                 })
-            },
+        },
 
 
     },

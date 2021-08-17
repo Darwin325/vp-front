@@ -6,14 +6,18 @@ export default {
     selected:null,      
     loading: false,
     lineDeals: [],
+    lineDeal: {},
     supportBags:[],
     scenarios:[],
     groupOfCharges:[],
     charges:[],
     pointsSales:[],
+    pointsSale:{},
     services:{},
     banks:[],
     bank:{},
+    zones:[],
+    zone:{},
     error:{},
     message:{},
     typeOfList:{
@@ -28,8 +32,11 @@ export default {
     setLoading: (state, loading) => {
       state.loading = loading;
     },
-    setLineDeal:(state, lineDeals) => {
+    setLineDeals:(state, lineDeals) => {
       state.lineDeals = lineDeals  
+    },
+    setLineDeal:(state, lineDeal) => {
+      state.lineDeal = lineDeal.data  
     },
     setSupportBags:(state, supportBags) => {
         state.supportBags = supportBags  
@@ -56,6 +63,9 @@ export default {
     setPointsSales:(state, pointsSales) => {
         state.pointsSales = pointsSales
     },
+    setPointSales:(state, pointsSale) => {
+      state.pointsSale = pointsSale.data
+    },
     setGroupOfCharges:(state, groupOfCharges) => {
       state.groupOfCharges = groupOfCharges
     },
@@ -64,6 +74,12 @@ export default {
     },
     setBank:(state, bank) => {
       state.bank = bank.data
+    },
+    setZones:(state, zones) => {
+      state.zones = zones
+    },
+    setZone:(state, zone) => {
+      state.zone = zone.data
     },
   },
   actions: {    
@@ -86,15 +102,32 @@ export default {
     },
 
     //Trae la lista lineas de Negocio
-    actLineDeal: async ({
+    actLineDeals: async ({
       commit
-    }) => {
+    },data) => {
         commit('setLoading', true);
-        let response = await ApiPermisos.getLineDeal();
+        let response = await ApiPermisos.getLineDeals(data);
         if (response.error) {
             return response.error;
         }
         else{
+          commit('setLoading', false);
+          commit('setLineDeals', response);
+        }
+        return true;
+    },
+
+    //Trae la linea de Negocio
+    actLineDeal: async ({
+      commit
+    }, id) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getLineDeal(id);
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          console.log(response)
           commit('setLoading', false);
           commit('setLineDeal', response);
         }
@@ -111,9 +144,11 @@ export default {
        let response = await ApiPermisos.saveLineDeal(data);
        commit('setLoading', false);
        if (response.error) {
+        commit('setError', response.error);
          return response.error;
        }
        else{
+        commit('setMessage', response);
          return response;
        }
      },
@@ -127,9 +162,11 @@ export default {
         let response = await ApiPermisos.uptLineDeal(data);
         commit('setLoading', false);
         if (response.error) {
+          commit('setError', response.error);
           return response.error;
         }
         else{
+          commit('setMessage', response);
           return response;
         }
      },
@@ -143,9 +180,11 @@ export default {
        let response = await ApiPermisos.delLineDeal(id);
        commit('setLoading', false);
        if (response.error) {
+        commit('setError', response.error);
          return response.error;
        }
        else{
+        commit('setMessage', response);
          return response;
        }
     },
@@ -398,6 +437,24 @@ export default {
           }
           return true;
       },
+
+      // Trae los Punto de venta por ID
+
+    actPointSales: async ({
+      commit
+    }, id) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getPointSales(id);
+        if (response.error) {
+          commit('setError', response.error);
+          return response.error;
+        }
+        else{
+          commit('setLoading', false);
+          commit('setPointSales', response);
+        }
+        return true;
+    },
     
       // Guarda un Punto de Venta
 
@@ -596,18 +653,123 @@ export default {
 
      actDelBank: async ({
       commit
-  }, id) => {
-     commit('setLoading', true);
-     let response = await ApiPermisos.delBank(id);
-     commit('setLoading', false);
-     if (response.error) {
-      commit('setError', response.error);
-       return response.error;
-     }
-     else{
-      commit('setMessage', response);
-       return response;
-     }
-  },
+      }, id) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.delBank(id);
+        commit('setLoading', false);
+        if (response.error) {
+          commit('setError', response.error);
+          return response.error;
+        }
+        else{
+          commit('setMessage', response);
+          return response;
+        }
+    },
+
+    //Trae las Zonas getZoneByLB
+
+    actGetZones: async ({
+      commit
+    },page) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getZones(page);
+        if (response.error) {
+          commit('setError', response.error);
+            return response.error;
+        }
+        else{
+          commit('setLoading', false);
+          commit('setZones', response);
+        }
+        return true;
+    },
+
+    //Trae las Zonas por lineas de Negocio
+
+    actGetZonesByLB: async ({
+      commit
+    },page) => {
+        let response = await ApiPermisos.getZoneByLB(page);
+        if (response.error) {
+          commit('setError', response.error);
+            return response.error;
+        }
+        else{
+          commit('setZones', response);
+        }
+        return true;
+    },
+
+    // Guarda una Zona
+
+    actSaveZone: async ({
+      commit
+    }, data) => {
+      commit('setLoading', true);
+      let response = await ApiPermisos.saveZone(data);
+      commit('setLoading', false);
+      if (response.error) {
+        commit('setError', response.error);
+        return response.error;
+      }
+      else{
+        commit('setMessage', response);
+        return response;
+      }
+    },
+
+    //Trae los datos de la zona a editar
+    actGetZone: async ({
+      commit
+    }, id) => {
+        commit('setLoading', true);
+        console.log('working')
+        let response = await ApiPermisos.getZone(id);
+        if (response.error) {
+          commit('setError', response.error);
+            return response.error;
+        }
+        else{
+          commit('setLoading', false);
+          commit('setZone', response);
+        }
+        return true;
+    },
+    //Actualiza una Zona
+
+    actActZone: async ({
+      commit
+    }, data) => {
+      commit('setLoading', true);
+      let response = await ApiPermisos.uptZone(data);
+      commit('setLoading', false);
+      if (response.error) {
+        commit('setError', response.error);
+        return response.error;
+      }
+      else{
+        commit('setMessage', response);
+        return response;
+      }
+    },
+
+     // Elimina una Zona
+
+     actDelZone: async ({
+      commit
+      }, id) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.delZone(id);
+        commit('setLoading', false);
+        if (response.error) {
+          commit('setError', response.error);
+          return response.error;
+        }
+        else{
+          commit('setMessage', response);
+          return response;
+        }
+    },
   },
 }
