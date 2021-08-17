@@ -155,6 +155,59 @@
         </div>
       <!-- .layout-content -->
       </div>
+
+      <!-- modal -->
+      <b-modal id="modal-scoped" centered>
+        <template>
+          <div class="col-12 text-center">
+            <h2><b>{{bodega_title}}</b></h2>
+            <p>Asignación de escenario</p>
+            <div class="row">
+              <div class="col-md-12">
+                <b-form-checkbox
+                  id="checkboxM-1"
+                  v-model="escenarioM"
+                  name="checkboxM-1"
+                  value="1"
+                  @change="getFilterEstadoM"
+                >
+                Escenario 1
+                </b-form-checkbox>
+              </div>
+              <div class="col-md-12">
+                <b-form-checkbox
+                  id="checkboxM-2"
+                  v-model="escenarioM"
+                  name="checkboxM-2"
+                  value="2"
+                  @change="getFilterEstadoM"
+                >
+                Escenario 2
+                </b-form-checkbox>
+            </div>
+              <div class="col-md-12">
+                <b-form-checkbox
+                  id="checkboxM-3"
+                  v-model="escenarioM"
+                  name="checkboxM-3"
+                  value="3"
+                  @change="getFilterEstadoM"
+                >
+                Escenario 3
+                </b-form-checkbox>
+              </div>
+            </div>
+          </div>
+        </template>
+        
+        <template #modal-footer="{  }" class="text-center">
+          <div class="col-12 text-center">
+            <b-button pill class="text-center" size="lg" variant="success" @click="confirmar()">
+              Confirmar
+            </b-button>
+          </div>
+        </template>
+      </b-modal>
     </div>
   </div>
   
@@ -165,7 +218,7 @@
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
+//import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
@@ -183,6 +236,11 @@ export default {
       bodegaSelected: null,
       bodegas: [],
 
+      // Modal
+      bodega_title: '',
+      pdvSelected: {},
+      escenarioM:null,
+
       // Listado de turnos
       datatable: {
         filter: "",
@@ -193,24 +251,24 @@ export default {
         columns: [
           {
             label: "Nombre del Punto de Venta",
-            field: "fecha",
+            field: "name",
             align: "left",
             sortable: true,
             headerClass: "text-left",
           },
           {
             label: "Codigo",
-            field: "novedades",
+            field: "code",
             align: "left",            
             headerClass: "text-left",
             
           },
           {
             label: "Escenario",
-            field: "estado_novedades",
+            field: "scene_name",
             align: "right",            
             headerClass: "text-right",
-            component: EstadoNovedad
+            //component: EstadoNovedad
           }
         ],
         rows: [],
@@ -244,7 +302,7 @@ export default {
         'filter': this.datatable.filter
       };
       
-      this.actGetTurnos(data).then((response) =>{
+      this.actGetDatatable(data).then((response) =>{
         this.actualizarTabla(response);
       })
       .catch((response) => {
@@ -256,21 +314,14 @@ export default {
   },
 
   beforeMount() {
-    // Obtener el listado de turnos
-    let data = {
-      "fecha_inicio": this.fechaIni,
-      "fecha_fin": this.fechaFin,
-      "estado": this.estado
-    }
-    this.actGetTurnos(data).then((response) =>{
-      this.actualizarTabla(response);
-    });
+    // obtener pdv
+    this.getPdv();
   },
   computed: {    
     ...mapState("modCore", [
       "user", "userData"
     ]),
-    ...mapState("modTipshiftReportHistory", [
+    ...mapState("modTipshiftPointSale", [
       "turnos", "loadingH"
     ]),
   }, 
@@ -280,12 +331,49 @@ export default {
       "actGetSettings",
     ]),
 
-    ...mapActions("modTipshiftReportHistory",[
-      "actGetTurnos"
+    ...mapActions("modTipshiftPointSale",[
+      "actGetDatatable", "actSavePdvEscenarios"
     ]),
 
+    getPdv(){
+      // Obtener el listado de turnos
+      let data = {
+        "fecha_inicio": this.fechaIni,
+        "fecha_fin": this.fechaFin,
+        "estado": this.estado
+      }
+      this.actGetDatatable(data).then((response) =>{
+        this.actualizarTabla(response);
+      }).catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      });
+    },
+
     verRegistro(row){
-      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
+      // ABRIR MODAL
+      this.pdvSelected = row;
+      this.bodega_title = row.name;
+      this.$bvModal.show('modal-scoped');
+    },
+
+    confirmar(){
+      // Guardar escenario
+      let data  = {
+        pro_scene_id: this.escenarioM,
+        id: this.pdvSelected.id
+      };
+      this.actSavePdvEscenarios(data).then((response) =>{
+        console.log(response);
+        this.$bvModal.hide('modal-scoped');
+        this.getPdv();
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      });
     },
 
     actualizarTabla(response){
@@ -308,7 +396,7 @@ export default {
 
       console.log(page, data);
       
-      this.actGetTurnos(data).then((response) =>{
+      this.actGetDatatable(data).then((response) =>{
         this.datatable.rows = response.data.data;
       })
       .catch((response) => {
@@ -319,6 +407,10 @@ export default {
     },
 
     getFilterEstado(a,b){
+      console.log(a,b);
+    },
+
+    getFilterEstadoM(a,b){
       console.log(a,b);
     },
 

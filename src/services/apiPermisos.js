@@ -101,6 +101,8 @@ const uri = {
   SetNovedadesUrl: '/propinas/closeCollaborator/create',
   SetUpdateNovedadesUrl: '/propinas/closeCollaborator/update',
   getReportPropinas: '/propinas/report/search',
+  getReportPdvEscenarios: '/propinas/points-sale/index',
+  saveReportPdvEscenarios: '/propinas/points-sale/update-scene',
   getReportColaboradoresNovedades: '/propinas/report/show',
   getBodegasSupervisorUrl: '/propinas/supervisor/points',
   getLineDeal:'/propinas/lineDeal/list',
@@ -767,6 +769,23 @@ export default {
     return await AxiosPermisos.delete(uri.delLineDeal + '/' + id, true, 'v2'); 
   },
 
+  
+ /**
+   * 
+   * Obtener autocomplete novedades V 2.0
+  */
+  getReportPdvEscenarios: async (data) => {
+    return await AxiosPermisos.post(uri.getReportPdvEscenarios, true, data, 'v2');
+  },
+  /**
+   * 
+   * Guardar PDV con el escenario
+  */
+  saveReportPdvEscenarios: async (data) => {
+    return await AxiosPermisos.put(uri.saveReportPdvEscenarios+"/"+data.id, true, data, 'v2');
+  }, 
+
+  
  
 
 
