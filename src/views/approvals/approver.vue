@@ -193,6 +193,12 @@
                                 </span>
                               </b-button>
                             </b-card-header>
+                            <div v-if="statusRequest === 'closed'">
+                                  <b-alert show variant="danger">
+                                    **Esta solicitud ya fue aprobada y no puede modificarse**
+                                  </b-alert>
+                                </div>
+                            <div v-if="statusRequest != 'closed'">
                             <b-collapse id="accordion-3" accordion="my-accordion" role="tabpanel">
                               <b-card-body class="px-5">
                                 <b-card-text>    
@@ -202,7 +208,8 @@
                                         v-model="comments"
                                         placeholder="Ingresar comentario..."               
                                         ref="input"
-                                        rows="5">
+                                        rows="5"
+                                        required>
                                       </textarea>
                                     </div>
                                   </div>
@@ -239,7 +246,8 @@
                                   </div> -->
                                 </b-card-text>                  
                               </b-card-body>
-                            </b-collapse>                      
+                            </b-collapse>
+                            </div>                 
                           </b-card>
                           <div class="row">
                             <div class="col-12 pt-5" align="center">
@@ -550,7 +558,12 @@ export default {
       if(validation > 0){
         this.showModal("Debe ingresar todas las razones de rechazo",0);
         return false;
-      }      
+      }
+
+      if(this.comments == ''){
+        this.showModal("Debe ingresar un comentario",0);
+        return false;
+      }  
 
       // Crea estructura de razones para enviar al servicio
       for(let motivo in this.reason){
