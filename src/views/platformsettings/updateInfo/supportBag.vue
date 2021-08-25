@@ -13,7 +13,11 @@
                     <div class="mt-3 px-1 col-12 d-flex">
                         <multiselect v-model="selectedlb" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="optionslb" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
                     </div>
-                <button :disabled="nameLN === '' || selectedlb == []" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1SB('next')">Guardar Cambios</button>
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿La Bolsa de Apoyo tendrá puntaje diferenciado por Punto de Venta?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="onlyPercent" :options="onlyPercentOptions"></b-form-select>
+                <button :disabled="nameLN === '' || !selectedlb[0] || onlyPercent == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1SB('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create')">Cancelar</button>
             </div>
         </b-modal>
@@ -64,6 +68,10 @@
                     <div class="mt-3 px-1 col-12 d-flex">
                         <multiselect v-model="selectedlb" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="optionslb" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
                     </div>
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿La Bolsa de Apoyo tendrá puntaje diferenciado por Punto de Venta?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="onlyPercent" :options="onlyPercentOptions"></b-form-select>
                 <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2SB('next')">Guardar Cambios</button>
                 <button class="delete" @click="nextStep2SB('nextD')">Borrar Bolsa de Negocio <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
             </div>
@@ -179,6 +187,12 @@ export default {
         return {
             selectedlb:[],
             optionslb:[],
+            onlyPercent:null,
+            onlyPercentOptions:[
+                {value:null,text:'Selecciona una opción'},
+                {value:false,text:'Si, tendra varios porcentajes'},
+                {value:true,text:'No, sólo tendra un porcentaje'}
+            ],
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
@@ -239,7 +253,8 @@ export default {
             this.selectedlb.forEach( x => array.push(x.item))
             let data = {
                         "name" : this.nameLN,
-                        "pro_line_deals": array
+                        "pro_line_deals": array,
+                        "only_percent":this.onlyPercent
                     }
             switch (x) {
                 case 'next':
@@ -321,7 +336,8 @@ export default {
                         this.datatable.rows.push({
                                 id: x.id,
                                 name: x.name,
-                                lineDeals: lineDeal
+                                lineDeals: lineDeal,
+                                only_percent: x.only_percent
                         })  
                     })
                 }      
@@ -330,6 +346,7 @@ export default {
         editSupportBags(row){
             this.selectedlb = []
             this.nameLN = row.name
+            this.onlyPercent = (row.only_percent == 0? false : true)
             let lineDeals = row.lineDeals.split('<br>')
             this.optionslb.forEach(x => {
                 lineDeals.forEach(y => {
@@ -348,6 +365,7 @@ export default {
             let data = {
                         "name" : this.nameLN,
                         "pro_line_deals": array,
+                        "only_percent":this.onlyPercent,
                         "id": id
                     }
              

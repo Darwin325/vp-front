@@ -98,7 +98,7 @@
                 <p class="pt-5 text-danger">Al confirmar no podrás recuperar los cambios.</p>
                 <p class="pt-5"><span class="text-uppercase">{{nameLN}}</span></p>
                 <button class="regular mt-3" @click="nextStep2SC('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2SC('delete')">Borrar línea de negocio</button>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2SC('delete')">Borrar Escenario</button>
             </div>
         </b-modal>
 

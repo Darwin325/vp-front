@@ -48,11 +48,11 @@
 
             <!-- 3 MODAL PROCESO FALLIDO -->
 
-        <b-modal v-if="error.trace" id="modal-fail" hide-footer centered>
+        <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-                <p class="pt-5">{{error.trace.message[0]}}</p>
+                <p class="pt-5">{{error.message}}</p>
                 <button class="mt-2 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
             </div>
         </b-modal>
@@ -263,26 +263,20 @@ export default {
                     break;
                 case 'save':
                     this.actSaveLineDeal(data).then(()=>{
-                          this.nameLN = ''
+                        if(this.error.message){
+                            this.$root.$emit('bv::hide::modal','modal-delete')
+                            this.$root.$emit('bv::show::modal','modal-fail')
+                            this.loadRows()
+                            this.callData()
+                        }else{
+                            this.nameLN = ''
                             this.$root.$emit('bv::hide::modal','modal-create2')
                             this.$root.$emit('bv::show::modal','modal-success')
                             this.loadRows()
                             this.callData()
-                       }).catch((error2) =>{
-                            let error = {
-                                trace:{                               
-                                        message:[error2.response.data.message]
-                                }
-                            }
-                           this.actSetError(error).then(()=>{
-                                this.$root.$emit('bv::hide::modal','modal-delete')
-                                this.$root.$emit('bv::show::modal','modal-fail')
-                                this.loadRows()
-                                this.callData()
-                            })
-                       }
-                    )
-                    
+                        }
+                          
+                       })
                     break;
                 default:
             }
@@ -369,25 +363,20 @@ export default {
                     break;
                 case 'delete':
                     this.actDeleteLineDeal(data.id).then(() =>{
-                        this.nameLN = ''
-                        this.$root.$emit('bv::hide::modal','modal-delete')
-                        this.$root.$emit('bv::show::modal','modal-success')
-                        this.loadRows()
-                        this.callData()
-                    }).catch((error2) =>{
-                            let error = {
-                                trace:{                               
-                                        message:[error2.response.data.message]
-                                }
-                            }
-                            this.nameLN = ''
-                            this.actSetError(error).then(()=>{
+                        if(this.error.message){
                                 this.$root.$emit('bv::hide::modal','modal-delete')
                                 this.$root.$emit('bv::show::modal','modal-fail')
                                 this.loadRows()
                                 this.callData()
-                            })
-                     })
+                        }else{
+                                this.nameLN = ''
+                                this.$root.$emit('bv::hide::modal','modal-delete')
+                                this.$root.$emit('bv::show::modal','modal-success')
+                                this.loadRows()
+                                this.callData()
+                        }
+                        
+                    })
                     break;
                 default:
             }  

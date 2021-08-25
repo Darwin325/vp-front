@@ -11,9 +11,13 @@ export default {
     scenarios:[],
     groupOfCharges:[],
     charges:[],
+    charge:{},
     pointsSales:[],
     pointsSale:{},
+    employees:[],
+    employee:{},
     services:{},
+    lists:[],
     banks:[],
     bank:{},
     zones:[],
@@ -42,7 +46,7 @@ export default {
         state.supportBags = supportBags  
       },
     setError:(state, error) => {
-        state.error = error  
+        state.error.message = error  
     },
     setMessage:(state, message) => {
         state.error = {}
@@ -55,6 +59,10 @@ export default {
     setCharges:(state, charges) => {
         state.charges = charges  
     },
+
+    setCharge:(state, charge) => {
+      state.charge = charge.data  
+  },
 
     setServices:(state, services) => {
         state.services = services  
@@ -81,6 +89,15 @@ export default {
     setZone:(state, zone) => {
       state.zone = zone.data
     },
+    setEmployees:(state, employees) => {
+      state.employees = employees
+    },
+    setEmployee:(state, employee) => {
+      state.employee = employee.data
+    },
+    setLists:(state, lists) => {
+      state.lists = lists
+    },
   },
   actions: {    
     // Guarda la selección
@@ -105,16 +122,14 @@ export default {
     actLineDeals: async ({
       commit
     },data) => {
+        try {
         commit('setLoading', true);
         let response = await ApiPermisos.getLineDeals(data);
-        if (response.error) {
-            return response.error;
-        }
-        else{
-          commit('setLoading', false);
+        commit('setLoading', false);
           commit('setLineDeals', response);
+        }catch(error){
+            return error;
         }
-        return true;
     },
 
     //Trae la linea de Negocio
@@ -140,17 +155,22 @@ export default {
      actSaveLineDeal: async ({
        commit
      }, data) => {
-       commit('setLoading', true);
-       let response = await ApiPermisos.saveLineDeal(data);
-       commit('setLoading', false);
-       if (response.error) {
-        commit('setError', response.error);
-         return response.error;
+       try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.saveLineDeal(data);
+        commit('setLoading', false);
+        if (response.error) {
+         commit('setError', response.error.trace.message[0]);
+          return response.error;
+        }
+        else{
+         commit('setMessage', response);
+          return response;
+        }
+       } catch (error) {
+        commit('setError', error);
        }
-       else{
-        commit('setMessage', response);
-         return response;
-       }
+       
      },
 
      // Actualiza una linea de negocio
@@ -176,17 +196,21 @@ export default {
      actDeleteLineDeal: async ({
         commit
     }, id) => {
+      try {
        commit('setLoading', true);
        let response = await ApiPermisos.delLineDeal(id);
        commit('setLoading', false);
        if (response.error) {
-        commit('setError', response.error);
+        commit('setError', response.error.trace.message[0]);
          return response.error;
        }
        else{
         commit('setMessage', response);
          return response;
        }
+      } catch (error) {
+        commit('setError', error);
+      }
     },
 
     // Trae las bolsas de Apoyo
@@ -277,22 +301,36 @@ export default {
           }
           return true;
       },
+
+      // Trae los Escenarios por Linea de Negocio
+
+    actScenariosByLd: async ({
+      commit
+    }, id) => {
+      try{
+        commit('setLoading', true);
+        let response = await ApiPermisos.getScenarioByLd(id);
+        commit('setLoading', false);
+        commit('setScenarios', response);
+      }catch(error){
+        commit('setError', error);
+        return error;
+      }
+    },
     
       // Guarda un escenario
 
       actSaveScenario: async ({
         commit
       }, data) => {
-        commit('setLoading', true);
-        let response = await ApiPermisos.saveScenario(data);
-        commit('setLoading', false);
-        if (response.error) {
-            commit('setError', response.error);
-            return response.error;
-        }
-        else{
-            commit('setMessage', response);
-          return response;
+        try{
+          commit('setLoading', true);
+          let response = await ApiPermisos.saveScenario(data);
+          commit('setLoading', false);
+          commit('setMessage', response);
+        }catch(error){
+          commit('setError', error);
+          return error;
         }
       },
 
@@ -301,17 +339,19 @@ export default {
      actUpdateScenario: async ({
         commit
     }, data) => {
-       commit('setLoading', true);
-       let response = await ApiPermisos.uptScenario(data);
-       commit('setLoading', false);
-       if (response.error) {
-        commit('setError', response.error);
-         return response.error;
-       }
-       else{
-        commit('setMessage', response);
-         return response;
-       }
+      try {
+          commit('setLoading', true);
+        let response = await ApiPermisos.uptScenario(data);
+        commit('setLoading', false);
+        if (response.error) {
+          commit('setError', response.error);
+          
+        }else{
+          commit('setMessage', response);
+        }
+      } catch (error) {
+        commit('setError', error);
+      }
     },
      // Elimina un escenario
 
@@ -349,6 +389,51 @@ export default {
           return true;
       },
 
+      // Trae un cargo por ID
+
+      actCharge: async ({
+        commit
+      }, id) => {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getCharge(id);
+          if (response.error) {
+            commit('setError', response.error);
+            return response.error;
+          }
+          else{
+            commit('setLoading', false);
+            commit('setCharge', response);
+          }
+          return true;
+      },
+
+      // Trae los cargos de un escenario asociado a un punto de Venta
+
+      actChargesByPointSales: async ({
+        commit
+      }, id) => {
+        try {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getChargesByPointSales(id);
+          if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            commit('setLoading', false);
+            return response.error;
+          }
+          else{
+            commit('setLoading', false);
+            commit('setCharges', response);
+          }
+          return true;
+        } catch (error) {
+          commit('setLoading', false);
+          let error2 = error.response
+          commit('setError', error2.data.message);
+          return error;
+        }
+          
+      },
+
       // Trae las Categorias
 
     actServices: async ({
@@ -372,17 +457,22 @@ export default {
       actSaveCharge: async ({
         commit
       }, data) => {
-        commit('setLoading', true);
-        let response = await ApiPermisos.saveCharge(data);
-        commit('setLoading', false);
-        if (response.error) {
-            commit('setError', response.error);
+        try{
+          commit('setLoading', true);
+          let response = await ApiPermisos.saveCharge(data);
+          commit('setLoading', false);
+          if (response.error) {
+            commit('setError', response.error.trace.message[0]);
             return response.error;
-        }
-        else{
+          } else {
             commit('setMessage', response);
-          return response;
+            return response
+          }
+        }catch(error){
+          commit('setError', error);
+          return error;
         }
+        
       },
 
       // Actualiza un Cargo
@@ -390,17 +480,21 @@ export default {
      actUpdateCharge: async ({
         commit
     }, data) => {
-       commit('setLoading', true);
+      try {
+        commit('setLoading', true);
        let response = await ApiPermisos.uptCharge(data);
        commit('setLoading', false);
        if (response.error) {
-        commit('setError', response.error);
+          commit('setError', response.error.trace.message[0]);
          return response.error;
        }
        else{
         commit('setMessage', response);
          return response;
        }
+      } catch (error) {
+        commit('setError', error.message);
+      }
     },
      // Elimina un Cargo
 
@@ -455,6 +549,32 @@ export default {
         }
         return true;
     },
+
+      // Trae los Punto de venta por Zona
+
+      actPointsSalesByZone: async ({
+        commit
+      }, id) => {
+        try {
+          let empty = []
+          commit('setLoading', true);
+          let response = await ApiPermisos.getPointsSalesByZone(id);
+          if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            commit('setPointsSales', empty);
+            return response.error;
+          }
+          else{
+            commit('setLoading', false);
+            commit('setPointsSales', response);
+          }
+          return true;
+        } catch (error) {
+          commit('setError', error);
+          return error;
+        }
+          
+      },
     
       // Guarda un Punto de Venta
 
@@ -667,7 +787,7 @@ export default {
         }
     },
 
-    //Trae las Zonas getZoneByLB
+    //Trae las Zonas
 
     actGetZones: async ({
       commit
@@ -689,16 +809,19 @@ export default {
 
     actGetZonesByLB: async ({
       commit
-    },page) => {
-        let response = await ApiPermisos.getZoneByLB(page);
-        if (response.error) {
-          commit('setError', response.error);
-            return response.error;
-        }
-        else{
-          commit('setZones', response);
-        }
-        return true;
+    },id) => {
+        try{
+        commit('setLoading', true);
+        let response = await ApiPermisos.getZoneByLB(id);
+        commit('setLoading', false);
+        commit('setZones', response);
+      }catch(error){
+        let empty = []
+        commit('setZones', empty);
+        commit('setLoading', false);
+        commit('setError', error);
+        return error;
+      }
     },
 
     // Guarda una Zona
@@ -728,6 +851,7 @@ export default {
         let response = await ApiPermisos.getZone(id);
         if (response.error) {
           commit('setError', response.error);
+          commit('setLoading', false);
             return response.error;
         }
         else{
@@ -761,15 +885,138 @@ export default {
       }, id) => {
         commit('setLoading', true);
         let response = await ApiPermisos.delZone(id);
-        commit('setLoading', false);
         if (response.error) {
           commit('setError', response.error);
+          commit('setLoading', false);
+          return response.error;
+        }
+        else{
+          commit('setMessage', response);
+          commit('setLoading', false);
+          return response;
+        }
+    },
+
+    //Trae los emmpleados
+
+    actGetEmployees: async ({
+      commit
+    },page) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getEmployees(page);
+        commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setEmployees', response);
+        }
+      } catch (error) {
+        commit('setError', error);
+      }
+    },
+    //Trae los deplegables ejm(tipos de contrato, tipos de documentos...etc) getCustomList
+
+    actGetLists: async ({
+      commit
+    },page) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getLists(page);
+        commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setLists', response);
+        }
+      } catch (error) {
+        commit('setError', error);
+      }
+    },
+
+    //// Evalua si la linea de negocio tiene o no zonas, para asi mismo devolver Puntos de ventas o Zonas
+
+    actGetCustomList: async ({
+      commit
+    },data) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getCustomList(data);
+        commit('setLoading', false);
+        let empty = []
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }else if(response.check_zones){
+            commit('setZones',response.zones)
+            commit('setCharges',empty)
+            commit('setPointsSales',empty)
+        }else if(response.check_charges && response.check_points_sale){
+            commit('setZones',empty)
+            commit('setCharges',response.charges)
+            commit('setPointsSales',response.points_Sale)
+        }else if(response.check_charges){
+            commit('setZones',empty)
+            commit('setCharges',response.charges)
+            commit('setPointsSales',empty)
+        }else{
+          console.log(response)
+        }
+      } catch (error) {
+        commit('setError', error);
+      }
+    },
+
+    // Guarda el empleado
+
+    actSaveEmployee: async ({
+      commit
+    }, data) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.saveEmployee(data);
+        commit('setLoading', false);
+        if (response.error) {
+          commit('setError', response.error.trace.message[0]);
           return response.error;
         }
         else{
           commit('setMessage', response);
           return response;
         }
+      } catch (error) {
+        commit('setLoading', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+      
+    },
+
+    //Trae los emmpleados por ID
+
+    actGetEmployee: async ({
+      commit
+    },id) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getEmployee(id);
+        commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setEmployee', response);
+        }
+      } catch (error) {
+        commit('setLoading', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
     },
   },
 }

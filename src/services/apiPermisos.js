@@ -120,14 +120,17 @@ const uri = {
   saveSupportBag:'/propinas/support-bags/store',
 
   getScenario:'/propinas/scenarios',
+  getScenarioByLd:'/propinas/scenarios/by-line-deal',
   saveScenario:'/propinas/scenarios/store',
   
   getServices:'/propinas/charges/list',
   getCharges:'/propinas/charges/index',
+  getChargesByPointSales:'/propinas/charges/by-point-sale-scene',
   saveCharge:'/propinas/charges/store',
   getCharge:'/propinas/charges',
 
   getPointsSales:'/propinas/points-sale',
+  getPointsSalesByZone:'/propinas/points-sale/by-zone',
   savePointSale:'/propinas/points-sale/store',
   actPointSale:'/propinas/points-sale/update',
   delPointSale:'/propinas/points-sale',
@@ -140,7 +143,13 @@ const uri = {
   getZones:'/propinas/zones/index',
   saveZone:'/propinas/zones/store',
   getZone:'/propinas/zones',
-  getZoneByLB:'/propinas/zones/by-line-deal'
+  getZoneByLB:'/propinas/zones/by-line-deal',
+
+  getEmployees:'/propinas/employees/index',
+  saveEmployee:'/propinas/employees/store',
+  getEmployee:'/propinas/employees',
+  getLists:'/propinas/employees/lists',
+  getCustomList:'/propinas/employees/custom-lists'
 }
 
 //all services of Permisos
@@ -897,7 +906,8 @@ export default {
    uptSupportBag: async (data) => { 
     let data1 = {
       "name" : data.name,
-      "pro_line_deals": data.pro_line_deals
+      "pro_line_deals": data.pro_line_deals,
+      "only_percent":data.only_percent
     }
     return await AxiosPermisos.put(uri.getSupportBags + '/' + data.id, true, data1, 'v2'); 
   },
@@ -921,6 +931,15 @@ export default {
   }
   return await AxiosPermisos.get(uri.getScenario + params, true, 'v2'); 
 },
+
+/**
+   * 
+   * Obtener escenario por Linea de Negocio 
+  */
+ getScenarioByLd: async (id) => {
+return await AxiosPermisos.get(uri.getScenarioByLd + '/' + id, true, 'v2'); 
+},
+
 
 /**
  * 
@@ -965,11 +984,19 @@ return await AxiosPermisos.get(uri.getCharges + params, true, 'v2');
 
 /**
    * 
-   * Obtener cargo por ID
+   * Obtener cargo por ID 
   */
  getCharge: async (id) => {
-return await AxiosPermisos.get(uri.getCharges + '/' + id, true, 'v2'); 
+return await AxiosPermisos.get(uri.getCharge + '/' + id, true, 'v2'); 
 },
+
+/**
+   * 
+   * Obtener cargos por Punto de ventas
+  */
+ getChargesByPointSales: async (id) => {
+  return await AxiosPermisos.get(uri.getChargesByPointSales + '/' + id, true, 'v2'); 
+  },
 
 /**
 * 
@@ -996,7 +1023,10 @@ return await AxiosPermisos.post(uri.saveCharge, true, data, 'v2');
 uptCharge: async (data) => { 
 let data1 = {
   "name" : data.name,
-  "pro_line_deal_id": data.pro_line_deal_id
+ "category_type": data.category_type,
+ "pro_category_id": data.pro_category_id,
+ "pro_section_id": data.pro_section_id,
+  "pro_scene_id":data.pro_scene_id,
 }
 return await AxiosPermisos.put(uri.getCharge + '/' + data.id, true, data1, 'v2'); 
 },
@@ -1023,11 +1053,19 @@ return await AxiosPermisos.get(uri.getPointsSales + params, true, 'v2');
 
 /**
    * 
-   * Obtener Punto de Venta por ID
+   * Obtener Punto de Venta por Zona 
+  */
+ getPointsSalesByZone: async (id) => {
+return await AxiosPermisos.get(uri.getPointsSalesByZone + '/' + id, true, 'v2'); 
+},
+
+/**
+   * 
+   * Obtener Punto de Venta por ID e
   */
  getPointSales: async (id) => {
-return await AxiosPermisos.get(uri.getPointsSales + '/' + id, true, 'v2'); 
-},
+  return await AxiosPermisos.get(uri.getPointsSales + '/' + id, true, 'v2'); 
+  },
 
 /**
 * 
@@ -1158,6 +1196,92 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
   */
    delZone: async (id) => {
     return await AxiosPermisos.delete(uri.getZone + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener Empleados
+  */
+    getEmployees: async (page) => {
+    let params = '?'
+    if(page.page){
+      params += 'page='+page.page+'&';
+    }
+    return await AxiosPermisos.get(uri.getEmployees + params, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Obtener Empleado por ID
+  */
+   getEmployee: async (id) => { 
+    return await AxiosPermisos.get(uri.getEmployee + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Obtener Empleado por Linea de Negocio
+  */
+   getEmployeeByLB: async (id) => { 
+    return await AxiosPermisos.get(uri.getEmployeeByLB + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Obtener deplegables ejm(tipos de contrato, tipos de documentos...etc)
+  */
+   getLists: async () => {
+    return await AxiosPermisos.get(uri.getLists, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * // Evalua si la linea de negocio tiene o no zonas, para asi mismo devolver Puntos de ventas o Zonas
+  */
+   getCustomList: async (data) => {
+    return await AxiosPermisos.get(uri.getCustomList + '/' + data.category_type + '/' + data.pro_category_id, true, 'v2'); 
+  },
+
+  /**
+   * 
+   * Crear un Empleado
+  */
+
+  saveEmployee: async (data) => {
+    return await AxiosPermisos.post(uri.saveEmployee, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Editar Empleado
+  */
+   uptEmployee: async (data) => { 
+    let data1 = {
+      "name": data.name,
+      "document_type_id": data.document_type_id,
+      "cc": data.cc,
+      "type_contract_id": data.type_contract_id,
+      "sharp_id": data.sharp_id,
+      "category_type": data.category_type,
+      "pro_category_type_id": data.pro_category_type_id,
+      "pro_zone_id": data.pro_zone_id,
+      "pro_point_sale_id": data.pro_point_sale_id,
+      "bank_id": data.bank_id,
+      "account_type_id": data.account_type_id,
+      "account_number": data.account_number,
+      "position_id":data.position_id
+      
+    }
+    return await AxiosPermisos.put(uri.getEmployee + '/' + data.id, true, data1, 'v2'); 
+  },
+
+  /**
+   * 
+   * Eliminar Empleado
+  */
+   delEmployee: async (id) => {
+    return await AxiosPermisos.delete(uri.getEmployee + '/' + id, true, 'v2'); 
   },
 
 }

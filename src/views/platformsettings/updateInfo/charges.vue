@@ -10,115 +10,105 @@
             <div class="col-12 d-flex flex-column align-items-center">
                 <h2 class="text-uppercase font-weight-bold">agregar Cargo</h2>
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Cargo">
-                <b-form-select class="mt-3" v-model="selectedch" :options="optionsch"></b-form-select> 
-                <button :disabled="nameLN === '' ||  selectedch === {name:'default',pro_line_deals:0}" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('next')">Guardar Cambios</button>
+                <v-select class="mt-3 col-12 p-0" label="name" v-model="selectedGch" :options="services.section"/>
+                <b-form-select class="mt-3" v-model="selectedch" :options="optionsch" @change="getScenarios"></b-form-select>
+                <b-form-select v-if="(scenarios.data ? scenarios.data[0] : false) && selectedch.name !== 'default' && selectedch.categoria_padre_id == 1" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+                <div v-if="loading" class="loaderSmall"></div>
+                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false)" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create-ch')">Cancelar</button>
             </div>
         </b-modal>
 
             <!-- 2 MODAL CREACIÓN BOLSA DE APOYO -->
 
-        <!-- <b-modal id="modal-create2-sc" hide-footer centered>
+        <b-modal id="modal-create2-ch" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
-                <h3 class="pt-5 font-weight-bold">¿Estás seguro de guardar este Escenario?</h3>
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de guardar este Cargo?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
-                <p style="font-size:14px;">Lineas de Negocio: </p> <div style="font-size:13px;">{{selectedsc.name}}</div>
-                <button class="regular mt-3" @click="nextStep1SC('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1SC('save')">Guardar Cambios</button>
+                <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Grupo de Cargos: </span>{{selectedGch.name}}</p>
+                <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedch.name}}</p>
+                <p v-if="selectedZ.id" style="font-size:16px;"><span class="font-weight-bold">Escenario: </span>{{selectedZ.name}}</p>
+                <button class="regular mt-3" @click="nextStep1CH('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1CH('save')">Guardar Cambios</button>
             </div>
-        </b-modal> -->
+        </b-modal>
 
             <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
 
-        <!-- <b-modal id="modal-create3-sc" hide-footer centered>
+        <b-modal id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
                 <p class="pt-5">{{message.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-create3-sc')">Entendido</button>
+                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
             </div>
-        </b-modal> -->
+        </b-modal>
 
         <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
 
-        <!-- <b-modal id="modal-fail-sc" hide-footer centered>
+        <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-                <p class="pt-5">{{error.trace.message[0]}}</p>
-                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail-sc')">Entendido</button>
+                <p class="pt-5">{{error.message}}</p>
+                <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
             </div>
-        </b-modal>  -->
+        </b-modal>
 
         <!-- EDITAR/ELIMINAR -->
 
         <!-- 1 MODAL EDICIÓN LINEA DE NEGOCIO -->
 
-        <!-- <b-modal id="modal-edit-sc" hide-footer centered>
+        <b-modal id="modal-edit-ch" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
-                <h2 class="text-uppercase font-weight-bold">Editar Escenario</h2>
-                <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre de la bolsa de apoyo">
-                <b-form-select class="mt-3" v-model="selectedsc" :options="optionssc"></b-form-select> 
-                <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2SC('next')">Guardar Cambios</button>
-                <button class="delete" @click="nextStep2SC('nextD')">Borrar Escenario <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
+                <h2 class="text-uppercase font-weight-bold">Editar Cargo</h2>
+                <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Cargo">
+                <v-select class="mt-3 col-12 p-0" label="name" v-model="selectedGch" :options="services.section"/>
+                <b-form-select class="mt-3" v-model="selectedch" :options="optionsch" @change="getScenarios"></b-form-select>
+                <b-form-select v-if="(scenarios.data ? scenarios.data[0] : false) && selectedch.name !== 'default' && selectedch.categoria_padre_id == 1" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+                <div v-if="loading" class="loaderSmall"></div>
+                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false)" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2CH('next')">Guardar Cambios</button>
+                <button class="delete" @click="nextStep2CH('nextD')">Borrar Cargo <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
             </div>
-        </b-modal> -->
+        </b-modal>
 
         <!-- 2 MODAL EDICIÓN LINEA DE NEGOCIO -->
 
-        <!-- <b-modal id="modal-edit2-sc" hide-footer centered>
+        <b-modal id="modal-edit2-ch" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
-                <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Escenario?</h3>
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Cargo?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
-                <p style="font-size:14px;">Lineas de Negocio: </p> <div style="font-size:13px;">{{selectedsc.name}}</div>
-                <button class="regular mt-3" @click="nextStep2SC('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2SC('edit')">Guardar Cambios</button>
+                <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Grupo de Cargos: </span>{{selectedGch.name}}</p>
+                <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedch.name}}</p>
+                <p v-if="selectedZ.id" style="font-size:16px;"><span class="font-weight-bold">Escenario: </span>{{selectedZ.name}}</p>
+                <button class="regular mt-3" @click="nextStep2CH('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2CH('edit')">Guardar Cambios</button>
             </div>
-        </b-modal> -->
+        </b-modal>
 
-            <!-- 3 MODAL EDICIÓN LINEA DE NEGOCIO -->
-
-        <!-- <b-modal id="modal-edit3-sc" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">{{message.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-edit3-sc')">Entendido</button>
-            </div>
-        </b-modal> -->
 
         <!-- 4 MODAL ELIMINAR LINEA DE NEGOCIO -->
 
-       <!-- <b-modal id="modal-delete-sc" hide-footer centered>
+       <b-modal id="modal-delete-ch" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
-                <h3 class="pt-5 font-weight-bold">¿Estás seguro de eliminar el Escenario?</h3>
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de eliminar el Cargo?</h3>
                 <p class="pt-5 text-danger">Al confirmar no podrás recuperar los cambios.</p>
                 <p class="pt-5"><span class="text-uppercase">{{nameLN}}</span></p>
-                <button class="regular mt-3" @click="nextStep2SC('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2SC('delete')">Borrar línea de negocio</button>
+                <button class="regular mt-3" @click="nextStep2CH('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2CH('delete')">Borrar línea de negocio</button>
             </div>
-        </b-modal> -->
+        </b-modal>
 
-        <!-- 5 MODAL EDICIÓN LINEA DE NEGOCIO -->
-
-        <!-- <b-modal id="modal-delete2-sc" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">{{message.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-delete2-sc')">Entendido</button>
-            </div>
-        </b-modal> -->
 </div>
     </div>
     <div class="row">
         <SelectSettings/>
         <!-- Boton Crear Cargo -->
         <div class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="$bvModal.show('modal-create-ch')">Agregar Cargo <span>+</span></button>
+            <button class="btn-create" @click="create">Agregar Cargo <span>+</span></button>
         </div>
     </div>
     <div class="row">
@@ -141,7 +131,7 @@
                 class="col-12 mt-5"
                 >
                 <template slot-scope="{ row, columns }">
-                    <tr @click="editCharges(row)">
+                    <tr @click="editCharge(row)">
                     <template>
                         <datatable-cell v-for="(column, j) in columns"
                         :key="j"
@@ -171,8 +161,11 @@ export default {
     components: { Pagination, SelectSettings },
     data() {
         return {
-            selectedch: {name:'default',pro_line_deals:0},
-            optionsch:[{ value: {name:'default',pro_line_deals:0}, text: 'Asigna una categoria' }],
+            selectedch: {name:'default',pro_line_deals:null,categoria_padre_id:0},
+            optionsch:[{ value: {name:'default',pro_line_deals:null,categoria_padre_id:0}, text: 'Asigna una categoria' }],
+            selectedZ: {name:'default',id:null},
+            optionsZ:[{ value: {name:'default',id:null}, text: 'Asigna un escenario' }],
+            selectedGch: {name:'Selecciona un grupo de Cargos'},
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
@@ -188,11 +181,13 @@ export default {
         }
     },
     beforeMount() {
-        this.loadRows()
+        this.getCharges()
     },
     computed: {
     ...mapState("modPlatformSettings", [
         "charges",
+        "charge",
+        "scenarios",
         "services",
         "loading",
         "error",
@@ -206,51 +201,92 @@ export default {
     methods: {
 
     ...mapActions("modPlatformSettings", [
-        'actCharges',
+      'actCharges',
+      'actCharge',
+      'actScenariosByLd',
       'actServices',
-      'actSaveScenario',
-      'actUpdateScenario',
-      'actDeleteScenario'
+      'actSaveCharge',
+      'actUpdateCharge',
+      'actDeleteCharge'
       ]),
-
+        create(){
+            this.nameLN = ''
+            this.selectedch = {name:'default',pro_line_deals:null,categoria_padre_id:0}
+            this.selectedZ = {name:'default',id:null},
+            this.selectedGch =  {name:'Selecciona un grupo de Cargos'}
+            this.$root.$emit('bv::show::modal','modal-create-ch')
+        },
 
         nextStep1CH(x){
             let data = {
                         "name" : this.nameLN,
-                        "pro_line_deal_id": this.selectedsc.id
+                        "category_type": (this.selectedch.categoria_padre_id == 1? "ld" : "sb"),
+                        "pro_category_id": this.selectedch.id,
+                        "pro_section_id": this.selectedGch.id,
+                        "pro_scene_id":(this.selectedch.categoria_padre_id == 1? this.selectedZ.id : null)
                     }
             switch (x) {
                 case 'next':
-                    this.$root.$emit('bv::hide::modal','modal-create-sc')
-                    this.$root.$emit('bv::show::modal','modal-create2-sc')
+                    this.$root.$emit('bv::hide::modal','modal-create-ch')
+                    this.$root.$emit('bv::show::modal','modal-create2-ch')
                     break;
                 case 'previous':
-                    this.$root.$emit('bv::hide::modal','modal-create2-sc')
-                    this.$root.$emit('bv::show::modal','modal-create-sc')
+                    this.$root.$emit('bv::hide::modal','modal-create2-ch')
+                    this.$root.$emit('bv::show::modal','modal-create-ch')
                     break;
                 case 'save':
-                    this.actSaveScenario(data).then(() =>{
-                        if(this.error.data){
-                            this.$root.$emit('bv::hide::modal','modal-create2-sc')
-                            this.$root.$emit('bv::show::modal','modal-fail-sc')
-                            return                 
-                        }else{
-                            this.nameLN = ''
-                            this.selectedsc = {name:'default',pro_line_deals:0}
-                            this.optionssc=[{ value: null, text: 'Asigna una linea de Negocio' }]
-                            this.$root.$emit('bv::hide::modal','modal-create2-sc')
-                            this.$root.$emit('bv::show::modal','modal-create3-sc')
-                            this.loadRows()
-                        }
-                        })
+                    this.actSaveCharge(data).then(() =>{
+                            if(this.error.message){
+                                this.$root.$emit('bv::hide::modal','modal-create2-ch')
+                                this.$root.$emit('bv::show::modal','modal-fail')
+                                this.getCharges()
+                            }else{
+                                this.nameLN = ''
+                                this.selectedsc = {name:'default',pro_line_deals:0}
+                                this.optionssc=[{ value: null, text: 'Asigna una linea de Negocio' }]
+                                this.$root.$emit('bv::hide::modal','modal-create2-ch')
+                                this.$root.$emit('bv::show::modal','modal-success')
+                                this.getCharges()
+                            }
+                    
+                    })
                     break;
                 default:
             }
         },
         loadRows(){
+            this.datatable = {
+                total: 18,
+                filter: "",
+                perPage: 9,
+                last_page: 2,
+                page: 1,
+                columns: [],
+                rows: [],
+            }
+            this.datatable.columns =  [
+                    {
+                        label: "Cargo",
+                        field: "name",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Categoría",
+                        field: "category",
+                        align: "left",
+                        headerClass: "theading",
+                        interpolate: true,
+                    }
+                ];
+
+        },
+        getCharges(x){
+            this.optionsch = [{ value: {name:'default',pro_line_deals:null,categoria_padre_id:0}, text: 'Asigna una categoria' }]
             this.actServices().then(() => {
                 let line_deals = []
                 let support_bags = []
+                console.log(this.services)
                 this.services.line_deal.forEach(x => {
                     line_deals.push({
                             value: {
@@ -279,112 +315,146 @@ export default {
                         options: support_bags
                 })
             })
-            this.datatable = {
-                total: 18,
-                filter: "",
-                perPage: 9,
-                last_page: 2,
-                page: 1,
-                columns: [],
-                rows: [],
-            }
-            this.datatable.columns =  [
-                    {
-                        label: "Cargo",
-                        field: "name",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Categoría",
-                        field: "category",
-                        align: "left",
-                        headerClass: "theading",
-                        interpolate: true,
-                    }
-                ];
 
+            
             let page = {};
-            page = {
+            if(x){
+                page = x
+            }else{
+                page = {
                     'page':this.datatable.page,
                     };
+            }
 
-            this.actScenarios(page).then(() => {
-                if(this.lineDeals.data.data){
-                    this.scenarios.data.data.forEach(x => {
-                    this.datatable.rows.push({
-                            value: x.id,
-                            text: x.name,
-                            lineDeals: x.line_deal_name
-                        })  
+            this.actCharges(page).then(() => {
+                this.loadRows()
+                this.charges.data.data.forEach(x =>{
+                    if(x.category_type == 'ld'){
+                         this.services.line_deal.forEach(y => {
+                             if(y.id == x.pro_category_id){
+                                 this.datatable.rows.push({
+                                 id:x.id,
+                                 name:x.name,
+                                 category:y.name
+                                 })
+                             }
+                         })
+                    }else if(x.category_type == 'sb'){
+                         this.services.support_bag.forEach(y => {
+                             if(y.id == x.pro_category_id){
+                                 this.datatable.rows.push({
+                                id:x.id,
+                                 name:x.name,
+                                 category:y.name
+                                 })
+                             }
+                         })
+                    }
+                })
+            })
+        },
+        getScenarios(){
+            this.selectedZ = {name:'default',id:null}
+            this.optionsZ = [{ value: {name:'default',id:null}, text: 'Asigna un escenario' }]
+            if(this.selectedch.categoria_padre_id == 1){
+                this.actScenariosByLd(this.selectedch.id).then(() => {
+                    this.scenarios.data.forEach(x => {
+                        this.optionsZ.push(
+                            { value: {name:x.name,id:x.id}, text: x.name }
+                        )
                     })
-                }      
+                    if(this.charge.pro_scene_id){
+                        this.optionsZ.forEach(x => {
+                            if(x.value.id == this.charge.pro_scene_id){
+                                this.selectedZ = x.value
+                            }
+                        })
+                    }
+                })
+            }
+        },
+
+        editCharge(row){
+            this.actCharge(row.id).then(() => {
+                this.nameLN = this.charge.name
+                this.services.section.forEach(x => {
+                    if(x.id == this.charge.pro_section_id){
+                        this.selectedGch = x
+                    }
+                })
+                if(this.charge.category_type == 'ld'){
+                    this.optionsch[1].options.forEach(x => {
+                     if(x.value.id == this.charge.pro_category_id){
+                         this.selectedch = x.value
+                         this.getScenarios()
+                     }
+                    })
+                }else if(this.charge.category_type == 'sb'){
+                    this.optionsch[2].options.forEach(x => {
+                     if(x.value.id == this.charge.pro_category_id){
+                         this.selectedch = x.value
+                     }
+                    })
+                }
+                this.$root.$emit('bv::show::modal','modal-edit-ch')
             })
         },
-        editScenarios(row){
-            this.nameLN = row.text
-            this.optionssc.forEach(x => {
-                   if(x.text === row.lineDeals){
-                       this.selectedsc = x.value
-                   }
-            })
-            this.indexRow = row.value - 1
-            this.$root.$emit('bv::show::modal','modal-edit-sc')
-        },
-        nextStep2SC(x){
-            let id = (this.indexRow + 1)
+        nextStep2CH(x){
             let data = {
                         "name" : this.nameLN,
-                        "pro_line_deal_id": this.selectedsc.id,
-                        "id": id
+                        "category_type": (this.selectedch.categoria_padre_id == 1? "ld" : "sb"),
+                        "pro_category_id": this.selectedch.id,
+                        "pro_section_id": this.selectedGch.id,
+                        "pro_scene_id":(this.selectedch.categoria_padre_id == 1? this.selectedZ.id : null),
+                        "id": this.charge.id
                     }
-             
-            console.log(data)
           switch (x) {
                 case 'next':
-                    this.$root.$emit('bv::hide::modal','modal-edit-sc')
-                    this.$root.$emit('bv::show::modal','modal-edit2-sc')
+                    this.$root.$emit('bv::hide::modal','modal-edit-ch')
+                    this.$root.$emit('bv::show::modal','modal-edit2-ch')
                     break;
                 case 'previous':
-                    this.$root.$emit('bv::hide::modal','modal-edit2-sc')
-                    this.$root.$emit('bv::hide::modal','modal-delete-sc')
-                    this.$root.$emit('bv::show::modal','modal-edit-sc')
+                    this.$root.$emit('bv::hide::modal','modal-edit2-ch')
+                    this.$root.$emit('bv::hide::modal','modal-delete-ch')
+                    this.$root.$emit('bv::show::modal','modal-edit-ch')
                     break;
                 case 'edit':                 
-                            this.actUpdateScenario(data).then(() =>{
-                                if(this.error.data){
+                            this.actUpdateCharge(data).then(() =>{
+                                console.log(this.error)
+                                if(this.error.message){
                                     this.nameLN = ''
                                     this.selectedsc = {name:'default',pro_line_deals:0}
-                                    this.$root.$emit('bv::hide::modal','modal-create2-sc')
-                                    this.$root.$emit('bv::show::modal','modal-fail-sc')
+                                    this.$root.$emit('bv::hide::modal','modal-edit2-ch')
+                                    this.$root.$emit('bv::show::modal','modal-fail')
+                                    this.getCharges()
                                     return                 
                                 }else{
                                     this.nameLN = ''
                                     this.selectedsc = {name:'default',pro_line_deals:0}
-                                    this.$root.$emit('bv::hide::modal','modal-edit2-sc')
-                                    this.$root.$emit('bv::show::modal','modal-edit3-sc')
-                                    this.loadRows()
+                                    this.$root.$emit('bv::hide::modal','modal-edit2-ch')
+                                    this.$root.$emit('bv::show::modal','modal-success')
+                                    this.getCharges()
                                 }
                             })
                     break;
                 case 'nextD':
-                    this.$root.$emit('bv::hide::modal','modal-edit-sc')
-                    this.$root.$emit('bv::show::modal','modal-delete-sc')
+                    this.$root.$emit('bv::hide::modal','modal-edit-ch')
+                    this.$root.$emit('bv::show::modal','modal-delete-ch')
                     break;
                 case 'delete':
-                    this.actDeleteScenario(id).then(() => {
-                        this.nameLN = ''
-                        this.selectedlb = []
-                        this.$root.$emit('bv::hide::modal','modal-delete-sc')
-                        this.$root.$emit('bv::show::modal','modal-delete2-sc')
-                        this.loadRows()
-                    }).catch((response) => {
-                        this.$root.$emit('bv::hide::modal','modal-delete-sc')
-                        this.$root.$emit('bv::show::modal','modal-fail-sc')
-                        this.error.flag = true;
-                        this.error.class = "is-invalid";
-                        this.error.message = "No se pudo conectar al servicio: error: "+response;
-          });
+                    this.actDeleteCharge(this.charge.id).then(() => {
+                        if(this.error.message){
+                            this.$root.$emit('bv::hide::modal','modal-delete-ch')
+                            this.$root.$emit('bv::show::modal','modal-fail')
+                            this.getCharges()
+                        }else{
+                            this.nameLN = ''
+                            this.selectedlb = []
+                            this.$root.$emit('bv::hide::modal','modal-delete-ch')
+                            this.$root.$emit('bv::show::modal','modal-success')
+                            this.getCharges()
+                        }
+                    })
                     break;
                 default:
             }  
@@ -395,11 +465,7 @@ export default {
             data2 = {
                     'page':page,
                     };
-
-            //alert(JSON.stringify(data));
-            this.actScenarios(data2).then(() =>{
-                    this.loadRows()
-                })
+            this.getCharges(data2)
         },
 
 

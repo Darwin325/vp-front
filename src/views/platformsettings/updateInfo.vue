@@ -38,6 +38,9 @@
         <div class="row" v-if="selected === 'zonas'">
                 <Zones/>
         </div>
+        <div class="row" v-if="selected === 'empleados'">
+                <Employees/>
+        </div>
 </div>
 </template>
 
@@ -52,6 +55,7 @@ import PointSales from './updateInfo/pointsSales.vue'
 import GroupOfCharges from './updateInfo/groupOfCharges.vue'
 import Banks from './updateInfo/banks.vue'
 import Zones from './updateInfo/zones.vue'
+import Employees from './updateInfo/employees.vue'
 
 export default {
     name: "UpdateInfo",
@@ -64,7 +68,8 @@ export default {
         PointSales,
         GroupOfCharges,
         Banks,
-        Zones
+        Zones,
+        Employees
     },
     data() {
         return {
@@ -163,6 +168,19 @@ export default {
     border-top: 16px solid #3498db;
     width: 120px;
     height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .loaderSmall {
+    display: block;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    margin: 20px;
+    border: 5px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 5px solid #8f8f8f;
     -webkit-animation: spin 2s linear infinite;
     animation: spin 2s linear infinite;
   }
