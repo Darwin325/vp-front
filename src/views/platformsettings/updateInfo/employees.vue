@@ -77,14 +77,14 @@
 
             <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
 
-        <!-- <b-modal id="modal-success" hide-footer centered>
+         <b-modal id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
                 <p class="pt-5">{{message.message}}</p>
                 <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
             </div>
-        </b-modal> -->
+        </b-modal>
 
         <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
 
@@ -127,7 +127,7 @@
                     (chargesCheck? selectedCH.id == null : false) ||
                     error_message"
                     class="mt-5 col-6 btn btn-outline-success" @click="nextStep2CH('next')">Siguiente</button>
-                <button class="delete" @click="nextStep2CH('next')">Borrar Empleado <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
+                <button class="delete" @click="nextStep2CH('nextD')">Borrar Empleado <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
             </div>
         </b-modal>
 
@@ -144,39 +144,45 @@
                     selectedBK == null || 
                     selectedAT.name == null || 
                     numberBA == '' 
-                " class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('previous')">Volver</button>
-                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2CH('next2')">Guardar Cambios</button>
+                " class="mt-5 col-6 btn btn-outline-success" @click="nextStep2CH('next2')">Guardar Cambios</button>
+                <button class="regular" @click="nextStep2CH('previous')">Volver</button>
             </div>
         </b-modal>
 
         <!-- 3 MODAL EDICIÓN LINEA DE NEGOCIO -->
 
-        <!-- <b-modal id="modal-edit3-em" hide-footer centered>
+        <b-modal id="modal-edit3-em" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Empleado?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
-                <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Grupo de Empleados: </span>{{selectedGch.name}}</p>
-                <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedch.name}}</p>
-                <p v-if="selectedZ.id" style="font-size:16px;"><span class="font-weight-bold">Escenario: </span>{{selectedZ.name}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">{{selectedDT.name}}: </span>{{numberDT}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Tipo de Contrato: </span>{{selectedCT.name}}</p>
+                <p v-if="numberSH !== ''" style="font-size:16px;"><span class="font-weight-bold">Sharp ID: </span>{{numberSH}}</p>
+                <p  style="font-size:16px;"><span class="font-weight-bold">Categoria: </span>{{selectedCA.name}}</p>
+                <p v-if="zonesCheck" style="font-size:16px;"><span class="font-weight-bold">Zona: </span>{{selectedZ.name}}</p>
+                <p v-if="pointsSalesCheck" style="font-size:16px;"><span class="font-weight-bold">Punto de Venta: </span>{{selectedPS.name}}</p>
+                <p v-if="chargesCheck" style="font-size:16px;"><span class="font-weight-bold">Cargo: </span>{{selectedCH.name}}</p>
+                <p v-if="selectedBK" style="font-size:16px;"><span class="font-weight-bold">Banco: </span>{{selectedBK.name}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">{{(selectedAT.name == 'Ahorros'? 'Cuenta de ahorros:' : 'Cuenta Corriente:')}} </span>{{numberBA}}</p>
                 <button class="regular mt-3" @click="nextStep2CH('previous2')">Seguir Editando</button>
                 <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2CH('edit')">Guardar Cambios</button>
             </div>
-        </b-modal> -->
+        </b-modal>
 
 
         <!-- 4 MODAL ELIMINAR LINEA DE NEGOCIO -->
 
-       <!-- <b-modal id="modal-delete-em" hide-footer centered>
+       <b-modal id="modal-delete-em" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de eliminar el Empleado?</h3>
                 <p class="pt-5 text-danger">Al confirmar no podrás recuperar los cambios.</p>
                 <p class="pt-5"><span class="text-uppercase">{{nameLN}}</span></p>
                 <button class="regular mt-3" @click="nextStep2CH('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2CH('delete')">Borrar línea de negocio</button>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2CH('delete')">Borrar Empleado</button>
             </div>
-        </b-modal> -->
+        </b-modal>
 
 </div>
     </div>
@@ -187,9 +193,9 @@
             <button class="btn-create" @click="create">Agregar Empleado <span>+</span></button>
         </div>
     </div>
-    <div class="row">
-        <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-12 table-views">
+    <div class="mt-5" v-if="loading" id="loader"></div>
+    <div v-else class="row">
+        <div  class="col-12 table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Empleados</p>
@@ -308,8 +314,8 @@ export default {
       'actServices',
       'actChargesByPointSales',
       'actSaveEmployee',
-      'actUpdateEmployee',
-      'actDeleteEmployee'
+      'actActEmployee',
+      'actDelEmployee'
       ]),
         resetValues(){
             this.selectedCA= {name:'default',id:null,categoria_padre_id:0},
@@ -707,6 +713,7 @@ export default {
             }
         },
         editEmployee(row){
+            this.resetValues()
             this.actGetEmployee(row.id).then(() => {
                 this.nameLN = this.employee.name
                 this.numberDT=this.employee.cc
@@ -729,7 +736,8 @@ export default {
                 }
                 
                 this.optionsDT.forEach(x =>{
-                    if(x.id == this.employee.document_type_id){
+
+                    if(x.value.id == this.employee.document_type_id){
                         this.selectedDT = x.value
                     }
                 })
@@ -741,14 +749,14 @@ export default {
                 })
 
                 this.optionsAT.forEach(x =>{
-                    if(x.id == this.employee.account_type_id){
+                    if(x.value.id == this.employee.account_type_id){
                         this.selectedAT = x.value
                     }
                 })
 
                 this.lists.banks.forEach(x =>{
                     if(x.id == this.employee.bank_id){
-                        this.selectedBK = x.value
+                        this.selectedBK = x
                     }
                 })
                 this.$root.$emit('bv::show::modal','modal-edit-em')
@@ -780,10 +788,6 @@ export default {
                     this.$root.$emit('bv::hide::modal','modal-edit2-em')
                     this.$root.$emit('bv::show::modal','modal-edit3-em')
                     break;
-                case 'next3':
-                    this.$root.$emit('bv::hide::modal','modal-edit2-em')
-                    this.$root.$emit('bv::show::modal','modal-edit3-em')
-                    break;
                 case 'previous':
                     this.$root.$emit('bv::hide::modal','modal-edit2-em')
                     this.$root.$emit('bv::hide::modal','modal-delete-em')
@@ -791,22 +795,19 @@ export default {
                     break;
                 case 'previous2':
                     this.$root.$emit('bv::hide::modal','modal-edit3-em')
-                    this.$root.$emit('bv::hide::modal','modal-delete-em')
                     this.$root.$emit('bv::show::modal','modal-edit2-em')
                     break;
                 case 'edit':                 
-                            this.actUpdateCharge(data).then(() =>{
+                            this.actActEmployee(data).then(() =>{
                                 if(this.error.message){
-                                    this.nameLN = ''
-                                    this.selectedsc = {name:'default',pro_line_deals:0}
-                                    this.$root.$emit('bv::hide::modal','modal-edit2-em')
+                                    this.resetValues()
+                                    this.$root.$emit('bv::hide::modal','modal-edit3-em')
                                     this.$root.$emit('bv::show::modal','modal-fail')
                                     this.getEmployees()
                                     return                 
                                 }else{
-                                    this.nameLN = ''
-                                    this.selectedsc = {name:'default',pro_line_deals:0}
-                                    this.$root.$emit('bv::hide::modal','modal-edit2-em')
+                                    this.resetValues()
+                                    this.$root.$emit('bv::hide::modal','modal-edit3-em')
                                     this.$root.$emit('bv::show::modal','modal-success')
                                     this.getEmployees()
                                 }
@@ -817,14 +818,14 @@ export default {
                     this.$root.$emit('bv::show::modal','modal-delete-em')
                     break;
                 case 'delete':
-                    this.actDeleteCharge(this.charge.id).then(() => {
+                    this.actDelEmployee(data.id).then(() => {
                         if(this.error.message){
+                            this.resetValues()
                             this.$root.$emit('bv::hide::modal','modal-delete-em')
                             this.$root.$emit('bv::show::modal','modal-fail')
                             this.getEmployees()
                         }else{
-                            this.nameLN = ''
-                            this.selectedlb = []
+                            this.resetValues()
                             this.$root.$emit('bv::hide::modal','modal-delete-em')
                             this.$root.$emit('bv::show::modal','modal-success')
                             this.getEmployees()

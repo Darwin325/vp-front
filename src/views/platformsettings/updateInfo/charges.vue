@@ -13,6 +13,22 @@
                 <v-select class="mt-3 col-12 p-0" label="name" v-model="selectedGch" :options="services.section"/>
                 <b-form-select class="mt-3" v-model="selectedch" :options="optionsch" @change="getScenarios"></b-form-select>
                 <b-form-select v-if="(scenarios.data ? scenarios.data[0] : false) && selectedch.name !== 'default' && selectedch.categoria_padre_id == 1" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+                <b-form-select class="mt-3" v-model="selectedR" :options="optionsR"></b-form-select>
+                <fieldset class="form-group col-12 d-flex flex-column">
+                    <p class="mt-5 mb-2 fs-6 col-12 p-0" style="font-size:14px">
+                        <span style=" text-align:left">¿Este cargo estará en periodo de entrenamiento?</span>
+                    </p>
+                    <div class="col-12 d-flex">
+                        <div class="col-4 d-flex align-items-center">
+                            <input class="form-check-input" type="radio" name="gridRadios" id="gridRadios1" value="option1" checked>
+                            <label class="form-check-label  mx-2" for="gridRadios1">No</label>
+                        </div>
+                        <div class="col-4 d-flex align-items-center">
+                            <input class="form-check-input" type="radio" name="gridRadios" id="gridRadios2" value="option2">
+                            <label class="form-check-label mx-2" for="gridRadios2">Si</label>
+                        </div>
+                    </div>
+                 </fieldset>
                 <div v-if="loading" class="loaderSmall"></div>
                 <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false)" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create-ch')">Cancelar</button>
@@ -165,6 +181,8 @@ export default {
             optionsch:[{ value: {name:'default',pro_line_deals:null,categoria_padre_id:0}, text: 'Asigna una categoria' }],
             selectedZ: {name:'default',id:null},
             optionsZ:[{ value: {name:'default',id:null}, text: 'Asigna un escenario' }],
+            selectedR: {name:'default',id:null},
+            optionsR:[{ value: {name:'default',id:null}, text: 'Asigna un Rol en la plataforma' }],
             selectedGch: {name:'Selecciona un grupo de Cargos'},
             indexRow:0,
             nameLN:'',
@@ -185,6 +203,7 @@ export default {
     },
     computed: {
     ...mapState("modPlatformSettings", [
+        "roles",
         "charges",
         "charge",
         "scenarios",
@@ -201,6 +220,7 @@ export default {
     methods: {
 
     ...mapActions("modPlatformSettings", [
+      'actGetRoles',
       'actCharges',
       'actCharge',
       'actScenariosByLd',
@@ -282,6 +302,17 @@ export default {
 
         },
         getCharges(x){
+            this.actGetRoles().then(() => {
+                this.roles.forEach(x => {
+                    this.optionsR.push({
+                        value: {
+                            'id':x.id,
+                            'name': x.name,
+                            },
+                        text: x.name
+                    })
+                })
+            })
             this.optionsch = [{ value: {name:'default',pro_line_deals:null,categoria_padre_id:0}, text: 'Asigna una categoria' }]
             this.actServices().then(() => {
                 let line_deals = []
@@ -316,7 +347,6 @@ export default {
                 })
             })
 
-            
             let page = {};
             if(x){
                 page = x

@@ -3,6 +3,7 @@ import ApiPermisos from './../../services/apiPermisos'
 export default {
   namespaced: true,
   state: {
+    roles:[],
     selected:null,      
     loading: false,
     lineDeals: [],
@@ -98,6 +99,9 @@ export default {
     setLists:(state, lists) => {
       state.lists = lists
     },
+    setRoles:(state, roles) => {
+      state.roles = roles.data
+    }
   },
   actions: {    
     // Guarda la selección
@@ -1018,5 +1022,72 @@ export default {
         commit('setError', error2.data.message);
       }
     },
+
+    //Trae los emmpleados por ID
+
+    actActEmployee: async ({
+      commit
+    },id) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.uptEmployee(id);
+        commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setMessage', response);
+        }
+      } catch (error) {
+        commit('setLoading', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+    },
+
+    //Elimina un empleado
+
+    actDelEmployee: async ({
+      commit
+    },id) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.delEmployee(id);
+        commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setMessage', response);
+        }
+      } catch (error) {
+        commit('setLoading', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+    },
+  },
+
+  //Trae los Roles de VP2
+
+  actGetRoles: async ({commit}) => {
+    try {
+      commit('setLoading', true);
+      let response = await ApiPermisos.getRolesVP2();
+      commit('setLoading', false);
+      if (response.error) {
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
+      }
+      else{
+        commit('setRoles', response);
+      }
+    } catch (error) {
+      commit('setLoading', false);
+      let error2 = error.response
+      commit('setError', error2.data.message);
+    }
   },
 }

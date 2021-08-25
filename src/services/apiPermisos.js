@@ -106,6 +106,8 @@ const uri = {
 
   //////////// PERFIL DE NOMINA
 
+  getRolesVP2:'/propinas/charges/list-roles',
+
   getSelectionsData:'/general/lists/index',
 
   getBanks:'/general/lists',
@@ -1041,7 +1043,7 @@ return await AxiosPermisos.delete(uri.getCharge + '/' + id, true, 'v2');
 /**
    * PERFIL NOMINA****************************************************
    * 
-   * Obtener Puntos de Venta
+   * Obtener Puntos de Venta getRolesVP2
   */
  getPointsSales: async (page) => {
   let params = '?'
@@ -1282,6 +1284,15 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
   */
    delEmployee: async (id) => {
     return await AxiosPermisos.delete(uri.getEmployee + '/' + id, true, 'v2'); 
+  },
+
+  /**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener Roles de VP2
+  */
+ getRolesVP2: async () => {
+  return await AxiosPermisos.get(uri.getRolesVP2, true, 'v2'); 
   },
 
 }
