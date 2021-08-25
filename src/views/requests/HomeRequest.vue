@@ -169,7 +169,7 @@
                                   </div>
                                   <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
                                     <b-form-datepicker
-                                      :min="minDate"
+                                      :min="fechaIni"
                                       v-model="fechaFin"
                                       class="mb-2"
                                       :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"

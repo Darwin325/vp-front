@@ -407,11 +407,11 @@ export default {
       params += 'status[]='+data.status[2]+"&";
     }
     return await AxiosPermisos.get(uri.getLicensesUri + params, true);
-  }, 
+  },
 
   /* 
    *
-   * APPROVALS
+   * APPROVALS 
    *
    */
   saveTktApproval: async (id,data) => {
