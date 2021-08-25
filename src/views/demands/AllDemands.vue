@@ -75,26 +75,44 @@
                             </a>
                           </td>
                           <td v-if="typeReport == 1" class="td4">
-                            <a :href="serverPath+'/LicensesByBpExport'" download>
+                            <button class='btn-reporte' @click="$bvModal.show('report')">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte Consolidado PS</u>
-                            </a><br>
-                            <!--a href="#" @click="downloadFile(serverPath+'/LicensesByBpExport')">
-                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte por BP</u>
-                            </a><br
-                            <a :href="serverPath+'/licensesExport/'" download>
-                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte por solicitudes</u>
-                            </a><br>
-                            <a :href="serverPath+'/licensesEmployeesExport/'" download>
-                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte por colaboradores</u>
-                            </a><br>
-                            <a :href="serverPath+'/AllLicensesExport/'" download>
-                              <img class="leftImg1" src="@/assets/images/icons/excel.svg">
-                              <u> Reporte total</u>
-                            </a> -->
+                            </button><br>
+
+                            <b-modal 
+                              id="report" 
+                              hide-footer 
+                              centered
+                              class="p-2 d-block"
+                              title="Reporte Consolidado Permisos Sindicales">
+                              <div class="col-12 d-flex my-5">
+                                <div class="col-6 text-center">
+                                      <label for="reportFrom">Desde:</label>
+                                      <b-form-datepicker id="reportFrom" v-model="reportFrom" class="mb-2" @input="maxDateReport"></b-form-datepicker>
+                                </div>
+                                <div class="col-6 text-center">
+                                      <label for="reportTo">Hasta:</label>
+                                      <b-form-datepicker id="reportTo" :min="reportFrom" :max="maxDate" v-model="reportTo" class="mb-2"></b-form-datepicker>
+                                </div>
+                              </div>
+                              <div class="text-center my-5">
+                                <a 
+                                v-show="reportTo != ''"
+                                class="btn btn-success p-3" 
+                                :href="`${serverPath}/LicensesByBpExport?start_date=${reportFrom}&end_date=${reportTo}`"
+                                target="blanck"
+                                download>
+                                Consolidar Reporte
+                                </a>
+                              </div>
+                              <b-button class="mt-3" variant="outline-danger"
+                                block 
+                                @click="hideModal">
+                                  Cerrar
+                              </b-button>
+                            </b-modal>
+
                           </td>
                         </tr>
                     </table>
@@ -483,6 +501,9 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      reportFrom:'',
+      reportTo:'',
+      maxDate:'',
       userRolView: false,
       userRolView2: false,
       filterDP:{
@@ -674,11 +695,9 @@ export default {
     },
   },
   methods: {
-    // Our method to GET results from a Laravel endpoint
     ...mapActions("modDemands", [
-      //"actGetLicenses",
       "actGetfilterAdv",
-      //"actDownloadFile"
+      "actDownloadFile"
     ]),
     ...mapActions("modSettle", [     
       "actGetRightPetition",
@@ -696,6 +715,15 @@ export default {
         this.userRolView = false
       }
     },
+
+    maxDateReport(){
+      this.maxDate = ''
+      let date = new Date(this.reportFrom)
+      date.setMonth(date.getMonth() + 4)
+      console.log(date)
+      this.maxDate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
+    },
+
     getFilterDp(page = 1){
     let data2 = [];
     data2 = {
@@ -1011,6 +1039,12 @@ export default {
 </script>
 
 <style lang="scss">
+.btn-reporte{
+  color:white;
+  background-color: transparent;
+  border: none;
+  padding: 2px 3px;
+}
 .page-item.active .page-link {
     color: #fff !important;
     background-color:#1c6776 !important;

@@ -1,18 +1,14 @@
 <template>
 <div id="updateInfo" class="col-12 p-0">
     <div class="row">
-        <div class="col-lg-4 col-sm-12 mt-4">
-            <b-form-select v-model="selected" :options="options"></b-form-select>
-        </div>
-        <!-- Boton Crear Linea de Negocio -->
-        <div v-if="selected === 'lineas-negocios'" class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="$bvModal.show('modal-create-lb')">Agregar Línea de Negocio <span>+</span></button>
-        </div>
-        <!-- Boton Crear Bolsa de Apoyo -->
-        <div v-if="selected === 'bolsas-apoyo'" class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="$bvModal.show('modal-create-sb')">Agregar Bolsa de Apoyo <span>+</span></button>
-        </div>
+        <SelectSettings v-if="selected === null"/>
     </div>
+        <div v-if="selected == null" class="mt-5 px-4 row col-12">
+        <p class="alert alert-warning col-12" role="alert">Aún no has elegido una categoría</p>
+        <div class="row col-12 d-flex justify-content-center">
+            <img src="@/assets/images/platformSettings/undraw_Dropdown_menu_re_jqqs 1.svg" alt="" class="col-5 mt-5">
+        </div>
+        </div>
         <div class="row" v-if="selected === 'lineas-negocios'">
                 <LineBusiness/>
         </div>
@@ -20,36 +16,68 @@
         <div class="row" v-if="selected === 'bolsas-apoyo'">
                 <SupportBag/>
         </div>
+
+        <div class="row" v-if="selected === 'escenarios'">
+                <Scenarios/>
+        </div>
+
+        <div class="row" v-if="selected === 'cargos'">
+                <Charges/>
+        </div>
+
+        <div class="row" v-if="selected === 'punto-ventas'">
+                <PointSales/>
+        </div>
+
+        <div class="row" v-if="selected === 'grupo-cargos'">
+                <GroupOfCharges/>
+        </div>
+        <div class="row" v-if="selected === 'bancos'">
+                <Banks/>
+        </div>
+        <div class="row" v-if="selected === 'zonas'">
+                <Zones/>
+        </div>
+        <div class="row" v-if="selected === 'empleados'">
+                <Employees/>
+        </div>
 </div>
 </template>
 
 <script>
 import { mapState } from "vuex";
+import SelectSettings from "@/components/platformSettings/selectSettings.vue"
 import LineBusiness from './updateInfo/lineBusiness.vue'
 import SupportBag from './updateInfo/supportBag.vue'
+import Scenarios from './updateInfo/scenarios.vue'
+import Charges from './updateInfo/charges.vue'
+import PointSales from './updateInfo/pointsSales.vue'
+import GroupOfCharges from './updateInfo/groupOfCharges.vue'
+import Banks from './updateInfo/banks.vue'
+import Zones from './updateInfo/zones.vue'
+import Employees from './updateInfo/employees.vue'
+
 export default {
     name: "UpdateInfo",
     components: {
+        SelectSettings,
         LineBusiness,
-        SupportBag
+        SupportBag,
+        Scenarios,
+        Charges,
+        PointSales,
+        GroupOfCharges,
+        Banks,
+        Zones,
+        Employees
     },
     data() {
         return {
-            selected:null,
-            options:[
-                {value: null, text:'Eliga una categoria'},
-                {value: 'lineas-negocios', text:'Lineas de Negocios'},
-                {value: 'escenarios', text:'Escenarios'},
-                {value: 'bolsas-apoyo', text:'Bolsas de Apoyo'},
-                {value: 'punto-ventas', text:'Punto de ventas'},
-                {value: 'cargos', text:'Cargos'},
-                {value: 'empleados', text:'Empleados'},
-
-            ],
         }
     },
     computed: {
     ...mapState("modPlatformSettings", [
+        "selected",
       "loading"
       ]),
   },
@@ -85,37 +113,6 @@ export default {
     .btn-create:hover{
         background-color: #27a391;
         box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
-    }
-    .table-views{
-        box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-        border-radius: 8px;
-        padding: 0;
-        margin: 30px 5px;
-        .t-head{
-            background-color: #F5F5F5;
-            padding: 5px 15px;
-            text-align: left;
-        }
-        input{
-            padding: 10px 10px;
-            font-size: 15px;
-            height: 50px;
-            border-radius: 10px;
-        }
-        .theading{
-            padding: 15px 15px;
-            background-color: #EEF2FA;
-            border-radius: 10px;
-            text-align: left;
-        }
-        tbody tr td{
-            padding: 15px 15px;
-            border-radius: 10px;
-            cursor: pointer;
-        }
-        tbody tr td:hover{
-            background-color: #F5F5F5;
-        }
     }
 }
 .modal-content{
@@ -158,6 +155,35 @@ export default {
         line-height: 30px;
         text-align: center;
     }
+    #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: 85px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .loaderSmall {
+    display: block;
+    z-index: 1;
+    width: 30px;
+    height: 30px;
+    margin: 20px;
+    border: 5px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 5px solid #8f8f8f;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
 }
 
 </style>
