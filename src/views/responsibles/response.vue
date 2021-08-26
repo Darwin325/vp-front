@@ -299,13 +299,14 @@
                     >
                   </div>
                 </div>
+
+                {{this.message}}
                 <div class="col-3 text-right">
                   <b-button type="button" variant="link" v-b-modal.answers>
                     <b>Ver historial</b>
                   </b-button>
                 </div>
               </div>
-
               <div
                 class="col-sm-12 mt-4 mb-0 text-center"
                 v-show="canEdit != 1"
@@ -569,6 +570,7 @@ export default {
   },
   data() {
     return {
+      message: '',
       draftConfirmation: 0,
       buttonSave: "Enviar Respuesta",
       typeValidate: true,
@@ -766,6 +768,29 @@ export default {
       this.hideModal2()
     },
 
+    changeLinkOfSignature(){
+      this.message = ""
+      let array = this.editorData.split('"')
+      for (var i = 0; i < array.length; i++){
+          if(array[i].includes("http")){
+            if(this.infoRPl.business_partner_id !== null){
+              array[i] = `firmaPdf.${this.bpSignature.signature}`
+            }else if (this.infoRPl.business_partner_id == null){
+              array[i] = `firmaPdf.${this.user.signature}`
+            }
+        }
+      }
+      if(array[1]){
+        for (var x = 0; x < array.length; x++){
+         this.message += (array[x] + '"')
+        }
+        this.message = this.message.substr(0, this.message.lastIndexOf('"'))
+      }else{
+        this.message = array[0]
+      }
+      this.response()
+    },
+
     saveResponse() { 
       if (this.editorData === "") {
         this.$refs["bv-modal-aviso"].show();
@@ -776,8 +801,16 @@ export default {
         return;
       }
       if(this.type !== 'borrador'){
-        this.changeLinkOfSignature()
+          this.changeLinkOfSignature()
+        return
+      }else{
+        this.response()
+        return
       }
+      
+    },
+
+    response(){
       let data = [];
       data[0] = this.$route.params.id;
       data[1] = {
@@ -786,7 +819,7 @@ export default {
         files: this.filesAnswer,
         recipient: this.para,
         society_id: this.society,
-        letter: this.editorData,
+        letter: (this.type == 'borrador'? this.editorData:this.message),
         typeShipping: this.typeShipping == "fisica" ? 1 : 0,
         withCopy: this.withCopy == "si" ? 1 : 0,
         addressShipping: this.addressShipping,
@@ -825,25 +858,6 @@ export default {
           this.error.message =
             "Ocurrio un error al actualizar los datos: " + response;
         });
-    },
-
-    changeLinkOfSignature(){
-      let message = ''
-      let array = this.editorData.split('"')
-      for (var i = 0; i < array.length; i++){
-          if(array[i].includes("http")){
-          if(this.infoRPl.business_partner_id !== null){
-            array[i] = `firmaPdf.${this.bpSignature.signature}`
-          }else if (this.infoRPl.business_partner_id == null){
-            array[i] = `firmaPdf.${this.user.signature}`
-          }
-        }
-      }
-      for (var x = 0; x < array.length - 1; x++){
-         message += (array[x] + '"')
-      }
-      
-      this.editorData = message
     },
     
     deleteTemporalEvidence(id) {
