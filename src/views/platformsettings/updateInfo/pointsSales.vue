@@ -1,6 +1,6 @@
 <template>
 <div id="pointsSales" class="col-12 p-0">
-    <div class="row">
+    <div class="row-center">
         <div>
             <!-- CREAR -->
 
@@ -126,12 +126,12 @@
         <SelectSettings/>
         <!-- Boton Crear Punto de venta -->
         <div class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="create">Agregar Punto de Venta <span>+</span></button>
+            <button class="btn-create new-responsive" @click="create">Agregar Punto de Venta <span>+</span></button>
     </div>
     </div>
     <div class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-8 table-views">
+        <div v-else class="col-md-8 col-sm-12 table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Puntos de Venta</p>
@@ -139,7 +139,7 @@
               <div class="px-3">
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Punto de Venta">
               </div>
-              <div class="mx-3">
+              <div class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"

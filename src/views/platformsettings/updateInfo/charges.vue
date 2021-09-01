@@ -1,6 +1,6 @@
 <template>
 <div id="charges" class="col-12 p-0">
-    <div class="row">
+    <div class="row-center">
         <div>
             <!-- CREAR -->
 
@@ -13,8 +13,15 @@
                 <v-select class="mt-3 col-12 p-0" label="name" v-model="selectedGch" :options="services.section"/>
                 <b-form-select class="mt-3" v-model="selectedch" :options="optionsch" @change="getScenarios"></b-form-select>
                 <b-form-select v-if="(scenarios.data ? scenarios.data[0] : false) && selectedch.name !== 'default' && selectedch.categoria_padre_id == 1" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+                <b-form-select class="mt-3" v-model="selectedR" :options="optionsR"></b-form-select>
+                <b-form-group label="¿Este cargo estará en periodo de entrenamiento?" v-slot="{ ariaDescribedby }" class="mt-4 mb-0 fs-6 col-12 p-0" style="font-size:14px; text-align:left">
+                    <b-form-radio-group>
+                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value= "true" >Si</b-form-radio>
+                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value = "false" >No</b-form-radio>
+                    </b-form-radio-group>
+                </b-form-group>
                 <div v-if="loading" class="loaderSmall"></div>
-                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false)" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('next')">Guardar Cambios</button>
+                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false) || selectedR.id == null || training == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create-ch')">Cancelar</button>
             </div>
         </b-modal>
@@ -26,9 +33,11 @@
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de guardar este Cargo?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p v-if="training == 'true'" class="mb-4"><span class="text-uppercase" style="color: #ff6700;">Cargo de entrenamiento</span></p>
                 <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Grupo de Cargos: </span>{{selectedGch.name}}</p>
                 <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedch.name}}</p>
                 <p v-if="selectedZ.id" style="font-size:16px;"><span class="font-weight-bold">Escenario: </span>{{selectedZ.name}}</p>
+                <p v-if="selectedR.id" style="font-size:16px;"><span class="font-weight-bold">Rol: </span>{{selectedR.name}}</p>
                 <button class="regular mt-3" @click="nextStep1CH('previous')">Seguir Editando</button>
                 <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1CH('save')">Guardar Cambios</button>
             </div>
@@ -67,8 +76,15 @@
                 <v-select class="mt-3 col-12 p-0" label="name" v-model="selectedGch" :options="services.section"/>
                 <b-form-select class="mt-3" v-model="selectedch" :options="optionsch" @change="getScenarios"></b-form-select>
                 <b-form-select v-if="(scenarios.data ? scenarios.data[0] : false) && selectedch.name !== 'default' && selectedch.categoria_padre_id == 1" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+                <b-form-select class="mt-3" v-model="selectedR" :options="optionsR"></b-form-select>
+                <b-form-group label="¿Este cargo estará en periodo de entrenamiento?" v-slot="{ ariaDescribedby }" class="mt-4 mb-0 fs-6 col-12 p-0" style="font-size:14px; text-align:left">
+                    <b-form-radio-group>
+                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value="true">Si</b-form-radio>
+                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value="false">No</b-form-radio>
+                    </b-form-radio-group>
+                </b-form-group>
                 <div v-if="loading" class="loaderSmall"></div>
-                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false)" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2CH('next')">Guardar Cambios</button>
+                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false) || selectedR.id == null || training == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2CH('next')">Guardar Cambios</button>
                 <button class="delete" @click="nextStep2CH('nextD')">Borrar Cargo <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
             </div>
         </b-modal>
@@ -80,9 +96,11 @@
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Cargo?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p v-if="training == 'true'" class="mb-4"><span class="text-uppercase" style="color: #ff6700;">Cargo de entrenamiento</span></p>
                 <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Grupo de Cargos: </span>{{selectedGch.name}}</p>
                 <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedch.name}}</p>
                 <p v-if="selectedZ.id" style="font-size:16px;"><span class="font-weight-bold">Escenario: </span>{{selectedZ.name}}</p>
+                <p v-if="selectedR.id" style="font-size:16px;"><span class="font-weight-bold">Rol: </span>{{selectedR.name}}</p>
                 <button class="regular mt-3" @click="nextStep2CH('previous')">Seguir Editando</button>
                 <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2CH('edit')">Guardar Cambios</button>
             </div>
@@ -108,12 +126,12 @@
         <SelectSettings/>
         <!-- Boton Crear Cargo -->
         <div class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="create">Agregar Cargo <span>+</span></button>
+            <button class="btn-create new-responsive" @click="create">Agregar Cargo <span>+</span></button>
         </div>
     </div>
     <div class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-8 table-views">
+        <div v-else class="col-md-8 col-sm-12table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Cargos</p>
@@ -121,7 +139,7 @@
               <div class="px-3">
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
               </div>
-              <div class="mx-3">
+              <div class="mx-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -165,7 +183,10 @@ export default {
             optionsch:[{ value: {name:'default',pro_line_deals:null,categoria_padre_id:0}, text: 'Asigna una categoria' }],
             selectedZ: {name:'default',id:null},
             optionsZ:[{ value: {name:'default',id:null}, text: 'Asigna un escenario' }],
+            selectedR: {name:'default',id:null},
+            optionsR:[{ value: {name:'default',id:null}, text: 'Asigna un Rol en la plataforma' }],
             selectedGch: {name:'Selecciona un grupo de Cargos'},
+            training:false,
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
@@ -182,9 +203,11 @@ export default {
     },
     beforeMount() {
         this.getCharges()
+        this.getRoles()
     },
     computed: {
     ...mapState("modPlatformSettings", [
+        "roles",
         "charges",
         "charge",
         "scenarios",
@@ -201,6 +224,7 @@ export default {
     methods: {
 
     ...mapActions("modPlatformSettings", [
+      'actGetRoles',
       'actCharges',
       'actCharge',
       'actScenariosByLd',
@@ -210,9 +234,11 @@ export default {
       'actDeleteCharge'
       ]),
         create(){
+            this.training = null,
             this.nameLN = ''
             this.selectedch = {name:'default',pro_line_deals:null,categoria_padre_id:0}
             this.selectedZ = {name:'default',id:null},
+            this.selectedR = {name:'default',id:null},
             this.selectedGch =  {name:'Selecciona un grupo de Cargos'}
             this.$root.$emit('bv::show::modal','modal-create-ch')
         },
@@ -223,7 +249,9 @@ export default {
                         "category_type": (this.selectedch.categoria_padre_id == 1? "ld" : "sb"),
                         "pro_category_id": this.selectedch.id,
                         "pro_section_id": this.selectedGch.id,
-                        "pro_scene_id":(this.selectedch.categoria_padre_id == 1? this.selectedZ.id : null)
+                        "pro_scene_id":(this.selectedch.categoria_padre_id == 1? this.selectedZ.id : null),
+                        "core_role_id": this.selectedR.id,
+                        "training":(this.training == 'false'? false : true),
                     }
             switch (x) {
                 case 'next':
@@ -281,6 +309,19 @@ export default {
                 ];
 
         },
+        getRoles(){
+            this.actGetRoles().then(() => {
+                this.roles.forEach(x => {
+                    this.optionsR.push({
+                        value: {
+                            'id':x.id,
+                            'name': x.name,
+                            },
+                        text: x.name
+                    })
+                })
+            })
+        },
         getCharges(x){
             this.optionsch = [{ value: {name:'default',pro_line_deals:null,categoria_padre_id:0}, text: 'Asigna una categoria' }]
             this.actServices().then(() => {
@@ -316,7 +357,6 @@ export default {
                 })
             })
 
-            
             let page = {};
             if(x){
                 page = x
@@ -377,6 +417,7 @@ export default {
         editCharge(row){
             this.actCharge(row.id).then(() => {
                 this.nameLN = this.charge.name
+                this.training = (this.charge.training == 0? 'false' : 'true')
                 this.services.section.forEach(x => {
                     if(x.id == this.charge.pro_section_id){
                         this.selectedGch = x
@@ -396,6 +437,11 @@ export default {
                      }
                     })
                 }
+                this.optionsR.forEach(x => {
+                    if(x.value.id == this.charge.core_role_id){
+                        this.selectedR = x.value
+                    }
+                })
                 this.$root.$emit('bv::show::modal','modal-edit-ch')
             })
         },
@@ -406,6 +452,8 @@ export default {
                         "pro_category_id": this.selectedch.id,
                         "pro_section_id": this.selectedGch.id,
                         "pro_scene_id":(this.selectedch.categoria_padre_id == 1? this.selectedZ.id : null),
+                        "core_role_id": this.selectedR.id,
+                        "training":(this.training == 'false'? false : true),
                         "id": this.charge.id
                     }
           switch (x) {

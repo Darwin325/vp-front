@@ -3,11 +3,14 @@ import ApiPermisos from './../../services/apiPermisos'
 export default {
   namespaced: true,
   state: {
+    roles:[],
     selected:null,      
     loading: false,
     lineDeals: [],
     lineDeal: {},
+    lineDealInfo:{},
     supportBags:[],
+    supportBag:[],
     scenarios:[],
     groupOfCharges:[],
     charges:[],
@@ -42,9 +45,15 @@ export default {
     setLineDeal:(state, lineDeal) => {
       state.lineDeal = lineDeal.data  
     },
+    setLineDealInfo:(state, lineDealInfo) => {
+      state.lineDealInfo = lineDealInfo 
+    },
     setSupportBags:(state, supportBags) => {
         state.supportBags = supportBags  
       },
+    setSupportBag:(state, supportBag) => {
+      state.supportBag = supportBag.data 
+    },
     setError:(state, error) => {
         state.error.message = error  
     },
@@ -98,6 +107,9 @@ export default {
     setLists:(state, lists) => {
       state.lists = lists
     },
+    setRoles:(state, roles) => {
+      state.roles = roles.data
+    }
   },
   actions: {    
     // Guarda la selección
@@ -227,6 +239,22 @@ export default {
           else{
             commit('setLoading', false);
             commit('setSupportBags', response);
+          }
+          return true;
+      },
+
+      actSupportBag: async ({
+        commit
+      }, id) => {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getSupportBag(id);
+          commit('setLoading', false);
+          if (response.error) {
+            commit('setError', response.error);
+            return response.error;
+          }
+          else{
+            commit('setSupportBag', response);
           }
           return true;
       },
@@ -1018,5 +1046,96 @@ export default {
         commit('setError', error2.data.message);
       }
     },
+
+    //Trae los emmpleados por ID getInfoLineDeal
+
+    actActEmployee: async ({
+      commit
+    },id) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.uptEmployee(id);
+        commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setMessage', response);
+        }
+      } catch (error) {
+        commit('setLoading', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+    },
+
+    //Elimina un empleado
+
+    actDelEmployee: async ({
+      commit
+    },id) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.delEmployee(id);
+        commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setMessage', response);
+        }
+      } catch (error) {
+        commit('setLoading', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+    },
+
+  //Trae los Roles de VP2
+
+  actGetRoles: async ({commit}) => {
+    try {
+      commit('setLoading', true);
+      let response = await ApiPermisos.getRolesVP2();
+      commit('setLoading', false);
+      if (response.error) {
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
+      }
+      else{
+        commit('setRoles', response);
+      }
+    } catch (error) {
+      commit('setLoading', false);
+      let error2 = error.response
+      commit('setError', error2.data.message);
+    }
   },
+
+  //PUNTAJES************************************************
+  //Trae la información completa de una Linea de Negocio
+
+  actGetInfoLineDeal: async ({
+    commit
+  },id) => {
+    try {
+      commit('setLoading', true);
+      let response = await ApiPermisos.getInfoLineDeal(id);
+      commit('setLoading', false);
+      if (response.error) {
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
+      }
+      else{
+        commit('setLineDealInfo', response);
+      }
+    } catch (error) {
+      commit('setLoading', false);
+      let error2 = error.response
+      commit('setError', error2.data.message);
+    }
+  },
+},
 }

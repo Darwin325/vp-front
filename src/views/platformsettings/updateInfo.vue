@@ -114,7 +114,19 @@ export default {
         background-color: #27a391;
         box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
     }
-}
+    @media only screen and (max-width: 600px) {
+        .new-responsive {
+            position: fixed;
+            z-index: 10;
+            top: 83%;
+            width: 80%;
+            text-align: center;
+            right: 10%;
+            justify-content: center;
+            box-shadow:0 0 10px white
+        }
+    }
+    }
 .modal-content{
     .modal-header{
         border: none;

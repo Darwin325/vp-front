@@ -1,6 +1,6 @@
 <template>
 <div id="supportBag" class="col-12 p-0">
-    <div class="row">
+    <div class="row-center">
         <div>
             <!-- CREAR -->
 
@@ -17,6 +17,14 @@
                     <span style=" text-align:left">¿La Bolsa de Apoyo tendrá puntaje diferenciado por Punto de Venta?</span> 
                 </p>
                 <b-form-select class="mt-3" v-model="onlyPercent" :options="onlyPercentOptions"></b-form-select>
+                <div class="m-0 p-0 col-12" v-if="onlyPercent == false">
+                    <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                                <span style=" text-align:left">Selecciona las lineas de negocio con puntaje diferenciado</span> 
+                    </p>
+                    <div class="mt-3 px-1 col-12 d-flex">
+                            <multiselect v-model="selectedlb2" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="selectedlb" :multiple="true" :taggable="true" @tag="addTag2"></multiselect>
+                    </div>
+                </div>
                 <button :disabled="nameLN === '' || !selectedlb[0] || onlyPercent == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1SB('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create')">Cancelar</button>
             </div>
@@ -72,6 +80,14 @@
                     <span style=" text-align:left">¿La Bolsa de Apoyo tendrá puntaje diferenciado por Punto de Venta?</span> 
                 </p>
                 <b-form-select class="mt-3" v-model="onlyPercent" :options="onlyPercentOptions"></b-form-select>
+                <div class="m-0 p-0 col-12" v-if="onlyPercent == false">
+                    <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                                <span style=" text-align:left">Selecciona las lineas de negocio con puntaje diferenciado</span> 
+                    </p>
+                    <div class="mt-3 px-1 col-12 d-flex">
+                            <multiselect v-model="selectedlb2" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="selectedlb" :multiple="true" :taggable="true" @tag="addTag2"></multiselect>
+                    </div>
+                </div>
                 <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2SB('next')">Guardar Cambios</button>
                 <button class="delete" @click="nextStep2SB('nextD')">Borrar Bolsa de Negocio <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
             </div>
@@ -130,13 +146,13 @@
         <SelectSettings/>
         <!-- Boton Crear Bolsa de Apoyo -->
         <div class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="create">Agregar Bolsa de Apoyo <span>+</span></button>
+            <button class="btn-create new-responsive" @click="create">Agregar Bolsa de Apoyo <span>+</span></button>
         </div>
     </div>
     
     <div  class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-8 table-views">
+        <div v-else class="col-md-8 col-sm-12 table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Bolsas de Apoyo</p>
@@ -144,7 +160,7 @@
               <div class="px-3">
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar bolsa de apoyo">
               </div>
-              <div class="mx-3">
+              <div class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -187,6 +203,7 @@ export default {
         return {
             selectedlb:[],
             optionslb:[],
+            selectedlb2:[],
             onlyPercent:null,
             onlyPercentOptions:[
                 {value:null,text:'Selecciona una opción'},
@@ -214,6 +231,7 @@ export default {
     ...mapState("modPlatformSettings", [
         "lineDeals",
         "supportBags",
+        "supportBag",
         "loading",
         "error",
         "message"
@@ -228,6 +246,7 @@ export default {
     ...mapActions("modPlatformSettings", [
     'actLineDeals',
       'actSupportBags',
+      'actSupportBag',
       'actSaveSupportBag',
       'actUpdateSupportBag',
       'actDeleteSupportBag'
@@ -236,6 +255,8 @@ export default {
     create(){
         this.nameLN = ''
         this.selectedlb =[]
+        this.selectedlb2 = []
+        this.onlyPercent = null,
         this.$root.$emit('bv::show::modal','modal-create-sb')
     },
 
@@ -248,14 +269,39 @@ export default {
       this.selectedlb.push(tag)
     },
 
+    addTag2 (newTag) {
+      const tag = {
+        item: newTag + Math.floor((Math.random() * 10000000)),
+        name: newTag,
+      }
+      this.selectedlb.push(tag)
+      this.selectedlb2.push(tag)
+    },
+
         nextStep1SB(x){
             let array = []
-            this.selectedlb.forEach( x => array.push(x.item))
+            this.selectedlb.forEach( x => {
+            var value = true
+            var lineBusiness = {}
+            this.selectedlb2.forEach( y => {
+                if(x.item == y.item){
+                    value = false
+                    return
+                }
+            })
+                lineBusiness = {
+                    line_deals_id:x.item,
+                    only_a_point: value
+                }
+                array.push(lineBusiness)
+            })
+
             let data = {
                         "name" : this.nameLN,
                         "pro_line_deals": array,
-                        "only_percent":this.onlyPercent
                     }
+             
+            console.log(data)
             switch (x) {
                 case 'next':
                     this.$root.$emit('bv::hide::modal','modal-create-sb')
@@ -344,32 +390,55 @@ export default {
             })
         },
         editSupportBags(row){
-            this.selectedlb = []
-            this.nameLN = row.name
-            this.onlyPercent = (row.only_percent == 0? false : true)
-            let lineDeals = row.lineDeals.split('<br>')
-            this.optionslb.forEach(x => {
-                lineDeals.forEach(y => {
-                    if(x.name == y){
-                        this.selectedlb.push(x)
-                    }
+            this.actSupportBag(row.id).then(() => {
+                this.selectedlb = []
+                this.selectedlb2 = []
+                this.nameLN = this.supportBag.name
+                this.optionslb.forEach(x => {
+                    this.supportBag.pro_line_deals.forEach(y => {
+                        if(x.item == y.pro_line_deal_id){
+                            this.selectedlb.push(x)
+                        }
+                    })
                 })
+                this.selectedlb.forEach(x => {
+                    this.supportBag.pro_line_deals.forEach(y => {
+                        if(x.item == y.pro_line_deal_id && y.only_a_point == 0){
+                            this.onlyPercent = false
+                            this.selectedlb2.push(x)
+                        }
+                    })
+                })
+                console.log(this.selectedlb)
+                console.log(this.selectedlb2)
+                this.$root.$emit('bv::show::modal','modal-edit-sb')
             })
-            this.indexRow = row.id - 1
-            this.$root.$emit('bv::show::modal','modal-edit-sb')
         },
         nextStep2SB(x){
             let array = []
-            this.selectedlb.forEach( x => array.push(x.item))
-            let id = (this.indexRow + 1)
+            let lineBusiness = {}
+            this.selectedlb.forEach( x => {
+                this.selectedlb2.forEach( y => {
+                    if(x.item == y.item){
+                        lineBusiness = {
+                            line_deals_id:x.item,
+                            only_a_point: false
+                        }
+                        array.push(lineBusiness)
+                    }else{
+                        lineBusiness = {
+                            line_deals_id:x.item,
+                            only_a_point: true
+                        }
+                        array.push(lineBusiness)
+                    }
+                })
+            })
             let data = {
                         "name" : this.nameLN,
                         "pro_line_deals": array,
-                        "only_percent":this.onlyPercent,
-                        "id": id
+                        "id": this.supportBag.id
                     }
-             
-
           switch (x) {
                 case 'next':
                     this.$root.$emit('bv::hide::modal','modal-edit-sb')
@@ -402,7 +471,7 @@ export default {
                     this.$root.$emit('bv::show::modal','modal-delete-sb')
                     break;
                 case 'delete':
-                    this.actDeleteSupportBag(id).then(() => {
+                    this.actDeleteSupportBag(data.id).then(() => {
                         this.nameLN = ''
                         this.selectedlb = []
                         this.$root.$emit('bv::hide::modal','modal-delete-sb')
