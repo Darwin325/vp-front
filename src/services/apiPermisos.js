@@ -104,7 +104,7 @@ const uri = {
   getReportColaboradoresNovedades: '/propinas/report/show',
   getBodegasSupervisorUrl: '/propinas/supervisor/points',
 
-  //////////// PERFIL DE NOMINA
+  //////////// PERFIL DE NOMINA ///// ACTUALIZACIÓN DE LA INFORMACIÓN
 
   getRolesVP2:'/propinas/charges/list-roles',
 
@@ -151,7 +151,11 @@ const uri = {
   saveEmployee:'/propinas/employees/store',
   getEmployee:'/propinas/employees',
   getLists:'/propinas/employees/lists',
-  getCustomList:'/propinas/employees/custom-lists'
+  getCustomList:'/propinas/employees/custom-lists',
+
+  //////////// PERFIL DE NOMINA ///// PUNTAJES
+
+  getInfoLineDeal:'/propinas/percentage-adjustment/support-bags/by-line-deal'
 }
 
 //all services of Permisos
@@ -830,7 +834,6 @@ export default {
   */
    getLineDeals: async (page) => {
     let params = ''
-    console.log(page)
     if(page == undefined){
       params = ''
     }else if(page.page){
@@ -891,6 +894,14 @@ export default {
       params += 'page='+page.page+'&';
     }
     return await AxiosPermisos.get(uri.getSupportBags + params, true, 'v2'); 
+  },
+
+    /**
+   * 
+   * Obtener lista de Bolsas de Apoyo por ID
+   */
+     getSupportBag: async (id) => {
+    return await AxiosPermisos.get(uri.getSupportBags + '/' + id, true, 'v2'); 
   },
 
   // / */ * 
@@ -1029,6 +1040,8 @@ let data1 = {
  "pro_category_id": data.pro_category_id,
  "pro_section_id": data.pro_section_id,
   "pro_scene_id":data.pro_scene_id,
+  "core_role_id": data.core_role_id,
+  "training":data.training
 }
 return await AxiosPermisos.put(uri.getCharge + '/' + data.id, true, data1, 'v2'); 
 },
@@ -1043,7 +1056,7 @@ return await AxiosPermisos.delete(uri.getCharge + '/' + id, true, 'v2');
 /**
    * PERFIL NOMINA****************************************************
    * 
-   * Obtener Puntos de Venta getRolesVP2
+   * Obtener Puntos de Venta
   */
  getPointsSales: async (page) => {
   let params = '?'
@@ -1280,19 +1293,27 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
 
   /**
    * 
-   * Eliminar Empleado
+   * Eliminar Empleado getInfoLineDeal
   */
    delEmployee: async (id) => {
     return await AxiosPermisos.delete(uri.getEmployee + '/' + id, true, 'v2'); 
   },
 
   /**
-   * PERFIL NOMINA****************************************************
+   * 
    * 
    * Obtener Roles de VP2
   */
  getRolesVP2: async () => {
   return await AxiosPermisos.get(uri.getRolesVP2, true, 'v2'); 
   },
+
+/**
+   * PERFIL NOMINA**************   PUNTAJES
+   * Eliminar Empleado 
+  */
+ getInfoLineDeal: async (id) => {
+  return await AxiosPermisos.get(uri.getInfoLineDeal + '/' + id, true, 'v2'); 
+},
 
 }

@@ -1,6 +1,6 @@
 <template>
 <div id="Zones" class="col-12 p-0">
-    <div class="row">
+    <div class="row-center">
         <div>
             <!-- CREAR -->
 
@@ -99,20 +99,20 @@
         <SelectSettings/>
         <!-- Boton Crear Linea de Negocio -->
         <div class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="create">Agregar Zona <span>+</span></button>
+            <button class="btn-create new-responsive" @click="create">Agregar Zona <span>+</span></button>
     </div>
     </div>
     <div class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-8 table-views">
-          <div class="table-responsive">
+        <div v-else class="col-md-8 col-sm-12 table-views">
+          <div>
               <div class="t-head">
                   <p>Lista de Zonas</p>
               </div>
               <div class="px-3">
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Zona">
               </div>
-              <div class="mx-3">
+              <div class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"

@@ -12,16 +12,19 @@
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre Completo">
                 <b-form-select class="mt-3" v-model="selectedDT" :options="optionsDT"></b-form-select>
                 <input v-model="numberDT" type="number" class="form-control mt-3 input-vp2" placeholder="# de Documento">
+                <input v-model="email" type="mail" class="form-control mt-3 input-vp2" placeholder="Correo electrónico">
                 <b-form-select class="mt-3" v-model="selectedCT" :options="optionsCT"></b-form-select>
                 <input v-if="selectedCT.name == 'Directo'" v-model="numberSH" type="number" class="form-control mt-3 input-vp2" placeholder="Sharp ID">
                 <b-form-select class="mt-3" v-model="selectedCA" :options="optionsCA" @change="getChargesOrZones"></b-form-select>
                 <b-form-select v-if="zonesCheck" class="mt-3" v-model="selectedZ" :options="optionsZ" @change="getPointsSalesbyZone"></b-form-select>
                 <b-form-select v-if="pointsSalesCheck" class="mt-3" v-model="selectedPS" :options="optionsPS" @change="getChargesbyPointsSales"></b-form-select>
                 <b-form-select v-if="chargesCheck" class="mt-3" v-model="selectedCH" :options="optionsCH"></b-form-select>
+                <b-form-select v-if="selectedCH.rol_id == 13" class="mt-3" v-model="selectedLD" :options="optionsLD"></b-form-select>
                 <p v-if="error_message" class="alert alert-danger mt-3">{{error.message}}</p>
                 <div v-if="loading" class="loaderSmall"></div>
                 <button v-else :disabled="
-                    nameLN === '' ||  
+                    nameLN === '' ||
+                    email === '' ||  
                     selectedDT == null || 
                     numberDT == '' || 
                     selectedCT.id == null ||
@@ -61,7 +64,9 @@
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de guardar este Empleado?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p v-if="selectedCH.training" class="mb-5"><span class="text-uppercase" style="color: #ff6700;">Empleado en entrenamiento</span></p>
                 <p style="font-size:16px;"><span class="font-weight-bold">{{selectedDT.name}}: </span>{{numberDT}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Correo: </span>{{email}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Tipo de Contrato: </span>{{selectedCT.name}}</p>
                 <p v-if="numberSH !== ''" style="font-size:16px;"><span class="font-weight-bold">Sharp ID: </span>{{numberSH}}</p>
                 <p  style="font-size:16px;"><span class="font-weight-bold">Categoria: </span>{{selectedCA.name}}</p>
@@ -107,6 +112,7 @@
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre Completo">
                 <b-form-select class="mt-3" v-model="selectedDT" :options="optionsDT"></b-form-select>
                 <input v-model="numberDT" type="number" class="form-control mt-3 input-vp2" placeholder="# de Documento">
+                <input v-model="email" type="mail" class="form-control mt-3 input-vp2" placeholder="Correo electrónico">
                 <b-form-select class="mt-3" v-model="selectedCT" :options="optionsCT"></b-form-select>
                 <input v-if="selectedCT.name == 'Directo'" v-model="numberSH" type="number" class="form-control mt-3 input-vp2" placeholder="Sharp ID">
                 <b-form-select class="mt-3" v-model="selectedCA" :options="optionsCA" @change="getChargesOrZones"></b-form-select>
@@ -117,6 +123,7 @@
                 <div v-if="loading" class="loaderSmall"></div>
                 <button v-else :disabled="
                     nameLN === '' ||  
+                    email === '' ||  
                     selectedDT == null || 
                     numberDT == '' || 
                     selectedCT.id == null ||
@@ -156,8 +163,11 @@
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Empleado?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p v-if="selectedCH.training" class="mb-5"><span class="text-uppercase" style="color: #ff6700;">Empleado en entrenamiento</span></p>
                 <p style="font-size:16px;"><span class="font-weight-bold">{{selectedDT.name}}: </span>{{numberDT}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Tipo de Contrato: </span>{{selectedCT.name}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">{{selectedDT.name}}: </span>{{numberDT}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Correo: </span>{{email}}</p>
                 <p v-if="numberSH !== ''" style="font-size:16px;"><span class="font-weight-bold">Sharp ID: </span>{{numberSH}}</p>
                 <p  style="font-size:16px;"><span class="font-weight-bold">Categoria: </span>{{selectedCA.name}}</p>
                 <p v-if="zonesCheck" style="font-size:16px;"><span class="font-weight-bold">Zona: </span>{{selectedZ.name}}</p>
@@ -190,20 +200,20 @@
         <SelectSettings/>
         <!-- Boton Crear Empleado -->
         <div class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create" @click="create">Agregar Empleado <span>+</span></button>
+            <button class="btn-create new-responsive" @click="create">Agregar Empleado <span>+</span></button>
         </div>
     </div>
     <div class="mt-5" v-if="loading" id="loader"></div>
     <div v-else class="row">
         <div  class="col-12 table-views">
-          <div class="table-responsive">
+          <div>
               <div class="t-head">
                   <p>Lista de Empleados</p>
               </div>
               <div class="px-3">
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Empleado">
               </div>
-              <div class="mx-3">
+              <div class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -255,15 +265,18 @@ export default {
             optionsZ:[{ value: {name:'default',id:null}, text: 'Asigna una Zona' }],
             selectedPS: {name:'default',id:null},
             optionsPS: [{ value: {name:'default',id:null}, text: 'Asigna un Punto de Venta' }],
-            selectedCH: {name:'default',id:null},
-            optionsCH: [{ value: {name:'default',id:null}, text: 'Asigna un Cargo' }],
+            selectedCH: {name:'default',id:null,rol_id:null,training:null},
+            optionsCH: [{ value: {name:'default',id:null,rol_id:null,training:null}, text: 'Asigna un Cargo' }],
             selectedBK: {name:'Selecciona un Banco'},
+            selectedLD: {id:null,name:null},
+            optionsLD:[{ value: {id:null,name:null}, text: 'Selecciona una linea de Negocio' }],
             pointsSalesCheck:false,
             zonesCheck:false,
             chargesCheck:false,
             error_message:false,
             indexRow:0,
             nameLN:'',
+            email:'',
             numberDT:'',
             numberSH:'',
             numberBA:'',
@@ -315,7 +328,8 @@ export default {
       'actChargesByPointSales',
       'actSaveEmployee',
       'actActEmployee',
-      'actDelEmployee'
+      'actDelEmployee',
+      'actGetZonesByLB'
       ]),
         resetValues(){
             this.selectedCA= {name:'default',id:null,categoria_padre_id:0},
@@ -324,14 +338,15 @@ export default {
             this.selectedAT= {id:null,name:null}
             this.selectedZ= {name:'default',id:null}
             this.selectedPS= {name:'default',id:null}
-            this.selectedCH= {name:'default',id:null}
+            this.selectedCH= {name:'default',id:null,rol_id:null,training:null}
             this.selectedBK= {name:'Selecciona un Banco'}
             this.pointsSalesCheck=false
             this.zonesCheck=false
             this.chargesCheck=false
             this.error_message=false
             this.indexRow=0
-            this.nameLN=''
+            this.nameLN =''
+            this.email = ''
             this.numberDT=''
             this.numberSH=''
             this.numberBA=''
@@ -346,6 +361,7 @@ export default {
         nextStep1CH(x){
             let data = {
                             "name": this.nameLN,
+                            "email":this.email,
                             "document_type_id": this.selectedDT.id,
                             "cc": this.numberDT,
                             "type_contract_id": this.selectedCT.id,
@@ -593,11 +609,11 @@ export default {
                     }
                         
                 }else if(this.charges[0] && this.pointsSales[0]){
-                    this.selectedCH = {name:'default',id:null}
-                    this.optionsCH = [{ value: {name:'default',id:null}, text: 'Asigna un Cargo' }]
+                    this.selectedCH = {name:'default',id:null,rol_id:null,training:null},
+                    this.optionsCH = [{ value: {name:'default',id:null,rol_id:null,training:null}, text: 'Asigna un Cargo' }]
                         this.charges.forEach(x => {
                             this.optionsCH.push(
-                                { value: {name:x.name,id:x.id}, text: x.name }
+                                { value: {name:x.name,id:x.id,rol_id:x.core_role_id,training:x.training}, text: x.name }
                                 )
                             })
                     this.chargesCheck = true
@@ -631,11 +647,11 @@ export default {
                         })
                     }
                 }else if(this.charges[0]){
-                     this.selectedCH = {name:'default',id:null}
-                    this.optionsCH = [{ value: {name:'default',id:null}, text: 'Asigna un Cargo' }]
+                     this.selectedCH = {name:'default',id:null,rol_id:null,training:null},
+                    this.optionsCH = [{ value: {name:'default',id:null,rol_id:null,training:null}, text: 'Asigna un Cargo' }]
                         this.charges.forEach(x => {
                             this.optionsCH.push(
-                                { value: {name:x.name,id:x.id}, text: x.name }
+                                { value: {name:x.name,id:x.id,rol_id:x.core_role_id,training:x.training}, text: x.name }
                                 )
                             })
                     this.chargesCheck = true
@@ -688,11 +704,11 @@ export default {
                 this.chargesCheck = false
                 this.error_message = false
                 if(this.charges.data){
-                    this.selectedCH = {name:'default',id:null}
-                    this.optionsCH = [{ value: {name:'default',id:null}, text: 'Asigna un Cargo' }]
+                    this.selectedCH = {name:'default',id:null,rol_id:null,training:null},
+                    this.optionsCH = [{ value: {name:'default',id:null,rol_id:null,training:null}, text: 'Asigna un Cargo' }]
                         this.charges.data.forEach(x => {
                             this.optionsCH.push(
-                                { value: {name:x.name,id:x.id}, text: x.name }
+                                { value: {name:x.name,id:x.id,rol_id:x.core_role_id,training:x.training}, text: x.name }
                                 )
                             })
                         this.chargesCheck = true
@@ -715,6 +731,7 @@ export default {
         editEmployee(row){
             this.resetValues()
             this.actGetEmployee(row.id).then(() => {
+                this.email = this.employee.email
                 this.nameLN = this.employee.name
                 this.numberDT=this.employee.cc
                 this.numberSH = (this.employee.sharp_id == null? '' : this.employee.sharp_id)
@@ -765,6 +782,7 @@ export default {
         nextStep2CH(x){
             let data = {
                 "name": this.nameLN,
+                "email":this.email,
                 "document_type_id": this.selectedDT.id,
                 "cc": this.numberDT,
                 "type_contract_id": this.selectedCT.id,

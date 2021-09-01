@@ -8,7 +8,9 @@ export default {
     loading: false,
     lineDeals: [],
     lineDeal: {},
+    lineDealInfo:{},
     supportBags:[],
+    supportBag:[],
     scenarios:[],
     groupOfCharges:[],
     charges:[],
@@ -43,9 +45,15 @@ export default {
     setLineDeal:(state, lineDeal) => {
       state.lineDeal = lineDeal.data  
     },
+    setLineDealInfo:(state, lineDealInfo) => {
+      state.lineDealInfo = lineDealInfo 
+    },
     setSupportBags:(state, supportBags) => {
         state.supportBags = supportBags  
       },
+    setSupportBag:(state, supportBag) => {
+      state.supportBag = supportBag.data 
+    },
     setError:(state, error) => {
         state.error.message = error  
     },
@@ -231,6 +239,22 @@ export default {
           else{
             commit('setLoading', false);
             commit('setSupportBags', response);
+          }
+          return true;
+      },
+
+      actSupportBag: async ({
+        commit
+      }, id) => {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getSupportBag(id);
+          commit('setLoading', false);
+          if (response.error) {
+            commit('setError', response.error);
+            return response.error;
+          }
+          else{
+            commit('setSupportBag', response);
           }
           return true;
       },
@@ -1023,7 +1047,7 @@ export default {
       }
     },
 
-    //Trae los emmpleados por ID
+    //Trae los emmpleados por ID getInfoLineDeal
 
     actActEmployee: async ({
       commit
@@ -1068,7 +1092,6 @@ export default {
         commit('setError', error2.data.message);
       }
     },
-  },
 
   //Trae los Roles de VP2
 
@@ -1090,4 +1113,29 @@ export default {
       commit('setError', error2.data.message);
     }
   },
+
+  //PUNTAJES************************************************
+  //Trae la información completa de una Linea de Negocio
+
+  actGetInfoLineDeal: async ({
+    commit
+  },id) => {
+    try {
+      commit('setLoading', true);
+      let response = await ApiPermisos.getInfoLineDeal(id);
+      commit('setLoading', false);
+      if (response.error) {
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
+      }
+      else{
+        commit('setLineDealInfo', response);
+      }
+    } catch (error) {
+      commit('setLoading', false);
+      let error2 = error.response
+      commit('setError', error2.data.message);
+    }
+  },
+},
 }
