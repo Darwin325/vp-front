@@ -155,7 +155,18 @@ const uri = {
 
   //////////// PERFIL DE NOMINA ///// PUNTAJES
 
-  getInfoLineDeal:'/propinas/percentage-adjustment/support-bags/by-line-deal'
+  getInfoLineDeal:'/propinas/percentage-adjustment/support-bags/by-line-deal',
+  getAllSupportBags:'/propinas/percentage-adjustment/support-bags',
+  getInfoBySupportBag:'/propinas/percentage-adjustment/charges',
+  getInfoByScenario:'/propinas/percentage-adjustment/scenarios',
+  getChargesBySupportBag:'/propinas/percentage-adjustment/charges/by-support-bag',
+  savePointsChargeByLineDeal:'/propinas/percentage-adjustment/update/charge/by-line-deal',
+  savePointsSupportBagByLineDeal:'/propinas/percentage-adjustment/update/support-bag/by-line-deal',
+  savePointsChargeByScene:'/propinas/percentage-adjustment/update/charge/by-scene',
+  savePointsSalesPointBySupportBag:'/propinas/percentage-adjustment/update/point-sale/by-support-bag',
+  savePointsChargesBySupportBag:'/propinas/percentage-adjustment/update/charge/by-support-bag',
+
+  getModificationHistory:'/propinas/percentage-adjustment/modification-history'
 }
 
 //all services of Permisos
@@ -1261,6 +1272,7 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
   /**
    * 
    * Crear un Empleado
+   * 
   */
 
   saveEmployee: async (data) => {
@@ -1276,6 +1288,7 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
       "name": data.name,
       "document_type_id": data.document_type_id,
       "cc": data.cc,
+      "email": data.email,
       "type_contract_id": data.type_contract_id,
       "sharp_id": data.sharp_id,
       "category_type": data.category_type,
@@ -1310,10 +1323,79 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
 
 /**
    * PERFIL NOMINA**************   PUNTAJES
-   * Eliminar Empleado 
+   * Consultar Información de Empleados, bolsas de apoyo y Escenarios  
   */
  getInfoLineDeal: async (id) => {
   return await AxiosPermisos.get(uri.getInfoLineDeal + '/' + id, true, 'v2'); 
+},
+
+/**
+   * Consulta todas las bolsas de apoyo 
+  */
+
+getAllSupportBags: async () => {
+  return await AxiosPermisos.get(uri.getAllSupportBags, true, 'v2'); 
+},
+
+/**
+   * Consulta si la bolsa de apoyo tiene puntaje diferenciado por Punto de venta, en la linea de Negocio 
+  */
+ getInfoBySupportBag: async (ids) => {
+  return await AxiosPermisos.get(uri.getInfoBySupportBag + '/' + ids.lb + '/' + ids.sb, true, 'v2'); 
+},
+
+/**
+   * Consulta los cargos asociados a la bolsa de apoyo
+  */
+
+getChargesBySupportBag: async (id) => {
+  return await AxiosPermisos.get(uri.getChargesBySupportBag + '/' + id, true, 'v2'); 
+},
+
+/**
+   * Consulta los cargos asociados al escenario
+  */
+ getInfoByScenario: async (id) => {
+  return await AxiosPermisos.get(uri.getInfoByScenario + '/' + id, true, 'v2'); 
+},
+
+ /**
+   * 
+   * Guarda puntajes 
+   * 
+  */
+
+  savePoints: async (data) => {
+    switch (data.type) {
+      case 1:
+        // Guarda el puntaje de un CARGO atado directamente a la linea de negocio
+        return await AxiosPermisos.post(uri.savePointsChargeByLineDeal, true, data, 'v2');
+      case 2:
+        // Guarda el puntaje de una BOLSA DE APOYO
+        return await AxiosPermisos.post(uri.savePointsSupportBagByLineDeal, true, data, 'v2');
+      case 3:
+        // Guarda el puntaje de un CARGO atado a una escena
+        return await AxiosPermisos.post(uri.savePointsChargeByScene, true, data, 'v2');
+      case 4:
+        // Guarda el puntaje de un PUNTO DE VENTA atado a una bolsa de apoyo
+        return await AxiosPermisos.post(uri.savePointsSalesPointBySupportBag, true, data, 'v2');
+      case 5:
+        // Guarda el puntaje de un CARGO atado a una Bolsa de Apoyo
+        return await AxiosPermisos.post(uri.savePointsChargesBySupportBag, true, data, 'v2');
+      default:
+      }
+  },
+
+  /**
+   * Consulta el historial de Modificaciones
+  */
+
+  getModificationHistory: async (page) => {
+    let params = '?'
+    if(page.page){
+      params += 'page='+page.page+'&';
+    }
+  return await AxiosPermisos.get(uri.getModificationHistory + params, true, 'v2'); 
 },
 
 }
