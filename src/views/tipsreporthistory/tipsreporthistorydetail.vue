@@ -41,6 +41,11 @@
             </div>
 
             <div class="col-4">
+              <div class="col-12 mb-4" style="padding-left: 0px;">
+                <b-button pill v-on:click="ver_historial" class="text-center text-ver-historial mt-2" variant="light" style="border:none; background:none;">
+                  Ver historial de modificaciones en el reporte <span class="icon icon-eye1 ml-2 mt-1"></span>
+                </b-button>
+              </div>
               <div class="card">
                 <div class="card-header">
                   <b><span class="icon icon-money mr-2 text-success"></span> Ganancias del día PUB BBC </b>
@@ -96,11 +101,6 @@
                   </div>
 
                 </div>
-              </div>
-              <div class="col-12" style="padding-left: 0px;">
-                <b-button pill v-on:click="ver_historial" class="text-center text-ver-historial mt-2" variant="light" style="border:none; background:none;">
-                  Ver historial de modificaciones en el reporte <span class="icon icon-eye1 ml-2 mt-1"></span>
-                </b-button>
               </div>
             </div>
           </div>
@@ -243,7 +243,6 @@ export default {
       modal_msg: '',
       modal_class: 'icon icon-success text-success',
 
-      historial: [],
       descripcion: '',
       selected: [], // Must be an array reference!
       checked: false, 
@@ -280,10 +279,22 @@ export default {
             headerClass: "text-center",
           },
           {
-            label: "Liquidación",
-            field: "core_employee.position.name",
-            align: "center",
-            headerClass: "text-center",
+            label: "Propina",
+            field: "cargo",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (){
+              return ' $ '  + (Math.floor(1 +Math.random()) * 100000);
+            }
+          },
+          {
+            label: "Puntaje",
+            field: "cargo",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (){
+              return Math.floor(1 + Math.random() * 2) * 1.25;
+            }
           }
         ],
         rows: [],      
@@ -347,13 +358,21 @@ export default {
             field: "core_employee.position.name",
             align: "left",
             headerClass: "text-left",
-          }
-          ,
+          },
           {
             label: "Punto de venta",
-            field: "core_employee.site.name",
+            field: "site.name",
             align: "left",
             headerClass: "text-left",
+          },
+          {
+            label: "Propina",
+            field: "site.name",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (){
+              return ' $ '  + (Math.floor(1 + Math.random()) * 100000);
+            }
           }
         ],
         rows: [],      
@@ -376,6 +395,17 @@ export default {
       this.error.class = "is-invalid";
       this.error.message = "No se pudo conectar al servicio: error: "+response;
     });
+
+    // obtener el historial
+    this.actGetHistorial(this.id).then((res) =>{
+      console.log(res);
+    })
+    .catch((response) => {
+      this.error.flag = true;
+      this.error.class = "is-invalid";
+      this.error.message = "No se pudo conectar al servicio: error: "+response;
+    });
+
   },
   beforeDestroy (){
     this.actGetNovedades('');
@@ -387,7 +417,7 @@ export default {
     ...mapState("modCore", ["user", "userData"]),
 
     ...mapState("modTipshiftReportHistory", [
-      "turnos", "loadingH", "colaboradores", "novedades"
+      "turnos", "loadingH", "colaboradores", "novedades", "historial"
     ]),
 
     ...mapState("modTipshiftReport", 
@@ -414,7 +444,8 @@ export default {
   methods:{
     ...mapActions("modTipshiftReportHistory",[
       "actGetTurnos",
-      "actGetColaboradoresNovedades"
+      "actGetColaboradoresNovedades",
+      "actGetHistorial"
     ]),
 
     ...mapActions("modTipshiftReport", [

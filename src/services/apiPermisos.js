@@ -104,6 +104,7 @@ const uri = {
   getReportPdvEscenarios: '/propinas/points-sale/index',
   saveReportPdvEscenarios: '/propinas/points-sale/update-scene',
   getReportColaboradoresNovedades: '/propinas/report/show',
+  getReportHistory: '/propinas/report/changeHistory',
   getBodegasSupervisorUrl: '/propinas/supervisor/points',
   getLineDeal:'/propinas/lineDeal/list',
   saveLineDeal:'/propinas/lineDeal/create',
@@ -721,6 +722,10 @@ export default {
   */
   getReportColaboradoresNovedades: async (data) => {
     return await AxiosPermisos.post(uri.getReportColaboradoresNovedades, true, data, 'v2');
+  },
+
+  getReportHistory: async (data) => {
+    return await AxiosPermisos.get(uri.getReportHistory + '/' + data, true, 'v2');   
   },
 
   /**

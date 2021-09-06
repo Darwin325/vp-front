@@ -128,7 +128,16 @@ import Test from '../views/test.vue'
  */
    import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
 
-  
+   import reporttips from '../views/reporttips/reporttips.vue'
+   import reporttipspubbbc from '../views/reporttips/reporttipspubbbc.vue'
+   import reporttipspubbbcdetail from '../views/reporttips/reporttipspubbbcdetail.vue'
+
+   import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
+   import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
+   import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
+   import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
+   
+   
 
 Vue.use(VueRouter)
 
@@ -452,6 +461,43 @@ const routes = [
     name: 'pointsale',
     component: tipspointsale
   },
+
+  {
+    path: '/reporttips',
+    name: 'reporttips',
+    component: reporttips
+  },
+  {
+    path: '/reporttipspubbbcdetail',
+    name: 'reporttipspubbbcdetail',
+    component: reporttipspubbbcdetail
+  },
+  {
+    path: '/reporttipspubbbc',
+    name: 'reporttipspubbbc',
+    component: reporttipspubbbc
+  },
+  {
+    path: '/reporttipsbodegasbbc',
+    name: 'reporttipsbodegasbbc',
+    component: reporttipsbodegasbbc
+  },
+  {
+    path: '/reporttipsbodegasbbcdetail',
+    name: 'reporttipsbodegasbbcdetail',
+    component: reporttipsbodegasbbcdetail
+  },
+  {
+    path: '/reporttipsfriteartoisdetail',
+    name: 'reporttipsfriteartoisdetail',
+    component: reporttipsfriteartoisdetail
+  },
+  {
+    path: '/reporttipsvistacoronadetail',
+    name: 'reporttipsvistacoronadetail',
+    component: reporttipsvistacoronadetail
+  },
+  
 
 ]
 

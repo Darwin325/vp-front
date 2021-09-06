@@ -10,23 +10,44 @@
       v-if="user.core_role_id > '10' && user.core_role_id < 17">
 
       <div>
-        <router-link to="/tipshiftReport" class="menu-button">
+        <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id != 14">
           <span class="icon icon-users"></span>
           <p class="mb-0 d-none d-lg-block">Reporte de turnos</p>
         </router-link>
       </div>
 
       <div>
-        <router-link to="/tipsreporthistory" class="menu-button">
+        <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id == 14">
+          <span class="icon icon-download"></span>
+          <p class="mb-0 d-none d-lg-block">Reportes</p>
+        </router-link>
+      </div>
+
+      <div>
+        <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_id != 14">
           <span class="icon icon-history"></span>
           <p class="mb-0 d-none d-lg-block">Historial de reportes</p>
         </router-link>
       </div>
 
       <div>
-        <router-link to="/tips" class="menu-button">
+        <router-link to="/tips" class="menu-button" v-if="user.core_role_id != 14">
           <span class="icon icon-money"></span>
           <p class="mb-0 d-none d-lg-block">Mis propinas</p>
+        </router-link>
+      </div>
+
+      <div>
+        <router-link to="/reporttips" class="menu-button" v-if="user.core_role_id == 14">
+          <span class="icon icon-money"></span>
+          <p class="mb-0 d-none d-lg-block">Consulta de propinas</p>
+        </router-link>
+      </div>
+
+      <div>
+        <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id == 14">
+          <span class="icon icon-pencil"></span>
+          <p class="mb-0 d-none d-lg-block">Ajuste de la plataforma</p>
         </router-link>
       </div>
 
