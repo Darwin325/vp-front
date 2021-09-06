@@ -131,7 +131,7 @@
             </div>
 
             <div class="col-12 mt-0 mb-0 text-center" style="text-decoration: underline;"  v-show="canEdit != 1">
-              <router-link :to='"/forum/"+this.$route.params.id+"/"+this.infoRPl.forum.id+"/"+this.user.email'>
+              <router-link :to='"/forum/"+this.$route.params.id+"/"+this.infoRPl.forum.id+"/"+ this.user.email'>
                 <button type="button" 
                   class="btn btn-outline-secondary rounded-pill"
                   :readonly="canEdit ? '' : disabled">
@@ -250,7 +250,7 @@ export default {
         'position': this.namePosition,
         'email': this.email,        
         'message': this.msjForum,
-        'pdf': 'storage/petition_rights/' + this.infoRPl.id + '.pdf',
+        'pdf': this.infoRPl.file,
       }
 
       this.actAddUserForum(data).then(() =>{
