@@ -1,6 +1,7 @@
 <template>
   <div id="page-onboarding" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 v-if="user.core_role_id > 10 && user.core_role_id < 17"/>
+    <MainBarMenu v-if="user.core_role_id < 11 || user.core_role_id > 16"/>
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row">
@@ -57,6 +58,7 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
@@ -65,6 +67,7 @@ export default {
   name: "HomeOnBoarding",
   components: {
     MainBarMenu,
+    MainBarMenuV2,
     HeadingUser,
   },
   data() {
@@ -88,7 +91,7 @@ export default {
   created() {
     this.actUser();
   },
-  beforeMount() {      // this.user.core_role_id
+  beforeMount() {      
     this.actGetOnboarding(this.user.core_role_id).then(() =>{
                    this.onboardingData = this.onboarding.data;
                 })
