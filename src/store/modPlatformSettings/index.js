@@ -6,6 +6,7 @@ export default {
     roles:[],
     selected:null,      
     loading: false,
+    loading2: false,
     lineDeals: [],
     lineDeal: {},
     lineDealInfo:{},
@@ -27,6 +28,7 @@ export default {
     zone:{},
     error:{},
     message:{},
+    history:{},
     typeOfList:{
       banks:1
     }
@@ -38,6 +40,9 @@ export default {
     },
     setLoading: (state, loading) => {
       state.loading = loading;
+    },
+    setLoading2: (state, loading2) => {
+      state.loading2 = loading2;
     },
     setLineDeals:(state, lineDeals) => {
       state.lineDeals = lineDeals  
@@ -54,6 +59,9 @@ export default {
     setSupportBag:(state, supportBag) => {
       state.supportBag = supportBag.data 
     },
+    setSupportBagInfo:(state, supportBag) => {
+      state.supportBag = supportBag
+    },
     setError:(state, error) => {
         state.error.message = error  
     },
@@ -64,6 +72,10 @@ export default {
     setScenarios:(state, scenarios) => {
         state.scenarios = scenarios  
       },
+
+    setScenarioInfo:(state, scenarios) => {
+        state.scenarios = scenarios  
+    },
 
     setCharges:(state, charges) => {
         state.charges = charges  
@@ -109,6 +121,9 @@ export default {
     },
     setRoles:(state, roles) => {
       state.roles = roles.data
+    },
+    setModificationHistory:(state,history) => {
+      state.history = history.data
     }
   },
   actions: {    
@@ -1115,7 +1130,7 @@ export default {
   },
 
   //PUNTAJES************************************************
-  //Trae la información completa de una Linea de Negocio
+  //Trae la información completa de una Linea de Negocio 
 
   actGetInfoLineDeal: async ({
     commit
@@ -1137,5 +1152,144 @@ export default {
       commit('setError', error2.data.message);
     }
   },
+
+  //Trae la información completa de una Linea de Negocio
+
+  actGetAllSupportBags: async ({
+    commit
+  },) => {
+    try {
+      commit('setLoading', true);
+      let response = await ApiPermisos.getAllSupportBags();
+      commit('setLoading', false);
+      if (response.error) {
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
+      }
+      else{
+        commit('setSupportBags', response.data);
+      }
+    } catch (error) {
+      commit('setLoading', false);
+      let error2 = error.response
+      commit('setError', error2.data.message);
+    }
+  },
+
+  //Consulta si la bolsa de apoyo tiene puntaje diferenciado por Punto de venta, en la linea de Negocio getChargesBySupportBag
+
+  actGetInfoBySupportBag: async ({
+    commit
+  },ids) => {
+    try {
+      commit('setLoading2', true);
+      let response = await ApiPermisos.getInfoBySupportBag(ids);
+      commit('setLoading2', false);
+      if (response.error) {
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
+      }
+      else{
+        commit('setSupportBagInfo', response);
+      }
+    } catch (error) {
+      commit('setLoading2', false);
+      let error2 = error.response
+      commit('setError', error2.data.message);
+    }
+  },
+
+  //Consulta los cargos asociados a la bolsa de apoyo
+
+  actGetChargesBySupportBag: async ({
+    commit
+  },id) => {
+    try {
+      commit('setLoading2', true);
+      let response = await ApiPermisos.getChargesBySupportBag(id);
+      commit('setLoading2', false);
+      if (response.error) {
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
+      }
+      else{
+        commit('setSupportBagInfo', response);
+      }
+    } catch (error) {
+      commit('setLoading2', false);
+      let error2 = error.response
+      commit('setError', error2.data.message);
+    }
+  },
+
+    //Consulta los cargos asociados al escenario
+
+    actGetInfoByScenario: async ({
+      commit
+    },id) => {
+      try {
+        commit('setLoading2', true);
+        let response = await ApiPermisos.getInfoByScenario(id);
+        commit('setLoading2', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setScenarioInfo', response);
+        }
+      } catch (error) {
+        commit('setLoading2', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+    },
+
+     //Guarda los puntajes
+
+    actSavePoints: async ({
+      commit
+    }, data) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.savePoints(data);
+        commit('setLoading', false);
+        if (response.error) {
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
+        }
+        else{
+          commit('setMessage', response);
+          return response;
+        }
+      } catch (error) {
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+      
+    },
+
+    //Consulta los cargos asociados al escenario
+
+    actGetModificationHistory: async ({
+      commit
+    },page) => {
+      try {
+        commit('setLoading2', true);
+        let response = await ApiPermisos.getModificationHistory(page);
+        commit('setLoading2', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setModificationHistory', response);
+        }
+      } catch (error) {
+        commit('setLoading2', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+    },
 },
 }

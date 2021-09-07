@@ -280,28 +280,37 @@ export default {
 
         nextStep1SB(x){
             let array = []
-            this.selectedlb.forEach( x => {
-            var value = true
-            var lineBusiness = {}
-            this.selectedlb2.forEach( y => {
-                if(x.item == y.item){
-                    value = false
-                    return
-                }
+            if(!this.onlyPercent){
+                this.selectedlb.forEach( x => {
+                var value = true
+                var lineBusiness = {}
+                this.selectedlb2.forEach( y => {
+                    if(x.item == y.item){
+                        value = false
+                        return
+                    }
+                })
+                    lineBusiness = {
+                        line_deals_id:x.item,
+                        only_a_point: value
+                    }
+                    array.push(lineBusiness)
             })
-                lineBusiness = {
-                    line_deals_id:x.item,
-                    only_a_point: value
-                }
-                array.push(lineBusiness)
-            })
+            }else{
+                this.selectedlb.forEach(x =>{
+                    var lineBusiness = {
+                        line_deals_id:x.item,
+                        only_a_point: true
+                    }
+                    array.push(lineBusiness)
+                })
+            }
 
             let data = {
                         "name" : this.nameLN,
                         "pro_line_deals": array,
                     }
              
-            console.log(data)
             switch (x) {
                 case 'next':
                     this.$root.$emit('bv::hide::modal','modal-create-sb')
@@ -409,31 +418,36 @@ export default {
                         }
                     })
                 })
-                console.log(this.selectedlb)
-                console.log(this.selectedlb2)
                 this.$root.$emit('bv::show::modal','modal-edit-sb')
             })
         },
         nextStep2SB(x){
             let array = []
-            let lineBusiness = {}
-            this.selectedlb.forEach( x => {
+            if(!this.onlyPercent){
+                this.selectedlb.forEach( x => {
+                var value = true
+                var lineBusiness = {}
                 this.selectedlb2.forEach( y => {
                     if(x.item == y.item){
-                        lineBusiness = {
-                            line_deals_id:x.item,
-                            only_a_point: false
-                        }
-                        array.push(lineBusiness)
-                    }else{
-                        lineBusiness = {
-                            line_deals_id:x.item,
-                            only_a_point: true
-                        }
-                        array.push(lineBusiness)
+                        value = false
+                        return
                     }
                 })
+                    lineBusiness = {
+                        line_deals_id:x.item,
+                        only_a_point: value
+                    }
+                    array.push(lineBusiness)
             })
+            }else{
+                this.selectedlb.forEach(x =>{
+                    var lineBusiness = {
+                        line_deals_id:x.item,
+                        only_a_point: true
+                    }
+                    array.push(lineBusiness)
+                })
+            }
             let data = {
                         "name" : this.nameLN,
                         "pro_line_deals": array,

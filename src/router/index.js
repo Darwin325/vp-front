@@ -128,6 +128,13 @@ import Test from '../views/test.vue'
  */
    import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
 
+   /**
+ * Novedades de Nomina
+ */
+
+   import Novelties from '../views/payRollNews/novelties.vue'
+
+  
    import reporttips from '../views/reporttips/reporttips.vue'
    import reporttipspubbbc from '../views/reporttips/reporttipspubbbc.vue'
    import reporttipspubbbcdetail from '../views/reporttips/reporttipspubbbcdetail.vue'
@@ -462,6 +469,14 @@ const routes = [
     component: tipspointsale
   },
 
+  /**
+  * Novedades de Nomina
+  */
+   {
+    path: '/novelties',
+    name: 'novelties',
+    component: Novelties
+  },
   {
     path: '/reporttips',
     name: 'reporttips',

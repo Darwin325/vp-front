@@ -1,11 +1,13 @@
 <template>
 <div id="updatePoints" class="col-12 p-0">
-    <div class="row">
+    <div class="row d-flex justify-content-between">
         <b-form-select class="col-md-4 col-sm-12 mt-4" v-model="selectLineDeal" :options="optionsLineDeals" @change="getInfo"></b-form-select>
+        <button class="col-md-7 col-sm-12 regular text-left" @click="getHistory()">
+            <img class="centerImg1 mr-3" src="@/assets/images/icons/eye.svg" width="20px">Ver historial de modificaciones
+            </button>
     </div>
 
     <!-- Ninguna opción Seleccionada -->
-
     <div class="mt-5" v-if="loading" id="loader"></div>
 
     <div v-if="selectLineDeal == null && !loading" class="mt-5 px-4 row col-12">
@@ -18,8 +20,7 @@
     <div v-if="selectLineDeal !== null && !loading" class="row pt-5 d-flex justify-content-between">
 
         <!-- Cargos/Escenarios --Bolsas de apoyo -->
-
-        <div class="col-md-4 col-sm-12">
+        <div v-if="!loading" class="col-md-4 col-sm-12">
             <p class="choose">Escoge alguna de estas opciones:</p>
             <div v-for="item in itemsLineDeal" :key="item.id" class="d-flex col-12 p-0">
                 <div class="item col-lg-12 col-sm-6" @click="pointsTable(item)">
@@ -28,61 +29,171 @@
                 </div>
             </div>
         </div>
-        <!-- Tabla cargos --> 
 
-         <div v-if="checkCharges" class="table-responsive col-md-7 col-sm-12 table-views">
+        <div v-if="loading2" class="col-7">
+            <div class="mt-5 " v-if="loading2" id="loader2"></div>
+        </div>
+        
+        <!-- Tabla cargos --> 
+         <div v-if="checkCharges && !loading2" class="table-responsive col-md-7 col-sm-12 table-views">
               <div class="t-head">
-                  <p>Lista de Cargos por linea de negocio</p>
+                  <p>Lista de Cargos por {{contentTableEmployees.name}}</p>
               </div>
               <div class="px-3 mb-5">
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
               </div>
-              <div v-for="category in lineDealInfo.charges" :key="category.id">
-                  <b-button v-b-toggle="category.name_category" class="col-12 buttonColapse d-flex align-items-center ">
+              <p v-if="contentTableEmployees.charges.length == 0" class="choose ml-4">No hay cargos asignados a esta bolsa de apoyo</p>
+              <div v-for="category in contentTableEmployees.charges" :key="category.id">
+                  <b-button v-b-toggle="category.name_category" class="col-12 buttonColapse d-flex align-items-center">
                       <div class="textButtonColapse col-3 d-flex align-items-center justify-content-between">
                         <p class="m-0 pr-2">{{category.name_category}}</p>
-                        <img class="centerImg1" src="@/assets/images/icons/keyboard_arrow.svg" width="15px">
+                        <img class="centerImg1 arrow" src="@/assets/images/icons/keyboard_arrow.svg" width="15px">
                       </div>
                       <div class="restOfButton col-9"></div>
                 </b-button>
                 <b-collapse visible :id="category.name_category">
-                        <div class="charge d-flex align-items-center justify-content-between" v-for="charge in category.charges" :key="charge.id">{{charge.name}}<span class="icon-plus"></span></div>
+                        <div v-for="charge in category.charges" :key="charge.id">
+                            <div class="charge d-flex align-items-center justify-content-between" @click="openModals(charge)">
+                                <p>{{charge.name}}</p> 
+                                <span v-if="charge.points == 0" class="icon-plus"></span>
+                                <div v-else class="d-flex align-items-center">
+                                    <p class="m-0 pr-2 points">{{charge.points}}</p><img class="centerImg1" src="@/assets/images/icons/check_circle_24px.svg" width="15px">
+                                </div>
+                            </div>
+                        </div>
                 </b-collapse>
               </div>
          </div>
 
          <!-- Tabla Bolsas de apoyo --> 
-
-         <div v-if="checkSupportBags" class="table-responsive col-md-7 col-sm-12 table-views">
+         <div v-if="checkSupportBags && !loading2" class="table-responsive col-md-7 col-sm-12 table-views">
               <div class="t-head">
-                  <p>Bolsa de apoyo - {{nameSupportBag}}</p>
+                  <p>Bolsa de apoyo - {{supportBag2.name}}</p>
               </div>
-                    <div class="charge d-flex align-items-center justify-content-between">Puntaje de bolsa de apoyo<span class="icon-plus"></span></div>
+              <div v-for="item in contentTableSB" :key="item.id">
+                    <div class="charge d-flex align-items-center justify-content-between" @click="openModals(item)">
+                        <p>{{item.name}}</p> 
+                        <span v-if="item.points == 0" class="icon-plus"></span>
+                        <div v-else class="d-flex align-items-center">
+                                    <p class="m-0 pr-2 points">{{item.points}}</p><img class="centerImg1" src="@/assets/images/icons/check_circle_24px.svg" width="15px">
+                        </div>
+                    </div>
+              </div>
          </div>
- </div>
+ </div> 
+        <!-- Modal de Inicio -->
         
+        <b-modal id="modal-points" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                <h3 class="pt-5 font-weight-bold">{{type.name}} - {{modal.name}}</h3>
+                <input v-model="modal.points" type="number" class="form-control mt-3 input-vp2" placeholder="Puntaje">
+                <button class="regular mt-3" @click="$bvModal.hide('modal-points')">Cancelar</button>
+                <button class="mt-2 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-points'), $bvModal.show('modal-points2')">Guardar Cambios</button>
+            </div>
+        </b-modal>
+
+        <!-- Modal de Confirmación -->
         
+        <b-modal id="modal-points2" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Puntaje?</h3>
+                <p class="pt-5 mb-2">{{type.name}} - {{modal.name}}</p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Puntaje: </span>{{modal.points}}</p>
+                <button class="mt-5 col-6 btn btn-success" @click="$bvModal.hide('modal-points2'),savePoints()">Guardar Cambios</button>
+                <button class="regular mt-3 mb-5" @click="$bvModal.hide('modal-points2'),$bvModal.show('modal-points')">Volver</button>
+            </div>
+        </b-modal>
+
+            <!-- MODAL EXITOSO  -->
+
+         <b-modal id="modal-success" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
+                <p class="pt-5">{{message.message}}</p>
+                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
+            </div>
+        </b-modal>
+
+        <!-- MODAL FALLIDO -->
+
+        <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
+                <p class="pt-5">{{error.message}}</p>
+                <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
+            </div>
+        </b-modal>
+
+        <!-- Modal Historial -->
+        
+        <b-modal size='xl' id="modification-history" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                <h3 class="font-weight-bold">
+                    <img class="centerImg1 mr-3" src="@/assets/images/icons/blue-eye.svg" width="33px">Historial de modificaciones realizadas
+                </h3>
+
+                <div v-if="loading2" class="col-12">
+                    <div class="mt-5" v-if="loading2" id="loader2"></div>
+                </div>
+
+                <div v-else class="px-3 table-responsive table-views">
+                    <datatable
+                    :columns="datatable.columns"
+                    :data="datatable.rows"
+                    :filter="datatable.filter"
+                    :per-page="datatable.perPage"
+                    :page="datatable.page"
+                    class="col-12 mt-5"
+                    >
+                    <template slot-scope="{ row, columns }">
+                        <tr @click="editEmployee(row)">
+                        <template>
+                            <datatable-cell v-for="(column, j) in columns"
+                            :key="j"
+                            :column="column"
+                            :row="row">
+                            </datatable-cell>
+                        </template>
+                        </tr>
+                    </template>
+                    </datatable>
+                    <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                        <Pagination :data="history" :limit="10" @pagination-change-page="getHistory"></Pagination>
+                    </div>
+                </div>
+                <button class="mt-2 mb-5 col-3 btn btn-success" @click="$bvModal.hide('modal-points'), $bvModal.hide('modification-history')">Entendido</button>
+            </div>
+        </b-modal>
 </div>
 </template>
 
 <script>
 import { mapActions, mapState } from "vuex";
+import Pagination from "laravel-vue-pagination";
 
 export default {
     name: "updatePoints",
+    components: { Pagination },
     data() {
         return {
+            arrow:true,
+            type:{},
+            modal:{},
+            scenario:0,
             selectLineDeal:null,
-            optionsLineDeals:[{value:null,text:'Seleccione un Linea de Negocio'}],
+            optionsLineDeals:[{value:null,text:'Seleccione una Categoria'}],
             itemsLineDeal:[],
+            contentTableSB:[],
+            contentTableEmployees:{},
             chargesLineDeal:[],
-            nameSupportBag:'',
+            supportBag2:{},
             checkCharges : false,
             checkScenarios : false,
             checkSupportBags : false,
             datatable: {
                 total: 18,
-                filter: "",
                 perPage: 20,
                 columns: [],
                 rows: [],
@@ -96,26 +207,96 @@ export default {
     ...mapState("modPlatformSettings", [
         "lineDeals",
         "lineDealInfo",
-        "loading"
+        "supportBags",
+        "supportBag",
+        "loading",
+        "loading2",
+        "scenarios",
+        "error",
+        "message",
+        "history"
       ]),
     },
     methods: {
     ...mapActions("modPlatformSettings", [
-    'actLineDeals',
-    'actGetInfoLineDeal'
+        'actLineDeals',
+        'actGetInfoLineDeal',
+        'actGetAllSupportBags',
+        'actGetInfoBySupportBag',
+        'actGetChargesBySupportBag',
+        'actGetInfoByScenario',
+        'actSavePoints',
+        'actGetModificationHistory'
     ]),
+
+    getHistory(page = 1){
+            let data2 = [];
+            data2 = {
+                    'page':page,
+                    };
+            this.$root.$emit('bv::show::modal','modification-history')
+            this.actGetModificationHistory(data2).then(() =>{
+               this.datatable.columns =  [
+                    {
+                        label: "Mánager",
+                        field: "name",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Tipo de modificación",
+                        field: "modification_type",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Origen",
+                        field: "description",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Fecha y hora",
+                        field: "date",
+                        align: "left",
+                        headerClass: "theading",
+                    }
+                    
+                ];
+                this.datatable.rows = []
+                this.history.data.forEach(x=>{
+                    this.datatable.rows.push({
+                        name:x.name,
+                        modification_type: x.modification_type,
+                        description: x.description,
+                        date: x.date,
+                    })
+                })
+            })
+    },
 
     getLineDeals(){
         let data = {
                     'page':1,
                     };
         this.actLineDeals(data).then(() => {
+            var optionsLB = []
             this.lineDeals.data.data.forEach(x => {
-                this.optionsLineDeals.push({
+                optionsLB.push({
                     value:x.id,
                     text:x.name
                 })
             });
+            this.optionsLineDeals.push(
+                {
+                    label: 'Lineas de Negocio',
+                    options: optionsLB
+                },
+                {
+                    label: 'Bolsas de Apoyo',
+                    options:[{value:'bs',text:'Bolsas de Apoyo'}]
+                }
+            )
         })
     },
     getInfo(){
@@ -124,57 +305,195 @@ export default {
         this.checkSupportBags = false
         this.itemsLineDeal = []
         if(this.selectLineDeal !== null){
-        this.actGetInfoLineDeal(this.selectLineDeal).then(() => {
-            if(this.lineDealInfo.scenarios){
-                this.lineDealInfo.scenarios_data.forEach(x =>{
-                    this.itemsLineDeal.push({
-                        type:'Escenario',
-                        name: x.name,
-                        id: x.id
-                    })
-                })
-            }else{
-                this.checkCharges = true
-                this.itemsLineDeal.push({
-                        type:'Cargos',
-                        name: '',
-                        id:''
-                    })
-            }
-            this.lineDealInfo.support_bags.forEach(x =>{
+            if(this.selectLineDeal == 'bs'){
+                this.actGetAllSupportBags().then(() => {
+                this.supportBags.forEach(x =>{
                     this.itemsLineDeal.push({
                         type:'Bolsa de Apoyo',
                         name: x.name,
                         id: x.id
                     })
                 })
-            
-        })
+                    
+                })
+            }else{
+               this.actGetInfoLineDeal(this.selectLineDeal).then(() => {
+                if(this.lineDealInfo.scenarios){
+                    this.lineDealInfo.scenarios_data.forEach(x =>{
+                        this.itemsLineDeal.push({
+                            type:'Escenario',
+                            name: x.name,
+                            id: x.id
+                        })
+                    })
+                }else{
+                    this.itemsLineDeal.push({
+                            type:'Cargos',
+                            name: '',
+                            id:''
+                        })
+                }
+                this.lineDealInfo.support_bags.forEach(x =>{
+                        this.itemsLineDeal.push({
+                            type:'Bolsa de Apoyo',
+                            name: x.name,
+                            id: x.id
+                        })
+                })
+                
+            }) 
+            }
         }
     },
     pointsTable(x){
+        let ids = {
+                    'lb':this.selectLineDeal,
+                    'sb':x.id
+                }
         this.checkCharges = false
         this.checkScenarios = false
         this.checkSupportBags = false
+        this.contentTableSB = []
         switch (x.type) {
             case 'Cargos':
+                this.type = {
+                    name:'Cargo',
+                    id:1
+                }
+                this.contentTableEmployees = {
+                    name: x.name,
+                    charges:this.lineDealInfo.charges,
+                }
                 this.checkCharges = true
                 break;
             case 'Bolsa de Apoyo':
-                this.nameSupportBag = x.name
-                this.checkSupportBags = true 
+                this.supportBag2 = {
+                        name:x.name,
+                        id:x.id
+                }
+                if(this.selectLineDeal == 'bs'){
+                    this.actGetChargesBySupportBag(x.id).then(() =>{
+                        this.type = {
+                            name:'Cargo',
+                            id:5
+                        }
+                        this.contentTableEmployees = {
+                            name: x.name,
+                            charges:this.supportBag.data,
+                        }
+                        this.checkCharges = true
+                    })
+                }else{
+                    this.actGetInfoBySupportBag(ids).then(() => {
+                    if(!this.supportBag.points_sale){
+                        this.type = {
+                            name:'Punto de venta',
+                            id:4
+                        }
+                        this.supportBag.data_points_sale.forEach(y => {
+                            this.contentTableSB.push({
+                                name:y.name,
+                                points: y.points,
+                                id:y.id
+                            })
+                        })
+                    }else{
+                        this.type = {
+                            name:'Bolsa de Apoyo',
+                            id:2
+                        }
+                        this.contentTableSB.push({
+                            name:x.name,
+                            points: this.supportBag.points
+                        })
+                    }
+                    this.checkSupportBags = true 
+                    
+                    })
+                }
+                
                 break;
-            case 'Platanos':
-                console.log('El kilogramo de platanos cuesta $0.48.');
-                break;
-            case 'Cerezas':
-                console.log('El kilogramo de cerezas cuesta $3.00.');
-                break;
-            case 'Papayas':
-                console.log('El kilogramo de mangos y papayas cuesta $2.79.');
+            case 'Escenario':
+                this.type = {
+                        name:'Cargo',
+                        id:3
+                }
+                this.scenario = x.id
+                this.actGetInfoByScenario(x.id).then(()=>{
+                    this.contentTableEmployees = {
+                        name: x.name,
+                        charges:this.scenarios.charges
+                    }
+                    this.checkCharges = true
+                })
                 break;
         default:
         }
+    },
+    openModals(x){
+        this.modal = {
+            name:x.name,
+            points:x.points == 0 ? '' : x.points,
+            id:x.id
+        }
+        this.$root.$emit('bv::show::modal','modal-points')
+    },
+    savePoints(){
+        let data = {}
+        switch (this.type.id){
+            case 1:
+                data = {
+                    type:this.type.id,
+                    pro_position_id: this.modal.id,
+                    pro_line_deal_id: this.selectLineDeal,
+                    points: this.modal.points
+                }
+            break;
+            case 2:
+                data = {
+                    type:this.type.id,
+                    pro_support_bag_id: this.supportBag2.id,
+                    pro_line_deal_id: this.selectLineDeal,
+                    points: this.modal.points
+                }
+            break;
+            case 3:
+                data = {
+                    type:this.type.id,
+                    pro_scene_id: this.scenario,
+                    position_id: this.modal.id,
+                    points: this.modal.points
+                }
+            break;
+            case 4:
+                data = {
+                    type:this.type.id,
+                    pro_support_bag_id: this.supportBag2.id,
+                    pro_point_sale_id: this.modal.id,
+                    points: this.modal.points
+                }
+            break;
+            case 5:
+                data = {
+                    type:this.type.id,
+                    pro_support_bag_id: this.supportBag2.id,
+                    pro_position_id: this.modal.id,
+                    points: this.modal.points
+                }
+            break;
+        }
+        this.actSavePoints(data).then(() =>{
+            if(this.error.message){
+                this.$root.$emit('bv::hide::modal','modal-points2')
+                this.$root.$emit('bv::show::modal','modal-fail')
+                this.getInfo()
+                return                 
+            }else{
+                this.$root.$emit('bv::hide::modal','modal-points2')
+                this.$root.$emit('bv::show::modal','modal-success')
+                this.getInfo()
+            }
+        })
     },
     },
 }
@@ -213,6 +532,25 @@ export default {
         background: #2698870F;
         border-left: 4px solid #1C6776;
     }
+    #loader2 {
+            position: absolute;
+            z-index: 1;
+            top:30%;
+            right: 40%;
+            width: 100px;
+            height: 100px;
+            margin: 20px;
+            border: 15px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 15px solid #8f8f8f;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+        }
+    .regular{
+        background-color: white;
+        border: none;
+        color: #269887;
+        }
     .table-views{
         height: fit-content;
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
@@ -277,6 +615,19 @@ export default {
         .icon-plus{
             color: #269887;
         }
+        .points{
+            color: #269887;
+            font-weight: 500;
+            font-size: 20px;
+        }
+        .arrow{
+            transition: 0.3s;
+        } 
+        .collapsed .arrow{
+            transition: 0.3s;
+            transform: rotate(180deg)
+        }
+
     }
     
     @media only screen and (max-width: 600px) {
@@ -332,35 +683,48 @@ export default {
         line-height: 30px;
         text-align: center;
     }
-    #loader {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 1;
-    width: 150px;
-    height: 150px;
-    margin: 85px 0 0 -75px;
-    border: 16px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 16px solid #3498db;
-    width: 120px;
-    height: 120px;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
-  }
-
-  .loaderSmall {
-    display: block;
-    z-index: 1;
-    width: 30px;
-    height: 30px;
-    margin: 20px;
-    border: 5px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 5px solid #8f8f8f;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
-  }
+    #loader2 {
+            margin: 20px auto;
+            z-index: 1;
+            width: 100px;
+            height: 100px;
+            border: 15px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 15px solid #8f8f8f;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+        }
+    .table-views{
+        height: fit-content;
+        border-radius: 8px;
+        padding: 0;
+        .t-head{
+            background-color: #F5F5F5;
+            padding: 5px 15px;
+            text-align: left;
+        }
+        thead tr{
+            background-color: #EEF2FA;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .theading{
+            padding: 15px 15px;
+        }
+        tbody tr {
+            border-radius: 10px;
+            border-bottom: 1px solid #E9ECEE;
+        }
+        tbody tr td{
+            padding: 15px 15px;
+            font-size: 13px;
+        }
+        .buttonColapse, .buttonColapse:hover,.buttonColapse:active{
+            background-color: transparent;
+            border:none;
+            box-shadow:none;
+        }
+    }
 }
 
 </style>
