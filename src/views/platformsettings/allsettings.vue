@@ -1,6 +1,6 @@
 <template>
   <div id="allsettings" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row-center">
@@ -18,7 +18,7 @@
 </template>
 
 <script>
-import MainBarMenu from "../../components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
 import UpdateInfo from "../platformsettings/updateInfo.vue"
 import UpdatePoints from "../platformsettings/updatePoints.vue"
@@ -26,7 +26,7 @@ import UpdatePoints from "../platformsettings/updatePoints.vue"
 export default {
     name: "AllSettings",
     components: {
-    MainBarMenu,
+    MainBarMenuV2,
     HeadingUser,
     UpdateInfo,
     UpdatePoints,

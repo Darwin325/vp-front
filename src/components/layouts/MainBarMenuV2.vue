@@ -66,7 +66,7 @@
       </div>
 
       <div>
-        <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id == 14">
+        <router-link to="/allsettings" class="menu-button" v-if="user.core_role_id == 14">
           <span class="icon icon-pencil"></span>
           <p class="mb-0 d-none d-lg-block">Ajuste de la plataforma</p>
         </router-link>
