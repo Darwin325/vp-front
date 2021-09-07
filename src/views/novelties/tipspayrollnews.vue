@@ -1,0 +1,1421 @@
+<template>
+  <div id="page-request" class="d-flex">
+    <MainBarMenuV2 />
+    <div class="layout-content container-fluid">
+
+      <HeadingUser />
+      <div class="page-request py-3 tab-filtros">
+        <div class="content-loader" v-if="loadingH">
+          <div id="loader"></div>
+        </div>
+        <div class="container">
+          <div class="row">
+            <div class="col-md-3">
+              <h2 class="title-4 mb-4 ml-4">
+                <b>Nodedades de nómina</b>   
+              </h2>
+            </div>
+            <div class="col-md-3">
+                <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
+                  <span class="when-opened">                            
+                    Ver filtros
+                    <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-up.svg">
+                  </span>
+                  <span class="when-closed">
+                    Ocultar filtros
+                    <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-down.svg">
+                  </span>
+                </b-button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-9">
+              <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
+                <b-card-body class="card bg-light mb-3">
+                <div class="row">
+                  <div class="col-md-4">
+                    <h5 class="td1">Estado de novedad</h5>
+                    <b-form-checkbox
+                      id="checkbox-2"
+                      v-model="estado"
+                      name="checkbox-2"
+                      value="abierto"
+                      @change="getFilterEstado"
+                    >
+                    <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
+                    Pendiente
+                    </b-form-checkbox>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="estado"
+                      name="checkbox-1"
+                      value="cerrado"
+                      @change="getFilterEstado"
+                    >
+                    <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
+                    Cerrado
+                    </b-form-checkbox>
+                  </div>
+                  <div class="col-md-4">
+                    <h5 class="td1">Punto de venta</h5>
+                    <vue-bootstrap-typeahead
+                        class="typehead typehead-n-border typehead-relative"
+                        placeholder="Busca un punto de venta"
+                        v-model="employeeSearch"
+                        :data="listEmployeesCoordinator"
+                        @hit="selectedEmployee($event)"
+                        ref="employeeAutocomplete"
+                      />
+                  </div>
+                  <div class="col-md-4">
+                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success">
+                      Aplicar filtro
+                    </b-button>
+                    <br>
+                    <!--<b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none">
+                      Limpiar filtro <span class="icon icon-bin"></span>
+                    </b-button>-->
+                  </div>
+                </div>
+                </b-card-body>
+              </b-collapse>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-8">
+              <div class="ml-4 mt-2 mb-1 mr-1">
+                <datatable
+                  :columns="datatable.columns"
+                  :data="datatable.data"
+                  class="table table-hover table-borderless rounded-circle"
+                >
+                  <template scope="{ row, columns }">
+                    <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
+                        <template>
+                            <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
+                        </template>
+                    </tr>
+                  </template>
+                </datatable>
+              </div>
+            </div>
+          </div>
+        <!-- .row -->
+
+        <!-- modal -->
+        <b-modal id="modal-scoped" size="xl" centered>
+              <template>
+                <div class="col-12 text-center mb-4">
+                  <h4><b>Detalle de la Novedad</b></h4>
+                  <div class="ml-4 mt-2 mb-1 mr-1">
+                    <datatable
+                      :columns="detalledatatable.columns"
+                      :data="detalledatatable.data"
+                      class="table table-hover table-borderless rounded-circle"
+                    >
+                      <template scope="{ row, columns }">
+                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
+                            <template>
+                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
+                            </template>
+                        </tr>
+                      </template>
+                    </datatable>
+                  </div>
+                </div>
+                <div class="col-md-12 mt-2">
+                  <div class="text-left ml-4 text-novedad-descripcion">
+                    <b>Acerca de esta novedad</b>
+                  </div>
+                  <b-form-group
+                    label="Descripción de la novedad"
+                    label-for="textarea"
+                    class="mb-0 label-textarea"
+                  >
+                    <b-form-textarea
+                      id="textarea"
+                      v-model="descripcion"
+                      class="ml-4 textarea-novedad"
+                      rows="5"
+                    ></b-form-textarea>
+                  </b-form-group>
+                </div>
+              </template>
+              
+              <template #modal-footer="{ ok }" class="text-center">
+                <div class="col-12 text-center">
+                  <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
+                    Confirmar novedad
+                  </b-button>
+                </div>
+              </template>
+            </b-modal>
+        </div>
+      <!-- .layout-content -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- #page-request -->
+</template>
+
+<script>
+//import TemplateLetter from "./TemplateLetter.vue";
+import HeadingUser from "@/components/user/HeadingUser.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
+import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
+import SelectRowAprobar from "@/components/datatables/SelectRowAprobar.vue";
+import { mapActions, mapState } from "vuex";
+import serverConfig from "../../services/config";
+
+export default {
+  name: "tipsreporthistory",
+  components: {
+    MainBarMenuV2,
+    //TemplateLetter,
+    HeadingUser,    
+  },
+  data() {
+    return {
+      employeeSearch: "",
+      listEmployeesCoordinator: [],
+      selectedEmployees: [],
+      descripcion : '',
+
+      // Modal
+      modal_title: '¡Tu reporte se ha realizado exitosamente!',
+      modal_msg: 'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona',
+      modal_class: 'icon icon-success text-success',
+
+      fechaIni:'',
+      fechaFin:'',
+      estado:null,
+      pagina: null,
+
+      // Listado de novedades
+      datatable: {
+        data: [
+          {
+            pdv: 'BBC - Pub Cedritos', tiponovedad: 'Reemplazo', estado: false
+          },
+          {
+            pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
+          },
+          {
+            pdv: 'BBC - Pub Belaire', tiponovedad: 'Reemplazo', estado: true
+          },
+          {
+            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
+          },
+          {
+            pdv: 'BBC - Pub Colina', tiponovedad: 'Reemplazo', estado: true
+          },
+          {
+            pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
+          },
+          {
+            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
+          },
+          {
+            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Reemplazo', estado: true
+          }
+          
+        ],
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          {
+            label: "Puntos de venta",
+            field: "pdv",
+            align: "left",
+            headerClass: "text-left",
+          },
+          {
+            label: "Tipo novedad",
+            field: "tiponovedad",
+            align: "right",
+            headerClass: "text-right"
+          },
+          {
+            label: "Estado novedad",
+            field: "estado",
+            align: "right",
+            headerClass: "text-right",
+            component: EstadoNovedad
+          }
+        ],
+        rows: [],      
+      },
+
+      // detalle 
+      detalledatatable: {
+        data: [
+          {
+            nombre: 'Luis fernando Díaz Ortis - 1142012', 
+            novedad: 'Reemplazo', 
+            pdvorigen: 'Andino', 
+            pdvreemplazo: 'Rosales',
+            cargoorigen: 'Mesero',
+            cargoreemplazo: 'Manager'
+          },
+          {
+            nombre: 'Cristian León - 2222055', 
+            novedad: 'Reemplazo', 
+            pdvorigen: 'Andino', 
+            pdvreemplazo: 'Rosales',
+            cargoorigen: 'Servicios generales',
+            cargoreemplazo: 'Chef'
+          }
+          
+        ],
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          {
+            label: "Aprobar",
+            align: "left",
+            headerClass: "text-left",
+            component: SelectRowAprobar, 
+          },
+          {
+            label: "Nombre y Apellidos",
+            field: "nombre",
+            align: "left",
+            headerClass: "text-left"
+          },
+          {
+            label: "Novedad",
+            field: "novedad",
+            align: "left",
+            headerClass: "text-left"
+          },
+          {
+            label: "PDV origen",
+            field: "pdvorigen",
+            align: "left",
+            headerClass: "text-left"
+          },
+          {
+            label: "PDV remplazo",
+            field: "pdvreemplazo",
+            align: "left",
+            headerClass: "text-left"
+          },
+          {
+            label: "Cargo origen",
+            field: "cargoorigen",
+            align: "left",
+            headerClass: "text-left"
+          },
+          {
+            label: "Cargo reemplazo",
+            field: "cargoreemplazo",
+            align: "left",
+            headerClass: "text-left"
+          }
+
+        ],
+        rows: [],      
+      },
+
+      selected: [], // Must be an array reference!
+      checked: false, 
+      text: '',
+      serverPath: serverConfig.permisosURL,
+      error: {
+        flag: false,
+        class: "", //is-valid
+        message: "",
+      },
+      success: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      },
+    };
+  },
+
+  watch: {
+    pagina: function(pagina){
+      let data = [];
+      data = {
+        'range_init': this.fechaIni,
+        'range_end': this.fechaFin,
+        'status': this.estado,
+        'page': pagina,
+        'filter': this.datatable.filter
+      };
+      
+      this.actGetTurnos(data).then((response) =>{
+        this.actualizarTabla(response);
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      });
+    }
+  },
+
+  beforeMount() {
+    // Obtener el listado de turnos
+    let data = {
+      "fecha_inicio": this.fechaIni,
+      "fecha_fin": this.fechaFin,
+      "estado": this.estado
+    }
+    this.actGetTurnos(data).then((response) =>{
+      this.actualizarTabla(response);
+    });
+  },
+  computed: {    
+    ...mapState("modCore", [
+      "user", "userData"
+    ]),
+    ...mapState("modTipshiftReportHistory", [
+      "turnos", "loadingH"
+    ]),
+  }, 
+  
+  methods:{
+    ...mapActions("modRequest", [
+      "actGetSettings",
+    ]),
+
+    ...mapActions("modTipshiftReportHistory",[
+      "actGetTurnos"
+    ]),
+
+    verRegistro(row){
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
+    },
+
+    selectRow(row){
+      console.log(row);
+      this.$bvModal.show('modal-scoped');
+    },
+
+    selectedEmployee(event) {
+      console.log(event);
+      /*if (!this.selectedEmployees.find((employee) => employee.name === event)) {
+        const employee = this.employeesCoordinator.find(
+          (employee) => employee.name === event
+        );
+        this.selectedEmployees.push(employee);
+      }
+      this.employeeSearch = "";
+      this.$refs.employeeAutocomplete.inputValue = "";*/
+    },
+
+    actualizarTabla(response){
+      this.datatable.rows = response.data.data;
+      this.datatable.last_page = response.data.last_page;
+      this.datatable.per_page = response.data.per_page;
+      this.datatable.total = response.data.total;
+    },
+
+    getFilterAdv(page = 1){
+      let data = [];
+      data = {
+        'type': this.oneDay,
+        'fecha_inicio': this.fechaIni,
+        'fecha_fin': this.fechaFin,
+        'estado': this.estado,
+        'page': page,
+        'filter': this.datatable.filter
+      };
+
+      console.log(page, data);
+      
+      this.actGetTurnos(data).then((response) =>{
+        this.datatable.rows = response.data.data;
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      });
+    },
+
+    getFilterEstado(a,b){
+      console.log(a,b);
+    },
+
+  }  
+};
+</script>
+
+<style lang="scss">
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+.page-tips-shift {
+  .title-3 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #1C3A4E;
+      }
+  .cont-request-text {    
+    .cont-title {
+      color: #1c3a4e;
+      .title-1 {
+        font-size: 40px;
+        font-weight: bold;
+      }
+      .title-2 {
+        font-weight: bold;
+        font-size: 25px;
+        line-height: 27px;
+
+        @media (min-width: 768px) {
+          font-size: 80px;
+          line-height: 80px;
+        }
+      }
+    }
+    .form-request {         
+      .button1 {
+        font-family: "Open Sans";
+        background: #E9ECEE;
+        color: #1C3A4E;
+        font-weight: bold;
+        height: 32px;
+        font-size: 14px;
+        text-align: left !important;   
+        padding-left: 5%;
+        padding-right: 5%;
+        outline: none;
+        border: none;
+        &:hover {
+          background: darken(#cddce6, 5);
+          border: none;
+        }
+      }
+      
+      .button2 {
+        background: #8d9092;
+        color: #ffffff;
+        border-color: #8d9092;
+        font-family: "Poppins";
+        border-radius: 100px;
+        height: 42px;
+        width: 220px;
+        font-size: 14px;
+        text-align: center !important;  
+        padding-left: 2%;
+        padding-right: 2%;
+        &:hover {
+          background: darken(#7a7c7e, 5);
+        }
+
+        .button3{          
+          border-radius: 50px;
+          font-family: "Open Sans";
+          color: #1c3a4e;
+          font-size: 20px;
+          border: 0 none;
+          outline: none;
+          text-decoration: none;
+          border: 2px solid #1c3a4e;
+        }
+      }
+    }
+  }
+  .p1 {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    color: #454545;
+  }
+  .p2 {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 15px;
+    color: #979494;
+    text-align: center !important;  
+  } 
+  .p3 {
+    font-family: "Open Sans";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    color: #999797;
+  }
+  .center {
+    display: flex;
+    align-items: center;
+  }
+
+  .button4 {
+    background: #99A6AF;
+    color: #ffffff;
+    border-radius: 8px;
+    height: 20px;
+    font-size: 8px;
+    text-align: left !important;   
+    padding-left: 5%;
+    padding-right: 5%;
+    &:hover {
+      background: darken(#99A6AF, 5);
+    }
+  }   
+  .collapsed > .when-opened,
+      :not(.collapsed) > .when-closed {
+          display: none;
+      }
+
+  .centerImg2 {
+    vertical-align: middle;
+    position: relative;
+    bottom: 2px;
+    padding-right: 2%;
+  }
+
+  .centerImg1 {
+    width: 16px;
+    height: 16px;
+    top: 100%; 
+    float: right;
+  }
+  .mycheck 
+  { 
+    width: 1.3em;
+    height: 1.3em;
+    
+    border-radius: 30%;
+    vertical-align: middle;
+    border: 1px solid #ddd;
+    -webkit-appearance: none;
+  }
+
+  .mycheck:checked {
+    background-color: #1C3A4E;
+  }
+
+    /* The switch - the box around the slider */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 19px;
+  }
+
+  /* Hide default HTML checkbox */
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  /* The slider */
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #242424;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
+
+  input:checked + .slider {
+    background-color: #779B49;
+  }
+
+  input:focus + .slider {
+    box-shadow: 0 0 1px #779B49;
+  }
+
+  input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+  }
+
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+  }
+
+  .slider.round:before {
+    border-radius: 50%;
+  }
+
+  .style-filter .vs__search::placeholder,
+  .style-filter .vs__dropdown-toggle,
+  .style-filter .vs__dropdown-menu {
+    background: #dfe5fb;
+    border: none;
+    color: #394066;
+    text-transform: lowercase;
+    font-variant: small-caps;
+    font-size: 11px;
+    line-height: 12px;
+  }
+
+  .style-filter .vs__clear,
+  .style-filter .vs__open-indicator {
+    fill: #394066;
+  }
+
+  /* Center the loader */
+  #loader {
+    position: relative;
+    z-index: 1072;
+    left: 50%;
+    top: 50%;
+    z-index: 1;    
+    
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .content-loader{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1071;
+    background-color: #fff;
+    opacity: 0.9;
+  }
+
+
+  @-webkit-keyframes spin {
+    0% { -webkit-transform: rotate(0deg); }
+    100% { -webkit-transform: rotate(360deg); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Add animation to "page content" */
+  .animate-bottom {
+    position: relative;
+    -webkit-animation-name: animatebottom;
+    -webkit-animation-duration: 1s;
+    animation-name: animatebottom;
+    animation-duration: 1s
+  }
+
+  @-webkit-keyframes animatebottom {
+    from { bottom:-100px; opacity:0 } 
+    to { bottom:0px; opacity:1 }
+  }
+
+  @keyframes animatebottom { 
+    from{ bottom:-100px; opacity:0 } 
+    to{ bottom:0; opacity:1 }
+  }
+
+  #myDiv {
+    display: none;
+    text-align: center;
+  }
+
+  .card-header{
+    background-color: none !important;
+  }
+
+  .chips{
+    /* Auto Layout */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    position: static;
+    width: 61px;
+    left: calc(50% - 61px/2 - 127.5px);
+    top: 0%;
+    bottom: 0%;
+    /* Alert / Error Bg */
+    background: #FEEFEF;
+    border-radius: 4px;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 16px;
+  }
+
+  .iconClose{
+    /* Alert/Error */
+    color: #DA1414;
+  }
+
+  .iconPendiente{
+    /* Alert/Error */
+    color: #E06100;
+  }
+
+  .iconProceso{
+    /* Alert/Error */
+    color: #2E5AAC;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .textClose{
+    position: static;
+    height: 16px;
+    left: 22px;
+    right: 4px;
+    top: calc(50% - 16px/2);
+    /* Placeholder */
+    font-family: Open Sans;
+    font-style: italic;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 16px;
+    display: flex;
+    align-items: center;
+    /* Alert/Error */
+    color: #DA1414;
+  }
+
+  .card-header{
+    background: #EDF9F0;
+    border-bottom: none;
+  }
+
+  .card-header-left{
+    /* Neutral / Gray blue light */
+    background: #F5F5F5;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    border-bottom: none;
+  }
+
+  .card-header-text{
+    /* Header Tablas */
+    font-family: Open Sans;
+    font-style: normal;
+
+    font-size: 16px;
+    /* identical to box height */
+    /* Alert/Succes */
+    color: #0C9E42;
+  }
+
+  .card-personalizada{
+    flex-direction: column;
+    background: #FFFFFF;
+    /* Neutral / Gray 3 */
+
+    border: 1px solid #DDDDDD;
+    box-sizing: border-box;
+    /* leve */
+    box-shadow: 0px 6px 24px rgb(110 116 134 / 12%);
+    border-radius: 8px;
+
+  }
+  .card-left{
+    /* Auto Layout */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px 0px 16px;
+    /* Neutral / White */
+    background: #FFFFFF;
+    /* Neutral / Gray 3 */
+    border: 1px solid #DDDDDD;
+    box-sizing: border-box;
+    /* up extra */
+    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+    border-radius: 8px;
+  }
+
+  .card-text-name{
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    display: flex;
+    align-items: center;
+    /* Neutral / Gray 1 */
+    color: #454545;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 1;
+    margin: 0px 4px;
+
+    /* Elipsis nombre */
+    width: 120px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .ancho-completo{
+    width: 100%
+  }
+
+  .card-text-name-bodega{
+    /* Body Tablas - Párrafo mediano */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    display: flex;
+    align-items: center;
+    /* Neutral / Gray 1 */
+    color: #454545;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 1;
+    margin: 0px 4px;
+
+    /* Elipsis nombre */
+    width: 50%;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .text-proceso{
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    color: #1C3A4E;
+  }
+
+  .text-pendiente{
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    color: #1C3A4E;
+  }
+
+  .chips-bodega-pendiente{
+    /* Auto Layout */
+    text-align: right;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    position: static;
+    left: calc(50% - 61px/2 - 127.5px);
+    top: 0%;
+    bottom: 0%;
+    width: 100px;
+    /* Alert / Error Bg */
+    background: #FFF4EC;
+    border-radius: 20px;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 16px;
+  }
+
+  .chips-bodega-proceso{
+    /* Auto Layout */
+    text-align: right;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    position: static;
+    left: calc(50% - 61px/2 - 127.5px);
+    top: 0%;
+    bottom: 0%;
+    width: 100px;
+    /* Alert / Error Bg */
+    background: #EEF2FA;
+    border-radius: 20px;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 16px;
+  }
+
+  .card-body{
+    padding-top: 10px;
+    padding-left: 0px;
+    padding-bottom: 10px;
+  }
+
+  .card-text-cargo{
+    /* Body Tablas - Párrafo mediano */
+
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    display: flex;
+    align-items: center;
+    text-align: right;
+
+    /* Neutral / Gray 1 */
+
+    color: #454545;
+
+
+    /* Inside Auto Layout */
+
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+    margin: 0px 4px;
+
+    // Elipsis cargo
+    width: 100px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+
+  .titulo-pagina{
+    /* Subtítulos */
+      font-family: Poppins;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 30px;
+      /* identical to box height */
+      /* Primary / 1 */
+      color: #1C3A4E;
+  }
+
+  .card-left-titulo{
+    /* Header Tablas */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 22px;
+    /* Primary / 1 */
+    color: #1C3A4E;
+  }
+
+  table {
+    //border-collapse: collapse;
+    border-radius: 8px !important;
+  }
+
+  thead > tr{
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0px;
+      /* Alert / Info Bg */
+      background: #EEF2FA;
+      flex: none;
+      order: 0;
+      align-self: stretch;
+      flex-grow: 0;
+      margin: 0px 0px;
+
+      /* Body Tablas - Párrafo mediano */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 14px;
+      line-height: 19px;
+      /* Neutral / Black */
+      color: #000000;
+  }
+
+  tbody > tr{
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    /* Neutral / Gray 1 */
+    color: #454545;
+  }
+
+  table > input {
+    border: 1px solid #AAAAAA;
+    box-sizing: border-box;
+    border-radius: 2px;
+    background: #269887;
+  }
+
+  .selection-table{
+    /* Neutral / Gray blue light */
+    background: #F5F5F5;
+    border-radius: 8px;
+  }
+
+  .custom-control-input:checked ~ .custom-control-label::before {
+      color: #fff;
+      border-color: #269887;
+      background-color: #269887;
+  }
+
+  .checkbox-blue:checked ~ .checkbox-blue::before {
+      color: #fff;
+      border-color: #269887;
+      background-color: #269887;
+  }
+
+  .btn{
+    background: #269887;
+    border: transparent;
+  }
+
+  .btn:hover{
+    background: #1C6776;
+    border: transparent;
+  }
+
+  .text-novedad-info{
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    /* identical to box height */
+    display: flex;
+    align-items: center;
+    text-align: center;
+    /* Primary / 3 */
+    color: #269887;
+  }
+
+  // Tabla de reemplazos, rotativos, editar puntaje
+  .tabs-novedades{
+    .col-auto{
+      background-color: transparent;
+    }
+    ul {
+      background-color: transparent;
+    }
+    .nav-item{
+      background-color: transparent;
+      border-bottom: 1px solid #E9ECEE;
+      width: 180px;
+      a{
+        color:black;
+      }
+    }
+
+    .nav-pills{
+      margin-left: 0px;
+      padding-left:0px;
+      margin-top: 10px;
+    }
+
+    .nav-link{
+      height: 80px;
+      margin-left: 0px;
+      padding-left: 0px;
+      background-color: transparent;
+      /* Botón */
+      font-family: Poppins;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      /* identical to box height */
+      letter-spacing: 0.02em;
+    }
+
+    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+        color: black;
+        background-color: white;
+        /* Neutral / Black */
+        color: #000000;
+    }
+
+    .page-tips-shift .tabs .nav-link {        
+      /* Botón */
+      font-family: Poppins;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      /* identical to box height */
+      letter-spacing: 0.02em;
+      /* Neutral / Black */
+      color: #000000;
+      background-color: white;
+    }
+
+    .tab-title-content{
+      height: 60px;
+      padding-left: 5px;
+      //border-left: 4px solid transparent;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-link.active > .tab-title-content{
+      border-left: 4px solid #269887;
+    }
+
+    .tab-title-muted-ul{
+      margin: 0px;
+      padding: 0px;
+    }
+
+    .tab-title-muted{
+      /* Body Semibold */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 19px;
+      /* Primary / 3 */
+      color: #269887;
+    }
+
+    .tab-title-r{
+      color: #269887;
+      //margin-top: 15px;
+      vertical-align: middle;
+    }
+
+    .tab-title-r-10{
+      color: #269887;
+      margin-top: 3px;
+      
+    }
+
+    .card-header-novedad{
+      /* Header Tablas */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      /* identical to box height */
+      color: #2f3d46;
+      background: #F5F5F5;
+    }
+
+    .text-novedad-descripcion{
+      /* Header Tablas */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 22px;
+      /* Neutral / Gray 1 */
+      color: #454545;
+    }
+
+    .text-novedad-buscar{
+      /* Body Tablas - Párrafo mediano */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      /* identical to box height */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Neutral / Gray 1 */
+      color: #454545;
+    }
+}
+
+.text-buscar{
+  background: #FFFFFF;
+  /* Neutral / Gray 3 */
+  border: 1px solid #DDDDDD;
+  box-sizing: border-box;
+  border-radius: 8px;
+
+  .input-group-prepend{
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .icon-search1{
+    color: #DADADA;        
+  }
+
+  .icon-search1::before{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: center;
+  }
+  input{
+    height: 40px;
+    border:0px;
+    margin-left: -10px;
+  }
+
+  ::placeholder{
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    color: #AAAAAA;
+  }
+}
+
+.label-textarea{
+  margin-top:0px;
+}
+
+.label-textarea label{
+  width: 150px;
+  position: relative;
+  top: 20px; left: 30px;
+  margin-top: 0px;
+  border-radius: 1px;
+  background: white;
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  /* Neutral / Gray 2 */
+  color: #AAAAAA;
+  text-align: left;
+}
+
+.textarea-novedad{
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #454545;
+
+  background: #FFFFFF;
+  border: 1px solid #AAAAAA;
+  box-sizing: border-box;
+  border-radius: 8px;
+  width:98%;
+  height: 92px;
+  margin-top: 10px;
+  padding-top: 10px;
+  scroll-behavior: auto;
+
+  ::placeholder{
+    margin-top: 100px;
+  }
+}
+
+.reloj-letras{
+  position: absolute;
+  top: 31%;
+  left: 20%;
+
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  /* Neutral / White */
+  color: #FFFFFF;
+}
+
+.contenedor-quitar{
+  width: 100%;
+}
+
+.ver-historial{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
+
+.btn-descartar{
+  /* Primary / 3 */
+  background: white;
+  border-radius: 100px;
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #DA1414;
+}
+
+.btn-descartar:hover{
+  /* Primary / 3 */
+  background: white;
+  border-radius: 100px;
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #DA1414;
+}
+
+.alert-custom-danger{
+/* Alert / Warning Bg */
+  background: #FFF4EC;
+  border-radius: 8px;
+  /* Body Tablas - Párrafo mediano */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 19px;
+  /* Neutral / Black */
+  color: #000000;
+  border:0px;
+}
+  
+
+
+  
+}
+</style>
