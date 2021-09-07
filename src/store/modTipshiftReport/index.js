@@ -9,6 +9,7 @@ export default {
     tipshiftCopia: [],
     loading: false,
     selectAll: false, // select-all - deselect-all
+    selectAllLock: false, // select-all - deselect-all
     novedades: [],
     novedadesCopia: [],
     puntoVenta: null,
@@ -19,6 +20,7 @@ export default {
     checkedNovedad: true,
     buscadorNovedad: '',
     algunSeleccionado: true, // False => ninguno, true => alguno
+    algunSeleccionadoLock: true, // False => ninguno, true => alguno
     bodegas: [],
     bodegaSelected: null
   },
@@ -129,6 +131,19 @@ export default {
         state.selectAll = selectAll;
         state.algunSeleccionado = !selectAll;
       },
+    setSelectAllLock: (state, selectAllLock) => {
+        // Recorrer cada registro
+        state.tipshift = state.tipshift.map(function(row){
+            if(selectAllLock){
+              row.selected = !selectAllLock;
+            }
+            row.descanso = selectAllLock;
+            return row;
+        });
+        state.selectAllLock = '';
+        state.selectAllLock = selectAllLock;
+        state.algunSeleccionadoLock = !selectAllLock;
+      },
     // Cambiar el estado del registro
     setToggleSelectRow: (state, tipshift) => {
         let copiaTipshift = state.tipshift;
@@ -150,6 +165,35 @@ export default {
 
         // validar si todos estan deseleccionados
         row_selected = copiaTipshift.find(row => row.selected == true);
+        if(row_selected == null){
+            state.algunSeleccionado = true;
+        }else{
+            state.algunSeleccionado = false;
+        }
+
+        state.tipshift = copiaTipshift;
+      },
+
+      setToggleSelectRowLock: (state, tipshift) => {
+        let copiaTipshift = state.tipshift;
+        state.tipshift = [];
+        let row = {};
+        let row_selected = null;
+        // Deseleccionar todos
+        if(!tipshift.descanso){
+            state.selectAll = false;
+        }else{
+            // Seleccionar todos
+            row_selected = copiaTipshift.find(row => row.descanso == false);
+            if(row_selected == null){
+                state.selectAll = true;
+            }
+        }
+        row = copiaTipshift.find(row => row.id === tipshift.id);
+        row.descanso = tipshift.descanso;
+
+        // validar si todos estan deseleccionados
+        row_selected = copiaTipshift.find(row => row.descanso == true);
         if(row_selected == null){
             state.algunSeleccionado = true;
         }else{
@@ -223,6 +267,7 @@ export default {
     }, data) => {
       try{
         let response;
+        commit('setLoading', true);
         if(data.rol == 16){
           // Obtener por bodegas
           response = await ApiPermisos.getTipshiftBodega(data);
@@ -280,7 +325,8 @@ export default {
                   "pro_point_sale_name": (datosDefault[i].pro_points_sale !=undefined) ? datosDefault[i].pro_points_sale.name : response.pro_point_sale.name,
                   "core_employee_id":datosDefault[i].core_employee.id,
                   "position_id": datosDefault[i].core_employee.position.id,
-                  "selected": colaboradorSelected
+                  "selected": colaboradorSelected,
+                  "descanso": false
                 });
 
             }
@@ -338,6 +384,16 @@ export default {
         return true;
     },
 
+    actGetSelectAllLock: async ({
+        commit
+    }, data) => {
+        commit('setLoading', true);
+        commit('setLoading', false);
+        commit('setSelectAllLock', data);
+
+        return true;
+    },
+
     // Seleccionar un row
     actSelectRow: async ({
         commit
@@ -348,6 +404,16 @@ export default {
 
         return true;
     },
+
+    actSelectRowLock: async ({
+      commit
+  }, data) => {
+      commit('setLoading', true);
+      commit('setLoading', false);
+      commit('setToggleSelectRowLock', data);
+
+      return true;
+  },
 
     // Toggle checked 
     actCheckedNovedad: async ({
