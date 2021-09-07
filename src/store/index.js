@@ -14,6 +14,7 @@ import modProcessDashboard from './modProcessDashboard/index'
 import modTipshiftReport from './modTipshiftReport/index'
 import modTipshiftReportHistory from './modTipshiftReportHistory/index'
 import modPlatformSettings from './modPlatformSettings/index'
+import modPayRollNews from './modPayRollNews/index'
 
 
 Vue.use(Vuex)
@@ -32,7 +33,8 @@ export default new Vuex.Store({
     modProcessDashboard: modProcessDashboard,
     modTipshiftReport: modTipshiftReport,
     modTipshiftReportHistory: modTipshiftReportHistory,
-    modPlatformSettings: modPlatformSettings
+    modPlatformSettings: modPlatformSettings,
+    modPayRollNews: modPayRollNews
   }
 })
 

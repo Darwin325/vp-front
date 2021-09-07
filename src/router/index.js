@@ -128,6 +128,12 @@ import Test from '../views/test.vue'
  */
    import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
 
+   /**
+ * Novedades de Nomina
+ */
+
+   import Novelties from '../views/payRollNews/novelties.vue'
+
   
 
 Vue.use(VueRouter)
@@ -451,6 +457,15 @@ const routes = [
     path: '/pointsale',
     name: 'pointsale',
     component: tipspointsale
+  },
+
+  /**
+  * Novedades de Nomina
+  */
+   {
+    path: '/novelties',
+    name: 'novelties',
+    component: Novelties
   },
 
 ]

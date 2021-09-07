@@ -166,7 +166,13 @@ const uri = {
   savePointsSalesPointBySupportBag:'/propinas/percentage-adjustment/update/point-sale/by-support-bag',
   savePointsChargesBySupportBag:'/propinas/percentage-adjustment/update/charge/by-support-bag',
 
-  getModificationHistory:'/propinas/percentage-adjustment/modification-history'
+  getModificationHistory:'/propinas/percentage-adjustment/modification-history',
+
+
+   //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
+
+   getTrainingInfo:'/propinas/training-request',
+
 }
 
 //all services of Permisos
@@ -1323,7 +1329,7 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
 
 /**
    * PERFIL NOMINA**************   PUNTAJES
-   * Consultar Información de Empleados, bolsas de apoyo y Escenarios  
+   * Consultar Información de Empleados, bolsas de apoyo y Escenarios   getTrainingInfo
   */
  getInfoLineDeal: async (id) => {
   return await AxiosPermisos.get(uri.getInfoLineDeal + '/' + id, true, 'v2'); 
@@ -1396,6 +1402,18 @@ getChargesBySupportBag: async (id) => {
       params += 'page='+page.page+'&';
     }
   return await AxiosPermisos.get(uri.getModificationHistory + params, true, 'v2'); 
+},
+
+/**
+   * PERFIL JEFE DE ZONA **************   ENTRENAMINETO 
+   * Consulta las solicitudes de entrenamiento, que se generan en el back cuando actualizan el cargo a cualquier empleado a un cargo en entrenamiento
+  */
+ getTrainingInfo: async (page) => {
+  let params = '?'
+  if(page.page){
+    params += 'page='+page.page+'&';
+  }
+return await AxiosPermisos.get(uri.getTrainingInfo + params, true, 'v2'); 
 },
 
 }
