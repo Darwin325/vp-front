@@ -131,7 +131,7 @@
     </div>
     <div class="row">
         <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-md-8 col-sm-12table-views">
+        <div v-else class="col-md-8 col-sm-12 table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Cargos</p>
