@@ -143,6 +143,7 @@ import Test from '../views/test.vue'
    import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
    import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
    import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
+   import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
    
    
 
@@ -511,6 +512,12 @@ const routes = [
     path: '/reporttipsvistacoronadetail',
     name: 'reporttipsvistacoronadetail',
     component: reporttipsvistacoronadetail
+  },
+
+  {
+    path: '/tipspayrollnews',
+    name: 'tipspayrollnews',
+    component: tipspayrollnews
   },
   
 
