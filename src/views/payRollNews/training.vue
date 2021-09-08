@@ -14,7 +14,7 @@
                     class="col-12 mt-5"
                     >
                     <template slot-scope="{ row, columns }">
-                        <tr @click="editEmployee(row)">
+                        <tr @click="editTraining(row.id)">
                         <template>
                             <datatable-cell v-for="(column, j) in columns"
                             :key="j"
@@ -63,7 +63,8 @@ export default {
     },
     methods: {
         ...mapActions("modPayRollNews", [
-        'actGetTrainingInfo'
+        'actGetTrainingInfo',
+        'actGetTrainingInfoById'
         ]),
         loadRows(page = 1){
             let data2 = [];
@@ -113,6 +114,7 @@ export default {
                         }
                     }
                     this.datatable.rows.push({
+                        id: x.id,
                         name_employee:x.name_employee,
                         category_name: x.category_name,
                         point_sale: x.point_sale,
@@ -120,6 +122,9 @@ export default {
                     })
                 })
             })
+        },
+        editTraining(id){
+            this.actGetTrainingInfoById(id)
         }
     },
 }

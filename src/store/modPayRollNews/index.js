@@ -6,7 +6,8 @@ export default {
         loading: false,
         error:{},
         message:{},
-        trainingInfo:{}
+        trainingInfo:{},
+        training:{}
     },
     getters: {},
     mutations: {
@@ -22,12 +23,15 @@ export default {
         },
         setTrainigInfo:(state, trainingInfo) => {
             state.trainingInfo = trainingInfo.data
+        },
+        setTrainigInfoById:(state, training) => {
+          state.training = training
         }
     },
     actions: {    
       // Guarda la selección
   
-      //Consulta los cargos asociados al escenario
+      //Consulta los cargos asociados al escenario getTrainingInfoById
 
     actGetTrainingInfo: async ({
         commit
@@ -50,7 +54,28 @@ export default {
         }
       },
 
-    },
+      //Consulta los cargos asociados al escenario 
 
-}
+      actGetTrainingInfoById: async ({
+        commit
+      },id) => {
+        try {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getTrainingInfoById(id);
+          commit('setLoading', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setTrainigInfoById', response);
+          }
+        } catch (error) {
+          commit('setLoading', false);
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+    },
+  }
   

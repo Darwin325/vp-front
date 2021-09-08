@@ -1438,4 +1438,11 @@ getChargesBySupportBag: async (id) => {
 return await AxiosPermisos.get(uri.getTrainingInfo + params, true, 'v2'); 
 },
 
+/**
+   * Consulta los entrenamientos por ID
+  */
+getTrainingInfoById: async (id) => {
+return await AxiosPermisos.get(uri.getTrainingInfo + '/' + id, true, 'v2'); 
+},
+
 }
