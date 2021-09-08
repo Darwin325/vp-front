@@ -106,6 +106,47 @@ import AllProcess from '../views/processes/allProcess.vue'
  */
 import Test from '../views/test.vue'
 
+/**
+ * tipshiftReport
+ */
+ import tipshiftReport from '../views/tipshiftReport/tipshiftReport.vue'
+
+ /**
+ * tipsreporthistory
+ */
+  import tipsreporthistory from '../views/tipsreporthistory/tipsreporthistory.vue'
+  import tipsreporthistorydetail from '../views/tipsreporthistory/tipsreporthistorydetail.vue'
+
+ /**
+ * Platform Settings
+ */
+
+  import Allsettings from '../views/platformsettings/allsettings.vue'
+ 
+  /**
+ * tipsreporthistory
+ */
+   import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
+
+   /**
+ * Novedades de Nomina
+ */
+
+   import Novelties from '../views/payRollNews/novelties.vue'
+
+  
+   import reporttips from '../views/reporttips/reporttips.vue'
+   import reporttipspubbbc from '../views/reporttips/reporttipspubbbc.vue'
+   import reporttipspubbbcdetail from '../views/reporttips/reporttipspubbbcdetail.vue'
+
+   import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
+   import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
+   import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
+   import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
+   import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
+   
+   
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -384,6 +425,102 @@ const routes = [
     name: 'Test',
     component: Test
   },
+   /**
+  * ShiftReport
+  */
+    {
+      path: '/tipshiftReport',
+      name: 'tipshiftReport',
+      component: tipshiftReport
+    },
+
+    {
+      path: '/tipshiftReport/:id/:fecha',
+      name: 'tipshiftReport',
+      component: tipshiftReport
+    },
+  /**
+  * ShiftReport
+  */
+     {
+      path: '/tipsreporthistory',
+      name: 'tipsreporthistory',
+      component: tipsreporthistory
+    },
+  /**
+  * ShiftReport - Item
+  */
+   {
+    path: '/tipsreporthistory/:id/:fecha',
+    name: 'tipsreporthistory_item',
+    component: tipsreporthistorydetail
+  },
+  /**
+  * Platform Setting
+  */
+   {
+    path: '/allsettings',
+    name: 'allsettings',
+    component: Allsettings
+  },
+
+  {
+    path: '/pointsale',
+    name: 'pointsale',
+    component: tipspointsale
+  },
+
+  /**
+  * Novedades de Nomina
+  */
+   {
+    path: '/novelties',
+    name: 'novelties',
+    component: Novelties
+  },
+  {
+    path: '/reporttips',
+    name: 'reporttips',
+    component: reporttips
+  },
+  {
+    path: '/reporttipspubbbcdetail',
+    name: 'reporttipspubbbcdetail',
+    component: reporttipspubbbcdetail
+  },
+  {
+    path: '/reporttipspubbbc',
+    name: 'reporttipspubbbc',
+    component: reporttipspubbbc
+  },
+  {
+    path: '/reporttipsbodegasbbc',
+    name: 'reporttipsbodegasbbc',
+    component: reporttipsbodegasbbc
+  },
+  {
+    path: '/reporttipsbodegasbbcdetail',
+    name: 'reporttipsbodegasbbcdetail',
+    component: reporttipsbodegasbbcdetail
+  },
+  {
+    path: '/reporttipsfriteartoisdetail',
+    name: 'reporttipsfriteartoisdetail',
+    component: reporttipsfriteartoisdetail
+  },
+  {
+    path: '/reporttipsvistacoronadetail',
+    name: 'reporttipsvistacoronadetail',
+    component: reporttipsvistacoronadetail
+  },
+
+  {
+    path: '/tipspayrollnews',
+    name: 'tipspayrollnews',
+    component: tipspayrollnews
+  },
+  
+
 ]
 
 const router = new VueRouter({
