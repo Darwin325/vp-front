@@ -24,7 +24,7 @@
       </div>
 
       <div>
-        <router-link to="/tipspayrollnews" class="menu-button" v-if="user.core_role_id == 13">
+        <router-link to="/novelties" class="menu-button" v-if="user.core_role_id == 13">
           <span class="icon icon-spinner9"></span>
           <p class="mb-0 d-none d-lg-block">Novedades de nomina</p>
         </router-link>

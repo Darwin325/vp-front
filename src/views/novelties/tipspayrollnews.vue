@@ -1,21 +1,21 @@
 <template>
   <div id="page-request" class="d-flex">
-    <MainBarMenuV2 />
+    <!--<MainBarMenuV2 />-->
     <div class="layout-content container-fluid">
 
-      <HeadingUser />
+      <!--<HeadingUser />-->
       <div class="page-request py-3 tab-filtros">
         <div class="content-loader" v-if="loadingH">
           <div id="loader"></div>
         </div>
         <div class="container">
           <div class="row">
-            <div class="col-md-3">
-              <h2 class="title-4 mb-4 ml-4">
+            <div class="col-md-6">
+              <!-- <h2 class="title-4 mb-4 ml-4">
                 <b>Nodedades de nómina</b>   
-              </h2>
+              </h2> -->
             </div>
-            <div class="col-md-3">
+            <div class="col-md-6 text-right">
                 <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
                   <span class="when-opened">                            
                     Ver filtros
@@ -29,7 +29,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-md-9">
+            <div class="col-md-12">
               <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
                 <b-card-body class="card bg-light mb-3">
                 <div class="row">
@@ -82,7 +82,7 @@
             </div>
           </div>
           <div class="row">
-            <div class="col-md-8">
+            <div class="col-md-12">
               <div class="ml-4 mt-2 mb-1 mr-1">
                 <datatable
                   :columns="datatable.columns"
@@ -161,8 +161,8 @@
 
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
-import HeadingUser from "@/components/user/HeadingUser.vue";
-import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
+//import HeadingUser from "@/components/user/HeadingUser.vue";
+//import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
 import SelectRowAprobar from "@/components/datatables/SelectRowAprobar.vue";
 import { mapActions, mapState } from "vuex";
@@ -171,9 +171,7 @@ import serverConfig from "../../services/config";
 export default {
   name: "tipsreporthistory",
   components: {
-    MainBarMenuV2,
-    //TemplateLetter,
-    HeadingUser,    
+
   },
   data() {
     return {

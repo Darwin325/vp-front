@@ -1,12 +1,12 @@
 <template>
    <div id="novelties" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row-center">
           <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
             <b-tabs content-class="mt-3">
-                <b-tab title="Novedades"><p>aqui se pone el view Gustavo</p></b-tab>
+                <b-tab title="Novedades"><p><Tipspayrollnews/></p></b-tab>
                 <b-tab title="Entrenamientos"><Training/></b-tab>
             </b-tabs>
           </div>
@@ -17,15 +17,17 @@
 </template>
 
 <script>
-import MainBarMenu from "../../components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
+import Tipspayrollnews from "../novelties/tipspayrollnews.vue";
 import Training from "../payRollNews/training.vue";
 export default {
     name: "novelties",
     components: {
-    MainBarMenu,
+    MainBarMenuV2,
     HeadingUser,
-    Training
+    Training,
+    Tipspayrollnews
   },
 }
 </script>
