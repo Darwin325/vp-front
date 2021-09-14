@@ -201,7 +201,7 @@ export default {
         }
     },
     beforeMount() {
-        this.loadRows()
+        this.getPointsSales()
     },
     computed: {
     ...mapState("modPlatformSettings", [
@@ -229,6 +229,27 @@ export default {
       'actUpdatePointSale',
       'actDeletePointSale'
       ]),
+
+        getPointsSales(){
+            let page = [];
+            page = {
+                    'page':this.datatable.page,
+                    };
+
+            this.actPointsSales(page).then(() => {
+                 if(this.lineDeals.data){
+                     this.pointsSales.data.data.forEach(x => {
+                     this.datatable.rows.push({
+                            id:x.id,
+                            code: x.code,
+                            name: x.name,
+                            line_deal_name: x.line_deal_name
+                         })  
+                     })
+                 }      
+            })
+            this.loadRows()
+        },
 
         create(){
             this.nameLN = ''
@@ -345,24 +366,6 @@ export default {
                         headerClass: "theading",
                     }
                 ];
-
-            let page = [];
-            page = {
-                    'page':this.datatable.page,
-                    };
-
-            this.actPointsSales(page).then(() => {
-                 if(this.lineDeals.data){
-                     this.pointsSales.data.data.forEach(x => {
-                     this.datatable.rows.push({
-                            id:x.id,
-                            code: x.code,
-                            name: x.name,
-                            line_deal_name: x.line_deal_name
-                         })  
-                     })
-                 }      
-            })
         },
         editPointsSales(row){
             this.nameLN = ''
@@ -455,9 +458,19 @@ export default {
                     };
 
             //alert(JSON.stringify(data));
-            this.actScenarios(data2).then(() =>{
-                    this.loadRows()
-                })
+            this.actPointsSales(data2).then(() =>{
+                if(this.lineDeals.data){
+                     this.pointsSales.data.data.forEach(x => {
+                     this.datatable.rows.push({
+                            id:x.id,
+                            code: x.code,
+                            name: x.name,
+                            line_deal_name: x.line_deal_name
+                         })  
+                     })
+                 }      
+            })
+            this.loadRows()
             },
 
 
@@ -467,6 +480,12 @@ export default {
 </script>
 <style lang="scss">
 #pointsSales{
+    select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
     .table-views{
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
         border-radius: 8px;
@@ -503,11 +522,6 @@ export default {
         }
     }
 }
-select.custom-select{
-            padding: 10px 10px;
-            font-size: 15px;
-            height: 50px;
-            border-radius: 10px;
-        }
+
 
 </style>

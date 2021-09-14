@@ -1445,4 +1445,11 @@ getTrainingInfoById: async (id) => {
 return await AxiosPermisos.get(uri.getTrainingInfo + '/' + id, true, 'v2'); 
 },
 
+/**
+   * Consulta los entrenamientos por ID
+  */
+ saveTrainingInfo: async (data) => {
+  return await AxiosPermisos.put(uri.getTrainingInfo + '/' + data.id, true, data , 'v2'); 
+  },
+
 }

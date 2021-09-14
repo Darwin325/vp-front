@@ -84,7 +84,7 @@
         <!-- Modal de Inicio -->
         
         <b-modal id="modal-points" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                 <h3 class="pt-5 font-weight-bold">{{type.name}} - {{modal.name}}</h3>
                 <input v-model="modal.points" type="number" class="form-control mt-3 input-vp2" placeholder="Puntaje">
                 <button class="regular mt-3" @click="$bvModal.hide('modal-points')">Cancelar</button>
@@ -95,7 +95,7 @@
         <!-- Modal de Confirmación -->
         
         <b-modal id="modal-points2" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Puntaje?</h3>
                 <p class="pt-5 mb-2">{{type.name}} - {{modal.name}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Puntaje: </span>{{modal.points}}</p>
@@ -107,7 +107,7 @@
             <!-- MODAL EXITOSO  -->
 
          <b-modal id="modal-success" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                  <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
                 <p class="pt-5">{{message.message}}</p>
@@ -118,7 +118,7 @@
         <!-- MODAL FALLIDO -->
 
         <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                  <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
                 <p class="pt-5">{{error.message}}</p>
@@ -129,7 +129,7 @@
         <!-- Modal Historial -->
         
         <b-modal size='xl' id="modification-history" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                 <h3 class="font-weight-bold">
                     <img class="centerImg1 mr-3" src="@/assets/images/icons/blue-eye.svg" width="33px">Historial de modificaciones realizadas
                 </h3>
@@ -502,6 +502,12 @@ export default {
 
 <style lang="scss">
 #updatePoints{
+    .custom-select{
+        padding: 10px 10px;
+        font-size: 15px;
+        height: 50px;
+        border-radius: 10px;
+    }
     .choose{
         color:#454545;
         font-family: Open Sans;
@@ -643,7 +649,7 @@ export default {
         }
     }
     }
-.modal-content{
+.modal-content .modal-vp2{
     .modal-header{
         border: none;
     }
@@ -706,7 +712,7 @@ export default {
         thead tr{
             background-color: #EEF2FA;
             border-radius: 10px;
-            text-align: left;
+            font-size: 14px;
         }
         .theading{
             padding: 15px 15px;

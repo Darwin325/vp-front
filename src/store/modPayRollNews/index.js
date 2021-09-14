@@ -4,6 +4,7 @@ export default {
     namespaced: true,
     state: {
         loading: false,
+        loading2: false,
         error:{},
         message:{},
         trainingInfo:{},
@@ -14,6 +15,9 @@ export default {
         setLoading: (state, loading) => {
             state.loading = loading;
         },
+        setLoading2: (state, loading2) => {
+          state.loading2 = loading2;
+      },
         setError:(state, error) => {
             state.error.message = error  
         },
@@ -54,15 +58,15 @@ export default {
         }
       },
 
-      //Consulta los cargos asociados al escenario 
+      //Consulta los cargos asociados al escenario  saveTrainingInfo
 
       actGetTrainingInfoById: async ({
         commit
       },id) => {
         try {
-          commit('setLoading', true);
+          commit('setLoading2', true);
           let response = await ApiPermisos.getTrainingInfoById(id);
-          commit('setLoading', false);
+          commit('setLoading2', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -71,7 +75,30 @@ export default {
             commit('setTrainigInfoById', response);
           }
         } catch (error) {
-          commit('setLoading', false);
+          commit('setLoading2', false);
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Consulta los cargos asociados al escenario  
+
+      actSaveTrainingInfo: async ({
+        commit
+      },data) => {
+        try {
+          commit('setLodataing2', true);
+          let response = await ApiPermisos.saveTrainingInfo(data);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          commit('setLoading2', false);
           let error2 = error.response
           commit('setError', error2.data.message);
         }
