@@ -1276,16 +1276,35 @@ export default {
     }, file) => {
       try {
         commit('setLoading2', true);
-        let response = await ApiPermisos.saveFileEmployee(file);
-        commit('setLoading2', false);
-        if (response.error) {
-            commit('setError', response.error.trace.message[0]);
-            return response.error;
-        }
-        else{
-          commit('setMessage', response);
-          return response;
-        }
+        await ApiPermisos.saveFileEmployee(file).then(response => {
+
+            if (response.message === undefined) {
+
+                /* get errors excel */
+                let blob = new Blob([response], {type: "application/ vnd.openxmlformats - officedocument.spreadsheetml.sheet ; charset = UTF-8 "}); // set the file type for blob, taking. Xlsx as an example
+                let url =  window.URL.createObjectURL (blob); // create a temporary URL to point to the blob object
+                let a = document.createElement("a");
+                a.href = url;
+                a.setAttribute('download', 'test.csv');
+                a.click();
+
+                //Release the temporary object URL
+                window.URL.revokeObjectURL(url);
+
+                commit('setLoading2', false);
+                commit('setError', 'Su archivo tiene errores, se verán reflejados en el anexo descargado.');
+            } else {
+                commit('setLoading2', false);
+                commit('setMessage', response);
+                return response;
+            }
+
+        }).catch(error => {
+            commit('setLoading2', false);
+            let error2 = error.response
+            commit('setError', error2.data.message);
+        });
+
       } catch (error) {
         commit('setLoading2', false);
         let error2 = error.response
