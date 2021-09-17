@@ -1269,21 +1269,22 @@ export default {
       
     },
 
-    //Consulta los cargos asociados al escenario
+    //Consulta los cargos asociados al escenario 
 
-    actGetModificationHistory: async ({
+    actSaveFileEmployee: async ({
       commit
-    },page) => {
+    }, file) => {
       try {
         commit('setLoading2', true);
-        let response = await ApiPermisos.getModificationHistory(page);
+        let response = await ApiPermisos.saveFileEmployee(file);
         commit('setLoading2', false);
         if (response.error) {
             commit('setError', response.error.trace.message[0]);
             return response.error;
         }
         else{
-          commit('setModificationHistory', response);
+          commit('setMessage', response);
+          return response;
         }
       } catch (error) {
         commit('setLoading2', false);

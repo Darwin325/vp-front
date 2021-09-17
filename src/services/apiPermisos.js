@@ -155,6 +155,9 @@ const uri = {
   getEmployee:'/propinas/employees',
   getLists:'/propinas/employees/lists',
   getCustomList:'/propinas/employees/custom-lists',
+  generateExcelWorkers:'/propinas/bulk-load/download-template',
+
+  saveFileEmployee:'/propinas/bulk-load/upload',
 
   //////////// PERFIL DE NOMINA ///// PUNTAJES
 
@@ -1450,6 +1453,20 @@ return await AxiosPermisos.get(uri.getTrainingInfo + '/' + id, true, 'v2');
   */
  saveTrainingInfo: async (data) => {
   return await AxiosPermisos.put(uri.getTrainingInfo + '/' + data.id, true, data , 'v2'); 
+  },
+
+/**
+   * Genera la plantilla de para la creación de empleados
+  */
+ generateExcelWorkers: async () => {
+  return await AxiosPermisos.get(uri.generateExcelWorkers, true, 'v2'); 
+  },
+
+  /**
+   * Carga el archivo de empleados
+  */
+  saveFileEmployee: async (data) => {
+  return await AxiosPermisos.post(uri.saveFileEmployee, true, data , 'v2'); 
   },
 
 }
