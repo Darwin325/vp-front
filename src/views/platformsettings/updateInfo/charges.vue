@@ -130,16 +130,16 @@
         </div>
     </div>
     <div class="row">
-        <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-md-8 col-sm-12 table-views">
+        <div class="col-md-8 col-sm-12 table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Cargos</p>
               </div>
               <div class="px-3">
-              <input v-model="filter" @keyup="getCharges()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
+              <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
               </div>
-              <div class="px-3 table-responsive">
+              <div class="mt-5" v-if="loading" id="loader"></div>
+              <div v-else class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -179,6 +179,7 @@ export default {
     components: { Pagination, SelectSettings },
     data() {
         return {
+            runTime:'',
             selectedch: {name:'default',pro_line_deals:null,categoria_padre_id:0},
             optionsch:[{ value: {name:'default',pro_line_deals:null,categoria_padre_id:0}, text: 'Asigna una categoria' }],
             selectedZ: {name:'default',id:null},
@@ -233,6 +234,14 @@ export default {
       'actUpdateCharge',
       'actDeleteCharge'
       ]),
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyng(){
+            this.runTime = setTimeout(() => {
+                      this.getCharges()
+            }, 1500);   
+        },
         create(){
             this.training = null,
             this.nameLN = ''

@@ -130,16 +130,16 @@
     </div>
     </div>
     <div class="row">
-        <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-md-8 col-sm-12 table-views">
+        <div class="col-md-8 col-sm-12 table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Puntos de Venta</p>
               </div>
               <div class="px-3">
-              <input v-model="filter" @keyup="getFilterDp()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Punto de Venta">
+              <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Punto de Venta">
               </div>
-              <div class="px-3 table-responsive">
+              <div class="mt-5" v-if="loading" id="loader"></div>
+              <div v-else class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -229,6 +229,15 @@ export default {
       'actUpdatePointSale',
       'actDeletePointSale'
       ]),
+
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyng(){
+            this.runTime = setTimeout(() => {
+                      this.getFilterDp()
+            }, 1500);   
+        },
 
         getPointsSales(){
             let page = [];

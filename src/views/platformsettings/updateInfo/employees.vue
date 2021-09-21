@@ -241,17 +241,17 @@
             </b-dropdown>
         </div>
     </div>
-    <div class="mt-5" v-if="loading" id="loader"></div>
-    <div v-else class="row">
+    <div class="row">
         <div  class="col-12 table-views">
           <div>
               <div class="t-head">
                   <p>Lista de Empleados</p>
               </div>
               <div class="px-3">
-              <input v-model="filter" @keyup="getEmployees()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Empleado">
+              <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Empleado">
               </div>
-              <div class="px-3 table-responsive">
+              <div class="mt-5" v-if="loading" id="loader"></div>
+              <div v-else class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -331,6 +331,7 @@ export default {
                 columns: [],
                 rows: [],
             },
+            runTime:'',
         }
     },
     beforeMount() {
@@ -375,6 +376,15 @@ export default {
       'actGenerateExcelWorkers',
       'actSaveFileEmployee'
       ]),
+
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyng(){
+            this.runTime = setTimeout(() => {
+                      this.getEmployees()
+            }, 1500);   
+        },
         resetValues(){
             this.selectedCA= {name:'default',id:null,categoria_padre_id:0},
             this.selectedDT= {id:null,name:null}

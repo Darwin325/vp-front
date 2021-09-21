@@ -108,7 +108,7 @@
                   <p>Lista de Bancos</p>
               </div>
               <div class="px-3">
-              <input v-model="filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Banco" @keyup="$event.stopImmediatePropagation(),getFilterDp()">
+              <input v-model="filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Banco" @keydown="startTipyng()" @keyup="finishTipyng()">
               </div>
               <div class="mt-5" v-if="loading" id="loader"></div>
               <div v-else class="px-3 table-responsive">
@@ -150,6 +150,7 @@ export default {
     components: { Pagination,SelectSettings },
     data() {
         return {
+            runtime:'',
             selectedlb:{id:0,name:'default'},
             optionslb:[{ value: {id:0,name:'default'}, text: 'Asigna una categoria' }],
             code:'',
@@ -211,6 +212,15 @@ export default {
       'actActBank',
       'actDelBank'
       ]),
+
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyng(){
+            this.runTime = setTimeout(() => {
+                      this.getFilterDp()
+            }, 1500);   
+        },
 
         create(){
             this.nameLN = ''

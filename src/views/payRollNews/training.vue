@@ -11,7 +11,7 @@
                 <b-collapse id="filtro" class="col-12 mt-4 py-5 filter">
                     <div class="col-xl-6 col-sm-10 my-3">
                         <h3>Busqueda:</h3>
-                        <input v-model="filter" @keyup="finishTipyng()" type="text" class="form-control my-3 input-vp2" placeholder="Busqueda por Nombre o punto de venta">
+                        <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text" class="form-control my-3 input-vp2" placeholder="Busqueda por Nombre o punto de venta">
                     </div>
                     <div class="col-xl-8 col-sm-10">
                         <h3>Estado de novedad:</h3>
@@ -237,7 +237,7 @@ export default {
     },
     data() {
         return {
-            time:0,
+            runtime:'',
             filter:'',
             filterSelected:[],
             serverPath: serverConfig.permisosURL,
@@ -295,12 +295,13 @@ export default {
         'actSaveTrainingInfo'
         
         ]),
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
         finishTipyng(){
-                this.time = 0;
-                setTimeout(() => {
-                    this.time += 1
-                    console.log(this.time);
-                }, 2000);
+            this.runTime = setTimeout(() => {
+                      this.loadRows()
+            }, 1500);   
         },
         loadRows(page = 1){
             let data2 = [];
