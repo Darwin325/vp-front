@@ -39,10 +39,10 @@ export default {
 
     actGetTrainingInfo: async ({
         commit
-      },page) => {
+      },data) => {
         try {
           commit('setLoading', true);
-          let response = await ApiPermisos.getTrainingInfo(page);
+          let response = await ApiPermisos.getTrainingInfo(data);
           commit('setLoading', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);

@@ -137,9 +137,9 @@
                   <p>Lista de Cargos</p>
               </div>
               <div class="px-3">
-              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
+              <input v-model="filter" @keyup="getCharges()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
               </div>
-              <div class="mx-3 table-responsive">
+              <div class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -190,9 +190,9 @@ export default {
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
+            filter: "",
             datatable: {
                 total: 18,
-                filter: "",
                 perPage: 9,
                 last_page: 2,
                 page: 1,
@@ -327,7 +327,6 @@ export default {
             this.actServices().then(() => {
                 let line_deals = []
                 let support_bags = []
-                console.log(this.services)
                 this.services.line_deal.forEach(x => {
                     line_deals.push({
                             value: {
@@ -359,10 +358,14 @@ export default {
 
             let page = {};
             if(x){
-                page = x
+                page = {
+                    'page': x,
+                    'filter':this.filter
+                    };
             }else{
                 page = {
                     'page':this.datatable.page,
+                    'filter':this.filter
                     };
             }
 

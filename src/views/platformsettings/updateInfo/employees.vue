@@ -166,7 +166,6 @@
                 <p v-if="selectedCH.training" class="mb-5"><span class="text-uppercase" style="color: #ff6700;">Empleado en entrenamiento</span></p>
                 <p style="font-size:16px;"><span class="font-weight-bold">{{selectedDT.name}}: </span>{{numberDT}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Tipo de Contrato: </span>{{selectedCT.name}}</p>
-                <p style="font-size:16px;"><span class="font-weight-bold">{{selectedDT.name}}: </span>{{numberDT}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Correo: </span>{{email}}</p>
                 <p v-if="numberSH !== ''" style="font-size:16px;"><span class="font-weight-bold">Sharp ID: </span>{{numberSH}}</p>
                 <p  style="font-size:16px;"><span class="font-weight-bold">Categoria: </span>{{selectedCA.name}}</p>
@@ -250,7 +249,7 @@
                   <p>Lista de Empleados</p>
               </div>
               <div class="px-3">
-              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Empleado">
+              <input v-model="filter" @keyup="getEmployees()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Empleado">
               </div>
               <div class="px-3 table-responsive">
                 <datatable
@@ -323,9 +322,9 @@ export default {
             numberSH:'',
             numberBA:'',
             modalCreateNew:'',
+            filter: "",
             datatable: {
                 total: 18,
-                filter: "",
                 perPage: 9,
                 last_page: 2,
                 page: 1,
@@ -541,16 +540,20 @@ export default {
 
         },
         getEmployees(x){
-            let page = {};
+            let data = {};
             if(x){
-                page = x
+                data = {
+                    'page':x,
+                    'filter': this.filter
+                }
             }else{
-                page = {
+                data = {
                     'page':this.datatable.page,
-                    };
+                    'filter': this.filter
+                }
             }
 
-            this.actGetEmployees(page).then(() => {
+            this.actGetEmployees(data).then(() => {
                 this.loadRows()  
                 this.employees.data.data.forEach(x=>{
                     this.datatable.rows.push({

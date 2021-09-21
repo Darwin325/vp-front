@@ -418,9 +418,9 @@ export default {
 
     actCharges: async ({
         commit
-      }, page) => {
+      }, data) => {
           commit('setLoading', true);
-          let response = await ApiPermisos.getCharges(page);
+          let response = await ApiPermisos.getCharges(data);
           if (response.error) {
             commit('setError', response.error);
             return response.error;
@@ -561,9 +561,9 @@ export default {
 
     actPointsSales: async ({
         commit
-      }, page) => {
+      }, data) => {
           commit('setLoading', true);
-          let response = await ApiPermisos.getPointsSales(page);
+          let response = await ApiPermisos.getPointsSales(data);
           if (response.error) {
             commit('setError', response.error);
             return response.error;
@@ -744,7 +744,7 @@ export default {
        }
     },
 
-    //Trae las categorias por ID de lsa opciones de los select general
+    //Trae las categorias por ID de las opciones de los select general
     actSelectOptions: async ({
       commit
     }, data) => {
@@ -944,10 +944,10 @@ export default {
 
     actGetEmployees: async ({
       commit
-    },page) => {
+    },data) => {
       try {
         commit('setLoading', true);
-        let response = await ApiPermisos.getEmployees(page);
+        let response = await ApiPermisos.getEmployees(data);
         commit('setLoading', false);
         if (response.error) {
             commit('setError', response.error.trace.message[0]);
@@ -1285,7 +1285,7 @@ export default {
                 let url =  window.URL.createObjectURL (blob); // create a temporary URL to point to the blob object
                 let a = document.createElement("a");
                 a.href = url;
-                a.setAttribute('download', 'test.csv');
+                a.setAttribute('download', 'errores-carga-masiva.csv');
                 a.click();
 
                 //Release the temporary object URL

@@ -726,12 +726,15 @@ export default {
 
   /**
    * 
-   * Obtener opticiones para varios select dependendiendo si ID
+   * Obtener opciones para varios select dependendiendo si ID
   */
    getSelectById: async (data) => {
     let params = '?'
     if(data.page){
       params += 'page='+data.page+'&';
+    }
+    if(data.filter){
+      params += 'search='+data.filter+'&';
     }
     return await AxiosPermisos.get(uri.getSelectionsData + '/' + data.type_list_id + params, true, 'v2'); 
   },
@@ -1031,6 +1034,9 @@ return await AxiosPermisos.get(uri.getScenarioByLd + '/' + id, true, 'v2');
   */
  getCharges: async (page) => {
   let params = '?'
+  if(page.filter){
+    params += 'search='+page.filter+'&';
+  }
 if(page.page){
   params += 'page='+page.page+'&';
 }
@@ -1102,6 +1108,9 @@ return await AxiosPermisos.delete(uri.getCharge + '/' + id, true, 'v2');
   */
  getPointsSales: async (page) => {
   let params = '?'
+  if(page.filter){
+    params += 'search='+page.filter+'&';
+  }
 if(page.page){
   params += 'page='+page.page+'&';
 }
@@ -1262,6 +1271,9 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
   */
     getEmployees: async (page) => {
     let params = '?'
+    if(page.filter){
+      params += 'search='+page.filter+'&';
+    }
     if(page.page){
       params += 'page='+page.page+'&';
     }
@@ -1354,7 +1366,7 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
 
 /**
    * PERFIL NOMINA**************   PUNTAJES
-   * Consultar Información de Empleados, bolsas de apoyo y Escenarios   getTrainingInfo
+   * Consultar Información de Empleados, bolsas de apoyo y Escenarios  
   */
  getInfoLineDeal: async (id) => {
   return await AxiosPermisos.get(uri.getInfoLineDeal + '/' + id, true, 'v2'); 
@@ -1437,6 +1449,12 @@ getChargesBySupportBag: async (id) => {
   let params = '?'
   if(page.page){
     params += 'page='+page.page+'&';
+  }
+  if(page.filter){
+    params += 'search='+page.filter+'&';
+  }
+  if(page.status !== []){
+    params += 'status='+page.status+'&';
   }
 return await AxiosPermisos.get(uri.getTrainingInfo + params, true, 'v2'); 
 },

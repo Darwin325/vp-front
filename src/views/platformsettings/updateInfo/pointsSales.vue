@@ -137,7 +137,7 @@
                   <p>Lista de Puntos de Venta</p>
               </div>
               <div class="px-3">
-              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Punto de Venta">
+              <input v-model="filter" @keyup="getFilterDp()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Punto de Venta">
               </div>
               <div class="px-3 table-responsive">
                 <datatable
@@ -189,9 +189,9 @@ export default {
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
+            filter: "",
             datatable: {
                 total: 18,
-                filter: "",
                 perPage: 9,
                 last_page: 2,
                 page: 1,
@@ -455,10 +455,12 @@ export default {
             let data2 = [];
             data2 = {
                     'page':page,
+                    'filter':this.filter,
                     };
 
             //alert(JSON.stringify(data));
             this.actPointsSales(data2).then(() =>{
+                this.datatable.rows = []
                 if(this.lineDeals.data){
                      this.pointsSales.data.data.forEach(x => {
                      this.datatable.rows.push({

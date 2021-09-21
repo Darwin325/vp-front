@@ -1,5 +1,72 @@
 <template>
     <div id="training" class="row">
+                <div class="col-12 m-0 p-0">
+                    <b-button v-b-toggle.filtro class="buttonColapse d-flex align-items-center float-right">
+                        <div class="textButtonColapse m-3 d-flex align-items-center justify-content-between">
+                            <p class="m-0 pr-2">Filtro</p>
+                            <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
+                        </div>
+                    </b-button>
+                </div>
+                <b-collapse id="filtro" class="col-12 mt-4 py-5 filter">
+                    <div class="col-xl-6 col-sm-10 my-3">
+                        <h3>Busqueda:</h3>
+                        <input v-model="filter" @keyup="finishTipyng()" type="text" class="form-control my-3 input-vp2" placeholder="Busqueda por Nombre o punto de venta">
+                    </div>
+                    <div class="col-xl-8 col-sm-10">
+                        <h3>Estado de novedad:</h3>
+                        <div class="d-flex flex-wrap">
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="approved" name="approved" value="approved">
+                                <label for="approved"> 
+                                    <span class="status mt-4" style="background-color:#EDF9F0">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Aprobado
+                                    </span>    
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="rejected" name="rejected" value="rejected">
+                                <label for="rejected"> 
+                                    <span class="status my-2" style="background-color:#FEEFEF">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/deny-red.svg" width="20px">Rechazado
+                                    </span>    
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="pending" name="pending" value="pending">
+                                <label for="pending"> 
+                                    <span class="status" style="background-color:#FFF4EC">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                                    </span>   
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="cancelled" name="cancelled" value="cancelled">
+                                <label for="cancelled"> 
+                                    <span class="status" style="background-color:#F5F5F5">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/close_gray.svg" width="20px">Cancelado
+                                    </span> 
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="training" name="training" value="training">
+                                <label for="training"> 
+                                    <span class="status" style="background-color:#FEFFC8">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/weight.svg" width="20px">Entrenando
+                                    </span> 
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="ending" name="ending" value="ending">
+                                <label for="ending"> 
+                                    <span class="status" style="background-color:#F7E7FF">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/timelapse.svg" width="20px">Finalizando
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </b-collapse>
         <div v-if="loading" class="col-12">
                 <div class="mt-5" v-if="loading" id="loader"></div>
                 </div>
@@ -7,10 +74,9 @@
                     <datatable
                     :columns="datatable.columns"
                     :data="datatable.rows"
-                    :filter="datatable.filter"
                     :per-page="datatable.perPage"
                     :page="datatable.page"
-                    class="col-12 mt-5"
+                    class="col-12 mt-2"
                     >
                     <template slot-scope="{ row, columns }">
                         <tr @click="editTraining(row.id)">
@@ -113,8 +179,8 @@
                                 ¿Estás seguro de <span class="font-weight-bold">aprobar </span>  el entrenamiento de {{employee.name}}?
                             </h3>
                         </div>
-                        <button class=" mt-3 col-4 btn btn-outline-success" @click="nextStep(nextStatus)">Sí, estoy seguro</button>
-                        <button class="regular mt23" @click="$bvModal.hide('modal-confirm')">Seguir Editando</button>
+                        <button class=" mt-3 col-lg-4 col-sm-5 btn btn-outline-success" @click="nextStep(nextStatus)">Sí, estoy seguro</button>
+                        <button class="regular mt-3" @click="$bvModal.hide('modal-confirm')">Seguir Editando</button>
                     </div>
                 </b-modal>
 
@@ -130,8 +196,8 @@
                                 </span> 
                                 el entrenamiento de {{employee.name}}?
                             </h3>
-                        <button class=" mt-3 col-4 btn btn-outline-success" @click="nextStep(cancelStatus)">Sí, estoy seguro</button>
-                        <button class="regular mt23" @click="$bvModal.hide('modal-reject')">Seguir Editando</button>
+                        <button class=" mt-3 col-lg-4 col-sm-5 btn btn-outline-success" @click="nextStep(cancelStatus)">Sí, estoy seguro</button>
+                        <button class="regular mt-3" @click="$bvModal.hide('modal-reject')">Seguir Editando</button>
                     </div>
                 </b-modal>
 
@@ -171,6 +237,9 @@ export default {
     },
     data() {
         return {
+            time:0,
+            filter:'',
+            filterSelected:[],
             serverPath: serverConfig.permisosURL,
             datatable: {
                 total: 18,
@@ -226,10 +295,19 @@ export default {
         'actSaveTrainingInfo'
         
         ]),
+        finishTipyng(){
+                this.time = 0;
+                setTimeout(() => {
+                    this.time += 1
+                    console.log(this.time);
+                }, 2000);
+        },
         loadRows(page = 1){
             let data2 = [];
             data2 = {
                     'page':page,
+                    'filter':this.filter,
+                    'status':this.filterSelected
                     };
             this.actGetTrainingInfo(data2).then(() =>{
                this.datatable.columns =  [
@@ -366,6 +444,7 @@ export default {
                     
                 ];
                 this.employee = this.training.employee
+                this.datatableInfoTraining.rows = []
                 this.datatableInfoTraining.rows.push({
                         name:this.employee.name,
                         cc: this.employee.cc,
@@ -510,6 +589,35 @@ export default {
 
 <style lang="scss">
 #training{
+    .filter{
+        border: solid rgb(207, 207, 207) 1px;
+        border-radius: 10px;
+        background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+        background-repeat: no-repeat;
+        background-position: right bottom;
+        background-size: 20%;
+        h3{
+            font-weight: 600;
+            color:#1C6776;
+        }
+    }
+    .input-vp2{
+        padding: 10px 10px;
+        font-size: 15px;
+        height: 50px;
+        border-radius: 10px;
+
+    }
+    .custom-checkbox{
+        margin: 15px 0; 
+    }
+    .buttonColapse{
+        background: rgba(38, 152, 135, 0.14);
+        border: 2px solid #269887;
+        color:#269887;
+        font-size: 12px;
+        border-radius: 100px;
+    }
     select.custom-select{
             padding: 10px 10px;
             font-size: 15px;
