@@ -18,13 +18,13 @@
             </div>
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
-                <div class="col-md-6 pt-4">
+                <!--<div class="col-md-6 pt-4">
                   <b-form-select v-model="selected" :options="options">
                     <template #first>
                       <b-form-select-option :value="null" disabled>- Por favor seleccione un punto de venta -</b-form-select-option>
                     </template>
                   </b-form-select>
-                </div>
+                </div>-->
                 <div class="col-md-6">
                   <div class="input-group text-buscar mt-4 mb-4">
                     <input 

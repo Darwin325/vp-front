@@ -17,12 +17,7 @@
               <h4>Selecciona la línea de negocio que quieres consultar</h4>
             </div>
             <div class="col-md-12 mb-4 mt-4">
-              <div>
-                <b-button variant="outline-success" pill href="reporttipspubbbc" class="ml-3">PUB BBC</b-button>
-                <b-button variant="outline-success" pill href="reporttipsbodegasbbc" class="ml-3">Bodegas BBC</b-button>
-                <b-button variant="outline-success" pill href="reporttipsfriteartoisdetail" class="ml-3">Frites Artois</b-button>
-                <b-button variant="outline-success" pill href="reporttipsvistacoronadetail" class="ml-3">Vista Corona</b-button>
-              </div>
+              <Businessline />
             </div>
             <div class="col-4 mt-4">
               <div class="card">
@@ -113,7 +108,7 @@
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-//import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
+import Businessline from "@/components/businessline/businessline.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
@@ -122,7 +117,8 @@ export default {
   components: {
     MainBarMenuV2,
     //TemplateLetter,
-    HeadingUser,    
+    HeadingUser,
+    Businessline
   },
   data() {
     return {

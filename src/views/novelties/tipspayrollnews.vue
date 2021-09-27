@@ -142,14 +142,32 @@
                 </div>
               </template>
               
-              <template #modal-footer="{ ok }" class="text-center">
+              <template #modal-footer="{ }" class="text-center">
                 <div class="col-12 text-center">
                   <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
                     Confirmar novedad
                   </b-button>
                 </div>
               </template>
-            </b-modal>
+        </b-modal>
+
+        <b-modal id="modal-confirm" size="ls" centered>
+          <template>
+            <div class="col-12 text-center mb-4">
+              <h1 style="font-size:100px; color:#0C9E42"><span class="icon icon-checkmark"></span></h1>
+              <b>¡El reporte de Novedad de Nómina ha sido cerrado exitosamente!</b>
+            </div>
+          </template>
+          
+          <template #modal-footer="{ }" class="text-center">
+            <div class="col-12 text-center">
+              <b-button pill class="text-center" size="lg" variant="success" @click="okconfirm()">
+                Entendido
+              </b-button>
+            </div>
+          </template>
+        </b-modal>
+
         </div>
       <!-- .layout-content -->
       </div>
@@ -392,6 +410,15 @@ export default {
 
     verRegistro(row){
       this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
+    },
+
+    okconfirm(){
+      this.$bvModal.hide('modal-confirm');
+    },
+
+    ok(){
+      this.$bvModal.hide('modal-scoped');
+      this.$bvModal.show('modal-confirm');
     },
 
     selectRow(row){
