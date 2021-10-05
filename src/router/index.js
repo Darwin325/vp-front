@@ -111,6 +111,14 @@ import Test from '../views/test.vue'
  */
  import tipshiftReport from '../views/tipshiftReport/tipshiftReport.vue'
 
+
+/**
+ * tipsemployee
+ */
+ import tipsemployee from '../views/tipsemployee/tipsemployee.vue'
+
+
+
  /**
  * tipsreporthistory
  */
@@ -455,6 +463,14 @@ const routes = [
     name: 'tipsreporthistory_item',
     component: tipsreporthistorydetail
   },
+  /** TipsEmployee
+  */
+     {
+      path: '/tipsemployee',
+      name: 'tipsemployee',
+      component: tipsemployee
+    },
+  /**
   /**
   * Platform Setting
   */
