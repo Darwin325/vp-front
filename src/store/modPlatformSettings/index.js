@@ -1176,7 +1176,7 @@ export default {
     }
   },
 
-  //Consulta si la bolsa de apoyo tiene puntaje diferenciado por Punto de venta, en la linea de Negocio getChargesBySupportBag
+  //Consulta si la bolsa de apoyo tiene puntaje diferenciado por Punto de venta, en la linea de Negocio
 
   actGetInfoBySupportBag: async ({
     commit
@@ -1260,6 +1260,30 @@ export default {
         }
         else{
           commit('setMessage', response);
+          return response;
+        }
+      } catch (error) {
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+      
+    },
+
+    //Trae el historial de puntajes
+
+    actGetModificationHistory: async ({
+      commit
+    }, data) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getModificationHistory(data);
+        commit('setLoading', false);
+        if (response.error) {
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
+        }
+        else{
+          commit('setModificationHistory', response);
           return response;
         }
       } catch (error) {

@@ -43,30 +43,32 @@
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
               </div>
               <p v-if="contentTableEmployees.charges.length == 0" class="choose ml-4">No hay cargos asignados a esta bolsa de apoyo</p>
-              <div v-for="category in contentTableEmployees.charges" :key="category.id">
-                  <b-button v-b-toggle="category.name_category" class="col-12 buttonColapse d-flex align-items-center">
-                      <div class="textButtonColapse col-3 d-flex align-items-center justify-content-between">
-                        <p class="m-0 pr-2">{{category.name_category}}</p>
-                        <img class="centerImg1 arrow" src="@/assets/images/icons/keyboard_arrow.svg" width="15px">
-                      </div>
-                      <div class="restOfButton col-9"></div>
-                </b-button>
-                <b-collapse visible :id="category.name_category">
-                        <div v-for="charge in category.charges" :key="charge.id">
-                            <div class="charge d-flex align-items-center justify-content-between" @click="openModals(charge)">
-                                <p>{{charge.name}}</p> 
-                                <span v-if="charge.points == 0" class="icon-plus"></span>
-                                <div v-else class="d-flex align-items-center">
-                                    <p class="m-0 pr-2 points">{{charge.points}}</p><img class="centerImg1" src="@/assets/images/icons/check_circle_24px.svg" width="15px">
-                                </div>
+              <div data-spy="scroll" class="info-container">
+                  <div v-for="category in contentTableEmployees.charges" :key="category.id">
+                        <b-button v-b-toggle="category.name_category" class="col-12 buttonColapse d-flex align-items-center">
+                            <div class="textButtonColapse col-3 d-flex align-items-center justify-content-between">
+                                <p class="m-0 pr-2">{{category.name_category}}</p>
+                                <img class="centerImg1 arrow" src="@/assets/images/icons/keyboard_arrow.svg" width="15px">
                             </div>
-                        </div>
-                </b-collapse>
+                            <div class="restOfButton col-9"></div>
+                        </b-button>
+                        <b-collapse visible :id="category.name_category">
+                                <div v-for="charge in category.charges" :key="charge.id">
+                                    <div class="charge d-flex align-items-center justify-content-between" @click="openModals(charge)">
+                                        <p>{{charge.name}}</p> 
+                                        <span v-if="charge.points == 0" class="icon-plus"></span>
+                                        <div v-else class="d-flex align-items-center">
+                                            <p class="m-0 pr-2 points">{{charge.points}}</p><img class="centerImg1" src="@/assets/images/icons/check_circle_24px.svg" width="15px">
+                                        </div>
+                                    </div>
+                                </div>
+                        </b-collapse>
+                    </div>
               </div>
          </div>
 
          <!-- Tabla Bolsas de apoyo --> 
-         <div v-if="checkSupportBags && !loading2" class="table-responsive col-md-7 col-sm-12 table-views">
+         <div data-spy="scroll" v-if="checkSupportBags && !loading2" class="table-responsive col-md-7 col-sm-12 table-views">
               <div class="t-head">
                   <p>Bolsa de apoyo - {{supportBag2.name}}</p>
               </div>
@@ -557,8 +559,10 @@ export default {
         border: none;
         color: #269887;
         }
+    .info-container{
+        height: 450px;
+    }
     .table-views{
-        height: fit-content;
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
         border-radius: 8px;
         padding: 0;
@@ -701,7 +705,7 @@ export default {
             animation: spin 2s linear infinite;
         }
     .table-views{
-        height: fit-content;
+        height: 400px;
         border-radius: 8px;
         padding: 0;
         .t-head{

@@ -16,6 +16,7 @@ import modTipshiftReportHistory from './modTipshiftReportHistory/index'
 import modPlatformSettings from './modPlatformSettings/index'
 import modPayRollNews from './modPayRollNews/index'
 import modTipshiftPointSale from './modTipshiftPointSale/index'
+import modOhAnalyst from './modOhAnalyst/index'
 
 
 Vue.use(Vuex)
@@ -37,6 +38,7 @@ export default new Vuex.Store({
     modPlatformSettings: modPlatformSettings,
     modPayRollNews: modPayRollNews,
     modTipshiftPointSale: modTipshiftPointSale,
+    modOhAnalyst: modOhAnalyst,
   }
 })
 
