@@ -333,12 +333,6 @@ export default {
                         headerClass: "theading",
                     },
                     {
-                        label: "Origen de la incapacidad",
-                        field: "originIncapacity",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
                         label: "Emisor",
                         field: "emisor",
                         align: "left",
@@ -365,7 +359,6 @@ export default {
                endDate:'12/02/28',
                days:15,
                type:x.type_absence,
-               originIncapacity:'Inicial',
                emisor:x.transmitter,
                dx:15223,
                certificate:x.status
@@ -474,7 +467,7 @@ export default {
         }
         this.actSaveAbsenteeism(data).then(() => {
 
-            
+
             if(this.error.message){
                 this.$root.$emit('bv::hide::modal','modal-confirm')
                 this.$root.$emit('bv::show::modal','modal-fail')
