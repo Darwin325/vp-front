@@ -882,7 +882,7 @@ export default {
     if(page == undefined){
       params = ''
     }else if(page.page){
-        params = 'list/?'
+        params = 'list?'
         params += 'page='+page.page+'&';
     }else if(page.filter){
       params = page.filter

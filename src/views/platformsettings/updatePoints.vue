@@ -72,6 +72,7 @@
               <div class="t-head">
                   <p>Bolsa de apoyo - {{supportBag2.name}}</p>
               </div>
+             <div data-spy="scroll" class="info-container"> 
               <div v-for="item in contentTableSB" :key="item.id">
                     <div class="charge d-flex align-items-center justify-content-between" @click="openModals(item)">
                         <p>{{item.name}}</p> 
@@ -81,6 +82,7 @@
                         </div>
                     </div>
               </div>
+             </div>
          </div>
  </div> 
         <!-- Modal de Inicio -->
