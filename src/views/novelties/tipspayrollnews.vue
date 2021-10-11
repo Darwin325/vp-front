@@ -212,28 +212,28 @@ export default {
       datatable: {
         data: [
           {
-            pdv: 'BBC - Pub Cedritos', tiponovedad: 'Reemplazo', estado: false
+            fecha: '2021-09-27', pdv: 'BBC - Pub Cedritos', tiponovedad: 'Reemplazo', estado: false
           },
           {
-            pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
           },
           {
-            pdv: 'BBC - Pub Belaire', tiponovedad: 'Reemplazo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Belaire', tiponovedad: 'Reemplazo', estado: true
           },
           {
-            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
           },
           {
-            pdv: 'BBC - Pub Colina', tiponovedad: 'Reemplazo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Colina', tiponovedad: 'Reemplazo', estado: true
           },
           {
-            pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
           },
           {
-            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
           },
           {
-            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Reemplazo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Calle 85', tiponovedad: 'Reemplazo', estado: true
           }
           
         ],
@@ -243,6 +243,12 @@ export default {
         last_page: 2,
         page: 1,
         columns: [
+          {
+            label: "Fecha",
+            field: "fecha",
+            align: "left",
+            headerClass: "text-left",
+          },
           {
             label: "Puntos de venta",
             field: "pdv",

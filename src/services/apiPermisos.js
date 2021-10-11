@@ -171,6 +171,8 @@ const uri = {
 
   getModificationHistory:'/propinas/percentage-adjustment/modification-history',
 
+  getTipsGeneral:'/propinas/report/reportGeneralTips',
+
 
    //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
 
@@ -1425,6 +1427,13 @@ getChargesBySupportBag: async (id) => {
     }
   return await AxiosPermisos.get(uri.getModificationHistory + params, true, 'v2'); 
 },
+
+/**
+   * Obtener las propinas generales
+  */
+ getTipsGeneral: async () => {
+    return await AxiosPermisos.post(uri.getTipsGeneral, true, {}, 'v2'); 
+  },
 
 /**
    * PERFIL JEFE DE ZONA **************   ENTRENAMINETO 

@@ -7,7 +7,7 @@
     
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around" 
-      v-if="user.core_role_id > '10' && user.core_role_id < 17">
+      v-if="user.core_role_id > '10' && user.core_role_id < 19">
 
       <div>
         <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id != 14 && user.core_role_id != 13">
@@ -17,7 +17,7 @@
       </div>
 
       <div>
-        <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_id == 13">
+        <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_id == 18">
           <span class="icon icon-upload"></span>
           <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
         </router-link>
@@ -37,12 +37,12 @@
         </router-link>
       </div>
 
-      <div>
+      <!--<div>
         <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id == 14">
           <span class="icon icon-download"></span>
           <p class="mb-0 d-none d-lg-block">Reportes</p>
         </router-link>
-      </div>
+      </div>-->
 
       <div>
         <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_id != 14 && user.core_role_id != 13">
