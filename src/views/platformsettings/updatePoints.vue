@@ -43,33 +43,36 @@
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
               </div>
               <p v-if="contentTableEmployees.charges.length == 0" class="choose ml-4">No hay cargos asignados a esta bolsa de apoyo</p>
-              <div v-for="category in contentTableEmployees.charges" :key="category.id">
-                  <b-button v-b-toggle="category.name_category" class="col-12 buttonColapse d-flex align-items-center">
-                      <div class="textButtonColapse col-3 d-flex align-items-center justify-content-between">
-                        <p class="m-0 pr-2">{{category.name_category}}</p>
-                        <img class="centerImg1 arrow" src="@/assets/images/icons/keyboard_arrow.svg" width="15px">
-                      </div>
-                      <div class="restOfButton col-9"></div>
-                </b-button>
-                <b-collapse visible :id="category.name_category">
-                        <div v-for="charge in category.charges" :key="charge.id">
-                            <div class="charge d-flex align-items-center justify-content-between" @click="openModals(charge)">
-                                <p>{{charge.name}}</p> 
-                                <span v-if="charge.points == 0" class="icon-plus"></span>
-                                <div v-else class="d-flex align-items-center">
-                                    <p class="m-0 pr-2 points">{{charge.points}}</p><img class="centerImg1" src="@/assets/images/icons/check_circle_24px.svg" width="15px">
-                                </div>
+              <div data-spy="scroll" class="info-container">
+                  <div v-for="category in contentTableEmployees.charges" :key="category.id">
+                        <b-button v-b-toggle="category.name_category" class="col-12 buttonColapse d-flex align-items-center">
+                            <div class="textButtonColapse col-3 d-flex align-items-center justify-content-between">
+                                <p class="m-0 pr-2">{{category.name_category}}</p>
+                                <img class="centerImg1 arrow" src="@/assets/images/icons/keyboard_arrow.svg" width="15px">
                             </div>
-                        </div>
-                </b-collapse>
+                            <div class="restOfButton col-9"></div>
+                        </b-button>
+                        <b-collapse visible :id="category.name_category">
+                                <div v-for="charge in category.charges" :key="charge.id">
+                                    <div class="charge d-flex align-items-center justify-content-between" @click="openModals(charge)">
+                                        <p>{{charge.name}}</p> 
+                                        <span v-if="charge.points == 0" class="icon-plus"></span>
+                                        <div v-else class="d-flex align-items-center">
+                                            <p class="m-0 pr-2 points">{{charge.points}}</p><img class="centerImg1" src="@/assets/images/icons/check_circle_24px.svg" width="15px">
+                                        </div>
+                                    </div>
+                                </div>
+                        </b-collapse>
+                    </div>
               </div>
          </div>
 
          <!-- Tabla Bolsas de apoyo --> 
-         <div v-if="checkSupportBags && !loading2" class="table-responsive col-md-7 col-sm-12 table-views">
+         <div data-spy="scroll" v-if="checkSupportBags && !loading2" class="table-responsive col-md-7 col-sm-12 table-views">
               <div class="t-head">
                   <p>Bolsa de apoyo - {{supportBag2.name}}</p>
               </div>
+             <div data-spy="scroll" class="info-container"> 
               <div v-for="item in contentTableSB" :key="item.id">
                     <div class="charge d-flex align-items-center justify-content-between" @click="openModals(item)">
                         <p>{{item.name}}</p> 
@@ -79,12 +82,13 @@
                         </div>
                     </div>
               </div>
+             </div>
          </div>
  </div> 
         <!-- Modal de Inicio -->
         
         <b-modal id="modal-points" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                 <h3 class="pt-5 font-weight-bold">{{type.name}} - {{modal.name}}</h3>
                 <input v-model="modal.points" type="number" class="form-control mt-3 input-vp2" placeholder="Puntaje">
                 <button class="regular mt-3" @click="$bvModal.hide('modal-points')">Cancelar</button>
@@ -95,7 +99,7 @@
         <!-- Modal de Confirmación -->
         
         <b-modal id="modal-points2" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Puntaje?</h3>
                 <p class="pt-5 mb-2">{{type.name}} - {{modal.name}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Puntaje: </span>{{modal.points}}</p>
@@ -107,7 +111,7 @@
             <!-- MODAL EXITOSO  -->
 
          <b-modal id="modal-success" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                  <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
                 <p class="pt-5">{{message.message}}</p>
@@ -118,7 +122,7 @@
         <!-- MODAL FALLIDO -->
 
         <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                  <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
                 <p class="pt-5">{{error.message}}</p>
@@ -129,7 +133,7 @@
         <!-- Modal Historial -->
         
         <b-modal size='xl' id="modification-history" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                 <h3 class="font-weight-bold">
                     <img class="centerImg1 mr-3" src="@/assets/images/icons/blue-eye.svg" width="33px">Historial de modificaciones realizadas
                 </h3>
@@ -502,6 +506,12 @@ export default {
 
 <style lang="scss">
 #updatePoints{
+    .custom-select{
+        padding: 10px 10px;
+        font-size: 15px;
+        height: 50px;
+        border-radius: 10px;
+    }
     .choose{
         color:#454545;
         font-family: Open Sans;
@@ -551,8 +561,10 @@ export default {
         border: none;
         color: #269887;
         }
+    .info-container{
+        height: 450px;
+    }
     .table-views{
-        height: fit-content;
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
         border-radius: 8px;
         padding: 0;
@@ -643,7 +655,7 @@ export default {
         }
     }
     }
-.modal-content{
+.modal-content .modal-vp2{
     .modal-header{
         border: none;
     }
@@ -695,7 +707,7 @@ export default {
             animation: spin 2s linear infinite;
         }
     .table-views{
-        height: fit-content;
+        height: 400px;
         border-radius: 8px;
         padding: 0;
         .t-head{
@@ -706,7 +718,7 @@ export default {
         thead tr{
             background-color: #EEF2FA;
             border-radius: 10px;
-            text-align: left;
+            font-size: 14px;
         }
         .theading{
             padding: 15px 15px;

@@ -155,6 +155,9 @@ const uri = {
   getEmployee:'/propinas/employees',
   getLists:'/propinas/employees/lists',
   getCustomList:'/propinas/employees/custom-lists',
+  generateExcelWorkers:'/propinas/bulk-load/download-template',
+
+  saveFileEmployee:'/propinas/bulk-load/upload',
 
   //////////// PERFIL DE NOMINA ///// PUNTAJES
 
@@ -177,6 +180,21 @@ const uri = {
    //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
 
    getTrainingInfo:'/propinas/training-request',
+   
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+  //////+++++++++++ HEALTH TRACKER ++++++++++++++///// 
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+
+  //////////// OH ANALYST ////// CREACIÓN AUSENTISMO
+  
+  getEmployeesBySearch:'/health-tracker/worker-profile/searcher-employees',
+  getEmployeeInfo:'/health-tracker/worker-profile/employee',
+  getTypesAbsenteeism:'/health-tracker/absenteeism/types-absenteeism',
+  getGroupsDiagnostics:'/health-tracker/absenteeism/groups-diagnostics',
+  getDiagnostics:'/health-tracker/absenteeism/diagnostics',
+  getRiskClassification:'/health-tracker/absenteeism/risk-classification',
+  getListsAbsenteeism:'/health-tracker/absenteeism/lists',
+  saveAbsenteeism:'/health-tracker/absenteeism/store',
 
 }
 
@@ -725,12 +743,15 @@ export default {
 
   /**
    * 
-   * Obtener opticiones para varios select dependendiendo si ID
+   * Obtener opciones para varios select dependendiendo si ID
   */
    getSelectById: async (data) => {
     let params = '?'
     if(data.page){
       params += 'page='+data.page+'&';
+    }
+    if(data.filter){
+      params += 'search='+data.filter+'&';
     }
     return await AxiosPermisos.get(uri.getSelectionsData + '/' + data.type_list_id + params, true, 'v2'); 
   },
@@ -863,7 +884,7 @@ export default {
     if(page == undefined){
       params = ''
     }else if(page.page){
-        params = 'list/?'
+        params = 'list?'
         params += 'page='+page.page+'&';
     }else if(page.filter){
       params = page.filter
@@ -896,7 +917,8 @@ export default {
    uptLineDeal: async (data) => { 
     let data1 = {
       "name" : data.name,
-      "only_point_sale": data.only_point_sale
+      "only_point_sale": data.only_point_sale,
+      "by_score": data.by_score
     }
     return await AxiosPermisos.put(uri.actLineDeal + '/' + data.id, true, data1, 'v2'); 
   },
@@ -1030,6 +1052,9 @@ return await AxiosPermisos.get(uri.getScenarioByLd + '/' + id, true, 'v2');
   */
  getCharges: async (page) => {
   let params = '?'
+  if(page.filter){
+    params += 'search='+page.filter+'&';
+  }
 if(page.page){
   params += 'page='+page.page+'&';
 }
@@ -1101,6 +1126,9 @@ return await AxiosPermisos.delete(uri.getCharge + '/' + id, true, 'v2');
   */
  getPointsSales: async (page) => {
   let params = '?'
+  if(page.filter){
+    params += 'search='+page.filter+'&';
+  }
 if(page.page){
   params += 'page='+page.page+'&';
 }
@@ -1261,6 +1289,9 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
   */
     getEmployees: async (page) => {
     let params = '?'
+    if(page.filter){
+      params += 'search='+page.filter+'&';
+    }
     if(page.page){
       params += 'page='+page.page+'&';
     }
@@ -1353,7 +1384,7 @@ return await AxiosPermisos.delete(uri.delPointSale + '/' + id, true, 'v2');
 
 /**
    * PERFIL NOMINA**************   PUNTAJES
-   * Consultar Información de Empleados, bolsas de apoyo y Escenarios   getTrainingInfo
+   * Consultar Información de Empleados, bolsas de apoyo y Escenarios  
   */
  getInfoLineDeal: async (id) => {
   return await AxiosPermisos.get(uri.getInfoLineDeal + '/' + id, true, 'v2'); 
@@ -1444,7 +1475,129 @@ getChargesBySupportBag: async (id) => {
   if(page.page){
     params += 'page='+page.page+'&';
   }
+  if(page.filter){
+    params += 'search='+page.filter+'&';
+  }
+  if(page.status !== []){
+    params += 'status='+page.status+'&';
+  }
 return await AxiosPermisos.get(uri.getTrainingInfo + params, true, 'v2'); 
 },
+
+/**
+   * Consulta los entrenamientos por ID
+  */
+getTrainingInfoById: async (id) => {
+return await AxiosPermisos.get(uri.getTrainingInfo + '/' + id, true, 'v2'); 
+},
+
+/**
+   * Consulta los entrenamientos por ID
+  */
+ saveTrainingInfo: async (data) => {
+  return await AxiosPermisos.put(uri.getTrainingInfo + '/' + data.id, true, data , 'v2'); 
+  },
+
+/**
+   * Genera la plantilla de para la creación de empleados
+  */
+ generateExcelWorkers: async () => {
+  return await AxiosPermisos.get(uri.generateExcelWorkers, true, 'v2'); 
+  },
+
+  /**
+   * Carga el archivo de empleados 
+  */
+  saveFileEmployee: async (data) => {
+  return await AxiosPermisos.post(uri.saveFileEmployee, true, data , 'v2'); 
+  },
+
+
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+  //////+++++++++++ HEALTH TRACKER ++++++++++++++///// 
+  //++++++++++++++++++++++++++++++++++++++++++++++++++// 
+
+   /**
+   * Consulta los trabajadores
+  */
+
+    getEmployeesBySearch: async (search) => {
+      let params = '?'
+      if(search){
+        params += 'search='+search+'&';
+      }
+    return await AxiosPermisos.get(uri.getEmployeesBySearch + params, true, 'v2'); 
+  },
+
+  /**
+   * Obtiene la información general de cualquier empleado
+  */
+  
+  getEmployeeInfo: async (id) => {
+  return await AxiosPermisos.get(uri.getEmployeeInfo + '/'  + id, true, 'v2'); 
+  },
+
+  /**
+   * Consulta los tipos de ausentismo
+  */
+
+   getTypesAbsenteeism: async (search) => {
+    let params = '?'
+    if(search){
+      params += 'search='+search+'&';
+    }
+  return await AxiosPermisos.get(uri.getTypesAbsenteeism + params, true, 'v2'); 
+},
+
+/**
+   * Consulta los grupos de Diagnosticos 
+  */
+
+ getGroupsDiagnostics: async (search) => {
+  let params = '?'
+  if(search){
+    params += 'search='+search+'&';
+  }
+return await AxiosPermisos.get(uri.getGroupsDiagnostics + params, true, 'v2'); 
+},
+
+/**
+   * Consulta los grupos de Diagnosticos 
+  */
+
+ getDiagnostics: async (search) => {
+  let params = '?'
+  if(search.search){
+    params += 'search='+search.search+'&';
+  }
+return await AxiosPermisos.get(uri.getDiagnostics + '/'  + search.group + params, true, 'v2'); 
+},
+
+/**
+   * Consulta la Clasificación del origen del peligro o riesgo
+  */
+
+ getRiskClassification: async (search) => {
+  let params = '?'
+  if(search){
+    params += 'search='+search+'&';
+  }
+return await AxiosPermisos.get(uri.getRiskClassification + params, true, 'v2'); 
+},
+
+/**
+   * Trae las listas desplegables del formulario de Creación de ausentismos
+  */
+
+ getListsAbsenteeism: async () => {
+return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2'); 
+},
+
+/**
+   * Guarda el Ausentismo
+  */
+ saveAbsenteeism: async (data) => {
+  return await AxiosPermisos.post(uri.saveAbsenteeism, true, data , 'v2'); 
+  },
 
 }

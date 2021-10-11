@@ -130,16 +130,16 @@
         </div>
     </div>
     <div class="row">
-        <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-md-8 col-sm-12 table-views">
+        <div class="col-md-8 col-sm-12 table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Cargos</p>
               </div>
               <div class="px-3">
-              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
+              <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
               </div>
-              <div class="mx-3 table-responsive">
+              <div class="mt-5" v-if="loading" id="loader"></div>
+              <div v-else class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -179,6 +179,7 @@ export default {
     components: { Pagination, SelectSettings },
     data() {
         return {
+            runTime:'',
             selectedch: {name:'default',pro_line_deals:null,categoria_padre_id:0},
             optionsch:[{ value: {name:'default',pro_line_deals:null,categoria_padre_id:0}, text: 'Asigna una categoria' }],
             selectedZ: {name:'default',id:null},
@@ -190,9 +191,9 @@ export default {
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
+            filter: "",
             datatable: {
                 total: 18,
-                filter: "",
                 perPage: 9,
                 last_page: 2,
                 page: 1,
@@ -233,6 +234,14 @@ export default {
       'actUpdateCharge',
       'actDeleteCharge'
       ]),
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyng(){
+            this.runTime = setTimeout(() => {
+                      this.getCharges()
+            }, 1500);   
+        },
         create(){
             this.training = null,
             this.nameLN = ''
@@ -327,7 +336,6 @@ export default {
             this.actServices().then(() => {
                 let line_deals = []
                 let support_bags = []
-                console.log(this.services)
                 this.services.line_deal.forEach(x => {
                     line_deals.push({
                             value: {
@@ -359,10 +367,14 @@ export default {
 
             let page = {};
             if(x){
-                page = x
+                page = {
+                    'page': x,
+                    'filter':this.filter
+                    };
             }else{
                 page = {
                     'page':this.datatable.page,
+                    'filter':this.filter
                     };
             }
 
@@ -523,6 +535,12 @@ export default {
 </script>
 <style lang="scss">
 #charges{
+    select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
     .table-views{
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
         border-radius: 8px;
@@ -559,11 +577,5 @@ export default {
         }
     }
 }
-select.custom-select{
-            padding: 10px 10px;
-            font-size: 15px;
-            height: 50px;
-            border-radius: 10px;
-        }
 
 </style>

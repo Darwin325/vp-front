@@ -145,6 +145,9 @@ import Test from '../views/test.vue'
    import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
    import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
    import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
+   import uploadFiles from '../views/OhSpecialits/uploadFiles.vue'
+   import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
+   import employee from '../views/OhAnalyst/employee.vue'
    
    
 
@@ -529,6 +532,26 @@ const routes = [
 
   
   
+  /**
+  * +++++++++++++++++++++ HEALTH TRACKER -- VP2 ---- +++++++++++++++++++++++++++
+  */
+
+   {
+    path: '/uploadFiles',
+    name: 'uploadFiles',
+    component: uploadFiles
+  },
+
+  {
+    path: '/employee',
+    name: 'employee',
+    component: employee
+  },
+  {
+    path: '/detailAbsenteeism',
+    name: 'detailAbsenteeism',
+    component: detailAbsenteeism
+  },
 
 ]
 

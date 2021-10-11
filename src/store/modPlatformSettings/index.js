@@ -418,9 +418,9 @@ export default {
 
     actCharges: async ({
         commit
-      }, page) => {
+      }, data) => {
           commit('setLoading', true);
-          let response = await ApiPermisos.getCharges(page);
+          let response = await ApiPermisos.getCharges(data);
           if (response.error) {
             commit('setError', response.error);
             return response.error;
@@ -561,9 +561,9 @@ export default {
 
     actPointsSales: async ({
         commit
-      }, page) => {
+      }, data) => {
           commit('setLoading', true);
-          let response = await ApiPermisos.getPointsSales(page);
+          let response = await ApiPermisos.getPointsSales(data);
           if (response.error) {
             commit('setError', response.error);
             return response.error;
@@ -744,7 +744,7 @@ export default {
        }
     },
 
-    //Trae las categorias por ID de lsa opciones de los select general
+    //Trae las categorias por ID de las opciones de los select general
     actSelectOptions: async ({
       commit
     }, data) => {
@@ -944,10 +944,10 @@ export default {
 
     actGetEmployees: async ({
       commit
-    },page) => {
+    },data) => {
       try {
         commit('setLoading', true);
-        let response = await ApiPermisos.getEmployees(page);
+        let response = await ApiPermisos.getEmployees(data);
         commit('setLoading', false);
         if (response.error) {
             commit('setError', response.error.trace.message[0]);
@@ -1176,7 +1176,7 @@ export default {
     }
   },
 
-  //Consulta si la bolsa de apoyo tiene puntaje diferenciado por Punto de venta, en la linea de Negocio getChargesBySupportBag
+  //Consulta si la bolsa de apoyo tiene puntaje diferenciado por Punto de venta, en la linea de Negocio
 
   actGetInfoBySupportBag: async ({
     commit
@@ -1269,22 +1269,66 @@ export default {
       
     },
 
-    //Consulta los cargos asociados al escenario
+    //Trae el historial de puntajes
 
     actGetModificationHistory: async ({
       commit
-    },page) => {
+    }, data) => {
       try {
-        commit('setLoading2', true);
-        let response = await ApiPermisos.getModificationHistory(page);
-        commit('setLoading2', false);
+        commit('setLoading', true);
+        let response = await ApiPermisos.getModificationHistory(data);
+        commit('setLoading', false);
         if (response.error) {
-            commit('setError', response.error.trace.message[0]);
-            return response.error;
+          commit('setError', response.error.trace.message[0]);
+          return response.error;
         }
         else{
           commit('setModificationHistory', response);
+          return response;
         }
+      } catch (error) {
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+      
+    },
+
+    //Consulta los cargos asociados al escenario 
+
+    actSaveFileEmployee: async ({
+      commit
+    }, file) => {
+      try {
+        commit('setLoading2', true);
+        await ApiPermisos.saveFileEmployee(file).then(response => {
+
+            if (response.message === undefined) {
+
+                /* get errors excel */
+                let blob = new Blob([response], {type: "application/ vnd.openxmlformats - officedocument.spreadsheetml.sheet ; charset = UTF-8 "}); // set the file type for blob, taking. Xlsx as an example
+                let url =  window.URL.createObjectURL (blob); // create a temporary URL to point to the blob object
+                let a = document.createElement("a");
+                a.href = url;
+                a.setAttribute('download', 'errores-carga-masiva.csv');
+                a.click();
+
+                //Release the temporary object URL
+                window.URL.revokeObjectURL(url);
+
+                commit('setLoading2', false);
+                commit('setError', 'Su archivo tiene errores, se verán reflejados en el anexo descargado.');
+            } else {
+                commit('setLoading2', false);
+                commit('setMessage', response);
+                return response;
+            }
+
+        }).catch(error => {
+            commit('setLoading2', false);
+            let error2 = error.response
+            commit('setError', error2.data.message);
+        });
+
       } catch (error) {
         commit('setLoading2', false);
         let error2 = error.response
