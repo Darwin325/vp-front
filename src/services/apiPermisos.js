@@ -193,6 +193,7 @@ const uri = {
   getRiskClassification:'/health-tracker/absenteeism/risk-classification',
   getListsAbsenteeism:'/health-tracker/absenteeism/lists',
   saveAbsenteeism:'/health-tracker/absenteeism/store',
+  getAbsenteeism:'/health-tracker/absenteeism',
 
 }
 
@@ -1577,7 +1578,7 @@ return await AxiosPermisos.get(uri.getRiskClassification + params, true, 'v2');
 },
 
 /**
-   * Trae las listas desplegables del formulario de Creación de ausentismos
+   * Trae las listas desplegables del formulario de Creación de ausentismos 
   */
 
  getListsAbsenteeism: async () => {
@@ -1589,6 +1590,14 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
   */
  saveAbsenteeism: async (data) => {
   return await AxiosPermisos.post(uri.saveAbsenteeism, true, data , 'v2'); 
+  },
+
+  /**
+   * Trae un ausentismo por ID
+  */
+
+  getAbsenteeismHT: async (id) => {
+  return await AxiosPermisos.get(uri.getAbsenteeism + '/'  + id, true, 'v2'); 
   },
 
 }

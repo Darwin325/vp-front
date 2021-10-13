@@ -13,7 +13,8 @@ export default {
         groupsDiagnostics:[],
         diagnostics:[],
         riskClassification:[],
-        listsAbsenteeism:{}
+        listsAbsenteeism:{},
+        absenteeism:{}
     },
     getters: {},
     mutations: {
@@ -50,7 +51,10 @@ export default {
         },
         setListsAbsenteeism:(state, listsAbsenteeism) => { 
           state.listsAbsenteeism = listsAbsenteeism
-      },
+        },
+        setAbsenteeism:(state, absenteeism) => {
+          state.absenteeism = absenteeism.data
+        }
     },
     actions: {   
 
@@ -180,7 +184,7 @@ export default {
         }
       },
 
-        //Trae las listas desplegables del formulario de Creación de ausentismos   saveAbsenteeism
+        //Trae las listas desplegables del formulario de Creación de ausentismos
 
     actGetListsAbsenteeism: async ({
       commit
@@ -201,7 +205,7 @@ export default {
         commit('setError', error2.data.message);
       }
     },
-       //Guarda el Ausentismo  
+       //Guarda el Ausentismo  getAbsenteeism
 
        actSaveAbsenteeism: async ({
         commit
@@ -216,6 +220,28 @@ export default {
           }
           else{
             commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae un Ausentismo por ID
+
+      actGetAbsenteeism: async ({
+        commit
+      }, id) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.getAbsenteeismHT(id);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setAbsenteeism', response);
           }
         } catch (error) {
           let error2 = error.response

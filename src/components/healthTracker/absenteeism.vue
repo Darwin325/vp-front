@@ -14,7 +14,6 @@
                     </div>
                 </b-button>
             </div>
-
              <!-- Tabla de ausentismos -->
             <div class="mt-4 px-3 table-responsive tableAbs">
                     <datatable
@@ -25,7 +24,7 @@
                     class="col-12 mt-2"
                     >
                     <template slot-scope="{ row, columns }">
-                        <tr @click="editTraining(row.id)">
+                        <tr @click="viewAbs(row.id)">
                         <template>
                             <datatable-cell v-for="(column, j) in columns"
                             :key="j"
@@ -115,8 +114,21 @@
                                         (typeAbsence.options? diagnosticSelected == '' : false) "
                                 title="Detalle">
                                     <div class="col-8 mx-auto d-flex flex-column detail">
-                                        <!-- Selecciona mes y año -->
-                                        <input class="mt-3" type="month" v-model="dateAbs">
+                                        <!-- Selecciona fecha inicial -->
+                                        <p style="font-size:14px">Selecciona la fecha de Inicio del ausentismo</p>
+                                        <b-form-datepicker 
+                                        :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                                        v-model="reportFrom" 
+                                        class="mb-3" 
+                                        locale="es-CO"></b-form-datepicker>
+                                        <!-- Selecciona fecha final -->
+                                        <p style="font-size:14px">Selecciona la fecha final del ausentismo</p>
+                                        <b-form-datepicker 
+                                        :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                                        :min="reportFrom" 
+                                        v-model="reportTo" 
+                                        class="mb-2" 
+                                        locale="es-CO"></b-form-datepicker>
                                         <!-- Dias perdidos en el mes -->
                                         <input class="mt-3" type="number" v-model="daysAbs" name="" id="" placeholder="Digite el numero de Dias de ausencia">
                                         <!-- Horas perdidas en el mes -->
@@ -190,6 +202,156 @@
                             <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
                         </div>
                     </b-modal>
+
+                    <!-- Modal edición -->
+
+                <b-modal id="modal-edit-abs" hide-footer centered size='lg'>
+                    <div v-if="loading2" class="col-12">
+                            <div class="mt-5" v-if="loading2" id="loader2"></div>
+                        </div>
+                   <div v-else>
+                        <div class="modal-abs">
+                            <div class="px-3 table-responsive table-views">
+                                    <datatable
+                                    :columns="datatableEmployeeModal.columns"
+                                    :data="datatableEmployeeModal.rows"
+                                    class="col-12"
+                                    >
+                                    <template slot-scope="{ row, columns }">
+                                        <tr>
+                                        <template>
+                                            <datatable-cell v-for="(column, j) in columns"
+                                            :key="j"
+                                            :column="column"
+                                            :row="row">
+                                            </datatable-cell>
+                                        </template>
+                                        </tr>
+                                    </template>
+                                    </datatable>
+                                </div>
+                            <div v-if="!editAbsForm" class="editFormAbs">
+                                <div class="col-12 d-flex flex-column align-items-center">
+                                    <div class=" table-responsive table-views">
+                                        <div class="t-head">
+                                            <p class="font-weight-bold my-2">Detalle del Ausentismo</p>
+                                        </div>
+                                        <datatable
+                                        :columns="tableConfirm1.columns"
+                                        :data="tableConfirm1.rows"
+                                        class="col-12 mt-2"
+                                        />
+
+                                        <datatable
+                                        :columns="tableConfirm2.columns"
+                                        :data="tableConfirm2.rows"
+                                        class="col-12 mt-2"
+                                        />
+
+                                        <datatable
+                                        :columns="tableConfirm3.columns"
+                                        :data="tableConfirm3.rows"
+                                        class="col-12 mt-2"
+                                        />
+                                        <datatable
+                                        :columns="tableConfirm4.columns"
+                                        :data="tableConfirm4.rows"
+                                        class="col-12 mt-2"
+                                        />
+                                        <div v-if="absenteeism" class="d-flex justify-content-between  align-items-center pt-3 border-top">
+                                            <p style="font-size:14px">Estado del certificado del ausentismo</p>
+                                            <div v-if="absenteeism.status == 'received'" class="m-3">
+                                                    <span class="status mt-4" style="background-color:#EDF9F0">
+                                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Recibido
+                                                    </span>    
+                                            </div>
+                                            <div v-if="absenteeism.status == 'pending'" class="m-3"> 
+                                                    <span class="status" style="background-color:#FFF4EC">
+                                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                                                    </span>   
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button class="mx-auto col-4 btn btn-success" @click="editAbs()">
+                                        <img class="centerImg1 mr-3" src="@/assets/images/icons/layout-edit.svg" width="20px">Editar detalle
+                                    </button>
+                                </div>
+                            </div>
+                            <div v-else class="modal-abs">
+                                <p class="col-12 font-weight-bold my-2 py-3" style="background-color: #F5F5F5;">Detalle del Ausentismo</p>
+                                <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
+                                    <p class="col-6 font-weight-bold my-2 text-center">Tipo</p>
+                                    <p class="col-6 font-weight-bold my-2 text-center">Diagnostico CIE XI</p>
+                                </div>
+                                <div class="col-12 d-flex py-3">
+                                    <div class="col-6 my-2 text-center">
+                                        <!-- Buscar tipo de aucensia -->
+                                        <v-select :placeholder="absenteeism.type_absenteeism_name" class="col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification()">
+                                            <template slot="no-options">
+                                                Ningun resultado encontrado...
+                                            </template>
+                                        </v-select>
+                                    </div>
+                                    <div class="col-6 my-2 text-center">
+                                        <!-- Diagnosticos filtrados por grupo -->
+                                        <v-select v-if="typeAbsence.options" placeholder="Busca algún diagnostico..." class=" col-12 p-0" label="code_name" :options="diagnostics" v-model="diagnosticSelected" @search="filterDiagnostics">
+                                            <template slot="no-options">
+                                                Ningun resultado encontrado...
+                                            </template>
+                                        </v-select>
+                                        <p v-else>No Aplica</p>
+                                    </div>
+                                </div>
+                                <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
+                                    <p class="col-12 font-weight-bold my-2 text-center">Clasificación del origen del peligro o riesgo </p>
+                                </div>
+                                <div class="col-12 d-flex py-3">
+                                    <div class="col-12 my-2 text-center">
+                                        <!-- Si es ausencia por incapacidad... clasificación del riesgo o peligro -->
+                                        <v-select v-if="typeAbsence.options" placeholder="Busca alguna clasificación del riesgo o peligro..." class="mt-3 col-12 p-0" label="name" :options="riskClassification" v-model="riskClassificationSelected" @search="filterRiskClassification" @input="actGetGroupsDiagnostics()">
+                                            <template slot="no-options">
+                                                Ningun resultado encontrado...
+                                            </template>
+                                        </v-select>
+                                        <p v-else>No Aplica</p>
+                                    </div>
+                                </div>
+                                <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
+                                    <p class="col-3 font-weight-bold my-2 text-center">Fecha de Inicio</p>
+                                    <p class="col-3 font-weight-bold my-2 text-center">Fecha Final</p>
+                                    <p class="col-2 font-weight-bold my-2 text-center">Días perdidos</p>
+                                    <p class="col-2 font-weight-bold my-2 text-center">Horas de ausencia</p>
+                                    <p class="col-2 font-weight-bold my-2 text-center">Emisor</p>
+                                </div>
+                                <div class="col-12 d-flex py-3">
+                                    <div class="col-12 font-weight-bold my-2 theading d-flex text-center">
+                                        <b-form-datepicker 
+                                        :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                                        v-model="reportFrom" 
+                                        class="mb-3 col-3" 
+                                        locale="es-CO"></b-form-datepicker>
+                                        <!-- Selecciona fecha final -->
+                                        <b-form-datepicker 
+                                        :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                                        :min="reportFrom" 
+                                        v-model="reportTo" 
+                                        class="mb-2 col-3" 
+                                        locale="es-CO"></b-form-datepicker>
+                                        <input class="mt-3 col-2" type="number" v-model="daysAbs" name="" id="" placeholder="Digite el numero de Dias de ausencia">
+                                        <!-- Horas perdidas en el mes -->
+                                        <input class="mt-3 col-2" type="number" v-model="hoursAbs" name="" id="" placeholder="Digite las horas de ausencia perdidos">
+                                        <!-- emisor -->
+                                        <b-form-select class="mt-3 col-2" v-model="selectedIssuer" :options="optionsIssuer"></b-form-select> 
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                   </div>
+                </b-modal>
+
+                    
         </div>
     </div>
 </template>
@@ -225,12 +387,14 @@ export default {
                         field: "type",
                         align: "left",
                         headerClass: "theading",
+                        interpolate: true,
                     },
                     {
                         label: "Diagnostico CIE XI",
                         field: "cie",
                         align: "left",
                         headerClass: "theading",
+                        interpolate: true,
                     }],
               rows:[]
           },
@@ -240,43 +404,69 @@ export default {
                         field: "clasification",
                         align: "left",
                         headerClass: "theading",
+                        interpolate: true,
                     }],
               rows:[]
           },
           tableConfirm3: {
               columns:[{
-                        label: "Fecha",
-                        field: "date",
+                        label: "Fecha de Inicio",
+                        field: "dateStart",
                         align: "left",
                         headerClass: "theading",
+                        interpolate: true,
+                    },
+                    {
+                        label: "Fecha final",
+                        field: "dateEnds",
+                        align: "left",
+                        headerClass: "theading",
+                        interpolate: true,
                     },
                     {
                         label: "Días perdidos",
                         field: "days",
                         align: "left",
                         headerClass: "theading",
+                        interpolate: true,
                     },
                     {
                         label: "Horas de ausencia",
                         field: "hours",
                         align: "left",
                         headerClass: "theading",
+                        interpolate: true,
                     },
                     {
                         label: "Emisor",
                         field: "issuer",
                         align: "left",
                         headerClass: "theading",
+                        interpolate: true,
                     },],
+              rows:[]
+          },
+          tableConfirm4: {
+              columns:[{
+                        label: "Descripción",
+                        field: "description",
+                        align: "left",
+                        headerClass: "theading",
+                        interpolate: true,
+                    }],
               rows:[]
           },
           tabIndex:1,
           optionsIssuer:[{value:null,text:'Seleccione el emisor de la ausencia'}],
           optionsCertificate:[{value:null,text:'Estado del certificado de la Incapacidad'}],
+          reportFrom: new Date,
+          reportTo: new Date,
           dateAbs:new Date,
           daysAbs:'',
           hoursAbs:'',
           descriptionAbs:'',
+          editAbsForm:false
+
       }
     },
       computed: {
@@ -290,7 +480,8 @@ export default {
         "groupsDiagnostics",
         "diagnostics",
         "riskClassification",
-        "listsAbsenteeism"
+        "listsAbsenteeism",
+        "absenteeism"
       ]),
   },
   beforeMount() {
@@ -304,13 +495,26 @@ export default {
         'actGetDiagnostics',
         'actGetRiskClassification',
         'actGetListsAbsenteeism',
-        'actSaveAbsenteeism'
+        'actSaveAbsenteeism',
+        'actGetAbsenteeism'
         ]),
+        cleanData(){
+          this.groupDiagnostic = ''
+          this.typeAbsence = ''
+          this.diagnosticSelected = ''
+          this.riskClassificationSelected = ''
+        },
         loadRows(){
            this.datatableAbs.columns = [
                     {
                         label: "ID",
                         field: "id",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Fecha Inicial",
+                        field: "startDate",
                         align: "left",
                         headerClass: "theading",
                     },
@@ -355,9 +559,9 @@ export default {
            this.userAbs.data.forEach(x => {
                this.datatableAbs.rows.push({
                 id:x.id,
-               startDate:'12/02/21',
-               endDate:'12/02/28',
-               days:15,
+               startDate:x.start_date,
+               endDate:x.end_date,
+               days:x.days,
                type:x.type_absence,
                emisor:x.transmitter,
                dx:15223,
@@ -401,6 +605,9 @@ export default {
                charge:this.dataUser.charge,
                startDate:this.dataUser.created_at,
            })
+           this.optionsIssuer = [{value:null,text:'Seleccione el emisor de la ausencia'}]
+           this.optionsCertificate = [{value:null,text:'Estado del certificado de la Incapacidad'}]
+           this.cleanData()
            this.actGetListsAbsenteeism().then(() => {
                this.listsAbsenteeism.transmitter.forEach(x => {
                    this.optionsIssuer.push({
@@ -435,6 +642,13 @@ export default {
         }
         this.actGetDiagnostics(search)
     },
+    filterDiagnostics(name,loading){
+        loading(true)
+        let search = {
+                search:name
+            }
+        this.actGetDiagnostics(search).then(() => { loading(false) })
+    },
     confirmNewAbs(){
         this.tableConfirm1.rows = []
         this.tableConfirm2.rows = []
@@ -448,7 +662,8 @@ export default {
         })
 
         this.tableConfirm3.rows.push({
-            date:this.dateAbs,
+            dateStart:this.reportFrom,
+            dateEnds:this.reportTo,
             days:this.daysAbs,
             hours:this.hoursAbs,
             issuer:this.selectedIssuer.name
@@ -457,6 +672,10 @@ export default {
     },
     saveNewAbs(){
         let data = {
+            "start_date": this.reportFrom,
+            "end_date": this.reportTo,
+            "days": this.daysAbs,
+            "hours": this.hoursAbs,
             "core_employee_id": this.dataUser.id,
             "type_absence_id": this.typeAbsence.id,
             "diagnosis_cie_id": (this.diagnosticSelected == '' ? null : this.diagnosticSelected.id),
@@ -478,6 +697,115 @@ export default {
                 this.actGetEmployeeInfo(this.dataUser.id)
             }
         })
+    },
+    viewAbs(id){
+        this.$root.$emit('bv::show::modal','modal-edit-abs')
+        this.editAbsForm = false
+        this.actGetAbsenteeism(id).then(() => {
+            this.datatableEmployeeModal.columns = [
+                    {
+                        label: "Nombre",
+                        field: "name",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Área",
+                        field: "area",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Cargo",
+                        field: "charge",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Fecha de ingreso",
+                        field: "startDate",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    
+           ]
+           this.datatableEmployeeModal.rows=[]
+           this.datatableEmployeeModal.rows.push({
+               name:this.dataUser.employee,
+               area:this.dataUser.area,
+               charge:this.dataUser.charge,
+               startDate:this.dataUser.created_at,
+           })
+           this.tableConfirm1.rows = []
+            this.tableConfirm2.rows = []
+            this.tableConfirm3.rows = []
+            this.tableConfirm4.rows = []
+        this.tableConfirm1.rows.push({
+            type:this.absenteeism.type_absenteeism_name,
+            cie:(this.absenteeism.diagnostic_name == null?'No Aplica':this.absenteeism.diagnostic_name)
+        })
+        this.tableConfirm2.rows.push({
+            clasification:(this.absenteeism.risk_classification_name == null?'No Aplica':this.absenteeism.risk_classification_name)
+        })
+        this.tableConfirm4.rows.push({
+            description:this.absenteeism.description
+        })
+
+        this.tableConfirm3.rows.push({
+            dateStart:this.absenteeism.start_date,
+            dateEnds:this.absenteeism.end_date,
+            days:this.absenteeism.days,
+            hours:this.absenteeism.hours,
+            issuer:this.absenteeism.transmitter
+        })
+        })
+    },
+    editAbs(){
+        this.editAbsForm = true
+        this.actGetTypesAbsenteeism(this.absenteeism.type_absenteeism_name).then(() => {
+            this.typeAbsence = this.typesAbsenteeism[0]
+            if(this.typeAbsence.options){
+             this.actGetRiskClassification(this.absenteeism.risk_classification_name).then(() => {
+                 this.riskClassificationSelected = this.riskClassification[0]
+             })
+            let search = {
+                search:this.absenteeism.diagnostic_name
+            }
+            this.actGetDiagnostics(search).then(() => {
+                this.diagnosticSelected = this.diagnostics[0]
+            })
+        }
+        })
+        this.actGetListsAbsenteeism().then(() => {
+               this.listsAbsenteeism.transmitter.forEach(x => {
+                   this.optionsIssuer.push({
+                       value:x,
+                       text:x.name
+                   })
+               });
+               for (let index = 1; index < this.optionsIssuer.length; index++) {
+                       if(this.optionsIssuer[index].value.id == this.absenteeism.transmitter ){
+                           this.selectedIssuer = this.optionsIssuer[index].value
+                       }
+                       
+                }
+               this.listsAbsenteeism.status_certificate.forEach(x => {
+                   this.optionsCertificate.push({
+                       value:x,
+                       text:x.name
+                   })
+               })
+               this.optionsCertificate.forEach(x => {
+                       if(x.value == this.absenteeism.status ){
+                           this.selectedCertificate = x 
+                       }
+               })
+           })
+           this.reportFrom = this.absenteeism.start_date
+            this.reportTo = this.absenteeism.end_date
+            this.daysAbs = this.absenteeism.days
+            this.hoursAbs = this.absenteeism.hours
+
     }
     }
 }
@@ -514,7 +842,7 @@ export default {
     }
     .status{
         padding: 5px 15px;
-        border-radius: 5px;
+        border-radius: 20px;
     }
     .buttonColapse{
         background: rgba(38, 152, 135, 0.14);
@@ -578,6 +906,10 @@ export default {
 }
 .modal-content .modal-abs{
         font-family: Open Sans;
+    .status{
+        padding: 5px 15px;
+        border-radius: 20px;
+    }
     h1{
         font-family: Poppins;
         font-size: 24px;
@@ -593,6 +925,12 @@ export default {
         font-size: 15px;
         height: 50px;
         border-radius: 10px;
+    }
+    .b-form-datepicker{
+        padding: 5px 5px;
+        font-size: 15px;
+        border-radius: 10px;
+        border: #AAAAAA 1px solid;
     }
     .charge{
         border: 1px dashed #DDDDDD;
