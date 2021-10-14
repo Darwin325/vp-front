@@ -346,6 +346,16 @@
                                         <b-form-select class="mt-3 col-2" v-model="selectedIssuer" :options="optionsIssuer"></b-form-select> 
                                     </div>
                                 </div>
+                                <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
+                                    <p class="col-12 font-weight-bold my-2 text-center">Descripción</p>
+                                </div>
+                                <div class="col-12 d-flex py-3">
+                                    <div class="col-12 my-2 text-center">
+                                        <!-- Descripción de la ausencia -->
+                                        <textarea class="col-12" v-model="descriptionAbs" type="text" name="" id="" placeholder="Añade una descripción del ausentismo" rows="10" heigth="200px"></textarea>
+                                        <b-form-select class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select> 
+                                    </div>
+                                </div>
                             </div>
                         </div>
                    </div>
@@ -777,6 +787,7 @@ export default {
         }
         })
         this.actGetListsAbsenteeism().then(() => {
+                this.optionsIssuer = []
                this.listsAbsenteeism.transmitter.forEach(x => {
                    this.optionsIssuer.push({
                        value:x,
@@ -789,6 +800,7 @@ export default {
                        }
                        
                 }
+                this.optionsCertificate = []
                this.listsAbsenteeism.status_certificate.forEach(x => {
                    this.optionsCertificate.push({
                        value:x,
@@ -796,8 +808,10 @@ export default {
                    })
                })
                this.optionsCertificate.forEach(x => {
-                       if(x.value == this.absenteeism.status ){
-                           this.selectedCertificate = x 
+                    console.log(x)
+                    console.log(this.absenteeism.status)
+                       if(x.value.id == this.absenteeism.status ){
+                           this.selectedCertificate = x.value
                        }
                })
            })
@@ -805,7 +819,36 @@ export default {
             this.reportTo = this.absenteeism.end_date
             this.daysAbs = this.absenteeism.days
             this.hoursAbs = this.absenteeism.hours
+            this.descriptionAbs = this.absenteeism.description
 
+    },
+    SaveEditAbs() {
+       let data = {
+            "start_date": this.reportFrom,
+            "end_date": this.reportTo,
+            "days": this.daysAbs,
+            "hours": this.hoursAbs,
+            "core_employee_id": this.dataUser.id,
+            "type_absence_id": this.typeAbsence.id,
+            "diagnosis_cie_id": (this.diagnosticSelected == '' ? null : this.diagnosticSelected.id),
+            "risk_classification_id": (this.riskClassificationSelected == '' ? null : this.riskClassificationSelected.id),
+            "transmitter": this.selectedIssuer.id,
+            "description": this.descriptionAbs,
+            "status": this.selectedCertificate.id
+        }
+        this.actSaveAbsenteeism(data).then(() => {
+
+
+            if(this.error.message){
+                this.$root.$emit('bv::hide::modal','modal-confirm')
+                this.$root.$emit('bv::show::modal','modal-fail')
+                this.actGetEmployeeInfo(this.dataUser.id)
+            }else{
+                this.$root.$emit('bv::hide::modal','modal-confirm')
+                this.$root.$emit('bv::show::modal','modal-success')
+                this.actGetEmployeeInfo(this.dataUser.id)
+            }
+        }) 
     }
     }
 }
