@@ -283,7 +283,7 @@
               target="blanck"
             >
               
-                <p class="btn-pdf">Ver PDF</p>
+                <p class="btn-pdf">Ver Derecho de Petición</p>
             <!-- <embed
                 width="100%"
                 height="100%"
@@ -407,18 +407,18 @@ export default {
       this.setStateProcess(stateProcessTMP);
       this.setPreviusDraft();
       this.flagComponent += 1;
-      this.infoRPl.answers.forEach((r) => {
-        if (r.type == "final") {
-          this.editorData = r.letter;
-          this.editorDisabled = true;
+      let lastAnswer = this.infoRPl.answers.length - 1
+      let answer = this.infoRPl.answers
+        if (answer[lastAnswer].type == "final") {
+          this.editorDisabled = true
+          this.changeLinkOfSignature()
           this.societies.data.forEach((s) => {
-            if (s.id == r.society_id) {
+            if (s.id == answer[lastAnswer].society_id) {
               this.setHeader(s.header_img);
               this.setFooter(s.footer_img);
             }
           });
         }
-      });
     });
   },
   computed: {
@@ -472,37 +472,55 @@ export default {
         this.editorData = ''
       }
     },
+    changeLinkOfSignature(){
+      let message = ""
+      let lastAnswer = this.infoRPl.answers.length - 1
+      let answer = this.infoRPl.answers
+      let array = answer[lastAnswer].letter.split('"')
+      for (var i = 0; i < array.length; i++){
+          if(array[i].includes("firmaPdf.")){
+            if(this.infoRPl.business_partner_id !== null){
+              array[i] = `${this.serverPath + this.bpSignature.signature}`
+            }else if (this.infoRPl.business_partner_id == null){
+              array[i] = `${this.serverPath + this.user.signature}`
+            }
+        }
+      }
+        for (var x = 0; x < array.length; x++){
+         message += (array[x] + '"')
+        }
+      if(message.endsWith('""')){
+        message = message.substr(0, message.lastIndexOf('""'))
+      }else{
+        message = message.substr(0, message.lastIndexOf('"'))
+      }
+      this.editorData = message
+    },
     setSignatureBP(){
       let signature = `
       <br><br><br>
        <div class="row mb-0">    
-                 <div class="col-6 mt-6">
-                   <img width="250" align="left" style="width:250px;height:100px;"
+                 <figure class="image ck-widget image-style-align-left" style="width:50px;">
+                   <img width="250px" align="left" style="width:250px;height:100px;"
                    src="${this.serverPath + this.bpSignature.signature}"
                    >
-                 </div>
-               </div>
-               <div class="row mt-0">
-                 <div class="col-6">
+                 </figure>
+                  <br><br><br>
                    <p class="p3">${this.bpSignature.name}</p>
-                   <p class="p3">Business Partner</p>
-                 </div>                          
+                   <p class="p3">Business Partner</p>                        
         </div>
        `
        let signature2 = `
       <br><br><br>
        <div class="row mb-0">    
-                 <div class="col-6 mt-6">
-                   <img width="250" align="left" style="width:250px;height:100px;"
+                 <figure class="image ck-widget image-style-align-left" style="width:50px;">
+                   <img width="250px" align="left" 
                    src="${this.serverPath + this.user.signature}"
                    >
-                 </div>
-               </div>
-               <div class="row mt-0">
-                 <div class="col-6">
+                 </figure>
+                    <br><br><br>
                    <p class="p3">${this.user.name}</p>
-                   <p class="p3">Business Partner</p>
-                 </div>                          
+                   <p class="p3">Business Partner</p>                       
         </div>
        `
       if(this.editorData === '' && this.infoRPl.business_partner_id !== null){
@@ -566,6 +584,9 @@ export default {
 <style lang="scss">
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-rightpetition {
+  .ck-content .image img {
+    max-width: 250px;
+    }
   .title-1 {
     font-size: 24px;
     font-weight: bold;

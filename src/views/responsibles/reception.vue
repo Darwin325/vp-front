@@ -97,22 +97,24 @@
                   :disabled="canEdit ? '' : disabled">
               </div>
               <label for="inputBene" class="col-sm-4 col-form-label p1 text-right mt-1">
-                <b>Beneficiario de la petición</b></label>
+                <b>Beneficiario de la petición*</b></label>
               <div class="col-sm-8 mt-3">
                 <input type="text" 
                   v-model="Bene"
                   class="form-control" id="inputBene" 
                   placeholder="Escribe el nombre del beneficiario"
-                  :disabled="canEdit ? '' : disabled">
+                  :disabled="canEdit ? '' : disabled"
+                  required>
               </div>
               <label for="inputIdBene" class="col-sm-4 col-form-label p1 text-right mt-1">
-                <b>ID Beneficiario</b></label>
+                <b>ID Beneficiario*</b></label>
               <div class="col-sm-8 mt-3">
                 <input type="number" 
                   v-model="idBene"
                   class="form-control" id="inputIdBene" 
-                  placeholder="Escribe el nombre del beneficiario"
-                  :disabled="canEdit ? '' : disabled">
+                  placeholder="Escribe el NIT o cedula del beneficiario"
+                  :disabled="canEdit ? '' : disabled"
+                  required>
               </div>              
               <label for="inputRes" class="col-sm-4 col-form-label p1 text-right mt-2"><b>Asignado</b></label>
               <div class="col-sm-8 mt-3">
