@@ -194,6 +194,7 @@ const uri = {
   getListsAbsenteeism:'/health-tracker/absenteeism/lists',
   saveAbsenteeism:'/health-tracker/absenteeism/store',
   getAbsenteeism:'/health-tracker/absenteeism',
+  getHistoryOfAbsenteeism:'/health-tracker/absenteeism-history'
 
 }
 
@@ -1599,5 +1600,24 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
   getAbsenteeismHT: async (id) => {
   return await AxiosPermisos.get(uri.getAbsenteeism + '/'  + id, true, 'v2'); 
   },
+
+  /**
+   * Actualiza el Ausentismo
+  */
+ actAbsenteeism: async (data) => {
+  return await AxiosPermisos.put(uri.getAbsenteeism + '/'  + data.id, true, data , 'v2'); 
+  },
+
+  /**
+   * Trae el historial de cambios en los ausentismos
+  */
+
+   getHistoryOfAbsenteeism: async (data) => {
+    let params = '?'
+    if(data.page){
+      params += 'page='+data.page+'&';
+    }
+    return await AxiosPermisos.get(uri.getHistoryOfAbsenteeism + '/'  + data.id + params, true, 'v2'); 
+    },
 
 }

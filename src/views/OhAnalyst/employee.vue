@@ -18,7 +18,7 @@
         <div class="mt-5" v-if="loading" id="loader"></div>
         <div v-else>
             <WorkerInfo v-if="employee.id" :dataUser="employeeInfo.data.employee" />
-            <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism"/>
+            <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism" :totalAbsenteeism="employeeInfo.data.total_absenteeism" />
         </div>
     </div>
 </div>

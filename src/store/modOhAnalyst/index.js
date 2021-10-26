@@ -14,7 +14,8 @@ export default {
         diagnostics:[],
         riskClassification:[],
         listsAbsenteeism:{},
-        absenteeism:{}
+        absenteeism:{},
+        historyAbs:{}
     },
     getters: {},
     mutations: {
@@ -54,6 +55,9 @@ export default {
         },
         setAbsenteeism:(state, absenteeism) => {
           state.absenteeism = absenteeism.data
+        },
+        setHistoryAbs:(state, historyAbs) => {
+          state.historyAbs = historyAbs.data
         }
     },
     actions: {   
@@ -227,7 +231,7 @@ export default {
         }
       },
 
-      //Trae un Ausentismo por ID
+      //Trae un Ausentismo por ID 
 
       actGetAbsenteeism: async ({
         commit
@@ -242,6 +246,50 @@ export default {
           }
           else{
             commit('setAbsenteeism', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Actualiza el ausentismo
+
+      actActAbsenteeism: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.actAbsenteeism(data);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Consulta el historial de modificaciones en los ausentismos
+
+      actGetHistoryOfAbsenteeism: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.getHistoryOfAbsenteeism(data);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setHistoryAbs', response);
           }
         } catch (error) {
           let error2 = error.response

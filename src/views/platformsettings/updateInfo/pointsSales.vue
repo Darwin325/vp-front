@@ -333,7 +333,7 @@ export default {
         loadRows(){
             this.optionslb = [{ value:{id:0,name:'default'}, text: 'Asigna una categoria' }]
             let filter = {
-                filter:'filter/'
+                filter:'filter'
             }
             this.actLineDeals(filter).then(() => {
                 this.lineDeals.data.forEach(x => {
