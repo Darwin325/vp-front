@@ -5,7 +5,7 @@
       <img src="@/assets/images/icons/logovp.svg" width="100%" />
     </div>
     
-    <div class="cont-buttons d-flex flex-lg-column justify-content-around">
+    <div class="cont-buttons d-flex flex-lg-column justify-content-around"  v-if="user.core_role_id > 0 && user.core_role_id < 12">
       <!--div class="mb-3 d-none d-lg-block d-xl-table"></div-->
 
       <div v-if="user.core_role_id == '1'">
