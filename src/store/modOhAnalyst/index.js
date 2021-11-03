@@ -15,7 +15,9 @@ export default {
         riskClassification:[],
         listsAbsenteeism:{},
         absenteeism:{},
-        historyAbs:{}
+        historyAbs:{},
+        detailAbs:{},
+        previousUser:''
     },
     getters: {},
     mutations: {
@@ -58,6 +60,12 @@ export default {
         },
         setHistoryAbs:(state, historyAbs) => {
           state.historyAbs = historyAbs.data
+        },
+        setDetailAbsenteeism:(state,detailAbs) => {
+          state.detailAbs = detailAbs
+        },
+        setpreviousUser:(state,previousUser) => {
+          state.previousUser = previousUser
         }
     },
     actions: {   
@@ -295,6 +303,36 @@ export default {
           let error2 = error.response
           commit('setError', error2.data.message);
         }
+      },
+
+      //Consulta el detalle de los ausentismos
+
+      actGetDetailAbsenteeism: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getDetailAbsenteeism(data);
+          commit('setLoading', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setDetailAbsenteeism', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Establece el usuario en detalle
+
+      actPreviousUser: async ({
+        commit
+      }, id) => {
+        commit('setpreviousUser', id) 
       },
     },
   }

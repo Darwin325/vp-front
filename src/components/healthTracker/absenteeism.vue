@@ -7,12 +7,18 @@
                 <button class="regular text-left" @click="getHistoryAbs()">
                     <img class="centerImg1 mr-3" src="@/assets/images/icons/eye.svg" width="20px">Ver historial de modificaciones
                 </button>
-                <b-button v-b-toggle.filtro class="buttonColapse d-flex align-items-center float-right">
+                <b-button v-if="filterButton" v-b-toggle.filtro class="buttonColapse d-flex align-items-center float-right">
                     <div class="textButtonColapse m-3 d-flex align-items-center justify-content-between">
                         <p class="m-0 pr-2">Filtro</p>
                         <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
                     </div>
                 </b-button>
+                <router-link :to="'/detailAbsenteeism/' + dataUser.id" v-if="HistoryButtonAbs"  class="buttonColapse2 d-flex align-items-center float-right">
+                    <div class="textButtonColapse m-3 d-flex align-items-center justify-content-between">
+                        <p class="m-0 pr-2 font-weight-bold">Ver historial de ausentismos</p>
+                        <img class="centerImg1 arrow" src="@/assets/images/icons/history.svg" width="15px">
+                    </div>
+                </router-link>
             </div>
              <!-- Tabla de ausentismos -->
             <div class="mt-4 px-3 table-responsive tableAbs">
@@ -38,19 +44,21 @@
                     <!-- <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
                         <Pagination :data="trainingInfo" :limit="10" @pagination-change-page="loadRows"></Pagination>
                     </div> -->
+                    <hr>
                 </div>
-
-                <div v-if="totalAbsenteeism" class="d-flex align-items-center mt-5
+                <div v-if="totalAbsenteeism && stadistics == 'resume'" class="d-flex align-items-center mt-5
                 ">
                     <PieChart
                     class="col-2"
-                    :chart-data="chartData"
-                    :options="chartOptions"
+                    :data="chartData"
+                    :labels="chartLabels"
+                    :color="stadisticsColors"
                     />
                     <p style="font-size: 14px" v-if="totalAbsenteeism.total > 0">En el presente año, <b>{{dataUser.employee}}</b> ha presentado un total de <b>{{totalAbsenteeism.total}}</b> ausentismos en que la mayoria son de tipo <b>{{totalAbsenteeism.name}}</b></p>
 
                     <p v-else style="font-size: 14px">En el presente año, <b>{{dataUser.employee}}</b> No ha presentado ausentismos.</p>
                 </div>
+
 
                  <!-- Modal Nuevo ausentismos -->
 
@@ -84,7 +92,7 @@
                                 <b-tab title="Caracterización" active>
                                     <div class="col-8 mx-auto d-flex flex-column">
                                         <!-- Buscar tipo de aucensia -->
-                                        <v-select placeholder="Busca algún tipo de ausentismo..." class="mt-3 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification()">
+                                        <v-select placeholder="Busca algún tipo de ausentismo..." class="mt-3 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(),checkTypeOfAbs()">
                                             <template slot="no-options">
                                                 Ningun resultado encontrado...
                                             </template>
@@ -142,17 +150,17 @@
                                         class="mb-2" 
                                         locale="es-CO"></b-form-datepicker>
                                         <!-- Dias perdidos en el mes -->
-                                        <input class="mt-3" type="number" v-model="daysAbs" name="" id="" placeholder="Digite el numero de Dias de ausencia">
+                                        <input @keyup="getHours" class="mt-3" type="number" v-model="daysAbs" name="" id="" placeholder="Digite el numero de Dias de ausencia">
                                         <!-- Horas perdidas en el mes -->
                                         <input class="mt-3" type="number" v-model="hoursAbs" name="" id="" placeholder="Digite las horas de ausencia perdidos">
-                                        <button :disabled="dateAbs == '' || daysAbs == '' || hoursAbs == ''" class="my-5 mx-auto px-4 col-3 btn btn-success" @click="tabIndex = 2">Siguiente</button>
+                                        <button :disabled="reportTo == '' || reportFrom == '' || daysAbs == '' || hoursAbs == ''" class="my-5 mx-auto px-4 col-3 btn btn-success" @click="tabIndex = 2">Siguiente</button>
 
                                     </div>
                                 </b-tab>
-                                <b-tab title="Descripción" :disabled="dateAbs == '' || daysAbs == '' || hoursAbs == ''">
+                                <b-tab title="Descripción" :disabled="reportTo == '' || reportFrom == '' || daysAbs == '' || hoursAbs == ''">
                                     <div class="col-8 mx-auto d-flex flex-column detail">
                                         <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Añade una descripción del ausentismo" rows="10" heigth="200px"></textarea>
-                                        <b-form-select class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select> 
+                                        <b-form-select v-if="typeAbsence.options" class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select> 
                                         <button :disabled="descriptionAbs == ''" class="my-5 mx-auto px-4 col-3 btn btn-success" @click="confirmNewAbs()">Guardar</button>
                                     </div>
                                 </b-tab>
@@ -201,6 +209,11 @@
                                             <div v-if="selectedCertificate.id == 'pending'" class="m-3"> 
                                                     <span class="status" style="background-color:#FFF4EC">
                                                         <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                                                    </span>   
+                                            </div>
+                                            <div v-if="selectedCertificate.id == 'not-apply'" class="m-3"> 
+                                                    <span class="status" style="background-color:#F5F5F5">
+                                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/close_gray.svg" width="20px">No Aplica
                                                     </span>   
                                             </div>
                                         </div>
@@ -306,6 +319,11 @@
                                                         <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
                                                     </span>   
                                             </div>
+                                            <div v-if="absenteeism.status == 'not-apply'" class="m-3"> 
+                                                    <span class="status" style="background-color:#F5F5F5">
+                                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/close_gray.svg" width="20px">No Aplica
+                                                    </span>   
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -324,7 +342,7 @@
                                 <div class="col-12 d-flex py-3">
                                     <div class="col-6 my-2 text-center">
                                         <!-- Buscar tipo de aucensia -->
-                                        <v-select :placeholder="absenteeism.type_absenteeism_name" class="col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification()">
+                                        <v-select :placeholder="absenteeism.type_absenteeism_name" class="col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(),checkTypeOfAbs()">
                                             <template slot="no-options">
                                                 Ningun resultado encontrado...
                                             </template>
@@ -454,13 +472,19 @@ export default {
     props: {
         dataUser:{},
         userAbs:{},
-        totalAbsenteeism:{}
+        nameStadistcs:{},
+        totalAbsenteeism:{},
+        time:{},
+        filterButton:Boolean,
+        HistoryButtonAbs:Boolean,
+        stadistics: String,
+        
     },
     data() {
       return {
           fieldsHistoryAbs:[],
           itemsHistoryAbs:[],
-          chartOptions: {},
+          chartLabels: {},
           chartData: {},
           buttonCancellConfirm:'',
           buttonSaveConfirm:'',
@@ -559,9 +583,9 @@ export default {
           tabIndex:1,
           optionsIssuer:[{value:null,text:'Seleccione el emisor de la ausencia'}],
           optionsCertificate:[{value:null,text:'Estado del certificado de la Incapacidad'}],
-          reportFrom: new Date,
-          reportTo: new Date,
-          dateAbs:new Date,
+          reportFrom: '',
+          reportTo: '',
+          dateAbs:'',
           daysAbs:'',
           hoursAbs:'',
           descriptionAbs:'',
@@ -570,7 +594,7 @@ export default {
       }
     },
       computed: {
-    ...mapState("modOhAnalyst", [
+        ...mapState("modOhAnalyst", [
         "loading",
         "loading2",
         "error",
@@ -636,7 +660,7 @@ export default {
                     };
             this.actGetHistoryOfAbsenteeism(data2).then(()=> {
                 this.fieldsHistoryAbs = [
-                    'Id',
+                    'Id_del_Ausentismo',
                     'Tipo',
                     'Fecha',
                     'Detalles'
@@ -644,7 +668,7 @@ export default {
                 this.itemsHistoryAbs = []
                 this.historyAbs.data.forEach(x => {
                     this.itemsHistoryAbs.push({
-                        Id:x.id,
+                        Id_del_Ausentismo:x.absenteeism_id,
                         Tipo:(x.modification_type == 'new' ? 'Nuevo' : 'Edición'),
                         Fecha: x.date,
                         details: x.ht_absenteeism_history
@@ -714,6 +738,7 @@ export default {
                     },
                     
            ]
+           this.datatableAbs.rows = []
            this.userAbs.data.forEach(x => {
                let status = {}
                     switch (x.status){
@@ -730,7 +755,14 @@ export default {
                             icon: 'check.svg',
                             text: 'Recibido'
                         }
-                        break                        
+                        break 
+                        case 'not-apply':
+                        status = {
+                            color:'#F5F5F5',
+                            icon: 'close_gray.svg',
+                            text: 'No Aplica'
+                        }
+                        break                      
                     }
                this.datatableAbs.rows.push({
                     id:x.id,
@@ -739,28 +771,16 @@ export default {
                     days:x.days,
                     type:x.type_absence,
                     emisor:x.transmitter,
-                    dx:15223,
+                    dx:x.diagnosis,
                     certificate: `<span class="status" style="background-color:${status.color}"><img class="centerImg1 mr-3"  src="${require('@/assets/images/icons/' + status.icon)}" width="20px">${status.text}</span>`
                 })
            })
-           this.chartOptions= {
-                hoverBorderWidth: 150,
-                legend: {
-                    display: false
-                },
-            }
-            this.chartData= {
-                hoverBackgroundColor: "red",
-                hoverBorderWidth: 10,
-                labels: ["Otros", this.totalAbsenteeism.name],
-                datasets: [
-                {
-                    label: "Data One",
-                    backgroundColor: ["#f5f5f5", "#269887"],
-                    data: [this.totalAbsenteeism.total - this.totalAbsenteeism.most_requested, this.totalAbsenteeism.most_requested]
-                }
-                ]
-            }
+            this.chartLabels= [this.totalAbsenteeism.name, "Otros"]
+            this.stadisticsColors = ["#269887", "#f5f5f5"]
+            this.chartData= [this.totalAbsenteeism.most_requested,this.totalAbsenteeism.total - this.totalAbsenteeism.most_requested]
+        },
+        getHours(){
+          this.hoursAbs = this.daysAbs * 8
         },
         newAbs(){
             this.editAbsForm = false
@@ -843,6 +863,12 @@ export default {
             }
         this.actGetDiagnostics(search).then(() => { loading(false) })
     },
+    checkTypeOfAbs(){
+        if(!this.absenteeism.options){
+            this.diagnosticSelected = ''
+            this.riskClassificationSelected = ''
+        }
+    },
     confirmNewAbs(){
         if(this.editAbsForm){
             this.textConfirm = '¿Estás seguro de modificar este ausentismo de'
@@ -854,7 +880,7 @@ export default {
         this.tableConfirm3.rows = []
          this.tableConfirm4.rows = []
         this.tableConfirm1.rows.push({
-            type:this.typeAbsence.name,
+            type:(this.typeAbsence == ''?'No Aplica':this.typeAbsence.name),
             cie:(this.diagnosticSelected == ''?'No Aplica':this.diagnosticSelected.name)
         })
         this.tableConfirm2.rows.push({
@@ -885,7 +911,7 @@ export default {
             "risk_classification_id": (this.riskClassificationSelected == '' ? null : this.riskClassificationSelected.id),
             "transmitter": this.selectedIssuer.id,
             "description": this.descriptionAbs,
-            "status": this.selectedCertificate.id
+            "status": (this.selectedCertificate !== null? this.selectedCertificate.id: 'not-apply')
         }
         this.actSaveAbsenteeism(data).then(() => {
 
@@ -960,6 +986,8 @@ export default {
             hours:this.absenteeism.hours,
             issuer:this.absenteeism.transmitter
         })
+        this.selectedCertificate = this.absenteeism.status
+        console.log(this.selectedCertificate)
         })
     },
     editAbs(){
@@ -1043,6 +1071,13 @@ export default {
 
 <style lang="scss">
 #absenteeism{
+    .cardEstadistics {
+        border: 1.0263px solid #F5F5F5;
+        border-radius: 25px;
+        p{
+            font-size: 12px;
+        }
+    }
     .custom-select{
         padding: 10px 10px;
         font-size: 15px;
@@ -1078,7 +1113,14 @@ export default {
         background: rgba(38, 152, 135, 0.14);
         border: 2px solid #269887;
         color:#269887;
-        font-size: 12px;
+        font-size: 14px;
+        border-radius: 100px;
+    }
+    .buttonColapse2{
+        background: transparent;
+        border: 2px solid #269887;
+        color:#269887;
+        font-size: 14px;
         border-radius: 100px;
     }
     .btn-outline-success:hover, .btn-success{

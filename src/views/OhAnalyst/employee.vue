@@ -18,7 +18,7 @@
         <div class="mt-5" v-if="loading" id="loader"></div>
         <div v-else>
             <WorkerInfo v-if="employee.id" :dataUser="employeeInfo.data.employee" />
-            <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism" :totalAbsenteeism="employeeInfo.data.total_absenteeism" />
+            <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism" :totalAbsenteeism="employeeInfo.data.total_absenteeism" :filterButton="false" :HistoryButtonAbs="true" stadistics="resume"/>
         </div>
     </div>
 </div>
@@ -52,10 +52,15 @@ export default {
         "message",
         "employeeInfo",
         "employeesBySearch",
+        "previousUser"
       ]),
   },
   beforeMount() {
         this.actGetEmployeesBySearch()
+        if(this.previousUser !== ''){
+            this.employee.id = this.previousUser
+            this.actGetEmployeeInfo(this.previousUser)
+        }
   },
     methods: {
         ...mapActions("modOhAnalyst", [

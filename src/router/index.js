@@ -539,7 +539,7 @@ const routes = [
     component: employee
   },
   {
-    path: '/detailAbsenteeism',
+    path: '/detailAbsenteeism/:id',
     name: 'detailAbsenteeism',
     component: detailAbsenteeism
   },
