@@ -5,7 +5,7 @@
 
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
-        <div class="content-loader" v-if="loadingH">
+        <div class="content-loader" v-if="loading">
           <div id="loader"></div>
         </div>
         <div class="container">
@@ -17,12 +17,7 @@
               <h4>Selecciona la línea de negocio que quieres consultar</h4>
             </div>
             <div class="col-md-12 mb-4 mt-4">
-              <div>
-                <b-button variant="outline-success" pill href="reporttipspubbbc" class="ml-3">PUB BBC</b-button>
-                <b-button variant="outline-success" pill href="reporttipsbodegasbbc" class="ml-3">Bodegas BBC</b-button>
-                <b-button variant="outline-success" pill href="reporttipsfriteartoisdetail" class="ml-3">Frites Artois</b-button>
-                <b-button variant="outline-success" pill href="reporttipsvistacoronadetail" class="ml-3">Vista Corona</b-button>
-              </div>
+              <Businessline />
             </div>
             <div class="col-4 mt-4">
               <div class="card">
@@ -39,47 +34,17 @@
                       <h6>Empleados</h6>
                     </div>
                     <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
+                      <h6>$ {{ propinasGeneral.employees }}</h6>
                     </div>
                   </div>
 
-                  <div class="row mt-3">
+                  <div class="row mt-3" v-for="supportBag in propinasGeneral.supportBags" v-bind:key="supportBag.name">
                     <div class="col-8">
                       <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Centro de procesos de alimentos</h6>
+                      <h6>{{supportBag.name}}</h6>
                     </div>
                     <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefatura de centro de procesos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
-                    </div>
-                  </div>
-                  
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefatura de centro de procesos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Servicios generales</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
+                      <h6>$ {{supportBag.value_finish}}</h6>
                     </div>
                   </div>
 
@@ -91,7 +56,7 @@
                       <h5><b>Consolidado total</b></h5>
                     </div>
                     <div class="col-4 text-right text-success">
-                      <h4>$ 5.000.000</h4>
+                      <h5>$ {{ propinasGeneral.valor_final }}</h5>
                     </div>
                   </div>
                 </div>
@@ -113,7 +78,7 @@
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-//import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
+import Businessline from "@/components/businessline/businessline.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
@@ -122,7 +87,8 @@ export default {
   components: {
     MainBarMenuV2,
     //TemplateLetter,
-    HeadingUser,    
+    HeadingUser,
+    Businessline
   },
   data() {
     return {
@@ -147,14 +113,28 @@ export default {
   },
 
   beforeMount() {
-
+    this.actGetPropinasGeneral().then(() =>{
+        // Dibujar contenido
+    })
+    .catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
   },
   computed: {    
     ...mapState("modCore", [
       "user", "userData"
     ]),
-    ...mapState("modTipshiftPointSale", [
-      "turnos", "loadingH"
+    ...mapState("modReportTips", [
+      "propinasGeneral", "loading"
     ]),
   }, 
   
@@ -163,8 +143,8 @@ export default {
       "actGetSettings",
     ]),
 
-    ...mapActions("modTipshiftPointSale",[
-      "actGetDatatable", "actSavePdvEscenarios"
+    ...mapActions("modReportTips", [
+      "actGetPropinasGeneral"
     ]),
 
     

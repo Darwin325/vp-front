@@ -20,13 +20,6 @@
                 <div class="col-md-6">
                   <b-form-datepicker locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>
                 </div>
-                <div class="col-md-6">
-                  <b-form-select v-model="selected" :options="options">
-                    <template #first>
-                      <b-form-select-option :value="null" disabled>- Por favor seleccione un mes -</b-form-select-option>
-                    </template>
-                  </b-form-select>
-                </div>
                 <div class="col-md-12">
                   <div class="ml-4 mt-2 mb-1 mr-1">
                     <datatable

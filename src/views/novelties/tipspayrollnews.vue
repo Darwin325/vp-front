@@ -142,14 +142,32 @@
                 </div>
               </template>
               
-              <template #modal-footer="{ ok }" class="text-center">
+              <template #modal-footer="{ }" class="text-center">
                 <div class="col-12 text-center">
                   <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
                     Confirmar novedad
                   </b-button>
                 </div>
               </template>
-            </b-modal>
+        </b-modal>
+
+        <b-modal id="modal-confirm" size="ls" centered>
+          <template>
+            <div class="col-12 text-center mb-4">
+              <h1 style="font-size:100px; color:#0C9E42"><span class="icon icon-checkmark"></span></h1>
+              <b>¡El reporte de Novedad de Nómina ha sido cerrado exitosamente!</b>
+            </div>
+          </template>
+          
+          <template #modal-footer="{ }" class="text-center">
+            <div class="col-12 text-center">
+              <b-button pill class="text-center" size="lg" variant="success" @click="okconfirm()">
+                Entendido
+              </b-button>
+            </div>
+          </template>
+        </b-modal>
+
         </div>
       <!-- .layout-content -->
       </div>
@@ -194,28 +212,28 @@ export default {
       datatable: {
         data: [
           {
-            pdv: 'BBC - Pub Cedritos', tiponovedad: 'Reemplazo', estado: false
+            fecha: '2021-09-27', pdv: 'BBC - Pub Cedritos', tiponovedad: 'Reemplazo', estado: false
           },
           {
-            pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
           },
           {
-            pdv: 'BBC - Pub Belaire', tiponovedad: 'Reemplazo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Belaire', tiponovedad: 'Reemplazo', estado: true
           },
           {
-            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
           },
           {
-            pdv: 'BBC - Pub Colina', tiponovedad: 'Reemplazo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Colina', tiponovedad: 'Reemplazo', estado: true
           },
           {
-            pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
           },
           {
-            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
           },
           {
-            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Reemplazo', estado: true
+            fecha: '2021-09-27', pdv: 'BBC - Pub Calle 85', tiponovedad: 'Reemplazo', estado: true
           }
           
         ],
@@ -225,6 +243,12 @@ export default {
         last_page: 2,
         page: 1,
         columns: [
+          {
+            label: "Fecha",
+            field: "fecha",
+            align: "left",
+            headerClass: "text-left",
+          },
           {
             label: "Puntos de venta",
             field: "pdv",
@@ -392,6 +416,15 @@ export default {
 
     verRegistro(row){
       this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
+    },
+
+    okconfirm(){
+      this.$bvModal.hide('modal-confirm');
+    },
+
+    ok(){
+      this.$bvModal.hide('modal-scoped');
+      this.$bvModal.show('modal-confirm');
     },
 
     selectRow(row){
