@@ -180,6 +180,7 @@ const uri = {
    //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
 
    getTrainingInfo:'/propinas/training-request',
+   saveFileSiesa: '/propinas/importSIESA/import',
    
   //++++++++++++++++++++++++++++++++++++++++++++++++++//
   //////+++++++++++ HEALTH TRACKER ++++++++++++++///// 
@@ -1628,5 +1629,13 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
     }
     return await AxiosPermisos.get(uri.getHistoryOfAbsenteeism + '/'  + data.id + params, true, 'v2'); 
     },
+
+  /**
+   * Guardar archivo plano siesa
+   */
+
+   saveFileSiesa: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileSiesa, true, data , 'v2'); 
+  }, 
 
 }
