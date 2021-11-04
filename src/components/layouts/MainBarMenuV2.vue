@@ -90,6 +90,11 @@
 
       <div v-if="user.core_role_id > 17">
 
+        <router-link to="/infoManagment" class="menu-button">
+          <img class="mb-2" width="50%" src="@/assets/images/icons/edit.svg">
+          <p class="mb-0 d-none d-lg-block">Gestión de la Info.</p>
+        </router-link>
+
         <router-link to="/employee" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/medic-concepts.svg">
           <p class="mb-0 d-none d-lg-block">Conceptos médicos</p>

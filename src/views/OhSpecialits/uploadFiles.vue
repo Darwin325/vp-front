@@ -8,7 +8,7 @@
             <div class="d-flex align-items-md-center flex-md-row flex-sm-column">
                 <div class="col-sm-12 col-md-6">
                     <div class="d-flex align-items-center mb-4">
-                        <img class="mr-3"  src="@/assets/images/icons/list_alt.svg" width="20px"> <h3 class="m-0">Base de datos general</h3>
+                        <img class="mr-3"  src="@/assets/images/icons/list_alt.svg" width="20px"> <h3 class="m-0">Base de datos maestros</h3>
                     </div>
                     <p>Archivo plano que contiene toda la base de datos de los empleados pertenecientes a la compañía y sus diferentes razones sociales</p>
                 </div>

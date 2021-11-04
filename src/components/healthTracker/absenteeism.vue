@@ -7,7 +7,7 @@
                 <button class="regular text-left" @click="getHistoryAbs()">
                     <img class="centerImg1 mr-3" src="@/assets/images/icons/eye.svg" width="20px">Ver historial de modificaciones
                 </button>
-                <b-button v-if="filterButton" v-b-toggle.filtro class="buttonColapse d-flex align-items-center float-right">
+                <b-button id="popover-reactive-1" variant="primary" ref="button" class="buttonColapse d-flex align-items-center float-right">
                     <div class="textButtonColapse m-3 d-flex align-items-center justify-content-between">
                         <p class="m-0 pr-2">Filtro</p>
                         <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
@@ -20,6 +20,35 @@
                     </div>
                 </router-link>
             </div>
+
+            <!-- Filtro -->
+
+            <b-popover
+                target="popover-reactive-1"
+                triggers="click"
+                :show.sync="popoverShow"
+                placement="auto"
+                container="my-container"
+                ref="popover"
+                @show="onShow"
+                @shown="onShown"
+                @hidden="onHidden"
+                >
+                <template #title>
+                    <b-button @click="onClose" class="close" aria-label="Close">
+                    <span class="d-inline-block" aria-hidden="true">&times;</span>
+                    </b-button>
+                    Interactive Content
+                </template>
+
+                <div>
+
+                    <b-button @click="onClose" size="sm" variant="danger">Cancel</b-button>
+                    <b-button @click="onOk" size="sm" variant="primary">Ok</b-button>
+                </div>
+                </b-popover>
+
+
              <!-- Tabla de ausentismos -->
             <div class="mt-4 px-3 table-responsive tableAbs">
                     <datatable
@@ -482,6 +511,7 @@ export default {
     },
     data() {
       return {
+          popoverShow:false,
           fieldsHistoryAbs:[],
           itemsHistoryAbs:[],
           chartLabels: {},

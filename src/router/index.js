@@ -145,9 +145,15 @@ import Test from '../views/test.vue'
    import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
    import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
    import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
+
+      /**
+ * Health Tracker - Ausentismos
+ */
+
    import uploadFiles from '../views/OhSpecialits/uploadFiles.vue'
    import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
    import employee from '../views/OhAnalyst/employee.vue'
+   import infoManagment from '../views/OhAnalyst/infoManagment.vue'
    
    
 
@@ -551,6 +557,11 @@ const routes = [
     path: '/detailAbsenteeism/:id',
     name: 'detailAbsenteeism',
     component: detailAbsenteeism
+  },
+  {
+    path: '/infoManagment',
+    name: 'infoManagment',
+    component: infoManagment
   },
 
 ]
