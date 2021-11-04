@@ -327,12 +327,34 @@ export default {
         }
       },
 
-      //Establece el usuario en detalle
+      //Establece el usuario en detalle 
 
       actPreviousUser: async ({
         commit
       }, id) => {
         commit('setpreviousUser', id) 
+      },
+
+      //Carga el archivo de empleados de HT
+
+      actSaveFileEmployeeHT: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.saveFileEmployeeHT(data);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
       },
     },
   }

@@ -37,12 +37,12 @@
           </router-link>
         </div>
 
-        <div>
+        <!--<div>
           <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id == 14">
             <span class="icon icon-download"></span>
             <p class="mb-0 d-none d-lg-block">Reportes</p>
           </router-link>
-        </div>
+        </div>-->
 
         <div>
           <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_id != 14 && user.core_role_id != 13">

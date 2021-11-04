@@ -69,7 +69,7 @@ export default {
     data() {
         return {
           menuStadistics:[],
-          stadisticsColors:["#8AFF77", "#496171","#33FEC1", "#33936B","#33A1C5", "#3560B0","#699EAA", "#33DAFF","#53BE6B", "#3393A5","#33AD9A", "#33887B"],
+          stadisticsColors:["#8AFF77", "#33887B","#33AD9A", "#3393A5","#53BE6B", "#33DAFF","#699EA9", "#3560B0","#33A1C5", "#33936B","#33FEC1", "#496171"],
           dataEstadistics:[],
           chartLabels: {},
           chartData: null

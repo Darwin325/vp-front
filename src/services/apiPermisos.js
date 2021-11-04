@@ -174,10 +174,13 @@ const uri = {
 
   getModificationHistory:'/propinas/percentage-adjustment/modification-history',
 
+  getTipsGeneral:'/propinas/report/reportGeneralTips',
+
 
    //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
 
    getTrainingInfo:'/propinas/training-request',
+   saveFileSiesa: '/propinas/importSIESA/import',
    
   //++++++++++++++++++++++++++++++++++++++++++++++++++//
   //////+++++++++++ HEALTH TRACKER ++++++++++++++///// 
@@ -195,7 +198,8 @@ const uri = {
   saveAbsenteeism:'/health-tracker/absenteeism/store',
   getAbsenteeism:'/health-tracker/absenteeism',
   getHistoryOfAbsenteeism:'/health-tracker/absenteeism-history',
-  getDetailAbsenteeism:'/health-tracker/absenteeism-summary-employee'
+  getDetailAbsenteeism:'/health-tracker/absenteeism-summary-employee',
+  saveFileEmployeeHT:'/health-tracker/import/employees'
 
 }
 
@@ -1461,6 +1465,13 @@ getChargesBySupportBag: async (id) => {
 },
 
 /**
+   * Obtener las propinas generales
+  */
+ getTipsGeneral: async () => {
+    return await AxiosPermisos.post(uri.getTipsGeneral, true, {}, 'v2'); 
+  },
+
+/**
    * PERFIL JEFE DE ZONA **************   ENTRENAMINETO 
    * Consulta las solicitudes de entrenamiento, que se generan en el back cuando actualizan el cargo a cualquier empleado a un cargo en entrenamiento
   */
@@ -1631,5 +1642,22 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
       }
       return await AxiosPermisos.get(uri.getDetailAbsenteeism + '/'  + data.id + params, true, 'v2'); 
       },
+
+  /**
+   * Carga de archivo de empleados Heath Tracker
+   */
+
+   saveFileEmployeeHT: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileEmployeeHT, true, data , 'v2'); 
+  }, 
+
+
+  /**
+   * Guardar archivo plano siesa
+   */
+
+   saveFileSiesa: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileSiesa, true, data , 'v2'); 
+  }, 
 
 }
