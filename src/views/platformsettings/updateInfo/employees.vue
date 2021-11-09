@@ -166,7 +166,6 @@
                 <p v-if="selectedCH.training" class="mb-5"><span class="text-uppercase" style="color: #ff6700;">Empleado en entrenamiento</span></p>
                 <p style="font-size:16px;"><span class="font-weight-bold">{{selectedDT.name}}: </span>{{numberDT}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Tipo de Contrato: </span>{{selectedCT.name}}</p>
-                <p style="font-size:16px;"><span class="font-weight-bold">{{selectedDT.name}}: </span>{{numberDT}}</p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Correo: </span>{{email}}</p>
                 <p v-if="numberSH !== ''" style="font-size:16px;"><span class="font-weight-bold">Sharp ID: </span>{{numberSH}}</p>
                 <p  style="font-size:16px;"><span class="font-weight-bold">Categoria: </span>{{selectedCA.name}}</p>
@@ -194,26 +193,65 @@
             </div>
         </b-modal>
 
+        <!-- 4 MODAL CARGAR ARCHIVO -->
+
+       <b-modal id="modal-upload" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center modal-vp2">
+                <div v-if="loading2" class="col-12">
+                    <div v-if="loading2" id="loader2"></div>
+                </div>
+                <div v-else class="file-upload-img col-12">
+                    <input
+                    type="file"
+                    id="fileDocu"
+                    @change="fileSelected"
+                    accept=".xlsx"
+                    required
+                    />
+                    <span v-if="!nameFile">
+                    <img class="col-12" src="@/assets/images/settler/uploadFile.jpg" />
+                    </span>
+                    <span v-else class="col-12" style="display: table; margin: 0 auto">
+                    <p class="p3">
+                        <b>{{ nameFile }}</b>
+                    </p>
+                    </span>
+              </div>
+                <button :disabled="nameFile == ''" class="mt-2 mb-2 col-6 btn btn-success" @click="saveFileSelected()">Subir Archivo</button>
+                <button class="regular mb-3" @click="$bvModal.hide('modal-upload')">Cancelar</button>
+            </div>
+        </b-modal>
+
 </div>
     </div>
     <div class="row">
         <SelectSettings/>
         <!-- Boton Crear Empleado -->
         <div class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create new-responsive" @click="create">Agregar Empleado <span>+</span></button>
+            <b-dropdown class="btn-create new-responsive" right text="Agregar Empleado">
+                <b-dropdown-item @click="create()">
+                    <span style="font-size:15px" class="icon icon icon-plus mt-1 mr-1"> </span>
+                    Crear nuevo empleado</b-dropdown-item>
+                <b-dropdown-item @click="$bvModal.show('modal-upload'),nameFile = ''">
+                    <span style="font-size:15px" class="icon icon icon-upload3 mt-1 mr-1"> </span>
+                    Cargar masiva de empleados</b-dropdown-item>
+                <b-dropdown-item :href="serverPath + '/storage/docs/EmpleadosPropinas.xlsx'" target="_blank">
+                    <span style="font-size:15px" class="icon icon icon-download3 mt-1 mr-1"> </span>
+                    Descargar formato de carga masiva</b-dropdown-item>
+            </b-dropdown>
         </div>
     </div>
-    <div class="mt-5" v-if="loading" id="loader"></div>
-    <div v-else class="row">
+    <div class="row">
         <div  class="col-12 table-views">
           <div>
               <div class="t-head">
                   <p>Lista de Empleados</p>
               </div>
               <div class="px-3">
-              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Empleado">
+              <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Empleado">
               </div>
-              <div class="px-3 table-responsive">
+              <div class="mt-5" v-if="loading" id="loader"></div>
+              <div v-else class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -248,11 +286,14 @@
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue"
+import serverConfig from "./../../../services/config";
 export default {
     name: "LineBusiness",
     components: { Pagination, SelectSettings },
     data() {
         return {
+            nameFile: "",
+            serverPath: serverConfig.permisosURL,
             selectedCA: {name:'default',id:null,categoria_padre_id:0},
             optionsCA:[{ value: {name:'default',id:null,categoria_padre_id:0}, text: 'Asigna una categoria' }],
             selectedDT: {id:null,name:null},
@@ -281,15 +322,16 @@ export default {
             numberSH:'',
             numberBA:'',
             modalCreateNew:'',
+            filter: "",
             datatable: {
                 total: 18,
-                filter: "",
                 perPage: 9,
                 last_page: 2,
                 page: 1,
                 columns: [],
                 rows: [],
             },
+            runTime:'',
         }
     },
     beforeMount() {
@@ -307,6 +349,7 @@ export default {
         "zones",
         "services",
         "loading",
+        "loading2",
         "error",
         "message"
       ]),
@@ -329,8 +372,19 @@ export default {
       'actSaveEmployee',
       'actActEmployee',
       'actDelEmployee',
-      'actGetZonesByLB'
+      'actGetZonesByLB',
+      'actGenerateExcelWorkers',
+      'actSaveFileEmployee'
       ]),
+
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyng(){
+            this.runTime = setTimeout(() => {
+                      this.getEmployees()
+            }, 1500);   
+        },
         resetValues(){
             this.selectedCA= {name:'default',id:null,categoria_padre_id:0},
             this.selectedDT= {id:null,name:null}
@@ -496,16 +550,20 @@ export default {
 
         },
         getEmployees(x){
-            let page = {};
+            let data = {};
             if(x){
-                page = x
+                data = {
+                    'page':x,
+                    'filter': this.filter
+                }
             }else{
-                page = {
+                data = {
                     'page':this.datatable.page,
-                    };
+                    'filter': this.filter
+                }
             }
 
-            this.actGetEmployees(page).then(() => {
+            this.actGetEmployees(data).then(() => {
                 this.loadRows()  
                 this.employees.data.data.forEach(x=>{
                     this.datatable.rows.push({
@@ -862,6 +920,30 @@ export default {
             this.getEmployees(data2)
         },
 
+    fileSelected() {
+      const dato = document.querySelector("#fileDocu");
+      this.nameFile = dato.files[0].name;
+    },
+
+    saveFileSelected() {
+      var formData = new FormData();
+    const fileSelected = document.querySelector("#fileDocu");
+      formData.append("file", fileSelected.files[0]);
+      this.actSaveFileEmployee(formData).then(() => {
+            if(this.error.message){
+                this.resetValues()
+                this.$root.$emit('bv::hide::modal','modal-upload')
+                this.$root.$emit('bv::show::modal','modal-fail')
+                this.getEmployees()
+            }else{
+                this.resetValues()
+                this.$root.$emit('bv::hide::modal','modal-upload')
+                this.$root.$emit('bv::show::modal','modal-success')
+                this.getEmployees()
+            }
+      })
+    },
+
 
     },
 }
@@ -869,6 +951,34 @@ export default {
 </script>
 <style lang="scss">
 #employees{
+    .btn-create{
+        .btn-secondary{
+            background-color: transparent;
+            border: none;
+            color:white;
+            padding: 0px;
+            margin: 0px;
+            font-size: 16px;
+        }
+        .btn-secondary:hover{
+            background-color: transparent;
+        }
+        .dropdown-menu{
+            font-size: 12px;
+            li{
+                padding: 10px 0;
+            }
+            li:hover{
+                background-color: #f8f9fa;
+            }
+        }
+    }
+    select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
     .table-views{
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
         border-radius: 8px;
@@ -905,11 +1015,44 @@ export default {
         }
     }
 }
-select.custom-select{
-            padding: 10px 10px;
-            font-size: 15px;
-            height: 50px;
-            border-radius: 10px;
+.modal-content .modal-vp2{
+        #loader2 {
+            margin: 40px auto;
+            z-index: 1;
+            width: 100px;
+            height: 100px;
+            border: 15px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 15px solid #8f8f8f;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
         }
+        .file-upload-img {
+        height: 300px;
+        border-radius: 25px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        border: 2px gray dashed;
+        margin-bottom: 15px;
+        
+            input[type="file"] {
+            opacity: 0;
+            filter: alpha(opacity=0);
+            display: block;
+            position: absolute;
+            cursor: pointer;
+            z-index: 1;
+            height: 150px;
+            }
+
+            span p{
+                height: 150px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+    }
+    }
 
 </style>

@@ -398,6 +398,12 @@ export default {
 </script>
 <style lang="scss">
 #scenario{
+    select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
     .table-views{
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
         border-radius: 8px;
@@ -434,11 +440,5 @@ export default {
         }
     }
 }
-select.custom-select{
-            padding: 10px 10px;
-            font-size: 15px;
-            height: 50px;
-            border-radius: 10px;
-        }
 
 </style>

@@ -13,7 +13,11 @@
                 <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
                     <span style=" text-align:left">¿Cuantos puntos de venta va tener la línea de negocio?</span> 
                 </p>
-                <b-form-select class="mt-3" v-model="selected" :options="options"></b-form-select> 
+                <b-form-select class="mt-3" v-model="selected" :options="options"></b-form-select>
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿Qué sistema de distribución de propinas por empleados se aplicara?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="selectedPoints" :options="optionsPoints"></b-form-select> 
                 <button :disabled="nameLN === ''" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1LN('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create')">Cancelar</button>
             </div>
@@ -29,6 +33,10 @@
                 <p style="font-size:16px;"><span class="font-weight-bold">Puntos de Venta: </span>
                     <span v-if="selected == true">Uno solo</span>
                     <span v-if="selected == false">Varios</span>
+                </p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Sistema de distribución: </span>
+                    <span v-if="selectedPoints == true">Puntajes</span>
+                    <span v-if="selectedPoints == false">Porcentajes</span>
                 </p>
                 <button class="regular mt-3" @click="nextStep1LN('previous')">Seguir Editando</button>
                 <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1LN('save')">Guardar Cambios</button>
@@ -68,7 +76,11 @@
                 <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
                     <span style=" text-align:left">¿Cuantos puntos de venta va tener la línea de negocio?</span> 
                 </p>
-                <b-form-select class="mt-3" v-model="selected" :options="options"></b-form-select> 
+                <b-form-select class="mt-3" v-model="selected" :options="options"></b-form-select>
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿Qué sistema de distribución de propinas por empleados se aplicara?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="selectedPoints" :options="optionsPoints"></b-form-select> 
                 <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2LN('next')">Guardar Cambios</button>
                 <button class="delete" @click="nextStep2LN('nextD')">Borrar línea de negocio <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
             </div>
@@ -84,6 +96,10 @@
                 <p style="font-size:16px;"><span class="font-weight-bold">Puntos de Venta: </span>
                     <span v-if="selected == true">Uno solo</span>
                     <span v-if="selected == false">Varios</span>
+                </p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Sistema de distribución: </span>
+                    <span v-if="selectedPoints == true">Puntajes</span>
+                    <span v-if="selectedPoints == false">Porcentajes</span>
                 </p>
                 <button class="regular mt-3" @click="nextStep2LN('previous')">Seguir Editando</button>
                 <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2LN('edit')">Guardar Cambios</button>
@@ -182,6 +198,22 @@ export default {
                  },
 
             ],
+            selectedPoints:null,
+            optionsPoints:[
+                {
+                 value: null, 
+                 text: 'Selecciona una opción' 
+                 },
+                {
+                 value: true, 
+                 text: 'Puntajes' 
+                 },
+                {
+                 value: false, 
+                 text: 'Porcentajes' 
+                 },
+
+            ],
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
@@ -244,13 +276,16 @@ export default {
 
       create(){
           this.nameLN = ''
+          this.selectedPoints = null
+          this.selected = null
           this.$root.$emit('bv::show::modal','modal-create-lb')
       },
 
         nextStep1LN(x){
             let data = {
                         "name" : this.nameLN,
-                        "only_point_sale" : this.selected
+                        "only_point_sale" : this.selected,
+                        "by_score" : this.selectedPoints
                     }
             switch (x) {
                 case 'next':
@@ -303,10 +338,15 @@ export default {
 
         newLineDeal(){
             this.nameLN = ''
+            this.selectedPoints = null
+            this.selected = null
             this.$root.$emit('bv::show::modal','modal-create-lb')
         },
 
         editLineOfBussiness(row){
+            this.nameLN = ''
+            this.selectedPoints = null
+            this.selected = null
             this.actLineDeal(row.id).then(() => {
                this.nameLN = this.lineDeal.name
                switch (this.lineDeal.only_point_sale){
@@ -320,6 +360,17 @@ export default {
                    this.selected = true 
                    break;
                }
+               switch (this.lineDeal.by_score){
+                case null:
+                   this.selectedPoints = null 
+                   break;
+                case 0:
+                   this.selectedPoints = false 
+                   break;
+                case 1:
+                   this.selectedPoints = true 
+                   break;
+               }
             })
             this.$root.$emit('bv::show::modal','modal-edit')
         },
@@ -327,7 +378,8 @@ export default {
             let data = {
                         "id" : this.lineDeal.id,
                         "name" : this.nameLN,
-                        "only_point_sale" : this.selected
+                        "only_point_sale" : this.selected,
+                        "by_score" : this.selectedPoints
                     }
 
           switch (x) {

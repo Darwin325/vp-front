@@ -128,6 +128,12 @@ export default {
     }
     }
 .modal-content{
+    select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
     .modal-header{
         border: none;
     }

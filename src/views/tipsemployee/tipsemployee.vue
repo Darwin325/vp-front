@@ -12,8 +12,8 @@
                   <b-col class="fluid p-0 mx-1">
                     <label class="info-title1">
                       Aquí puedes consultar el estado de tus propinas del día de
-                      hoy o de días anteriores.</label
-                    >
+                      hoy o de días anteriores.</label>
+                      <h1> A {{this.daysWorkedInTheMonth[0]}} </h1>
                   </b-col>
                   <b-col md="1"></b-col>
                 </b-row>
@@ -29,13 +29,12 @@
                   <b-row>
                     <b-col class="fluid p-0 shadow" style="border-radius: 8px">
                       <vc-calendar
-                        color="gray"
-                        @click:date="viewDay"
+                       @dayclick="viewDay"
                         is-expanded
                         :max-date="new Date()"
                         :attributes="attributes"
-                    /></b-col>
-
+                        show-caps
+                    /></b-col>                
                     <b-col md="3"></b-col>
                   </b-row>
                 </b-container>
@@ -58,7 +57,7 @@
                         @click="activeBtn = 'Semana actual'"
                         :class="{ active: activeBtn === 'Semana actual' }"
                       >
-                        Semana actual
+                        Semana selec.
                       </button>
                       <button
                         width="115px"
@@ -67,7 +66,7 @@
                         @click="activeBtn = 'Mes actual'"
                         :class="{ active: activeBtn === 'Mes actual' }"
                       >
-                        Mes actual
+                        Mes de {{this.mes_abr}}
                       </button>
                       <button
                         width="95px"
@@ -76,7 +75,7 @@
                         @click="activeBtn = 'Year actual'"
                         :class="{ active: activeBtn === 'Year actual' }"
                       >
-                        Año 2021
+                        Año {{this.year}}
                       </button>
                     </b-col>
                   </b-row>
@@ -87,28 +86,30 @@
                     <b-col class="ml-0 p-3">
                       <b-row
                         class="mb-1 p-1"
-                        v-for="i in weekday().length"
+                        v-for="i in  setdatas.length"
                         :key="i"
                       >
                         <b-col class="md-6 ml-5 p-0"
                           ><label class="info_ava_pro"
-                            >{{ weekday()[i - 1] }}
+                            >  {{ setdatas[i-1].date}} 
+                             
+                           
                           </label></b-col
                         >
                         <b-col class="md-4 ml-0 p-0">
                           <b-progress
-                            :value="value"
+                            :value="setdatas[0].percentage"
                             :max="max"
                             variant="success"
                           ></b-progress
                         ></b-col>
                         <b-col class="md-2 ml-0 p-0" align="center"
-                          ><label class="info_ava_pro">$80.000 </label></b-col
+                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value}} </label></b-col
                         >
                       </b-row>
                     </b-col>
                   </b-row>
-                  <b-row
+                  <b-row  
                     class="mb-0 p-0 info-card3"
                     v-if="activeBtn == 'Mes actual'"
                   >
@@ -197,7 +198,7 @@
                         font-size: 16px;
                         font-weight: bold;
                       "
-                      >Reporte de propinas de abril</label
+                      >Reporte de propinas de {{this.mes}}</label
                     ></b-col
                   >
                 </b-row>
@@ -211,12 +212,12 @@
                 >
                   <b-col md="9" class="ml-md-auto p-3"
                     ><label class="info_ava_pro"
-                      >Tienes 28 días reportados y tu consolidado hasta la fecha
+                      >Tienes {{this.setmoney_months.days_worked}}  días reportados y tu consolidado hasta la fecha
                       es</label
                     ></b-col
                   >
                   <b-col md="3" class="ml-md-auto p-3"
-                    ><label class="info-card__text">$100.000</label></b-col
+                    ><label class="info-card__text">$ {{this.setmoney_months.close_value}}</label></b-col
                   >
                 </b-row>
               </b-container>
@@ -240,7 +241,7 @@
                 </b-row>
               </b-container>
 
-              <b-container fluid class="dia_ausencia">
+              <b-container fluid class="dia_ausencia" v-if="False">
                 <b-row class="mb-7">
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
@@ -257,7 +258,7 @@
                 </b-row>
               </b-container>
 
-              <b-container fluid class="dia_sin_reporte">
+              <b-container fluid class="dia_sin_reporte" v-if="False">
                 <b-row class="mb-7">
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
@@ -280,6 +281,7 @@
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
+                v-if="False"
               >
                 <b-row class="mb-2 titulo_detalle_turno">
                   <b-col class="ml-auto p-1"
@@ -378,6 +380,7 @@
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
+                v-if="False"
               >
                 <b-row class="mb-2 titulo_detalle_turno">
                   <b-col class="ml-auto p-1"
@@ -388,7 +391,7 @@
                         font-size: 16px;
                         color: #1c3a4e;
                       "
-                      ><b>Detalle del novedad de nómina</b></label
+                      ><b>Detalle de novedad de nómina</b></label
                     ></b-col
                   >
                 </b-row>
@@ -442,7 +445,7 @@
                 </b-container>
               </b-container>
 
-              <b-container
+              <!--b-container
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
@@ -472,17 +475,18 @@
                     >
                   </b-row>
                 </b-container>
-              </b-container>
+              </b-container-->
 
               <b-container
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
+                v-if="False"
               >
                 <b-row class="mb-2 titulo_detalle_turno">
                   <b-col class="ml-auto p-1"
                     ><label class="ml-3 info_reporte_text"
-                      ><b>Detalle del novedad de nómina</b></label
+                      ><b>Detalle de novedad de nómina</b></label
                     ></b-col
                   >
                 </b-row>
@@ -525,7 +529,7 @@
                       ></b-col
                     >
                     <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro">$20.000</label></b-col
+                      ><label class="info_ava_pro">-</label></b-col
                     >
                     <b-col md="3" class="ml-mb-auto p-auto"
                       ><img
@@ -536,7 +540,7 @@
                 </b-container>
               </b-container>
 
-              <b-container
+              <!--b-container
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
@@ -638,7 +642,7 @@
                     >
                   </b-row>
                 </b-container>
-              </b-container>
+              </b-container -->
             </div>
           </div>
         </div>
@@ -651,6 +655,7 @@
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import serverConfig from "./../../services/config";
+import { mapActions, mapState } from "vuex";
 
 export default {
   name: "tipsemployee",
@@ -659,25 +664,56 @@ export default {
     HeadingUser,
   },
   data() {
+    //let start =  '2021, 9, 1'
+   // let  end= '2021, 9, 6'
+   // let datos=[]
+    //var calendario = '2021, 9, 16'
     return {
+      data:[],
+      daysWorkedInTheMonth:[],
+      money_month:[],
       date: new Date(),
+      mes_abr: "",
+      mes: "",
+      year:"",
+     // calendario:"2021-10-22",
       serverPath: serverConfig.permisosURL,
       isActive: false,
       activeBtn: "Semana actual",
+     // datalenght:0,
+    // setdata:[{date:this.date}],
+      
       error: {
         flag: false,
         class: "", //is-invalid
         message: "",
       },
-      attributes: [
+      
+          attributes: [
+        // { 
+         /* highlight: {
+            color: "teal",
+            fillMode: "solid",
+          },
+          dates: this.calendario,
+        },
         {
           key: "today",
           highlight: {
-            start: { fillMode: "light" },
-            base: { fillMode: "light" },
-            end: { fillMode: "light" },
+            start: { color:'teal',fillMode: 'solid' },
+            base: { color:'teal',fillMode: "light" },
+            end: { color:'teal',fillMode: "solid" },
           },
-          dates: [
+        
+           
+                                        dates: { start: start, end: end },
+                                        },
+                                        {*/
+                                       //  dot: 'teal',
+                                       //     dates: new Date(),
+                                       // },
+                                        
+         /* dates: [
             { start: new Date(2021, 8, 1), end: new Date(2021, 8, 6) },
             { start: new Date(2021, 8, 8), span: 7 }, // # of days
             { start: new Date(2021, 8, 17), end: new Date(2021, 8, 22) },
@@ -700,28 +736,186 @@ export default {
             fillMode: "outline",
           },
           dates: new Date(),
-        },
-      ],
-
+        },*/
+    
+    ],
+      fecha_calendario:[],
       value: 45,
       max: 100,
     };
+  },  
+
+   beforeMount() {
+   
+   },
+mounted(){
+  
+   let  Day = new Date();
+      
+    let data1 = {
+      date: Day.toISOString().slice(0,10),
+      type_report:1
+    }
+    
+    this.actGetTipsEmployee(data1).then(() => {
+    //this.setdata=this.setdatas;
+    // console.log('datos consultados_mes',this.setmoney_months);
+    // console.log('datos consultados_data',this.setdatas);
+     //console.log('datos consultados_data_date',this.setdatas[0] );
+      //console.log('datos consultados_data_date_total',this.setdatas.length);
+     // console.log('datos consultados_WMnb',this.setdaysWorkedInTheMonths);
+     // console.log('datos consultados_WMnb',this.setdaysWorkedInTheMonths.length);
+    /* 
+     
+      
+   */      
+      
+         //}
+    //  console.log('datos consultados_WMnb',this.setdaysWorkedInTheMonths);
+   // this.data.setdaysWorkedInTheMonths = this.setdaysWorkedInTheMonths;
+     this.fecha_calendario=this.setdaysWorkedInTheMonths;
+    
+    
+    })  
+     
+ this.attributes=
+       [
+         {
+         highlight: {
+            color: "teal",
+            fillMode: "solid",
+          },
+          dates: ['2021-11-01','2021-11-03'],
+         // dates: fecha_calendario
+        },
+        {
+         // dates: ['2021-11-01','2021-11-03'],
+          dates: this.fecha_calendario,
+        },
+        { dot: 'teal',
+          dates: new Date(),}];
+
+
+
+  let fecha = new Date();
+  console.log('fecha_mes',fecha);
+  const meses = [
+       "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre",
+      ];
+      let numeroMes = new Date(fecha).getMonth();
+      let nombreMes = "";
+      nombreMes = meses[numeroMes];
+     this.mes_abr=nombreMes.slice(0,3);
+     this.mes=nombreMes;
+     // console.log('fecha para calendario',this.setdaysWorkedInTheMonths);
+      var fechayear = fecha.getFullYear();
+      this.year = fechayear;
+      //this.calendario = "2021,10,27";
+   //   console.log('fecha-calendario',this.calendario);
+     // console.log('nombre del mes',nombreMes);
+      return nombreMes;
+
+},
+  computed: {
+    ...mapState("modCore", ["user"]),
+    ...mapState("modTipsEmployee", ["setmoney_months","setdatas", "setdaysWorkedInTheMonths","loading"]),
+
+
   },
   methods: {
+      ...mapActions("modTipsEmployee", [
+      "actGetTipsEmployee"
+    ]),
     randomValue() {
       this.value = Math.random() * this.max;
+
     },
-    onContext(ctx) {
-      this.context = ctx;
+   /*onContext(ctx) {
+     // this.context = ctx;
+    },*/
+
+    viewDay(day) {
+     // this.focus = day;
+      //this.type = "day";
+      //alert('es el día: ' + day.date.toLocaleDateString());
+      console.log('es el día:' ,day.date.toLocaleDateString());
+
+      // this.actGetTipsEmployee().then(() => {
+
+     //  })
+    let  Day = new Date(day.date);
+    let fecha = Day.toISOString().slice(0,10)
+    let data1 = {
+      date: fecha,
+      type_report:1
+    }
+    this.actGetTipsEmployee(data1).then(() => {
+    //this.setdata=this.setdatas;
+   // console.log('datos consultados_mes',this.setmoney_months);
+    // console.log('datos consultados_data',this.setdatas);
+    // console.log('datos consultados_data_date',this.setdatas[0] );
+      //console.log('datos consultados_data_date_total',this.setdatas.length);
+  /*    console.log('datos consultados_WMnb',this.setdaysWorkedInTheMonths[0]);
+      const fecha_calendario=[];
+     
+      for (var i=0; i<this.setdaysWorkedInTheMonths.length; i++){
+         fecha_calendario[i]={"start":this.setdaysWorkedInTheMonths[i], "span": 1 };
+        */ 
+       this.attributes=
+       [
+         {
+         highlight: {
+            color: "teal",
+            fillMode: "solid",
+          },
+          dates: this.fecha_calendario,
+        }];
+         //}
+     
+   
+    });
+
+  const meses = [
+       "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre",
+      ];
+      
+      let numeroMes = new Date(fecha).getMonth();
+      let nombreMes = "";
+      nombreMes = meses[numeroMes];
+     this.mes_abr=nombreMes.slice(0,3);
+     this.mes=nombreMes;
+     // console.log('fecha para calendario',this.setdaysWorkedInTheMonths);
+      var fechayear = fecha.getFullYear();
+      this.year = fechayear;
+   
+
+
+
     },
 
-    viewDay({ date }) {
-      this.focus = date;
-      this.type = "day";
-      alert();
-    },
-
-    weekday() {
+  /*  weekday() {
       //Función para obtener los días de la semana en curso
       const fecha = new Date();
       const fechaComoCadena = Date(); // día lunes
@@ -752,8 +946,14 @@ export default {
       nombreDia = nombreDia.filter(function () {
         return true;
       });
-      console.log(nombreDia);
+      //console.log(nombreDia);
+
+  
+
       return nombreDia;
+
+
+
     },
     weeksdays() {
       // Función para obtener los días entre semanas del mes en curso
@@ -779,24 +979,15 @@ export default {
       ];
       var ini = 1;
       var fin = fechadia;
-      //console.log(`Semana del ${ini} al ${fin} `);
+      
       const dias = [];
       var j = 0;
       dias[j] = ini + " al " + fin;
       var shortDate = "01" + "/" + fechames + "/" + fechayear;
       for (var dia = 1; dia <= fechadia; dia++) {
         shortDate = fechames + "/" + ("0" + dia).slice(-2) + "/" + fechayear;
-        //console.log(shortDate);
-        fechaComoCadena = new Date(shortDate);
-        //console.log(fechaComoCadena);
-        //console.log(('0' + dia).slice(-2))
-
-        //diasMes = new Date(fechaComoCadena).getDate();
-        //   console.log(diasMes);
-        /*if (diasSemana[dia] == 'Domingo'){
-                ini = dia;
-                
-              }  */
+      
+      
         if (diasSemana[fechaComoCadena.getDay()] == "Domingo") {
           fin = dia;
 
@@ -838,7 +1029,7 @@ export default {
         nombreMes[i] = meses[i];
       }
       return nombreMes;
-    },
+    },*/
   },
 };
 </script>
