@@ -13,7 +13,7 @@
                     <label class="info-title1">
                       Aquí puedes consultar el estado de tus propinas del día de
                       hoy o de días anteriores.</label
-                    >
+                    ><!--h1>A {{this.getTipsEmployee[0].money_month}}</h1-->
                   </b-col>
                   <b-col md="1"></b-col>
                 </b-row>
@@ -29,13 +29,12 @@
                   <b-row>
                     <b-col class="fluid p-0 shadow" style="border-radius: 8px">
                       <vc-calendar
-                        color="gray"
                         @click:date="viewDay"
                         is-expanded
                         :max-date="new Date()"
                         :attributes="attributes"
-                    /></b-col>
-
+                        show-caps
+                    /></b-col>                
                     <b-col md="3"></b-col>
                   </b-row>
                 </b-container>
@@ -103,7 +102,7 @@
                           ></b-progress
                         ></b-col>
                         <b-col class="md-2 ml-0 p-0" align="center"
-                          ><label class="info_ava_pro">$80.000 </label></b-col
+                          ><label class="info_ava_pro">{{ Todos }}$80.000 </label></b-col
                         >
                       </b-row>
                     </b-col>
@@ -651,6 +650,7 @@
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import serverConfig from "./../../services/config";
+import { mapActions, mapState } from "vuex";
 
 export default {
   name: "tipsemployee",
@@ -659,25 +659,38 @@ export default {
     HeadingUser,
   },
   data() {
+    let start =  new Date(2021, 9, 1)
+    let  end= new Date(2021, 9, 6)
     return {
       date: new Date(),
       serverPath: serverConfig.permisosURL,
       isActive: false,
       activeBtn: "Semana actual",
+      Todos:[],
       error: {
         flag: false,
         class: "", //is-invalid
         message: "",
       },
-      attributes: [
+      
+          attributes: [
         {
           key: "today",
           highlight: {
-            start: { fillMode: "light" },
-            base: { fillMode: "light" },
-            end: { fillMode: "light" },
+            start: { color:'teal',fillMode: 'solid' },
+            base: { color:'teal',fillMode: "light" },
+            end: { color:'teal',fillMode: "solid" },
           },
-          dates: [
+          //agregao de training
+           
+                                        dates: { start: start, end: end },
+                                        },
+                                        {
+                                            //key: 'today',
+                                            dot: 'teal',
+                                            dates: new Date(),
+                                        },
+         /* dates: [
             { start: new Date(2021, 8, 1), end: new Date(2021, 8, 6) },
             { start: new Date(2021, 8, 8), span: 7 }, // # of days
             { start: new Date(2021, 8, 17), end: new Date(2021, 8, 22) },
@@ -700,16 +713,35 @@ export default {
             fillMode: "outline",
           },
           dates: new Date(),
-        },
+        },*/
       ],
 
       value: 45,
       max: 100,
     };
+  },  
+   beforeMount() {
+
+    this.actGetTipsEmployee().then(() => {
+      console.log('datos consultados',this.getTipsEmployee);
+    });
+
+   
+  },
+  computed: {
+    ...mapState("modCore", ["user"]),
+
+    ...mapState("modTipsEmployee", ["getTipsEmployee", "loading"]),
+
+
   },
   methods: {
+      ...mapActions("modTipsEmployee", [
+      "actGetTipsEmployee"
+    ]),
     randomValue() {
       this.value = Math.random() * this.max;
+
     },
     onContext(ctx) {
       this.context = ctx;
@@ -718,7 +750,7 @@ export default {
     viewDay({ date }) {
       this.focus = date;
       this.type = "day";
-      alert();
+      
     },
 
     weekday() {
@@ -752,8 +784,14 @@ export default {
       nombreDia = nombreDia.filter(function () {
         return true;
       });
-      console.log(nombreDia);
+      //console.log(nombreDia);
+
+  
+
       return nombreDia;
+
+
+
     },
     weeksdays() {
       // Función para obtener los días entre semanas del mes en curso

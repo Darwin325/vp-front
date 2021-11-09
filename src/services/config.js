@@ -2,7 +2,6 @@
 //const permisos = "http://localhost:8000";
 const permisos = "https://api-dev.virtualpartner.com.co";
 
-
 export default {
     permisosURL: permisos,
     permisosApi: permisos + '/api/',

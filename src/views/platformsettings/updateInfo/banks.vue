@@ -102,20 +102,19 @@
     </div>
     </div>
     <div class="row">
-        <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else class="col-md-8 col-sm-12 table-views">
+        <div class="col-md-8 col-sm-12 table-views">
           <div class="table-responsive">
               <div class="t-head">
                   <p>Lista de Bancos</p>
               </div>
               <div class="px-3">
-              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Banco">
+              <input v-model="filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Banco" @keydown="startTipyng()" @keyup="finishTipyng()">
               </div>
-              <div class="px-3 table-responsive">
+              <div class="mt-5" v-if="loading" id="loader"></div>
+              <div v-else class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
-                :filter="datatable.filter"
                 :per-page="datatable.perPage"
                 :page="datatable.page"
                 class="col-12 mt-5"
@@ -151,15 +150,16 @@ export default {
     components: { Pagination,SelectSettings },
     data() {
         return {
+            runtime:'',
             selectedlb:{id:0,name:'default'},
             optionslb:[{ value: {id:0,name:'default'}, text: 'Asigna una categoria' }],
             code:'',
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
+            filter: "",
             datatable: {
                 total: 18,
-                filter: "",
                 perPage: 9,
                 last_page: 2,
                 page: 1,
@@ -213,6 +213,15 @@ export default {
       'actDelBank'
       ]),
 
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyng(){
+            this.runTime = setTimeout(() => {
+                      this.getFilterDp()
+            }, 1500);   
+        },
+
         create(){
             this.nameLN = ''
             this.code = ''
@@ -254,7 +263,6 @@ export default {
         loadRows(){
             this.datatable = {
                 total: 18,
-                filter: "",
                 perPage: 9,
                 last_page: 2,
                 page: 1,
@@ -351,10 +359,14 @@ export default {
         },
 
         getFilterDp(page = 1){
+            if(this.filter !== ''){
+                console.log('loca')
+            }
             let data = {
                     'type_list_id':this.typeOfList.banks,
-                    'page': page
-                    };
+                    'page': page,
+                    'filter': this.filter
+            };
 
             this.actSelectOptions(data).then(() =>{
                     this.loadRows()
@@ -377,6 +389,12 @@ export default {
 </script>
 <style lang="scss">
 #banks{
+    select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
     .table-views{
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
         border-radius: 8px;
@@ -413,11 +431,5 @@ export default {
         }
     }
 }
-select.custom-select{
-            padding: 10px 10px;
-            font-size: 15px;
-            height: 50px;
-            border-radius: 10px;
-        }
 
 </style>

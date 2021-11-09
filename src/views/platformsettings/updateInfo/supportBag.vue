@@ -13,8 +13,10 @@
                     <div class="mt-3 px-1 col-12 d-flex">
                         <multiselect v-model="selectedlb" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="optionslb" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
                     </div>
+                
+                <!-- VALORES POR PUNTO DE VENTA? -->
                 <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
-                    <span style=" text-align:left">¿La Bolsa de Apoyo tendrá puntaje diferenciado por Punto de Venta?</span> 
+                    <span style=" text-align:left">¿La Bolsa de Apoyo tendrá un valor diferenciado por Punto de Venta?</span> 
                 </p>
                 <b-form-select class="mt-3" v-model="onlyPercent" :options="onlyPercentOptions"></b-form-select>
                 <div class="m-0 p-0 col-12" v-if="onlyPercent == false">
@@ -23,6 +25,32 @@
                     </p>
                     <div class="mt-3 px-1 col-12 d-flex">
                             <multiselect v-model="selectedlb2" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="selectedlb" :multiple="true" :taggable="true" @tag="addTag2"></multiselect>
+                    </div>
+                </div>
+                <!-- PUNTOS O PORCENTAJE? -->
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿La Bolsa de Apoyo se calculara por puntaje en alguna Línea de Negocio?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="score" :options="scoreOptions"></b-form-select>
+                <div class="m-0 p-0 col-12" v-if="score == false">
+                    <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                                <span style=" text-align:left">Selecciona las Línea de Negocio donde se calculara la Bolsa de Apoyo con Puntaje</span> 
+                    </p>
+                    <div class="mt-3 px-1 col-12 d-flex">
+                            <multiselect v-model="selectedlb3" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="selectedlb" :multiple="true" :taggable="true" @tag="addTag2"></multiselect>
+                    </div>
+                </div>
+                <!-- SUMA LA PROPINA DE LOS PUNTOS DE VENTA? -->
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿La Bolsa de Apoyo se calculara a partir del total vendido en los diferentes Puntos de Venta?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="scorePd" :options="scorePdOptions"></b-form-select>
+                <div class="m-0 p-0 col-12" v-if="scorePd == false">
+                    <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                                <span style=" text-align:left">Selecciona las Líneas de Negocio donde se tendrá en cuenta el total recaudado de sus Puntos de Venta</span> 
+                    </p>
+                    <div class="mt-3 px-1 col-12 d-flex">
+                            <multiselect v-model="selectedlb4" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="selectedlb" :multiple="true" :taggable="true" @tag="addTag2"></multiselect>
                     </div>
                 </div>
                 <button :disabled="nameLN === '' || !selectedlb[0] || onlyPercent == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1SB('next')">Guardar Cambios</button>
@@ -76,8 +104,9 @@
                     <div class="mt-3 px-1 col-12 d-flex">
                         <multiselect v-model="selectedlb" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="optionslb" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
                     </div>
+                <!-- VALORES POR PUNTO DE VENTA? -->
                 <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
-                    <span style=" text-align:left">¿La Bolsa de Apoyo tendrá puntaje diferenciado por Punto de Venta?</span> 
+                    <span style=" text-align:left">¿La Bolsa de Apoyo tendrá un valor diferenciado por Punto de Venta?</span> 
                 </p>
                 <b-form-select class="mt-3" v-model="onlyPercent" :options="onlyPercentOptions"></b-form-select>
                 <div class="m-0 p-0 col-12" v-if="onlyPercent == false">
@@ -86,6 +115,32 @@
                     </p>
                     <div class="mt-3 px-1 col-12 d-flex">
                             <multiselect v-model="selectedlb2" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="selectedlb" :multiple="true" :taggable="true" @tag="addTag2"></multiselect>
+                    </div>
+                </div>
+                <!-- PUNTOS O PORCENTAJE? -->
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿La Bolsa de Apoyo se calculara por puntaje en alguna Línea de Negocio?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="score" :options="scoreOptions"></b-form-select>
+                <div class="m-0 p-0 col-12" v-if="score == false">
+                    <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                                <span style=" text-align:left">Selecciona las Línea de Negocio donde se calculara la Bolsa de Apoyo con Puntaje</span> 
+                    </p>
+                    <div class="mt-3 px-1 col-12 d-flex">
+                            <multiselect v-model="selectedlb3" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="selectedlb" :multiple="true" :taggable="true" @tag="addTag2"></multiselect>
+                    </div>
+                </div>
+                <!-- SUMA LA PROPINA DE LOS PUNTOS DE VENTA? -->
+                <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                    <span style=" text-align:left">¿La Bolsa de Apoyo se calculara a partir del total vendido en los diferentes Puntos de Venta?</span> 
+                </p>
+                <b-form-select class="mt-3" v-model="scorePd" :options="scorePdOptions"></b-form-select>
+                <div class="m-0 p-0 col-12" v-if="scorePd == false">
+                    <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
+                                <span style=" text-align:left">Selecciona las Líneas de Negocio donde se tendrá en cuenta el total recaudado de sus Puntos de Venta</span> 
+                    </p>
+                    <div class="mt-3 px-1 col-12 d-flex">
+                            <multiselect v-model="selectedlb4" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Asígnale una o varias Líneas de Negocio" label="name" track-by="item" :options="selectedlb" :multiple="true" :taggable="true" @tag="addTag2"></multiselect>
                     </div>
                 </div>
                 <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2SB('next')">Guardar Cambios</button>
@@ -204,6 +259,20 @@ export default {
             selectedlb:[],
             optionslb:[],
             selectedlb2:[],
+            selectedlb3:[],
+            selectedlb4:[],
+            score:null,
+            scoreOptions:[
+                {value:null,text:'Selecciona una opción'},
+                {value:false,text:'Si, se calcurará por puntajes'},
+                {value:true,text:'No, solo se calculará por porcentaje'}
+            ],
+            scorePd:null,
+            scorePdOptions:[
+                {value:null,text:'Selecciona una opción'},
+                {value:false,text:'Si, sumara el total de los puntos de venta'},
+                {value:true,text:'No, se dividira por punto de venta'}
+            ],
             onlyPercent:null,
             onlyPercentOptions:[
                 {value:null,text:'Selecciona una opción'},
@@ -254,9 +323,13 @@ export default {
 
     create(){
         this.nameLN = ''
-        this.selectedlb =[]
+        this.selectedlb = []
         this.selectedlb2 = []
+        this.selectedlb3 = []
+        this.selectedlb4 = []
         this.onlyPercent = null,
+        this.score = null,
+        this.scorePd = null
         this.$root.$emit('bv::show::modal','modal-create-sb')
     },
 
@@ -280,31 +353,37 @@ export default {
 
         nextStep1SB(x){
             let array = []
-            if(!this.onlyPercent){
                 this.selectedlb.forEach( x => {
                 var value = true
+                var value2 = false
+                var value3 = false
                 var lineBusiness = {}
-                this.selectedlb2.forEach( y => {
-                    if(x.item == y.item){
-                        value = false
-                        return
-                    }
-                })
+                    this.selectedlb2.forEach( y => {
+                        if(x.item == y.item){
+                            value = false
+                            return
+                        }
+                    })
+                    this.selectedlb3.forEach( y => {
+                        if(x.item == y.item){
+                            value2 = true
+                            return
+                        }
+                    })
+                    this.selectedlb4.forEach( y => {
+                        if(x.item == y.item){
+                            value3 = true
+                            return
+                        }
+                    })
                     lineBusiness = {
                         line_deals_id:x.item,
-                        only_a_point: value
+                        only_a_point: value,
+                        score: value2,
+                        score_point_sale: value3
                     }
                     array.push(lineBusiness)
             })
-            }else{
-                this.selectedlb.forEach(x =>{
-                    var lineBusiness = {
-                        line_deals_id:x.item,
-                        only_a_point: true
-                    }
-                    array.push(lineBusiness)
-                })
-            }
 
             let data = {
                         "name" : this.nameLN,
@@ -402,6 +481,8 @@ export default {
             this.actSupportBag(row.id).then(() => {
                 this.selectedlb = []
                 this.selectedlb2 = []
+                this.selectedlb3 = []
+                this.selectedlb4 = []
                 this.nameLN = this.supportBag.name
                 this.optionslb.forEach(x => {
                     this.supportBag.pro_line_deals.forEach(y => {
@@ -416,6 +497,14 @@ export default {
                             this.onlyPercent = false
                             this.selectedlb2.push(x)
                         }
+                        if(x.item == y.pro_line_deal_id && y.score == 1){
+                            this.score = false
+                            this.selectedlb3.push(x)
+                        }
+                        if(x.item == y.pro_line_deal_id && y.score_point_sale == 1){
+                            this.scorePd = false
+                            this.selectedlb4.push(x)
+                        }
                     })
                 })
                 this.$root.$emit('bv::show::modal','modal-edit-sb')
@@ -423,31 +512,37 @@ export default {
         },
         nextStep2SB(x){
             let array = []
-            if(!this.onlyPercent){
-                this.selectedlb.forEach( x => {
+            this.selectedlb.forEach( x => {
                 var value = true
+                var value2 = false
+                var value3 = false
                 var lineBusiness = {}
-                this.selectedlb2.forEach( y => {
-                    if(x.item == y.item){
-                        value = false
-                        return
-                    }
-                })
+                    this.selectedlb2.forEach( y => {
+                        if(x.item == y.item){
+                            value = false
+                            return
+                        }
+                    })
+                    this.selectedlb3.forEach( y => {
+                        if(x.item == y.item){
+                            value2 = true
+                            return
+                        }
+                    })
+                    this.selectedlb4.forEach( y => {
+                        if(x.item == y.item){
+                            value3 = true
+                            return
+                        }
+                    })
                     lineBusiness = {
                         line_deals_id:x.item,
-                        only_a_point: value
+                        only_a_point: value,
+                        score: value2,
+                        score_point_sale: value3
                     }
                     array.push(lineBusiness)
             })
-            }else{
-                this.selectedlb.forEach(x =>{
-                    var lineBusiness = {
-                        line_deals_id:x.item,
-                        only_a_point: true
-                    }
-                    array.push(lineBusiness)
-                })
-            }
             let data = {
                         "name" : this.nameLN,
                         "pro_line_deals": array,

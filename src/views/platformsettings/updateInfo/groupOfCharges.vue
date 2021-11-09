@@ -107,7 +107,7 @@
               <div class="px-3">
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar un Grupo de cargos">
               </div>
-              <div class="mx-3 table-responsive">
+              <div class="px-3 table-responsive">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
