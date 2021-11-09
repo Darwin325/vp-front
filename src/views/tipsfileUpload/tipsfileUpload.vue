@@ -17,23 +17,33 @@
           <div class="row">
             <!--<FileUpload />-->
             <div class="col-md-6" >
-              <label @dragover.prevent @drop.prevent for="archivo">
+              <label @dragover.prevent @drop.prevent for="archivo" class="col-md-12">
                 <div class="alert alert-success"> <span class="icon icon-info"></span> <b style="color: #000000;">Carga el archivo de propinas SIESA</b></div>
 
-                <div @drop="dragFile" class="card card-panel text-center col-12 mb-4" style="border: 1px dashed #0C9E42;background: #FFFFFF;" >
-                  <div v-if="File.length">
-                    <h1 style="font-size:100px; color:#0C9E42"><span class="icon icon-checkmark"></span></h1>
-                    <p>
-                      ¡Genial! has cargado exitosamente el archivo <b v-if="File.length > 0"> {{File[0].name}}</b>. Ahora puedes consultar los reportes de los Puntos de Venta que tienes asignados.
-                    </p>
-                    
+                <div @drop="dragFile" class="col-12 mb-4 pt-4 drag-file">
+                  <div class="col-12" v-if="loadingFile">
+                    <div class="div-header">
+                      {{File[0].name}}
+                    </div>
+                    <div class="div-content">
+                      <div class="cargando ml-4 mr-4"></div> El archivo se está subiendo
+                    </div>
                   </div>
-                  <div v-if="File.length == 0">
-                    <h1 style="font-size:100px;"><span class="icon icon-upload"></span></h1>
-                    <p>
-                      Arrastra aquí el archivo de reporte mensual de AS400 o haz 
-                      <label class="btn btn-link">clic aquí <input type="file" id="archivo" @change="uploadFile" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" style="display:none"></label> para buscarlo en tu dispositivo.
-                    </p>                 
+                  <div class="col-12" v-else>
+                    <div v-if="File.length">
+                      <h1 style="font-size:100px; color:#0C9E42"><span class="icon icon-checkmark"></span></h1>
+                      <p>
+                        ¡Genial! has cargado exitosamente el archivo <b v-if="File.length > 0"> {{File[0].name}}</b>. Ahora puedes consultar los reportes de los Puntos de Venta que tienes asignados.
+                      </p>
+                      
+                    </div>
+                    <div v-if="File.length == 0">
+                      <h1 style="font-size:100px;"><span class="icon icon-upload"></span></h1>
+                      <p>
+                        Arrastra aquí el archivo de reporte mensual de AS400 o haz 
+                        <label class="btn btn-link">clic aquí <input type="file" id="archivo" @change="uploadFile" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" style="display:none"></label> para buscarlo en tu dispositivo.
+                      </p>                 
+                    </div>
                   </div>
                 </div>
               </label>
@@ -88,6 +98,17 @@
           </div>
         <!-- .row -->
         </div>
+
+        <!-- Modal -->
+        <b-modal id="modal-msg" hide-footer>
+            <template #modal-title>
+              <h3 class="text-danger">Error</h3>
+            </template>
+            <div class="d-block text-center">
+              <h3>{{msgModal}}</h3>
+            </div>
+            <b-button class="mt-3" block @click="$bvModal.hide('modal-msg')">Entendido</b-button>
+          </b-modal>
       <!-- .layout-content -->
       </div>
     </div>
@@ -118,6 +139,7 @@ export default {
       fechafin: '',
       loadFile: false,
       File: [],
+      msgModal: '',
       // Autocomplete novedades
       timestamp: this.$moment().format("LL"),
       validated:false,
@@ -150,8 +172,7 @@ export default {
   },
   
   watch: {
-    File: function(val){
-      console.log(val);
+    File: function(){
       // VALIDAR
       if(this.validad()){
         // Enviar
@@ -198,9 +219,14 @@ export default {
   
   methods:{   
     ...mapActions("modTipFileUpload", [
-      "actSaveFileSiesa"
+      "actSaveFileSiesa", "actSetMsg"
     ]),
 
+    resetFile(){
+      this.File = [];
+      let msg = "";
+      this.actSetMsg(msg);
+    },
 
    uploadFile(e) {
         this.File = e.target.files;
@@ -210,7 +236,12 @@ export default {
     },
 
     validad(){
-      return true;
+      if(this.File !=null){
+        if(this.File.length > 0){
+          return true;
+        }
+      }
+      return false;
     },
 
     submitForm() {
@@ -219,10 +250,14 @@ export default {
         };
         
         this.actSaveFileSiesa(data).then((response) =>{
-          console.log('Respuesta',response, '::' + this.errorMsj, '::' + this.getErrorMsj);
           if(this.getErrorMsj != ''){
-            console.log('HUBO ERROR');
+            this.msgModal = this.getErrorMsj;
+            // Limpiar contenido.
+            this.resetFile();            
+            // Mostrar ventana modal con el error.
+            this.$bvModal.show('modal-msg');
           }
+          console.log('Respuesta',response, '::' + this.errorMsj, '::' + this.getErrorMsj);
         }).catch((response) => {
           console.log("respuesta error", response);
           this.error.flag = true;
@@ -1288,6 +1323,54 @@ export default {
   background: #EDF9F0;
   border-radius: 20px;
 }
+
+.div-header{
+  /* Auto Layout */
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+
+  position: static;
+  width: 100%;
+  height: 36px;
+  left: 12px;
+  top: 12px;
+  /* Neutral / Gray blue light */
+  background: #F5F5F5;
+  border-radius: 4px;
+  /* Inside Auto Layout */
+  margin: 0px 0px 15% 0px;
+}
+
+.div-content{
+  padding-left: 15%;
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  display: flex;
+  color: #AAAAAA;
+}
+
+.cargando {   
+    border: 3px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 3px solid #3498db;
+    width: 25px;
+    height: 25px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .drag-file{
+    text-align: center;
+    border: 1px dashed #0C9E42;
+    background: #FFFFFF;
+    width:100%; 
+    height:250px;
+  }
   
 
 

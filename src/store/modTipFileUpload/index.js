@@ -54,7 +54,7 @@ export default {
         commit('setErrorMsj', response);
         return response.error;
       }else{
-        if(response.status != undefined){
+        if(response.status == undefined){
           commit('setErrorMsj', response);
           return response.message;
         }else{
@@ -62,6 +62,12 @@ export default {
         }
         
       }
+    },  
+
+    actSetMsg: async ({
+      commit
+    }, data) => {
+      commit('setErrorMsj', data);
     },  
     
   },
