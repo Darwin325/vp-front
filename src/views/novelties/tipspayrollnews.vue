@@ -121,6 +121,9 @@
                         </tr>
                       </template>
                     </datatable>
+                    <!--<div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                      <Pagination :data="rightPetition.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                    </div>-->
                   </div>
                 </div>
                 <div class="col-md-12 mt-2">

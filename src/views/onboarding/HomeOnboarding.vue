@@ -1,6 +1,6 @@
 <template>
   <div id="page-onboarding" class="d-flex">
-    <MainBarMenuV2 v-if="user.core_role_id > 12 && user.core_role_id < 20"/>
+    <MainBarMenuV2 v-if="user.core_role_id > 11 && user.core_role_id < 20"/>
     <MainBarMenu v-if="user.core_role_id < 12 && user.core_role_id > 0"/>
     <div class="layout-content container-fluid">
       <HeadingUser />
