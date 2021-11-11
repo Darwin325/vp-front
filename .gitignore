@@ -22,3 +22,4 @@ pnpm-debug.log*
 *.sln
 *.sw?
 src/services/config.js
+package-lock.json

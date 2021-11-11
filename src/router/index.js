@@ -116,13 +116,47 @@ import Test from '../views/test.vue'
  */
   import tipsreporthistory from '../views/tipsreporthistory/tipsreporthistory.vue'
   import tipsreporthistorydetail from '../views/tipsreporthistory/tipsreporthistorydetail.vue'
+
+ /**
+ * Platform Settings
+ */
+
+  import Allsettings from '../views/platformsettings/allsettings.vue'
  
   /**
  * tipsreporthistory
  */
    import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
 
+   /**
+ * Novedades de Nomina
+ */
+
+   import Novelties from '../views/payRollNews/novelties.vue'
+
   
+   import reporttips from '../views/reporttips/reporttips.vue'
+   import reporttipspubbbc from '../views/reporttips/reporttipspubbbc.vue'
+   import reporttipspubbbcdetail from '../views/reporttips/reporttipspubbbcdetail.vue'
+
+   import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
+   import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
+   import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
+   import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
+   import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
+   import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
+
+      /**
+ * Health Tracker - Ausentismos
+ */
+
+   import uploadFiles from '../views/OhSpecialits/uploadFiles.vue'
+   import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
+   import employee from '../views/OhAnalyst/employee.vue'
+   import infoManagment from '../views/OhAnalyst/infoManagment.vue'
+   import resumeAbs from '../views/OhAnalyst/resumeAbs.vue'
+   
+   
 
 Vue.use(VueRouter)
 
@@ -432,11 +466,108 @@ const routes = [
     name: 'tipsreporthistory_item',
     component: tipsreporthistorydetail
   },
+  /**
+  * Platform Setting
+  */
+   {
+    path: '/allsettings',
+    name: 'allsettings',
+    component: Allsettings
+  },
 
   {
     path: '/pointsale',
     name: 'pointsale',
     component: tipspointsale
+  },
+
+  /**
+  * Novedades de Nomina
+  */
+   {
+    path: '/novelties',
+    name: 'novelties',
+    component: Novelties
+  },
+  {
+    path: '/reporttips',
+    name: 'reporttips',
+    component: reporttips
+  },
+  {
+    path: '/reporttipspubbbcdetail',
+    name: 'reporttipspubbbcdetail',
+    component: reporttipspubbbcdetail
+  },
+  {
+    path: '/reporttipspubbbc',
+    name: 'reporttipspubbbc',
+    component: reporttipspubbbc
+  },
+  {
+    path: '/reporttipsbodegasbbc',
+    name: 'reporttipsbodegasbbc',
+    component: reporttipsbodegasbbc
+  },
+  {
+    path: '/reporttipsbodegasbbcdetail',
+    name: 'reporttipsbodegasbbcdetail',
+    component: reporttipsbodegasbbcdetail
+  },
+  {
+    path: '/reporttipsfriteartoisdetail',
+    name: 'reporttipsfriteartoisdetail',
+    component: reporttipsfriteartoisdetail
+  },
+  {
+    path: '/reporttipsvistacoronadetail',
+    name: 'reporttipsvistacoronadetail',
+    component: reporttipsvistacoronadetail
+  },
+
+  {
+    path: '/tipspayrollnews',
+    name: 'tipspayrollnews',
+    component: tipspayrollnews
+  },
+
+  {
+    path: '/tipsfileUpload',
+    name: 'tipsfileUpload',
+    component: tipsfileUpload
+  },
+
+  
+  
+  /**
+  * +++++++++++++++++++++ HEALTH TRACKER -- VP2 ---- +++++++++++++++++++++++++++
+  */
+
+   {
+    path: '/uploadFiles',
+    name: 'uploadFiles',
+    component: uploadFiles
+  },
+
+  {
+    path: '/employee',
+    name: 'employee',
+    component: employee
+  },
+  {
+    path: '/detailAbsenteeism/:id',
+    name: 'detailAbsenteeism',
+    component: detailAbsenteeism
+  },
+  {
+    path: '/infoManagment',
+    name: 'infoManagment',
+    component: infoManagment
+  },
+  {
+    path: '/resumeAbs',
+    name: 'resumeAbs',
+    component: resumeAbs
   },
 
 ]

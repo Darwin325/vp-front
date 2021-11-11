@@ -9,6 +9,7 @@ export default {
     turnos: [],
     colaboradores: [],
     novedades: [],
+    historial: []
   },
   getters: {
     getAllTurnos: (state) =>{
@@ -29,6 +30,10 @@ export default {
     setColaboradores: (state, colaboradores) => {
       state.colaboradores = [];
       state.colaboradores = colaboradores;
+    },
+    setHistory: (state, historial) => {
+      state.historial = [];
+      state.historial = historial;
     },
     setNovedades: (state, novedades) => {
       state.novedades = [];
@@ -69,6 +74,21 @@ export default {
           commit('setLoading', false);
           commit('setColaboradores', response.data.colaboradores);
           commit('setNovedades', response.data.novedades);
+        }
+        return response;
+    },
+
+    actGetHistorial: async ({
+      commit
+    }, data) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getReportHistory(data);
+        if (response.error) {
+            return response.error;
+        }
+        else{
+          commit('setLoading', false);
+          commit('setHistory', response.data);
         }
         return response;
     },

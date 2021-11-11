@@ -59,7 +59,7 @@
                       class="table table-hover table-borderless rounded-circle"
                     >
                       <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']" v-on:click="seleccionarRow(row,!row.selected)">
+                        <tr :class="[(row.selected)?'selection-table':'']">
                             <template>
                                 <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
                             </template>
@@ -387,6 +387,24 @@ export default {
             field: "cargo",
             align: "left",
             headerClass: "text-left",
+          },
+          {
+            label: "Propina",
+            field: "cargo",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (){
+              return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+            }
+          },
+          {
+            label: "Puntaje",
+            field: "cargo",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (){
+              return Math.floor( 1 + Math.random() * 2) * 1.25;
+            }
           }
         ],
         rows: [],      
@@ -419,13 +437,21 @@ export default {
             align: "left",
             component: EditField, 
             headerClass: "text-left",
-          }
-          ,
+          },
           {
             label: "Punto de venta",
             field: "site.name",
             align: "left",
             headerClass: "text-left",
+          },
+          {
+            label: "Propina",
+            field: "site.name",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (){
+              return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+            }
           }
         ],
         rows: [],      
@@ -1672,10 +1698,6 @@ export default {
 
 .contenedor-quitar{
   width: 100%;
-}
-
-.titutlo-editar{
-
 }
 
 .ver-historial{

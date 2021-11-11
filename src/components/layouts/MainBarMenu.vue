@@ -1,5 +1,5 @@
 <template>  
-  <div id="main-menu-bar" class="text-center">
+  <div id="main-menu-bar" class="text-center" v-if="user.core_role_id > 0 && user.core_role_id < 13">
     <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
       <!--span class="icon-logovp"></span-->
       <img src="@/assets/images/icons/logovp.svg" width="100%" />
