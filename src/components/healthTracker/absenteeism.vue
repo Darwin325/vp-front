@@ -3,11 +3,11 @@
   <div class="col-10 p-2 mx-auto">
             <h2 class="col-12">Ausentismos</h2>
             <div class="mt-5 p-0 col-12 d-flex align-items-center justify-content-between">
-               <button @click="newAbs()" class="btn-create new-responsive">Agregar nuevo ausentismo <span>+</span></button>
-                <button class="regular text-left" @click="getHistoryAbs()">
+               <button v-if="user.core_role_id==18" @click="newAbs()" class="btn-create new-responsive">Agregar nuevo ausentismo <span>+</span></button>
+                <button class="regular text-left" @click="getHistoryAbs(dataUser.id)">
                     <img class="centerImg1 mr-3" src="@/assets/images/icons/eye.svg" width="20px">Ver historial de modificaciones
                 </button>
-                <b-button id="popover-reactive-1" variant="primary" ref="button" class="buttonColapse d-flex align-items-center float-right">
+                <b-button v-if="filterButton" id="popover-reactive-1" variant="primary" ref="button" class="buttonColapse d-flex align-items-center float-right" @click="filter">
                     <div class="textButtonColapse m-3 d-flex align-items-center justify-content-between">
                         <p class="m-0 pr-2">Filtro</p>
                         <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
@@ -28,23 +28,51 @@
                 triggers="click"
                 :show.sync="popoverShow"
                 placement="auto"
-                container="my-container"
+                container="filterContainer"
+                class="p-3 popFilter"
                 ref="popover"
-                @show="onShow"
-                @shown="onShown"
-                @hidden="onHidden"
                 >
                 <template #title>
-                    <b-button @click="onClose" class="close" aria-label="Close">
+                    <b-button @click="cleanDataFilter" class="close" aria-label="Close">
                     <span class="d-inline-block" aria-hidden="true">&times;</span>
                     </b-button>
-                    Interactive Content
+                    Filtro de Busqueda
                 </template>
 
-                <div>
+                <div v-if="loading2" class="col-12">
+                            <div class="mt-5" v-if="loading2" id="loader2"></div>
+                 </div>
 
-                    <b-button @click="onClose" size="sm" variant="danger">Cancel</b-button>
-                    <b-button @click="onOk" size="sm" variant="primary">Ok</b-button>
+                <div v-else>
+                    <p class="my-1 separate" style="font-size:14px">Fecha</p>
+                        <div class="d-flex justify-content-between mt-2">
+                        <div>
+                            <p class="my-1">Desde</p>
+                            <b-form-datepicker 
+                            :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                            v-model="filterFrom"  
+                            locale="es-CO"></b-form-datepicker>
+                            </div>
+                        <!-- Selecciona fecha final -->
+                        <div>
+                            <p class="my-1">Hasta</p>
+                            <b-form-datepicker 
+                            :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                            :min="filterFrom" 
+                            v-model="filterTo" 
+                            locale="es-CO"></b-form-datepicker>
+                        </div>
+                        </div>
+                        <hr>
+                    <p class="my-3 separate" style="font-size:14px">Detalle del ausentismo</p>
+
+                        <multiselect v-model="selectedAbsFilter" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Tipo de Ausentismo" label="name" track-by="item" :options="optionsAbsFilter" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
+
+                        <b-form-select class="mt-3" v-model="selectedDiagFilter" :options="optionsDiagFilter"></b-form-select> 
+                <div class="my-4 d-flex justify-content-around">
+                    <b-button @click="cleanDataFilter" size="sm" class="p-2 delete">Borrar Filtros</b-button>
+                    <b-button @click="setFilter" size="sm" class="p-2 btn-success">Aplicar Filtros</b-button>
+                </div>
                 </div>
                 </b-popover>
 
@@ -357,8 +385,11 @@
                                     </div>
                                 </div>
                                 <div class="col-12 my-5 text-center">
-                                    <button class="col-4 btn btn-success" @click="editAbs()">
+                                    <button v-if="user.core_role_id==18" class="col-4 btn btn-success" @click="editAbs()">
                                         <img class="centerImg1 mr-3" src="@/assets/images/icons/layout-edit.svg" width="20px">Editar detalle
+                                    </button>
+                                    <button v-else class="col-4 btn btn-success" @click="$bvModal.hide('modal-edit-abs')">
+                                        Entendido
                                     </button>
                                 </div>
                             </div>
@@ -493,10 +524,12 @@
 import { mapState,mapActions } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import PieChart from "@/components/charts/PieChart.js";
+import Multiselect from 'vue-multiselect'
 export default {
     components: {
         PieChart,
-        Pagination
+        Pagination,
+        Multiselect
     },
     props: {
         dataUser:{},
@@ -511,7 +544,17 @@ export default {
     },
     data() {
       return {
+
+        //   Variables del filtro
+          filterFrom:'',
+          filterTo:'',
+          optionsDiagFilter:[{value:null,text:'Diagnóstico'}],
+          optionsAbsFilter:[],
+          selectedDiagFilter:{value:null,text:'Diagnóstico'},
+          selectedAbsFilter:[],
           popoverShow:false,
+
+          //   Variables del Historial
           fieldsHistoryAbs:[],
           itemsHistoryAbs:[],
           chartLabels: {},
@@ -636,8 +679,11 @@ export default {
         "riskClassification",
         "listsAbsenteeism",
         "absenteeism",
-        "historyAbs"
+        "historyAbs",
+        "filters",
+        "detailAbs",
       ]),
+      ...mapState("modCore", ["user"])
   },
   beforeMount() {
         this.loadRows()
@@ -653,8 +699,63 @@ export default {
         'actSaveAbsenteeism',
         'actGetAbsenteeism',
         'actActAbsenteeism',
-        'actGetHistoryOfAbsenteeism'
+        'actGetHistoryOfAbsenteeism',
+        'getHistoryAbs',
+        'actFilterEmployeeDetail',
+        'actGetDetailAbsenteeism'
         ]),
+        setFilter(){
+            let diagnosticsIds = []
+            if(this.selectedAbsFilter !== []){
+                this.selectedAbsFilter.forEach(x => {
+                    diagnosticsIds.push(x.item.id)
+                })
+            }
+            let data = {
+                id: this.dataUser.id,
+                start_date: this.filterFrom,
+                end_date : this.filterTo,
+                types_absenteeism : (diagnosticsIds[0]? diagnosticsIds : null),
+                diagnosis_cie_id : (this.selectedDiagFilter !== null? this.selectedDiagFilter.id : null)
+            }
+            this.actGetDetailAbsenteeism(data).then(() => {
+                this.userAbs= this.detailAbs.absenteeism
+                this.totalAbsenteeism= this.detailAbs.summary
+                this.time= this.detailAbs.time
+            })
+        },
+        filter(){
+            this.optionsDiagFilter= [{value:null,text:'Diagnóstico'}],
+            this.optionsAbsFilter= [],
+            this.actFilterEmployeeDetail(this.dataUser.id).then(() => {
+                this.filters.types_absenteeism.forEach(x => {
+                    this.optionsAbsFilter.push({
+                        item: x,
+                        name: x.name
+                    })
+                })
+                this.filters.diagnosis.forEach(x => {
+                    this.optionsDiagFilter.push({
+                        value:x,text:x.name
+                    })
+                })
+            })
+        },
+        addTag (newTag) {
+            const tag = {
+            item: newTag + Math.floor((Math.random() * 10000000)),
+            name: newTag,
+            }
+            this.optionsAbsFilter.push(tag)
+            this.selectedAbsFilter.push(tag)
+        },
+        cleanDataFilter(){
+          this.popoverShow = false
+          this.filterFrom= ''
+          this.filterTo= ''
+          this.selectDiagFilter= {}
+          this.selectedAbsFilter= []
+        },
         getHistoryAbs(){
             this.itemsHistoryAbs = []
             this.$root.$emit('bv::show::modal','modal-history-abs')
@@ -1100,6 +1201,73 @@ export default {
 </script>
 
 <style lang="scss">
+.b-popover {
+    border-radius: 10px;
+
+    #loader2 {
+            margin: 20px auto;
+            z-index: 1;
+            width: 100px;
+            height: 100px;
+            border: 15px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 15px solid #8f8f8f;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+    }
+
+    p.separate{
+    color: #1C6776;
+    font-family: Open Sans;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 19px;
+    letter-spacing: 0em;
+    }
+    .popover-header{
+        border-radius: 10px;
+    }
+    .popover-body{
+        .b-form-datepicker{
+        padding: 3px;
+        border-radius: 5px;
+        border: #d8d8d8 1px solid !important;
+        }
+        select.custom-select, input{
+        padding: 5px;
+        height: 40px;
+        border-radius: 5px;
+        }
+    }
+    .btn-success{
+        padding: 5px;
+        color: white;
+        background-color: #269887;
+        border-color: #269887;
+        font-size: 13px;
+        border-radius: 15px;
+    }
+    .btn-success:hover{
+        background-color: #27a391;
+        border: none;
+    }
+    .delete{
+        padding: 5px;
+        background-color: white;
+        border: 1px solid white;
+        color: #DA1414;
+        font-size: 13px;
+        border-radius: 15px;
+    }
+    .delete:hover{
+        background-color: white;
+        border: 1px solid #DA1414;
+        color: #DA1414;
+        transition: 0.5;
+    }
+}
+
 #absenteeism{
     .cardEstadistics {
         border: 1.0263px solid #F5F5F5;

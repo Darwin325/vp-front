@@ -17,8 +17,13 @@
         </div>
         <div class="mt-5" v-if="loading" id="loader"></div>
         <div v-else>
+            <div v-if="!employee.id" class="col-10 mx-auto mt-5 text-center">
+                <img class="centerImg1" src="@/assets/images/icons/select-category-stadistics.svg" width="20%">
+                <p>Selecciona una Empecemos con la búsqueda de un trabajador</p>
+            </div>
             <WorkerInfo v-if="employee.id" :dataUser="employeeInfo.data.employee" />
             <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism" :totalAbsenteeism="employeeInfo.data.total_absenteeism" :filterButton="false" :HistoryButtonAbs="true" stadistics="resume"/>
+            
         </div>
     </div>
 </div>

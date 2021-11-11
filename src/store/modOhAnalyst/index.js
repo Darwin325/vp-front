@@ -17,7 +17,11 @@ export default {
         absenteeism:{},
         historyAbs:{},
         detailAbs:{},
-        previousUser:''
+        previousUser:'',
+        filters:{},
+        societys:[],
+        areas:[],
+        summary:{}
     },
     getters: {},
     mutations: {
@@ -66,6 +70,18 @@ export default {
         },
         setpreviousUser:(state,previousUser) => {
           state.previousUser = previousUser
+        },
+        setFilterEmployeeDetail:(state,filters) => {
+          state.filters = filters.data
+        },
+        setSocietys:(state,societys) => {
+          state.societys = societys.data
+        },
+        setAreas:(state,areas) => {
+          state.areas = areas.data
+        },
+        setSummary:(state,summary) => {
+          state.summary = summary.data
         }
     },
     actions: {   
@@ -350,6 +366,116 @@ export default {
           }
           else{
             commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Carga el archivo de empleados de HT
+
+      actSaveFileAbs: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.saveFileAbs(data);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Carga el archivo de empleados de HT 
+
+      actFilterEmployeeDetail: async ({
+        commit
+      }, id) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.filterEmployeeDetail(id);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setFilterEmployeeDetail', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae todas las sociedades
+
+      actGetAllSocietys: async ({
+        commit
+      }) => {
+        try {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getAllSocietys();
+          commit('setLoading', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setSocietys', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae todas las areas
+
+      actGetAllAreas: async ({
+        commit
+      }, id) => {
+        try {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getAllAreas(id);
+          commit('setLoading', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setAreas', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae todas las areas
+
+      actFilterStadisticsBy: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading', true);
+          let response = await ApiPermisos.filterStadistics(data);
+          commit('setLoading', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setSummary', response);
           }
         } catch (error) {
           let error2 = error.response
