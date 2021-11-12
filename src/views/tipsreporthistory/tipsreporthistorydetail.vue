@@ -13,8 +13,8 @@
             <div class="col-md-12">
               <p class="title-4 mb-4 ml-4">
                 <b class="mr-4">Detalle de tu reporte</b>   
-                <span class="span-reloj pr-4 mr-4 ml-4"><span class="icon icon-check-calendar ml-4"></span>{{ this.$moment().format("LL") }}</span>
-                <span class="span-icon-pendiente ml-4 pl-2 pr-2"><img data-v-7b041c48="" src="/img/circle-clock.539e33f2.svg" class="leftImg1 ml-1 mr-1"> Pendiente</span>
+                <span class="span-reloj pr-4 mr-4 ml-4"><span class="icon icon-check-calendar ml-4"></span>{{ this.$moment(this.fecha).format("LL") }}</span>
+                <!--<span class="span-icon-pendiente ml-4 pl-2 pr-2"><img data-v-7b041c48="" src="/img/circle-clock.539e33f2.svg" class="leftImg1 ml-1 mr-1"> Pendiente</span>-->
               </p>
             </div>
           </div>
@@ -46,62 +46,7 @@
                   Ver historial de modificaciones en el reporte <span class="icon icon-eye1 ml-2 mt-1"></span>
                 </b-button>
               </div>
-              <div class="card">
-                <div class="card-header">
-                  <b><span class="icon icon-money mr-2 text-success"></span> Ganancias del día PUB BBC </b>
-                </div>
-                <div class="card-body pl-4">
-                  <div class="row">
-                    <div class="col-8">
-                      <h6>Propinas totales del día</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefes de Zona y Supervisores</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Centro de procesos de alimentos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Servicios generales</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6 class="text-success"><b>Total distribuido</b></h6>
-                      <h6>Empleados</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
+              <ProfitsMonth />
             </div>
           </div>
 
@@ -185,13 +130,15 @@
         <template>
           <div class="col-12 text-center">
             <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
-            <h3><b>Historial del modificaciones realizadas</b></h3>
+            <h3 v-if="historial.length > 0"><b>Historial del modificaciones realizadas</b></h3>
+            <h3 v-if="historial.length == 0"><b>No tiene historial</b></h3>
           </div>
           <div class="col-12">
             <datatable
               :columns="datatableHistorial.columns"
               :data="this.historial"
               class="table table-hover table-borderless rounded-circle"
+              v-if="historial.length > 0"
             >
             </datatable>
           </div>
@@ -213,6 +160,7 @@
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
+import ProfitsMonth from "@/components/profits/ProfitsMonth.vue";
 import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
 import serverConfig from "../../services/config";
 
@@ -220,7 +168,7 @@ export default {
   name: "tipsreporthistory",
   components: {
     MainBarMenuV2,
-    //TemplateLetter,
+    ProfitsMonth,
     HeadingUser,    
   },
   data() {
@@ -395,6 +343,39 @@ export default {
       this.error.message = "No se pudo conectar al servicio: error: "+response;
     });
 
+    // setear config component
+      let configTips = {
+        id: this.id,
+        name: 'Linea de negocio ',
+        title: 'Ganancias del mes',
+        general: ' ', // o fecha,
+        nameTitle: '',
+      };
+      this.actSetComponentePropinas(configTips);
+
+    // Obtener propinas por dia
+    let dataPro = {
+      data :{
+        pro_point_sale_id: this.id,
+        date: this.fecha,
+      },
+      func: 'getTipsDaily'
+    }
+    this.actGetPropinasGeneral(dataPro).then(() =>{
+      // Dibujar contenido
+    }).catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
+
   },
   beforeDestroy (){
     this.actGetNovedades('');
@@ -407,6 +388,10 @@ export default {
 
     ...mapState("modTipshiftReportHistory", [
       "turnos", "loadingH", "colaboradores", "novedades", "historial"
+    ]),
+
+    ...mapState("modReportTips", [
+      "propinasGeneral", "loading", "listpointsales", "zones", "listtipsdaily", "tipsConfig"
     ]),
 
     ...mapState("modTipshiftReport", 
@@ -451,6 +436,10 @@ export default {
       "actSetFilterTipshift",
       "actSetTipshift",
       "actSetNovedades"
+    ]),
+
+    ...mapActions("modReportTips", [
+      "actGetPropinasGeneral", "actGetPuntosVenta", "actGetZonas", "actGetPuntosVentaDaily", "actSetComponentePropinas"
     ]),
 
     editar_reporte(){

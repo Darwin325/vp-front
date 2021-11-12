@@ -198,7 +198,7 @@ import serverConfig from "../../services/config";
 import Pagination from "laravel-vue-pagination";
 
 export default {
-  name: "tipsreporthistory",
+  name: "tipspayrollnews",
   components: {
     Pagination
   },

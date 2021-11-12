@@ -5,25 +5,29 @@
 
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
-        <div class="content-loader" v-if="loadingH">
+        <div class="content-loader" v-if="loading">
           <div id="loader"></div>
         </div>
         <div class="container">
           <div class="row">
             <div class="col-md-12">
               <h2 class="mb-4 ml-4 text-uppercase">
-                <b>Historial de reportes - AVDA 19</b>
+                <b>
+                  Historial de reportes - {{tipsConfig.nameTitle}} 
+                  <strong v-if="propinasGeneral.lineDeal != undefined"> {{propinasGeneral.lineDeal.name}} </strong>
+                  <strong v-if="propinasGeneral.pointSale != undefined"> {{propinasGeneral.pointSale.name}} </strong> 
+                </b>
               </h2>
             </div>
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
                 <div class="col-md-6">
-                  <b-form-datepicker locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>
+                  <b-form-datepicker :disabled="mes!=null" locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>
                 </div>
                 <div class="col-md-6">
-                  <b-form-select v-model="selected" :options="options">
+                  <b-form-select v-model="mes" :options="meses">
                     <template #first>
-                      <b-form-select-option :value="null" disabled>- Por favor seleccione un mes -</b-form-select-option>
+                      <b-form-select-option :value="null">- Por favor seleccione un mes -</b-form-select-option>
                     </template>
                   </b-form-select>
                 </div>
@@ -31,93 +35,28 @@
                   <div class="ml-4 mt-2 mb-1 mr-1">
                     <datatable
                       :columns="datatableDP.columns"
-                      :data="datatableDP.data"
+                      :data="datatableDP.rows"
+                      :per-page="datatableDP.perPage"
+                      :page="datatableDP.page"
                       class="table table-hover table-borderless rounded-circle"
                     >
                       <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
+                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRowFind(row)" @dblclick="selectRow(row)">
                             <template>
                                 <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
                             </template>
                         </tr>
                       </template>
                     </datatable>
+                    <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                        <Pagination :data="listtipsdaily.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="col-4 mt-4">
-              <div class="card">
-                <div class="card-header">
-                  <b class="text-center">
-                    <span class="icon icon-money mr-2 text-success"></span> Ganancias del mes 
-                  </b>
-                  <h5 class="text-center">Punto de venta AVDA 19 - General</h5>
-                </div>
-                <div class="card-body pl-4">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Punto de Venta</b></h6>
-                      <h6>Empleados</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefes de Zona y Supervisores</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Centro de procesos de alimentos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-                  
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefatura de centro de procesos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Servicios generales</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                </div>
-
-                <div class="card-footer">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h5><b>Consolidado total</b></h5>
-                    </div>
-                    <div class="col-4 text-right text-success">
-                      <h4>$ 2.500.000</h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <ProfitsMonth />
             </div>
           </div>
         <!-- .row -->
@@ -132,29 +71,43 @@
 </template>
 
 <script>
-//import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-//import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
+import ProfitsMonth from "@/components/profits/ProfitsMonth.vue";
+import Pagination from "laravel-vue-pagination";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
 export default {
-  name: "reporttipspubbbcdetail",
+  name: "reporttipsdaily",
   components: {
     MainBarMenuV2,
-    //TemplateLetter,
-    HeadingUser,    
+    ProfitsMonth,
+    HeadingUser, 
+    Pagination   
   },
   data() {
     return {
       fechaIni:'',
       fechaFin:'',
+      mes: null,
       selected: null,
-      options: [
-        { value: 1, text: 'Junio' },
-        { value: 1, text: 'Julio' },
-        { value: 1, text: 'Agosto' }
+      id: null,
+      filter: '',
+      meses: [
+        { value: '01', text: 'Enero' },
+        { value: '02', text: 'Febrero' },
+        { value: '03', text: 'Marzo' },
+        { value: '04', text: 'Abril' },
+        { value: '05', text: 'Mayo' },
+        { value: '06', text: 'Junio' },
+        { value: '07', text: 'Julio' },
+        { value: '08', text: 'Agosto' },
+        { value: '09', text: 'Septiembre' },
+        { value: '10', text: 'Octubre' },
+        { value: '11', text: 'Noviembre' },
+        { value: '12', text: 'Diciembre' },
+
       ],
       text: '',
       serverPath: serverConfig.permisosURL,
@@ -169,14 +122,6 @@ export default {
         message: "",
       },
       datatableDP: {
-        data: [
-          {
-            fecha: '19/08/2021', bolsa: '$20.000', propina:'$20.000', totaldia: '$20.000'
-          },
-          {
-            fecha: '20/08/2021', bolsa: '$25.000', propina:'$25.000', totaldia: '$30.000'
-          }
-        ],
         total: 18,
         filter: "",
         perPage: 9,
@@ -185,27 +130,42 @@ export default {
         columns: [
           {
             label: "Fecha",
-            field: "fecha",
+            field: "date",
             align: "left",
             headerClass: "text-left",
           },
           {
             label: "Bolsas de apoyo",
-            field: "bolsa",
+            field: "value_finish_support_bags",
             align: "right",
             headerClass: "text-right",
+            representedAs: function (value) {
+              if (!value.value_finish_support_bags) return ' $ 0'
+              if (value.value_finish_support_bags == null) return '$ 0'
+              return '$ ' + value.value_finish_support_bags;
+            }
           },
           {
             label: "Propina empleados",
-            field: "propina",
+            field: "value_finish_collaborators",
             align: "right",
             headerClass: "text-right",
+            representedAs: function (value) {
+              if (!value.value_finish_collaborators) return ' $ 0'
+              if (value.value_finish_collaborators == null) return '$ 0'
+              return '$ ' + value.value_finish_collaborators;
+            }
           },
           {
             label: "Total del día",
-            field: "totaldia",
+            field: "close_value",
             align: "right",
             headerClass: "text-right",
+            representedAs: function (value) {
+              if (!value.close_value) return ' $ 0'
+              if (value.close_value == null) return '$ 0'
+              return '$ ' + value.close_value;
+            }
           }
         ],
         rows: [],      
@@ -215,10 +175,77 @@ export default {
   },
 
   watch: {
-    
+    fechaIni: function(){
+      this.getFilterDp();
+    },
+
+    mes:function(){
+      this.getFilterDp();
+    }
   },
 
   beforeMount() {
+
+    // Obtener listado datatable por punto de venta
+    let datalist = {
+        data:{
+          pro_line_deal_id : this.$route.params.id,
+          date: this.fechaIni,
+          month: this.mes,
+          page: this.datatableDP.page,
+        },
+        pro_point_sale_id: 1
+      }
+    
+    this.actGetPuntosVentaDaily(datalist).then(() => {
+        this.datatableDP.rows = this.listtipsdaily.data.data;
+    }).catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
+
+    // Inicializar el tipo de linea de negocio
+    this.id = this.$route.params.id;
+
+    // setear config component
+      let configTips = {
+        id: this.id,
+        name: 'Punto de venta ',
+        title: 'Ganancias del mes',
+        general: ' ', // o fecha,
+        nameTitle: null,
+      };
+      this.actSetComponentePropinas(configTips);
+      
+      // Obtener propinas por punto de venta
+      let data = {
+        data :{
+          pro_point_sale_id: this.id
+        },
+        func: 'getTipsPointSale'
+      }
+      this.actGetPropinasGeneral(data).then(() =>{
+        // Dibujar contenido
+      }).catch((response) => {                  
+        if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+          this.setUser('');
+          localStorage.setItem('token', '');
+          this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+        }
+        else{
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "No se pudo conectar al servicio: error: "+response;
+        }
+      });
 
   },
   computed: {    
@@ -228,6 +255,12 @@ export default {
     ...mapState("modTipshiftPointSale", [
       "turnos", "loadingH"
     ]),
+
+    ...mapState("modReportTips", [
+      "propinasGeneral", "loading", "listpointsales", "zones", "listtipsdaily", "tipsConfig"
+    ]),
+
+    
   }, 
   
   methods:{
@@ -239,9 +272,92 @@ export default {
       "actGetDatatable", "actSavePdvEscenarios"
     ]),
 
-    selectRow(){
-      this.$router.push({ path:'/tipsreporthistory/3/2021-08-19'})
-    }
+     ...mapActions("modReportTips", [
+      "actGetPropinasGeneral", "actGetPuntosVenta", "actGetZonas", "actGetPuntosVentaDaily", "actSetComponentePropinas"
+    ]),
+
+    formatPrice(value) {
+        let val = (value/1).toFixed(2).replace('.', ',')
+        return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+    },
+
+    selectRowFind(row){
+      // setear config component
+      let configTips = {
+        id: row.id,
+        name: ' Linea de negocio ',
+        title: 'Ganancias del mes',
+        general: ' ' // o fecha
+      };
+      this.actSetComponentePropinas(configTips);
+      
+      // Obtener propinas por dia
+      let data = {
+        data :{
+          pro_point_sale_id: this.id,
+          date: row.date
+        },
+        func: 'getTipsDaily'
+      }
+      this.actGetPropinasGeneral(data).then(() =>{
+        // Dibujar contenido
+      }).catch((response) => {                  
+        if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+          this.setUser('');
+          localStorage.setItem('token', '');
+          this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+        }
+        else{
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "No se pudo conectar al servicio: error: "+response;
+        }
+      });
+
+    },
+
+    selectRow(row){
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date})
+    },
+
+    getFilterDp(page = 1){
+      if(this.filter !== ''){
+          //
+      }
+      // Obtener listado datatable
+      let datalist = {
+        data:{
+          pro_line_deal_id : this.$route.params.id,
+          date: this.fechaIni,
+          month: this.mes,
+          page: page
+        },
+        pro_point_sale_id: 1
+      }
+    
+    this.actGetPuntosVentaDaily(datalist).then(() => {
+        this.datatableDP.rows = this.listtipsdaily.data.data;
+    }).catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
+      
+    },
+
+    finishTipyng(){
+      clearTimeout(this.runTime);
+      this.runTime = setTimeout(() => {
+        this.getFilterDp()
+      }, 1500);   
+    },
 
   }  
 };

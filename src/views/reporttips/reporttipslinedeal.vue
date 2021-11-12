@@ -12,13 +12,14 @@
           <div class="row">
             <div class="col-md-12">
               <h2 class="mb-4 ml-4 text-uppercase">
-                <b>Reportes PUB BBC</b>
+                <b v-if="this.$route.params.id == 1">Reportes PUB BBC</b>
+                <b v-if="this.$route.params.id == 3">Historial de reportes - Bodegas BBC</b>
               </h2>
               <h4>Selecciona la línea de negocio que quieres consultar</h4>
             </div>
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
-                <div v-if="this.$route.name == 'reporttipsbodegasbbc'" class="col-md-6 pt-4">
+                <div v-if="this.$route.params.id == 3" class="col-md-6 pt-4">
                   <b-form-select v-model="selected" :options="zones">
                     <template #first>
                       <b-form-select-option :value="null">- Por favor seleccione la zona -</b-form-select-option>
@@ -36,7 +37,6 @@
                       class="form-control"
                       v-model="filter"
                       @keyup="finishTipyng()"
-                      @change="validarCambio()"
                     >
                     <div class="input-group-prepend">
                       <span class="icon icon-search1"></span>
@@ -53,7 +53,7 @@
                       class="table table-hover table-borderless rounded-circle"
                     >
                       <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
+                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRowFind(row)" @dblclick="selectRow(row)">
                             <template>
                                 <datatable-cell v-for="(column, j) in columns" 
                                 :key="j" :column="column" 
@@ -95,7 +95,7 @@ import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
 export default {
-  name: "reporttipspubbodegasbbc",
+  name: "reporttipslinedeal",
   components: {
     MainBarMenuV2,
     ProfitsMonth,
@@ -140,7 +140,6 @@ export default {
             align: "right",
             headerClass: "text-right",
             representedAs: function (value) {
-              value.close_value
               if (!value.close_value) return ' $ 0'
               if (value.close_value == null) return '$ 0'
               return '$ ' + value.close_value;
@@ -165,7 +164,31 @@ export default {
 
   beforeMount() {
     // Inicializar el tipo de linea de negocio
-    this.pro_line_deal_id = (this.$route.name == 'reporttipsbodegasbbc')?3:1;
+    this.pro_line_deal_id = this.$route.params.id;
+
+    // Obtener listado datatable
+    let datalist = {
+      data:{
+        pro_zone_id : this.selected,
+        page: this.datatableDP.page,
+      },
+      pro_point_sale_id: this.pro_line_deal_id
+    }
+    
+    this.actGetPuntosVenta(datalist).then(() => {
+        this.datatableDP.rows = this.listpointsales.data.data;
+    }).catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
 
     // OBTENER LA ZONAS EN EL CASO QUE SEAN BODEGAS
     if(this.pro_line_deal_id == 3){
@@ -185,6 +208,15 @@ export default {
         });
     }
 
+    // setear config component
+    let configTips = {
+      id: this.pro_line_deal_id,
+      name: 'Linea de negocio ',
+      title: 'Ganancias del mes',
+      general: ' - General', // o fecha,
+      nameTitle: '',
+    };
+    this.actSetComponentePropinas(configTips);
 
     // Obtener propinas por punto de venta
     let data = {
@@ -208,29 +240,7 @@ export default {
       }
     });
 
-    // Obtener listado datatable
-    let datalist = {
-      data:{
-        pro_zone_id : this.selected,
-        page: this.datatableDP.page,
-      },
-      pro_point_sale_id: 1
-    }
     
-    this.actGetPuntosVenta(datalist).then(() => {
-        this.datatableDP.rows = this.listpointsales.data.data;
-    }).catch((response) => {                  
-      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
-        this.setUser('');
-        localStorage.setItem('token', '');
-        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
-      }
-      else{
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      }
-    });
   },
   computed: {    
     ...mapState("modCore", [
@@ -255,14 +265,59 @@ export default {
     ]),
 
     ...mapActions("modReportTips", [
-      "actGetPropinasGeneral", "actGetPuntosVenta", "actGetZonas"
+      "actGetPropinasGeneral", "actGetPuntosVenta", "actGetZonas", "actSetComponentePropinas"
     ]),
 
-    selectRow(){
-      this.$router.push({ path:'/reporttipspubbbcdetail'})
+    selectRowFind(row){
+      // setear config component
+      let configTips = {
+        id: row.id,
+        name: 'Punto de venta ',
+        title: 'Ganancias del mes',
+        general: ' ', // o fecha,
+        nameTitle: row.name,
+      };
+      this.actSetComponentePropinas(configTips);
+      
+      // Obtener propinas por punto de venta
+      let data = {
+        data :{
+          pro_point_sale_id: row.id
+        },
+        func: 'getTipsPointSale'
+      }
+      this.actGetPropinasGeneral(data).then(() =>{
+        // Dibujar contenido
+      }).catch((response) => {                  
+        if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+          this.setUser('');
+          localStorage.setItem('token', '');
+          this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+        }
+        else{
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "No se pudo conectar al servicio: error: "+response;
+        }
+      });
+
+    },
+
+    selectRow(row){
+      // setear config component
+      let configTips = {
+        id: row.id,
+        name: 'linea de negocio ' + row.name,
+        title: 'Ganancias del mes',
+        general: ' - General', // o fecha,
+        nameTitle: row.name,
+      };
+      this.actSetComponentePropinas(configTips);
+      this.$router.push({ path:'/reporttipsdaily/'+row.id})
     },
 
     getFilterDp(page = 1){
+
       if(this.filter !== ''){
           //
       }
@@ -273,7 +328,7 @@ export default {
           page: page,
           filter: this.filter
         },
-        pro_point_sale_id: 1
+        pro_point_sale_id: this.pro_line_deal_id
       }
       
       this.actGetPuntosVenta(datalist).then(() => {

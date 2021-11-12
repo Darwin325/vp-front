@@ -6,11 +6,22 @@ export default {
     errorMsj: '',
     categories: [],
     loading: false,
+    loadingTips: false,
+    tipsConfig: {
+      id: null,
+      name: null,
+      title: null,
+      general: null
+    },
     propinasGeneral: [],
     listpointsales: {
       data: {}
     },
-    zones: []
+    zones: [],
+    listtipsdaily: {
+      data: {}
+    },
+    listLineDeals: {}
   },
   getters: {
     getAllPropinasGeneral: (state) =>{
@@ -24,6 +35,16 @@ export default {
     getAllZones: (state) =>{
       return state.zones;
     },
+
+    getAllListTipsdaily: (state) =>{
+      return state.listtipsdaily;
+    },
+
+    // Formatear moneda  
+    formatPrice(value) {
+      let val = (value/1).toFixed(2).replace('.', ',')
+      return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+    },
     
   },
   mutations: {
@@ -34,9 +55,46 @@ export default {
     setLoading: (state, loading) => {
       state.loading = loading;
     },
+
+    setLoadingTips: (state, loading) => {
+      state.loadingTips = loading;
+    },
     setListPointSales: (state, propinas) => {
       state.listpointsales = [];
       state.listpointsales = propinas;
+    },
+
+    setTipsConfig: (state, config) => {
+      state.tipsConfig=config;
+    },
+
+    setlisttipsdaily: (state, tipsdaily) => {
+      state.listtipsdaily = [];
+
+      let tipsdaily_ = []
+      tipsdaily_ = tipsdaily.data.data.map(function(element) {
+        let elemento = {};
+
+        let val = (element.close_value/1).toFixed(2).replace('.', ',');
+        val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        elemento.close_value = val;
+
+        val = (element.value_finish_collaborators/1).toFixed(2).replace('.', ',');
+        val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        elemento.value_finish_collaborators = val;
+
+        val = (element.value_finish_support_bags/1).toFixed(2).replace('.', ',');
+        val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        elemento.value_finish_support_bags = val;
+
+        elemento.date = element.date;
+        elemento.id = element.id;
+
+        return elemento;
+      });
+      
+      tipsdaily.data.data = tipsdaily_;
+      state.listtipsdaily = tipsdaily;
     },
 
     setListZones: (state, zones) => {
@@ -51,23 +109,47 @@ export default {
 
       state.zones = zones_;
     },
+
+    setListLineDeals: (state, lineDeals) => {
+      state.listLineDeals = [];
+      state.listLineDeals = lineDeals;
+    },
+
+    
     
   },
-  actions: {    
-     //Trae listado de las personas
+  actions: {  
+    // Setear datos del componente de propinas
+    actSetComponentePropinas: async ({
+      commit
+    },data) => {
+        commit('setLoadingTips', true);
+        commit('setTipsConfig', data);
+        commit('setLoadingTips', false);
+        return data;
+    },
+    
+     //Trae listado de las propinas general linea de negocio y diario
     actGetPropinasGeneral: async ({
       commit
     },data) => {
-        commit('setLoading', true);
+        commit('setLoadingTips', true);
         let response = {};
         switch (data.func) {
           case 'getTipsGeneral':
+            // general
             response = await ApiPermisos.getTipsGeneral();
             break;
           case 'getTipsLineDeal':
+            // Linea de negocio
             response = await ApiPermisos.getTipsLineDeal(data.data);
             break;
+          case 'getTipsPointSale':
+              // Por punto de venta
+              response = await ApiPermisos.getTipsPointSale(data.data);
+              break;
           case 'getTipsDaily':
+            // Por dia y punto de venta
             response = await ApiPermisos.getTipsDaily(data.data);
             break;
         }
@@ -76,13 +158,13 @@ export default {
             return response.error;
         }
         else{
-          commit('setLoading', false);
+          commit('setLoadingTips', false);
           commit('setPropinasGeneral', response);
         }
         return response;
     },
 
-     //Trae los puntos de ventas
+     //Lista un datatable para las propinas de los puntos de ventas por zona
      actGetPuntosVenta: async ({
       commit
     },data) => {
@@ -98,7 +180,23 @@ export default {
         return response;
     },
 
-    // Obtener las zonas de las bodegas
+     //Lista un datatable para las propinas diarias de cada punto de venta
+     actGetPuntosVentaDaily: async ({
+      commit
+    },data) => {
+        commit('setLoading', true);
+        let response = {};
+        response = await ApiPermisos.getlistPointSalesDaily(data.data);        
+        if (response.error) {
+            return response.error;
+        }else{
+          commit('setLoading', false);
+          commit('setlisttipsdaily', response);
+        }
+        return response;
+    },
+
+    // Obtener las zonas de las bodegas para listarlas
     actGetZonas: async ({
       commit
     },data) => {
@@ -110,6 +208,23 @@ export default {
         }else{
           commit('setLoading', false);
           commit('setListZones', response.data);
+        }
+        return response;
+    },
+
+
+    // Obtener las lineas de negocio para listarlas
+    actGetLineDeals: async ({
+      commit
+    }) => {
+        commit('setLoading', true);
+        let response = {};
+        response = await ApiPermisos.getlistDeals();        
+        if (response.error) {
+            return response.error;
+        }else{
+          commit('setLoading', false);
+          commit('setListLineDeals', response.data);
         }
         return response;
     },
