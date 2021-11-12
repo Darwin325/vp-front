@@ -74,6 +74,14 @@ export default {
   },
 
   beforeMount() {
+    // setear config component
+      let configTips = {
+        id: null,
+        name: null,
+        title: 'Reporte de propinas del mes',
+        general: 'Todas las Líneas de Negocio' // o fecha
+      };
+      this.actSetComponentePropinas(configTips);
 
     // Obtener reporte de propinas
     let data = {
@@ -96,13 +104,16 @@ export default {
       }
     });
 
+    // OBTENER LAS LINEAS DE NEGOCIO
+    this.actGetLineDeals();
+
   },
   computed: {    
     ...mapState("modCore", [
       "user", "userData"
     ]),
     ...mapState("modReportTips", [
-      "propinasGeneral", "loading"
+      "propinasGeneral", "loading", "listLineDeals"
     ]),
   }, 
   
@@ -112,7 +123,7 @@ export default {
     ]),
 
     ...mapActions("modReportTips", [
-      "actGetPropinasGeneral"
+      "actGetPropinasGeneral", "actSetComponentePropinas", "actGetLineDeals"
     ]),
 
     

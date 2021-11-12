@@ -177,10 +177,17 @@ const uri = {
   // COMPONENTE DE PROPINAS
   getTipsGeneral:'/propinas/report/reportGeneralTips',
   getTipsLineDeal:'/propinas/report/tipsForLineDeal',
+  getTipsPointSale:'/propinas/report/tipsPointSale',
   getTipsDaily:'/propinas/report/tipsDaily',
 
   // DATATABLE 
   listPointSales:'/propinas/report/listPointSales',
+  listPointSalesDaily:'/propinas/report/listTipsDaily',
+  listZones:'/propinas/report/getZones',
+  getlineDeals:'/propinas/report/lineDeal',
+
+  listNovelties: '/propinas/novelty/index',
+  
 
 
    //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
@@ -1490,6 +1497,13 @@ getChargesBySupportBag: async (id) => {
 },
 
 /**
+   * Obtener las propinas por punto de venta
+  */
+ getTipsPointSale: async (data) => {
+  return await AxiosPermisos.post(uri.getTipsPointSale, true, data, 'v2'); 
+},
+
+/**
    * Obtener las propinas diarias
   */
  getTipsDaily: async (data) => {
@@ -1510,6 +1524,47 @@ getChargesBySupportBag: async (id) => {
   }
   return await AxiosPermisos.post(uri.listPointSales + '/' + pro_point_sale_id + params, true, data, 'v2'); 
 },
+
+/**
+   * Obtener el listado de todas la novedades DATATABLE
+  */
+ getlistNovelties: async (data) => {
+  return await AxiosPermisos.post(uri.listNovelties, true, data, 'v2'); 
+},
+
+
+
+/**
+   * Obtener las propinas diarias POR PUNTOS DE VENTAS DATATABLE
+  */
+ getlistPointSalesDaily: async (data) => {
+  let params = '?'
+  if(data.page){
+    params += 'page='+data.page+'&';
+  }
+  if(data.filter){
+    params += 'search='+data.filter+'&';
+  }
+
+  return await AxiosPermisos.post(uri.listPointSalesDaily + params, true, data, 'v2'); 
+},
+
+
+/**
+   * Obtener el listado de las zonas
+  */
+ getlistZones: async (pro_point_sale_id) => {
+  return await AxiosPermisos.get(uri.listZones + '/' + pro_point_sale_id, true, 'v2'); 
+},
+
+/**
+   * Obtener el listado de las lineas de negocio
+  */
+ getlistDeals: async () => {
+  return await AxiosPermisos.get(uri.getlineDeals, true, 'v2'); 
+},
+
+
 
 /**
    * PERFIL JEFE DE ZONA **************   ENTRENAMINETO 

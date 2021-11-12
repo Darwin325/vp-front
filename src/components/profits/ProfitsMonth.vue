@@ -1,11 +1,21 @@
 <template>
    <div class="card">
+    <div class="content-loader-tips" v-if="loadingTips">
+      <div class="loader-tips"></div>
+    </div>
     <div class="card-header">
       <b class="text-center">
-        <span class="icon icon-money mr-2 text-success"></span> Reporte de propina del mes 
+        <span class="icon icon-money mr-2 text-success"></span> {{tipsConfig.title}}
       </b>
-      <h5 class="text-center">Todas las Líneas de Negocio</h5>
+      <h5 class="text-center">
+        {{tipsConfig.name}} 
+        <strong v-if="propinasGeneral.lineDeal != undefined"> {{propinasGeneral.lineDeal.name}} </strong> 
+        <strong v-if="propinasGeneral.pointSale != undefined"> {{propinasGeneral.pointSale.name}} </strong> 
+        <strong v-if="propinasGeneral.date != undefined"> - {{propinasGeneral.date}} </strong> 
+        {{tipsConfig.general}}
+      </h5>
     </div>
+    
     <div class="card-body pl-4">
       <div class="row mt-3">
         <div class="col-8">
@@ -13,7 +23,7 @@
           <h6>Empleados</h6>
         </div>
         <div class="col-4 text-right">
-          <h6>$ {{ propinasGeneral.employees | cero  }}</h6>
+          <h6>$ {{ propinasGeneral.employees | cero | formatPrice }}</h6>
         </div>
       </div>
 
@@ -23,7 +33,7 @@
           <h6>{{supportBag.name}}</h6>
         </div>
         <div class="col-4 text-right">
-          <h6>$ {{supportBag.value_finish}}</h6>
+          <h6>$ {{supportBag.value_finish | cero | formatPrice}}</h6>
         </div>
       </div>
 
@@ -35,7 +45,7 @@
           <h5><b>Consolidado total</b></h5>
         </div>
         <div class="col-4 text-right text-success">
-          <h5>$ {{ propinasGeneral.valor_final | cero }}</h5>
+          <h5>$ {{ propinasGeneral.valor_final | cero | formatPrice }}</h5>
         </div>
       </div>
     </div>
@@ -53,7 +63,11 @@ export default {
       if (value == null) return '0'
 
       return value;
-    }
+    },
+    formatPrice(value) {
+        let val = (value/1).toFixed(2).replace('.', ',')
+        return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+    },
   },
   data() {
     return {
@@ -63,12 +77,15 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]), 
     ...mapState("modReportTips", [
-      "propinasGeneral", "loading"
+      "propinasGeneral", "loading", "loadingTips", "tipsConfig"
     ]),   
   },
   beforeMount() {
-      
+    
   },
+  methods:{
+    
+  }
 };
 </script>
 
@@ -134,7 +151,6 @@ export default {
     bottom: 0;
     padding: 5px 5px;
   }
-
   @media (min-width: 992px) {
     width: 86px;
     height: calc(100vh - 30px);
@@ -146,4 +162,30 @@ export default {
     //position: fixed;    
   }
 }
+.content-loader-tips{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1071;
+    background-color: #fff;
+    opacity: 0.9;
+  }
+
+  /* Center the loader */
+    .loader-tips{
+      position: absolute;
+      left: 12%;
+      top: 10%;
+      z-index: 1;
+      width: 100px;
+      height: 100px;
+      margin: 0px 0 0 0px;
+      border: 10px solid #f3f3f3;
+      border-radius: 50%;
+      border-top: 10px solid #3498db;
+      width: 60px;
+      height: 60px;
+      -webkit-animation: spin 2s linear infinite;
+      animation: spin 2s linear infinite;
+    }
 </style>

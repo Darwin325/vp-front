@@ -12,34 +12,24 @@
           <div class="row">
             <div class="col-md-12">
               <h2 class="mb-4 ml-4 text-uppercase">
-                <b>Reportes PUB BBC</b>
+                <b>
+                  Historial de reportes - {{tipsConfig.nameTitle}} 
+                  <strong v-if="propinasGeneral.lineDeal != undefined"> {{propinasGeneral.lineDeal.name}} </strong>
+                  <strong v-if="propinasGeneral.pointSale != undefined"> {{propinasGeneral.pointSale.name}} </strong> 
+                </b>
               </h2>
-              <h4>Selecciona la línea de negocio que quieres consultar</h4>
             </div>
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
-                <div v-if="this.$route.name == 'reporttipsbodegasbbc'" class="col-md-6 pt-4">
-                  <b-form-select v-model="selected" :options="options">
+                <div class="col-md-6">
+                  <b-form-datepicker :disabled="mes!=null" locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>
+                </div>
+                <div class="col-md-6">
+                  <b-form-select v-model="mes" :options="meses">
                     <template #first>
-                      <b-form-select-option :value="null" disabled>- Por favor seleccionela zona -</b-form-select-option>
+                      <b-form-select-option :value="null">- Por favor seleccione un mes -</b-form-select-option>
                     </template>
                   </b-form-select>
-                </div>
-                
-                <div class="col-md-6">
-                  <div class="input-group text-buscar mt-4 mb-4">
-                    <input 
-                      type="search" 
-                      placeholder="Buscar punto de venta" 
-                      aria-label="Aún no has buscado ningún empleado" 
-                      autocomplete="off" 
-                      class="form-control"
-                      v-model="filter"
-                    >
-                    <div class="input-group-prepend">
-                      <span class="icon icon-search1"></span>
-                    </div>
-                  </div>
                 </div>
                 <div class="col-md-12">
                   <div class="ml-4 mt-2 mb-1 mr-1">
@@ -51,26 +41,22 @@
                       class="table table-hover table-borderless rounded-circle"
                     >
                       <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
+                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRowFind(row)" @dblclick="selectRow(row)">
                             <template>
-                                <datatable-cell v-for="(column, j) in columns" 
-                                :key="j" :column="column" 
-                                :row="row" 
-                                class="cell-border">
-                                </datatable-cell>
+                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
                             </template>
                         </tr>
                       </template>
                     </datatable>
                     <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                        <Pagination :data="listpointsales.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                        <Pagination :data="listtipsdaily.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="col-4 mt-4">
-            <ProfitsMonth />
+              <ProfitsMonth />
             </div>
           </div>
         <!-- .row -->
@@ -93,7 +79,7 @@ import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
 export default {
-  name: "reporttipspubbodegasbbc",
+  name: "reporttipsdaily",
   components: {
     MainBarMenuV2,
     ProfitsMonth,
@@ -102,13 +88,27 @@ export default {
   },
   data() {
     return {
-      searchTips: [],
-      options: [
-        { value: 2, text: 'Zona 1' },
-        { value: 2, text: 'Zona 2' },
-        { value: 2, text: 'Zona 3' }
-      ],
+      fechaIni:'',
+      fechaFin:'',
+      mes: null,
       selected: null,
+      id: null,
+      filter: '',
+      meses: [
+        { value: '01', text: 'Enero' },
+        { value: '02', text: 'Febrero' },
+        { value: '03', text: 'Marzo' },
+        { value: '04', text: 'Abril' },
+        { value: '05', text: 'Mayo' },
+        { value: '06', text: 'Junio' },
+        { value: '07', text: 'Julio' },
+        { value: '08', text: 'Agosto' },
+        { value: '09', text: 'Septiembre' },
+        { value: '10', text: 'Octubre' },
+        { value: '11', text: 'Noviembre' },
+        { value: '12', text: 'Diciembre' },
+
+      ],
       text: '',
       serverPath: serverConfig.permisosURL,
       error: {
@@ -121,7 +121,6 @@ export default {
         class: "", //is-invalid
         message: "",
       },
-      filter: "",
       datatableDP: {
         total: 18,
         filter: "",
@@ -130,21 +129,41 @@ export default {
         page: 1,
         columns: [
           {
-            label: "Puntos de venta",
-            field: "name",
+            label: "Fecha",
+            field: "date",
             align: "left",
             headerClass: "text-left",
           },
           {
-            label: "Propinas hasta la fecha",
+            label: "Bolsas de apoyo",
+            field: "value_finish_support_bags",
+            align: "right",
+            headerClass: "text-right",
+            representedAs: function (value) {
+              if (!value.value_finish_support_bags) return ' $ 0'
+              if (value.value_finish_support_bags == null) return '$ 0'
+              return '$ ' + value.value_finish_support_bags;
+            }
+          },
+          {
+            label: "Propina empleados",
+            field: "value_finish_collaborators",
+            align: "right",
+            headerClass: "text-right",
+            representedAs: function (value) {
+              if (!value.value_finish_collaborators) return ' $ 0'
+              if (value.value_finish_collaborators == null) return '$ 0'
+              return '$ ' + value.value_finish_collaborators;
+            }
+          },
+          {
+            label: "Total del día",
             field: "close_value",
             align: "right",
             headerClass: "text-right",
             representedAs: function (value) {
-              value.close_value
               if (!value.close_value) return ' $ 0'
               if (value.close_value == null) return '$ 0'
-              console.log('value: ', value.close_value);
               return '$ ' + value.close_value;
             }
           }
@@ -156,102 +175,65 @@ export default {
   },
 
   watch: {
-    
+    fechaIni: function(){
+      this.getFilterDp();
+    },
+
+    mes:function(){
+      this.getFilterDp();
+    }
   },
 
   beforeMount() {
-    // Obtener propinas por punto de venta
-    let data = {
-      data :{
-        pro_line_deal_id: 1
-      },
-      func: 'getTipsLineDeal'
-    }
-    this.actGetPropinasGeneral(data).then(() =>{
-      // Dibujar contenido
-    }).catch((response) => {                  
-      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
-        this.setUser('');
-        localStorage.setItem('token', '');
-        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
-      }
-      else{
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      }
-    });
 
-    // Obtener listado datatable
+    // Obtener listado datatable por punto de venta
     let datalist = {
-      data:{
-        pro_zone_id : null,
-        page: this.datatableDP.page,
-      },
-      pro_point_sale_id: 1
-    }
-    
-    this.actGetPuntosVenta(datalist).then(() => {
-        this.datatableDP.rows = this.listpointsales.data.data;
-    }).catch((response) => {                  
-      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
-        this.setUser('');
-        localStorage.setItem('token', '');
-        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
-      }
-      else{
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      }
-    });
-  },
-  computed: {    
-    ...mapState("modCore", [
-      "user", "userData"
-    ]),
-    ...mapState("modTipshiftPointSale", [
-      "turnos", "loadingH"
-    ]),
-
-    ...mapState("modReportTips", [
-      "propinasGeneral", "loading", "listpointsales"
-    ]),
-  }, 
-  
-  methods:{
-    ...mapActions("modRequest", [
-      "actGetSettings",
-    ]),
-
-    ...mapActions("modTipshiftPointSale",[
-      "actGetDatatable", "actSavePdvEscenarios"
-    ]),
-
-    ...mapActions("modReportTips", [
-      "actGetPropinasGeneral", "actGetPuntosVenta"
-    ]),
-
-    selectRow(){
-      this.$router.push({ path:'/reporttipspubbbcdetail'})
-    },
-
-    getFilterDp(page = 1){
-      if(this.filter !== ''){
-          //
-      }
-      // Obtener listado datatable
-      let datalist = {
         data:{
-          pro_zone_id : null,
-          page: page,
-          filter: this.filter
+          pro_line_deal_id : this.$route.params.id,
+          date: this.fechaIni,
+          month: this.mes,
+          page: this.datatableDP.page,
         },
         pro_point_sale_id: 1
       }
+    
+    this.actGetPuntosVentaDaily(datalist).then(() => {
+        this.datatableDP.rows = this.listtipsdaily.data.data;
+    }).catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
+
+    // Inicializar el tipo de linea de negocio
+    this.id = this.$route.params.id;
+
+    // setear config component
+      let configTips = {
+        id: this.id,
+        name: 'Punto de venta ',
+        title: 'Ganancias del mes',
+        general: ' ', // o fecha,
+        nameTitle: null,
+      };
+      this.actSetComponentePropinas(configTips);
       
-      this.actGetPuntosVenta(datalist).then(() => {
-          this.datatableDP.rows = this.listpointsales.data.data;
+      // Obtener propinas por punto de venta
+      let data = {
+        data :{
+          pro_point_sale_id: this.id
+        },
+        func: 'getTipsPointSale'
+      }
+      this.actGetPropinasGeneral(data).then(() =>{
+        // Dibujar contenido
       }).catch((response) => {                  
         if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
           this.setUser('');
@@ -264,7 +246,117 @@ export default {
           this.error.message = "No se pudo conectar al servicio: error: "+response;
         }
       });
+
+  },
+  computed: {    
+    ...mapState("modCore", [
+      "user", "userData"
+    ]),
+    ...mapState("modTipshiftPointSale", [
+      "turnos", "loadingH"
+    ]),
+
+    ...mapState("modReportTips", [
+      "propinasGeneral", "loading", "listpointsales", "zones", "listtipsdaily", "tipsConfig"
+    ]),
+
+    
+  }, 
+  
+  methods:{
+    ...mapActions("modRequest", [
+      "actGetSettings",
+    ]),
+
+    ...mapActions("modTipshiftPointSale",[
+      "actGetDatatable", "actSavePdvEscenarios"
+    ]),
+
+     ...mapActions("modReportTips", [
+      "actGetPropinasGeneral", "actGetPuntosVenta", "actGetZonas", "actGetPuntosVentaDaily", "actSetComponentePropinas"
+    ]),
+
+    formatPrice(value) {
+        let val = (value/1).toFixed(2).replace('.', ',')
+        return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+    },
+
+    selectRowFind(row){
+      // setear config component
+      let configTips = {
+        id: row.id,
+        name: ' Linea de negocio ',
+        title: 'Ganancias del mes',
+        general: ' ' // o fecha
+      };
+      this.actSetComponentePropinas(configTips);
       
+      // Obtener propinas por dia
+      let data = {
+        data :{
+          pro_point_sale_id: this.id,
+          date: row.date
+        },
+        func: 'getTipsDaily'
+      }
+      this.actGetPropinasGeneral(data).then(() =>{
+        // Dibujar contenido
+      }).catch((response) => {                  
+        if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+          this.setUser('');
+          localStorage.setItem('token', '');
+          this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+        }
+        else{
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "No se pudo conectar al servicio: error: "+response;
+        }
+      });
+
+    },
+
+    selectRow(row){
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date})
+    },
+
+    getFilterDp(page = 1){
+      if(this.filter !== ''){
+          //
+      }
+      // Obtener listado datatable
+      let datalist = {
+        data:{
+          pro_line_deal_id : this.$route.params.id,
+          date: this.fechaIni,
+          month: this.mes,
+          page: page
+        },
+        pro_point_sale_id: 1
+      }
+    
+    this.actGetPuntosVentaDaily(datalist).then(() => {
+        this.datatableDP.rows = this.listtipsdaily.data.data;
+    }).catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
+      
+    },
+
+    finishTipyng(){
+      clearTimeout(this.runTime);
+      this.runTime = setTimeout(() => {
+        this.getFilterDp()
+      }, 1500);   
     },
 
   }  

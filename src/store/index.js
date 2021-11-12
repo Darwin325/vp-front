@@ -19,6 +19,9 @@ import modTipshiftPointSale from './modTipshiftPointSale/index'
 import modReportTips from './modReportTips/index'
 import modOhAnalyst from './modOhAnalyst/index'
 import modTipFileUpload from './modTipFileUpload/index'
+import modNovelties from './modNovelties/index'
+
+
 
 
 
@@ -44,6 +47,7 @@ export default new Vuex.Store({
     modReportTips: modReportTips,
     modOhAnalyst: modOhAnalyst,
     modTipFileUpload: modTipFileUpload,
+    modNovelties: modNovelties,
   }
 })
 
