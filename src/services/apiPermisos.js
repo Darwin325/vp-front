@@ -205,7 +205,12 @@ const uri = {
   getAbsenteeism:'/health-tracker/absenteeism',
   getHistoryOfAbsenteeism:'/health-tracker/absenteeism-history',
   getDetailAbsenteeism:'/health-tracker/absenteeism-summary-employee',
-  saveFileEmployeeHT:'/health-tracker/import/employees'
+  saveFileEmployeeHT:'/health-tracker/import/employees',
+  saveFileAbs:'/health-tracker/absenteeism/upload',
+  filterEmployeeDetail:'/health-tracker/absenteeism/filters',
+  getAllSocietys:'/health-tracker/reports/all-societies',
+  getAllAreas:'/health-tracker/reports/all-areas',
+  filterStadistics:'/health-tracker/reports/data-report'
 
 }
 
@@ -1672,8 +1677,21 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
   */
     getDetailAbsenteeism: async (data) => {
       let params = '?'
+      console.log(data)
       if(data.page){
         params += 'page='+data.page+'&';
+      }
+      if(data.start_date){
+        params += 'start_date='+data.start_date+'&';
+      }
+      if(data.end_date){
+        params += 'end_date='+data.end_date+'&';
+      }
+      if(data.types_absenteeism){
+        params += 'types_absenteeism='+'[' + data.types_absenteeism + ']'+'&';
+      }
+      if(data.diagnosis_cie_id){
+        params += 'diagnosis_cie_id='+data.diagnosis_cie_id+'&';
       }
       return await AxiosPermisos.get(uri.getDetailAbsenteeism + '/'  + data.id + params, true, 'v2'); 
       },
@@ -1684,6 +1702,14 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
 
    saveFileEmployeeHT: async (data) => {
     return await AxiosPermisos.post(uri.saveFileEmployeeHT, true, data , 'v2'); 
+  },
+
+  /**
+   * Carga de archivo del historial de Ausentismos
+   */
+
+   saveFileAbs: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileAbs, true, data , 'v2'); 
   }, 
 
 
@@ -1693,6 +1719,46 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
 
    saveFileSiesa: async (data) => {
     return await AxiosPermisos.post(uri.saveFileSiesa, true, data , 'v2'); 
-  }, 
+  },
+
+  /**
+   * Trae los desplegables del filtro por ID 
+  */
+
+   filterEmployeeDetail: async (id) => {
+    return await AxiosPermisos.get(uri.filterEmployeeDetail + '/'  + id, true, 'v2'); 
+    },
+
+    /**
+   * Filtra las estadisticas por: Area/Sociedad
+  */
+
+     filterStadistics: async (data) => {
+       let link= ''
+       if(data.type == 'society'){
+          link = '?society_id='
+       }
+       if(data.type == 'area'){
+        link = '?core_area_id='
+        }
+      return await AxiosPermisos.get(uri.filterStadistics + link + data.id, true, 'v2'); 
+      },
+
+     /**
+   * Trae todas las sociedades
+  */
+
+      getAllSocietys: async () => {
+        return await AxiosPermisos.get(uri.getAllSocietys, true, 'v2'); 
+        },
+
+         /**
+   * Trae todas las areas
+  */
+
+     getAllAreas: async (id) => {
+       let filter = '?ht_organizational_unit_id='
+      return await AxiosPermisos.get(uri.getAllAreas + filter + id, true, 'v2'); 
+      },
 
 }

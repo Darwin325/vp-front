@@ -88,16 +88,31 @@
 
       <!-- HEALTH TRACKER -->
 
-      <div v-if="user.core_role_id > 17">
+      <div v-if="user.core_role_id > 17 && user.core_role_id < 20">
 
-        <router-link to="/infoManagment" class="menu-button">
+        <router-link v-if="user.core_role_id==18" to="/infoManagment" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/edit.svg">
           <p class="mb-0 d-none d-lg-block">Gestión de la Info.</p>
+        </router-link>
+
+        <router-link v-if="user.core_role_id==19" to="/uploadFiles" class="menu-button">
+          <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
+          <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
         </router-link>
 
         <router-link to="/employee" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/medic-concepts.svg">
           <p class="mb-0 d-none d-lg-block">Conceptos médicos</p>
+        </router-link>
+
+        <router-link v-if="user.core_role_id==19" to="/resumeAbs" class="menu-button">
+          <img class="mb-2" width="50%" src="@/assets/images/icons/document.svg">
+          <p class="mb-0 d-none d-lg-block">Informes</p>
+        </router-link>
+
+        <router-link to="/help" class="menu-button">
+          <span class="icon icon-circle-help"></span>
+          <p class="mb-0 d-none d-lg-block">Ayuda</p>
         </router-link>
 
       </div>

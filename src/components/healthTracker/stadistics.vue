@@ -3,7 +3,7 @@
             <div class="col-10 p-2 mx-auto">
                     <div class="my-5">
                         <h2 class="col-12">Resumen de Ausentismos</h2>
-                        <div class="cards my-5 d-flex">
+                        <div v-if="!justStadistics" class="cards my-5 d-flex">
                             <div class="cardEstadistics p-3 rounded d-flex justify-content-center">
                                 <div>
                                     <p>Horas de ausencia</p>
@@ -24,8 +24,8 @@
                         <!-- Cargos/Escenarios --Bolsas de apoyo -->
                         <div class="col-md-4 col-sm-12">
                             <p class="choose">Escoge alguna de estas opciones:</p>
-                            <div v-for="item in menuStadistics" :key="item.id" class="d-flex col-12 p-0">
-                                <div class="item col-lg-12 col-sm-6" @click="changeStadistics(item)">
+                            <div v-for="(item,index) in menuStadistics" :key="index" class="d-flex col-12 p-0">
+                                <div class="item col-lg-12 col-sm-6" @click="changeStadistics(item),selectItem(index)" :class="(item.class? 'itemSelect':'')">
                                     <h3>{{item.name}}</h3>
                                 </div>
                             </div>
@@ -43,7 +43,7 @@
                         <div class="col-md-4 col-sm-12">
                             <h3 class="mb-4 font-weight-bold">{{nameStadistcs}}:</h3>
                             <div v-for="(item,index) in dataEstadistics" :key="item.id" class="col-12 p-0">
-                                <div class="col-12 d-flex align-items-center border-bottom my-2">
+                                <div class="col-12 d-flex align-items-center border-bottom my-2" >
                                     <h3 class="font-weight-bold m-0 mr-3">{{item.percentage}}%</h3>
                                     <div class="rounded-circle m-0 mr-3" :style="`height:15px;width:15px;background-color:${stadisticsColors[index]}`"></div>
                                     <p class="m-0">{{item.name}}</p>
@@ -61,7 +61,8 @@ import PieChart from "@/components/charts/PieChartDetail.js";
 export default {
     props: {
         totalAbsenteeism:{},
-        time:{},       
+        time:{},
+        justStadistics:String,
     },
     components: {
         PieChart,
@@ -72,7 +73,8 @@ export default {
           stadisticsColors:["#8AFF77", "#33887B","#33AD9A", "#3393A5","#53BE6B", "#33DAFF","#699EA9", "#3560B0","#33A1C5", "#33936B","#33FEC1", "#496171"],
           dataEstadistics:[],
           chartLabels: {},
-          chartData: null
+          chartData: null,
+          classItem:''
         }
     },
       computed: {
@@ -146,7 +148,14 @@ export default {
                   }
               ]
             }
-            console.log(this.chartData)
+        },
+        selectItem(index){
+            this.menuStadistics.forEach(x => {
+                if(x.class){
+                    x.class = false
+                }
+            })
+            this.menuStadistics[index]['class'] = true
         }
     }
 
@@ -184,6 +193,10 @@ export default {
     .item:hover{
         background: #2698870F;
         border-left: 4px solid #1C6776;
+    }
+    .itemSelect{
+        background: #68b8aa2a !important;
+        border-left: 4px solid #1C6776 !important;
     }
     .cardEstadistics {
         border: 1.0263px solid #F5F5F5;

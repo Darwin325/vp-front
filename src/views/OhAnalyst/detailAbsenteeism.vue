@@ -17,7 +17,7 @@
 
         <Absenteeism :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time"/>
 
-        <Stadistics :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time"/>
+        <Stadistics :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" justStadistics="false"/>
          </div>
     </div>
   </div>

@@ -154,6 +154,7 @@ import Test from '../views/test.vue'
    import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
    import employee from '../views/OhAnalyst/employee.vue'
    import infoManagment from '../views/OhAnalyst/infoManagment.vue'
+   import resumeAbs from '../views/OhAnalyst/resumeAbs.vue'
    
    
 
@@ -562,6 +563,11 @@ const routes = [
     path: '/infoManagment',
     name: 'infoManagment',
     component: infoManagment
+  },
+  {
+    path: '/resumeAbs',
+    name: 'resumeAbs',
+    component: resumeAbs
   },
 
 ]
