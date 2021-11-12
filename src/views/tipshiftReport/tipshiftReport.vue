@@ -383,7 +383,8 @@ export default {
             align: "left",
             headerClass: "text-left",
             representedAs: function (){
-              return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+              return ' $ 0';
+              //return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
             }
           },
           {

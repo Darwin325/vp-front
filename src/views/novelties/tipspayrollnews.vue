@@ -87,6 +87,9 @@
                 <datatable
                   :columns="datatable.columns"
                   :data="datatable.data"
+                  :filter="datatable.filter"
+                  :per-page="datatable.perPage"
+                  :page="datatable.page"
                   class="table table-hover table-borderless rounded-circle"
                 >
                   <template scope="{ row, columns }">
@@ -97,6 +100,10 @@
                     </tr>
                   </template>
                 </datatable>
+                <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                  <Pagination :data="dataPrueba" :limit="10" @pagination-change-page="getFilterNov"></Pagination>
+                </div>
+
               </div>
             </div>
           </div>
@@ -188,11 +195,12 @@ import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
 import SelectRowAprobar from "@/components/datatables/SelectRowAprobar.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
+import Pagination from "laravel-vue-pagination";
 
 export default {
   name: "tipsreporthistory",
   components: {
-
+    Pagination
   },
   data() {
     return {
@@ -200,6 +208,8 @@ export default {
       listEmployeesCoordinator: [],
       selectedEmployees: [],
       descripcion : '',
+
+      dataPrueba: {},
 
       // Modal
       modal_title: '¡Tu reporte se ha realizado exitosamente!',
@@ -366,6 +376,10 @@ export default {
     };
   },
 
+  mounted(){
+    this.getFilterNov();
+  },
+
   watch: {
     pagina: function(pagina){
       let data = [];
@@ -417,6 +431,32 @@ export default {
       "actGetTurnos"
     ]),
 
+    getFilterNov(page = 1){
+      console.log(page);
+      this.dataPrueba = {
+        "current_page": Math.random(),
+        "data": [
+            {
+                "id": 3,
+                "pro_point_sale": "ANDINO",
+                "tipo_novedad": "Reemplazo",
+                "estado": "Pendiente",
+                "fecha": "27-09-2021"
+            }
+        ],
+        "first_page_url": "http://localhost:8000/api/v2/propinas/novelty/index?page=1",
+        "from": 1,
+        "last_page": 1,
+        "last_page_url": "http://localhost:8000/api/v2/propinas/novelty/index?page=1",
+        "next_page_url": null,
+        "path": "http://localhost:8000/api/v2/propinas/novelty/index",
+        "per_page": 10,
+        "prev_page_url": null,
+        "to": 1,
+        "total": 1
+      };
+    },
+
     verRegistro(row){
       this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
     },
@@ -452,29 +492,6 @@ export default {
       this.datatable.last_page = response.data.last_page;
       this.datatable.per_page = response.data.per_page;
       this.datatable.total = response.data.total;
-    },
-
-    getFilterAdv(page = 1){
-      let data = [];
-      data = {
-        'type': this.oneDay,
-        'fecha_inicio': this.fechaIni,
-        'fecha_fin': this.fechaFin,
-        'estado': this.estado,
-        'page': page,
-        'filter': this.datatable.filter
-      };
-
-      console.log(page, data);
-      
-      this.actGetTurnos(data).then((response) =>{
-        this.datatable.rows = response.data.data;
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      });
     },
 
     getFilterEstado(a,b){

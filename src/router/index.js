@@ -136,10 +136,10 @@ import Test from '../views/test.vue'
 
   
    import reporttips from '../views/reporttips/reporttips.vue'
-   import reporttipspubbbc from '../views/reporttips/reporttipspubbbc.vue'
+   import reporttipspubbodegasbbc from '../views/reporttips/reporttipspubbodegasbbc.vue'
    import reporttipspubbbcdetail from '../views/reporttips/reporttipspubbbcdetail.vue'
 
-   import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
+   //import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
    import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
    import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
    import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
@@ -501,12 +501,12 @@ const routes = [
   {
     path: '/reporttipspubbbc',
     name: 'reporttipspubbbc',
-    component: reporttipspubbbc
+    component: reporttipspubbodegasbbc
   },
   {
     path: '/reporttipsbodegasbbc',
     name: 'reporttipsbodegasbbc',
-    component: reporttipsbodegasbbc
+    component: reporttipspubbodegasbbc
   },
   {
     path: '/reporttipsbodegasbbcdetail',

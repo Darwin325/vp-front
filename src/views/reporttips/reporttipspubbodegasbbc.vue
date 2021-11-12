@@ -5,7 +5,7 @@
 
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
-        <div class="content-loader" v-if="loadingH">
+        <div class="content-loader" v-if="loading">
           <div id="loader"></div>
         </div>
         <div class="container">
@@ -18,13 +18,14 @@
             </div>
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
-                <!--<div class="col-md-6 pt-4">
+                <div v-if="this.$route.name == 'reporttipsbodegasbbc'" class="col-md-6 pt-4">
                   <b-form-select v-model="selected" :options="options">
                     <template #first>
-                      <b-form-select-option :value="null" disabled>- Por favor seleccione un punto de venta -</b-form-select-option>
+                      <b-form-select-option :value="null" disabled>- Por favor seleccionela zona -</b-form-select-option>
                     </template>
                   </b-form-select>
-                </div>-->
+                </div>
+                
                 <div class="col-md-6">
                   <div class="input-group text-buscar mt-4 mb-4">
                     <input 
@@ -33,7 +34,7 @@
                       aria-label="Aún no has buscado ningún empleado" 
                       autocomplete="off" 
                       class="form-control"
-                      v-model="searchTips"
+                      v-model="filter"
                     >
                     <div class="input-group-prepend">
                       <span class="icon icon-search1"></span>
@@ -44,93 +45,32 @@
                   <div class="ml-4 mt-2 mb-1 mr-1">
                     <datatable
                       :columns="datatableDP.columns"
-                      :data="datatableDP.data"
+                      :data="datatableDP.rows"
+                      :per-page="datatableDP.perPage"
+                      :page="datatableDP.page"
                       class="table table-hover table-borderless rounded-circle"
                     >
                       <template scope="{ row, columns }">
                         <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
                             <template>
-                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
+                                <datatable-cell v-for="(column, j) in columns" 
+                                :key="j" :column="column" 
+                                :row="row" 
+                                class="cell-border">
+                                </datatable-cell>
                             </template>
                         </tr>
                       </template>
                     </datatable>
+                    <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                        <Pagination :data="listpointsales.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
             <div class="col-4 mt-4">
-              <div class="card">
-                <div class="card-header">
-                  <b class="text-center">
-                    <span class="icon icon-money mr-2 text-success"></span> Ganancias del mes 
-                  </b>
-                  <h5 class="text-center">Línea de Negocio PUB BBC - General</h5>
-                </div>
-                <div class="card-body pl-4">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Punto de Venta</b></h6>
-                      <h6>Empleados</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefes de Zona y Supervisores</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Centro de procesos de alimentos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-                  
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefatura de centro de procesos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Servicios generales</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                </div>
-
-                <div class="card-footer">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h5><b>Consolidado total</b></h5>
-                    </div>
-                    <div class="col-4 text-right text-success">
-                      <h4>$ 2.500.000</h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <ProfitsMonth />
             </div>
           </div>
         <!-- .row -->
@@ -145,26 +85,30 @@
 </template>
 
 <script>
-//import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-//import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
+import ProfitsMonth from "@/components/profits/ProfitsMonth.vue";
+import Pagination from "laravel-vue-pagination";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
 export default {
-  name: "reporttipspubbbc",
+  name: "reporttipspubbodegasbbc",
   components: {
     MainBarMenuV2,
-    //TemplateLetter,
-    HeadingUser,    
+    ProfitsMonth,
+    HeadingUser, 
+    Pagination   
   },
   data() {
     return {
-      selected: null,
+      searchTips: [],
       options: [
-        { value: 2, text: 'AVDA 19' }
+        { value: 2, text: 'Zona 1' },
+        { value: 2, text: 'Zona 2' },
+        { value: 2, text: 'Zona 3' }
       ],
+      selected: null,
       text: '',
       serverPath: serverConfig.permisosURL,
       error: {
@@ -177,12 +121,8 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+      filter: "",
       datatableDP: {
-        data: [
-          {
-            nombre: 'AVDA 19', propina: '$20.000'
-          }
-        ],
         total: 18,
         filter: "",
         perPage: 9,
@@ -191,15 +131,22 @@ export default {
         columns: [
           {
             label: "Puntos de venta",
-            field: "nombre",
+            field: "name",
             align: "left",
             headerClass: "text-left",
           },
           {
             label: "Propinas hasta la fecha",
-            field: "propina",
+            field: "close_value",
             align: "right",
             headerClass: "text-right",
+            representedAs: function (value) {
+              value.close_value
+              if (!value.close_value) return ' $ 0'
+              if (value.close_value == null) return '$ 0'
+              console.log('value: ', value.close_value);
+              return '$ ' + value.close_value;
+            }
           }
         ],
         rows: [],      
@@ -213,7 +160,51 @@ export default {
   },
 
   beforeMount() {
+    // Obtener propinas por punto de venta
+    let data = {
+      data :{
+        pro_line_deal_id: 1
+      },
+      func: 'getTipsLineDeal'
+    }
+    this.actGetPropinasGeneral(data).then(() =>{
+      // Dibujar contenido
+    }).catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
 
+    // Obtener listado datatable
+    let datalist = {
+      data:{
+        pro_zone_id : null,
+        page: this.datatableDP.page,
+      },
+      pro_point_sale_id: 1
+    }
+    
+    this.actGetPuntosVenta(datalist).then(() => {
+        this.datatableDP.rows = this.listpointsales.data.data;
+    }).catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
   },
   computed: {    
     ...mapState("modCore", [
@@ -221,6 +212,10 @@ export default {
     ]),
     ...mapState("modTipshiftPointSale", [
       "turnos", "loadingH"
+    ]),
+
+    ...mapState("modReportTips", [
+      "propinasGeneral", "loading", "listpointsales"
     ]),
   }, 
   
@@ -233,9 +228,44 @@ export default {
       "actGetDatatable", "actSavePdvEscenarios"
     ]),
 
+    ...mapActions("modReportTips", [
+      "actGetPropinasGeneral", "actGetPuntosVenta"
+    ]),
+
     selectRow(){
       this.$router.push({ path:'/reporttipspubbbcdetail'})
-    }
+    },
+
+    getFilterDp(page = 1){
+      if(this.filter !== ''){
+          //
+      }
+      // Obtener listado datatable
+      let datalist = {
+        data:{
+          pro_zone_id : null,
+          page: page,
+          filter: this.filter
+        },
+        pro_point_sale_id: 1
+      }
+      
+      this.actGetPuntosVenta(datalist).then(() => {
+          this.datatableDP.rows = this.listpointsales.data.data;
+      }).catch((response) => {                  
+        if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+          this.setUser('');
+          localStorage.setItem('token', '');
+          this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+        }
+        else{
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message = "No se pudo conectar al servicio: error: "+response;
+        }
+      });
+      
+    },
 
   }  
 };

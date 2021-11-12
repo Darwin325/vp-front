@@ -7,10 +7,15 @@ export default {
     categories: [],
     loading: false,
     propinasGeneral: [],
+    listpointsales: {},
   },
   getters: {
     getAllPropinasGeneral: (state) =>{
       return state.propinasGeneral;
+    },
+
+    getAllListPointSales: (state) =>{
+      return state.listpointsales;
     },
     
   },
@@ -22,21 +27,55 @@ export default {
     setLoading: (state, loading) => {
       state.loading = loading;
     },
+    setListPointSales: (state, propinas) => {
+      state.listpointsales = [];
+      state.listpointsales = propinas;
+    },
     
   },
   actions: {    
      //Trae listado de las personas
     actGetPropinasGeneral: async ({
       commit
-    }) => {
+    },data) => {
         commit('setLoading', true);
-        let response = await ApiPermisos.getTipsGeneral();
+        let response = {};
+        console.log('data',data);
+        switch (data.func) {
+          case 'getTipsGeneral':
+            response = await ApiPermisos.getTipsGeneral();
+            break;
+          case 'getTipsLineDeal':
+            response = await ApiPermisos.getTipsLineDeal(data.data);
+            break;
+          case 'getTipsDaily':
+            response = await ApiPermisos.getTipsDaily(data.data);
+            break;
+        }
+        
         if (response.error) {
             return response.error;
         }
         else{
           commit('setLoading', false);
           commit('setPropinasGeneral', response);
+        }
+        return response;
+    },
+
+     //Trae los puntos de ventas
+     actGetPuntosVenta: async ({
+      commit
+    },data) => {
+        commit('setLoading', true);
+        let response = {};
+        response = await ApiPermisos.getlistPointSales(data.data, data.pro_point_sale_id);
+        
+        if (response.error) {
+            return response.error;
+        }else{
+          commit('setLoading', false);
+          commit('setListPointSales', response);
         }
         return response;
     },

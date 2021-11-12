@@ -54,12 +54,7 @@ export default {
         commit('setErrorMsj', response);
         return response.error;
       }else{
-        if(response.status == undefined){
-          commit('setErrorMsj', response);
-          return response.message;
-        }else{
-          return response;
-        }
+        return response;
         
       }
     },  

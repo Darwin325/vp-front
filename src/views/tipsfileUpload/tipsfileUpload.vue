@@ -245,11 +245,13 @@ export default {
     },
 
     submitForm() {
-        let data = {
-          file: this.File[0]
-        };
+
+        var formData = new FormData();
+        formData.append("file", this.File[0]);
         
-        this.actSaveFileSiesa(data).then((response) =>{
+        console.log('debuug', formData);
+        this.actSaveFileSiesa(formData).then((response) =>{
+          console.log('dev', formData, response);
           if(this.getErrorMsj != ''){
             this.msgModal = this.getErrorMsj;
             // Limpiar contenido.

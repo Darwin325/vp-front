@@ -174,7 +174,13 @@ const uri = {
 
   getModificationHistory:'/propinas/percentage-adjustment/modification-history',
 
+  // COMPONENTE DE PROPINAS
   getTipsGeneral:'/propinas/report/reportGeneralTips',
+  getTipsLineDeal:'/propinas/report/tipsForLineDeal',
+  getTipsDaily:'/propinas/report/tipsDaily',
+
+  // DATATABLE 
+  listPointSales:'/propinas/report/listPointSales',
 
 
    //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
@@ -1470,6 +1476,35 @@ getChargesBySupportBag: async (id) => {
  getTipsGeneral: async () => {
     return await AxiosPermisos.post(uri.getTipsGeneral, true, {}, 'v2'); 
   },
+
+  /**
+   * Obtener las propinas por linea de negocio
+  */
+ getTipsLineDeal: async (data) => {
+  return await AxiosPermisos.post(uri.getTipsLineDeal, true, data, 'v2'); 
+},
+
+/**
+   * Obtener las propinas diarias
+  */
+ getTipsDaily: async (data) => {
+  return await AxiosPermisos.post(uri.getTipsDaily, true, data, 'v2'); 
+},
+
+
+/**
+   * Obtener las propinas POR PUNTOS DE VENTAS DATATABLE
+  */
+ getlistPointSales: async (data, pro_point_sale_id) => {
+  let params = '?'
+  if(data.page){
+    params += 'page='+data.page+'&';
+  }
+  if(data.filter){
+    params += 'search='+data.filter+'&';
+  }
+  return await AxiosPermisos.post(uri.listPointSales + '/' + pro_point_sale_id + params, true, data, 'v2'); 
+},
 
 /**
    * PERFIL JEFE DE ZONA **************   ENTRENAMINETO 
