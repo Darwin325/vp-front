@@ -166,17 +166,6 @@
                   </template>
                   <b-card-text></b-card-text>
                 </b-tab>
-                <b-tab>
-                  <template #title>
-                    <div class="tab-title-content">
-                      <ul class="tab-title-muted-ul">
-                        <li>Editar puntaje</li>
-                      </ul> 
-                      <span class="icon icon-ctrl-r tab-title-r"></span>
-                    </div>                    
-                  </template>
-                  <b-card-text></b-card-text>
-                </b-tab>
               </b-tabs>
             </div>
 

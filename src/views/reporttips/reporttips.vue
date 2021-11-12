@@ -20,47 +20,7 @@
               <Businessline />
             </div>
             <div class="col-4 mt-4">
-              <div class="card">
-                <div class="card-header">
-                  <b class="text-center">
-                    <span class="icon icon-money mr-2 text-success"></span> Reporte de propina del mes 
-                  </b>
-                  <h5 class="text-center">Todas las Líneas de Negocio</h5>
-                </div>
-                <div class="card-body pl-4">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Punto de Venta</b></h6>
-                      <h6>Empleados</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ {{ propinasGeneral.employees }}</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3" v-for="supportBag in propinasGeneral.supportBags" v-bind:key="supportBag.name">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>{{supportBag.name}}</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ {{supportBag.value_finish}}</h6>
-                    </div>
-                  </div>
-
-                </div>
-
-                <div class="card-footer">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h5><b>Consolidado total</b></h5>
-                    </div>
-                    <div class="col-4 text-right text-success">
-                      <h5>$ {{ propinasGeneral.valor_final }}</h5>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <ProfitsMonth />
             </div>
           </div>
         <!-- .row -->
@@ -79,6 +39,7 @@
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import Businessline from "@/components/businessline/businessline.vue";
+import ProfitsMonth from "@/components/profits/ProfitsMonth.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
@@ -86,7 +47,7 @@ export default {
   name: "reporttips",
   components: {
     MainBarMenuV2,
-    //TemplateLetter,
+    ProfitsMonth,
     HeadingUser,
     Businessline
   },
@@ -113,7 +74,13 @@ export default {
   },
 
   beforeMount() {
-    this.actGetPropinasGeneral().then(() =>{
+
+    // Obtener reporte de propinas
+    let data = {
+      data: {},
+      func: 'getTipsGeneral'
+    }
+    this.actGetPropinasGeneral(data).then(() =>{
         // Dibujar contenido
     })
     .catch((response) => {                  
@@ -128,6 +95,7 @@ export default {
         this.error.message = "No se pudo conectar al servicio: error: "+response;
       }
     });
+
   },
   computed: {    
     ...mapState("modCore", [

@@ -247,17 +247,6 @@
                   </template>
                   <b-card-text></b-card-text>
                 </b-tab>
-                <b-tab>
-                  <template #title>
-                    <div class="tab-title-content">
-                      <ul class="tab-title-muted-ul">
-                        <li>Editar puntaje</li>
-                      </ul> 
-                      <span class="icon icon-ctrl-r tab-title-r"></span>
-                    </div>                    
-                  </template>
-                  <b-card-text></b-card-text>
-                </b-tab>
               </b-tabs>
             </div>
 
@@ -394,7 +383,8 @@ export default {
             align: "left",
             headerClass: "text-left",
             representedAs: function (){
-              return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+              return ' $ 0';
+              //return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
             }
           },
           {

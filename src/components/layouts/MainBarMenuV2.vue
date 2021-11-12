@@ -8,9 +8,9 @@
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
 
-      <div v-if="user.core_role_id > 12 && user.core_role_id < 15">
+      <div v-if="user.core_role_id > 11 && user.core_role_id < 18">
         <div>
-          <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id != 14 && user.core_role_id != 13">
+          <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id == 12 || user.core_role_id == 16">
             <span class="icon icon-users"></span>
             <p class="mb-0 d-none d-lg-block">Reporte de turnos</p>
           </router-link>
@@ -45,7 +45,7 @@
         </div>-->
 
         <div>
-          <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_id != 14 && user.core_role_id != 13">
+          <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_id == 12 || user.core_role_id == 16">
             <span class="icon icon-history"></span>
             <p class="mb-0 d-none d-lg-block">Historial de reportes</p>
           </router-link>
