@@ -5,8 +5,8 @@
 
       <!--<HeadingUser />-->
       <div class="page-request py-3 tab-filtros">
-        <div class="content-loader" v-if="loadingH">
-          <div id="loader"></div>
+        <div class="content-loader" v-if="loadingNovelties">
+          <div class="loader-novelty"></div>
         </div>
         <div class="container">
           <div class="row">
@@ -37,9 +37,9 @@
                     <h5 class="td1">Estado de novedad</h5>
                     <b-form-checkbox
                       id="checkbox-2"
-                      v-model="estado"
+                      v-model="status"
                       name="checkbox-2"
-                      value="abierto"
+                      value="1"
                       @change="getFilterEstado"
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
@@ -47,9 +47,9 @@
                     </b-form-checkbox>
                     <b-form-checkbox
                       id="checkbox-1"
-                      v-model="estado"
+                      v-model="status"
                       name="checkbox-1"
-                      value="cerrado"
+                      value="2"
                       @change="getFilterEstado"
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
@@ -58,17 +58,17 @@
                   </div>
                   <div class="col-md-4">
                     <h5 class="td1">Punto de venta</h5>
-                    <vue-bootstrap-typeahead
-                        class="typehead typehead-n-border typehead-relative"
-                        placeholder="Busca un punto de venta"
-                        v-model="employeeSearch"
-                        :data="listEmployeesCoordinator"
-                        @hit="selectedEmployee($event)"
-                        ref="employeeAutocomplete"
-                      />
+                    <input 
+                      type="search" 
+                      placeholder="Buscar punto de venta" 
+                      aria-label="Aún no has buscado ningún punto de venta" 
+                      autocomplete="off" 
+                      class="form-control"
+                      v-model="pro_point_sale_id"
+                    >
                   </div>
                   <div class="col-md-4">
-                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success">
+                    <b-button  @click="getFilterDp" class="text-center mb-4 mt-4" size="lg" variant="success">
                       Aplicar filtro
                     </b-button>
                     <br>
@@ -86,8 +86,7 @@
               <div class="ml-4 mt-2 mb-1 mr-1">
                 <datatable
                   :columns="datatable.columns"
-                  :data="datatable.data"
-                  :filter="datatable.filter"
+                  :data="datatable.rows"
                   :per-page="datatable.perPage"
                   :page="datatable.page"
                   class="table table-hover table-borderless rounded-circle"
@@ -101,7 +100,7 @@
                   </template>
                 </datatable>
                 <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                  <Pagination :data="dataPrueba" :limit="10" @pagination-change-page="getFilterNov"></Pagination>
+                    <Pagination :data="novelties.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
                 </div>
 
               </div>
@@ -188,10 +187,7 @@
 </template>
 
 <script>
-//import TemplateLetter from "./TemplateLetter.vue";
-//import HeadingUser from "@/components/user/HeadingUser.vue";
-//import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
+import EstadoNovedades from "@/components/datatables/EstadoNovedades.vue";
 import SelectRowAprobar from "@/components/datatables/SelectRowAprobar.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
@@ -205,51 +201,18 @@ export default {
   data() {
     return {
       employeeSearch: "",
-      listEmployeesCoordinator: [],
       selectedEmployees: [],
       descripcion : '',
-
-      dataPrueba: {},
-
+      status: null,
+      pro_point_sale_id: null,
+      filter: null,
       // Modal
       modal_title: '¡Tu reporte se ha realizado exitosamente!',
       modal_msg: 'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona',
       modal_class: 'icon icon-success text-success',
 
-      fechaIni:'',
-      fechaFin:'',
-      estado:null,
-      pagina: null,
-
       // Listado de novedades
       datatable: {
-        data: [
-          {
-            fecha: '2021-09-27', pdv: 'BBC - Pub Cedritos', tiponovedad: 'Reemplazo', estado: false
-          },
-          {
-            fecha: '2021-09-27', pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
-          },
-          {
-            fecha: '2021-09-27', pdv: 'BBC - Pub Belaire', tiponovedad: 'Reemplazo', estado: true
-          },
-          {
-            fecha: '2021-09-27', pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
-          },
-          {
-            fecha: '2021-09-27', pdv: 'BBC - Pub Colina', tiponovedad: 'Reemplazo', estado: true
-          },
-          {
-            fecha: '2021-09-27', pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
-          },
-          {
-            fecha: '2021-09-27', pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
-          },
-          {
-            fecha: '2021-09-27', pdv: 'BBC - Pub Calle 85', tiponovedad: 'Reemplazo', estado: true
-          }
-          
-        ],
         total: 18,
         filter: "",
         perPage: 9,
@@ -264,22 +227,22 @@ export default {
           },
           {
             label: "Puntos de venta",
-            field: "pdv",
+            field: "pro_point_sale",
             align: "left",
             headerClass: "text-left",
           },
           {
             label: "Tipo novedad",
-            field: "tiponovedad",
+            field: "tipo_novedad",
             align: "right",
             headerClass: "text-right"
           },
           {
             label: "Estado novedad",
-            field: "estado",
+            field: "status",
             align: "right",
             headerClass: "text-right",
-            component: EstadoNovedad
+            component: EstadoNovedades
           }
         ],
         rows: [],      
@@ -360,7 +323,7 @@ export default {
       },
 
       selected: [], // Must be an array reference!
-      checked: false, 
+      checked: null, 
       text: '',
       serverPath: serverConfig.permisosURL,
       error: {
@@ -376,41 +339,19 @@ export default {
     };
   },
 
-  mounted(){
-    this.getFilterNov();
-  },
-
   watch: {
-    pagina: function(pagina){
-      let data = [];
-      data = {
-        'range_init': this.fechaIni,
-        'range_end': this.fechaFin,
-        'status': this.estado,
-        'page': pagina,
-        'filter': this.datatable.filter
-      };
-      
-      this.actGetTurnos(data).then((response) =>{
-        this.actualizarTabla(response);
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      });
-    }
+    
   },
 
   beforeMount() {
-    // Obtener el listado de turnos
-    let data = {
-      "fecha_inicio": this.fechaIni,
-      "fecha_fin": this.fechaFin,
-      "estado": this.estado
-    }
-    this.actGetTurnos(data).then((response) =>{
-      this.actualizarTabla(response);
+
+    // Obtener las novedades
+    let dataNov = {
+      status : this.status,
+      pro_point_sale_id : this.pro_point_sale_id
+    };
+    this.actGetNovelties(dataNov).then(() =>{
+      this.datatable.rows = this.novelties.data.data;
     });
   },
   computed: {    
@@ -419,6 +360,10 @@ export default {
     ]),
     ...mapState("modTipshiftReportHistory", [
       "turnos", "loadingH"
+    ]),
+
+    ...mapState("modNovelties",[
+      "loadingNovelties", "novelties", "detailnovelties"
     ]),
   }, 
   
@@ -431,30 +376,21 @@ export default {
       "actGetTurnos"
     ]),
 
-    getFilterNov(page = 1){
-      console.log(page);
-      this.dataPrueba = {
-        "current_page": Math.random(),
-        "data": [
-            {
-                "id": 3,
-                "pro_point_sale": "ANDINO",
-                "tipo_novedad": "Reemplazo",
-                "estado": "Pendiente",
-                "fecha": "27-09-2021"
-            }
-        ],
-        "first_page_url": "http://localhost:8000/api/v2/propinas/novelty/index?page=1",
-        "from": 1,
-        "last_page": 1,
-        "last_page_url": "http://localhost:8000/api/v2/propinas/novelty/index?page=1",
-        "next_page_url": null,
-        "path": "http://localhost:8000/api/v2/propinas/novelty/index",
-        "per_page": 10,
-        "prev_page_url": null,
-        "to": 1,
-        "total": 1
+    ...mapActions("modNovelties",[
+      "actGetNovelties"
+    ]),
+
+    getFilterDp(page = 1){
+      // Obtener las novedades
+      let dataNov = {
+        status : this.status,
+        pro_point_sale_id : this.pro_point_sale_id,
+        page: page,
+        filter: this.filter
       };
+      this.actGetNovelties(dataNov).then(() =>{
+        this.datatable.rows = this.novelties.data.data;
+      });
     },
 
     verRegistro(row){
@@ -473,18 +409,6 @@ export default {
     selectRow(row){
       console.log(row);
       this.$bvModal.show('modal-scoped');
-    },
-
-    selectedEmployee(event) {
-      console.log(event);
-      /*if (!this.selectedEmployees.find((employee) => employee.name === event)) {
-        const employee = this.employeesCoordinator.find(
-          (employee) => employee.name === event
-        );
-        this.selectedEmployees.push(employee);
-      }
-      this.employeeSearch = "";
-      this.$refs.employeeAutocomplete.inputValue = "";*/
     },
 
     actualizarTabla(response){
@@ -731,34 +655,6 @@ export default {
   .style-filter .vs__open-indicator {
     fill: #394066;
   }
-
-  /* Center the loader */
-  #loader {
-    position: relative;
-    z-index: 1072;
-    left: 50%;
-    top: 50%;
-    z-index: 1;    
-    
-    margin: -75px 0 0 -75px;
-    border: 16px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 16px solid #3498db;
-    width: 120px;
-    height: 120px;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
-  }
-
-  .content-loader{
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    z-index: 1071;
-    background-color: #fff;
-    opacity: 0.9;
-  }
-
 
   @-webkit-keyframes spin {
     0% { -webkit-transform: rotate(0deg); }
@@ -1469,4 +1365,31 @@ export default {
 
   
 }
+
+/* Center the loader */
+  .loader-novelty {
+    position: relative;
+    z-index: 1072;
+    left: 30%;
+    top: 30%;
+    z-index: 1;    
+    
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .content-loader{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1071;
+    background-color: #fff;
+    opacity: 0.9;
+  }
 </style>

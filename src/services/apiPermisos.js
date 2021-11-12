@@ -185,6 +185,8 @@ const uri = {
   listPointSalesDaily:'/propinas/report/listTipsDaily',
   listZones:'/propinas/report/getZones',
   getlineDeals:'/propinas/report/lineDeal',
+
+  listNovelties: '/propinas/novelty/index',
   
 
 
@@ -1522,6 +1524,15 @@ getChargesBySupportBag: async (id) => {
   }
   return await AxiosPermisos.post(uri.listPointSales + '/' + pro_point_sale_id + params, true, data, 'v2'); 
 },
+
+/**
+   * Obtener el listado de todas la novedades DATATABLE
+  */
+ getlistNovelties: async (data) => {
+  return await AxiosPermisos.post(uri.listNovelties, true, data, 'v2'); 
+},
+
+
 
 /**
    * Obtener las propinas diarias POR PUNTOS DE VENTAS DATATABLE
