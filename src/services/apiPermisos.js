@@ -181,6 +181,7 @@ const uri = {
 
   // DATATABLE 
   listPointSales:'/propinas/report/listPointSales',
+  listZones:'/propinas/report/getZones',
 
 
    //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
@@ -1509,6 +1510,14 @@ getChargesBySupportBag: async (id) => {
     params += 'search='+data.filter+'&';
   }
   return await AxiosPermisos.post(uri.listPointSales + '/' + pro_point_sale_id + params, true, data, 'v2'); 
+},
+
+
+/**
+   * Obtener el listado de las zonas
+  */
+ getlistZones: async (pro_point_sale_id) => {
+  return await AxiosPermisos.get(uri.listZones + '/' + pro_point_sale_id, true, 'v2'); 
 },
 
 /**

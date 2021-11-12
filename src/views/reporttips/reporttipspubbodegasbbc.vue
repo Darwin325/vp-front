@@ -19,9 +19,9 @@
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
                 <div v-if="this.$route.name == 'reporttipsbodegasbbc'" class="col-md-6 pt-4">
-                  <b-form-select v-model="selected" :options="options">
+                  <b-form-select v-model="selected" :options="zones">
                     <template #first>
-                      <b-form-select-option :value="null" disabled>- Por favor seleccionela zona -</b-form-select-option>
+                      <b-form-select-option :value="null">- Por favor seleccione la zona -</b-form-select-option>
                     </template>
                   </b-form-select>
                 </div>
@@ -35,6 +35,8 @@
                       autocomplete="off" 
                       class="form-control"
                       v-model="filter"
+                      @keyup="finishTipyng()"
+                      @change="validarCambio()"
                     >
                     <div class="input-group-prepend">
                       <span class="icon icon-search1"></span>
@@ -98,16 +100,13 @@ export default {
     MainBarMenuV2,
     ProfitsMonth,
     HeadingUser, 
-    Pagination   
+    Pagination  
   },
   data() {
     return {
+      pro_line_deal_id : 1,
       searchTips: [],
-      options: [
-        { value: 2, text: 'Zona 1' },
-        { value: 2, text: 'Zona 2' },
-        { value: 2, text: 'Zona 3' }
-      ],
+      runtime: null,
       selected: null,
       text: '',
       serverPath: serverConfig.permisosURL,
@@ -144,7 +143,6 @@ export default {
               value.close_value
               if (!value.close_value) return ' $ 0'
               if (value.close_value == null) return '$ 0'
-              console.log('value: ', value.close_value);
               return '$ ' + value.close_value;
             }
           }
@@ -156,14 +154,42 @@ export default {
   },
 
   watch: {
-    
+    selected: function(){
+      this.getFilterDp();
+    },
+
+    filter: function(){
+      this.getFilterDp();
+    }
   },
 
   beforeMount() {
+    // Inicializar el tipo de linea de negocio
+    this.pro_line_deal_id = (this.$route.name == 'reporttipsbodegasbbc')?3:1;
+
+    // OBTENER LA ZONAS EN EL CASO QUE SEAN BODEGAS
+    if(this.pro_line_deal_id == 3){
+        this.actGetZonas(this.pro_line_deal_id ).then(() =>{
+          // Dibujar contenido
+        }).catch((response) => {                  
+          if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+            this.setUser('');
+            localStorage.setItem('token', '');
+            this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+          }
+          else{
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response;
+          }
+        });
+    }
+
+
     // Obtener propinas por punto de venta
     let data = {
       data :{
-        pro_line_deal_id: 1
+        pro_line_deal_id: this.pro_line_deal_id
       },
       func: 'getTipsLineDeal'
     }
@@ -185,7 +211,7 @@ export default {
     // Obtener listado datatable
     let datalist = {
       data:{
-        pro_zone_id : null,
+        pro_zone_id : this.selected,
         page: this.datatableDP.page,
       },
       pro_point_sale_id: 1
@@ -215,7 +241,7 @@ export default {
     ]),
 
     ...mapState("modReportTips", [
-      "propinasGeneral", "loading", "listpointsales"
+      "propinasGeneral", "loading", "listpointsales", "zones"
     ]),
   }, 
   
@@ -229,7 +255,7 @@ export default {
     ]),
 
     ...mapActions("modReportTips", [
-      "actGetPropinasGeneral", "actGetPuntosVenta"
+      "actGetPropinasGeneral", "actGetPuntosVenta", "actGetZonas"
     ]),
 
     selectRow(){
@@ -243,7 +269,7 @@ export default {
       // Obtener listado datatable
       let datalist = {
         data:{
-          pro_zone_id : null,
+          pro_zone_id : this.selected,
           page: page,
           filter: this.filter
         },
@@ -265,6 +291,13 @@ export default {
         }
       });
       
+    },
+
+    finishTipyng(){
+      clearTimeout(this.runTime);
+      this.runTime = setTimeout(() => {
+        this.getFilterDp()
+      }, 1500);   
     },
 
   }  

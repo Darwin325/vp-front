@@ -7,7 +7,10 @@ export default {
     categories: [],
     loading: false,
     propinasGeneral: [],
-    listpointsales: {},
+    listpointsales: {
+      data: {}
+    },
+    zones: []
   },
   getters: {
     getAllPropinasGeneral: (state) =>{
@@ -16,6 +19,10 @@ export default {
 
     getAllListPointSales: (state) =>{
       return state.listpointsales;
+    },
+
+    getAllZones: (state) =>{
+      return state.zones;
     },
     
   },
@@ -31,6 +38,19 @@ export default {
       state.listpointsales = [];
       state.listpointsales = propinas;
     },
+
+    setListZones: (state, zones) => {
+      state.zones = [];
+      let zones_ = []
+      zones_ = zones.map(function(element) {
+        let elemento = {};
+        elemento.value = element.id;
+        elemento.text = element.name;
+        return elemento;
+      });
+
+      state.zones = zones_;
+    },
     
   },
   actions: {    
@@ -40,7 +60,6 @@ export default {
     },data) => {
         commit('setLoading', true);
         let response = {};
-        console.log('data',data);
         switch (data.func) {
           case 'getTipsGeneral':
             response = await ApiPermisos.getTipsGeneral();
@@ -69,13 +88,28 @@ export default {
     },data) => {
         commit('setLoading', true);
         let response = {};
-        response = await ApiPermisos.getlistPointSales(data.data, data.pro_point_sale_id);
-        
+        response = await ApiPermisos.getlistPointSales(data.data, data.pro_point_sale_id);        
         if (response.error) {
             return response.error;
         }else{
           commit('setLoading', false);
           commit('setListPointSales', response);
+        }
+        return response;
+    },
+
+    // Obtener las zonas de las bodegas
+    actGetZonas: async ({
+      commit
+    },data) => {
+        commit('setLoading', true);
+        let response = {};
+        response = await ApiPermisos.getlistZones(data);        
+        if (response.error) {
+            return response.error;
+        }else{
+          commit('setLoading', false);
+          commit('setListZones', response.data);
         }
         return response;
     },
