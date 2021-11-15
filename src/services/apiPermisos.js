@@ -102,6 +102,7 @@ const uri = {
   SetUpdateNovedadesUrl: '/propinas/closeCollaborator/update',
   getReportPropinas: '/propinas/report/search',
   getReportPdvEscenarios: '/propinas/points-sale/index',
+  getReportIndexList: '/propinas/points-sale/lists',
   saveReportPdvEscenarios: '/propinas/points-sale/update-scene',
   getReportColaboradoresNovedades: '/propinas/report/show',
   getReportHistory: '/propinas/report/changeHistory',
@@ -962,6 +963,14 @@ export default {
   */
   getReportPdvEscenarios: async (data) => {
     return await AxiosPermisos.post(uri.getReportPdvEscenarios, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Obtener index de los escenarios
+  */
+   actGetIndex: async () => {
+    return await AxiosPermisos.get(uri.getReportIndexList, true, 'v2');
   },
   /**
    * 

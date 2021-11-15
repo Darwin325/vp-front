@@ -59,7 +59,14 @@
         </div>
 
         <div>
-          <router-link to="/tips" class="menu-button" v-if="user.core_role_id == 12 && user.core_role_id == 13 && user.core_role_id == 16 && user.core_role_id == 17">
+          <router-link to="/pointsale" class="menu-button" v-if="user.core_role_id==16">
+            <span class="icon icon-office"></span>
+            <p class="mb-0 d-none d-lg-block">Punto de venta</p>
+          </router-link>
+        </div>
+
+        <div>
+          <router-link to="/tips" class="menu-button" v-if="user.core_role_id == 12 || user.core_role_id == 13 || user.core_role_id == 16 || user.core_role_id == 17">
             <span class="icon icon-money"></span>
             <p class="mb-0 d-none d-lg-block">Mis propinas</p>
           </router-link>
@@ -79,12 +86,7 @@
           </router-link>
         </div>
 
-        <div>
-          <router-link to="/pointsale" class="menu-button" v-if="user.core_role_id==16">
-            <span class="icon icon-office"></span>
-            <p class="mb-0 d-none d-lg-block">Punto de venta</p>
-          </router-link>
-        </div>
+        
         
         
         <router-link to="/help" class="menu-button">
