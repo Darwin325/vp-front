@@ -216,21 +216,21 @@ export default {
             headerClass: "text-center",
           },
           {
-            label: "Propina",
-            field: "cargo",
-            align: "left",
-            headerClass: "text-left",
-            representedAs: function (){
-              return ' $ '  + (Math.floor(1 +Math.random()) * 100000);
-            }
-          },
-          {
             label: "Puntaje",
             field: "cargo",
             align: "left",
             headerClass: "text-left",
             representedAs: function (){
               return Math.floor(1 + Math.random() * 2) * 1.25;
+            }
+          },
+          {
+            label: "Propina",
+            field: "cargo",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (){
+              return ' $ '  + (Math.floor(1 +Math.random()) * 100000);
             }
           }
         ],
@@ -347,7 +347,7 @@ export default {
       let configTips = {
         id: this.id,
         name: 'Linea de negocio ',
-        title: 'Ganancias del mes',
+        title: 'Ganancias del día',
         general: ' ', // o fecha,
         nameTitle: '',
       };
