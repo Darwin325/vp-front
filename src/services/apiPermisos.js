@@ -187,6 +187,8 @@ const uri = {
   getlineDeals:'/propinas/report/lineDeal',
 
   listNovelties: '/propinas/novelty/index',
+  listDetailNovelties: '/propinas/novelty/detailNovelty',
+  confirmNoveltie: '/propinas/novelty/status',
   
 
 
@@ -1530,6 +1532,20 @@ getChargesBySupportBag: async (id) => {
   */
  getlistNovelties: async (data) => {
   return await AxiosPermisos.post(uri.listNovelties, true, data, 'v2'); 
+},
+
+/**
+   * Obtener el detalle de las novedades
+  */
+ getlistDetailNovelties: async (data) => {
+  return await AxiosPermisos.post(uri.listDetailNovelties + '/' + data.id_novedad, true, data, 'v2'); 
+},
+
+/**
+   * Confirmar novedad
+  */
+ confirmNoveltie: async (data) => {
+  return await AxiosPermisos.post(uri.confirmNoveltie + '/' + data.id, true, data, 'v2'); 
 },
 
 

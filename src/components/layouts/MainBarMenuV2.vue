@@ -17,7 +17,14 @@
         </div>
 
         <div>
-          <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_id == 13">
+          <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_id == 14">
+            <span class="icon icon-download"></span>
+            <p class="mb-0 d-none d-lg-block">Reportes</p>
+          </router-link>
+        </div>
+
+        <div>
+          <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_id == 15">
             <span class="icon icon-upload"></span>
             <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
           </router-link>
@@ -52,7 +59,7 @@
         </div>
 
         <div>
-          <router-link to="/tips" class="menu-button" v-if="user.core_role_id != 14">
+          <router-link to="/tips" class="menu-button" v-if="user.core_role_id == 12 && user.core_role_id == 13 && user.core_role_id == 16 && user.core_role_id == 17">
             <span class="icon icon-money"></span>
             <p class="mb-0 d-none d-lg-block">Mis propinas</p>
           </router-link>

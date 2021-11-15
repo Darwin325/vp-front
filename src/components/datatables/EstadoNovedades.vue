@@ -1,10 +1,13 @@
 <template> 
   <div>
+    <div  class="btn-group"  v-if="row.status==1">
+      <span class="icon icon icon-circle-clock mt-1 mr-1"> </span> Pendiente
+    </div>
     <div  class="btn-group"  v-if="row.status==2">
       <span class="icon icon-circle-check mt-1 mr-1"> </span> Cerrado
     </div>
-    <div  class="btn-group"  v-if="row.status==1">
-      <span class="icon icon icon-circle-clock mt-1 mr-1"> </span> Pendiente
+    <div  class="btn-group"  v-if="row.status==3">
+      <span class="icon icon-cancel-circle mt-1 mr-1"> </span> Rechazado
     </div>
   </div>
 </template>
@@ -51,5 +54,9 @@ export default {
 
   .icon-circle-clock {
     color: #e48d3d;
+  }
+
+  .icon-cancel-circle {
+    color: #e4433d;
   }
 </style>
