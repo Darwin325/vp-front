@@ -54,45 +54,7 @@
             </div>
 
             <div class="col-md-6">
-              <div class="card">
-                <div class="card-header">
-                  <b>Reportes por día</b>
-                </div>
-                <div class="card-body pl-4">
-                  <div class="row mt-3">
-                    <div class="col-12 mb-4">
-                      <b-form-datepicker locale="es" v-model="fechaini" size="lg" class="mb-2" :max="fechafin"></b-form-datepicker>
-                    </div>
-                    <!--
-                    <div class="col-md-6 mt-4">
-                      <b>SIESA 15 de diciembre de 2021</b><br>
-                      <div class="alert alert-success alert-cargado">
-                        <span class="icon icon-checkmark text-success mr-1"></span> Cargado
-                      </div>
-                    </div>
-                    <div class="col-md-6 text-right pt-4">
-                      <b-button pill class="text-center mt-2" size="lg" variant="success">
-                        Ver archivo <span class="icon icon-eye"></span>
-                      </b-button>
-                    </div>
-
-                    <div class="col-md-6 mt-4">
-                      <b>SIESA 14 de diciembre de 2021</b><br>
-                      <div class="alert alert-danger alert-atraso">
-                        <span class="icon icon-circle-clock text-danger mr-1"></span> 2 días de atraso
-                      </div>
-                    </div>
-                    <div class="col-md-6 text-right pt-4">
-                      <b-button pill class="text-center mt-2" size="lg" variant="success">
-                        Cargar archivo <span class="icon-upload"></span>
-                      </b-button>
-                    </div>
-                    -->
-
-                  </div>
-                </div>
-
-              </div>
+              <DailyReportSiesa />
             </div>
 
           </div>
@@ -120,6 +82,8 @@
 
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
+import DailyReportSiesa from "@/components/dailyReportSiesa/DailyReportSiesa.vue";
+
 
 
 import { mapState, mapGetters, mapActions } from "vuex";
@@ -129,8 +93,8 @@ export default {
   name: "TipsfileUpload",
   components: {
     MainBarMenuV2,
-    HeadingUser/*,
-    FileUpload*/
+    HeadingUser,
+    DailyReportSiesa
   },
   data() {
     return {
