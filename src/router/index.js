@@ -145,6 +145,7 @@ import Test from '../views/test.vue'
    import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
    import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
    import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
+   import generalSiesaReport from '../views/generalsiesareport/GeneralSiesaReport.vue'
 
       /**
  * Health Tracker - Ausentismos
@@ -531,6 +532,14 @@ const routes = [
     name: 'tipsfileUpload',
     component: tipsfileUpload
   },
+
+  {
+    path: '/generalsiesareport',
+    name: 'generalsiesareport',
+    component: generalSiesaReport
+  },
+
+  
 
   
   

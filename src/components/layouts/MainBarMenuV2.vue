@@ -17,7 +17,7 @@
         </div>
 
         <div>
-          <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_id == 14">
+          <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_id == 14">
             <span class="icon icon-download"></span>
             <p class="mb-0 d-none d-lg-block">Reportes</p>
           </router-link>
