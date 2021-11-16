@@ -1700,13 +1700,13 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
 
      filterStadistics: async (data) => {
        let link= ''
-       if(data.type == 'society'){
-          link = '?society_id='
+       if(data.macro){
+          link += '?ht_macro_ent_name_id=' + data.macro
        }
-       if(data.type == 'area'){
-        link = '?core_area_id='
+       if(data.area){
+        link += '?core_area_id=' + data.area
         }
-      return await AxiosPermisos.get(uri.filterStadistics + link + data.id, true, 'v2'); 
+      return await AxiosPermisos.get(uri.filterStadistics + link, true, 'v2'); 
       },
 
      /**
@@ -1722,7 +1722,7 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
   */
 
      getAllAreas: async (id) => {
-       let filter = '?ht_organizational_unit_id='
+       let filter = '?ht_macro_ent_name_id='
       return await AxiosPermisos.get(uri.getAllAreas + filter + id, true, 'v2'); 
       },
 

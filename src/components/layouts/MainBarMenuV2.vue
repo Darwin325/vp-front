@@ -110,10 +110,16 @@
           <p class="mb-0 d-none d-lg-block">Informes</p>
         </router-link>
 
-        <router-link to="/help" class="menu-button">
+        <div>
+        <a class="menu-button" href="https://anheuserbuschinbev.sharepoint.com/sites/PeopleparaPeople" target="blanck">
+          <img class="p-0 mx-auto" src="@/assets/images/icons/Group.svg" width="80%">
+        </a>
+      </div>
+
+        <!-- <router-link to="/help" class="menu-button">
           <span class="icon icon-circle-help"></span>
           <p class="mb-0 d-none d-lg-block">Ayuda</p>
-        </router-link>
+        </router-link> -->
 
       </div>
       

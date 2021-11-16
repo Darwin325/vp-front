@@ -218,7 +218,7 @@
                                     <div class="col-8 mx-auto d-flex flex-column detail">
                                         <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Añade una descripción del ausentismo" rows="10" heigth="200px"></textarea>
                                         <b-form-select v-if="typeAbsence.options" class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select> 
-                                        <button :disabled="descriptionAbs == ''" class="my-5 mx-auto px-4 col-3 btn btn-success" @click="confirmNewAbs()">Guardar</button>
+                                        <button class="my-5 mx-auto px-4 col-3 btn btn-success" @click="confirmNewAbs()">Guardar</button>
                                     </div>
                                 </b-tab>
                             </b-tabs>

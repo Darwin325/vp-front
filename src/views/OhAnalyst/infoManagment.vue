@@ -8,7 +8,7 @@
         <div class="col-10 mx-auto mt-5">
             <h1 class="col-12">Gestión de la Información</h1>
             <div class="d-flex">
-           <div class="col-sm-12 col-md-5 mt-sm-3">
+           <!-- <div class="col-sm-12 col-md-5 mt-sm-3">
                     <b-alert variant="success" show>Carga de archivo general de ausentismos en planta</b-alert>
                     <div class="file-upload-img col-12">
                         <input
@@ -27,7 +27,7 @@
                         </p>
                         </span>
                     </div>
-          </div>
+          </div> -->
 
             <!-- Filtro -->
             <div class="col-7 ">

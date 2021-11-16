@@ -7,76 +7,33 @@
       <h1>Resumen de Ausentismos</h1>
       <!-- {{userData.society_id}}
       {{userData.core_role.id}} -->
-      <b-form-select class="mt-3 col-4" v-model="selectedGrafic" :options="optionsGrafic" @change="selectFilter()"></b-form-select>
-      <b-form-select v-if="selectedGrafic == 'area'" class="ml-3 mt-3 col-4" v-model="selectedSociety" :options="optionsSocietys" @change="filterBySociety()"></b-form-select>
+      <div class="d-flex">
+          <b-form-select class="mt-3 col-4" v-model="selectedGrafic" :options="optionsGrafic" @change="selectFilter()"></b-form-select>
+            <v-select v-if="selectedGrafic == 'area' && userData.core_role.id == 19" class="mt-3 col-5" label="name" :options="optionsSocietys" v-model="selectedSociety" @input="filterBySociety()">
+                <template slot="no-options">
+                No se encontro ningun trabajador
+                </template>
+            </v-select>
       </div>
-      <div class="mt-5" v-if="loading" id="loader"></div>
-      <div v-else>  
-        <div v-if="menu" class="col-10 mx-auto mt-5 d-flex align-items-center" style="width:100%;">
-            <div v-for="area in areas" :key="area.id" class="menu my-1" >
-                <div v-if="area.children">
-                    <b-dropdown @click="filterByArea(area.id)" click id="firstmMenu" :text="area.label" variant="primary" class="ml-2">
-                        <div v-for="subArea in area.children" :key="subArea.id" class="childrenMenu">
-                            <div v-if="subArea.children">
-                                <b-dropdown @click="filterByArea(subArea.id)" id="secondmMenu" :text="subArea.label" dropright variant="secondary" class="buttonSubMenu">
-                                    <div v-for="subArea2 in subArea.children" :key="subArea2.id">
-                                        <div v-if="subArea2.children">
-                                            <b-dropdown @click="filterByArea(subArea2.id)" id="secondmMenu" :text="subArea2.label" variant="secondary" class="buttonSubMenu">
-                                                <div v-for="subArea3 in subArea2.children" :key="subArea3.id">
-                                                    <div v-if="subArea3.children">
-                                                        <b-dropdown @click="filterByArea(subArea3.id)" id="secondmMenu" :text="subArea3.label" variant="secondary" class="buttonSubMenu">
-                                                            <div v-for="subArea4 in subArea3.children" :key="subArea4.id">
-                                                                <div v-if="subArea4.children">
-                                                                        <b-dropdown @click="filterByArea(subArea4.id)" id="secondmMenu" :text="subArea4.label" variant="secondary" class="buttonSubMenu">
-                                                                            <div v-for="subArea5 in subArea4.children" :key="subArea5.id">
-                                                                                <div v-if="subArea5.children">
-                                                                                        <b-dropdown @click="filterByArea(subArea5.id)" id="secondmMenu" :text="subArea5.label" variant="secondary" class="buttonSubMenu">
-                                                                                            <div v-for="subArea6 in subArea5.children" :key="subArea6.id">
-                                                                                                <div v-if="subArea6.children">
-                                                                                                        <b-dropdown @click="filterByArea(subArea6.id)" id="secondmMenu" :text="subArea6.label" variant="secondary" class="buttonSubMenu">
-                                                                                                        </b-dropdown>
-                                                                                                </div>
-                                                                                                <div v-else>
-                                                                                                    <b-dropdown-item @click="filterByArea(subArea6.id)">{{subArea6.label}}</b-dropdown-item>
-                                                                                                </div>
-                                                                                            </div>
-                                                                                        </b-dropdown>
-                                                                                </div>
-                                                                                <div v-else>
-                                                                                    <b-dropdown-item @click="filterByArea(subArea5.id)">{{subArea5.label}}</b-dropdown-item>
-                                                                                </div>
-                                                                            </div>
-                                                                        </b-dropdown>
-                                                                </div>
-                                                                <div v-else>
-                                                                    <b-dropdown-item @click="filterByArea(subArea4.id)">{{subArea4.label}}</b-dropdown-item>
-                                                                </div>
-                                                            </div>
-                                                        </b-dropdown>
-                                                    </div>
-                                                    <div v-else>
-                                                        <b-dropdown-item @click="filterByArea(subArea3.id)">{{subArea3.label}}</b-dropdown-item>
-                                                    </div>
-                                                </div>
-                                            </b-dropdown>
-                                        </div>
-                                        <div v-else>
-                                            <b-dropdown-item @click="filterByArea(subArea2.id)">{{subArea2.label}}</b-dropdown-item>
-                                        </div>
-                                    </div>
-                                 </b-dropdown>
-                            </div>
-                            <div v-else>
-                                <b-dropdown-item @click="filterByArea(subArea.id)">{{subArea.label}}</b-dropdown-item>
-                            </div>
-                        </div>
-                    </b-dropdown>
-                </div>
-                <div v-else>
-                    <button @click="filterByArea(area.id)" class='btn-menu'>{{area.label}}</button>
+      </div>
+      <div class="col-10 mx-auto mt-5 d-flex align-items-center" style="width:100%;">
+            <div class="filter-areas col-12 p-0">
+                <div v-if="areaTree[0]">
+                    <div class="col-12 p-0 m-0">
+                        <div class=""><p>Filtros por áreas</p></div><div class=""><hr></div>
+                    </div>
+                    <div class="d-flex">
+                        <div v-for="(area,index) in areaTree" :key="index" class="col-2 p-0 ml-1">
+                        <!-- <div v-if="(areaTree[index] ? areaTree[index].optSelect[0]: false)"> -->
+                            <v-select class="p-0 ml-1" label="name" :options="areaTree[index].optSelect" v-model="areaSelected[index]" @input="incrementFilter(index + 1)"></v-select>
+                        <!-- </div> -->
+                    </div>
+                    </div>
                 </div>
             </div>
-        </div>
+      </div>
+      <div class="mt-5" v-if="loading" id="loader"></div>
+      <div v-else class="p-0">
         <div v-if="!stadistics" class="col-10 mx-auto mt-5 text-center">
             <img class="centerImg1" src="@/assets/images/icons/select-category-stadistics.svg" width="20%">
             <p>Selecciona una <b>categoría</b> para visualizar el informe</p>
@@ -105,12 +62,15 @@ export default {
              optionsGrafic:[
                  {value:null,text:'Elige una categoria'},
                  {value:'society',text:'Sociedad'},
-                 {value:'area',text:'Área'}
+                 {value:'area',text:'Sitio'},
+                 {value:'charges',text:'Cargos'}
              ],
              menu:false,
             selectedSociety:null,
             optionsSocietys:[{value:null,text:'Elige una sociedad'}],
             stadistics:false,
+            areaTree:[],
+            areaSelected:[]
          }
      },
      computed: {
@@ -125,41 +85,112 @@ export default {
       ]),
     ...mapState("modCore", ["userData"]),
   },
-    beforeMount() {
-           
-    },
      methods: {
          ...mapActions("modOhAnalyst", [
         'actGetAllSocietys',
         'actGetAllAreas',
-        'actFilterStadisticsBy' 
+        'actFilterStadisticsBy'
         ]),
+        incrementFilter(level){
+            let data = {}
+            this.areaTree[level] = {}
+            if(this.areaTree[0]){
+                // pregunta si el elpadre.tree es un array o un objeto
+                if(this.areaTree[level - 1].tree[0]){
+                    // como si es un array, lo recorre
+                    this.areaTree[level - 1].tree.forEach(x => {
+                    // en busqueda del padre correcto
+                    if(x.id == this.areaSelected[level - 1].id){
+                        // pregunta si el padre tiene más hijos
+                        if(x.children){
+                            this.areaTree[level] = {
+                                tree:x.children,
+                                optSelect:[]
+                            }
+                            this.areaTree[level].tree.forEach(x => {
+                                this.areaTree[level].optSelect.push({
+                                    id:x.id,
+                                    macro: x.ht_macro_ent_name_id,
+                                    name:x.label
+                                })
+                            })
+                        }else{
+                            console.log('muere el array -- array')
+                            this.areaTree.splice(level, 1);
+                        }
+                    }
+                })
+                }else{
+                    // como si es un objeto, ahora pregunta si tiene más hijos
+                    if(this.areaTree[level - 1].tree.children){
+                        this.areaTree[level] = {
+                            tree:this.areaTree[level - 1].tree.children,
+                            optSelect:[]
+                        }
+                    }
+                    else{
+                        console.log('muere el array -- objeto')
+                        this.areaTree.splice(level, 1);
+                    }
+                }
+                data = {
+                    macro: 'area',
+                    area: this.areaSelected[level - 1].id,
+                }
+                 this.actFilterStadisticsBy(data).then(() => {
+                if(this.summary.type_absenteeism[0]){
+                        this.stadistics = true
+                    }else{
+                        this.stadistics = false
+                    }
+                })
+                console.log(this.areaTree)
+            }else{
+                this.areaSelected = []
+                this.areaTree = []
+                this.areaTree[0] = {
+                    tree:this.areas,
+                    optSelect:[]
+                }
+                this.areas.forEach(x => {
+                    this.areaTree[0].optSelect.push({
+                        id:x.id,
+                        macro: x.ht_macro_ent_name_id,
+                        name:x.label
+                    })
+                })
+                console.log(this.areaTree)
+            }
+        },
          selectFilter(){
              switch (this.selectedGrafic) {
                  case 'society':
-                     
+
                      break;
-             
+
                  case 'area':
-                     this.optionsSocietys = [{value:null,text:'Elige una sociedad'}]
-                     this.actGetAllSocietys().then(() => {
-                         this.societys.forEach(x=> {
-                             this.optionsSocietys.push({
-                                 value:x.id,
-                                 text:x.name
-                             })
-                         });
-                     })
+                     if(this.userData.core_role.id == 18){
+                        this.selectedSociety = {
+                            macro: this.userData.ht_macro_ent_name_id
+                        }
+                        this.filterBySociety()
+                    }else{
+                        this.optionsSocietys = [{value:null,text:'Elige una sociedad'}]
+                        this.actGetAllSocietys().then(() => {
+                            this.societys.forEach(x=> {
+                                this.optionsSocietys.push({
+                                    id:x.id,
+                                    name:x.name
+                                })
+                            });
+                        })
+                    }
                      break;
              }
          },
          filterBySociety(){
-            this.actGetAllAreas(this.selectedSociety).then(() => {
-                this.menu = true
-            })
             let data = {
-                type: 'society',
-                id: this.selectedSociety
+                macro: this.selectedSociety.id
             }
             this.actFilterStadisticsBy(data).then(() => {
                 if(this.summary.type_absenteeism[0]){
@@ -167,21 +198,12 @@ export default {
                 }else{
                     this.stadistics = false
                 }
+            })
+            this.actGetAllAreas(this.selectedSociety.id).then(() => {
+                this.areaTree = []
+                this.incrementFilter()
             })
         },
-        filterByArea(x){
-            let data = {
-                type: 'area',
-                id: x
-            }
-            this.actFilterStadisticsBy(data).then(() => {
-                if(this.summary.type_absenteeism[0]){
-                    this.stadistics = true
-                }else{
-                    this.stadistics = false
-                }
-            })
-        }
      },
 }
 </script>
@@ -228,11 +250,26 @@ export default {
             }
         }
     }
-    select.custom-select{
+    select.custom-select, .vs__dropdown-toggle {
         padding: 10px 10px;
         font-size: 15px;
         height: 50px;
         border-radius: 10px;
+    }
+    .filter-areas{
+        .vs__dropdown-toggle {
+        padding: 5px 5px;
+        font-size: 10px;
+        height: 30px;
+        border-radius: 5px;
+        }
+        .vs__dropdown-menu{
+            font-size: 10px;
+            border-radius: 5px;
+            li {
+                padding: 3px;
+            }
+        }
     }
     .dropdown:hover>.dropdown-menu {
         display: block;
