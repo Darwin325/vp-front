@@ -63,8 +63,7 @@
                 <img class="col-4 my-3" src="@/assets/images/icons/cloud_upload.svg" />
                 <h1>Los archivos de {{typeOfFile}} se cargarán en segundo plano</h1>
                 <h3 class="my-3">{{nameFile}}</h3>
-                <p class="my-3">Si hay alguna novedad en el proceso, te estaremos informando vía email.
-                Si deseas, puedes seguir cargando archivos de imagen.</p>
+                <p class="my-3">Si hay alguna novedad en el proceso, te estaremos informando vía email.</p>
                 <button class="my-4 col-6 btn btn-success" @click="saveFileSelected" >Entendido</button>
             </div>
         </b-modal>

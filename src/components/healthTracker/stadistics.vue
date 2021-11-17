@@ -42,12 +42,17 @@
                         <!-- Tabla  -->
                         <div class="col-md-4 col-sm-12">
                             <h3 class="mb-4 font-weight-bold">{{nameStadistcs}}:</h3>
-                            <div v-for="(item,index) in dataEstadistics" :key="item.id" class="col-12 p-0">
+                            <div v-if="dataEstadistics[0]">
+                              <div v-for="(item,index) in dataEstadistics" :key="item.id" class="col-12 p-0">
                                 <div class="col-12 d-flex align-items-center border-bottom my-2" >
                                     <h3 class="font-weight-bold m-0 mr-3">{{item.percentage}}%</h3>
                                     <div class="rounded-circle m-0 mr-3" :style="`height:15px;width:15px;background-color:${stadisticsColors[index]}`"></div>
                                     <p class="m-0">{{item.name}}</p>
                                 </div>
+                            </div>
+                            </div>
+                            <div v-else>
+                                 <p>No hay registro de información</p>
                             </div>
                         </div>
                     </div>

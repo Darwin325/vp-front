@@ -218,7 +218,7 @@
                                     <div class="col-8 mx-auto d-flex flex-column detail">
                                         <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Añade una descripción del ausentismo" rows="10" heigth="200px"></textarea>
                                         <b-form-select v-if="typeAbsence.options" class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select> 
-                                        <button :disabled="descriptionAbs == ''" class="my-5 mx-auto px-4 col-3 btn btn-success" @click="confirmNewAbs()">Guardar</button>
+                                        <button class="my-5 mx-auto px-4 col-3 btn btn-success" @click="confirmNewAbs()">Guardar</button>
                                     </div>
                                 </b-tab>
                             </b-tabs>
@@ -294,7 +294,7 @@
                             <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
                             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
                             <p class="pt-5">{{message.message}}</p>
-                            <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success'),actGetEmployeeInfo(dataUser.id)">Entendido</button>
+                            <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success'),refreshData()">Entendido</button>
                         </div>
                     </b-modal>
 
@@ -305,7 +305,7 @@
                             <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
                             <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
                             <p class="pt-5">{{error.message}}</p>
-                            <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail'),actGetEmployeeInfo(dataUser.id)">Entendido</button>
+                            <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail'),refreshData()">Entendido</button>
                         </div>
                     </b-modal>
 
@@ -815,6 +815,8 @@ export default {
           this.riskClassificationSelected = ''
         },
         loadRows(){
+            console.log(this.datatableAbs)
+            console.log(this.detailAbs)
            this.datatableAbs.columns = [
                     {
                         label: "ID",
@@ -909,6 +911,11 @@ export default {
             this.chartLabels= [this.totalAbsenteeism.name, "Otros"]
             this.stadisticsColors = ["#269887", "#f5f5f5"]
             this.chartData= [this.totalAbsenteeism.most_requested,this.totalAbsenteeism.total - this.totalAbsenteeism.most_requested]
+        },
+        refreshData(){
+            this.actGetEmployeeInfo(this.dataUser.id).then(() => {
+                this.loadRows()
+            })
         },
         getHours(){
           this.hoursAbs = this.daysAbs * 8
