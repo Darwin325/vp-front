@@ -360,7 +360,7 @@ export default {
 
         getFilterDp(page = 1){
             if(this.filter !== ''){
-                console.log('loca')
+                console.log('log')
             }
             let data = {
                     'type_list_id':this.typeOfList.banks,

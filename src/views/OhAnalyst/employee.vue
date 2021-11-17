@@ -23,6 +23,7 @@
             </div>
             <WorkerInfo v-if="employee.id" :dataUser="employeeInfo.data.employee" />
             <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism" :totalAbsenteeism="employeeInfo.data.total_absenteeism" :filterButton="false" :HistoryButtonAbs="true" stadistics="resume"/>
+            <ComingSoon/>
             
         </div>
     </div>
@@ -35,13 +36,15 @@ import WorkerInfo from "../../components/healthTracker/workerInfo.vue";
 import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
 import Absenteeism from "../../components/healthTracker/absenteeism.vue"
+import ComingSoon from "../../components/healthTracker/comingSoon.vue"
 export default {
     name: "employee",
     components: {
     MainBarMenuV2,
     HeadingUser,
     WorkerInfo,
-    Absenteeism
+    Absenteeism,
+    ComingSoon
   },
     data() {
         return {
