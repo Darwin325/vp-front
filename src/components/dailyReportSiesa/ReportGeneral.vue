@@ -14,7 +14,7 @@
           <div class="subtitle-row">Julio de 2021 </div>
         </div>
         <div class="col-md-3 text-right mt-2">
-          <b-button pill class="text-center" variant="outline-primary">
+          <b-button pill class="text-center" variant="outline-primary" @click="getReport(1)">
             Descargar <span class="icon icon-download"></span>
           </b-button>
         </div>  
@@ -24,7 +24,7 @@
           <div class="subtitle-row">Julio de 2021 </div>
         </div>
         <div class="col-md-3 text-right mt-2">
-          <b-button pill class="text-center" variant="outline-primary">
+          <b-button pill class="text-center" variant="outline-primary" :href="serverPath+'/consolidatedtipsexport/2021-11'" download>
             Descargar <span class="icon icon-download"></span>
           </b-button>
         </div>   
@@ -34,7 +34,10 @@
           <div class="subtitle-row">Julio de 2021 </div>
         </div>
         <div class="col-md-3 text-right mt-2">
-          <div class="text-mute mt-2">No disponible</div>
+          <!--<div class="text-mute mt-2">No disponible</div>-->
+          <b-button pill class="text-center" variant="outline-primary" @click="getReport(3)">
+            Descargar <span class="icon icon-download"></span>
+          </b-button>
         </div>     
 
       </div>
@@ -45,12 +48,16 @@
 
 <script>
 import { mapActions, mapState, mapGetters } from "vuex";
+import serverConfig from "./../../services/config";
 
 export default {
   name: "ReportGeneral",
   data() {
     return {
-      selected: false
+      selected: false,
+      serverPath: serverConfig.permisosURL,
+      fechaini: null,
+      fechafin: null
     }
   },
   props: ['row'],
@@ -71,6 +78,21 @@ export default {
       "actSelectRow"
     ]),
     
+    getReport(val){
+      switch(val){
+        case 1:
+          window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/outsourcedexport/2021-11-01','_blank');
+          break;
+        case 2:
+          window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/directexport/2021-11-01','_blank');
+          break;
+        case 3:
+          window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/consolidatedtipsexport/2021-11-01','_blank');
+          break;
+      }
+      
+      
+    }
 
   },
 };
