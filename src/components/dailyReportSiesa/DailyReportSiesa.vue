@@ -62,7 +62,9 @@ export default {
   name: "DailyReportSiesa",
   data() {
     return {
-      selected: false
+      selected: false,
+      fechaini: null,
+      fechafin: null
     }
   },
   props: ['row'],
