@@ -110,10 +110,10 @@ export default {
                     
            ]
            this.datatableEmployee2.rows.push({
-               sex:'Masculino',
-               age:'26',
-               phone:'314265233',
-               sindicate:this.dataUser.created_at
+               sex:(this.dataUser.sex?this.dataUser.sex:'---'),
+               age:(this.dataUser.age?this.dataUser.age:'---'),
+               phone:(this.dataUser.phone?this.dataUser.phone:'---'),
+               sindicate:this.dataUser.labor_union
            })
         }
     },

@@ -5,8 +5,6 @@
       <HeadingUser />
       <div class="col-10 mx-auto mt-5">
       <h1>Resumen de Ausentismos</h1>
-      <!-- {{userData.society_id}}
-      {{userData.core_role.id}} -->
       <div class="d-flex">
           <b-form-select class="mt-3 col-4" v-model="selectedGrafic" :options="optionsGrafic" @change="selectFilter()"></b-form-select>
             <v-select v-if="selectedGrafic == 'area' && userData.core_role.id == 19" class="mt-3 col-5" label="name" :options="optionsSocietys" v-model="selectedSociety" @input="filterBySociety()">
@@ -115,7 +113,6 @@ export default {
                                 })
                             })
                         }else{
-                            console.log('muere el array -- array')
                             this.areaTree.splice(level, 1);
                         }
                     }
@@ -129,7 +126,6 @@ export default {
                         }
                     }
                     else{
-                        console.log('muere el array -- objeto')
                         this.areaTree.splice(level, 1);
                     }
                 }
@@ -144,7 +140,6 @@ export default {
                         this.stadistics = false
                     }
                 })
-                console.log(this.areaTree)
             }else{
                 this.areaSelected = []
                 this.areaTree = []
@@ -159,7 +154,6 @@ export default {
                         name:x.label
                     })
                 })
-                console.log(this.areaTree)
             }
         },
          selectFilter(){
