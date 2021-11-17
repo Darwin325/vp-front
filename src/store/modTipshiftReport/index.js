@@ -8,6 +8,8 @@ export default {
     tipshift: [],
     tipshiftCopia: [],
     loading: false,
+    loadingAutocomplete: false,
+    loadingConfirmar: false,
     selectAll: false, // select-all - deselect-all
     selectAllLock: false, // select-all - deselect-all
     novedades: [],
@@ -17,6 +19,7 @@ export default {
       query:''
     },
     listAutocompleteNovedad: [],
+    listAutocompleteReemplazo: [],
     checkedNovedad: true,
     buscadorNovedad: '',
     algunSeleccionado: true, // False => ninguno, true => alguno
@@ -25,10 +28,26 @@ export default {
     bodegaSelected: null
   },
   getters: {
+    getTotalNovedades:(state)=>{
+      let total = state.novedades.filter(row => row.type == 1)
+      return total.length;
+    },
+    getTotalRotativos:(state)=>{
+      let total = state.novedades.filter(row => row.type == 2)
+      return total.length;
+    },
+
+    getNovedades: (state) =>{
+      return state.novedades.filter(row => row.type == 1)
+    },
+
+    getRotativos: (state) =>{
+      return state.novedades.filter(row => row.type == 2)
+    },
+
     getAllSelected: (state) => (selected, editar, date) => {
         let turnos = [];
         turnos = state.tipshift.filter(row => row.selected === selected)
-        console.log(turnos);
         turnos = turnos.map(function(turno){
             if(editar != null){
               return {
@@ -51,7 +70,7 @@ export default {
         return state.novedades.map(function(novedad){
           if(date == null){
             return {
-                type: data.type,
+                type: novedad.type,
                 description:data.description,
                 core_employee_id:novedad.id,
                 position_id:novedad.position_id,
@@ -59,7 +78,7 @@ export default {
             }
           }else{
             return {
-                type: data.type,
+                type: novedad.type,
                 description:data.description,
                 core_employee_id:novedad.id,
                 position_id:novedad.position_id,
@@ -121,6 +140,15 @@ export default {
     setLoading: (state, loading) => {
       state.loading = loading;
     },
+
+    setLoadingConfirmar: (state, loadingConfirmar) => {
+      state.loadingConfirmar = loadingConfirmar;
+    },
+
+    setLoadingAutocomplete: (state, loadingAutocomplete) => {
+      state.loadingAutocomplete = loadingAutocomplete;
+    },
+
     setSelectAll: (state, selectAll) => {
         // Recorrer cada registro
         state.tipshift = state.tipshift.map(function(row){
@@ -330,7 +358,6 @@ export default {
                 });
 
             }
-            console.log(datatable);
             commit('setTipshift', datatable); 
 
             // validar si es para editar
@@ -441,13 +468,13 @@ export default {
     actGetNovedades: async ({
         commit
       }, data) => {
-          commit('setLoading', true);
+          commit('setLoadingAutocomplete', true);
           let response = await ApiPermisos.getAutocompleteNovedades(data);
           if (response.error) {
               return response.error;
           }
           else{
-            commit('setLoading', false);
+            commit('setLoadingAutocomplete', false);
             commit('setAutocompleteNovedad', (response != null)? response.data.data : null);
           }
           return true;
@@ -494,10 +521,18 @@ export default {
         commit
     }, data) => {
         try{
-            commit('setLoading', true); 
-            let response = ApiPermisos.saveNovedades(data);
+
+          commit('setLoading', true); 
+          commit('setLoadingConfirmar', true); 
+          let response = await ApiPermisos.saveNovedades(data);
+          if (response.error) {
+              return response.error;
+          }
+          else{
             commit('setLoading', false);
-            return response;
+            commit('setLoadingConfirmar', false);            
+          }
+          return response;
         }catch(error){
             console.log(error)
         }
