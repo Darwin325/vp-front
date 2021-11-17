@@ -10,7 +10,7 @@
         </div>
         
         <div class="col-md-8 mt-2">
-          <div class="title-row">SIESA 15 de diciembre de 2021</div><br>
+          <div class="title-row">SIESA 30 de Julio de 2021</div><br>
           <div class="subtitle-row text-success"><span class="icon icon-checkmark mr-1"></span> Cargado</div>
         </div>
         <div class="col-md-4 text-right mt-2">
@@ -19,7 +19,7 @@
           </b-button>
         </div>  
 
-        <div class="col-md-8 mt-2">
+        <!--<div class="col-md-8 mt-2">
           <div class="title-row">SIESA 13 - 14 de diciembre</div><br>
           <div class="subtitle-row text-success"><span class="icon icon-checkmark mr-1"></span> Cargado</div>
         </div>
@@ -47,7 +47,7 @@
           <b-button pill class="text-center" variant="outline-primary">
             Ver archivo <span class="icon icon-eye"></span>
           </b-button>
-        </div>  
+        </div>  -->
 
       </div>
     </div>
