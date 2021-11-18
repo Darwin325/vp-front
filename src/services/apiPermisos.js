@@ -1613,12 +1613,6 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
 
  TipsEmployee: async (data) => {
   let data1 = data;
-  //console.log('data para report', data.date);
-   /* let data1 = {
-      date:'2021-09-27',
-      type_report:1
-    }
-   */
   return await AxiosPermisos.post(uri.getTipsEmployee , true,data1, 'v2');
 },
 }

@@ -13,7 +13,7 @@
                     <label class="info-title1">
                       Aquí puedes consultar el estado de tus propinas del día de
                       hoy o de días anteriores.</label>
-                      <h1> A {{this.daysWorkedInTheMonth[0]}} </h1>
+                      <!--h1> A {{this.activeBtn}} </h1-->
                   </b-col>
                   <b-col md="1"></b-col>
                 </b-row>
@@ -52,10 +52,10 @@
                     <b-col class="mb-0 p-0">
                       <button
                         width="132px"
-                        name=""
+                        name="btnSemAct"
                         class="ml-0 p-3 bn_fecha"
-                        @click="activeBtn = 'Semana actual'"
-                        :class="{ active: activeBtn === 'Semana actual' }"
+                        @click="activeBtnSA"
+                        :class="{ bn_active: activeBtn === 'Semana actual' }"
                       >
                         Semana selec.
                       </button>
@@ -63,8 +63,8 @@
                         width="115px"
                         name=""
                         class="ml-1 p-3 bn_fecha"
-                        @click="activeBtn = 'Mes actual'"
-                        :class="{ active: activeBtn === 'Mes actual' }"
+                        @click="activeBtnMA" 
+                        :class="{ bn_active: activeBtn === 'Mes actual' }"
                       >
                         Mes de {{this.mes_abr}}
                       </button>
@@ -72,8 +72,8 @@
                         width="95px"
                         name=""
                         class="ml-1 p-3 bn_fecha"
-                        @click="activeBtn = 'Year actual'"
-                        :class="{ active: activeBtn === 'Year actual' }"
+                        @click="activeBtnYA"
+                        :class="{ bn_active: activeBtn === 'Year actual' }"
                       >
                         Año {{this.year}}
                       </button>
@@ -81,7 +81,51 @@
                   </b-row>
                   <b-row
                     class="mb-0 p-0 info-card3"
-                    v-if="activeBtn == 'Semana actual'"
+                    v-if="activeBtn == 'Semana actual' && !loading"
+                  >
+                  
+               
+                    <b-col class="ml-0 p-3">
+                      <b-row
+                        class="mb-1 p-1"
+                        v-for="i in  setdatas.length"
+                        :key="i"
+                      >
+                        <b-col class="md-6 ml-3 p-0"
+                          ><label class="info_ava_pro"
+                            >  {{ setdatas[i-1].date}} 
+                             
+                           
+                          </label></b-col
+                        >
+                        <b-col class="md-4 ml-0 pt-2 pl-5 pr-5">
+                          <b-progress
+                            :value="setdatas[i-1].percentage"
+                            :max="max"
+                            variant="success"
+                          ></b-progress
+                        ></b-col>
+                        <b-col class="md-2 ml-0 pr-4 text-right" 
+                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}} </label></b-col
+                        >
+                      </b-row>
+                    </b-col>
+                  </b-row>
+                  
+                  <b-row
+                    class="mb-0 p-0 info-card3"
+                    v-else-if="loading"  role="status"
+                  >
+                    <b-col class="md-12 ml-5 p-0"> 
+                       <span class="sr-only">Loading...</span>
+                    </b-col>
+                 </b-row>
+
+
+
+                  <b-row  
+                    class="mb-0 p-0 info-card3"
+                    v-if="activeBtn == 'Mes actual'  && !loading"
                   >
                     <b-col class="ml-0 p-3">
                       <b-row
@@ -89,82 +133,69 @@
                         v-for="i in  setdatas.length"
                         :key="i"
                       >
-                        <b-col class="md-6 ml-5 p-0"
+                         <b-col class="md-6 ml-3 p-0"
                           ><label class="info_ava_pro"
                             >  {{ setdatas[i-1].date}} 
-                             
-                           
                           </label></b-col
                         >
-                        <b-col class="md-4 ml-0 p-0">
+                        <b-col class="md-4 ml-0 pt-2 pl-5 pr-5">
                           <b-progress
-                            :value="setdatas[0].percentage"
+                            :value="setdatas[i-1].percentage"
                             :max="max"
                             variant="success"
                           ></b-progress
                         ></b-col>
-                        <b-col class="md-2 ml-0 p-0" align="center"
-                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value}} </label></b-col
-                        >
-                      </b-row>
-                    </b-col>
-                  </b-row>
-                  <b-row  
-                    class="mb-0 p-0 info-card3"
-                    v-if="activeBtn == 'Mes actual'"
-                  >
-                    <b-col class="ml-0 p-3">
-                      <b-row
-                        class="mb-1 p-1"
-                        v-for="i in weeksdays().length"
-                        :key="i"
-                      >
-                        <b-col class="md-10 ml-5 p-0"
-                          ><label class="info_ava_pro"
-                            >Semana {{ weeksdays()[i - 1] }}
-                          </label></b-col
-                        >
-                        <b-col class="md-1 ml-0 p-0">
-                          <b-progress
-                            :value="value"
-                            :max="max"
-                            variant="success"
-                          ></b-progress
-                        ></b-col>
-                        <b-col class="md-1 ml-0 p-0" align="center"
-                          ><label class="info_ava_pro">$80.000 </label></b-col
+                        <b-col class="md-2 ml-0 pr-4 text-right" 
+                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}} </label></b-col
                         >
                       </b-row>
                     </b-col>
                   </b-row>
                   <b-row
                     class="mb-0 p-0 info-card3"
-                    v-if="activeBtn == 'Year actual'"
+                    v-else-if="loading"  role="status"
+                  >
+                    <b-col class="md-12 ml-5 p-0"> 
+                       <span class="sr-only">Loading...</span>
+                    </b-col>
+                 </b-row>
+
+                  <b-row
+                    class="mb-0 p-0 info-card3"
+                    v-if="activeBtn == 'Year actual'  && !loading"
                   >
                     <b-col class="ml-1 p-3">
                       <b-row
                         class="mb-1 p-1"
-                        v-for="i in monthday().length"
+                        v-for="i in setdatas.length"
                         :key="i"
                       >
-                        <b-col class="md-6 ml-5 p-0"
+                        <b-col class="md-6 ml-3 p-0"
                           ><label class="info_ava_pro"
-                            >{{ monthday()[i - 1] }}
+                            >{{ setdatas[i-1].month}} 
                           </label></b-col
                         >
-                        <b-col class="md-4 ml-0 p-0">
+                        <b-col class="md-4 ml-0 pt-2 pl-5 pr-5">
                           <b-progress
-                            :value="value"
+                            :value="setdatas[i-1].percentage"
                             :max="max"
                             variant="success"
                           ></b-progress
                         ></b-col>
-                        <b-col class="md-2 ml-0 p-0" align="center"
-                          ><label class="info_ava_pro">$80.000 </label></b-col
+                        <b-col class="md-2 ml-0 pr-4 text-right" 
+                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}} </label></b-col
                         >
                       </b-row>
                     </b-col>
                   </b-row>
+                  <b-row
+                    class="mb-0 p-0 info-card3"
+                    v-else-if="loading"  role="status"
+                  >
+                    <b-col class="md-12 ml-5 p-0"> 
+                       <span class="sr-only">Loading...</span>
+                    </b-col>
+                 </b-row>
                 </b-container>
               </div>
             </div>
@@ -212,12 +243,13 @@
                 >
                   <b-col md="9" class="ml-md-auto p-3"
                     ><label class="info_ava_pro"
-                      >Tienes {{this.setmoney_months.days_worked}}  días reportados y tu consolidado hasta la fecha
-                      es</label
+                      >Tienes {{this.days_worked}} 
+                        días reportados y tu consolidado es: </label
                     ></b-col
                   >
-                  <b-col md="3" class="ml-md-auto p-3"
-                    ><label class="info-card__text">$ {{this.setmoney_months.close_value}}</label></b-col
+                  <b-col md="3" class="ml-md-auto p-3 text-right"
+                    ><label class="info-card__text ">$ {{this.close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label>
+                    </b-col
                   >
                 </b-row>
               </b-container>
@@ -241,7 +273,7 @@
                 </b-row>
               </b-container>
 
-              <b-container fluid class="dia_ausencia" v-if="False">
+              <b-container fluid class="dia_ausencia" v-if="Turns==false">
                 <b-row class="mb-7">
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
@@ -281,7 +313,7 @@
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
-                v-if="False"
+                v-if="Turns==true && this.setdataTurns.status=='1'"
               >
                 <b-row class="mb-2 titulo_detalle_turno">
                   <b-col class="ml-auto p-1"
@@ -326,11 +358,11 @@
                   </b-row>
                   <b-row class="mb-1 p-3 text-center">
                     <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro">Andino </label></b-col
+                      ><label class="info_ava_pro">{{this.setdataTurns.nombre_pdv}} </label></b-col
                     >
                     <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"
                       ><label class="info_ava_pro" style="text-align: right"
-                        >29/04/2021</label
+                        >{{this.setdataTurns.fecha_turno}}</label
                       ></b-col
                     >
                     <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
@@ -338,11 +370,11 @@
                     >
                     <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
                       ><label class="info_ava_pro" style="text-align: right"
-                        >1</label
+                        >{{this.setdataTurns.puntaje}}</label
                       ></b-col
                     >
                     <b-col md="2" class="ml-mb-auto p-auto"
-                      ><label class="info_ava_pro">$25.001</label></b-col
+                      ><label class="info_ava_pro">${{this.setdataTurns.propina_dia.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
                     >
                   </b-row>
 
@@ -353,7 +385,7 @@
                       ></b-col
                     >
                     <b-col md="2" class="ml-md-auto p-3 text-right"
-                      ><label class="info-card__text">$100.000</label></b-col
+                      ><label class="info-card__text">$---100.000</label></b-col
                     >
                   </b-row>
 
@@ -380,7 +412,7 @@
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
-                v-if="False"
+                v-if="Turns==true && this.setdataTurns.status=='2'"
               >
                 <b-row class="mb-2 titulo_detalle_turno">
                   <b-col class="ml-auto p-1"
@@ -426,7 +458,7 @@
                   </b-row>
                   <b-row class="mb-1 p-3 text-center">
                     <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro">Reemplazo </label></b-col
+                      ><label class="info_ava_pro">--Reemplazo </label></b-col
                     >
                     <b-col md="3" class="ml-mb-auto p-auto info_border_titulo"
                       ><label class="info_ava_pro" style="text-align: right"
@@ -434,7 +466,7 @@
                       ></b-col
                     >
                     <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro">$20.000</label></b-col
+                      ><label class="info_ava_pro">$--20.000</label></b-col
                     >
                     <b-col md="3" class="ml-mb-auto p-auto"
                       ><img
@@ -657,29 +689,37 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import serverConfig from "./../../services/config";
 import { mapActions, mapState } from "vuex";
 
+
 export default {
   name: "tipsemployee",
   components: {
     MainBarMenu,
     HeadingUser,
+
   },
   data() {
     //let start =  '2021, 9, 1'
    // let  end= '2021, 9, 6'
    // let datos=[]
     //var calendario = '2021, 9, 16'
+   
     return {
       data:[],
       daysWorkedInTheMonth:[],
-      money_month:[],
+      money_month:{},
+      days_worked:0,
+      close_value:0,
+      Turns:false,
       date: new Date(),
       mes_abr: "",
       mes: "",
       year:"",
      // calendario:"2021-10-22",
       serverPath: serverConfig.permisosURL,
-      isActive: false,
+      isActive: true,
       activeBtn: "Semana actual",
+      type_report:1,
+      fecha:new Date(),
      // datalenght:0,
     // setdata:[{date:this.date}],
       
@@ -688,96 +728,38 @@ export default {
         class: "", //is-invalid
         message: "",
       },
-      
-          attributes: [
-        // { 
-         /* highlight: {
-            color: "teal",
-            fillMode: "solid",
-          },
-          dates: this.calendario,
-        },
-        {
-          key: "today",
-          highlight: {
-            start: { color:'teal',fillMode: 'solid' },
-            base: { color:'teal',fillMode: "light" },
-            end: { color:'teal',fillMode: "solid" },
-          },
-        
-           
-                                        dates: { start: start, end: end },
-                                        },
-                                        {*/
-                                       //  dot: 'teal',
-                                       //     dates: new Date(),
-                                       // },
-                                        
-         /* dates: [
-            { start: new Date(2021, 8, 1), end: new Date(2021, 8, 6) },
-            { start: new Date(2021, 8, 8), span: 7 }, // # of days
-            { start: new Date(2021, 8, 17), end: new Date(2021, 8, 22) },
-            //{ start: new Date(), end: new Date() },
-            //{ start: new Date(2021, 8, 24), span: 5 }, // # of days
-          ],
-        },
-
-        {
-          highlight: {
-            color: "blue",
-            fillMode: "solid",
-          },
-          dates: new Date(2021, 8, 23),
-        },
-
-        {
-          highlight: {
-            color: "blue",
-            fillMode: "outline",
-          },
-          dates: new Date(),
-        },*/
-    
-    ],
-      fecha_calendario:[],
+       fecha_calendario:[],
+      attributes: [],
+     
       value: 45,
       max: 100,
     };
   },  
 
    beforeMount() {
-   
-   },
-mounted(){
-  
-   let  Day = new Date();
+    this.activeBtn = 'Semana actual';
       
+    let  Day = new Date();
     let data1 = {
       date: Day.toISOString().slice(0,10),
-      type_report:1
+      type_report:this.type_report
     }
-    
+  
     this.actGetTipsEmployee(data1).then(() => {
-    //this.setdata=this.setdatas;
-    // console.log('datos consultados_mes',this.setmoney_months);
-    // console.log('datos consultados_data',this.setdatas);
-     //console.log('datos consultados_data_date',this.setdatas[0] );
-      //console.log('datos consultados_data_date_total',this.setdatas.length);
-     // console.log('datos consultados_WMnb',this.setdaysWorkedInTheMonths);
-     // console.log('datos consultados_WMnb',this.setdaysWorkedInTheMonths.length);
-    /* 
-     
+      if  (this.setdataTurns == null){
+        this.Turns=false;
+      }else {this.Turns=true;}
       
-   */      
-      
-         //}
-    //  console.log('datos consultados_WMnb',this.setdaysWorkedInTheMonths);
-   // this.data.setdaysWorkedInTheMonths = this.setdaysWorkedInTheMonths;
-     this.fecha_calendario=this.setdaysWorkedInTheMonths;
-    
-    
-    })  
-     
+       if  (this.setmoney_months != null){
+        this.days_worked = this.setmoney_months.days_worked;
+        this.close_value = parseFloat(this.setmoney_months.close_value); 
+        // this.setmoney_months.close_value=0;
+       } else {
+           this.days_worked = 0;
+        this.close_value = 0;
+       }
+      this.fecha_calendario=this.setdaysWorkedInTheMonths;
+
  this.attributes=
        [
          {
@@ -785,33 +767,32 @@ mounted(){
             color: "teal",
             fillMode: "solid",
           },
-          dates: ['2021-11-01','2021-11-03'],
-         // dates: fecha_calendario
-        },
-        {
-         // dates: ['2021-11-01','2021-11-03'],
           dates: this.fecha_calendario,
+           
         },
         { dot: 'teal',
           dates: new Date(),}];
 
-
-
+    })  
+   },
+mounted(){
+  
+ 
   let fecha = new Date();
-  console.log('fecha_mes',fecha);
+ // console.log('fecha_mes',fecha);
   const meses = [
-       "Enero",
-        "Febrero",
-        "Marzo",
-        "Abril",
-        "Mayo",
-        "Junio",
-        "Julio",
-        "Agosto",
-        "Septiembre",
-        "Octubre",
-        "Noviembre",
-        "Diciembre",
+       "enero",
+        "febrero",
+        "marzo",
+        "abril",
+        "mayo",
+        "junio",
+        "julio",
+        "agosto",
+        "septiembre",
+        "octubre",
+        "noviembre",
+        "diciembre",
       ];
       let numeroMes = new Date(fecha).getMonth();
       let nombreMes = "";
@@ -829,7 +810,7 @@ mounted(){
 },
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modTipsEmployee", ["setmoney_months","setdatas", "setdaysWorkedInTheMonths","loading"]),
+    ...mapState("modTipsEmployee", ["setmoney_months","setdatas", "setdataTurns", "setdaysWorkedInTheMonths","loading"]),
 
 
   },
@@ -844,23 +825,53 @@ mounted(){
    /*onContext(ctx) {
      // this.context = ctx;
     },*/
-
+    activeBtnSA(){
+     this.activeBtn = 'Semana actual';
+    this.type_report = 1;
+     this.viewDay({'date':this.fecha});
+     
+     // alert(this.activeBtn);
+    },
+    activeBtnMA(){
+      
+      this.activeBtn = 'Mes actual';
+      this.type_report = 3;
+      this.viewDay({'date':this.fecha});
+      this.weeksdays();
+      
+    //  alert(this.activeBtn);
+    },
+    activeBtnYA(){
+      this.activeBtn = 'Year actual';
+      this.type_report = 2;
+      this.viewDay({'date':this.fecha});
+     
+      //alert(this.activeBtn);
+    },
+    
     viewDay(day) {
-     // this.focus = day;
-      //this.type = "day";
-      //alert('es el día: ' + day.date.toLocaleDateString());
-      console.log('es el día:' ,day.date.toLocaleDateString());
-
-      // this.actGetTipsEmployee().then(() => {
-
-     //  })
+    //alert(day.date);
     let  Day = new Date(day.date);
-    let fecha = Day.toISOString().slice(0,10)
+    this.fecha = Day.toISOString().slice(0,10);
+    
     let data1 = {
-      date: fecha,
-      type_report:1
+      date: this.fecha,
+      type_report:this.type_report
     }
     this.actGetTipsEmployee(data1).then(() => {
+        if  (this.setdataTurns == null){
+        this.Turns=false;
+      }else {this.Turns=true;}
+      
+       if  (this.setmoney_months != null){
+        this.days_worked = this.setmoney_months.days_worked;
+        this.close_value = parseFloat(this.setmoney_months.close_value); 
+        // this.setmoney_months.close_value=0;
+       } else {
+        this.days_worked = 0;
+        this.close_value = 0;
+       }
+
     //this.setdata=this.setdatas;
    // console.log('datos consultados_mes',this.setmoney_months);
     // console.log('datos consultados_data',this.setdatas);
@@ -880,39 +891,45 @@ mounted(){
             fillMode: "solid",
           },
           dates: this.fecha_calendario,
-        }];
-         //}
+        },
+         { dot: 'teal',
+          dates: this.fecha,}
+          
+          ];
+                   //}
      
    
-    });
+    })  ;
 
   const meses = [
-       "Enero",
-        "Febrero",
-        "Marzo",
-        "Abril",
-        "Mayo",
-        "Junio",
-        "Julio",
-        "Agosto",
-        "Septiembre",
-        "Octubre",
-        "Noviembre",
-        "Diciembre",
+       "enero",
+        "febrero",
+        "marzo",
+        "abril",
+        "mayo",
+        "junio",
+        "julio",
+        "agosto",
+        "septiembre",
+        "octubre",
+        "noviembre",
+        "diciembre",
       ];
-      
-      let numeroMes = new Date(fecha).getMonth();
+
+      let numeroMes = new Date(this.fecha).getMonth();
       let nombreMes = "";
       nombreMes = meses[numeroMes];
      this.mes_abr=nombreMes.slice(0,3);
      this.mes=nombreMes;
      // console.log('fecha para calendario',this.setdaysWorkedInTheMonths);
-      var fechayear = fecha.getFullYear();
+ 
+    
+
+      var fechayear = new Date(this.fecha).getFullYear();
       this.year = fechayear;
-   
-
-
-
+ 
+    
+  
     },
 
   /*  weekday() {
@@ -954,18 +971,23 @@ mounted(){
 
 
 
-    },
+    },*/
     weeksdays() {
-      // Función para obtener los días entre semanas del mes en curso
-      const fecha = new Date();
-      const fechadia = fecha.getDate();
+     // Función para obtener los días entre semanas del mes en curso
+      const fecha = new Date(this.fecha);
+      //console.log(fecha);
+      var fechadia = fecha.getDate();
       //const fechames = fecha.getMonth();
       //const fechayear = fecha.getYear();
-      var fechaComoCadena = new Date("02/12/2021"); // día lunes
+      var fechaComoCadena = new Date(); // día lunes
 
       var fechames = ("0" + (fecha.getMonth() + 1)).slice(-2);
       //var fdias = ('0' + fecha.getDate()).slice(-2);
       var fechayear = fecha.getFullYear();
+      
+      
+      
+
 
       //var diasMes = new Date(fechaComoCadena).getDate();
       var diasSemana = [
@@ -978,16 +1000,28 @@ mounted(){
         "Sábado",
       ];
       var ini = 1;
-      var fin = fechadia;
-      
+      var ultimodia = new Date(fecha.getFullYear(), fecha.getMonth() + 1, 0);
+      //console.log(ultimodia);
+      var fin = ultimodia.getDate();
+      fechadia=fin;
+      //console.log(`Semana del ${ini} al ${fin} `);
       const dias = [];
       var j = 0;
       dias[j] = ini + " al " + fin;
       var shortDate = "01" + "/" + fechames + "/" + fechayear;
       for (var dia = 1; dia <= fechadia; dia++) {
         shortDate = fechames + "/" + ("0" + dia).slice(-2) + "/" + fechayear;
-      
-      
+        //console.log(shortDate);
+        fechaComoCadena = new Date(shortDate);
+        //console.log(fechaComoCadena);
+        //console.log(('0' + dia).slice(-2))
+
+        //diasMes = new Date(fechaComoCadena).getDate();
+        //   console.log(diasMes);
+        /*if (diasSemana[dia] == 'Domingo'){
+                ini = dia;
+                
+              }  */
         if (diasSemana[fechaComoCadena.getDay()] == "Domingo") {
           fin = dia;
 
@@ -1002,7 +1036,7 @@ mounted(){
         }
       }
       return dias;
-    },
+    },/*
     monthday() {
       //Función para obtener los meses del del año hasta el mes en curso
 
@@ -1296,6 +1330,7 @@ mounted(){
 .info-card3 {
   background-color: #f8f8f8;
   border-radius: 8px;
+ 
 }
 
 .info-card__text {
@@ -1331,7 +1366,8 @@ mounted(){
 .bn_fecha:active,
 .bn_fecha:visited,
 .bn_fecha:link,
-.bn_fecha:focus {
+.bn_fecha:focus,.bn_active {
+
   background-color: rgba(38, 152, 135, 0.14) !important;
   border-radius: 100px;
   border: 2px solid #269887;
