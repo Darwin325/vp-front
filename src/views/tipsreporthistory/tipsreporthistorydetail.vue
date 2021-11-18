@@ -226,11 +226,11 @@ export default {
           },
           {
             label: "Propina",
-            field: "cargo",
+            field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return ' $ '  + (Math.floor(1 +Math.random()) * 100000);
+            representedAs: function (row){
+              return ' $ '  + row.close_value;
             }
           }
         ],
@@ -308,7 +308,7 @@ export default {
             align: "left",
             headerClass: "text-left",
             representedAs: function (){
-              return ' $ '  + (Math.floor(1 + Math.random()) * 100000);
+              return ' $ 0';
             }
           }
         ],
