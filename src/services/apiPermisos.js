@@ -220,9 +220,23 @@ const uri = {
   filterEmployeeDetail:'/health-tracker/absenteeism/filters',
   getAllSocietys:'/health-tracker/reports/all-societies',
   getAllAreas:'/health-tracker/reports/all-areas',
-  filterStadistics:'/health-tracker/reports/data-report'
+  filterStadistics:'/health-tracker/reports/data-report',
+
+
+
+//++++++++++++++++++++++++++++++++++++++++++++++++++//
+  //////+++++++++++ PROPINA EMPLEADOS ++++++++++++++///// 
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+
+  
+
+getTipsEmployee: '/propinas/reportCollaborator/getTips',
+
+
 
 }
+
+
 
 //all services of Permisos
 export default {  
@@ -1725,6 +1739,14 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
   return await AxiosPermisos.post(uri.saveAbsenteeism, true, data , 'v2'); 
   },
 
+/**
+   * Consulta propinas de trabajadores
+  */
+
+ TipsEmployee: async (data) => {
+  let data1 = data;
+  return await AxiosPermisos.post(uri.getTipsEmployee , true,data1, 'v2');
+},
   /**
    * Trae un ausentismo por ID
   */
@@ -1842,3 +1864,4 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
       },
 
 }
+
