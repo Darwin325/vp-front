@@ -47,15 +47,12 @@ export default {
 
     getAllSelected: (state) => (selected, editar, date) => {
         let turnos = [];
-        //console.log(state.tipshift);
-        //turnos = state.tipshift.filter(row => row.selected === selected)
         turnos = state.tipshift.filter(function(row){
           if(row.selected === selected || row.descanso){
             return true;
           }
           return false;
         });
-        //console.log(turnos);
         turnos = turnos.map(function(turno){
             if(editar != null){
               return {
@@ -137,7 +134,6 @@ export default {
       state.bodegas = bodegas;
     },
     setTipshift: (state, tipshift) => {
-      console.log(tipshift);
       state.tipshift = [];
       state.tipshiftCopia = [];
       state.tipshift = tipshift;
@@ -398,6 +394,8 @@ export default {
                     core_employe.pro_close_point_sale_id= datos.novedades[i].pro_close_point_sale_id;
                     core_employe.pro_point_sale_id= datos.novedades[i].pro_point_sale_id;
                     core_employe.status= datos.novedades[i].status;
+                    core_employe.is_direct = datos.novedades[i].pro_collaborators_point_sale.is_direct
+                    core_employe.close_value = datos.novedades[i].pro_collaborators_point_sale.is_direct
                     core_employe.type= datos.novedades[i].type;
                     datatableNovedades.push(core_employe);
               } 

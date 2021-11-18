@@ -217,12 +217,9 @@ export default {
           },
           {
             label: "Puntaje",
-            field: "cargo",
+            field: "points",
             align: "left",
-            headerClass: "text-left",
-            representedAs: function (){
-              return Math.floor(1 + Math.random() * 2) * 1.25;
-            }
+            headerClass: "text-left"
           },
           {
             label: "Propina",
@@ -230,7 +227,10 @@ export default {
             align: "left",
             headerClass: "text-left",
             representedAs: function (row){
-              return ' $ '  + row.close_value;
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
             }
           }
         ],
@@ -297,18 +297,38 @@ export default {
             headerClass: "text-left",
           },
           {
+            label: "Tipo contrato",
+            field: "pro_collaborators_point_sale.is_direct",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              if(row.pro_collaborators_point_sale.is_direct == undefined){
+                return '';
+              }else{
+                if(row.pro_collaborators_point_sale.is_direct==null){
+                  return '';
+                }else{
+                  return (row.pro_collaborators_point_sale.is_direct==1)?'Directo':'Tercerizado';
+                }
+              }
+            }
+          },
+          {
             label: "Punto de venta",
-            field: "site.name",
+            field: "pro_point_sale.name",
             align: "left",
             headerClass: "text-left",
           },
           {
             label: "Propina",
-            field: "site.name",
+            field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return ' $ 0';
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
             }
           }
         ],

@@ -457,21 +457,23 @@ export default {
           },
           {
             label: "Propina",
-            field: "cargo",
+            field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return ' $ 0';
-              //return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
             }
           },
           {
             label: "Puntaje",
-            field: "cargo",
+            field: "points",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return Math.floor( 1 + Math.random() * 2) * 1.25;
+            representedAs: function (row){
+              return ' $ '  + (row.points == undefined)? 0 : (row.points == null)? 0: row.points;
             }
           }
         ],
@@ -507,6 +509,24 @@ export default {
             headerClass: "text-left",
           },
           {
+            label: "Tipo contrato",
+            field: "is_direct",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              row = row.pro_collaborators_point_sale;
+              if(row.is_direct == undefined){
+                return '';
+              }else{
+                if(row.is_direct==null){
+                  return '';
+                }else{
+                  return (row.is_direct==1)?'Directo':'Tercerizado';
+                }
+              }
+            }
+          },
+          {
             label: "Punto de venta",
             field: "site.name",
             align: "left",
@@ -514,11 +534,14 @@ export default {
           },
           {
             label: "Propina",
-            field: "site.name",
+            field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
             }
           }
         ],
@@ -897,7 +920,6 @@ export default {
 
       })
       .catch((response) => {
-        console.log(response, 'catch');
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: error: "+response;
