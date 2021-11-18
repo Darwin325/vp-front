@@ -862,12 +862,12 @@ export default {
 
       this.actSaveTurnosNovedades(data).then((response) =>{
         this.response = response;
-        if(response.status == 'success'){
+        if(!response.error){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
           this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
-        }else if(response.status == 'error'){
+        }else if(response.error){
           if(response.key == 0){
             this.modal_title = "¡Error guardando los turnos!"
             this.modal_msg = response.message
@@ -883,7 +883,7 @@ export default {
           }
         }
 
-        if(response.key == 0){
+        if(response.error){
             this.modal_title = "¡Error guardando los turnos!"
             this.modal_msg = response.message
             this.modal_class = "icon icon-deny text-danger"
