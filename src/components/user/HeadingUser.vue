@@ -12,7 +12,8 @@
               toggle-class="text-decoration-none"
               variant="link"
               size="lg"
-              no-caret>
+              no-caret
+              style="z-index: 50000;">
               <template #button-content>
                 <p class="desc text-upercase mb-0" align="left">
                   {{ user.name }}

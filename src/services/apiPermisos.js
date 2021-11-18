@@ -102,6 +102,7 @@ const uri = {
   SetUpdateNovedadesUrl: '/propinas/closeCollaborator/update',
   getReportPropinas: '/propinas/report/search',
   getReportPdvEscenarios: '/propinas/points-sale/index',
+  getReportIndexList: '/propinas/points-sale/lists',
   saveReportPdvEscenarios: '/propinas/points-sale/update-scene',
   getReportColaboradoresNovedades: '/propinas/report/show',
   getReportHistory: '/propinas/report/changeHistory',
@@ -174,7 +175,22 @@ const uri = {
 
   getModificationHistory:'/propinas/percentage-adjustment/modification-history',
 
+  // COMPONENTE DE PROPINAS
   getTipsGeneral:'/propinas/report/reportGeneralTips',
+  getTipsLineDeal:'/propinas/report/tipsForLineDeal',
+  getTipsPointSale:'/propinas/report/tipsPointSale',
+  getTipsDaily:'/propinas/report/tipsDaily',
+
+  // DATATABLE 
+  listPointSales:'/propinas/report/listPointSales',
+  listPointSalesDaily:'/propinas/report/listTipsDaily',
+  listZones:'/propinas/report/getZones',
+  getlineDeals:'/propinas/report/lineDeal',
+
+  listNovelties: '/propinas/novelty/index',
+  listDetailNovelties: '/propinas/novelty/detailNovelty',
+  confirmNoveltie: '/propinas/novelty/status',
+  
 
 
    //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
@@ -205,9 +221,23 @@ const uri = {
   getAllSocietys:'/health-tracker/reports/all-societies',
   getAllAreas:'/health-tracker/reports/all-areas',
   filterStadistics:'/health-tracker/reports/data-report',
-  getTablesInform:'/health-tracker/reports/data-report-by-table'
+  getTablesInform:'/health-tracker/reports/data-report-by-table',
+
+
+
+//++++++++++++++++++++++++++++++++++++++++++++++++++//
+  //////+++++++++++ PROPINA EMPLEADOS ++++++++++++++///// 
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+
+  
+
+getTipsEmployee: '/propinas/reportCollaborator/getTips',
+
+
 
 }
+
+
 
 //all services of Permisos
 export default {  
@@ -949,6 +979,14 @@ export default {
   getReportPdvEscenarios: async (data) => {
     return await AxiosPermisos.post(uri.getReportPdvEscenarios, true, data, 'v2');
   },
+
+  /**
+   * 
+   * Obtener index de los escenarios
+  */
+   actGetIndex: async () => {
+    return await AxiosPermisos.get(uri.getReportIndexList, true, 'v2');
+  },
   /**
    * 
    * Guardar PDV con el escenario
@@ -1477,6 +1515,97 @@ getChargesBySupportBag: async (id) => {
     return await AxiosPermisos.post(uri.getTipsGeneral, true, {}, 'v2'); 
   },
 
+  /**
+   * Obtener las propinas por linea de negocio
+  */
+ getTipsLineDeal: async (data) => {
+  return await AxiosPermisos.post(uri.getTipsLineDeal, true, data, 'v2'); 
+},
+
+/**
+   * Obtener las propinas por punto de venta
+  */
+ getTipsPointSale: async (data) => {
+  return await AxiosPermisos.post(uri.getTipsPointSale, true, data, 'v2'); 
+},
+
+/**
+   * Obtener las propinas diarias
+  */
+ getTipsDaily: async (data) => {
+  return await AxiosPermisos.post(uri.getTipsDaily, true, data, 'v2'); 
+},
+
+
+/**
+   * Obtener las propinas POR PUNTOS DE VENTAS DATATABLE
+  */
+ getlistPointSales: async (data, pro_point_sale_id) => {
+  let params = '?'
+  if(data.page){
+    params += 'page='+data.page+'&';
+  }
+  if(data.filter){
+    params += 'search='+data.filter+'&';
+  }
+  return await AxiosPermisos.post(uri.listPointSales + '/' + pro_point_sale_id + params, true, data, 'v2'); 
+},
+
+/**
+   * Obtener el listado de todas la novedades DATATABLE
+  */
+ getlistNovelties: async (data) => {
+  return await AxiosPermisos.post(uri.listNovelties, true, data, 'v2'); 
+},
+
+/**
+   * Obtener el detalle de las novedades
+  */
+ getlistDetailNovelties: async (data) => {
+  return await AxiosPermisos.post(uri.listDetailNovelties + '/' + data.id_novedad, true, data, 'v2'); 
+},
+
+/**
+   * Confirmar novedad
+  */
+ confirmNoveltie: async (data) => {
+  return await AxiosPermisos.post(uri.confirmNoveltie + '/' + data.id, true, data, 'v2'); 
+},
+
+
+
+/**
+   * Obtener las propinas diarias POR PUNTOS DE VENTAS DATATABLE
+  */
+ getlistPointSalesDaily: async (data) => {
+  let params = '?'
+  if(data.page){
+    params += 'page='+data.page+'&';
+  }
+  if(data.filter){
+    params += 'search='+data.filter+'&';
+  }
+
+  return await AxiosPermisos.post(uri.listPointSalesDaily + params, true, data, 'v2'); 
+},
+
+
+/**
+   * Obtener el listado de las zonas
+  */
+ getlistZones: async (pro_point_sale_id) => {
+  return await AxiosPermisos.get(uri.listZones + '/' + pro_point_sale_id, true, 'v2'); 
+},
+
+/**
+   * Obtener el listado de las lineas de negocio
+  */
+ getlistDeals: async () => {
+  return await AxiosPermisos.get(uri.getlineDeals, true, 'v2'); 
+},
+
+
+
 /**
    * PERFIL JEFE DE ZONA **************   ENTRENAMINETO 
    * Consulta las solicitudes de entrenamiento, que se generan en el back cuando actualizan el cargo a cualquier empleado a un cargo en entrenamiento
@@ -1611,6 +1740,14 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
   return await AxiosPermisos.post(uri.saveAbsenteeism, true, data , 'v2'); 
   },
 
+/**
+   * Consulta propinas de trabajadores
+  */
+
+ TipsEmployee: async (data) => {
+  let data1 = data;
+  return await AxiosPermisos.post(uri.getTipsEmployee , true,data1, 'v2');
+},
   /**
    * Trae un ausentismo por ID
   */
@@ -1736,3 +1873,4 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
      },
 
 }
+

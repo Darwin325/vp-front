@@ -167,7 +167,7 @@
                     <div class="tab-title-content">
                       <ul class="tab-title-muted-ul">
                         <li>Reemplazos</li>
-                        <li class="tab-title-muted" v-if="novedades.length > 0">{{ novedades.length }} novedades</li>
+                        <li class="tab-title-muted" v-if="getTotalNovedades > 0">{{ getTotalNovedades }} novedades</li>
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
@@ -175,7 +175,7 @@
                   <b-card-text>
                     <div class="card card-personalizada">
                       <div class="card-header text-left card-header-novedad">
-                        <b>¿Quién realizó el turno rotativo?</b>
+                        <b>¿Quién realizó el reemplazo?</b>
                       </div>
                       <div class="card-body ml-3">
                         <div class="row">
@@ -192,7 +192,13 @@
                               <template slot="prepend">
                                 <span class="icon icon-search1"></span>
                               </template>
+                              
                             </vue-bootstrap-typeahead>
+                            <b-overlay 
+                                :show="loadingAutocomplete" rounded opacity="0.6"
+                                spinner-variant="primary" class="d-inline-block ml-4"
+                              >
+                            </b-overlay>
                           </div>
                           <div class="col-12">
                             <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
@@ -210,7 +216,7 @@
                         <div class="table-responsive" v-if="this.novedades.length > 0">
                           <datatable
                             :columns="datatableNovedad.columns"
-                            :data="this.novedades"
+                            :data="this.getNovedades"
                             class="table table-hover table-borderless rounded-circle"              
                           >
                           </datatable>
@@ -240,38 +246,96 @@
                     <div class="tab-title-content">
                       <ul class="tab-title-muted-ul">
                         <li>Rotativos</li>
-                        <li class="tab-title-muted" v-if="novedades.length > 10000">{{ novedades.length }} novedades</li>
+                        <li class="tab-title-muted" v-if="getTotalRotativos > 0">{{ getTotalRotativos }} novedades</li>
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
                   </template>
-                  <b-card-text></b-card-text>
-                </b-tab>
-                <b-tab>
-                  <template #title>
-                    <div class="tab-title-content">
-                      <ul class="tab-title-muted-ul">
-                        <li>Editar puntaje</li>
-                      </ul> 
-                      <span class="icon icon-ctrl-r tab-title-r"></span>
-                    </div>                    
-                  </template>
-                  <b-card-text></b-card-text>
+                  <div class="card card-personalizada">
+                      <div class="card-header text-left card-header-novedad">
+                        <b>¿Quién realizó el turno rotativo?</b>
+                      </div>
+                      <div class="card-body ml-3">
+                        <div class="row">
+                          <div class="mt-3 mb-4 col-6">
+                            <vue-bootstrap-typeahead
+                              class="typehead typehead-n-border typehead-relative text-buscar"
+                              v-model="buscarNovedadRotativo"
+                              :data="listAutocompleteNovedad"
+                              :serializer="item => item.name"
+                              @hit="colaboradorSeleccionadoRotativo = $event"
+                              placeholder="Aún no has buscado ningún empleado"
+                            >
+                              <!-- Append a button -->
+                              <template slot="prepend">
+                                <span class="icon icon-search1"></span>
+                              </template>
+                            </vue-bootstrap-typeahead>
+                            <b-overlay 
+                                  :show="loadingAutocomplete" rounded opacity="0.6"
+                                  spinner-variant="primary" class="d-inline-block ml-4"
+                                >
+                              </b-overlay>
+                          </div>
+                          <div class="col-12">
+                            <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
+                              <span class="icon-warning text-warning"></span> 
+                              Actualmente <b>{{ msgAlertColaborador }}</b>
+                              tiene un turno registrado en el punto de venta de 
+                              <b>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</b>. 
+                              Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
+                            </b-alert>
+                          </div>
+                          <div class="col-6 mt-3" v-if="this.novedades.length == 0">
+                              <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                          </div>
+                        </div>
+                        <div class="table-responsive" v-if="this.novedades.length > 0">
+                          <datatable
+                            :columns="datatableNovedad.columns"
+                            :data="this.getRotativos"
+                            class="table table-hover table-borderless rounded-circle"              
+                          >
+                          </datatable>
+                        </div>
+                      </div>
+                      <div class="card-body" v-if="this.novedades.length > 0">
+                        <div class="text-left ml-4 text-novedad-descripcion">
+                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                        </div>
+                        <b-form-group
+                          label="Descripción de la novedad"
+                          label-for="textarea"
+                          class="mb-0 label-textarea"
+                        >
+                          <b-form-textarea
+                            id="textarea"
+                            v-model="descripcion"
+                            class="ml-4 textarea-novedad"
+                          ></b-form-textarea>
+                        </b-form-group>
+                      </div>
+                    </div>
                 </b-tab>
               </b-tabs>
             </div>
 
             <div class="col-md-12 mt-3 text-center">
-                <b-button variant="success" class="btn-descartar" pill v-on:click="descartar_reporte" size="lg" v-if="id>0">
-                  Descartar cambios <span class="icon icon-cross"></span>
-                </b-button>
-                <b-button variant="success" pill v-on:click="update_reporte" size="lg" v-if="id>0">
-                  Guardar Cambios <span class="icon icon-checkmark"></span>
-                </b-button>
+              <b-overlay 
+                  :show="loadingConfirmar" rounded opacity="0.6"
+                  spinner-variant="primary" class="d-inline-block ml-4"
+                >
+                  <b-button :disabled="loadingConfirmar" variant="success" class="btn-descartar" pill v-on:click="descartar_reporte" size="lg" v-if="id>0">
+                    Descartar cambios <span class="icon icon-cross"></span>
+                  </b-button>
+                  <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="update_reporte" size="lg" v-if="id>0">
+                    Guardar Cambios <span class="icon icon-checkmark"></span>
+                  </b-button>
 
-                <b-button variant="success" pill v-on:click="confirmar_reporte" size="lg" v-if="id==null">
-                  Confirmar reporte <span class="icon icon-checkmark"></span>
-                </b-button>
+                  <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="confirmar_reporte" size="lg" v-if="id==null">
+                    Confirmar reporte <span class="icon icon-checkmark"></span>
+                  </b-button>
+              </b-overlay>              
             </div>
 
             <b-modal id="modal-scoped" centered>
@@ -326,9 +390,12 @@ export default {
       fecha: (this.$route.params.fecha == undefined)? null : this.$route.params.fecha,
       // Autocomplete novedades
       buscarNovedad: '',
+      buscarNovedadRotativo:'',
       colaboradorSeleccionado: null,
+      colaboradorSeleccionadoRotativo: null,
       novedadColaboradores: [],
       timestamp: this.$moment().format("LL"),
+      runtime: null,
 
       validated:false,
       bodegaSelected: null,
@@ -394,7 +461,8 @@ export default {
             align: "left",
             headerClass: "text-left",
             representedAs: function (){
-              return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+              return ' $ 0';
+              //return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
             }
           },
           {
@@ -465,18 +533,43 @@ export default {
 
     // Obtener cambios en el buscador
     buscarNovedad: function(newVal) {
-      // Buscar autocomplete
-      newVal = newVal.trim();
-      if(newVal.length > 0){
-        this.actGetNovedades(newVal).then(() =>{
+      clearTimeout(this.runtime);
+      this.runtime = setTimeout(() => {
+        // Buscar autocomplete
+        newVal = newVal.trim();
+        if(newVal.length > 0){
+          this.actGetNovedades(newVal).then(() =>{
 
-        })
-        .catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message = "No se pudo seleccionar todos los registros: "+response;
-        });
-      }
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo seleccionar todos los registros: "+response;
+          });
+        }
+          
+      }, 1500); 
+      
+    },
+
+    // Obtener cambios en el buscador
+    buscarNovedadRotativo: function(newVal) {
+      clearTimeout(this.runtime);
+      this.runtime = setTimeout(() => {
+         // Buscar autocomplete
+        newVal = newVal.trim();
+        if(newVal.length > 0){
+          this.actGetNovedades(newVal).then(() =>{
+
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo seleccionar todos los registros: "+response;
+          });
+        }
+          
+      }, 1500); 
     },
 
     colaboradorSeleccionado:function(a){
@@ -494,6 +587,36 @@ export default {
       cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1)
 
       a.name = nombre;
+      a.type = 1;
+      a.position == null ? {id:"",name:""} : a.position.name = cargo;
+      if(this.novedades.length == 0){
+        this.novedades.push(a);
+      }else{
+        let encontrado = null;
+        encontrado = this.novedades.find(row => row.id === a.id);
+        if(encontrado == null){
+            this.actPushTableNovedades(a);
+        }
+      }
+      
+    },
+
+    colaboradorSeleccionadoRotativo:function(a){
+      // validar que no este repetido
+      let nombre = a.name, 
+      cargo = (a.position == null)? '':a.position.name;
+
+      nombre = nombre.toString();
+      cargo = cargo.toString();
+
+      nombre = nombre.toLowerCase();
+      cargo = cargo.toLowerCase();
+
+      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1)
+      cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1)
+
+      a.name = nombre;
+      a.type = 2;
       a.position == null ? {id:"",name:""} : a.position.name = cargo;
       if(this.novedades.length == 0){
         this.novedades.push(a);
@@ -532,16 +655,21 @@ export default {
         "novedades",
         "novedadesCopia",
         "listAutocompleteNovedad",
+        "listAutocompleteReemplazo",
         "algunSeleccionado",
         "loading",
         "filterTipshift",
         "bodegas",
         "puntoVenta",
+        "loadingAutocomplete",
+        "loadingConfirmar"
         //"bodegaSelected"
       ]
     ),
     ...mapGetters('modTipshiftReport',[
-      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", "getLoading"
+      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", 
+      "getLoading", "getNovedades", "getRotativos", "getTotalNovedades", 
+      "getTotalRotativos"
     ]),
 
     /*...mapMutations("modTipshiftReport",[
@@ -734,29 +862,48 @@ export default {
 
       this.actSaveTurnosNovedades(data).then((response) =>{
         this.response = response;
-        if(response.status == 'success'){
+        if(!response.error){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
           this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
-        }else if(response.status == 'error'){
+        }else if(response.error){
           if(response.key == 0){
-            this.modal_title = response.message;
-            this.modal_msg = ""
+            this.modal_title = "¡Error guardando los turnos!"
+            this.modal_msg = response.message
             this.modal_class = "icon icon-deny text-danger"
+
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response.message;
+
+            this.$bvModal.show('modal-scoped');
           }else if(response.key == 1){
             this.keyAlert = true;
           }
         }
 
+        if(response.error){
+            this.modal_title = "¡Error guardando los turnos!"
+            this.modal_msg = response.message
+            this.modal_class = "icon icon-deny text-danger"
+
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response.message;
+
+            this.$bvModal.show('modal-scoped');
+          }
+
       })
       .catch((response) => {
+        console.log(response, 'catch');
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: error: "+response;
 
         this.modal_title = "¡Error guardando los turnos!"
-        this.modal_msg = ""
+        this.modal_msg = ''
         this.modal_class = "icon icon-deny text-danger"
         this.$bvModal.show('modal-scoped');
       });      

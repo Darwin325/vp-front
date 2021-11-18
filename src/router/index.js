@@ -112,6 +112,14 @@ import Test from '../views/test.vue'
  */
  import tipshiftReport from '../views/tipshiftReport/tipshiftReport.vue'
 
+
+/**
+ * tipsemployee
+ */
+ import tipsemployee from '../views/tipsemployee/tipsemployee.vue'
+
+
+
  /**
  * tipsreporthistory
  */
@@ -137,15 +145,16 @@ import Test from '../views/test.vue'
 
   
    import reporttips from '../views/reporttips/reporttips.vue'
-   import reporttipspubbbc from '../views/reporttips/reporttipspubbbc.vue'
-   import reporttipspubbbcdetail from '../views/reporttips/reporttipspubbbcdetail.vue'
-
-   import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
+   import reporttipslinedeal from '../views/reporttips/reporttipslinedeal.vue'
+   import reporttipsdaily from '../views/reporttips/reporttipsdaily.vue'
+   
+   //import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
    import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
    import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
    import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
    import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
    import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
+   import generalSiesaReport from '../views/generalsiesareport/GeneralSiesaReport.vue'
 
       /**
  * Health Tracker - Ausentismos
@@ -472,6 +481,14 @@ const routes = [
     name: 'tipsreporthistory_item',
     component: tipsreporthistorydetail
   },
+  /** TipsEmployee
+  */
+     {
+      path: '/tipsemployee',
+      name: 'tipsemployee',
+      component: tipsemployee
+    },
+  /**
   /**
   * Platform Setting
   */
@@ -501,19 +518,14 @@ const routes = [
     component: reporttips
   },
   {
-    path: '/reporttipspubbbcdetail',
-    name: 'reporttipspubbbcdetail',
-    component: reporttipspubbbcdetail
+    path: '/reporttipsdaily/:id',
+    name: 'reporttipsdaily',
+    component: reporttipsdaily
   },
   {
-    path: '/reporttipspubbbc',
-    name: 'reporttipspubbbc',
-    component: reporttipspubbbc
-  },
-  {
-    path: '/reporttipsbodegasbbc',
-    name: 'reporttipsbodegasbbc',
-    component: reporttipsbodegasbbc
+    path: '/reporttipslinedeal/:id',
+    name: 'reporttipslinedeal',
+    component: reporttipslinedeal
   },
   {
     path: '/reporttipsbodegasbbcdetail',
@@ -542,6 +554,14 @@ const routes = [
     name: 'tipsfileUpload',
     component: tipsfileUpload
   },
+
+  {
+    path: '/generalsiesareport',
+    name: 'generalsiesareport',
+    component: generalSiesaReport
+  },
+
+  
 
   
   
