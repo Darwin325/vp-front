@@ -21,7 +21,8 @@ export default {
         filters:{},
         societys:[],
         areas:[],
-        summary:{}
+        summary:{},
+        tableReport:{}
     },
     getters: {},
     mutations: {
@@ -82,7 +83,10 @@ export default {
         },
         setSummary:(state,summary) => {
           state.summary = summary.data
-        }
+        },
+        setTablesReport:(state,tableReport) => {
+          state.tableReport = tableReport.data
+        },
     },
     actions: {   
 
@@ -92,9 +96,7 @@ export default {
         commit
       },id) => {
         try {
-          commit('setLoading', true);
           let response = await ApiPermisos.getEmployeesBySearch(id);
-          commit('setLoading', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -476,6 +478,28 @@ export default {
           }
           else{
             commit('setSummary', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae todas las areas
+
+      actGetTablesReport: async ({
+        commit
+      }, type) => {
+        try {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getTablesReport(type);
+          commit('setLoading', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setTablesReport', response);
           }
         } catch (error) {
           let error2 = error.response

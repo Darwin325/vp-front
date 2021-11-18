@@ -14,6 +14,7 @@ import EmailRecovery from '../views/login/emailRecovery.vue'
  */
 
 import HomeOnboarding from '../views/onboarding/HomeOnboarding.vue'
+import SelectModule from '../views/onboarding/selectModule.vue'
 
 /**
  * Request
@@ -189,12 +190,17 @@ const routes = [
   },
 
   /**
-   * On boarding
+   * On boarding 
    */
   {
     path: '/on-boarding',
     name: 'HomeOnboarding',
     component: HomeOnboarding
+  },
+  {
+    path: '/select-module',
+    name: 'SelectModule',
+    component: SelectModule
   },
   /**
   * Requests

@@ -10,7 +10,8 @@ export default {
     profile: '',
     errorMsj: '',
     userData: '',
-    businessPartner: ''
+    businessPartner: '',
+    moduleSelect:''
   },
   getters: {
     getUser: state => {
@@ -45,6 +46,9 @@ export default {
     setBP: (state, user) => {
       state.businessPartner = user;
     },
+    setModule: (state,module) => {
+      state.moduleSelect = module
+    }
   },
   actions: {
     actUser: async ({
@@ -189,5 +193,10 @@ export default {
       commit('setBP', response.data);
       return response.data;
     },
+    actModule: async ({
+      commit
+    },module) => {
+      commit('setModule',module)
+    }
   },
 }

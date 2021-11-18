@@ -815,8 +815,6 @@ export default {
           this.riskClassificationSelected = ''
         },
         loadRows(){
-            console.log(this.datatableAbs)
-            console.log(this.detailAbs)
            this.datatableAbs.columns = [
                     {
                         label: "ID",

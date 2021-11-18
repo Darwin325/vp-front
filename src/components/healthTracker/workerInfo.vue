@@ -84,8 +84,8 @@ export default {
            })
            this.datatableEmployee2.columns = [
                     {
-                        label: "Sexo",
-                        field: "sex",
+                        label: "Género",
+                        field: "gender",
                         align: "left",
                         headerClass: "theading",
                     },
@@ -110,7 +110,7 @@ export default {
                     
            ]
            this.datatableEmployee2.rows.push({
-               sex:(this.dataUser.sex?this.dataUser.sex:'---'),
+               gender:(this.dataUser.gender?this.dataUser.gender:'---'),
                age:(this.dataUser.age?this.dataUser.age:'---'),
                phone:(this.dataUser.phone?this.dataUser.phone:'---'),
                sindicate:this.dataUser.labor_union

@@ -1,8 +1,11 @@
 <template>
   <div class="row">
     <div class="col-12">
-      <div class="cont-heading d-flex justify-content-between align-items-center">
-        <h1 class="text-uppercase mb-0">{{title}}</h1>
+      <div class="cont-heading d-flex justify-content-between align-items-center col-11 float-right">
+        <div >
+          <ChangeVersion v-if="user.core_role_id == 2"/>
+          <h1 class="text-uppercase mb-0">{{title}}</h1>
+        </div>
         <div class="cont-user-info ml-3 d-flex align-items-center">
           <div class="cont-txt">
             <b-dropdown
@@ -100,9 +103,13 @@
 <script>
 import { mapState, mapMutations, mapActions } from "vuex";
 import serverConfig from "./../../services/config";
+import ChangeVersion from './ChangeVersion.vue'
 export default {
   serverPath: serverConfig.permisosURL,
   name: "HeadingUser",
+  components: {
+    ChangeVersion
+  },
   props: {
     title: {
       type: String,

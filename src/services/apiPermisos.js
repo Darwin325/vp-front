@@ -204,7 +204,8 @@ const uri = {
   filterEmployeeDetail:'/health-tracker/absenteeism/filters',
   getAllSocietys:'/health-tracker/reports/all-societies',
   getAllAreas:'/health-tracker/reports/all-areas',
-  filterStadistics:'/health-tracker/reports/data-report'
+  filterStadistics:'/health-tracker/reports/data-report',
+  getTablesInform:'/health-tracker/reports/data-report-by-table'
 
 }
 
@@ -1699,12 +1700,12 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
   */
 
      filterStadistics: async (data) => {
-       let link= ''
+       let link= '?'
        if(data.macro){
-          link += '?ht_macro_ent_name_id=' + data.macro
+          link += 'ht_macro_ent_name_id=' + data.macro + '&'
        }
        if(data.area){
-        link += '?core_area_id=' + data.area
+        link += 'core_area_id=' + data.area
         }
       return await AxiosPermisos.get(uri.filterStadistics + link, true, 'v2'); 
       },
@@ -1717,13 +1718,21 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
         return await AxiosPermisos.get(uri.getAllSocietys, true, 'v2'); 
         },
 
-         /**
-   * Trae todas las areas
+  /**
+   * Trae todas las areas getTablesInform
   */
 
      getAllAreas: async (id) => {
        let filter = '?ht_macro_ent_name_id='
       return await AxiosPermisos.get(uri.getAllAreas + filter + id, true, 'v2'); 
       },
+
+      /**
+   * Trae las tablas del reporte
+  */
+     getTablesReport: async (type) => {
+      let filter = '?type=' + type
+     return await AxiosPermisos.get(uri.getTablesInform + filter, true, 'v2'); 
+     },
 
 }
