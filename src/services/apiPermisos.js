@@ -102,6 +102,7 @@ const uri = {
   SetUpdateNovedadesUrl: '/propinas/closeCollaborator/update',
   getReportPropinas: '/propinas/report/search',
   getReportPdvEscenarios: '/propinas/points-sale/index',
+  getReportIndexList: '/propinas/points-sale/lists',
   saveReportPdvEscenarios: '/propinas/points-sale/update-scene',
   getReportColaboradoresNovedades: '/propinas/report/show',
   getReportHistory: '/propinas/report/changeHistory',
@@ -174,10 +175,28 @@ const uri = {
 
   getModificationHistory:'/propinas/percentage-adjustment/modification-history',
 
+  // COMPONENTE DE PROPINAS
+  getTipsGeneral:'/propinas/report/reportGeneralTips',
+  getTipsLineDeal:'/propinas/report/tipsForLineDeal',
+  getTipsPointSale:'/propinas/report/tipsPointSale',
+  getTipsDaily:'/propinas/report/tipsDaily',
+
+  // DATATABLE 
+  listPointSales:'/propinas/report/listPointSales',
+  listPointSalesDaily:'/propinas/report/listTipsDaily',
+  listZones:'/propinas/report/getZones',
+  getlineDeals:'/propinas/report/lineDeal',
+
+  listNovelties: '/propinas/novelty/index',
+  listDetailNovelties: '/propinas/novelty/detailNovelty',
+  confirmNoveltie: '/propinas/novelty/status',
+  
+
 
    //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
 
    getTrainingInfo:'/propinas/training-request',
+   saveFileSiesa: '/propinas/importSIESA/import',
    
   //++++++++++++++++++++++++++++++++++++++++++++++++++//
   //////+++++++++++ HEALTH TRACKER ++++++++++++++///// 
@@ -193,6 +212,15 @@ const uri = {
   getRiskClassification:'/health-tracker/absenteeism/risk-classification',
   getListsAbsenteeism:'/health-tracker/absenteeism/lists',
   saveAbsenteeism:'/health-tracker/absenteeism/store',
+  getAbsenteeism:'/health-tracker/absenteeism',
+  getHistoryOfAbsenteeism:'/health-tracker/absenteeism-history',
+  getDetailAbsenteeism:'/health-tracker/absenteeism-summary-employee',
+  saveFileEmployeeHT:'/health-tracker/import/employees',
+  saveFileAbs:'/health-tracker/absenteeism/upload',
+  filterEmployeeDetail:'/health-tracker/absenteeism/filters',
+  getAllSocietys:'/health-tracker/reports/all-societies',
+  getAllAreas:'/health-tracker/reports/all-areas',
+  filterStadistics:'/health-tracker/reports/data-report',
 
 
 
@@ -950,6 +978,14 @@ export default {
   getReportPdvEscenarios: async (data) => {
     return await AxiosPermisos.post(uri.getReportPdvEscenarios, true, data, 'v2');
   },
+
+  /**
+   * 
+   * Obtener index de los escenarios
+  */
+   actGetIndex: async () => {
+    return await AxiosPermisos.get(uri.getReportIndexList, true, 'v2');
+  },
   /**
    * 
    * Guardar PDV con el escenario
@@ -1472,6 +1508,104 @@ getChargesBySupportBag: async (id) => {
 },
 
 /**
+   * Obtener las propinas generales
+  */
+ getTipsGeneral: async () => {
+    return await AxiosPermisos.post(uri.getTipsGeneral, true, {}, 'v2'); 
+  },
+
+  /**
+   * Obtener las propinas por linea de negocio
+  */
+ getTipsLineDeal: async (data) => {
+  return await AxiosPermisos.post(uri.getTipsLineDeal, true, data, 'v2'); 
+},
+
+/**
+   * Obtener las propinas por punto de venta
+  */
+ getTipsPointSale: async (data) => {
+  return await AxiosPermisos.post(uri.getTipsPointSale, true, data, 'v2'); 
+},
+
+/**
+   * Obtener las propinas diarias
+  */
+ getTipsDaily: async (data) => {
+  return await AxiosPermisos.post(uri.getTipsDaily, true, data, 'v2'); 
+},
+
+
+/**
+   * Obtener las propinas POR PUNTOS DE VENTAS DATATABLE
+  */
+ getlistPointSales: async (data, pro_point_sale_id) => {
+  let params = '?'
+  if(data.page){
+    params += 'page='+data.page+'&';
+  }
+  if(data.filter){
+    params += 'search='+data.filter+'&';
+  }
+  return await AxiosPermisos.post(uri.listPointSales + '/' + pro_point_sale_id + params, true, data, 'v2'); 
+},
+
+/**
+   * Obtener el listado de todas la novedades DATATABLE
+  */
+ getlistNovelties: async (data) => {
+  return await AxiosPermisos.post(uri.listNovelties, true, data, 'v2'); 
+},
+
+/**
+   * Obtener el detalle de las novedades
+  */
+ getlistDetailNovelties: async (data) => {
+  return await AxiosPermisos.post(uri.listDetailNovelties + '/' + data.id_novedad, true, data, 'v2'); 
+},
+
+/**
+   * Confirmar novedad
+  */
+ confirmNoveltie: async (data) => {
+  return await AxiosPermisos.post(uri.confirmNoveltie + '/' + data.id, true, data, 'v2'); 
+},
+
+
+
+/**
+   * Obtener las propinas diarias POR PUNTOS DE VENTAS DATATABLE
+  */
+ getlistPointSalesDaily: async (data) => {
+  let params = '?'
+  if(data.page){
+    params += 'page='+data.page+'&';
+  }
+  if(data.filter){
+    params += 'search='+data.filter+'&';
+  }
+
+  return await AxiosPermisos.post(uri.listPointSalesDaily + params, true, data, 'v2'); 
+},
+
+
+/**
+   * Obtener el listado de las zonas
+  */
+ getlistZones: async (pro_point_sale_id) => {
+  return await AxiosPermisos.get(uri.listZones + '/' + pro_point_sale_id, true, 'v2'); 
+},
+
+/**
+   * Obtener el listado de las lineas de negocio
+  */
+ getlistDeals: async () => {
+  return await AxiosPermisos.get(uri.getlineDeals, true, 'v2'); 
+},
+
+
+
+/**
    * PERFIL JEFE DE ZONA **************   ENTRENAMINETO 
    * Consulta las solicitudes de entrenamiento, que se generan en el back cuando actualizan el cargo a cualquier empleado a un cargo en entrenamiento
   */
@@ -1591,7 +1725,7 @@ return await AxiosPermisos.get(uri.getRiskClassification + params, true, 'v2');
 },
 
 /**
-   * Trae las listas desplegables del formulario de Creación de ausentismos
+   * Trae las listas desplegables del formulario de Creación de ausentismos 
   */
 
  getListsAbsenteeism: async () => {
@@ -1605,8 +1739,6 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
   return await AxiosPermisos.post(uri.saveAbsenteeism, true, data , 'v2'); 
   },
 
-
-
 /**
    * Consulta propinas de trabajadores
   */
@@ -1615,5 +1747,121 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
   let data1 = data;
   return await AxiosPermisos.post(uri.getTipsEmployee , true,data1, 'v2');
 },
+  /**
+   * Trae un ausentismo por ID
+  */
+
+  getAbsenteeismHT: async (id) => {
+  return await AxiosPermisos.get(uri.getAbsenteeism + '/'  + id, true, 'v2'); 
+  },
+
+  /**
+   * Actualiza el Ausentismo
+  */
+ actAbsenteeism: async (data) => {
+  return await AxiosPermisos.put(uri.getAbsenteeism + '/'  + data.id, true, data , 'v2'); 
+  },
+
+  /**
+   * Trae el historial de cambios en los ausentismos
+  */
+
+   getHistoryOfAbsenteeism: async (data) => {
+    let params = '?'
+    if(data.page){
+      params += 'page='+data.page+'&';
+    }
+    return await AxiosPermisos.get(uri.getHistoryOfAbsenteeism + '/'  + data.id + params, true, 'v2'); 
+    },
+
+    /**
+   * Trae el detalle de los ausentismos
+  */
+    getDetailAbsenteeism: async (data) => {
+      let params = '?'
+      console.log(data)
+      if(data.page){
+        params += 'page='+data.page+'&';
+      }
+      if(data.start_date){
+        params += 'start_date='+data.start_date+'&';
+      }
+      if(data.end_date){
+        params += 'end_date='+data.end_date+'&';
+      }
+      if(data.types_absenteeism){
+        params += 'types_absenteeism='+'[' + data.types_absenteeism + ']'+'&';
+      }
+      if(data.diagnosis_cie_id){
+        params += 'diagnosis_cie_id='+data.diagnosis_cie_id+'&';
+      }
+      return await AxiosPermisos.get(uri.getDetailAbsenteeism + '/'  + data.id + params, true, 'v2'); 
+      },
+
+  /**
+   * Carga de archivo de empleados Heath Tracker
+   */
+
+   saveFileEmployeeHT: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileEmployeeHT, true, data , 'v2'); 
+  },
+
+  /**
+   * Carga de archivo del historial de Ausentismos
+   */
+
+   saveFileAbs: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileAbs, true, data , 'v2'); 
+  }, 
+
+
+  /**
+   * Guardar archivo plano siesa
+   */
+
+   saveFileSiesa: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileSiesa, true, data , 'v2'); 
+  },
+
+  /**
+   * Trae los desplegables del filtro por ID 
+  */
+
+   filterEmployeeDetail: async (id) => {
+    return await AxiosPermisos.get(uri.filterEmployeeDetail + '/'  + id, true, 'v2'); 
+    },
+
+    /**
+   * Filtra las estadisticas por: Area/Sociedad
+  */
+
+     filterStadistics: async (data) => {
+       let link= ''
+       if(data.macro){
+          link += '?ht_macro_ent_name_id=' + data.macro
+       }
+       if(data.area){
+        link += '?core_area_id=' + data.area
+        }
+      return await AxiosPermisos.get(uri.filterStadistics + link, true, 'v2'); 
+      },
+
+     /**
+   * Trae todas las sociedades
+  */
+
+      getAllSocietys: async () => {
+        return await AxiosPermisos.get(uri.getAllSocietys, true, 'v2'); 
+        },
+
+         /**
+   * Trae todas las areas
+  */
+
+     getAllAreas: async (id) => {
+       let filter = '?ht_macro_ent_name_id='
+      return await AxiosPermisos.get(uri.getAllAreas + filter + id, true, 'v2'); 
+      },
+
 }
 

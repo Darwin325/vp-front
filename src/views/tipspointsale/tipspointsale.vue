@@ -6,7 +6,7 @@
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loadingH">
-          <div id="loader"></div>
+          <div class="loader"></div>
         </div>
         <div class="container">
           <div class="row">
@@ -17,19 +17,19 @@
             </div>
             <div class="col-md-3">
               <p class="title-4 mb-4 ml-4">
-                <b-button pill class="text-center" size="lg" variant="outline-success" style="border:none">
+                <!--<b-button pill class="text-center" size="lg" variant="outline-success" style="border:none">
                 Ver historial de ediciones <span class="icon icon-eye1"></span>
-                </b-button>   
+                </b-button>-->
               </p>
             </div>
             <div class="col-md-3">
                 <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
                   <span class="when-opened">                            
-                    Ver filtros
+                    Ocultar filtros
                     <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-up.svg">
                   </span>
                   <span class="when-closed">
-                    Ocultar filtros
+                    Ver filtros
                     <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-down.svg">
                   </span>
                 </b-button>
@@ -43,64 +43,40 @@
                   <div class="col-md-4">
                     <h5 class="td1">Escenario</h5>
                     <div class="row">
-                      <div class="col-md-6">
-                        <b-form-checkbox
-                          id="checkbox-1"
-                          v-model="escenario"
-                          name="checkbox-1"
-                          value="escenario1"
-                          @change="getFilterEstado"
-                        >
-                        Escenario 1
-                        </b-form-checkbox>
-                      </div>
-                      <div class="col-md-6">
-                        <b-form-checkbox
-                          id="checkbox-2"
-                          v-model="escenario"
-                          name="checkbox-2"
-                          value="escenario2"
-                          @change="getFilterEstado"
-                        >
-                        Escenario 2
-                        </b-form-checkbox>
-                    </div>
-                      <div class="col-md-6">
-                        <b-form-checkbox
-                          id="checkbox-3"
-                          v-model="escenario"
-                          name="checkbox-3"
-                          value="escenario3"
-                          @change="getFilterEstado"
-                        >
-                        Escenario 3
-                        </b-form-checkbox>
-                      </div>
-                      <div class="col-md-6">
-                        <b-form-checkbox
-                          id="checkbox-4"
-                          v-model="escenario"
-                          name="checkbox-4"
-                          value="escenario4"
-                          @change="getFilterEstado"
-                        >
-                        Sin Asignar
-                        </b-form-checkbox>
+                      <div class="col-md-12">
+                        <b-form-group>
+                          <b-form-checkbox-group
+                            id="check-scenario"
+                            name="flavour-2"
+                          >
+                            <b-form-checkbox 
+                              v-for="scenario in pointSaleIndex.scenarios" 
+                              v-model="escenario"
+                              :key="scenario.id"                           
+                              :value="scenario.id"
+                              name="checkScenarios"
+                              >
+                                {{ scenario.name }}
+                            </b-form-checkbox>
+                          </b-form-checkbox-group>
+                        </b-form-group>
                       </div>
                     </div>
                   </div>
                   <div class="col-md-4">
                     <h5 class="td1">Punto de venta</h5>
-                    <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
-                      <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
+                    <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="pointSaleIndex.points_sale" value-field="id" text-field="name">
+                      <template #first>
+                        <b-form-select-option :value="null" selected>- Punto de venta -</b-form-select-option>
+                      </template>
                     </b-form-select>
                   </div>
                   <div class="col-md-4">
-                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success">
+                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success" @click="obtenerDatatableFilter(1)">
                       Aplicar filtro
                     </b-button>
                     <br>
-                    <b-button pill class="text-center" size="lg" variant="outline-danger">
+                    <b-button pill class="text-center" size="lg" variant="outline-danger" @click="limpiar()">
                       Limpiar filtro <span class="icon icon-bin"></span>
                     </b-button>
                   </div>
@@ -122,7 +98,7 @@
                   id="my-table"           
                 >
                   <template slot-scope="{ row, columns }">
-                    <tr @click="verRegistro(row)">
+                    <tr @dblclick="verRegistro(row)">
                       <template>
                         <datatable-cell v-for="(column, j) in columns" 
                           :key="j" 
@@ -159,6 +135,9 @@
       <!-- modal -->
       <b-modal id="modal-scoped" centered>
         <template>
+          <!--<div class="col-12 text-center">
+            <h3>{{ this.mensaje }}</h3>
+          </div>-->
           <div class="col-12 text-center">
             <h2><b>{{bodega_title}}</b></h2>
             <p>Asignación de escenario</p>
@@ -169,7 +148,6 @@
                   v-model="escenarioM"
                   name="checkboxM-1"
                   value="1"
-                  @change="getFilterEstadoM"
                 >
                 Escenario 1
                 </b-form-checkbox>
@@ -180,7 +158,6 @@
                   v-model="escenarioM"
                   name="checkboxM-2"
                   value="2"
-                  @change="getFilterEstadoM"
                 >
                 Escenario 2
                 </b-form-checkbox>
@@ -191,7 +168,6 @@
                   v-model="escenarioM"
                   name="checkboxM-3"
                   value="3"
-                  @change="getFilterEstadoM"
                 >
                 Escenario 3
                 </b-form-checkbox>
@@ -200,10 +176,31 @@
           </div>
         </template>
         
-        <template #modal-footer="{  }" class="text-center">
+        <template #modal-footer="{}" class="text-center">
           <div class="col-12 text-center">
-            <b-button pill class="text-center" size="lg" variant="success" @click="confirmar()">
-              Confirmar
+            <b-overlay 
+              :show="loadingSave" rounded opacity="0.6"
+              spinner-variant="primary" class="d-inline-block mr-4"
+            >
+              <b-button pill class="text-center" :disabled="loadingSave" size="lg" variant="success" @click="confirmar()">
+                Confirmar
+              </b-button>
+            </b-overlay>
+          </div>
+        </template>
+      </b-modal>
+
+      <!-- Mensaje modal -->
+       <b-modal id="modal-msg" centered @hidden="obtenerDatatable(1)">
+        <template>
+          <div class="col-12 text-center">
+            <h3>{{ this.mensaje }}</h3>
+          </div>
+        </template>        
+        <template #modal-footer="{ok}" class="text-center">
+          <div class="col-12 text-center">
+            <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
+              Entendido
             </b-button>
           </div>
         </template>
@@ -215,10 +212,8 @@
 </template>
 
 <script>
-//import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-//import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
@@ -231,10 +226,11 @@ export default {
   },
   data() {
     return {
-      escenario:null,
+      escenario:[],
       pagina: null,
       bodegaSelected: null,
       bodegas: [],
+      mensaje: '',
 
       // Modal
       bodega_title: '',
@@ -268,7 +264,6 @@ export default {
             field: "scene_name",
             align: "right",            
             headerClass: "text-right",
-            //component: EstadoNovedad
           }
         ],
         rows: [],
@@ -293,23 +288,7 @@ export default {
 
   watch: {
     pagina: function(pagina){
-      let data = [];
-      data = {
-        'range_init': null,
-        'range_end': null,
-        'status': this.estado,
-        'page': pagina,
-        'filter': this.datatable.filter
-      };
-      
-      this.actGetDatatable(data).then((response) =>{
-        this.actualizarTabla(response);
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      });
+      this.obtenerDatatable(pagina);
     }
   },
 
@@ -322,7 +301,7 @@ export default {
       "user", "userData"
     ]),
     ...mapState("modTipshiftPointSale", [
-      "turnos", "loadingH"
+      "turnos", "loadingH", "pointSaleIndex", "loadingSave"
     ]),
   }, 
   
@@ -332,47 +311,99 @@ export default {
     ]),
 
     ...mapActions("modTipshiftPointSale",[
-      "actGetDatatable", "actSavePdvEscenarios"
+      "actGetDatatable", "actSavePdvEscenarios", "actGetIndex"
     ]),
 
-    getPdv(){
-      // Obtener el listado de turnos
-      let data = {
-        "fecha_inicio": this.fechaIni,
-        "fecha_fin": this.fechaFin,
-        "estado": this.estado
-      }
+    obtenerDatatableFilter(pagina){
+      this.pagina = pagina;
+      this.obtenerDatatable(this.pagina);
+    },
+
+    obtenerDatatable(pagina){
+      let data = [];
+      data = {
+        'page': pagina,
+        pro_scene_id: this.escenario,
+        point_sale_id: this.bodegaSelected
+      };
+      
       this.actGetDatatable(data).then((response) =>{
         this.actualizarTabla(response);
-      }).catch((response) => {
+      })
+      .catch((response) => {
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: error: "+response;
       });
     },
 
+    limpiar(){
+      this.escenario = [];
+      this.bodegaSelected = null;
+      this.pagina = 1;
+      this.obtenerDatatable(this.pagina);
+    },
+
+    getPdv(){
+      // Obtener la cargar de la página
+      this.actGetIndex();
+      // Obtener el listado de turnos
+      this.obtenerDatatable(1);
+    },
+
     verRegistro(row){
       // ABRIR MODAL
+      this.message = '';
+      this.escenarioM = null;
       this.pdvSelected = row;
       this.bodega_title = row.name;
       this.$bvModal.show('modal-scoped');
     },
 
     confirmar(){
-      // Guardar escenario
-      let data  = {
-        pro_scene_id: this.escenarioM,
-        id: this.pdvSelected.id
-      };
-      this.actSavePdvEscenarios(data).then((response) =>{
-        console.log(response);
-        this.$bvModal.hide('modal-scoped');
-        this.getPdv();
+      if(this.escenarioM){
+        this.modalConfirmar();
+      }
+    },
+
+    modalConfirmar(){
+      // Mostrar ventana para confirmar
+      this.boxTwo = ''
+      this.$bvModal.msgBoxConfirm('¿Estás segura/o de asignarle a la bodega '+this.pdvSelected.name+' el escenario '+this.escenarioM+'?', {
+        title: '',
+        okVariant: '',
+        cancelVariant: 'success',
+        okTitle: 'No, seguir editando',
+        cancelTitle: 'Si, estoy seguro',
+        footerClass: 'p-2',
+        hideHeaderClose: false,
+        centered: true
       })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      .then(value => {
+        // si es false => confirmar cambio 
+        if(!value){
+          // Guardar escenario
+          let data  = {
+            pro_scene_id: this.escenarioM,
+            id: this.pdvSelected.id
+          };
+          this.actSavePdvEscenarios(data).then((res) =>{
+            // mostrar msg
+            this.mensaje = res.message;
+            this.$bvModal.hide('modal-scoped');
+            this.$bvModal.show('modal-msg');
+            //this.obtenerDatatable(1);
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response;
+          });
+        }
+      })
+      .catch(err => {
+        // An error occurred
+        console.log(err);
       });
     },
 
@@ -381,47 +412,6 @@ export default {
       this.datatable.last_page = response.data.last_page;
       this.datatable.per_page = response.data.per_page;
       this.datatable.total = response.data.total;
-    },
-
-    getFilterAdv(page = 1){
-      let data = [];
-      data = {
-        'type': this.oneDay,
-        'fecha_inicio': null,
-        'fecha_fin': null,
-        'estado': this.estado,
-        'page': page,
-        'filter': this.datatable.filter
-      };
-
-      console.log(page, data);
-      
-      this.actGetDatatable(data).then((response) =>{
-        this.datatable.rows = response.data.data;
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      });
-    },
-
-    getFilterEstado(a,b){
-      console.log(a,b);
-    },
-
-    getFilterEstadoM(a,b){
-      console.log(a,b);
-    },
-
-    cargarBodega(e){
-      console.log(e);
-      /*let bodega = null;
-      bodega = this.bodegas.find(bodega => bodega.id == e);
-      this.nombreBodega = bodega != null ? bodega.name : '';
-      if(this.bodegaSelected != null){
-        this.obtenerData();
-      }*/
     },
 
   }  
@@ -670,32 +660,7 @@ export default {
     fill: #394066;
   }
 
-  /* Center the loader */
-  #loader {
-    position: relative;
-    z-index: 1072;
-    left: 50%;
-    top: 50%;
-    z-index: 1;    
-    
-    margin: -75px 0 0 -75px;
-    border: 16px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 16px solid #3498db;
-    width: 120px;
-    height: 120px;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
-  }
-
-  .content-loader{
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    z-index: 1071;
-    background-color: #fff;
-    opacity: 0.9;
-  }
+  
   @-webkit-keyframes spin {
     0% { -webkit-transform: rotate(0deg); }
     100% { -webkit-transform: rotate(360deg); }
@@ -1020,4 +985,31 @@ export default {
       color: #1C3A4E;
   }
 }
+
+/* Center the loader */
+  .loader {
+    position: relative;
+    z-index: 1072;
+    left: 50%;
+    top: 50%;
+    z-index: 1;    
+    
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .content-loader{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1071;
+    background-color: #fff;
+    opacity: 0.9;
+  }
 </style>

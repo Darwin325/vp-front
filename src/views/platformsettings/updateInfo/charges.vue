@@ -402,6 +402,13 @@ export default {
                              }
                          })
                     }
+                    else if(x.category_type == null){
+                                 this.datatable.rows.push({
+                                    id:x.id,
+                                    name:x.name,
+                                    category:'Sin Asignar'
+                                 })
+                    }
                 })
             })
         },

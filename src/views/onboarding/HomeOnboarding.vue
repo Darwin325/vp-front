@@ -1,7 +1,7 @@
 <template>
   <div id="page-onboarding" class="d-flex">
-    <MainBarMenuV2 v-if="user.core_role_id > 10 && user.core_role_id < 17"/>
-    <MainBarMenu v-if="user.core_role_id < 11 || user.core_role_id > 16"/>
+    <MainBarMenuV2 v-if="user.core_role_id > 11 && user.core_role_id < 20"/>
+    <MainBarMenu v-if="user.core_role_id < 12 && user.core_role_id > 0"/>
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row">
@@ -47,6 +47,7 @@
             </b-carousel>
           </div>
         </div>
+        <ComingSoon v-if="userData.core_role.module == 'health_tracker'"/>
         <!-- .col -->
       </div>
       <!-- .row -->
@@ -61,6 +62,7 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
+import ComingSoon from "../../components/healthTracker/comingSoon.vue"
 import serverConfig from "./../../services/config";
 
 export default {
@@ -69,6 +71,7 @@ export default {
     MainBarMenu,
     MainBarMenuV2,
     HeadingUser,
+    ComingSoon
   },
   data() {
     return {
@@ -108,6 +111,7 @@ export default {
       "onboarding",
       "loadingOn"
       ]),
+      ...mapState("modCore", ["userData"]),
   },
 
   methods: {

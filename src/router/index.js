@@ -144,17 +144,26 @@ import Test from '../views/test.vue'
 
   
    import reporttips from '../views/reporttips/reporttips.vue'
-   import reporttipspubbbc from '../views/reporttips/reporttipspubbbc.vue'
-   import reporttipspubbbcdetail from '../views/reporttips/reporttipspubbbcdetail.vue'
-
-   import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
+   import reporttipslinedeal from '../views/reporttips/reporttipslinedeal.vue'
+   import reporttipsdaily from '../views/reporttips/reporttipsdaily.vue'
+   
+   //import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
    import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
    import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
    import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
    import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
+   import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
+   import generalSiesaReport from '../views/generalsiesareport/GeneralSiesaReport.vue'
+
+      /**
+ * Health Tracker - Ausentismos
+ */
+
    import uploadFiles from '../views/OhSpecialits/uploadFiles.vue'
    import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
    import employee from '../views/OhAnalyst/employee.vue'
+   import infoManagment from '../views/OhAnalyst/infoManagment.vue'
+   import resumeAbs from '../views/OhAnalyst/resumeAbs.vue'
    
    
 
@@ -503,19 +512,14 @@ const routes = [
     component: reporttips
   },
   {
-    path: '/reporttipspubbbcdetail',
-    name: 'reporttipspubbbcdetail',
-    component: reporttipspubbbcdetail
+    path: '/reporttipsdaily/:id',
+    name: 'reporttipsdaily',
+    component: reporttipsdaily
   },
   {
-    path: '/reporttipspubbbc',
-    name: 'reporttipspubbbc',
-    component: reporttipspubbbc
-  },
-  {
-    path: '/reporttipsbodegasbbc',
-    name: 'reporttipsbodegasbbc',
-    component: reporttipsbodegasbbc
+    path: '/reporttipslinedeal/:id',
+    name: 'reporttipslinedeal',
+    component: reporttipslinedeal
   },
   {
     path: '/reporttipsbodegasbbcdetail',
@@ -538,6 +542,22 @@ const routes = [
     name: 'tipspayrollnews',
     component: tipspayrollnews
   },
+
+  {
+    path: '/tipsfileUpload',
+    name: 'tipsfileUpload',
+    component: tipsfileUpload
+  },
+
+  {
+    path: '/generalsiesareport',
+    name: 'generalsiesareport',
+    component: generalSiesaReport
+  },
+
+  
+
+  
   
   /**
   * +++++++++++++++++++++ HEALTH TRACKER -- VP2 ---- +++++++++++++++++++++++++++
@@ -555,9 +575,19 @@ const routes = [
     component: employee
   },
   {
-    path: '/detailAbsenteeism',
+    path: '/detailAbsenteeism/:id',
     name: 'detailAbsenteeism',
     component: detailAbsenteeism
+  },
+  {
+    path: '/infoManagment',
+    name: 'infoManagment',
+    component: infoManagment
+  },
+  {
+    path: '/resumeAbs',
+    name: 'resumeAbs',
+    component: resumeAbs
   },
 
 ]

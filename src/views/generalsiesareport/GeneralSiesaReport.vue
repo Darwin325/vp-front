@@ -5,132 +5,22 @@
 
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
-        <div class="content-loader" v-if="loadingH">
+        <div class="content-loader" v-if="loading">
           <div id="loader"></div>
         </div>
         <div class="container">
           <div class="row">
             <div class="col-md-12">
               <h2 class="mb-4 ml-4 text-uppercase">
-                <b>Reportes PUB BBC</b>
+                <b>Reportes</b>
               </h2>
-              <h4>Selecciona la línea de negocio que quieres consultar</h4>
+              <h4>Descarga tus reportes mensuales de cada mes.</h4>
             </div>
-            <div class="col-md-8 mb-4 mt-4">
-              <div class="row">
-                <div class="col-md-6 pt-4">
-                  <b-form-select v-model="selected" :options="options">
-                    <template #first>
-                      <b-form-select-option :value="null" disabled>- Por favor seleccione un punto de venta -</b-form-select-option>
-                    </template>
-                  </b-form-select>
-                </div>
-                <div class="col-md-6">
-                  <div class="input-group text-buscar mt-4 mb-4">
-                    <input 
-                      type="search" 
-                      placeholder="Buscar punto de venta" 
-                      aria-label="Aún no has buscado ningún empleado" 
-                      autocomplete="off" 
-                      class="form-control"
-                      v-model="searchTips"
-                    >
-                    <div class="input-group-prepend">
-                      <span class="icon icon-search1"></span>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-12">
-                  <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatableDP.columns"
-                      :data="datatableDP.data"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
-                      <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
-                            <template>
-                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
-                            </template>
-                        </tr>
-                      </template>
-                    </datatable>
-                  </div>
-                </div>
-              </div>
+            <div class="col-md-6 mb-4 mt-4">
+              <ReportGeneral />
             </div>
-            <div class="col-4 mt-4">
-              <div class="card">
-                <div class="card-header">
-                  <b class="text-center">
-                    <span class="icon icon-money mr-2 text-success"></span> Ganancias del mes 
-                  </b>
-                  <h5 class="text-center">Línea de Negocio PUB BBC - General</h5>
-                </div>
-                <div class="card-body pl-4">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Punto de Venta</b></h6>
-                      <h6>Empleados</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefes de Zona y Supervisores</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Centro de procesos de alimentos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-                  
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefatura de centro de procesos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Servicios generales</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 500.000</h6>
-                    </div>
-                  </div>
-
-                </div>
-
-                <div class="card-footer">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h5><b>Consolidado total</b></h5>
-                    </div>
-                    <div class="col-4 text-right text-success">
-                      <h4>$ 2.500.000</h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="col-6 mt-4">
+              <DailyReportSiesa />
             </div>
           </div>
         <!-- .row -->
@@ -148,23 +38,23 @@
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-//import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
+import ReportGeneral from "@/components/dailyReportSiesa/ReportGeneral.vue";
+import DailyReportSiesa from "@/components/dailyReportSiesa/DailyReportSiesa.vue";
+
+
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
 export default {
-  name: "reporttipspubbbc",
+  name: "generalsiesareport",
   components: {
     MainBarMenuV2,
-    //TemplateLetter,
-    HeadingUser,    
+    HeadingUser,
+    ReportGeneral,
+    DailyReportSiesa
   },
   data() {
     return {
-      selected: null,
-      options: [
-        { value: 2, text: 'AVDA 19' }
-      ],
       text: '',
       serverPath: serverConfig.permisosURL,
       error: {
@@ -177,33 +67,6 @@ export default {
         class: "", //is-invalid
         message: "",
       },
-      datatableDP: {
-        data: [
-          {
-            nombre: 'AVDA 19', propina: '$20.000'
-          }
-        ],
-        total: 18,
-        filter: "",
-        perPage: 9,
-        last_page: 2,
-        page: 1,
-        columns: [
-          {
-            label: "Puntos de venta",
-            field: "nombre",
-            align: "left",
-            headerClass: "text-left",
-          },
-          {
-            label: "Propinas hasta la fecha",
-            field: "propina",
-            align: "right",
-            headerClass: "text-right",
-          }
-        ],
-        rows: [],      
-      },
 
     };
   },
@@ -213,14 +76,15 @@ export default {
   },
 
   beforeMount() {
+    
 
   },
   computed: {    
     ...mapState("modCore", [
       "user", "userData"
     ]),
-    ...mapState("modTipshiftPointSale", [
-      "turnos", "loadingH"
+    ...mapState("modReportTips", [
+      "propinasGeneral", "loading", "listLineDeals"
     ]),
   }, 
   
@@ -229,13 +93,11 @@ export default {
       "actGetSettings",
     ]),
 
-    ...mapActions("modTipshiftPointSale",[
-      "actGetDatatable", "actSavePdvEscenarios"
+    ...mapActions("modReportTips", [
+      "actGetPropinasGeneral", "actSetComponentePropinas", "actGetLineDeals"
     ]),
 
-    selectRow(){
-      this.$router.push({ path:'/reporttipspubbbcdetail'})
-    }
+    
 
   }  
 };
@@ -821,12 +683,6 @@ export default {
     background: #269887;
   }
 
-  .selection-table{
-    /* Neutral / Gray blue light */
-    background: #F5F5F5;
-    border-radius: 8px;
-  }
-
   .titulo-pagina{
     /* Subtítulos */
       font-family: Poppins;
@@ -837,45 +693,6 @@ export default {
       /* identical to box height */
       /* Primary / 1 */
       color: #1C3A4E;
-  }
-
-  .text-buscar{
-    background: #FFFFFF;
-    /* Neutral / Gray 3 */
-    border: 1px solid #DDDDDD;
-    box-sizing: border-box;
-    border-radius: 8px;
-
-    .input-group-prepend{
-      width: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .icon-search1{
-      color: #DADADA;        
-    }
-
-    .icon-search1::before{
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      vertical-align: center;
-    }
-    input{
-      height: 25px;
-      border:0px;
-      margin-left: 0px;
-    }
-
-    ::placeholder{
-      font-family: Open Sans;
-      font-style: normal;
-      font-weight: normal;
-      font-size: 14px;
-      color: #AAAAAA;
-    }
   }
 }
 </style>

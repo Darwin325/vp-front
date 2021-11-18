@@ -5,7 +5,7 @@
 
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
-        <div class="content-loader" v-if="loadingH">
+        <div class="content-loader" v-if="loading">
           <div id="loader"></div>
         </div>
         <div class="container">
@@ -17,85 +17,10 @@
               <h4>Selecciona la línea de negocio que quieres consultar</h4>
             </div>
             <div class="col-md-12 mb-4 mt-4">
-              <div>
-                <b-button variant="outline-success" pill href="reporttipspubbbc" class="ml-3">PUB BBC</b-button>
-                <b-button variant="outline-success" pill href="reporttipsbodegasbbc" class="ml-3">Bodegas BBC</b-button>
-                <b-button variant="outline-success" pill href="reporttipsfriteartoisdetail" class="ml-3">Frites Artois</b-button>
-                <b-button variant="outline-success" pill href="reporttipsvistacoronadetail" class="ml-3">Vista Corona</b-button>
-              </div>
+              <Businessline />
             </div>
             <div class="col-4 mt-4">
-              <div class="card">
-                <div class="card-header">
-                  <b class="text-center">
-                    <span class="icon icon-money mr-2 text-success"></span> Reporte de propina del mes 
-                  </b>
-                  <h5 class="text-center">Todas las Líneas de Negocio</h5>
-                </div>
-                <div class="card-body pl-4">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Punto de Venta</b></h6>
-                      <h6>Empleados</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Centro de procesos de alimentos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefatura de centro de procesos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
-                    </div>
-                  </div>
-                  
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefatura de centro de procesos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Servicios generales</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 1.000.000</h6>
-                    </div>
-                  </div>
-
-                </div>
-
-                <div class="card-footer">
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h5><b>Consolidado total</b></h5>
-                    </div>
-                    <div class="col-4 text-right text-success">
-                      <h4>$ 5.000.000</h4>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <ProfitsMonth />
             </div>
           </div>
         <!-- .row -->
@@ -113,7 +38,8 @@
 //import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-//import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
+import Businessline from "@/components/businessline/businessline.vue";
+import ProfitsMonth from "@/components/profits/ProfitsMonth.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
@@ -121,8 +47,9 @@ export default {
   name: "reporttips",
   components: {
     MainBarMenuV2,
-    //TemplateLetter,
-    HeadingUser,    
+    ProfitsMonth,
+    HeadingUser,
+    Businessline
   },
   data() {
     return {
@@ -147,14 +74,46 @@ export default {
   },
 
   beforeMount() {
+    // setear config component
+      let configTips = {
+        id: null,
+        name: null,
+        title: 'Reporte de propinas del mes',
+        general: 'Todas las Líneas de Negocio' // o fecha
+      };
+      this.actSetComponentePropinas(configTips);
+
+    // Obtener reporte de propinas
+    let data = {
+      data: {},
+      func: 'getTipsGeneral'
+    }
+    this.actGetPropinasGeneral(data).then(() =>{
+        // Dibujar contenido
+    })
+    .catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
+
+    // OBTENER LAS LINEAS DE NEGOCIO
+    this.actGetLineDeals();
 
   },
   computed: {    
     ...mapState("modCore", [
       "user", "userData"
     ]),
-    ...mapState("modTipshiftPointSale", [
-      "turnos", "loadingH"
+    ...mapState("modReportTips", [
+      "propinasGeneral", "loading", "listLineDeals"
     ]),
   }, 
   
@@ -163,8 +122,8 @@ export default {
       "actGetSettings",
     ]),
 
-    ...mapActions("modTipshiftPointSale",[
-      "actGetDatatable", "actSavePdvEscenarios"
+    ...mapActions("modReportTips", [
+      "actGetPropinasGeneral", "actSetComponentePropinas", "actGetLineDeals"
     ]),
 
     

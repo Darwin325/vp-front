@@ -4,135 +4,22 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
 
-      <!-- Tabla de información de trabajador -->
-         
-        <WorkerInfo />
+      <router-link to="/employee" class="mt-4 col-10 p-2 mx-auto d-flex align-items-center container back">
+          <span class="icon-arrow-left2 mr-4"></span>
+          <p class="mb-0 d-none d-lg-block">Conceptos Medicos</p>
+      </router-link>
+
+         <div class="mt-5" v-if="loading" id="loader"></div>
+         <div v-else>
+         <!-- Tabla de información de trabajador -->
+         <WorkerInfo :dataUser="employeeInfo.data.employee" />
          <!-- Botones y filtros de ausentismos -->
-        <div class="col-10 p-2 mx-auto">
-            <h2 class="col-12">Ausentismos</h2>
-            <div class="mt-5 p-0 col-12 d-flex align-items-center justify-content-between">
-               <button @click="newAbs()" class="btn-create new-responsive">Agregar nuevo ausentismo <span>+</span></button>
-                <button class="regular text-left" @click="getHistory()">
-                    <img class="centerImg1 mr-3" src="@/assets/images/icons/eye.svg" width="20px">Ver historial de modificaciones
-                </button>
-                <b-button v-b-toggle.filtro class="buttonColapse d-flex align-items-center float-right">
-                    <div class="textButtonColapse m-3 d-flex align-items-center justify-content-between">
-                        <p class="m-0 pr-2">Filtro</p>
-                        <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
-                    </div>
-                </b-button>
-            </div>
 
-             <!-- Tabla de ausentismos -->
-            <div class="mt-4 px-3 table-responsive tableAbs">
-                    <datatable
-                    :columns="datatableAbs.columns"
-                    :data="datatableAbs.rows"
-                    :per-page="datatableAbs.perPage"
-                    :page="datatableAbs.page"
-                    class="col-12 mt-2"
-                    >
-                    <template slot-scope="{ row, columns }">
-                        <tr @click="editTraining(row.id)">
-                        <template>
-                            <datatable-cell v-for="(column, j) in columns"
-                            :key="j"
-                            :column="column"
-                            :row="row">
-                            </datatable-cell>
-                        </template>
-                        </tr>
-                    </template>
-                    </datatable>
-                    <!-- <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                        <Pagination :data="trainingInfo" :limit="10" @pagination-change-page="loadRows"></Pagination>
-                    </div> -->
-                </div>
+        <Absenteeism :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time"/>
 
-                 <!-- Modal Nuevo ausentismos -->
-
-                <b-modal id="modal-new-abs" hide-footer centered size='lg'>
-                    <div class="modal-abs">
-                        <h1>Registro de Ausentismo</h1>
-                        <div v-if="loading2" class="col-12">
-                            <div class="mt-5" v-if="loading2" id="loader2"></div>
-                        </div>
-                        <div v-else>
-                            <div class="px-3 table-responsive table-views">
-                                <datatable
-                                :columns="datatableEmployeeModal.columns"
-                                :data="datatableEmployeeModal.rows"
-                                class="col-12"
-                                >
-                                <template slot-scope="{ row, columns }">
-                                    <tr>
-                                    <template>
-                                        <datatable-cell v-for="(column, j) in columns"
-                                        :key="j"
-                                        :column="column"
-                                        :row="row">
-                                        </datatable-cell>
-                                    </template>
-                                    </tr>
-                                </template>
-                                </datatable>
-                            </div>
-                            <b-tabs v-model="tabIndex" content-class="mt-5" align="center">
-                                <b-tab title="Caracterización" active>
-                                    <div class="col-8 mx-auto d-flex flex-column">
-                                        <!-- Buscar tipo de aucensia -->
-                                        <v-select class="mt-3 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs">
-                                            <template slot="no-options">
-                                            Busca algún tipo de ausentismo...
-                                            </template>
-                                        </v-select>
-                                        <!-- Si es ausencia por incapacidad... clasificación del riesgo o peligro -->
-                                        <v-select v-if="typeAbsence.options" class="mt-3 col-12 p-0" label="name" :options="riskClassification" v-model="riskClassificationSelected" @search="filterRiskClassification">
-                                            <template slot="no-options">
-                                            Busca alguna clasificación del riesgo o peligro...
-                                            </template>
-                                        </v-select>
-                                        <!-- Si es ausencia por incapacidad... grupo de diagnosticos -->
-                                        <v-select v-if="typeAbsence.options" class="mt-3 col-12 p-0" label="code_name" :options="groupsDiagnostics" v-model="groupDiagnostic" @search="filterGroupsDiagnostics" @input="filterDiagnosticsByGroup">
-                                            <template slot="no-options">
-                                            Busca algún grupo de Diagnosticos...
-                                            </template>
-                                        </v-select>
-                                        <!-- Diagnosticos filtrados por grupo -->
-                                        <v-select v-if="groupDiagnostic.id" class="mt-3 col-12 p-0" label="code_name" :options="diagnostics" v-model="diagnosticSelected" @search="filterGroupsDiagnostics">
-                                            <template slot="no-options">
-                                            Busca algún diagnostico...
-                                            </template>
-                                        </v-select>
-
-                                        <b-form-select class="mt-3" v-model="selectedOrigin" :options="optionsOrigin"></b-form-select> 
-
-                                        <b-form-select class="mt-3" v-model="selectedIssuer" :options="optionsIssuer"></b-form-select> 
-
-                                        <button :disabled="riskClassificationSelected == '' || typeAbsence == '' || groupDiagnostic == '' || diagnosticSelected == ''" class="my-5 mx-auto px-4 col-3 btn btn-success" @click="tabIndex = 1">Siguiente</button>
-
-                                    </div>
-                                </b-tab>
-                                <b-tab :disabled="typeAbsence == '' || groupDiagnostic == '' || diagnosticSelected == ''" title="Detalle"><p>Detalle</p>
-                                    <div class="col-8 mx-auto d-flex flex-column">
-                                        <!-- Buscar tipo de aucensia -->
-                                        <!-- Si es ausencia por incapacidad... grupo de diagnosticos -->
-                                        <input class="mt-3" type="month">
-                                        
-                                        <input class="mt-3" type="number" name="" id="">
-                                        <!-- Dia de ausencia en el trabajo -->
-                                        <input class="mt-3" type="number" name="" id="">
-                                        <button :disabled="typeAbsence == '' || groupDiagnostic == '' || diagnosticSelected == ''" class="my-5 mx-auto px-4 col-3 btn btn-success" @click="tabIndex = 1">Siguiente</button>
-
-                                    </div>
-                                </b-tab>
-                                <b-tab title="Descripción">Descripción</b-tab>
-                            </b-tabs>
-                        </div>
-                    </div>
-                </b-modal>
-        </div>
-  </div>
+        <Stadistics :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" justStadistics="false"/>
+         </div>
+    </div>
   </div>
 </template>
 
@@ -141,32 +28,20 @@ import { mapState,mapActions } from "vuex";
 import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
 import WorkerInfo from "../../components/healthTracker/workerInfo.vue";
+import Absenteeism from "../../components/healthTracker/absenteeism.vue"
+import Stadistics from "../../components/healthTracker/stadistics.vue"
 export default {
     name: "detailAbsenteeism",
     components: {
     MainBarMenuV2,
     HeadingUser,
-    WorkerInfo
+    WorkerInfo,
+    Absenteeism,
+    Stadistics
   },
   data() {
       return {
-          selectedOrigin:'',
-          selectedIssuer:'',
-          groupDiagnostic:'',
-          typeAbsence:'',
-          diagnosticSelected:'',
-          riskClassificationSelected:'',
-          datatableEmployeeModal: {
-              columns:[],
-              rows:[]
-          },
-          datatableAbs: {
-                total: 18,
-                perPage: 20,
-                columns: [],
-                rows: [],
-          },
-          tabIndex:1,
+          
       }
   },
   computed: {
@@ -176,148 +51,33 @@ export default {
         "error",
         "message",
         "employeeInfo",
-        "typesAbsenteeism",
-        "groupsDiagnostics",
-        "diagnostics",
-        "riskClassification"
+        "detailAbs",
       ]),
   },
   beforeMount() {
-        this.loadRows()
+      let data = {
+          id:this.$route.params.id
+      }
+      this.actGetDetailAbsenteeism(data)
+      this.actGetEmployeeInfo(this.$route.params.id)
+      this.actPreviousUser(this.$route.params.id)
     },
-    methods: {
-        ...mapActions("modOhAnalyst", [
+  methods: {
+    ...mapActions("modOhAnalyst", [
         'actGetEmployeeInfo',
-        'actGetTypesAbsenteeism', 
-        'actGetGroupsDiagnostics',
-        'actGetDiagnostics',
-        'actGetRiskClassification' 
-        ]),
-        loadRows(){
-           this.datatableAbs.columns = [
-                    {
-                        label: "Fecha inicio",
-                        field: "startDate",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Fecha final",
-                        field: "endDate",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Días",
-                        field: "days",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Tipo",
-                        field: "type ",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Origen de la incapacidad",
-                        field: "originIncapacity",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Emisor",
-                        field: "emisor",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "DX",
-                        field: "dx",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Certificado",
-                        field: "certificate",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    
-           ]
-           this.datatableAbs.rows.push({
-               startDate:'12/02/21',
-               endDate:'12/02/28',
-               days:15,
-               type:'Vacaciones',
-               originIncapacity:'Inicial',
-               emisor:'ARL',
-               dx:15223,
-               certificate:'Pendiente'
-           })
-        },
-        newAbs(){
-            this.$root.$emit('bv::show::modal','modal-new-abs')
-            this.datatableEmployeeModal.columns = [
-                    {
-                        label: "Nombre",
-                        field: "name",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Área",
-                        field: "area",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Cargo",
-                        field: "charge",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Fecha de ingreso",
-                        field: "startDate",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    
-           ]
-           this.datatableEmployeeModal.rows=[]
-           this.datatableEmployeeModal.rows.push({
-               name:'Roberto',
-               area:'Area Especializada',
-               charge:'Mesero',
-               startDate:'12/02/21'
-           })
-           this.actGetTypesAbsenteeism() 
-        },
-    filterTypesAbs(search,loading){
-        loading(true)
-        this.actGetTypesAbsenteeism(search).then(()=> loading(false))
-    },
-    filterGroupsDiagnostics(search,loading){
-        loading(true)
-        this.actGetGroupsDiagnostics(search).then(()=> loading(false))
-    },
-    filterRiskClassification(search,loading){
-        loading(true)
-        this.actGetRiskClassification(search).then(()=> loading(false))
-    },
-    filterDiagnosticsByGroup(){
-        let search = {
-            group:this.groupDiagnostic.id
-        }
-        this.actGetDiagnostics(search)
+        'actGetDetailAbsenteeism',
+        'actPreviousUser'
+        ])
+       
     }
-    },
 }
 </script>
 
 <style lang="scss">
 #detailAbsenteeism{
+    .back{
+    color: #269887;
+    }
     .custom-select{
         padding: 10px 10px;
         font-size: 15px;

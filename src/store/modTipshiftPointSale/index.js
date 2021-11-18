@@ -6,19 +6,12 @@ export default {
     errorMsj: '',
     categories: [],
     loadingH: false,
-    turnos: [],
-    colaboradores: [],
-    novedades: [],
+    loadingSave: false,
+    pointSaleIndex: [],
   },
   getters: {
     getAllTurnos: (state) =>{
       return state.turnos;
-    },
-    getAllColaboradores: (state) =>{
-      return state.colaboradores;
-    },
-    getAllNovedades: (state) =>{
-      return state.novedades;
     }
   },
   mutations: {
@@ -26,18 +19,20 @@ export default {
       state.tipshift = [];
       state.tipshift = turnos;
     },
-    setColaboradores: (state, colaboradores) => {
-      state.colaboradores = [];
-      state.colaboradores = colaboradores;
-    },
-    setNovedades: (state, novedades) => {
-      state.novedades = [];
-      state.novedades = novedades;
-    },
     setLoading: (state, loadingH) => {
       state.loadingH = loadingH;
     },
+    setLoadingSave: (state, loadingSave) => {
+      state.loadingSave = loadingSave;
+    },
+
     
+
+    setPointSaleIndex: (state, pointSaleIndex) => {
+      state.pointSaleIndex = [];
+      state.pointSaleIndex = pointSaleIndex;
+    },
+
   },
   actions: {    
      //Trae listado de las personas
@@ -56,19 +51,19 @@ export default {
         return response;
     },
 
-    //Traer los colaboradores y las novedades
-    actGetColaboradoresNovedades: async ({
+    // Obtener carga de la página
+    actGetIndex: async ({
       commit
-    }, data) => {
+    }) => {
         commit('setLoading', true);
-        let response = await ApiPermisos.getReportColaboradoresNovedades(data);
+        let response = await ApiPermisos.actGetIndex();
         if (response.error) {
             return response.error;
         }
         else{
           commit('setLoading', false);
-          commit('setColaboradores', response.data.colaboradores);
-          commit('setNovedades', response.data.novedades);
+          commit('setPointSaleIndex',response);
+          
         }
         return response;
     },
@@ -77,16 +72,12 @@ export default {
     actSavePdvEscenarios: async ({
       commit
     }, data) => {
-        //commit('setLoadingModal', true);
+        commit('setLoadingSave', true);
         let response = await ApiPermisos.saveReportPdvEscenarios(data);
         if (response.error) {
             return response.error;
         }
-        else{
-          //commit('setLoadingModal', false);
-          commit('setColaboradores', response.data.colaboradores);
-          commit('setNovedades', response.data.novedades);
-        }
+        commit('setLoadingSave', false);
         return response;
     },
     

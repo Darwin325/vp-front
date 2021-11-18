@@ -1,5 +1,5 @@
 <template>  
-  <div id="main-menu-bar" class="text-center">
+  <div id="main-menu-bar" class="text-center" v-if="user.core_role_id > 0 && user.core_role_id < 13">
     <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
       <!--span class="icon-logovp"></span-->
       <img src="@/assets/images/icons/logovp.svg" width="100%" />
@@ -56,6 +56,11 @@
           <span class="icon icon-layout-edit"></span>
           <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
         </router-link>
+      </div>
+      <div>
+        <a class="menu-button" href="https://anheuserbuschinbev.sharepoint.com/sites/PeopleparaPeople" target="blanck">
+          <img class="p-0 mx-auto" src="@/assets/images/icons/Group.svg" width="80%">
+        </a>
       </div>
       <!--div v-if="user.core_role_id == '1'">
         <router-link to="/rightpetition" class="menu-button">

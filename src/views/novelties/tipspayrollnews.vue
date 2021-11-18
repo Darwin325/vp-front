@@ -1,19 +1,19 @@
 <template>
-  <div id="page-request" class="d-flex">
+  <div id="page-tips-shift" class="d-flex">
     <!--<MainBarMenuV2 />-->
     <div class="layout-content container-fluid">
 
       <!--<HeadingUser />-->
-      <div class="page-request py-3 tab-filtros">
-        <div class="content-loader" v-if="loadingH">
-          <div id="loader"></div>
+      <div class="page-tips-shift py-3 tab-filtros">
+        <div class="content-loader" v-if="loadingNovelties">
+          <div class="loader-novelty"></div>
+        </div>
+        <div class="content-loader" v-if="loadingNoveltiesDetail">
+          <div class="loader-novelty"></div>
         </div>
         <div class="container">
           <div class="row">
             <div class="col-md-6">
-              <!-- <h2 class="title-4 mb-4 ml-4">
-                <b>Nodedades de nómina</b>   
-              </h2> -->
             </div>
             <div class="col-md-6 text-right">
                 <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
@@ -34,47 +34,53 @@
                 <b-card-body class="card bg-light mb-3">
                 <div class="row">
                   <div class="col-md-4">
-                    <h5 class="td1">Estado de novedad</h5>
+                    <h5 class="td1 ml-4">Estado de novedad</h5>
                     <b-form-checkbox
-                      id="checkbox-2"
-                      v-model="estado"
-                      name="checkbox-2"
-                      value="abierto"
-                      @change="getFilterEstado"
+                      id="checkbox-1"
+                      class="ml-4"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="1"
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     Pendiente
                     </b-form-checkbox>
                     <b-form-checkbox
-                      id="checkbox-1"
-                      v-model="estado"
-                      name="checkbox-1"
-                      value="cerrado"
-                      @change="getFilterEstado"
+                      id="checkbox-2"
+                      class="ml-4"
+                      v-model="status"
+                      name="checkbox-2"
+                      value="2"
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
                     Cerrado
                     </b-form-checkbox>
+                    <b-form-checkbox
+                      id="checkbox-3"
+                      class="ml-4"
+                      v-model="status"
+                      name="checkbox-3"
+                      value="3"
+                    >
+                    <span class="icon icon-cancel-circle mt-1 mr-1"> </span>
+                    Rechazado
+                    </b-form-checkbox>
                   </div>
-                  <div class="col-md-4">
-                    <h5 class="td1">Punto de venta</h5>
-                    <vue-bootstrap-typeahead
-                        class="typehead typehead-n-border typehead-relative"
-                        placeholder="Busca un punto de venta"
-                        v-model="employeeSearch"
-                        :data="listEmployeesCoordinator"
-                        @hit="selectedEmployee($event)"
-                        ref="employeeAutocomplete"
-                      />
+                  <div class="col-md-5">
+                    <h5 class="td1">Buscar</h5>
+                    <input 
+                      type="search" 
+                      aria-label="Aún no has buscado ningún punto de venta" 
+                      autocomplete="off" 
+                      class="form-control"
+                      v-model="pro_point_sale_id"
+                    >
                   </div>
-                  <div class="col-md-4">
-                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success">
+                  <div class="col-md-3">
+                    <b-button  @click="getFilterDp" class="text-center mb-4 mt-4" size="lg" variant="success">
                       Aplicar filtro
                     </b-button>
                     <br>
-                    <!--<b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none">
-                      Limpiar filtro <span class="icon icon-bin"></span>
-                    </b-button>-->
                   </div>
                 </div>
                 </b-card-body>
@@ -86,17 +92,23 @@
               <div class="ml-4 mt-2 mb-1 mr-1">
                 <datatable
                   :columns="datatable.columns"
-                  :data="datatable.data"
+                  :data="novelties.data.data"
+                  :per-page="datatable.perPage"
+                  :page="datatable.page"
                   class="table table-hover table-borderless rounded-circle"
                 >
                   <template scope="{ row, columns }">
-                    <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
+                    <tr :class="[(row.selected)?'selection-table':'']" @dblclick="selectRow(row)">
                         <template>
                             <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
                         </template>
                     </tr>
                   </template>
                 </datatable>
+                <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                    <Pagination :data="novelties.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                </div>
+
               </div>
             </div>
           </div>
@@ -105,51 +117,86 @@
         <!-- modal -->
         <b-modal id="modal-scoped" size="xl" centered>
               <template>
-                <div class="col-12 text-center mb-4">
-                  <h4><b>Detalle de la Novedad</b></h4>
-                  <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="detalledatatable.columns"
-                      :data="detalledatatable.data"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
-                      <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
-                            <template>
-                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
-                            </template>
-                        </tr>
-                      </template>
-                    </datatable>
-                  </div>
+                <div v-if="this.novedad_selected != null" class="title-detail mb-4">Detalle de la Novedad ( {{ this.novedad_selected.pro_point_sale }} -  {{ this.novedad_selected.fecha }})</div>
+                
+                <div class="ml-4 mt-4 mb-1 mr-4 display compact">
+                  <datatable
+                    :columns="detalledatatable.columns"
+                    :data="this.detailnoveltiesDatatable"
+                    :per-page="detalledatatable.perPage"
+                    :page="detalledatatable.page"
+                    class="table table-hover table-borderless rounded-circle mt-4"
+                    id="detalle"
+                  >
+                    <template scope="{ row, columns }">
+                      <tr :class="[(row.selected)?'selection-table':'']" @click="selectRowDetail(row)">
+                          <template>
+                              <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
+                          </template>
+                      </tr>
+                    </template>
+                  </datatable>
                 </div>
                 <div class="col-md-12 mt-2">
-                  <div class="text-left ml-4 text-novedad-descripcion">
+                  <div class="text-left ml-2 mr-4 text-novedad-descripcion">
                     <b>Acerca de esta novedad</b>
                   </div>
                   <b-form-group
-                    label="Descripción de la novedad"
                     label-for="textarea"
-                    class="mb-0 label-textarea"
+                    class="mr-4 label-textarea"
                   >
                     <b-form-textarea
                       id="textarea"
                       v-model="descripcion"
                       class="ml-4 textarea-novedad"
                       rows="5"
+                      :disabled="(novedad_selected.status != 1) ? true: false"
                     ></b-form-textarea>
                   </b-form-group>
                 </div>
               </template>
               
-              <template #modal-footer="{ ok }" class="text-center">
-                <div class="col-12 text-center">
-                  <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
-                    Confirmar novedad
-                  </b-button>
+              <template #modal-footer="{ }" class="text-center">
+                <div class="col-12 text-center" v-if="novedad_selected.status == 1">
+                  <b-overlay 
+                    :show="loadingNoveltiesDetailModal" rounded opacity="0.6"
+                    spinner-variant="primary" class="d-inline-block mr-4"
+                  >
+                    <b-button pill class="text-center" :disabled="loadingNoveltiesDetailModal" size="lg" variant="success" @click="confirmar()">
+                      Confirmar novedad
+                    </b-button>
+                  </b-overlay>
+
+                  <b-overlay 
+                    :show="loadingNoveltiesDetailModal" rounded opacity="0.6"
+                    spinner-variant="primary" class="d-inline-block ml-4"
+                  >
+                    <b-button pill class="text-center" :disabled="loadingNoveltiesDetailModal" size="lg" variant="outline-danger" @click="rechazar()">
+                      Rechazar novedad
+                    </b-button>
+                  </b-overlay>
                 </div>
+                <div></div>
               </template>
-            </b-modal>
+        </b-modal>
+
+        <b-modal id="modal-confirm" size="ls" centered @hidden="resetnovedades">
+          <template>
+            <div class="col-12 text-center mb-4">
+              <h1 style="font-size:100px; color:#0C9E42"><span class="icon icon-checkmark"></span></h1>
+              <b v-if="success.message != ''">{{success.message}}</b>
+            </div>
+          </template>
+          
+          <template #modal-footer="{ }" class="text-center">
+            <div class="col-12 text-center">
+              <b-button pill class="text-center" size="lg" variant="success" @click="entendido()">
+                Entendido
+              </b-button>
+            </div>
+          </template>
+        </b-modal>
+
         </div>
       <!-- .layout-content -->
       </div>
@@ -160,65 +207,34 @@
 </template>
 
 <script>
-//import TemplateLetter from "./TemplateLetter.vue";
-//import HeadingUser from "@/components/user/HeadingUser.vue";
-//import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
-import SelectRowAprobar from "@/components/datatables/SelectRowAprobar.vue";
-import { mapActions, mapState } from "vuex";
+import EstadoNovedades from "@/components/datatables/EstadoNovedades.vue";
+import { mapActions, mapState, mapGetters } from "vuex";
 import serverConfig from "../../services/config";
+import Pagination from "laravel-vue-pagination";
 
 export default {
-  name: "tipsreporthistory",
+  name: "tipspayrollnews",
   components: {
-
+    Pagination
   },
   data() {
     return {
       employeeSearch: "",
-      listEmployeesCoordinator: [],
       selectedEmployees: [],
       descripcion : '',
-
+      status: null,
+      pro_point_sale_id: null,
+      filter: null,
+      novedad_selected: {
+        status:null
+      },
       // Modal
       modal_title: '¡Tu reporte se ha realizado exitosamente!',
       modal_msg: 'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona',
       modal_class: 'icon icon-success text-success',
 
-      fechaIni:'',
-      fechaFin:'',
-      estado:null,
-      pagina: null,
-
       // Listado de novedades
       datatable: {
-        data: [
-          {
-            pdv: 'BBC - Pub Cedritos', tiponovedad: 'Reemplazo', estado: false
-          },
-          {
-            pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
-          },
-          {
-            pdv: 'BBC - Pub Belaire', tiponovedad: 'Reemplazo', estado: true
-          },
-          {
-            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
-          },
-          {
-            pdv: 'BBC - Pub Colina', tiponovedad: 'Reemplazo', estado: true
-          },
-          {
-            pdv: 'BBC - Pub Colina', tiponovedad: 'Rotativo', estado: true
-          },
-          {
-            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Rotativo', estado: true
-          },
-          {
-            pdv: 'BBC - Pub Calle 85', tiponovedad: 'Reemplazo', estado: true
-          }
-          
-        ],
         total: 18,
         filter: "",
         perPage: 9,
@@ -226,23 +242,35 @@ export default {
         page: 1,
         columns: [
           {
-            label: "Puntos de venta",
-            field: "pdv",
+            label: "Fecha",
+            field: "fecha",
             align: "left",
             headerClass: "text-left",
           },
           {
+            label: "Punto de venta",
+            field: "pro_point_sale",
+            align: "left",
+            headerClass: "text-left",
+          },
+          {
+            label: "Nombre y Apellidos",
+            field: "full_name",
+            align: "left",
+            headerClass: "text-left"
+          },
+          {
             label: "Tipo novedad",
-            field: "tiponovedad",
+            field: "tipo_novedad",
             align: "right",
             headerClass: "text-right"
           },
           {
             label: "Estado novedad",
-            field: "estado",
+            field: "status",
             align: "right",
             headerClass: "text-right",
-            component: EstadoNovedad
+            component: EstadoNovedades
           }
         ],
         rows: [],      
@@ -250,25 +278,6 @@ export default {
 
       // detalle 
       detalledatatable: {
-        data: [
-          {
-            nombre: 'Luis fernando Díaz Ortis - 1142012', 
-            novedad: 'Reemplazo', 
-            pdvorigen: 'Andino', 
-            pdvreemplazo: 'Rosales',
-            cargoorigen: 'Mesero',
-            cargoreemplazo: 'Manager'
-          },
-          {
-            nombre: 'Cristian León - 2222055', 
-            novedad: 'Reemplazo', 
-            pdvorigen: 'Andino', 
-            pdvreemplazo: 'Rosales',
-            cargoorigen: 'Servicios generales',
-            cargoreemplazo: 'Chef'
-          }
-          
-        ],
         total: 18,
         filter: "",
         perPage: 9,
@@ -276,44 +285,38 @@ export default {
         page: 1,
         columns: [
           {
-            label: "Aprobar",
-            align: "left",
-            headerClass: "text-left",
-            component: SelectRowAprobar, 
-          },
-          {
             label: "Nombre y Apellidos",
-            field: "nombre",
+            field: "full_name",
             align: "left",
             headerClass: "text-left"
           },
           {
             label: "Novedad",
-            field: "novedad",
+            field: "tipo_novedad",
             align: "left",
             headerClass: "text-left"
           },
           {
             label: "PDV origen",
-            field: "pdvorigen",
+            field: "pdv_origen",
             align: "left",
             headerClass: "text-left"
           },
           {
             label: "PDV remplazo",
-            field: "pdvreemplazo",
+            field: "pdv_reemplazo",
             align: "left",
             headerClass: "text-left"
           },
           {
             label: "Cargo origen",
-            field: "cargoorigen",
+            field: "cargo_origen",
             align: "left",
             headerClass: "text-left"
           },
           {
             label: "Cargo reemplazo",
-            field: "cargoreemplazo",
+            field: "cargo_reemplazo",
             align: "left",
             headerClass: "text-left"
           }
@@ -323,7 +326,7 @@ export default {
       },
 
       selected: [], // Must be an array reference!
-      checked: false, 
+      checked: null, 
       text: '',
       serverPath: serverConfig.permisosURL,
       error: {
@@ -340,37 +343,11 @@ export default {
   },
 
   watch: {
-    pagina: function(pagina){
-      let data = [];
-      data = {
-        'range_init': this.fechaIni,
-        'range_end': this.fechaFin,
-        'status': this.estado,
-        'page': pagina,
-        'filter': this.datatable.filter
-      };
-      
-      this.actGetTurnos(data).then((response) =>{
-        this.actualizarTabla(response);
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      });
-    }
+    
   },
 
   beforeMount() {
-    // Obtener el listado de turnos
-    let data = {
-      "fecha_inicio": this.fechaIni,
-      "fecha_fin": this.fechaFin,
-      "estado": this.estado
-    }
-    this.actGetTurnos(data).then((response) =>{
-      this.actualizarTabla(response);
-    });
+    this.obtenerNovedades();
   },
   computed: {    
     ...mapState("modCore", [
@@ -378,6 +355,16 @@ export default {
     ]),
     ...mapState("modTipshiftReportHistory", [
       "turnos", "loadingH"
+    ]),
+
+    ...mapState("modNovelties",[
+      "loadingNovelties", "novelties", "detailnovelties", 
+      "loadingNoveltiesDetail", "detailnoveltiesDatatable",
+      "loadingNoveltiesDetailModal"
+    ]),
+
+     ...mapGetters('modNovelties',[
+      "getAllDetailNoveltiesDatatable"
     ]),
   }, 
   
@@ -390,59 +377,109 @@ export default {
       "actGetTurnos"
     ]),
 
-    verRegistro(row){
-      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
+    ...mapActions("modNovelties",[
+      "actGetNovelties", "actGetDetailNovelties", "toggleDetail", "confirmNoveltie"
+    ]),
+
+    resetnovedades(){
+      this.obtenerNovedades();
     },
 
-    selectRow(row){
-      console.log(row);
-      this.$bvModal.show('modal-scoped');
-    },
-
-    selectedEmployee(event) {
-      console.log(event);
-      /*if (!this.selectedEmployees.find((employee) => employee.name === event)) {
-        const employee = this.employeesCoordinator.find(
-          (employee) => employee.name === event
-        );
-        this.selectedEmployees.push(employee);
-      }
-      this.employeeSearch = "";
-      this.$refs.employeeAutocomplete.inputValue = "";*/
-    },
-
-    actualizarTabla(response){
-      this.datatable.rows = response.data.data;
-      this.datatable.last_page = response.data.last_page;
-      this.datatable.per_page = response.data.per_page;
-      this.datatable.total = response.data.total;
-    },
-
-    getFilterAdv(page = 1){
-      let data = [];
-      data = {
-        'type': this.oneDay,
-        'fecha_inicio': this.fechaIni,
-        'fecha_fin': this.fechaFin,
-        'estado': this.estado,
-        'page': page,
-        'filter': this.datatable.filter
+    obtenerNovedades(){
+      // Obtener las novedades
+      let dataNov = {
+        status : this.status,
+        pro_point_sale_id : this.pro_point_sale_id
       };
-
-      console.log(page, data);
-      
-      this.actGetTurnos(data).then((response) =>{
-        this.datatable.rows = response.data.data;
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      this.actGetNovelties(dataNov).then(() =>{
+        this.datatable.rows = this.novelties.data.data;
       });
     },
 
-    getFilterEstado(a,b){
-      console.log(a,b);
+    selectRow(row){
+      // Buscar contenido
+      this.novedad_selected = row;
+      let data = {
+        id_novedad : this.novedad_selected.id,
+        status : null
+      };
+      this.actGetDetailNovelties(data).then(() =>{
+        // Inicializar el campo de descripcion
+        this.descripcion = this.detailnovelties.data.description;
+        // Llenar la tabla
+        this.detalledatatable.rows = this.detailnovelties.data;
+
+        this.$bvModal.show('modal-scoped');
+      });
+    },
+
+    selectRowDetail(row){
+      // Seleccionar registro
+      this.toggleDetail(row).then(() =>{
+      });
+
+    },
+
+    getFilterDp(page = 1){
+      // Obtener las novedades
+      let dataNov = {
+        status : this.status,
+        pro_point_sale_id : this.pro_point_sale_id,
+        page: page,
+        filter: this.filter
+      };
+      this.actGetNovelties(dataNov).then(() =>{
+        this.datatable.rows = this.novelties.data.data;
+      });
+    },
+
+    getFilterDpDetail(page){
+      // Buscar contenido
+      let data = {
+        id_novedad : this.novedad_selected.id,
+        status : null,
+        page: page,
+      };
+      this.actGetDetailNovelties(data).then(() =>{
+        // Inicializar el campo de descripcion
+        this.descripcion = this.detailnovelties.data[0].description;
+        // Llenar la tabla
+        this.detalledatatable.rows = this.detailnovelties.data;
+      });
+      this.$bvModal.show('modal-scoped');
+    },
+
+    entendido(){
+      this.$bvModal.hide('modal-confirm');
+    },
+
+    confirmar(){
+      // CONFIRMAR DATOS
+      console.log(this.novedad_selected);
+      let data = {
+        id: this.novedad_selected.id,
+        status: 2
+      };
+      this.confirmNoveltie(data).then((res) =>{
+        console.log(res.message);
+        this.$bvModal.hide('modal-scoped');
+        this.$bvModal.show('modal-confirm');
+        this.success.message = res.message;
+      });
+    },
+
+    rechazar(){
+      // CONFIRMAR DATOS
+      let data = {
+        id: this.novedad_selected.id,
+        status: 3
+      };
+      this.confirmNoveltie(data).then((res) =>{
+        console.log(res.message);
+        this.$bvModal.hide('modal-scoped');
+        this.$bvModal.show('modal-confirm');
+        this.success.message = res.message;
+      });
     },
 
   }  
@@ -678,34 +715,6 @@ export default {
   .style-filter .vs__open-indicator {
     fill: #394066;
   }
-
-  /* Center the loader */
-  #loader {
-    position: relative;
-    z-index: 1072;
-    left: 50%;
-    top: 50%;
-    z-index: 1;    
-    
-    margin: -75px 0 0 -75px;
-    border: 16px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 16px solid #3498db;
-    width: 120px;
-    height: 120px;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
-  }
-
-  .content-loader{
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    z-index: 1071;
-    background-color: #fff;
-    opacity: 0.9;
-  }
-
 
   @-webkit-keyframes spin {
     0% { -webkit-transform: rotate(0deg); }
@@ -1416,4 +1425,112 @@ export default {
 
   
 }
+
+/* Center the loader */
+  .loader-novelty {
+    position: relative;
+    z-index: 1072;
+    left: 30%;
+    top: 30%;
+    z-index: 1;    
+    
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .content-loader{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1071;
+    background-color: #fff;
+    opacity: 0.9;
+  }
+
+  .title-detail{
+    /* Subtítulos */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+    /* identical to box height */
+
+    text-align: center;
+
+    /* Primary / 1 */
+
+    color: #1C3A4E;
+  }
+
+  #detalle{
+    table {
+      //border-collapse: collapse;
+      border-radius: 8px !important;
+    }
+
+    thead > tr{
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0px;
+        /* Alert / Info Bg */
+        background: #EEF2FA;
+        flex: none;
+        order: 0;
+        align-self: stretch;
+        flex-grow: 0;
+        margin: 0px 0px;
+
+        /* Body Tablas - Párrafo mediano */
+        font-family: Open Sans;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 12px;
+        line-height: 19px;
+        /* Neutral / Black */
+        color: #000000;
+    }
+
+    tbody > tr{
+      /* Body Tablas - Párrafo mediano */
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 10px;
+      line-height: 19px;
+      /* Neutral / Gray 1 */
+      color: #454545;
+    }
+
+    table > input {
+      border: 1px solid #AAAAAA;
+      box-sizing: border-box;
+      border-radius: 2px;
+      background: #269887;
+    }
+
+    .selection-table{
+      /* Neutral / Gray blue light */
+      background: #F5F5F5;
+      border-radius: 8px;
+    }
+  }
+
+  .icon-circle-check {
+    color: #779b49;
+  }
+
+  .icon-circle-clock {
+    color: #e48d3d;
+  }
+
+  .icon-cancel-circle {
+    color: #e4433d;
+  }
 </style>
