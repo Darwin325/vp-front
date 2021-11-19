@@ -1,6 +1,6 @@
 <template>
 <div id="stadistics">
-            <div class="col-10 p-2 mx-auto">
+            <div class="col-12 p-2 mx-auto">
                     <div class="my-5">
                         <h2 class="col-12">Resumen de Ausentismos</h2>
                         <div v-if="!justStadistics" class="cards my-5 d-flex">

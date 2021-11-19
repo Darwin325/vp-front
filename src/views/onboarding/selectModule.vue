@@ -7,20 +7,20 @@
           <div v-if="loadingOn" id="loader"></div>
           <div v-else class="cont-carousel">
             <div class="d-flex mt-5">
-              <router-link to="/solicitudes" class="card shadow p-3 m-3 d-block" @click="actModule('Virtual Partner 1.0')">
+              <button  class="card shadow p-3 m-3 d-block" @click="changeModule(1)">
                 <div class="d-flex col-12 p-0 align-items-center m-1">
                   <img src="@/assets/images/icons/flight.svg" width="10%" class="mr-2"/>
                   <h3 class="p-0">Virtual Partner 1.0</h3>
                 </div>
                 <p class="col-12 p-0">Derechos de petición y Permisos sindicales.</p>
-              </router-link>
-              <router-link to="/employee" class="card shadow p-3 m-3 d-block" @click="actModule('Health Tracker')">
+              </button>
+              <button class="card shadow p-3 m-3 d-block" @click="changeModule(2)">
                 <div class="d-flex col-12 p-0 align-items-center m-1">
                   <img src="@/assets/images/icons/stethoscope.svg" width="10%" class="mr-2"/>
                   <h3 class="p-0">Health Tracker</h3>
                 </div>
                 <p class="col-12 p-0">Controla y consulta procesos de salud.</p>
-              </router-link>
+              </button>
             </div>
             <b-carousel
               id="carousel-1"
@@ -137,6 +137,15 @@ export default {
     onSlideEnd() {
       this.sliding = false
     },
+    changeModule(x){
+      if(x ==  1){
+        this.actModule('Virtual Partner 1.0')
+        this.$router.push({ path: "/solicitudes" }); 
+      }else if (x ==  2){
+        this.actModule('Health Tracker')
+        this.$router.push({ path: "/employee" }); 
+      }
+    }
   },
 };
 </script>

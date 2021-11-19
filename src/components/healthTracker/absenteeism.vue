@@ -1,6 +1,6 @@
 <template>
 <div id="absenteeism">
-  <div class="col-10 p-2 mx-auto">
+  <div class="p-2">
             <h2 class="col-12">Ausentismos</h2>
             <div class="mt-5 p-0 col-12 d-flex align-items-center justify-content-between">
                <button v-if="user.core_role_id==18" @click="newAbs()" class="btn-create new-responsive">Agregar nuevo ausentismo <span>+</span></button>

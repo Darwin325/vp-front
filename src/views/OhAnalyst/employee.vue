@@ -16,7 +16,7 @@
             </v-select>
         </div>
         <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else>
+        <div v-else class="col-10 p-2 mx-auto">
             <div v-if="!employee.id" class="col-10 mx-auto mt-5 text-center">
                 <img class="centerImg1" src="@/assets/images/icons/select-category-stadistics.svg" width="20%">
                 <p>Selecciona una Empecemos con la búsqueda de un trabajador</p>

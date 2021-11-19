@@ -1,6 +1,6 @@
 <template>
 <div id="workerInfo">
-   <div class="col-10 p-3 table-views d-flex mx-auto align-items-center justify-content-around">
+   <div class="col-12 p-3 table-views d-flex align-items-center justify-content-around">
                 <div class="col-2">
                     <div class="d-flex flex-column">
                         <span class="status col-12" style="background-color:#EDF9F0;font-size:11px;">

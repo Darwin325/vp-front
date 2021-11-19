@@ -202,7 +202,7 @@ const uri = {
   //////+++++++++++ HEALTH TRACKER ++++++++++++++///// 
   //++++++++++++++++++++++++++++++++++++++++++++++++++//
 
-  //////////// OH ANALYST ////// CREACIÓN AUSENTISMO
+  ////////////////////// AUSENTISMOS ////////////////////////
   
   getEmployeesBySearch:'/health-tracker/worker-profile/searcher-employees',
   getEmployeeInfo:'/health-tracker/worker-profile/employee',
@@ -222,6 +222,11 @@ const uri = {
   getAllAreas:'/health-tracker/reports/all-areas',
   filterStadistics:'/health-tracker/reports/data-report',
   getTablesInform:'/health-tracker/reports/data-report-by-table',
+  checkEmployeesWithPhoto:'/health-tracker/images-employees/list',
+  checkEmployeesWithPhone:'/health-tracker/phones-employees/list',
+  checkResponsiblePhones:'/health-tracker/phones-employees/responsible',
+  checkResponsiblePhotos:'/health-tracker/images-employees/responsible',
+  assignResponsiblePhotos:'/health-tracker/images-employees/assigment-responsibility-upload-images',
 
 
 
@@ -953,7 +958,7 @@ export default {
 
   /**
    * 
-   * Editar linea de Negocio
+   * Editar linea de Negocio assignResponsiblePhotos
   */
    uptLineDeal: async (data) => { 
     let data1 = {
@@ -1865,12 +1870,57 @@ return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
       },
 
       /**
-   * Trae las tablas del reporte
+   * Trae las tablas del reporte 
   */
-     getTablesReport: async (type) => {
-      let filter = '?type=' + type
-     return await AxiosPermisos.get(uri.getTablesInform + filter, true, 'v2'); 
+     getTablesReport: async (data) => {
+      let link= '?'
+      if(data.type){
+        link += 'type=' + data.type  + '&'
+      }
+      if(data.macro){
+         link += 'ht_macro_ent_name_id=' + data.macro + '&'
+      }
+      if(data.area){
+       link += 'core_area_id=' + data.area  + '&'
+       }
+       if(data.page){
+        link += 'page=' + data.page
+      }
+     return await AxiosPermisos.get(uri.getTablesInform + link, true, 'v2'); 
      },
+
+      /**
+   * Trae la tabla de empleados para chekear si tienen o no Foto checkResponsiblePhotos
+  */
+       checkEmployeesWithPhoto: async (data) => {
+        let link= '?'
+        // if(data.status){
+        //   link += 'type=' + data.type  + '&'
+        // }
+        // if(data.employee){
+        //    link += 'ht_macro_ent_name_id=' + data.macro + '&'
+        // }
+        if(data.page){
+          link += 'page=' + data.page
+        }
+       return await AxiosPermisos.get(uri.checkEmployeesWithPhoto + link, true, 'v2'); 
+       },
+
+         /**
+         * Revisa si existe un responsable de las fotos
+        */
+          checkResponsiblePhotos: async () => {
+           return await AxiosPermisos.get(uri.checkResponsiblePhotos, true, 'v2'); 
+           },
+
+        /**
+   * 
+   * Editar responsable de subir fotografias
+  */
+    assignResponsiblePhotos: async (id) => { 
+    let data = 'prueba'
+    return await AxiosPermisos.put(uri.assignResponsiblePhotos + '/' + id, true,data, 'v2'); 
+  },
 
 }
 

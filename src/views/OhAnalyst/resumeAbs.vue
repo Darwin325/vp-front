@@ -7,7 +7,7 @@
       <h1>Resumen de Ausentismos</h1>
       <div class="d-flex">
           <b-form-select class="mt-3 col-4" v-model="selectedGrafic" :options="optionsGrafic" @change="selectFilter()"></b-form-select>
-            <v-select v-if="societyFilter && user.core_role_id == 19" class="mt-3 col-5" label="name" :options="optionsSocietys" v-model="selectedSociety" @input="filterBySociety()">
+            <v-select v-if="societyFilter && user.core_role_id == 19" class="mt-3 col-5" label="name" :options="optionsSocietys" v-model="selectedSociety" @input="filterBySociety(selectedGrafic.id)">
                 <template slot="no-options">
                 No se encontro ninguna sociedad
                 </template>
@@ -36,10 +36,10 @@
         </div>
         <Stadistics v-if="show == 'stadistics'" :totalAbsenteeism="summary" justStadistics="true" />
         <UpdateEmployee  v-if="show == 'employees'" />
-        <div v-if="show == 'tables'" class="card">
-            <div class="d-flex">
-                <button @click="loadRows('specific')" class="buttonTables">Especifico</button>
-                <button @click="loadRows('general')" class="buttonTables">General</button>  
+        <div v-if="show == 'tables'" class="card mt-3">
+            <div class="d-flex mt-3">
+                <button @click="changeType('specific')" class="buttonTables">Especifico</button>
+                <button @click="changeType('general')" class="buttonTables">General</button>  
             </div>
                 <div class="mt-3 table-responsive tableAbs">
                         <datatable
@@ -49,7 +49,7 @@
                         >
                         </datatable>
                     <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                        <Pagination :data="tableReport" :limit="10" @pagination-change-page="loadRows"></Pagination>
+                        <Pagination :data="tableReport" :limit="10" @pagination-change-page="loadRowsPagination"></Pagination>
                     </div>
                  </div>
         </div>
@@ -87,10 +87,12 @@ export default {
             generalTable:false,
             areaTree:[],
             areaSelected:[],
+            userSociety:'',
             dataTable:{
                 columns: [],
                 rows: [],
-            }
+            },
+            typeTable:'specific'
          }
      },
      beforeMount(){
@@ -144,56 +146,69 @@ export default {
         'actGetTablesReport'
         ]),
         incrementFilter(level){
+            console.log(this.areaSelected)
             let data = {}
             this.areaTree[level] = {}
             if(this.areaTree[0]){
+                // elimina las opciones hijas, si el padre es deseleccionado
+                if(this.areaSelected[level - 1] == null){
+                    this.areaTree.splice(level, 1)
+                    this.areaSelected.splice(level, 1)
+                    console.log(this.areaTree)
+                }else{
                 // pregunta si el elpadre.tree es un array o un objeto
-                if(this.areaTree[level - 1].tree[0]){
-                    // como si es un array, lo recorre
-                    this.areaTree[level - 1].tree.forEach(x => {
-                    // en busqueda del padre correcto
-                    if(x.id == this.areaSelected[level - 1].id){
-                        // pregunta si el padre tiene más hijos
-                        if(x.children){
+                    if(this.areaTree[level - 1].tree[0]){
+                        // como si es un array, lo recorre
+                        this.areaTree[level - 1].tree.forEach(x => {
+                        // en busqueda del padre correcto
+                        if(x.id == this.areaSelected[level - 1].id){
+                            // pregunta si el padre tiene más hijos
+                            if(x.children){
+                                this.areaTree[level] = {
+                                    tree:x.children,
+                                    optSelect:[]
+                                }
+                                this.areaTree[level].tree.forEach(x => {
+                                    this.areaTree[level].optSelect.push({
+                                        id:x.id,
+                                        macro: x.ht_macro_ent_name_id,
+                                        name:x.label
+                                    })
+                                })
+                            }else{
+                                this.areaTree.splice(level, 1);
+                            }
+                        }
+                    })
+                    }else{
+                        // como si es un objeto, ahora pregunta si tiene más hijos
+                        if(this.areaTree[level - 1].tree.children){
                             this.areaTree[level] = {
-                                tree:x.children,
+                                tree:this.areaTree[level - 1].tree.children,
                                 optSelect:[]
                             }
-                            this.areaTree[level].tree.forEach(x => {
-                                this.areaTree[level].optSelect.push({
-                                    id:x.id,
-                                    macro: x.ht_macro_ent_name_id,
-                                    name:x.label
-                                })
-                            })
-                        }else{
+                        }
+                        else{
                             this.areaTree.splice(level, 1);
                         }
                     }
-                })
-                }else{
-                    // como si es un objeto, ahora pregunta si tiene más hijos
-                    if(this.areaTree[level - 1].tree.children){
-                        this.areaTree[level] = {
-                            tree:this.areaTree[level - 1].tree.children,
-                            optSelect:[]
-                        }
-                    }
-                    else{
-                        this.areaTree.splice(level, 1);
-                    }
                 }
                 data = {
-                    macro: this.selectedSociety.id,
-                    area: this.areaSelected[level - 1].id,
+                    macro: (this.selectedSociety?this.selectedSociety.id:this.userSociety),
+                    area: (this.areaSelected[level - 1]?this.areaSelected[level - 1].id:''),
+                    type:this.typeTable
                 }
-                 this.actFilterStadisticsBy(data).then(() => {
-                if(this.summary.type_absenteeism[0]){
-                        this.stadistics = true
-                    }else{
-                        this.stadistics = false
-                    }
-                })
+                if(this.show == 'stadistics'){
+                    this.actFilterStadisticsBy(data).then(() => {
+                        if(this.summary.type_absenteeism[0]){
+                            this.show = 'stadistics'
+                        }else{
+                            this.show = ''
+                        }
+                    })
+                }else if(this.show == 'tables'){
+                    this.loadRows(data)  
+                }
             }else{
                 if(this.areas[0]){
                 this.areaSelected = []
@@ -211,20 +226,21 @@ export default {
                 })
                 }                           
             }
+            console.log(this.areaTree)
+        },
+        deselected(){
+            console.log('deseleccionado')
         },
          selectFilter(){
+             this.userSociety = this.userData.ht_macro_ent_name_id
              switch (this.selectedGrafic) {
                  case 'society':
 
                      break;
 
                  case 'area':
-                     this.show = 'stadistics'
-                     if(this.userData.core_role.id == 18){
-                        this.selectedSociety = {
-                            macro: this.userData.ht_macro_ent_name_id
-                        }
-                        this.filterBySociety()
+                     if(this.user.core_role_id !== 19){
+                        this.filterBySociety(this.userSociety)
                     }else{
                         this.optionsSocietys = [{value:null,text:'Elige una sociedad'}]
                         this.actGetAllSocietys().then(() => {
@@ -240,9 +256,12 @@ export default {
                      break;
                 case 'charges':
                     this.show = 'tables'
-                    console.log(this.show)
-                    this.loadRows('general')
-                    this.actGetAllSocietys().then(() => {
+                    this.typeTable = 'specific'
+                    if(this.user.core_role_id !== 19){
+                        this.filterBySociety(this.userSociety)
+                    }else{
+                        this.optionsSocietys = [{value:null,text:'Elige una sociedad'}]
+                        this.actGetAllSocietys().then(() => {
                             this.societyFilter = true
                             this.societys.forEach(x=> {
                                 this.optionsSocietys.push({
@@ -251,33 +270,48 @@ export default {
                                 })
                             });
                         })
+                    }
                     break;
                 case 'employees':
                     this.show = 'employees'
+                    this.areaTree = []
                      break;
              }
          },
-         filterBySociety(){
-            let data = {
-                macro: this.selectedSociety.id
-            }
-            this.actFilterStadisticsBy(data).then(() => {
-                if(this.summary.type_absenteeism[0]){
-                    this.stadistics = true
-                }else{
-                    this.stadistics = false
-                }
-            })
-            this.actGetAllAreas(this.selectedSociety.id).then(() => {
+         filterBySociety(x){
+             this.actGetAllAreas(x).then(() => {
                 this.areaTree = []
                 this.incrementFilter()
             })
+            let data = {
+                macro: x
+            }
+            if(this.selectedGrafic == 'area'){
+                  this.actFilterStadisticsBy(data).then(() => {
+                  this.show = 'stadistics'  
+            })
+            }else if(this.selectedGrafic == 'charges'){
+                data = {
+                macro: x,
+                type:'specific'
+                }
+                this.loadRows(data)
+               this.show = 'tables' 
+            }
         },
-        loadRows(x){
-        this.stadistics = false
-        this.generalTable = true
-           this.actGetTablesReport(x).then(() => {
-               if(x == 'specific'){
+        changeType(x){
+            let areaSelected = this.areaSelected.length
+            this.typeTable = x
+            let data = {
+                macro: (this.selectedSociety?this.selectedSociety.id:this.userSociety),
+                type:x,
+                area: (this.areaSelected[0]?(this.areaSelected[areaSelected - 1] == -1? '': (this.areaSelected[areaSelected - 1].id? this.areaSelected[areaSelected - 1].id:'')):'')
+                }
+            this.loadRows(data)
+        },
+        loadRows(data){
+           this.actGetTablesReport(data).then(() => {
+               if(this.typeTable == 'specific'){
                 this.dataTable.columns = [
                             {
                                 label: "Cargo",
@@ -368,7 +402,7 @@ export default {
                         certificate: `<span class="status" style="background-color:${status.color}"><img class="centerImg1 mr-1"  src="${require('@/assets/images/icons/' + status.icon)}" width="15px">${status.text}</span>`
                     })
                 })
-               }else if(x== 'general'){
+               }else if(this.typeTable == 'general'){
                    this.dataTable.columns = [
                             {
                                 label: "Cargo",
@@ -408,6 +442,16 @@ export default {
                 })
                }
             })
+        },
+        loadRowsPagination(page = 1){
+            let areaSelected = this.areaSelected.length
+            let data = {
+                macro: (this.selectedSociety?this.selectedSociety.id:this.userSociety),
+                type:this.typeTable,
+                area: (this.areaSelected[0]?(this.areaSelected[areaSelected - 1] == -1? '': (this.areaSelected[areaSelected - 1].id? this.areaSelected[areaSelected - 1].id:'')):''),
+                page:page,
+                }
+            this.loadRows(data)
         },
      },
 }
