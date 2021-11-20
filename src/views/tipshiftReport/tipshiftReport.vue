@@ -251,71 +251,73 @@
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
                   </template>
-                  <div class="card card-personalizada">
-                      <div class="card-header text-left card-header-novedad">
-                        <b>¿Quién realizó el turno rotativo?</b>
-                      </div>
-                      <div class="card-body ml-3">
-                        <div class="row">
-                          <div class="mt-3 mb-4 col-6">
-                            <vue-bootstrap-typeahead
-                              class="typehead typehead-n-border typehead-relative text-buscar"
-                              v-model="buscarNovedadRotativo"
-                              :data="listAutocompleteNovedad"
-                              :serializer="item => item.name"
-                              @hit="colaboradorSeleccionadoRotativo = $event"
-                              placeholder="Aún no has buscado ningún empleado"
+                  <b-card-text>
+                    <div class="card card-personalizada">
+                        <div class="card-header text-left card-header-novedad">
+                          <b>¿Quién realizó el turno rotativo?</b>
+                        </div>
+                        <div class="card-body ml-3">
+                          <div class="row">
+                            <div class="mt-3 mb-4 col-6">
+                              <vue-bootstrap-typeahead
+                                class="typehead typehead-n-border typehead-relative text-buscar"
+                                v-model="buscarNovedadRotativo"
+                                :data="listAutocompleteNovedad"
+                                :serializer="item => item.name"
+                                @hit="colaboradorSeleccionadoRotativo = $event"
+                                placeholder="Aún no has buscado ningún empleado"
+                              >
+                                <!-- Append a button -->
+                                <template slot="prepend">
+                                  <span class="icon icon-search1"></span>
+                                </template>
+                              </vue-bootstrap-typeahead>
+                              <b-overlay 
+                                    :show="loadingAutocomplete" rounded opacity="0.6"
+                                    spinner-variant="primary" class="d-inline-block ml-4"
+                                  >
+                                </b-overlay>
+                            </div>
+                            <div class="col-12">
+                              <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
+                                <span class="icon-warning text-warning"></span> 
+                                Actualmente <b>{{ msgAlertColaborador }}</b>
+                                tiene un turno registrado en el punto de venta de 
+                                <b>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</b>. 
+                                Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
+                              </b-alert>
+                            </div>
+                            <div class="col-6 mt-3" v-if="this.novedades.length == 0">
+                                <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                            </div>
+                          </div>
+                          <div class="table-responsive" v-if="this.novedades.length > 0">
+                            <datatable
+                              :columns="datatableNovedad.columns"
+                              :data="this.getRotativos"
+                              class="table table-hover table-borderless rounded-circle"              
                             >
-                              <!-- Append a button -->
-                              <template slot="prepend">
-                                <span class="icon icon-search1"></span>
-                              </template>
-                            </vue-bootstrap-typeahead>
-                            <b-overlay 
-                                  :show="loadingAutocomplete" rounded opacity="0.6"
-                                  spinner-variant="primary" class="d-inline-block ml-4"
-                                >
-                              </b-overlay>
-                          </div>
-                          <div class="col-12">
-                            <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
-                              <span class="icon-warning text-warning"></span> 
-                              Actualmente <b>{{ msgAlertColaborador }}</b>
-                              tiene un turno registrado en el punto de venta de 
-                              <b>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</b>. 
-                              Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
-                            </b-alert>
-                          </div>
-                          <div class="col-6 mt-3" v-if="this.novedades.length == 0">
-                              <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                            </datatable>
                           </div>
                         </div>
-                        <div class="table-responsive" v-if="this.novedades.length > 0">
-                          <datatable
-                            :columns="datatableNovedad.columns"
-                            :data="this.getRotativos"
-                            class="table table-hover table-borderless rounded-circle"              
+                        <div class="card-body" v-if="this.novedades.length > 0">
+                          <div class="text-left ml-4 text-novedad-descripcion">
+                            <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                          </div>
+                          <b-form-group
+                            label="Descripción de la novedad"
+                            label-for="textarea"
+                            class="mb-0 label-textarea"
                           >
-                          </datatable>
+                            <b-form-textarea
+                              id="textarea"
+                              v-model="descripcion"
+                              class="ml-4 textarea-novedad"
+                            ></b-form-textarea>
+                          </b-form-group>
                         </div>
                       </div>
-                      <div class="card-body" v-if="this.novedades.length > 0">
-                        <div class="text-left ml-4 text-novedad-descripcion">
-                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
-                        </div>
-                        <b-form-group
-                          label="Descripción de la novedad"
-                          label-for="textarea"
-                          class="mb-0 label-textarea"
-                        >
-                          <b-form-textarea
-                            id="textarea"
-                            v-model="descripcion"
-                            class="ml-4 textarea-novedad"
-                          ></b-form-textarea>
-                        </b-form-group>
-                      </div>
-                    </div>
+                  </b-card-text>
                 </b-tab>
               </b-tabs>
             </div>
@@ -457,21 +459,23 @@ export default {
           },
           {
             label: "Propina",
-            field: "cargo",
+            field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return ' $ 0';
-              //return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
             }
           },
           {
             label: "Puntaje",
-            field: "cargo",
+            field: "points",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return Math.floor( 1 + Math.random() * 2) * 1.25;
+            representedAs: function (row){
+              return ' $ '  + (row.points == undefined)? 0 : (row.points == null)? 0: row.points;
             }
           }
         ],
@@ -507,6 +511,24 @@ export default {
             headerClass: "text-left",
           },
           {
+            label: "Tipo contrato",
+            field: "is_direct",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              row = row.pro_collaborators_point_sale;
+              if(row.is_direct == undefined){
+                return '';
+              }else{
+                if(row.is_direct==null){
+                  return '';
+                }else{
+                  return (row.is_direct==1)?'Directo':'Tercerizado';
+                }
+              }
+            }
+          },
+          {
             label: "Punto de venta",
             field: "site.name",
             align: "left",
@@ -514,11 +536,14 @@ export default {
           },
           {
             label: "Propina",
-            field: "site.name",
+            field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
             }
           }
         ],
@@ -897,7 +922,6 @@ export default {
 
       })
       .catch((response) => {
-        console.log(response, 'catch');
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: error: "+response;
@@ -1831,7 +1855,7 @@ export default {
 .reloj-letras{
   position: absolute;
   top: 31%;
-  left: 20%;
+  left: 10%;
 
   /* Subtítulos */
   font-family: Poppins;
