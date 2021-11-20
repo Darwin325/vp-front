@@ -539,7 +539,7 @@ export default {
           if (response.error) {
               commit('setLoading', false); 
               commit('setLoadingConfirmar', false);    
-              return response.error;               
+              return response;               
           }
           else{
             commit('setLoading', false);
@@ -547,7 +547,9 @@ export default {
           }
           return response;
         }catch(error){
-            console.log(error)
+            console.log(error);
+            return error;
+            
         }
     },
 
