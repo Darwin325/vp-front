@@ -14,7 +14,7 @@
               <p class="title-4 mb-4 ml-4">
                 <b class="mr-4">Detalle de tu reporte</b>   
                 <span class="span-reloj pr-4 mr-4 ml-4"><span class="icon icon-check-calendar ml-4"></span>{{ this.$moment(this.fecha).format("LL") }}</span>
-                <!--<span class="span-icon-pendiente ml-4 pl-2 pr-2"><img data-v-7b041c48="" src="/img/circle-clock.539e33f2.svg" class="leftImg1 ml-1 mr-1"> Pendiente</span>-->
+                <span class="span-icon-pendiente ml-4 pl-2 pr-2"><img data-v-7b041c48="" src="/img/circle-clock.539e33f2.svg" class="leftImg1 ml-1 mr-1"> Pendiente</span>
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@
                         <div class="table-responsive">
                           <datatable
                             :columns="datatableNovedad.columns"
-                            :data="this.novedades"
+                            :data="novedades"
                             class="table table-hover table-borderless rounded-circle"              
                           >
                           </datatable>
@@ -126,7 +126,7 @@
       <!-- .layout-content -->
       </div>
     </div>
-    <b-modal id="modal-historial" size="lg" centered>
+    <b-modal id="modal-historial" size="xl" centered>
         <template>
           <div class="col-12 text-center">
             <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
@@ -217,9 +217,15 @@ export default {
           },
           {
             label: "Puntaje",
-            field: "points",
+            field: "point",
             align: "left",
-            headerClass: "text-left"
+            headerClass: "text-left",
+            representedAs: function (row){
+              let val =  (row.point == undefined)? 0 : (row.point == null)? 0: row.point;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return val;
+            }
           },
           {
             label: "Propina",
@@ -255,6 +261,9 @@ export default {
             label: "Tipo de modificación",
             field: "accion",
             align: "left",
+            representedAs: function (row){
+              return row.accion + ' - ' + row.colaborador;
+            }
           },
           {
             label: "Origen",
@@ -407,7 +416,8 @@ export default {
     ...mapState("modCore", ["user", "userData"]),
 
     ...mapState("modTipshiftReportHistory", [
-      "turnos", "loadingH", "colaboradores", "novedades", "historial"
+      "turnos", "loadingH", "colaboradores", "novedades", "historial",
+      "getNovedades", "getRotativos", "getTotalNovedades", "getTotalRotativos"
     ]),
 
     ...mapState("modReportTips", [
@@ -425,8 +435,10 @@ export default {
         "filterTipshift"
       ]
     ),
+    
     ...mapGetters('modTipshiftReport',[
-      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift"
+      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", 
+      "getLoading"
     ]),
 
     ...mapMutations("modTipshiftReport",[
@@ -1307,7 +1319,7 @@ export default {
 .reloj-letras{
   position: absolute;
   top: 31%;
-  left: 20%;
+  left: 8%;
 
   /* Subtítulos */
   font-family: Poppins;

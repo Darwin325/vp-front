@@ -320,6 +320,7 @@ export default {
           datos = responseEditar.data;
         }
         if (response.error) {
+          commit('setLoading', false);
             return response.error;
         }
         else{
@@ -480,6 +481,7 @@ export default {
           commit('setLoadingAutocomplete', true);
           let response = await ApiPermisos.getAutocompleteNovedades(data);
           if (response.error) {
+            commit('setLoadingAutocomplete', false);
               return response.error;
           }
           else{
@@ -535,7 +537,9 @@ export default {
           commit('setLoadingConfirmar', true); 
           let response = await ApiPermisos.saveNovedades(data);
           if (response.error) {
-              return response.error;
+              commit('setLoading', false); 
+              commit('setLoadingConfirmar', false);    
+              return response.error;               
           }
           else{
             commit('setLoading', false);
@@ -552,8 +556,16 @@ export default {
     }, data) => {
         try{
             commit('setLoading', true); 
-            let response = ApiPermisos.updateNovedades(data);
-            commit('setLoading', false);
+            commit('setLoadingConfirmar', true); 
+            let response = await ApiPermisos.updateNovedades(data);
+            if (response.error) {
+              commit('setLoading', false); 
+              commit('setLoadingConfirmar', false);    
+              return response.error;               
+            }else{
+              commit('setLoading', false);
+              commit('setLoadingConfirmar', false);            
+            }
             return response;
         }catch(error){
             console.log(error)
