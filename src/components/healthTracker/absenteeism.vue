@@ -82,8 +82,6 @@
                     <datatable
                     :columns="datatableAbs.columns"
                     :data="datatableAbs.rows"
-                    :per-page="datatableAbs.perPage"
-                    :page="datatableAbs.page"
                     class="col-12 mt-2"
                     >
                     <template slot-scope="{ row, columns }">
@@ -870,6 +868,7 @@ export default {
                     
            ]
            this.datatableAbs.rows = []
+           console.log(this.userAbs)
            this.userAbs.data.forEach(x => {
                let status = {}
                     switch (x.status){

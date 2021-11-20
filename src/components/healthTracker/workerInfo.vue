@@ -6,7 +6,7 @@
                         <span class="status col-12" style="background-color:#EDF9F0;font-size:11px;">
                                         <img class="centerImg1 mr-2"  src="@/assets/images/icons/check.svg" width="20px">Trabajador Activo
                          </span>  
-                         <img class="centerImg1 mt-3 mx-auto"  src="@/assets/images/icons/employee.png" width="100%">
+                         <img class="centerImg1 mt-3 mx-auto"  :src="serverPath+'/'+dataUser.image" width="100%">
                     </div>
                 </div>
                 <div class="col-10 px-3 table-responsive">
@@ -28,12 +28,14 @@
 </template>
 
 <script>
+import serverConfig from "./../../services/config";
 export default {
     props: {
         dataUser:{}
     },
     data() {
         return {
+            serverPath: serverConfig.permisosURL,
             datatableEmployee1: {
               columns:[],
               rows:[]

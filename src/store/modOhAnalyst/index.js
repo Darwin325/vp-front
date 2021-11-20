@@ -24,7 +24,9 @@ export default {
         summary:{},
         tableReport:{},
         tablePhoto:{},
-        responsiblePhoto:{}
+        tablePhone:{},
+        responsiblePhoto:{},
+        responsiblePhone:{}
     },
     getters: {},
     mutations: {
@@ -86,14 +88,20 @@ export default {
         setSummary:(state,summary) => {
           state.summary = summary.data
         },
-        setTablesReport:(state,tableReport) => {
+        setTablesReport:(state,tableReport) => { 
           state.tableReport = tableReport.data
         },
         setTableEmployeePhotos:(state,tablePhoto) => {
           state.tablePhoto = tablePhoto.data
         },
+        setTableEmployeePhone:(state,tablePhone) => {
+          state.tablePhone = tablePhone.data
+        },
         setResponsiblePhotos:(state,responsiblePhoto) => {
           state.responsiblePhoto = responsiblePhoto.data
+        },
+        setResponsiblePhones:(state,responsiblePhone) => {
+          state.responsiblePhone = responsiblePhone.data
         },
         
     },
@@ -515,7 +523,7 @@ export default {
         }
       },
 
-      //Trae todas las areas checkEmployeesWithPhoto
+      //Trae todas las areas
 
       actGetTablesReport: async ({
         commit
@@ -537,7 +545,7 @@ export default {
         }
       },
 
-      //Trae las tablas de empleados con foto checkResponsiblePhotos
+      //Trae las tablas de empleados con foto actCheckEmployeesWithPhone
 
       actCheckEmployeesWithPhoto: async ({
         commit
@@ -559,7 +567,7 @@ export default {
         }
       },
 
-      //Trae el responsable de las fotos assignResponsiblePhotos
+      //Trae el responsable de las fotos 
 
       actResponsiblePhotos: async ({
         commit
@@ -581,7 +589,29 @@ export default {
         }
       },
 
-      //Asigna un responsable de las fotos
+      //Trae el responsable de los Telefonós
+
+      actResponsiblePhones: async ({
+        commit
+      }) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.checkResponsiblePhones();
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setResponsiblePhones', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Asigna un responsable de las fotos actAssignResponsiblePhone
 
       actAssignResponsiblePhotos: async ({
         commit
@@ -589,6 +619,71 @@ export default {
         try {
           commit('setLoading2', true);
           let response = await ApiPermisos.assignResponsiblePhotos(id);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Asigna un responsable de los telefonos
+
+      actAssignResponsiblePhone: async ({
+        commit
+      },id) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.assignResponsiblePhones(id);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae las tablas de empleados con teléfono
+
+      actCheckEmployeesWithPhone: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.checkEmployeesWithPhone(data);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setTableEmployeePhone', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+       //Asigna un responsable de los telefonos
+
+       actUploadImagesEmployees: async ({
+        commit
+      },files) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.uploadImagesEmployees(files);
           commit('setLoading2', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
