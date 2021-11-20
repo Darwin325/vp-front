@@ -21,7 +21,10 @@ export default {
         filters:{},
         societys:[],
         areas:[],
-        summary:{}
+        summary:{},
+        tableReport:{},
+        tablePhoto:{},
+        responsiblePhoto:{}
     },
     getters: {},
     mutations: {
@@ -82,7 +85,17 @@ export default {
         },
         setSummary:(state,summary) => {
           state.summary = summary.data
-        }
+        },
+        setTablesReport:(state,tableReport) => {
+          state.tableReport = tableReport.data
+        },
+        setTableEmployeePhotos:(state,tablePhoto) => {
+          state.tablePhoto = tablePhoto.data
+        },
+        setResponsiblePhotos:(state,responsiblePhoto) => {
+          state.responsiblePhoto = responsiblePhoto.data
+        },
+        
     },
     actions: {   
 
@@ -92,9 +105,7 @@ export default {
         commit
       },id) => {
         try {
-          commit('setLoading', true);
           let response = await ApiPermisos.getEmployeesBySearch(id);
-          commit('setLoading', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -118,6 +129,27 @@ export default {
         commit('setLoading', true);
         let response = await ApiPermisos.getEmployeeInfo(id);
         commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setEmployeeInfo', response);
+        }
+      } catch (error) {
+        commit('setLoading', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+    },
+
+    actGetEmployeeInfoResponsible: async ({
+      commit
+    },id) => {
+      try {
+        commit('setLoading2', true);
+        let response = await ApiPermisos.getEmployeeInfo(id);
+        commit('setLoading2', false);
         if (response.error) {
             commit('setError', response.error.trace.message[0]);
             return response.error;
@@ -476,6 +508,94 @@ export default {
           }
           else{
             commit('setSummary', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae todas las areas checkEmployeesWithPhoto
+
+      actGetTablesReport: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getTablesReport(data);
+          commit('setLoading', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setTablesReport', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae las tablas de empleados con foto checkResponsiblePhotos
+
+      actCheckEmployeesWithPhoto: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.checkEmployeesWithPhoto(data);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setTableEmployeePhotos', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae el responsable de las fotos assignResponsiblePhotos
+
+      actResponsiblePhotos: async ({
+        commit
+      }) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.checkResponsiblePhotos();
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setResponsiblePhotos', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Asigna un responsable de las fotos
+
+      actAssignResponsiblePhotos: async ({
+        commit
+      },id) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.assignResponsiblePhotos(id);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
           }
         } catch (error) {
           let error2 = error.response

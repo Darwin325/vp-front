@@ -10,7 +10,7 @@
       </router-link>
 
          <div class="mt-5" v-if="loading" id="loader"></div>
-         <div v-else>
+         <div v-else class="col-10 mx-auto">
          <!-- Tabla de información de trabajador -->
          <WorkerInfo :dataUser="employeeInfo.data.employee" />
          <!-- Botones y filtros de ausentismos -->

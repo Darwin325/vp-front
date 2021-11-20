@@ -9,14 +9,14 @@
                 <h3 class="m-0">Datos del trabajador</h3>
             </div>
             <p class="mt-4 choose">Busca algun trabajador por su nombre, cedula o Sharp ID</p>
-            <v-select class="mt-3 col-6 p-0 " label="name" :options="employeesBySearch" v-model="employee" @search="filterEmployees" @input="actGetEmployeeInfo(employee.id)">
+            <v-select class="mt-3 col-6 p-0 " label="name_cc_sharp_id" :options="employeesBySearch" v-model="employee" @search="filterEmployees" @input="actGetEmployeeInfo(employee.id)">
                 <template slot="no-options">
                 No se encontro ningun trabajador
                 </template>
             </v-select>
         </div>
         <div class="mt-5" v-if="loading" id="loader"></div>
-        <div v-else>
+        <div v-else class="col-10 p-2 mx-auto">
             <div v-if="!employee.id" class="col-10 mx-auto mt-5 text-center">
                 <img class="centerImg1" src="@/assets/images/icons/select-category-stadistics.svg" width="20%">
                 <p>Selecciona una Empecemos con la búsqueda de un trabajador</p>

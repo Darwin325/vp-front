@@ -1,6 +1,6 @@
 <template>
 <div id="workerInfo">
-   <div class="col-10 p-3 table-views d-flex mx-auto align-items-center justify-content-around">
+   <div class="col-12 p-3 table-views d-flex align-items-center justify-content-around">
                 <div class="col-2">
                     <div class="d-flex flex-column">
                         <span class="status col-12" style="background-color:#EDF9F0;font-size:11px;">
@@ -84,8 +84,8 @@ export default {
            })
            this.datatableEmployee2.columns = [
                     {
-                        label: "Sexo",
-                        field: "sex",
+                        label: "Género",
+                        field: "gender",
                         align: "left",
                         headerClass: "theading",
                     },
@@ -110,7 +110,7 @@ export default {
                     
            ]
            this.datatableEmployee2.rows.push({
-               sex:(this.dataUser.sex?this.dataUser.sex:'---'),
+               gender:(this.dataUser.gender?this.dataUser.gender:'---'),
                age:(this.dataUser.age?this.dataUser.age:'---'),
                phone:(this.dataUser.phone?this.dataUser.phone:'---'),
                sindicate:this.dataUser.labor_union

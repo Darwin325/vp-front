@@ -97,7 +97,7 @@
 
       <!-- HEALTH TRACKER -->
 
-      <div v-if="user.core_role_id > 17 && user.core_role_id < 20">
+      <div v-if="user.core_role_id > 17 && user.core_role_id < 20 || user.core_role_id == 2">
 
         <router-link v-if="user.core_role_id==18" to="/infoManagment" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/edit.svg">
@@ -114,7 +114,7 @@
           <p class="mb-0 d-none d-lg-block">Conceptos médicos</p>
         </router-link>
 
-        <router-link v-if="user.core_role_id==19" to="/resumeAbs" class="menu-button">
+        <router-link v-if="user.core_role_id==19 || user.core_role_id == 2" to="/resumeAbs" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/document.svg">
           <p class="mb-0 d-none d-lg-block">Informes</p>
         </router-link>
