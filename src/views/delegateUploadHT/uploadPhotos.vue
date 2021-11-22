@@ -18,7 +18,7 @@
                         type="file"
                         id="photos"
                         @change="filesSelected"
-                        accept=".jpg,.png.jpge"
+                        accept=".jpg,.png,.jpge"
                         multiple
                         />
                         <span>
@@ -34,7 +34,7 @@
                 </div>
             </div>
         </div>
-        <TablePhoto/>
+        <TablePhoto ref="table"/>
       </div>
       <!-- .row -->
     </div>
@@ -94,16 +94,16 @@ export default {
   },
   data() {
     return {
-      numberFiles: ''      
+      numberFiles: ''
     };
   },
   created() {
     this.actUser();
   },
-  beforeMount() {      
+  beforeMount() {
   },
 
-  computed: {    
+  computed: {
     ...mapState("modCore", [
       "user",
       ]),
@@ -123,7 +123,7 @@ export default {
 
   methods: {
     ...mapActions("modCore", ["actGetOnboarding", "actUser"]),
-    ...mapActions("modOhAnalyst",["actUploadImagesEmployees"]),
+    ...mapActions("modOhAnalyst",["actUploadImagesEmployees","actCheckEmployeesWithPhoto"]),
 
      filesSelected() {
             const dato = document.querySelector("#photos");
@@ -131,30 +131,45 @@ export default {
             this.$root.$emit('bv::show::modal','modal-upload')
     },
     saveFilesSelected(){
-        let files = []
+        var images = []
         const dato = document.querySelector("#photos");
         dato.files.forEach(x => {
             var reader = new FileReader();
             reader.readAsDataURL(x);
             var arrayName = x.name.split('.')
+            var base64 = ''
             reader.onload = function () {
-                files.push({
-                    'cc': arrayName[0],
-                    'base64': reader.result,
-                    'extension': arrayName[1]
-                })
+                base64 =  reader.result
             };
-        });
-        console.log(files)
-        this.actUploadImagesEmployees(files).then(() => {
-                if(this.error.message){
-                    this.$root.$emit('bv::hide::modal','modal-upload')
-                    this.$root.$emit('bv::show::modal','modal-fail')
-                }else{
-                    this.$root.$emit('bv::hide::modal','modal-upload')
-                    this.$root.$emit('bv::show::modal','modal-success')
-                }
+            setTimeout(function () {
+                let a = base64.indexOf('/')
+                let b = base64.indexOf(';')
+                let extension = base64.slice(a + 1,b)
+                images.push({
+                    'cc': arrayName[0],
+                    'base64': base64,
+                    'extension': extension
+                })
+            },300)
         })
+        
+        setTimeout(() =>{
+        this.actUploadImagesEmployees(images).then(() => {
+            if(this.error.message){
+                this.$root.$emit('bv::hide::modal','modal-upload')
+                this.$root.$emit('bv::show::modal','modal-fail')
+
+            }else{
+                this.$root.$emit('bv::hide::modal','modal-upload')
+                this.$root.$emit('bv::show::modal','modal-success')
+            }
+            let data = {
+                    page: ''
+                } 
+            this.$refs.table.loadRowsPhoto(data)
+        })
+        },500)
+
     }
   },
 };
@@ -163,7 +178,7 @@ export default {
 <style lang="scss">
 /** Carousel */
 #uploadPhotos {
-  
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -212,12 +227,12 @@ export default {
   }
 
   @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
+    from { bottom:-100px; opacity:0 }
     to { bottom:0px; opacity:1 }
   }
 
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
+  @keyframes animatebottom {
+    from{ bottom:-100px; opacity:0 }
     to{ bottom:0; opacity:1 }
   }
 
@@ -284,7 +299,7 @@ export default {
         border: 2px #0C9E42 dashed;
         margin-bottom: 15px;
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-        
+
             input[type="file"] {
             opacity: 0;
             filter: alpha(opacity=0);

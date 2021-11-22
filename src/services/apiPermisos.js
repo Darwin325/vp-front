@@ -1962,13 +1962,10 @@ assignResponsiblePhones: async (id) => {
 * Sube fotografias
 */
 uploadImagesEmployees: async (array) => {
-  console.log(array)
-  console.log(array[0])
-  let prueba = {
-    image:array
+  let data = {
+    images:array
   }
-  console.log(prueba)
-  return await AxiosPermisos.post(uri.uploadImagesEmployees , true, prueba, 'v2');
+  return await AxiosPermisos.post(uri.uploadImagesEmployees , true, data, 'v2');
 },
 
 }

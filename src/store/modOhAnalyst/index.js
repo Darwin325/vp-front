@@ -5,6 +5,7 @@ export default {
     state: {
         loading: false,
         loading2: false,
+        loading3: false,
         error:{},
         message:{},
         employeesBySearch:[],
@@ -36,6 +37,9 @@ export default {
         setLoading2: (state, loading2) => {
           state.loading2 = loading2;
       },
+      setLoading3: (state, loading2) => {
+        state.loading3 = loading2;
+    },
         setError:(state, error) => {
             state.error.message = error  
         },
@@ -551,9 +555,9 @@ export default {
         commit
       }, data) => {
         try {
-          commit('setLoading2', true);
+          commit('setLoading3', true);
           let response = await ApiPermisos.checkEmployeesWithPhoto(data);
-          commit('setLoading2', false);
+          commit('setLoading3', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -661,9 +665,9 @@ export default {
         commit
       }, data) => {
         try {
-          commit('setLoading2', true);
+          commit('setLoading3', true);
           let response = await ApiPermisos.checkEmployeesWithPhone(data);
-          commit('setLoading2', false);
+          commit('setLoading3', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -680,10 +684,10 @@ export default {
 
        actUploadImagesEmployees: async ({
         commit
-      },files) => {
+      },images) => {
         try {
           commit('setLoading2', true);
-          let response = await ApiPermisos.uploadImagesEmployees(files);
+          let response = await ApiPermisos.uploadImagesEmployees(images);
           commit('setLoading2', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
