@@ -47,7 +47,7 @@
             </b-carousel>
           </div>
         </div>
-        <ComingSoon v-if="userData.core_role.module == 'health_tracker'"/>
+        <ComingSoon v-if="userData.core_role.module == 'health_tracker'" class="col-10 mx-auto"/>
         <!-- .col -->
       </div>
       <!-- .row -->
