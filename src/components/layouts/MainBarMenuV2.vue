@@ -4,7 +4,6 @@
       <!--span class="icon-logovp"></span-->
       <img src="@/assets/images/icons/logovp.svg" width="100%" />
     </div>
-    
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
 
@@ -166,11 +165,8 @@ export default {
       serverPath: serverConfig.permisosURL,
     }
   },
-  beforeMount() {
-    this.actUserLocalStorage()
-  },
   computed: {
-    ...mapState("modCore", ["user"]),    
+    ...mapState("modCore", ["user","userData"]),    
   },
   methods: {
     ...mapActions("modCore", ["actUserLocalStorage"]),
