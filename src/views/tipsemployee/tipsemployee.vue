@@ -1,6 +1,6 @@
 <template>
   <div id="page-alldemands" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 />
     <div class="layout-content container-fluid div1">
       <HeadingUser />
       <div class="row mt-5 mt-md-5">
@@ -684,7 +684,7 @@
 </template>
 
 <script>
-import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import serverConfig from "./../../services/config";
 import { mapActions, mapState } from "vuex";
@@ -693,7 +693,7 @@ import { mapActions, mapState } from "vuex";
 export default {
   name: "tipsemployee",
   components: {
-    MainBarMenu,
+    MainBarMenuV2,
     HeadingUser,
 
   },

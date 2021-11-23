@@ -12,6 +12,24 @@ export default {
     historial: []
   },
   getters: {
+
+    getTotalNovedades:(state)=>{
+      let total = state.novedades.filter(row => row.type == 1)
+      return total.length;
+    },
+    getTotalRotativos:(state)=>{
+      let total = state.novedades.filter(row => row.type == 2)
+      return total.length;
+    },
+
+    getNovedades: (state) =>{
+      return state.novedades.filter(row => row.type == 1)
+    },
+
+    getRotativos: (state) =>{
+      return state.novedades.filter(row => row.type == 2)
+    },
+
     getAllTurnos: (state) =>{
       return state.turnos;
     },
@@ -52,6 +70,7 @@ export default {
         commit('setLoading', true);
         let response = await ApiPermisos.getReportPropinas(data);
         if (response.error) {
+          commit('setLoading', false);
             return response.error;
         }
         else{
@@ -67,7 +86,9 @@ export default {
     }, data) => {
         commit('setLoading', true);
         let response = await ApiPermisos.getReportColaboradoresNovedades(data);
+        console.log('response', response);
         if (response.error) {
+            commit('setLoading', false);
             return response.error;
         }
         else{
@@ -84,6 +105,7 @@ export default {
         commit('setLoading', true);
         let response = await ApiPermisos.getReportHistory(data);
         if (response.error) {
+            commit('setLoading', false);
             return response.error;
         }
         else{

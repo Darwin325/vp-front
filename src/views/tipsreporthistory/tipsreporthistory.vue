@@ -158,8 +158,22 @@ export default {
         last_page: 2,
         columns: [
           {
-            label: "fecha",
+            label: "Fecha",
             field: "fecha",
+            align: "left",
+            sortable: true,
+            headerClass: "text-left",
+          },
+          {
+            label: "PDV",
+            field: "points_sale.name",
+            align: "left",
+            sortable: true,
+            headerClass: "text-left",
+          },
+          {
+            label: "Código",
+            field: "points_sale.code",
             align: "left",
             sortable: true,
             headerClass: "text-left",

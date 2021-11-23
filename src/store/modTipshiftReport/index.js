@@ -47,15 +47,12 @@ export default {
 
     getAllSelected: (state) => (selected, editar, date) => {
         let turnos = [];
-        //console.log(state.tipshift);
-        //turnos = state.tipshift.filter(row => row.selected === selected)
         turnos = state.tipshift.filter(function(row){
           if(row.selected === selected || row.descanso){
             return true;
           }
           return false;
         });
-        //console.log(turnos);
         turnos = turnos.map(function(turno){
             if(editar != null){
               return {
@@ -137,7 +134,6 @@ export default {
       state.bodegas = bodegas;
     },
     setTipshift: (state, tipshift) => {
-      console.log(tipshift);
       state.tipshift = [];
       state.tipshiftCopia = [];
       state.tipshift = tipshift;
@@ -324,6 +320,7 @@ export default {
           datos = responseEditar.data;
         }
         if (response.error) {
+          commit('setLoading', false);
             return response.error;
         }
         else{
@@ -398,6 +395,8 @@ export default {
                     core_employe.pro_close_point_sale_id= datos.novedades[i].pro_close_point_sale_id;
                     core_employe.pro_point_sale_id= datos.novedades[i].pro_point_sale_id;
                     core_employe.status= datos.novedades[i].status;
+                    core_employe.is_direct = datos.novedades[i].pro_collaborators_point_sale.is_direct
+                    core_employe.close_value = datos.novedades[i].pro_collaborators_point_sale.is_direct
                     core_employe.type= datos.novedades[i].type;
                     datatableNovedades.push(core_employe);
               } 
@@ -482,6 +481,7 @@ export default {
           commit('setLoadingAutocomplete', true);
           let response = await ApiPermisos.getAutocompleteNovedades(data);
           if (response.error) {
+            commit('setLoadingAutocomplete', false);
               return response.error;
           }
           else{
@@ -537,7 +537,9 @@ export default {
           commit('setLoadingConfirmar', true); 
           let response = await ApiPermisos.saveNovedades(data);
           if (response.error) {
-              return response.error;
+              commit('setLoading', false); 
+              commit('setLoadingConfirmar', false);    
+              return response;               
           }
           else{
             commit('setLoading', false);
@@ -545,7 +547,9 @@ export default {
           }
           return response;
         }catch(error){
-            console.log(error)
+            console.log(error);
+            return error;
+            
         }
     },
 
@@ -554,8 +558,16 @@ export default {
     }, data) => {
         try{
             commit('setLoading', true); 
-            let response = ApiPermisos.updateNovedades(data);
-            commit('setLoading', false);
+            commit('setLoadingConfirmar', true); 
+            let response = await ApiPermisos.updateNovedades(data);
+            if (response.error) {
+              commit('setLoading', false); 
+              commit('setLoadingConfirmar', false);    
+              return response.error;               
+            }else{
+              commit('setLoading', false);
+              commit('setLoadingConfirmar', false);            
+            }
             return response;
         }catch(error){
             console.log(error)

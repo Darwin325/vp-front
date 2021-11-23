@@ -8,37 +8,37 @@
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
 
-      <div v-if="user.core_role_id > 11 && user.core_role_id < 18">
+      <div v-if="user.core_role_id > 10 && user.core_role_id < 18">
         <div>
-          <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id == 12 || user.core_role_id == 16">
+          <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
             <span class="icon icon-users"></span>
             <p class="mb-0 d-none d-lg-block">Reporte de turnos</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_id == 14">
+          <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_code == 'nomina'">
             <span class="icon icon-download"></span>
             <p class="mb-0 d-none d-lg-block">Reportes</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_id == 15">
+          <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_code == 'tesoreria'">
             <span class="icon icon-upload"></span>
             <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/novelties" class="menu-button" v-if="user.core_role_id == 13">
+          <router-link to="/novelties" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
             <span class="icon icon-spinner9"></span>
             <p class="mb-0 d-none d-lg-block">Novedades de nomina</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_id == 13">
+          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
             <span class="icon icon-newspaper"></span>
             <p class="mb-0 d-none d-lg-block">Consulta de reportes</p>
           </router-link>
@@ -52,35 +52,35 @@
         </div>-->
 
         <div>
-          <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_id == 12 || user.core_role_id == 16">
+          <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
             <span class="icon icon-history"></span>
             <p class="mb-0 d-none d-lg-block">Historial de reportes</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/pointsale" class="menu-button" v-if="user.core_role_id==16">
+          <router-link to="/pointsale" class="menu-button" v-if="user.core_role_code=='supervisor-bodegas'">
             <span class="icon icon-office"></span>
             <p class="mb-0 d-none d-lg-block">Punto de venta</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/tips" class="menu-button" v-if="user.core_role_id == 12 || user.core_role_id == 13 || user.core_role_id == 16 || user.core_role_id == 17">
+          <router-link to="/tipsemployee" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'jefe-zona' || user.core_role_code == 'nomina' || user.core_role_code == 'tesoreria'">
             <span class="icon icon-money"></span>
             <p class="mb-0 d-none d-lg-block">Mis propinas</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_id == 14">
+          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'tesoreria'">
             <span class="icon icon-money"></span>
             <p class="mb-0 d-none d-lg-block">Consulta de propinas</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/allsettings" class="menu-button" v-if="user.core_role_id == 14">
+          <router-link to="/allsettings" class="menu-button" v-if="user.core_role_code == 'tesoreria'">
             <span class="icon icon-pencil"></span>
             <p class="mb-0 d-none d-lg-block">Ajuste de la plataforma</p>
           </router-link>
