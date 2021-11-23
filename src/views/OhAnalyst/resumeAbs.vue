@@ -7,7 +7,7 @@
       <h1>Resumen de Ausentismos</h1>
       <div class="d-flex">
           <b-form-select class="mt-3 col-4" v-model="selectedGrafic" :options="optionsGrafic" @change="selectFilter()"></b-form-select>
-            <v-select v-if="societyFilter && user.core_role_id == 19" class="mt-3 col-5" label="name" :options="optionsSocietys" v-model="selectedSociety" @input="filterBySociety(selectedGrafic.id)">
+            <v-select v-if="societyFilter && user.core_role_id == 19" class="mt-3 col-5" label="name" :options="optionsSocietys" v-model="selectedSociety" @input="filterBySociety(selectedSociety.id)">
                 <template slot="no-options">
                 No se encontro ninguna sociedad
                 </template>
@@ -96,6 +96,7 @@ export default {
          }
      },
      beforeMount(){
+         this.actUserLocalStorage()
          switch (this.user.core_role_id) {
              case 18:
                  this.optionsGrafic = [
@@ -145,8 +146,8 @@ export default {
         'actFilterStadisticsBy',
         'actGetTablesReport'
         ]),
+        ...mapActions("modCore", ["actUserLocalStorage"]),
         incrementFilter(level){
-            console.log(this.areaSelected)
             let data = {}
             this.areaTree[level] = {}
             if(this.areaTree[0]){
@@ -155,31 +156,33 @@ export default {
                     this.areaTree.splice(level, 1)
                     this.areaSelected.splice(level, 1)
                     console.log(this.areaTree)
+                    console.log(this.areaSelected)
                 }else{
+                    console.log('1')
                 // pregunta si el elpadre.tree es un array o un objeto
                     if(this.areaTree[level - 1].tree[0]){
                         // como si es un array, lo recorre
                         this.areaTree[level - 1].tree.forEach(x => {
                         // en busqueda del padre correcto
-                        if(x.id == this.areaSelected[level - 1].id){
-                            // pregunta si el padre tiene más hijos
-                            if(x.children){
-                                this.areaTree[level] = {
-                                    tree:x.children,
-                                    optSelect:[]
-                                }
-                                this.areaTree[level].tree.forEach(x => {
-                                    this.areaTree[level].optSelect.push({
-                                        id:x.id,
-                                        macro: x.ht_macro_ent_name_id,
-                                        name:x.label
+                            if(x.id == this.areaSelected[level - 1].id){
+                                // pregunta si el padre tiene más hijos
+                                if(x.children){
+                                    this.areaTree[level] = {
+                                        tree:x.children,
+                                        optSelect:[]
+                                    }
+                                    this.areaTree[level].tree.forEach(x => {
+                                        this.areaTree[level].optSelect.push({
+                                            id:x.id,
+                                            macro: x.ht_macro_ent_name_id,
+                                            name:x.label
+                                        })
                                     })
-                                })
-                            }else{
-                                this.areaTree.splice(level, 1);
+                                }else{
+                                    this.areaTree.splice(level, 1);
+                                }
                             }
-                        }
-                    })
+                        })
                     }else{
                         // como si es un objeto, ahora pregunta si tiene más hijos
                         if(this.areaTree[level - 1].tree.children){
@@ -199,15 +202,11 @@ export default {
                     type:this.typeTable
                 }
                 if(this.show == 'stadistics'){
-                    this.actFilterStadisticsBy(data).then(() => {
-                        if(this.summary.type_absenteeism[0]){
-                            this.show = 'stadistics'
-                        }else{
-                            this.show = ''
-                        }
-                    })
+                    this.actFilterStadisticsBy(data)
+                    return
                 }else if(this.show == 'tables'){
-                    this.loadRows(data)  
+                    this.loadRows(data) 
+                    return
                 }
             }else{
                 if(this.areas[0]){
@@ -226,7 +225,6 @@ export default {
                 })
                 }                           
             }
-            console.log(this.areaTree)
         },
         deselected(){
             console.log('deseleccionado')

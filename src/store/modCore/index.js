@@ -197,6 +197,14 @@ export default {
       commit
     },module) => {
       commit('setModule',module)
-    }
+    },
+
+    actUserLocalStorage: async ({
+      commit,
+    }) => {
+      let response = JSON.parse(localStorage.getItem('userData'));
+      commit('setUserData', response);
+      return response;
+    },
   },
 }
