@@ -205,7 +205,7 @@
                               <span class="icon-warning text-warning"></span> 
                               Actualmente <b>{{ msgAlertColaborador }}</b>
                               tiene un turno registrado en el punto de venta de 
-                              <b>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</b>. 
+                              <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>. 
                               Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
                             </b-alert>
                           </div>
@@ -283,7 +283,7 @@
                                 <span class="icon-warning text-warning"></span> 
                                 Actualmente <b>{{ msgAlertColaborador }}</b>
                                 tiene un turno registrado en el punto de venta de 
-                                <b>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</b>. 
+                                <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>.  
                                 Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
                               </b-alert>
                             </div>
@@ -390,6 +390,11 @@ export default {
     return {
       id: (this.$route.params.id == undefined)? null : this.$route.params.id,
       fecha: (this.$route.params.fecha == undefined)? null : this.$route.params.fecha,
+      puntoVentaError: {
+        id: null,
+        punto_venta: null,
+        colaborador: null
+      },
       // Autocomplete novedades
       buscarNovedad: '',
       buscarNovedadRotativo:'',
@@ -765,6 +770,9 @@ export default {
         this.obtenerData();
       }
     },
+    ok(){
+      alert('asass');
+    },
 
     obtenerData(){
       let datos, id, editar, fecha, id_user;
@@ -835,6 +843,7 @@ export default {
       };
 
       this.actUpdateTurnosNovedades(data).then((response) =>{
+        this.error.flag = false;
         this.response = response;
         if(response.status == 'success'){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
@@ -842,13 +851,26 @@ export default {
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
         }else if(response.status == 'error'){
+          this.error.flag = true;
           if(response.key == 0){
             this.modal_title = response.message;
             this.modal_msg = ""
             this.modal_class = "icon icon-deny text-danger"
           }else if(response.key == 1){
             this.keyAlert = true;
-            this.msgAlertColaborador = response.collaborator.name
+            this.puntoVentaError = response.collaborator;
+            this.msgAlertColaborador = response.collaborator.colaborador
+
+            this.modal_title = "¡Error guardando los turnos!"
+            this.modal_msg = "Actualmente " + this.msgAlertColaborador + " tiene un turno registrado en el punto de venta de " +
+                              (this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'') + "Si crees que se requiere corrección, ponte en contacto con el Manager encargado.";
+            this.modal_class = "icon icon-deny text-danger"
+
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "";
+
+            this.$bvModal.show('modal-scoped');
           }
         }
       })
@@ -886,13 +908,16 @@ export default {
       };
 
       this.actSaveTurnosNovedades(data).then((response) =>{
+        this.error.flag = false;
         this.response = response;
+        console.log(response);
         if(!response.error){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
           this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
         }else if(response.error){
+            this.error.flag = true;
           if(response.key == 0){
             this.modal_title = "¡Error guardando los turnos!"
             this.modal_msg = response.message
@@ -905,20 +930,21 @@ export default {
             this.$bvModal.show('modal-scoped');
           }else if(response.key == 1){
             this.keyAlert = true;
-          }
-        }
+            this.puntoVentaError = response.collaborator;
+            this.msgAlertColaborador = response.collaborator.colaborador
 
-        if(response.error){
             this.modal_title = "¡Error guardando los turnos!"
-            this.modal_msg = response.message
+            this.modal_msg = "Actualmente " + this.msgAlertColaborador + " tiene un turno registrado en el punto de venta de " +
+                              (this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'') + " Si crees que se requiere corrección, ponte en contacto con el Manager encargado.";
             this.modal_class = "icon icon-deny text-danger"
 
             this.error.flag = true;
             this.error.class = "is-invalid";
-            this.error.message = "No se pudo conectar al servicio: error: "+response.message;
+            this.error.message = "";
 
             this.$bvModal.show('modal-scoped');
           }
+        }
 
       })
       .catch((response) => {
