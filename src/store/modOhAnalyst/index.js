@@ -680,7 +680,8 @@ export default {
           commit('setError', error2.data.message);
         }
       },
-       //Asigna un responsable de los telefonos
+
+       //Carga las fotos de los empleados
 
        actUploadImagesEmployees: async ({
         commit
@@ -688,6 +689,28 @@ export default {
         try {
           commit('setLoading2', true);
           let response = await ApiPermisos.uploadImagesEmployees(images);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+       //Carga las teléfonos de los empleados
+
+       actUploadPhonesEmployees: async ({
+        commit
+      },phnes) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.uploadPhonesEmployees(phnes);
           commit('setLoading2', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);

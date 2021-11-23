@@ -46,7 +46,7 @@
                 <div v-if="viewProfile" class="col-12 p-3 d-flex mx-auto align-items-center justify-content-around">
                             <div class="col-3">
                                 <div class="d-flex flex-column">
-                                    <img class="centerImg1 mt-3 mx-auto"  src="@/assets/images/icons/employee.png" width="100%">
+                                    <img class="centerImg1 mt-3 mx-auto"  :src="serverPath + '/' + employeeInfo.data.employee.image" width="100%">
                                 </div>
                             </div>
                             <div class="col-9 px-3 table-responsive table-employee">
@@ -79,6 +79,7 @@
 import { mapState,mapActions } from "vuex";
 import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
+import serverConfig from "./../../services/config";
 export default {
     name: "employee",
     components: {
@@ -87,6 +88,7 @@ export default {
   },
     data() {
         return {
+            serverPath: serverConfig.permisosURL,
             employee:{},
             runtime:'',
             nameFile: "",
@@ -155,6 +157,8 @@ export default {
                     },
                     
            ]
+            this.datatableEmployee1.rows = []
+
            this.datatableEmployee1.rows.push({
                name:this.employeeInfo.data.employee.employee,
                area:this.employeeInfo.data.employee.area,

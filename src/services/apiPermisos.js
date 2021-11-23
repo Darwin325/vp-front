@@ -229,6 +229,7 @@ const uri = {
   assignResponsiblePhotos: '/health-tracker/images-employees/assigment-responsibility-upload-images',
   assignResponsiblePhones:'/health-tracker/phones-employees/assigment-responsibility-upload-phones',
   uploadImagesEmployees:'/health-tracker/images-employees/upload-images',
+  uploadPhonesEmployees:'/health-tracker/phones-employees/upload-file',
 
 
 
@@ -1966,6 +1967,14 @@ uploadImagesEmployees: async (array) => {
     images:array
   }
   return await AxiosPermisos.post(uri.uploadImagesEmployees , true, data, 'v2');
+},
+
+ /**
+* 
+* Sube el archivo .csv de teléfonos
+*/
+uploadPhonesEmployees: async (data) => {
+  return await AxiosPermisos.post(uri.uploadPhonesEmployees , true, data, 'v2');
 },
 
 }
