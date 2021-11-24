@@ -303,7 +303,7 @@ export default {
       try{
         let response;
         commit('setLoading', true);
-        if(data.rol == 16){
+        if(data.rol == 'supervisor-bodegas'){
           // Obtener por bodegas
           response = await ApiPermisos.getTipshiftBodega(data);
         }else{

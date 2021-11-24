@@ -1,55 +1,51 @@
 <template>
-   <div class="card">
-    <div class="content-loader-tips" v-if="loadingTips">
-      <div class="loader-tips"></div>
-    </div>
-    <div class="card-header">
-      <b class="text-center">
-        <span class="icon icon-money mr-2 text-success"></span> {{tipsConfig.title}}
-      </b>
-      <h5 class="text-center">
-        {{tipsConfig.name}} 
-        <strong v-if="propinasGeneral.lineDeal != undefined"> {{propinasGeneral.lineDeal.name}} </strong> 
-        <strong v-if="propinasGeneral.pointSale != undefined"> {{propinasGeneral.pointSale.name}} </strong> 
-        <strong v-if="propinasGeneral.date != undefined"> - {{propinasGeneral.date}} </strong> 
-        {{tipsConfig.general}}
-      </h5>
-    </div>
-    
-    <div class="card-body pl-4">
-      <div class="row mt-3">
-        <div class="col-8">
-          <h6><b>Punto de Venta</b></h6>
-          <h6>Empleados</h6>
+  <b-overlay :show="loadingTips" rounded opacity="0.6" spinner-variant="primary" class="d-inline-block mr-4">
+     <b-card header-tag="header" footer-tag="footer">
+      <template #header>
+        <b class="text-center">
+          <span class="icon icon-money mr-2 text-success"></span> {{tipsConfig.title}}
+        </b>
+        <h5 class="text-center">
+          {{tipsConfig.name}} 
+          <strong v-if="propinasGeneral.lineDeal != undefined"> {{propinasGeneral.lineDeal.name}} </strong> 
+          <strong v-if="propinasGeneral.pointSale != undefined"> {{propinasGeneral.pointSale.name}} </strong> 
+          <strong v-if="propinasGeneral.date != undefined"> - {{propinasGeneral.date}} </strong> 
+          {{tipsConfig.general}}
+        </h5>
+      </template>
+      <b-card-body class="pl-4">
+        <div class="row mt-3">
+          <div class="col-8">
+            <h6><b>Punto de Venta</b></h6>
+            <h6>Empleados</h6>
+          </div>
+          <div class="col-4 text-right">
+            <h6>$ {{ propinasGeneral.employees | cero | formatPrice }}</h6>
+          </div>
         </div>
-        <div class="col-4 text-right">
-          <h6>$ {{ propinasGeneral.employees | cero | formatPrice }}</h6>
+        <div class="row mt-3" v-for="supportBag in propinasGeneral.supportBags" v-bind:key="supportBag.name">
+          <div class="col-8">
+            <h6><b>Bolsas de apoyo</b></h6>
+            <h6>{{supportBag.name}}</h6>
+          </div>
+          <div class="col-4 text-right">
+            <h6>$ {{supportBag.value_finish | cero | formatPrice}}</h6>
+          </div>
         </div>
-      </div>
+      </b-card-body>
+      <template #footer>
+        <div class="row mt-3">
+          <div class="col-8">
+            <h5><b>Consolidado total</b></h5>
+          </div>
+          <div class="col-4 text-right text-success">
+            <h5>$ {{ propinasGeneral.valor_final | cero | formatPrice }}</h5>
+          </div>
+        </div>
+      </template>
+    </b-card>
 
-      <div class="row mt-3" v-for="supportBag in propinasGeneral.supportBags" v-bind:key="supportBag.name">
-        <div class="col-8">
-          <h6><b>Bolsas de apoyo</b></h6>
-          <h6>{{supportBag.name}}</h6>
-        </div>
-        <div class="col-4 text-right">
-          <h6>$ {{supportBag.value_finish | cero | formatPrice}}</h6>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="card-footer">
-      <div class="row mt-3">
-        <div class="col-8">
-          <h5><b>Consolidado total</b></h5>
-        </div>
-        <div class="col-4 text-right text-success">
-          <h5>$ {{ propinasGeneral.valor_final | cero | formatPrice }}</h5>
-        </div>
-      </div>
-    </div>
-  </div>
+  </b-overlay>
 </template>
 
 <script>

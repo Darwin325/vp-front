@@ -4,7 +4,7 @@
       <span class="icon icon icon-circle-clock mt-1 mr-1"> </span> Pendiente
     </div>
     <div  class="btn-group"  v-if="row.status==2">
-      <span class="icon icon-circle-check mt-1 mr-1"> </span> Cerrado
+      <span class="icon icon-lock mt-1 mr-1"> </span> Cerrado
     </div>
     <div  class="btn-group"  v-if="row.status==3">
       <span class="icon icon-cancel-circle mt-1 mr-1"> </span> Rechazado
@@ -52,7 +52,7 @@ export default {
       color: #779b49;
   }
 
-  .icon-circle-clock {
+  .icon-lock {
     color: #e48d3d;
   }
 

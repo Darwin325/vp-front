@@ -88,7 +88,7 @@
                   id="my-table"           
                 >
                   <template slot-scope="{ row, columns }">
-                    <tr @click="verRegistro(row)">
+                    <tr @dblclick="verRegistro(row)">
                       <template>
                         <datatable-cell v-for="(column, j) in columns" 
                           :key="j" 
@@ -285,7 +285,7 @@ export default {
     },
 
     verRegistro(row){
-      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha+'/'+row.pro_point_sale_id})
     },
 
     actualizarTabla(response){

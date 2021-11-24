@@ -14,14 +14,27 @@
               <p class="title-4 mb-4 ml-4">
                 <b class="mr-4">Detalle de tu reporte</b>   
                 <span class="span-reloj pr-4 mr-4 ml-4"><span class="icon icon-check-calendar ml-4"></span>{{ this.$moment(this.fecha).format("LL") }}</span>
-                <span class="span-icon-pendiente ml-4 pl-2 pr-2"><img data-v-7b041c48="" src="/img/circle-clock.539e33f2.svg" class="leftImg1 ml-1 mr-1"> Pendiente</span>
+                <span class="span-icon-pendiente ml-4 pl-2 pr-2" v-if="(this.turno == null)? false: (this.turno.status == 1)? true:false">
+                  <span class="icon icon-circle-clock"> </span> Pendiente
+                </span>
+                <span class="span-icon-cerrado ml-4 pl-2 pr-2" v-if="(this.turno == null)? false: (this.turno.status == 2)? true:false">
+                  <span class="icon icon-lock"> </span> Cerrado
+                </span>
               </p>
             </div>
           </div>
           <div class="row">
             <div class="col-8">
-              <div class="alert alert-dark alert-sm alert-info-custom" role="alert">
+              <!--<div class="alert alert-dark alert-sm alert-info-custom" role="alert">
                 <h5><span class="icon icon-info text-primary mr-2"></span> Recuerda que tienes máximo 3 días hábiles para realizar la modificación de tu reporte.</h5>
+              </div>-->
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.msgDiasHabiles">
+                <h5><span class="icon icon-info text-primary mr-2"></span> 
+                {{ (this.msgDiasHabiles > 0)? 
+                "Recuerda que tienes máximo "+this.msgDiasHabiles+" días hábiles para realizar la modificación de tu reporte." : 
+                "El tiempo para la modificación de tu reporte ha finalizado." 
+                }} 
+                </h5>
               </div>
               <div class="card mb-4 card-personalizada">
                 <div class="card-header text-left card-header-left">
@@ -46,7 +59,9 @@
                   Ver historial de modificaciones en el reporte <span class="icon icon-eye1 ml-2 mt-1"></span>
                 </b-button>
               </div>
-              <ProfitsMonth />
+              <div class="col-12 mb-4" style="padding-left: 0px;">
+                <ProfitsMonth />
+              </div>
             </div>
           </div>
 
@@ -175,6 +190,8 @@ export default {
     return {
       id: this.$route.params.id,
       fecha: this.$route.params.fecha,
+      pdv: this.$route.params.pdv,
+      msgDiasHabiles: null,
       // Modal
       modal_title: '',
       modal_msg: '',
@@ -355,6 +372,7 @@ export default {
       if(res.data.novedades.length > 0){
         this.descripcion = res.data.novedades[0].description;
       }
+      this.msgDiasHabiles = res.data.diasHabiles;
     })
     .catch((response) => {
       this.error.flag = true;
@@ -374,7 +392,7 @@ export default {
 
     // setear config component
       let configTips = {
-        id: this.id,
+        id: this.pdv,
         name: 'Linea de negocio ',
         title: 'Ganancias del día',
         general: ' ', // o fecha,
@@ -385,7 +403,7 @@ export default {
     // Obtener propinas por dia
     let dataPro = {
       data :{
-        pro_point_sale_id: this.id,
+        pro_point_sale_id: this.pdv,
         date: this.fecha,
       },
       func: 'getTipsDaily'
@@ -416,7 +434,7 @@ export default {
     ...mapState("modCore", ["user", "userData"]),
 
     ...mapState("modTipshiftReportHistory", [
-      "turnos", "loadingH", "colaboradores", "novedades", "historial",
+      "turnos", "loadingH", "colaboradores", "novedades", "historial", "turno",
       "getNovedades", "getRotativos", "getTotalNovedades", "getTotalRotativos"
     ]),
 
@@ -1356,9 +1374,23 @@ export default {
   border-radius: 20px;
 }
 
+.icon-lock {
+      color: #779b49;
+  }
+
+.icon-circle-clock {
+  color: #e48d3d;
+}
+
 .span-icon-pendiente{
   /* Alert / Warning Bg */
   background: #FFF4EC;
+  border-radius: 20px;
+}
+
+.span-icon-cerrado{
+  /* Alert / Warning Bg */
+  background: #EDF9F0;
   border-radius: 20px;
 }
 
