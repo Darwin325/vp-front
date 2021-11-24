@@ -64,7 +64,7 @@ export default {
       state.historial = [];
       state.historial = historial;
     },
-    setNovedades: (state, novedades) => {
+    setNovedad: (state, novedades) => {
       state.novedades = [];
       state.novedades = novedades;
     },
@@ -97,7 +97,6 @@ export default {
     }, data) => {
         commit('setLoading', true);
         let response = await ApiPermisos.getReportColaboradoresNovedades(data);
-        console.log('response', response);
         if (response.error) {
             commit('setLoading', false);
             return response.error;
@@ -105,7 +104,7 @@ export default {
         else{
           commit('setLoading', false);
           commit('setColaboradores', response.data.colaboradores);
-          commit('setNovedades', response.data.novedades);
+          commit('setNovedad', response.data.novedades);
           commit('setTurno', response.data.turno);
         }
         return response;
@@ -125,6 +124,16 @@ export default {
           commit('setHistory', response.data);
         }
         return response;
+    },
+
+    // Setear la tabla de novedades
+    actSetTableNovedades: async ({
+      commit
+    }, data) => {
+          commit('setLoading', true);
+          commit('setLoading', false);
+          commit('setNovedad', data);
+          return true;          
     },
     
   },

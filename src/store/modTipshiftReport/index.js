@@ -345,10 +345,13 @@ export default {
 
                 // Calcular los sleccionados 
                 let colaboradorSelected = false;
+                let colSelected = null;
                 if(data.editar){
                   colaboradorSelected = datos.colaboradores.find(colaborador => colaborador.core_employee_id == datosDefault[i].core_employees_id);
+                  colSelected = colaboradorSelected;
                   colaboradorSelected = (colaboradorSelected != null)? true: false;
                 }
+                
                 datatable.push({
                   "id": datosDefault[i].id,
                   "nombre": nombre,
@@ -361,8 +364,10 @@ export default {
                   "pro_point_sale_name": (datosDefault[i].pro_points_sale !=undefined) ? datosDefault[i].pro_points_sale.name : response.pro_point_sale.name,
                   "core_employee_id":datosDefault[i].core_employee.id,
                   "position_id": datosDefault[i].core_employee.position.id,
-                  "selected": colaboradorSelected,
-                  "descanso": false
+                  "selected": (colaboradorSelected)?((colSelected.status == 1)?true:false):false,
+                  "point": datosDefault[i].point,
+                  "close_value": (colaboradorSelected)?colSelected.close_value:datosDefault[i].close_value,
+                  "descanso": (colaboradorSelected)?((colSelected.status == 2)?true:false):false
                 });
 
             }
@@ -538,8 +543,7 @@ export default {
           let response = await ApiPermisos.saveNovedades(data);
           if (response.error) {
               commit('setLoading', false); 
-              commit('setLoadingConfirmar', false);    
-              return response;               
+              commit('setLoadingConfirmar', false);
           }
           else{
             commit('setLoading', false);
@@ -562,8 +566,7 @@ export default {
             let response = await ApiPermisos.updateNovedades(data);
             if (response.error) {
               commit('setLoading', false); 
-              commit('setLoadingConfirmar', false);    
-              return response.error;               
+              commit('setLoadingConfirmar', false);
             }else{
               commit('setLoading', false);
               commit('setLoadingConfirmar', false);            

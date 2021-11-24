@@ -476,11 +476,14 @@ export default {
           },
           {
             label: "Puntaje",
-            field: "points",
+            field: "point",
             align: "left",
             headerClass: "text-left",
             representedAs: function (row){
-              return ' $ '  + (row.points == undefined)? 0 : (row.points == null)? 0: row.points;
+              let val =  (row.point == undefined)? 0 : (row.point == null)? 0: row.point;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return val;
             }
           }
         ],
@@ -521,7 +524,7 @@ export default {
             align: "left",
             headerClass: "text-left",
             representedAs: function (row){
-              row = row.pro_collaborators_point_sale;
+              //row = row.pro_collaborators_point_sale;
               if(row.is_direct == undefined){
                 return '';
               }else{
@@ -827,8 +830,8 @@ export default {
         type: 1,
         description:this.descripcion,
       };
-      let turnos_seleccionado = this.getAllSelected(true,true,this.$moment().format("YYYY-MM-DD"));
-      let novedades = this.getAllNovedades(configData, this.$moment().format("YYYY-MM-DD"));
+      let turnos_seleccionado = this.getAllSelected(true,true,this.fecha);
+      let novedades = this.getAllNovedades(configData, this.fecha);
       if(turnos_seleccionado.length == 0){
         this.modal_title = "¡Selecciona un turno!"
         this.modal_msg = ""
@@ -845,12 +848,12 @@ export default {
       this.actUpdateTurnosNovedades(data).then((response) =>{
         this.error.flag = false;
         this.response = response;
-        if(response.status == 'success'){
+        if(!response.error){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
           this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
-        }else if(response.status == 'error'){
+        }else if(response.error){
           this.error.flag = true;
           if(response.key == 0){
             this.modal_title = response.message;
@@ -910,7 +913,6 @@ export default {
       this.actSaveTurnosNovedades(data).then((response) =>{
         this.error.flag = false;
         this.response = response;
-        console.log(response);
         if(!response.error){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
           this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
