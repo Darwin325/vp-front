@@ -66,21 +66,21 @@
         </div>
 
         <div>
-          <router-link to="/tipsemployee" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'jefe-zona' || user.core_role_code == 'nomina' || user.core_role_code == 'tesoreria'">
+          <router-link to="/tipsemployee" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'jefe-zona' || user.core_role_code == 'supervisor-bodegas' || user.core_role_code == 'trabajador'">
             <span class="icon icon-money"></span>
             <p class="mb-0 d-none d-lg-block">Mis propinas</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'tesoreria'">
+          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'nomina'">
             <span class="icon icon-money"></span>
             <p class="mb-0 d-none d-lg-block">Consulta de propinas</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/allsettings" class="menu-button" v-if="user.core_role_code == 'tesoreria'">
+          <router-link to="/allsettings" class="menu-button" v-if="user.core_role_code == 'nomina'">
             <span class="icon icon-pencil"></span>
             <p class="mb-0 d-none d-lg-block">Ajuste de la plataforma</p>
           </router-link>
