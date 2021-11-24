@@ -74,7 +74,7 @@
                     <div class="tab-title-content">
                       <ul class="tab-title-muted-ul">
                         <li>Reemplazos</li>
-                        <li class="tab-title-muted" v-if="novedades.length > 0">{{ novedades.length }} novedades</li>
+                        <li class="tab-title-muted" v-if="getTotalNovedades > 0">{{ getTotalNovedades }} novedades</li>
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
@@ -88,7 +88,7 @@
                         <div class="table-responsive">
                           <datatable
                             :columns="datatableNovedad.columns"
-                            :data="novedades"
+                            :data="getNovedades"
                             class="table table-hover table-borderless rounded-circle"              
                           >
                           </datatable>
@@ -119,12 +119,45 @@
                     <div class="tab-title-content">
                       <ul class="tab-title-muted-ul">
                         <li>Rotativos</li>
-                        <li class="tab-title-muted" v-if="novedades.length > 10000">{{ novedades.length }} novedades</li>
+                        <li class="tab-title-muted" v-if="getTotalRotativos > 0">{{ getTotalRotativos }} novedades</li>
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
                   </template>
-                  <b-card-text></b-card-text>
+                  <b-card-text>
+                    <div class="card card-personalizada">
+                      <div class="card-header text-left card-header-novedad">
+                        <b>Persona que realiza el reemplazo</b>
+                      </div>
+                      <div class="card-body ml-3">
+                        <div class="table-responsive">
+                          <datatable
+                            :columns="datatableNovedad.columns"
+                            :data="getRotativos"
+                            class="table table-hover table-borderless rounded-circle"              
+                          >
+                          </datatable>
+                        </div>
+                      </div>
+                      <div class="card-body">
+                        <div class="text-left ml-4 text-novedad-descripcion">
+                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                        </div>
+                        <b-form-group
+                          label="Descripción de la novedad"
+                          label-for="textarea"
+                          class="mb-0 label-textarea"
+                        >
+                          <b-form-textarea
+                            id="textarea"
+                            v-model="descripcion"
+                            class="ml-4 textarea-novedad"
+                            readonly
+                          ></b-form-textarea>
+                        </b-form-group>
+                      </div>
+                    </div>
+                  </b-card-text>
                 </b-tab>
               </b-tabs>
             </div>
@@ -176,7 +209,7 @@
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import ProfitsMonth from "@/components/profits/ProfitsMonth.vue";
-import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
+import { mapActions, mapState, mapGetters } from "vuex";
 import serverConfig from "../../services/config";
 
 export default {
@@ -381,8 +414,8 @@ export default {
     });
 
     // obtener el historial
-    this.actGetHistorial(this.id).then((res) =>{
-      console.log(res);
+    this.actGetHistorial(this.id).then((/*res*/) =>{
+      //console.log(res);
     })
     .catch((response) => {
       this.error.flag = true;
@@ -425,71 +458,45 @@ export default {
 
   },
   beforeDestroy (){
-    this.actGetNovedades('');
     this.actSetTableNovedades([]);
-    this.actSetTipshift([]);
-    this.actSetNovedades([]);
   },
   computed: {    
     ...mapState("modCore", ["user", "userData"]),
 
     ...mapState("modTipshiftReportHistory", [
-      "turnos", "loadingH", "colaboradores", "novedades", "historial", "turno",
-      "getNovedades", "getRotativos", "getTotalNovedades", "getTotalRotativos"
+      "turnos", "loadingH", "colaboradores", "novedades", "historial", "turno"
+    ]),
+
+    ...mapGetters('modTipshiftReportHistory',[
+       "getNovedades", "getRotativos", "getTotalNovedades", 
+      "getTotalRotativos"
     ]),
 
     ...mapState("modReportTips", [
-      "propinasGeneral", "loading", "listpointsales", "zones", "listtipsdaily", "tipsConfig"
+      "propinasGeneral", "loading"
     ]),
 
     ...mapState("modTipshiftReport", 
       [
-        "tipshift",
-        "selectAll", 
-        "tieneNovedad", 
-        "buscadorNovedad",
-        //"listAutocompleteNovedad",
-        "algunSeleccionado",
-        "filterTipshift"
+        "tipshift"
       ]
     ),
-    
-    ...mapGetters('modTipshiftReport',[
-      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", 
-      "getLoading"
-    ]),
-
-    ...mapMutations("modTipshiftReport",[
-      'SET_QUERY'
-    ]),
     
   }, 
   
   methods:{
     ...mapActions("modTipshiftReportHistory",[
-      "actGetTurnos",
       "actGetColaboradoresNovedades",
-      "actGetHistorial"
+      "actGetHistorial",
+      "actSetTableNovedades"
     ]),
 
     ...mapActions("modTipshiftReport", [
-      "actSaveTipshift",
-      "actGetTipshift",
-      "actGetSelectAll",
-      "actSelectRow",
-      "actCheckedNovedad",
-      'actSetBuscardorNovedad',
-      "actGetNovedades",
-      "actPushTableNovedades",
-      "actSetTableNovedades",
-      "actSaveTurnosNovedades",
-      "actSetFilterTipshift",
-      "actSetTipshift",
-      "actSetNovedades"
+      "actSelectRow"
     ]),
 
     ...mapActions("modReportTips", [
-      "actGetPropinasGeneral", "actGetPuntosVenta", "actGetZonas", "actGetPuntosVentaDaily", "actSetComponentePropinas"
+      "actGetPropinasGeneral", "actSetComponentePropinas"
     ]),
 
     editar_reporte(){
