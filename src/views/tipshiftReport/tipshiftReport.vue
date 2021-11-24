@@ -31,7 +31,7 @@
                 </div>
                 <div class="card-body">
                   <!-- Managger -->
-                  <div class="col-6" v-if="user.core_role_id == 12">
+                  <div class="col-6" v-if="user.core_role_code == 'manager'">
                     <div class="input-group text-buscar mt-4 mb-4">
                       <div class="input-group-prepend">
                         <span class="icon icon-search1"></span>
@@ -47,7 +47,7 @@
                     </div>
                   </div>
                   <!-- Supervisor -->
-                  <div class="col-6" v-if="user.core_role_id == 16">
+                  <div class="col-6" v-if="user.core_role_code == 'supervisor-bodegas'">
                     <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
                       <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
                     </b-form-select>
@@ -96,7 +96,7 @@
                 </div>
               </div>
               <!-- user Manager --->
-              <div class="card card-personalizada" v-if="user.core_role_id == 12">
+              <div class="card card-personalizada" v-if="user.core_role_code == 'manager'">
                 <div class="card-header">
                   <b class="card-header-text">Empleados seleccionados</b>
                 </div>
@@ -126,7 +126,7 @@
               </div>
 
               <!-- user Supervisor -->
-              <div class="card card-personalizada" v-if="user.core_role_id == 16">
+              <div class="card card-personalizada" v-if="user.core_role_code == 'supervisor-bodegas'">
                 <div class="card-header">
                   <b class="card-header-text">Puntos de venta</b>
                 </div>
@@ -661,7 +661,7 @@ export default {
     },
   },
   beforeMount(){
-    if(this.user.core_role_id == 16){
+    if(this.user.core_role_code == 'supervisor-bodegas'){
       this.actLoadBodegas();
     }else{
       this.obtenerData();
@@ -785,7 +785,7 @@ export default {
           id_user: id_user,
           fecha: fecha,
           editar:editar,
-          rol:this.user.core_role_id,
+          rol:this.user.core_role_code,
           point_sale_id: this.bodegaSelected,
           date: fecha,
           

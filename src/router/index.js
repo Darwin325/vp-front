@@ -479,7 +479,7 @@ const routes = [
   * ShiftReport - Item
   */
    {
-    path: '/tipsreporthistory/:id/:fecha',
+    path: '/tipsreporthistory/:id/:fecha/:pdv',
     name: 'tipsreporthistory_item',
     component: tipsreporthistorydetail
   },

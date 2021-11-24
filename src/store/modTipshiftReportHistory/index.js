@@ -9,7 +9,8 @@ export default {
     turnos: [],
     colaboradores: [],
     novedades: [],
-    historial: []
+    historial: [],
+    turno: {}
   },
   getters: {
 
@@ -33,6 +34,11 @@ export default {
     getAllTurnos: (state) =>{
       return state.turnos;
     },
+
+    getTurno: (state) =>{
+      return state.turno;
+    },
+
     getAllColaboradores: (state) =>{
       return state.colaboradores;
     },
@@ -41,6 +47,11 @@ export default {
     }
   },
   mutations: {
+    setTurno: (state, turno) => {
+      state.turno = [];
+      state.turno = turno;
+    },
+
     setTurnos: (state, turnos) => {
       state.tipshift = [];
       state.tipshift = turnos;
@@ -95,6 +106,7 @@ export default {
           commit('setLoading', false);
           commit('setColaboradores', response.data.colaboradores);
           commit('setNovedades', response.data.novedades);
+          commit('setTurno', response.data.turno);
         }
         return response;
     },
