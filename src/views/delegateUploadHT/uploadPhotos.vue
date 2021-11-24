@@ -22,7 +22,7 @@
                         multiple
                         />
                         <span>
-                        <img class="col-12" src="@/assets/images/settler/uploadFile.jpg" />
+                        <img class="col-md-12 col-lg-9" src="@/assets/images/settler/uploadFile.jpg" />
                         </span>
                 </div>
             </div>

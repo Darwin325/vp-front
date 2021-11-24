@@ -30,8 +30,8 @@ export default {
       state.user = user;
       localStorage.setItem('user', JSON.stringify(state.user));
     },
-    setUserData: (state, user) => {
-      state.userData = user;
+    setUserData: (state, userData) => {
+      state.userData = userData;
       localStorage.setItem('userData', JSON.stringify(state.userData));
     },
     setOnboarding: (state, onboarding) => {
@@ -193,6 +193,7 @@ export default {
       commit('setBP', response.data);
       return response.data;
     },
+
     actModule: async ({
       commit
     },module) => {
@@ -200,9 +201,10 @@ export default {
     },
 
     actUserLocalStorage: async ({
-      commit,
+      commit
     }) => {
       let response = JSON.parse(localStorage.getItem('userData'));
+      console.log(response)
       commit('setUserData', response);
       return response;
     },

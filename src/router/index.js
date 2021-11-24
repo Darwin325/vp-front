@@ -166,6 +166,7 @@ import Test from '../views/test.vue'
    import infoManagment from '../views/OhAnalyst/infoManagment.vue'
    import resumeAbs from '../views/OhAnalyst/resumeAbs.vue'
    import uploadPhotos from '../views/delegateUploadHT/uploadPhotos.vue'
+   import uploadPhones from '../views/delegateUploadHT/uploadPhones.vue'
    
    
 
@@ -600,6 +601,11 @@ const routes = [
     path: '/uploadPhotos',
     name: 'uploadPhotos',
     component: uploadPhotos
+  },
+  {
+    path: '/uploadPhones',
+    name: 'uploadPhones',
+    component: uploadPhones
   },
 
 ]
