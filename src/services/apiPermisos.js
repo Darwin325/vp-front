@@ -1850,7 +1850,13 @@ export default {
       link += 'ht_macro_ent_name_id=' + data.macro + '&'
     }
     if (data.area) {
-      link += 'core_area_id=' + data.area
+      link += 'core_area_id=' + data.area + '&'
+    }
+    if (data.start_date) {
+      link += 'start_date=' + data.start_date + '&'
+    }
+    if (data.end_date) {
+      link += 'end_date=' + data.end_date
     }
     return await AxiosPermisos.get(uri.filterStadistics + link, true, 'v2');
   },
@@ -1886,6 +1892,12 @@ export default {
     if (data.area) {
       link += 'core_area_id=' + data.area + '&'
     }
+    if (data.start_date) {
+      link += 'start_date=' + data.start_date + '&'
+    }
+    if (data.end_date) {
+      link += 'end_date=' + data.end_date + '&'
+    }
     if (data.page) {
       link += 'page=' + data.page
     }
@@ -1897,15 +1909,15 @@ export default {
 */
   checkEmployeesWithPhoto: async (data) => {
     let link = '?'
-    // if(data.status){
-    //   link += 'type=' + data.type  + '&'
-    // }
-    // if(data.employee){
-    //    link += 'ht_macro_ent_name_id=' + data.macro + '&'
-    // }
-    if (data.page) {
-      link += 'page=' + data.page
-    }
+  if(data.status){
+    link += 'status=' + data.status  + '&'
+  }
+  if(data.search){
+     link += 'search=' + data.search + '&'
+  }
+  if (data.page) {
+    link += 'page=' + data.page
+  }
     return await AxiosPermisos.get(uri.checkEmployeesWithPhoto + link, true, 'v2');
   },
 
@@ -1914,12 +1926,12 @@ export default {
 */
 checkEmployeesWithPhone: async (data) => {
   let link = '?'
-  // if(data.status){
-  //   link += 'type=' + data.type  + '&'
-  // }
-  // if(data.employee){
-  //    link += 'ht_macro_ent_name_id=' + data.macro + '&'
-  // }
+  if(data.status){
+    link += 'status=' + data.status  + '&'
+  }
+  if(data.search){
+     link += 'search=' + data.search + '&'
+  }
   if (data.page) {
     link += 'page=' + data.page
   }

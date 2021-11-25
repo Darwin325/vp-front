@@ -1,8 +1,53 @@
 <template>
   <div id="tablePhone">
+      <!------------------ Filtro -->
+                <div class="col-12 m-0 p-0 d-flex justify-content-between">
+                    <h4 class="mt-5">Resumen</h4>
+                    <b-button v-b-toggle.filtroPhotos class="buttonColapse d-flex align-items-center float-right">
+                        <div class="textButtonColapse m-3 d-flex align-items-center justify-content-between">
+                            <p class="m-0 pr-2">Filtro</p>
+                            <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
+                        </div>
+                    </b-button>
+                </div>
+                <b-collapse id="filtroPhotos" class="col-12 mt-4 py-5 filter">
+                    <div class=" d-flex flex-wrap">
+                        <div class="col-xl-5 col-sm-10 my-3">
+                            <h3>Busqueda:</h3>
+                            <input v-model="filterPhone" @keydown="startTipyngPhone()" @keyup="finishTipyngPhone()" type="text" class="form-control my-3 input-vp2" placeholder="Busqueda por Nombre o punto de venta">
+                        </div>
+                        <div class="col-xl-5 col-sm-10">
+                            <h3>Estado de novedad:</h3>
+                            <div class="d-flex flex-wrap">
+                                <div class="m-3 d-flex align-items-center">
+                                    <input v-model="filterSelectedPhone" type="radio" v-on:change="filterStatusPhone()" id="approved" name="approved" value="approved">
+                                    <label for="approved"> 
+                                        <span class="status mt-4 p-3" style="background-color:#EDF9F0">
+                                            <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Cargado
+                                        </span>    
+                                    </label>
+                                </div>
+                                <div class="m-3 d-flex align-items-center">
+                                    <input v-model="filterSelectedPhone" type="radio" v-on:change="filterStatusPhone()" id="pending" name="pending" value="pending">
+                                    <label for="pending"> 
+                                        <span class="status mt-4 p-3" style="background-color:#FFF4EC">
+                                            <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                                        </span>   
+                                    </label>
+                                </div>
+                                <div class="m-3 d-flex align-items-center">
+                                    <input v-model="filterSelectedPhone" type="radio" v-on:change="filterStatusPhone()" id="all" name="all" value=""> <p class="m-0">Todos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </b-collapse>
+
+    <!------------------------ table --------------------------------------->
+
+
       <div class="mt-5" v-if="loading3" id="loader"></div>
       <div v-else>
-                        <h4 class="mt-5">Resumen</h4>
                         <div class="mt-3 table-responsive tableAbs  check-status">
                             <b-table
                             :items="dataTablePhone.rows"
@@ -33,6 +78,9 @@ export default {
             dataTablePhone:{
                     rows: [],
                 },
+            runtimePhone:'',
+            filterPhone:'',
+            filterSelectedPhone:[],
         }
     },
     computed: {
@@ -51,6 +99,25 @@ export default {
         ...mapActions("modOhAnalyst", [
         'actCheckEmployeesWithPhone',
         ]),
+    startTipyngPhone(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyngPhone(){
+            let data = {
+                search: this.filterPhone,
+                status: this.filterSelectedPhone
+            } 
+            this.runTimePhone = setTimeout(() => {
+                      this.loadRowsPhone(data)
+            }, 1500);   
+        },
+        filterStatusPhone(){
+            let data = {
+                search: this.filterPhone,
+                status: this.filterSelectedPhone
+            } 
+            this.loadRowsPhone(data)
+        },
     loadRowsPhone(data){
             this.actCheckEmployeesWithPhone(data).then(() =>{
                 this.dataTablePhone.rows = []
@@ -71,7 +138,9 @@ export default {
         },
         loadRowsPhonePag(page = 1){
             let data = {
-                page:page
+                search: this.filter,
+                page:page,
+                status: this.filterSelected
             }
             this.loadRowsPhone(data)
         },
@@ -81,7 +150,18 @@ export default {
 
 <style lang="scss">
 #tablePhone {
-
+    .filter{
+    border: solid rgb(207, 207, 207) 1px;
+    border-radius: 10px;
+    background-image: url("../../../assets/images/icons/vector-seacrh-filter.svg");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 15%;
+    h3{
+        font-weight: 600;
+        color:#1C6776;
+    }
+    }
   .p2 {
     font-family: "Open Sans";
     font-style: normal;

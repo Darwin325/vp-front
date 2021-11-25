@@ -5,13 +5,56 @@
       <HeadingUser />
       <div class="col-10 mx-auto mt-5">
       <h1>Resumen de Ausentismos</h1>
-      <div class="d-flex">
-          <b-form-select class="mt-3 col-4" v-model="selectedGrafic" :options="optionsGrafic" @change="selectFilter()"></b-form-select>
-            <v-select v-if="societyFilter && user.core_role_id == 19" class="mt-3 col-5" label="name" :options="optionsSocietys" v-model="selectedSociety" @input="filterBySociety(selectedSociety.id)">
+      <div class="d-flex align-items-center mt-3">
+          <b-form-select class="col-4" v-model="selectedGrafic" :options="optionsGrafic" @change="selectFilter()"></b-form-select>
+            <v-select v-if="societyFilter && user.core_role_id == 19" class="col-5" label="name" :options="optionsSocietys" v-model="selectedSociety" @input="filterBySociety(selectedSociety.id)">
                 <template slot="no-options">
                 No se encontro ninguna sociedad
                 </template>
             </v-select>
+            <b-button v-if="show == 'tables' || show == 'stadistics'" @click="popoverShow = !popoverShow" id="popover-reactive-1" variant="primary" ref="button" class="buttonColapse d-flex align-items-center ml-5">
+                    <div class="textButtonColapse mx-4 d-flex align-items-center justify-content-between">
+                        <p class="m-0 pr-2">Filtro</p>
+                        <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
+                    </div>
+            </b-button>
+            <b-popover
+                target="popover-reactive-1"
+                triggers="click"
+                :show.sync="popoverShow"
+                placement="auto"
+                container="filterContainer"
+                class="p-3 popFilter"
+                ref="popover"
+                >
+                <template #title>
+                    <b-button @click="cleanDataFilter" class="close" aria-label="Close">
+                    <span class="d-inline-block" aria-hidden="true">&times;</span>
+                    </b-button>
+                    Filtro de Busqueda
+                </template>
+
+                    <p class="my-1 separate" style="font-size:14px">Fecha</p>
+                        <div class="d-flex flex-column mt-2">
+                        <div>
+                            <p class="my-1">Desde</p>
+                            <b-form-datepicker 
+                            :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                            v-model="filterFrom"  
+                            locale="es-CO"></b-form-datepicker>
+                            </div>
+                        <!-- Selecciona fecha final -->
+                        <div>
+                            <p class="my-1">Hasta</p>
+                            <b-form-datepicker 
+                            :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                            :min="filterFrom" 
+                            v-model="filterTo" 
+                            locale="es-CO"></b-form-datepicker>
+                        </div>
+                        </div>
+                    <b-button @click="setFilter" size="sm" class="px-3 btn-success mt-3 mx-auto">Aplicar Filtros</b-button>
+                </b-popover>
       </div>
       </div>
       <div class="col-10 mx-auto mt-5 d-flex align-items-center" style="width:100%;">
@@ -28,6 +71,7 @@
                 </div>
             </div>
       </div>
+      
       <div class="mt-5" v-if="loading" id="loader"></div>
       <div v-else class="p-0 col-10 mx-auto">
         <div v-if="show == ''" class="mt-5 text-center">
@@ -76,7 +120,10 @@ export default {
      },
      data() {
          return {
+             filterFrom:'',
+             filterTo:'',
              show: '',
+             popoverShow:false,
              selectedGrafic:null,
              optionsGrafic:[],
              menu:false,
@@ -147,6 +194,11 @@ export default {
         'actGetTablesReport'
         ]),
         ...mapActions("modCore", ["actUserLocalStorage"]),
+
+        cleanDataFilter(){
+          this.popoverShow = false
+        },
+
         incrementFilter(level){
             let data = {}
             this.areaTree[level] = {}
@@ -451,12 +503,37 @@ export default {
                 }
             this.loadRows(data)
         },
+        setFilter(){
+            let areaSelected = this.areaSelected.length
+            let data = {
+                start_date:this.filterFrom,
+                area: (this.areaSelected[0]?(this.areaSelected[areaSelected - 1] == -1? '': (this.areaSelected[areaSelected - 1].id? this.areaSelected[areaSelected - 1].id:'')):''),
+                macro: (this.selectedSociety?this.selectedSociety.id:this.userSociety),
+                end_date:this.filterTo,
+                type:this.typeTable,
+            }
+            if(this.show == 'stadistics'){
+                    this.actFilterStadisticsBy(data)
+                    return
+                }else if(this.show == 'tables'){
+                    this.loadRows(data) 
+                    return
+            }
+        }
      },
 }
 </script>
 
 <style lang="scss">
 #resumeAbs {
+    .buttonColapse{
+        background: rgba(38, 152, 135, 0.14);
+        border: 2px solid #269887;
+        color:#269887;
+        font-size: 14px;
+        border-radius: 60px;
+        height: 50px;
+    }
     .menu{
         .dropdown-toggle, .btn-menu{
             background-color: #FFFFFF !important;
