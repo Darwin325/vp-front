@@ -225,11 +225,15 @@ const uri = {
   checkEmployeesWithPhoto: '/health-tracker/images-employees/list',
   checkEmployeesWithPhone: '/health-tracker/phones-employees/list',
   checkResponsiblePhones: '/health-tracker/phones-employees/responsible',
+  getEmployeePhone:'/health-tracker/phones-employees/phone-employee',
+  saveEmployeePhone:'/health-tracker/phones-employees/update-phone-employee',
   checkResponsiblePhotos: '/health-tracker/images-employees/responsible',
   assignResponsiblePhotos: '/health-tracker/images-employees/assigment-responsibility-upload-images',
   assignResponsiblePhones:'/health-tracker/phones-employees/assigment-responsibility-upload-phones',
   uploadImagesEmployees:'/health-tracker/images-employees/upload-images',
   uploadPhonesEmployees:'/health-tracker/phones-employees/upload-file',
+  progressBarPhones:'/health-tracker/phones-employees/data-progress-bar',
+  progressBarPhotos:'/health-tracker/images-employees/data-progress-bar',
 
 
 
@@ -1669,10 +1673,13 @@ export default {
   * Consulta los trabajadores
  */
 
-  getEmployeesBySearch: async (search) => {
+  getEmployeesBySearch: async (data) => {
     let params = '?'
-    if (search) {
-      params += 'search=' + search + '&';
+    if (data.search) {
+      params += 'search=' + data.search + '&';
+    }
+    if (data.macro) {
+      params += 'macro=' + data.macro;
     }
     return await AxiosPermisos.get(uri.getEmployeesBySearch + params, true, 'v2');
   },
@@ -1870,12 +1877,31 @@ export default {
   },
 
   /**
-   * Trae todas las areas getTablesInform
+   * Trae todas las areas
   */
 
   getAllAreas: async (id) => {
     let filter = '?ht_macro_ent_name_id='
     return await AxiosPermisos.get(uri.getAllAreas + filter + id, true, 'v2');
+  },
+
+  /**
+   * Trae el telefono del Empleado 
+  */
+
+   getEmployeePhone: async (id) => {
+    return await AxiosPermisos.get(uri.getEmployeePhone + '/' + id, true, 'v2');
+  },
+
+  /**
+  * 
+  * Guarda el telefono del empleado
+  */
+  saveEmployeePhone: async (data) => {
+    let phone = {
+      phone:data.phone
+    }
+    return await AxiosPermisos.put(uri.saveEmployeePhone + '/' + data.id, true, phone, 'v2');
   },
 
   /**
@@ -1905,7 +1931,7 @@ export default {
   },
 
   /**
-* Trae la tabla de empleados para chekear si tienen o no Foto checkEmployeesWithPhone
+* Trae la tabla de empleados para chekear si tienen o no Foto
 */
   checkEmployeesWithPhoto: async (data) => {
     let link = '?'
@@ -1988,6 +2014,20 @@ uploadImagesEmployees: async (array) => {
 uploadPhonesEmployees: async (data) => {
   return await AxiosPermisos.post(uri.uploadPhonesEmployees , true, data, 'v2');
 },
+
+ /**
+  * Revisa el progreso de la carga de telefonos de los empleados
+ */
+  getProgressBarPhones: async () => {
+    return await AxiosPermisos.get(uri.progressBarPhones, true, 'v2');
+  },
+
+   /**
+  * Revisa el progreso de la carga de imagenes de los empleados
+ */
+    getProgressBarPhotos: async () => {
+      return await AxiosPermisos.get(uri.progressBarPhotos, true, 'v2');
+    },
 
 }
 

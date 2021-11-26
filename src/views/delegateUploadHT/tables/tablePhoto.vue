@@ -1,6 +1,12 @@
 <template>
   <div id="tablePhoto">
-
+      <h4 class="mt-5 col-12">Progreso de perfiles actualizados</h4>
+      <div class="d-flex align-items-center my-3">
+      <div class="col-6">
+          <b-progress :value="progressBarPhotos.employees_with_photo" :max="progressBarPhotos.total" class="mt-3"></b-progress>
+      </div>
+      <p class="col-4 m-0 font-italic .text-black-50">{{progressBarPhotos.percentage}}% Cargados</p>
+      </div>
       <!------------------ Filtro -->
                 <div class="col-12 m-0 p-0 d-flex justify-content-between">
                     <h4 class="mt-5">Resumen</h4>
@@ -106,6 +112,7 @@ export default {
         "loading",
         "loading3",
         "tablePhoto",
+        "progressBarPhotos"
       ]),
      },
     beforeMount(){    
@@ -113,10 +120,12 @@ export default {
             page: ''
         }   
         this.loadRowsPhoto(data)
+        this.actGetProgressBarPhotos()
     },
     methods: {
         ...mapActions("modOhAnalyst", [
         'actCheckEmployeesWithPhoto',
+        'actGetProgressBarPhotos'
         ]),
         startTipyng(){
             clearTimeout(this.runTime)

@@ -78,7 +78,10 @@ export default {
 
         filterEmployees(search,loading){
             loading(true)
-            this.actGetEmployeesBySearch(search).then(() => loading(false))
+            let data = {
+                search: search,
+            }
+            this.actGetEmployeesBySearch(data).then(() => loading(false))
         },
     },
 }

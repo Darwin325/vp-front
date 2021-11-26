@@ -178,7 +178,10 @@ export default {
      },
     beforeMount(){    
         this.loadResponsablePhoto()
-        this.actGetEmployeesBySearch()
+        let data = {
+                macro:true
+            }
+        this.actGetEmployeesBySearch(data)
     },
     methods: {
         ...mapActions("modOhAnalyst", [
@@ -191,7 +194,11 @@ export default {
         ]),
         filterEmployees(search,loading){
             loading(true)
-            this.actGetEmployeesBySearch(search).then(() => loading(false))
+            let data = {
+                search: search,
+                macro:true
+            }
+            this.actGetEmployeesBySearch(data).then(() => loading(false))
         },
         loadResponsablePhoto(){
             this.search = (this.search? this.search = false: this.search)
@@ -285,7 +292,7 @@ export default {
                         this.loadResponsablePhoto()
                     }
                 })
-            }else{
+            }else if(!this.photo){
                 this.actAssignResponsiblePhone(this.employeeInfo.data.employee.id).then(() => {
                     if(this.error.message){
                         this.$root.$emit('bv::hide::modal','modal-confirm')
@@ -444,7 +451,14 @@ export default {
         padding: 5px 10px;
         border-radius: 20px;
         font-size: 14px;
+        }
     }
+    .progress{
+        height: 20px;
+        border-radius: 10px;
+        .progress-bar{
+        background: linear-gradient(270deg, #0C9E42 -0.16%, #00E455 100%);
+        }
     }
 }
 </style>

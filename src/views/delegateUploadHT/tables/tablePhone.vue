@@ -1,6 +1,14 @@
 <template>
   <div id="tablePhone">
-      <!------------------ Filtro -->
+      <h4 class="mt-5 col-12">Progreso de perfiles actualizados</h4>
+      <div class="d-flex align-items-center my-3">
+      <div class="col-6">
+          <b-progress :value="progressBarPhones.employees_with_photo" :max="progressBarPhones.total" class="mt-3"></b-progress>
+      </div>
+      <p class="col-4 m-0 font-italic .text-black-50">{{progressBarPhones.percentage}}% Cargados</p>
+      </div>
+      
+      <!------------------ Filtro --------------------->
                 <div class="col-12 m-0 p-0 d-flex justify-content-between">
                     <h4 class="mt-5">Resumen</h4>
                     <b-button v-b-toggle.filtroPhotos class="buttonColapse d-flex align-items-center float-right">
@@ -53,6 +61,9 @@
                             :items="dataTablePhone.rows"
                             class="col-12 mt-2"
                             >
+                            <template #cell(Editar)="row">
+                                <img class="centerImg1 mr-3"  src="@/assets/images/icons/edit-blue.svg" width="20px" @click="editPhone(row.item.Editar)" style="cursor: pointer;">
+                            </template>
                                 <template #cell(Nombre)="row">
                                     {{row.item.Nombre.name}}<br>
                                     <b>c.c. {{row.item.Nombre.cc}}</b>
@@ -63,7 +74,46 @@
                             </div>
                         </div>
         </div>
+
+
+        <!-- 3 MODAL EDITAR  -->
+
+           <b-modal v-if="employeeInfoPhone" id="modal-confirm" hide-footer centered>
+                <div class="col-12 d-flex flex-column align-items-center">
+                    <div v-if="employeeInfoPhone.phone" class="text-center">
+                        <h3 class="pt-5 font-weight-bold">Actualizar teléfono de {{employeeInfoPhone.name}}? </h3>
+                        <p>Su teléfono actual es</p><p class="font-weight-bold">{{employeeInfoPhone.phone}}</p>
+                    </div>
+                    <h3 v-else class="pt-5 font-weight-bold">Ingresar teléfono de {{employeeInfoPhone.name}}? </h3>
+                    <input type="number" v-model="newPhone" class="p-2 form-control mt-3 input-vp2 text-center" placeholder="Ingresa el nuevo número">
+                    <button class="regular mt-3" @click="$bvModal.hide('modal-confirm')">Cancelar</button>
+                    <button class="mt-2 mb-5 col-6 btn btn-success" @click="savePhone()">Guardar Cambios</button>
+                </div>
+            </b-modal>
+
+            <!-- 3 MODAL PROCESO EXITOSO  -->
+
+            <b-modal id="modal-success" hide-footer centered>
+                <div class="col-12 d-flex flex-column align-items-center">
+                    <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
+                    <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
+                    <p class="pt-5">{{message.message}}</p>
+                    <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
+                </div>
+            </b-modal>
+
+            <!-- 4 MODAL PROCESO FALLIDO -->
+
+            <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
+                <div class="col-12 d-flex flex-column align-items-center">
+                    <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
+                    <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
+                    <p class="pt-5">{{error.message}}</p>
+                    <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
+                </div>
+            </b-modal>
   </div>
+
 </template>
 
 <script>
@@ -81,12 +131,17 @@ export default {
             runtimePhone:'',
             filterPhone:'',
             filterSelectedPhone:[],
+            newPhone:''
         }
     },
     computed: {
         ...mapState("modOhAnalyst", [
         "loading3",
-        "tablePhone"
+        "tablePhone",
+        "employeeInfoPhone",
+        "error",
+        "message",
+        "progressBarPhones"
       ]),
      },
     beforeMount(){    
@@ -94,13 +149,40 @@ export default {
                 page:1
             }
         this.loadRowsPhone(data)
+        this.actGetProgressBarPhones()
     },
     methods: {
         ...mapActions("modOhAnalyst", [
         'actCheckEmployeesWithPhone',
+        'actGetEmployeePhone',
+        'actSaveEmployeePhone',
+        'actGetProgressBarPhones'
         ]),
-    startTipyngPhone(){
+        startTipyngPhone(){
             clearTimeout(this.runTime)
+        },
+        editPhone(x){
+            this.actGetEmployeePhone(x).then(() => {
+                this.$root.$emit('bv::show::modal','modal-confirm')
+            })
+        },
+        savePhone(){
+            let data = {
+                phone:this.newPhone,
+                id:this.employeeInfoPhone.id
+            }
+            this.actSaveEmployeePhone(data).then(() => {
+                if(this.error.message){
+                        this.$root.$emit('bv::hide::modal','modal-confirm')
+                        this.$root.$emit('bv::show::modal','modal-fail')
+                        this.loadResponsablePhoto()
+
+                }else{
+                    this.$root.$emit('bv::hide::modal','modal-confirm')
+                    this.$root.$emit('bv::show::modal','modal-success')
+                    this.loadResponsablePhoto()
+                }
+            })
         },
         finishTipyngPhone(){
             let data = {
@@ -131,7 +213,8 @@ export default {
                             Nombre:employee,
                             Cargo:x.charge,
                             Area:x.area,
-                            Telefonó:(x.phone?x.phone: '---')
+                            Telefonó:(x.phone?x.phone: '---'),
+                            Editar:x.id
                     })
                 })
             })
