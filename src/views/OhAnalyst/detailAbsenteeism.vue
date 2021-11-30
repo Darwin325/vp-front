@@ -15,9 +15,9 @@
          <WorkerInfo :dataUser="employeeInfo.data.employee" />
          <!-- Botones y filtros de ausentismos -->
 
-        <Absenteeism v-if="loadData" :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time"/>
+        <Absenteeism v-if="loadData" :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time" :pagination="true"/>
 
-        <Stadistics v-if="loadData"  :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" justStadistics="false"/>
+        <Stadistics v-if="loadData"  :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" :justStadistics="false"/>
          </div>
     </div>
   </div>

@@ -235,7 +235,10 @@ const uri = {
   progressBarPhones:'/health-tracker/phones-employees/data-progress-bar',
   progressBarPhotos:'/health-tracker/images-employees/data-progress-bar',
 
+  ////////////////////// SVE ////////////////////////
 
+  saveSVE:'/health-tracker/ges/store',
+  getSVETable:'/health-tracker/ges',
 
   //++++++++++++++++++++++++++++++++++++++++++++++++++//
   //////+++++++++++ PROPINA EMPLEADOS ++++++++++++++///// 
@@ -244,8 +247,6 @@ const uri = {
 
 
   getTipsEmployee: '/propinas/reportCollaborator/getTips',
-
-
 
 }
 
@@ -1669,6 +1670,9 @@ export default {
   //////+++++++++++ HEALTH TRACKER ++++++++++++++///// 
   //++++++++++++++++++++++++++++++++++++++++++++++++++// 
 
+
+   //////+++++++++++ ausentismos ++++++++++++++///// 
+
   /**
   * Consulta los trabajadores
  */
@@ -1795,7 +1799,6 @@ export default {
 */
   getDetailAbsenteeism: async (data) => {
     let params = '?'
-    console.log(data)
     if (data.page) {
       params += 'page=' + data.page + '&';
     }
@@ -2028,6 +2031,36 @@ uploadPhonesEmployees: async (data) => {
     getProgressBarPhotos: async () => {
       return await AxiosPermisos.get(uri.progressBarPhotos, true, 'v2');
     },
+
+
+    
+   //////+++++++++++ SVE ++++++++++++++/////  getSVETable
+
+    /**
+    * 
+    * Guarda un nuevo SVE
+    */
+    saveSVE: async (data) => {
+      return await AxiosPermisos.post(uri.saveSVE , true, data, 'v2');
+    },
+
+    /**
+    * 
+    * Traer SVEs paginados
+    */
+
+     getSVETable: async (data) => {
+      let link = '?'
+      if(data.type){
+        link += 'type=' + data.type  + '&'
+      }
+      if(data.page){
+        link += 'page=' + data.page
+      }
+      return await AxiosPermisos.get(uri.getSVETable + link, true, 'v2');
+    },
+
+    
 
 }
 

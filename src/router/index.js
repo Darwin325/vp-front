@@ -173,6 +173,11 @@ import Test from '../views/test.vue'
    import resumeAbs from '../views/OhAnalyst/resumeAbs.vue'
    import uploadPhotos from '../views/delegateUploadHT/uploadPhotos.vue'
    import uploadPhones from '../views/delegateUploadHT/uploadPhones.vue'
+
+      /**
+ * Health Tracker - SVE
+ */
+   import sve from '../views/SVE/sve.vue'
    
    
 
@@ -621,6 +626,16 @@ const routes = [
     path: '/uploadPhones',
     name: 'uploadPhones',
     component: uploadPhones
+  },
+
+  /**
+  * +++++++++++++++++++++ HEALTH TRACKER -- SVE ---- +++++++++++++++++++++++++++
+  */
+
+   {
+    path: '/sve',
+    name: 'sve',
+    component: sve
   },
 
 ]
