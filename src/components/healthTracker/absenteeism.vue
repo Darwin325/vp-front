@@ -96,9 +96,9 @@
                         </tr>
                     </template>
                     </datatable>
-                    <!-- <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                        <Pagination :data="trainingInfo" :limit="10" @pagination-change-page="loadRows"></Pagination>
-                    </div> -->
+                    <div v-if="pagination" class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                        <Pagination :data="userAbs" :limit="10" @pagination-change-page="setFilter"></Pagination>
+                    </div>
                     <hr>
                 </div>
                 <div v-if="totalAbsenteeism && stadistics == 'resume'" class="d-flex align-items-center mt-5
@@ -538,6 +538,7 @@ export default {
         filterButton:Boolean,
         HistoryButtonAbs:Boolean,
         stadistics: String,
+        pagination:Boolean
         
     },
     data() {
@@ -702,7 +703,7 @@ export default {
         'actFilterEmployeeDetail',
         'actGetDetailAbsenteeism'
         ]),
-        setFilter(){
+        setFilter(page = 1){
             let diagnosticsIds = []
             if(this.selectedAbsFilter !== []){
                 this.selectedAbsFilter.forEach(x => {
@@ -710,6 +711,7 @@ export default {
                 })
             }
             let data = {
+                page:page,
                 id: this.dataUser.id,
                 start_date: this.filterFrom,
                 end_date : this.filterTo,
@@ -861,14 +863,11 @@ export default {
                         field: "certificate",
                         align: "left",
                         headerClass: "theading",
-                        // representedAs : ({statusHtml}) => statusHtml.color,
-                        // //,
                         interpolate: true
                     },
                     
            ]
            this.datatableAbs.rows = []
-           console.log(this.userAbs)
            this.userAbs.data.forEach(x => {
                let status = {}
                     switch (x.status){
@@ -909,8 +908,12 @@ export default {
             this.stadisticsColors = ["#269887", "#f5f5f5"]
             this.chartData= [this.totalAbsenteeism.most_requested,this.totalAbsenteeism.total - this.totalAbsenteeism.most_requested]
         },
-        refreshData(){
-            this.actGetEmployeeInfo(this.dataUser.id).then(() => {
+        refreshData(page = 1){
+            let data = {
+                page:page,
+                id:this.dataUser.id
+            }
+            this.actGetEmployeeInfo(data).then(() => {
                 this.loadRows()
             })
         },

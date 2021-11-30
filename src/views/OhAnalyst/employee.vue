@@ -22,7 +22,7 @@
                 <p>Selecciona una Empecemos con la búsqueda de un trabajador</p>
             </div>
             <WorkerInfo v-if="employee.id" :dataUser="employeeInfo.data.employee" />
-            <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism" :totalAbsenteeism="employeeInfo.data.total_absenteeism" :filterButton="false" :HistoryButtonAbs="true" stadistics="resume"/>
+            <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism" :totalAbsenteeism="employeeInfo.data.total_absenteeism" :filterButton="false" :HistoryButtonAbs="true" stadistics="resume" :pagination="false"/>
             <ComingSoon/>
             
         </div>
@@ -64,7 +64,10 @@ export default {
       ]),
   },
   beforeMount() {
-        this.actGetEmployeesBySearch()
+        let data = {
+            search:''
+        }
+        this.actGetEmployeesBySearch(data)
         if(this.previousUser !== ''){
             this.employee.id = this.previousUser
             this.actGetEmployeeInfo(this.previousUser)
