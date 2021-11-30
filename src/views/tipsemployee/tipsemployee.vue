@@ -29,7 +29,7 @@
                   <b-row>
                     <b-col class="fluid p-0 shadow" style="border-radius: 8px">
                       <vc-calendar
-                       @dayclick="viewDay"
+                      @dayclick="viewDay"
                         is-expanded
                         :max-date="new Date()"
                         :attributes="attributes"
@@ -84,7 +84,6 @@
                     v-if="activeBtn == 'Semana actual' && !loading"
                   >
                   
-               
                     <b-col class="ml-0 p-3">
                       <b-row
                         class="mb-1 p-1"
@@ -94,8 +93,7 @@
                         <b-col class="md-6 ml-3 p-0"
                           ><label class="info_ava_pro"
                             >  {{ setdatas[i-1].date}} 
-                             
-                           
+
                           </label></b-col
                         >
                         <b-col class="md-4 ml-0 pt-2 pl-5 pr-5">
@@ -106,8 +104,8 @@
                           ></b-progress
                         ></b-col>
                         <b-col class="md-2 ml-0 pr-4 text-right" 
-                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}} </label></b-col
-                        >
+                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}} </label></b-col >
+                        
                       </b-row>
                     </b-col>
                   </b-row>
@@ -117,9 +115,9 @@
                     v-else-if="loading"  role="status"
                   >
                     <b-col class="md-12 ml-5 p-0"> 
-                       <span class="sr-only">Loading...</span>
+                      <span class="sr-only">Loading...</span>
                     </b-col>
-                 </b-row>
+                </b-row>
 
 
 
@@ -133,7 +131,7 @@
                         v-for="i in  setdatas.length"
                         :key="i"
                       >
-                         <b-col class="md-6 ml-3 p-0"
+                        <b-col class="md-6 ml-3 p-0"
                           ><label class="info_ava_pro"
                             >  {{ setdatas[i-1].date}} 
                           </label></b-col
@@ -156,9 +154,9 @@
                     v-else-if="loading"  role="status"
                   >
                     <b-col class="md-12 ml-5 p-0"> 
-                       <span class="sr-only">Loading...</span>
+                      <span class="sr-only">Loading...</span>
                     </b-col>
-                 </b-row>
+                </b-row>
 
                   <b-row
                     class="mb-0 p-0 info-card3"
@@ -193,9 +191,9 @@
                     v-else-if="loading"  role="status"
                   >
                     <b-col class="md-12 ml-5 p-0"> 
-                       <span class="sr-only">Loading...</span>
+                      <span class="sr-only">Loading...</span>
                     </b-col>
-                 </b-row>
+                </b-row>
                 </b-container>
               </div>
             </div>
@@ -254,7 +252,8 @@
                 </b-row>
               </b-container>
 
-              <b-container fluid class="text-left shadow-sm info-card2">
+              <b-container fluid class="text-left shadow-sm info-card2"
+               v-if="false">
                 <b-row class="mb-5 info-card2">
                   <b-col md="0" class="p-3"
                     ><img
@@ -290,7 +289,7 @@
                 </b-row>
               </b-container>
 
-              <b-container fluid class="dia_sin_reporte" v-if="False">
+              <b-container fluid class="dia_sin_reporte" v-if="false">
                 <b-row class="mb-7">
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
@@ -313,7 +312,7 @@
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
-                v-if="Turns==true && this.setdataTurns.status=='1'"
+                v-if="Turns==true && (this.setdataTurns.status=='1' || this.setdataTurns.status=='2')"
               >
                 <b-row class="mb-2 titulo_detalle_turno">
                   <b-col class="ml-auto p-1"
@@ -374,7 +373,7 @@
                       ></b-col
                     >
                     <b-col md="2" class="ml-mb-auto p-auto"
-                      ><label class="info_ava_pro">${{this.setdataTurns.propina_dia.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
+                      ><label class="info_ava_pro">${{this.setdataTurns.propina_dia_colaborador.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
                     >
                   </b-row>
 
@@ -385,7 +384,7 @@
                       ></b-col
                     >
                     <b-col md="2" class="ml-md-auto p-3 text-right"
-                      ><label class="info-card__text">$---100.000</label></b-col
+                      ><label class="info-card__text">${{this.setdataTurns.propina_diaria_pdv.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
                     >
                   </b-row>
 
@@ -507,13 +506,13 @@
                     >
                   </b-row>
                 </b-container>
-              </b-container-->
+              </b-container>
 
               <b-container
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
-                v-if="False"
+                v-if="false"
               >
                 <b-row class="mb-2 titulo_detalle_turno">
                   <b-col class="ml-auto p-1"
@@ -570,7 +569,7 @@
                     /></b-col>
                   </b-row>
                 </b-container>
-              </b-container>
+              </b-container-->
 
               <!--b-container
                 fluid
@@ -689,220 +688,220 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import serverConfig from "./../../services/config";
 import { mapActions, mapState } from "vuex";
 
-
 export default {
   name: "tipsemployee",
   components: {
     MainBarMenuV2,
     HeadingUser,
-
   },
   data() {
     //let start =  '2021, 9, 1'
-   // let  end= '2021, 9, 6'
-   // let datos=[]
+    // let  end= '2021, 9, 6'
+    // let datos=[]
     //var calendario = '2021, 9, 16'
-   
+
     return {
-      data:[],
-      daysWorkedInTheMonth:[],
-      money_month:{},
-      days_worked:0,
-      close_value:0,
-      Turns:false,
+      data: [],
+      daysWorkedInTheMonth: [],
+      money_month: {},
+      days_worked: 0,
+      close_value: 0,
+      Turns:'false',
       date: new Date(),
       mes_abr: "",
       mes: "",
-      year:"",
-     // calendario:"2021-10-22",
+      year: "",
+      // calendario:"2021-10-22",
       serverPath: serverConfig.permisosURL,
       isActive: true,
       activeBtn: "Semana actual",
-      type_report:1,
-      fecha:new Date(),
-     // datalenght:0,
-    // setdata:[{date:this.date}],
-      
+      type_report: 1,
+      fecha: new Date(),
+      // datalenght:0,
+      // setdata:[{date:this.date}],
+
       error: {
         flag: false,
         class: "", //is-invalid
         message: "",
       },
-       fecha_calendario:[],
+      fecha_calendario: [],
       attributes: [],
-     
+
       value: 45,
       max: 100,
     };
-  },  
-
-   beforeMount() {
-    this.activeBtn = 'Semana actual';
-      
-    let  Day = new Date();
-    let data1 = {
-      date: Day.toISOString().slice(0,10),
-      type_report:this.type_report
-    }
-  
-    this.actGetTipsEmployee(data1).then(() => {
-      if  (this.setdataTurns == null){
-        this.Turns=false;
-      }else {this.Turns=true;}
-      
-       if  (this.setmoney_months != null){
-        this.days_worked = this.setmoney_months.days_worked;
-        this.close_value = parseFloat(this.setmoney_months.close_value); 
-        // this.setmoney_months.close_value=0;
-       } else {
-           this.days_worked = 0;
-        this.close_value = 0;
-       }
-      this.fecha_calendario=this.setdaysWorkedInTheMonths;
-
- this.attributes=
-       [
-         {
-         highlight: {
-            color: "teal",
-            fillMode: "solid",
-          },
-          dates: this.fecha_calendario,
-           
-        },
-        { dot: 'teal',
-          dates: new Date(),}];
-
-    })  
-   },
-mounted(){
-  
- 
-  let fecha = new Date();
- // console.log('fecha_mes',fecha);
-  const meses = [
-       "enero",
-        "febrero",
-        "marzo",
-        "abril",
-        "mayo",
-        "junio",
-        "julio",
-        "agosto",
-        "septiembre",
-        "octubre",
-        "noviembre",
-        "diciembre",
-      ];
-      let numeroMes = new Date(fecha).getMonth();
-      let nombreMes = "";
-      nombreMes = meses[numeroMes];
-     this.mes_abr=nombreMes.slice(0,3);
-     this.mes=nombreMes;
-     // console.log('fecha para calendario',this.setdaysWorkedInTheMonths);
-      var fechayear = fecha.getFullYear();
-      this.year = fechayear;
-      //this.calendario = "2021,10,27";
-   //   console.log('fecha-calendario',this.calendario);
-     // console.log('nombre del mes',nombreMes);
-      return nombreMes;
-
-},
-  computed: {
-    ...mapState("modCore", ["user"]),
-    ...mapState("modTipsEmployee", ["setmoney_months","setdatas", "setdataTurns", "setdaysWorkedInTheMonths","loading"]),
-
-
   },
-  methods: {
-      ...mapActions("modTipsEmployee", [
-      "actGetTipsEmployee"
-    ]),
-    randomValue() {
-      this.value = Math.random() * this.max;
 
-    },
-   /*onContext(ctx) {
-     // this.context = ctx;
-    },*/
-    activeBtnSA(){
-     this.activeBtn = 'Semana actual';
-    this.type_report = 1;
-     this.viewDay({'date':this.fecha});
-     
-     // alert(this.activeBtn);
-    },
-    activeBtnMA(){
-      
-      this.activeBtn = 'Mes actual';
-      this.type_report = 3;
-      this.viewDay({'date':this.fecha});
-      this.weeksdays();
-      
-    //  alert(this.activeBtn);
-    },
-    activeBtnYA(){
-      this.activeBtn = 'Year actual';
-      this.type_report = 2;
-      this.viewDay({'date':this.fecha});
-     
-      //alert(this.activeBtn);
-    },
-    
-    viewDay(day) {
-    //alert(day.date);
-    let  Day = new Date(day.date);
-    this.fecha = Day.toISOString().slice(0,10);
-    
+  beforeMount() {
+    this.activeBtn = "Semana actual";
+
+    let Day = new Date();
     let data1 = {
-      date: this.fecha,
-      type_report:this.type_report
-    }
+      date: Day.toISOString().slice(0, 10),
+      type_report: this.type_report,
+    };
+
     this.actGetTipsEmployee(data1).then(() => {
-        if  (this.setdataTurns == null){
-        this.Turns=false;
-      }else {this.Turns=true;}
-      
-       if  (this.setmoney_months != null){
+      if (this.setdataTurns == null) {
+        this.Turns = false;
+      } else {
+        this.Turns = true;
+      }
+
+      if (
+        this.setmoney_months != null &&
+        this.setmoney_months.close_value !== undefined
+      ) {
         this.days_worked = this.setmoney_months.days_worked;
-        this.close_value = parseFloat(this.setmoney_months.close_value); 
-        // this.setmoney_months.close_value=0;
-       } else {
+        this.close_value = parseFloat(this.setmoney_months.close_value);
+        console.log("valor close value", this.setmoney_months.close_value);
+      } else {
         this.days_worked = 0;
         this.close_value = 0;
-       }
-
-    //this.setdata=this.setdatas;
-   // console.log('datos consultados_mes',this.setmoney_months);
-    // console.log('datos consultados_data',this.setdatas);
-    // console.log('datos consultados_data_date',this.setdatas[0] );
-      //console.log('datos consultados_data_date_total',this.setdatas.length);
-  /*    console.log('datos consultados_WMnb',this.setdaysWorkedInTheMonths[0]);
-      const fecha_calendario=[];
-     
-      for (var i=0; i<this.setdaysWorkedInTheMonths.length; i++){
-         fecha_calendario[i]={"start":this.setdaysWorkedInTheMonths[i], "span": 1 };
-        */ 
-       this.attributes=
-       [
-         {
-         highlight: {
+      }
+      this.fecha_calendario = this.setdaysWorkedInTheMonths;
+      for (var i = 0; i < this.setdaysWorkedInTheMonths.length; i++) {
+        this.fecha_calendario[i] = this.fecha_calendario[i].replace("-", "/");
+      }
+      //console.log('fecha calendario',this.fecha_calendario);
+      this.attributes = [
+        {
+          highlight: {
             color: "teal",
             fillMode: "solid",
           },
           dates: this.fecha_calendario,
         },
-         { dot: 'teal',
-          dates: this.fecha,}
-          
-          ];
-                   //}
-     
-   
-    })  ;
+        { dot: "teal", dates: new Date() },
+      ];
+    });
+  },
+  mounted() {
+    let fecha = new Date();
+    // console.log('fecha_mes',fecha);
+    const meses = [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre",
+    ];
+    let numeroMes = new Date(fecha).getMonth();
+    let nombreMes = "";
+    nombreMes = meses[numeroMes];
+    this.mes_abr = nombreMes.slice(0, 3);
+    this.mes = nombreMes;
+    // console.log('fecha para calendario',this.setdaysWorkedInTheMonths);
+    var fechayear = fecha.getFullYear();
+    this.year = fechayear;
+    //this.calendario = "2021,10,27";
+    //   console.log('fecha-calendario',this.calendario);
+    // console.log('nombre del mes',nombreMes);
+    return nombreMes;
+  },
+  computed: {
+    ...mapState("modCore", ["user"]),
+    ...mapState("modTipsEmployee", [
+      "setmoney_months",
+      "setdatas",
+      "setdataTurns",
+      "setdaysWorkedInTheMonths",
+      "loading",
+    ]),
+  },
+  methods: {
+    ...mapActions("modTipsEmployee", ["actGetTipsEmployee"]),
+    randomValue() {
+      this.value = Math.random() * this.max;
+    },
+    /*onContext(ctx) {
+     // this.context = ctx;
+    },*/
+    activeBtnSA() {
+      this.activeBtn = "Semana actual";
+      this.type_report = 1;
+      this.viewDay({ date: this.fecha });
 
-  const meses = [
-       "enero",
+      // alert(this.activeBtn);
+    },
+    activeBtnMA() {
+      this.activeBtn = "Mes actual";
+      this.type_report = 3;
+      this.viewDay({ date: this.fecha });
+      this.weeksdays();
+
+      //  alert(this.activeBtn);
+    },
+    activeBtnYA() {
+      this.activeBtn = "Year actual";
+      this.type_report = 2;
+      this.viewDay({ date: this.fecha });
+
+      //alert(this.activeBtn);
+    },
+
+    viewDay(day) {
+      //alert(day.date);
+      let Day = new Date(day.date);
+      this.fecha = Day.toISOString().slice(0, 10);
+      //alert(this.fecha);
+      let data1 = {
+        date: this.fecha,
+        type_report: this.type_report,
+      };
+      this.actGetTipsEmployee(data1).then(() => {
+        if (this.setdataTurns == null) {
+          this.Turns = false;
+        } else {
+          this.Turns = true;
+        }
+
+        if (
+          this.setmoney_months != null &&
+          this.setmoney_months.close_value !== undefined
+        ) {
+          this.days_worked = this.setmoney_months.days_worked;
+          this.close_value = parseFloat(this.setmoney_months.close_value);
+          // this.setmoney_months.close_value=0;
+        } else {
+          this.days_worked = 0;
+          this.close_value = 0;
+        }
+
+        //this.setdata=this.setdatas;
+        // console.log('datos consultados_mes',this.setmoney_months);
+        // console.log('datos consultados_data',this.setdatas);
+        // console.log('datos consultados_data_date',this.setdatas[0] );
+        //console.log('datos consultados_data_date_total',this.setdatas.length);
+        /*    console.log('datos consultados_WMnb',this.setdaysWorkedInTheMonths[0]);
+      const fecha_calendario=[];
+     */
+        for (var i = 0; i < this.setdaysWorkedInTheMonths.length; i++) {
+          this.fecha_calendario[i] = this.fecha_calendario[i].replace("-", "/");
+        }
+        this.attributes = [
+          {
+            highlight: {
+              color: "teal",
+              fillMode: "solid",
+            },
+            dates: this.fecha_calendario,
+          },
+          { dot: "teal", dates: this.fecha.replace("-", "/") },
+        ];
+        //}
+      });
+
+      const meses = [
+        "enero",
         "febrero",
         "marzo",
         "abril",
@@ -919,20 +918,15 @@ mounted(){
       let numeroMes = new Date(this.fecha).getMonth();
       let nombreMes = "";
       nombreMes = meses[numeroMes];
-     this.mes_abr=nombreMes.slice(0,3);
-     this.mes=nombreMes;
-     // console.log('fecha para calendario',this.setdaysWorkedInTheMonths);
- 
-    
+      this.mes_abr = nombreMes.slice(0, 3);
+      this.mes = nombreMes;
+      // console.log('fecha para calendario',this.setdaysWorkedInTheMonths);
 
       var fechayear = new Date(this.fecha).getFullYear();
       this.year = fechayear;
- 
-    
-  
     },
 
-  /*  weekday() {
+    /*  weekday() {
       //Función para obtener los días de la semana en curso
       const fecha = new Date();
       const fechaComoCadena = Date(); // día lunes
@@ -973,7 +967,7 @@ mounted(){
 
     },*/
     weeksdays() {
-     // Función para obtener los días entre semanas del mes en curso
+      // Función para obtener los días entre semanas del mes en curso
       const fecha = new Date(this.fecha);
       //console.log(fecha);
       var fechadia = fecha.getDate();
@@ -984,10 +978,6 @@ mounted(){
       var fechames = ("0" + (fecha.getMonth() + 1)).slice(-2);
       //var fdias = ('0' + fecha.getDate()).slice(-2);
       var fechayear = fecha.getFullYear();
-      
-      
-      
-
 
       //var diasMes = new Date(fechaComoCadena).getDate();
       var diasSemana = [
@@ -1003,7 +993,7 @@ mounted(){
       var ultimodia = new Date(fecha.getFullYear(), fecha.getMonth() + 1, 0);
       //console.log(ultimodia);
       var fin = ultimodia.getDate();
-      fechadia=fin;
+      fechadia = fin;
       //console.log(`Semana del ${ini} al ${fin} `);
       const dias = [];
       var j = 0;
@@ -1036,7 +1026,7 @@ mounted(){
         }
       }
       return dias;
-    },/*
+    } /*
     monthday() {
       //Función para obtener los meses del del año hasta el mes en curso
 
@@ -1063,7 +1053,7 @@ mounted(){
         nombreMes[i] = meses[i];
       }
       return nombreMes;
-    },*/
+    },*/,
   },
 };
 </script>
@@ -1330,7 +1320,6 @@ mounted(){
 .info-card3 {
   background-color: #f8f8f8;
   border-radius: 8px;
- 
 }
 
 .info-card__text {
@@ -1366,8 +1355,8 @@ mounted(){
 .bn_fecha:active,
 .bn_fecha:visited,
 .bn_fecha:link,
-.bn_fecha:focus,.bn_active {
-
+.bn_fecha:focus,
+.bn_active {
   background-color: rgba(38, 152, 135, 0.14) !important;
   border-radius: 100px;
   border: 2px solid #269887;
