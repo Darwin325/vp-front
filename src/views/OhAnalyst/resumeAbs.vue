@@ -78,7 +78,7 @@
             <img class="centerImg1" src="@/assets/images/icons/select-category-stadistics.svg" width="20%">
             <p>Selecciona una <b>categoría</b> para visualizar el informe</p>
         </div>
-        <Stadistics v-if="show == 'stadistics'" :totalAbsenteeism="summary" justStadistics="true" />
+        <Stadistics v-if="show == 'stadistics'" :totalAbsenteeism="summary" :justStadistics="true" />
         <UpdateEmployee  v-if="show == 'employees'" />
         <div v-if="show == 'tables'" class="card mt-3">
             <div class="d-flex mt-3">
@@ -291,8 +291,10 @@ export default {
                  case 'area':
                      if(this.user.core_role_id !== 19){
                         this.filterBySociety(this.userSociety)
+                        this.show = 'stadistics'
                     }else{
                         this.optionsSocietys = [{value:null,text:'Elige una sociedad'}]
+                        this.show = 'stadistics'
                         this.actGetAllSocietys().then(() => {
                             this.societyFilter = true
                             this.societys.forEach(x=> {
