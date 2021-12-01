@@ -21,6 +21,7 @@ import modOhAnalyst from './modOhAnalyst/index'
 import modTipsEmployee from './modTipsEmployee/index'
 import modTipFileUpload from './modTipFileUpload/index'
 import modNovelties from './modNovelties/index'
+import modSVE from './modSVE/index'
 
 Vue.use(Vuex)
 
@@ -46,6 +47,7 @@ export default new Vuex.Store({
     modTipsEmployee: modTipsEmployee,
     modTipFileUpload: modTipFileUpload,
     modNovelties: modNovelties,
+    modSVE:modSVE
   }
 })
 

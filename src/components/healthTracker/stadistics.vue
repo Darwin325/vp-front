@@ -40,7 +40,7 @@
                         </div>
 
                         <!-- Tabla  -->
-                        <div class="col-md-4 col-sm-12">
+                        <div class="col-md-4 col-sm-12" style="height:250px;overflow: auto;">
                             <h3 class="mb-4 font-weight-bold">{{nameStadistcs}}:</h3>
                             <div v-if="dataEstadistics[0]">
                               <div v-for="(item,index) in dataEstadistics" :key="item.id" class="col-12 p-0">
@@ -67,7 +67,7 @@ export default {
     props: {
         totalAbsenteeism:{},
         time:{},
-        justStadistics:String,
+        justStadistics:Boolean,
     },
     components: {
         PieChart,
@@ -143,6 +143,14 @@ export default {
             this.data(labelsDetail,dataDetail)
         },
         data(x,y){
+            var extraColors = x.length - this.stadisticsColors.length
+            if(extraColors > 0){
+                console.log('colores')
+                for (let index = 0; index < extraColors; index++) {
+                var randomColor = Math.floor(Math.random()*16777215).toString(16);
+                this.stadisticsColors.push('#' + randomColor)     
+                }
+            }
             this.chartData = {
             hoverBorderWidth: 10,
             labels: x,
