@@ -14,6 +14,7 @@ import EmailRecovery from '../views/login/emailRecovery.vue'
  */
 
 import HomeOnboarding from '../views/onboarding/HomeOnboarding.vue'
+import SelectModule from '../views/onboarding/selectModule.vue'
 
 /**
  * Request
@@ -164,6 +165,8 @@ import Test from '../views/test.vue'
    import employee from '../views/OhAnalyst/employee.vue'
    import infoManagment from '../views/OhAnalyst/infoManagment.vue'
    import resumeAbs from '../views/OhAnalyst/resumeAbs.vue'
+   import uploadPhotos from '../views/delegateUploadHT/uploadPhotos.vue'
+   import uploadPhones from '../views/delegateUploadHT/uploadPhones.vue'
    
    
 
@@ -198,12 +201,17 @@ const routes = [
   },
 
   /**
-   * On boarding
+   * On boarding 
    */
   {
     path: '/on-boarding',
     name: 'HomeOnboarding',
     component: HomeOnboarding
+  },
+  {
+    path: '/select-module',
+    name: 'SelectModule',
+    component: SelectModule
   },
   /**
   * Requests
@@ -471,7 +479,7 @@ const routes = [
   * ShiftReport - Item
   */
    {
-    path: '/tipsreporthistory/:id/:fecha',
+    path: '/tipsreporthistory/:id/:fecha/:pdv',
     name: 'tipsreporthistory_item',
     component: tipsreporthistorydetail
   },
@@ -588,6 +596,16 @@ const routes = [
     path: '/resumeAbs',
     name: 'resumeAbs',
     component: resumeAbs
+  },
+  {
+    path: '/uploadPhotos',
+    name: 'uploadPhotos',
+    component: uploadPhotos
+  },
+  {
+    path: '/uploadPhones',
+    name: 'uploadPhones',
+    component: uploadPhones
   },
 
 ]

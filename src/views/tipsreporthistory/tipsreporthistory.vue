@@ -44,7 +44,7 @@
                       id="checkbox-1"
                       v-model="estado"
                       name="checkbox-1"
-                      value="cerrado"
+                      value="2"
                       @change="getFilterEstado"
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
@@ -54,7 +54,7 @@
                       id="checkbox-2"
                       v-model="estado"
                       name="checkbox-2"
-                      value="abierto"
+                      value="1"
                       @change="getFilterEstado"
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
@@ -62,11 +62,11 @@
                     </b-form-checkbox>
                   </div>
                   <div class="col-md-4">
-                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success">
+                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success" @click="obtenerDatatableFilter(1)">
                       Aplicar filtro
                     </b-button>
                     <br>
-                    <b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none">
+                    <b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none" @click="limpiar()">
                       Limpiar filtro <span class="icon icon-bin"></span>
                     </b-button>
                   </div>
@@ -88,7 +88,7 @@
                   id="my-table"           
                 >
                   <template slot-scope="{ row, columns }">
-                    <tr @click="verRegistro(row)">
+                    <tr @dblclick="verRegistro(row)">
                       <template>
                         <datatable-cell v-for="(column, j) in columns" 
                           :key="j" 
@@ -144,8 +144,8 @@ export default {
   },
   data() {
     return {
-      fechaIni:'',
-      fechaFin:'',
+      fechaIni:null,
+      fechaFin:null,
       estado:null,
       pagina: null,
 
@@ -158,8 +158,22 @@ export default {
         last_page: 2,
         columns: [
           {
-            label: "fecha",
+            label: "Fecha",
             field: "fecha",
+            align: "left",
+            sortable: true,
+            headerClass: "text-left",
+          },
+          {
+            label: "PDV",
+            field: "points_sale.name",
+            align: "left",
+            sortable: true,
+            headerClass: "text-left",
+          },
+          {
+            label: "Código",
+            field: "points_sale.code",
             align: "left",
             sortable: true,
             headerClass: "text-left",
@@ -201,36 +215,13 @@ export default {
 
   watch: {
     pagina: function(pagina){
-      let data = [];
-      data = {
-        'range_init': this.fechaIni,
-        'range_end': this.fechaFin,
-        'status': this.estado,
-        'page': pagina,
-        'filter': this.datatable.filter
-      };
-      
-      this.actGetTurnos(data).then((response) =>{
-        this.actualizarTabla(response);
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      });
+      this.obtenerDatatable(pagina);
     }
   },
 
   beforeMount() {
-    // Obtener el listado de turnos
-    let data = {
-      "fecha_inicio": this.fechaIni,
-      "fecha_fin": this.fechaFin,
-      "estado": this.estado
-    }
-    this.actGetTurnos(data).then((response) =>{
-      this.actualizarTabla(response);
-    });
+    // obtener pdv
+    this.getPdv();
   },
   computed: {    
     ...mapState("modCore", [
@@ -250,8 +241,51 @@ export default {
       "actGetTurnos"
     ]),
 
+    ...mapActions("modTipshiftPointSale",[
+      "actGetDatatable", "actSavePdvEscenarios", "actGetIndex"
+    ]),
+
+     obtenerDatatable(pagina){
+      let data = [];
+      data = {
+        'fecha_inicio': this.fechaIni,
+        'fecha_fin': this.fechaFin,
+        'estado': (this.estado == null )? this.estado:[this.estado],
+        'page': pagina,
+        'filter': this.datatable.filter
+      };
+      
+      this.actGetTurnos(data).then((response) =>{
+        this.actualizarTabla(response);
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      });
+    },
+
+    obtenerDatatableFilter(pagina){
+      this.pagina = pagina;
+      this.obtenerDatatable(this.pagina);
+    },
+    
+    limpiar(){
+      this.escenario = [];
+      this.bodegaSelected = null;
+      this.pagina = 1;
+      this.obtenerDatatable(this.pagina);
+    },
+
+    getPdv(){
+      // Obtener la cargar de la página
+      //this.actGetIndex();
+      // Obtener el listado de turnos
+      this.obtenerDatatable(1);
+    },
+
     verRegistro(row){
-      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha+'/'+row.pro_point_sale_id})
     },
 
     actualizarTabla(response){
@@ -267,7 +301,7 @@ export default {
         'type': this.oneDay,
         'fecha_inicio': this.fechaIni,
         'fecha_fin': this.fechaFin,
-        'estado': this.estado,
+        'estado': (this.estado == null )? this.estado:[this.estado],
         'page': page,
         'filter': this.datatable.filter
       };

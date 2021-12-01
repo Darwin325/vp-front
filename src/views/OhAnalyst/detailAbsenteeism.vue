@@ -10,14 +10,14 @@
       </router-link>
 
          <div class="mt-5" v-if="loading" id="loader"></div>
-         <div v-else>
+         <div v-else class="col-10 mx-auto">
          <!-- Tabla de información de trabajador -->
          <WorkerInfo :dataUser="employeeInfo.data.employee" />
          <!-- Botones y filtros de ausentismos -->
 
-        <Absenteeism :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time"/>
+        <Absenteeism v-if="loadData" :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time"/>
 
-        <Stadistics :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" justStadistics="false"/>
+        <Stadistics v-if="loadData"  :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" justStadistics="false"/>
          </div>
     </div>
   </div>
@@ -41,7 +41,7 @@ export default {
   },
   data() {
       return {
-          
+          loadData: false
       }
   },
   computed: {
@@ -58,7 +58,9 @@ export default {
       let data = {
           id:this.$route.params.id
       }
-      this.actGetDetailAbsenteeism(data)
+      this.actGetDetailAbsenteeism(data).then(() => {
+          this.loadData = true
+      })
       this.actGetEmployeeInfo(this.$route.params.id)
       this.actPreviousUser(this.$route.params.id)
     },

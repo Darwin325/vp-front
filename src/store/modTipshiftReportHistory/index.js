@@ -9,12 +9,36 @@ export default {
     turnos: [],
     colaboradores: [],
     novedades: [],
-    historial: []
+    historial: [],
+    turno: {}
   },
   getters: {
+
+    getTotalNovedades:(state)=>{
+      let total = state.novedades.filter(row => row.type == 1)
+      return total.length;
+    },
+    getTotalRotativos:(state)=>{
+      let total = state.novedades.filter(row => row.type == 2)
+      return total.length;
+    },
+
+    getNovedades: (state) =>{
+      return state.novedades.filter(row => row.type == 1)
+    },
+
+    getRotativos: (state) =>{
+      return state.novedades.filter(row => row.type == 2)
+    },
+
     getAllTurnos: (state) =>{
       return state.turnos;
     },
+
+    getTurno: (state) =>{
+      return state.turno;
+    },
+
     getAllColaboradores: (state) =>{
       return state.colaboradores;
     },
@@ -23,6 +47,11 @@ export default {
     }
   },
   mutations: {
+    setTurno: (state, turno) => {
+      state.turno = [];
+      state.turno = turno;
+    },
+
     setTurnos: (state, turnos) => {
       state.tipshift = [];
       state.tipshift = turnos;
@@ -35,7 +64,7 @@ export default {
       state.historial = [];
       state.historial = historial;
     },
-    setNovedades: (state, novedades) => {
+    setNovedad: (state, novedades) => {
       state.novedades = [];
       state.novedades = novedades;
     },
@@ -52,6 +81,7 @@ export default {
         commit('setLoading', true);
         let response = await ApiPermisos.getReportPropinas(data);
         if (response.error) {
+          commit('setLoading', false);
             return response.error;
         }
         else{
@@ -68,12 +98,14 @@ export default {
         commit('setLoading', true);
         let response = await ApiPermisos.getReportColaboradoresNovedades(data);
         if (response.error) {
+            commit('setLoading', false);
             return response.error;
         }
         else{
           commit('setLoading', false);
           commit('setColaboradores', response.data.colaboradores);
-          commit('setNovedades', response.data.novedades);
+          commit('setNovedad', response.data.novedades);
+          commit('setTurno', response.data.turno);
         }
         return response;
     },
@@ -84,6 +116,7 @@ export default {
         commit('setLoading', true);
         let response = await ApiPermisos.getReportHistory(data);
         if (response.error) {
+            commit('setLoading', false);
             return response.error;
         }
         else{
@@ -91,6 +124,16 @@ export default {
           commit('setHistory', response.data);
         }
         return response;
+    },
+
+    // Setear la tabla de novedades
+    actSetTableNovedades: async ({
+      commit
+    }, data) => {
+          commit('setLoading', true);
+          commit('setLoading', false);
+          commit('setNovedad', data);
+          return true;          
     },
     
   },

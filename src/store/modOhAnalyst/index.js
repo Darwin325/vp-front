@@ -5,6 +5,7 @@ export default {
     state: {
         loading: false,
         loading2: false,
+        loading3: false,
         error:{},
         message:{},
         employeesBySearch:[],
@@ -21,7 +22,15 @@ export default {
         filters:{},
         societys:[],
         areas:[],
-        summary:{}
+        summary:{},
+        tableReport:{},
+        tablePhoto:{},
+        tablePhone:{},
+        responsiblePhoto:{},
+        responsiblePhone:{},
+        employeeInfoPhone:{},
+        progressBarPhotos:{},
+        progressBarPhones:{},
     },
     getters: {},
     mutations: {
@@ -31,6 +40,9 @@ export default {
         setLoading2: (state, loading2) => {
           state.loading2 = loading2;
       },
+      setLoading3: (state, loading2) => {
+        state.loading3 = loading2;
+    },
         setError:(state, error) => {
             state.error.message = error  
         },
@@ -82,19 +94,43 @@ export default {
         },
         setSummary:(state,summary) => {
           state.summary = summary.data
-        }
+        },
+        setTablesReport:(state,tableReport) => { 
+          state.tableReport = tableReport.data
+        },
+        setTableEmployeePhotos:(state,tablePhoto) => {
+          state.tablePhoto = tablePhoto.data
+        },
+        setTableEmployeePhone:(state,tablePhone) => {
+          state.tablePhone = tablePhone.data
+        },
+        setResponsiblePhotos:(state,responsiblePhoto) => {
+          state.responsiblePhoto = responsiblePhoto.data
+        },
+        setResponsiblePhones:(state,responsiblePhone) => {
+          state.responsiblePhone = responsiblePhone.data
+        },
+        employeePhone:(state,employeeInfoPhone) => {
+          state.employeeInfoPhone = employeeInfoPhone.data
+        },
+        setProgressBarPhotos:(state,progressBarPhotos) => {
+          state.progressBarPhotos = progressBarPhotos.data
+        },
+        setProgressBarPhones:(state,progressBarPhones) => {
+          state.progressBarPhones = progressBarPhones.data
+        },
+        
+        
     },
     actions: {   
 
-      //Trae la Información basica del empleado seleccionado 
+      //Trae los empleados por la busqueda
 
       actGetEmployeesBySearch: async ({
         commit
-      },id) => {
+      },data) => {
         try {
-          commit('setLoading', true);
-          let response = await ApiPermisos.getEmployeesBySearch(id);
-          commit('setLoading', false);
+          let response = await ApiPermisos.getEmployeesBySearch(data);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -118,6 +154,27 @@ export default {
         commit('setLoading', true);
         let response = await ApiPermisos.getEmployeeInfo(id);
         commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('setEmployeeInfo', response);
+        }
+      } catch (error) {
+        commit('setLoading', false);
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+    },
+
+    actGetEmployeeInfoResponsible: async ({
+      commit
+    },id) => {
+      try {
+        commit('setLoading2', true);
+        let response = await ApiPermisos.getEmployeeInfo(id);
+        commit('setLoading2', false);
         if (response.error) {
             commit('setError', response.error.trace.message[0]);
             return response.error;
@@ -476,6 +533,292 @@ export default {
           }
           else{
             commit('setSummary', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae todas las areas
+
+      actGetTablesReport: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading', true);
+          let response = await ApiPermisos.getTablesReport(data);
+          commit('setLoading', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setTablesReport', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae las tablas de empleados con foto actCheckEmployeesWithPhone
+
+      actCheckEmployeesWithPhoto: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading3', true);
+          let response = await ApiPermisos.checkEmployeesWithPhoto(data);
+          commit('setLoading3', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setTableEmployeePhotos', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae el responsable de las fotos 
+
+      actResponsiblePhotos: async ({
+        commit
+      }) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.checkResponsiblePhotos();
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setResponsiblePhotos', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae el responsable de los Telefonós
+
+      actResponsiblePhones: async ({
+        commit
+      }) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.checkResponsiblePhones();
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setResponsiblePhones', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Asigna un responsable de las fotos actAssignResponsiblePhone
+
+      actAssignResponsiblePhotos: async ({
+        commit
+      },id) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.assignResponsiblePhotos(id);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Asigna un responsable de los telefonos
+
+      actAssignResponsiblePhone: async ({
+        commit
+      },id) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.assignResponsiblePhones(id);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae las tablas de empleados con teléfono
+
+      actCheckEmployeesWithPhone: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading3', true);
+          let response = await ApiPermisos.checkEmployeesWithPhone(data);
+          commit('setLoading3', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setTableEmployeePhone', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+       //Carga las fotos de los empleados
+
+       actUploadImagesEmployees: async ({
+        commit
+      },images) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.uploadImagesEmployees(images);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+       //Carga las teléfonos de los empleados
+
+       actUploadPhonesEmployees: async ({
+        commit
+      },phones) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.uploadPhonesEmployees(phones);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae la info del empleado incluyendo el teléfono
+
+      actGetEmployeePhone: async ({
+        commit
+      }, id) => {
+        try {
+          commit('setLoading3', true);
+          let response = await ApiPermisos.getEmployeePhone(id);
+          commit('setLoading3', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('employeePhone', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+       //Carga las teléfonos de los empleados
+
+       actSaveEmployeePhone: async ({
+        commit
+      },data) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.saveEmployeePhone(data);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+        //Revisa el progreso de la carga de telefonos de los empleados
+
+        actGetProgressBarPhones: async ({
+        commit
+      }) => {
+        try {
+          commit('setLoading3', true);
+          let response = await ApiPermisos.getProgressBarPhones();
+          commit('setLoading3', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setProgressBarPhones', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Revisa el progreso de la carga de fotos de los empleados
+
+      actGetProgressBarPhotos: async ({
+        commit
+      }) => {
+        try {
+          commit('setLoading3', true);
+          let response = await ApiPermisos.getProgressBarPhotos();
+          commit('setLoading3', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setProgressBarPhotos', response);
           }
         } catch (error) {
           let error2 = error.response

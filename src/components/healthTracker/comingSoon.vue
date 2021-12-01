@@ -1,5 +1,5 @@
 <template>
-  <div id="comingSoon" class="col-10 p-2 mx-auto mt-5">
+  <div id="comingSoon" class="p-2 mt-5">
       <h1>PRÓXIMAMENTE</h1>
       <div class="p-0 d-flex flex-wrap col-12">
           <div v-for="(item,index) in modules" :key="index" class="col-3 p-2">

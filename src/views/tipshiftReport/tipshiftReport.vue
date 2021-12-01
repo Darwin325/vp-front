@@ -31,7 +31,7 @@
                 </div>
                 <div class="card-body">
                   <!-- Managger -->
-                  <div class="col-6" v-if="user.core_role_id == 12">
+                  <div class="col-6" v-if="user.core_role_code == 'manager'">
                     <div class="input-group text-buscar mt-4 mb-4">
                       <div class="input-group-prepend">
                         <span class="icon icon-search1"></span>
@@ -47,7 +47,7 @@
                     </div>
                   </div>
                   <!-- Supervisor -->
-                  <div class="col-6" v-if="user.core_role_id == 16">
+                  <div class="col-6" v-if="user.core_role_code == 'supervisor-bodegas'">
                     <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
                       <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
                     </b-form-select>
@@ -96,7 +96,7 @@
                 </div>
               </div>
               <!-- user Manager --->
-              <div class="card card-personalizada" v-if="user.core_role_id == 12">
+              <div class="card card-personalizada" v-if="user.core_role_code == 'manager'">
                 <div class="card-header">
                   <b class="card-header-text">Empleados seleccionados</b>
                 </div>
@@ -126,7 +126,7 @@
               </div>
 
               <!-- user Supervisor -->
-              <div class="card card-personalizada" v-if="user.core_role_id == 16">
+              <div class="card card-personalizada" v-if="user.core_role_code == 'supervisor-bodegas'">
                 <div class="card-header">
                   <b class="card-header-text">Puntos de venta</b>
                 </div>
@@ -205,7 +205,7 @@
                               <span class="icon-warning text-warning"></span> 
                               Actualmente <b>{{ msgAlertColaborador }}</b>
                               tiene un turno registrado en el punto de venta de 
-                              <b>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</b>. 
+                              <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>. 
                               Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
                             </b-alert>
                           </div>
@@ -251,71 +251,73 @@
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
                   </template>
-                  <div class="card card-personalizada">
-                      <div class="card-header text-left card-header-novedad">
-                        <b>¿Quién realizó el turno rotativo?</b>
-                      </div>
-                      <div class="card-body ml-3">
-                        <div class="row">
-                          <div class="mt-3 mb-4 col-6">
-                            <vue-bootstrap-typeahead
-                              class="typehead typehead-n-border typehead-relative text-buscar"
-                              v-model="buscarNovedadRotativo"
-                              :data="listAutocompleteNovedad"
-                              :serializer="item => item.name"
-                              @hit="colaboradorSeleccionadoRotativo = $event"
-                              placeholder="Aún no has buscado ningún empleado"
+                  <b-card-text>
+                    <div class="card card-personalizada">
+                        <div class="card-header text-left card-header-novedad">
+                          <b>¿Quién realizó el turno rotativo?</b>
+                        </div>
+                        <div class="card-body ml-3">
+                          <div class="row">
+                            <div class="mt-3 mb-4 col-6">
+                              <vue-bootstrap-typeahead
+                                class="typehead typehead-n-border typehead-relative text-buscar"
+                                v-model="buscarNovedadRotativo"
+                                :data="listAutocompleteNovedad"
+                                :serializer="item => item.name"
+                                @hit="colaboradorSeleccionadoRotativo = $event"
+                                placeholder="Aún no has buscado ningún empleado"
+                              >
+                                <!-- Append a button -->
+                                <template slot="prepend">
+                                  <span class="icon icon-search1"></span>
+                                </template>
+                              </vue-bootstrap-typeahead>
+                              <b-overlay 
+                                    :show="loadingAutocomplete" rounded opacity="0.6"
+                                    spinner-variant="primary" class="d-inline-block ml-4"
+                                  >
+                                </b-overlay>
+                            </div>
+                            <div class="col-12">
+                              <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
+                                <span class="icon-warning text-warning"></span> 
+                                Actualmente <b>{{ msgAlertColaborador }}</b>
+                                tiene un turno registrado en el punto de venta de 
+                                <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>.  
+                                Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
+                              </b-alert>
+                            </div>
+                            <div class="col-6 mt-3" v-if="this.novedades.length == 0">
+                                <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                            </div>
+                          </div>
+                          <div class="table-responsive" v-if="this.novedades.length > 0">
+                            <datatable
+                              :columns="datatableNovedad.columns"
+                              :data="this.getRotativos"
+                              class="table table-hover table-borderless rounded-circle"              
                             >
-                              <!-- Append a button -->
-                              <template slot="prepend">
-                                <span class="icon icon-search1"></span>
-                              </template>
-                            </vue-bootstrap-typeahead>
-                            <b-overlay 
-                                  :show="loadingAutocomplete" rounded opacity="0.6"
-                                  spinner-variant="primary" class="d-inline-block ml-4"
-                                >
-                              </b-overlay>
-                          </div>
-                          <div class="col-12">
-                            <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
-                              <span class="icon-warning text-warning"></span> 
-                              Actualmente <b>{{ msgAlertColaborador }}</b>
-                              tiene un turno registrado en el punto de venta de 
-                              <b>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</b>. 
-                              Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
-                            </b-alert>
-                          </div>
-                          <div class="col-6 mt-3" v-if="this.novedades.length == 0">
-                              <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                            </datatable>
                           </div>
                         </div>
-                        <div class="table-responsive" v-if="this.novedades.length > 0">
-                          <datatable
-                            :columns="datatableNovedad.columns"
-                            :data="this.getRotativos"
-                            class="table table-hover table-borderless rounded-circle"              
+                        <div class="card-body" v-if="this.novedades.length > 0">
+                          <div class="text-left ml-4 text-novedad-descripcion">
+                            <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                          </div>
+                          <b-form-group
+                            label="Descripción de la novedad"
+                            label-for="textarea"
+                            class="mb-0 label-textarea"
                           >
-                          </datatable>
+                            <b-form-textarea
+                              id="textarea"
+                              v-model="descripcion"
+                              class="ml-4 textarea-novedad"
+                            ></b-form-textarea>
+                          </b-form-group>
                         </div>
                       </div>
-                      <div class="card-body" v-if="this.novedades.length > 0">
-                        <div class="text-left ml-4 text-novedad-descripcion">
-                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
-                        </div>
-                        <b-form-group
-                          label="Descripción de la novedad"
-                          label-for="textarea"
-                          class="mb-0 label-textarea"
-                        >
-                          <b-form-textarea
-                            id="textarea"
-                            v-model="descripcion"
-                            class="ml-4 textarea-novedad"
-                          ></b-form-textarea>
-                        </b-form-group>
-                      </div>
-                    </div>
+                  </b-card-text>
                 </b-tab>
               </b-tabs>
             </div>
@@ -388,6 +390,11 @@ export default {
     return {
       id: (this.$route.params.id == undefined)? null : this.$route.params.id,
       fecha: (this.$route.params.fecha == undefined)? null : this.$route.params.fecha,
+      puntoVentaError: {
+        id: null,
+        punto_venta: null,
+        colaborador: null
+      },
       // Autocomplete novedades
       buscarNovedad: '',
       buscarNovedadRotativo:'',
@@ -457,21 +464,26 @@ export default {
           },
           {
             label: "Propina",
-            field: "cargo",
+            field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return ' $ 0';
-              //return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
             }
           },
           {
             label: "Puntaje",
-            field: "cargo",
+            field: "point",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return Math.floor( 1 + Math.random() * 2) * 1.25;
+            representedAs: function (row){
+              let val =  (row.point == undefined)? 0 : (row.point == null)? 0: row.point;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return val;
             }
           }
         ],
@@ -507,6 +519,24 @@ export default {
             headerClass: "text-left",
           },
           {
+            label: "Tipo contrato",
+            field: "is_direct",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              //row = row.pro_collaborators_point_sale;
+              if(row.is_direct == undefined){
+                return '';
+              }else{
+                if(row.is_direct==null){
+                  return '';
+                }else{
+                  return (row.is_direct==1)?'Directo':'Tercerizado';
+                }
+              }
+            }
+          },
+          {
             label: "Punto de venta",
             field: "site.name",
             align: "left",
@@ -514,11 +544,14 @@ export default {
           },
           {
             label: "Propina",
-            field: "site.name",
+            field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (){
-              return ' $ '  + (Math.floor( 1 + Math.random() * 10) * 100000);
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
             }
           }
         ],
@@ -631,7 +664,7 @@ export default {
     },
   },
   beforeMount(){
-    if(this.user.core_role_id == 16){
+    if(this.user.core_role_code == 'supervisor-bodegas'){
       this.actLoadBodegas();
     }else{
       this.obtenerData();
@@ -740,6 +773,9 @@ export default {
         this.obtenerData();
       }
     },
+    ok(){
+      alert('asass');
+    },
 
     obtenerData(){
       let datos, id, editar, fecha, id_user;
@@ -752,7 +788,7 @@ export default {
           id_user: id_user,
           fecha: fecha,
           editar:editar,
-          rol:this.user.core_role_id,
+          rol:this.user.core_role_code,
           point_sale_id: this.bodegaSelected,
           date: fecha,
           
@@ -794,8 +830,8 @@ export default {
         type: 1,
         description:this.descripcion,
       };
-      let turnos_seleccionado = this.getAllSelected(true,true,this.$moment().format("YYYY-MM-DD"));
-      let novedades = this.getAllNovedades(configData, this.$moment().format("YYYY-MM-DD"));
+      let turnos_seleccionado = this.getAllSelected(true,true,this.fecha);
+      let novedades = this.getAllNovedades(configData, this.fecha);
       if(turnos_seleccionado.length == 0){
         this.modal_title = "¡Selecciona un turno!"
         this.modal_msg = ""
@@ -810,20 +846,34 @@ export default {
       };
 
       this.actUpdateTurnosNovedades(data).then((response) =>{
+        this.error.flag = false;
         this.response = response;
-        if(response.status == 'success'){
+        if(!response.error){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
           this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
-        }else if(response.status == 'error'){
+        }else if(response.error){
+          this.error.flag = true;
           if(response.key == 0){
             this.modal_title = response.message;
             this.modal_msg = ""
             this.modal_class = "icon icon-deny text-danger"
           }else if(response.key == 1){
             this.keyAlert = true;
-            this.msgAlertColaborador = response.collaborator.name
+            this.puntoVentaError = response.collaborator;
+            this.msgAlertColaborador = response.collaborator.colaborador
+
+            this.modal_title = "¡Error guardando los turnos!"
+            this.modal_msg = "Actualmente " + this.msgAlertColaborador + " tiene un turno registrado en el punto de venta de " +
+                              (this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'') + "Si crees que se requiere corrección, ponte en contacto con el Manager encargado.";
+            this.modal_class = "icon icon-deny text-danger"
+
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "";
+
+            this.$bvModal.show('modal-scoped');
           }
         }
       })
@@ -861,6 +911,7 @@ export default {
       };
 
       this.actSaveTurnosNovedades(data).then((response) =>{
+        this.error.flag = false;
         this.response = response;
         if(!response.error){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
@@ -868,6 +919,7 @@ export default {
           this.modal_class= 'icon icon-success text-success';
           this.$bvModal.show('modal-scoped');
         }else if(response.error){
+            this.error.flag = true;
           if(response.key == 0){
             this.modal_title = "¡Error guardando los turnos!"
             this.modal_msg = response.message
@@ -880,24 +932,24 @@ export default {
             this.$bvModal.show('modal-scoped');
           }else if(response.key == 1){
             this.keyAlert = true;
-          }
-        }
+            this.puntoVentaError = response.collaborator;
+            this.msgAlertColaborador = response.collaborator.colaborador
 
-        if(response.error){
             this.modal_title = "¡Error guardando los turnos!"
-            this.modal_msg = response.message
+            this.modal_msg = "Actualmente " + this.msgAlertColaborador + " tiene un turno registrado en el punto de venta de " +
+                              (this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'') + " Si crees que se requiere corrección, ponte en contacto con el Manager encargado.";
             this.modal_class = "icon icon-deny text-danger"
 
             this.error.flag = true;
             this.error.class = "is-invalid";
-            this.error.message = "No se pudo conectar al servicio: error: "+response.message;
+            this.error.message = "";
 
             this.$bvModal.show('modal-scoped');
           }
+        }
 
       })
       .catch((response) => {
-        console.log(response, 'catch');
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: error: "+response;
@@ -1831,7 +1883,7 @@ export default {
 .reloj-letras{
   position: absolute;
   top: 31%;
-  left: 20%;
+  left: 10%;
 
   /* Subtítulos */
   font-family: Poppins;

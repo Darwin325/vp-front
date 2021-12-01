@@ -1,7 +1,7 @@
 <template>
   <div id="page-onboarding" class="d-flex">
-    <MainBarMenuV2 v-if="user.core_role_id > 11 && user.core_role_id < 20"/>
-    <MainBarMenu v-if="user.core_role_id < 12 && user.core_role_id > 0"/>
+    <MainBarMenuV2 v-if="user.core_role_id > 10 && user.core_role_id < 21"/>
+    <MainBarMenu v-if="user.core_role_id < 11 && user.core_role_id > 0"/>
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row">
@@ -47,7 +47,7 @@
             </b-carousel>
           </div>
         </div>
-        <ComingSoon v-if="userData.core_role.module == 'health_tracker'"/>
+        <ComingSoon v-if="userData.core_role.module == 'health_tracker'" class="col-10 mx-auto"/>
         <!-- .col -->
       </div>
       <!-- .row -->
@@ -92,7 +92,7 @@ export default {
     };
   },
   created() {
-    this.actUser();
+    this.actUser()
   },
   beforeMount() {      
     this.actGetOnboarding(this.user.core_role_id).then(() =>{
@@ -103,6 +103,7 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;
                 });
+    this.actUserLocalStorage()
   },
 
   computed: {    
@@ -115,7 +116,7 @@ export default {
   },
 
   methods: {
-    ...mapActions("modCore", ["actGetOnboarding", "actUser"]),
+    ...mapActions("modCore", ["actGetOnboarding", "actUser","actUserLocalStorage"]),
     
     onSlideStart() {
       this.sliding = true

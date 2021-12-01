@@ -4,41 +4,40 @@
       <!--span class="icon-logovp"></span-->
       <img src="@/assets/images/icons/logovp.svg" width="100%" />
     </div>
-    
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
 
-      <div v-if="user.core_role_id > 11 && user.core_role_id < 18">
+      <div v-if="user.core_role_id > 10 && user.core_role_id < 18">
         <div>
-          <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id == 12 || user.core_role_id == 16">
+          <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
             <span class="icon icon-users"></span>
             <p class="mb-0 d-none d-lg-block">Reporte de turnos</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_id == 14">
+          <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_code == 'nomina'">
             <span class="icon icon-download"></span>
             <p class="mb-0 d-none d-lg-block">Reportes</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_id == 15">
+          <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_code == 'tesoreria'">
             <span class="icon icon-upload"></span>
             <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/novelties" class="menu-button" v-if="user.core_role_id == 13">
+          <router-link to="/novelties" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
             <span class="icon icon-spinner9"></span>
             <p class="mb-0 d-none d-lg-block">Novedades de nomina</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_id == 13">
+          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
             <span class="icon icon-newspaper"></span>
             <p class="mb-0 d-none d-lg-block">Consulta de reportes</p>
           </router-link>
@@ -52,35 +51,35 @@
         </div>-->
 
         <div>
-          <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_id == 12 || user.core_role_id == 16">
+          <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
             <span class="icon icon-history"></span>
             <p class="mb-0 d-none d-lg-block">Historial de reportes</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/pointsale" class="menu-button" v-if="user.core_role_id==16">
+          <router-link to="/pointsale" class="menu-button" v-if="user.core_role_code=='supervisor-bodegas'">
             <span class="icon icon-office"></span>
             <p class="mb-0 d-none d-lg-block">Punto de venta</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/tips" class="menu-button" v-if="user.core_role_id == 12 || user.core_role_id == 13 || user.core_role_id == 16 || user.core_role_id == 17">
+          <router-link to="/tipsemployee" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'jefe-zona' || user.core_role_code == 'supervisor-bodegas' || user.core_role_code == 'trabajador'">
             <span class="icon icon-money"></span>
             <p class="mb-0 d-none d-lg-block">Mis propinas</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_id == 14">
+          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'nomina'">
             <span class="icon icon-money"></span>
             <p class="mb-0 d-none d-lg-block">Consulta de propinas</p>
           </router-link>
         </div>
 
         <div>
-          <router-link to="/allsettings" class="menu-button" v-if="user.core_role_id == 14">
+          <router-link to="/allsettings" class="menu-button" v-if="user.core_role_code == 'nomina'">
             <span class="icon icon-pencil"></span>
             <p class="mb-0 d-none d-lg-block">Ajuste de la plataforma</p>
           </router-link>
@@ -97,7 +96,7 @@
 
       <!-- HEALTH TRACKER -->
 
-      <div v-if="user.core_role_id > 17 && user.core_role_id < 20">
+      <div v-if="user.core_role_id > 17 && user.core_role_id < 21 || user.core_role_code == 'business-partner'">
 
         <router-link v-if="user.core_role_id==18" to="/infoManagment" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/edit.svg">
@@ -114,16 +113,32 @@
           <p class="mb-0 d-none d-lg-block">Conceptos médicos</p>
         </router-link>
 
-        <router-link v-if="user.core_role_id==19" to="/resumeAbs" class="menu-button">
+        <router-link v-if="user.core_role_id==19 || user.core_role_id == 2" to="/resumeAbs" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/document.svg">
           <p class="mb-0 d-none d-lg-block">Informes</p>
         </router-link>
+
+       <!-- MENU ASIGNADO DE LA CARGA DE FOTOS Y TELEFONOS -->
+
+      <div v-if="userData.responsible_upload_photos">
+        <router-link to="/uploadPhotos" class="menu-button">
+          <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/photo.svg">
+          <p class="mb-0 d-none d-lg-block">Carga de fotografías</p>
+        </router-link>
+      </div>
+
+      <div v-if="userData.responsible_upload_phones">
+        <router-link to="/uploadPhones" class="menu-button">
+          <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/phone.svg">
+          <p class="mb-0 d-none d-lg-block">Teléfono de contacto</p>
+        </router-link>
+      </div>
 
         <div>
         <a class="menu-button" href="https://anheuserbuschinbev.sharepoint.com/sites/PeopleparaPeople" target="blanck">
           <img class="p-0 mx-auto" src="@/assets/images/icons/Group.svg" width="80%">
         </a>
-      </div>
+        </div>
 
         <!-- <router-link to="/help" class="menu-button">
           <span class="icon icon-circle-help"></span>
@@ -141,7 +156,7 @@
 </template>
 
 <script>
-import { mapState } from "vuex";
+import { mapState,mapActions } from "vuex";
 import serverConfig from "../../services/config";
 export default {
   name: "MainBarMenuV2",
@@ -151,7 +166,10 @@ export default {
     }
   },
   computed: {
-    ...mapState("modCore", ["user"]),    
+    ...mapState("modCore", ["user","userData"]),    
+  },
+  methods: {
+    ...mapActions("modCore", ["actUserLocalStorage"]),
   },
 };
 </script>
