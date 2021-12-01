@@ -1,15 +1,12 @@
 <template>
   <div class="row" style="margin-left:0px;margin-right:0px;">
     <div class="col-12">
-      <div class="cont-heading d-flex justify-content-between align-items-center col-11 float-right">
-        <div >
+      <div class="cont-heading d-flex justify-content-between align-items-center col-12 float-right">
+        <div class="col-md-4">
           <ChangeVersion v-if="user.core_role_id == 2"/>
           <!--h1 class="text-uppercase mb-0">{{title}}</h1--><!-- Este contenido debe ser dinámico -->
         </div>
-
-<div class=" ml-3 d-flex align-items-center">
-
-</div>
+        <div class=" ml-3 d-flex align-items-center"></div>
 
         <div class="cont-user-info ml-3 d-flex align-items-center">
           <div class="info_day"><img src="@/assets/images/icons/icon_callendar.svg"><span class="label-regular " style="color: #0075FF;margin-left:8px;"> {{this.fecha}}</span></div>
@@ -32,48 +29,49 @@
                         <div class="col-5 mb-md-0" align="right" style="background-color: #FFFFFF">
                           <p class="text">Solicitud: {{data.license_id}}</p>
                         </div>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mb-md-0"  align="left" style="background-color: #FFFFFF">
-                          <p class="text">{{data.text}}</p>
+                        </div>
+                        <div class="row">
+                          <div class="col-12 mb-md-0"  align="left" style="background-color: #FFFFFF">
+                            <p class="text">{{data.text}}</p>
+                          </div>
+                        </div>
+                        <div class="col-12 mb-md-0" style="background-color: #FFFFFF">
+                          <p class="text"><b>Leido: {{data.read_at}}</b></p>
+                        </div>
+                        <div class="row">
+                          <div class="col-12 mb-md-0" align="left" style="background-color: #FFFFFF">
+                            <img src="@/assets/images/icons/bar2.svg">
+                          </div>
                         </div>
                       </div>
-                      <div class="col-12 mb-md-0" style="background-color: #FFFFFF">
-                        <p class="text"><b>Leido: {{data.read_at}}</b></p>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mb-md-0" align="left" style="background-color: #FFFFFF">
-                          <img src="@/assets/images/icons/bar2.svg">
+                      <div v-else>
+                        <div class="row" style="background-color: #eae8e4">
+                          <div class="col-7 mb-md-0 mt-2">
+                            <p class="text2"><b>{{data.time}}</b></p>
+                          </div>
+                          <div class="col-5 mb-md-0" align="right">
+                            <p class="text2"><b><u>Solicitud: {{data.license_id}}</u></b></p>
+                          </div>
+                          <div class="col-12 mb-md-0"  align="left">
+                            <p class="text2">{{data.text}}</p>                        
+                          </div>
+                        </div>                      
+                        <div class="row" style="background-color: #eae8e4">
+                          <div class="col-12 mb-md-0"  align="left">
+                            <p class="text2"><b>**Sin leer**</b></p>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-12 mb-md-0" align="left">
+                            <img src="@/assets/images/icons/bar2.svg">
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <div v-else>
-                      <div class="row" style="background-color: #eae8e4">
-                        <div class="col-7 mb-md-0 mt-2">
-                          <p class="text2"><b>{{data.time}}</b></p>
-                        </div>
-                        <div class="col-5 mb-md-0" align="right">
-                          <p class="text2"><b><u>Solicitud: {{data.license_id}}</u></b></p>
-                        </div>
-                        <div class="col-12 mb-md-0"  align="left">
-                          <p class="text2">{{data.text}}</p>                        
-                        </div>
-                      </div>                      
-                      <div class="row" style="background-color: #eae8e4">
-                        <div class="col-12 mb-md-0"  align="left">
-                          <p class="text2"><b>**Sin leer**</b></p>
-                        </div>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mb-md-0" align="left">
-                          <img src="@/assets/images/icons/bar2.svg">
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                </div>                  
-              </div>
-            </b-sidebar>
+                    </a>
+                  </div>                  
+                </div>
+              </b-sidebar>
+            </div>
           </div>
 
           <div class="cont-txt" style="align-items: flex-end;">
@@ -107,6 +105,7 @@
           </div>
 
         </div>
+        
         <!-- .cont-user-info -->
       </div>
       <!-- .cont-heading -->
@@ -119,12 +118,12 @@
 <script>
 import { mapState, mapMutations, mapActions } from "vuex";
 import serverConfig from "./../../services/config";
-import ChangeVersion from './ChangeVersion.vue'
+import ChangeVersion from "./ChangeVersion.vue";
 export default {
   serverPath: serverConfig.permisosURL,
   name: "HeadingUser",
   components: {
-    ChangeVersion
+    ChangeVersion,
   },
   props: {
     title: {
@@ -140,65 +139,87 @@ export default {
       fecha: new Date(),
     };
   },
-  beforeMount(){
-    this.actGetNotifications().then(() =>{
+  beforeMount() {
+    this.actGetNotifications().then(() => {
       this.unread = this.notifications.data.unread;
-      for(let i=0; i<this.notifications.data.notifications.length; i++){
+      for (let i = 0; i < this.notifications.data.notifications.length; i++) {
         let stringJsonTmp = this.notifications.data.notifications[i].data;
         let stringJson = stringJsonTmp.substring(0, stringJsonTmp.length - 1); // Elimina la '}'
-        stringJson += ',"read_at":"'+this.notifications.data.notifications[i].read_at+'"';
-        stringJson += ',"time":"'+this.notifications.data.notifications[i].time+'"}';
+        stringJson +=
+          ',"read_at":"' +
+          this.notifications.data.notifications[i].read_at +
+          '"';
+        stringJson +=
+          ',"time":"' + this.notifications.data.notifications[i].time + '"}';
         this.notificationRol.push(JSON.parse(stringJson));
       }
     });
 
     var date = new Date();
-    const months = ["Enero", "Febrero", "Marzo","Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-    const formatDate = (date)=>{
-    let formatted_date = date.getDate() + "-" + months[date.getMonth()] + "-" + date.getFullYear()
-    return formatted_date;
-}
-console.log(formatDate(date));
-this.fecha= formatDate(date);
+    const months = [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre",
+    ];
+    const formatDate = (date) => {
+      let formatted_date =
+        date.getDate() +
+        "-" +
+        months[date.getMonth()] +
+        "-" +
+        date.getFullYear();
+      return formatted_date;
+    };
+    console.log(formatDate(date));
+    this.fecha = formatDate(date);
   },
-  computed: {    
+  computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["notifications"]),
-       ...mapState("modCore", ["user","userData","profile","loadingOn"]),
-    capitalize: function() {
-        return this.user.created_at.substring(0,10);
+    ...mapState("modCore", ["user", "userData", "profile", "loadingOn"]),
+    capitalize: function () {
+      return this.user.created_at.substring(0, 10);
     },
   },
-  methods:{
+  methods: {
     ...mapMutations("modCore", ["setUser"]),
-    ...mapActions("modRequest", [
-      "actGetNotifications",
-      "actUpdateStateNtftn",
-    ]),
+    ...mapActions("modRequest", ["actGetNotifications", "actUpdateStateNtftn"]),
 
-    closeSession(){
-      this.setUser('');
-      localStorage.setItem('token', '');
-      this.$router.push({ path: '/' });
+    closeSession() {
+      this.setUser("");
+      localStorage.setItem("token", "");
+      this.$router.push({ path: "/" });
     },
 
-    routeTo(idSol,id){
-      this.actUpdateStateNtftn({id});
+    routeTo(idSol, id) {
+      this.actUpdateStateNtftn({ id });
 
-      if(this.user.core_role_id === 1){ // Rol Solicitante
-        this.$router.push({ path: '/consulrequest/'+idSol })
+      if (this.user.core_role_id === 1) {
+        // Rol Solicitante
+        this.$router.push({ path: "/consulrequest/" + idSol });
       }
-      if(this.user.core_role_id === 2 || this.user.core_role_id === 7){ // Rol RRLL Tiquetes
-        this.$router.push({ path: '/approverTks/'+idSol })
+      if (this.user.core_role_id === 2 || this.user.core_role_id === 7) {
+        // Rol RRLL Tiquetes
+        this.$router.push({ path: "/approverTks/" + idSol });
       }
-      if(this.user.core_role_id === 3){ // Rol aprobador solicitud
-        this.$router.push({ path: '/approverSol/'+idSol })
+      if (this.user.core_role_id === 3) {
+        // Rol aprobador solicitud
+        this.$router.push({ path: "/approverSol/" + idSol });
       }
     },
-     imageLoadError(event) {
+    imageLoadError(event) {
       event.target.src = "";
     },
-  }
+  },
 };
 </script>
 
@@ -211,7 +232,7 @@ this.fecha= formatDate(date);
       font-size: 24px;
     }
   }
-  
+
   a:hover {
     color: rgb(39, 39, 39);
   }
@@ -231,7 +252,7 @@ this.fecha= formatDate(date);
     }
 
     .cont-symbol {
-      border-right: 2px solid #CFD8DC;
+      border-right: 2px solid #cfd8dc;
       padding: 0 10px;
       margin-left: 2px;
     }
@@ -272,47 +293,59 @@ this.fecha= formatDate(date);
     font-size: 12px;
     line-height: 12px;
   }
-  
+
   .centerImg1 {
     width: 10px;
     height: 10px;
     //position: absolute;
     //left: 50%;
-    top: 100%; 
+    top: 100%;
     //margin-left: -8px;
     //margin-top: 8px;
     float: right;
     //clear: right;
   }
-  .info_day{
+  .info_day {
     /* Auto layout */
 
-display: flex;
-flex-direction: row;
-justify-content:space-around;
-align-items: center;
-padding: 8px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px;
 
-position: static;
-//width: 160px;
-height: 32px;
-left: 4px;
-top: 4px;
+    position: static;
+    //width: 160px;
+    height: 32px;
+    left: 4px;
+    top: 4px;
 
-/* highlight/info/background */
+    /* highlight/info/background */
 
-background: #E6F7FF;
-border-radius: 100px;
+    background: #e6f7ff;
+    border-radius: 100px;
 
-/* Inside auto layout */
+    /* Inside auto layout */
 
-flex: none;
-order: 0;
-flex-grow: 0;
-margin: 10px 12px;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 10px 12px;
   }
- 
 }
 
+.reloj-letras {
+  position: absolute;
+  top: 21%;
+  left: 10%;
 
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 30px;
+  /* Neutral / White */
+  color: #ffffff;
+}
 </style>
