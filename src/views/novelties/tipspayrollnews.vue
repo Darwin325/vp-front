@@ -1353,7 +1353,7 @@ export default {
 .reloj-letras{
   position: absolute;
   top: 31%;
-  left: 20%;
+  left: 7%;
 
   /* Subtítulos */
   font-family: Poppins;

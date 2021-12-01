@@ -89,10 +89,19 @@
             <div class="col-md-4">
               <div class="row">
                 <div class="col-12 mb-4">
-                  <img class="img-fluid" alt="Responsive image" src="@/assets/images/tipshift/desktop.png" />
-                  <span class="reloj-letras">
-                      {{ timestamp  }}
-                  </span>
+                  <div class="card card-personalizada">
+                    <div class="card-header">
+                      <div class="row pb-0">
+                        <div class="col-2 icono-calendar mt-2 mb-0">
+                          <span class="icon-calendar text-info"></span>
+                        </div>
+                        <div class="col-10 mt-4">
+                          <div class="titulo-reloj">Fecha del reporte:</div>
+                          <div class="content-reloj"><b>{{ this.$moment(lastDateTipshiftReport).format("LL")  }}</b></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
               <!-- user Manager --->
@@ -695,8 +704,8 @@ export default {
         "bodegas",
         "puntoVenta",
         "loadingAutocomplete",
-        "loadingConfirmar"
-        //"bodegaSelected"
+        "loadingConfirmar",
+        "lastDateTipshiftReport"
       ]
     ),
     ...mapGetters('modTipshiftReport',[
@@ -842,7 +851,8 @@ export default {
           punto_venta_id: this.tipshift[0].pro_point_sale_id,
           pro_close_point_sale_id: parseInt(this.id),
           colaboradores: turnos_seleccionado,
-          novedadesNomina: novedades
+          novedadesNomina: novedades,
+          date: this.lastDateTipshiftReport
       };
 
       this.actUpdateTurnosNovedades(data).then((response) =>{
@@ -896,7 +906,7 @@ export default {
         type: 1,
         description:this.descripcion,
       };
-      let turnos_seleccionado = this.getAllSelected(true, false, null);
+      let turnos_seleccionado = this.getAllSelected(true, false, this.lastDateTipshiftReport);
       let novedades = this.getAllNovedades(configData, null);
       if(turnos_seleccionado.length == 0){
         this.modal_title = "¡Selecciona un turno!"
@@ -907,7 +917,8 @@ export default {
       data = {
           punto_venta_id: (this.tipshift[0].pro_point_sale_id != undefined)? this.tipshift[0].pro_point_sale_id: this.bodegaSelected,
           colaboradores: turnos_seleccionado,
-          novedadesNomina: novedades
+          novedadesNomina: novedades,
+          date: this.lastDateTipshiftReport
       };
 
       this.actSaveTurnosNovedades(data).then((response) =>{
@@ -1880,21 +1891,6 @@ export default {
   }
 }
 
-.reloj-letras{
-  position: absolute;
-  top: 31%;
-  left: 10%;
-
-  /* Subtítulos */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 30px;
-  /* Neutral / White */
-  color: #FFFFFF;
-}
-
 .contenedor-quitar{
   width: 100%;
 }
@@ -1951,6 +1947,64 @@ export default {
   border:0px;
 }
   
+.reloj-letras{
+  position: absolute;
+  top: 31%;
+  left: 7%;
+
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  /* Neutral / White */
+  color: #FFFFFF;
+}
+
+.contenedor-reloj{
+  background: #EDF9F0;
+  border: 1px solid #DDDDDD;
+  box-sizing: border-box;
+  box-shadow: 0px 0px 6px rgba(110, 116, 134, 0.12);
+  border-radius: 8px;
+}
+
+.icono-calendar{
+  font-size: 50px;
+  color: #DADADA;
+}
+
+.titulo-reloj{
+  /* Ag / Menu */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 14px;
+  /* identical to box height, or 117% */
+
+  letter-spacing: 0.015em;
+
+  color: #000000;
+}
+
+.content-reloj{
+  /* Botón */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  /* identical to box height */
+
+  letter-spacing: 0.02em;
+
+  /* Neutral / Black */
+
+  color: #000000;
+
+}
 
 
   
