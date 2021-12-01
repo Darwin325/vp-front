@@ -476,7 +476,7 @@
                 </b-container>
               </b-container>
 
-              <b-container
+              <!--b-container
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
@@ -508,7 +508,7 @@
                 </b-container>
               </b-container>
 
-              <!--b-container
+              <b-container
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
