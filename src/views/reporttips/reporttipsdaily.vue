@@ -317,7 +317,9 @@ export default {
     },
 
     selectRow(row){
+      console.log(JSON.stringify(row));
       this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date})
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date+'/'+row.pro_point_sale_id})
     },
 
     getFilterDp(page = 1){
