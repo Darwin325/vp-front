@@ -139,10 +139,11 @@ export default {
             field: "close_value",
             align: "right",
             headerClass: "text-right",
-            representedAs: function (value) {
-              if (!value.close_value) return ' $ 0'
-              if (value.close_value == null) return '$ 0'
-              return '$ ' + value.close_value;
+            representedAs: function (row) {
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
             }
           }
         ],

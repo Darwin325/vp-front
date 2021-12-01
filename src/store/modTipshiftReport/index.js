@@ -25,9 +25,13 @@ export default {
     algunSeleccionado: true, // False => ninguno, true => alguno
     algunSeleccionadoLock: true, // False => ninguno, true => alguno
     bodegas: [],
-    bodegaSelected: null
+    bodegaSelected: null,
+    lastDateTipshiftReport: null
   },
   getters: {
+    getLastDateTipshiftReport:(state)=>{
+      return state.lastDateTipshiftReport;
+    },
     getTotalNovedades:(state)=>{
       let total = state.novedades.filter(row => row.type == 1)
       return total.length;
@@ -123,6 +127,10 @@ export default {
 
 
   mutations: {
+    setLastDateTipshiftReport: (state, lastDateTipshiftReport) => {
+      state.lastDateTipshiftReport = [];
+      state.lastDateTipshiftReport = lastDateTipshiftReport;
+    },
 
     setPuntoVenta: (state, puntoVenta) => {
       state.puntoVenta = [];
@@ -303,6 +311,7 @@ export default {
       try{
         let response;
         commit('setLoading', true);
+        commit('setLastDateTipshiftReport', null);
         if(data.rol == 'supervisor-bodegas'){
           // Obtener por bodegas
           response = await ApiPermisos.getTipshiftBodega(data);
@@ -324,6 +333,7 @@ export default {
             return response.error;
         }
         else{
+            commit('setLastDateTipshiftReport', response.lastDate);
             // data
             let datatable = [];
             let datatableNovedades = [];
