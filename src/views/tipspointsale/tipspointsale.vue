@@ -422,7 +422,7 @@ export default {
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-pint-sale {
   .table tbody tr td {
-    font-size: 10px;
+    font-size: 14px;
     color: #454545;
   }
   

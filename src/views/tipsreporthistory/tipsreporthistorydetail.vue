@@ -500,7 +500,7 @@ export default {
     ]),
 
     editar_reporte(){
-      this.$router.push({ path:'/tipshiftReport/'+this.id+'/'+this.fecha})
+      this.$router.push({ path:'/tipshiftReport/'+this.id+'/'+this.fecha+'/'+this.pdv})
     },
 
     ver_historial(){
