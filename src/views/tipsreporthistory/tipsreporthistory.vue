@@ -364,7 +364,6 @@ export default {
 <style lang="scss" scoped>
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-request {
-
   
   .title-3 {
         font-size: 24px;
