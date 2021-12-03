@@ -9,7 +9,7 @@
         <div class="col-md-3">
           <img src="@/assets/images/tipshift/desktop.png" width="260px"/>
           <span class="reloj-letras">
-              <!-- {{ timestamp  }}  --> {{ this.$moment(lastDateTipshiftReport).format("LL")  }}
+              {{ this.$moment().format("LL")  }}
           </span>
         </div>
         <div class="col-md-3 text-right">
