@@ -398,7 +398,7 @@
                     >
                   </b-row>
 
-          <b-row class="mb-3 info-card p-1"  v-if="Turns==true &&  this.novedad==true" >
+          <b-row class="mb-3 info-card p-1" style="border-radius: 8px"  v-if="Turns==true &&  this.novedad==true" >
                     <b-col md="4" class="ml-mb-auto p-auto info_border_titulo text-left"
                       ><label class="info_detalle"
                         >Tipo de novedad</label
@@ -812,6 +812,7 @@ export default {
      
       this.attributes = [
         {
+
           highlight: {
             color: "teal",
             fillMode: "solid",
