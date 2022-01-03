@@ -1,0 +1,11 @@
+apiVersion: v2
+name: virtual-partner-front
+description: Virtual Partner Colombia (front). An application to handle syndicate processes with employees.
+type: application
+version: '0.1.0'
+appVersion: '1.0.0'
+dependencies:
+  - name: devops
+maintainers:
+  - name: Juan David Acosta
+    email: juan.acosta@ab-inbev.com

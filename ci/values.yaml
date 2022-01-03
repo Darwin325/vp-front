@@ -1,0 +1,63 @@
+devops:
+  app:
+    env: dev
+    name: virtual-partner-front
+    component: front
+    part-of: virtual-partner
+    team: La Tribu EX
+    version: "1.0.0"
+
+  ingress:
+    enabled: true
+    annotations:
+      nginx.ingress.kubernetes.io/from-to-www-redirect: "true"
+      nginx.ingress.kubernetes.io/proxy-body-size: "0"
+    domains:
+      prod:
+        - virtualpartner.com.co
+      stage:
+        - stage.virtualpartner.com.co
+      dev:
+        - dev.virtualpartner.com.co
+    certificates:
+      prod:
+        automatic: false
+        secretName: virtual-partner-ssl
+      stage:
+        automatic: false
+        secretName: virtual-partner-ssl
+      dev:
+        automatic: false
+        secretName: virtual-partner-ssl
+
+  service:
+    targetPort: 8888
+
+  podSecurityContext:
+    runAsUser: 101
+    runAsGroup: 101
+
+  resources:
+    limits:
+      cpu: 50m
+      memory: 64Mi
+    requests:
+      cpu: 30m
+      memory: 32Mi
+
+  additionalVolumes:
+    - name: config
+      configMap:
+        name: virtual-partner-front-config
+  additionalVolumeMounts:
+    - name: config
+      mountPath: /etc/nginx/nginx.conf
+      subPath: nginx.conf
+      readOnly: true
+
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 85
+    targetMemoryUtilizationPercentage: 85
