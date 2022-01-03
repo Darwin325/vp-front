@@ -1,2 +1,17 @@
-**/node_modules
-**/dist
+# Editors
+.vscode/
+.idea/
+# Version Control
+.git/
+.git*
+# Deployment
+ci/
+ci.pipeline.yaml
+# Docker
+Dockerfile*
+.dockerignore
+docker-compose.ya?ml
+# Dependencies
+node_modules/
+# Build
+dist/
