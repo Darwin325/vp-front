@@ -1,0 +1,147 @@
+trigger:
+  branches:
+    include:
+      - develop
+      - stage
+      - master
+
+pr:
+  - develop
+  - stage
+  - master
+  - feature/*
+
+variables:
+  # ACR Setup
+  dockerRegistryServiceConnection: "ACR-MazPeopleSquad"
+  containerRegistry: "crtechpeople.azurecr.io"
+  dockerfilePath: "**/Dockerfile"
+  # AKS Setup
+  azureSubscriptionEndpoint: Azure Resouce Manager MAZ People Squad
+  azureResourceGroup: TECH_PEOPLE-RG-MAZ-Non-Prod
+  kubernetesCluster: aks-tech-people
+  # App Configuration
+  appName: virtual-partner-front
+  appEnv: ""
+  tag: "$(Build.BuildId)"
+
+resources:
+  repositories:
+    - repository: appsectemplates
+      type: git
+      name: DevSecOps/DevSecOps
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+  - stage: BuildStage
+    displayName: Build and push stage
+    jobs:
+      - job: BuildJob
+        displayName: Build
+        steps:
+          # Checkout code repo
+          - checkout: self
+            submodules: true
+            clean: true
+            persistCredentials: true
+
+          - script: |
+              if [ "$(Build.SourceBranch)" == "refs/heads/develop" ]
+              then
+                echo "##vso[task.setvariable variable=appEnv]dev"
+              elif [ "$(Build.SourceBranch)" == "refs/heads/stage" ]
+              then
+                echo "##vso[task.setvariable variable=appEnv]stage"
+              else
+                echo "##vso[task.setvariable variable=appEnv]prod"
+              fi
+            displayName: Setup Variables
+
+          - script: |
+              git config --global user.email "c4edeployuser@ab-inbev.com"
+              git config --global user.name "c4edeployuser"
+              SOURCE_BRANCH=$(echo $(System.PullRequest.SourceBranch) | cut -d "/" -f 3-)
+              TARGET_BRANCH=$(echo $(System.PullRequest.TargetBranch) | cut -d "/" -f 3-)
+              BS=`git rev-list --right-only --count remotes/origin/${SOURCE_BRANCH}..remotes/origin/${TARGET_BRANCH}`
+              if [[ ${BS} -gt 0 ]]
+              then
+                echo -e "Your Source Branch is Behind the Target Branch by ${BS} commits \n"
+                echo -e "\n *** Performing Automated Reverse Sync *** \n"
+                git checkout ${TARGET_BRANCH}
+                git checkout ${SOURCE_BRANCH}
+                git merge ${TARGET_BRANCH} -m "Automatic Reverse Sync by Azure Pipeline"
+                git push
+              else
+                echo -e "\n***Branch is in Sync with the Target Branch***\n"
+              fi
+            condition: and(succeeded(), eq(variables['System.PullRequest.TargetBranch'], 'refs/heads/develop'))
+            displayName: Branch Sync Check
+
+          # Setup env file for configuration
+          - script: |
+              mv "env/$(appEnv).env" ".env.production"
+              cat ".env.production"
+            condition: and(succeeded(), in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/stage', 'refs/heads/master'))
+            displayName: 'Generation of env file'
+
+          - task: Docker@2
+            condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
+            displayName: Build and push to ACR
+            inputs:
+              command: buildAndPush
+              repository: apps/$(appName)-$(appEnv)
+              dockerfile: $(dockerfilePath)
+              containerRegistry: $(dockerRegistryServiceConnection)
+              tags: |
+                latest
+                $(tag)
+
+          - task: PublishPipelineArtifact@1
+            condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
+            displayName: Publish Helm Chart
+            inputs:
+              targetPath: "ci/"
+              artifactName: "ContinuousIntegration"
+
+  - ${{ if in(variables['Build.Reason'], 'IndividualCI', 'Manual') }}:
+    - stage: Deployment
+      dependsOn: BuildStage
+      displayName: Deployment
+      jobs:
+        - deployment: deployment
+          environment: Kubernetes-Cluster
+          strategy:
+            runOnce:
+              deploy:
+                steps:
+                  - script: |
+                      if [ "$(Build.SourceBranch)" == "refs/heads/develop" ]
+                      then
+                        echo "##vso[task.setvariable variable=appEnv]dev"
+                      elif [ "$(Build.SourceBranch)" == "refs/heads/stage" ]
+                      then
+                        echo "##vso[task.setvariable variable=appEnv]stage"
+                      else
+                        echo "##vso[task.setvariable variable=appEnv]prod"
+                      fi
+                    displayName: "Setup Variables"
+
+                  - task: HelmDeploy@0
+                    displayName: Helm install Package
+                    inputs:
+                      connectionType: Azure Resource Manager
+                      azureSubscriptionEndpoint: $(azureSubscriptionEndpoint)
+                      azureResourceGroup: $(azureResourceGroup)
+                      kubernetesCluster: $(kubernetesCluster)
+                      namespace: $(appEnv)
+                      command: upgrade
+                      chartType: filepath
+                      chartPath: ../ContinuousIntegration/
+                      releaseName: $(appName)
+                      valueFile: ../ContinuousIntegration/values.yaml
+                      install: true
+                      waitForExecution: true
+                      arguments: --atomic
+                      overrideValues: "devops.app.env=$(appEnv),devops.app.name=$(appName),devops.image.registry=$(containerRegistry),devops.image.tag=$(tag)"

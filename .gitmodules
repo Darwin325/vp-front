@@ -1,0 +1,3 @@
+[submodule "devops-chart"]
+  path = ci/charts/devops
+  url = ../devops-chart
