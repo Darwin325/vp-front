@@ -4,9 +4,10 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="col-10 mx-auto my-5">
-          <b-form-select class="col-md-4 col-sm-12 mt-4 input-vp2" v-model="selectSve" :options="optionsSve"></b-form-select>
+          <b-form-select class="col-md-4 col-sm-12 mt-4 input-vp2" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
 
-          <Tables/>
+          <Tables v-if="selectSve == 'GES' || selectSve == 'potencialRisk'" ref="tables" :risk="(selectSve == 'potencialRisk'?true:false)"/>
+          <Diagnostics v-if="selectSve == 'diagnosticsRegister'" />
 
       </div>
     </div>
@@ -17,11 +18,13 @@
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import Tables from "./tableSve&Risk.vue"
+import Diagnostics from "./formDiagnostics.vue"
 export default {
     components: {
     MainBarMenuV2,
     HeadingUser,
-    Tables
+    Tables,
+    Diagnostics
   },
   data() {
       return {
@@ -32,6 +35,18 @@ export default {
               {value:'GES',text:'GES'},
               {value:'potencialRisk',text:'Riesgo Potencial'}
         ],
+      }
+  },
+  methods: {
+      changeSVE(){
+          if(this.selectSve == 'diagnosticsRegister'){
+              return
+          }else{
+          let data = {
+            type: 'administrative',
+            };
+          this.$refs.tables.loadRows(data)
+          }
       }
   },
 }

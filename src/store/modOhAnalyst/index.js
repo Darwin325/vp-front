@@ -825,6 +825,28 @@ export default {
           commit('setError', error2.data.message);
         }
       },
+
+       //Guarda el archivo de historico Laboral
+
+       actUploadFileHistoryWorker: async ({
+        commit
+      }, data) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.uploadFileHistoryWorker(data);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setMessage', response);
+          }
+        } catch (error) {
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
     },
   }
   

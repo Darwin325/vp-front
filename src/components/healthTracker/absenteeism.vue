@@ -1,7 +1,11 @@
 <template>
 <div id="absenteeism">
   <div class="p-2">
-            <h2 class="col-12">Ausentismos</h2>
+      <div class="d-flex align-items-center justify-content-start">
+          <img class="centerImg1 mr-3" src="@/assets/images/icons/event_seat_2.svg" width="25px">
+          <h3 class="font-weight-bold m-0">Ausentismos</h3>
+      </div>
+            
             <div class="mt-5 p-0 col-12 d-flex align-items-center justify-content-between">
                <button v-if="user.core_role_id==18" @click="newAbs()" class="btn-create new-responsive">Agregar nuevo ausentismo <span>+</span></button>
                 <button class="regular text-left" @click="getHistoryAbs(dataUser.id)">

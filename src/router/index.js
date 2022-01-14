@@ -172,6 +172,7 @@ import Test from '../views/test.vue'
  * Health Tracker - SVE
  */
    import sve from '../views/SVE/sve.vue'
+
    
    
 
@@ -622,6 +623,11 @@ const routes = [
     name: 'sve',
     component: sve
   },
+
+  /**
+  * +++++++++++++++++++++ HEALTH TRACKER -- DIAGNOSTICS ---- +++++++++++++++++++++++++++
+  */
+
 
 ]
 

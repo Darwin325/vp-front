@@ -22,6 +22,10 @@
                 <p>Selecciona una Empecemos con la búsqueda de un trabajador</p>
             </div>
             <WorkerInfo v-if="employee.id" :dataUser="employeeInfo.data.employee" />
+                     <!-- Factores de Salud -->
+            <HealthFactors v-if="employee.id" :dataUser="employeeInfo.data.health_factors" />
+            <hr class="my-4">
+             <!-- Ausentismos -->
             <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism" :totalAbsenteeism="employeeInfo.data.total_absenteeism" :filterButton="false" :HistoryButtonAbs="true" stadistics="resume" :pagination="false"/>
             <ComingSoon/>
             
@@ -37,6 +41,7 @@ import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
 import Absenteeism from "../../components/healthTracker/absenteeism.vue"
 import ComingSoon from "../../components/healthTracker/comingSoon.vue"
+import HealthFactors from "./healthFactorsResume.vue"
 export default {
     name: "employee",
     components: {
@@ -44,7 +49,8 @@ export default {
     HeadingUser,
     WorkerInfo,
     Absenteeism,
-    ComingSoon
+    ComingSoon,
+    HealthFactors
   },
     data() {
         return {

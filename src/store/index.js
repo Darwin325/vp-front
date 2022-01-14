@@ -22,6 +22,7 @@ import modTipsEmployee from './modTipsEmployee/index'
 import modTipFileUpload from './modTipFileUpload/index'
 import modNovelties from './modNovelties/index'
 import modSVE from './modSVE/index'
+import modDiagnostics from './modDiagnostics/index'
 
 Vue.use(Vuex)
 
@@ -47,7 +48,8 @@ export default new Vuex.Store({
     modTipsEmployee: modTipsEmployee,
     modTipFileUpload: modTipFileUpload,
     modNovelties: modNovelties,
-    modSVE:modSVE
+    modSVE:modSVE,
+    modDiagnostics:modDiagnostics
   }
 })
 
