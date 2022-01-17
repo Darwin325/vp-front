@@ -260,6 +260,7 @@ const uri = {
   getAllDiagnostics:'/health-tracker/disease-detail/get-details',
   saveNewDiagnostic:'/health-tracker/disease-detail/save',
   getDiagnostic:'/health-tracker/disease-detail',
+  getCompleteDiagnostic:'/health-tracker/health-factors/resume',
   editDiagnostic:'/health-tracker/disease-detail/update',
   deleteDiagnostic:'/health-tracker/disease-detail',
 
@@ -2201,6 +2202,14 @@ uploadPhonesEmployees: async (data) => {
     */
    getAllDiagnostics: async (id) => {
     return await AxiosPermisos.get(uri.getAllDiagnostics +'/' + id, true, 'v2');
+  },
+
+  /**
+    * 
+    * trae el diagnostico completo de una persona 
+    */
+   getCompleteDiagnostic: async (id) => {
+    return await AxiosPermisos.get(uri.getCompleteDiagnostic +'/' + id, true, 'v2');
   },
 
   /**

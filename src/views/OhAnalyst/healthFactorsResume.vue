@@ -4,60 +4,60 @@
           <img class="centerImg1 mr-3" src="@/assets/images/icons/stethoscope.svg" width="25px">
           <h3 class="font-weight-bold m-0">Factores de Salud</h3>
       </div>
-      <div class="d-flex m-0 col-12 justify-content-between mt-5">
+      <div v-if="dataUser.regular[0] || dataUser.occupational[0]" class="d-flex m-0 col-12 justify-content-between mt-5">
 
           <div class="shadow table-diagnostics col-6 mr-3 p-0">
-        <div class="header">
-            <p class="m-0">Origen Laboral</p>
-        </div>
-        <div class="p-3">
-            <b-table
-            :items="tableOccupational.items"
-            :fields="tableOccupational.fields"
-            >
-            <template #cell(date)="row">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        {{row.item.date.date}}
+            <div class="header">
+                <p class="m-0">Origen Laboral</p>
+            </div>
+            <div class="p-3">
+                <b-table
+                :items="tableOccupational.items"
+                :fields="tableOccupational.fields"
+                >
+                <template #cell(date)="row">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            {{row.item.date.date}}
+                        </div>
+                        <router-link :to="'/diagnostic/' + row.item.date.id">
+                            <span class="icon-eye ml-3 icon" style="font-size:16px;color:#2E5AAC"></span>
+                        </router-link>
                     </div>
-                    <div>
-                        <span class="icon-eye ml-3 icon" style="font-size:16px;color:#2E5AAC" @click="getCalification(row.item.date.id)"></span>
-                    </div>
-                </div>
-            </template>
-            </b-table>
+                </template>
+                </b-table>
+            </div>
         </div>
-    </div>
-    <div class="shadow table-diagnostics col-6 ml-3 p-0">
-        <div class="header">
-            <p class="m-0">Origen Común</p>
-        </div>
-        <div class="p-3">
-            <b-table
-            :items="tableRegular.items"
-            :fields="tableRegular.fields"
-            >
-            <template #cell(date)="row">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        {{row.item.date.date}}
+        <div class="shadow table-diagnostics col-6 ml-3 p-0">
+            <div class="header">
+                <p class="m-0">Origen Común</p>
+            </div>
+            <div class="p-3">
+                <b-table
+                :items="tableRegular.items"
+                :fields="tableRegular.fields"
+                >
+                <template #cell(date)="row">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            {{row.item.date.date}}
+                        </div>
+                        <router-link :to="'/diagnostic/' + row.item.date.id">
+                            <span class="icon-eye ml-3 icon" style="font-size:16px;color:#2E5AAC"></span>
+                        </router-link>
                     </div>
-                    <div>
-                        <span class="icon-eye ml-3 icon" style="font-size:16px;color:#2E5AAC" @click="getCalification(row.item.date.id)"></span>
-                    </div>
-                </div>
-            </template>
-            </b-table>
+                </template>
+                </b-table>
+            </div>
         </div>
-    </div>
 
       </div>
+      <p v-else class="my-5">No hay ningun Diagnostico registrado</p>
      
 </div>
 </template>
 
 <script>
-// import { mapState,mapActions } from "vuex";
 export default {
     name: "healthFactors",
     props: {

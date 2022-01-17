@@ -11,6 +11,7 @@ export default {
         list:{},
         idNewDiagnostic:'',
         diagnostic:{},
+        completeDiagnostic:{},
         tableCalifications:{},
         calification:{},
         tableAPTs:{},
@@ -60,12 +61,15 @@ export default {
         setAPT:(state, apt) => {
           state.apt = apt.data
         },
-        setTablePCLs:(state, tablePCLs) => {
+        setTablePCLs:(state, tablePCLs) => { 
           state.tablePCLs = tablePCLs.data
         },
         setPCL:(state, pcl) => {
           state.pcl = pcl.data
         },
+        setCompleteDiagnostic:(state, completeDiagnostic) => {
+          state.completeDiagnostic = completeDiagnostic.data
+        }
     },
     actions: {    
       // Guarda la selección
@@ -89,7 +93,7 @@ export default {
         } catch (error) {
           commit('setLoading', false);
           let error2 = error.response
-          commit('setError', error2.data.message);
+          commit('setError', error2.data.message); 
         }
       },
 
@@ -111,6 +115,29 @@ export default {
           }
         } catch (error) {
           commit('setLoading2', false);
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
+      //Trae todos los diagnosticos registrados de una persona
+
+      actGetCompleteDiagnostic: async ({
+        commit
+      },id) => {
+        try {
+          commit('setloadingFD', true);
+          let response = await ApiPermisos.getCompleteDiagnostic(id);
+          commit('setloadingFD', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setCompleteDiagnostic', response);
+          }
+        } catch (error) {
+          commit('setloadingFD', false);
           let error2 = error.response
           commit('setError', error2.data.message);
         }
