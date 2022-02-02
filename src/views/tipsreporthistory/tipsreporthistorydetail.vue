@@ -163,7 +163,8 @@
             </div>
 
             <div class="col-md-12 mt-3 text-center">
-                <b-button variant="success" pill v-on:click="editar_reporte" size="lg">
+                <b-button variant="success" pill v-on:click="editar_reporte" size="lg"  
+                  v-if="user.core_role_code != 'jefe-zona' && user.core_role_code != 'nomina'">
                   Editar reporte
                   <span class="icon icon-checkmark"></span>
                 </b-button>
