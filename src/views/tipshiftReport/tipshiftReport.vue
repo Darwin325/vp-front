@@ -913,10 +913,65 @@ export default {
             headerClass: "text-right",
           },
           {
-            label: "Cargo",
+            label: "Cargo Original",
+            field: "position.name",
+            align: "left",
+            headerClass: "text-left",
+          },
+          {
+            label: "Cargo Reemplazo",
             field: "position.name",
             align: "left",
             component: EditField, 
+            headerClass: "text-left",
+          },
+          {
+            label: "Punto de venta",
+            field: "site.name",
+            align: "left",
+            headerClass: "text-left",
+          },
+          {
+            label: "Propina",
+            field: "close_value",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
+            }
+          }
+        ],
+        rows: [],      
+      },
+
+      // Datatable rotativos
+      datatableRotativos: {
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          {
+            label: "Nombres y apellidos",
+            field: "name",
+            align: "right",
+            component: EditFieldDelete, 
+            headerClass: "text-right",
+          },
+          {
+            label: "Cédula",
+            field: "cc",
+            align: "right",
+            headerClass: "text-right",
+          },
+          {
+            label: "Cargo",
+            field: "position.name",
+            align: "left",
             headerClass: "text-left",
           },
           {
@@ -926,13 +981,14 @@ export default {
             headerClass: "text-left",
             representedAs: function (row){
               //row = row.pro_collaborators_point_sale;
-              if(row.is_direct == undefined){
+              console.log(row);
+              if(row.type_contract_id == undefined){
                 return '';
               }else{
-                if(row.is_direct==null){
+                if(row.type_contract_id==null){
                   return '';
                 }else{
-                  return (row.is_direct==1)?'Directo':'Tercerizado';
+                  return (row.type_contract_id==5)?'Directo':'Tercerizado';
                 }
               }
             }
