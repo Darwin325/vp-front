@@ -456,16 +456,15 @@ export default {
               core_employe.points = datos.novedades[i].points;
               core_employe.position_id = datos.novedades[i].position_id;
               core_employe.pro_close_point = datos.novedades[i].pro_close_point;
-              core_employe.pro_close_point_sale_id =
-                datos.novedades[i].pro_close_point_sale_id;
-              core_employe.pro_point_sale_id =
-                datos.novedades[i].pro_point_sale_id;
+              core_employe.pro_close_point_sale_id = datos.novedades[i].pro_close_point_sale_id;
+              core_employe.pro_point_sale_id = datos.novedades[i].pro_point_sale_id;
               core_employe.status = datos.novedades[i].status;
-              core_employe.is_direct =
-                datos.novedades[i].pro_collaborators_point_sale.is_direct;
-              core_employe.close_value =
-                datos.novedades[i].pro_collaborators_point_sale.is_direct;
+              core_employe.is_direct = datos.novedades[i].pro_collaborators_point_sale.is_direct;
+              core_employe.close_value =datos.novedades[i].pro_collaborators_point_sale.is_direct;
               core_employe.type = datos.novedades[i].type;
+
+              core_employe.nuevoCargoId = datos.novedades[i].position.id;
+              core_employe.nuevoCargoName = datos.novedades[i].position.name;
               datatableNovedades.push(core_employe);
             }
             commit("setNovedad", datatableNovedades);
