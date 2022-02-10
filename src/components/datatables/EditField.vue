@@ -1,6 +1,5 @@
 <template>
   <div class="text-left">
-    {{nuevoCargoId}}
     <b-form-select
       v-model="nuevoCargoId"
       :options="this.getCharges"
