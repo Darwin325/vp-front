@@ -352,7 +352,7 @@ export default {
           },
           {
             label: "Cargo",
-            field: "core_employee.position.name",
+            field: "position.name",
             align: "left",
             headerClass: "text-left",
           },
