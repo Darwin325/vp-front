@@ -494,7 +494,7 @@ export default {
             headerClass: "text-right",
           },
           {
-            label: "Cargo",
+            label: "Cargo Reemplazo",
             field: "position.name",
             align: "left",
             headerClass: "text-left",
