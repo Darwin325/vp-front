@@ -1078,7 +1078,10 @@ export default {
 
       a.name = nombre;
       a.type = 1;
-      a.position == null ? {id:"",name:""} : a.position.name = cargo;
+      a.position == null ? {id:null,name:""} : a.position.name = cargo;
+
+      a.nuevoCargoId = a.position.id;
+      a.nuevoCargoName = a.position.name;
       if(this.novedades.length == 0){
         this.novedades.push(a);
       }else{
@@ -1089,6 +1092,7 @@ export default {
         }
       }
       
+      console.log(a);
     },
 
     colaboradorSeleccionadoRotativo:function(a){
@@ -1162,7 +1166,7 @@ export default {
     ...mapGetters('modTipshiftReport',[
       "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", 
       "getLoading", "getNovedades", "getRotativos", "getTotalNovedades", 
-      "getTotalRotativos"
+      "getTotalRotativos", "getCharges"
     ]),
 
     /*...mapMutations("modTipshiftReport",[
@@ -1397,6 +1401,8 @@ export default {
           date: this.lastDateTipshiftReport
       };
 
+      console.log(data);
+
       this.actSaveTurnosNovedades(data).then((response) =>{
         this.error.flag = false;
         this.response = response;
@@ -1445,7 +1451,7 @@ export default {
         this.modal_msg = ''
         this.modal_class = "icon icon-deny text-danger"
         this.$bvModal.show('modal-scoped');
-      });      
+      });
     },
 
     showModal(msj,flag) {

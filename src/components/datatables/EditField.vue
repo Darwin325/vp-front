@@ -1,8 +1,12 @@
 <template>
   <div class="text-left">
-    {{ /*row.position == null ? "" : row.position.name*/ }}
-    <b-form-select v-model="selected" :options="options" :value="null" class="form-control">
-      <b-form-select-option :value="null" selected>Cargo</b-form-select-option>
+    {{nuevoCargoId}}
+    <b-form-select
+      v-model="nuevoCargoId"
+      :options="this.getCharges"
+      class="form-control"
+    >
+      <b-form-select-option :value="null">Cargo</b-form-select-option>
     </b-form-select>
   </div>
 </template>
@@ -15,25 +19,28 @@ export default {
   data() {
     return {
       selected: false,
-      options: [
-      ],
+      nuevoCargoId: null,
     };
   },
   props: ["row", "field"],
   computed: {
-    ...mapState("modTipshiftReport", ["tipshift", "selectAll"]),
-    ...mapGetters(["modTipshiftReport", ["getAllSelected"]]),
+    ...mapState("modTipshiftReport", ["charges"]),
+    ...mapGetters("modTipshiftReport", ["getCharges"]),
+  },
+  beforeMount() {
+    this.nuevoCargoId = this.row.nuevoCargoId;
+  },
+  watch: {
+    nuevoCargoId: function (newVal) {
+      this.emitCargo(newVal);
+    },
   },
   methods: {
-    ...mapActions("modTipshiftReport", [
-      "actSaveTipshift",
-      "actGetTipshift",
-      "actGetSelectAll",
-      "actSelectRow",
-    ]),
+    ...mapActions("modTipshiftReport", ["actSelectCargo"]),
 
-    emitSelected: function () {
-      this.actSelectRow(this.row)
+    emitCargo: function (newVal) {
+      let charge = this.getCharges.find(charge => charge.id === newVal);
+      this.actSelectCargo({ novedad: this.row, charge: charge })
         .then(() => {
           console.log(this.row);
         })
