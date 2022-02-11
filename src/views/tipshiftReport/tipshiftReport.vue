@@ -845,6 +845,7 @@ export default {
       bodega = this.bodegas.find(bodega => bodega.id == e);
       this.nombreBodega = bodega != null ? bodega.name : '';
       if(this.bodegaSelected != null){
+        console.log('obtenerData');
         this.obtenerData();
       }
     },
