@@ -42,7 +42,7 @@
                 </div>
                 <!-- SUMA LA PROPINA DE LOS PUNTOS DE VENTA? -->
                 <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
-                    <span style=" text-align:left">¿La Bolsa de Apoyo se calculara a partir del total vendido en los diferentes Puntos de Venta?</span> 
+                    <span style=" text-align:left">¿En la Bolsa de Apoyo el puntaje de cada Punto de Venta varía de acuerdo al total de propinas recaudado en toda la Línea de Negocio?</span> 
                 </p>
                 <b-form-select class="mt-3" v-model="scorePd" :options="scorePdOptions"></b-form-select>
                 <div class="m-0 p-0 col-12" v-if="scorePd == false">
@@ -132,7 +132,7 @@
                 </div>
                 <!-- SUMA LA PROPINA DE LOS PUNTOS DE VENTA? -->
                 <p class="mt-5 mb-0 fs-6 col-12 p-0" style="font-size:14px">
-                    <span style=" text-align:left">¿La Bolsa de Apoyo se calculara a partir del total vendido en los diferentes Puntos de Venta?</span> 
+                    <span style=" text-align:left">¿En la Bolsa de Apoyo el puntaje de cada Punto de Venta varía de acuerdo al total de propinas recaudado en toda la Línea de Negocio?</span> 
                 </p>
                 <b-form-select class="mt-3" v-model="scorePd" :options="scorePdOptions"></b-form-select>
                 <div class="m-0 p-0 col-12" v-if="scorePd == false">
@@ -264,19 +264,19 @@ export default {
             score:null,
             scoreOptions:[
                 {value:null,text:'Selecciona una opción'},
-                {value:false,text:'Si, se calcurará por puntajes'},
+                {value:false,text:'Sí, se calcurará por puntajes'},
                 {value:true,text:'No, solo se calculará por porcentaje'}
             ],
             scorePd:null,
             scorePdOptions:[
                 {value:null,text:'Selecciona una opción'},
-                {value:false,text:'Si, sumara el total de los puntos de venta'},
-                {value:true,text:'No, se dividira por punto de venta'}
+                {value:false,text:'Sí, varia según el total de propinas'},
+                {value:true,text:'No, siempre es un puntaje fijo '}
             ],
             onlyPercent:null,
             onlyPercentOptions:[
                 {value:null,text:'Selecciona una opción'},
-                {value:false,text:'Si, tendra varios porcentajes'},
+                {value:false,text:'Sí, tendra varios porcentajes'},
                 {value:true,text:'No, sólo tendra un porcentaje'}
             ],
             indexRow:0,
