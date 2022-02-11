@@ -12,7 +12,7 @@ export default {
         return {
             selected2:null,
             options:[
-                {value: null, text:'Eliga una categoria'},
+                {value: null, text:'Elija una categoría'},
                 {value: 'bancos', text:'Bancos'},
                 {value: 'lineas-negocios', text:'Lineas de Negocios'},
                 {value: 'zonas', text:'Zonas'},
