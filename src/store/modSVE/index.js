@@ -13,6 +13,7 @@ export default {
         tableGESemployees:{},
         ges:{},
         gesHistory:{},
+        sveList:{},
 
         //Potencial Risk
 
@@ -50,6 +51,9 @@ export default {
         },
         setHistoryGes:(state,gesHistory) => {
           state.gesHistory = gesHistory.data
+        },
+        setSVElist:(state,sveList) => {
+          state.sveList = sveList.sve_lists
         },
 
         //Potencial Risk
@@ -127,15 +131,37 @@ export default {
           }
         },
 
+        //Trae los GES paginados
+
+        actGetSVElist: async ({
+          commit
+        }, data) => {
+          try {
+            commit('setLoading', true);
+            let response = await ApiPermisos.getSVElist(data);
+            commit('setLoading', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setSVElist', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
         
         //Traer empleados ligados a un GES
 
         actGetGESTableEmployees: async ({
           commit
-        }, id) => {
+        }, data) => {
           try {
             commit('setLoading3', true);
-            let response = await ApiPermisos.getGESTableEmployees(id);
+            let response = await ApiPermisos.getGESTableEmployees(data);
             commit('setLoading3', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);

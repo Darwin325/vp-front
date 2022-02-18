@@ -19,7 +19,7 @@
         </b-button>
         <button
           v-if="!risk"
-          @click="$bvModal.show('modal-create-ges')"
+          @click="createNewGES()"
           class="btn-create new-responsive ml-3"
         >
           Agregar nuevo GES<span>+</span>
@@ -154,9 +154,9 @@
               </div>
             </div>
             <div v-if="!newCalification" class="col-3 p-0">
-              <p>Casos de enfermedades</p>
+              <p>Personas con Diagnósticos</p>
               <div class="d-flex align-items-center">
-                <h2 class="font-weight-bold m-0">{{ gesInfo.diseases }}</h2>
+                <h2 class="font-weight-bold m-0">{{ gesInfo.total_diseases }}</h2>
                 <img
                   class="centerImg1 ml-3"
                   src="@/assets/images/icons/stethoscope.svg"
@@ -213,6 +213,15 @@
                 <b>c.c. {{ row.item.Nombre.cc }}</b>
             </template>
             </b-table>
+            <div
+                class="col-12 cont-pagination my-5 d-flex justify-content-center"
+              >
+                <Pagination
+                  :data="tableGESemployees"
+                  :limit="10"
+                  @pagination-change-page="tableEmployeesDetailPagination"
+                ></Pagination>
+              </div>
         </div>
         <div v-if="risk" class="">
             <h2 class="mt-5">Identificación de riesgo potencial</h2>
@@ -246,7 +255,7 @@
                         </div>  
                     </div>
                     <div class="col-6">
-                        <textarea v-model="observations" name="" id="" cols="30" rows="10" placeholder="Cuentanos un poco acerca del diagnóstico que se va a realizar" class="p-3 col-12"></textarea>
+                        <textarea v-model="observations" name="" id="" cols="30" rows="10" placeholder="Observaciónes" class="p-3 col-12"></textarea>
                     </div>
                     <div class="p-3 col-12 border">
                             <h4 class="col-12">Resultados por diagnóstico formulado:</h4>
@@ -261,7 +270,7 @@
                                     <p class="mt-2">Caracterización GES</p>
                                 </div>
                                 <div v-if="newCalification">
-                                    <h2 class="font-weight-bold m-0">{{ gesInfo.diseases }}</h2>
+                                    <h2 class="font-weight-bold m-0">{{ gesInfo.diseases_cases }}</h2>
                                     <p>Casos de enfermedades</p>
                                 </div>
                                 <div v-if="newCalification">
@@ -301,10 +310,16 @@
                 v-model="selectedGES"
                 :options="optionsGES"
               />
+              <b-form-select
+                :disabled="editBasicInfo"
+                class="mt-3"
+                v-model="sve"
+                :options="optionsSVE"
+              />
               <input
                 :disabled="editBasicInfo"
                 type="text"
-                class="col-12 my-4 input-vp2"
+                class="col-12 my-3 input-vp2"
                 v-model="nameGES"
                 placeholder="Nombre del GES"
               />
@@ -373,7 +388,7 @@
               <b-table
                 v-else
                 small
-                :items="tableGesEmployees.rows"
+                :items="tableGesEmployeesLocal.rows"
                 class="col-12 mt-2 table-views p-0"
               >
                 <template #cell(Nombre)="row">
@@ -395,6 +410,15 @@
                   </span>
                 </template>
               </b-table>
+              <div
+                class="col-12 cont-pagination my-5 d-flex justify-content-center"
+              >
+                <Pagination
+                  :data="tableGESemployees"
+                  :limit="10"
+                  @pagination-change-page="tableEmployeesPagination"
+                ></Pagination>
+              </div>
             </div>
           </b-tab>
         </b-tabs>
@@ -609,13 +633,17 @@ export default {
         { value: "administrative", text: "GES Administrativo" },
         { value: "operative", text: "GES Operativo" },
       ],
+      optionsSVE: [
+        { value: null, text: "Selecciona SVE", disabled: true},
+      ],
+      sve:null,
       actionButton: "Crear",
       gesCreate: true,
       dataTable: {
         rows: [],
         fields: [],
       },
-      tableGesEmployees: {
+      tableGesEmployeesLocal: {
         rows: [],
       },
       tableGesEmployeesDetail: {
@@ -646,7 +674,8 @@ export default {
       "tableGESemployees",
       "gesHistory",
       "ges",
-      "gesPr"
+      "gesPr",
+      "sveList"
     ]),
     ...mapState("modOhAnalyst", ["employeeInfo", "employeesBySearch"]),
   },
@@ -657,6 +686,7 @@ export default {
       type: this.typeGes,
     };
     this.loadRows(data);
+    this.listSVE()
   },
   methods: {
     ...mapActions("modSVE", [
@@ -670,14 +700,15 @@ export default {
       "actDeleteGES",
       "actGetHistoryGES",
       "actGetGesPotencialRisk",
-      "actSaveGesPotencialRisk"
+      "actSaveGesPotencialRisk",
+      "actGetSVElist"
     ]),
     ...mapActions("modOhAnalyst", [
       "actGetEmployeeInfo",
       "actGetEmployeesBySearch",
     ]),
 
-    backTables() {
+    createNewGES(){
       this.actionButton = "Nuevo";
       this.titleModalGes = "Nuevo Ges";
       this.nameGES = "";
@@ -685,9 +716,14 @@ export default {
       this.gesCreate = true;
       this.tableEmployees(this.ges.id);
       this.editGesValue = false;
+      this.tables = true;
+      this.$root.$emit("bv::show::modal", "modal-create-ges");
+    },
+
+    backTables() {
       let data = {
-        type: this.typeGes,
-      };
+      type: this.typeGes,
+      }
       this.loadRows(data);
       this.tables = true;
     },
@@ -734,22 +770,47 @@ export default {
     }
     },
     getEmployeesTable(x){
-        this.actGetGESTableEmployees(x).then(() => {
-          this.tableGesEmployeesDetail.rows = [];
-
-          this.tableGESemployees.data.forEach((x) => {
-            let name = {
-              name: x.name,
-              cc: x.cc,
-            };
-            this.tableGesEmployeesDetail.rows.push({
-              Cargo: x.charge,
-              Nombre: name,
-              Area: x.area,
-              "Condición de salud": x.health_condition,
-            });
-          });
+        let data = {
+          id:x
+        }
+        this.actGetGESTableEmployees(data).then(() => {
+          this.buildTableEmployeesDetail()
         });
+    },
+    tableEmployeesDetailPagination(page=1){
+        let data = {
+          id:this.ges.id,
+          page:page
+        }
+        this.actGetGESTableEmployees(data).then(() => {
+          this.buildTableEmployeesDetail()
+        });
+    },
+    buildTableEmployeesDetail(){
+      this.tableGesEmployeesDetail.rows = [];
+
+      this.tableGESemployees.data.forEach((x) => {
+        let name = {
+          name: x.name,
+          cc: x.cc,
+        };
+        this.tableGesEmployeesDetail.rows.push({
+          Cargo: x.charge,
+          Nombre: name,
+          Area: x.area,
+          "Condición de salud": x.health_condition,
+        });
+      });
+    },
+    listSVE(){
+      this.actGetSVElist().then(() => {
+        this.sveList.map(x => {
+          this.optionsSVE.push({
+            value:x.id,
+            text:x.name
+          })
+        })
+      })
     },
     onRowSelected(items) {
       this.tables = false;
@@ -783,6 +844,7 @@ export default {
         name: this.nameGES,
         code_type_ges: this.selectedGES,
         id: this.ges.id ? this.ges.id : "",
+        sve_id:this.sve
       };
       if (!this.editGesValue) {
         this.actSaveGES(data).then(() => {
@@ -790,6 +852,10 @@ export default {
           this.gesCreate = false;
           this.tabIndex = 1;
           this.tableEmployees(this.newGES.id);
+          let data = {
+            type: this.typeGes,
+          };
+          this.loadRows(data);
         });
       } else {
         this.actEditGES(data).then(() => {
@@ -853,20 +919,35 @@ export default {
       this.loadRows(data);
     },
     tableEmployees(id) {
-      this.actGetGESTableEmployees(id).then(() => {
-        this.tableGesEmployees.rows = [];
+      let data = {
+        id:id
+      }
+      this.actGetGESTableEmployees(data).then(() => {
+        this.buildTableEmployees()
+      });
+    },
+    tableEmployeesPagination(page = 1) {
+      let data = {
+        id:this.ges.id,
+        page:page
+      }
+      this.actGetGESTableEmployees(data).then(() => {
+        this.buildTableEmployees()
+      });
+    },
+    buildTableEmployees(){
+      this.tableGesEmployeesLocal.rows = [];
 
-        this.tableGESemployees.data.forEach((x) => {
-          let name = {
-            name: x.name,
-            cc: x.cc,
-          };
-          this.tableGesEmployees.rows.push({
-            Cargo: x.charge,
-            Nombre: name,
-            Area: x.area,
-            delete: x.id,
-          });
+      this.tableGESemployees.data.forEach((x) => {
+        let name = {
+          name: x.name,
+          cc: x.cc,
+        };
+        this.tableGesEmployeesLocal.rows.push({
+          Cargo: x.charge,
+          Nombre: name,
+          Area: x.area,
+          delete: x.id,
         });
       });
     },
@@ -881,6 +962,12 @@ export default {
       let id = this.editGesValue ? this.ges.id : this.newGES.id;
       this.actDeleteEmployeeGES(x).then(() => {
         this.tableEmployees(id);
+        this.getGes(this.gesInfo.id)
+        // if(this.talb)
+        // let data = {
+        //     type: this.typeGes,
+        //   };
+        // this.loadRows(data);
       });
     },
     changeTable(x) {
@@ -913,6 +1000,10 @@ export default {
             key: "people",
             label: "Total de Personas",
           },
+          {
+            key:"sve",
+            label:"SVE"
+          }
         ]
 
         if(this.risk){
@@ -968,6 +1059,7 @@ export default {
             people: x.total_employees,
             diseases:x.total_diseases,
             type: status,
+            sve:x.sve
           });
         });
       });
@@ -980,7 +1072,7 @@ export default {
       };
       this.actSaveEmployeeGES(data).then(() => {
         this.tableEmployees(id);
-
+        this.getGes(this.gesInfo.id)
         if (this.error.message) {
           this.alert = {
             text: this.error.message,
@@ -1004,11 +1096,11 @@ export default {
                     answersTRUE++
                 }
             })
-            if(answersTRUE > 4){
+            if(answersTRUE < 4){
                 this.riskEvaluated = 'Alto Riesgo'
                 return
-            }else if (answersTRUE > 1){
-                if(this.gesInfo.diseases > 1){
+            }else if (answersTRUE >= 2){
+                if(this.gesInfo.total_diseases >= 2){
                     this.riskEvaluated = 'Alto Riesgo'
                     return
                 }else{
@@ -1192,6 +1284,14 @@ input:checked + .slider:before {
 }
 }
 .modal-content .modalsTables {
+  .vs__dropdown-toggle{
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+            input{
+                margin-top:0px
+            }
+        }
    #loader2 {
             margin: 20px auto;
             z-index: 1;

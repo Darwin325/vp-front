@@ -4,6 +4,14 @@
           <img class="centerImg1 mr-3" src="@/assets/images/icons/stethoscope.svg" width="25px">
           <h3 class="font-weight-bold m-0">Factores de Salud</h3>
       </div>
+
+      <div class="mt-5 p-0 col-12 d-flex align-items-center justify-content-between">
+               <button v-if="user.core_role_id==17" @click="newDiagnostic"  class="btn-create new-responsive">
+                        <p class="m-0 pr-2 d-flex align-items-center">Agregar nuevo diagnostico <span>+</span></p>
+                </button>
+        </div>
+
+
       <div v-if="dataUser.regular[0] || dataUser.occupational[0]" class="d-flex m-0 col-12 justify-content-between mt-5">
 
           <div class="shadow table-diagnostics col-6 mr-3 p-0">
@@ -58,6 +66,7 @@
 </template>
 
 <script>
+import { mapState,mapActions } from "vuex";
 export default {
     name: "healthFactors",
     props: {
@@ -78,7 +87,14 @@ export default {
     beforeMount(){
         this.loadRows()
     },
+    computed:{
+        ...mapState("modCore", ["user"])
+    },
     methods: {
+        ...mapActions("modDiagnostics", [
+            'actNewDiagnosticFromOtherComponent'
+        ]),
+
         loadRows(){
           this.tableOccupational.items = [];
           this.tableOccupational.fields = [
@@ -160,6 +176,10 @@ export default {
                   date:date
               })
           });
+        },
+        newDiagnostic(){
+            this.actNewDiagnosticFromOtherComponent(true)
+            this.$router.push({ path: '/sve' });
         }
     },
 

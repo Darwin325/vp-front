@@ -5,6 +5,8 @@ export default {
     state: {
         loadingFD: false,
         loadingFD2: false,
+        loadingAPT: false,
+        loadingAPT2: false,
         error:{},
         message:{},
         tableDiagnostics:{},
@@ -17,7 +19,9 @@ export default {
         tableAPTs:{},
         apt:{},
         tablePCLs:{},
-        pcl:{}
+        pcl:{},
+        newDiagnosticFromOtherComponent:false,
+        employeeDiseases:{}
     },
     getters: {},
     mutations: {
@@ -25,7 +29,13 @@ export default {
             state.loadingFD = loadingFD;
         },
         setLoading2: (state, loadingFD2) => {
-          state.loadingFD2 = loadingFD2;
+            state.loadingFD2 = loadingFD2;
+        },
+        setLoadingAPT: (state, loadingAPT) => {
+            state.loadingAPT = loadingAPT;
+        },
+        setLoadingAPT2: (state, loadingAPT2) => {
+          state.loadingAPT2 = loadingAPT2;
       },
         setError:(state, error) => {
             state.error.message = error  
@@ -67,35 +77,17 @@ export default {
         setPCL:(state, pcl) => {
           state.pcl = pcl.data
         },
-        setCompleteDiagnostic:(state, completeDiagnostic) => {
+        setCompleteDiagnostic:(state, completeDiagnostic) => { 
           state.completeDiagnostic = completeDiagnostic.data
+        },
+        setNewDiagnosticFromOtherComponent:(state, newDiagnosticFromOtherComponent) => {
+          state.newDiagnosticFromOtherComponent = newDiagnosticFromOtherComponent
+        },
+        setEmployeeDiseases:(state, employeeDiseases) => {
+          state.employeeDiseases = employeeDiseases.data
         }
     },
     actions: {    
-      // Guarda la selección
-  
-      //Consulta los cargos asociados al escenario 
-
-    actGetTrainingInfo: async ({
-        commit
-      },data) => {
-        try {
-          commit('setLoading', true);
-          let response = await ApiPermisos.getTrainingInfo(data);
-          commit('setLoading', false);
-          if (response.error) {
-              commit('setError', response.error.trace.message[0]);
-              return response.error;
-          }
-          else{
-            commit('setTrainigInfo', response);
-          }
-        } catch (error) {
-          commit('setLoading', false);
-          let error2 = error.response
-          commit('setError', error2.data.message); 
-        }
-      },
 
       //Trae todos los diagnosticos registrados de una persona
 
@@ -158,6 +150,7 @@ export default {
           }
           else{
             commit('setIdnewDiagnostic', response);
+            commit('setMessage', response);
           }
         } catch (error) {
           commit('setLoading2', false);
@@ -307,6 +300,29 @@ export default {
         }
       },
 
+      //Trae las enfermedades
+
+      actGetListDiseases: async ({
+        commit
+      },id) => {
+        try {
+          commit('setLoading2', true);
+          let response = await ApiPermisos.getListDiseases(id);
+          commit('setLoading2', false);
+          if (response.error) {
+              commit('setError', response.error.trace.message[0]);
+              return response.error;
+          }
+          else{
+            commit('setEmployeeDiseases', response);
+          }
+        } catch (error) {
+          commit('setLoading2', false);
+          let error2 = error.response
+          commit('setError', error2.data.message);
+        }
+      },
+
           //Trae la calificación de un diagnostico
 
           actGetCalification: async ({
@@ -384,9 +400,9 @@ export default {
           commit
         },data) => {
           try {
-            commit('setLoading2', true);
+            commit('setLoadingAPT', true);
             let response = await ApiPermisos.saveNewAPT(data);
-            commit('setLoading2', false);
+            commit('setLoadingAPT', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
                 return response.error;
@@ -395,7 +411,7 @@ export default {
               commit('setMessage', response);
             }
           } catch (error) {
-            commit('setLoading2', false);
+            commit('setLoadingAPT', false);
             let error2 = error.response
             commit('setError', error2.data.message);
           }
@@ -408,9 +424,9 @@ export default {
       commit
     },id) => {
       try {
-        commit('setLoading2', true);
+        commit('setLoadingAPT2', true);
         let response = await ApiPermisos.getListAPTs(id);
-        commit('setLoading2', false);
+        commit('setLoadingAPT2', false);
         if (response.error) {
             commit('setError', response.error.trace.message[0]);
             return response.error;
@@ -419,7 +435,7 @@ export default {
           commit('setTableAPTs', response);
         }
       } catch (error) {
-        commit('setLoading2', false);
+        commit('setLoadingAPT', false);
         let error2 = error.response
         commit('setError', error2.data.message);
       }
@@ -431,9 +447,9 @@ export default {
           commit
         },id) => {
           try {
-            commit('setLoading2', true);
+            commit('setLoadingAPT', true);
             let response = await ApiPermisos.getAPT(id);
-            commit('setLoading2', false);
+            commit('setLoadingAPT', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
                 return response.error;
@@ -442,7 +458,7 @@ export default {
               commit('setAPT', response);
             }
           } catch (error) {
-            commit('setLoading2', false);
+            commit('setLoadingAPT', false);
             let error2 = error.response
             commit('setError', error2.data.message);
           }
@@ -454,9 +470,9 @@ export default {
         commit
       },data) => {
         try {
-          commit('setLoading2', true);
+          commit('setLoadingAPT', true);
           let response = await ApiPermisos.editAPT(data);
-          commit('setLoading2', false);
+          commit('setLoadingAPT', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -465,7 +481,7 @@ export default {
             commit('setMessage', response);
           }
         } catch (error) {
-          commit('setLoading2', false);
+          commit('setLoadingAPT', false);
           let error2 = error.response
           commit('setError', error2.data.message);
         }
@@ -477,9 +493,9 @@ export default {
         commit
       },id) => {
         try {
-          commit('setLoading2', true);
+          commit('setLoadingAPT', true);
           let response = await ApiPermisos.deleteAPT(id);
-          commit('setLoading2', false);
+          commit('setLoadingAPT', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -488,7 +504,7 @@ export default {
             commit('setMessage', response);
           }
         } catch (error) {
-          commit('setLoading2', false);
+          commit('setLoadingAPT', false);
           let error2 = error.response
           commit('setError', error2.data.message);
         }
@@ -589,7 +605,7 @@ export default {
         }
       },
 
-       //Elimina un PCL
+       //Elimina un PCL 
 
        actDeletePCL: async ({
         commit
@@ -610,6 +626,13 @@ export default {
           let error2 = error.response
           commit('setError', error2.data.message);
         }
+      },
+
+      //Este parametro ayuda con la creación de un nuevo diagnostico desde otro componente difernete
+      //al formulario
+
+      actNewDiagnosticFromOtherComponent:({commit},id) => {
+         commit('setNewDiagnosticFromOtherComponent', id);
       },
     },
   }

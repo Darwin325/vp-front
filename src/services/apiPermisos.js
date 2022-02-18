@@ -237,6 +237,7 @@ const uri = {
 
   ////////////////////// GES ////////////////////////
 
+  getSVElist:'/health-tracker/ges/lists',
   saveGES:'/health-tracker/ges/store',
   getGES:'/health-tracker/ges',
   getGESTable:'/health-tracker/ges',
@@ -271,15 +272,15 @@ const uri = {
   saveNewCalification:'/health-tracker/qualification-disease-detail/save',
   editCalification:'/health-tracker/qualification-disease-detail',
 
-  //APT del Diagnóstico
+  //APT
 
   getListAPTs:'/health-tracker/apt-disease-detail/list',
   getAPT:'/health-tracker/apt-disease-detail/show',
   saveNewAPT:'/health-tracker/apt-disease-detail/save',
   editAPT:'/health-tracker/apt-disease-detail',
 
-  //PCL del Diagnóstico
-
+  //PCL
+  getListDiseases:'/health-tracker/pcl-disease-detail/list-diseases',
   getListPCLs:'/health-tracker/pcl-disease-detail/list',
   getPCL:'/health-tracker/pcl-disease-detail/show',
   saveNewPCL:'/health-tracker/pcl-disease-detail/save',
@@ -2079,7 +2080,16 @@ uploadPhonesEmployees: async (data) => {
 
 
     
-   //////+++++++++++ GES ++++++++++++++/////  getGesPotencialRisk
+   //////+++++++++++ GES ++++++++++++++/////
+
+   /**
+    * 
+    * Traer la lista de SVE
+    */
+
+    getSVElist: async () => {
+      return await AxiosPermisos.get(uri.getSVElist, true, 'v2');
+    },
 
     /**
     * 
@@ -2126,9 +2136,12 @@ uploadPhonesEmployees: async (data) => {
     * Traer empleados ligados a un GES
     */
 
-     getGESTableEmployees: async (id) => {
-      let link = '?gesId='
-      return await AxiosPermisos.get(uri.getEmployeeGES + link + id, true, 'v2');
+     getGESTableEmployees: async (data) => {
+      let link = `?gesId=${data.id}`
+      if(data.page){
+        link += `&page=${data.page}`
+      }
+      return await AxiosPermisos.get(uri.getEmployeeGES + link, true, 'v2');
     },
 
     /**
@@ -2200,8 +2213,12 @@ uploadPhonesEmployees: async (data) => {
     * 
     * trae todos los diagnosticos registrados de una persona 
     */
-   getAllDiagnostics: async (id) => {
-    return await AxiosPermisos.get(uri.getAllDiagnostics +'/' + id, true, 'v2');
+   getAllDiagnostics: async (data) => {
+     let link = ''
+    if(data.page){
+      link += '?page=' + data.page
+    }
+    return await AxiosPermisos.get(uri.getAllDiagnostics +'/' + data.id + link, true, 'v2');
   },
 
   /**
@@ -2278,7 +2295,10 @@ uploadPhonesEmployees: async (data) => {
     */
 
      editCalification: async (data) => {
-    return await AxiosPermisos.put(uri.editCalification  + '/' + data.id, true, data, 'v2');
+      var data2
+      data2 = data
+      let id = data2.get('id')
+    return await AxiosPermisos.post(uri.editCalification  + '/' + id, true, data, 'v2');
     },
 
     /**
@@ -2290,7 +2310,7 @@ uploadPhonesEmployees: async (data) => {
       return await AxiosPermisos.delete(uri.editCalification  + '/' + id, true, 'v2');
     },
 
-    //APT DE DIAGNOSTICOS
+    //APT DE DIAGNOSTICOS 
   /**
     * 
     * Guarda un APT
@@ -2298,6 +2318,14 @@ uploadPhonesEmployees: async (data) => {
 
    saveNewAPT: async (data) => {
     return await AxiosPermisos.post(uri.saveNewAPT, true, data, 'v2');
+  },
+
+  /**
+    * 
+    * trae las enfermedades que se tienen el empleado con una calificación en firme
+    */
+   getListDiseases: async (id) => {
+    return await AxiosPermisos.get(uri.getListDiseases + '/' + id, true, 'v2');
   },
 
     /**

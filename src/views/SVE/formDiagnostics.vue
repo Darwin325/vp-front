@@ -34,40 +34,45 @@
                         <b-table
                         :items="allDiagnostics.items"
                         :fields="allDiagnostics.fields"
+                        @row-selected="cellSelected"
+                        select-mode='single'
+                        selectable
                     >
-                    <template #cell(date)="row">
+                    <template #cell(diagnostic)="row">
                         <div class="d-flex justify-content-between">
                             <div>
-                                {{row.item.date.date}}
+                                {{row.item.diagnostic.diagnostic}}
                             </div>
                             <div>
-                                <span class="icon-pencil ml-3 icon" style="font-size:16px;color:#2E5AAC" @click="getDiagnostic(row.item.date.id)"></span>
-                                <span class="icon-bin ml-3 icon" style="font-size:16px;color:#DA1414" @click="confirmDelete('Diagnóstico',row.item.date.id)"> </span>
+                                <span class="icon-bin ml-3 icon" style="font-size:16px;color:#DA1414" @click="confirmDelete('Diagnóstico',row.item.diagnostic.id)"> </span>
                             </div>
                         </div>
                     </template>
                     </b-table>
                     </div>
-                <!-- <div
-                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                >
-                    <Pagination
-                    :data="gesHistory"
-                    :limit="10"
-                    @pagination-change-page="getHistoryGes"
-                    ></Pagination>
-                </div> -->
+                    <div
+                        class="col-12 cont-pagination d-flex justify-content-center"
+                    >
+                        <Pagination
+                        :data="tableDiagnostics"
+                        :limit="10"
+                        @pagination-change-page="getHistoryTableDiagnostics"
+                        ></Pagination>
+                    </div>
                 </div>
 
                 <!-- Tabs Formularios -->
-                <button v-if="!newDiagnosticForm" @click="newDiagnostic()" class="btn-create new-responsive mt-5">Agregar nuevo ausentismo <span>+</span></button>
+                <div class="mt-5" v-if="loadingFD2 || loadingDiagnostics" id="loader"></div>
+                <button v-if="!newDiagnosticForm" @click="newDiagnostic()" class="btn-create new-responsive mt-5">Agregar nuevo Diagnostico<span>+</span></button>
 
-                <div class="mt-5" v-if="loadingFD2" id="loader"></div>
-
-                <div v-if="newDiagnosticForm && !loadingFD2" class="mt-5">
-                    <h2 class="my-5 ">
-                        <img class="centerImg1" src="@/assets/images/icons/notepad-green.svg" width="30px">
-                        Detalle de la enfermedad</h2>
+                <div v-if="newDiagnosticForm && !loadingFD2 && !loadingDiagnostics" class="mt-5">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="my-5 ">
+                            <img class="centerImg1" src="@/assets/images/icons/notepad-green.svg" width="30px">
+                            Detalle de la enfermedad
+                        </h2>
+                        <button v-if="button1 !== 'Crear Nuevo'" @click="newDiagnostic()" class="btn-create new-responsive mt-5">Agregar nuevo Diagnostico<span>+</span></button>
+                    </div>
                     <b-tabs content-class="mt-3" v-model="tabIndex">
                          <!-- Primer TAB -->
                         <b-tab title="Caracterización">
@@ -78,11 +83,18 @@
                                     </div>
                                     <div class="col-12 d-flex flex-row m-0">
                                         <div class="col-6 p-4">
-                                            <b-form-select v-model="originSelected" :options="originOptions" required></b-form-select>
                                                 <!-- grupo de diagnosticos -->
                                                 <v-select placeholder="Busca algún grupo de Diagnosticos..." class="mt-3 col-12 p-0" label="code_name" :options="groupsDiagnostics" v-model="groupDiagnostic" @search="filterGroupsDiagnostics" @input="filterDiagnosticsByGroup" :required="true">
                                                     <template slot="no-options">
                                                         Ningun resultado encontrado...
+                                                    </template>
+                                                    <template #search="{attributes, events}">
+                                                        <input
+                                                        class="vs__search"
+                                                        :required="!groupDiagnostic"
+                                                        v-bind="attributes"
+                                                        v-on="events"
+                                                        />
                                                     </template>
                                                 </v-select>
                                                 <!-- Diagnosticos filtrados por grupo -->
@@ -90,9 +102,15 @@
                                                     <template slot="no-options">
                                                         Ningun resultado encontrado...
                                                     </template>
+                                                    <template #search="{attributes, events}">
+                                                        <input
+                                                        class="vs__search"
+                                                        :required="!diagnosticSelected"
+                                                        v-bind="attributes"
+                                                        v-on="events"
+                                                        />
+                                                    </template>
                                                 </v-select>
-                                                <!-- estado -->
-                                                <b-form-select v-model="status" :options="stateOptions" required></b-form-select>
                                         </div>
                                         <div class="col-6 p-4">
                                             <!-- clasificación del riesgo o peligro -->
@@ -100,45 +118,31 @@
                                                     <template slot="no-options">
                                                         Ningun resultado encontrado...
                                                     </template>
+                                                    <template #search="{attributes, events}">
+                                                        <input
+                                                        class="vs__search"
+                                                        :required="!riskClassificationSelected"
+                                                        v-bind="attributes"
+                                                        v-on="events"
+                                                        />
+                                                    </template>
                                                 </v-select>
-                                            <!-- fecha del diagnostico -->
-                                                <b-form-datepicker
-                                                :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                                                v-model="diagnosticDate"
-                                                locale="es-CO" required></b-form-datepicker>
-                                            <!-- respondable -->
-                                            <b-form-select v-model="responable" :options="responsibleOptions" required></b-form-select>
-                                            <!-- Observaciones -->
-                                            <textarea v-model="observations" type="text" name="" id="" placeholder="Observaciones de la investigación" rows="4" class="col-12 m-0 mt-4 p-3"></textarea>
 
                                         </div>
                                     </div>
                                 </div>
-                                <div class="shadow col-12 m-0 p-0 mt-5">
-                                    <div class="header">
-                                        <p class="m-0">Detalle de la investigación</p>
-                                    </div>
-                                    <div class="col-12 d-flex flex-row m-0">
-                                        <div class="col-6 p-4">
-                                            <b-form-select v-model="investigation" :options="investigationOptions" required></b-form-select>
-                                        </div>
-                                        <div class="col-6 p-4">
-                                            <!-- Observaciones -->
-                                            <textarea v-model="investigationObs" type="text" name="" id="" placeholder="Observaciones de la investigación" rows="4" class="col-12 m-0 mt-2 p-3"></textarea>
-                                        </div>
-                                    </div>
-                                </div>
                                 <div class="mt-5 d-flex">
-                                    <b-button class="btn-create new-responsive" type="submit" variant="primary">{{button1}} Caracterización</b-button>
+                                    <b-button class="btn-create new-responsive" type="submit" variant="primary">{{button1}}
+                                    </b-button>
                                      <b-button v-if="button1 == 'Editar'" @click="tabIndex = 1,getCalifications()" class="next ml-4 d-flex align-items-center"  variant="primary">
-                                        <p class="mb-0 d-none d-lg-block">Conceptos Medicos</p>
+                                        <p class="mb-0 d-none d-lg-block">Calificación</p>
                                         <span class="icon-arrow-right2 ml-4"></span>
                                      </b-button>
                                 </div>
                             </b-form>
                         </b-tab>
                         <!-- Segundo TAB -->
-                        <b-tab title="Calificación">
+                        <b-tab title="Calificación" @click="tabIndex = 1,getCalifications()" :disabled="diagnosticSelected == ''">
                             <!-- Tabla de califiaciónes anteriores -->
 
                             <div v-if="allCalifications.items[0]" class="shadow table-diagnostics">
@@ -150,6 +154,15 @@
                                     :items="allCalifications.items"
                                     :fields="allCalifications.fields"
                                     >
+                                    <template #cell(file)="row">
+                                        <div v-if="row.item.file" class="d-flex justify-content-between">
+                                            <a :href="serverPath + '/' + row.item.file" class="d-flex align-items-center" target="blanck">
+                                                Ver archivo Adjunto 
+                                                <span class="icon-eye ml-3 icon" style="font-size:13px;color:#2E5AAC"></span>
+                                            </a>
+                                        </div>
+                                        <p v-else>---</p>
+                                    </template>
                                     <template #cell(date)="row">
                                         <div class="d-flex justify-content-between">
                                             <div>
@@ -188,181 +201,67 @@
                                                 :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
                                                 v-model="calificationDate"
                                                 locale="es-CO" required></b-form-datepicker>
-                                        </div>
-                                        <div class="col-6 p-4">
-                                            <!-- respondable -->
-                                            <b-form-select v-model="responableCalification" :options="responsibleOptions" required></b-form-select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <b-button class="btn-create new-responsive mt-5" type="submit" variant="primary">{{button2}} Calificación</b-button>
-                            </b-form>
-                        </b-tab>
-                        <b-tab title="APT" @click="getAPTs()">
-                            <!-- Tabla de APTs -->
-
-                            <div v-if="allAPTs.items[0]" class="shadow table-diagnostics">
-                                <div class="header">
-                                    <p class="m-0">APT</p>
-                                </div>
-                                <div class="p-3">
-                                    <b-table
-                                    :items="allAPTs.items"
-                                    :fields="allAPTs.fields"
-                                    >
-                                    <template #cell(date)="row">
-                                        <div class="d-flex justify-content-between">
-                                            <div>
-                                                {{row.item.date.date}}
-                                            </div>
-                                            <div>
-                                                <span class="icon-pencil ml-3 icon" style="font-size:16px;color:#2E5AAC" @click="getAPT(row.item.date.id)"></span>
-                                                <span class="icon-bin ml-3 icon" style="font-size:16px;color:#DA1414" @click="confirmDelete('APT',row.item.date.id)"> </span>
-                                            </div>
-                                        </div>
-                                    </template>
-                                    </b-table>
-                                </div>
-                                <!-- <div
-                                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                                >
-                                    <Pagination
-                                    :data="gesHistory"
-                                    :limit="10"
-                                    @pagination-change-page="getHistoryGes"
-                                    ></Pagination>
-                                </div> -->
-                            </div>
-                            <button v-if="!newAPTForm" @click="newAPT()" class="btn-create new-responsive mt-5">Agregar nuevo APT <span>+</span></button>
-                            <b-form v-if="newAPTForm" class="form" @submit.prevent="thirdFormAction()">
-                                <div class="shadow col-12 m-0 p-0 mt-5">
-                                    <div class="header">
-                                        <p class="m-0">Detallle del Analisis del Puesto de Trabajo</p>
-                                    </div>
-                                    <div class="col-12 d-flex flex-row m-0">
-                                        <div class="col-6 p-4">
-                                            <!-- fecha del calificación -->
-                                                <b-form-datepicker
-                                                :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                                                v-model="aptDate"
-                                                locale="es-CO" required></b-form-datepicker>
                                                 <!-- respondable -->
-                                            <b-form-select v-model="responableAPT" :options="responsibleOptions" required></b-form-select>
+                                                <b-form-select v-model="responableCalification" :options="responsibleOptions" required></b-form-select>
+                                                <!-- estado -->
+                                                <b-form-select v-model="status" :options="stateOptions" required></b-form-select>
+                                                <!-- Observaciones -->
+                                                <textarea v-model="observations" type="text" name="" id="" placeholder="Observaciones" rows="4" class="col-12 m-0 mt-4 p-3"></textarea>
                                         </div>
                                         <div class="col-6 p-4">
                                             <div class="col-xs-12 col-md-12 drop-container">
                                                 <p>Arrastra el archivo de análisis de puesto de trabajo  o haz clic aquí para buscarlo en tu computador.</p>
                                                 <div class="d-flex align-items-md-center flex-md-row flex-sm-column">
-                                                        <div class="file-upload-img col-12">
+                                                        <div class="file-upload-img col-12 text-center">
                                                             <input
                                                             type="file"
-                                                            id="fileAPT"
-                                                            @change="fileAPTSelected()"
+                                                            id="fileRating"
+                                                            @change="fileRatingSelected()"
                                                             accept=".jpg,.png,.pdf,.jpeg"
                                                             />
-                                                            <h3 v-if="fileNameAPT !== ''" class="mx-auto">{{fileNameAPT}}</h3>
+                                                            <h3 v-if="fileNameRating !== ''" class="mx-auto">{{fileNameRating}}</h3>
                                                             <span v-else>
-                                                            <img class="col-12" src="@/assets/images/settler/uploadFile.jpg" />
+                                                            <img class="col-12 mx-auto text-center" src="@/assets/images/settler/uploadFile.jpg" style="max-width:400px;"/>
                                                             </span>
                                                         </div>
                                                 </div>
                                             </div>
+                                            <div v-if="clasificationFile" class="col-12 d-flex justify-content-between">
+                                                <a :href="serverPath + '/' + clasificationFile" class="d-flex align-items-center mt-2 mx-auto" target="blanck">
+                                                    Ver archivo Adjunto 
+                                                    <span class="icon-eye ml-3 icon" style="font-size:13px;color:#2E5AAC"></span>
+                                                </a>
+                                            </div>
+                                            <p v-else>No existe un archivo cargado previamente</p>
                                         </div>
                                     </div>
                                 </div>
-                                <b-button class="btn-create new-responsive mt-5" type="submit" variant="primary">{{button3}} APT</b-button>
-                            </b-form>
-                        </b-tab>
-                        <b-tab title="PCL" @click="getPCLs()">
-                            <!-- Tabla de PCLs -->
-
-                            <div v-if="allPCLs.items[0]" class="shadow table-diagnostics">
-                                <div class="header">
-                                    <p class="m-0">PCL</p>
-                                </div>
-                                <div class="p-3">
-                                    <b-table
-                                    :items="allPCLs.items"
-                                    :fields="allPCLs.fields"
-                                    >
-                                    <template #cell(file)="row">
-                                        <div v-if="row.item.file" class="d-flex justify-content-between">
-                                            <a :href="serverPath + '/' + row.item.file" class="d-flex align-items-center">
-                                                Ver archivo Adjunto 
-                                                <span class="icon-eye ml-3 icon" style="font-size:13px;color:#2E5AAC"></span>
-                                            </a>
-                                        </div>
-                                        <p v-else>---</p>
-                                    </template>
-                                    <template #cell(date)="row">
-                                        <div class="d-flex justify-content-between">
-                                            <div>
-                                                {{row.item.date.date}}
-                                            </div>
-                                            <div>
-                                                <span class="icon-pencil ml-3 icon" style="font-size:16px;color:#2E5AAC" @click="getPCL(row.item.date.id)"></span>
-                                                <span class="icon-bin ml-3 icon" style="font-size:16px;color:#DA1414" @click="confirmDelete('PCL',row.item.date.id)"> </span>
-                                            </div>
-                                        </div>
-                                    </template>
-                                    </b-table>
-                                </div>
-                                 <!-- <div
-                                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                                >
-                                    <Pagination
-                                    :data="gesHistory"
-                                    :limit="10"
-                                    @pagination-change-page="getHistoryGes"
-                                    ></Pagination>
-                                </div> -->
-                            </div> 
-                            <button v-if="!newPCLForm" @click="newPCL()" class="btn-create new-responsive mt-5">Agregar nuevo PCL <span>+</span></button>
-                            <b-form v-if="newPCLForm" class="form" @submit.prevent="fourthFormAction()">
-                                <div class="shadow col-12 m-0 p-0 mt-5">
+                                <div v-if="status == 'Qualified'" class="shadow col-12 m-0 p-0 mt-5">
                                     <div class="header">
-                                        <p class="m-0">Detallle del Analisis del Puesto de Trabajo</p>
+                                        <p class="m-0">Detalle de la investigación</p>
                                     </div>
                                     <div class="col-12 d-flex flex-row m-0">
                                         <div class="col-6 p-4">
-                                            <!-- fecha del calificación -->
-                                                <b-form-datepicker
-                                                :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                                                v-model="pclDate"
-                                                locale="es-CO" required></b-form-datepicker>
-                                                <!--Ente respondable -->
-                                            <b-form-select v-model="responablePCL" :options="responsibleOptionsPCL" required></b-form-select>
-                                            <!--¿Ya fue compensada? -->
-                                            <b-form-select v-model="compensation" :options="compensationOptions" required></b-form-select>
-                                            <!--Ente responsable de compensarla -->
-                                            <b-form-select v-model="compensationResPCL" :options="compensationResOptionsPCL" required></b-form-select>
+                                            <b-form-select v-model="investigation" :options="investigationOptions" required></b-form-select>
                                         </div>
                                         <div class="col-6 p-4">
-                                            <div class="col-xs-12 col-md-12 drop-container">
-                                                <p>Arrastra el archivo de Soporte de perdida de capacidad laboral o haz clic para buscarlo en tu computador.</p>
-                                                <div class="d-flex align-items-md-center flex-md-row flex-sm-column">
-                                                        <div class="file-upload-img col-12">
-                                                            <input
-                                                            type="file"
-                                                            id="filePCL"
-                                                            @change="filePCLSelected()"
-                                                            accept=".jpg,.png,.pdf,.jpeg"
-                                                            />
-                                                            <h3 v-if="fileNamePCL !== ''" class="mx-auto">{{fileNamePCL}}</h3>
-                                                            <span v-else>
-                                                            <img class="col-12" src="@/assets/images/settler/uploadFile.jpg" />
-                                                            </span>
-                                                        </div>
-                                                </div>
-                                            </div>
+                                            <!-- Observaciones -->
+                                            <textarea v-model="investigationObs" type="text" name="" id="" placeholder="Observaciones" rows="4" class="col-12 m-0 mt-2 p-3"></textarea>
                                         </div>
                                     </div>
                                 </div>
-                                <b-button class="btn-create new-responsive mt-5" type="submit" variant="primary">{{button4}} PCL</b-button>
+                                <div class="d-flex align-items-center mt-5">
+                                    <b-button class="btn-create new-responsive" type="submit" variant="primary">{{button2}} Calificación</b-button>
+                                    <b-button @click="newCalificationForm = false" class="next ml-4 d-flex align-items-center"  variant="primary">
+                                                <p class="mb-0 d-none d-lg-block">Cancelar</p>
+                                    </b-button>
+                                </div>
                             </b-form>
                         </b-tab>
                     </b-tabs>
                 </div>
+                <Apt @modals="checkMessage()" @delete="confirmDelete" :employee="this.employee" :restartTable="restartTable" />
+                <Pcl @modals="checkMessage()" @delete="confirmDelete" :employee="this.employee" :restartTable="restartTable" />
             </div>
         </div>
         <!------------------------ MODALES -->
@@ -405,11 +304,17 @@
 import { mapState,mapActions } from "vuex";
 import WorkerInfo from "../../components/healthTracker/workerInfo.vue";
 import serverConfig from "./../../services/config";
+import Apt from "./modulsFormDiagnostics/apt.vue";
+import Pcl from "./modulsFormDiagnostics/pcl.vue";
+import Pagination from "laravel-vue-pagination";
 export default {
     name: "diagnosticsForm",
     components: {
-    WorkerInfo,
-  },
+        WorkerInfo,
+        Pagination,
+        Apt,
+        Pcl
+    },
     data() {
         return {
             serverPath: serverConfig.permisosURL,
@@ -419,10 +324,6 @@ export default {
                 items:[]
             },
             allCalifications:{
-                fields:[],
-                items:[]
-            },
-            allAPTs:{
                 fields:[],
                 items:[]
             },
@@ -438,8 +339,8 @@ export default {
             ],
             responsibleOptions:[{value:null,text:'Selecciona un Responsable', disabled: true }],
             // Responsables dividos para los PCL
-            responsibleOptionsPCL:[{value:null,text:'Selecciona un Responsable', disabled: true }],
-            compensationResOptionsPCL:[{value:null,text:'Selecciona un Responsable', disabled: true }],
+            responsibleOptionsPCL:[{value:null,text:'Selecciona un responsable', disabled: true }],
+            compensationResOptionsPCL:[{value:null,text:'Selecciona un responsable de la compensación', disabled: true }],
             stateOptions:[
                 {value:null,text:'Selecciona el estado', disabled: true },
                 {value:'Qualified',text:'Calificada / En firme'},
@@ -462,12 +363,6 @@ export default {
             groupDiagnostic:'',
             diagnosticSelected:'',
             riskClassificationSelected:'',
-            diagnosticDate:'',
-            responable:null,
-            status:null,
-            observations:'',
-            investigation:null,
-            investigationObs:'',
             button1:'',
             // Valores de formulario de Calificación
             newCalificationForm:false,
@@ -475,13 +370,13 @@ export default {
             originCalification:null,
             responableCalification:null,
             idDiagnostic:'',
+            observations:'',
+            status:null,
+            investigation:null,
+            investigationObs:'',
+            fileNameRating:'',
             button2:'',
-            // Valores de formulario APT
-            newAPTForm:false,
-            fileNameAPT:'',
-            aptDate:'',
-            responableAPT:null,
-            button3:'',
+            clasificationFile:'',
             // Valores de formulario PCL
             newPCLForm:false,
             fileNamePCL:'',
@@ -493,12 +388,14 @@ export default {
             // Valores Modal
             type:'',
             deleteType:'',
-            idDelete:''
+            idDelete:'',
+            restartTable:false
         }
     },
     computed: {
         ...mapState("modOhAnalyst", [
             "loading",
+            "loadingDiagnostics",
             "employeeInfo",
             "employeesBySearch",
             "groupsDiagnostics",
@@ -515,13 +412,25 @@ export default {
             "message",
             "error",
             "calification",
-            "tableAPTs",
-            "apt",
             "tablePCLs",
             "pcl",
+            "newDiagnosticFromOtherComponent"
         ]),
   },
   beforeMount() {
+      if(this.newDiagnosticFromOtherComponent){
+          this.actGetEmployeeInfoLocal()
+          this.employee = this.employeeInfo.data.employee
+          let data = {
+              id:this.employee.id,
+              page:1
+          }
+          this.actGetAllDiagnostics(data).then(()=> {
+                this.buildTableDiagnostics()
+                this.newDiagnostic()
+                this.actNewDiagnosticFromOtherComponent(false)
+          })
+      }
         let data = {
             search:''
         }
@@ -535,6 +444,7 @@ export default {
             'actGetDiagnostics',
             'actGetRiskClassification',
             'actGetListsAbsenteeism',
+            'actGetEmployeeInfoLocal'
         ]),
         ...mapActions("modDiagnostics", [
             'actGetAllDiagnostics',
@@ -548,16 +458,12 @@ export default {
             'actEditDiagnostic',
             'actEditCalification',
             'actDeleteCalification',
-            'actSaveNewAPT',
-            'actGetListAPT',
-            'actGetAPT',
-            'actEditAPT',
-            'actDeleteAPT',
             'actSaveNewPCL',
             'actGetListPCL',
             'actGetPCL',
             'actEditPCL',
             'actDeletePCL',
+            'actNewDiagnosticFromOtherComponent'
         ]),
 
         filterEmployees(search,loading){
@@ -570,32 +476,26 @@ export default {
         },
         searchInfoEmployee(id){
             this.actGetEmployeeInfo(id).then(()=>{
-                this.actGetAllDiagnostics(id).then(()=> {
+                let data = {
+                    id:id,
+                    page:1
+                }
+                this.actGetAllDiagnostics(data).then(()=> {
+                this.newDiagnosticForm = false
                 this.buildTableDiagnostics()
                 })
             })
         },
         getResponsibles(){
             this.responsibleOptions = [{value:null,text:'Selecciona un Responsable', disabled: true }],
-            this.responsibleOptionsPCL = [{value:null,text:'Selecciona un Responsable', disabled: true }],
-            this.compensationResOptionsPCL = [{value:null,text:'Selecciona un Responsable', disabled: true }],
+            this.responsibleOptionsPCL = [{value:null,text:'Selecciona un responsable', disabled: true }],
+            this.compensationResOptionsPCL = [{value:null,text:'Selecciona un responsable de la compensación', disabled: true }],
             this.actGetListsForDiagnostics().then(() => {
                 this.list.entity_responsible_diagnosis.forEach(x => {
                     this.responsibleOptions.push({
                         value:x.id,
                         text:x.name
                     })
-                    if(x.name == 'ARL' || x.name == 'Fondo de pensiones'){
-                        this.compensationResOptionsPCL.push({
-                        value:x.id,
-                        text:x.name
-                        })
-                    }else{
-                        this.responsibleOptionsPCL.push({
-                        value:x.id,
-                        text:x.name
-                        })
-                    }
                 })
             })
         },
@@ -603,42 +503,39 @@ export default {
           this.allDiagnostics.items = [];
           this.allDiagnostics.fields = [
               {
-                key: 'type_disease',
-                label: 'Tipo de enfermedad'
-              },
-              {
                 key:'diagnostic',
                 label: 'Diagnóstico',
-              },{
-                key: 'date',
-                label:'Fecha de calificación'
               }
           ];
           this.tableDiagnostics.data.forEach((x) => {
-                let calification = {
-                date: x.date,
-                id: x.id,
+                let diagnostic = {
+                    diagnostic: x.diagnosis,
+                    id: x.id,
                 }
-                let nameOrigin = ''
-                this.originOptions.forEach(y =>{
-                    if(y.value == x.origin_code){
-                        nameOrigin = y.text
-                    }
-                })
                 this.allDiagnostics.items.push({
-                type_disease: nameOrigin,
-                diagnostic:x.diagnosis,
-                date:calification
+                diagnostic:diagnostic
                 })
            })
         },
+        cellSelected(row){
+            this.tabIndex = 0
+           this.getDiagnostic(row[0].diagnostic.id)
+        },
         newDiagnostic(){
+            this.tabIndex = 0
             this.newDiagnosticForm = true
-            this.button1 = 'Crear Nuevo'
+            this.newCalificationForm = true
+            this.button1 = 'Siguiente -->'
+            this.groupDiagnostic = ''
+            this.diagnosticSelected = ''
+            this.riskClassificationSelected = ''
+            this.allCalifications={
+                fields:[],
+                items:[]
+            },
+            this.getResponsibles()
             this.actGetRiskClassification()
             this.actGetGroupsDiagnostics()
-            this.getResponsibles()
-
         },
 
         // Funciones del formulario
@@ -669,14 +566,8 @@ export default {
         getDiagnostic(id){
             this.getResponsibles()
             this.actGetDiagnostic(id).then(() => {
-               this.button1 = 'Editar'
+               this.button1 = 'Editar Caracterización'
                this.idDiagnostic = this.diagnostic.id
-               this.originSelected = this.diagnostic.origin_code
-               this.diagnosticDate = this.diagnostic.date
-               this.status = this.diagnostic.status
-               this.observations = this.diagnostic.observations_diagnosis
-               this.investigation = (this.diagnostic.disease_investigated == 0?true:false)
-               this.investigationObs = this.diagnostic.observations_investigation
                this.newDiagnosticForm = true
                 this.actGetRiskClassification(this.diagnostic.risk_classification_name).then(()=>{
                     this.riskClassificationSelected = this.riskClassification[0]
@@ -716,7 +607,7 @@ export default {
                         this.deleteCalification()
                     break;
                 case 'APT':
-                        this.deleteAPT()
+                        this.restartTable == false? this.restartTable = true:this.restartTable = false
                     break;
                 case 'PCL':
                         this.deletePCL()
@@ -731,7 +622,15 @@ export default {
 
         deleteDiagnostic(){
             this.actDeleteDiagnostic(this.idDelete).then(()=> {
-               this.checkMessage()
+                this.checkMessage()
+                this.newDiagnostic()
+                let data = {
+                    id:this.employee.id,
+                    page:1
+                }
+               this.actGetAllDiagnostics(data).then(()=> {
+                    this.buildTableDiagnostics()
+                })
             })
         },
 
@@ -740,22 +639,20 @@ export default {
         saveDiagnostic(){
             let data = {
                 "core_employee_id": this.employee.id,
-                "origin_code": this.originSelected,
                 "risk_classification_id": this.riskClassificationSelected.id,
-                "date": this.diagnosticDate,
                 "diagnosis_cie_id": this.diagnosticSelected.id,
-                "entity_responsible_diagnosis_id": this.responable,
-                "status": this.status,
-                "observations_diagnosis": this.observations,
-                "disease_investigated": this.investigation,
-                "observations_investigation": this.investigationObs
             }
             this.actSaveNewDiagnostic(data).then(() => {
-                this.actGetAllDiagnostics(this.employee.id).then(()=> {
-                    this.checkMessage()
+                this.idDiagnostic = this.idNewDiagnostic
+                this.saveCalification()
+                this.checkMessage()
+                let data = {
+                    id:this.employee.id,
+                    page:1
+                }
+                this.actGetAllDiagnostics(data).then(()=> {
                     this.buildTableDiagnostics()
                     this.tabIndex = 1
-                    this.idDiagnostic = this.idNewDiagnostic
                     this.getCalifications()
                 })
             })
@@ -766,7 +663,9 @@ export default {
                 this.editDiagnostic()
                 return
             }else{
-                this.saveDiagnostic()
+                this.idDiagnostic = ''
+                this.tabIndex = 1
+                this.button2 = 'Nueva Caracterización /'
             }
         },
 
@@ -776,24 +675,33 @@ export default {
             let data = {
                 "id":this.idDiagnostic,
                 "core_employee_id": this.employee.id,
-                "origin_code": this.originSelected,
                 "risk_classification_id": this.riskClassificationSelected.id,
-                "date": this.diagnosticDate,
                 "diagnosis_cie_id": this.diagnosticSelected.id,
-                "entity_responsible_diagnosis_id": this.responable,
-                "status": this.status,
-                "observations_diagnosis": this.observations,
-                "disease_investigated": this.investigation,
-                "observations_investigation": this.investigationObs
             }
             this.actEditDiagnostic(data).then(() => {
-                this.actGetAllDiagnostics(this.employee.id).then(()=> {
+                let data = {
+                    id:this.employee.id,
+                    page:1
+                }
+                this.actGetAllDiagnostics(data).then(()=> {
                     this.checkMessage()
                     this.buildTableDiagnostics()
                     this.tabIndex = 1
                     this.getCalifications()
                 })
             })
+        },
+
+        //paginacion de la table de diagnosticos
+
+        getHistoryTableDiagnostics(page = 1){
+            let data = {
+                    id:this.employee.id,
+                    page:page
+                }
+                this.actGetAllDiagnostics(data).then(()=> {
+                    this.buildTableDiagnostics()
+                })
         },
 
         // Nueva Calificación
@@ -803,27 +711,43 @@ export default {
             this.newCalificationForm = true
             this.originCalification = null
             this.responableCalification = null
+            this.status = null
             this.calificationDate = ''
+            this.fileNameRating = ''
+            this.clasificationFile = ''
+        },
+
+        fileRatingSelected(){
+            const name = document.querySelector('#fileRating')
+            this.fileNameRating = name.files[0].name
         },
 
         // Guarda una calificación
 
         saveCalification(){
-            let data = {
-                "ht_disease_detail_id": this.idDiagnostic,
-                "origin_code": this.originCalification,
-                "entity_responsible_diagnosis_id": this.responableCalification,
-                "date": this.calificationDate
-            }
-            this.actSaveNewCalification(data).then(() => {
+            var formData = new FormData()
+            let fileSelected = document.querySelector("#fileRating");
+            formData.append('ht_disease_detail_id',this.idDiagnostic);
+            formData.append('entity_responsible_diagnosis_id',this.responableCalification);
+            formData.append('origin_code',this.originCalification);
+            formData.append('status',this.status);
+            formData.append('date',this.calificationDate);
+            formData.append('observations',this.observations);
+            formData.append('file',(fileSelected.files[0]? fileSelected.files[0] : null));
+            formData.append('status_investigation',this.investigation);
+            formData.append('observations_investigation',this.investigationObs);
+            this.actSaveNewCalification(formData).then(() => {
                 this.checkMessage()
                 this.getCalifications()
+                this.newCalification()
             })
         },
 
         // Trae todas las calificaciones de un diagnostico
 
         getCalifications(){
+            this.newCalificationForm = false
+            this.getResponsibles()
             this.actGetListCalification(this.idDiagnostic).then(() => {
                 this.allCalifications.items = [];
                 this.allCalifications.fields = [
@@ -834,7 +758,12 @@ export default {
                     {
                         key:'responsable',
                         label: 'Ente Responsable',
-                    },{
+                    },
+                    {
+                        key:'file',
+                        label: 'Archivo',
+                    },
+                    {
                         key: 'date',
                         label:'Fecha de calificación'
                     }
@@ -859,7 +788,8 @@ export default {
                         this.allCalifications.items.push({
                             origin: origiName,
                             responsable:responsibleName,
-                            date:calification
+                            date:calification,
+                            file:(x.file == 'null'?null: x.file)
                         })
                 })
             })
@@ -873,6 +803,13 @@ export default {
                 this.button2 = 'Editar'
                 this.originCalification = this.calification.origin_code
                this.calificationDate = this.calification.date
+               this.status = this.calification.status
+               this.observations = this.calification.observations
+               if(this.status == 'Qualified'){
+                 this.investigation = (this.calification.disease_investigated == 0?true:false)
+                this.investigationObs = this.calification.observations_investigation  
+               }
+               this.clasificationFile =(this.calification.file == 'null'? null : this.calification.file)
                this.responsibleOptions.forEach(x=> {
                     if(x.value == this.calification.entity_responsible_diagnosis_id){
                         this.responableCalification = x.value
@@ -886,22 +823,33 @@ export default {
             if(this.button2 == 'Editar'){
                 this.editCalification()
                 return
-            }else{
+            }else if(this.button2 == 'Guardar Nueva'){
                 this.saveCalification()
+            }else{
+                this.saveDiagnostic()
             }
         },
 
         // Edita la Calificación
 
         editCalification(){
-            let data = {
-                "id":this.calification.id,
-                "ht_disease_detail_id": this.idDiagnostic,
-                "origin_code": this.originCalification,
-                "entity_responsible_diagnosis_id": this.responableCalification,
-                "date": this.calificationDate
+            var formData = new FormData()
+            let fileSelected = document.querySelector("#fileRating");
+            formData.append('_method','PUT');
+            formData.append('id',this.calification.id);
+            formData.append('ht_disease_detail_id',this.idDiagnostic);
+            formData.append('entity_responsible_diagnosis_id',this.responableCalification);
+            formData.append('origin_code',this.originCalification);
+            formData.append('status',this.status);
+            formData.append('date',this.calificationDate);
+            formData.append('observations',this.observations);
+            if(fileSelected.files[0]){
+                formData.append('file',fileSelected.files[0]);
             }
-            this.actEditCalification(data).then(() => {
+            formData.append('status_investigation',this.investigation);
+            formData.append('observations_investigation',this.investigationObs);
+            this.actEditCalification(formData).then(() => {
+                this.checkMessage()
                 this.getCalifications()
             })
         },
@@ -910,133 +858,6 @@ export default {
             this.actDeleteCalification(this.idDelete).then(() => {
                 this.checkMessage()
                 this.getCalifications()
-            })
-        },
-
-        // ++++++++++++++++APT
-
-        thirdFormAction(){
-            if(this.button3 == 'Editar'){
-                this.editAPT()
-                return
-            }else{
-                this.saveAPT()
-            }
-        },
-
-        // Nuevo APT
-
-        newAPT(){
-            this.button3 = 'Guardar Nuevo'
-            this.newAPTForm = true
-            this.responableAPT = null
-            this.aptDate = ''
-        },
-
-        //Cambio de nombre archivo
-
-        fileAPTSelected(){
-            const name = document.querySelector('#fileAPT')
-            this.fileNameAPT = name.files[0].name
-        },
-
-        // Guardar APT
-
-        saveAPT(){
-            var formData = new FormData()
-            let fileSelected = ''
-            fileSelected = document.querySelector("#fileAPT");
-            formData.append('ht_disease_detail_id',this.idDiagnostic);
-            formData.append('entity_responsible_diagnosis_id',this.responableAPT);
-            formData.append('date',this.aptDate);
-            formData.append('file',(fileSelected.files[0] == undefined? '':fileSelected.files[0]));
-            this.actSaveNewAPT(formData).then(() => {
-                this.checkMessage()
-                this.getAPTs()
-                this.newAPT()
-            })
-        },
-
-        // Trae APT
-
-        getAPT(id){
-            this.actGetAPT(id).then(() => {
-                this.newAPTForm = true
-                this.button3 = 'Editar'
-               this.aptDate = this.apt.date
-               this.responsibleOptions.forEach(x=> {
-                    if(x.value == this.apt.entity_responsible_diagnosis_id){
-                        this.responableAPT = x.value
-                    }
-                })
-
-            })
-        },
-
-        // Editar APT
-
-        editAPT(){
-            var formData = new FormData();
-            let fileSelected = ''
-            fileSelected = document.querySelector("#fileAPT");
-            formData.append('_method','PUT');
-            formData.append('id',this.apt.id);
-            formData.append('ht_disease_detail_id',this.idDiagnostic);
-            formData.append('entity_responsible_diagnosis_id',this.responableAPT);
-            formData.append('date',this.aptDate);
-            formData.append('file',(fileSelected.files[0] == undefined? '':fileSelected.files[0]));
-            this.actEditAPT(formData).then(() => {
-                this.checkMessage()
-                this.getAPTs()
-            })
-        },
-
-        // Elimina el Diagnostico
-
-        deleteAPT(){
-            this.actDeleteAPT(this.idDelete).then(()=> {
-               this.getAPTs()
-               this.checkMessage()
-            })
-        },
-
-        // Trae todos los APTs de un diagnostico
-
-        getAPTs(){
-            this.tabIndex = 2
-            this.actGetListAPT(this.idDiagnostic).then(() => {
-                this.allAPTs.items = [];
-                this.allAPTs.fields = [
-                    {
-                        key:'responsable',
-                        label: 'Ente Responsable',
-                    },
-                    {
-                        key: 'file',
-                        label: 'Archivo'
-                    },
-                    {
-                        key: 'date',
-                        label:'Fecha de calificación'
-                    }
-                ];
-                this.tableAPTs.data.forEach((x) => {
-                        let responsibleName = ''
-                        this.responsibleOptions.forEach(y => {
-                            if(x.entity_responsible_diagnosis_id == y.value){
-                                responsibleName = y.text
-                            }
-                        })
-                        let calification = {
-                            date: x.date,
-                            id: x.id,
-                        }
-                        this.allAPTs.items.push({
-                            responsable:responsibleName,
-                            file:(x.file == null? '---':x.file),
-                            date:calification
-                        })
-                })
             })
         },
 
@@ -1081,7 +902,7 @@ export default {
             formData.append('was_compensated',this.compensation);
             formData.append('entity_responsible_compensated_id',this.compensationResPCL);
             formData.append('date',this.pclDate);
-            formData.append('file',(fileSelected.files[0] == undefined? '':fileSelected.files[0]));
+            formData.append('file',(fileSelected.files[0]? fileSelected.files[0] : null));
             this.actSaveNewPCL(formData).then(() => {
                 this.checkMessage()
                 this.getPCLs()
@@ -1123,7 +944,7 @@ export default {
             formData.append('was_compensated',this.compensation);
             formData.append('entity_responsible_compensated_id',this.compensationResPCL);
             formData.append('date',this.pclDate);
-            formData.append('file',(fileSelected.files[0] == undefined? '':fileSelected.files[0]));
+            formData.append('file',(fileSelected.files[0]? fileSelected.files[0] : null));
             this.actEditPCL(formData).then(() => {
                 this.checkMessage()
                 this.getPCLs()
@@ -1241,6 +1062,7 @@ export default {
     }
     .icon{
         cursor: pointer;
+        z-index: 2;
     }
     .next{
         background-color: white;

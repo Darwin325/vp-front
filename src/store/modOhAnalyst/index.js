@@ -6,6 +6,7 @@ export default {
         loading: false,
         loading2: false,
         loading3: false,
+        loadingDiagnostics:false,
         error:{},
         message:{},
         employeesBySearch:[],
@@ -39,10 +40,13 @@ export default {
         },
         setLoading2: (state, loading2) => {
           state.loading2 = loading2;
-      },
-      setLoading3: (state, loading2) => {
-        state.loading3 = loading2;
-    },
+        },
+        setLoading3: (state, loading3) => {
+        state.loading3 = loading3;
+        },
+        setLoadingDiagnostics: (state, loadingDiagnostics) => {
+          state.loadingDiagnostics = loadingDiagnostics;
+        },
         setError:(state, error) => {
             state.error.message = error  
         },
@@ -52,9 +56,10 @@ export default {
         },
         setEmployeesBySearch:(state, employeesBySearch) => { 
           state.employeesBySearch = employeesBySearch.data
-      },
-        setEmployeeInfo:(state, employeeInfo) => {
-          state.employeeInfo = employeeInfo 
+        },
+        setEmployeeInfo:(state) => {
+          let employeeInfo = localStorage.getItem('employee')
+          state.employeeInfo = JSON.parse(employeeInfo)
         },
         setTypesAbsenteeism:(state, typesAbsenteeism) => {
             state.typesAbsenteeism = typesAbsenteeism.data
@@ -136,7 +141,7 @@ export default {
               return response.error;
           }
           else{
-            commit('setEmployeesBySearch', response);
+            commit('setEmployeesBySearch',response );
           }
         } catch (error) {
           commit('setLoading', false);
@@ -159,7 +164,8 @@ export default {
             return response.error;
         }
         else{
-          commit('setEmployeeInfo', response);
+          localStorage.setItem('employee', JSON.stringify(response));
+          commit('setEmployeeInfo');
         }
       } catch (error) {
         commit('setLoading', false);
@@ -167,6 +173,13 @@ export default {
         commit('setError', error2.data.message);
       }
     },
+
+       //Trae la Información basica del empleado en el LocalStorage
+
+       actGetEmployeeInfoLocal: ({commit}) => {
+            commit('setEmployeeInfo');
+    },
+
 
     actGetEmployeeInfoResponsible: async ({
       commit
@@ -235,7 +248,9 @@ export default {
         commit
       },search) => {
         try {
+          commit('setLoadingDiagnostics', true);
           let response = await ApiPermisos.getDiagnostics(search);
+          commit('setLoadingDiagnostics', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -249,7 +264,7 @@ export default {
         }
       },
 
-       //Trae los grupos de diagnosticos => lleva una busqueda  getListsAbsenteeism
+       //Trae los grupos de diagnosticos => lleva una busqueda
 
     actGetRiskClassification: async ({
         commit

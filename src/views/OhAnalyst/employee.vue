@@ -28,7 +28,6 @@
              <!-- Ausentismos -->
             <Absenteeism v-if="employee.id" :dataUser="employeeInfo.data.employee" :userAbs="employeeInfo.data.absenteeism" :totalAbsenteeism="employeeInfo.data.total_absenteeism" :filterButton="false" :HistoryButtonAbs="true" stadistics="resume" :pagination="false"/>
             <ComingSoon/>
-            
         </div>
     </div>
 </div>
@@ -74,15 +73,17 @@ export default {
             search:''
         }
         this.actGetEmployeesBySearch(data)
-        if(this.previousUser !== ''){
-            this.employee.id = this.previousUser
-            this.actGetEmployeeInfo(this.previousUser)
+        var checkEmployee = localStorage.getItem('employee')
+        if(checkEmployee){
+            this.actGetEmployeeInfoLocal()
+            this.employee = this.employeeInfo.data.employee
         }
   },
     methods: {
         ...mapActions("modOhAnalyst", [
         'actGetEmployeeInfo',
-        'actGetEmployeesBySearch',  
+        'actGetEmployeesBySearch',
+        'actGetEmployeeInfoLocal'
         ]),
 
         filterEmployees(search,loading){
@@ -105,5 +106,13 @@ export default {
         font-weight: normal;
         font-size: 13px;
     }
+    .vs__dropdown-toggle{
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+            input{
+                margin-top:0px
+            }
+        }
 }
 </style>

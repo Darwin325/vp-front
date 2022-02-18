@@ -19,6 +19,7 @@ import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import Tables from "./tableSve&Risk.vue"
 import Diagnostics from "./formDiagnostics.vue"
+import {mapState} from 'vuex'
 export default {
     components: {
     MainBarMenuV2,
@@ -30,12 +31,22 @@ export default {
       return {
           selectSve:null,
           optionsSve:[
-              {value:null,text:'Seleccione un SVE'},
+              {value:null,text:'Seleccione la tarea'},
               {value:'diagnosticsRegister',text:'Registro de diagósticos'},
               {value:'GES',text:'GES'},
               {value:'potencialRisk',text:'Riesgo Potencial'}
         ],
       }
+  },
+  beforeMount(){
+      if(this.newDiagnosticFromOtherComponent){
+          this.selectSve = 'diagnosticsRegister'
+      }
+  },
+  computed:{
+      ...mapState("modDiagnostics", [
+            "newDiagnosticFromOtherComponent"
+        ]),
   },
   methods: {
       changeSVE(){
@@ -59,7 +70,14 @@ export default {
         font-size: 15px;
         height: 50px;
         border-radius: 10px;
-
     }
+    .vs__dropdown-toggle{
+                font-size: 15px;
+                height: 50px;
+                border-radius: 10px;
+                input{
+                    margin-top:0px
+                }
+            }
 }
 </style>
