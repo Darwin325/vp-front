@@ -1353,7 +1353,7 @@ export default {
 .reloj-letras{
   position: absolute;
   top: 31%;
-  left: 20%;
+  left: 7%;
 
   /* Subtítulos */
   font-family: Poppins;
@@ -1502,7 +1502,7 @@ export default {
       font-family: Open Sans;
       font-style: normal;
       font-weight: normal;
-      font-size: 10px;
+      font-size: 14px;
       line-height: 19px;
       /* Neutral / Gray 1 */
       color: #454545;

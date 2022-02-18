@@ -2,7 +2,7 @@
   <div id="main-menu-bar" class="text-center">
     <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
       <router-link to="/on-boarding">
-      <img src="@/assets/images/icons/logovp.svg" width="100%" />
+        <img src="@/assets/images/icons/logovp.svg" width="100%" />
       </router-link>
     </div>
     <!-- Propinas -->

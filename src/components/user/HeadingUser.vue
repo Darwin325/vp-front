@@ -1,97 +1,106 @@
 <template>
   <div class="row">
     <div class="col-12">
-      <div class="cont-heading d-flex justify-content-between align-items-center col-11 float-right">
-        <div >
+      <div class="cont-heading d-flex justify-content-between align-items-center col-12 float-right">
+        <div class="col-md-4">
           <ChangeVersion v-if="user.core_role_id == 2"/>
           <h1 class="text-uppercase mb-0">{{title}}</h1>
         </div>
-        <div class="cont-user-info ml-3 d-flex align-items-center">
-          <div class="cont-txt">
-            <b-dropdown
-              toggle-class="text-decoration-none"
-              variant="link"
-              size="lg"
-              no-caret
-              style="z-index: 50000;">
-              <template #button-content>
-                <p class="desc text-upercase mb-0" align="left">
-                  {{ user.name }}
-                  <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
-                  </p>
-                <p class="desc text-upercase mb-0">{{ user.position }}</p>
-              </template>
-              <b-dropdown-item>
-                <router-link to="/profile" class="menu-button">         
-                  <p class="name text-capitalize mb-0">Configurar perfil</p>
-                </router-link>
-              </b-dropdown-item>
-              <b-dropdown-item @click="closeSession">
-                  <p class="name text-capitalize mb-0">Cerrar sesión</p>
-              </b-dropdown-item>
-            </b-dropdown>
-          </div>
-          <div class="cont-symbol">
-            <b-button v-b-toggle.sidebar-right size="lg" class="notification" variant="light">
-              <span class="icon-bell"></span>
-              <span class="badge" v-show="this.unread>0">{{this.unread}}</span>
-            </b-button>
-            <b-sidebar id="sidebar-right" title="NOTIFICACIONES" right backdrop shadow>
-              <div class="px-5 py-5" style="background-color: #FFFFFF">
-                <div v-for="data in this.notificationRol" :key="data.notification_id">
-                  <a href="#" @click="routeTo(data.license_id,data.notification_id)">
-                    <div v-if="data.read_at != 'null'">
-                      <div class="row" style="background-color: #FFFFFF">
-                        <div class="col-7 mb-md-0">
-                          <p class="text">{{data.time}}</p>
+        <div class="col-md-3">
+          <img src="@/assets/images/tipshift/desktop.png" width="260px"/>
+          <span class="reloj-letras">
+              {{ this.$moment().format("LL")  }}
+          </span>
+        </div>
+        <div class="col-md-3 text-right">
+          <div class="cont-user-info ml-3 d-flex align-items-center">
+            <div class="cont-txt">
+              <b-dropdown
+                toggle-class="text-decoration-none"
+                variant="link"
+                size="lg"
+                no-caret
+                style="z-index: 50000;">
+                <template #button-content>
+                  <p class="desc text-upercase mb-0" align="left">
+                    {{ user.name }}
+                    <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+                    </p>
+                  <p class="desc text-upercase mb-0">{{ user.position }}</p>
+                </template>
+                <b-dropdown-item>
+                  <router-link to="/profile" class="menu-button">         
+                    <p class="name text-capitalize mb-0">Configurar perfil</p>
+                  </router-link>
+                </b-dropdown-item>
+                <b-dropdown-item @click="closeSession">
+                    <p class="name text-capitalize mb-0">Cerrar sesión</p>
+                </b-dropdown-item>
+              </b-dropdown>
+            </div>
+            <div class="cont-symbol">
+              <b-button v-b-toggle.sidebar-right size="lg" class="notification" variant="light">
+                <span class="icon-bell"></span>
+                <span class="badge" v-show="this.unread>0">{{this.unread}}</span>
+              </b-button>
+              <b-sidebar id="sidebar-right" title="NOTIFICACIONES" right backdrop shadow>
+                <div class="px-5 py-5" style="background-color: #FFFFFF">
+                  <div v-for="data in this.notificationRol" :key="data.notification_id">
+                    <a href="#" @click="routeTo(data.license_id,data.notification_id)">
+                      <div v-if="data.read_at != 'null'">
+                        <div class="row" style="background-color: #FFFFFF">
+                          <div class="col-7 mb-md-0">
+                            <p class="text">{{data.time}}</p>
+                          </div>
+                          <div class="col-5 mb-md-0" align="right" style="background-color: #FFFFFF">
+                            <p class="text">Solicitud: {{data.license_id}}</p>
+                          </div>
                         </div>
-                        <div class="col-5 mb-md-0" align="right" style="background-color: #FFFFFF">
-                          <p class="text">Solicitud: {{data.license_id}}</p>
+                        <div class="row">
+                          <div class="col-12 mb-md-0"  align="left" style="background-color: #FFFFFF">
+                            <p class="text">{{data.text}}</p>
+                          </div>
                         </div>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mb-md-0"  align="left" style="background-color: #FFFFFF">
-                          <p class="text">{{data.text}}</p>
+                        <div class="col-12 mb-md-0" style="background-color: #FFFFFF">
+                          <p class="text"><b>Leido: {{data.read_at}}</b></p>
                         </div>
-                      </div>
-                      <div class="col-12 mb-md-0" style="background-color: #FFFFFF">
-                        <p class="text"><b>Leido: {{data.read_at}}</b></p>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mb-md-0" align="left" style="background-color: #FFFFFF">
-                          <img src="@/assets/images/icons/bar2.svg">
-                        </div>
-                      </div>
-                    </div>
-                    <div v-else>
-                      <div class="row" style="background-color: #eae8e4">
-                        <div class="col-7 mb-md-0 mt-2">
-                          <p class="text2"><b>{{data.time}}</b></p>
-                        </div>
-                        <div class="col-5 mb-md-0" align="right">
-                          <p class="text2"><b><u>Solicitud: {{data.license_id}}</u></b></p>
-                        </div>
-                        <div class="col-12 mb-md-0"  align="left">
-                          <p class="text2">{{data.text}}</p>                        
-                        </div>
-                      </div>                      
-                      <div class="row" style="background-color: #eae8e4">
-                        <div class="col-12 mb-md-0"  align="left">
-                          <p class="text2"><b>**Sin leer**</b></p>
+                        <div class="row">
+                          <div class="col-12 mb-md-0" align="left" style="background-color: #FFFFFF">
+                            <img src="@/assets/images/icons/bar2.svg">
+                          </div>
                         </div>
                       </div>
-                      <div class="row">
-                        <div class="col-12 mb-md-0" align="left">
-                          <img src="@/assets/images/icons/bar2.svg">
+                      <div v-else>
+                        <div class="row" style="background-color: #eae8e4">
+                          <div class="col-7 mb-md-0 mt-2">
+                            <p class="text2"><b>{{data.time}}</b></p>
+                          </div>
+                          <div class="col-5 mb-md-0" align="right">
+                            <p class="text2"><b><u>Solicitud: {{data.license_id}}</u></b></p>
+                          </div>
+                          <div class="col-12 mb-md-0"  align="left">
+                            <p class="text2">{{data.text}}</p>                        
+                          </div>
+                        </div>                      
+                        <div class="row" style="background-color: #eae8e4">
+                          <div class="col-12 mb-md-0"  align="left">
+                            <p class="text2"><b>**Sin leer**</b></p>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-12 mb-md-0" align="left">
+                            <img src="@/assets/images/icons/bar2.svg">
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </a>
-                </div>                  
-              </div>
-            </b-sidebar>
+                    </a>
+                  </div>                  
+                </div>
+              </b-sidebar>
+            </div>
           </div>
         </div>
+        
         <!-- .cont-user-info -->
       </div>
       <!-- .cont-heading -->
@@ -253,5 +262,21 @@ export default {
     float: right;
     //clear: right;
   }
+}
+
+  
+.reloj-letras{
+  position: absolute;
+  top: 21%;
+  left: 10%;
+
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 30px;
+  /* Neutral / White */
+  color: #FFFFFF;
 }
 </style>
