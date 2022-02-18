@@ -11,7 +11,7 @@
 
         <div class="col-md-9 mt-2">
           <div class="title-row">Reporte mensual de empleados tercerizados</div><br>
-          <div class="subtitle-row">Julio de 2021 </div>
+          <!--<div class="subtitle-row">Julio de 2021 </div>-->
         </div>
         <div class="col-md-3 text-right mt-2">
           <b-button pill class="text-center" variant="outline-primary" @click="getReport(1)">
@@ -21,17 +21,17 @@
 
         <div class="col-md-9 mt-2">
           <div class="title-row">Reporte mensual de empleados directos</div><br>
-          <div class="subtitle-row">Julio de 2021 </div>
+          <!--<div class="subtitle-row">Julio de 2021 </div>-->
         </div>
         <div class="col-md-3 text-right mt-2">
-          <b-button pill class="text-center" variant="outline-primary" :href="serverPath+'/consolidatedtipsexport/2021-11'" download>
+          <b-button pill class="text-center" variant="outline-primary" @click="getReport(2)">
             Descargar <span class="icon icon-download"></span>
           </b-button>
         </div>   
 
         <div class="col-md-9 mt-2">
           <div class="title-row">Reporte consolidado de propinas</div><br>
-          <div class="subtitle-row">Julio de 2021 </div>
+          <!--<div class="subtitle-row">Julio de 2021 </div>-->
         </div>
         <div class="col-md-3 text-right mt-2">
           <!--<div class="text-mute mt-2">No disponible</div>-->
@@ -81,13 +81,13 @@ export default {
     getReport(val){
       switch(val){
         case 1:
-          window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/outsourcedexport/2021-11-01','_blank');
+          window.open('https://api-dev.virtualpartner.com.co/outsourcedexport/2021-12-01','_blank');
           break;
         case 2:
-          window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/directexport/2021-11-01','_blank');
+          window.open('https://api-dev.virtualpartner.com.co/directexport/2021-12-01','_blank');
           break;
         case 3:
-          window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/consolidatedtipsexport/2021-11-01','_blank');
+          window.open('https://api-dev.virtualpartner.com.co/consolidatedtipsexport/2021-12-01','_blank');
           break;
       }
       
