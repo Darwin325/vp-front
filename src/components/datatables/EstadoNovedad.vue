@@ -2,10 +2,14 @@
   <div>
     <div  class="btn-group"  v-if="row.status == 2">
       <span class="span-icon-cerrado ml-4 pl-2 pr-2"><span class="icon icon-lock"> </span> Cerrado</span>
-                
+                 
     </div>
     <div  class="btn-group"  v-else>
       <span class="span-icon-pendiente ml-4 pl-2 pr-2"><span class="icon icon-circle-clock"> </span> Pendiente</span>
+    
+       
+           
+      
     </div>
   </div>
 </template>

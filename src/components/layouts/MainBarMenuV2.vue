@@ -62,7 +62,7 @@
         <div>
           <router-link to="/pointsale" class="menu-button" v-if="user.core_role_code=='supervisor-bodegas'">
             <span class="icon icon-office"></span>
-            <p class="mb-0 d-none d-lg-block">Punto de venta</p>
+            <p class="mb-0 d-none d-lg-block">Puntos de ventas</p>
           </router-link>
         </div>
 

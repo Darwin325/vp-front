@@ -111,8 +111,8 @@
                   </b-row>
                   
                   <b-row
-                    class="mb-0 p-0 info-card3"
-                    v-else-if="loading"  role="status"
+                    class="mb-0 p-0 spinner-border"
+                    v-else-if="loading"   role="status"
                   >
                     <b-col class="md-12 ml-5 p-0"> 
                       <span class="sr-only">Loading...</span>
@@ -123,7 +123,7 @@
 
                   <b-row  
                     class="mb-0 p-0 info-card3"
-                    v-if="activeBtn == 'Mes actual'  && !loading"
+                    v-if="activeBtn == 'Mes actual' && !loading"
                   >
                     <b-col class="ml-0 p-3">
                       <b-row
@@ -149,18 +149,18 @@
                       </b-row>
                     </b-col>
                   </b-row>
-                  <b-row
+                  <!--b-row
                     class="mb-0 p-0 info-card3"
                     v-else-if="loading"  role="status"
                   >
                     <b-col class="md-12 ml-5 p-0"> 
                       <span class="sr-only">Loading...</span>
                     </b-col>
-                </b-row>
+                </b-row-->
 
                   <b-row
                     class="mb-0 p-0 info-card3"
-                    v-if="activeBtn == 'Year actual'  && !loading"
+                    v-if="activeBtn == 'Year actual' && !loading"
                   >
                     <b-col class="ml-1 p-3">
                       <b-row
@@ -186,14 +186,14 @@
                       </b-row>
                     </b-col>
                   </b-row>
-                  <b-row
+                  <!--b-row
                     class="mb-0 p-0 info-card3"
                     v-else-if="loading"  role="status"
                   >
                     <b-col class="md-12 ml-5 p-0"> 
                       <span class="sr-only">Loading...</span>
                     </b-col>
-                </b-row>
+                </b-row-->
                 </b-container>
               </div>
             </div>
@@ -245,8 +245,9 @@
                         días reportados y tu consolidado es: </label
                     ></b-col
                   >
-                  <b-col md="3" class="ml-md-auto p-3 text-right"
-                    ><label class="info-card__text ">$ {{this.close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label>
+                  <b-col md="3" class="ml-md-auto p-3 text-right">
+                    <label v-if="!loading" class="info-card__text ">$ {{this.close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label>
+                    <label v-else-if="loading"  role="status" class="spinner-border "></label>
                     </b-col
                   >
                 </b-row>
@@ -272,7 +273,7 @@
                 </b-row>
               </b-container>
 
-              <b-container fluid class="dia_ausencia" v-if="Turns==false">
+              <b-container fluid class="dia_ausencia" v-if="Turns==false && hoy==false && !loading">
                 <b-row class="mb-7">
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
@@ -288,8 +289,10 @@
                   >
                 </b-row>
               </b-container>
+              <b-container class="mb-0 p-0 " 
+                      v-else-if="loading"  role="status"></b-container>
 
-              <b-container fluid class="dia_sin_reporte" v-if="false">
+              <b-container fluid class="dia_sin_reporte" v-if="Turns==false && hoy==true && !loading">
                 <b-row class="mb-7">
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
@@ -298,21 +301,28 @@
                   /></b-col>
                 </b-row>
                 <b-row class="mb-7">
-                  <b-col class="mx-auto p-3" style="text-align: center"
+                  <!--b-col class="mx-auto p-3" style="text-align: center"
                     ><label class="info_reporte_text"
                       >El reporte de turno de este día todavía no se ha
                       realizado por tu Manager. Intenta revisarlo en otro
                       momento.
+                    </label></b-col-->
+                  <b-col class="mx-auto p-3" style="text-align: center"
+                    ><label class="info_reporte_text"
+                      >El reporte de turno no se ha
+                      realizado por tu Manager. 
                     </label></b-col
                   >
                 </b-row>
               </b-container>
+              <b-container class="mb-0 p-0 " 
+                      v-else-if="loading"  role="status"></b-container>
 
               <b-container
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
-                v-if="Turns==true && (this.setdataTurns.status=='1' || this.setdataTurns.status=='2')"
+                v-if="Turns==true && (this.setdataTurns.status=='1' || this.setdataTurns.status=='2') && !loading"
               >
                 <b-row class="mb-2 titulo_detalle_turno">
                   <b-col class="ml-auto p-1"
@@ -388,6 +398,20 @@
                     >
                   </b-row>
 
+          <b-row class="mb-3 info-card p-1" style="border-radius: 8px"  v-if="Turns==true &&  this.novedad==true" >
+                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo text-left"
+                      ><label class="info_detalle"
+                        >Tipo de novedad</label
+                      ></b-col
+                    >
+                    <b-col md="8" class="ml-mb-auto p-auto  text-right"
+                      ><label class="info_ava_pro">{{this.setdataTurns.tipo_novedad}}</label></b-col
+                    >
+                  
+                    
+                  </b-row>
+                  
+
                   <b-row class="text-left info-card2">
                     <b-col md="0" class="p-3"
                       ><img
@@ -406,12 +430,14 @@
                   </b-row>
                 </b-container>
               </b-container>
-
+              
+              <b-container class="mb-0 p-0 spinner-border" 
+                      v-else-if="loading"  role="status"></b-container>
               <b-container
                 fluid
                 class="text-left shadow mb-3"
                 style="border-radius: 8px"
-                v-if="Turns==true && this.setdataTurns.status=='2'"
+                v-if="false"
               >
                 <b-row class="mb-2 titulo_detalle_turno">
                   <b-col class="ml-auto p-1"
@@ -446,9 +472,9 @@
                         >Aprobado jefe de zona</label
                       ></b-col
                     >
-                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
+                    <!--b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
                       ><label class="info_detalle">Propina </label></b-col
-                    >
+                    -->
                     <b-col md="3" class="ml-mb-auto p-auto"
                       ><label class="info_detalle"
                         >Estado de novedad</label
@@ -457,20 +483,27 @@
                   </b-row>
                   <b-row class="mb-1 p-3 text-center">
                     <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro">--Reemplazo </label></b-col
+                      ><label class="info_ava_pro">{{this.setdataTurns.tipo_novedad}}</label></b-col
                     >
                     <b-col md="3" class="ml-mb-auto p-auto info_border_titulo"
                       ><label class="info_ava_pro" style="text-align: right"
                         >-</label
                       ></b-col
                     >
-                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
+                    <!--b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
                       ><label class="info_ava_pro">$--20.000</label></b-col
-                    >
+                    -->
                     <b-col md="3" class="ml-mb-auto p-auto"
-                      ><img
+                       v-if="confirmado==true" ><img
                         style="position: static"
                         src="../../assets/images/tipsemployee/status_report.jpg"
+                    />
+                    
+                    </b-col>
+                    <b-col md="3" class="ml-mb-auto p-auto"
+                       v-else-if="confirmado==false" ><img
+                        style="position: static"
+                        src="../../assets/images/tipsemployee/status_report_ok.jpg"
                     /></b-col>
                   </b-row>
                 </b-container>
@@ -706,7 +739,10 @@ export default {
       money_month: {},
       days_worked: 0,
       close_value: 0,
-      Turns:'false',
+      Turns:false,
+      novedad:false,
+      confirmado:false,
+      hoy:true,
       date: new Date(),
       mes_abr: "",
       mes: "",
@@ -745,28 +781,38 @@ export default {
     this.actGetTipsEmployee(data1).then(() => {
       if (this.setdataTurns == null) {
         this.Turns = false;
+        this.hoy = true;
+        this.novedad=false;
       } else {
         this.Turns = true;
+        if (this.setdataTurns.bandera_novedad_turno == 2)  this.novedad=true;
+        else this.novedad=false;
+       
       }
-
+      
       if (
         this.setmoney_months != null &&
         this.setmoney_months.close_value !== undefined
       ) {
         this.days_worked = this.setmoney_months.days_worked;
         this.close_value = parseFloat(this.setmoney_months.close_value);
-        console.log("valor close value", this.setmoney_months.close_value);
+        
       } else {
         this.days_worked = 0;
         this.close_value = 0;
       }
+     
+
       this.fecha_calendario = this.setdaysWorkedInTheMonths;
+    
       for (var i = 0; i < this.setdaysWorkedInTheMonths.length; i++) {
         this.fecha_calendario[i] = this.fecha_calendario[i].replace("-", "/");
-      }
-      //console.log('fecha calendario',this.fecha_calendario);
+       
+        }
+     
       this.attributes = [
         {
+
           highlight: {
             color: "teal",
             fillMode: "solid",
@@ -779,7 +825,7 @@ export default {
   },
   mounted() {
     let fecha = new Date();
-    // console.log('fecha_mes',fecha);
+    
     const meses = [
       "enero",
       "febrero",
@@ -836,7 +882,7 @@ export default {
       this.activeBtn = "Mes actual";
       this.type_report = 3;
       this.viewDay({ date: this.fecha });
-      this.weeksdays();
+     // this.weeksdays();
 
       //  alert(this.activeBtn);
     },
@@ -850,7 +896,9 @@ export default {
 
     viewDay(day) {
       //alert(day.date);
+      let Today = new Date();
       let Day = new Date(day.date);
+      
       this.fecha = Day.toISOString().slice(0, 10);
       //alert(this.fecha);
       let data1 = {
@@ -858,11 +906,21 @@ export default {
         type_report: this.type_report,
       };
       this.actGetTipsEmployee(data1).then(() => {
+if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy = true;
+      else this.hoy = false;
         if (this.setdataTurns == null) {
-          this.Turns = false;
-        } else {
-          this.Turns = true;
-        }
+        this.Turns = false;
+        //this.hoy = true;
+        this.novedad=false;
+      } else {
+        this.Turns = true;
+        if (this.setdataTurns.bandera_novedad_turno == 2) {
+          this.novedad=true;
+          if(this.setdataTurns.status==2) this.confirmado == true;
+          else this.confirmado == false;
+        } 
+        else this.novedad=false;
+      }
 
         if (
           this.setmoney_months != null &&
@@ -870,7 +928,7 @@ export default {
         ) {
           this.days_worked = this.setmoney_months.days_worked;
           this.close_value = parseFloat(this.setmoney_months.close_value);
-          // this.setmoney_months.close_value=0;
+           this.setmoney_months.close_value=0;
         } else {
           this.days_worked = 0;
           this.close_value = 0;
@@ -971,15 +1029,9 @@ export default {
       const fecha = new Date(this.fecha);
       //console.log(fecha);
       var fechadia = fecha.getDate();
-      //const fechames = fecha.getMonth();
-      //const fechayear = fecha.getYear();
       var fechaComoCadena = new Date(); // día lunes
-
       var fechames = ("0" + (fecha.getMonth() + 1)).slice(-2);
-      //var fdias = ('0' + fecha.getDate()).slice(-2);
       var fechayear = fecha.getFullYear();
-
-      //var diasMes = new Date(fechaComoCadena).getDate();
       var diasSemana = [
         "Domingo",
         "Lunes",
@@ -1003,25 +1055,13 @@ export default {
         shortDate = fechames + "/" + ("0" + dia).slice(-2) + "/" + fechayear;
         //console.log(shortDate);
         fechaComoCadena = new Date(shortDate);
-        //console.log(fechaComoCadena);
-        //console.log(('0' + dia).slice(-2))
-
-        //diasMes = new Date(fechaComoCadena).getDate();
-        //   console.log(diasMes);
-        /*if (diasSemana[dia] == 'Domingo'){
-                ini = dia;
-                
-              }  */
         if (diasSemana[fechaComoCadena.getDay()] == "Domingo") {
           fin = dia;
-
-          //console.log(`Semana del ${ini} al ${fin} `);
           dias[j] = ini + "-" + fin;
           j += 1;
           ini = fin + 1;
         } else if (dia == fechadia) {
           fin = dia;
-          //console.log(`Semana del ${ini} al ${fin} `);
           dias[j] = ini + "-" + fin;
         }
       }

@@ -1,13 +1,28 @@
 <template> 
   <div>
     <div  class="btn-group"  v-if="row.status==1">
-      <span class="icon icon icon-circle-clock mt-1 mr-1"> </span> Pendiente
+      <!--span class="icon icon icon-circle-clock mt-1 mr-1"> </span--> 
+      <div  class="pendiente">
+        <img class="" src="@/assets/images/icons/circle-clock2.svg">
+        <span  class="span-check">Pendiente</span>
+        </div> 
     </div>
     <div  class="btn-group"  v-if="row.status==2">
-      <span class="icon icon-lock mt-1 mr-1"> </span> Cerrado
+      <!--span class="icon icon-lock mt-1 mr-1"> </span> Cerrado</span-->
+<div  class="cerrado">
+          
+           <img class="" src="@/assets/images/icons/circle-check2.svg">
+           <span  class="span-check">Cerrado</span>
+           </div>
+      
     </div>
     <div  class="btn-group"  v-if="row.status==3">
-      <span class="icon icon-cancel-circle mt-1 mr-1"> </span> Rechazado
+      <!-- span class="icon icon-cancel-circle mt-1 mr-1"> </span> Rechazado</span-->
+      <div  class="cerrado">
+          
+           <img class="" src="@/assets/images/icons/circle-check2.svg">
+           <span  class="span-check">Cerrado</span>
+           </div>
     </div>
   </div>
 </template>

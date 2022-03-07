@@ -8,6 +8,7 @@ export default {
     loadingH: false,
     loadingSave: false,
     pointSaleIndex: [],
+    historial: [],
   },
   getters: {
     getAllTurnos: (state) =>{
