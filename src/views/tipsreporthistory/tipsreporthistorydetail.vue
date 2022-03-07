@@ -163,7 +163,8 @@
             </div>
 
             <div class="col-md-12 mt-3 text-center">
-                <b-button variant="success" pill v-on:click="editar_reporte" size="lg">
+                <b-button variant="success" pill v-on:click="editar_reporte" size="lg"  
+                  v-if="user.core_role_code != 'jefe-zona' && user.core_role_code != 'nomina'">
                   Editar reporte
                   <span class="icon icon-checkmark"></span>
                 </b-button>
@@ -350,8 +351,8 @@ export default {
             headerClass: "text-right",
           },
           {
-            label: "Cargo",
-            field: "core_employee.position.name",
+            label: "Cargo Reemplazo",
+            field: "position.name",
             align: "left",
             headerClass: "text-left",
           },
@@ -500,7 +501,7 @@ export default {
     ]),
 
     editar_reporte(){
-      this.$router.push({ path:'/tipshiftReport/'+this.id+'/'+this.fecha})
+      this.$router.push({ path:'/tipshiftReport/'+this.id+'/'+this.fecha+'/'+this.pdv})
     },
 
     ver_historial(){
@@ -527,7 +528,7 @@ export default {
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-history-detail {
   .table tbody tr td {
-    font-size: 10px;
+    font-size: 14px;
     color: #454545;
   }
   
@@ -1344,7 +1345,7 @@ export default {
 .reloj-letras{
   position: absolute;
   top: 31%;
-  left: 8%;
+  left: 7%;
 
   /* Subtítulos */
   font-family: Poppins;

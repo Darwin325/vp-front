@@ -3,287 +3,219 @@
     <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
-      <div class="page-tips-shift py-3">
-        <div class="content-loader" v-if="getLoading">
-          <div id="loader"></div>
-        </div>
-        <div class="container">
-          <p class="mb-4 ml-4" v-if="id==null">
-            <span class="titulo-pagina">Gestiona aquí tu reporte de turnos
-              <h1>{{ this.puntoVenta != null ? this.puntoVenta.name: this.nombreBodega }}</h1>
-            </span>
-          </p>
-          <div class="titutlo-editar" v-if="id>0">
-              <b-button pill class="text-center ver-historial mt-2" variant="light" style="border:none; background:none;">
-                <span class="icon icon-arrow-left2 ml-2 mt-1"></span> Ver historial
-              </b-button>
-              <p class="mb-4 ml-4">
-                <span class="titulo-pagina">Editar Reporte
-                  <h1>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</h1>
-                </span>
-              </p>
-          </div>
-          <div class="row">
-            <div class="col-md-8">
-              <div class="card mb-4 card-personalizada">
-                <div class="card-header card-header-left">
-                  <span class="card-left-titulo">Reporte de turnos</span>
-                </div>
-                <div class="card-body">
-                  <!-- Managger -->
-                  <div class="col-6" v-if="user.core_role_code == 'manager'">
-                    <div class="input-group text-buscar mt-4 mb-4">
-                      <div class="input-group-prepend">
-                        <span class="icon icon-search1"></span>
-                      </div>
-                      <input 
-                        type="search" 
-                        placeholder="Aún no has buscado ningún empleado" 
-                        aria-label="Aún no has buscado ningún empleado" 
-                        autocomplete="off" 
-                        class="form-control"
-                        v-model="searchTips"
-                      >
-                    </div>
-                  </div>
-                  <!-- Supervisor -->
-                  <div class="col-6" v-if="user.core_role_code == 'supervisor-bodegas'">
-                    <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
-                      <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
-                    </b-form-select>
-                  </div>
-                  <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatableDP.columns"
-                      :data="this.filteredTipshift"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
-                      <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']">
-                            <template>
-                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
-                            </template>
-                        </tr>
-                      </template>
-                    </datatable>
-                  </div>
-                </div>
-              </div>
-              <div class="card card-personalizada mb-4">
-                <div class="row">
-                  <div class="col-md-8 mb-3 mt-3 ml-3">
-                    <b-form-checkbox v-model="checkedNovedad" name="check-button" switch size="lg">
-                      ¿Tienes alguna novedad de nómina por reportar?
-                    </b-form-checkbox>
-                  </div>
-                  <div class="col-md-3 text-center mb-3 mt-3">
-                    <div class="text-novedad-info">
-                      Ver información 
-                      <span class="icon icon-info ml-2 mt-1"></span>
-                    </div>
-                  </div>
-                </div>   
-              </div>
-            </div>
-
-            <div class="col-md-4">
-              <div class="row">
-                <div class="col-12 mb-4">
-                  <img class="img-fluid" alt="Responsive image" src="@/assets/images/tipshift/desktop.png" />
-                  <span class="reloj-letras">
-                      {{ timestamp  }}
+      <b-overlay :show="getLoading">
+        <div class="page-tips-shift py-3">
+          <!--<div class="content-loader" v-if="getLoading">
+            <div id="loader"></div>
+          </div>-->
+          <div class="container">
+            <p class="mb-4 ml-4" v-if="id==null">
+              <span class="titulo-pagina">Gestiona aquí tu reporte de turnos
+                <h1>{{ this.puntoVenta != null ? this.puntoVenta.name: this.nombreBodega }}</h1>
+              </span>
+            </p>
+            <div class="titutlo-editar" v-if="id>0">
+                <b-button pill class="text-center ver-historial mt-2" variant="light" style="border:none; background:none;">
+                  <span class="icon icon-arrow-left2 ml-2 mt-1"></span> Ver historial
+                </b-button>
+                <p class="mb-4 ml-4">
+                  <span class="titulo-pagina">Editar Reporte
+                    <h1>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</h1>
                   </span>
-                </div>
-              </div>
-              <!-- user Manager --->
-              <div class="card card-personalizada" v-if="user.core_role_code == 'manager'">
-                <div class="card-header">
-                  <b class="card-header-text">Empleados seleccionados</b>
-                </div>
-                <div class="card-body">
-                  <h5 class="card-title" v-if="this.algunSeleccionado">
-                    <em class="ml-3">Aún no has seleccionado ningún empleado.</em>
-                  </h5>
-                  <div class="col-md-12" style="padding: 0;">
-                    <ul class="text-left list-group list-group-flush">
-                      <div v-for="row in tipshift" :key="row.id">
-                        <li v-if="row.selected" class="text-left">
-                          <div class="badge">
-                              <div class="btn-group">
-                                  <span v-on:click="seleccionarRow(row,false)" class="chips">
-                                    <span class="icon icon-cross iconClose mr-1"></span>
-                                    <span class="textClose ml-1">Quitar</span>
-                                  </span>
-                                  <h6 class="card-text-name" v-b-tooltip.hover v-bind:title="row.nombre">{{ row.nombre | capitalize }}</h6>
-                                  <h6 class="card-text-cargo" v-b-tooltip.hover v-bind:title="row.cargo"> | {{ row.cargo | capitalize }}</h6>
-                              </div>
-                          </div>
-                        </li>
-                      </div>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <!-- user Supervisor -->
-              <div class="card card-personalizada" v-if="user.core_role_code == 'supervisor-bodegas'">
-                <div class="card-header">
-                  <b class="card-header-text">Puntos de venta</b>
-                </div>
-                <div class="card-body">
-                  <div class="col-md-12" style="padding: 0;">
-                    <ul class="text-left list-group list-group-flush">
-                      <div v-for="bodega in bodegas" :key="bodega.id">
-                        <li class="text-left">
-                          <div class="badge ancho-completo">
-                              <div class="btn-group ancho-completo">
-                                  <h6 class="card-text-name-bodega" v-b-tooltip.hover v-bind:title="bodega.name">{{ bodega.name | capitalize }}</h6>
-                                  <span class="chips-bodega-proceso" v-if="bodegaSelected == bodega.id">
-                                    <span class="icon icon-spinner9 iconProceso mr-1"></span>
-                                    <span class="ml-1 text-proceso"> En proceso</span>
-                                  </span>
-                                  <span class="chips-bodega-pendiente" v-if="bodegaSelected != bodega.id">
-                                    <span class="icon icon-circle-clock iconPendiente mr-1"></span>
-                                    <span class="ml-1 text-pendiente"> Pendiente</span>
-                                  </span>
-                              </div>
-                          </div>
-                        </li>
-                      </div>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+                </p>
             </div>
-
-          </div>
-          
-          <div class="row">
-            <div class="col-md-12" v-if="checkedNovedad">
-              <h4> Seleccionar tipo de nómina a reportar:</h4>
-              <b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
-                <b-tab class="text-center" active>
-                  <template #title>
-                    <div class="tab-title-content">
-                      <ul class="tab-title-muted-ul">
-                        <li>Reemplazos</li>
-                        <li class="tab-title-muted" v-if="getTotalNovedades > 0">{{ getTotalNovedades }} novedades</li>
-                      </ul> 
-                      <span class="icon icon-ctrl-r tab-title-r"></span>
-                    </div>                    
-                  </template>
-                  <b-card-text>
-                    <div class="card card-personalizada">
-                      <div class="card-header text-left card-header-novedad">
-                        <b>¿Quién realizó el reemplazo?</b>
-                      </div>
-                      <div class="card-body ml-3">
-                        <div class="row">
-                          <div class="mt-3 mb-4 col-6">
-                            <vue-bootstrap-typeahead
-                              class="typehead typehead-n-border typehead-relative text-buscar"
-                              v-model="buscarNovedad"
-                              :data="listAutocompleteNovedad"
-                              :serializer="item => item.name"
-                              @hit="colaboradorSeleccionado = $event"
-                              placeholder="Aún no has buscado ningún empleado"
-                            >
-                              <!-- Append a button -->
-                              <template slot="prepend">
-                                <span class="icon icon-search1"></span>
-                              </template>
-                              
-                            </vue-bootstrap-typeahead>
-                            <b-overlay 
-                                :show="loadingAutocomplete" rounded opacity="0.6"
-                                spinner-variant="primary" class="d-inline-block ml-4"
-                              >
-                            </b-overlay>
-                          </div>
-                          <div class="col-12">
-                            <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
-                              <span class="icon-warning text-warning"></span> 
-                              Actualmente <b>{{ msgAlertColaborador }}</b>
-                              tiene un turno registrado en el punto de venta de 
-                              <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>. 
-                              Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
-                            </b-alert>
-                          </div>
-                          <div class="col-6 mt-3" v-if="this.novedades.length == 0">
-                              <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
-                          </div>
+            <div class="row">
+              <div class="col-md-8">
+                <div class="card mb-4 card-personalizada">
+                  <div class="card-header card-header-left">
+                    <span class="card-left-titulo">Reporte de turnos</span>
+                  </div>
+                  <div class="card-body">
+                    <!-- Managger -->
+                    <div class="col-6" v-if="user.core_role_code == 'manager'">
+                      <div class="input-group text-buscar mt-4 mb-4">
+                        <div class="input-group-prepend">
+                          <span class="icon icon-search1"></span>
                         </div>
-                        <div class="table-responsive" v-if="this.novedades.length > 0">
-                          <datatable
-                            :columns="datatableNovedad.columns"
-                            :data="this.getNovedades"
-                            class="table table-hover table-borderless rounded-circle"              
-                          >
-                          </datatable>
-                        </div>
-                      </div>
-                      <div class="card-body" v-if="this.novedades.length > 0">
-                        <div class="text-left ml-4 text-novedad-descripcion">
-                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
-                        </div>
-                        <b-form-group
-                          label="Descripción de la novedad"
-                          label-for="textarea"
-                          class="mb-0 label-textarea"
+                        <input 
+                          type="search" 
+                          placeholder="Aún no has buscado ningún empleado" 
+                          aria-label="Aún no has buscado ningún empleado" 
+                          autocomplete="off" 
+                          class="form-control"
+                          v-model="searchTips"
                         >
-                          <b-form-textarea
-                            id="textarea"
-                            v-model="descripcion"
-                            class="ml-4 textarea-novedad"
-                          ></b-form-textarea>
-                        </b-form-group>
                       </div>
                     </div>
-                  </b-card-text>
-                </b-tab>
-                <b-tab>
-                  <template #title>
-                    <div class="tab-title-content">
-                      <ul class="tab-title-muted-ul">
-                        <li>Rotativos</li>
-                        <li class="tab-title-muted" v-if="getTotalRotativos > 0">{{ getTotalRotativos }} novedades</li>
-                      </ul> 
-                      <span class="icon icon-ctrl-r tab-title-r"></span>
-                    </div>                    
-                  </template>
-                  <b-card-text>
+                    <!-- Supervisor -->
+                    <div class="col-6" v-if="user.core_role_code == 'supervisor-bodegas'">
+                      <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
+                        <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
+                      </b-form-select>
+                    </div>
+                    <div class="ml-4 mt-2 mb-1 mr-1">
+                      <datatable
+                        :columns="datatableDP.columns"
+                        :data="this.filteredTipshift"
+                        class="table table-hover table-borderless rounded-circle"
+                      >
+                        <template scope="{ row, columns }">
+                          <tr :class="[(row.selected)?'selection-table':'']">
+                              <template>
+                                  <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
+                              </template>
+                          </tr>
+                        </template>
+                      </datatable>
+                    </div>
+                  </div>
+                </div>
+                <div class="card card-personalizada mb-4">
+                  <div class="row">
+                    <div class="col-md-8 mb-3 mt-3 ml-3">
+                      <b-form-checkbox v-model="checkedNovedad" name="check-button" switch size="lg">
+                        ¿Tienes alguna novedad de nómina por reportar?
+                      </b-form-checkbox>
+                    </div>
+                    <div class="col-md-3 text-center mb-3 mt-3">
+                      <div class="text-novedad-info">
+                        Ver información 
+                        <span class="icon icon-info ml-2 mt-1"></span>
+                      </div>
+                    </div>
+                  </div>   
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="row">
+                  <div class="col-12 mb-4">
                     <div class="card card-personalizada">
+                      <div class="card-header">
+                        <div class="row pb-0">
+                          <div class="col-2 icono-calendar mt-2 mb-0">
+                            <span class="icon-calendar text-info"></span>
+                          </div>
+                          <div class="col-10 mt-4">
+                            <div class="titulo-reloj">Fecha del reporte:</div>
+                            <div class="content-reloj"><b>{{ this.$moment(lastDateTipshiftReport).format("LL")  }}</b></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- user Manager --->
+                <div class="card card-personalizada" v-if="user.core_role_code == 'manager'">
+                  <div class="card-header">
+                    <b class="card-header-text">Empleados seleccionados</b>
+                  </div>
+                  <div class="card-body">
+                    <h5 class="card-title" v-if="this.algunSeleccionado">
+                      <em class="ml-3">Aún no has seleccionado ningún empleado.</em>
+                    </h5>
+                    <div class="col-md-12" style="padding: 0;">
+                      <ul class="text-left list-group list-group-flush">
+                        <div v-for="row in tipshift" :key="row.id">
+                          <li v-if="row.selected" class="text-left">
+                            <div class="badge">
+                                <div class="btn-group">
+                                    <span v-on:click="seleccionarRow(row,false)" class="chips">
+                                      <span class="icon icon-cross iconClose mr-1"></span>
+                                      <span class="textClose ml-1">Quitar</span>
+                                    </span>
+                                    <h6 class="card-text-name" v-b-tooltip.hover v-bind:title="row.nombre">{{ row.nombre | capitalize }}</h6>
+                                    <h6 class="card-text-cargo" v-b-tooltip.hover v-bind:title="row.cargo"> | {{ row.cargo | capitalize }}</h6>
+                                </div>
+                            </div>
+                          </li>
+                        </div>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- user Supervisor -->
+                <div class="card card-personalizada" v-if="user.core_role_code == 'supervisor-bodegas'">
+                  <div class="card-header">
+                    <b class="card-header-text">Puntos de venta</b>
+                  </div>
+                  <div class="card-body">
+                    <div class="col-md-12" style="padding: 0;">
+                      <ul class="text-left list-group list-group-flush">
+                        <div v-for="bodega in bodegas" :key="bodega.id">
+                          <li class="text-left">
+                            <div class="badge ancho-completo">
+                                <div class="btn-group ancho-completo">
+                                    <h6 class="card-text-name-bodega" v-b-tooltip.hover v-bind:title="bodega.name">{{ bodega.name | capitalize }}</h6>
+                                    <span class="chips-bodega-proceso" v-if="bodegaSelected == bodega.id">
+                                      <span class="icon icon-spinner9 iconProceso mr-1"></span>
+                                      <span class="ml-1 text-proceso"> En proceso</span>
+                                    </span>
+                                    <span class="chips-bodega-pendiente" v-if="bodegaSelected != bodega.id">
+                                      <span class="icon icon-circle-clock iconPendiente mr-1"></span>
+                                      <span class="ml-1 text-pendiente"> Pendiente</span>
+                                    </span>
+                                </div>
+                            </div>
+                          </li>
+                        </div>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            
+            <div class="row">
+              <div class="col-md-12" v-if="checkedNovedad">
+                <h4> Seleccionar tipo de nómina a reportar:</h4>
+                <b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
+                  <b-tab class="text-center" active>
+                    <template #title>
+                      <div class="tab-title-content">
+                        <ul class="tab-title-muted-ul">
+                          <li>Reemplazos</li>
+                          <li class="tab-title-muted" v-if="getTotalNovedades > 0">{{ getTotalNovedades }} novedades</li>
+                        </ul> 
+                        <span class="icon icon-ctrl-r tab-title-r"></span>
+                      </div>                    
+                    </template>
+                    <b-card-text>
+                      <div class="card card-personalizada">
                         <div class="card-header text-left card-header-novedad">
-                          <b>¿Quién realizó el turno rotativo?</b>
+                          <b>¿Quién realizó el reemplazo?</b>
                         </div>
                         <div class="card-body ml-3">
                           <div class="row">
                             <div class="mt-3 mb-4 col-6">
                               <vue-bootstrap-typeahead
                                 class="typehead typehead-n-border typehead-relative text-buscar"
-                                v-model="buscarNovedadRotativo"
+                                v-model="buscarNovedad"
                                 :data="listAutocompleteNovedad"
                                 :serializer="item => item.name"
-                                @hit="colaboradorSeleccionadoRotativo = $event"
+                                @hit="colaboradorSeleccionado = $event"
                                 placeholder="Aún no has buscado ningún empleado"
                               >
                                 <!-- Append a button -->
                                 <template slot="prepend">
                                   <span class="icon icon-search1"></span>
                                 </template>
+                                
                               </vue-bootstrap-typeahead>
                               <b-overlay 
-                                    :show="loadingAutocomplete" rounded opacity="0.6"
-                                    spinner-variant="primary" class="d-inline-block ml-4"
-                                  >
-                                </b-overlay>
+                                  :show="loadingAutocomplete" rounded opacity="0.6"
+                                  spinner-variant="primary" class="d-inline-block ml-4"
+                                >
+                              </b-overlay>
                             </div>
                             <div class="col-12">
                               <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
                                 <span class="icon-warning text-warning"></span> 
                                 Actualmente <b>{{ msgAlertColaborador }}</b>
                                 tiene un turno registrado en el punto de venta de 
-                                <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>.  
+                                <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>. 
                                 Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
                               </b-alert>
                             </div>
@@ -294,7 +226,7 @@
                           <div class="table-responsive" v-if="this.novedades.length > 0">
                             <datatable
                               :columns="datatableNovedad.columns"
-                              :data="this.getRotativos"
+                              :data="this.getNovedades"
                               class="table table-hover table-borderless rounded-circle"              
                             >
                             </datatable>
@@ -317,51 +249,130 @@
                           </b-form-group>
                         </div>
                       </div>
-                  </b-card-text>
-                </b-tab>
-              </b-tabs>
+                    </b-card-text>
+                  </b-tab>
+                  <b-tab>
+                    <template #title>
+                      <div class="tab-title-content">
+                        <ul class="tab-title-muted-ul">
+                          <li>Rotativos</li>
+                          <li class="tab-title-muted" v-if="getTotalRotativos > 0">{{ getTotalRotativos }} novedades</li>
+                        </ul> 
+                        <span class="icon icon-ctrl-r tab-title-r"></span>
+                      </div>                    
+                    </template>
+                    <b-card-text>
+                      <div class="card card-personalizada">
+                          <div class="card-header text-left card-header-novedad">
+                            <b>¿Quién realizó el turno rotativo?</b>
+                          </div>
+                          <div class="card-body ml-3">
+                            <div class="row">
+                              <div class="mt-3 mb-4 col-6">
+                                <vue-bootstrap-typeahead
+                                  class="typehead typehead-n-border typehead-relative text-buscar"
+                                  v-model="buscarNovedadRotativo"
+                                  :data="listAutocompleteNovedad"
+                                  :serializer="item => item.name"
+                                  @hit="colaboradorSeleccionadoRotativo = $event"
+                                  placeholder="Aún no has buscado ningún empleado"
+                                >
+                                  <!-- Append a button -->
+                                  <template slot="prepend">
+                                    <span class="icon icon-search1"></span>
+                                  </template>
+                                </vue-bootstrap-typeahead>
+                                <b-overlay 
+                                      :show="loadingAutocomplete" rounded opacity="0.6"
+                                      spinner-variant="primary" class="d-inline-block ml-4"
+                                    >
+                                  </b-overlay>
+                              </div>
+                              <div class="col-12">
+                                <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
+                                  <span class="icon-warning text-warning"></span> 
+                                  Actualmente <b>{{ msgAlertColaborador }}</b>
+                                  tiene un turno registrado en el punto de venta de 
+                                  <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>.  
+                                  Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
+                                </b-alert>
+                              </div>
+                              <div class="col-6 mt-3" v-if="this.novedades.length == 0">
+                                  <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                              </div>
+                            </div>
+                            <div class="table-responsive" v-if="this.novedades.length > 0">
+                              <datatable
+                                :columns="datatableRotativos.columns"
+                                :data="this.getRotativos"
+                                class="table table-hover table-borderless rounded-circle"              
+                              >
+                              </datatable>
+                            </div>
+                          </div>
+                          <div class="card-body" v-if="this.novedades.length > 0">
+                            <div class="text-left ml-4 text-novedad-descripcion">
+                              <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                            </div>
+                            <b-form-group
+                              label="Descripción de la novedad"
+                              label-for="textarea"
+                              class="mb-0 label-textarea"
+                            >
+                              <b-form-textarea
+                                id="textarea"
+                                v-model="descripcion"
+                                class="ml-4 textarea-novedad"
+                              ></b-form-textarea>
+                            </b-form-group>
+                          </div>
+                        </div>
+                    </b-card-text>
+                  </b-tab>
+                </b-tabs>
+              </div>
+
+              <div class="col-md-12 mt-3 text-center">
+                <b-overlay 
+                    :show="loadingConfirmar" rounded opacity="0.6"
+                    spinner-variant="primary" class="d-inline-block ml-4"
+                  >
+                    <b-button :disabled="loadingConfirmar" variant="success" class="btn-descartar" pill v-on:click="descartar_reporte" size="lg" v-if="id>0">
+                      Descartar cambios <span class="icon icon-cross"></span>
+                    </b-button>
+                    <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="update_reporte" size="lg" v-if="id>0">
+                      Guardar Cambios <span class="icon icon-checkmark"></span>
+                    </b-button>
+
+                    <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="confirmar_reporte" size="lg" v-if="id==null">
+                      Confirmar reporte <span class="icon icon-checkmark"></span>
+                    </b-button>
+                </b-overlay>              
+              </div>
+
+              <b-modal id="modal-scoped" centered>
+                <template>
+                  <div class="col-12 text-center">
+                    <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
+                    <h3><b>{{modal_title}}</b></h3>
+                    <p>{{modal_msg}}</p>
+                  </div>
+                </template>
+                
+                <template #modal-footer="{ ok }" class="text-center">
+                  <div class="col-12 text-center">
+                    <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
+                      Entendido
+                    </b-button>
+                  </div>
+                </template>
+              </b-modal>
             </div>
-
-            <div class="col-md-12 mt-3 text-center">
-              <b-overlay 
-                  :show="loadingConfirmar" rounded opacity="0.6"
-                  spinner-variant="primary" class="d-inline-block ml-4"
-                >
-                  <b-button :disabled="loadingConfirmar" variant="success" class="btn-descartar" pill v-on:click="descartar_reporte" size="lg" v-if="id>0">
-                    Descartar cambios <span class="icon icon-cross"></span>
-                  </b-button>
-                  <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="update_reporte" size="lg" v-if="id>0">
-                    Guardar Cambios <span class="icon icon-checkmark"></span>
-                  </b-button>
-
-                  <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="confirmar_reporte" size="lg" v-if="id==null">
-                    Confirmar reporte <span class="icon icon-checkmark"></span>
-                  </b-button>
-              </b-overlay>              
-            </div>
-
-            <b-modal id="modal-scoped" centered>
-              <template>
-                <div class="col-12 text-center">
-                  <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
-                  <h3><b>{{modal_title}}</b></h3>
-                  <p>{{modal_msg}}</p>
-                </div>
-              </template>
-              
-              <template #modal-footer="{ ok }" class="text-center">
-                <div class="col-12 text-center">
-                  <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
-                    Entendido
-                  </b-button>
-                </div>
-              </template>
-            </b-modal>
+          <!-- .row -->
           </div>
-        <!-- .row -->
+        <!-- .layout-content -->
         </div>
-      <!-- .layout-content -->
-      </div>
+      </b-overlay>
     </div>
   </div>  
   <!-- #page-request -->
@@ -390,6 +401,8 @@ export default {
     return {
       id: (this.$route.params.id == undefined)? null : this.$route.params.id,
       fecha: (this.$route.params.fecha == undefined)? null : this.$route.params.fecha,
+      pdv: (this.$route.params.pdv == undefined)? null : this.$route.params.pdv,
+      bodegaSelected: (this.$route.params.pdv == undefined)? null : this.$route.params.pdv,
       puntoVentaError: {
         id: null,
         punto_venta: null,
@@ -405,7 +418,6 @@ export default {
       runtime: null,
 
       validated:false,
-      bodegaSelected: null,
       keyAlert : false,
       nombreBodega: '',
 
@@ -512,10 +524,65 @@ export default {
             headerClass: "text-right",
           },
           {
-            label: "Cargo",
+            label: "Cargo Original",
+            field: "position.name",
+            align: "left",
+            headerClass: "text-left",
+          },
+          {
+            label: "Cargo Reemplazo",
             field: "position.name",
             align: "left",
             component: EditField, 
+            headerClass: "text-left",
+          },
+          {
+            label: "Punto de venta",
+            field: "site.name",
+            align: "left",
+            headerClass: "text-left",
+          },
+          {
+            label: "Propina",
+            field: "close_value",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
+            }
+          }
+        ],
+        rows: [],      
+      },
+
+      // Datatable rotativos
+      datatableRotativos: {
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          {
+            label: "Nombres y apellidos",
+            field: "name",
+            align: "right",
+            component: EditFieldDelete, 
+            headerClass: "text-right",
+          },
+          {
+            label: "Cédula",
+            field: "cc",
+            align: "right",
+            headerClass: "text-right",
+          },
+          {
+            label: "Cargo",
+            field: "position.name",
+            align: "left",
             headerClass: "text-left",
           },
           {
@@ -525,13 +592,14 @@ export default {
             headerClass: "text-left",
             representedAs: function (row){
               //row = row.pro_collaborators_point_sale;
-              if(row.is_direct == undefined){
+              console.log(row);
+              if(row.type_contract_id == undefined){
                 return '';
               }else{
-                if(row.is_direct==null){
+                if(row.type_contract_id==null){
                   return '';
                 }else{
-                  return (row.is_direct==1)?'Directo':'Tercerizado';
+                  return (row.type_contract_id==5)?'Directo':'Tercerizado';
                 }
               }
             }
@@ -621,7 +689,10 @@ export default {
 
       a.name = nombre;
       a.type = 1;
-      a.position == null ? {id:"",name:""} : a.position.name = cargo;
+      a.position == null ? {id:null,name:""} : a.position.name = cargo;
+
+      a.nuevoCargoId = a.position.id;
+      a.nuevoCargoName = a.position.name;
       if(this.novedades.length == 0){
         this.novedades.push(a);
       }else{
@@ -632,6 +703,7 @@ export default {
         }
       }
       
+      console.log(a);
     },
 
     colaboradorSeleccionadoRotativo:function(a){
@@ -666,6 +738,9 @@ export default {
   beforeMount(){
     if(this.user.core_role_code == 'supervisor-bodegas'){
       this.actLoadBodegas();
+      if(this.bodegaSelected != null){
+        this.obtenerData();
+      }
     }else{
       this.obtenerData();
       
@@ -695,14 +770,14 @@ export default {
         "bodegas",
         "puntoVenta",
         "loadingAutocomplete",
-        "loadingConfirmar"
-        //"bodegaSelected"
+        "loadingConfirmar",
+        "lastDateTipshiftReport"
       ]
     ),
     ...mapGetters('modTipshiftReport',[
       "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", 
       "getLoading", "getNovedades", "getRotativos", "getTotalNovedades", 
-      "getTotalRotativos"
+      "getTotalRotativos", "getCharges"
     ]),
 
     /*...mapMutations("modTipshiftReport",[
@@ -770,6 +845,7 @@ export default {
       bodega = this.bodegas.find(bodega => bodega.id == e);
       this.nombreBodega = bodega != null ? bodega.name : '';
       if(this.bodegaSelected != null){
+        console.log('obtenerData');
         this.obtenerData();
       }
     },
@@ -842,12 +918,14 @@ export default {
           punto_venta_id: this.tipshift[0].pro_point_sale_id,
           pro_close_point_sale_id: parseInt(this.id),
           colaboradores: turnos_seleccionado,
-          novedadesNomina: novedades
+          novedadesNomina: novedades,
+          date: this.lastDateTipshiftReport
       };
 
       this.actUpdateTurnosNovedades(data).then((response) =>{
         this.error.flag = false;
         this.response = response;
+        console.log('actUpdateTurnosNovedades');
         if(!response.error){
           this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
           this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
@@ -856,15 +934,21 @@ export default {
         }else if(response.error){
           this.error.flag = true;
           if(response.key == 0){
-            this.modal_title = response.message;
-            this.modal_msg = ""
+            this.modal_title = "¡Error actualizando los turnos!";
+            this.modal_msg = response.message
             this.modal_class = "icon icon-deny text-danger"
+
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response.message;
+
+            this.$bvModal.show('modal-scoped');
           }else if(response.key == 1){
             this.keyAlert = true;
             this.puntoVentaError = response.collaborator;
             this.msgAlertColaborador = response.collaborator.colaborador
 
-            this.modal_title = "¡Error guardando los turnos!"
+            this.modal_title = "¡Error actualizando los turnos!"
             this.modal_msg = "Actualmente " + this.msgAlertColaborador + " tiene un turno registrado en el punto de venta de " +
                               (this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'') + "Si crees que se requiere corrección, ponte en contacto con el Manager encargado.";
             this.modal_class = "icon icon-deny text-danger"
@@ -896,7 +980,7 @@ export default {
         type: 1,
         description:this.descripcion,
       };
-      let turnos_seleccionado = this.getAllSelected(true, false, null);
+      let turnos_seleccionado = this.getAllSelected(true, false, this.lastDateTipshiftReport);
       let novedades = this.getAllNovedades(configData, null);
       if(turnos_seleccionado.length == 0){
         this.modal_title = "¡Selecciona un turno!"
@@ -907,8 +991,11 @@ export default {
       data = {
           punto_venta_id: (this.tipshift[0].pro_point_sale_id != undefined)? this.tipshift[0].pro_point_sale_id: this.bodegaSelected,
           colaboradores: turnos_seleccionado,
-          novedadesNomina: novedades
+          novedadesNomina: novedades,
+          date: this.lastDateTipshiftReport
       };
+
+      console.log(data);
 
       this.actSaveTurnosNovedades(data).then((response) =>{
         this.error.flag = false;
@@ -958,7 +1045,7 @@ export default {
         this.modal_msg = ''
         this.modal_class = "icon icon-deny text-danger"
         this.$bvModal.show('modal-scoped');
-      });      
+      });
     },
 
     showModal(msj,flag) {
@@ -1880,21 +1967,6 @@ export default {
   }
 }
 
-.reloj-letras{
-  position: absolute;
-  top: 31%;
-  left: 10%;
-
-  /* Subtítulos */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 30px;
-  /* Neutral / White */
-  color: #FFFFFF;
-}
-
 .contenedor-quitar{
   width: 100%;
 }
@@ -1951,6 +2023,64 @@ export default {
   border:0px;
 }
   
+.reloj-letras{
+  position: absolute;
+  top: 31%;
+  left: 7%;
+
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  /* Neutral / White */
+  color: #FFFFFF;
+}
+
+.contenedor-reloj{
+  background: #EDF9F0;
+  border: 1px solid #DDDDDD;
+  box-sizing: border-box;
+  box-shadow: 0px 0px 6px rgba(110, 116, 134, 0.12);
+  border-radius: 8px;
+}
+
+.icono-calendar{
+  font-size: 50px;
+  color: #DADADA;
+}
+
+.titulo-reloj{
+  /* Ag / Menu */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 14px;
+  /* identical to box height, or 117% */
+
+  letter-spacing: 0.015em;
+
+  color: #000000;
+}
+
+.content-reloj{
+  /* Botón */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  /* identical to box height */
+
+  letter-spacing: 0.02em;
+
+  /* Neutral / Black */
+
+  color: #000000;
+
+}
 
 
   

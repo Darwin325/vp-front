@@ -14,7 +14,7 @@
           <div class="subtitle-row text-success"><span class="icon icon-checkmark mr-1"></span> Cargado</div>
         </div>
         <div class="col-md-4 text-right mt-2">
-          <b-button pill class="text-center" variant="outline-primary">
+          <b-button pill class="text-center" variant="outline-primary" @click="getReport">
             Ver archivo <span class="icon icon-eye"></span>
           </b-button>
         </div>  
@@ -84,6 +84,12 @@ export default {
       "actGetSelectAll",
       "actSelectRow"
     ]),
+
+    getReport(){
+      window.open('https://api-dev.virtualpartner.com.co/outsourcedexport/2021-12-01','_blank');
+      
+      
+    }
     
 
   },
