@@ -16,11 +16,11 @@
               </h2>
             </div>
             <div class="col-md-3">
-              <p class="title-4 mb-4 ml-4">
-                <!--<b-button pill class="text-center" size="lg" variant="outline-success" style="border:none">
-                Ver historial de ediciones <span class="icon icon-eye1"></span>
-                </b-button>-->
-              </p>
+              <div class="col-12 mb-4" style="padding-left: 0px;">
+                <button pill v-on:click="ver_historial" class="text-center text-ver-historial mt-2" variant="light" style="border:none; background:none;">
+                  Ver historial de ediciones <span class="icon icon-eye1 ml-2 mt-1"></span>
+                </button>
+              </div>
             </div>
             <div class="col-md-3">
                 <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
@@ -203,8 +203,40 @@
               Entendido
             </b-button>
           </div>
+
+
+
         </template>
       </b-modal>
+
+    <b-modal id="modal-historial" size="xl" centered>
+        <template>
+          <div class="col-12 text-center">
+            <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
+            <h3 v-if="historial.length > 0"><b>Historial del modificaciones realizadas</b></h3>
+            <h3 v-if="historial.length == 0"><b>No tiene historial</b></h3>
+          </div>
+          <div class="col-12">
+            <datatable
+              :columns="datatableHistorial.columns"
+              :data="this.historial"
+              class="table table-hover table-borderless rounded-circle"
+              v-if="historial.length > 0"
+            >
+            </datatable>
+          </div>
+        </template>
+        
+        <template #modal-footer="{ ok }" class="text-center">
+          <div class="col-12 text-center">
+            <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
+              Volver
+            </b-button>
+          </div>
+        </template>
+      </b-modal>
+
+
     </div>
   </div>
   
@@ -226,6 +258,9 @@ export default {
   },
   data() {
     return {
+      id: [],
+      fecha: this.$route.params.fecha,
+      pdv: this.$route.params.pdv,
       escenario:[],
       pagina: null,
       bodegaSelected: null,
@@ -236,6 +271,10 @@ export default {
       bodega_title: '',
       pdvSelected: {},
       escenarioM:null,
+       // Modal
+      modal_title: '',
+      modal_msg: '',
+      modal_class: 'icon icon-success text-success',
 
       // Listado de turnos
       datatable: {
@@ -283,6 +322,43 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+
+            // Datatable historial
+      datatableHistorial: {
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          { 
+            label: 'Usuario', 
+            align: "left",  
+            field: "usuario",
+            sortable: false,
+          },
+          {
+            label: "Tipo de modificación",
+            field: "accion",
+            align: "left",
+            representedAs: function (row){
+              return row.accion + ' - ' + row.colaborador;
+            }
+          },
+          {
+            label: "Origen",
+            field: "origen",
+            align: "left",
+          },
+          {
+            label: "Fecha y hora",
+            field: "fecha",
+            align: "right",
+          }
+        ],
+        rows: [],      
+      },
+      
     };
   },
 
@@ -291,23 +367,29 @@ export default {
       this.obtenerDatatable(pagina);
     }
   },
-
+   mounted() {
+    if (localStorage.user) {
+      this.id=this.user.core_role_id;
+      console.log('id', this.id);
+    }else alert();
+    
+  },
   beforeMount() {
-    // obtener pdv
-    this.getPdv();
+   
+    
   },
   computed: {    
     ...mapState("modCore", [
       "user", "userData"
     ]),
     ...mapState("modTipshiftPointSale", [
-      "turnos", "loadingH", "pointSaleIndex", "loadingSave"
+      "turnos", "loadingH", "pointSaleIndex", "loadingSave","historial"
     ]),
   }, 
   
   methods:{
     ...mapActions("modRequest", [
-      "actGetSettings",
+      "actGetSettings","actGetHistorial",
     ]),
 
     ...mapActions("modTipshiftPointSale",[
@@ -401,7 +483,7 @@ export default {
           });
         }
       })
-      .catch(err => {
+      .catch(err => { 
         // An error occurred
         console.log(err);
       });
@@ -413,7 +495,16 @@ export default {
       this.datatable.per_page = response.data.per_page;
       this.datatable.total = response.data.total;
     },
+    ver_historial(){
+      this.$bvModal.show('modal-historial');
+      // obtener el historial
+     //this.id = localStorage.user.id;
+     console.log("este es el Id: ",this.id);
 
+    this.actGetHistorial(this.id).then((res) =>{
+      console.log(res);
+    })
+    },
   }  
 };
 </script>
@@ -1012,4 +1103,28 @@ export default {
     background-color: #fff;
     opacity: 0.9;
   }
+  
+.text-ver-historial{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
+
+.text-ver-historial:hover{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
+
+  
 </style>

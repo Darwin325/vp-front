@@ -9,14 +9,14 @@
           <div class="loader-novelty"></div>
         </div>
         <div class="content-loader" v-if="loadingNoveltiesDetail">
-          <div class="loader-novelty"></div>
         </div>
         <div class="container">
           <div class="row">
             <div class="col-md-6">
             </div>
-            <div class="col-md-6 text-right">
-                <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
+            <div class="col-md-6 text-right ">
+                <!--b-button class="button1"  v-b-toggle.accordion-1 variant="light">
+          <div class="loader-novelty"></div>
                   <span class="when-opened">                            
                     Ver filtros
                     <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-up.svg">
@@ -25,17 +25,33 @@
                     Ocultar filtros
                     <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-down.svg">
                   </span>
-                </b-button>
+                </b-button-->
+                <button  
+                v-b-toggle.accordion-1 
+                class="button1"
+                @click="isActive = !isActive "
+                >
+                <span class="when-opened" >                            
+                    Filtro
+                    <img class="centerImg1 mt-1 pt-0 pl-0" src="@/assets/images/icons/filter_list_24px.svg">
+                  </span>
+                  <span class="when-closed">
+                    Filtro
+                    <img class="centerImg1 mt-1 pt-0 pl-0" src="@/assets/images/icons/filter_list_24px.svg">
+                  </span>
+                
+                </button>
             </div>
           </div>
           <div class="row">
-            <div class="col-md-12">
+            <div class="col-md-12 ">
               <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
-                <b-card-body class="card bg-light mb-3">
+                <!--b-card-body class="card bg-light mb-3"-->
+                <b-card-body class=" mt-3 mb-3 filter">
                 <div class="row">
-                  <div class="col-md-4">
-                    <h5 class="td1 ml-4">Estado de novedad</h5>
-                    <b-form-checkbox
+                  <div class="col-md-3">
+                    <span class="span-filter mt-4 mb-4 ml-4">Estado de novedad</span>
+                    <!--b-form-checkbox
                       id="checkbox-1"
                       class="ml-4"
                       v-model="status"
@@ -44,8 +60,47 @@
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     Pendiente
-                    </b-form-checkbox>
-                    <b-form-checkbox
+                    </b-form-checkbox-->
+                    <div style="display:flex;">
+        <input 
+        type="checkbox" 
+        id="checkbox-1"
+        value="1"
+       v-model="status" 
+       class="input-checkbox"
+      @click="selected_checkbox1()"
+      @change="getFilterDp"/>
+        <label for="checkbox-1" >
+        <div  class="pendiente">
+        <img class="" src="@/assets/images/icons/circle-clock2.svg">
+        <span  class="span-check">Pendiente</span>
+        </div> 
+        </label>
+           
+      </div>
+      
+      <div style="display:flex;">
+        <input 
+        type="checkbox" 
+        id="checkbox-2"
+        value="2" 
+        v-model="status"
+         class="input-checkbox"
+         @click="selected_checkbox2()"
+         @change="getFilterDp"/>
+                
+          <label for="checkbox-2" >
+         <div  class="cerrado">
+          
+           <img class="" src="@/assets/images/icons/circle-check2.svg">
+           <span  class="span-check">Cerrado</span>
+           </div> 
+           </label>
+           
+      </div>
+    
+
+                    <!--b-form-checkbox
                       id="checkbox-2"
                       class="ml-4"
                       v-model="status"
@@ -54,8 +109,8 @@
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
                     Cerrado
-                    </b-form-checkbox>
-                    <b-form-checkbox
+                    </b-form-checkbox-->
+                    <!--b-form-checkbox
                       id="checkbox-3"
                       class="ml-4"
                       v-model="status"
@@ -64,24 +119,26 @@
                     >
                     <span class="icon icon-cancel-circle mt-1 mr-1"> </span>
                     Rechazado
-                    </b-form-checkbox>
+                    </b-form-checkbox-->
                   </div>
                   <div class="col-md-5">
-                    <h5 class="td1">Buscar</h5>
+                    <span class="span-filter">Punto de venta</span>
                     <input 
                       type="search" 
                       aria-label="Aún no has buscado ningún punto de venta" 
                       autocomplete="off" 
-                      class="form-control"
+                      class="input-buscar"
                       v-model="pro_point_sale_id"
+                      placeholder="Buscar un punto de venta o nombre"
+                      @keyup="getFilterDp"
                     >
                   </div>
-                  <div class="col-md-3">
+                  <!--div class="col-md-3">
                     <b-button  @click="getFilterDp" class="text-center mb-4 mt-4" size="lg" variant="success">
                       Aplicar filtro
                     </b-button>
                     <br>
-                  </div>
+                  </div-->
                 </div>
                 </b-card-body>
               </b-collapse>
@@ -219,12 +276,14 @@ export default {
   },
   data() {
     return {
+      isActive: false,
       employeeSearch: "",
       selectedEmployees: [],
       descripcion : '',
-      status: null,
+      status: [],
       pro_point_sale_id: null,
       filter: null,
+      checkedNames: [],
       novedad_selected: {
         status:null
       },
@@ -482,6 +541,19 @@ export default {
       });
     },
 
+    selected_checkbox1(){
+       let Checkbox2 = document.getElementById('checkbox-2');
+       Checkbox2.checked = false;
+       this.status[0]=1;
+    },
+    selected_checkbox2(){
+       let Checkbox1 = document.getElementById('checkbox-1');
+       Checkbox1.checked = false;
+       this.status[0]=2;
+    },
+     
+
+
   }  
 };
 </script>
@@ -489,6 +561,20 @@ export default {
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-shift {
+  .filter{
+        border: solid rgb(207, 207, 207) 1px;
+        border-radius: 10px;
+        background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+        background-repeat: no-repeat;
+        background-position: right bottom;
+        background-size: 12%;
+        width: 100%;
+        Height: 159px;
+        h3{
+            font-weight: 600;
+            color:#1C6776;
+        }
+    }
   .title-3 {
         font-size: 24px;
         font-weight: bold;
@@ -512,8 +598,10 @@ export default {
         }
       }
     }
-    .form-request {         
-      .button1 {
+    .form-request {      
+          
+         
+      /*.button1 {
         font-family: "Open Sans";
         background: #E9ECEE;
         color: #1C3A4E;
@@ -529,8 +617,9 @@ export default {
           background: darken(#cddce6, 5);
           border: none;
         }
-      }
+      }*/
       
+ 
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -1042,16 +1131,21 @@ export default {
 
   table {
     //border-collapse: collapse;
+    border-spacing: 0;
+    border-collapse: separate;
     border-radius: 8px !important;
+   
   }
 
   thead > tr{
-      flex-direction: column;
-      align-items: flex-start;
+
+
+      /*flex-direction: column;
+      align-items: flex-start;*/
       padding: 0px;
       /* Alert / Info Bg */
-      background: #EEF2FA;
-      flex: none;
+      //background: #EEF2FA;
+     
       order: 0;
       align-self: stretch;
       flex-grow: 0;
@@ -1065,6 +1159,9 @@ export default {
       line-height: 19px;
       /* Neutral / Black */
       color: #000000;
+
+
+
   }
 
   tbody > tr{
@@ -1470,7 +1567,7 @@ export default {
   }
 
   #detalle{
-    table {
+   /* table {
       //border-collapse: collapse;
       border-radius: 8px !important;
     }
@@ -1480,7 +1577,7 @@ export default {
         align-items: flex-start;
         padding: 0px;
         /* Alert / Info Bg */
-        background: #EEF2FA;
+      /*  background: #EEF2FA;
         flex: none;
         order: 0;
         align-self: stretch;
@@ -1488,24 +1585,24 @@ export default {
         margin: 0px 0px;
 
         /* Body Tablas - Párrafo mediano */
-        font-family: Open Sans;
+    /*    font-family: Open Sans;
         font-style: normal;
         font-weight: normal;
         font-size: 12px;
         line-height: 19px;
         /* Neutral / Black */
-        color: #000000;
+    /*    color: #000000;
     }
 
     tbody > tr{
       /* Body Tablas - Párrafo mediano */
-      font-family: Open Sans;
+    /*  font-family: Open Sans;
       font-style: normal;
       font-weight: normal;
       font-size: 10px;
       line-height: 19px;
       /* Neutral / Gray 1 */
-      color: #454545;
+ /*     color: #454545;
     }
 
     table > input {
@@ -1517,9 +1614,9 @@ export default {
 
     .selection-table{
       /* Neutral / Gray blue light */
-      background: #F5F5F5;
+ /*     background: #F5F5F5;
       border-radius: 8px;
-    }
+    }*/
   }
 
   .icon-circle-check {
@@ -1533,4 +1630,152 @@ export default {
   .icon-cancel-circle {
     color: #e4433d;
   }
+
+  .pendiente{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 4px 2px 4px;
+    background: #FFF4EC;
+    border-radius: 20px;
+    Width:128px;
+    Height: 23px;
+    margin-left: 18px;
+    
+  }
+  .cerrado{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 4px 2px 4px;
+    background: #EDF9F0;
+    border-radius: 20px;
+    Width:128px;
+    Height: 23px;
+    margin-left: 18px;
+    
+  }
+  .span-check{
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    color: #1C3A4E;
+    margin-left: 6px;
+   
+
+  }
+
+  .input-checkbox{
+    display: none;
+  }
+.input-checkbox+label{
+      margin-left:15px;
+      margin-top: 10px;
+ }
+
+  .input-checkbox + label:before
+{ 
+	content: "";
+	display:inline-block;  
+
+
+  width: 16px;
+height: 16px;
+
+border: 1px solid #AAAAAA;
+box-sizing: border-box;
+border-radius: 2px;
+
+	text-align:center;  
+	line-height:14px;
+	margin:3px 3px 0px 0px;
+	padding:0px; 
+	position:absolute;  
+	left:28px;
+  
+	}
+  
+	
+.input-checkbox:checked + label:before{ 
+	content: "\02713"; 
+	//font-size:10px;
+	background: #5D5FEF;
+border-radius: 2px;
+color: #fff;
+	}
+ 
+.input-checkbox:focus + label:before
+{box-shadow : 0px 0px 3px 1px #ccc;}
+
+.input-checkbox:hover + label:before
+{box-shadow: 0px 0px 4px #5D5FEF;}
+
+ .button1 {
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 7px 10px;
+margin-left: auto;
+margin-bottom: 10px;
+position: realtive;
+width: 92px;
+height: 40px;
+
+/* Neutral / White */
+
+background: #FFFFFF;
+/* Primary / 3 */
+color: #269887;
+border: 2px solid #269887;
+box-sizing: border-box;
+border-radius: 100px;
+
+&:hover,
+&:active,
+&:visited,
+&:link{
+          
+        background: rgba(38, 152, 135, 0.14);
+        border: 2px solid #269887;
+        color: #269887;
+
+        }
+      }
+.bn_active {
+          
+        background: rgba(38, 152, 135, 0.14);
+        border: 2px solid #269887;
+        color: #269887;
+
+        }
+.span-filter{
+font-family: Open Sans;
+font-style: normal;
+font-weight: 600;
+font-size: 14px;
+line-height: 19px;
+color: #1C6776;
+
+}
+.input-buscar{
+background: #FFFFFF;
+/* Neutral / Gray 2 */
+padding-left: 4px;
+border: 1px solid #AAAAAA;
+box-sizing: border-box;
+border-radius: 8px;
+display:block;
+margin-top:10px;
+Width:340px;
+Height:40px;
+&:active, &:hover {
+  outline: 0;
+  border: 1px solid #AAAAAA;
+  appearance: none;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+}
+}
 </style>
