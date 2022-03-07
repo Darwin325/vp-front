@@ -33,6 +33,7 @@ export default {
     countries: [],
     holidays: [],
     allSites: [],
+    historial: [],
   },
   getters: {     
   },
@@ -108,6 +109,10 @@ export default {
     },
     setAllSites: (state, allSites) => {
       state.allSites = allSites;
+    },
+    setHistory: (state, historial) => {
+      state.historial = [];
+      state.historial = historial;
     },
   },
   actions: {
@@ -567,5 +572,23 @@ export default {
           commit('setHolidays', response);
           return response;
       },
+
+    actGetHistorial: async ({
+      commit
+    }, data) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getReportHistory(data);
+        console.log('respuesta',response);
+        if (response.error) {
+            commit('setLoading', false);
+            return response.error;
+        }
+        else{
+          commit('setLoading', false);
+          commit('setHistory', response.data);
+        }
+        return response;
+    },
+
   },
 }

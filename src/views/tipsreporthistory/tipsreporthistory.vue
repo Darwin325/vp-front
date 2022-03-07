@@ -271,10 +271,16 @@ export default {
     },
     
     limpiar(){
-      this.escenario = [];
-      this.bodegaSelected = null;
-      this.pagina = 1;
+      //this.escenario = [];
+      //this.bodegaSelected = null;
+      //this.pagina = 1;
+      this.fechaIni=null,
+      this.fechaFin=null,
+      this.estado=null,
+      this.pagina= null,
       this.obtenerDatatable(this.pagina);
+
+      
     },
 
     getPdv(){
