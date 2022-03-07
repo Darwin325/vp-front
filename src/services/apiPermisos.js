@@ -174,6 +174,7 @@ const uri = {
   savePointsChargesBySupportBag: '/propinas/percentage-adjustment/update/charge/by-support-bag',
 
   getModificationHistory: '/propinas/percentage-adjustment/modification-history',
+  getUpdateHistory: '/propinas/percentage-adjustment/modification-history',
 
   // COMPONENTE DE PROPINAS
   getTipsGeneral: '/propinas/report/reportGeneralTips',
@@ -1519,6 +1520,17 @@ export default {
       params += 'page=' + page.page + '&';
     }
     return await AxiosPermisos.get(uri.getModificationHistory + params, true, 'v2');
+  },
+  /**
+   * Consulta el historial de Ediciones
+  */
+
+  getUpdateHistory: async (page) => {
+    let params = '?'
+    if (page.page) {
+      params += 'page=' + page.page + '&';
+    }
+    return await AxiosPermisos.get(uri.getUpdateHistory + params, true, 'v2');
   },
 
   /**

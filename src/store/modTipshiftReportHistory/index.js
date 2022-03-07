@@ -115,6 +115,7 @@ export default {
     }, data) => {
         commit('setLoading', true);
         let response = await ApiPermisos.getReportHistory(data);
+        console.log('historial',response);
         if (response.error) {
             commit('setLoading', false);
             return response.error;

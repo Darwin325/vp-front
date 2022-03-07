@@ -251,6 +251,7 @@ export default {
 
   beforeMount() {
     // obtener pdv
+    this.pagina = 1;
     this.getPdv();
   },
   computed: {    
@@ -306,16 +307,15 @@ export default {
       this.fechaIni=null,
       this.fechaFin=null,
       this.estado=null,
-      this.pagina= null,
-      //this.pagina = 1;
-      this.obtenerDatatable(1);
+      this.pagina = 1;
+      this.obtenerDatatable(this.pagina);
     },
 
     getPdv(){
       // Obtener la cargar de la página
       //this.actGetIndex();
       // Obtener el listado de turnos
-      this.obtenerDatatable(1);
+      this.obtenerDatatable(this.pagina);
     },
 
     verRegistro(row){

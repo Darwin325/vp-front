@@ -42,7 +42,6 @@
                     <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-down.svg">
                   </span>
                 </b-button-->
-
                 <!--b-button pill class="text-center button-danger pl-4" size="lg" variant="outline-danger" style="border:none; width:169px;position:relative;top:50px;left:20px;" @click="limpiar()">
                       Quitar todos los filtros 
                     </b-button-->
@@ -105,23 +104,12 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                       v-model="status"
                       name="checkbox-3"
                       value="3"
-                     
                        @change="getFilterDp_status($event)"
-
-
-
-
                     >
                      <img class="leftImg1" src="@/assets/images/icons/rechazado.svg">
                   
-                    </b-form-checkbox>
-                  
-              
+                    </b-form-checkbox>              
                   </div>
-
-                  
-
-
                   <div class="col-md-4 ml-8">
                      
                     <span class="cta" style="color: #5D5FEF;">Punto de venta</span>
@@ -129,8 +117,6 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                     
                   </div>
                      <div class="col-md-5">
-
-                   
                     <div class="buscar-empleado mt-4 mb-4">
                       <div class=" input-group-prepend">
                         <span class="icon ">
@@ -150,25 +136,17 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                         @keypress="getFilterDp"
                       >
                     </div>
-                  
-
-                  
-                   
                   </div>
                   </div>
 <div class="col-3">
                    <img class="rightImg1" src="@/assets/images/onboarding/add_information.svg">
                   </div>
-                   
                   <!--div class="col-md-3">
                     <b-button  @click="getFilterDp" class="text-center mb-4 mt-4" size="lg" variant="success">
                       Aplicar filtro
                     </b-button>
                     <br>
                   </div-->
-               
-
-
                 </div>
                 </b-card-body>
               </b-collapse>
@@ -306,12 +284,14 @@ export default {
   },
   data() {
     return {
+      isActive: false,
       employeeSearch: "",
       selectedEmployees: [],
       descripcion : '',
-      status: null,
+      status: [],
       pro_point_sale_id: null,
       filter: null,
+      checkedNames: [],
       novedad_selected: {
         status:null
       },
@@ -580,6 +560,19 @@ getFilterDp_status(flag){
       });
     },
 
+    selected_checkbox1(){
+       let Checkbox2 = document.getElementById('checkbox-2');
+       Checkbox2.checked = false;
+       this.status[0]=1;
+    },
+    selected_checkbox2(){
+       let Checkbox1 = document.getElementById('checkbox-1');
+       Checkbox1.checked = false;
+       this.status[0]=2;
+    },
+     
+
+
   }  
 };
 </script>
@@ -587,6 +580,20 @@ getFilterDp_status(flag){
 <style lang="scss" scoped>
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-shift {
+  .filter{
+        border: solid rgb(207, 207, 207) 1px;
+        border-radius: 10px;
+        background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+        background-repeat: no-repeat;
+        background-position: right bottom;
+        background-size: 12%;
+        width: 100%;
+        Height: 159px;
+        h3{
+            font-weight: 600;
+            color:#1C6776;
+        }
+    }
   .title-3 {
         font-size: 24px;
         font-weight: bold;
@@ -610,8 +617,10 @@ getFilterDp_status(flag){
         }
       }
     }
-    .form-request {         
-      .button1 {
+    .form-request {      
+          
+         
+      /*.button1 {
         font-family: "Open Sans";
         background: #E9ECEE;
         color: #1C3A4E;
@@ -627,8 +636,9 @@ getFilterDp_status(flag){
           background: darken(#cddce6, 5);
           border: none;
         }
-      }
+      }*/
       
+ 
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -1140,16 +1150,21 @@ getFilterDp_status(flag){
 
   table {
     //border-collapse: collapse;
+    border-spacing: 0;
+    border-collapse: separate;
     border-radius: 8px !important;
+   
   }
 
   thead > tr{
-      flex-direction: column;
-      align-items: flex-start;
+
+
+      /*flex-direction: column;
+      align-items: flex-start;*/
       padding: 0px;
       /* Alert / Info Bg */
-      background: #EEF2FA;
-      flex: none;
+      //background: #EEF2FA;
+     
       order: 0;
       align-self: stretch;
       flex-grow: 0;
@@ -1163,6 +1178,9 @@ getFilterDp_status(flag){
       line-height: 19px;
       /* Neutral / Black */
       color: #000000;
+
+
+
   }
 
   tbody > tr{
@@ -1576,7 +1594,7 @@ getFilterDp_status(flag){
   }
 
   #detalle{
-    table {
+   /* table {
       //border-collapse: collapse;
       border-radius: 8px !important;
     }
@@ -1586,7 +1604,7 @@ getFilterDp_status(flag){
         align-items: flex-start;
         padding: 0px;
         /* Alert / Info Bg */
-        background: #EEF2FA;
+      /*  background: #EEF2FA;
         flex: none;
         order: 0;
         align-self: stretch;
@@ -1594,24 +1612,24 @@ getFilterDp_status(flag){
         margin: 0px 0px;
 
         /* Body Tablas - Párrafo mediano */
-        font-family: Open Sans;
+    /*    font-family: Open Sans;
         font-style: normal;
         font-weight: normal;
         font-size: 12px;
         line-height: 19px;
         /* Neutral / Black */
-        color: #000000;
+    /*    color: #000000;
     }
 
     tbody > tr{
       /* Body Tablas - Párrafo mediano */
-      font-family: Open Sans;
+    /*  font-family: Open Sans;
       font-style: normal;
       font-weight: normal;
       font-size: 14px;
       line-height: 19px;
       /* Neutral / Gray 1 */
-      color: #454545;
+ /*     color: #454545;
     }
 
     table > input {
@@ -1623,9 +1641,9 @@ getFilterDp_status(flag){
 
     .selection-table{
       /* Neutral / Gray blue light */
-      background: #F5F5F5;
+ /*     background: #F5F5F5;
       border-radius: 8px;
-    }
+    }*/
   }
 
   .icon-circle-check {
@@ -1639,7 +1657,6 @@ getFilterDp_status(flag){
   .icon-cancel-circle {
     color: #e4433d;
   }
-
   
 .filtros-open{
 
