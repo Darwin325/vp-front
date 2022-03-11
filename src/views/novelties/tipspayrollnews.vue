@@ -1745,7 +1745,6 @@ border-radius: 22px !important;
     display: flex;
     align-items: center;
     justify-content: center;
-   
   }
 .input-group {
   width:50px !important;
