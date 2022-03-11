@@ -179,12 +179,14 @@ const uri = {
   // COMPONENTE DE PROPINAS
   getTipsGeneral: '/propinas/report/reportGeneralTips',
   getTipsLineDeal: '/propinas/report/tipsForLineDeal',
+  getTipsZone: '/propinas/report/tipsForZone',
   getTipsPointSale: '/propinas/report/tipsPointSale',
   getTipsDaily: '/propinas/report/tipsDaily',
 
   // DATATABLE 
   listPointSales: '/propinas/report/listPointSales',
   listPointSalesDaily: '/propinas/report/listTipsDaily',
+  listZoneSales: '/propinas/report/listZoneSales',
   listZones: '/propinas/report/getZones',
   getlineDeals: '/propinas/report/lineDeal',
 
@@ -1548,6 +1550,13 @@ export default {
   },
 
   /**
+   * Obtener las propinas por zonas
+  */
+   getTipsZone: async (data) => {
+    return await AxiosPermisos.post(uri.getTipsZone, true, data, 'v2');
+  },
+
+  /**
      * Obtener las propinas por punto de venta
     */
   getTipsPointSale: async (data) => {
@@ -1574,6 +1583,20 @@ export default {
       params += 'search=' + data.filter + '&';
     }
     return await AxiosPermisos.post(uri.listPointSales + '/' + pro_point_sale_id + params, true, data, 'v2');
+  },
+
+  /**
+     * Obtener las propinas POR ZONAS
+    */
+   getlistZoneSales: async (data, pro_point_sale_id) => {
+    let params = '?'
+    if (data.page) {
+      params += 'page=' + data.page + '&';
+    }
+    if (data.filter) {
+      params += 'search=' + data.filter + '&';
+    }
+    return await AxiosPermisos.post(uri.listZoneSales + '/' + pro_point_sale_id + params, true, data, 'v2');
   },
 
   /**

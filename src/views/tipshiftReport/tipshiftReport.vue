@@ -653,6 +653,13 @@ export default {
       
     },
 
+    limpiar(){
+      this.actSetNullNovedades();
+      this.actSetTableNovedades([]);
+      this.actSetTipshift([]);
+      this.actSetNovedades([]);
+    },
+
     // Obtener cambios en el buscador
     buscarNovedadRotativo: function(newVal) {
       clearTimeout(this.runtime);
@@ -747,10 +754,7 @@ export default {
     }
   },
   beforeDestroy (){
-    this.actSetNullNovedades();
-    this.actSetTableNovedades([]);
-    this.actSetTipshift([]);
-    this.actSetNovedades([]);
+    this.limpiar();
   },
   computed: {    
     ...mapState("modCore", ["user", "userData"]),
@@ -841,6 +845,7 @@ export default {
     ]),
 
     cargarBodega(e){
+      this.actSetNovedades([]);
       let bodega = null;
       bodega = this.bodegas.find(bodega => bodega.id == e);
       this.nombreBodega = bodega != null ? bodega.name : '';

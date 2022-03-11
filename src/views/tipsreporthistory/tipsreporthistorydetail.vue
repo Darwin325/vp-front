@@ -28,7 +28,7 @@
               <!--<div class="alert alert-dark alert-sm alert-info-custom" role="alert">
                 <h5><span class="icon icon-info text-primary mr-2"></span> Recuerda que tienes máximo 3 días hábiles para realizar la modificación de tu reporte.</h5>
               </div>-->
-              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.msgDiasHabiles">
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.msgDiasHabiles && this.colaboradores.length > 0">
                 <h5><span class="icon icon-info text-primary mr-2"></span> 
                 {{ (this.msgDiasHabiles > 0)? 
                 "Recuerda que tienes máximo "+this.msgDiasHabiles+" días hábiles para realizar la modificación de tu reporte." : 
@@ -36,7 +36,13 @@
                 }} 
                 </h5>
               </div>
-              <div class="card mb-4 card-personalizada">
+
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.colaboradores.length == 0">
+                <h5><span class="icon icon-info text-primary mr-2"></span>
+                No se ha realizado ningún reporte de turnos para este día.
+                </h5>
+              </div>
+              <div class="card mb-4 card-personalizada" v-if="this.colaboradores.length > 0">
                 <div class="card-header text-left card-header-left">
                   <span class="card-left-titulo">Reporte de turnos</span>
                 </div>
@@ -65,7 +71,7 @@
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" v-if="this.getNovedades.length > 0 || this.getRotativos.length > 0">
             <div class="col-md-12">
               <h4> Novedades reportadas:</h4>
               <b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
