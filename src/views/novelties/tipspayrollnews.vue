@@ -1638,8 +1638,8 @@ export default {
     padding: 2px 4px 2px 4px;
     background: #FFF4EC;
     border-radius: 20px;
-    Width:128px;
-    Height: 23px;
+    width:128px;
+    height: 23px;
     margin-left: 18px;
     
   }
