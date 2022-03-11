@@ -17,6 +17,9 @@ export default {
     listpointsales: {
       data: {}
     },
+    listzonesales: {
+      data: {}
+    },
     zones: [],
     listtipsdaily: {
       data: {}
@@ -62,6 +65,11 @@ export default {
     setListPointSales: (state, propinas) => {
       state.listpointsales = [];
       state.listpointsales = propinas;
+    },
+
+    setListZoneSales: (state, zonas) => {
+      state.listzonesales = [];
+      state.listzonesales = zonas;
     },
 
     setTipsConfig: (state, config) => {
@@ -144,6 +152,11 @@ export default {
             // Linea de negocio
             response = await ApiPermisos.getTipsLineDeal(data.data);
             break;
+            case 'getTipsZone':
+            // Zona
+            response = await ApiPermisos.getTipsZone(data.data);
+            break;
+            
           case 'getTipsPointSale':
               // Por punto de venta
               response = await ApiPermisos.getTipsPointSale(data.data);
@@ -176,6 +189,22 @@ export default {
         }else{
           commit('setLoading', false);
           commit('setListPointSales', response);
+        }
+        return response;
+    },
+
+     //Lista un datatable para las propinas de las ventas por zona
+     actGetZonasVenta: async ({
+      commit
+    },data) => {
+        commit('setLoading', true);
+        let response = {};
+        response = await ApiPermisos.getlistZoneSales(data.data, data.pro_point_sale_id);        
+        if (response.error) {
+            return response.error;
+        }else{
+          commit('setLoading', false);
+          commit('setListZoneSales', response);
         }
         return response;
     },
