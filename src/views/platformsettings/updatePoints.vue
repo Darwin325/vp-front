@@ -23,7 +23,7 @@
         <div v-if="!loading" class="col-md-4 col-sm-12">
             <p class="choose">Escoge alguna de estas opciones:</p>
             <div v-for="item in itemsLineDeal" :key="item.id" class="d-flex col-12 p-0">
-                <div class="item col-lg-12 col-sm-6" @click="pointsTable(item)">
+                <div class="item col-lg-12 col-sm-6" :class="{ item_actived: item_actived === item.id }" @click="pointsTable(item)">
                     <h3>{{item.type}}</h3>
                     <p v-if="item.name !== ''">{{item.name}}</p>
                 </div>
@@ -40,7 +40,7 @@
                   <p>Lista de Cargos por {{contentTableEmployees.name}}</p>
               </div>
               <div class="px-3 mb-5">
-              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
+              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo"  @keyup="finishTipyng()">
               </div>
               <p v-if="contentTableEmployees.charges.length == 0" class="choose ml-4">No hay cargos asignados a esta bolsa de apoyo</p>
               <div data-spy="scroll" class="info-container">
@@ -182,6 +182,7 @@ export default {
     components: { Pagination },
     data() {
         return {
+            item_actived: "false",
             arrow:true,
             type:{},
             modal:{},
@@ -201,6 +202,8 @@ export default {
                 perPage: 20,
                 columns: [],
                 rows: [],
+                filter: '',
+                page: 1,
             },
         }
     },
@@ -358,11 +361,12 @@ export default {
         this.checkScenarios = false
         this.checkSupportBags = false
         this.contentTableSB = []
+        this.item_actived = x.id;
         switch (x.type) {
             case 'Cargos':
                 this.type = {
                     name:'Cargo',
-                    id:1
+                    id:1                 
                 }
                 this.contentTableEmployees = {
                     name: x.name,
@@ -499,6 +503,33 @@ export default {
             }
         })
     },
+
+
+  finishTipyng(){
+      clearTimeout(this.runTime);
+      this.runTime = setTimeout(() => {
+        this.getFilterDp(1)
+      }, 1500);   
+    },
+   
+
+  getFilterDp(){
+
+      
+      if(this.datatable.filter !== ''){
+           this.checkCharges = false      
+           //alert(this.datatable.filter);
+        this.contentTableEmployees = {
+                    name:this.datatable.filter,
+                    charges:this.lineDealInfo.charges,
+                }
+                this.checkCharges = true
+        
+
+      }
+      }
+
+
     },
 }
 
@@ -538,7 +569,7 @@ export default {
             margin: 0;
         }
     }
-    .item:hover{
+    .item:hover, .item_actived{
         background: #2698870F;
         border-left: 4px solid #1C6776;
     }
