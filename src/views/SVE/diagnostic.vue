@@ -134,16 +134,16 @@
                         </b-tab>
                     </b-tabs>
             </div>
-            <div class="my-5">
+            <div v-if="completeDiagnostic.diagnosis.observations_diagnosis" class="my-5">
                 <h2>Observaciones del Diagnostico</h2>
                 <p>{{completeDiagnostic.diagnosis.observations_diagnosis}}</p>
             </div>
-            <div class="my-5">
+            <div v-if="completeDiagnostic.diagnosis.observations_investigation" class="my-5">
                 <h2>Observaciones de la investigación</h2>
                 <p>{{completeDiagnostic.diagnosis.observations_investigation}}</p>
             </div>
 
-            <div class="table-diagnostics">
+            <div class="table-diagnostics mt-5">
                 <h2>Incapacidades</h2>
                 <div class="p-3">
                     <b-table
@@ -395,7 +395,7 @@ export default {
             })
         },
         getAPTs(){
-            this.actGetListAPT(this.$route.params.id).then(() => {
+            this.actGetListAPT(this.employeeInfo.data.employee.id).then(() => {
                 this.tabIndex = 1
                 this.allAPTs.items = [];
                 this.allAPTs.fields = [
@@ -428,7 +428,7 @@ export default {
             })
         },
         getPCLs(){
-            this.actGetListPCL(this.$route.params.id).then(() => {
+            this.actGetListPCL(this.employeeInfo.data.employee.id).then(() => {
                 this.tabIndex = 2
                 this.allPCLs.items = [];
                 this.allPCLs.fields = [
@@ -549,7 +549,7 @@ export default {
                             end_date:x.end_date,
                             days:x.days,
                             type:x.type,
-                            origin:x.origin,
+                            origin:(!x.origin?'Inicial':'Prorroga'),
                             transmitter:x.transmitter,
                             certificate:status
                         })

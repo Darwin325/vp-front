@@ -6,7 +6,7 @@
       <div class="row-center">
           <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
             <b-tabs content-class="">
-                <b-tab title="Cómo Funciona" active class="cont-carousel">
+                <b-tab title="Cómo Funciona" active class="cont-carousel mt-5">
                   <b-carousel
                   id="carousel-1"
                   v-model="slide"
@@ -16,7 +16,7 @@
                   background="#fffff"
                   img-width="1024"
                   img-height="350"
-                  style="text-shadow: #00000;"
+                  style="text-shadow: #000000;"
                   @sliding-start="onSlideStart"
                   @sliding-end="onSlideEnd"              
                 >

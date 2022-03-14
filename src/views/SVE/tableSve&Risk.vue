@@ -1096,7 +1096,7 @@ export default {
                     answersTRUE++
                 }
             })
-            if(answersTRUE < 4){
+            if(answersTRUE > 4){
                 this.riskEvaluated = 'Alto Riesgo'
                 return
             }else if (answersTRUE >= 2){

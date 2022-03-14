@@ -980,11 +980,8 @@ export default {
    * Obtener lista de linea de Negocio
   */
   getLineDeals: async (page) => {
-    let params = ''
-    if (page == undefined) {
-      params = ''
-    } else if (page.page) {
-      params = 'list?'
+    let params = params = 'list?'
+    if (page.page) {
       params += 'page=' + page.page + '&';
     } else if (page.filter) {
       params = page.filter
@@ -1295,10 +1292,13 @@ export default {
    * 
    * Obtener Grupo de Cargos
   */
-  getGroupOfCharges: async (page) => {
+  getGroupOfCharges: async (data) => {
     let params = '?'
-    if (page.page) {
-      params += 'page=' + page.page + '&';
+    if (data.page) {
+      params += 'page=' + data.page + '&';
+    }
+    if (data.filter) {
+      params += 'search=' + data.filter + '&';
     }
     return await AxiosPermisos.get(uri.getGroupOfCharges + params, true, 'v2');
   },

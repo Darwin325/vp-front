@@ -112,7 +112,7 @@ export default {
           ];
           this.dataUser.occupational.forEach(x => {
               let date = {
-                  date:x.date,
+                  date:x.qualification_date,
                   id:x.id
               }
               let status = ''
@@ -153,7 +153,7 @@ export default {
           ];
           this.dataUser.regular.forEach(x => {
               let date = {
-                  date:x.date,
+                  date:x.qualification_date,
                   id:x.id
               }
               let status = ''

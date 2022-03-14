@@ -25,9 +25,18 @@
                                 select-mode='single'
                                 selectable
                                 >
-                                <template #cell(file)="row">
-                                        <div v-if="row.item.file" class="d-flex justify-content-between">
-                                            <a :href="serverPath + '/' + row.item.file" class="d-flex align-items-center" target="blanck">
+                                <template #cell(fileS)="row">
+                                        <div v-if="row.item.fileS" class="d-flex justify-content-between">
+                                            <a :href="serverPath + '/' + row.item.fileS" class="d-flex align-items-center" target="blanck">
+                                                Ver archivo Adjunto 
+                                                <span class="icon-eye ml-3 icon" style="font-size:13px;color:#2E5AAC"></span>
+                                            </a>
+                                        </div>
+                                        <p v-else>---</p>
+                                </template>
+                                <template #cell(fileApt)="row">
+                                        <div v-if="row.item.fileApt" class="d-flex justify-content-between">
+                                            <a :href="serverPath + '/' + row.item.fileApt" class="d-flex align-items-center" target="blanck">
                                                 Ver archivo Adjunto 
                                                 <span class="icon-eye ml-3 icon" style="font-size:13px;color:#2E5AAC"></span>
                                             </a>
@@ -334,8 +343,12 @@ export default {
                         label: 'Ente Responsable',
                     },
                     {
-                        key: 'file',
-                        label: 'Archivo'
+                        key: 'fileS',
+                        label: 'Archivo de Solicitud'
+                    },
+                    {
+                        key: 'fileApt',
+                        label: 'Archivo APT'
                     },
                     {
                         key: 'date',
@@ -355,7 +368,8 @@ export default {
                         }
                         this.allAPTs.items.push({
                             responsable:responsibleName,
-                            file:x.file,
+                            fileS:x.solicitation_file,
+                            fileApt:x.file,
                             date:calification
                         })
                 })
