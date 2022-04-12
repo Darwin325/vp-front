@@ -1,21 +1,18 @@
 <template>
-  <div id="page-tips-shift" class="d-flex">
+  <div id="page-tips-shifts" class="d-flex">
     <!--<MainBarMenuV2 />-->
     <div class="layout-content container-fluid">
-
       <!--<HeadingUser />-->
-      <div class="page-tips-shift py-3 tab-filtros">
+      <div class="page-tips-shifts py-3 tab-filtros">
         <div class="content-loader" v-if="loadingNovelties">
           <div class="loader-novelty"></div>
         </div>
-        <div class="content-loader" v-if="loadingNoveltiesDetail">
-        </div>
+        <div class="content-loader" v-if="loadingNoveltiesDetail"></div>
         <div class="container">
           <div class="row">
-            <div class="col-md-6">
-            </div>
-            <div class="col-md-6 text-right ">
-                <!--b-button class="button1"  v-b-toggle.accordion-1 variant="light">
+            <div class="col-md-6"></div>
+            <div class="col-md-6 text-right">
+              <!--b-button class="button1"  v-b-toggle.accordion-1 variant="light">
           <div class="loader-novelty"></div>
                   <span class="when-opened">                            
                     Ver filtros
@@ -26,32 +23,44 @@
                     <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-down.svg">
                   </span>
                 </b-button-->
-                <button  
-                v-b-toggle.accordion-1 
+              <button
+                v-b-toggle.accordion-1
                 class="button1"
-                @click="isActive = !isActive "
-                >
-                <span class="when-opened" >                            
-                    Filtro
-                    <img class="centerImg1 mt-1 pt-0 pl-0" src="@/assets/images/icons/filter_list_24px.svg">
-                  </span>
-                  <span class="when-closed">
-                    Filtro
-                    <img class="centerImg1 mt-1 pt-0 pl-0" src="@/assets/images/icons/filter_list_24px.svg">
-                  </span>
-                
-                </button>
+                @click="isActive = !isActive"
+              >
+                <span class="when-opened">
+                  Filtro
+                  <img
+                    class="centerImg1 mt-1 pt-0 pl-0"
+                    src="@/assets/images/icons/filter_list_24px.svg"
+                  />
+                </span>
+                <span class="when-closed">
+                  Filtro
+                  <img
+                    class="centerImg1 mt-1 pt-0 pl-0"
+                    src="@/assets/images/icons/filter_list_24px.svg"
+                  />
+                </span>
+              </button>
             </div>
           </div>
           <div class="row">
-            <div class="col-md-12 ">
-              <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
+            <div class="col-md-12">
+              <b-collapse
+                id="accordion-1"
+                accordion="my-accordion"
+                role="tabpanel"
+                align="left"
+              >
                 <!--b-card-body class="card bg-light mb-3"-->
-                <b-card-body class=" mt-3 mb-3 filter">
-                <div class="row">
-                  <div class="col-md-3">
-                    <span class="span-filter mt-4 mb-4 ml-4">Estado de novedad</span>
-                    <!--b-form-checkbox
+                <b-card-body class="mt-3 mb-3 filter">
+                  <div class="row">
+                    <div class="col-md-3">
+                      <span class="span-filter mt-4 mb-4 ml-4"
+                        >Estado de novedad</span
+                      >
+                      <!--b-form-checkbox
                       id="checkbox-1"
                       class="ml-4"
                       v-model="status"
@@ -61,85 +70,89 @@
                     <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
                     Pendiente
                     </b-form-checkbox-->
-                    <div style="display:flex;">
-        <input 
-        type="checkbox" 
-        id="checkbox-1"
-        value="1"
-       v-model="status" 
-       class="input-checkbox"
-      @click="selected_checkbox1()"
-      @change="getFilterDp"/>
-        <label for="checkbox-1" >
-        <div  class="pendiente">
-        <img class="" src="@/assets/images/icons/circle-clock2.svg">
-        <span  class="span-check">Pendiente</span>
-        </div> 
-        </label>
-           
-      </div>
-      
-      <div style="display:flex;">
-        <input 
-        type="checkbox" 
-        id="checkbox-2"
-        value="2" 
-        v-model="status"
-         class="input-checkbox"
-         @click="selected_checkbox2()"
-         @change="getFilterDp"/>
-                
-          <label for="checkbox-2" >
-         <div  class="cerrado">
-          
-           <img class="" src="@/assets/images/icons/circle-check2.svg">
-           <span  class="span-check">Cerrado</span>
-           </div> 
-           </label>
-           
-      </div>
-    
+                      <div style="display: flex">
+                        <input
+                          type="checkbox"
+                          id="checkbox-1"
+                          value="1"
+                          v-model="status"
+                          class="input-checkbox checkEstado"
+                          @click="selected_checkbox1()"
+                        />
+                        <label for="checkbox-1">
+                          <div class="pendiente">
+                            <img
+                              class=""
+                              src="@/assets/images/icons/circle-clock2.svg"
+                            />
+                            <span class="span-check">Pendiente</span>
+                          </div>
+                        </label>
+                      </div>
 
-                    <!--b-form-checkbox
-                      id="checkbox-2"
-                      class="ml-4"
-                      v-model="status"
-                      name="checkbox-2"
-                      value="2"
-                    >
-                    <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
-                    Cerrado
-                    </b-form-checkbox-->
-                    <!--b-form-checkbox
-                      id="checkbox-3"
-                      class="ml-4"
-                      v-model="status"
-                      name="checkbox-3"
-                      value="3"
-                    >
-                    <span class="icon icon-cancel-circle mt-1 mr-1"> </span>
-                    Rechazado
-                    </b-form-checkbox-->
+                      <div style="display: flex">
+                        <input
+                          type="checkbox"
+                          id="checkbox-2"
+                          value="2"
+                          v-model="status"
+                          class="input-checkbox checkEstado"
+                          @click="selected_checkbox2()"
+                        />
+
+                        <label for="checkbox-2">
+                          <div class="cerrado">
+                            <img
+                              class=""
+                              src="@/assets/images/icons/circle-check2.svg"
+                            />
+                            <span class="span-check">Cerrado</span>
+                          </div>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <span class="span-filter mt-4 mb-4 ml-4">Zona</span>
+                      <div>
+                        <div style="display: flex" v-for="zona in zonas" :key="zona.id">
+                          <input
+                            type="checkbox"
+                            :id="'checkZona' + zona.id"
+                            :value="zona.id"
+                            v-model="checkZonas"
+                            class="input-checkbox checkZonas"
+                            @click="selected_checkZona('checkZona' + zona.id, zona.id)"
+                          />
+                          <label :for="'checkZona' + zona.id">
+                            <div class="zona">
+                              <span class="span-check">{{zona.name}}</span>
+                            </div>
+                          </label>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="col-md-3">
+                      <span class="span-filter">Punto de venta</span>
+                      <input
+                        type="search"
+                        aria-label="Aún no has buscado ningún punto de venta"
+                        autocomplete="off"
+                        class="input-buscar"
+                        v-model="pro_point_sale_id"
+                        placeholder="Buscar un punto de venta o nombre"
+                      />
+                    </div>
+                    <div class="col-md-3">
+                      <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success" @click="getFilterDp()">
+                        Aplicar filtro
+                      </b-button>
+                      <br>
+                      <b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none" @click="limpiar()">
+                        Limpiar filtro <span class="icon icon-bin"></span>
+                      </b-button>
+                    </div>
                   </div>
-                  <div class="col-md-5">
-                    <span class="span-filter">Punto de venta</span>
-                    <input 
-                      type="search" 
-                      aria-label="Aún no has buscado ningún punto de venta" 
-                      autocomplete="off" 
-                      class="input-buscar"
-                      v-model="pro_point_sale_id"
-                      placeholder="Buscar un punto de venta o nombre"
-                      @keyup="getFilterDp"
-                    >
-                  </div>
-                  <!--div class="col-md-3">
-                    <b-button  @click="getFilterDp" class="text-center mb-4 mt-4" size="lg" variant="success">
-                      Aplicar filtro
-                    </b-button>
-                    <br>
-                  </div-->
-                </div>
                 </b-card-body>
               </b-collapse>
             </div>
@@ -155,111 +168,179 @@
                   class="table table-hover table-borderless rounded-circle"
                 >
                   <template scope="{ row, columns }">
-                    <tr :class="[(row.selected)?'selection-table':'']" @dblclick="selectRow(row)">
-                        <template>
-                            <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
-                        </template>
+                    <tr
+                      :class="[row.selected ? 'selection-table' : '']"
+                      @dblclick="selectRow(row)"
+                    >
+                      <template>
+                        <datatable-cell
+                          v-for="(column, j) in columns"
+                          :key="j"
+                          :column="column"
+                          :row="row"
+                          class="cell-border"
+                        ></datatable-cell>
+                      </template>
                     </tr>
                   </template>
                 </datatable>
-                <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                    <Pagination :data="novelties.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                <div
+                  class="
+                    col-12
+                    cont-pagination
+                    my-5
+                    d-flex
+                    justify-content-center
+                  "
+                >
+                  <Pagination
+                    :data="novelties.data"
+                    :limit="10"
+                    @pagination-change-page="getFilterDp"
+                  ></Pagination>
                 </div>
-
               </div>
             </div>
           </div>
-        <!-- .row -->
+          <!-- .row -->
 
-        <!-- modal -->
-        <b-modal id="modal-scoped" size="xl" centered>
-              <template>
-                <div v-if="this.novedad_selected != null" class="title-detail mb-4">Detalle de la Novedad ( {{ this.novedad_selected.pro_point_sale }} -  {{ this.novedad_selected.fecha }})</div>
-                
-                <div class="ml-4 mt-4 mb-1 mr-4 display compact">
-                  <datatable
-                    :columns="detalledatatable.columns"
-                    :data="this.detailnoveltiesDatatable"
-                    :per-page="detalledatatable.perPage"
-                    :page="detalledatatable.page"
-                    class="table table-hover table-borderless rounded-circle mt-4"
-                    id="detalle"
-                  >
-                    <template scope="{ row, columns }">
-                      <tr :class="[(row.selected)?'selection-table':'']" @click="selectRowDetail(row)">
-                          <template>
-                              <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
-                          </template>
-                      </tr>
-                    </template>
-                  </datatable>
+          <!-- modal -->
+          <b-modal id="modal-scoped" size="xl" centered>
+            <template>
+              <div
+                v-if="this.novedad_selected != null"
+                class="title-detail mb-4"
+              >
+                Detalle de la Novedad (
+                {{ this.novedad_selected.pro_point_sale }} -
+                {{ this.novedad_selected.fecha }})
+              </div>
+
+              <div class="ml-4 mt-4 mb-1 mr-4 display compact">
+                <datatable
+                  :columns="detalledatatable.columns"
+                  :data="this.detailnoveltiesDatatable"
+                  :per-page="detalledatatable.perPage"
+                  :page="detalledatatable.page"
+                  class="table table-hover table-borderless rounded-circle mt-4"
+                  id="detalle"
+                >
+                  <template scope="{ row, columns }">
+                    <tr
+                      :class="[row.selected ? 'selection-table' : '']"
+                      @click="selectRowDetail(row)"
+                    >
+                      <template>
+                        <datatable-cell
+                          v-for="(column, j) in columns"
+                          :key="j"
+                          :column="column"
+                          :row="row"
+                          class="cell-border"
+                        ></datatable-cell>
+                      </template>
+                    </tr>
+                  </template>
+                </datatable>
+              </div>
+              <div class="col-md-12 mt-2">
+                <div class="text-left ml-2 mr-4 text-novedad-descripcion">
+                  <b>Acerca de esta novedad</b>
                 </div>
-                <div class="col-md-12 mt-2">
-                  <div class="text-left ml-2 mr-4 text-novedad-descripcion">
-                    <b>Acerca de esta novedad</b>
-                  </div>
-                  <b-form-group
-                    label-for="textarea"
-                    class="mr-4 label-textarea"
-                  >
-                    <b-form-textarea
-                      id="textarea"
-                      v-model="descripcion"
-                      class="ml-4 textarea-novedad"
-                      rows="5"
-                      :disabled="(novedad_selected.status != 1) ? true: false"
-                    ></b-form-textarea>
-                  </b-form-group>
-                </div>
-              </template>
-              
-              <template #modal-footer="{ }" class="text-center">
-                <div class="col-12 text-center" v-if="novedad_selected.status == 1">
-                  <b-overlay 
-                    :show="loadingNoveltiesDetailModal" rounded opacity="0.6"
-                    spinner-variant="primary" class="d-inline-block mr-4"
-                  >
-                    <b-button pill class="text-center" :disabled="loadingNoveltiesDetailModal" size="lg" variant="success" @click="confirmar()">
-                      Confirmar novedad
-                    </b-button>
-                  </b-overlay>
+                <b-form-group label-for="textarea" class="mr-4 label-textarea">
+                  <b-form-textarea
+                    id="textarea"
+                    v-model="descripcion"
+                    class="ml-4 textarea-novedad"
+                    rows="5"
+                    :disabled="novedad_selected.status != 1 ? true : false"
+                  ></b-form-textarea>
+                </b-form-group>
+              </div>
+            </template>
 
-                  <b-overlay 
-                    :show="loadingNoveltiesDetailModal" rounded opacity="0.6"
-                    spinner-variant="primary" class="d-inline-block ml-4"
+            <template #modal-footer="{}" class="text-center">
+              <div
+                class="col-12 text-center"
+                v-if="novedad_selected.status == 1"
+              >
+                <b-overlay
+                  :show="loadingNoveltiesDetailModal"
+                  rounded
+                  opacity="0.6"
+                  spinner-variant="primary"
+                  class="d-inline-block mr-4"
+                >
+                  <b-button
+                    pill
+                    class="text-center"
+                    :disabled="loadingNoveltiesDetailModal"
+                    size="lg"
+                    variant="success"
+                    @click="confirmar()"
                   >
-                    <b-button pill class="text-center" :disabled="loadingNoveltiesDetailModal" size="lg" variant="outline-danger" @click="rechazar()">
-                      Rechazar novedad
-                    </b-button>
-                  </b-overlay>
-                </div>
-                <div></div>
-              </template>
-        </b-modal>
+                    Confirmar novedad
+                  </b-button>
+                </b-overlay>
 
-        <b-modal id="modal-confirm" size="ls" centered @hidden="resetnovedades">
-          <template>
-            <div class="col-12 text-center mb-4">
-              <h1 style="font-size:100px; color:#0C9E42"><span class="icon icon-checkmark"></span></h1>
-              <b v-if="success.message != ''">{{success.message}}</b>
-            </div>
-          </template>
-          
-          <template #modal-footer="{ }" class="text-center">
-            <div class="col-12 text-center">
-              <b-button pill class="text-center" size="lg" variant="success" @click="entendido()">
-                Entendido
-              </b-button>
-            </div>
-          </template>
-        </b-modal>
+                <b-overlay
+                  :show="loadingNoveltiesDetailModal"
+                  rounded
+                  opacity="0.6"
+                  spinner-variant="primary"
+                  class="d-inline-block ml-4"
+                >
+                  <b-button
+                    pill
+                    class="text-center"
+                    :disabled="loadingNoveltiesDetailModal"
+                    size="lg"
+                    variant="outline-danger"
+                    @click="rechazar()"
+                  >
+                    Rechazar novedad
+                  </b-button>
+                </b-overlay>
+              </div>
+              <div></div>
+            </template>
+          </b-modal>
 
+          <b-modal
+            id="modal-confirm"
+            size="ls"
+            centered
+            @hidden="resetnovedades"
+          >
+            <template>
+              <div class="col-12 text-center mb-4">
+                <h1 style="font-size: 100px; color: #0c9e42">
+                  <span class="icon icon-checkmark"></span>
+                </h1>
+                <b v-if="success.message != ''">{{ success.message }}</b>
+              </div>
+            </template>
+
+            <template #modal-footer="{}" class="text-center">
+              <div class="col-12 text-center">
+                <b-button
+                  pill
+                  class="text-center"
+                  size="lg"
+                  variant="success"
+                  @click="entendido()"
+                >
+                  Entendido
+                </b-button>
+              </div>
+            </template>
+          </b-modal>
         </div>
-      <!-- .layout-content -->
+        <!-- .layout-content -->
       </div>
     </div>
   </div>
-  
+
   <!-- #page-request -->
 </template>
 
@@ -272,25 +353,30 @@ import Pagination from "laravel-vue-pagination";
 export default {
   name: "tipspayrollnews",
   components: {
-    Pagination
+    Pagination,
   },
   data() {
     return {
+      zonas : [],
+      zona : {},
+      modelZona: null,
+      checkZonas: [],
       isActive: false,
       employeeSearch: "",
       selectedEmployees: [],
-      descripcion : '',
+      descripcion: "",
       status: [],
       pro_point_sale_id: null,
       filter: null,
       checkedNames: [],
       novedad_selected: {
-        status:null
+        status: null,
       },
       // Modal
-      modal_title: '¡Tu reporte se ha realizado exitosamente!',
-      modal_msg: 'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona',
-      modal_class: 'icon icon-success text-success',
+      modal_title: "¡Tu reporte se ha realizado exitosamente!",
+      modal_msg:
+        "No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona",
+      modal_class: "icon icon-success text-success",
 
       // Listado de novedades
       datatable: {
@@ -316,26 +402,26 @@ export default {
             label: "Nombre y Apellidos",
             field: "full_name",
             align: "left",
-            headerClass: "text-left"
+            headerClass: "text-left",
           },
           {
             label: "Tipo novedad",
             field: "tipo_novedad",
             align: "right",
-            headerClass: "text-right"
+            headerClass: "text-right",
           },
           {
             label: "Estado novedad",
             field: "status",
             align: "right",
             headerClass: "text-right",
-            component: EstadoNovedades
-          }
+            component: EstadoNovedades,
+          },
         ],
-        rows: [],      
+        rows: [],
       },
 
-      // detalle 
+      // detalle
       detalledatatable: {
         total: 18,
         filter: "",
@@ -347,46 +433,45 @@ export default {
             label: "Nombre y Apellidos",
             field: "full_name",
             align: "left",
-            headerClass: "text-left"
+            headerClass: "text-left",
           },
           {
             label: "Novedad",
             field: "tipo_novedad",
             align: "left",
-            headerClass: "text-left"
+            headerClass: "text-left",
           },
           {
             label: "PDV origen",
             field: "pdv_origen",
             align: "left",
-            headerClass: "text-left"
+            headerClass: "text-left",
           },
           {
             label: "PDV remplazo",
             field: "pdv_reemplazo",
             align: "left",
-            headerClass: "text-left"
+            headerClass: "text-left",
           },
           {
             label: "Cargo origen",
             field: "cargo_origen",
             align: "left",
-            headerClass: "text-left"
+            headerClass: "text-left",
           },
           {
             label: "Cargo reemplazo",
             field: "cargo_reemplazo",
             align: "left",
-            headerClass: "text-left"
-          }
-
+            headerClass: "text-left",
+          },
         ],
-        rows: [],      
+        rows: [],
       },
 
       selected: [], // Must be an array reference!
-      checked: null, 
-      text: '',
+      checked: null,
+      text: "",
       serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
@@ -401,186 +486,209 @@ export default {
     };
   },
 
-  watch: {
-    
-  },
+  watch: {},
 
   beforeMount() {
-    this.obtenerNovedades();
+    this.obtenerZonas();
+    this.obtenerNovedades();    
   },
-  computed: {    
-    ...mapState("modCore", [
-      "user", "userData"
-    ]),
-    ...mapState("modTipshiftReportHistory", [
-      "turnos", "loadingH"
-    ]),
-
-    ...mapState("modNovelties",[
-      "loadingNovelties", "novelties", "detailnovelties", 
-      "loadingNoveltiesDetail", "detailnoveltiesDatatable",
-      "loadingNoveltiesDetailModal"
-    ]),
-
-     ...mapGetters('modNovelties',[
-      "getAllDetailNoveltiesDatatable"
-    ]),
-  }, 
-  
-  methods:{
-    ...mapActions("modRequest", [
-      "actGetSettings",
+  computed: {
+    ...mapState("modCore", ["user", "userData"]),
+    ...mapState("modTipshiftReportHistory", ["turnos", "loadingH"]),
+    ...mapState("modPlatformSettings", ["zones"]),
+    ...mapState("modNovelties", [
+      "loadingNovelties",
+      "novelties",
+      "detailnovelties",
+      "loadingNoveltiesDetail",
+      "detailnoveltiesDatatable",
+      "loadingNoveltiesDetailModal",
     ]),
 
-    ...mapActions("modTipshiftReportHistory",[
-      "actGetTurnos"
+    ...mapGetters("modNovelties", ["getAllDetailNoveltiesDatatable"]),
+  },
+
+  methods: {
+    ...mapActions("modRequest", ["actGetSettings"]),
+
+    ...mapActions("modPlatformSettings", ['actGetZones']),
+
+    ...mapActions("modTipshiftReportHistory", ["actGetTurnos"]),
+
+    ...mapActions("modNovelties", [
+      "actGetNovelties",
+      "actGetDetailNovelties",
+      "toggleDetail",
+      "confirmNoveltie",
     ]),
 
-    ...mapActions("modNovelties",[
-      "actGetNovelties", "actGetDetailNovelties", "toggleDetail", "confirmNoveltie"
-    ]),
+    limpiar(){
+      // Estados
+      let check = document.getElementsByClassName('checkEstado');
+      check.forEach(element => {element.checked = false;});
+      this.status = [];
+      this.pro_point_sale_id = null;
+      this.checkZonas = [];
+      this.filter = null;
+    },
 
-    resetnovedades(){
+    resetnovedades() {
       this.obtenerNovedades();
     },
 
-    obtenerNovedades(){
+    obtenerZonas(){
+      let data = {
+          'page':1
+        };
+      this.actGetZones(data).then(() => {
+        this.zonas = this.zones.data.data;
+      });
+    },
+
+    obtenerNovedades() {
       // Obtener las novedades
       let dataNov = {
-        status : this.status,
-        pro_point_sale_id : this.pro_point_sale_id
+        status: this.status,
+        pro_point_sale_id: this.pro_point_sale_id,
       };
-      this.actGetNovelties(dataNov).then(() =>{
+      this.actGetNovelties(dataNov).then(() => {
         this.datatable.rows = this.novelties.data.data;
       });
     },
 
-    selectRow(row){
+    selectRow(row) {
       // Buscar contenido
       this.novedad_selected = row;
       let data = {
-        id_novedad : this.novedad_selected.id,
-        status : null
+        id_novedad: this.novedad_selected.id,
+        status: null,
       };
-      this.actGetDetailNovelties(data).then(() =>{
+      this.actGetDetailNovelties(data).then(() => {
         // Inicializar el campo de descripcion
         this.descripcion = this.detailnovelties.data.description;
         // Llenar la tabla
         this.detalledatatable.rows = this.detailnovelties.data;
 
-        this.$bvModal.show('modal-scoped');
+        this.$bvModal.show("modal-scoped");
       });
     },
 
-    selectRowDetail(row){
+    selectRowDetail(row) {
       // Seleccionar registro
-      this.toggleDetail(row).then(() =>{
-      });
-
+      this.toggleDetail(row).then(() => {});
     },
 
-    getFilterDp(page = 1){
+    getFilterDp(page = 1) {
       // Obtener las novedades
       let dataNov = {
-        status : this.status,
-        pro_point_sale_id : this.pro_point_sale_id,
+        status: this.status,
+        pro_point_sale_id: this.pro_point_sale_id,
         page: page,
-        filter: this.filter
+        zone: this.checkZonas,
+        filter: this.filter,
       };
-      this.actGetNovelties(dataNov).then(() =>{
+      this.actGetNovelties(dataNov).then(() => {
         this.datatable.rows = this.novelties.data.data;
       });
     },
 
-    getFilterDpDetail(page){
+    getFilterDpDetail(page) {
       // Buscar contenido
       let data = {
-        id_novedad : this.novedad_selected.id,
-        status : null,
+        id_novedad: this.novedad_selected.id,
+        status: null,
         page: page,
       };
-      this.actGetDetailNovelties(data).then(() =>{
+      this.actGetDetailNovelties(data).then(() => {
         // Inicializar el campo de descripcion
         this.descripcion = this.detailnovelties.data[0].description;
         // Llenar la tabla
         this.detalledatatable.rows = this.detailnovelties.data;
       });
-      this.$bvModal.show('modal-scoped');
+      this.$bvModal.show("modal-scoped");
     },
 
-    entendido(){
-      this.$bvModal.hide('modal-confirm');
+    entendido() {
+      this.$bvModal.hide("modal-confirm");
     },
 
-    confirmar(){
+    confirmar() {
       // CONFIRMAR DATOS
-      console.log(this.novedad_selected);
       let data = {
         id: this.novedad_selected.id,
-        status: 2
+        status: 2,
       };
-      this.confirmNoveltie(data).then((res) =>{
-        console.log(res.message);
-        this.$bvModal.hide('modal-scoped');
-        this.$bvModal.show('modal-confirm');
+      this.confirmNoveltie(data).then((res) => {
+        this.$bvModal.hide("modal-scoped");
+        this.$bvModal.show("modal-confirm");
         this.success.message = res.message;
       });
     },
 
-    rechazar(){
+    rechazar() {
       // CONFIRMAR DATOS
       let data = {
         id: this.novedad_selected.id,
-        status: 3
+        status: 3,
       };
-      this.confirmNoveltie(data).then((res) =>{
-        console.log(res.message);
-        this.$bvModal.hide('modal-scoped');
-        this.$bvModal.show('modal-confirm');
+      this.confirmNoveltie(data).then((res) => {
+        this.$bvModal.hide("modal-scoped");
+        this.$bvModal.show("modal-confirm");
         this.success.message = res.message;
       });
     },
 
-    selected_checkbox1(){
-       let Checkbox2 = document.getElementById('checkbox-2');
-       Checkbox2.checked = false;
-       this.status[0]=1;
+    selected_checkbox1() {
+      let Checkbox2 = document.getElementById("checkbox-2");
+      Checkbox2.checked = false;
+      this.status[0] = 1;
     },
-    selected_checkbox2(){
-       let Checkbox1 = document.getElementById('checkbox-1');
-       Checkbox1.checked = false;
-       this.status[0]=2;
+    selected_checkbox2() {
+      let Checkbox1 = document.getElementById("checkbox-1");
+      Checkbox1.checked = false;
+      this.status[0] = 2;
     },
-     
 
+    selected_checkZona(idname, id){
+      let check = document.getElementsByClassName('checkZonas');
+      this.checkZonas = [];
+      check.forEach(element => {
+        if(element.id != idname){
+          element.checked = false;
+        }else{
+          this.checkZonas[0] = id;
+        }
+      });
 
-  }  
+      console.log(this.checkZonas, id);
+    }
+  },
 };
 </script>
 
 <style lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-.page-tips-shift {
-  .filter{
-        border: solid rgb(207, 207, 207) 1px;
-        border-radius: 10px;
-        background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
-        background-repeat: no-repeat;
-        background-position: right bottom;
-        background-size: 12%;
-        width: 100%;
-        Height: 159px;
-        h3{
-            font-weight: 600;
-            color:#1C6776;
-        }
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans&display=swap");
+.page-tips-shifts {
+  .filter {
+    border: solid rgb(207, 207, 207) 1px;
+    border-radius: 10px;
+    //background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 12%;
+    width: 100%;
+    height: 159px;
+    h3 {
+      font-weight: 600;
+      //color: #1c6776;
     }
+  }
   .title-3 {
-        font-size: 24px;
-        font-weight: bold;
-        color: #1C3A4E;
-      }
-  .cont-request-text {    
+    font-size: 24px;
+    font-weight: bold;
+    color: #1c3a4e;
+  }
+  .cont-request-text {
     .cont-title {
       color: #1c3a4e;
       .title-1 {
@@ -598,9 +706,7 @@ export default {
         }
       }
     }
-    .form-request {      
-          
-         
+    .form-request {
       /*.button1 {
         font-family: "Open Sans";
         background: #E9ECEE;
@@ -618,8 +724,7 @@ export default {
           border: none;
         }
       }*/
-      
- 
+
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -629,14 +734,14 @@ export default {
         height: 42px;
         width: 220px;
         font-size: 14px;
-        text-align: center !important;  
+        text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
         &:hover {
           background: darken(#7a7c7e, 5);
         }
 
-        .button3{          
+        .button3 {
           border-radius: 50px;
           font-family: "Open Sans";
           color: #1c3a4e;
@@ -664,8 +769,8 @@ export default {
     font-size: 10px;
     line-height: 15px;
     color: #979494;
-    text-align: center !important;  
-  } 
+    text-align: center !important;
+  }
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -680,22 +785,22 @@ export default {
   }
 
   .button4 {
-    background: #99A6AF;
+    background: #99a6af;
     color: #ffffff;
     border-radius: 8px;
     height: 20px;
     font-size: 8px;
-    text-align: left !important;   
+    text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
     &:hover {
-      background: darken(#99A6AF, 5);
+      background: darken(#99a6af, 5);
     }
-  }   
+  }
   .collapsed > .when-opened,
-      :not(.collapsed) > .when-closed {
-          display: none;
-      }
+  :not(.collapsed) > .when-closed {
+    display: none;
+  }
 
   .centerImg2 {
     vertical-align: middle;
@@ -707,14 +812,13 @@ export default {
   .centerImg1 {
     width: 16px;
     height: 16px;
-    top: 100%; 
+    top: 100%;
     float: right;
   }
-  .mycheck 
-  { 
+  .mycheck {
     width: 1.3em;
     height: 1.3em;
-    
+
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
@@ -722,10 +826,10 @@ export default {
   }
 
   .mycheck:checked {
-    background-color: #1C3A4E;
+    background-color: #1c3a4e;
   }
 
-    /* The switch - the box around the slider */
+  /* The switch - the box around the slider */
   .switch {
     position: relative;
     display: inline-block;
@@ -749,8 +853,8 @@ export default {
     right: 0;
     bottom: 0;
     background-color: #ccc;
-    -webkit-transition: .4s;
-    transition: .4s;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
   }
 
   .slider:before {
@@ -761,16 +865,16 @@ export default {
     left: 4px;
     bottom: 4px;
     background-color: #242424;
-    -webkit-transition: .4s;
-    transition: .4s;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
   }
 
   input:checked + .slider {
-    background-color: #779B49;
+    background-color: #779b49;
   }
 
   input:focus + .slider {
-    box-shadow: 0 0 1px #779B49;
+    box-shadow: 0 0 1px #779b49;
   }
 
   input:checked + .slider:before {
@@ -806,13 +910,21 @@ export default {
   }
 
   @-webkit-keyframes spin {
-    0% { -webkit-transform: rotate(0deg); }
-    100% { -webkit-transform: rotate(360deg); }
+    0% {
+      -webkit-transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
   }
 
   @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
   }
 
   /* Add animation to "page content" */
@@ -821,17 +933,29 @@ export default {
     -webkit-animation-name: animatebottom;
     -webkit-animation-duration: 1s;
     animation-name: animatebottom;
-    animation-duration: 1s
+    animation-duration: 1s;
   }
 
   @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
-    to { bottom:0px; opacity:1 }
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0px;
+      opacity: 1;
+    }
   }
 
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
-    to{ bottom:0; opacity:1 }
+  @keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0;
+      opacity: 1;
+    }
   }
 
   #myDiv {
@@ -839,11 +963,11 @@ export default {
     text-align: center;
   }
 
-  .card-header{
+  .card-header {
     background-color: none !important;
   }
 
-  .chips{
+  .chips {
     /* Auto Layout */
     display: flex;
     flex-direction: row;
@@ -851,11 +975,11 @@ export default {
     padding: 4px;
     position: static;
     width: 61px;
-    left: calc(50% - 61px/2 - 127.5px);
+    left: calc(50% - 61px / 2 - 127.5px);
     top: 0%;
     bottom: 0%;
     /* Alert / Error Bg */
-    background: #FEEFEF;
+    background: #feefef;
     border-radius: 4px;
     /* Inside Auto Layout */
     flex: none;
@@ -864,29 +988,29 @@ export default {
     margin: 0px 16px;
   }
 
-  .iconClose{
+  .iconClose {
     /* Alert/Error */
-    color: #DA1414;
+    color: #da1414;
   }
 
-  .iconPendiente{
+  .iconPendiente {
     /* Alert/Error */
-    color: #E06100;
+    color: #e06100;
   }
 
-  .iconProceso{
+  .iconProceso {
     /* Alert/Error */
-    color: #2E5AAC;
+    color: #2e5aac;
     -webkit-animation: spin 2s linear infinite;
     animation: spin 2s linear infinite;
   }
 
-  .textClose{
+  .textClose {
     position: static;
     height: 16px;
     left: 22px;
     right: 4px;
-    top: calc(50% - 16px/2);
+    top: calc(50% - 16px / 2);
     /* Placeholder */
     font-family: Open Sans;
     font-style: italic;
@@ -896,17 +1020,17 @@ export default {
     display: flex;
     align-items: center;
     /* Alert/Error */
-    color: #DA1414;
+    color: #da1414;
   }
 
-  .card-header{
-    background: #EDF9F0;
+  .card-header {
+    background: #edf9f0;
     border-bottom: none;
   }
 
-  .card-header-left{
+  .card-header-left {
     /* Neutral / Gray blue light */
-    background: #F5F5F5;
+    background: #f5f5f5;
     /* Inside Auto Layout */
     flex: none;
     order: 0;
@@ -915,7 +1039,7 @@ export default {
     border-bottom: none;
   }
 
-  .card-header-text{
+  .card-header-text {
     /* Header Tablas */
     font-family: Open Sans;
     font-style: normal;
@@ -923,38 +1047,37 @@ export default {
     font-size: 16px;
     /* identical to box height */
     /* Alert/Succes */
-    color: #0C9E42;
+    color: #0c9e42;
   }
 
-  .card-personalizada{
+  .card-personalizada {
     flex-direction: column;
-    background: #FFFFFF;
+    background: #ffffff;
     /* Neutral / Gray 3 */
 
-    border: 1px solid #DDDDDD;
+    border: 1px solid #dddddd;
     box-sizing: border-box;
     /* leve */
     box-shadow: 0px 6px 24px rgb(110 116 134 / 12%);
     border-radius: 8px;
-
   }
-  .card-left{
+  .card-left {
     /* Auto Layout */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 0px 0px 16px;
     /* Neutral / White */
-    background: #FFFFFF;
+    background: #ffffff;
     /* Neutral / Gray 3 */
-    border: 1px solid #DDDDDD;
+    border: 1px solid #dddddd;
     box-sizing: border-box;
     /* up extra */
     box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
     border-radius: 8px;
   }
 
-  .card-text-name{
+  .card-text-name {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -978,11 +1101,11 @@ export default {
     overflow: hidden;
   }
 
-  .ancho-completo{
-    width: 100%
+  .ancho-completo {
+    width: 100%;
   }
 
-  .card-text-name-bodega{
+  .card-text-name-bodega {
     /* Body Tablas - Párrafo mediano */
     font-family: Poppins;
     font-style: normal;
@@ -1007,25 +1130,25 @@ export default {
     text-align: left;
   }
 
-  .text-proceso{
+  .text-proceso {
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
     font-size: 12px;
     line-height: 14px;
-    color: #1C3A4E;
+    color: #1c3a4e;
   }
 
-  .text-pendiente{
+  .text-pendiente {
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
     font-size: 12px;
     line-height: 14px;
-    color: #1C3A4E;
+    color: #1c3a4e;
   }
 
-  .chips-bodega-pendiente{
+  .chips-bodega-pendiente {
     /* Auto Layout */
     text-align: right;
     display: flex;
@@ -1033,12 +1156,12 @@ export default {
     align-items: center;
     padding: 4px;
     position: static;
-    left: calc(50% - 61px/2 - 127.5px);
+    left: calc(50% - 61px / 2 - 127.5px);
     top: 0%;
     bottom: 0%;
     width: 100px;
     /* Alert / Error Bg */
-    background: #FFF4EC;
+    background: #fff4ec;
     border-radius: 20px;
     /* Inside Auto Layout */
     flex: none;
@@ -1047,7 +1170,7 @@ export default {
     margin: 0px 16px;
   }
 
-  .chips-bodega-proceso{
+  .chips-bodega-proceso {
     /* Auto Layout */
     text-align: right;
     display: flex;
@@ -1055,12 +1178,12 @@ export default {
     align-items: center;
     padding: 4px;
     position: static;
-    left: calc(50% - 61px/2 - 127.5px);
+    left: calc(50% - 61px / 2 - 127.5px);
     top: 0%;
     bottom: 0%;
     width: 100px;
     /* Alert / Error Bg */
-    background: #EEF2FA;
+    background: #eef2fa;
     border-radius: 20px;
     /* Inside Auto Layout */
     flex: none;
@@ -1069,13 +1192,13 @@ export default {
     margin: 0px 16px;
   }
 
-  .card-body{
+  .card-body {
     padding-top: 10px;
     padding-left: 0px;
     padding-bottom: 10px;
   }
 
-  .card-text-cargo{
+  .card-text-cargo {
     /* Body Tablas - Párrafo mediano */
 
     font-family: Open Sans;
@@ -1090,7 +1213,6 @@ export default {
     /* Neutral / Gray 1 */
 
     color: #454545;
-
 
     /* Inside Auto Layout */
 
@@ -1106,19 +1228,19 @@ export default {
     overflow: hidden;
   }
 
-  .titulo-pagina{
+  .titulo-pagina {
     /* Subtítulos */
-      font-family: Poppins;
-      font-style: normal;
-      font-weight: 500;
-      font-size: 20px;
-      line-height: 30px;
-      /* identical to box height */
-      /* Primary / 1 */
-      color: #1C3A4E;
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+    /* identical to box height */
+    /* Primary / 1 */
+    color: #1c3a4e;
   }
 
-  .card-left-titulo{
+  .card-left-titulo {
     /* Header Tablas */
     font-family: Open Sans;
     font-style: normal;
@@ -1126,7 +1248,7 @@ export default {
     font-size: 16px;
     line-height: 22px;
     /* Primary / 1 */
-    color: #1C3A4E;
+    color: #1c3a4e;
   }
 
   table {
@@ -1134,37 +1256,31 @@ export default {
     border-spacing: 0;
     border-collapse: separate;
     border-radius: 8px !important;
-   
   }
 
-  thead > tr{
-
-
-      /*flex-direction: column;
+  thead > tr {
+    /*flex-direction: column;
       align-items: flex-start;*/
-      padding: 0px;
-      /* Alert / Info Bg */
-      //background: #EEF2FA;
-     
-      order: 0;
-      align-self: stretch;
-      flex-grow: 0;
-      margin: 0px 0px;
+    padding: 0px;
+    /* Alert / Info Bg */
+    //background: #EEF2FA;
 
-      /* Body Tablas - Párrafo mediano */
-      font-family: Open Sans;
-      font-style: normal;
-      font-weight: normal;
-      font-size: 14px;
-      line-height: 19px;
-      /* Neutral / Black */
-      color: #000000;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
 
-
-
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    /* Neutral / Black */
+    color: #000000;
   }
 
-  tbody > tr{
+  tbody > tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -1176,41 +1292,41 @@ export default {
   }
 
   table > input {
-    border: 1px solid #AAAAAA;
+    border: 1px solid #aaaaaa;
     box-sizing: border-box;
     border-radius: 2px;
     background: #269887;
   }
 
-  .selection-table{
+  .selection-table {
     /* Neutral / Gray blue light */
-    background: #F5F5F5;
+    background: #f5f5f5;
     border-radius: 8px;
   }
 
   .custom-control-input:checked ~ .custom-control-label::before {
-      color: #fff;
-      border-color: #269887;
-      background-color: #269887;
+    color: #fff;
+    border-color: #269887;
+    background-color: #269887;
   }
 
   .checkbox-blue:checked ~ .checkbox-blue::before {
-      color: #fff;
-      border-color: #269887;
-      background-color: #269887;
+    color: #fff;
+    border-color: #269887;
+    background-color: #269887;
   }
 
-  .btn{
+  /*.btn {
     background: #269887;
     border: transparent;
   }
 
-  .btn:hover{
-    background: #1C6776;
+  .btn:hover {
+    background: #1c6776;
     border: transparent;
-  }
+  }*/
 
-  .text-novedad-info{
+  .text-novedad-info {
     /* Body Semibold */
     font-family: Open Sans;
     font-style: normal;
@@ -1226,29 +1342,29 @@ export default {
   }
 
   // Tabla de reemplazos, rotativos, editar puntaje
-  .tabs-novedades{
-    .col-auto{
+  .tabs-novedades {
+    .col-auto {
       background-color: transparent;
     }
     ul {
       background-color: transparent;
     }
-    .nav-item{
+    .nav-item {
       background-color: transparent;
-      border-bottom: 1px solid #E9ECEE;
+      border-bottom: 1px solid #e9ecee;
       width: 180px;
-      a{
-        color:black;
+      a {
+        color: black;
       }
     }
 
-    .nav-pills{
+    .nav-pills {
       margin-left: 0px;
-      padding-left:0px;
+      padding-left: 0px;
       margin-top: 10px;
     }
 
-    .nav-link{
+    .nav-link {
       height: 80px;
       margin-left: 0px;
       padding-left: 0px;
@@ -1263,14 +1379,15 @@ export default {
       letter-spacing: 0.02em;
     }
 
-    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-        color: black;
-        background-color: white;
-        /* Neutral / Black */
-        color: #000000;
+    .nav-pills .nav-link.active,
+    .nav-pills .show > .nav-link {
+      color: black;
+      background-color: white;
+      /* Neutral / Black */
+      color: #000000;
     }
 
-    .page-tips-shift .tabs .nav-link {        
+    .page-tips-shift .tabs .nav-link {
       /* Botón */
       font-family: Poppins;
       font-style: normal;
@@ -1284,7 +1401,7 @@ export default {
       background-color: white;
     }
 
-    .tab-title-content{
+    .tab-title-content {
       height: 60px;
       padding-left: 5px;
       //border-left: 4px solid transparent;
@@ -1293,16 +1410,16 @@ export default {
       align-items: center;
     }
 
-    .nav-link.active > .tab-title-content{
+    .nav-link.active > .tab-title-content {
       border-left: 4px solid #269887;
     }
 
-    .tab-title-muted-ul{
+    .tab-title-muted-ul {
       margin: 0px;
       padding: 0px;
     }
 
-    .tab-title-muted{
+    .tab-title-muted {
       /* Body Semibold */
       font-family: Open Sans;
       font-style: normal;
@@ -1313,19 +1430,18 @@ export default {
       color: #269887;
     }
 
-    .tab-title-r{
+    .tab-title-r {
       color: #269887;
       //margin-top: 15px;
       vertical-align: middle;
     }
 
-    .tab-title-r-10{
+    .tab-title-r-10 {
       color: #269887;
       margin-top: 3px;
-      
     }
 
-    .card-header-novedad{
+    .card-header-novedad {
       /* Header Tablas */
       font-family: Open Sans;
       font-style: normal;
@@ -1334,10 +1450,10 @@ export default {
       line-height: 22px;
       /* identical to box height */
       color: #2f3d46;
-      background: #F5F5F5;
+      background: #f5f5f5;
     }
 
-    .text-novedad-descripcion{
+    .text-novedad-descripcion {
       /* Header Tablas */
       font-family: Open Sans;
       font-style: normal;
@@ -1348,7 +1464,7 @@ export default {
       color: #454545;
     }
 
-    .text-novedad-buscar{
+    .text-novedad-buscar {
       /* Body Tablas - Párrafo mediano */
       font-family: Open Sans;
       font-style: normal;
@@ -1360,214 +1476,211 @@ export default {
       /* Neutral / Gray 1 */
       color: #454545;
     }
-}
-
-.text-buscar{
-  background: #FFFFFF;
-  /* Neutral / Gray 3 */
-  border: 1px solid #DDDDDD;
-  box-sizing: border-box;
-  border-radius: 8px;
-
-  .input-group-prepend{
-    width: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
 
-  .icon-search1{
-    color: #DADADA;        
+  .text-buscar {
+    background: #ffffff;
+    /* Neutral / Gray 3 */
+    border: 1px solid #dddddd;
+    box-sizing: border-box;
+    border-radius: 8px;
+
+    .input-group-prepend {
+      width: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-search1 {
+      color: #dadada;
+    }
+
+    .icon-search1::before {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: center;
+    }
+    input {
+      height: 40px;
+      border: 0px;
+      margin-left: -10px;
+    }
+
+    ::placeholder {
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 14px;
+      color: #aaaaaa;
+    }
   }
 
-  .icon-search1::before{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    vertical-align: center;
-  }
-  input{
-    height: 40px;
-    border:0px;
-    margin-left: -10px;
+  .label-textarea {
+    margin-top: 0px;
   }
 
-  ::placeholder{
+  .label-textarea label {
+    width: 150px;
+    position: relative;
+    top: 20px;
+    left: 30px;
+    margin-top: 0px;
+    border-radius: 1px;
+    background: white;
     font-family: Open Sans;
     font-style: normal;
     font-weight: normal;
+    font-size: 12px;
+    line-height: 20px;
+    display: flex;
+    align-items: center;
+    /* Neutral / Gray 2 */
+    color: #aaaaaa;
+    text-align: left;
+  }
+
+  .textarea-novedad {
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
     font-size: 14px;
-    color: #AAAAAA;
-  }
-}
+    line-height: 19px;
+    color: #454545;
 
-.label-textarea{
-  margin-top:0px;
-}
+    background: #ffffff;
+    border: 1px solid #aaaaaa;
+    box-sizing: border-box;
+    border-radius: 8px;
+    width: 98%;
+    height: 92px;
+    margin-top: 10px;
+    padding-top: 10px;
+    scroll-behavior: auto;
 
-.label-textarea label{
-  width: 150px;
-  position: relative;
-  top: 20px; left: 30px;
-  margin-top: 0px;
-  border-radius: 1px;
-  background: white;
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 12px;
-  line-height: 20px;
-  display: flex;
-  align-items: center;
-  /* Neutral / Gray 2 */
-  color: #AAAAAA;
-  text-align: left;
-}
-
-.textarea-novedad{
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #454545;
-
-  background: #FFFFFF;
-  border: 1px solid #AAAAAA;
-  box-sizing: border-box;
-  border-radius: 8px;
-  width:98%;
-  height: 92px;
-  margin-top: 10px;
-  padding-top: 10px;
-  scroll-behavior: auto;
-
-  ::placeholder{
-    margin-top: 100px;
-  }
-}
-
-.reloj-letras{
-  position: absolute;
-  top: 31%;
-  left: 7%;
-
-  /* Subtítulos */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 30px;
-  /* Neutral / White */
-  color: #FFFFFF;
-}
-
-.contenedor-quitar{
-  width: 100%;
-}
-
-.ver-historial{
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  /* Primary / 3 */
-  color: #269887;
-}
-
-.btn-descartar{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
-
-.btn-descartar:hover{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
-
-.alert-custom-danger{
-/* Alert / Warning Bg */
-  background: #FFF4EC;
-  border-radius: 8px;
-  /* Body Tablas - Párrafo mediano */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 14px;
-  line-height: 19px;
-  /* Neutral / Black */
-  color: #000000;
-  border:0px;
-}
-  
-
-
-  
-}
-
-/* Center the loader */
-  .loader-novelty {
-    position: relative;
-    z-index: 1072;
-    left: 30%;
-    top: 30%;
-    z-index: 1;    
-    
-    margin: -75px 0 0 -75px;
-    border: 16px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 16px solid #3498db;
-    width: 120px;
-    height: 120px;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
+    ::placeholder {
+      margin-top: 100px;
+    }
   }
 
-  .content-loader{
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    z-index: 1071;
-    background-color: #fff;
-    opacity: 0.9;
-  }
+  .reloj-letras {
+    position: absolute;
+    top: 31%;
+    left: 7%;
 
-  .title-detail{
     /* Subtítulos */
     font-family: Poppins;
     font-style: normal;
     font-weight: 500;
     font-size: 20px;
     line-height: 30px;
-    /* identical to box height */
-
-    text-align: center;
-
-    /* Primary / 1 */
-
-    color: #1C3A4E;
+    /* Neutral / White */
+    color: #ffffff;
   }
 
-  #detalle{
-   /* table {
+  .contenedor-quitar {
+    width: 100%;
+  }
+
+  .ver-historial {
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    /* Primary / 3 */
+    color: #269887;
+  }
+
+  .btn-descartar {
+    /* Primary / 3 */
+    background: white;
+    border-radius: 100px;
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    color: #da1414;
+  }
+
+  .btn-descartar:hover {
+    /* Primary / 3 */
+    background: white;
+    border-radius: 100px;
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    color: #da1414;
+  }
+
+  .alert-custom-danger {
+    /* Alert / Warning Bg */
+    background: #fff4ec;
+    border-radius: 8px;
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    /* Neutral / Black */
+    color: #000000;
+    border: 0px;
+  }
+}
+
+/* Center the loader */
+.loader-novelty {
+  position: relative;
+  z-index: 1072;
+  left: 30%;
+  top: 30%;
+  z-index: 1;
+
+  margin: -75px 0 0 -75px;
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 16px solid #3498db;
+  width: 120px;
+  height: 120px;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
+
+.content-loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 1071;
+  background-color: #fff;
+  opacity: 0.9;
+}
+
+.title-detail {
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  /* identical to box height */
+
+  text-align: center;
+
+  /* Primary / 1 */
+
+  color: #1c3a4e;
+}
+
+#detalle {
+  /* table {
       //border-collapse: collapse;
       border-radius: 8px !important;
     }
@@ -1577,7 +1690,7 @@ export default {
         align-items: flex-start;
         padding: 0px;
         /* Alert / Info Bg */
-      /*  background: #EEF2FA;
+  /*  background: #EEF2FA;
         flex: none;
         order: 0;
         align-self: stretch;
@@ -1585,24 +1698,24 @@ export default {
         margin: 0px 0px;
 
         /* Body Tablas - Párrafo mediano */
-    /*    font-family: Open Sans;
+  /*    font-family: Open Sans;
         font-style: normal;
         font-weight: normal;
         font-size: 12px;
         line-height: 19px;
         /* Neutral / Black */
-    /*    color: #000000;
+  /*    color: #000000;
     }
 
     tbody > tr{
       /* Body Tablas - Párrafo mediano */
-    /*  font-family: Open Sans;
+  /*  font-family: Open Sans;
       font-style: normal;
       font-weight: normal;
       font-size: 14px;
       line-height: 19px;
       /* Neutral / Gray 1 */
- /*     color: #454545;
+  /*     color: #454545;
     }
 
     table > input {
@@ -1614,168 +1727,176 @@ export default {
 
     .selection-table{
       /* Neutral / Gray blue light */
- /*     background: #F5F5F5;
+  /*     background: #F5F5F5;
       border-radius: 8px;
     }*/
-  }
+}
 
-  .icon-circle-check {
-    color: #779b49;
-  }
+.icon-circle-check {
+  color: #779b49;
+}
 
-  .icon-circle-clock {
-    color: #e48d3d;
-  }
+.icon-circle-clock {
+  color: #e48d3d;
+}
 
-  .icon-cancel-circle {
-    color: #e4433d;
-  }
+.icon-cancel-circle {
+  color: #e4433d;
+}
 
-  .pendiente{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding: 2px 4px 2px 4px;
-    background: #FFF4EC;
-    border-radius: 20px;
-    width:128px;
-    height: 23px;
-    margin-left: 18px;
-    
-  }
-  .cerrado{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding: 2px 4px 2px 4px;
-    background: #EDF9F0;
-    border-radius: 20px;
-    Width:128px;
-    Height: 23px;
-    margin-left: 18px;
-    
-  }
-  .span-check{
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: normal;
-    font-size: 14px;
-    line-height: 19px;
-    color: #1C3A4E;
-    margin-left: 6px;
-   
+.zona {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 2px 4px 2px 4px;
+  //background: #fff4ec;
+  border-radius: 20px;
+  width: 128px;
+  height: 23px;
+  margin-left: 18px;
+}
 
-  }
+.pendiente {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 2px 4px 2px 4px;
+  background: #fff4ec;
+  border-radius: 20px;
+  width: 128px;
+  height: 23px;
+  margin-left: 18px;
+}
+.cerrado {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 2px 4px 2px 4px;
+  background: #edf9f0;
+  border-radius: 20px;
+  width: 128px;
+  height: 23px;
+  margin-left: 18px;
+}
+.span-check {
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 19px;
+  color: #1c3a4e;
+  margin-left: 6px;
+}
 
-  .input-checkbox{
-    display: none;
-  }
-.input-checkbox+label{
-      margin-left:15px;
-      margin-top: 10px;
- }
+.input-checkbox {
+  display: none;
+}
+.input-checkbox + label {
+  margin-left: 15px;
+  margin-top: 10px;
+}
 
-  .input-checkbox + label:before
-{ 
-	content: "";
-	display:inline-block;  
-
+.input-checkbox + label:before {
+  content: "";
+  display: inline-block;
 
   width: 16px;
-height: 16px;
+  height: 16px;
 
-border: 1px solid #AAAAAA;
-box-sizing: border-box;
-border-radius: 2px;
+  border: 1px solid #aaaaaa;
+  box-sizing: border-box;
+  border-radius: 2px;
 
-	text-align:center;  
-	line-height:14px;
-	margin:3px 3px 0px 0px;
-	padding:0px; 
-	position:absolute;  
-	left:28px;
-  
-	}
-  
-	
-.input-checkbox:checked + label:before{ 
-	content: "\02713"; 
-	//font-size:10px;
-	background: #5D5FEF;
-border-radius: 2px;
-color: #fff;
-	}
- 
-.input-checkbox:focus + label:before
-{box-shadow : 0px 0px 3px 1px #ccc;}
+  text-align: center;
+  line-height: 14px;
+  margin: 3px 3px 0px 0px;
+  padding: 0px;
+  position: absolute;
+  left: 28px;
+}
 
-.input-checkbox:hover + label:before
-{box-shadow: 0px 0px 4px #5D5FEF;}
+.input-checkbox:checked + label:before {
+  content: "\02713";
+  //font-size:10px;
+  background: #5d5fef;
+  border-radius: 2px;
+  color: #fff;
+}
 
- .button1 {
-display: flex;
-flex-direction: column;
-align-items: center;
-padding: 7px 10px;
-margin-left: auto;
-margin-bottom: 10px;
-position: realtive;
-width: 92px;
-height: 40px;
+.input-checkbox:focus + label:before {
+  box-shadow: 0px 0px 3px 1px #ccc;
+}
 
-/* Neutral / White */
+.input-checkbox:hover + label:before {
+  box-shadow: 0px 0px 4px #5d5fef;
+}
 
-background: #FFFFFF;
-/* Primary / 3 */
-color: #269887;
-border: 2px solid #269887;
-box-sizing: border-box;
-border-radius: 100px;
+.button1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 10px;
+  margin-left: auto;
+  margin-bottom: 10px;
+  position: realtive;
+  width: 92px;
+  height: 40px;
 
-&:hover,
-&:active,
-&:visited,
-&:link{
-          
-        background: rgba(38, 152, 135, 0.14);
-        border: 2px solid #269887;
-        color: #269887;
+  /* Neutral / White */
 
-        }
-      }
+  background: #ffffff;
+  /* Primary / 3 */
+  color: #269887;
+  border: 2px solid #269887;
+  box-sizing: border-box;
+  border-radius: 100px;
+
+  &:hover,
+  &:active,
+  &:visited,
+  &:link {
+    background: rgba(38, 152, 135, 0.14);
+    border: 2px solid #269887;
+    color: #269887;
+  }
+}
 .bn_active {
-          
-        background: rgba(38, 152, 135, 0.14);
-        border: 2px solid #269887;
-        color: #269887;
-
-        }
-.span-filter{
-font-family: Open Sans;
-font-style: normal;
-font-weight: 600;
-font-size: 14px;
-line-height: 19px;
-color: #1C6776;
-
+  background: rgba(38, 152, 135, 0.14);
+  border: 2px solid #269887;
+  color: #269887;
 }
-.input-buscar{
-background: #FFFFFF;
-/* Neutral / Gray 2 */
-padding-left: 4px;
-border: 1px solid #AAAAAA;
-box-sizing: border-box;
-border-radius: 8px;
-display:block;
-margin-top:10px;
-Width:340px;
-Height:40px;
-&:active, &:hover {
-  outline: 0;
-  border: 1px solid #AAAAAA;
-  appearance: none;
-  -moz-appearance: none;
-  -webkit-appearance: none;
+.span-filter {
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  //color: #1c6776;
 }
+.input-buscar {
+  background: #ffffff;
+  /* Neutral / Gray 2 */
+  padding-left: 4px;
+  border: 1px solid #aaaaaa;
+  box-sizing: border-box;
+  border-radius: 8px;
+  display: block;
+  margin-top: 10px;
+  width: 100%;
+  height: 40px;
+  &:active,
+  &:hover {
+    outline: 0;
+    border: 1px solid #aaaaaa;
+    appearance: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .btn-outline-danger:hover{
+    color: #fff !important;
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+  }
 }
 </style>
