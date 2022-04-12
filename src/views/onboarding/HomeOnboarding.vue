@@ -35,11 +35,18 @@
                   <div class="col-xs-12 col-lg-6 col-xl-6">
                     <h2 class="mb-5">{{data.title}}</h2>
                     <p class="p2" style="">{{data.text}}</p>
-                    <div v-if="index+1 == onboardingData.length && user.core_role_id != 6" class="mt-3 mt-md-5 mb-3" align="right">
-                      <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+
+                    <div v-if="data.link == null">
+                      <div v-if="index+1 == onboardingData.length && user.core_role_id != 6" class="mt-3 mt-md-5 mb-3" align="right">
+                        <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+                      </div>
+                      <div v-if="index+1 == onboardingData.length && user.core_role_id == 6" class="mt-3 mt-md-5 mb-3" align="right">
+                        <router-link to="/settle" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+                      </div>
                     </div>
-                    <div v-if="index+1 == onboardingData.length && user.core_role_id == 6" class="mt-3 mt-md-5 mb-3" align="right">
-                      <router-link to="/settle" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+
+                    <div v-if="data.link != null" class="mt-3 mt-md-5 mb-3" align="right">
+                      <router-link :to="{ path: data.link }" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
                     </div>
                   </div>
                 </div>

@@ -24,8 +24,20 @@
             </div>
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
-                <div class="col-md-6 offset-md-3">
-                  <!--<b-form-datepicker :disabled="mes!=null" locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>-->
+                <div class="col-md-6">
+                  <b-form-select
+                    v-model="pdvSelected"
+                    :options="selectPointSales"
+                  >
+                    <template #first>
+                      <b-form-select-option :value="null"
+                        >- Por favor seleccione el punto de venta
+                        -</b-form-select-option
+                      >
+                    </template>
+                  </b-form-select>
+                </div>
+                <div class="col-md-6">
                   <vue-monthly-picker
                     v-model="selectedMonth"
                     :max="this.$moment()"
@@ -33,13 +45,6 @@
                     alignment="center"
                   ></vue-monthly-picker>
                 </div>
-                <!--<div class="col-md-6">
-                  <b-form-select v-model="mes" :options="meses">
-                    <template #first>
-                      <b-form-select-option :value="null">- Por favor seleccione un mes -</b-form-select-option>
-                    </template>
-                  </b-form-select>
-                </div>-->
                 <div class="col-md-12">
                   <div class="ml-4 mt-2 mb-1 mr-1">
                     <datatable
@@ -118,6 +123,8 @@ export default {
   },
   data() {
     return {
+      pdvs: null,
+      pdvSelected: this.$route.params.id,
       selectedMonth: "",
       monthLabels: [
         "Ene",
@@ -225,10 +232,55 @@ export default {
     selectedMonth: function () {
       this.getFilterDp();
     },
+
+    pdvSelected: function (a) {
+      if (a != this.pdvSelected) {
+        this.$router.push({ path: "/reporttipsdaily/" + a });
+      }
+
+      // setear config component
+      let configTips = {
+        id: a,
+        name: "Punto de venta ",
+        title: "Ganancias del mes",
+        general: " ", // o fecha,
+        nameTitle: null,
+      };
+      this.actSetComponentePropinas(configTips);
+
+      // Obtener propinas por punto de venta
+      let data = {
+        data: {
+          pro_point_sale_id: a,
+        },
+        func: "getTipsPointSale",
+      };
+      this.actGetPropinasGeneral(data);
+      // Obtener listado datatable
+      let datalist = {
+        data: {
+          pro_zone_id:
+            this.$route.params.zona == undefined
+              ? this.selected
+              : this.$route.params.zona,
+          page: this.datatableDP.page,
+        },
+        pro_point_sale_id: this.pro_line_deal_id,
+      };
+      this.actGetPuntosVentaDaily(datalist).then(() => {
+        this.datatableDP.rows = this.listpointsales.data.data;
+      });
+      this.getFilterDp();
+    },
   },
 
   beforeMount() {
     this.selectedMonth = this.$moment();
+
+    //this.pdvSelected = this.$route.params.id;
+
+    // obtener los puntos de venta por linea de negocio
+    this.actGetListPuntosVenta(null);
 
     // Obtener listado datatable por punto de venta
     let datalist = {
@@ -318,6 +370,7 @@ export default {
       "zones",
       "listtipsdaily",
       "tipsConfig",
+      "selectPointSales",
     ]),
   },
 
@@ -335,6 +388,7 @@ export default {
       "actGetZonas",
       "actGetPuntosVentaDaily",
       "actSetComponentePropinas",
+      "actGetListPuntosVenta",
     ]),
 
     formatPrice(value) {
@@ -390,7 +444,13 @@ export default {
     selectRow(row) {
       clearTimeout(this.runTime);
       this.$router.push({
-        path: "/tipsreporthistory/" + row.id + "/" + row.date + '/' + this.$route.params.id,
+        path:
+          "/tipsreporthistory/" +
+          row.id +
+          "/" +
+          row.date +
+          "/" +
+          this.$route.params.id,
       });
     },
 
@@ -404,7 +464,9 @@ export default {
           pro_line_deal_id: this.$route.params.id,
           date: this.fechaIni,
           month: this.mes,
-          monthYear: this.selectedMonth.format("YYYY-MM-DD"),
+          monthYear: this.selectedMonth
+            ? this.selectedMonth.format("YYYY-MM-DD")
+            : null,
           page: page,
         },
         pro_point_sale_id: 1,

@@ -90,18 +90,20 @@ export default {
       return state.novedades.map(function(novedad) {
         if (date == null) {
           return {
+            id:novedad.id,
             type: novedad.type,
             description: data.description,
-            core_employee_id: novedad.id,
+            core_employee_id: (novedad.core_employees_id)? novedad.core_employees_id: novedad.core_employee_id,
             position_id: novedad.position_id,
             position_replacement_id: novedad.nuevoCargoId,
             status: novedad.status == undefined ? 1 : novedad.status,
           };
         } else {
           return {
+            id:novedad.id,
             type: novedad.type,
             description: data.description,
-            core_employee_id: novedad.id,
+            core_employee_id: (novedad.core_employees_id)? novedad.core_employees_id: novedad.core_employee_id,
             position_id: novedad.position_id,
             position_replacement_id: novedad.nuevoCargoId,
             date: date,

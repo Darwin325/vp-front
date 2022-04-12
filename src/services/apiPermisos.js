@@ -188,6 +188,7 @@ const uri = {
   listPointSalesDaily: '/propinas/report/listTipsDaily',
   listZoneSales: '/propinas/report/listZoneSales',
   listZones: '/propinas/report/getZones',
+  getPointSales: '/propinas/report/getPointSales',
   getlineDeals: '/propinas/report/lineDeal',
 
   listNovelties: '/propinas/novelty/index',
@@ -1214,6 +1215,14 @@ export default {
     */
   getPointSales: async (id) => {
     return await AxiosPermisos.get(uri.getPointsSales + '/' + id, true, 'v2');
+  },
+
+  /**
+     * 
+     * Obtener Punto de Venta por ID e
+    */
+   getPointSalesByLineDeal: async (id) => {
+    return await AxiosPermisos.get(uri.getPointSales + '/' + id, true, 'v2');
   },
 
   /**
