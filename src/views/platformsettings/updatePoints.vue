@@ -54,7 +54,7 @@
                         </b-button>
                         <b-collapse visible :id="category.name_category">
                                 <div v-for="charge in category.charges" :key="charge.id">
-                                    <div class="charge d-flex align-items-center justify-content-between" @click="openModals(charge)">
+                                    <div class="charge d-flex align-items-center justify-content-between" v-if="(datatable.filter !== '')?(charge.name.match(datatable.filter) ==  null)?false:true:true" @click="openModals(charge)">
                                         <p>{{charge.name}}</p> 
                                         <span v-if="charge.points == 0" class="icon-plus"></span>
                                         <div v-else class="d-flex align-items-center">

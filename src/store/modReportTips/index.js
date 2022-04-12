@@ -24,7 +24,8 @@ export default {
     listtipsdaily: {
       data: {}
     },
-    listLineDeals: {}
+    listLineDeals: {},
+    selectPointSales:[]
   },
   getters: {
     getAllPropinasGeneral: (state) =>{
@@ -62,9 +63,15 @@ export default {
     setLoadingTips: (state, loading) => {
       state.loadingTips = loading;
     },
+
     setListPointSales: (state, propinas) => {
       state.listpointsales = [];
       state.listpointsales = propinas;
+    },
+
+    setSelectPointSales: (state, pdvs) => {
+      state.selectPointSales = [];
+      state.selectPointSales = pdvs;
     },
 
     setListZoneSales: (state, zonas) => {
@@ -189,6 +196,22 @@ export default {
         }else{
           commit('setLoading', false);
           commit('setListPointSales', response);
+        }
+        return response;
+    },
+
+     // Obtiene una lista para el select de los puntos de ventas por zonas
+     actGetListPuntosVenta: async ({
+      commit
+    },id) => {
+        commit('setLoading', true);
+        let response = {};
+        response = await ApiPermisos.getPointSalesByLineDeal(id);        
+        if (response.error) {
+            return response.error;
+        }else{
+          commit('setLoading', false);
+          commit('setSelectPointSales', response);
         }
         return response;
     },

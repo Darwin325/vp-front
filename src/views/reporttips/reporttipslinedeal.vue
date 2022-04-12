@@ -151,6 +151,22 @@ export default {
   },
   data() {
     return {
+      selectedMonth: null,
+      selectedZone: null,
+      monthLabels: [
+        "Ene",
+        "Feb",
+        "Mar",
+        "Abr",
+        "May",
+        "Jun",
+        "Jul",
+        "Ago",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dic",
+      ],
       pro_line_deal_id: 1,
       searchTips: [],
       runtime: null,
@@ -221,7 +237,6 @@ export default {
             align: "right",
             headerClass: "text-right",
             representedAs: function (row) {
-              console.log(row, "representedAs");
               let val =
                 row.point_sale_suma == undefined
                   ? 0
@@ -240,12 +255,25 @@ export default {
   },
 
   watch: {
-    /*selected: function () {
-      this.getFilterDp();
-    },*/
+    selectedZone: function (a) {
+      if (this.$route.params.id == 3 && this.$route.params.zona == undefined) {
+        this.getFilterZones();
+      } else {
+        this.$router.push({path: "/reporttipslinedeal/" + this.$route.params.id + "/" + a,});
+        this.getFilterDp();
+      }
+    },
+
+    selectedMonth: function () {
+      if (this.$route.params.id == 3 && this.$route.params.zona == undefined) {
+        this.getFilterZones();
+      } else {
+        this.getFilterDp();
+      }
+    },
 
     filter: function (a) {
-      if(a==''){
+      if (a == "") {
         this.getFilterDp();
       }
     },
@@ -254,7 +282,6 @@ export default {
   beforeMount() {
     // Inicializar el tipo de linea de negocio
     this.pro_line_deal_id = this.$route.params.id;
-
     // Obtener listado datatable
     let datalist = {
       data: {
@@ -270,32 +297,12 @@ export default {
     // Validar si es bodega bbc para mostrar la tabla de las zonas.
     if (this.$route.params.id == 3) {
       if (this.$route.params.zona) {
+        this.selectedZone = this.$route.params.zona;
         this.actGetPuntosVenta(datalist).then(() => {
           this.datatableDP.rows = this.listpointsales.data.data;
         });
       } else {
-        this.actGetZonasVenta(datalist)
-          .then(() => {
-            this.datatableZona.rows = this.listzonesales.data.data;
-          })
-          .catch((response) => {
-            if (
-              this.demands.data.error != undefined &&
-              this.demands.data.error.trace.function == "unauthenticated"
-            ) {
-              this.setUser("");
-              localStorage.setItem("token", "");
-              this.showModal(
-                "Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar",
-                1
-              );
-            } else {
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message =
-                "No se pudo conectar al servicio: error: " + response;
-            }
-          });
+        this.getFilterZones();
       }
     } else {
       this.actGetPuntosVenta(datalist)
@@ -323,7 +330,7 @@ export default {
     }
 
     // OBTENER LA ZONAS EN EL CASO QUE SEAN BODEGAS
-    /*if (this.pro_line_deal_id == 3) {
+    if (this.pro_line_deal_id == 3 && this.$route.params.zona == null) {
       this.actGetZonas(this.pro_line_deal_id)
         .then(() => {
           // Dibujar contenido
@@ -346,7 +353,7 @@ export default {
               "No se pudo conectar al servicio: error: " + response;
           }
         });
-    }*/
+    }
 
     // setear config component
     let configTips = {
@@ -484,6 +491,7 @@ export default {
         general: " ", // o fecha,
         nameTitle: row.name,
       };
+      this.selectedZone = this.$route.params.zona;
       this.actSetComponentePropinas(configTips);
 
       // Obtener propinas por punto de venta
@@ -529,10 +537,12 @@ export default {
         nameTitle: row.name,
       };
       this.actSetComponentePropinas(configTips);
+      this.selectedZone = this.$route.params.zona;
       this.actualizarZona();
       this.$router.push({
         path: "/reporttipslinedeal/" + this.$route.params.id + "/" + row.id,
       });
+      this.selectedZone = this.$route.params.zona;
     },
 
     actualizarZona() {
@@ -578,8 +588,11 @@ export default {
       // Obtener listado datatable
       let datalist = {
         data: {
-          pro_zone_id: this.$route.params.zona,
+          pro_zone_id: this.$route.params.zona
+            ? this.$route.params.zona
+            : this.selectedZone,
           page: page,
+          month: this.selectedMonth,
           filter: this.filter,
         },
         pro_point_sale_id: this.pro_line_deal_id,
@@ -588,6 +601,47 @@ export default {
       this.actGetPuntosVenta(datalist)
         .then(() => {
           this.datatableDP.rows = this.listpointsales.data.data;
+        })
+        .catch((response) => {
+          if (
+            this.demands.data.error != undefined &&
+            this.demands.data.error.trace.function == "unauthenticated"
+          ) {
+            this.setUser("");
+            localStorage.setItem("token", "");
+            this.showModal(
+              "Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar",
+              1
+            );
+          } else {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message =
+              "No se pudo conectar al servicio: error: " + response;
+          }
+        });
+    },
+
+    getFilterZones(page = 1) {
+      // Inicializar el tipo de linea de negocio
+      this.pro_line_deal_id = this.$route.params.id;
+
+      // Obtener listado datatable
+      let datalist = {
+        data: {
+          pro_zone_id: this.$route.params.zona
+            ? this.$route.params.zona
+            : this.selectedZone,
+          page: page,
+          month: this.selectedMonth,
+          filter: this.filter,
+        },
+        pro_point_sale_id: this.pro_line_deal_id,
+      };
+
+      this.actGetZonasVenta(datalist)
+        .then(() => {
+          this.datatableZona.rows = this.listzonesales.data.data;
         })
         .catch((response) => {
           if (
