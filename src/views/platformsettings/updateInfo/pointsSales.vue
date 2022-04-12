@@ -55,6 +55,15 @@
             </div>
         </b-modal>
 
+        <b-modal id="modal-error" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
+                <p class="pt-5">{{msgError}}</p>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-error')">Entendido</button>
+            </div>
+        </b-modal>
+
         <!-- EDITAR/ELIMINAR -->
 
         <!-- 1 MODAL EDICIÓN LINEA DE NEGOCIO -->
@@ -179,6 +188,7 @@ export default {
     components: { Pagination,SelectSettings },
     data() {
         return {
+            msgError : '',
             selectedlb:{id:0,name:'default'},
             selectedZ:{id:null,name:''},
             optionslb:[{ value:{id:0,name:'default'}, text: 'Asigna una categoria' }],
@@ -325,7 +335,11 @@ export default {
                             this.$root.$emit('bv::show::modal','modal-create3-ps')
                             this.loadRows()
                         }
-                        })
+                        }).catch((a) => {
+                            this.msgError = a.response.data.message;
+                            this.$root.$emit('bv::hide::modal','modal-create2-ps')
+                            this.$root.$emit('bv::show::modal','modal-error')
+                        });
                     break;
                 default:
             }

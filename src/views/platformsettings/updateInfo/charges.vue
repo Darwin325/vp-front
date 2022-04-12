@@ -528,11 +528,11 @@ export default {
         },
 
         getFilterDp(page = 1){
-            let data2 = [];
+            /*let data2 = [];
             data2 = {
                     'page':page,
-                    };
-            this.getCharges(data2)
+                    };*/
+            this.getCharges(page)
         },
 
 
