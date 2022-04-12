@@ -375,8 +375,7 @@ export default {
     
   },
   beforeMount() {
-   
-    
+   this.obtenerDatatable(1);    
   },
   computed: {    
     ...mapState("modCore", [
