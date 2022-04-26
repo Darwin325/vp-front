@@ -23,7 +23,7 @@
             </div>
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
-                <div v-if="this.$route.params.id == 3" class="col-md-6">
+                <div v-if="this.$route.params.id == 3" class="col-md-6 mt-4">
                   <b-form-select v-model="selectedZone" :options="zones">
                     <template #first>
                       <b-form-select-option :value="null"
@@ -31,16 +31,6 @@
                       >
                     </template>
                   </b-form-select>
-                </div>
-
-                <div class="col-md-6" v-if="this.$route.params.id == 3">
-                  <vue-monthly-picker
-                    v-model="selectedMonth"
-                    :max="this.$moment()"
-                    :monthLabels="monthLabels"
-                    alignment="center"
-                    placeHolder="Búsqueda por mes"
-                  ></vue-monthly-picker>
                 </div>
 
                 <div class="col-md-6" v-if="this.$route.params.id != 3">
@@ -59,6 +49,16 @@
                       <span class="icon icon-search1"></span>
                     </div>
                   </div>
+                </div>
+
+                <div class="col-md-6 mt-4" v-if="this.$route.params.id == 3 || this.$route.params.id == 1">
+                  <vue-monthly-picker
+                    v-model="selectedMonth"
+                    :max="this.$moment()"
+                    :monthLabels="monthLabels"
+                    alignment="center"
+                    placeHolder="Búsqueda por mes"
+                  ></vue-monthly-picker>
                 </div>
 
                 <!-- Zona -->
@@ -485,6 +485,7 @@ export default {
       let data = {
         data: {
           pro_point_sale_id: row.id,
+          monthYear: this.selectedMonth
         },
         func: "getTipsPointSale",
       };
@@ -522,7 +523,7 @@ export default {
         nameTitle: row.name,
       };
       this.actSetComponentePropinas(configTips);
-      this.$router.push({ path: "/reporttipsdaily/" + row.id });
+      this.$router.push({ path: "/reporttipsdaily/" + row.id + "/" + this.$route.params.id});
     },
 
     selectRowFindZona(row) {

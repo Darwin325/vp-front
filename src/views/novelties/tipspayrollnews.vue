@@ -1778,6 +1778,31 @@ export default {
   height: 23px;
   margin-left: 18px;
 }
+
+.aprobado {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 2px 4px 2px 4px;
+  background: #edf9f0;
+  border-radius: 20px;
+  width: 128px;
+  height: 23px;
+  margin-left: 18px;
+}
+
+.rechazado {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 2px 4px 2px 4px;
+  background: #FEEFEF;;
+  border-radius: 20px;
+  width: 128px;
+  height: 23px;
+  margin-left: 18px;
+}
+
 .span-check {
   font-family: Open Sans;
   font-style: normal;

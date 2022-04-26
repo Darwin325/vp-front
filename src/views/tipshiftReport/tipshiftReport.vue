@@ -78,7 +78,7 @@
                       </b-form-checkbox>
                     </div>
                     <div class="col-md-3 text-center mb-3 mt-3">
-                      <div class="text-novedad-info">
+                      <div class="text-novedad-info" v-b-popover.hover.topright="'Un reporte de novedad de nómina puede llegar a ser un reemplazo o un rotativo'">
                         Ver información 
                         <span class="icon icon-info ml-2 mt-1"></span>
                       </div>
@@ -541,6 +541,14 @@ export default {
             field: "site.name",
             align: "left",
             headerClass: "text-left",
+            representedAs: function (row){
+              if(row.pro_collaborators_point_sale == null){
+                return '';
+              }else{
+                return row.pro_collaborators_point_sale.pro_points_sale.code + ' - ' + row.pro_collaborators_point_sale.pro_points_sale.name;
+              }
+              
+            }
           },
           {
             label: "Propina",

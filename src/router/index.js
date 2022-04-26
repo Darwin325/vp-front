@@ -525,7 +525,7 @@ const routes = [
     component: reporttips
   },
   {
-    path: '/reporttipsdaily/:id',
+    path: '/reporttipsdaily/:id/:linedeal',
     name: 'reporttipsdaily',
     component: reporttipsdaily
   },

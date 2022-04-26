@@ -28,7 +28,7 @@
               <!--<div class="alert alert-dark alert-sm alert-info-custom" role="alert">
                 <h5><span class="icon icon-info text-primary mr-2"></span> Recuerda que tienes máximo 3 días hábiles para realizar la modificación de tu reporte.</h5>
               </div>-->
-              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.msgDiasHabiles && this.colaboradores.length > 0">
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.msgDiasHabiles && this.getColaboradores.length > 0">
                 <h5><span class="icon icon-info text-primary mr-2"></span> 
                 {{ (this.msgDiasHabiles > 0)? 
                 "Recuerda que tienes máximo "+this.msgDiasHabiles+" días hábiles para realizar la modificación de tu reporte." : 
@@ -37,12 +37,12 @@
                 </h5>
               </div>
 
-              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.colaboradores.length == 0">
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.getColaboradores.length == 0">
                 <h5><span class="icon icon-info text-primary mr-2"></span>
                 No se ha realizado ningún reporte de turnos para este día.
                 </h5>
               </div>
-              <div class="card mb-4 card-personalizada" v-if="this.colaboradores.length > 0">
+              <div class="card mb-4 card-personalizada" v-if="this.getColaboradores.length > 0">
                 <div class="card-header text-left card-header-left">
                   <span class="card-left-titulo">Reporte de turnos</span>
                 </div>
@@ -50,7 +50,7 @@
                   <div class="ml-4 mt-2 mb-1 mr-1">
                     <datatable
                       :columns="datatable.columns"
-                      :data="colaboradores"
+                      :data="getColaboradores"
                       class="table table-hover table-borderless rounded-circle"         
                     >
                     </datatable>
@@ -213,6 +213,7 @@
 
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
+import EstadoNovedadesShow from "@/components/datatables/EstadoNovedadesShow.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import ProfitsMonth from "@/components/profits/ProfitsMonth.vue";
@@ -396,6 +397,13 @@ export default {
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return ' $ '  + val;
             }
+          },
+          {
+            label: "Estado",
+            field: "status",
+            align: "right",
+            headerClass: "text-right",
+            component: EstadoNovedadesShow,
           }
         ],
         rows: [],      
@@ -475,7 +483,7 @@ export default {
     ]),
 
     ...mapGetters('modTipshiftReportHistory',[
-       "getNovedades", "getRotativos", "getTotalNovedades", 
+       "getNovedades", "getRotativos", "getTotalNovedades", "getColaboradores",
       "getTotalRotativos"
     ]),
 
