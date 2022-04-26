@@ -442,6 +442,7 @@ export default {
       let data = {
         data: {
           pro_point_sale_id: row.id,
+          monthYear: this.selectedMonth
         },
         func: "getTipsPointSale",
       };
@@ -479,7 +480,7 @@ export default {
         nameTitle: row.name,
       };
       this.actSetComponentePropinas(configTips);
-      this.$router.push({ path: "/reporttipsdaily/" + row.id });
+      this.$router.push({ path: "/reporttipsdaily/" + row.id + "/" + this.$route.params.id});
     },
 
     selectRowFindZona(row) {

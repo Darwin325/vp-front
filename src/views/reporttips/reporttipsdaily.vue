@@ -123,6 +123,7 @@ export default {
     return {
       pdvs: null,
       pdvSelected: this.$route.params.id,
+      lineDealSelected: this.$route.params.linedeal,      
       selectedMonth: "",
       monthLabels: [
         "Ene",
@@ -278,7 +279,7 @@ export default {
     //this.pdvSelected = this.$route.params.id;
 
     // obtener los puntos de venta por linea de negocio
-    this.actGetListPuntosVenta(null);
+    this.actGetListPuntosVenta(this.lineDealSelected);
 
     // Obtener listado datatable por punto de venta
     let datalist = {

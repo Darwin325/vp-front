@@ -14,6 +14,10 @@ export default {
   },
   getters: {
 
+    getColaboradores:(state)=>{
+      return state.colaboradores.filter(row => row.status == 1);
+    },
+
     getTotalNovedades:(state)=>{
       let total = state.novedades.filter(row => row.type == 1)
       return total.length;

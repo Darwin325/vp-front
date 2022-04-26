@@ -930,6 +930,14 @@ export default {
             field: "site.name",
             align: "left",
             headerClass: "text-left",
+            representedAs: function (row){
+              if(row.pro_collaborators_point_sale == null){
+                return '';
+              }else{
+                return row.pro_collaborators_point_sale.pro_points_sale.code + ' - ' + row.pro_collaborators_point_sale.pro_points_sale.name;
+              }
+              
+            }
           },
           {
             label: "Propina",

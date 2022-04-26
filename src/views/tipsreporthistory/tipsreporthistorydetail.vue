@@ -110,7 +110,7 @@
                   <div class="ml-4 mt-2 mb-1 mr-1">
                     <datatable
                       :columns="datatable.columns"
-                      :data="colaboradores"
+                      :data="getColaboradores"
                       class="table table-hover table-borderless rounded-circle"         
                     >
                     </datatable>
@@ -349,6 +349,7 @@
 
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
+import EstadoNovedadesShow from "@/components/datatables/EstadoNovedadesShow.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import ProfitsMonth from "@/components/profits/ProfitsMonth.vue";
@@ -533,6 +534,13 @@ export default {
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return ' $ '  + val;
             }
+          },
+          {
+            label: "Estado",
+            field: "status",
+            align: "right",
+            headerClass: "text-right",
+            component: EstadoNovedadesShow,
           }
         ],
         rows: [],      
@@ -612,7 +620,7 @@ export default {
     ]),
 
     ...mapGetters('modTipshiftReportHistory',[
-       "getNovedades", "getRotativos", "getTotalNovedades", 
+       "getNovedades", "getRotativos", "getTotalNovedades", "getColaboradores",
       "getTotalRotativos"
     ]),
 

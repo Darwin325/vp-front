@@ -78,7 +78,7 @@ export default {
       if(linedeal.only_point_sale == 0){
         this.$router.push({ path:'/reporttipslinedeal/'+linedeal.id})
       }else{
-        this.$router.push({ path:'/reporttipsdaily/'+linedeal.point_sale.id})
+        this.$router.push({ path:'/reporttipsdaily/'+linedeal.point_sale.id + '/' + linedeal.id})
       }
     },
     

@@ -213,15 +213,24 @@
         <template>
           <div class="col-12 text-center">
             <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
-            <h3 v-if="historial.length > 0"><b>Historial del modificaciones realizadas</b></h3>
-            <h3 v-if="historial.length == 0"><b>No tiene historial</b></h3>
+            <!--<h3 v-if="historial.length > 0"><b>Historial del modificaciones realizadas</b></h3>
+            <h3 v-if="historial.length == 0"><b>No tiene historial</b></h3>-->
+            <h3 v-if="datatableHistorial.rows.length > 0"><b>Historial del modificaciones realizadas</b></h3>
+            <h3 v-if="datatableHistorial.rows.length == 0"><b>No tiene historial</b></h3>
           </div>
           <div class="col-12">
-            <datatable
+            <!--<datatable
               :columns="datatableHistorial.columns"
               :data="this.historial"
               class="table table-hover table-borderless rounded-circle"
               v-if="historial.length > 0"
+            >
+            </datatable>-->
+            <datatable
+              :columns="datatableHistorial.columns"
+              :data="datatableHistorial.rows"
+              class="table table-hover table-borderless rounded-circle"
+              v-if="datatableHistorial.rows.length > 0"
             >
             </datatable>
           </div>
@@ -356,7 +365,14 @@ export default {
             align: "right",
           }
         ],
-        rows: [],      
+        rows: [
+          { 
+            'usuario':'15 - Supervisor de bodega - SALUSTIANO SALCEDO AMAYA', 
+            'accion':'Relacionar Bodega chapinero con el Escenario 1', 
+            'origen':'Editar escenario', 
+            'fecha': '2022-04-07 11:43:19'
+          }
+        ],      
       },
       
     };
@@ -375,7 +391,7 @@ export default {
     
   },
   beforeMount() {
-   this.obtenerDatatable(1);    
+    this.getPdv();
   },
   computed: {    
     ...mapState("modCore", [
@@ -435,7 +451,7 @@ export default {
     verRegistro(row){
       // ABRIR MODAL
       this.message = '';
-      this.escenarioM = null;
+      this.escenarioM = row.pro_scene_id;
       this.pdvSelected = row;
       this.bodega_title = row.name;
       this.$bvModal.show('modal-scoped');
