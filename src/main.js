@@ -1,11 +1,4 @@
 import Vue from 'vue'
-
-// Moment
-import moment from 'moment';
-import VueMoment from 'vue-moment';
-require('moment/locale/es');
-moment.locale('es');
-
 import App from './App.vue'
 import './registerServiceWorker'
 import router from './router'
@@ -47,9 +40,6 @@ Vue.use(VCalendar, {
   componentPrefix: 'vc'  // Use <vc-calendar /> instead of <v-calendar />
   // ...other defaults
 });
-
-// Use moment
-Vue.use(VueMoment, { moment });
 
 // Use searchable filter select
 Vue.component('v-select', vSelect)
