@@ -2,9 +2,10 @@
 const permisos = "http://localhost:8000";
 //const permisos = "https://api-dev.virtualpartner.com.co";
 
+
 export default {
     permisosURL: permisos,
-    permisosApi: permisos + '/api/',
+    permisosApi: permisos + '/api/v1',
     axiosConf: (token) => {
         const config = {
             headers: { 

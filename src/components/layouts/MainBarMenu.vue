@@ -57,7 +57,6 @@
           <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
         </router-link>
       </div>
-
       <!-- MENU ASIGNADO DE LA CARGA DE FOTOS Y TELEFONOS -->
 
       <div v-if="userData.responsible_upload_photos">
@@ -102,13 +101,9 @@ export default {
     }
   },
   beforeMount() {
-    this.actUserLocalStorage();
-    
-   
-      this.abrir = localStorage.abrir;
-      console.log(this.abrir,"algo");
-    
-   
+    this.actUserLocalStorage(); 
+    this.abrir = localStorage.abrir;
+    console.log(this.abrir,"algo");    
   },
   computed: {
     ...mapState("modCore", ["user","userData"]),    

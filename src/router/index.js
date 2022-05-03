@@ -20,7 +20,6 @@ import EmailRecovery from '../views/login/emailRecovery.vue'
  */
 
 import HomeOnboarding from '../views/onboarding/HomeOnboarding.vue'
-import SelectModule from '../views/onboarding/selectModule.vue'
 
 /**
  * Request
@@ -113,74 +112,6 @@ import AllProcess from '../views/processes/allProcess.vue'
  */
 import Test from '../views/test.vue'
 
-/**
- * tipshiftReport
- */
- import tipshiftReport from '../views/tipshiftReport/tipshiftReport.vue'
-
-
-/**
- * tipsemployee
- */
- import tipsemployee from '../views/tipsemployee/tipsemployee.vue'
-
-
-
- /**
- * tipsreporthistory
- */
-  import tipsreporthistory from '../views/tipsreporthistory/tipsreporthistory.vue'
-  import tipsreporthistorydetail from '../views/tipsreporthistory/tipsreporthistorydetail.vue'
-
- /**
- * Platform Settings
- */
-
-  import Allsettings from '../views/platformsettings/allsettings.vue'
- 
-  /**
- * tipsreporthistory
- */
-   import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
-
-   /**
- * Novedades de Nomina
- */
-
-   import Novelties from '../views/payRollNews/novelties.vue'
-
-  
-   import reporttips from '../views/reporttips/reporttips.vue'
-   import reporttipslinedeal from '../views/reporttips/reporttipslinedeal.vue'
-   import reporttipsdaily from '../views/reporttips/reporttipsdaily.vue'
-   
-   //import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
-   import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
-   import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
-   import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
-   import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
-   import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
-   import generalSiesaReport from '../views/generalsiesareport/GeneralSiesaReport.vue'
-
-      /**
- * Health Tracker - Ausentismos
- */
-
-   import uploadFiles from '../views/OhSpecialits/uploadFiles.vue'
-   import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
-   import employee from '../views/OhAnalyst/employee.vue'
-   import infoManagment from '../views/OhAnalyst/infoManagment.vue'
-   import resumeAbs from '../views/OhAnalyst/resumeAbs.vue'
-   import uploadPhotos from '../views/delegateUploadHT/uploadPhotos.vue'
-   import uploadPhones from '../views/delegateUploadHT/uploadPhones.vue'
-
-      /**
- * Health Tracker - SVE
- */
-   import sve from '../views/SVE/sve.vue'
-   
-   
-
 Vue.use(VueRouter)
 
 const routes = [
@@ -221,17 +152,12 @@ const routes = [
   },
 
   /**
-   * On boarding 
+   * On boarding
    */
   {
     path: '/on-boarding',
     name: 'HomeOnboarding',
     component: HomeOnboarding
-  },
-  {
-    path: '/select-module',
-    name: 'SelectModule',
-    component: SelectModule
   },
   /**
   * Requests
@@ -637,7 +563,6 @@ const routes = [
     name: 'sve',
     component: sve
   },
-
 ]
 
 const router = new VueRouter({

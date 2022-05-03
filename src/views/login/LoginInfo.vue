@@ -1,6 +1,5 @@
 <template>  
   <div class="cont-login-text d-flex flex-column justify-content-around mt-0 mt-md-0">
-  
     <form 
       @submit="findInfo"
       class="form-identification"
