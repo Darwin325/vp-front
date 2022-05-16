@@ -464,6 +464,7 @@ export default {
     },
 
     modalConfirmar(){
+      alert('asas');
       // Mostrar ventana para confirmar
       this.boxTwo = ''
       this.$bvModal.msgBoxConfirm('¿Estás segura/o de asignarle a la bodega '+this.pdvSelected.name+' el escenario '+this.escenarioM+'?', {

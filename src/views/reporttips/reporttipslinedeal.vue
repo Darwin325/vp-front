@@ -54,6 +54,7 @@
                 <div class="col-md-6 mt-4" v-if="this.$route.params.id == 3 || this.$route.params.id == 1">
                   <vue-monthly-picker
                     v-model="selectedMonth"
+                    dateFormat="MMMM  YYYY"
                     :max="this.$moment()"
                     :monthLabels="monthLabels"
                     alignment="center"
