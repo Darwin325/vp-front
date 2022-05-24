@@ -7,7 +7,7 @@
       </p>
       <p
         class="desc mt-5 pr-2 pr-md-0"
-      >Para consultar tus procesos dentro de <b>Virtual Partner</b> ingresa tu <b>número de cedula</b> o <b>correo electrónico</b> dependiendo del tipo de solicitud que tengas.</p>
+      >Para consultar <b>Permisos Sindicales</b> ingresa tu <b>cédula</b> y para consultar Foros sobre <span style="color: black"><b>Derechos de Petición</b></span> ingresa tu <span style="color: black"><b>correo</b></span>.</p>
     </div>
     <!-- .cont-title -->
     <form 

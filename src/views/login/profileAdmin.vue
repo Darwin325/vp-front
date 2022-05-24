@@ -1,7 +1,6 @@
 <template>
   <div id="page-profile" class="d-flex">
     <MainBarMenu />
-    <MainBarMenuV2 />
     <div class="layout-content container-fluid div1">
       <HeadingUser />
       <div class="row col-12 col-md-8 col-lg-8 col-xl-8 mx-auto" align="center">
@@ -114,7 +113,6 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -123,7 +121,6 @@ export default {
   components: {
     MainBarMenu,
     HeadingUser,
-    MainBarMenuV2,
   },
   data() {
     return {

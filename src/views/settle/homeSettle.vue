@@ -344,7 +344,7 @@ export default {
     });
 
     this.actGetCategories().then(() => {
-        this.categories.data.forEach((category) => {
+      this.categories.data.forEach((category) => {
         this.opcionCategories.push({
           value: category.id,
           text: category.name,

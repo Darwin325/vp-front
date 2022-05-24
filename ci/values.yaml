@@ -14,21 +14,18 @@ devops:
       nginx.ingress.kubernetes.io/proxy-body-size: "0"
     domains:
       prod:
-        - virtualpartner.com.co
+        - vitualpartner.somosmaz.com
       stage:
-        - stage.virtualpartner.com.co
+        - vitualpartner-stage.somosmaz.com
       dev:
-        - dev.virtualpartner.com.co
+        - vitualpartner-dev.somosmaz.com
     certificates:
       prod:
-        automatic: false
-        secretName: virtual-partner-ssl
+        automatic: true
       stage:
-        automatic: false
-        secretName: virtual-partner-ssl
+        automatic: true
       dev:
-        automatic: false
-        secretName: virtual-partner-ssl
+        automatic: true
 
   service:
     targetPort: 8888
@@ -57,7 +54,7 @@ devops:
 
   autoscaling:
     enabled: true
-    minReplicas: 2
+    minReplicas: 1
     maxReplicas: 5
     targetCPUUtilizationPercentage: 85
     targetMemoryUtilizationPercentage: 85

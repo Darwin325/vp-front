@@ -1,7 +1,7 @@
 <template>
   <div id="page-Templateletter" class="d-flex">    
     <div class="layout-content container-fluid">
-      <!-- <HeadingUser />    -->
+      <!--HeadingUser /-->      
       <div class="page-Templateletter py-3">
         <div class="container" style="border:1px solid #cecece;">                      
           <div class="row">

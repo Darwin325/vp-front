@@ -24,33 +24,32 @@ Axios.interceptors.response.use(
 
 //all services of Permisos , data
 export default {
-    get: (uri, token/*, data*/, version = 'v1') => {
-        version = typeof version === 'object' ? 'v1':version;
-        const request = Axios.get(config.permisosApi + version  + uri, config.axiosConf(token));
+    get: (uri, token/*, data*/) => {
+        const request = Axios.get(config.permisosApi + uri, config.axiosConf(token));
         return request
             .then(callback.success)
             .catch(callback.errorConn);
     },    
-    post: (uri, token, data, version = 'v1') => { 
-        const request = Axios.post(config.permisosApi + version + uri, data, config.axiosConf(token));
+    post: (uri, token, data) => { 
+        const request = Axios.post(config.permisosApi + uri, data, config.axiosConf(token));
         return request
             .then(callback.success)
             .catch(callback.errorConn);
     },
-    put: (uri, token, data, version = 'v1') => {
-        const request = Axios.put(config.permisosApi + version + uri, data, config.axiosConf(token));
+    put: (uri, token, data) => {
+        const request = Axios.put(config.permisosApi + uri, data, config.axiosConf(token));
         return request
             .then(callback.success)
             .catch(callback.errorConn);
     },
-    patch: (uri, token, data, version = 'v1') => {
-        const request = Axios.patch(config.permisosApi + version + uri, data, config.axiosConf(token));
+    patch: (uri, token, data) => {
+        const request = Axios.patch(config.permisosApi + uri, data, config.axiosConf(token));
         return request
             .then(callback.success)
             .catch(callback.errorConn);
     },
-    delete: (uri, token, version = 'v1')=> {
-        const request = Axios.delete(config.permisosApi + version + uri, config.axiosConf(token));
+    delete: (uri, token) => {
+        const request = Axios.delete(config.permisosApi + uri, config.axiosConf(token));
         return request
             .then(callback.success)
             .catch(callback.errorConn);
