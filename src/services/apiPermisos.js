@@ -906,8 +906,6 @@ export default {
     return await AxiosPermisos.post(uri.SetUpdateNovedadesUrl, true, data, 'v2');
   },
 
-
-
   /**
     * 
     * Obtener autocomplete novedades V 2.0
@@ -927,7 +925,6 @@ export default {
   getReportHistory: async (data) => {
     return await AxiosPermisos.get(uri.getReportHistory + '/' + data, true, 'v2');
   },
-
   /**
    * 
    * Obtner bodegas por supervisor
@@ -2112,4 +2109,3 @@ uploadPhonesEmployees: async (data) => {
     
 
 }
-

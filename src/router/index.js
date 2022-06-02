@@ -112,6 +112,24 @@ import AllProcess from '../views/processes/allProcess.vue'
  */
 import Test from '../views/test.vue'
 
+/**
+ * tipshiftReport
+ */
+ import tipshiftReport from '../views/tipshiftReport/tipshiftReport.vue'
+
+ /**
+ * tipsreporthistory
+ */
+  import tipsreporthistory from '../views/tipsreporthistory/tipsreporthistory.vue'
+  import tipsreporthistorydetail from '../views/tipsreporthistory/tipsreporthistorydetail.vue'
+ 
+  /**
+ * tipsreporthistory
+ */
+   import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
+
+  
+
 Vue.use(VueRouter)
 
 const routes = [
@@ -451,7 +469,6 @@ const routes = [
     name: 'pointsale',
     component: tipspointsale
   },
-
   /**
   * Novedades de Nomina
   */
