@@ -8,7 +8,8 @@ RUN yarn build
 
 # Production stage
 FROM nginx:stable-alpine
-COPY --from=build-stage /app/build /app
+WORKDIR /app
+COPY --from=build-stage --chown=nginx:nginx /app/dist /app
 RUN chown -R nginx:nginx /app
 EXPOSE 8888
 USER nginx
