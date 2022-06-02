@@ -117,7 +117,7 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                   id="my-table"           
                 >
                   <template slot-scope="{ row, columns }">
-                    <tr @dblclick="verRegistro(row)">
+                    <tr @dblclick="verRegistro(row)" v-b-tooltip.hover :title="row.diasHabileTxt">
                       <template>
                         <datatable-cell v-for="(column, j) in columns" 
                           :key="j" 
@@ -178,6 +178,8 @@ export default {
       fechaFin:null,
       estado:null,
       pagina: null,
+      pdv_name:null,
+      tooltips: null,
 
       // Listado de turnos
       datatable: {
@@ -282,6 +284,7 @@ export default {
         'fecha_inicio': this.fechaIni,
         'fecha_fin': this.fechaFin,
         'estado': (this.estado == null )? this.estado:[this.estado],
+        'pdv': this.pdv_name,
         'page': pagina,
         'filter': this.datatable.filter
       };
