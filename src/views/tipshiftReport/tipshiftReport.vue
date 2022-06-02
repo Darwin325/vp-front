@@ -140,7 +140,7 @@
                   <div class="card-header">
                     <b class="card-header-text">Puntos de venta</b>
                   </div>
-                  <div class="card-body">
+                  <div class="card-body" style="height: 200px;overflow-y: scroll;">
                     <div class="col-md-12" style="padding: 0;">
                       <ul class="text-left list-group list-group-flush">
                         <div v-for="bodega in bodegas" :key="bodega.id">
@@ -152,9 +152,13 @@
                                       <span class="icon icon-spinner9 iconProceso mr-1"></span>
                                       <span class="ml-1 text-proceso"> En proceso</span>
                                     </span>
-                                    <span class="chips-bodega-pendiente" v-if="bodegaSelected != bodega.id">
+                                    <span class="chips-bodega-pendiente" v-else-if="lastDateTipshiftReport != bodega.dateclose || (lastDateTipshiftReport == null || bodega.dateclose == null)">
                                       <span class="icon icon-circle-clock iconPendiente mr-1"></span>
                                       <span class="ml-1 text-pendiente"> Pendiente</span>
+                                    </span>
+                                    <span class="chips-bodega-terminado" v-if="lastDateTipshiftReport == bodega.dateclose && lastDateTipshiftReport != null && bodega.dateclose != null">
+                                      <span class="icon icon-lock iconTerminado mr-1"></span>
+                                      <span class="ml-1 text-terminado"> Terminado</span>
                                     </span>
                                 </div>
                             </div>
@@ -1415,6 +1419,11 @@ export default {
     color: #E06100;
   }
 
+  .iconTerminado{
+    /* Alert/Error */
+    color: #0C9E42;
+  }
+
   .iconProceso{
     /* Alert/Error */
     color: #2E5AAC;
@@ -1566,6 +1575,15 @@ export default {
     color: #1C3A4E;
   }
 
+  .text-terminado{
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    color: #1C3A4E;
+  }
+
   .chips-bodega-pendiente{
     /* Auto Layout */
     text-align: right;
@@ -1602,6 +1620,28 @@ export default {
     width: 100px;
     /* Alert / Error Bg */
     background: #EEF2FA;
+    border-radius: 20px;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 16px;
+  }
+
+  .chips-bodega-terminado{
+    /* Auto Layout */
+    text-align: right;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    position: static;
+    left: calc(50% - 61px/2 - 127.5px);
+    top: 0%;
+    bottom: 0%;
+    width: 100px;
+    /* Alert / Error Bg */
+    background: #EDF9F0;
     border-radius: 20px;
     /* Inside Auto Layout */
     flex: none;

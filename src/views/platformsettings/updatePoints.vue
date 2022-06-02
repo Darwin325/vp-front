@@ -72,9 +72,12 @@
               <div class="t-head">
                   <p>Bolsa de apoyo - {{supportBag2.name}}</p>
               </div>
+              <div class="px-3 mb-5">
+                <input v-model="filterBolsa" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar bolsa de apoyo"  @keyup="finishTipyngBolsa()">
+              </div>
              <div data-spy="scroll" class="info-container"> 
               <div v-for="item in contentTableSB" :key="item.id">
-                    <div class="charge d-flex align-items-center justify-content-between" @click="openModals(item)">
+                    <div class="charge d-flex align-items-center justify-content-between" @click="openModals(item)"  v-if="(filterBolsa !== '')?(item.name.match(filterBolsa) ==  null)?false:true:true">
                         <p>{{item.name}}</p> 
                         <span v-if="item.points == 0" class="icon-plus"></span>
                         <div v-else class="d-flex align-items-center">
@@ -205,6 +208,7 @@ export default {
                 filter: '',
                 page: 1,
             },
+            filterBolsa: ''
         }
     },
     beforeMount(){
@@ -511,11 +515,28 @@ export default {
         this.getFilterDp(1)
       }, 1500);   
     },
+
+    finishTipyngBolsa(){
+      clearTimeout(this.runTime);
+      this.runTime = setTimeout(() => {
+        this.getFilterDpBolsa()
+      }, 1500);   
+    },
+
+    getFilterDpBolsa(){
+      if(this.datatable.filter !== ''){
+           this.checkCharges = false      
+            //alert(this.datatable.filter);
+            this.contentTableEmployees = {
+                        name:this.datatable.filter,
+                        charges:this.lineDealInfo.charges,
+                    }
+            this.checkCharges = true
+      }
+    },
    
 
   getFilterDp(){
-
-      
       if(this.datatable.filter !== ''){
            this.checkCharges = false      
            //alert(this.datatable.filter);
@@ -527,7 +548,7 @@ export default {
         
 
       }
-      }
+    }
 
 
     },
