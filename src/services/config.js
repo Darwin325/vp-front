@@ -1,10 +1,10 @@
-const permisos = process.env.VUE_APP_URL_API;
-//const permisos = "http://localhost:8000";
+//const permisos = process.env.VUE_APP_URL_API;
+const permisos = "http://localhost:8000";
 
 
 export default {
     permisosURL: permisos,
-    permisosApi: permisos + '/api/v1',
+    permisosApi: permisos + '/api/',
     axiosConf: (token) => {
         const config = {
             headers: { 

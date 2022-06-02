@@ -527,6 +527,7 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
+import axiosPermisos from '../../services/axiosPermisos'
 
 export default {
   name: "HomeRequest",
@@ -828,14 +829,15 @@ export default {
       this.bpInfo()
     },
 
-    bpInfo(){
+    async bpInfo(){
       var data = [];
       this.colaboradores = [null];
       this.approverSel = [];
       this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
         this.societyHour = this.societiesHours.message;
       });
-      data[0] = this.user.labor_union_admin_id;
+      let user = await axiosPermisos.get('/me', true)
+      data[0] = user.data.labor_union_admin_id;
       data[1] = this.bp.society_id;
       data[2] = this.bp.id;
 
