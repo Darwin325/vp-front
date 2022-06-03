@@ -21,7 +21,7 @@
                     </b-form-radio-group>
                 </b-form-group>
                 <div v-if="loading" class="loaderSmall"></div>
-                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false) || selectedR.id == null || training == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('next')">Guardar Cambios</button>
+                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || selectedR.id == null || training == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create-ch')">Cancelar</button>
             </div>
         </b-modal>
@@ -78,10 +78,8 @@
                 <b-form-select v-if="(scenarios.data ? scenarios.data[0] : false) && selectedch.name !== 'default' && selectedch.categoria_padre_id == 1" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
                 <b-form-select class="mt-3" v-model="selectedR" :options="optionsR"></b-form-select>
                 <b-form-group label="¿Este cargo estará en periodo de entrenamiento?" v-slot="{ ariaDescribedby }" class="mt-4 mb-0 fs-6 col-12 p-0" style="font-size:14px; text-align:left">
-                    <b-form-radio-group>
                         <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value="true">Si</b-form-radio>
                         <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value="false">No</b-form-radio>
-                    </b-form-radio-group>
                 </b-form-group>
                 <div v-if="loading" class="loaderSmall"></div>
                 <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false) || selectedR.id == null || training == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2CH('next')">Guardar Cambios</button>
@@ -362,6 +360,16 @@ export default {
                 },{
                         label: 'Bolsas de Apoyo',
                         options: support_bags
+                },{
+                        label: 'Personas que no gana propinas',
+                        options: [{
+                            value: {
+                            'id': null,
+                            'name': 'No aplica',
+                            'categoria_padre_id':1
+                            },
+                            text: 'No aplica'
+                    }]
                 })
             })
 
@@ -414,7 +422,7 @@ export default {
         },
         getScenarios(){
             this.selectedZ = {name:'default',id:null}
-            this.optionsZ = [{ value: {name:'default',id:null}, text: 'Asigna un escenario' }]
+            this.optionsZ = [{ value: {name:'default',id:null}, text: 'No aplica' }]
             if(this.selectedch.categoria_padre_id == 1){
                 this.actScenariosByLd(this.selectedch.id).then(() => {
                     this.scenarios.data.forEach(x => {
