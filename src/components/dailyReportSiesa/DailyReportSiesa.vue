@@ -48,45 +48,9 @@
             </div>
           </b-col>
         </b-row>
-
+        <!-- end -->
       </div>
     </div>
-   <!-- Form -->
-    <!-- <b-form
-        enctype="multipart/form-data"
-        @submit.prevent="upload">
-      <button
-          ref="submit"
-          style="display:none;"
-          :disabled="processing"
-      />
-      <b-form-file
-          v-model="file"
-          :class="getErrors.file ? 'is-invalid' : null"
-          show-size
-          placeholder="Elija un archivo o suéltelo aquí..."
-          drop-placeholder="Suelta el archivo aquí..." />
-      <b-form-invalid-feedback>
-        {{ getErrors.file }}
-      </b-form-invalid-feedback>
-    </b-form>
-
-    <b-button
-        pill
-        class="text-center"
-        variant="outline-primary"
-        :disabled="processing"
-        @click="$refs.submit.click()">
-      <div v-if="processing && click_current === -1">
-        subiendo
-        <b-spinner small />
-      </div>
-      <div v-else>
-        Subir archivo
-        <span class="icon icon-eye" />
-      </div>
-    </b-button> -->
-    <!-- End -->
 
     <!-- modal -->
     <div>
@@ -122,7 +86,6 @@ import {
 export default {
   name: "DailyReportSiesa",
   data: () => ({
-    file: null,
     selected: false,
     date: null,
     date_end: null,
@@ -132,8 +95,7 @@ export default {
   }),
   computed: {
     ...mapGetters("modSiesaTips",[
-        "getFiles",
-        "getErrors"
+        "getFiles"
     ]),
     modal_name () {
       return "modal-daily-report-siesa"
@@ -155,7 +117,6 @@ export default {
   },
   methods: {
     ...mapActions("modSiesaTips", [
-      "uploadFile",
       "downloadFile",
       "getGetFiles"
     ]),
@@ -167,15 +128,6 @@ export default {
       // query of search create_at
       const query = { created_at: this.date }
       await this.getGetFiles(query)
-    },
-    async upload() {
-      const self = this
-      const form = new FormData();
-      form.append('file', self.file)
-      this.processing = true
-      this.click_current = -1
-      await self.uploadFile(form)
-      this.processing = false
     },
     async download(file_id = "", name = "", key_file_click = -1) {
       this.processing = true

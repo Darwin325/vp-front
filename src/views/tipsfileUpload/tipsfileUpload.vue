@@ -1,77 +1,180 @@
 <template>
   <div id="page-tipsfileUpload" class="d-flex">
-    <MainBarMenuV2 />
+    <!-- main bar -->
+      <MainBarMenuV2 />
+    <!-- end -->
     <div class="layout-content container-fluid">
-      <HeadingUser />
+      <!-- header -->
+        <HeadingUser />
+      <!-- end -->
       <div class="page-tipsfileUpload py-3">
-        <div class="content-loader" v-if="getLoading">
-          <div id="loader"></div>
-        </div>
         <div class="container">
-          <p class="mb-4 ml-4">
-            <span class="titulo-pagina">
-              <h1>Carga de archivo siesa</h1>
-              Carga y consulta diariamente tus archivos de propinas SIESA 
-            </span>
-          </p>
+          <!-- header siesa -->
+            <p class="mb-4 ml-4">
+              <span class="titulo-pagina">
+                Carga de archivo siesa
+                Carga y consulta diariamente tus archivos de propinas SIESA
+              </span>
+            </p>
           <div class="row">
             <!--<FileUpload />-->
             <div class="col-md-6" >
-              <label @dragover.prevent @drop.prevent for="archivo" class="col-md-12">
-                <div class="alert alert-success"> <span class="icon icon-info"></span> <b style="color: #000000;">Carga el archivo de propinas SIESA</b></div>
+              <label
+                  @dragover.prevent
+                  @drop.prevent
+                  for="file_drop"
+                  class="col-md-12" >
 
-                <div @drop="dragFile" class="col-12 mb-4 pt-4 drag-file">
-                  <div class="col-12" v-if="loadingFile">
+                <!-- carga de archivo -->
+                <div class="alert alert-success">
+                  <span class="icon icon-info" />
+                  <b style="color: #000000;"> Carga el archivo de propinas SIESA </b>
+                </div>
+                <!-- end -->
+
+                <!-- Drop file  -->
+                <div @drop="dragFile" class="col-12 mb-4 pt-4 drag-file is-invalid">
+                  <!-- cuando el archivo se esta cargando -->
+                  <div class="col-12" v-if="processing">
                     <div class="div-header">
-                      {{File[0].name}}
+                      {{ file[0].name }}
                     </div>
                     <div class="div-content">
                       <div class="cargando ml-4 mr-4"></div> El archivo se está subiendo
                     </div>
                   </div>
+                  <!-- subida de file -->
                   <div class="col-12" v-else>
-                    <div v-if="File.length">
-                      <h1 style="font-size:100px; color:#0C9E42"><span class="icon icon-checkmark"></span></h1>
-                      <p>
-                        ¡Genial! has cargado exitosamente el archivo <b v-if="File.length > 0"> {{File[0].name}}</b>. Ahora puedes consultar los reportes de los Puntos de Venta que tienes asignados.
-                      </p>
-                      
+                    <!-- logica para subir el archivo -->
+                    <div>
+                        <!-- subir archivo -->
+                        <div v-if="file[0] == null">
+                          <h1 style="font-size:100px;">
+                            <span class="icon icon-upload" />
+                          </h1>
+                          <p>
+                            Arrastra aquí el archivo de reporte mensual de AS400 o haz
+                            <label class="btn btn-link">clic aquí
+                              <input
+                                  type="file"
+                                  id="file_drop"
+                                  @change="dragFile"
+                                  accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                                  style="display:none">
+                            </label>
+                            para buscarlo en tu dispositivo.
+                          </p>
+                        </div>
+                        <!-- end -->
+                        <div v-else>
+                          <!-- si existe un error -->
+                          <div v-if="getErrors.file">
+                            <h1 style="font-size:100px;">
+                              <span class="icon icon-cancel-circle" />
+                            </h1>
+                            <p>
+                              {{ getErrors.file }}
+                              <b-button
+                                  class="mt-3"
+                                  variant="outline-danger"
+                                  block
+                                  @click.prevent="reset_file">
+                                Volver a intentar
+                              </b-button>
+                            </p>
+                          </div>
+                          <!-- end -->
+                          <!-- todo esta ok -->
+                          <div v-else>
+                            <h1 style="font-size:100px; color:#0C9E42">
+                              <span class="icon icon-checkmark" />
+                            </h1>
+                            <p>
+                              ¡Genial! has cargado exitosamente el archivo {{ file[0].name }}
+                              Ahora puedes consultar los reportes de los Puntos de Venta que tienes asignados.
+                            </p>
+                          </div>
+                          <!-- end -->
+                        </div>
                     </div>
-                    <div v-if="File.length == 0">
-                      <h1 style="font-size:100px;"><span class="icon icon-upload"></span></h1>
+                    <!-- end -->
+                    <!-- ok si el archivo se sube -->
+                    <!-- <div v-if="file.length">
+                      <h1 style="font-size:100px; color:#0C9E42">
+                        <span class="icon icon-checkmark" />
+                      </h1>
+                      <p>
+                        ¡Genial! has cargado exitosamente el archivo {{ file[0].name }}
+                        Ahora puedes consultar los reportes de los Puntos de Venta que tienes asignados.
+                      </p>
+                    </div> -->
+                    <!-- end -->
+                    <!-- subir archivo
+                    <div v-if="file[0] == null">
+                      <h1 style="font-size:100px;">
+                        <span class="icon icon-upload" />
+                      </h1>
                       <p>
                         Arrastra aquí el archivo de reporte mensual de AS400 o haz 
-                        <label class="btn btn-link">clic aquí <input type="file" id="archivo" @change="uploadFile" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" style="display:none"></label> para buscarlo en tu dispositivo.
+                        <label class="btn btn-link">clic aquí
+                          <input
+                              type="file"
+                              id="file_drop"
+                              @change="dragFile"
+                              accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                              style="display:none">
+                        </label>
+                        para buscarlo en tu dispositivo.
                       </p>                 
                     </div>
+                     end -->
                   </div>
                 </div>
               </label>
 
-              <!--<div class="alert alert-danger alert-panel mt-4">
-                <p class="text-alert-danger"><span class="icon icon-warning text-warning"></span> ¡Recuerda!, todavía tienes archivos pendientes por cargar. Verifica en el listado de <b>Reportes por día del mes de septiembre.</b></p>
-              </div>-->
+              <!-- alerta de mensaje de archivos pendientes -->
+                <!--<div class="alert alert-danger alert-panel mt-4">
+                  <p class="text-alert-danger">
+                    <span class="icon icon-warning text-warning" />
+                    ¡Recuerda!, todavía tienes archivos pendientes por cargar. Verifica en el listado de
+                    <b>Reportes por día del mes de septiembre.</b>
+                  </p>
+                </div> -->
+              <!-- end -->
             </div>
 
-            <div class="col-md-6">
-              <DailyReportSiesa />
-            </div>
-
+            <!-- daily report siesa -->
+              <div class="col-md-6">
+                <DailyReportSiesa />
+              </div>
+            <!-- end -->
           </div>
         <!-- .row -->
         </div>
 
-        <!-- Modal -->
-        <b-modal id="modal-msg" hide-footer>
-            <template #modal-title>
-              <h3 class="text-danger">Error</h3>
-            </template>
+        <!-- modal -->
+          <div>
+          <b-modal
+              :ref="modal_name"
+              hide-footer
+              centered
+              title="Atención al mensaje:"
+              no-close-on-backdrop
+              @hidden="hideModal(modal_name)">
             <div class="d-block text-center">
-              <h3>{{msgModal}}</h3>
+              <h3>{{ getErrors.file }}</h3>
             </div>
-            <b-button class="mt-3" block @click="$bvModal.hide('modal-msg')">Entendido</b-button>
+            <b-button
+                class="mt-3"
+                variant="outline-danger"
+                block
+                @click="hideModal(modal_name)">
+              Cerrar
+            </b-button>
           </b-modal>
-      <!-- .layout-content -->
+        </div>
+        <!-- end -->
+
       </div>
     </div>
   </div>  
@@ -79,28 +182,26 @@
 </template>
 
 <script>
-
-import HeadingUser from "@/components/user/HeadingUser.vue";
-import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-import DailyReportSiesa from "@/components/dailyReportSiesa/DailyReportSiesa.vue";
-
-
-
-import { mapState, mapGetters, mapActions } from "vuex";
-import serverConfig from "./../../services/config";
+import {
+  mapGetters,
+  mapActions
+} from "vuex"
 
 export default {
   name: "TipsfileUpload",
   components: {
-    MainBarMenuV2,
-    HeadingUser,
-    DailyReportSiesa
+    MainBarMenuV2: () => import ("@/components/layouts/MainBarMenuV2.vue"),
+    HeadingUser: () => import ("@/components/user/HeadingUser.vue"),
+    DailyReportSiesa: () => import ("@/components/dailyReportSiesa/DailyReportSiesa.vue")
   },
-  data() {
+  data: () => ({
+    file: [],
+    message_of_modal: "",
+    processing: false
+  }),
+  /*data() {
     return {
       id: null,
-      fechaini: '',
-      fechafin: '',
       loadFile: false,
       File: [],
       msgModal: '',
@@ -133,25 +234,9 @@ export default {
       },
      
     };
-  },
-  
-  watch: {
-    File: function(){
-      // VALIDAR
-      if(this.validad()){
-        // Enviar
-        this.submitForm();
-      }
-    }
-  },
-  beforeMount(){
-    
-  },
-  beforeDestroy (){
-    
-  },
+  },*/
   computed: {    
-    ...mapState("modCore", ["user", "userData"]),
+    /*...mapState("modCore", ["user", "userData"]),
 
     ...mapState("modTipFileUpload", 
       [
@@ -160,57 +245,44 @@ export default {
         "loadingFile",
       ]
     ),
-    
-    ...mapGetters('modTipFileUpload',[
-      "getLoading", "getLoadingFile", "getErrorMsj"
+    */
+    ...mapGetters("modSiesaTips",[
+      "getErrors"
     ]),
-    
-
-  }, 
-
-  mounted() {
-    
-  },
-
-  filters: {
-    capitalize: function (value) {
-      if (!value) return ''
-      value = value.toString();
-      value = value.toLowerCase();
-      return value.charAt(0).toUpperCase() + value.slice(1)
+    modal_name () {
+      return "modal-tips-file-upload"
     }
-  }, 
-  
-  methods:{   
-    ...mapActions("modTipFileUpload", [
-      "actSaveFileSiesa", "actSetMsg"
+  },
+  methods:{
+    ...mapActions("modSiesaTips", [
+      "uploadFile"
     ]),
+    /* ...mapActions("modTipFileUpload", [
+      "actSaveFileSiesa", "actSetMsg"
+    ]), */
 
-    resetFile(){
-      this.File = [];
+    /* resetFile(){
+      this.file = [];
       let msg = "";
       this.actSetMsg(msg);
-    },
-
-   uploadFile(e) {
-        this.File = e.target.files;
+    } */
+    reset_file () {
+      this.file = []
     },
     dragFile(e) {
-      this.File = e.dataTransfer.files;
+      this.file = e.target.files
+      this.submitForm()
     },
+    async submitForm() {
+     const self = this
+      const form = new FormData()
+      form.append('file', self.file[0])
+      self.processing = true
+      await this.uploadFile(form)
+      self.processing = false
 
-    validad(){
-      if(this.File !=null){
-        if(this.File.length > 0){
-          return true;
-        }
-      }
-      return false;
-    },
 
-    submitForm() {
-
-        var formData = new FormData();
+        /*var formData = new FormData();
         formData.append("file", this.File[0]);
         
         console.log('debuug', formData);
@@ -229,10 +301,10 @@ export default {
           this.error.flag = true;
           this.error.class = "is-invalid";
           this.error.message = "Error subiendo el archivo: "+response;
-        });
-    },
+        });*/
+    }
 
-    showModal(msj,flag) {
+    /* showModal(msj,flag) {
         this.msjModal = msj;
         this.flagPath = flag;
         this.$refs['my-modal'].show()
@@ -245,18 +317,16 @@ export default {
         }
      },
 
-     hideModalAvailability(){
-       this.$router.push({ path: '/solicitudes' });
-     },
-
-     hideModalSociety(){
+    hideModalAvailability(){
+      this.$router.push({ path: '/solicitudes' });
+    },
+    hideModalSociety(){
        this.society = [];
        this.$refs['my-modal-society'].hide();
-     },
+     }*/
+  },
 
-  }, 
-
-};
+}
 </script>
 
 <style lang="scss">
@@ -362,7 +432,6 @@ export default {
     display: flex;
     align-items: center;
   }
-
   .button4 {
     background: #99A6AF;
     color: #ffffff;

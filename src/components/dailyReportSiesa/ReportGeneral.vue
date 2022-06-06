@@ -47,24 +47,26 @@
       </div>
     </div>
     <!-- modal -->
-    <div>
-      <b-modal
-          :ref="modal_name"
-          hide-footer
-          centered
-          title="Atención al mensaje:"
-          no-close-on-backdrop
-          @hidden="hideModal(modal_name)">
-        <div class="d-block text-center">
-          <h3>{{ message_of_modal }}</h3>
-        </div>
-        <b-button class="mt-3" variant="outline-danger"
-                  block
-                  @click="hideModal(modal_name)">
-          Cerrar
-        </b-button>
-      </b-modal>
-    </div>
+      <div>
+        <b-modal
+            :ref="modal_name"
+            hide-footer
+            centered
+            title="Atención al mensaje:"
+            no-close-on-backdrop
+            @hidden="hideModal(modal_name)">
+          <div class="d-block text-center">
+            <h3>{{ message_of_modal }}</h3>
+          </div>
+          <b-button
+              class="mt-3"
+              variant="outline-danger"
+              block
+              @click="hideModal(modal_name)">
+            Cerrar
+          </b-button>
+        </b-modal>
+      </div>
     <!-- end -->
   </div>
 </template>
