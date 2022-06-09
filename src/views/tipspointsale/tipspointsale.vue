@@ -6,7 +6,7 @@
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loadingH">
-          <div class="loader"></div>
+          <div id="loader"></div>
         </div>
         <div class="container">
           <div class="row">
@@ -25,11 +25,11 @@
             <div class="col-md-3">
                 <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
                   <span class="when-opened">                            
-                    Ocultar filtros
+                    Ver filtros
                     <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-up.svg">
                   </span>
                   <span class="when-closed">
-                    Ver filtros
+                    Ocultar filtros
                     <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-down.svg">
                   </span>
                 </b-button>
@@ -43,40 +43,64 @@
                   <div class="col-md-4">
                     <h5 class="td1">Escenario</h5>
                     <div class="row">
-                      <div class="col-md-12">
-                        <b-form-group>
-                          <b-form-checkbox-group
-                            id="check-scenario"
-                            name="flavour-2"
-                          >
-                            <b-form-checkbox 
-                              v-for="scenario in pointSaleIndex.scenarios" 
-                              v-model="escenario"
-                              :key="scenario.id"                           
-                              :value="scenario.id"
-                              name="checkScenarios"
-                              >
-                                {{ scenario.name }}
-                            </b-form-checkbox>
-                          </b-form-checkbox-group>
-                        </b-form-group>
+                      <div class="col-md-6">
+                        <b-form-checkbox
+                          id="checkbox-1"
+                          v-model="escenario"
+                          name="checkbox-1"
+                          value="escenario1"
+                          @change="getFilterEstado"
+                        >
+                        Escenario 1
+                        </b-form-checkbox>
+                      </div>
+                      <div class="col-md-6">
+                        <b-form-checkbox
+                          id="checkbox-2"
+                          v-model="escenario"
+                          name="checkbox-2"
+                          value="escenario2"
+                          @change="getFilterEstado"
+                        >
+                        Escenario 2
+                        </b-form-checkbox>
+                    </div>
+                      <div class="col-md-6">
+                        <b-form-checkbox
+                          id="checkbox-3"
+                          v-model="escenario"
+                          name="checkbox-3"
+                          value="escenario3"
+                          @change="getFilterEstado"
+                        >
+                        Escenario 3
+                        </b-form-checkbox>
+                      </div>
+                      <div class="col-md-6">
+                        <b-form-checkbox
+                          id="checkbox-4"
+                          v-model="escenario"
+                          name="checkbox-4"
+                          value="escenario4"
+                          @change="getFilterEstado"
+                        >
+                        Sin Asignar
+                        </b-form-checkbox>
                       </div>
                     </div>
                   </div>
                   <div class="col-md-4">
                     <h5 class="td1">Punto de venta</h5>
-                    <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="pointSaleIndex.points_sale" value-field="id" text-field="name">
-                      <template #first>
-                        <b-form-select-option :value="null" selected>- Punto de venta -</b-form-select-option>
-                      </template>
+                    <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
+                      <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
                     </b-form-select>
                   </div>
                   <div class="col-md-4">
-                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success" @click="obtenerDatatableFilter(1)">
+                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success">
                       Aplicar filtro
                     </b-button>
                     <br>
-                    <b-button pill class="text-center" size="lg" variant="outline-danger" @click="limpiar()">
+                    <b-button pill class="text-center" size="lg" variant="outline-danger">
                       Limpiar filtro <span class="icon icon-bin"></span>
                     </b-button>
                   </div>
@@ -98,7 +122,7 @@
                   id="my-table"           
                 >
                   <template slot-scope="{ row, columns }">
-                    <tr @dblclick="verRegistro(row)">
+                    <tr @click="verRegistro(row)">
                       <template>
                         <datatable-cell v-for="(column, j) in columns" 
                           :key="j" 
@@ -131,7 +155,6 @@
         </div>
       <!-- .layout-content -->
       </div>
-
       <!-- modal -->
       <b-modal id="modal-scoped" centered>
         <template>
@@ -244,8 +267,6 @@
           </div>
         </template>
       </b-modal>
-
-
     </div>
   </div>
   
@@ -253,8 +274,10 @@
 </template>
 
 <script>
+//import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
+import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 
@@ -295,23 +318,24 @@ export default {
         columns: [
           {
             label: "Nombre del Punto de Venta",
-            field: "name",
+            field: "fecha",
             align: "left",
             sortable: true,
             headerClass: "text-left",
           },
           {
             label: "Codigo",
-            field: "code",
+            field: "novedades",
             align: "left",            
             headerClass: "text-left",
             
           },
           {
             label: "Escenario",
-            field: "scene_name",
+            field: "estado_novedades",
             align: "right",            
             headerClass: "text-right",
+            component: EstadoNovedad
           }
         ],
         rows: [],
@@ -380,7 +404,23 @@ export default {
 
   watch: {
     pagina: function(pagina){
-      this.obtenerDatatable(pagina);
+      let data = [];
+      data = {
+        'range_init': null,
+        'range_end': null,
+        'status': this.estado,
+        'page': pagina,
+        'filter': this.datatable.filter
+      };
+      
+      this.actGetTurnos(data).then((response) =>{
+        this.actualizarTabla(response);
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      });
     }
   },
    mounted() {
@@ -407,25 +447,36 @@ export default {
       "actGetSettings","actGetHistorial",
     ]),
 
-    ...mapActions("modTipshiftPointSale",[
-      "actGetDatatable", "actSavePdvEscenarios", "actGetIndex"
+    ...mapActions("modTipshiftReportHistory",[
+      "actGetTurnos"
     ]),
 
-    obtenerDatatableFilter(pagina){
-      this.pagina = pagina;
-      this.obtenerDatatable(this.pagina);
+    verRegistro(row){
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
     },
 
-    obtenerDatatable(pagina){
+    actualizarTabla(response){
+      this.datatable.rows = response.data.data;
+      this.datatable.last_page = response.data.last_page;
+      this.datatable.per_page = response.data.per_page;
+      this.datatable.total = response.data.total;
+    },
+
+    getFilterAdv(page = 1){
       let data = [];
       data = {
-        'page': pagina,
-        pro_scene_id: this.escenario,
-        point_sale_id: this.bodegaSelected
+        'type': this.oneDay,
+        'fecha_inicio': null,
+        'fecha_fin': null,
+        'estado': this.estado,
+        'page': page,
+        'filter': this.datatable.filter
       };
+
+      console.log(page, data);
       
-      this.actGetDatatable(data).then((response) =>{
-        this.actualizarTabla(response);
+      this.actGetTurnos(data).then((response) =>{
+        this.datatable.rows = response.data.data;
       })
       .catch((response) => {
         this.error.flag = true;
@@ -505,11 +556,14 @@ export default {
       });
     },
 
-    actualizarTabla(response){
-      this.datatable.rows = response.data.data;
-      this.datatable.last_page = response.data.last_page;
-      this.datatable.per_page = response.data.per_page;
-      this.datatable.total = response.data.total;
+    cargarBodega(e){
+      console.log(e);
+      /*let bodega = null;
+      bodega = this.bodegas.find(bodega => bodega.id == e);
+      this.nombreBodega = bodega != null ? bodega.name : '';
+      if(this.bodegaSelected != null){
+        this.obtenerData();
+      }*/
     },
     ver_historial(){
       this.$bvModal.show('modal-historial');
@@ -529,7 +583,7 @@ export default {
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-pint-sale {
   .table tbody tr td {
-    font-size: 14px;
+    font-size: 10px;
     color: #454545;
   }
   
@@ -767,7 +821,32 @@ export default {
     fill: #394066;
   }
 
-  
+  /* Center the loader */
+  #loader {
+    position: relative;
+    z-index: 1072;
+    left: 50%;
+    top: 50%;
+    z-index: 1;    
+    
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .content-loader{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1071;
+    background-color: #fff;
+    opacity: 0.9;
+  }
   @-webkit-keyframes spin {
     0% { -webkit-transform: rotate(0deg); }
     100% { -webkit-transform: rotate(360deg); }
@@ -1142,5 +1221,4 @@ export default {
   color: #269887;
 }
 
-  
 </style>

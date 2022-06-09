@@ -1,13 +1,5 @@
 <template>  
-  <div>
-    <span class="icon icon-user-check ml-2 mt-1"></span>
-    <span class="icon icon-lock ml-2 mt-1"></span><br>
-    <div class="form-check form-check-inline">
-      <input type="checkbox" class="ml-2 checkbox-blue" v-model="selected" @change="emitSelection" value="1" :disabled="deselected">
-      <input type="checkbox" class="ml-2 checkbox-blue" v-model="deselected" @change="emitSelectionlock" value="2">
-    </div>
-  </div>
-
+  <input type="checkbox" class="ml-2 checkbox-blue" v-model="selected" @change="emitSelection">
 </template>
 
 <script>
@@ -17,12 +9,11 @@ export default {
   name: "SelectAll",
   data() {
     return {
-      selected: this.selectAll,
-      deselected: this.selectAllLock,
+      selected: this.selectAll
     }
   },
   computed: {    
-      ...mapState("modTipshiftReport", ["tipshift","selectAll", "selectAllLock"]),
+      ...mapState("modTipshiftReport", ["tipshift","selectAll"]),
       ...mapGetters([
       'modTipshiftReport',
       ["getAllSelected"]
@@ -32,24 +23,11 @@ export default {
     ...mapActions("modTipshiftReport", [
       "actSaveTipshift",
       "actGetTipshift",
-      "actGetSelectAll",
-      "actGetSelectAllLock"
+      "actGetSelectAll"
     ]),
 
     emitSelection: function(){
         this.actGetSelectAll(this.selected ? true : false).then(() =>{
-        })
-        .catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message = "No se pudo seleccionar todos los registros: "+response;
-        });
-    },
-    emitSelectionlock: function(){
-      if(this.deselected){
-        this.selected = !this.deselected;
-      }
-        this.actGetSelectAllLock(this.deselected ? true : false).then(() =>{
         })
         .catch((response) => {
           this.error.flag = true;

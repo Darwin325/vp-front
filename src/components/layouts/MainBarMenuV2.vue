@@ -2,10 +2,9 @@
   <div id="main-menu-bar" class="text-center">
     <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
       <!--span class="icon-logovp"></span-->
-      <router-link to="/on-boarding">
-        <img src="@/assets/images/icons/logovp.svg" width="100%" />
-      </router-link>
+      <img src="@/assets/images/icons/logovp.svg" width="100%" />
     </div>
+    
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
 
@@ -115,39 +114,39 @@
           <p class="mb-0 d-none d-lg-block">Conceptos médicos</p>
         </router-link>
 
-        <router-link v-if="user.core_role_id==19 || user.core_role_id == 2" to="/resumeAbs" class="menu-button">
-          <img class="mb-2" width="50%" src="@/assets/images/icons/document.svg">
-          <p class="mb-0 d-none d-lg-block">Informes</p>
-        </router-link>
-
-       <!-- MENU ASIGNADO DE LA CARGA DE FOTOS Y TELEFONOS -->
-
-      <div v-if="userData.responsible_upload_photos">
-        <router-link to="/uploadPhotos" class="menu-button">
-          <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/photo.svg">
-          <p class="mb-0 d-none d-lg-block">Carga de fotografías</p>
+      <div>
+        <router-link to="/tipshiftReport" class="menu-button">
+          <span class="icon icon-users"></span>
+          <p class="mb-0 d-none d-lg-block">Reporte de turnos</p>
         </router-link>
       </div>
 
-      <div v-if="userData.responsible_upload_phones">
-        <router-link to="/uploadPhones" class="menu-button">
-          <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/phone.svg">
-          <p class="mb-0 d-none d-lg-block">Teléfono de contacto</p>
+      <div>
+        <router-link to="/tipsreporthistory" class="menu-button">
+          <span class="icon icon-history"></span>
+          <p class="mb-0 d-none d-lg-block">Historial de reportes</p>
         </router-link>
       </div>
 
-        <div>
-        <a class="menu-button" href="https://anheuserbuschinbev.sharepoint.com/sites/PeopleparaPeople" target="blanck">
-          <img class="p-0 mx-auto" src="@/assets/images/icons/Group.svg" width="80%">
-        </a>
-        </div>
-
-        <!-- <router-link to="/help" class="menu-button">
-          <span class="icon icon-circle-help"></span>
-          <p class="mb-0 d-none d-lg-block">Ayuda</p>
-        </router-link> -->
-
+      <div>
+        <router-link to="/tips" class="menu-button">
+          <span class="icon icon-money"></span>
+          <p class="mb-0 d-none d-lg-block">Mis propinas</p>
+        </router-link>
       </div>
+
+      <div>
+        <router-link to="/pointsale" class="menu-button" v-if="user.core_role_id==16">
+          <span class="icon icon-office"></span>
+          <p class="mb-0 d-none d-lg-block">Punto de venta</p>
+        </router-link>
+      </div>
+      
+      
+      <router-link to="/help" class="menu-button">
+        <span class="icon icon-circle-help"></span>
+        <p class="mb-0 d-none d-lg-block">Ayuda</p>
+      </router-link>
       
       <footer class="w-100 position-absolute d-none d-lg-block">
         <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
@@ -158,7 +157,7 @@
 </template>
 
 <script>
-import { mapState,mapActions } from "vuex";
+import { mapState } from "vuex";
 import serverConfig from "../../services/config";
 export default {
   name: "MainBarMenuV2",
@@ -168,10 +167,7 @@ export default {
     }
   },
   computed: {
-    ...mapState("modCore", ["user","userData"]),    
-  },
-  methods: {
-    ...mapActions("modCore", ["actUserLocalStorage"]),
+    ...mapState("modCore", ["user"]),    
   },
 };
 </script>

@@ -44,7 +44,7 @@
                       id="checkbox-1"
                       v-model="estado"
                       name="checkbox-1"
-                      value="2"
+                      value="cerrado"
                       @change="getFilterEstado"
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
@@ -54,7 +54,7 @@
                       id="checkbox-2"
                       v-model="estado"
                       name="checkbox-2"
-                      value="1"
+                      value="abierto"
                       @change="getFilterEstado"
                     >
                     <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
@@ -77,7 +77,7 @@
                       Aplicar filtro
                     </b-button>
                     <br>
-                    <b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none" @click="limpiar()">
+                    <b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none">
                       Limpiar filtro <span class="icon icon-bin"></span>
                     </b-button>
                   </div>
@@ -155,8 +155,8 @@ export default {
   },
   data() {
     return {
-      fechaIni:null,
-      fechaFin:null,
+      fechaIni:'',
+      fechaFin:'',
       estado:null,
       pagina: null,
       pdv_name:null,
@@ -171,22 +171,8 @@ export default {
         last_page: 2,
         columns: [
           {
-            label: "Fecha",
+            label: "fecha",
             field: "fecha",
-            align: "left",
-            sortable: true,
-            headerClass: "text-left",
-          },
-          {
-            label: "PDV",
-            field: "points_sale.name",
-            align: "left",
-            sortable: true,
-            headerClass: "text-left",
-          },
-          {
-            label: "Código",
-            field: "points_sale.code",
             align: "left",
             sortable: true,
             headerClass: "text-left",
@@ -228,13 +214,36 @@ export default {
 
   watch: {
     pagina: function(pagina){
-      this.obtenerDatatable(pagina);
+      let data = [];
+      data = {
+        'range_init': this.fechaIni,
+        'range_end': this.fechaFin,
+        'status': this.estado,
+        'page': pagina,
+        'filter': this.datatable.filter
+      };
+      
+      this.actGetTurnos(data).then((response) =>{
+        this.actualizarTabla(response);
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      });
     }
   },
 
   beforeMount() {
-    // obtener pdv
-    this.getPdv();
+    // Obtener el listado de turnos
+    let data = {
+      "fecha_inicio": this.fechaIni,
+      "fecha_fin": this.fechaFin,
+      "estado": this.estado
+    }
+    this.actGetTurnos(data).then((response) =>{
+      this.actualizarTabla(response);
+    });
   },
   computed: {    
     ...mapState("modCore", [
@@ -305,7 +314,7 @@ export default {
     },
 
     verRegistro(row){
-      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha+'/'+row.pro_point_sale_id})
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
     },
 
     actualizarTabla(response){
@@ -321,7 +330,7 @@ export default {
         'type': this.oneDay,
         'fecha_inicio': this.fechaIni,
         'fecha_fin': this.fechaFin,
-        'estado': (this.estado == null )? this.estado:[this.estado],
+        'estado': this.estado,
         'page': page,
         'filter': this.datatable.filter
       };
@@ -350,7 +359,7 @@ export default {
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-request {
   .table tbody tr td {
-    font-size: 14px;
+    font-size: 10px;
     color: #454545;
   }
   

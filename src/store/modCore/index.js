@@ -10,8 +10,7 @@ export default {
     profile: '',
     errorMsj: '',
     userData: '',
-    businessPartner: '',
-    moduleSelect:''
+    businessPartner: ''
   },
   getters: {
     getUser: state => {
@@ -30,8 +29,8 @@ export default {
       state.user = user;
       localStorage.setItem('user', JSON.stringify(state.user));
     },
-    setUserData: (state, userData) => {
-      state.userData = userData;
+    setUserData: (state, user) => {
+      state.userData = user;
       localStorage.setItem('userData', JSON.stringify(state.userData));
     },
     setOnboarding: (state, onboarding) => {
@@ -46,9 +45,6 @@ export default {
     setBP: (state, user) => {
       state.businessPartner = user;
     },
-    setModule: (state,module) => {
-      state.moduleSelect = module
-    }
   },
   actions: {
     actUser: async ({
@@ -192,21 +188,6 @@ export default {
       }
       commit('setBP', response.data);
       return response.data;
-    },
-
-    actModule: async ({
-      commit
-    },module) => {
-      commit('setModule',module)
-    },
-
-    actUserLocalStorage: async ({
-      commit
-    }) => {
-      let response = JSON.parse(localStorage.getItem('userData'));
-      console.log(response)
-      commit('setUserData', response);
-      return response;
     },
   },
 }
