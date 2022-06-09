@@ -26,55 +26,52 @@
                         <div class="col-7 mb-md-0">
                           <p class="text">{{data.time}}</p>
                         </div>
-                        <div class="col-5 mb-md-0" align="right" style="background-color: #FFFFFF">
-                          <p class="text">Solicitud: {{data.license_id}}</p>
+                        <div class="row">
+                          <div class="col-12 mb-md-0"  align="left" style="background-color: #FFFFFF">
+                            <p class="text">{{data.text}}</p>
+                          </div>
+                        </div>
+                        <div class="col-12 mb-md-0" style="background-color: #FFFFFF">
+                          <p class="text"><b>Leido: {{data.read_at}}</b></p>
+                        </div>
+                        <div class="row">
+                          <div class="col-12 mb-md-0" align="left" style="background-color: #FFFFFF">
+                            <img src="@/assets/images/icons/bar2.svg">
+                          </div>
                         </div>
                         </div>
                         <div class="col-5 mb-md-0" align="right" style="background-color: #FFFFFF">
                           <p class="text">Solicitud: {{data.license_id}}</p>
                         </div>
                       </div>
-                      <div class="row">
-                        <div class="col-12 mb-md-0"  align="left" style="background-color: #FFFFFF">
-                          <p class="text">{{data.text}}</p>
+                      <div v-else>
+                        <div class="row" style="background-color: #eae8e4">
+                          <div class="col-7 mb-md-0 mt-2">
+                            <p class="text2"><b>{{data.time}}</b></p>
+                          </div>
+                          <div class="col-5 mb-md-0" align="right">
+                            <p class="text2"><b><u>Solicitud: {{data.license_id}}</u></b></p>
+                          </div>
+                          <div class="col-12 mb-md-0"  align="left">
+                            <p class="text2">{{data.text}}</p>                        
+                          </div>
+                        </div>                      
+                        <div class="row" style="background-color: #eae8e4">
+                          <div class="col-12 mb-md-0"  align="left">
+                            <p class="text2"><b>**Sin leer**</b></p>
+                          </div>
+                        </div>
+                        <div class="row">
+                          <div class="col-12 mb-md-0" align="left">
+                            <img src="@/assets/images/icons/bar2.svg">
+                          </div>
                         </div>
                       </div>
-                      <div class="col-12 mb-md-0" style="background-color: #FFFFFF">
-                        <p class="text"><b>Leido: {{data.read_at}}</b></p>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mb-md-0" align="left" style="background-color: #FFFFFF">
-                          <img src="@/assets/images/icons/bar2.svg">
-                        </div>
-                      </div>
-                    </div>
-                    <div v-else>
-                      <div class="row" style="background-color: #eae8e4">
-                        <div class="col-7 mb-md-0 mt-2">
-                          <p class="text2"><b>{{data.time}}</b></p>
-                        </div>
-                        <div class="col-5 mb-md-0" align="right">
-                          <p class="text2"><b><u>Solicitud: {{data.license_id}}</u></b></p>
-                        </div>
-                        <div class="col-12 mb-md-0"  align="left">
-                          <p class="text2">{{data.text}}</p>                        
-                        </div>
-                      </div>                      
-                      <div class="row" style="background-color: #eae8e4">
-                        <div class="col-12 mb-md-0"  align="left">
-                          <p class="text2"><b>**Sin leer**</b></p>
-                        </div>
-                      </div>
-                      <div class="row">
-                        <div class="col-12 mb-md-0" align="left">
-                          <img src="@/assets/images/icons/bar2.svg">
-                        </div>
-                      </div>
-                    </div>
-                  </a>
-                </div>                  
-              </div>
-            </b-sidebar>
+                    </a>
+                  </div>                  
+                </div>
+              </b-sidebar>
+            </div>
           </div>
 
           <div class="cont-txt" style="align-items: flex-end;">
@@ -108,6 +105,7 @@
           </div>
 
         </div>
+        
         <!-- .cont-user-info -->
       </div>
       <!-- .cont-heading -->
@@ -348,5 +346,21 @@ export default {
   line-height: 30px;
   /* Neutral / White */
   color: #ffffff;
+}
+
+  
+.reloj-letras{
+  position: absolute;
+  top: 21%;
+  left: 10%;
+
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 30px;
+  /* Neutral / White */
+  color: #FFFFFF;
 }
 </style>

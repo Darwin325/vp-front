@@ -59,6 +59,10 @@ Vue.component('v-select', vSelect)
 Vue.component('vue-bootstrap-typeahead', VueBootstrapTypeahead)
 Vue.component('vue-monthly-picker', VueMonthlyPicker)
 
+// Mixis if using global
+import functions from "@/plugins/mixins/functions"
+Vue.mixin(functions)
+
 new Vue({
   router,
   store,

@@ -23,7 +23,8 @@ import modTipFileUpload from './modTipFileUpload/index'
 import modNovelties from './modNovelties/index'
 import modSVE from './modSVE/index'
 import modTrainingExtendedForm from './modTrainingExtendedForm/index'
-
+import modSiesaReport from './Modules/siesa-report/index'
+import modSiesaTips from './Modules/siesa-tips/index'
 Vue.use(Vuex)
 
 export default new Vuex.Store({
@@ -50,6 +51,8 @@ export default new Vuex.Store({
     modNovelties: modNovelties,
     modSVE:modSVE,
     modTrainingExtendedForm: modTrainingExtendedForm,
+    modSiesaReport,
+    modSiesaTips
   }
 })
 

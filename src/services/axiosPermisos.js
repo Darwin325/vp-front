@@ -31,8 +31,8 @@ export default {
             .then(callback.success)
             .catch(callback.errorConn);
     },    
-    post: (uri, token, data, version = 'v1') => { 
-        const request = Axios.post(config.permisosApi + version + uri, data, config.axiosConf(token));
+    post: (uri, token, data, version = 'v1', response_type = "") => {
+        const request = Axios.post(config.permisosApi + version + uri, data, config.axiosConf(token, response_type));
         return request
             .then(callback.success)
             .catch(callback.errorConn);
