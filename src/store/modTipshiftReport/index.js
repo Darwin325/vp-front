@@ -8,7 +8,10 @@ export default {
     tipshift: [],
     tipshiftCopia: [],
     loading: false,
+    loadingAutocomplete: false,
+    loadingConfirmar: false,
     selectAll: false, // select-all - deselect-all
+    selectAllLock: false, // select-all - deselect-all
     novedades: [],
     novedadesCopia: [],
     puntoVenta: null,
@@ -16,9 +19,11 @@ export default {
       query: "",
     },
     listAutocompleteNovedad: [],
+    listAutocompleteReemplazo: [],
     checkedNovedad: true,
     buscadorNovedad: "",
     algunSeleccionado: true, // False => ninguno, true => alguno
+    algunSeleccionadoLock: true, // False => ninguno, true => alguno
     bodegas: [],
     bodegaSelected: null,
     lastDateTipshiftReport: null,
@@ -110,6 +115,7 @@ export default {
     getAll: (state) => {
       return state.tipshift;
     },
+
     filteredTipshift(state) {
       let tipshift = state.tipshift;
       if (state.filterTipshift.query.length > 0) {
@@ -135,6 +141,10 @@ export default {
   },
 
   mutations: {
+    setLastDateTipshiftReport: (state, lastDateTipshiftReport) => {
+      state.lastDateTipshiftReport = [];
+      state.lastDateTipshiftReport = lastDateTipshiftReport;
+    },
 
     setPuntoVenta: (state, puntoVenta) => {
       state.puntoVenta = [];
@@ -177,6 +187,15 @@ export default {
     setLoading: (state, loading) => {
       state.loading = loading;
     },
+
+    setLoadingConfirmar: (state, loadingConfirmar) => {
+      state.loadingConfirmar = loadingConfirmar;
+    },
+
+    setLoadingAutocomplete: (state, loadingAutocomplete) => {
+      state.loadingAutocomplete = loadingAutocomplete;
+    },
+
     setSelectAll: (state, selectAll) => {
       // Recorrer cada registro
       state.tipshift = state.tipshift.map(function(row) {
@@ -537,7 +556,6 @@ export default {
       return true;
     },
 
-
     // Act limpiar novedades
     actSetNullNovedades: async ({ commit }) => {
       commit("setLoading", true);
@@ -599,7 +617,6 @@ export default {
         } else {
           commit("setLoading", false);
           commit("setLoadingConfirmar", false);
-
         }
         return response;
       } catch (error) {

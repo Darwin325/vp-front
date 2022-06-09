@@ -13,8 +13,13 @@
             <div class="col-md-12">
               <p class="title-4 mb-4 ml-4">
                 <b class="mr-4">Detalle de tu reporte</b>   
-                <span class="span-reloj pr-4 mr-4 ml-4"><span class="icon icon-check-calendar ml-4"></span>{{ this.$moment().format("LL") }}</span>
-                <span class="span-icon-pendiente ml-4 pl-2 pr-2"><img data-v-7b041c48="" src="/img/circle-clock.539e33f2.svg" class="leftImg1 ml-1 mr-1"> Pendiente</span>
+                <span class="span-reloj pr-4 mr-4 ml-4"><span class="icon icon-check-calendar ml-4"></span>{{ this.$moment(this.fecha).format("LL") }}</span>
+                <span class="span-icon-pendiente ml-4 pl-2 pr-2" v-if="(this.turno == null)? false: (this.turno.status == 1)? true:false">
+                  <span class="icon icon-circle-clock"> </span> Pendiente
+                </span>
+                <span class="span-icon-cerrado ml-4 pl-2 pr-2" v-if="(this.turno == null)? false: (this.turno.status == 2)? true:false">
+                  <span class="icon icon-lock"> </span> Cerrado
+                </span>
               </p>
             </div>
           </div>
@@ -55,66 +60,13 @@
             </div>
 
             <div class="col-4">
-              <div class="card">
-                <div class="card-header">
-                  <b><span class="icon icon-money mr-2 text-success"></span> Ganancias del día PUB BBC </b>
-                </div>
-                <div class="card-body pl-4">
-                  <div class="row">
-                    <div class="col-8">
-                      <h6>Propinas totales del día</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Jefes de Zona y Supervisores</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Centro de procesos de alimentos</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6><b>Bolsas de apoyo</b></h6>
-                      <h6>Servicios generales</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                  <div class="row mt-3">
-                    <div class="col-8">
-                      <h6 class="text-success"><b>Total distribuido</b></h6>
-                      <h6>Empleados</h6>
-                    </div>
-                    <div class="col-4 text-right">
-                      <h6>$ 0</h6>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-              <div class="col-12" style="padding-left: 0px;">
+              <div class="col-12 mb-4" style="padding-left: 0px;">
                 <b-button pill v-on:click="ver_historial" class="text-center text-ver-historial mt-2" variant="light" style="border:none; background:none;">
                   Ver historial de modificaciones en el reporte <span class="icon icon-eye1 ml-2 mt-1"></span>
                 </b-button>
+              </div>
+              <div class="col-12 mb-4" style="padding-left: 0px;">
+                <ProfitsMonth />
               </div>
             </div>
           </div>
@@ -128,7 +80,7 @@
                     <div class="tab-title-content">
                       <ul class="tab-title-muted-ul">
                         <li>Reemplazos</li>
-                        <li class="tab-title-muted" v-if="novedades.length > 0">{{ novedades.length }} novedades</li>
+                        <li class="tab-title-muted" v-if="getTotalNovedades > 0">{{ getTotalNovedades }} novedades</li>
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
@@ -142,7 +94,7 @@
                         <div class="table-responsive">
                           <datatable
                             :columns="datatableNovedad.columns"
-                            :data="this.novedades"
+                            :data="getNovedades"
                             class="table table-hover table-borderless rounded-circle"              
                           >
                           </datatable>
@@ -173,23 +125,45 @@
                     <div class="tab-title-content">
                       <ul class="tab-title-muted-ul">
                         <li>Rotativos</li>
-                        <li class="tab-title-muted" v-if="novedades.length > 10000">{{ novedades.length }} novedades</li>
+                        <li class="tab-title-muted" v-if="getTotalRotativos > 0">{{ getTotalRotativos }} novedades</li>
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
                   </template>
-                  <b-card-text></b-card-text>
-                </b-tab>
-                <b-tab>
-                  <template #title>
-                    <div class="tab-title-content">
-                      <ul class="tab-title-muted-ul">
-                        <li>Editar puntaje</li>
-                      </ul> 
-                      <span class="icon icon-ctrl-r tab-title-r"></span>
-                    </div>                    
-                  </template>
-                  <b-card-text></b-card-text>
+                  <b-card-text>
+                    <div class="card card-personalizada">
+                      <div class="card-header text-left card-header-novedad">
+                        <b>Persona que realiza el reemplazo</b>
+                      </div>
+                      <div class="card-body ml-3">
+                        <div class="table-responsive">
+                          <datatable
+                            :columns="datatableNovedad.columns"
+                            :data="getRotativos"
+                            class="table table-hover table-borderless rounded-circle"              
+                          >
+                          </datatable>
+                        </div>
+                      </div>
+                      <div class="card-body">
+                        <div class="text-left ml-4 text-novedad-descripcion">
+                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                        </div>
+                        <b-form-group
+                          label="Descripción de la novedad"
+                          label-for="textarea"
+                          class="mb-0 label-textarea"
+                        >
+                          <b-form-textarea
+                            id="textarea"
+                            v-model="descripcion"
+                            class="ml-4 textarea-novedad"
+                            readonly
+                          ></b-form-textarea>
+                        </b-form-group>
+                      </div>
+                    </div>
+                  </b-card-text>
                 </b-tab>
               </b-tabs>
             </div>
@@ -206,17 +180,19 @@
       <!-- .layout-content -->
       </div>
     </div>
-    <b-modal id="modal-historial" size="lg" centered>
+    <b-modal id="modal-historial" size="xl" centered>
         <template>
           <div class="col-12 text-center">
             <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
-            <h3><b>Historial del modificaciones realizadas</b></h3>
+            <h3 v-if="historial.length > 0"><b>Historial del modificaciones realizadas</b></h3>
+            <h3 v-if="historial.length == 0"><b>No tiene historial</b></h3>
           </div>
           <div class="col-12">
             <datatable
               :columns="datatableHistorial.columns"
               :data="this.historial"
               class="table table-hover table-borderless rounded-circle"
+              v-if="historial.length > 0"
             >
             </datatable>
           </div>
@@ -239,26 +215,28 @@
 import EstadoNovedadesShow from "@/components/datatables/EstadoNovedadesShow.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
+import ProfitsMonth from "@/components/profits/ProfitsMonth.vue";
+import { mapActions, mapState, mapGetters } from "vuex";
 import serverConfig from "../../services/config";
 
 export default {
   name: "tipsreporthistory",
   components: {
     MainBarMenuV2,
-    //TemplateLetter,
+    ProfitsMonth,
     HeadingUser,    
   },
   data() {
     return {
       id: this.$route.params.id,
       fecha: this.$route.params.fecha,
+      pdv: this.$route.params.pdv,
+      msgDiasHabiles: null,
       // Modal
       modal_title: '',
       modal_msg: '',
       modal_class: 'icon icon-success text-success',
 
-      historial: [],
       descripcion: '',
       selected: [], // Must be an array reference!
       checked: false, 
@@ -295,10 +273,28 @@ export default {
             headerClass: "text-center",
           },
           {
-            label: "Liquidación",
-            field: "core_employee.position.name",
-            align: "center",
-            headerClass: "text-center",
+            label: "Puntaje",
+            field: "point",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              let val =  (row.point == undefined)? 0 : (row.point == null)? 0: row.point;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return val;
+            }
+          },
+          {
+            label: "Propina",
+            field: "close_value",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
+            }
           }
         ],
         rows: [],      
@@ -322,6 +318,9 @@ export default {
             label: "Tipo de modificación",
             field: "accion",
             align: "left",
+            representedAs: function (row){
+              return row.accion + ' - ' + row.colaborador;
+            }
           },
           {
             label: "Origen",
@@ -382,7 +381,7 @@ export default {
           },*/
           {
             label: "Punto de venta",
-            field: "core_employee.site.name",
+            field: "pro_point_sale.name",
             align: "left",
             headerClass: "text-left",
           },
@@ -420,18 +419,60 @@ export default {
       if(res.data.novedades.length > 0){
         this.descripcion = res.data.novedades[0].description;
       }
+      this.msgDiasHabiles = res.data.diasHabiles;
     })
     .catch((response) => {
       this.error.flag = true;
       this.error.class = "is-invalid";
       this.error.message = "No se pudo conectar al servicio: error: "+response;
     });
+
+    // obtener el historial
+    this.actGetHistorial(this.id).then((/*res*/) =>{
+      //console.log(res);
+    })
+    .catch((response) => {
+      this.error.flag = true;
+      this.error.class = "is-invalid";
+      this.error.message = "No se pudo conectar al servicio: error: "+response;
+    });
+
+    // setear config component
+      let configTips = {
+        id: this.pdv,
+        name: 'Linea de negocio ',
+        title: 'Ganancias del día',
+        general: ' ', // o fecha,
+        nameTitle: '',
+      };
+      this.actSetComponentePropinas(configTips);
+
+    // Obtener propinas por dia
+    let dataPro = {
+      data :{
+        pro_point_sale_id: this.pdv,
+        date: this.fecha,
+      },
+      func: 'getTipsDaily'
+    }
+    this.actGetPropinasGeneral(dataPro).then(() =>{
+      // Dibujar contenido
+    }).catch((response) => {                  
+      if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
+        this.setUser('');
+        localStorage.setItem('token', '');
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+      }
+      else{
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      }
+    });
+
   },
   beforeDestroy (){
-    this.actGetNovedades('');
     this.actSetTableNovedades([]);
-    this.actSetTipshift([]);
-    this.actSetNovedades([]);
   },
   computed: {    
     ...mapState("modCore", ["user", "userData"]),
@@ -451,49 +492,29 @@ export default {
 
     ...mapState("modTipshiftReport", 
       [
-        "tipshift",
-        "selectAll", 
-        "tieneNovedad", 
-        "buscadorNovedad",
-        //"listAutocompleteNovedad",
-        "algunSeleccionado",
-        "filterTipshift"
+        "tipshift"
       ]
     ),
-    ...mapGetters('modTipshiftReport',[
-      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift"
-    ]),
-
-    ...mapMutations("modTipshiftReport",[
-      'SET_QUERY'
-    ]),
     
   }, 
   
   methods:{
     ...mapActions("modTipshiftReportHistory",[
-      "actGetTurnos",
-      "actGetColaboradoresNovedades"
+      "actGetColaboradoresNovedades",
+      "actGetHistorial",
+      "actSetTableNovedades"
     ]),
 
     ...mapActions("modTipshiftReport", [
-      "actSaveTipshift",
-      "actGetTipshift",
-      "actGetSelectAll",
-      "actSelectRow",
-      "actCheckedNovedad",
-      'actSetBuscardorNovedad',
-      "actGetNovedades",
-      "actPushTableNovedades",
-      "actSetTableNovedades",
-      "actSaveTurnosNovedades",
-      "actSetFilterTipshift",
-      "actSetTipshift",
-      "actSetNovedades"
+      "actSelectRow"
+    ]),
+
+    ...mapActions("modReportTips", [
+      "actGetPropinasGeneral", "actSetComponentePropinas"
     ]),
 
     editar_reporte(){
-      this.$router.push({ path:'/tipshiftReport/'+this.id+'/'+this.fecha})
+      this.$router.push({ path:'/tipshiftReport/'+this.id+'/'+this.fecha+'/'+this.pdv})
     },
 
     ver_historial(){
@@ -520,7 +541,7 @@ export default {
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-history-detail {
   .table tbody tr td {
-    font-size: 10px;
+    font-size: 14px;
     color: #454545;
   }
   
@@ -1337,7 +1358,7 @@ export default {
 .reloj-letras{
   position: absolute;
   top: 31%;
-  left: 20%;
+  left: 7%;
 
   /* Subtítulos */
   font-family: Poppins;
@@ -1374,9 +1395,23 @@ export default {
   border-radius: 20px;
 }
 
+.icon-lock {
+      color: #779b49;
+  }
+
+.icon-circle-clock {
+  color: #e48d3d;
+}
+
 .span-icon-pendiente{
   /* Alert / Warning Bg */
   background: #FFF4EC;
+  border-radius: 20px;
+}
+
+.span-icon-cerrado{
+  /* Alert / Warning Bg */
+  background: #EDF9F0;
   border-radius: 20px;
 }
 
