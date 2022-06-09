@@ -16,11 +16,11 @@
               </h2>
             </div>
             <div class="col-md-3">
-              <p class="title-4 mb-4 ml-4">
-                <b-button pill class="text-center" size="lg" variant="outline-success" style="border:none">
-                Ver historial de ediciones <span class="icon icon-eye1"></span>
-                </b-button>   
-              </p>
+              <div class="col-12 mb-4" style="padding-left: 0px;">
+                <button pill v-on:click="ver_historial" class="text-center text-ver-historial mt-2" variant="light" style="border:none; background:none;">
+                  Ver historial de ediciones <span class="icon icon-eye1 ml-2 mt-1"></span>
+                </button>
+              </div>
             </div>
             <div class="col-md-3">
                 <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
@@ -155,6 +155,118 @@
         </div>
       <!-- .layout-content -->
       </div>
+      <!-- modal -->
+      <b-modal id="modal-scoped" centered>
+        <template>
+          <!--<div class="col-12 text-center">
+            <h3>{{ this.mensaje }}</h3>
+          </div>-->
+          <div class="col-12 text-center">
+            <h2><b>{{bodega_title}}</b></h2>
+            <p>Asignación de escenario</p>
+            <div class="row">
+              <div class="col-md-12">
+                <b-form-checkbox
+                  id="checkboxM-1"
+                  v-model="escenarioM"
+                  name="checkboxM-1"
+                  value="1"
+                >
+                Escenario 1
+                </b-form-checkbox>
+              </div>
+              <div class="col-md-12">
+                <b-form-checkbox
+                  id="checkboxM-2"
+                  v-model="escenarioM"
+                  name="checkboxM-2"
+                  value="2"
+                >
+                Escenario 2
+                </b-form-checkbox>
+            </div>
+              <div class="col-md-12">
+                <b-form-checkbox
+                  id="checkboxM-3"
+                  v-model="escenarioM"
+                  name="checkboxM-3"
+                  value="3"
+                >
+                Escenario 3
+                </b-form-checkbox>
+              </div>
+            </div>
+          </div>
+        </template>
+        
+        <template #modal-footer="{}" class="text-center">
+          <div class="col-12 text-center">
+            <b-overlay 
+              :show="loadingSave" rounded opacity="0.6"
+              spinner-variant="primary" class="d-inline-block mr-4"
+            >
+              <b-button pill class="text-center" :disabled="loadingSave" size="lg" variant="success" @click="confirmar()">
+                Confirmar
+              </b-button>
+            </b-overlay>
+          </div>
+        </template>
+      </b-modal>
+
+      <!-- Mensaje modal -->
+       <b-modal id="modal-msg" centered @hidden="obtenerDatatable(1)">
+        <template>
+          <div class="col-12 text-center">
+            <h3>{{ this.mensaje }}</h3>
+          </div>
+        </template>        
+        <template #modal-footer="{ok}" class="text-center">
+          <div class="col-12 text-center">
+            <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
+              Entendido
+            </b-button>
+          </div>
+
+
+
+        </template>
+      </b-modal>
+
+    <b-modal id="modal-historial" size="xl" centered>
+        <template>
+          <div class="col-12 text-center">
+            <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
+            <!--<h3 v-if="historial.length > 0"><b>Historial del modificaciones realizadas</b></h3>
+            <h3 v-if="historial.length == 0"><b>No tiene historial</b></h3>-->
+            <h3 v-if="datatableHistorial.rows.length > 0"><b>Historial del modificaciones realizadas</b></h3>
+            <h3 v-if="datatableHistorial.rows.length == 0"><b>No tiene historial</b></h3>
+          </div>
+          <div class="col-12">
+            <!--<datatable
+              :columns="datatableHistorial.columns"
+              :data="this.historial"
+              class="table table-hover table-borderless rounded-circle"
+              v-if="historial.length > 0"
+            >
+            </datatable>-->
+            <datatable
+              :columns="datatableHistorial.columns"
+              :data="datatableHistorial.rows"
+              class="table table-hover table-borderless rounded-circle"
+              v-if="datatableHistorial.rows.length > 0"
+            >
+            </datatable>
+          </div>
+        </template>
+        
+        <template #modal-footer="{ ok }" class="text-center">
+          <div class="col-12 text-center">
+            <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
+              Volver
+            </b-button>
+          </div>
+        </template>
+      </b-modal>
     </div>
   </div>
   
@@ -178,10 +290,23 @@ export default {
   },
   data() {
     return {
-      escenario:null,
+      id: [],
+      fecha: this.$route.params.fecha,
+      pdv: this.$route.params.pdv,
+      escenario:[],
       pagina: null,
       bodegaSelected: null,
       bodegas: [],
+      mensaje: '',
+
+      // Modal
+      bodega_title: '',
+      pdvSelected: {},
+      escenarioM:null,
+       // Modal
+      modal_title: '',
+      modal_msg: '',
+      modal_class: 'icon icon-success text-success',
 
       // Listado de turnos
       datatable: {
@@ -230,6 +355,50 @@ export default {
         class: "", //is-invalid
         message: "",
       },
+
+            // Datatable historial
+      datatableHistorial: {
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          { 
+            label: 'Usuario', 
+            align: "left",  
+            field: "usuario",
+            sortable: false,
+          },
+          {
+            label: "Tipo de modificación",
+            field: "accion",
+            align: "left",
+            representedAs: function (row){
+              return row.accion + ' - ' + row.colaborador;
+            }
+          },
+          {
+            label: "Origen",
+            field: "origen",
+            align: "left",
+          },
+          {
+            label: "Fecha y hora",
+            field: "fecha",
+            align: "right",
+          }
+        ],
+        rows: [
+          { 
+            'usuario':'15 - Supervisor de bodega - SALUSTIANO SALCEDO AMAYA', 
+            'accion':'Relacionar Bodega chapinero con el Escenario 1', 
+            'origen':'Editar escenario', 
+            'fecha': '2022-04-07 11:43:19'
+          }
+        ],      
+      },
+      
     };
   },
 
@@ -254,30 +423,28 @@ export default {
       });
     }
   },
-
+   mounted() {
+    if (localStorage.user) {
+      this.id=this.user.core_role_id;
+      console.log('id', this.id);
+    }else alert();
+    
+  },
   beforeMount() {
-    // Obtener el listado de turnos
-    let data = {
-      "fecha_inicio": this.fechaIni,
-      "fecha_fin": this.fechaFin,
-      "estado": this.estado
-    }
-    this.actGetTurnos(data).then((response) =>{
-      this.actualizarTabla(response);
-    });
+    this.getPdv();
   },
   computed: {    
     ...mapState("modCore", [
       "user", "userData"
     ]),
-    ...mapState("modTipshiftReportHistory", [
-      "turnos", "loadingH"
+    ...mapState("modTipshiftPointSale", [
+      "turnos", "loadingH", "pointSaleIndex", "loadingSave","historial"
     ]),
   }, 
   
   methods:{
     ...mapActions("modRequest", [
-      "actGetSettings",
+      "actGetSettings","actGetHistorial",
     ]),
 
     ...mapActions("modTipshiftReportHistory",[
@@ -318,8 +485,75 @@ export default {
       });
     },
 
-    getFilterEstado(a,b){
-      console.log(a,b);
+    limpiar(){
+      this.escenario = [];
+      this.bodegaSelected = null;
+      this.pagina = 1;
+      this.obtenerDatatable(this.pagina);
+    },
+
+    getPdv(){
+      // Obtener la cargar de la página
+      this.actGetIndex();
+      // Obtener el listado de turnos
+      this.obtenerDatatable(1);
+    },
+
+    verRegistro(row){
+      // ABRIR MODAL
+      this.message = '';
+      this.escenarioM = row.pro_scene_id;
+      this.pdvSelected = row;
+      this.bodega_title = row.name;
+      this.$bvModal.show('modal-scoped');
+    },
+
+    confirmar(){
+      if(this.escenarioM){
+        this.modalConfirmar();
+      }
+    },
+
+    modalConfirmar(){
+      alert('asas');
+      // Mostrar ventana para confirmar
+      this.boxTwo = ''
+      this.$bvModal.msgBoxConfirm('¿Estás segura/o de asignarle a la bodega '+this.pdvSelected.name+' el escenario '+this.escenarioM+'?', {
+        title: '',
+        okVariant: '',
+        cancelVariant: 'success',
+        okTitle: 'No, seguir editando',
+        cancelTitle: 'Si, estoy seguro',
+        footerClass: 'p-2',
+        hideHeaderClose: false,
+        centered: true
+      })
+      .then(value => {
+        // si es false => confirmar cambio 
+        if(!value){
+          // Guardar escenario
+          let data  = {
+            pro_scene_id: this.escenarioM,
+            id: this.pdvSelected.id
+          };
+          this.actSavePdvEscenarios(data).then((res) =>{
+            // mostrar msg
+            this.mensaje = res.message;
+            this.$bvModal.hide('modal-scoped');
+            this.$bvModal.show('modal-msg');
+            //this.obtenerDatatable(1);
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo conectar al servicio: error: "+response;
+          });
+        }
+      })
+      .catch(err => { 
+        // An error occurred
+        console.log(err);
+      });
     },
 
     cargarBodega(e){
@@ -331,7 +565,16 @@ export default {
         this.obtenerData();
       }*/
     },
+    ver_historial(){
+      this.$bvModal.show('modal-historial');
+      // obtener el historial
+     //this.id = localStorage.user.id;
+     console.log("este es el Id: ",this.id);
 
+    this.actGetHistorial(this.id).then((res) =>{
+      console.log(res);
+    })
+    },
   }  
 };
 </script>
@@ -928,4 +1171,54 @@ export default {
       color: #1C3A4E;
   }
 }
+
+/* Center the loader */
+  .loader {
+    position: relative;
+    z-index: 1072;
+    left: 50%;
+    top: 50%;
+    z-index: 1;    
+    
+    margin: -75px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .content-loader{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1071;
+    background-color: #fff;
+    opacity: 0.9;
+  }
+  
+.text-ver-historial{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
+
+.text-ver-historial:hover{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
+
 </style>

@@ -46,27 +46,21 @@
                       >
                     </div>
                   </div>
-                  <!-- Supervisor -->
-                  <div class="col-6" v-if="user.core_role_id == 16">
-                    <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
-                      <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
-                    </b-form-select>
-                  </div>
-                  <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatableDP.columns"
-                      :data="this.filteredTipshift"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
-                      <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']" v-on:click="seleccionarRow(row,!row.selected)">
-                            <template>
-                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
-                            </template>
-                        </tr>
-                      </template>
-                    </datatable>
-                  </div>
+                </div>
+                <div class="card card-personalizada mb-4">
+                  <div class="row">
+                    <div class="col-md-8 mb-3 mt-3 ml-3">
+                      <b-form-checkbox v-model="checkedNovedad" name="check-button" switch size="lg">
+                        ¿Tienes alguna novedad de nómina por reportar?
+                      </b-form-checkbox>
+                    </div>
+                    <div class="col-md-3 text-center mb-3 mt-3">
+                      <div class="text-novedad-info" v-b-popover.hover.topright="'Un reporte de novedad de nómina puede llegar a ser un reemplazo o un rotativo'">
+                        Ver información 
+                        <span class="icon icon-info ml-2 mt-1"></span>
+                      </div>
+                    </div>
+                  </div>   
                 </div>
               </div>
               <div class="card card-personalizada mb-4">
@@ -124,33 +118,37 @@
                   </div>
                 </div>
               </div>
-
-              <!-- user Supervisor -->
-              <div class="card card-personalizada" v-if="user.core_role_id == 16">
-                <div class="card-header">
-                  <b class="card-header-text">Puntos de venta</b>
-                </div>
-                <div class="card-body">
-                  <div class="col-md-12" style="padding: 0;">
-                    <ul class="text-left list-group list-group-flush">
-                      <div v-for="bodega in bodegas" :key="bodega.id">
-                        <li class="text-left">
-                          <div class="badge ancho-completo">
-                              <div class="btn-group ancho-completo">
-                                  <h6 class="card-text-name-bodega" v-b-tooltip.hover v-bind:title="bodega.name">{{ bodega.name | capitalize }}</h6>
-                                  <span class="chips-bodega-proceso" v-if="bodegaSelected == bodega.id">
-                                    <span class="icon icon-spinner9 iconProceso mr-1"></span>
-                                    <span class="ml-1 text-proceso"> En proceso</span>
-                                  </span>
-                                  <span class="chips-bodega-pendiente" v-if="bodegaSelected != bodega.id">
-                                    <span class="icon icon-circle-clock iconPendiente mr-1"></span>
-                                    <span class="ml-1 text-pendiente"> Pendiente</span>
-                                  </span>
-                              </div>
-                          </div>
-                        </li>
-                      </div>
-                    </ul>
+                <!-- user Supervisor -->
+                <div class="card card-personalizada" v-if="user.core_role_code == 'supervisor-bodegas'">
+                  <div class="card-header">
+                    <b class="card-header-text">Puntos de venta</b>
+                  </div>
+                  <div class="card-body" style="height: 200px;overflow-y: scroll;">
+                    <div class="col-md-12" style="padding: 0;">
+                      <ul class="text-left list-group list-group-flush">
+                        <div v-for="bodega in bodegas" :key="bodega.id">
+                          <li class="text-left">
+                            <div class="badge ancho-completo">
+                                <div class="btn-group ancho-completo">
+                                    <h6 class="card-text-name-bodega" v-b-tooltip.hover v-bind:title="bodega.name">{{ bodega.name | capitalize }}</h6>
+                                    <span class="chips-bodega-proceso" v-if="bodegaSelected == bodega.id">
+                                      <span class="icon icon-spinner9 iconProceso mr-1"></span>
+                                      <span class="ml-1 text-proceso"> En proceso</span>
+                                    </span>
+                                    <span class="chips-bodega-pendiente" v-else-if="lastDateTipshiftReport != bodega.dateclose || (lastDateTipshiftReport == null || bodega.dateclose == null)">
+                                      <span class="icon icon-circle-clock iconPendiente mr-1"></span>
+                                      <span class="ml-1 text-pendiente"> Pendiente</span>
+                                    </span>
+                                    <span class="chips-bodega-terminado" v-if="lastDateTipshiftReport == bodega.dateclose && lastDateTipshiftReport != null && bodega.dateclose != null">
+                                      <span class="icon icon-lock iconTerminado mr-1"></span>
+                                      <span class="ml-1 text-terminado"> Terminado</span>
+                                    </span>
+                                </div>
+                            </div>
+                          </li>
+                        </div>
+                      </ul>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -216,9 +214,83 @@
                           </datatable>
                         </div>
                       </div>
-                      <div class="card-body" v-if="this.novedades.length > 0">
-                        <div class="text-left ml-4 text-novedad-descripcion">
-                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                    </b-card-text>
+                  </b-tab>
+                  <b-tab>
+                    <template #title>
+                      <div class="tab-title-content">
+                        <ul class="tab-title-muted-ul">
+                          <li>Rotativos</li>
+                          <li class="tab-title-muted" v-if="getTotalRotativos > 0">{{ getTotalRotativos }} novedades</li>
+                        </ul> 
+                        <span class="icon icon-ctrl-r tab-title-r"></span>
+                      </div>                    
+                    </template>
+                    <b-card-text>
+                      <div class="card card-personalizada">
+                          <div class="card-header text-left card-header-novedad">
+                            <b>¿Quién realizó el turno rotativo?</b>
+                          </div>
+                          <div class="card-body ml-3">
+                            <div class="row">
+                              <div class="mt-3 mb-4 col-6">
+                                <vue-bootstrap-typeahead
+                                  class="typehead typehead-n-border typehead-relative text-buscar"
+                                  v-model="buscarNovedadRotativo"
+                                  :data="listAutocompleteNovedad"
+                                  :serializer="item => item.name"
+                                  @hit="colaboradorSeleccionadoRotativo = $event"
+                                  placeholder="Aún no has buscado ningún empleado"
+                                >
+                                  <!-- Append a button -->
+                                  <template slot="prepend">
+                                    <span class="icon icon-search1"></span>
+                                  </template>
+                                </vue-bootstrap-typeahead>
+                                <b-overlay 
+                                      :show="loadingAutocomplete" rounded opacity="0.6"
+                                      spinner-variant="primary" class="d-inline-block ml-4"
+                                    >
+                                  </b-overlay>
+                              </div>
+                              <div class="col-12">
+                                <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
+                                  <span class="icon-warning text-warning"></span> 
+                                  Actualmente <b>{{ msgAlertColaborador }}</b>
+                                  tiene un turno registrado en el punto de venta de 
+                                  <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>.  
+                                  Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
+                                </b-alert>
+                              </div>
+                              <div class="col-6 mt-3" v-if="this.novedades.length == 0">
+                                  <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                              </div>
+                            </div>
+                            <div class="table-responsive" v-if="this.novedades.length > 0">
+                              <datatable
+                                :columns="datatableRotativos.columns"
+                                :data="this.getRotativos"
+                                class="table table-hover table-borderless rounded-circle"              
+                              >
+                              </datatable>
+                            </div>
+                          </div>
+                          <div class="card-body" v-if="this.novedades.length > 0">
+                            <div class="text-left ml-4 text-novedad-descripcion">
+                              <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                            </div>
+                            <b-form-group
+                              label="Descripción de la novedad"
+                              label-for="textarea"
+                              class="mb-0 label-textarea"
+                            >
+                              <b-form-textarea
+                                id="textarea"
+                                v-model="descripcion"
+                                class="ml-4 textarea-novedad"
+                              ></b-form-textarea>
+                            </b-form-group>
+                          </div>
                         </div>
                         <b-form-group
                           label="Descripción de la novedad"
@@ -414,13 +486,94 @@ export default {
             headerClass: "text-right",
           },
           {
-            label: "Cargo",
+            label: "Cargo Original",
+            field: "position.name",
+            align: "left",
+            headerClass: "text-left",
+          },
+          {
+            label: "Cargo Reemplazo",
             field: "position.name",
             align: "left",
             component: EditField, 
             headerClass: "text-left",
+          },
+          {
+            label: "Punto de venta",
+            field: "site.name",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              if(row.pro_collaborators_point_sale == null){
+                return '';
+              }else{
+                return row.pro_collaborators_point_sale.pro_points_sale.code + ' - ' + row.pro_collaborators_point_sale.pro_points_sale.name;
+              }
+              
+            }
+          },
+          {
+            label: "Propina",
+            field: "close_value",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
+            }
           }
-          ,
+        ],
+        rows: [],      
+      },
+
+      // Datatable rotativos
+      datatableRotativos: {
+        total: 18,
+        filter: "",
+        perPage: 9,
+        last_page: 2,
+        page: 1,
+        columns: [
+          {
+            label: "Nombres y apellidos",
+            field: "name",
+            align: "right",
+            component: EditFieldDelete, 
+            headerClass: "text-right",
+          },
+          {
+            label: "Cédula",
+            field: "cc",
+            align: "right",
+            headerClass: "text-right",
+          },
+          {
+            label: "Cargo",
+            field: "position.name",
+            align: "left",
+            headerClass: "text-left",
+          },
+          {
+            label: "Tipo contrato",
+            field: "is_direct",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              //row = row.pro_collaborators_point_sale;
+              console.log(row);
+              if(row.type_contract_id == undefined){
+                return '';
+              }else{
+                if(row.type_contract_id==null){
+                  return '';
+                }else{
+                  return (row.type_contract_id==5)?'Directo':'Tercerizado';
+                }
+              }
+            }
+          },
           {
             label: "Punto de venta",
             field: "site.name",
@@ -439,18 +592,83 @@ export default {
 
     // Obtener cambios en el buscador
     buscarNovedad: function(newVal) {
-      // Buscar autocomplete
-      newVal = newVal.trim();
-      if(newVal.length > 0){
-        this.actGetNovedades(newVal).then(() =>{
+      clearTimeout(this.runtime);
+      this.runtime = setTimeout(() => {
+        // Buscar autocomplete
+        newVal = newVal.trim();
+        if(newVal.length > 0){
+          this.actGetNovedades(newVal).then(() =>{
 
-        })
-        .catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message = "No se pudo seleccionar todos los registros: "+response;
-        });
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo seleccionar todos los registros: "+response;
+          });
+        }
+          
+      }, 1500); 
+      
+    },
+
+    limpiar(){
+      this.actSetNullNovedades();
+      this.actSetTableNovedades([]);
+      this.actSetTipshift([]);
+      this.actSetNovedades([]);
+    },
+
+    // Obtener cambios en el buscador
+    buscarNovedadRotativo: function(newVal) {
+      clearTimeout(this.runtime);
+      this.runtime = setTimeout(() => {
+         // Buscar autocomplete
+        newVal = newVal.trim();
+        if(newVal.length > 0){
+          this.actGetNovedades(newVal).then(() =>{
+
+          })
+          .catch((response) => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "No se pudo seleccionar todos los registros: "+response;
+          });
+        }
+          
+      }, 1500); 
+    },
+
+    colaboradorSeleccionado:function(a){
+      // validar que no este repetido
+      let nombre = a.name, 
+      cargo = (a.position == null)? '':a.position.name;
+
+      nombre = nombre.toString();
+      cargo = cargo.toString();
+
+      nombre = nombre.toLowerCase();
+      cargo = cargo.toLowerCase();
+
+      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1)
+      cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1)
+
+      a.name = nombre;
+      a.type = 1;
+      a.position == null ? {id:null,name:""} : a.position.name = cargo;
+
+      a.nuevoCargoId = a.position.id;
+      a.nuevoCargoName = a.position.name;
+      if(this.novedades.length == 0){
+        this.novedades.push(a);
+      }else{
+        let encontrado = null;
+        encontrado = this.novedades.find(row => row.id === a.id);
+        if(encontrado == null){
+            this.actPushTableNovedades(a);
+        }
       }
+      
+      console.log(a);
     },
 
     colaboradorSeleccionado:function(a){
@@ -490,10 +708,7 @@ export default {
     }
   },
   beforeDestroy (){
-    this.actSetNullNovedades();
-    this.actSetTableNovedades([]);
-    this.actSetTipshift([]);
-    this.actSetNovedades([]);
+    this.limpiar();
   },
   computed: {    
     ...mapState("modCore", ["user", "userData"]),
@@ -515,7 +730,9 @@ export default {
       ]
     ),
     ...mapGetters('modTipshiftReport',[
-      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", "getLoading"
+      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", 
+      "getLoading", "getNovedades", "getRotativos", "getTotalNovedades", 
+      "getTotalRotativos", "getCharges"
     ]),
 
     /*...mapMutations("modTipshiftReport",[
@@ -579,10 +796,12 @@ export default {
     ]),
 
     cargarBodega(e){
+      this.actSetNovedades([]);
       let bodega = null;
       bodega = this.bodegas.find(bodega => bodega.id == e);
       this.nombreBodega = bodega != null ? bodega.name : '';
       if(this.bodegaSelected != null){
+        console.log('obtenerData');
         this.obtenerData();
       }
     },
@@ -706,6 +925,8 @@ export default {
           novedadesNomina: novedades
       };
 
+      console.log(data);
+
       this.actSaveTurnosNovedades(data).then((response) =>{
         this.response = response;
         if(response.status == 'success'){
@@ -733,7 +954,7 @@ export default {
         this.modal_msg = ""
         this.modal_class = "icon icon-deny text-danger"
         this.$bvModal.show('modal-scoped');
-      });      
+      });
     },
 
     showModal(msj,flag) {
@@ -1090,6 +1311,11 @@ export default {
     color: #E06100;
   }
 
+  .iconTerminado{
+    /* Alert/Error */
+    color: #0C9E42;
+  }
+
   .iconProceso{
     /* Alert/Error */
     color: #2E5AAC;
@@ -1241,6 +1467,15 @@ export default {
     color: #1C3A4E;
   }
 
+  .text-terminado{
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    color: #1C3A4E;
+  }
+
   .chips-bodega-pendiente{
     /* Auto Layout */
     text-align: right;
@@ -1277,6 +1512,28 @@ export default {
     width: 100px;
     /* Alert / Error Bg */
     background: #EEF2FA;
+    border-radius: 20px;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 16px;
+  }
+
+  .chips-bodega-terminado{
+    /* Auto Layout */
+    text-align: right;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px;
+    position: static;
+    left: calc(50% - 61px/2 - 127.5px);
+    top: 0%;
+    bottom: 0%;
+    width: 100px;
+    /* Alert / Error Bg */
+    background: #EDF9F0;
     border-radius: 20px;
     /* Inside Auto Layout */
     flex: none;

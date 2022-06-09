@@ -31,6 +31,9 @@ import '@/assets/scss/app.scss'
 //general css
 import "@/assets/css/general.css";
 
+// Datepiker 
+import VueMonthlyPicker from 'vue-monthly-picker'
+
 //load axios
 Vue.use(VueAxios, axios)
 
@@ -54,6 +57,7 @@ Vue.use(VueMoment, { moment });
 // Use searchable filter select
 Vue.component('v-select', vSelect)
 Vue.component('vue-bootstrap-typeahead', VueBootstrapTypeahead)
+Vue.component('vue-monthly-picker', VueMonthlyPicker)
 
 new Vue({
   router,

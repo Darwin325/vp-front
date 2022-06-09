@@ -439,6 +439,118 @@ const routes = [
     component: tipspointsale
   },
 
+  /**
+  * Novedades de Nomina
+  */
+   {
+    path: '/novelties',
+    name: 'novelties',
+    component: Novelties
+  },
+  {
+    path: '/reporttips',
+    name: 'reporttips',
+    component: reporttips
+  },
+  {
+    path: '/reporttipsdaily/:id/:linedeal',
+    name: 'reporttipsdaily',
+    component: reporttipsdaily
+  },
+  {
+    path: '/reporttipslinedeal/:id/:zona?',
+    name: 'reporttipslinedeal',
+    component: reporttipslinedeal
+  },
+  {
+    path: '/reporttipsbodegasbbcdetail',
+    name: 'reporttipsbodegasbbcdetail',
+    component: reporttipsbodegasbbcdetail
+  },
+  {
+    path: '/reporttipsfriteartoisdetail',
+    name: 'reporttipsfriteartoisdetail',
+    component: reporttipsfriteartoisdetail
+  },
+  {
+    path: '/reporttipsvistacoronadetail',
+    name: 'reporttipsvistacoronadetail',
+    component: reporttipsvistacoronadetail
+  },
+
+  {
+    path: '/tipspayrollnews',
+    name: 'tipspayrollnews',
+    component: tipspayrollnews
+  },
+
+  {
+    path: '/tipsfileUpload',
+    name: 'tipsfileUpload',
+    component: tipsfileUpload
+  },
+
+  {
+    path: '/generalsiesareport',
+    name: 'generalsiesareport',
+    component: generalSiesaReport
+  },
+
+  
+
+  
+  
+  /**
+  * +++++++++++++++++++++ HEALTH TRACKER -- VP2 ---- +++++++++++++++++++++++++++
+  */
+
+   {
+    path: '/uploadFiles',
+    name: 'uploadFiles',
+    component: uploadFiles
+  },
+
+  {
+    path: '/employee',
+    name: 'employee',
+    component: employee
+  },
+  {
+    path: '/detailAbsenteeism/:id',
+    name: 'detailAbsenteeism',
+    component: detailAbsenteeism
+  },
+  {
+    path: '/infoManagment',
+    name: 'infoManagment',
+    component: infoManagment
+  },
+  {
+    path: '/resumeAbs',
+    name: 'resumeAbs',
+    component: resumeAbs
+  },
+  {
+    path: '/uploadPhotos',
+    name: 'uploadPhotos',
+    component: uploadPhotos
+  },
+  {
+    path: '/uploadPhones',
+    name: 'uploadPhones',
+    component: uploadPhones
+  },
+
+  /**
+  * +++++++++++++++++++++ HEALTH TRACKER -- SVE ---- +++++++++++++++++++++++++++
+  */
+
+   {
+    path: '/sve',
+    name: 'sve',
+    component: sve
+  },
+
 ]
 
 const router = new VueRouter({

@@ -103,8 +103,151 @@ const uri = {
   getReportPropinas: '/propinas/report/search',
   getReportColaboradoresNovedades: '/propinas/report/show',
   getBodegasSupervisorUrl: '/propinas/supervisor/points',
-  
-  
+
+  //////////// PERFIL DE NOMINA ///// ACTUALIZACIÓN DE LA INFORMACIÓN
+
+  getRolesVP2: '/propinas/charges/list-roles',
+
+  getSelectionsData: '/general/lists/index',
+
+  getBanks: '/general/lists',
+  saveBank: '/general/lists/store',
+
+  getLineDeal: '/propinas/lineDeal',
+  saveLineDeal: '/propinas/lineDeal/create',
+  actLineDeal: '/propinas/lineDeal/update',
+  delLineDeal: '/propinas/lineDeal/delete',
+
+  getSupportBags: '/propinas/support-bags',
+  saveSupportBag: '/propinas/support-bags/store',
+
+  getScenario: '/propinas/scenarios',
+  getScenarioByLd: '/propinas/scenarios/by-line-deal',
+  saveScenario: '/propinas/scenarios/store',
+
+  getServices: '/propinas/charges/list',
+  getCharges: '/propinas/charges/index',
+  getChargesByPointSales: '/propinas/charges/by-point-sale-scene',
+  saveCharge: '/propinas/charges/store',
+  getCharge: '/propinas/charges',
+
+  getPointsSales: '/propinas/points-sale',
+  getPointsSalesByZone: '/propinas/points-sale/by-zone',
+  savePointSale: '/propinas/points-sale/store',
+  actPointSale: '/propinas/points-sale/update',
+  delPointSale: '/propinas/points-sale',
+
+  getGroupOfCharges: '/propinas/sections/index',
+  saveGroupOfCharges: '/propinas/sections/create',
+  actGroupOfCharges: '/propinas/sections/update',
+  delGroupOfCharges: '/propinas/sections/delete',
+
+  getZones: '/propinas/zones/index',
+  saveZone: '/propinas/zones/store',
+  getZone: '/propinas/zones',
+  getZoneByLB: '/propinas/zones/by-line-deal',
+
+  getEmployees: '/propinas/employees/index',
+  saveEmployee: '/propinas/employees/store',
+  getEmployee: '/propinas/employees',
+  getLists: '/propinas/employees/lists',
+  getCustomList: '/propinas/employees/custom-lists',
+  generateExcelWorkers: '/propinas/bulk-load/download-template',
+
+  saveFileEmployee: '/propinas/bulk-load/upload',
+
+  //////////// PERFIL DE NOMINA ///// PUNTAJES
+
+  getInfoLineDeal: '/propinas/percentage-adjustment/support-bags/by-line-deal',
+  getAllSupportBags: '/propinas/percentage-adjustment/support-bags',
+  getInfoBySupportBag: '/propinas/percentage-adjustment/charges',
+  getInfoByScenario: '/propinas/percentage-adjustment/scenarios',
+  getChargesBySupportBag: '/propinas/percentage-adjustment/charges/by-support-bag',
+  savePointsChargeByLineDeal: '/propinas/percentage-adjustment/update/charge/by-line-deal',
+  savePointsSupportBagByLineDeal: '/propinas/percentage-adjustment/update/support-bag/by-line-deal',
+  savePointsChargeByScene: '/propinas/percentage-adjustment/update/charge/by-scene',
+  savePointsSalesPointBySupportBag: '/propinas/percentage-adjustment/update/point-sale/by-support-bag',
+  savePointsChargesBySupportBag: '/propinas/percentage-adjustment/update/charge/by-support-bag',
+
+  getModificationHistory: '/propinas/percentage-adjustment/modification-history',
+  getUpdateHistory: '/propinas/percentage-adjustment/modification-history',
+
+  // COMPONENTE DE PROPINAS
+  getTipsGeneral: '/propinas/report/reportGeneralTips',
+  getTipsLineDeal: '/propinas/report/tipsForLineDeal',
+  getTipsZone: '/propinas/report/tipsForZone',
+  getTipsPointSale: '/propinas/report/tipsPointSale',
+  getTipsDaily: '/propinas/report/tipsDaily',
+
+  // DATATABLE 
+  listPointSales: '/propinas/report/listPointSales',
+  listPointSalesDaily: '/propinas/report/listTipsDaily',
+  listZoneSales: '/propinas/report/listZoneSales',
+  listZones: '/propinas/report/getZones',
+  getPointSales: '/propinas/report/getPointSales',
+  getlineDeals: '/propinas/report/lineDeal',
+
+  listNovelties: '/propinas/novelty/index',
+  listDetailNovelties: '/propinas/novelty/detailNovelty',
+  confirmNoveltie: '/propinas/novelty/status',
+
+
+
+  //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
+
+  getTrainingInfo: '/propinas/training-request',
+  saveFileSiesa: '/propinas/importSIESA/import',
+
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+  //////+++++++++++ HEALTH TRACKER ++++++++++++++///// 
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+
+  ////////////////////// AUSENTISMOS ////////////////////////
+
+  getEmployeesBySearch: '/health-tracker/worker-profile/searcher-employees',
+  getEmployeeInfo: '/health-tracker/worker-profile/employee',
+  getTypesAbsenteeism: '/health-tracker/absenteeism/types-absenteeism',
+  getGroupsDiagnostics: '/health-tracker/absenteeism/groups-diagnostics',
+  getDiagnostics: '/health-tracker/absenteeism/diagnostics',
+  getRiskClassification: '/health-tracker/absenteeism/risk-classification',
+  getListsAbsenteeism: '/health-tracker/absenteeism/lists',
+  saveAbsenteeism: '/health-tracker/absenteeism/store',
+  getAbsenteeism: '/health-tracker/absenteeism',
+  getHistoryOfAbsenteeism: '/health-tracker/absenteeism-history',
+  getDetailAbsenteeism: '/health-tracker/absenteeism-summary-employee',
+  saveFileEmployeeHT: '/health-tracker/import/employees',
+  saveFileAbs: '/health-tracker/absenteeism/upload',
+  filterEmployeeDetail: '/health-tracker/absenteeism/filters',
+  getAllSocietys: '/health-tracker/reports/all-societies',
+  getAllAreas: '/health-tracker/reports/all-areas',
+  filterStadistics: '/health-tracker/reports/data-report',
+  getTablesInform: '/health-tracker/reports/data-report-by-table',
+  checkEmployeesWithPhoto: '/health-tracker/images-employees/list',
+  checkEmployeesWithPhone: '/health-tracker/phones-employees/list',
+  checkResponsiblePhones: '/health-tracker/phones-employees/responsible',
+  getEmployeePhone:'/health-tracker/phones-employees/phone-employee',
+  saveEmployeePhone:'/health-tracker/phones-employees/update-phone-employee',
+  checkResponsiblePhotos: '/health-tracker/images-employees/responsible',
+  assignResponsiblePhotos: '/health-tracker/images-employees/assigment-responsibility-upload-images',
+  assignResponsiblePhones:'/health-tracker/phones-employees/assigment-responsibility-upload-phones',
+  uploadImagesEmployees:'/health-tracker/images-employees/upload-images',
+  uploadPhonesEmployees:'/health-tracker/phones-employees/upload-file',
+  progressBarPhones:'/health-tracker/phones-employees/data-progress-bar',
+  progressBarPhotos:'/health-tracker/images-employees/data-progress-bar',
+
+  ////////////////////// SVE ////////////////////////
+
+  saveSVE:'/health-tracker/ges/store',
+  getSVETable:'/health-tracker/ges',
+
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+  //////+++++++++++ PROPINA EMPLEADOS ++++++++++++++///// 
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+
+
+
+  getTipsEmployee: '/propinas/reportCollaborator/getTips',
+
 }
 
 //all services of Permisos
@@ -727,7 +870,163 @@ export default {
 
   /**
    * 
-   * Obtner bodegas por supervisor
+   * Editar escenario
+  */
+  uptScenario: async (data) => {
+    let data1 = {
+      "name": data.name,
+      "pro_line_deal_id": data.pro_line_deal_id
+    }
+    return await AxiosPermisos.put(uri.getScenario + '/' + data.id, true, data1, 'v2');
+  },
+  /**
+   * 
+   * Eliminar escenario
+  */
+  delScenario: async (id) => {
+    return await AxiosPermisos.delete(uri.getScenario + '/' + id, true, 'v2');
+  },
+
+  /**
+     * PERFIL NOMINA****************************************************
+     * 
+     * Obtener lista de Cargos
+    */
+  getCharges: async (page) => {
+    let params = '?'
+    if (page.filter) {
+      params += 'search=' + page.filter + '&';
+    }
+    if (page.page) {
+      params += 'page=' + page.page + '&';
+    }
+    return await AxiosPermisos.get(uri.getCharges + params, true, 'v2');
+  },
+
+  /**
+     * 
+     * Obtener cargo por ID 
+    */
+  getCharge: async (id) => {
+    return await AxiosPermisos.get(uri.getCharge + '/' + id, true, 'v2');
+  },
+
+  /**
+     * 
+     * Obtener cargos por Punto de ventas
+    */
+  getChargesByPointSales: async (id) => {
+    return await AxiosPermisos.get(uri.getChargesByPointSales + '/' + id, true, 'v2');
+  },
+
+  /**
+  * 
+  * Obtener Servicios
+  */
+
+  getServices: async () => {
+    return await AxiosPermisos.get(uri.getServices, true, 'v2');
+  },
+
+  /**
+  * 
+  * Crear un nuevo Cargo
+  */
+
+  saveCharge: async (data) => {
+    return await AxiosPermisos.post(uri.saveCharge, true, data, 'v2');
+  },
+
+  /**
+  * 
+  * Editar Cargo
+  */
+  uptCharge: async (data) => {
+    let data1 = {
+      "name": data.name,
+      "category_type": data.category_type,
+      "pro_category_id": data.pro_category_id,
+      "pro_section_id": data.pro_section_id,
+      "pro_scene_id": data.pro_scene_id,
+      "core_role_id": data.core_role_id,
+      "training": data.training
+    }
+    return await AxiosPermisos.put(uri.getCharge + '/' + data.id, true, data1, 'v2');
+  },
+  /**
+  * 
+  * Eliminar Cargo
+  */
+  delCharge: async (id) => {
+    return await AxiosPermisos.delete(uri.getCharge + '/' + id, true, 'v2');
+  },
+
+  /**
+     * PERFIL NOMINA****************************************************
+     * 
+     * Obtener Puntos de Venta
+    */
+  getPointsSales: async (page) => {
+    let params = '?'
+    if (page.filter) {
+      params += 'search=' + page.filter + '&';
+    }
+    if (page.page) {
+      params += 'page=' + page.page + '&';
+    }
+    return await AxiosPermisos.get(uri.getPointsSales + params, true, 'v2');
+  },
+
+  /**
+     * 
+     * Obtener Punto de Venta por Zona 
+    */
+  getPointsSalesByZone: async (id) => {
+    return await AxiosPermisos.get(uri.getPointsSalesByZone + '/' + id, true, 'v2');
+  },
+
+  /**
+     * 
+     * Obtener Punto de Venta por ID e
+    */
+  getPointSales: async (id) => {
+    return await AxiosPermisos.get(uri.getPointsSales + '/' + id, true, 'v2');
+  },
+
+  /**
+     * 
+     * Obtener Punto de Venta por ID e
+    */
+   getPointSalesByLineDeal: async (id) => {
+    return await AxiosPermisos.get(uri.getPointSales + '/' + id, true, 'v2');
+  },
+
+  /**
+  * 
+  * Crear un Punto de Venta
+  */
+
+  savePointSale: async (data) => {
+    return await AxiosPermisos.post(uri.savePointSale, true, data, 'v2');
+  },
+
+  /**
+  * 
+  * Editar un punto de Venta
+  */
+  uptPointSale: async (data) => {
+    let data1 = {
+      "name": data.name,
+      "pro_line_deal_id": data.pro_line_deal_id,
+      "code": data.code,
+      "pro_zone_id": data.pro_zone_id,
+      "status": 1,
+    }
+    return await AxiosPermisos.put(uri.actPointSale + '/' + data.id, true, data1, 'v2');
+  },
+  /**
+  * 
+  * Eliminar Punto de Venta
   */
    getBodegasSupervisor: async () => {
     return await AxiosPermisos.get(uri.getBodegasSupervisorUrl, true, 'v2');   
@@ -735,5 +1034,841 @@ export default {
 
  
 
+  /**
+   * 
+   * Crear un Grupo de Cargos
+  */
+
+  saveGroupOfCharges: async (data) => {
+    return await AxiosPermisos.post(uri.saveGroupOfCharges, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Editar Grupo de Cargos
+  */
+  uptGroupOfCharges: async (data) => {
+    let data1 = {
+      "name": data.name,
+    }
+    return await AxiosPermisos.put(uri.actGroupOfCharges + '/' + data.id, true, data1, 'v2');
+  },
+
+  /**
+   * 
+   * Eliminar Grupo de Cargos
+  */
+  delGroupOfCharges: async (id) => {
+    return await AxiosPermisos.delete(uri.delGroupOfCharges + '/' + id, true, 'v2');
+  },
+
+  /**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener Zonas
+  */
+  getZones: async (page) => {
+    let params = '?'
+    if (page.page) {
+      params += 'page=' + page.page + '&';
+    }
+    return await AxiosPermisos.get(uri.getZones + params, true, 'v2');
+  },
+
+  /**
+   * 
+   * Obtener Zona por ID
+  */
+  getZone: async (id) => {
+    return await AxiosPermisos.get(uri.getZone + '/' + id, true, 'v2');
+  },
+
+  /**
+   * 
+   * Obtener Zona por Linea de Negocio
+  */
+  getZoneByLB: async (id) => {
+    return await AxiosPermisos.get(uri.getZoneByLB + '/' + id, true, 'v2');
+  },
+
+  /**
+   * 
+   * Crear un Zona
+  */
+
+  saveZone: async (data) => {
+    return await AxiosPermisos.post(uri.saveZone, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Editar Zona
+  */
+  uptZone: async (data) => {
+    let data1 = {
+      "name": data.name,
+      "pro_line_deal_id": data.pro_line_deal_id
+
+    }
+    return await AxiosPermisos.put(uri.getZone + '/' + data.id, true, data1, 'v2');
+  },
+
+  /**
+   * 
+   * Eliminar Zona
+  */
+  delZone: async (id) => {
+    return await AxiosPermisos.delete(uri.getZone + '/' + id, true, 'v2');
+  },
+
+  /**
+   * PERFIL NOMINA****************************************************
+   * 
+   * Obtener Empleados
+  */
+  getEmployees: async (page) => {
+    let params = '?'
+    if (page.filter) {
+      params += 'search=' + page.filter + '&';
+    }
+    if (page.page) {
+      params += 'page=' + page.page + '&';
+    }
+    return await AxiosPermisos.get(uri.getEmployees + params, true, 'v2');
+  },
+
+  /**
+   * 
+   * Obtener Empleado por ID
+  */
+  getEmployee: async (id) => {
+    return await AxiosPermisos.get(uri.getEmployee + '/' + id, true, 'v2');
+  },
+
+  /**
+   * 
+   * Obtener Empleado por Linea de Negocio
+  */
+  getEmployeeByLB: async (id) => {
+    return await AxiosPermisos.get(uri.getEmployeeByLB + '/' + id, true, 'v2');
+  },
+
+  /**
+   * 
+   * Obtener deplegables ejm(tipos de contrato, tipos de documentos...etc)
+  */
+  getLists: async () => {
+    return await AxiosPermisos.get(uri.getLists, true, 'v2');
+  },
+
+  /**
+   * 
+   * // Evalua si la linea de negocio tiene o no zonas, para asi mismo devolver Puntos de ventas o Zonas
+  */
+  getCustomList: async (data) => {
+    return await AxiosPermisos.get(uri.getCustomList + '/' + data.category_type + '/' + data.pro_category_id, true, 'v2');
+  },
+
+  /**
+   * 
+   * Crear un Empleado
+   * 
+  */
+
+  saveEmployee: async (data) => {
+    return await AxiosPermisos.post(uri.saveEmployee, true, data, 'v2');
+  },
+
+  /**
+   * 
+   * Editar Empleado
+  */
+  uptEmployee: async (data) => {
+    let data1 = {
+      "name": data.name,
+      "document_type_id": data.document_type_id,
+      "cc": data.cc,
+      "email": data.email,
+      "type_contract_id": data.type_contract_id,
+      "sharp_id": data.sharp_id,
+      "category_type": data.category_type,
+      "pro_category_type_id": data.pro_category_type_id,
+      "pro_zone_id": data.pro_zone_id,
+      "pro_point_sale_id": data.pro_point_sale_id,
+      "bank_id": data.bank_id,
+      "account_type_id": data.account_type_id,
+      "account_number": data.account_number,
+      "position_id": data.position_id
+
+    }
+    return await AxiosPermisos.put(uri.getEmployee + '/' + data.id, true, data1, 'v2');
+  },
+
+  /**
+   * 
+   * Eliminar Empleado getInfoLineDeal
+  */
+  delEmployee: async (id) => {
+    return await AxiosPermisos.delete(uri.getEmployee + '/' + id, true, 'v2');
+  },
+
+  /**
+   * 
+   * 
+   * Obtener Roles de VP2
+  */
+  getRolesVP2: async () => {
+    return await AxiosPermisos.get(uri.getRolesVP2, true, 'v2');
+  },
+
+  /**
+     * PERFIL NOMINA**************   PUNTAJES
+     * Consultar Información de Empleados, bolsas de apoyo y Escenarios  
+    */
+  getInfoLineDeal: async (id) => {
+    return await AxiosPermisos.get(uri.getInfoLineDeal + '/' + id, true, 'v2');
+  },
+
+  /**
+     * Consulta todas las bolsas de apoyo 
+    */
+
+  getAllSupportBags: async () => {
+    return await AxiosPermisos.get(uri.getAllSupportBags, true, 'v2');
+  },
+
+  /**
+     * Consulta si la bolsa de apoyo tiene puntaje diferenciado por Punto de venta, en la linea de Negocio 
+    */
+  getInfoBySupportBag: async (ids) => {
+    return await AxiosPermisos.get(uri.getInfoBySupportBag + '/' + ids.lb + '/' + ids.sb, true, 'v2');
+  },
+
+  /**
+     * Consulta los cargos asociados a la bolsa de apoyo
+    */
+
+  getChargesBySupportBag: async (id) => {
+    return await AxiosPermisos.get(uri.getChargesBySupportBag + '/' + id, true, 'v2');
+  },
+
+  /**
+     * Consulta los cargos asociados al escenario
+    */
+  getInfoByScenario: async (id) => {
+    return await AxiosPermisos.get(uri.getInfoByScenario + '/' + id, true, 'v2');
+  },
+
+  /**
+    * 
+    * Guarda puntajes 
+    * 
+   */
+
+  savePoints: async (data) => {
+    switch (data.type) {
+      case 1:
+        // Guarda el puntaje de un CARGO atado directamente a la linea de negocio
+        return await AxiosPermisos.post(uri.savePointsChargeByLineDeal, true, data, 'v2');
+      case 2:
+        // Guarda el puntaje de una BOLSA DE APOYO
+        return await AxiosPermisos.post(uri.savePointsSupportBagByLineDeal, true, data, 'v2');
+      case 3:
+        // Guarda el puntaje de un CARGO atado a una escena
+        return await AxiosPermisos.post(uri.savePointsChargeByScene, true, data, 'v2');
+      case 4:
+        // Guarda el puntaje de un PUNTO DE VENTA atado a una bolsa de apoyo
+        return await AxiosPermisos.post(uri.savePointsSalesPointBySupportBag, true, data, 'v2');
+      case 5:
+        // Guarda el puntaje de un CARGO atado a una Bolsa de Apoyo
+        return await AxiosPermisos.post(uri.savePointsChargesBySupportBag, true, data, 'v2');
+      default:
+    }
+  },
+
+  /**
+   * Consulta el historial de Modificaciones
+  */
+
+  getModificationHistory: async (page) => {
+    let params = '?'
+    if (page.page) {
+      params += 'page=' + page.page + '&';
+    }
+    return await AxiosPermisos.get(uri.getModificationHistory + params, true, 'v2');
+  },
+  /**
+   * Consulta el historial de Ediciones
+  */
+
+  getUpdateHistory: async (page) => {
+    let params = '?'
+    if (page.page) {
+      params += 'page=' + page.page + '&';
+    }
+    return await AxiosPermisos.get(uri.getUpdateHistory + params, true, 'v2');
+  },
+
+  /**
+     * Obtener las propinas generales
+    */
+  getTipsGeneral: async () => {
+    return await AxiosPermisos.post(uri.getTipsGeneral, true, {}, 'v2');
+  },
+
+  /**
+   * Obtener las propinas por linea de negocio
+  */
+  getTipsLineDeal: async (data) => {
+    return await AxiosPermisos.post(uri.getTipsLineDeal, true, data, 'v2');
+  },
+
+  /**
+   * Obtener las propinas por zonas
+  */
+   getTipsZone: async (data) => {
+    return await AxiosPermisos.post(uri.getTipsZone, true, data, 'v2');
+  },
+
+  /**
+     * Obtener las propinas por punto de venta
+    */
+  getTipsPointSale: async (data) => {
+    return await AxiosPermisos.post(uri.getTipsPointSale, true, data, 'v2');
+  },
+
+  /**
+     * Obtener las propinas diarias
+    */
+  getTipsDaily: async (data) => {
+    return await AxiosPermisos.post(uri.getTipsDaily, true, data, 'v2');
+  },
+
+
+  /**
+     * Obtener las propinas POR PUNTOS DE VENTAS DATATABLE
+    */
+  getlistPointSales: async (data, pro_point_sale_id) => {
+    let params = '?'
+    if (data.page) {
+      params += 'page=' + data.page + '&';
+    }
+    if (data.filter) {
+      params += 'search=' + data.filter + '&';
+    }
+    return await AxiosPermisos.post(uri.listPointSales + '/' + pro_point_sale_id + params, true, data, 'v2');
+  },
+
+  /**
+     * Obtener las propinas POR ZONAS
+    */
+   getlistZoneSales: async (data, pro_point_sale_id) => {
+    let params = '?'
+    if (data.page) {
+      params += 'page=' + data.page + '&';
+    }
+    if (data.filter) {
+      params += 'search=' + data.filter + '&';
+    }
+    return await AxiosPermisos.post(uri.listZoneSales + '/' + pro_point_sale_id + params, true, data, 'v2');
+  },
+
+  /**
+     * Obtener el listado de todas la novedades DATATABLE
+    */
+  getlistNovelties: async (data) => {
+    return await AxiosPermisos.post(uri.listNovelties, true, data, 'v2');
+  },
+
+  /**
+     * Obtener el detalle de las novedades
+    */
+  getlistDetailNovelties: async (data) => {
+    return await AxiosPermisos.post(uri.listDetailNovelties + '/' + data.id_novedad, true, data, 'v2');
+  },
+
+  /**
+     * Confirmar novedad
+    */
+  confirmNoveltie: async (data) => {
+    return await AxiosPermisos.post(uri.confirmNoveltie + '/' + data.id, true, data, 'v2');
+  },
+
+
+
+  /**
+     * Obtener las propinas diarias POR PUNTOS DE VENTAS DATATABLE
+    */
+  getlistPointSalesDaily: async (data) => {
+    let params = '?'
+    if (data.page) {
+      params += 'page=' + data.page + '&';
+    }
+    if (data.filter) {
+      params += 'search=' + data.filter + '&';
+    }
+
+    return await AxiosPermisos.post(uri.listPointSalesDaily + params, true, data, 'v2');
+  },
+
+
+  /**
+     * Obtener el listado de las zonas
+    */
+  getlistZones: async (pro_point_sale_id) => {
+    return await AxiosPermisos.get(uri.listZones + '/' + pro_point_sale_id, true, 'v2');
+  },
+
+  /**
+     * Obtener el listado de las lineas de negocio
+    */
+  getlistDeals: async () => {
+    return await AxiosPermisos.get(uri.getlineDeals, true, 'v2');
+  },
+
+
+
+  /**
+     * PERFIL JEFE DE ZONA **************   ENTRENAMINETO 
+     * Consulta las solicitudes de entrenamiento, que se generan en el back cuando actualizan el cargo a cualquier empleado a un cargo en entrenamiento
+    */
+  getTrainingInfo: async (page) => {
+    let params = '?'
+    if (page.page) {
+      params += 'page=' + page.page + '&';
+    }
+    if (page.filter) {
+      params += 'search=' + page.filter + '&';
+    }
+    if (page.status !== []) {
+      params += 'status=' + page.status + '&';
+    }
+    return await AxiosPermisos.get(uri.getTrainingInfo + params, true, 'v2');
+  },
+
+  /**
+     * Consulta los entrenamientos por ID
+    */
+  getTrainingInfoById: async (id) => {
+    return await AxiosPermisos.get(uri.getTrainingInfo + '/' + id, true, 'v2');
+  },
+
+  /**
+     * Consulta los entrenamientos por ID
+    */
+  saveTrainingInfo: async (data) => {
+    return await AxiosPermisos.put(uri.getTrainingInfo + '/' + data.id, true, data, 'v2');
+  },
+
+  /**
+     * Genera la plantilla de para la creación de empleados
+    */
+  generateExcelWorkers: async () => {
+    return await AxiosPermisos.get(uri.generateExcelWorkers, true, 'v2');
+  },
+
+  /**
+   * Carga el archivo de empleados 
+  */
+  saveFileEmployee: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileEmployee, true, data, 'v2');
+  },
+
+
+  //++++++++++++++++++++++++++++++++++++++++++++++++++//
+  //////+++++++++++ HEALTH TRACKER ++++++++++++++///// 
+  //++++++++++++++++++++++++++++++++++++++++++++++++++// 
+
+
+   //////+++++++++++ ausentismos ++++++++++++++///// 
+
+  /**
+  * Consulta los trabajadores
+ */
+
+  getEmployeesBySearch: async (data) => {
+    let params = '?'
+    if (data.search) {
+      params += 'search=' + data.search + '&';
+    }
+    if (data.macro) {
+      params += 'macro=' + data.macro;
+    }
+    return await AxiosPermisos.get(uri.getEmployeesBySearch + params, true, 'v2');
+  },
+
+  /**
+   * Obtiene la información general de cualquier empleado
+  */
+
+  getEmployeeInfo: async (id) => {
+    return await AxiosPermisos.get(uri.getEmployeeInfo + '/' + id, true, 'v2');
+  },
+
+  /**
+   * Consulta los tipos de ausentismo
+  */
+
+  getTypesAbsenteeism: async (search) => {
+    let params = '?'
+    if (search) {
+      params += 'search=' + search + '&';
+    }
+    return await AxiosPermisos.get(uri.getTypesAbsenteeism + params, true, 'v2');
+  },
+
+  /**
+     * Consulta los grupos de Diagnosticos 
+    */
+
+  getGroupsDiagnostics: async (search) => {
+    let params = '?'
+    if (search) {
+      params += 'search=' + search + '&';
+    }
+    return await AxiosPermisos.get(uri.getGroupsDiagnostics + params, true, 'v2');
+  },
+
+  /**
+     * Consulta los grupos de Diagnosticos 
+    */
+
+  getDiagnostics: async (search) => {
+    let params = '?'
+    if (search.search) {
+      params += 'search=' + search.search + '&';
+    }
+    return await AxiosPermisos.get(uri.getDiagnostics + '/' + search.group + params, true, 'v2');
+  },
+
+  /**
+     * Consulta la Clasificación del origen del peligro o riesgo
+    */
+
+  getRiskClassification: async (search) => {
+    let params = '?'
+    if (search) {
+      params += 'search=' + search + '&';
+    }
+    return await AxiosPermisos.get(uri.getRiskClassification + params, true, 'v2');
+  },
+
+  /**
+     * Trae las listas desplegables del formulario de Creación de ausentismos 
+    */
+
+  getListsAbsenteeism: async () => {
+    return await AxiosPermisos.get(uri.getListsAbsenteeism, true, 'v2');
+  },
+
+  /**
+     * Guarda el Ausentismo
+    */
+  saveAbsenteeism: async (data) => {
+    return await AxiosPermisos.post(uri.saveAbsenteeism, true, data, 'v2');
+  },
+
+  /**
+     * Consulta propinas de trabajadores
+    */
+
+  TipsEmployee: async (data) => {
+    let data1 = data;
+    return await AxiosPermisos.post(uri.getTipsEmployee, true, data1, 'v2');
+  },
+  /**
+   * Trae un ausentismo por ID
+  */
+
+  getAbsenteeismHT: async (id) => {
+    return await AxiosPermisos.get(uri.getAbsenteeism + '/' + id, true, 'v2');
+  },
+
+  /**
+   * Actualiza el Ausentismo
+  */
+  actAbsenteeism: async (data) => {
+    return await AxiosPermisos.put(uri.getAbsenteeism + '/' + data.id, true, data, 'v2');
+  },
+
+  /**
+   * Trae el historial de cambios en los ausentismos
+  */
+
+  getHistoryOfAbsenteeism: async (data) => {
+    let params = '?'
+    if (data.page) {
+      params += 'page=' + data.page + '&';
+    }
+    return await AxiosPermisos.get(uri.getHistoryOfAbsenteeism + '/' + data.id + params, true, 'v2');
+  },
+
+  /**
+ * Trae el detalle de los ausentismos
+*/
+  getDetailAbsenteeism: async (data) => {
+    let params = '?'
+    if (data.page) {
+      params += 'page=' + data.page + '&';
+    }
+    if (data.start_date) {
+      params += 'start_date=' + data.start_date + '&';
+    }
+    if (data.end_date) {
+      params += 'end_date=' + data.end_date + '&';
+    }
+    if (data.types_absenteeism) {
+      params += 'types_absenteeism=' + '[' + data.types_absenteeism + ']' + '&';
+    }
+    if (data.diagnosis_cie_id) {
+      params += 'diagnosis_cie_id=' + data.diagnosis_cie_id + '&';
+    }
+    return await AxiosPermisos.get(uri.getDetailAbsenteeism + '/' + data.id + params, true, 'v2');
+  },
+
+  /**
+   * Carga de archivo de empleados Heath Tracker
+   */
+
+  saveFileEmployeeHT: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileEmployeeHT, true, data, 'v2');
+  },
+
+  /**
+   * Carga de archivo del historial de Ausentismos
+   */
+
+  saveFileAbs: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileAbs, true, data, 'v2');
+  },
+
+
+  /**
+   * Guardar archivo plano siesa
+   */
+
+  saveFileSiesa: async (data) => {
+    return await AxiosPermisos.post(uri.saveFileSiesa, true, data, 'v2');
+  },
+
+  /**
+   * Trae los desplegables del filtro por ID 
+  */
+
+  filterEmployeeDetail: async (id) => {
+    return await AxiosPermisos.get(uri.filterEmployeeDetail + '/' + id, true, 'v2');
+  },
+
+  /**
+ * Filtra las estadisticas por: Area/Sociedad
+*/
+
+  filterStadistics: async (data) => {
+    let link = '?'
+    if (data.macro) {
+      link += 'ht_macro_ent_name_id=' + data.macro + '&'
+    }
+    if (data.area) {
+      link += 'core_area_id=' + data.area + '&'
+    }
+    if (data.start_date) {
+      link += 'start_date=' + data.start_date + '&'
+    }
+    if (data.end_date) {
+      link += 'end_date=' + data.end_date
+    }
+    return await AxiosPermisos.get(uri.filterStadistics + link, true, 'v2');
+  },
+
+  /**
+* Trae todas las sociedades
+*/
+
+  getAllSocietys: async () => {
+    return await AxiosPermisos.get(uri.getAllSocietys, true, 'v2');
+  },
+
+  /**
+   * Trae todas las areas
+  */
+
+  getAllAreas: async (id) => {
+    let filter = '?ht_macro_ent_name_id='
+    return await AxiosPermisos.get(uri.getAllAreas + filter + id, true, 'v2');
+  },
+
+  /**
+   * Trae el telefono del Empleado 
+  */
+
+   getEmployeePhone: async (id) => {
+    return await AxiosPermisos.get(uri.getEmployeePhone + '/' + id, true, 'v2');
+  },
+
+  /**
+  * 
+  * Guarda el telefono del empleado
+  */
+  saveEmployeePhone: async (data) => {
+    let phone = {
+      phone:data.phone
+    }
+    return await AxiosPermisos.put(uri.saveEmployeePhone + '/' + data.id, true, phone, 'v2');
+  },
+
+  /**
+* Trae las tablas del reporte 
+*/
+  getTablesReport: async (data) => {
+    let link = '?'
+    if (data.type) {
+      link += 'type=' + data.type + '&'
+    }
+    if (data.macro) {
+      link += 'ht_macro_ent_name_id=' + data.macro + '&'
+    }
+    if (data.area) {
+      link += 'core_area_id=' + data.area + '&'
+    }
+    if (data.start_date) {
+      link += 'start_date=' + data.start_date + '&'
+    }
+    if (data.end_date) {
+      link += 'end_date=' + data.end_date + '&'
+    }
+    if (data.page) {
+      link += 'page=' + data.page
+    }
+    return await AxiosPermisos.get(uri.getTablesInform + link, true, 'v2');
+  },
+
+  /**
+* Trae la tabla de empleados para chekear si tienen o no Foto
+*/
+  checkEmployeesWithPhoto: async (data) => {
+    let link = '?'
+  if(data.status){
+    link += 'status=' + data.status  + '&'
+  }
+  if(data.search){
+     link += 'search=' + data.search + '&'
+  }
+  if (data.page) {
+    link += 'page=' + data.page
+  }
+    return await AxiosPermisos.get(uri.checkEmployeesWithPhoto + link, true, 'v2');
+  },
+
+   /**
+* Trae la tabla de empleados para chekear si tienen o no Telefono
+*/
+checkEmployeesWithPhone: async (data) => {
+  let link = '?'
+  if(data.status){
+    link += 'status=' + data.status  + '&'
+  }
+  if(data.search){
+     link += 'search=' + data.search + '&'
+  }
+  if (data.page) {
+    link += 'page=' + data.page
+  }
+  return await AxiosPermisos.get(uri.checkEmployeesWithPhone + link, true, 'v2');
+},
+
+  /**
+  * Revisa si existe un responsable de las fotos
+ */
+  checkResponsiblePhotos: async () => {
+    return await AxiosPermisos.get(uri.checkResponsiblePhotos, true, 'v2');
+  },
+
+  /**
+    * Revisa si existe un responsable de las fotos
+   */
+  checkResponsiblePhones: async () => {
+    return await AxiosPermisos.get(uri.checkResponsiblePhones, true, 'v2');
+  },
+
+  /**
+* 
+* Editar responsable de subir fotografias
+*/
+  assignResponsiblePhotos: async (id) => {
+    let data = 'prueba'
+    return await AxiosPermisos.put(uri.assignResponsiblePhotos + '/' + id, true, data, 'v2');
+  },
+
+  /**
+* 
+* Editar responsable de subir los telefonos
+*/
+assignResponsiblePhones: async (id) => {
+  let data = 'prueba'
+  return await AxiosPermisos.put(uri.assignResponsiblePhones + '/' + id, true, data, 'v2');
+},
+
+ /**
+* 
+* Sube fotografias
+*/
+uploadImagesEmployees: async (array) => {
+  let data = {
+    images:array
+  }
+  return await AxiosPermisos.post(uri.uploadImagesEmployees , true, data, 'v2');
+},
+
+ /**
+* 
+* Sube el archivo .csv de teléfonos
+*/
+uploadPhonesEmployees: async (data) => {
+  return await AxiosPermisos.post(uri.uploadPhonesEmployees , true, data, 'v2');
+},
+
+ /**
+  * Revisa el progreso de la carga de telefonos de los empleados
+ */
+  getProgressBarPhones: async () => {
+    return await AxiosPermisos.get(uri.progressBarPhones, true, 'v2');
+  },
+
+   /**
+  * Revisa el progreso de la carga de imagenes de los empleados
+ */
+    getProgressBarPhotos: async () => {
+      return await AxiosPermisos.get(uri.progressBarPhotos, true, 'v2');
+    },
+
+
+    
+   //////+++++++++++ SVE ++++++++++++++/////  getSVETable
+
+    /**
+    * 
+    * Guarda un nuevo SVE
+    */
+    saveSVE: async (data) => {
+      return await AxiosPermisos.post(uri.saveSVE , true, data, 'v2');
+    },
+
+    /**
+    * 
+    * Traer SVEs paginados
+    */
+
+     getSVETable: async (data) => {
+      let link = '?'
+      if(data.type){
+        link += 'type=' + data.type  + '&'
+      }
+      if(data.page){
+        link += 'page=' + data.page
+      }
+      return await AxiosPermisos.get(uri.getSVETable + link, true, 'v2');
+    },
+
+    
 
 }

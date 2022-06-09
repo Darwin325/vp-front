@@ -11,6 +11,28 @@ export default {
     novedades: [],
   },
   getters: {
+
+    getColaboradores:(state)=>{
+      return state.colaboradores.filter(row => row.status == 1);
+    },
+
+    getTotalNovedades:(state)=>{
+      let total = state.novedades.filter(row => row.type == 1)
+      return total.length;
+    },
+    getTotalRotativos:(state)=>{
+      let total = state.novedades.filter(row => row.type == 2)
+      return total.length;
+    },
+
+    getNovedades: (state) =>{
+      return state.novedades.filter(row => row.type == 1)
+    },
+
+    getRotativos: (state) =>{
+      return state.novedades.filter(row => row.type == 2)
+    },
+
     getAllTurnos: (state) =>{
       return state.turnos;
     },
@@ -68,7 +90,25 @@ export default {
         else{
           commit('setLoading', false);
           commit('setColaboradores', response.data.colaboradores);
-          commit('setNovedades', response.data.novedades);
+          commit('setNovedad', response.data.novedades);
+          commit('setTurno', response.data.turno);
+        }
+        return response;
+    },
+
+    actGetHistorial: async ({
+      commit
+    }, data) => {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getReportHistory(data);
+        //console.log('historial',response);
+        if (response.error) {
+            commit('setLoading', false);
+            return response.error;
+        }
+        else{
+          commit('setLoading', false);
+          commit('setHistory', response.data);
         }
         return response;
     },

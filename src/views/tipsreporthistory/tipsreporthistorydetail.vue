@@ -20,10 +20,24 @@
           </div>
           <div class="row">
             <div class="col-8">
-              <div class="alert alert-dark alert-sm alert-info-custom" role="alert">
+              <!--<div class="alert alert-dark alert-sm alert-info-custom" role="alert">
                 <h5><span class="icon icon-info text-primary mr-2"></span> Recuerda que tienes máximo 3 días hábiles para realizar la modificación de tu reporte.</h5>
+              </div>-->
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.msgDiasHabiles && this.getColaboradores.length > 0">
+                <h5><span class="icon icon-info text-primary mr-2"></span> 
+                {{ (this.msgDiasHabiles > 0)? 
+                "Recuerda que tienes máximo "+this.msgDiasHabiles+" días hábiles para realizar la modificación de tu reporte." : 
+                "El tiempo para la modificación de tu reporte ha finalizado." 
+                }} 
+                </h5>
               </div>
-              <div class="card mb-4 card-personalizada">
+
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.getColaboradores.length == 0">
+                <h5><span class="icon icon-info text-primary mr-2"></span>
+                No se ha realizado ningún reporte de turnos para este día.
+                </h5>
+              </div>
+              <div class="card mb-4 card-personalizada" v-if="this.getColaboradores.length > 0">
                 <div class="card-header text-left card-header-left">
                   <span class="card-left-titulo">Reporte de turnos</span>
                 </div>
@@ -31,7 +45,7 @@
                   <div class="ml-4 mt-2 mb-1 mr-1">
                     <datatable
                       :columns="datatable.columns"
-                      :data="colaboradores"
+                      :data="getColaboradores"
                       class="table table-hover table-borderless rounded-circle"         
                     >
                     </datatable>
@@ -105,7 +119,7 @@
             </div>
           </div>
 
-          <div class="row">
+          <div class="row" v-if="this.getNovedades.length > 0 || this.getRotativos.length > 0">
             <div class="col-md-12">
               <h4> Novedades reportadas:</h4>
               <b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
@@ -179,13 +193,13 @@
                 </b-tab>
               </b-tabs>
             </div>
-
-            <div class="col-md-12 mt-3 text-center">
-                <b-button variant="success" pill v-on:click="editar_reporte" size="lg">
-                  Editar reporte
-                  <span class="icon icon-checkmark"></span>
-                </b-button>
-              </div>
+          </div>
+          <div class="col-md-12 mt-3 text-center">
+            <b-button variant="success" pill v-on:click="editar_reporte" size="lg"  
+              v-if="user.core_role_code != 'jefe-zona' && user.core_role_code != 'nomina'">
+              Editar reporte
+              <span class="icon icon-checkmark"></span>
+            </b-button>
           </div>
         <!-- .row -->
         </div>
@@ -222,6 +236,7 @@
 
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
+import EstadoNovedadesShow from "@/components/datatables/EstadoNovedadesShow.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
@@ -343,17 +358,52 @@ export default {
             headerClass: "text-right",
           },
           {
-            label: "Cargo",
-            field: "core_employee.position.name",
+            label: "Cargo Reemplazo",
+            field: "position.name",
             align: "left",
             headerClass: "text-left",
-          }
-          ,
+          },
+          /*{
+            label: "Tipo contrato",
+            field: "pro_collaborators_point_sale.is_direct",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              if(row.pro_collaborators_point_sale.is_direct == undefined){
+                return '';
+              }else{
+                if(row.pro_collaborators_point_sale.is_direct==null){
+                  return '';
+                }else{
+                  return (row.pro_collaborators_point_sale.is_direct==1)?'Directo':'Tercerizado';
+                }
+              }
+            }
+          },*/
           {
             label: "Punto de venta",
             field: "core_employee.site.name",
             align: "left",
             headerClass: "text-left",
+          },
+          {
+            label: "Propina",
+            field: "close_value",
+            align: "left",
+            headerClass: "text-left",
+            representedAs: function (row){
+              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
+              val = (val/1).toFixed(2).replace('.', ',');
+              val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+              return ' $ '  + val;
+            }
+          },
+          {
+            label: "Estado",
+            field: "status",
+            align: "right",
+            headerClass: "text-right",
+            component: EstadoNovedadesShow,
           }
         ],
         rows: [],      
@@ -387,7 +437,16 @@ export default {
     ...mapState("modCore", ["user", "userData"]),
 
     ...mapState("modTipshiftReportHistory", [
-      "turnos", "loadingH", "colaboradores", "novedades"
+      "turnos", "loadingH", "colaboradores", "novedades", "historial", "turno"
+    ]),
+
+    ...mapGetters('modTipshiftReportHistory',[
+       "getNovedades", "getRotativos", "getTotalNovedades", "getColaboradores",
+      "getTotalRotativos"
+    ]),
+
+    ...mapState("modReportTips", [
+      "propinasGeneral", "loading"
     ]),
 
     ...mapState("modTipshiftReport", 

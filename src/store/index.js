@@ -13,7 +13,16 @@ import modProcessEmployee from './modProcessEmployee/index'
 import modProcessDashboard from './modProcessDashboard/index'
 import modTipshiftReport from './modTipshiftReport/index'
 import modTipshiftReportHistory from './modTipshiftReportHistory/index'
-
+import modPlatformSettings from './modPlatformSettings/index'
+import modPayRollNews from './modPayRollNews/index'
+import modTipshiftPointSale from './modTipshiftPointSale/index'
+import modReportTips from './modReportTips/index'
+import modOhAnalyst from './modOhAnalyst/index'
+import modTipsEmployee from './modTipsEmployee/index'
+import modTipFileUpload from './modTipFileUpload/index'
+import modNovelties from './modNovelties/index'
+import modSVE from './modSVE/index'
+import modTrainingExtendedForm from './modTrainingExtendedForm/index'
 
 Vue.use(Vuex)
 
@@ -31,6 +40,16 @@ export default new Vuex.Store({
     modProcessDashboard: modProcessDashboard,
     modTipshiftReport: modTipshiftReport,
     modTipshiftReportHistory: modTipshiftReportHistory,
+    modPlatformSettings: modPlatformSettings,
+    modPayRollNews: modPayRollNews,
+    modTipshiftPointSale: modTipshiftPointSale,
+    modReportTips: modReportTips,
+    modOhAnalyst: modOhAnalyst,
+    modTipsEmployee: modTipsEmployee,
+    modTipFileUpload: modTipFileUpload,
+    modNovelties: modNovelties,
+    modSVE:modSVE,
+    modTrainingExtendedForm: modTrainingExtendedForm,
   }
 })
 

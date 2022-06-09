@@ -33,12 +33,12 @@
               <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
                 <b-card-body class="card bg-light mb-3 tab-filtros">
                 <div class="row">
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <h5 class="td1">Rango de tiempo</h5>
                     <b-form-datepicker locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>
                     <b-form-datepicker locale="es" v-model="fechaFin" size="lg" class="mb-2" :min="fechaIni"></b-form-datepicker>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <h5 class="td1">Estado</h5>
                     <b-form-checkbox
                       id="checkbox-1"
@@ -61,8 +61,19 @@
                     Pendiente
                     </b-form-checkbox>
                   </div>
-                  <div class="col-md-4">
-                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success">
+                  <div class="col-md-3">
+                    <span class="span-filter">Punto de venta</span>
+                    <input
+                      type="search"
+                      aria-label="Aún no has buscado ningún punto de venta"
+                      autocomplete="off"
+                      class="input-buscar"
+                      v-model="pdv_name"
+                      placeholder="Buscar un punto de venta o nombre"
+                    />
+                  </div>
+                  <div class="col-md-3">
+                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success" @click="obtenerDatatableFilter(1)">
                       Aplicar filtro
                     </b-button>
                     <br>
@@ -88,7 +99,7 @@
                   id="my-table"           
                 >
                   <template slot-scope="{ row, columns }">
-                    <tr @click="verRegistro(row)">
+                    <tr @dblclick="verRegistro(row)" v-b-tooltip.hover :title="row.diasHabileTxt">
                       <template>
                         <datatable-cell v-for="(column, j) in columns" 
                           :key="j" 
@@ -148,6 +159,8 @@ export default {
       fechaFin:'',
       estado:null,
       pagina: null,
+      pdv_name:null,
+      tooltips: null,
 
       // Listado de turnos
       datatable: {
@@ -249,6 +262,56 @@ export default {
     ...mapActions("modTipshiftReportHistory",[
       "actGetTurnos"
     ]),
+
+    ...mapActions("modTipshiftPointSale",[
+      "actGetDatatable", "actSavePdvEscenarios", "actGetIndex"
+    ]),
+
+     obtenerDatatable(pagina){
+      let data = [];
+      data = {
+        'fecha_inicio': this.fechaIni,
+        'fecha_fin': this.fechaFin,
+        'estado': (this.estado == null )? this.estado:[this.estado],
+        'pdv': this.pdv_name,
+        'page': pagina,
+        'filter': this.datatable.filter
+      };
+      
+      this.actGetTurnos(data).then((response) =>{
+        this.actualizarTabla(response);
+      })
+      .catch((response) => {
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: error: "+response;
+      });
+    },
+
+    obtenerDatatableFilter(pagina){
+      this.pagina = pagina;
+      this.obtenerDatatable(this.pagina);
+    },
+    
+    limpiar(){
+      //this.escenario = [];
+      //this.bodegaSelected = null;
+      //this.pagina = 1;
+      this.fechaIni=null,
+      this.fechaFin=null,
+      this.estado=null,
+      this.pagina= null,
+      this.obtenerDatatable(this.pagina);
+
+      
+    },
+
+    getPdv(){
+      // Obtener la cargar de la página
+      //this.actGetIndex();
+      // Obtener el listado de turnos
+      this.obtenerDatatable(1);
+    },
 
     verRegistro(row){
       this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha})
