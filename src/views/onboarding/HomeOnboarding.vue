@@ -1,6 +1,7 @@
 <template>
   <div id="page-onboarding" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 v-if="user.core_role_id > 10 && user.core_role_id < 21"/>
+    <MainBarMenu v-if="user.core_role_id < 11 && user.core_role_id > 0"/>
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row">
@@ -53,6 +54,7 @@
             </b-carousel>
           </div>
         </div>
+        <ComingSoon v-if="userData.core_role.module == 'health_tracker'" class="col-10 mx-auto"/>
         <!-- .col -->
       </div>
       <!-- .row -->
@@ -64,15 +66,19 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
+import ComingSoon from "../../components/healthTracker/comingSoon.vue"
 import serverConfig from "./../../services/config";
 
 export default {
   name: "HomeOnBoarding",
   components: {
     MainBarMenu,
+    MainBarMenuV2,
     HeadingUser,
+    ComingSoon
   },
   data() {
     return {
@@ -93,9 +99,9 @@ export default {
     };
   },
   created() {
-    this.actUser();
+    this.actUser()
   },
-  beforeMount() {      // this.user.core_role_id
+  beforeMount() {      
     this.actGetOnboarding(this.user.core_role_id).then(() =>{
                    this.onboardingData = this.onboarding.data;
                 })
@@ -104,6 +110,7 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;
                 });
+    this.actUserLocalStorage()
   },
 
   computed: {    
@@ -112,10 +119,11 @@ export default {
       "onboarding",
       "loadingOn"
       ]),
+      ...mapState("modCore", ["userData"]),
   },
 
   methods: {
-    ...mapActions("modCore", ["actGetOnboarding", "actUser"]),
+    ...mapActions("modCore", ["actGetOnboarding", "actUser","actUserLocalStorage"]),
     
     onSlideStart() {
       this.sliding = true
