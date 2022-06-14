@@ -6,11 +6,66 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <link rel="icon" href="<%= BASE_URL %>favicon.ico">
     <title><%= htmlWebpackPlugin.options.title %></title>
+    <script src="<%= VUE_APP_NPS_URL %>"></script>
+    <script text="text/javascript">
+      function test(sharp){
+        var dom = window.location.hostname;
+        var env = '';
+        (dom.includes('dev') || dom.includes('localhost')) ? env = 'dev' : (dom.includes('stage') ? env = 'stage' : env = 'prod');
+        if("<%= VUE_APP_NPS_APP %>" !== "" && "<%= VUE_APP_NPS_URL %>" !== ""){
+          try{
+            showModalNpsPoll(sharp, Number("<%= VUE_APP_NPS_APP %>"), env, theme());
+          }catch(error){
+            console.log(error);
+          }
+        }
+      }
+    
+      function theme(){
+            const theme = {
+              content:{
+                style: {
+                  width: "35%"
+                }
+              },
+              titleNps: {
+                style: {
+                  color: "#1B384C"
+                }
+              },
+              btnYes: {
+                style: {
+                  padding: "",
+                  backgroundColor: "",
+                  border: "1px solid #1B384C",
+                  fontFamily:"'Poppins', sans-serif",
+                  color:"white",
+                  margin: ""
+                },
+                classList:['btn-darkblue-1','py-2','px-4', 'col-12', 'col-md-auto', 'mt-3','mt-md-5','mx-2']
+              },
+              btnNo: {
+                style: {
+                  padding: "",
+                  backgroundColor: "transparent",
+                  border: "1px solid #1B384C",
+                  fontFamily:"'Poppins', sans-serif",
+                  color:"#1B384C",
+                  margin: ""
+                },
+                classList:['py-2','px-4','col-12', 'col-md-auto','mt-5','mx-2']
+              }
+            }
+            return theme;
+      }
+    </script>
   </head>
   <body>
+
     <noscript>
       <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
     </noscript>
+    <div class="modal-nps-poll"></div>
     <div id="app"></div>
     <!-- built files will be auto injected -->
   </body>
