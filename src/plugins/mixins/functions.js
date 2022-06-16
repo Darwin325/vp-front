@@ -1,48 +1,104 @@
+const {
+    mapState
+} = require('vuex')
+
 module.exports = {
     computed: {
         // get current day
         get_today () {
-            const today = new Date()
-            return today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate()
+            return this.get_year+'-'+(this.get_mont)+'-'+this.get_day
+        },
+        /***
+         * Obtener el dia
+         **/
+        get_day() {
+            return (new Date().getDate())
+        },
+        /***
+         * Obtener el año
+         **/
+        get_year () {
+            return (new Date().getFullYear())
         },
         // get current mont
         get_mont () {
             return (new Date().getMonth()+1)
-        }
+        },
+        /***
+         * Obtener el usuaruario logueqado
+         **/
+        ...mapState('modCore',
+            ['user']
+        ),
     },
     methods: {
         // show modal of x name
-        showModal (name = "") {
+        showModal (name = '') {
             this.$refs[name].show()
         },
         // hide modal of x name
-        hideModal (name = "") {
+        hideModal (name = '') {
             this.$refs[name].hide()
         },
         // toggle modal of x name
-        toggleModal (name = "", id_button = "") {
+        toggleModal (name = '', id_button = '') {
             this.$refs[name].toggle(`#${id_button}`)
         },
         // get name mont when parse key (1-12)
         get_mont_name(key= 0) {
             const values = {
-                1: "Enero",
-                2: "Febrero",
-                3: "Marzo",
-                4: "Abril",
-                5: "Mayo",
-                6: "Junio",
-                7: "Julio",
-                8: "Agosto",
-                9: "Septiembre",
-                10: "Octubre",
-                11: "Noviembre",
-                12: "Diciembre"
+                1: 'Enero',
+                2: 'Febrero',
+                3: 'Marzo',
+                4: 'Abril',
+                5: 'Mayo',
+                6: 'Junio',
+                7: 'Julio',
+                8: 'Agosto',
+                9: 'Septiembre',
+                10: 'Octubre',
+                11: 'Noviembre',
+                12: 'Diciembre'
             }
             if (values[key]) {
                 return values[key]
             }
-            return "¡Lo sentemos!, mala información"
+            return '¡Lo sentemos!, mala información'
+        },
+        /***
+         * Validar si el usuario logueado tiene el rol separados por |
+         ***/
+        can(id_roles = '|') {
+            const roles = id_roles.split('|')
+            return roles.includes(this.user.core_role_id.toString())
+        },
+        /***
+         * obtener la diferencia de fecha
+         ***/
+        get_date_difference (started_date = '', end_date = '', type = 'days') {
+            const started = new Date(started_date)
+            const end = new Date(end_date)
+            const values = {
+                days: this.difference_day,
+                months: this.difference_months
+            }
+            if (values[type]) {
+                return values[type](started, end)
+            }
+            return '¡Lo siento!, el tipo de diferencia aun no es soportada'
+        },
+        /***
+         * retorna los dias
+         ***/
+        difference_day(started_date = new Date(), end_date= new Date()) {
+            const difference = Math.abs(started_date - end_date)
+            return Math.ceil(difference/(1000 * 3600 * 24))
+        },
+        /***
+         * retorna los meses
+         ***/
+        difference_months(started_date= new Date(), end_date= new Date()) {
+            return Math.abs((started_date.getFullYear() - end_date.getFullYear()) * 12)
         }
     }
 }

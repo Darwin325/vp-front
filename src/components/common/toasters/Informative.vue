@@ -1,0 +1,67 @@
+<template>
+  <b-alert
+      :show="show"
+      class="d-flex justify-content-start align-items-start"
+      :style="`background-color: ${selected_option.background_color}; border-color: ${selected_option.border_color}`">
+     <i :class="`${selected_is_circle} icon-${selected_option.icon} text-${selected_option.icon_color} mr-2`"
+        :style="`${hideCircleToIcon ? null : `background-color: ${selected_option.icon_background_color};`}`"/>
+    <small class="text-dark" v-text="message" />
+  </b-alert>
+</template>
+
+<script>
+export default {
+  name: "Informative",
+  props: {
+    message: String,
+    hideCircleToIcon: Boolean,
+    show: Boolean,
+    type: String
+  },
+  computed: {
+    /**
+     * valida las opciones y retorna de existir sino se agrega una por defecto
+     **/
+    selected_option () {
+      if (this.allowed_options[this.type]){
+        return this.allowed_options[this.type]
+      }
+      return {
+        icon: 'info',
+        icon_background_color: '#2E5AAC',
+        icon_color: 'white',
+        background_color: '#EEF2FA',
+        border_color: '#ffffff'
+      }
+    },
+    /**
+     * valida si se oculta o no el circulo del icono
+     **/
+    selected_is_circle () {
+     return this.hideCircleToIcon ? null : 'circle'
+    },
+    /**
+     * lista de opciones permitidas
+     **/
+    allowed_options () {
+      return {
+        warning: {
+          icon: 'warning',
+          icon_background_color: '#E82800',
+          icon_color: 'danger',
+          background_color: '#FFC7C7',
+          border_color: '#ffffff'
+        }
+      }
+    }
+  }
+}
+</script>
+
+<style scoped>
+  i.circle {
+    display: inline-block;
+    border-radius: 60px;
+    box-shadow: 0 0 2px #888;
+  }
+</style>
