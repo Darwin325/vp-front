@@ -15,10 +15,12 @@
                 <input v-model="email" type="mail" class="form-control mt-3 input-vp2" placeholder="Correo electrónico">
                 <b-form-select class="mt-3" v-model="selectedCT" :options="optionsCT"></b-form-select>
                 <input v-if="selectedCT.name == 'Directo'" v-model="numberSH" type="number" class="form-control mt-3 input-vp2" placeholder="Sharp ID">
-                <b-form-select class="mt-3" v-model="selectedCA" :options="optionsCA" @change="getChargesOrZones"></b-form-select>
+                <b-form-select class="mt-3" v-model="selectedCA" :options="optionsCA" @change="getChargesOrZones"></b-form-select>{{selectedCA.id }}
                 <b-form-select v-if="zonesCheck" class="mt-3" v-model="selectedZ" :options="optionsZ" @change="getPointsSalesbyZone"></b-form-select>
+                <b-form-select v-if="selectedCA.id==2" class="mt-3" v-model="selectedCH" :options="optionsCH" multiple :select-size="4"></b-form-select>{{selectedCH}}
+                <b-form-select v-if="pointsSalesCheck" class="mt-3" v-model="selectedCH" :options="optionsCH"></b-form-select>
                 <b-form-select v-if="pointsSalesCheck" class="mt-3" v-model="selectedPS" :options="optionsPS" @change="getChargesbyPointsSales"></b-form-select>
-                <b-form-select v-if="chargesCheck" class="mt-3" v-model="selectedCH" :options="optionsCH"></b-form-select>
+                
                 <b-form-select v-if="selectedCH.rol_id == 13" class="mt-3" v-model="selectedLD" :options="optionsLD"></b-form-select>
                 <p v-if="error_message" class="alert alert-danger mt-3">{{error.message}}</p>
                 <div v-if="loading" class="loaderSmall"></div>
