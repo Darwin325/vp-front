@@ -6,9 +6,15 @@
       <div class="row mt-5 mt-md-5">
         <div class="col-12 col-md-8">
           <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
+          <small
+              v-if="can('3')"
+              class="text-dark">
+            Filtrar información
+          </small>
         </div>
         <!-- .col -->
-        <div class="col-12 col-md-4 text-left text-lg-right mb-3" >
+        <!-- buscar -->
+        <div class="col-12 col-md-4 text-left text-lg-right mb-3">
           <div class="cont-search d-flex flex-column align-items-start align-items-md-end">
             <label for="filter d-block">Busca una solicitud por ID</label>
             <div class="cont-input d-flex">
@@ -37,8 +43,72 @@
             </div>
           </div>
         </div>
-        <!-- .col -->
+        <!-- end -->
+        <!-- filtros -->
+        <div class="row col-12 ml-4 mb-1" v-if="can('3|4')">
+          <div class="row col-9" style="background-color: #E5E5E5; min-height: 60px" v-if="can('3')">
+            <div class="col-3 mt-4 mr-2">
+              <b-form-select
+                  v-model="selected_ticket_state"
+                  :options="list_ticket_status"
+                  size="lg"/>
+            </div >
+            <div class="col-3 mt-4 mr-5">
+              <b-form-select
+                  v-model="selected_request_state"
+                  :options="list_request_status"
+                  @change="change_select_request_state"
+                  size="lg"/>
+            </div>
+            <div class="mt-4">
+              <!-- apply filters -->
+              <b-button
+                  class="mr-5"
+                  pill
+                  style="background-color: #1C3A4E; color: #FFFFFF"
+                  size="lg"
+                  @click.prevent="apply_filters">
+                Aplicar filtros
+                <span class="icon icon-checkmark mr-1" />
+              </b-button>
+              <!-- end -->
+              <!-- reset filters -->
+              <b-button
+                  variant="link"
+                  style="color: #DA1414;"
+                  size="lg"
+                  @click.prevent="reset_filters">
+                Borrar filtros
+                <span class="icon icon-bin mr-1" />
+              </b-button>
+              <!-- end -->
+            </div>
+          </div>
+          <!-- Si no tiene el permiso se acomoda a la clase de col-12 ml-0 -->
+          <div :class="`${can('4') ? 'col-12 ml-0' : 'col-3 ml-5'} d-flex justify-content-end align-items-end`">
+            <!-- boton del reporte PS -->
+              <button
+                  @click.prevent="$refs.consolidatedReport.show()"
+                  class="btn-reporte td4 mb-4 rounded-lg btn-lg"
+                  style="width: auto; padding-right: 10px; padding-left: 10px">
+                <img class="leftImg1" src="@/assets/images/icons/excel.svg" alt="null">
+                <u> Reporte Consolidado PS </u>
+              </button>
+            <!-- end -->
+          </div>
+        </div>
+        <!-- end -->
+        <!-- alert -->
+        <div class="col-12">
+          <toaster-informative
+              :show="selected_request_state != null"
+              :message="message_of_request_state"
+          />
+        </div>
+        <!-- end -->
       </div>
+      <!-- end -->
+
 
      <div v-if="userRolView">
       <b-card no-body class="mb-1" style="background: #E9ECEE">
@@ -64,9 +134,9 @@
                   <td class="td1">Estado</td>
                   <td class="td1" rowspan="2">
                     <table class="tabla1" width="220px">
-                        <tr>
+                        <!-- <tr>
                           <td class="td3">{{countAllDemands}} registros.</td>
-                        </tr>
+                        </tr> -->
                         <tr>
                           <td v-if="typeReport == 2" class="td4">
                             <a v-if="typeReport == 2" :href="serverPath+'/petitionRightsExport'" download>
@@ -74,7 +144,7 @@
                               <u> Reporte Consolidado DP</u>
                             </a>
                           </td>
-                          <td v-if="typeReport == 1" class="td4">
+                          <!-- <td v-if="typeReport === 1" class="td4">
                             <button class='btn-reporte' @click="$bvModal.show('report')">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte Consolidado PS</u>
@@ -113,7 +183,7 @@
                               </b-button>
                             </b-modal>
 
-                          </td>
+                          </td> -->
                         </tr>
                     </table>
                   </td>
@@ -355,10 +425,13 @@
      </div>
       
       <!-- .row -->
-      <div class="data-table row mt-5 mt-md-5" v-if="typeReport == 1">
+      <div class="data-table row mt-5 mt-md-5" v-if="typeReport === 1">
         <div class="col-12">
           <div v-if="loading" id="loader"></div>
           <div v-else class="table-responsive">
+            <b-row>
+              <b-col cols="8"> filter </b-col>
+            </b-row>
             <datatable
               :columns="datatable.columns"
               :data="datatable.rows"
@@ -382,7 +455,6 @@
               <Pagination :data="demands.data" :limit="10" @pagination-change-page="getFilterAdv"></Pagination>
               <!-- <datatable-pager v-model="datatable.page" type="short" :per-page="datatable.perPage"></datatable-pager> -->
             </div>
-
             <div class="cont-no-data" v-show="demands.data.data.length <= 0">
               <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
                 <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
@@ -405,7 +477,7 @@
         </div>
       </div>
 
-      <div class="data-table row mt-5 mt-md-5" v-if="typeReport == 2">
+      <div class="data-table row mt-5 mt-md-5" v-if="typeReport === 2">
         <div class="col-12">
           <div v-if="loading2" id="loader"></div>
           <div v-else class="table-responsive">
@@ -475,6 +547,12 @@
       <div class="mb-menu"></div>
     </div>
     <!-- .layout-content -->
+    <!-- Modal repoerte consolidado -->
+    <div v-if="can('3|4')">
+      <modal-consolidated-report ref="consolidatedReport"/>
+    </div>
+
+    <!-- end -->
   </div>
   <!-- #page-alldemands -->
 </template>
@@ -491,176 +569,175 @@ export default {
   components: {
     MainBarMenu,
     HeadingUser,
-    Pagination
+    Pagination,
+    ModalConsolidatedReport: () => import("@/components/demands/Modal"),
+    toasterInformative: () => import("@/components/common/toasters/Informative.vue")
   },
-  data() {
-    return {
-      serverPath: serverConfig.permisosURL,
-      error: {
-        flag: false,
-        class: "", //is-invalid
-        message: "",
-      },
-      reportFrom:'',
-      reportTo:'',
-      maxDate:'',
-      userRolView: false,
-      userRolView2: false,
-      filterDP:{
-        'id':false,
-        'state':[],
-        'page': 1,
-        'bp':0
-      },
-      loading2: false,
-      typeReport: 1,
-      typeSol: '',
-      oneDay: '',
-      fechaIni: '',
-      fechaFin: '',
-      estado: [],
-      msjModal: '',
-      flagPath: 0,
-      days: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
-      monthNames: ["cero", "Ene", "Feb", "Mar", "Abr", "May", "Jun",
+  data: () => ({
+    serverPath: serverConfig.permisosURL,
+    error: {
+      flag: false,
+      class: "", //is-invalid
+      message: "",
+    },
+    reportFrom:'',
+    reportTo:'',
+    maxDate:'',
+    userRolView: false,
+    userRolView2: false,
+    filterDP:{
+      'id':false,
+      'state':[],
+      'page': 1,
+      'bp':0
+    },
+    loading2: false,
+    typeReport: 1,
+    typeSol: '',
+    oneDay: '',
+    fechaIni: '',
+    fechaFin: '',
+    estado: [],
+    msjModal: '',
+    flagPath: 0,
+    days: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+    monthNames: ["cero", "Ene", "Feb", "Mar", "Abr", "May", "Jun",
       "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"],
-      datatable: {
-        filter: "",
-        total: 18,
-        perPage: 9,
-        page: 1,
-        last_page: 2,
-        columns: [
-          {
-            label: "ID Solicitud",
-            field: "id",
-            align: "left",
-            sortable: true,
-            //interpolate: true,
-            headerClass: "theading",            
-            /*representedAs: ({ idBase }) =>
-              `<a href="/${idBase.link}">${idBase.id}</a>`,
-              //`<button onclick="this.funcion">${idBase.id}</button>`,
-            interpolate: true,*/
-          },
-          {
-            label: "Sindicato",
-            field: "laborunion",
-            align: "left",            
-            headerClass: "theading",
-            
-          },
-          {
-            label: "Fecha",
-            field: "dateDemand",
-            align: "left",            
-            headerClass: "theading",
-          },
-          
-          {
-            label: "Solicitante",
-            field: "petitioner",
-            align: "left",            
-            headerClass: "theading",
-          },
+    datatable: {
+      filter: "",
+      total: 18,
+      perPage: 9,
+      page: 1,
+      last_page: 2,
+      columns: [
+        {
+          label: "ID Solicitud",
+          field: "id",
+          align: "left",
+          sortable: true,
+          //interpolate: true,
+          headerClass: "theading",
+          /*representedAs: ({ idBase }) =>
+            `<a href="/${idBase.link}">${idBase.id}</a>`,
+            //`<button onclick="this.funcion">${idBase.id}</button>`,
+          interpolate: true,*/
+        },
+        {
+          label: "Sindicato",
+          field: "laborunion",
+          align: "left",
+          headerClass: "theading",
 
-          {
-            label: "Tiquetes",
-            align: "left",            
-            headerClass: "theading",
-            representedAs: ({ ticketStatus }) =>
+        },
+        {
+          label: "Fecha",
+          field: "dateDemand",
+          align: "left",
+          headerClass: "theading",
+        },
+
+        {
+          label: "Solicitante",
+          field: "petitioner",
+          align: "left",
+          headerClass: "theading",
+        },
+
+        {
+          label: "Tiquetes",
+          align: "left",
+          headerClass: "theading",
+          representedAs: ({ ticketStatus }) =>
               `<span class="icon icon-${ticketStatus.icon}"></span> ${ticketStatus.text}`,
-            interpolate: true,
-          },
-          {
-            label: "Fecha de permisos",
-            field: "permitDate",
-            align: "left",
-            headerClass: "theading",
-          },
-          {
-            label: "Estado Solicitud",
-            align: "left",
-            headerClass: "theading",
-            representedAs: ({ status }) =>
+          interpolate: true,
+        },
+        {
+          label: "Fecha de permisos",
+          field: "permitDate",
+          align: "left",
+          headerClass: "theading",
+        },
+        {
+          label: "Estado Solicitud",
+          align: "left",
+          headerClass: "theading",
+          representedAs: ({ status }) =>
               `<span class="icon icon-${status.icon}"></span> ${status.text}`,
-            interpolate: true,
-          },
-        ],
-        rows: [],
-      },
-
-      
-      datatableDP: {
-        total: 18,
-        filter: "",
-        perPage: 9,
-        last_page: 2,
-        page: 1,
-        columns: [
-          {
-            label: "ID Solicitud",
-            field: "id",
-            align: "left",
-            sortable: true,            
-            headerClass: "theading",
-          },
-          {
-            label: "Fecha",
-            field: "dateDP",
-            align: "left",
-            headerClass: "theading",
-          },
-          {
-            label: "Categoria",
-            field: "category",
-            align: "left",
-            headerClass: "theading",
-          },
-          {
-            label: "Solicitante",
-            field: "uploader",
-            align: "left",
-            headerClass: "theading",
-          },
-          {
-            label: "Asignado",
-            align: "left",
-            headerClass: "theading",
-            representedAs: ({subresponsable}) => `<span style="color:${subresponsable.color}">${subresponsable.text}</span>`,
-            interpolate: true,
-          },
-          {
-            label: "Estado",
-            align: "left",
-            headerClass: "theading",
-            representedAs: ({ status }) =>
+          interpolate: true,
+        },
+      ],
+      rows: [],
+    },
+    datatableDP: {
+      total: 18,
+      filter: "",
+      perPage: 9,
+      last_page: 2,
+      page: 1,
+      columns: [
+        {
+          label: "ID Solicitud",
+          field: "id",
+          align: "left",
+          sortable: true,
+          headerClass: "theading",
+        },
+        {
+          label: "Fecha",
+          field: "dateDP",
+          align: "left",
+          headerClass: "theading",
+        },
+        {
+          label: "Categoria",
+          field: "category",
+          align: "left",
+          headerClass: "theading",
+        },
+        {
+          label: "Solicitante",
+          field: "uploader",
+          align: "left",
+          headerClass: "theading",
+        },
+        {
+          label: "Asignado",
+          align: "left",
+          headerClass: "theading",
+          representedAs: ({subresponsable}) => `<span style="color:${subresponsable.color}">${subresponsable.text}</span>`,
+          interpolate: true,
+        },
+        {
+          label: "Estado",
+          align: "left",
+          headerClass: "theading",
+          representedAs: ({ status }) =>
               `<span class="icon icon-${status.icon}"></span> ${status.text}`,
-            interpolate: true,
-          },
-        ],
-        rows: [],        
-      },
-    };
-  },
+          interpolate: true,
+        },
+      ],
+      rows: [],
+    },
+    selected_ticket_state: null,
+    selected_request_state: null,
+    message_of_request_state: ""
+  }),
   beforeMount() {
-    let data = [];
+    let data = []
     data = {
-            'type': this.oneDay,
-            'range_init': this.fechaIni,
-            'range_end': this.fechaFin,
-            'status': this.estado,
-            'total':this.datatable.total,
-            'per_page':this.datatable.perPage,
-            'last_page':this.datatable.last_page,
-            'page':this.datatable.page
-            };
-
+      'type': this.oneDay,
+      'range_init': this.fechaIni,
+      'range_end': this.fechaFin,
+      'status': this.estado,
+      'total':this.datatable.total,
+      'per_page':this.datatable.perPage,
+      'last_page':this.datatable.last_page,
+      'page':this.datatable.page
+    }
     //alert(JSON.stringify(data));
-    this.actGetfilterAdv(data).then(() =>{
+    this.actGetfilterAdv({ data }).then(() =>{
         this.loadRows();
-    })
-    .catch((response) => {                  
+    }).catch((response) => {
       if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
         this.setUser('');
         localStorage.setItem('token', '');
@@ -693,6 +770,58 @@ export default {
     countAllDemandsDP() {
       return this.datatableDP.rows.length;
     },
+    /***
+     * Lista de estados de solicitudes
+     ***/
+    list_request_status () {
+      return [
+        {
+          value: null,
+          text: 'Permisos',
+          disabled: true
+        },
+        {
+          value: 1,
+          text: "Con tiquetes Nacionales",
+          value_send: "Nacional",
+          message: "Recuerda que las solicitudes con tiquetes Nacionales deben ser gestionadas con 20 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 15 días de la fecha del permiso solicitado."
+        },
+        {
+          value: 2,
+          text: "Con tiquetes Internacionales",
+          value_send: "Internacional",
+          message: "Recuerda que las solicitudes con tiquetes Internacionales deben ser gestionados con 30 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 24 días de la fecha del permiso solicitado."
+        },
+        {
+          value: 3,
+          text: "Sin tiquetes",
+          value_send: "no_aplica",
+          message: "Recuerda que las solicitudes sin tiquetes deben ser gestionados con 10 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 3 días de la fecha del permiso solicitado."
+        }
+      ]
+    },
+    /***
+     * Lista de estados de tiquetes
+     ***/
+    list_ticket_status () {
+      return [
+        {
+          value: null,
+          text: 'Solicitudes',
+          disabled: true
+        },
+        {
+          value: 1,
+          value_send: "managed",
+          text: "Gestionadas"
+        },
+        {
+          value: 2,
+          value_send: "not_managed",
+          text: "Sin gestionar"
+        }
+      ]
+    }
   },
   methods: {
     ...mapActions("modDemands", [
@@ -704,6 +833,71 @@ export default {
       "actFilterRightPetition"
     ]),
     ...mapMutations("modCore", ["setUser"]),
+
+    /***
+     * Mensaje que se muestra en la alerta dependiendo del tiquete
+     * **/
+    change_select_request_state (event) {
+      if (event != null) {
+        if (this.list_request_status[event]) {
+          return this.message_of_request_state = this.list_request_status[event].message
+        }
+      }
+      return this.message_of_request_state = null
+    },
+
+    /**
+     * Reiniciar los filtros
+     **/
+    reset_filters () {
+      if (this.selected_ticket_state != null || this.selected_request_state != null) {
+        this.selected_ticket_state = null
+        this.selected_request_state = null
+        this.get_database(this.reset_data())
+      }
+    },
+
+    /**
+     * Aplicar filtros
+     **/
+    apply_filters () {
+      let query = {}
+      if (this.selected_ticket_state != null) {
+        if (this.list_ticket_status[this.selected_ticket_state]) {
+          query.tikect_status = this.list_ticket_status[this.selected_ticket_state].value_send
+        }
+      }
+      if (this.selected_request_state != null) {
+        if (this.list_request_status[this.selected_request_state]) {
+          query.tickets_type = this.list_request_status[this.selected_request_state].value_send
+        }
+      }
+      this.get_database(this.reset_data(), query)
+    },
+
+    /***
+     * Resetiando los datos para enviarlos a action
+     ***/
+    reset_data () {
+      return {
+        type: this.oneDay,
+        range_init: this.fechaIni,
+        range_end: this.fechaFin,
+        status: this.estado,
+        page: 1,
+        filter: this.datatable.filter
+      }
+    },
+
+    /***
+     * Obtener datos de la base de datos
+     ***/
+    async get_database (data, query = {}) {
+      await this.actGetfilterAdv({ data, query }).then(() =>{
+        this.datatable.rows = []
+        this.loadRows()
+      })
+    },
 
     userPermissions () {
       if(this.user.core_role_id === 4 || this.user.core_role_id === 8 || this.user.core_role_id === 9 || this.user.core_role_id === 10 || this.user.core_role_id === 2){
@@ -720,19 +914,18 @@ export default {
       this.maxDate = ''
       let date = new Date(this.reportFrom)
       date.setMonth(date.getMonth() + 4)
-      console.log(date)
       this.maxDate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
     },
 
     getFilterDp(page = 1){
     let data2 = [];
     data2 = {
-            'status': this.filterDP.state,
-            'page':page,
-            'filter': this.datatableDP.filter,
-            'id':this.filterDP.id,
-            'bp':this.filterDP.bp
-            };
+      'status': this.filterDP.state,
+      'page':page,
+      'filter': this.datatableDP.filter,
+      'id':this.filterDP.id,
+      'bp':this.filterDP.bp
+    };
 
       //alert(JSON.stringify(data));
      this.actGetRightPetition(data2).then(() =>{
@@ -758,7 +951,7 @@ export default {
       };
       
       //alert(JSON.stringify(data));
-      this.actGetfilterAdv(data).then(() =>{
+      this.actGetfilterAdv({ data }).then(() =>{
             this.datatable.rows = [];
             this.loadRows();
           })
@@ -796,6 +989,13 @@ export default {
           statusTikets[i] = {
             icon: "circle-check",
             text: "Gestionado",
+          }
+        }
+
+        if (dataService.data[i].tickets === 0) {
+          statusTikets[i] = {
+            icon: 'deny',
+            text: 'No Aplica'
           }
         }
 
@@ -963,7 +1163,7 @@ export default {
             };
 
         //alert(JSON.stringify(data));
-        this.actGetfilterAdv(data).then(() =>{
+        this.actGetfilterAdv({ data }).then(() =>{
           this.datatableDP.rows = []
           this.loadRows();
         })
@@ -1294,6 +1494,12 @@ export default {
   .td2 {
     width: 33%;
   }
+  }
+
+  i.circle {
+    display: inline-block;
+    border-radius: 60px;
+    box-shadow: 0 0 2px #888;
   }
 }
 </style>

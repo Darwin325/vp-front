@@ -43,12 +43,10 @@ export default {
     },
 
     //Trae la informacion de filtros avanzados getfilterAdv
-    actGetfilterAdv: async ({
-      commit
-      }, data) => {
+    actGetfilterAdv: async ({ commit }, { data, query = {} }) => {
         //console.log(data);
         commit('setLoading', true); // Start loading
-        let response = await ApiPermisos.GetLicensesAdv(data);
+        let response = await ApiPermisos.GetLicensesAdv(data, query);
         commit('setLoading', false); // End loading
         /*if (response.error) {
             return response.error;

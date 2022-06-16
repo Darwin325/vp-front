@@ -1,5 +1,10 @@
 import AxiosPermisos  from './../axiosPermisos'
-import { path } from './path'
+import {
+  path
+} from './path'
+import {
+  map_query
+} from "@/core/functions/map-path-query"
 
 const API_VERSION = process.env.API_VERSION
 
@@ -13,10 +18,7 @@ async function postDownloadFile (file_id = "") {
 
 async function getGetFiles (query = {}) {
   let url = path.get_files
-  if (Object.keys(query).length > 0) {
-    for (const [key, value] of Object.entries(query)) { url = url.concat(`?${key}=${value}&`) }
-    url = url.slice(0,-1)
-  }
+  url = url.concat(map_query(query))
   return await AxiosPermisos.get(`${url}`, true)
 }
 
