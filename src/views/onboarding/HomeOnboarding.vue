@@ -1,6 +1,7 @@
 <template>
   <div id="page-onboarding" class="d-flex">
-    <MainBarMenu />
+    <MainBarMenuV2 v-if="user.core_role_id > 10 && user.core_role_id < 21"/>
+    <MainBarMenu v-if="user.core_role_id < 11 && user.core_role_id > 0"/>
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row">
@@ -34,11 +35,18 @@
                   <div class="col-xs-12 col-lg-6 col-xl-6">
                     <h2 class="mb-5">{{data.title}}</h2>
                     <p class="p2" style="">{{data.text}}</p>
-                    <div v-if="index+1 == onboardingData.length && user.core_role_id != 6" class="mt-3 mt-md-5 mb-3" align="right">
-                      <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+
+                    <div v-if="data.link == null">
+                      <div v-if="index+1 == onboardingData.length && user.core_role_id != 6" class="mt-3 mt-md-5 mb-3" align="right">
+                        <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+                      </div>
+                      <div v-if="index+1 == onboardingData.length && user.core_role_id == 6" class="mt-3 mt-md-5 mb-3" align="right">
+                        <router-link to="/settle" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+                      </div>
                     </div>
-                    <div v-if="index+1 == onboardingData.length && user.core_role_id == 6" class="mt-3 mt-md-5 mb-3" align="right">
-                      <router-link to="/settle" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+
+                    <div v-if="data.link != null" class="mt-3 mt-md-5 mb-3" align="right">
+                      <router-link :to="{ path: data.link }" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
                     </div>
                   </div>
                 </div>
@@ -46,6 +54,7 @@
             </b-carousel>
           </div>
         </div>
+        <ComingSoon v-if="userData.core_role.module == 'health_tracker'" class="col-10 mx-auto"/>
         <!-- .col -->
       </div>
       <!-- .row -->
@@ -57,15 +66,19 @@
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
+import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
+import ComingSoon from "../../components/healthTracker/comingSoon.vue"
 import serverConfig from "./../../services/config";
 
 export default {
   name: "HomeOnBoarding",
   components: {
     MainBarMenu,
+    MainBarMenuV2,
     HeadingUser,
+    ComingSoon
   },
   data() {
     return {
@@ -86,9 +99,9 @@ export default {
     };
   },
   created() {
-    this.actUser();
+    this.actUser()
   },
-  beforeMount() {      // this.user.core_role_id
+  beforeMount() {      
     this.actGetOnboarding(this.user.core_role_id).then(() =>{
                    this.onboardingData = this.onboarding.data;
                 })
@@ -97,6 +110,8 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;
                 });
+    this.actUserLocalStorage()
+    this.modalNPS();
   },
 
   computed: {    
@@ -105,10 +120,11 @@ export default {
       "onboarding",
       "loadingOn"
       ]),
+      ...mapState("modCore", ["userData"]),
   },
 
   methods: {
-    ...mapActions("modCore", ["actGetOnboarding", "actUser"]),
+    ...mapActions("modCore", ["actGetOnboarding", "actUser","actUserLocalStorage"]),
     
     onSlideStart() {
       this.sliding = true
@@ -116,6 +132,11 @@ export default {
     onSlideEnd() {
       this.sliding = false
     },
+    modalNPS(){
+      if(this.user){
+        window.test(this.user.sharp_id);
+      }
+    }
   },
 };
 </script>

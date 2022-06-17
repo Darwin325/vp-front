@@ -1,5 +1,5 @@
 <template>  
-  <div id="main-menu-bar" class="text-center">
+  <div id="main-menu-bar" class="text-center" v-if="user.core_role_id > 0 && user.core_role_id < 13">
     <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
       <!--span class="icon-logovp"></span-->
       <img src="@/assets/images/icons/logovp.svg" width="100%" />
@@ -57,6 +57,22 @@
           <p class="mb-0 d-none d-lg-block">Editar plantilla</p>
         </router-link>
       </div>
+
+      <!-- MENU ASIGNADO DE LA CARGA DE FOTOS Y TELEFONOS -->
+
+      <div v-if="userData.responsible_upload_photos">
+        <router-link to="/uploadPhotos" class="menu-button">
+          <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/photo.svg">
+          <p class="mb-0 d-none d-lg-block">Carga de fotografías</p>
+        </router-link>
+      </div>
+
+      <div v-if="userData.responsible_upload_phones">
+        <router-link to="/uploadPhones" class="menu-button">
+          <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/phone.svg">
+          <p class="mb-0 d-none d-lg-block">Teléfono de contacto</p>
+        </router-link>
+      </div>
       <div>
         <a class="menu-button" href="https://anheuserbuschinbev.sharepoint.com/sites/PeopleparaPeople" target="blanck">
           <img class="p-0 mx-auto" src="@/assets/images/icons/Group.svg" width="80%">
@@ -76,7 +92,7 @@
 </template>
 
 <script>
-import { mapState } from "vuex";
+import { mapState,mapActions } from "vuex";
 import serverConfig from "./../../services/config";
 export default {
   name: "MainBarMenu",
@@ -85,8 +101,14 @@ export default {
       serverPath: serverConfig.permisosURL,
     }
   },
+  beforeMount() {
+    this.actUserLocalStorage()
+  },
   computed: {
-    ...mapState("modCore", ["user"]),    
+    ...mapState("modCore", ["user","userData"]),    
+  },
+  methods: {
+    ...mapActions("modCore", ["actUserLocalStorage"]),
   },
 };
 </script>

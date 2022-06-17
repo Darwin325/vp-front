@@ -1,4 +1,11 @@
 import Vue from 'vue'
+
+// Moment
+import moment from 'moment';
+import VueMoment from 'vue-moment';
+require('moment/locale/es');
+moment.locale('es');
+
 import App from './App.vue'
 import './registerServiceWorker'
 import router from './router'
@@ -24,6 +31,9 @@ import '@/assets/scss/app.scss'
 //general css
 import "@/assets/css/general.css";
 
+// Datepiker 
+import VueMonthlyPicker from 'vue-monthly-picker'
+
 //load axios
 Vue.use(VueAxios, axios)
 
@@ -41,9 +51,17 @@ Vue.use(VCalendar, {
   // ...other defaults
 });
 
+// Use moment
+Vue.use(VueMoment, { moment });
+
 // Use searchable filter select
 Vue.component('v-select', vSelect)
 Vue.component('vue-bootstrap-typeahead', VueBootstrapTypeahead)
+Vue.component('vue-monthly-picker', VueMonthlyPicker)
+
+// Mixis if using global
+import functions from "@/plugins/mixins/functions"
+Vue.mixin(functions)
 
 new Vue({
   router,

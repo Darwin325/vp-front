@@ -86,6 +86,22 @@ stages:
             condition: and(succeeded(), in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/stage', 'refs/heads/master'))
             displayName: 'Generation of env file'
 
+
+          # Install NodeJS
+          - task: NodeTool@0
+            displayName: Install NodeJS
+            inputs:
+              # Keep this updated to NodeJS LTS (https://nodejs.org)
+              versionSpec: 16.x
+
+          # Install dependencies
+          - script: |
+              cd $(Build.Repository.Name)
+              yarn install
+            displayName: Install dependencies
+
+
+
           - task: Docker@2
             condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
             displayName: Build and push to ACR
