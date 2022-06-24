@@ -37,21 +37,23 @@
 </div-->
 </div>
       <div class="row">
+        <div class="col-12">
+            <toaster-informative
+                :show="getterTicket.show && can('3')"
+                :type="'notification'"
+                :hide-circle-to-icon="true"
+                :contains-link="true"
+                :link-path="'/solicitudes'"
+                :message="getterTicket.message"
+            />
+
+        </div>
         <div class="col-xs-12 col-md-8 col-lg-8 ">
-       
-
-        
-          
-          <div  class="cont-carousel" >
- 
-
-
-
-            
-<div style="margin-bottom:47px">
-  <h3 style="color: #546E7A;">	&#128075; Hola <b> {{ user.name }}</b></h3>
-  <h2  style="color: #263238;" >Te damos la bienvenida a Propinas</h2>
-</div>
+          <div  class="cont-carousel" >       
+            <div style="margin-bottom:47px">
+              <h3 style="color: #546E7A;">	&#128075; Hola <b> {{ user.name }}</b></h3>
+              <h2  style="color: #263238;" >Te damos la bienvenida a Propinas</h2>
+            </div>
 
             <b-carousel
               id="carousel-1"
@@ -120,7 +122,28 @@ top: 140px; "><span class="cta-small" style="width:100%;">Empezar</span></router
       <!-- .row -->
     </div>
     <!-- .layout-content -->
-  </div>
+    <!-- modal -->
+    <b-modal hide-footer
+             :visible="getterTicket.show && can('3')"
+             no-close-on-esc
+             no-close-on-backdrop centered>
+      <template #modal-title />
+      <div class="d-block text-center">
+        <div class="col-12 pb-3">
+          <i class="icon-notification fa-9x" style="color: #E06100; font-size: 60px;" />
+        </div>
+        <toaster-informative :show="true"
+                             :type="'notification'"
+                             :hide-circle-to-icon="true"
+                             :message="getterTicket.message"/>
+        <a class="h5"
+           style="cursor: pointer; color: #000000;"
+           @click.prevent="$router.push('/solicitudes')">
+          <u> Haz click acá para gestionar tus solicitudes pendientes. </u>
+        </a>
+      </div>
+    </b-modal>
+    <!-- end -->
   <!-- #page-onboarding -->
   
 </template>
@@ -163,7 +186,7 @@ top: 140px; "><span class="cta-small" style="width:100%;">Empezar</span></router
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import { mapActions, mapState } from "vuex";
+import { mapActions, mapState, mapGetters } from "vuex";
 import ComingSoon from "../../components/healthTracker/comingSoon.vue"
 import serverConfig from "./../../services/config";
  
@@ -172,12 +195,14 @@ import serverConfig from "./../../services/config";
     //document.getElementById('li').insertAdjacentHTML('beforeend', '<span style="position:absolute;left:0;top:0">'+i+'</span>');
     
 export default {
-  name: "HomeOnBoarding",
+  name: 'HomeOnBoarding',
   components: {
     MainBarMenu,
     MainBarMenuV2,
     HeadingUser,
-    ComingSoon
+    ComingSoon,
+    toasterInformative: () => import('@/components/common/toasters/Informative.vue')
+   // modalMixed: () => import('@/components/common/Modals/ModalMixed.vue')
   },
   data() {
     return {
@@ -194,22 +219,23 @@ export default {
       },
       slide: 0,
       sliding: null,
-      onboardingData: [],      
+      onboardingData: []
     };
   },
   created() {
     this.actUser()
   },
-  beforeMount() {      
-    this.actGetOnboarding(this.user.core_role_id).then(() =>{
+  async beforeMount() {
+    await this.getCount()
+    await this.actGetOnboarding(this.user.core_role_id).then(() =>{
                    this.onboardingData = this.onboarding.data;
                 })
                 .catch((response) => {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;
-                });
-    this.actUserLocalStorage()
+                })
+    await this.actUserLocalStorage()
   },
 
   computed: {    
@@ -219,10 +245,20 @@ export default {
       "loadingOn"
       ]),
       ...mapState("modCore", ["userData"]),
+    ...mapGetters('modLicenseTickets', [
+        'getterTicket'
+    ])
   },
 
   methods: {
-    ...mapActions("modCore", ["actGetOnboarding", "actUser","actUserLocalStorage"]),
+    ...mapActions('modCore', [
+        'actGetOnboarding',
+      'actUser',
+      'actUserLocalStorage'
+    ]),
+    ...mapActions('modLicenseTickets', [
+        'getCount'
+    ]),
     
     onSlideStart() {
       this.sliding = true

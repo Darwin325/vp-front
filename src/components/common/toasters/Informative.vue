@@ -5,7 +5,14 @@
       :style="`background-color: ${selected_option.background_color}; border-color: ${selected_option.border_color}`">
      <i :class="`${selected_is_circle} icon-${selected_option.icon} text-${selected_option.icon_color} mr-2`"
         :style="`${hideCircleToIcon ? null : `background-color: ${selected_option.icon_background_color};`}`"/>
-    <small class="text-dark" v-text="message" />
+    <small class="text-dark"> {{ message }}
+      <a v-if="containsLink"
+         class="font-weight-bold"
+         style="color: black; cursor: pointer;"
+         @click.prevent="$router.push(linkPath)">
+        <u>Haz click acá para gestionar</u>
+      </a>
+    </small>
   </b-alert>
 </template>
 
@@ -16,7 +23,9 @@ export default {
     message: String,
     hideCircleToIcon: Boolean,
     show: Boolean,
-    type: String
+    type: String,
+    containsLink: Boolean,
+    linkPath: String
   },
   computed: {
     /**
@@ -50,6 +59,13 @@ export default {
           icon_background_color: '#E82800',
           icon_color: 'danger',
           background_color: '#FFC7C7',
+          border_color: '#ffffff'
+        },
+        notification : {
+          icon: 'notification ',
+          icon_background_color: '#E82800',
+          icon_color: 'warning',
+          background_color: '#FACE80',
           border_color: '#ffffff'
         }
       }

@@ -63,6 +63,7 @@
             <div class="mt-4">
               <!-- apply filters -->
               <b-button
+                  :disabled="processing"
                   class="mr-5"
                   pill
                   style="background-color: #1C3A4E; color: #FFFFFF"
@@ -74,6 +75,7 @@
               <!-- end -->
               <!-- reset filters -->
               <b-button
+                  :disabled="processing"
                   variant="link"
                   style="color: #DA1414;"
                   size="lg"
@@ -101,7 +103,7 @@
         <!-- alert -->
         <div class="col-12">
           <toaster-informative
-              :show="selected_request_state != null"
+              :show="can('3')"
               :message="message_of_request_state"
           />
         </div>
@@ -560,9 +562,14 @@
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import { mapActions,mapMutations, mapState } from "vuex";
+import {mapActions, mapGetters, mapMutations, mapState} from "vuex";
 import serverConfig from "./../../services/config";
 import Pagination from "laravel-vue-pagination";
+
+import {
+  NATIONAL,
+  INTERNATIONAL
+} from '@/common/constants/ticket-types'
 
 export default {
   name: "AllDemands",
@@ -720,9 +727,16 @@ export default {
     },
     selected_ticket_state: null,
     selected_request_state: null,
-    message_of_request_state: ""
+    message_of_request_state: 'Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que estan arriba.',
+    processing: false
   }),
   beforeMount() {
+    if (!this.getterTicket.is_mixed) {
+       this.selected_ticket_state = this.getterTicket.has_tickets ? 2 : null
+    }
+    if (this.getterTicket.type) {
+      this.selected_request_state = this.getterTicket.type === NATIONAL ? 1 : 2
+    }
     let data = []
     data = {
       'type': this.oneDay,
@@ -763,7 +777,9 @@ export default {
     ...mapState("modCore", ["user"]),
     ...mapState("modDemands", ["demands","loading"]),
     ...mapState("modSettle", ["rightPetition"]),
-
+    ...mapGetters('modLicenseTickets', [
+      'getterTicket'
+    ]),
     countAllDemands() {
       return this.datatable.rows.length;
     },
@@ -783,13 +799,13 @@ export default {
         {
           value: 1,
           text: "Con tiquetes Nacionales",
-          value_send: "Nacional",
+          value_send: NATIONAL,
           message: "Recuerda que las solicitudes con tiquetes Nacionales deben ser gestionadas con 20 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 15 días de la fecha del permiso solicitado."
         },
         {
           value: 2,
           text: "Con tiquetes Internacionales",
-          value_send: "Internacional",
+          value_send: INTERNATIONAL,
           message: "Recuerda que las solicitudes con tiquetes Internacionales deben ser gestionados con 30 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 24 días de la fecha del permiso solicitado."
         },
         {
@@ -823,6 +839,11 @@ export default {
       ]
     }
   },
+  watch: {
+    selected_request_state () {
+      this.change_select_request_state(this.selected_request_state)
+    }
+  },
   methods: {
     ...mapActions("modDemands", [
       "actGetfilterAdv",
@@ -831,6 +852,9 @@ export default {
     ...mapActions("modSettle", [     
       "actGetRightPetition",
       "actFilterRightPetition"
+    ]),
+    ...mapActions('modLicenseTickets', [
+      'getCount'
     ]),
     ...mapMutations("modCore", ["setUser"]),
 
@@ -843,7 +867,7 @@ export default {
           return this.message_of_request_state = this.list_request_status[event].message
         }
       }
-      return this.message_of_request_state = null
+      return this.message_of_request_state = 'Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que estan arriba.'
     },
 
     /**
@@ -893,9 +917,13 @@ export default {
      * Obtener datos de la base de datos
      ***/
     async get_database (data, query = {}) {
+      this.processing = true
+      await this.getCount()
       await this.actGetfilterAdv({ data, query }).then(() =>{
         this.datatable.rows = []
         this.loadRows()
+      }).finally(() => {
+        this.processing = false
       })
     },
 

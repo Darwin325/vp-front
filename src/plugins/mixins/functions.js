@@ -25,6 +25,14 @@ module.exports = {
             return (new Date().getMonth()+1)
         },
         /***
+         * mostrar pop ups una sola vez al dia
+         ***/
+        show_pop_ups () {
+            this.valid_pop_ups()
+            const storage = JSON.parse(localStorage.getItem('pop_ups_' + this.user.id))
+            return storage.show
+        },
+        /***
          * Obtener el usuaruario logueqado
          **/
         ...mapState('modCore',
@@ -99,6 +107,38 @@ module.exports = {
          ***/
         difference_months(started_date= new Date(), end_date= new Date()) {
             return Math.abs((started_date.getFullYear() - end_date.getFullYear()) * 12)
+        },
+        /***
+         * valida si el pop ups fue mostrado el dia actual, de ser asi no debe mostrarse
+         ***/
+        valid_pop_ups() {
+            const key = 'pop_ups_' + this.user.id
+            if(localStorage.getItem(key)) {
+                const storage = JSON.parse(localStorage.getItem(key))
+                if (this.get_today <= storage.last_time) {
+                    if (storage.views !== 0 || storage.views === 0) {
+                        return localStorage.setItem(key, JSON.stringify({
+                            last_time: this.get_today,
+                            views: 0,
+                            show: false
+                        }))
+                    }
+                }
+                if (this.get_today > storage.last_time) {
+                    return localStorage.setItem(key, JSON.stringify({
+                        last_time: this.get_today,
+                        views: 1,
+                        show: true
+                    }))
+                }
+            } else {
+                return localStorage.setItem(key, JSON.stringify({
+                    last_time: this.get_today,
+                    views: 1,
+                    show: true
+                }))
+            }
+
         }
     }
 }
