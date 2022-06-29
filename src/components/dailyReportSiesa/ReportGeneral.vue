@@ -47,24 +47,26 @@
       </div>
     </div>
     <!-- modal -->
-    <div>
-      <b-modal
-          :ref="modal_name"
-          hide-footer
-          centered
-          title="Atención al mensaje:"
-          no-close-on-backdrop
-          @hidden="hideModal(modal_name)">
-        <div class="d-block text-center">
-          <h3>{{ message_of_modal }}</h3>
-        </div>
-        <b-button class="mt-3" variant="outline-danger"
-                  block
-                  @click="hideModal(modal_name)">
-          Cerrar
-        </b-button>
-      </b-modal>
-    </div>
+      <div>
+        <b-modal
+            :ref="modal_name"
+            hide-footer
+            centered
+            title="AtenciÃ³n al mensaje:"
+            no-close-on-backdrop
+            @hidden="hideModal(modal_name)">
+          <div class="d-block text-center">
+            <h3>{{ message_of_modal }}</h3>
+          </div>
+          <b-button
+              class="mt-3"
+              variant="outline-danger"
+              block
+              @click="hideModal(modal_name)">
+            Cerrar
+          </b-button>
+        </b-modal>
+      </div>
     <!-- end -->
   </div>
 </template>
@@ -134,7 +136,8 @@ export default {
         await values[val](this.date)
         return this.processing = false
       }
-      this.message_of_modal = "¡Por favor!, valida la información"
+      this.message_of_modal = "Â¡Por favor!, valida la informaciÃ³n"
+
       this.showModal(this.modal_name)
     // data of date in noviembre 2021-11-18
       /*switch(val){
@@ -172,7 +175,7 @@ export default {
           exportType: exportFromJSON.types.xls
         })
       } else {
-        this.message_of_modal = `¡Lo sentimos!, no se encontraron datos para la fecha: ${this.date}`
+        this.message_of_modal = `Â¡Lo sentimos!, no se encontraron datos para la fecha: ${this.date}`
         this.showModal(this.modal_name)
       }
     },
