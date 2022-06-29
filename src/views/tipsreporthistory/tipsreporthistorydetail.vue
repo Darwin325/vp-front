@@ -167,14 +167,13 @@
                 </b-tab>
               </b-tabs>
             </div>
-
-            <div class="col-md-12 mt-3 text-center">
-                <b-button variant="success" pill v-on:click="editar_reporte" size="lg"  
-                  v-if="user.core_role_code != 'jefe-zona' && user.core_role_code != 'nomina'">
-                  Editar reporte
-                  <span class="icon icon-checkmark"></span>
-                </b-button>
-              </div>
+          </div>
+          <div class="col-md-12 mt-3 text-center">
+            <b-button variant="success" pill v-on:click="editar_reporte" size="lg"  
+              v-if="user.core_role_code != 'jefe-zona' && user.core_role_code != 'nomina'">
+              Editar reporte
+              <span class="icon icon-checkmark"></span>
+            </b-button>
           </div>
         <!-- .row -->
         </div>
@@ -363,7 +362,7 @@ export default {
             align: "left",
             headerClass: "text-left",
           },
-          {
+          /*{
             label: "Tipo contrato",
             field: "pro_collaborators_point_sale.is_direct",
             align: "left",
@@ -379,7 +378,7 @@ export default {
                 }
               }
             }
-          },
+          },*/
           {
             label: "Punto de venta",
             field: "pro_point_sale.name",

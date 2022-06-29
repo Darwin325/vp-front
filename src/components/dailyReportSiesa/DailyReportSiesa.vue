@@ -48,9 +48,61 @@
             </div>
           </b-col>
         </b-row>
+
+        <!-- List Files -->
+        <b-row class="col-12">
+          <b-col
+              class="row col-12"
+              v-for="(file, key_files) in getFiles"
+              :key="key_files">
+            <div class="col-md-8 mt-2">
+              <div class="title-row">{{ file.name }}</div><br>
+              <div class="subtitle-row text-success text-uppercase">
+                <span class="icon icon-checkmark mr-1" />
+                Cargado <span class="text-dark"> | {{ $moment(file.created_at).format("LL") }} </span>
+              </div>
+            </div>
+            <div class="col-md-4 text-right mt-2">
+              <b-button
+                  pill
+                  class="text-center"
+                  variant="outline-primary"
+                  @click="download(file.id, file.name, key_files)">
+                <!-- Download file -->
+                <div v-if="processing && click_current === key_files">
+                  Descargando
+                  <b-spinner small />
+                </div>
+                <div v-else>
+                  Descargar
+                  <span class="icon icon-download" />
+                </div>
+              </b-button>
+            </div>
+          </b-col>
+        </b-row>
         <!-- end -->
       </div>
     </div>
+   <!-- Form -->
+    <!-- <b-form
+        enctype="multipart/form-data"
+        @submit.prevent="upload">
+      <button
+          ref="submit"
+          style="display:none;"
+          :disabled="processing"
+      />
+      <b-form-file
+          v-model="file"
+          :class="getErrors.file ? 'is-invalid' : null"
+          show-size
+          placeholder="Elija un archivo o suéltelo aquí..."
+          drop-placeholder="Suelta el archivo aquí..." />
+      <b-form-invalid-feedback>
+        {{ getErrors.file }}
+      </b-form-invalid-feedback>
+    </b-form>
 
     <!-- modal -->
     <div>
@@ -86,6 +138,7 @@ import {
 export default {
   name: "DailyReportSiesa",
   data: () => ({
+    file: null,
     selected: false,
     date: null,
     date_end: null,
@@ -95,7 +148,8 @@ export default {
   }),
   computed: {
     ...mapGetters("modSiesaTips",[
-        "getFiles"
+        "getFiles",
+        "getErrors"
     ]),
     modal_name () {
       return "modal-daily-report-siesa"
@@ -117,6 +171,7 @@ export default {
   },
   methods: {
     ...mapActions("modSiesaTips", [
+      "uploadFile",
       "downloadFile",
       "getGetFiles"
     ]),
@@ -128,6 +183,15 @@ export default {
       // query of search create_at
       const query = { created_at: this.date }
       await this.getGetFiles(query)
+    },
+    async upload() {
+      const self = this
+      const form = new FormData();
+      form.append('file', self.file)
+      this.processing = true
+      this.click_current = -1
+      await self.uploadFile(form)
+      this.processing = false
     },
     async download(file_id = "", name = "", key_file_click = -1) {
       this.processing = true

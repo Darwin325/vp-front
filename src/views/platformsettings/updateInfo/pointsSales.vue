@@ -333,13 +333,13 @@ export default {
                             this.optionssc=[{ value: {id:0,name:'default'}, text: 'Asigna una linea de Negocio' }]
                             this.$root.$emit('bv::hide::modal','modal-create2-ps')
                             this.$root.$emit('bv::show::modal','modal-create3-ps')
-                            this.loadRows()
                         }
                         }).catch((a) => {
                             this.msgError = a.response.data.message;
                             this.$root.$emit('bv::hide::modal','modal-create2-ps')
                             this.$root.$emit('bv::show::modal','modal-error')
                         });
+                        this.getPointsSales();
                     break;
                 default:
             }
@@ -441,8 +441,8 @@ export default {
                                     this.code = ''
                                     this.$root.$emit('bv::hide::modal','modal-edit2-ps')
                                     this.$root.$emit('bv::show::modal','modal-edit3-ps')
-                                    this.loadRows()
                                 }
+                                this.getPointsSales();
                             })
                     break;
                 case 'nextD':
