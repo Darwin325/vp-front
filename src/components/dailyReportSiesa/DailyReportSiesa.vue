@@ -1,4 +1,4 @@
-<template> 
+<template>
   <div class="card">
     <div class="card-header">
       <b>Reportes por día SIESA</b>
@@ -84,7 +84,7 @@
         <!-- end -->
       </div>
     </div>
-   <!-- Form -->
+    <!-- Form -->
     <!-- <b-form
         enctype="multipart/form-data"
         @submit.prevent="upload">
@@ -104,7 +104,7 @@
       </b-form-invalid-feedback>
     </b-form>
 
-    <!-- modal -->
+    < modal -->
     <div>
       <b-modal
           :ref="modal_name"
@@ -148,8 +148,8 @@ export default {
   }),
   computed: {
     ...mapGetters("modSiesaTips",[
-        "getFiles",
-        "getErrors"
+      "getFiles",
+      "getErrors"
     ]),
     modal_name () {
       return "modal-daily-report-siesa"
@@ -176,7 +176,7 @@ export default {
       "getGetFiles"
     ]),
     getReport(){
-     // window.open('https://api-dev.virtualpartner.com.co/outsourcedexport/2021-12-01','_blank');
+      // window.open('https://api-dev.virtualpartner.com.co/outsourcedexport/2021-12-01','_blank');
       // await this.uploadFile({})
     },
     async change_date () {
@@ -204,25 +204,25 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  .title-row{
-    /* Body Semibold */
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 19px;
-    color: #454545;
-  }
+.title-row{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #454545;
+}
 
-  .subtitle-row{
-    font-family: Poppins;
-    font-style: normal;
-    font-weight: normal;
-    font-size: 10px;
-    line-height: 15px;
-    color: #454545;
-    opacity: 0.6;
+.subtitle-row{
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 10px;
+  line-height: 15px;
+  color: #454545;
+  opacity: 0.6;
 
-    margin-top: -20px;
-  }
+  margin-top: -20px;
+}
 </style>
