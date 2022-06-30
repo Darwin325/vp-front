@@ -104,7 +104,7 @@
       </b-form-invalid-feedback>
     </b-form>
 
-    <!-- modal -->
+     modal -->
     <div>
       <b-modal
           :ref="modal_name"
