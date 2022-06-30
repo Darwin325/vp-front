@@ -49,6 +49,39 @@
           </b-col>
         </b-row>
 
+        <!-- List Files -->
+        <b-row class="col-12">
+          <b-col
+              class="row col-12"
+              v-for="(file, key_files) in getFiles"
+              :key="key_files">
+            <div class="col-md-8 mt-2">
+              <div class="title-row">{{ file.name }}</div><br>
+              <div class="subtitle-row text-success text-uppercase">
+                <span class="icon icon-checkmark mr-1" />
+                Cargado <span class="text-dark"> | {{ $moment(file.created_at).format("LL") }} </span>
+              </div>
+            </div>
+            <div class="col-md-4 text-right mt-2">
+              <b-button
+                  pill
+                  class="text-center"
+                  variant="outline-primary"
+                  @click="download(file.id, file.name, key_files)">
+                <!-- Download file -->
+                <div v-if="processing && click_current === key_files">
+                  Descargando
+                  <b-spinner small />
+                </div>
+                <div v-else>
+                  Descargar
+                  <span class="icon icon-download" />
+                </div>
+              </b-button>
+            </div>
+          </b-col>
+        </b-row>
+        <!-- end -->
       </div>
     </div>
    <!-- Form -->
@@ -70,23 +103,6 @@
         {{ getErrors.file }}
       </b-form-invalid-feedback>
     </b-form>
-
-    <b-button
-        pill
-        class="text-center"
-        variant="outline-primary"
-        :disabled="processing"
-        @click="$refs.submit.click()">
-      <div v-if="processing && click_current === -1">
-        subiendo
-        <b-spinner small />
-      </div>
-      <div v-else>
-        Subir archivo
-        <span class="icon icon-eye" />
-      </div>
-    </b-button> -->
-    <!-- End -->
 
     <!-- modal -->
     <div>

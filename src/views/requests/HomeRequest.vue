@@ -46,7 +46,17 @@
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6 mr-0">
               <div v-if="loading" id="loader"></div>
-              <div v-else class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
+              <div v-else class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">
+                <!-- toaster informativos -->
+                <div class="col-11 pt-1 pb-1 ml-3" >
+                  <toaster-informative
+                      :type="'warning'"
+                      :hide-circle-to-icon="true"
+                      :message="message_of_toaster"
+                      :show="false"
+                  />
+                </div>
+                <!-- end -->
                 <!-- .cont-title  style="width: 50rem"-->
                 <form                  
                   @submit="SendRequest" 
@@ -204,7 +214,7 @@
                                     required>
                                   </div>
                                 </div>
-                                <div class="row pt-4">                 
+                                <div class="row pt-4">
                                   <div class="col-4">
                                     <p class="p1">Solicitud de tiquetes:</p>
                                   </div>
@@ -232,10 +242,24 @@
                                       <b-form-radio v-model="type" name="some-radios" value="Internacional" v-on:change="cleanCity">
                                         Internacional
                                       </b-form-radio>
-                                      
                                     </p>
                                   </div>
                                 </div>
+
+                                  <!-- alertas informativas -->
+                                  <div class="row pt-2 pb-2 ml-1 mr-1">
+                                    <toaster-informative
+                                        :type="'warning'"
+                                        :hide-circle-to-icon="true"
+                                        :message="message_of_toaster"
+                                        :show="error_solicited_sindical_temporal"
+                                    />
+                                    <toaster-informative
+                                        :message="message_of_toaster"
+                                        :show="!error_solicited_sindical_temporal"
+                                    />
+                                  </div>
+                                  <!-- fin -->
                                 
                                 <div v-show="this.ticket"  class="row pt-4">                 
                                   <div class="col-4">
@@ -534,64 +558,65 @@ export default {
   components: {
     MainBarMenu,
     TemplateLetter,
-    HeadingUser,    
+    HeadingUser,
+    toasterInformative: () => import("@/components/common/toasters/Informative.vue")
   },
-  data() {
-    return {
-      serverPath: serverConfig.permisosURL,
-      error: {
-        flag: false,
-        class: "", //is-valid
-        message: "",
-      },
-      success: {
-        flag: false,
-        class: "", //is-invalid
-        message: "",
-      },
-      startHour: null,
-      endHour: null,
-      bp: '',
-      msjModal: '',
-      flagPath: 0,
-      unDiaPermiso: '',
-      fechaIni: null,
-      fechaFin: '',
-      motivoPermiso: '',
-      ciudadActividad: '',
-      country: {//47
-        code: 'ALB',
-        id: 2,
-        name: 'ALBANIA'
-      },
-      colaboradores: [null],
-      colaborador: [],
-      approversName:[],
-      bpsNames:[],
-      bpName:'',   
-      horaIda: '6am',
-      horaRegreso: '6pm',
-      ticket: false,
-      type: 'Nacional',
-      viaticos: false,
-      infoAdicional: null,
-      trabajadores: [],
-      aprobadores: [],
-      approverSel: [],
-      societyHour: false,
-      availabilityTkts: true,
-      nationalDays: 0,
-      internationalDays: 0,
-      minDate: new Date(),
-      dayBusiness: true,
-      //inputs: 1,
-      society: {
-        id: 0,
-        name: ''
-      },
-      site: '',
-    };
-  },
+  data: () => ({
+    serverPath: serverConfig.permisosURL,
+    error: {
+      flag: false,
+      class: "", //is-valid
+      message: "",
+    },
+    success: {
+      flag: false,
+      class: "", //is-invalid
+      message: "",
+    },
+    startHour: null,
+    endHour: null,
+    bp: '',
+    msjModal: '',
+    flagPath: 0,
+    unDiaPermiso: '',
+    fechaIni: null,
+    fechaFin: '',
+    motivoPermiso: '',
+    ciudadActividad: '',
+    country: {//47
+      code: 'ALB',
+      id: 2,
+      name: 'ALBANIA'
+    },
+    colaboradores: [null],
+    colaborador: [],
+    approversName:[],
+    bpsNames:[],
+    bpName:'',
+    horaIda: '6am',
+    horaRegreso: '6pm',
+    ticket: false,
+    type: 'Nacional',
+    viaticos: false,
+    infoAdicional: null,
+    trabajadores: [],
+    aprobadores: [],
+    approverSel: [],
+    societyHour: false,
+    availabilityTkts: true,
+    nationalDays: 0,
+    internationalDays: 0,
+    minDate: new Date(),
+    dayBusiness: true,
+    //inputs: 1,
+    society: {
+      id: 0,
+      name: ''
+    },
+    site: '',
+    message_of_toaster: '',
+    error_solicited_sindical_temporal: false
+  }),
   beforeMount() {
     //this.actGetAvailability().then(() =>{
       this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{            
@@ -628,6 +653,9 @@ export default {
       this.error.class = "is-invalid";
       this.error.message = "No se pudo conectar al servicio: "+response;
     });*/
+    this.validate_list_of_message_to_toaster('No')
+    //this.validate_list_of_message_to_toaster('warning')
+    this.set_message_of_toaster_warning(this.list_of_message_to_toaster['warning'].message)
   },
   computed: {    
     ...mapState("modCore", ["user", "userData"]),
@@ -659,7 +687,37 @@ export default {
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
     },
-
+    /****
+     * Lista de menssaje corresponsiente a la solicitud del tiquete
+     ***/
+    list_of_message_to_toaster () {
+      return {
+        No: {
+          message: 'Recuerda que las solicitudes sin tiquetes deben ser solicitadas con 10 días de ' +
+              'anterioridad del permiso sindical, de no ser así no ' +
+              'podrás solicitar el permiso sindical.',
+          message_warning: 'Estás solicitando un permiso sindical sin tiquetes con menos de 10 ' +
+              'días de anticipación, tu solicitud no podrá ser gestionada.'
+        },
+        Nacional: {
+          message: 'Recuerda que las solicitudes con tiquetes Nacionales deben ser' +
+              'solicitadas con 20 días de anterioridad del permiso sindical, de no ser' +
+              'así no podrás solicitar el permiso sindical.',
+          message_warning: 'Estás solicitando un permiso sindical con tiquetes nacionales' +
+              ' con menos de 20 días de anticipación, tu solicitud no podrá ser gestionada.'
+        },
+        Internacional: {
+          message: 'Recuerda que las solicitudes con tiquetes Internacionales deben ser solicitados con 30 ' +
+              'días de anterioridad y máximo 6 meses antes del permiso sindical, de no ser así no ' +
+              'podrás solicitar el permiso sindical.',
+          message_warning: 'Estás solicitando un permiso sindical con tiquetes Internacionales con menos de 30 días ' +
+              'de anticipación, tu solicitud no podrá ser gestionada.'
+        },
+        warning: {
+          message: 'Tu sindicato ha consumido la totalidad de los tiquetes acordados, si tienes alguna duda contacta a relaciones laborales.'
+        }
+      }
+    }
     /*inputs: function(){
       //var cont=0;
       for(let i=0; i<this.colaboradores.length; i++){
@@ -673,7 +731,24 @@ export default {
       return this.colaboradores;
     },*/
   }, 
-  
+  watch: {
+    /***
+     * esperar que el valor del tique cambie para mostrar el mensaje
+     ***/
+    ticket() {
+      if (!this.ticket) {
+        this.validate_list_of_message_to_toaster("No")
+      } else {
+        this.validate_list_of_message_to_toaster(this.type)
+      }
+    },
+    /***
+     * epsera que el valor cambie para asignar el mensaje
+     ***/
+    type() {
+      this.validate_list_of_message_to_toaster(this.type)
+    }
+  },
   methods:{
     ...mapActions("modRequest", [
       "actSaveRequest",
@@ -689,6 +764,28 @@ export default {
       "actCheckHoliday",
       "actGetAllSitesBP"
     ]),
+    /***
+     * valida si existe dentro de las opciones de toaster
+     ***/
+    validate_list_of_message_to_toaster(key = '') {
+      if (this.error_solicited_sindical_temporal) {
+        if (this.list_of_message_to_toaster[key]) {
+          return this.set_message_of_toaster(this.list_of_message_to_toaster[key].message_warning)
+        }
+      }
+      if (this.list_of_message_to_toaster[key]) {
+          return this.set_message_of_toaster(this.list_of_message_to_toaster[key].message)
+      }
+    },
+    /***
+     * asignar el mesaje al toaster informativo
+     ***/
+    set_message_of_toaster(message = '') { this.message_of_toaster = message },
+
+    /***
+     * asignar el mesaje al toaster informativo
+     ***/
+    set_message_of_toaster_warning(message = '') { this.message_of_toaster_warning = message },
 
     async SendRequest() {
 

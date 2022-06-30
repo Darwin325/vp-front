@@ -4,7 +4,6 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <!--HeadingUser /-->
-      
       <div class="page-consulRequest py-3">
         <div v-if="loading" id="loader"></div>
         <div v-if="loading = true" class="container">
@@ -96,6 +95,33 @@
                             <b-card-body class="px-5">
                               <b-card-text>
                                 <div v-show="this.statusTkts == false">
+                                  <div class="row">
+                                    <div class="col-4">
+                                      <p class="p1">Fechas del permiso solicitadas </p>
+                                    </div>
+                                    <div class="col-4">
+                                      <p class="p1">Inicio</p>
+                                      <b-form-datepicker
+                                          :value="get_date_start_and_end.started_date"
+                                          class="mb-2"
+                                          :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
+                                          placeholder="AAAA-DD-MM"
+                                          required
+                                          disabled
+                                          readonly />
+                                    </div>
+                                    <div class="col-4">
+                                      <p class="p1">Fin</p>
+                                      <b-form-datepicker
+                                          :value="get_date_start_and_end.end_date"
+                                          class="mb-2"
+                                          :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
+                                          placeholder="AAAA-DD-MM"
+                                          disabled
+                                          required
+                                          readonly/>
+                                    </div>
+                                  </div>
                                   <div class="row pt-4">                 
                                     <div class="col-4">
                                       <p class="p1">Solicitud de tiquetes:</p>
@@ -110,17 +136,44 @@
                                         Si
                                       </p>
                                     </div>
-                                    <div class="col-5">
+                                    <div class="col-5" v-if="ticket">
                                       <p class="p1">
                                         <input type="radio" id="destino" 
                                           v-model="type" value="Nacional" />
-                                        Nacional - 
+                                        Nacional   -
                                         <input type="radio" id="destino" 
                                           v-model="type" value="Internacional" />
                                         Internacional
                                       </p>
                                     </div>                        
                                   </div>
+                                  <!-- toaster informativos -->
+                                  <div class="row">
+                                    <div class="col-12 pt-3">
+                                      <!-- toaster  -->
+                                      <toaster-informative
+                                          :type="'warning'"
+                                          :hide-circle-to-icon="true"
+                                          :message="message_of_toaster"
+                                          :show="!valid_type_and_if_national_or_international && ticket" />
+
+                                      <toaster-informative
+                                          :message="message_of_toaster"
+                                          :show="valid_type_and_if_national_or_international && ticket" />
+                                      <!-- end -->
+                                      <!--<b-alert show variant="danger">
+                                        ATENCIÓN: Estás solicitando un tiquete nacional con menos
+                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                      </b-alert> -->
+                                      <!--<small v-show="diffDate > 0 && diffDate <= this.internationalDays && ticket == true && type == 'Internacional'">
+                                        <b-alert show variant="danger">
+                                          ATENCIÓN: Estás solicitando un tiquete Internacional con menos
+                                          de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        </b-alert>
+                                      </small> -->
+                                    </div>
+                                  </div>
+                                  <!-- end -->
                                   <div class="row pt-4">                 
                                     <div class="col-4">
                                       <p class="p1">Horario sugeridos:</p>
@@ -148,7 +201,7 @@
                                   <div class="row" v-if="this.user.core_role_id == 1">
                                     <div class="col-12">
                                       <p class="mb-md-0" align="center">
-                                        <button 
+                                        <button v-if="check_if_you_can_request_a_ticket && valid_date_current_and_date_initial"
                                           type="button"
                                           class="button4"
                                           v-on:click="updateRequestTkts">
@@ -157,22 +210,7 @@
                                       </p>
                                     </div> 
                                   </div>
-                                  <div class="row">
-                                  <div class="col-12 text-center">
-                                    <small v-show="diffDate > 0 && diffDate <= this.nationalDays && ticket == true && type == 'Nacional'">
-                                      <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete nacional con menos
-                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
-                                      </b-alert>
-                                    </small>
-                                    <small v-show="diffDate > 0 && diffDate <= this.internationalDays && ticket == true && type == 'Internacional'">
-                                      <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete Internacional con menos
-                                        de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
-                                      </b-alert>
-                                    </small>
-                                  </div>
-                                </div>
+
                                 </div>
                                 <div v-show="this.statusTkts == true">
                                   <div class="row">
@@ -380,7 +418,8 @@ export default {
   components: {
     MainBarMenu,
     TemplateLetter,
-    HeadingUser
+    HeadingUser,
+    toasterInformative: () => import("@/components/common/toasters/Informative.vue")
   },
   data() {
     return {   
@@ -437,9 +476,14 @@ export default {
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
       nationalDays: 0,
       internationalDays: 0,
+      message_of_toaster: ''
     };
   },
   beforeMount() {
+    this.actGetSettings().then(() =>{
+      this.nationalDays = this.settings.data.national_tickets_days;
+      this.internationalDays = this.settings.data.international_tickets_days;
+    });
     this.actGetRequest(this.$route.params.id).then(() =>{                   
                    this.loadRows();
                    this.flagStatus = this.validateState();
@@ -459,11 +503,6 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: "+response;
                 });
-
-    this.actGetSettings().then(() =>{
-          this.nationalDays = this.settings.data.national_tickets_days;
-          this.internationalDays = this.settings.data.international_tickets_days;
-        });
   },
   computed: {
     ...mapState("modCore", ["user"]),
@@ -474,8 +513,97 @@ export default {
       let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    }    
-    
+    },
+    /**
+     * obtiene numero de tiquetes por dia configuraciones de fechas
+     **/
+    get_date_ticket_national_and_international() {
+      const { data } = this.settings
+      if (data) {
+          return  {
+            Nacional: data.national_tickets_days,
+            Internacional: data.international_tickets_days
+          }
+      }
+      return {
+        Nacional: null,
+        Internacional: null
+      }
+    },
+    /**
+     * obtiene la fecha inicial y final
+     **/
+    get_date_start_and_end () {
+      const { data } = this.request
+      if (data) {
+        const { license } = data
+        if (license) {
+          return  {
+            started_date: license.startDate,
+            end_date: license.endDate
+          }
+        }
+      }
+      return {
+        started_date: null,
+        end_date: null
+      }
+    },
+    /**
+     * validar si puede solicitar tiquetes
+     **/
+    check_if_you_can_request_a_ticket () {
+      const { data } = this.request
+      if (data) {
+        const { license } = data
+        if (license) {
+          return license.status === 'pending' && license.tickets === 0
+        }
+      }
+      return false
+    },
+    /**
+     * lista de tipos de tiquetes
+     **/
+    list_of_ticket_type () {
+      return {
+        Nacional: 'ATENCIÓN: Estás solicitando un tiquete nacional con menos\n'+
+            this.get_date_ticket_national_and_international.Nacional + ' días de anticipación, esto puede impactar la aprobación de tu solicitud.',
+        Internacional: 'ATENCIÓN: Estás solicitando un tiquete internacional con menos\n'+
+            this.get_date_ticket_national_and_international.Internacional + ' días de anticipación, esto puede impactar la aprobación de tu solicitud.',
+      }
+    },
+    /***
+     * valida la diferencia
+     **/
+    valid_type_and_if_national_or_international() {
+      if (this.list_of_ticket_type[this.type]) {
+        if (this.get_date_ticket_national_and_international[this.type]){
+          return this.get_date_difference(this.get_date_start_and_end.started_date, this.get_today) >= this.get_date_ticket_national_and_international[this.type]
+        }
+      }
+      return false
+    },
+    /***
+     * valida que la fecha actual sea menor a la inicial
+     **/
+    valid_date_current_and_date_initial () {
+      return this.get_today < this.get_date_start_and_end.started_date
+    }
+  },
+  watch: {
+    /**
+     * cuando cambia el tiquete cambia el mensaje
+     **/
+    ticket () {
+      this.valid_key_of_type_in_ticket(this.type)
+    },
+    /**
+     * cuando cambia el tipo de tiquete cambia el mensaje
+     **/
+    type() {
+      this.valid_key_of_type_in_ticket(this.type)
+    }
   },
   methods:{    
     ...mapActions("modRequest", [
@@ -486,7 +614,16 @@ export default {
       //"actRequestReview",
       "actGetSettings",
       "actSetRequestStatus",
-    ]),    
+    ]),
+    /***
+     * valida si existe y tetorna el mensa de ser necesario en los toaster Nacional e Internacional
+     **/
+    valid_key_of_type_in_ticket (key = '') {
+      if(this.list_of_ticket_type[key]) {
+        return this.message_of_toaster = this.list_of_ticket_type[key]
+      }
+      return this.message_of_toaster = 'Ops!, algo salio mal '
+    },
     updateComment(){
       if(this.comentario){
         let data = "";
@@ -535,29 +672,30 @@ export default {
       
     },
     updateRequestTkts(){
-      if(this.type,this.horaIda,this.horaRegreso,this.ticket){
-        
-        let data = [];
-        data[0] = this.$route.params.id;
-        data[1] = {
-          'tickets': this.ticket,
-          'type': this.type,
-          'departureTime': this.horaIda,
-          'returnTime': this.horaRegreso
-        };
-        //alert(JSON.stringify(data));
-        this.actUpdateRequestTkts(data).then(() =>{
-                    this.success.flag = true;
-                    this.success.class = "is-valid";
-                    this.showModal('¡La solicitud quedó actualizada con exito!',1);
-                  }).catch(() => {
-                    this.error.flag = true;
-                    this.error.class = "is-invalid";
-                    this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
-                  });
-      }
-      else{
-        this.showModal('Debe diligenciar todos los cambios: (Tiquetes - Si, Hora Ida, Hora Regreso)',0);
+      if (this.check_if_you_can_request_a_ticket) {
+        if (this.type, this.horaIda, this.horaRegreso, this.ticket) {
+
+          let data = [];
+          data[0] = this.$route.params.id;
+          data[1] = {
+            'tickets': this.ticket,
+            'type': this.type,
+            'departureTime': this.horaIda,
+            'returnTime': this.horaRegreso
+          };
+          //alert(JSON.stringify(data));
+          this.actUpdateRequestTkts(data).then(() => {
+            this.success.flag = true;
+            this.success.class = "is-valid";
+            this.showModal('¡La solicitud quedó actualizada con exito!', 1);
+          }).catch(() => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+          });
+        } else {
+          this.showModal('Debe diligenciar todos los cambios: (Tiquetes - Si, Hora Ida, Hora Regreso)', 0);
+        }
       }
     },
     loadRows(){
