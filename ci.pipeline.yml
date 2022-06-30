@@ -159,5 +159,5 @@ stages:
                       valueFile: ../ContinuousIntegration/values.yaml
                       install: true
                       waitForExecution: true
-                      arguments: --atomic
+                      arguments: --atomic --timeout 30m0s
                       overrideValues: "devops.app.env=$(appEnv),devops.app.name=$(appName),devops.image.registry=$(containerRegistry),devops.image.tag=$(tag)"
