@@ -166,13 +166,16 @@ export default {
       this.actUpdateStateNtftn({id});
 
       if(this.user.core_role_id === 1){ // Rol Solicitante
-        this.$router.push({ path: '/consulrequest/'+idSol })
+        //this.$router.push({ path: '/consulrequest/'+idSol })
+        window.location.assign('/consulrequest/'+idSol)
       }
       if(this.user.core_role_id === 2 || this.user.core_role_id === 7){ // Rol RRLL Tiquetes
-        this.$router.push({ path: '/approverTks/'+idSol })
+        //this.$router.push({ path: '/approverTks/'+idSol })
+        window.location.assign('/approverTks/'+idSol)
       }
       if(this.user.core_role_id === 3){ // Rol aprobador solicitud
-        this.$router.push({ path: '/approverSol/'+idSol })
+        //this.$router.push({ path: '/approverSol/'+idSol })
+        window.location.assign('/approverSol/'+idSol)
       }
     }
   }
