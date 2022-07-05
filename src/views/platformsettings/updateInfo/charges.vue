@@ -551,8 +551,6 @@ export default {
                 default:
             }  
         },
-
-<<<<<<< HEAD
         getFilterDp(page = 1){
             /*let data2 = [];
             data2 = {
@@ -560,10 +558,6 @@ export default {
                     };*/
             this.getCharges(page)
         },
-
-=======
->>>>>>> vp2-nicolas
-
     },
 }
   
