@@ -22,10 +22,15 @@ import modTipsEmployee from './modTipsEmployee/index'
 import modTipFileUpload from './modTipFileUpload/index'
 import modNovelties from './modNovelties/index'
 import modSVE from './modSVE/index'
+<<<<<<< HEAD
 import modTrainingExtendedForm from './modTrainingExtendedForm/index'
 import modSiesaReport from './Modules/siesa-report/index'
 import modSiesaTips from './Modules/siesa-tips/index'
 import modLicenseTickets from './Modules/license-tickets/index'
+=======
+import modDiagnostics from './modDiagnostics/index'
+
+>>>>>>> vp2-nicolas
 Vue.use(Vuex)
 
 export default new Vuex.Store({
@@ -51,10 +56,14 @@ export default new Vuex.Store({
     modTipFileUpload: modTipFileUpload,
     modNovelties: modNovelties,
     modSVE:modSVE,
+<<<<<<< HEAD
     modTrainingExtendedForm: modTrainingExtendedForm,
     modSiesaReport,
     modSiesaTips,
     modLicenseTickets
+=======
+    modDiagnostics:modDiagnostics
+>>>>>>> vp2-nicolas
   }
 })
 

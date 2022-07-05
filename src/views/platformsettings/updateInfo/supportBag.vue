@@ -421,7 +421,7 @@ export default {
         loadRows(){
             this.optionslb = []
             let filter = {
-                filter:'filter/'
+                data:'filter/',
             }
             this.actLineDeals(filter).then(() => {
                 this.lineDeals.data.forEach(x => {
@@ -431,51 +431,9 @@ export default {
                     })
                 })
             })
-            this.datatable = {
-                total: 18,
-                filter: "",
-                perPage: 9,
-                last_page: 2,
-                page: 1,
-                columns: [],
-                rows: [],
-            }
-            this.datatable.columns =  [
-                    {
-                        label: "Bolsa de Apoyo",
-                        field: "name",
-                        align: "left",
-                        headerClass: "theading",
-                    },
-                    {
-                        label: "Lineas de Negocio",
-                        field: "lineDeals",
-                        align: "left",
-                        headerClass: "theading",
-                        interpolate: true,
-                    }
-                ];
 
-            let page = [];
-            page = {
-                    'page':this.datatable.page,
-                    };
-
-            this.actSupportBags(page).then(() => {
-                if(this.lineDeals.data){
-                    this.supportBags.data.data.forEach(x => {
-                        var array = x.pro_line_deals.split(",")
-                        let lineDeal = ''
-                        array.forEach(x => {lineDeal += (x + '<br>')})
-                        this.datatable.rows.push({
-                                id: x.id,
-                                name: x.name,
-                                lineDeals: lineDeal,
-                                only_percent: x.only_percent
-                        })  
-                    })
-                }      
-            })
+            let page = {}
+            this.getSupportBags(page)
         },
         editSupportBags(row){
             this.actSupportBag(row.id).then(() => {
@@ -599,16 +557,48 @@ export default {
         },
 
         getFilterDp(page = 1){
-            let data2 = [];
-            data2 = {
-                    'page':page,
-                    };
-
-            //alert(JSON.stringify(data));
-            this.actSupportBags(data2).then(() =>{
-                    this.loadRows()
-                })
-            },
+            this.datatable.rows = []
+            let data = {
+                page:page
+            }
+            this.getSupportBags(data)
+        },
+        getSupportBags(data){
+            this.datatable = {
+                columns: [],
+                rows: [],
+            }
+            this.datatable.columns =  [
+                    {
+                        label: "Bolsa de Apoyo",
+                        field: "name",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Lineas de Negocio",
+                        field: "lineDeals",
+                        align: "left",
+                        headerClass: "theading",
+                        interpolate: true,
+                    }
+            ];
+            this.actSupportBags(data).then(() => {
+                if(this.lineDeals.data){
+                    this.supportBags.data.data.forEach(x => {
+                        var array = x.pro_line_deals.split(",")
+                        let lineDeal = ''
+                        array.forEach(x => {lineDeal += (x + '<br>')})
+                        this.datatable.rows.push({
+                                id: x.id,
+                                name: x.name,
+                                lineDeals: lineDeal,
+                                only_percent: x.only_percent
+                        })  
+                    })
+                }      
+            })
+        }
 
 
     },

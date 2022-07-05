@@ -1,9 +1,13 @@
 <template>
 <div id="absenteeism">
   <div class="p-2">
-            <h2 class="col-12">Ausentismos</h2>
+      <div class="d-flex align-items-center justify-content-start">
+          <img class="centerImg1 mr-3" src="@/assets/images/icons/event_seat_2.svg" width="25px">
+          <h3 class="font-weight-bold m-0">Ausentismos</h3>
+      </div>
+            
             <div class="mt-5 p-0 col-12 d-flex align-items-center justify-content-between">
-               <button v-if="user.core_role_id==18" @click="newAbs()" class="btn-create new-responsive">Agregar nuevo ausentismo <span>+</span></button>
+               <button v-if="user.core_role_id==17" @click="newAbs()" class="btn-create new-responsive">Agregar nuevo ausentismo <span>+</span></button>
                 <button class="regular text-left" @click="getHistoryAbs(dataUser.id)">
                     <img class="centerImg1 mr-3" src="@/assets/images/icons/eye.svg" width="20px">Ver historial de modificaciones
                 </button>
@@ -383,7 +387,7 @@
                                     </div>
                                 </div>
                                 <div class="col-12 my-5 text-center">
-                                    <button v-if="user.core_role_id==18" class="col-4 btn btn-success" @click="editAbs()">
+                                    <button v-if="user.core_role_id==17" class="col-4 btn btn-success" @click="editAbs()">
                                         <img class="centerImg1 mr-3" src="@/assets/images/icons/layout-edit.svg" width="20px">Editar detalle
                                     </button>
                                     <button v-else class="col-4 btn btn-success" @click="$bvModal.hide('modal-edit-abs')">

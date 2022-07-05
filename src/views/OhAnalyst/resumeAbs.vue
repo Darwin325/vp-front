@@ -145,14 +145,14 @@ export default {
      beforeMount(){
          this.actUserLocalStorage()
          switch (this.user.core_role_id) {
-             case 18:
+             case 17:
                  this.optionsGrafic = [
                     {value:null,text:'Elige una categoria'},
                     {value:'area',text:'Sitio'},
                     {value:'charges',text:'Cargos'},
                  ]
                  break;
-            case 19:
+            case 18:
                  this.optionsGrafic = [
                     {value:null,text:'Elige una categoria'},
                     // {value:'society',text:'Sociedad'},

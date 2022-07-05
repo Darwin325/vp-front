@@ -4,7 +4,7 @@
         <div>
             <!-- CREAR -->
 
-            <!-- 1 MODAL CREACIÓN BOLSA DE APOYO -->
+            <!-- 1 MODAL CREACIÓN BANCO -->
 
         <b-modal id="modal-create-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -16,7 +16,7 @@
             </div>
         </b-modal>
 
-            <!-- 2 MODAL CREACIÓN BOLSA DE APOYO -->
+            <!-- 2 MODAL CREACIÓN BANCO -->
 
         <b-modal id="modal-create2-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -29,7 +29,7 @@
             </div>
         </b-modal>
 
-            <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
+            <!-- 3 MODAL CREACIÓN BANCO -- EXITOSO  -->
 
         <b-modal id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -53,7 +53,7 @@
 
         <!-- EDITAR/ELIMINAR -->
 
-        <!-- 1 MODAL EDICIÓN LINEA DE NEGOCIO -->
+        <!-- 1 MODAL EDICIÓN BANCO -->
 
         <b-modal id="modal-edit-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -65,7 +65,7 @@
             </div>
         </b-modal>
 
-        <!-- 2 MODAL EDICIÓN LINEA DE NEGOCIO -->
+        <!-- 2 MODAL CONFIRMACIÓN EDICIÓN BANCO -->
 
         <b-modal id="modal-edit2-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -79,7 +79,7 @@
         </b-modal>
 
 
-        <!-- 4 MODAL ELIMINAR LINEA DE NEGOCIO -->
+        <!-- 4 MODAL ELIMINAR BANCO -->
 
        <b-modal id="modal-delete-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -88,7 +88,7 @@
                 <p class="pt-5 text-danger">Al confirmar no podrás recuperar los cambios.</p>
                 <p class="pt-5"><span class="text-uppercase">{{nameLN}}</span></p>
                 <button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2PS('delete')">Borrar línea de negocio</button>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2PS('delete')">Borrar Banco</button>
             </div>
         </b-modal>
 
@@ -169,24 +169,7 @@ export default {
         }
     },
     beforeMount() {
-        let data = [];
-            data = {
-                    'page':this.datatable.page,
-                    'type_list_id':this.typeOfList.banks
-                    };
-
-            this.actSelectOptions(data).then(() => {
-                 if(this.banks.data.data){
-                     this.banks.data.data.forEach(x => {
-                     this.datatable.rows.push({
-                            id:x.id,
-                            code: x.code,
-                            name: x.name,
-                         })  
-                     })
-                 }      
-            })
-        this.loadRows()
+        this.getBanks()
     },
     computed: {
     ...mapState("modPlatformSettings", [
@@ -212,6 +195,26 @@ export default {
       'actActBank',
       'actDelBank'
       ]),
+        getBanks(){
+            let data = [];
+            data = {
+                    'page':this.datatable.page,
+                    'type_list_id':this.typeOfList.banks
+                    };
+
+            this.actSelectOptions(data).then(() => {
+                 if(this.banks.data.data){
+                     this.banks.data.data.forEach(x => {
+                     this.datatable.rows.push({
+                            id:x.id,
+                            code: x.code,
+                            name: x.name,
+                         })  
+                     })
+                 }      
+            })
+            this.loadRows()
+        },
 
         startTipyng(){
             clearTimeout(this.runTime)
@@ -219,7 +222,7 @@ export default {
         finishTipyng(){
             this.runTime = setTimeout(() => {
                       this.getFilterDp()
-            }, 1500);   
+            }, 500);   
         },
 
         create(){
@@ -247,13 +250,14 @@ export default {
                         if(this.error.data){
                             this.$root.$emit('bv::hide::modal','modal-create2-bk')
                             this.$root.$emit('bv::show::modal','modal-fail')
+                            this.getBanks()
                             return                 
                         }else{
                             this.nameLN = ''
                             this.code = ''
                             this.$root.$emit('bv::hide::modal','modal-create2-bk')
                             this.$root.$emit('bv::show::modal','modal-success')
-                            this.loadRows()
+                            this.getBanks()
                         }
                         })
                     break;
@@ -286,11 +290,11 @@ export default {
         },
         editBank(row){
             this.actGetBank(row.id).then(()=>{
-                console.log(this.bank)
                 this.nameLN = this.bank.name
                 this.code = this.bank.code
                 this.indexRow = this.bank.id
                 this.$root.$emit('bv::show::modal','modal-edit-bk')
+                this.getBanks()
             })
         },
         nextStep2PS(x){
@@ -323,7 +327,7 @@ export default {
                                     this.code = ''
                                     this.$root.$emit('bv::hide::modal','modal-edit2-bk')
                                     this.$root.$emit('bv::show::modal','modal-success')
-                                    this.loadRows()
+                                    this.getBanks()
                                 }
                             })
                     break;
@@ -337,7 +341,7 @@ export default {
                         this.code = ''
                         this.$root.$emit('bv::hide::modal','modal-delete-bk')
                         this.$root.$emit('bv::show::modal','modal-success')
-                        this.loadRows()
+                        this.getBanks()
                     }).catch((error2) => {
                         this.nameLN = ''
                         this.code = ''
@@ -349,7 +353,7 @@ export default {
                             this.actSetError(error).then(()=>{
                                 this.$root.$emit('bv::hide::modal','modal-delete-bk')
                                 this.$root.$emit('bv::show::modal','modal-fail')
-                                this.loadRows()
+                                this.getBanks()
                             })
 
           });

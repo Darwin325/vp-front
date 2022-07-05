@@ -78,7 +78,6 @@ Este debe contener tan solo dos columnas,<b> el numero de identificación del em
             </div>
         </b-modal>
   </div>
-  <!-- #page-onboarding -->
 </template>
 
 <script>
