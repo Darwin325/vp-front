@@ -1,0 +1,10 @@
+FROM node:lts
+WORKDIR /app
+COPY ./package.json yarn.lock /app/
+RUN apt-get update && apt-get install -y dos2unix
+COPY ./entrypoint.sh /usr/local/bin 
+RUN dos2unix /usr/local/bin/entrypoint.sh && \
+    chmod +x /usr/local/bin/entrypoint.sh
+VOLUME ["/app/node_modules"]
+ENTRYPOINT ["entrypoint.sh"]
+CMD yarn start

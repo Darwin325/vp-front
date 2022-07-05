@@ -1,7 +1,6 @@
 const {
     mapState
 } = require('vuex')
-
 module.exports = {
     computed: {
         // get current day
@@ -138,7 +137,6 @@ module.exports = {
                     show: true
                 }))
             }
-
         }
     }
 }

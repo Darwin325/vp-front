@@ -112,20 +112,20 @@
                       </div>
                     </div>
                     <div class="col-md-3">
-                      <span class="span-filter mt-4 mb-4 ml-4">Zona</span>
+                      <span class="span-filter mt-4 mb-4 ml-4">Lineas de negocio</span>
                       <div>
-                        <div style="display: flex" v-for="zona in zonas" :key="zona.id">
+                        <div style="display: flex" v-for="linedeal in listLineDeals" :key="linedeal.id">
                           <input
                             type="checkbox"
-                            :id="'checkZona' + zona.id"
-                            :value="zona.id"
-                            v-model="checkZonas"
-                            class="input-checkbox checkZonas"
-                            @click="selected_checkZona('checkZona' + zona.id, zona.id)"
+                            :id="'checklinedeal' + linedeal.id"
+                            :value="linedeal.id"
+                            v-model="checklinedeal"
+                            class="input-checkbox checklinedeal"
+                            @click="selected_checklinedeal('checklinedeal' + linedeal.id, linedeal.id)"
                           />
-                          <label :for="'checkZona' + zona.id">
+                          <label :for="'checklinedeal' + linedeal.id">
                             <div class="zona">
-                              <span class="span-check">{{zona.name}}</span>
+                              <span class="span-check">{{linedeal.name}}</span>
                             </div>
                           </label>
                         </div>
@@ -360,7 +360,9 @@ export default {
       zonas : [],
       zona : {},
       modelZona: null,
-      checkZonas: [],
+      linedeals: [],
+      linedeal:{},
+      checklinedeal: [],
       isActive: false,
       employeeSearch: "",
       selectedEmployees: [],
@@ -489,7 +491,8 @@ export default {
   watch: {},
 
   beforeMount() {
-    this.obtenerZonas();
+    //this.obtenerZonas();
+    this.actGetLineDeals();
     this.obtenerNovedades();    
   },
   computed: {
@@ -503,6 +506,10 @@ export default {
       "loadingNoveltiesDetail",
       "detailnoveltiesDatatable",
       "loadingNoveltiesDetailModal",
+    ]),
+
+    ...mapState("modReportTips", [
+      "propinasGeneral", "loading", "listLineDeals"
     ]),
 
     ...mapGetters("modNovelties", ["getAllDetailNoveltiesDatatable"]),
@@ -522,13 +529,17 @@ export default {
       "confirmNoveltie",
     ]),
 
+    ...mapActions("modReportTips", [
+      "actGetPropinasGeneral", "actSetComponentePropinas", "actGetLineDeals"
+    ]),
+
     limpiar(){
       // Estados
       let check = document.getElementsByClassName('checkEstado');
       check.forEach(element => {element.checked = false;});
       this.status = [];
       this.pro_point_sale_id = null;
-      this.checkZonas = [];
+      this.checklinedeal = [];
       this.filter = null;
     },
 
@@ -584,7 +595,7 @@ export default {
         status: this.status,
         pro_point_sale_id: this.pro_point_sale_id,
         page: page,
-        zone: this.checkZonas,
+        linedeal: this.checklinedeal,
         filter: this.filter,
       };
       this.actGetNovelties(dataNov).then(() => {
@@ -649,18 +660,18 @@ export default {
       this.status[0] = 2;
     },
 
-    selected_checkZona(idname, id){
-      let check = document.getElementsByClassName('checkZonas');
-      this.checkZonas = [];
+    selected_checklinedeal(idname, id){
+      let check = document.getElementsByClassName('checklinedeal');
+      this.checklinedeal = [];
       check.forEach(element => {
         if(element.id != idname){
           element.checked = false;
         }else{
-          this.checkZonas[0] = id;
+          this.checklinedeal[0] = id;
         }
       });
 
-      console.log(this.checkZonas, id);
+      console.log(this.checklinedeal, id);
     }
   },
 };
@@ -677,7 +688,7 @@ export default {
     background-position: right bottom;
     background-size: 12%;
     width: 100%;
-    height: 159px;
+    height: auto;
     h3 {
       font-weight: 600;
       //color: #1c6776;

@@ -137,6 +137,7 @@ export default {
         return this.processing = false
       }
       this.message_of_modal = "¡Por favor!, valida la información"
+
       this.showModal(this.modal_name)
     // data of date in noviembre 2021-11-18
       /*switch(val){

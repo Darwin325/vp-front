@@ -149,8 +149,9 @@ export default {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;
-                })
-    await this.actUserLocalStorage()
+                });
+    this.actUserLocalStorage()
+    this.modalNPS();
   },
 
   computed: {    
@@ -181,6 +182,11 @@ export default {
     onSlideEnd() {
       this.sliding = false
     },
+    modalNPS(){
+      if(this.user){
+        window.test(this.user.sharp_id);
+      }
+    }
   },
 };
 </script>

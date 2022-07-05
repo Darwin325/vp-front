@@ -1,11 +1,16 @@
-FROM node:latest as build-stage
+# Build stage
+FROM node:lts-alpine AS build-stage
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY ./ .
-RUN npm run build
+COPY package.json yarn.lock ./
+RUN yarn install
+COPY . .
+RUN yarn build
 
-FROM nginx as production-stage
-RUN mkdir /app
-COPY --from=build-stage /app/dist /app
-COPY nginx.conf /etc/nginx/nginx.conf
+# Production stage
+FROM nginx:stable-alpine
+WORKDIR /app
+COPY --from=build-stage --chown=nginx:nginx /app/dist /app
+RUN chown -R nginx:nginx /app
+EXPOSE 8888
+USER nginx
+CMD ["nginx", "-g", "daemon off;"]
