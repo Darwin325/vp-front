@@ -6,7 +6,7 @@
       <!--HeadingUser /-->
       <div class="page-consulRequest py-3">
         <div v-if="loading" id="loader"></div>
-        <div v-if="loading = true" class="container">
+        <div class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
           <p class="title-2 mb-0">Estado:   <b>{{this.estadoSolicitud}}</b></p>
           <div class="row">

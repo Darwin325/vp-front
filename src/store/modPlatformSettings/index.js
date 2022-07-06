@@ -675,9 +675,9 @@ export default {
     //Trae los Grupos de Cargos
     actGroupOfCharges: async ({
       commit
-    }, page) => {
+    }, data) => {
         commit('setLoading', true);
-        let response = await ApiPermisos.getGroupOfCharges(page);
+        let response = await ApiPermisos.getGroupOfCharges(data);
         if (response.error) {
           commit('setError', response.error);
             return response.error;
@@ -854,17 +854,17 @@ export default {
       commit
     },id) => {
         try{
-        commit('setLoading', true);
-        let response = await ApiPermisos.getZoneByLB(id);
-        commit('setLoading', false);
-        commit('setZones', response);
-      }catch(error){
-        let empty = []
-        commit('setZones', empty);
-        commit('setLoading', false);
-        commit('setError', error);
-        return error;
-      }
+          commit('setLoading', true);
+          let response = await ApiPermisos.getZoneByLB(id);
+          commit('setLoading', false);
+          commit('setZones', response);
+        }catch(error){
+          let empty = []
+          commit('setZones', empty);
+          commit('setLoading', false);
+          commit('setError', error.response.data.message);
+          return error;
+        }
     },
 
     // Guarda una Zona
