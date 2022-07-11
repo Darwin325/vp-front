@@ -6,7 +6,15 @@
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
-          <div id="loader"></div>
+          <!--div id="loader"></div-->
+            <div id="loader2"></div>
+          <div class="cssload-dots">
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+</div>
         </div>
         <div class="container">
           <div class="row">
@@ -19,15 +27,16 @@
                 </b>
               </h2>
             </div>
-            <div class="col-md-8 mb-4 mt-4">
+            <div class="col-md-8 mb-4 pl-4">
               <div class="row">
                 <div class="col-md-6">
-                  <b-form-datepicker :disabled="mes!=null" locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>
+                  <b-form-datepicker :disabled="mes!=null" locale="es" v-model="fechaIni" size="lg" class="data_picker ml-4"  :max="fechaFin"></b-form-datepicker>
+               
                 </div>
-                <div class="col-md-6">
-                  <b-form-select v-model="mes" :options="meses">
+                <div class="col-md-6 ">
+                  <b-form-select v-model="mes" :options="meses"  class="data_picker " style="padding:4px;">
                     <template #first>
-                      <b-form-select-option :value="null">- Por favor seleccione un mes -</b-form-select-option>
+                      <b-form-select-option :value="null" style="font-size: 16px !important;">- Por favor seleccione un mes -</b-form-select-option>
                     </template>
                   </b-form-select>
                 </div>
@@ -55,7 +64,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-4 mt-4">
+            <div class="col-4 " style="margin-top:65px;">
               <ProfitsMonth />
             </div>
           </div>
@@ -317,7 +326,7 @@ export default {
     },
 
     selectRow(row){
-      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date})
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date+'/'+row.pro_point_sale_id})
     },
 
     getFilterDp(page = 1){
@@ -364,7 +373,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-pint-sale {
   .table tbody tr td {
     font-size: 10px;
@@ -1000,4 +1009,6 @@ export default {
     }
   }
 }
+
+
 </style>

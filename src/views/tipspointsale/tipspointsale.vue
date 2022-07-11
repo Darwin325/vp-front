@@ -94,7 +94,7 @@
                   :filter="datatable.filter"
                   :per-page="datatable.perPage"
                   :page="datatable.page"  
-                  class="table table-hover table-borderless rounded-circle"  
+                  class="table table-hover table-borderless "  
                   id="my-table"           
                 >
                   <template slot-scope="{ row, columns }">
@@ -418,7 +418,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-pint-sale {
   .table tbody tr td {

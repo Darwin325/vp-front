@@ -1,19 +1,29 @@
 <template>  
-  <div id="main-menu-bar" class="text-center">
-    <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
+  <div id="main-menu-bar" class="text-center main-menu-bar"
+  v-bind:class="{ main_open: abrir }">
+    <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block"
+    >
       <!--span class="icon-logovp"></span-->
-      <img src="@/assets/images/icons/logovp.svg" width="100%" />
+      <img v-if="abrir" src="@/assets/images/icons/logovp3_LW40.svg" />
+      <img v-else style="align:left;" src="@/assets/images/icons/logovp3_40x40.svg" />
     </div>
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
 
       <div v-if="user.core_role_id > 10 && user.core_role_id < 18">
-        <div>
+        <div v-if="abrir">
           <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
-            <span class="icon icon-users"></span>
-            <p class="mb-0 d-none d-lg-block">Reporte de turnos</p>
+            <span class="icon icon-users  mr-4"></span>
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Reporte de turnos</p>
           </router-link>
         </div>
+         <div  v-else tooltip="Reporte de turnos" flow="right">
+         <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
+             <span class="icon icon-users"></span>
+          </router-link>
+         </div>
+
+        
 
         <div>
           <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_code == 'nomina'">
@@ -29,19 +39,45 @@
           </router-link>
         </div>
 
-        <div>
+        <!--div  tooltip="Novedades de nomina" flow="right">
           <router-link to="/novelties" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
             <span class="icon icon-spinner9"></span>
-            <p class="mb-0 d-none d-lg-block">Novedades de nomina</p>
+            
+          </router-link>
+        </div-->
+
+
+        <div v-if="abrir">
+          <router-link to="/novelties" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
+            <span class="icon icon-spinner9  mr-4"></span>
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Novedades de nomina</p>
           </router-link>
         </div>
+         <div  v-else tooltip="Novedades de nomina" flow="right">
+         <router-link to="/novelties" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
+             <span class="icon icon-spinner9"></span>
+          </router-link>
+         </div>
 
-        <div>
+        <div v-if="abrir">
+          <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
+            <span class="icon icon-newspaper  mr-4"></span>
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Consulta de reportes</p>
+          </router-link>
+        </div>
+         <div  v-else tooltip="Consulta de reportes" flow="right">
+         <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
+             <span class="icon icon-newspaper"></span>
+          </router-link>
+         </div>
+
+
+        <!--div tooltip="Consulta de reportes" flow="right">
           <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
             <span class="icon icon-newspaper"></span>
-            <p class="mb-0 d-none d-lg-block">Consulta de reportes</p>
+          
           </router-link>
-        </div>
+        </div-->
 
         <!--<div>
           <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_id == 14">
@@ -50,12 +86,20 @@
           </router-link>
         </div>-->
 
-        <div>
-          <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
-            <span class="icon icon-history"></span>
-            <p class="mb-0 d-none d-lg-block">Historial de reportes</p>
+       
+        <div v-if="abrir">
+        <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
+              <span class="icon icon-history mr-4"></span>
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Historial de reportes</p>
           </router-link>
         </div>
+         <div  v-else tooltip="Historial de reportes" flow="right">
+        <router-link to="/tipsreporthistory" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
+               <span class="icon icon-history"></span>
+          </router-link>
+         </div>
+
+
 
         <div>
           <router-link to="/pointsale" class="menu-button" v-if="user.core_role_code=='supervisor-bodegas'">
@@ -64,12 +108,19 @@
           </router-link>
         </div>
 
-        <div>
-          <router-link to="/tipsemployee" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'jefe-zona' || user.core_role_code == 'supervisor-bodegas' || user.core_role_code == 'trabajador'">
-            <span class="icon icon-money"></span>
-            <p class="mb-0 d-none d-lg-block">Mis propinas</p>
+        <div  v-if="abrir" >
+        <router-link to="/tipsemployee" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'jefe-zona' || user.core_role_code == 'supervisor-bodegas' || user.core_role_code == 'trabajador'">
+           <span class="icon icon-money mr-4"></span>
+            <p v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Mis propinas</p>
           </router-link>
-        </div>
+         </div>
+        <div  v-else tooltip="Mis propinas" flow="right">
+        <router-link to="/tipsemployee" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'jefe-zona' || user.core_role_code == 'supervisor-bodegas' || user.core_role_code == 'trabajador'">
+           <span class="icon icon-money"></span>
+          </router-link>
+         </div>
+
+
 
         <div>
           <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'nomina'">
@@ -87,12 +138,25 @@
 
         
         
-        
-        <router-link to="/help" class="menu-button">
+      
+        <!--router-link to="/help" class="menu-button-help" tooltip="Ayuda" flow="right">
           <span class="icon icon-circle-help"></span>
-          <p class="mb-0 d-none d-lg-block">Ayuda</p>
-        </router-link>
+       
+        </router-link-->
+    <div  v-if="abrir" >
+        <router-link to="/help" class="menu-button-help" >
+          <span class="icon icon-circle-help"></span>
+            <p v-if="abrir" class="mb-0 d-none d-lg-block">Ayuda</p>
+          </router-link>
+         </div>
+        <div  v-else tooltip="Ayuda" flow="right">
+        <router-link to="/help" class="menu-button-help">
+           <span class="icon icon-circle-help"></span>
+          </router-link>
+         </div>
+
       </div>
+
 
       <!-- HEALTH TRACKER -->
 
@@ -148,7 +212,11 @@
       </div>
       
       <footer class="w-100 position-absolute d-none d-lg-block">
-        <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
+        <button style="background:transparent; border:0;"
+        @click = open_menu()>
+        <img v-if="abrir" width=100% src="@/assets/images/icons/ocultar_menu.svg" alt="Abrir menú" />
+        <img v-else src="@/assets/images/icons/open_menu.svg" alt="Abrir menú" />
+        </button>
       </footer>   
     </div>
   </div>  
@@ -163,60 +231,127 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
+      abrir: false,
+       
     }
   },
+  beforeMount() {
+     if(localStorage.abrir) {
+      this.abrir = localStorage.abrir;
+      console.log(this.abrir);
+    }
+    
+    },
+  
+  
+
   computed: {
-    ...mapState("modCore", ["user","userData"]),    
+    ...mapState("modCore", ["user","userData"]),  
+      
   },
   methods: {
     ...mapActions("modCore", ["actUserLocalStorage"]),
+    open_menu() {
+      this.abrir = !this.abrir;
+      console.log(this.abrir + ' en open_menu');
+      localStorage.abrir = this.abrir;
+    },
+    
+   
   },
 };
 </script>
 
 <style lang="scss" scoped>
-#main-menu-bar {
-  width: 100%;
-  background-color: #1c6776;
+/* Barra lateral sin abrir main-menu-bar */
+.main-menu-bar {
+   width: 72px;
+    height: calc(100vh);
+    //@at-rootborder-radius: 5px;
+    display: block !important;
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0px;
+//  width: 100%;
+  background-color: #384C69;
   border-radius: 5px 5px 0 0;
   color: #ffffff;
-  position: fixed;
+  //position: fixed;
   z-index: 50;
   bottom: 0;
   left: 0;
-  height: 50px;
+  //height: 50px;
+
 
   .cont-frist-icon {
     font-size: 20px;
-    background-color: #FFFFFF;
-    padding: 3px;
+    background-color: #384C69;
+    padding: 16px;
+    border-bottom: 2px solid #425777;
+    border-image: linear-gradient(to right, rgba(66, 87, 119,0) 10%,rgba(66, 87, 119,1) 10%,rgba(66, 87, 119,1) 90%,rgba(66, 87, 119,0) 90%);
+    border-image-slice: 1;
+    text-align: left;
+   
   }
 
   .cont-buttons {
-    padding: 0 6px;
+   padding: 0 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
     .separator {
       width: 100%;
       height: 1px;
-      background-color: #ffffff;
+      background-color: #384C69;
     }
 
     .menu-button {
+     
       color: #ffffff;
-      display: block;
-      border-radius: 5px;
-      padding: 15px;
+      /*display: block;*/
+      border-radius: 4px;
+      margin-top:8px;
+        margin-left: 5px;
+    margin-right: 5px;      
+      width: 40px;
+      height:40px;
+      
+      display: flex;
+      align-items: center;
+      
 
       .icon {
         font-size: 24px;
+        margin-left: 3px;
+        margin-right: auto;
+        
       }
 
       p {
         font-size: 12px;
         line-height: 16px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       &:hover {
-        background: #1c3a4e;
+        background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+      /* Mid */
+
+      box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+      border-radius: 4px;
+      margin-top:8px;
+      margin-bottom: 2px;
+ 
+      width: 40px;
+      height:40px;
+    margin-left: 5px;
+    margin-right: 5px;
+      
+      display: flex;
+      align-items: center;
+    
+     
       }
 
       @media (min-width: 992px) {
@@ -225,27 +360,187 @@ export default {
     }
 
     .router-link-exact-active {
-      background: #1c3a4e;
+      background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+      /* Mid */
+      box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+      border-radius: 4px;
+      width: 40px;
+      height:40px;
+      
+      display: flex;
+      align-items: center;
+      margin-top:8px;
+      margin-bottom: 0px;
+      
     }
   }
 
   footer {
-    background: #1c3a4e;
-    border-radius: 5px;
+    background: #384C69;
+   /* border-radius: 5px;*/
     left: 0;
     bottom: 0;
     padding: 5px 5px;
+    border-top: 2px solid #425777;
+    border-image: linear-gradient(to right, rgba(66, 87, 119,0) 10%,rgba(66, 87, 119,1) 10%,rgba(66, 87, 119,1) 90%,rgba(66, 87, 119,0) 90%);
+    border-image-slice: 1;
   }
 
-  @media (min-width: 992px) {
+  /*@media (min-width: 992px) {
     width: 86px;
     height: calc(100vh - 30px);
     border-radius: 5px;
-    //position: relative;
+    
     position: sticky;
     position: -webkit-sticky;
-    top: 15px;
-    //position: fixed;    
-  }
+    top: 0px;
+    
+  }*/
 }
+
+
+  
+.main_open{
+  width: 262px !important;
+   height: calc(100vh);
+    border-radius: 5px;
+    
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0px;
+//  width: 100%;
+  background-color: #384C69;
+  border-radius: 5px 5px 0 0;
+  color: #ffffff;
+  //position: fixed;
+  display: block !important;
+  z-index: 50;
+  bottom: 0;
+  left: 0;
+
+
+box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+
+
+  .cont-frist-icon {
+    font-size: 20px;
+    background-color: #384C69;
+    padding: 16px;
+    border-bottom: 2px solid #425777;
+    border-image: linear-gradient(to right, rgba(66, 87, 119,0) 10%,rgba(66, 87, 119,1) 10%,rgba(66, 87, 119,1) 90%,rgba(66, 87, 119,0) 90%);
+    border-image-slice: 1;
+    text-align: left;
+   
+  }
+
+  .cont-buttons {
+   padding: 0 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+    .separator {
+      width: 100%;
+      height: 1px;
+      background-color: #384C69;
+    }
+
+    .menu-button {
+     
+      color: #ffffff;
+      /*display: block;*/
+      border-radius: 4px;
+      margin-top:8px;
+            
+      width: 246px !important;
+      left: calc(50% - 246px/2) !important;
+      height:40px;
+      
+      display: flex;
+      align-items: left !important;
+      
+
+      .icon {
+        font-size: 24px;
+        //margin-left: initial !important;
+        margin-left: 14px;
+        margin-right: 0px !important;
+        
+       
+        
+      }
+
+      p {
+        /* table header */
+
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 20px;
+/* identical to box height, or 125% */
+
+display: flex;
+align-items: left !important;
+text-align: left !important;
+
+margin-right: none !important;
+      
+  margin-left: 4px !important; 
+     
+ 
+      }
+
+      &:hover {
+        background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+      /* Mid */
+
+      box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+      border-radius: 4px;
+      margin-top:8px;
+      margin-bottom: 2px;
+      width: 40px;
+      height:40px;
+   
+      
+      display: flex;
+      align-items: center;
+    
+     
+      }
+
+
+
+      @media (min-width: 992px) {
+        padding: 15px 5px;
+      }
+    }
+
+    .router-link-exact-active {
+      background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+      /* Mid */
+      box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+      border-radius: 4px;
+      width: 40px;
+      height:40px;
+      
+      display: flex;
+      align-items: center;
+      margin-top:8px;
+      margin-bottom: 0px;
+      
+    }
+  }
+
+  footer {
+    background: #384C69;
+   /* border-radius: 5px;*/
+    left: 0;
+    bottom: 0;
+    padding: 5px 5px;
+    border-top: 2px solid #425777;
+    border-image: linear-gradient(to right, rgba(66, 87, 119,0) 10%,rgba(66, 87, 119,1) 10%,rgba(66, 87, 119,1) 90%,rgba(66, 87, 119,0) 90%);
+    border-image-slice: 1;
+  }
+  }
+
 </style>

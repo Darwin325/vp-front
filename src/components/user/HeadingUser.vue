@@ -1,39 +1,23 @@
 <template>
-  <div class="row">
+  <div class="row" style="margin-left:0px;margin-right:0px;">
     <div class="col-12">
       <div class="cont-heading d-flex justify-content-between align-items-center col-11 float-right">
         <div >
           <ChangeVersion v-if="user.core_role_id == 2"/>
-          <h1 class="text-uppercase mb-0">{{title}}</h1>
+          <!--h1 class="text-uppercase mb-0">{{title}}</h1--><!-- Este contenido debe ser dinámico -->
         </div>
+
+<div class=" ml-3 d-flex align-items-center">
+
+</div>
+
         <div class="cont-user-info ml-3 d-flex align-items-center">
-          <div class="cont-txt">
-            <b-dropdown
-              toggle-class="text-decoration-none"
-              variant="link"
-              size="lg"
-              no-caret
-              style="z-index: 50000;">
-              <template #button-content>
-                <p class="desc text-upercase mb-0" align="left">
-                  {{ user.name }}
-                  <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
-                  </p>
-                <p class="desc text-upercase mb-0">{{ user.position }}</p>
-              </template>
-              <b-dropdown-item>
-                <router-link to="/profile" class="menu-button">         
-                  <p class="name text-capitalize mb-0">Configurar perfil</p>
-                </router-link>
-              </b-dropdown-item>
-              <b-dropdown-item @click="closeSession">
-                  <p class="name text-capitalize mb-0">Cerrar sesión</p>
-              </b-dropdown-item>
-            </b-dropdown>
-          </div>
+          <div class="info_day"><img src="@/assets/images/icons/icon_callendar.svg"><span class="label-regular " style="color: #0075FF;margin-left:8px;"> {{this.fecha}}</span></div>
+          <img src="@/assets/images/icons/logo_people_master.svg">
           <div class="cont-symbol">
             <b-button v-b-toggle.sidebar-right size="lg" class="notification" variant="light">
-              <span class="icon-bell"></span>
+              <!--span class="icon-bell"></span-->
+              <img src="@/assets/images/icons/icon-bell.svg">
               <span class="badge" v-show="this.unread>0">{{this.unread}}</span>
             </b-button>
             <b-sidebar id="sidebar-right" title="NOTIFICACIONES" right backdrop shadow>
@@ -41,7 +25,7 @@
                 <div v-for="data in this.notificationRol" :key="data.notification_id">
                   <a href="#" @click="routeTo(data.license_id,data.notification_id)">
                     <div v-if="data.read_at != 'null'">
-                      <div class="row" style="background-color: #FFFFFF">
+                      <div class="row" style="margin-left:0px;margin-right:0px;background-color: #FFFFFF">
                         <div class="col-7 mb-md-0">
                           <p class="text">{{data.time}}</p>
                         </div>
@@ -91,6 +75,37 @@
               </div>
             </b-sidebar>
           </div>
+
+          <div class="cont-txt" style="align-items: flex-end;">
+            <object :data="serverPath + '/' + userData.image" style="border: 1px solid #3FFFFF;
+  border-radius: 16px; width:32px;vertical-align: middle;"  type="image/jpeg" @error="imageLoadError"
+   onerror="this.style.border='0';">
+      <img  style="border: 0;width:32px; margin-left:4px; " src="../../assets/images/login/avatar.svg" >
+    </object>
+            <b-dropdown
+              toggle-class="text-decoration-none"
+              variant="link"
+              size="lg"
+              no-caret
+              style="z-index: 50000;">
+              <template #button-content>
+                <p class="tbl_header  mb-0" style="color: #263238;" align="left">
+                 <b> {{ user.name }}</b>
+                  <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+                  </p>
+                <p class="label-regular mb-0" style="color: #78909C;">{{ user.position }}</p>
+              </template>
+              <b-dropdown-item>
+                <router-link to="/profile" class="menu-button">         
+                  <p class="name text-capitalize mb-0">Configurar perfil</p>
+                </router-link>
+              </b-dropdown-item>
+              <b-dropdown-item @click="closeSession">
+                  <p class="name text-capitalize mb-0">Cerrar sesión</p>
+              </b-dropdown-item>
+            </b-dropdown>
+          </div>
+
         </div>
         <!-- .cont-user-info -->
       </div>
@@ -122,6 +137,7 @@ export default {
       serverPath: serverConfig.permisosURL,
       notificationRol: [],
       unread: 0,
+      fecha: new Date(),
     };
   },
   beforeMount(){
@@ -135,10 +151,23 @@ export default {
         this.notificationRol.push(JSON.parse(stringJson));
       }
     });
+
+    var date = new Date();
+    const months = ["Enero", "Febrero", "Marzo","Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    const formatDate = (date)=>{
+    let formatted_date = date.getDate() + "-" + months[date.getMonth()] + "-" + date.getFullYear()
+    return formatted_date;
+}
+console.log(formatDate(date));
+this.fecha= formatDate(date);
   },
   computed: {    
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["notifications"]),
+       ...mapState("modCore", ["user","userData","profile","loadingOn"]),
+    capitalize: function() {
+        return this.user.created_at.substring(0,10);
+    },
   },
   methods:{
     ...mapMutations("modCore", ["setUser"]),
@@ -165,7 +194,10 @@ export default {
       if(this.user.core_role_id === 3){ // Rol aprobador solicitud
         this.$router.push({ path: '/approverSol/'+idSol })
       }
-    }
+    },
+     imageLoadError(event) {
+      event.target.src = "";
+    },
   }
 };
 </script>
@@ -199,15 +231,15 @@ export default {
     }
 
     .cont-symbol {
-      border-left: 1px solid #454545;
+      border-right: 2px solid #CFD8DC;
       padding: 0 10px;
-      margin-left: 15px;
+      margin-left: 2px;
     }
   }
   .notification {
     position: relative;
     display: inline-block;
-    border-radius: 0px;
+    border-radius: 50%;
   }
 
   .notification .badge {
@@ -252,5 +284,35 @@ export default {
     float: right;
     //clear: right;
   }
+  .info_day{
+    /* Auto layout */
+
+display: flex;
+flex-direction: row;
+justify-content:space-around;
+align-items: center;
+padding: 8px;
+
+position: static;
+//width: 160px;
+height: 32px;
+left: 4px;
+top: 4px;
+
+/* highlight/info/background */
+
+background: #E6F7FF;
+border-radius: 100px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 10px 12px;
+  }
+ 
 }
+
+
 </style>

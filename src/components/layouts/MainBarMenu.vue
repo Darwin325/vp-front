@@ -84,7 +84,7 @@
         </router-link>
       </div-->
       <footer class="w-100 position-absolute d-none d-lg-block">
-        <img src="@/assets/images/icons/logo-dp.svg" alt="logo dp" />
+        <img src="@/assets/images/icons/open_menu.svg" alt="Abrir menú" />
       </footer>   
     </div>
   </div>  
@@ -102,7 +102,13 @@ export default {
     }
   },
   beforeMount() {
-    this.actUserLocalStorage()
+    this.actUserLocalStorage();
+    
+   
+      this.abrir = localStorage.abrir;
+      console.log(this.abrir,"algo");
+    
+   
   },
   computed: {
     ...mapState("modCore", ["user","userData"]),    

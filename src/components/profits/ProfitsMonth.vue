@@ -1,51 +1,72 @@
 <template>
-  <b-overlay :show="loadingTips" rounded opacity="0.6" spinner-variant="primary" class="d-inline-block mr-4">
-     <b-card header-tag="header" footer-tag="footer">
+  <!--b-overlay :show="loadingTips" rounded opacity="0.6" spinner-variant="primary" class="d-inline-block mr-4"-->
+   <div > 
+      
+      
+
+
+     <b-card class="card-personalizada " header-tag="header" footer-tag="footer">
       <template #header>
-        <b class="text-center">
-          <span class="icon icon-money mr-2 text-success"></span> {{tipsConfig.title}}
+         <div class="row">
+           
+
+                  <div class="col-2" style="display: flex;
+   align-items: center;" >
+                  <div class=" icono" ><img style="margin:auto;" src="../../assets/images/icons/icon-money.svg" ></div>
+                  </div>
+                 <div class="col-10">
+                     <b class="text-center">
+           <!--span class="icon icon-money mr-2 text-success"></span--> {{tipsConfig.title}}
         </b>
-        <h5 class="text-center">
+        <h5 class="text-left">
           {{tipsConfig.name}} 
           <strong v-if="propinasGeneral.lineDeal != undefined"> {{propinasGeneral.lineDeal.name}} </strong> 
           <strong v-if="propinasGeneral.pointSale != undefined"> {{propinasGeneral.pointSale.name}} </strong> 
           <strong v-if="propinasGeneral.date != undefined"> - {{propinasGeneral.date}} </strong> 
           {{tipsConfig.general}}
         </h5>
+                 </div>
+           
+         </div>
+      
       </template>
-      <b-card-body class="pl-4">
-        <div class="row mt-3">
-          <div class="col-8">
+      <b-card-body class="pl-0">
+          <span  v-if="loadingTips" >
+        <img class="spinner-logo mt-2"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+        <span class="sr-only">Loading...</span>
+      </span>   
+        <div class="row mt-2 line-body" >
+          <div class="col-7">
             <h6><b>Punto de Venta</b></h6>
             <h6>Empleados</h6>
           </div>
-          <div class="col-4 text-right">
-            <h6>$ {{ propinasGeneral.employees | cero | formatPrice }}</h6>
+          <div class="col-5 text-right ">
+            <span class="tbl_header ">$ {{ propinasGeneral.employees | cero | formatPrice }}</span>
           </div>
         </div>
-        <div class="row mt-3" v-for="supportBag in propinasGeneral.supportBags" v-bind:key="supportBag.name">
+        <div class="row mt-2 line-body" v-for="supportBag in propinasGeneral.supportBags" v-bind:key="supportBag.name">
           <div class="col-8">
             <h6><b>Bolsas de apoyo</b></h6>
             <h6>{{supportBag.name}}</h6>
           </div>
-          <div class="col-4 text-right">
-            <h6>$ {{supportBag.value_finish | cero | formatPrice}}</h6>
+          <div class="col-4 text-right ">
+            <span class="tbl_header ">$ {{supportBag.value_finish | cero | formatPrice}}</span>
           </div>
         </div>
       </b-card-body>
       <template #footer>
-        <div class="row mt-3">
+        <div class="row mt-2 ">
           <div class="col-8">
             <h5><b>Consolidado total</b></h5>
           </div>
           <div class="col-4 text-right text-success">
-            <h5>$ {{ propinasGeneral.valor_final | cero | formatPrice }}</h5>
+            <span class="Cta" style="color: #5D5FEF;">$ {{ propinasGeneral.valor_final | cero | formatPrice }}</span>
           </div>
         </div>
       </template>
     </b-card>
-
-  </b-overlay>
+</div> 
+  <!--/b-overlay-->
 </template>
 
 <script>
@@ -184,4 +205,82 @@ export default {
       -webkit-animation: spin 2s linear infinite;
       animation: spin 2s linear infinite;
     }
+    .card-personalizada{
+      font-family: 'Ubuntu';
+font-style: normal;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+position: static;
+background: #FFFFFF;
+margin-top: 16px;
+border: 1px solid #ECEFF1 !important;
+box-sizing: border-box;
+box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+border-radius: 12px !important;
+flex: none;
+order: 0;
+flex-grow: 0;
+width: 343px;
+border: 1px solid #C9CAFF;
+/* leve */
+
+filter: drop-shadow(0px 0px 6px rgba(110, 116, 134, 0.12));
+border-radius: 8px;
+
+.card-header{
+  background: #FFFFFF;
+  width: 341px;
+  border-bottom: 1px solid #ECEFF1;
+ //border-width: 90%;
+ 
+filter: drop-shadow(0px 0px 6px rgba(110, 116, 134, 0.12));
+border-top-left-radius: 8px;
+border-top-right-radius: 8px;
+}
+.card-body{
+  width: 95%;
+background: #FFFFFF;
+padding-top: 0px;
+padding-bottom: 0px;
+}
+.card-footer{
+ width: 341px;
+height: 52px;
+background: #ECECFF;
+
+filter: drop-shadow(0px 0px 6px rgba(110, 116, 134, 0.12));
+border-bottom-left-radius: 8px;
+border-bottom-right-radius: 8px;
+}
+.line-body{
+   border-bottom: 1px solid #ECEFF1;
+   width:343px;
+  left:14px;
+  
+}
+
+.icono{
+ display: flex;
+   align-items: center;
+
+vertical-align: middle;
+//padding: 4px;
+
+width: 32px;
+height: 32px;
+
+/* CTA/00 */
+
+background: #ECECFF;
+border-radius: 20px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+}
+  }
 </style>

@@ -4,11 +4,50 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row-center">
-          <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
-            <b-tabs content-class="mt-3">
+
+
+          <div class="col-xs-12  mxbuscar -4">
+
+          <div class="content-toggle">
+                <div class="toggle-search">
+
+          <button
+                        type="button"
+                        name="btn_Novedades"
+                        class="btn_optionlogin"
+                        @click="ActiveBtnNovedades"
+                        :class="{ bn_active: activeBtn === 'Novedades' }"
+                      >
+
+                      <span class="cta ml-0" > Novedades</span>  <div  class="Novedades" v-if="getTotalNovedades > 0" >{{ getTotalNovedades }} </div>
+                     
+               </button>         
+  
+                      <button
+                        type="button"
+                        name="btnEntrenamientos"
+                        class="btn_optionlogin"
+                        @click="ActiveBtnEntrenamientos" 
+                        :class="{ bn_active: activeBtn === 'Entrenamientos' }"
+                      >
+                        <span class="cta" > Entrenamientos</span>  <div  class="Novedades" v-if="getTotalEntrenamientos > 0">{{ getTotalEntrenamientos }} </div>
+                      </button>
+        </div>
+          </div>
+
+      <div v-if="activeBtn == 'Novedades' ">
+        <p><Tipspayrollnews/></p>
+      </div>
+      <div v-if="activeBtn == 'Entrenamientos' " >
+        <p><Training/></p>
+      </div>
+            <!--b-tabs content-class="mt-3">
+              
+          
+
                 <b-tab title="Novedades"><p><Tipspayrollnews/></p></b-tab>
                 <b-tab title="Entrenamientos"><Training/></b-tab>
-            </b-tabs>
+            </b-tabs-->
           </div>
       </div>
     </div>
@@ -21,6 +60,7 @@ import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
 import Tipspayrollnews from "../novelties/tipspayrollnews.vue";
 import Training from "../payRollNews/training.vue";
+import  "@/assets/css/general.css";
 export default {
     name: "novelties",
     components: {
@@ -29,10 +69,28 @@ export default {
     Training,
     Tipspayrollnews
   },
+  data() {
+    return {
+      activeBtn:"Novedades",
+    }
+  },
+  methods:{
+  ActiveBtnNovedades() {
+      this.activeBtn = "Novedades";
+        
+    },
+  
+    ActiveBtnEntrenamientos() {
+      this.activeBtn = "Entrenamientos";
+        
+    }
 }
+
+}
+
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 #novelties{
     .nav-tabs{
         a{
@@ -48,4 +106,106 @@ export default {
     }
     }
 }
+
+
+ .content-toggle{
+      /* _tab variants / horizontal */
+
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+
+border:none;
+box-sizing: border-box;
+
+
+position: static;
+width: 376px;
+height: 56px;
+left: 28px;
+top: 228px;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 30px 0px;
+
+
+.Novedades{
+/* Auto layout */
+
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 2px;
+
+position: static;
+width: 16px;
+height: 16px;
+left: 128px;
+top: 12px;
+
+/* highlight/info/medium */
+
+background: #0075FF;
+border-radius: 100px;
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 10px;
+line-height: 11px;
+/* identical to box height */
+
+display: flex;
+align-items: center;
+text-align: center;
+color: #FFFFFF;
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 0px 8px;
+}    
+.toggle-search{
+        /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 8px;
+
+position: static;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* CTA/00 */
+
+background: #ECECFF;
+/* CTA/01 */
+
+border: 1px solid #C9CAFF;
+box-sizing: border-box;
+border-radius: 48px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px 0px;
+    }
+    }
+
+
 </style>

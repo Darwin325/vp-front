@@ -1,47 +1,47 @@
 <template>  
   <div class="cont-login-text d-flex flex-column justify-content-around mt-0 mt-md-0">
-    <div class="cont-title">
-      <p class="title-1 mb-0">Bienvenido a tu</p>
-      <p class="title-2 mb-0">
-        <img src="@/assets/images/login/logoVpLong.png" alt="user email" width="50%" />
-      </p>
-      <p
-        class="desc mt-5 pr-2 pr-md-0"
-      >Para consultar tus procesos dentro de <b>Virtual Partner</b> ingresa tu <b>número de cedula</b> o <b>correo electrónico</b> dependiendo del tipo de solicitud que tengas.</p>
-    </div>
-    <!-- .cont-title -->
+  
     <form 
       @submit="findInfo"
-      class="form-identification mt-2 mb-0 mb-md-5 d-flex flex-column flex-md-row align-items-center"
+      class="form-identification"
     >
-      <div class="form-group position-relative mr-0 mr-md-2 mb-2 mb-md-0">
-        <label for="identification">Cédula ó Email</label>
+      <div  class="baseline_box_info"  id="baseline_box_info">
+       
         <input
           v-model="info"
           id="identification"
           type="text"
+          class="input-text"
           required="required"
+          autocomplete="off"
+          placeholder="Cédula o correo electrónico"   
+          @click="changeborderinfo(true)"
+          @blur="changeborderinfo(false)"  
           />
+            <label class="label-helper" for="iidentification">Cédula o correo electrónico</label>
+     
       </div>
-        <button type="submit" class="btn d-flex align-items-center px-2">
-        <span class="mr-3">Buscar</span>
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 18 18"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M17.0909 15.9075L13.9992 12.8409C15.1993 11.3445 15.7804 9.44527 15.6232 7.5336C15.466 5.62194 14.5822 3.84317 13.1538 2.56306C11.7253 1.28294 9.86069 0.59878 7.94329 0.651247C6.02589 0.703714 4.20146 1.48882 2.84514 2.84514C1.48882 4.20146 0.703714 6.02589 0.651247 7.94329C0.59878 9.86069 1.28294 11.7253 2.56306 13.1538C3.84317 14.5822 5.62194 15.466 7.5336 15.6232C9.44527 15.7804 11.3445 15.1993 12.8409 13.9992L15.9075 17.0659C15.985 17.144 16.0772 17.206 16.1787 17.2483C16.2803 17.2906 16.3892 17.3124 16.4992 17.3124C16.6092 17.3124 16.7181 17.2906 16.8197 17.2483C16.9212 17.206 17.0134 17.144 17.0909 17.0659C17.2411 16.9105 17.325 16.7028 17.325 16.4867C17.325 16.2706 17.2411 16.0629 17.0909 15.9075ZM8.16585 13.9992C7.01213 13.9992 5.88432 13.6571 4.92503 13.0161C3.96574 12.3751 3.21807 11.4641 2.77656 10.3982C2.33505 9.33227 2.21953 8.15938 2.44461 7.02783C2.66969 5.89627 3.22526 4.85687 4.04106 4.04107C4.85687 3.22526 5.89627 2.66969 7.02783 2.44461C8.15938 2.21953 9.33227 2.33505 10.3982 2.77656C11.4641 3.21807 12.3751 3.96574 13.0161 4.92503C13.6571 5.88432 13.9992 7.01213 13.9992 8.16585C13.9992 9.71295 13.3846 11.1967 12.2906 12.2906C11.1967 13.3846 9.71295 13.9992 8.16585 13.9992Z"
-            fill="white"
-          />
-        </svg>
+      <div>
+        <input 
+        type="checkbox" 
+        id="cbox_mail"
+        v-model="remember_mail"
+        value="true"
+        unchecked-value="false"  > <label for="cbox_mail" class="cta-small" style="color: #546E7A; margin-top:35px;">Recordar cédula o correo electrónico</label>
+      </div>
+        <button type="submit" class="btn_login" @click="persist_mail">
+        <span class="cta" style="color: #FFFFFF;"  > Buscar reportes </span>
+        <span class="cta" style="color: #5D5FEF;">--</span>
+       <svg width="20" height="20" viewBox="0 0 20 20" 
+       style="margin-top:3px;" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 0C13.968 0 18 4.032 18 9C18 13.968 13.968 18 9 18C4.032 18 0 13.968 0 9C0 4.032 4.032 0 9 0ZM9 16C12.867 16 16 12.867 16 9C16 5.132 12.867 2 9 2C5.132 2 2 5.132 2 9C2 12.867 5.132 16 9 16ZM17.485 16.071L19.6066 18.1919C19.9973 18.5824 19.9971 19.2159 19.6065 19.6065C19.2159 19.9971 18.5824 19.9973 18.1919 19.6066L16.071 17.485L17.485 16.071Z" fill="white"/>
+</svg>
+         
         </button>      
     </form>
-    <div class="cont-img text-center mt-md-5">
+    <!--div class="cont-img text-center mt-md-5">
       <img src="@/assets/images/login/computer.svg" width="30%" class="mt-0" alt="computer" />
-    </div>
+    </div-->
   </div>            
 </template>
 
@@ -52,10 +52,33 @@ export default {
    data() {
     return {
       info: '',
+      remember_mail: false,
       
     }
+  }, 
+  mounted() {
+     if (localStorage.mail) {
+      this.info = localStorage.mail;
+    }
+    
   },
   methods:{
+    changeborderinfo(change){
+  if(change){
+    document.getElementById("baseline_box_info").style.borderColor = "#5D5FEF";
+  }else{
+    document.getElementById("baseline_box_info").style.borderColor = "#78909C";
+  } 
+},
+persist_mail() {
+     
+     if (this.remember_mail==true) {
+      localStorage.mail = this.info;
+      }  else {
+    localStorage.mail = "";
+    
+  }
+     },
     findInfo(){
       if(isNaN(this.info)){
         this.$router.push('/informer/'+this.info);
@@ -68,55 +91,214 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .page-login {
   .cont-login-text {
-    .cont-title {
-      color: #1c3a4e;
-      .title-1 {
-        font-size: 32px;
-      }
-      .title-2 {
-        font-weight: bold;
-        font-size: 34px;
-        line-height: 36px;
-
-        @media (min-width: 768px) {
-          font-size: 80px;
-          line-height: 80px;
-        }
-      }
-    }
-    .form-identification {
-      .form-group {
-        label {
-          position: absolute;
-          color: #454545;
-          font-size: 12px;
-          background-color: #ffffff;
-          padding: 4px;
-          top: -16px;
-          left: 10px;
-        }
+ left: 1.88%;
+right: 49.61%;
+top: 3.33%;
+bottom: 3.33%;
+    /*  .form-identification {
+    .form-group {
+       
         input[type="text"] {
-          height: 36px;
-          border: 1px solid #454545;
-          border-radius: 4px;
-          padding: 0 10px;
-        }        
-      }
-      button {
-        background: #269887;
-        color: #ffffff;
-        border-radius: 50px;
-        height: 36px;
-        font-size: 16px;
+              position: static;
+width: 375px;
+height: 44px;
+left: calc(50% - 375px/2);
+top: calc(50% - 52px/2);
+font-size: 16px;
+line-height: 28px;
+color: #78909C;
+background: #FFFFFF;
+border: 1px solid #B0BEC5;
+box-sizing: border-box;
+border-radius: 8px;
+margin-bottom: 60px;
 
-        &:hover {
-          background: darken(#269887, 5);
-        }
+          &:focus {
+            outline: 0;
+          }
+
+          &::placeholder {
+            color: #78909C;
+            //font-style: italic;
+          }
+
+
+        }     
       }
-    }
+
+    } */  
   }
 }
+
+.btn_login{
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding-left: 26px;
+padding-top:6px;
+
+position: static;
+width: 209px;
+height: 40px;
+left: calc(50% - 153px/2 - 206px);
+top: calc(50% - 40px/2 + 220px);
+
+/* CTA/03 */
+
+background: #5D5FEF;
+border-radius: 8px;
+border:0;
+
+/* Inside auto layout */
+
+flex: none;
+order: 5;
+flex-grow: 0;
+margin-top:30px;
+}
+.btn_login:hover{
+  background: #7A7CFF;
+}
+
+
+
+
+.content-input{
+	position: relative;
+	margin-bottom: 30px;
+	padding:5px 0 5px 20px; /* Damos un padding de 60px para posicionar 
+        el elemento <i> en este espacio*/
+	display: block;
+  
+}
+input[type="checkbox"]{
+    display: none;
+   
+    
+  }
+input[type="checkbox"]+label{
+   
+    margin-left:25px;
+    
+  }
+
+  input[ type=checkbox ] + label:before
+{ 
+	content: "";
+	display:inline-block;  
+
+
+  width: 20px;
+height: 20px;
+
+
+	border: 1px solid #7A7CFF;
+box-sizing: border-box;
+border-radius: 2px;
+	text-align:center;  
+	line-height:14px;
+	margin:0px 3px 0px 0px;
+	padding:0px; 
+	position:absolute;  
+	left:28px;
+  
+	}
+  
+	
+input[ type=checkbox ]:checked + label:before{ 
+	content: "\02713"; 
+	//font-size:10px;
+	background: #5D5FEF;
+border-radius: 2px;
+color: #fff;
+	}
+ 
+input[ type=checkbox ]:focus + label:before
+{box-shadow : 0px 0px 3px 1px #ccc;}
+
+input[ type=checkbox ]:hover + label:before
+{box-shadow: 0px 0px 4px #5D5FEF;}
+
+
+.baseline_box_info  {
+position: relative;
+margin-top: 16px;
+margin-bottom: 16px;
+background: #FFFFFF;
+border: 1px solid #ECEFF1;
+box-sizing: border-box;
+border-radius: 8px;
+width: 424px;
+  
+label{
+  position:absolute;
+  left:4px;
+  top:-8px;
+  line-height:1;
+  font-weight:bold;
+  //display:none;
+font-family: Ubuntu;
+font-style: normal;
+font-weight: normal;
+font-size: 12px;
+line-height: 16px;
+color: #2c424b;
+background: #ffffff;
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px 4px;
+padding: 0px 4px;
+opacity: 0;
+}
+
+input{
+position: static;
+width: 412px;
+height: 28px;
+left: calc(50% - 412px/2);
+top: calc(50% - 28px/2);
+background: #ffffff;
+
+font-family: Ubuntu;
+font-style: normal;
+font-weight: normal;
+font-size: 16px;
+line-height: 28px;
+
+
+color: #78909C;
+
+align-self: stretch;
+flex-grow: 1;
+margin: 8px;
+border:0;
+
+
+
+ &:focus, &:active {
+            outline: 0;
+            border:0;
+            appearance: none;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+           
+          }
+}
+.input-text:valid + .label-helper {
+  color: #78909C;
+  opacity: 1;
+  }
+.input-text:focus  + .label-helper ,.input-text:active + .label-helper{
+   color: #5D5FEF;
+  opacity: 1;
+}
+
+
+}
+
+
 </style>

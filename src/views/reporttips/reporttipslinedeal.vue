@@ -19,15 +19,15 @@
             </div>
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
-                <div v-if="this.$route.params.id == 3" class="col-md-6 pt-4">
-                  <b-form-select v-model="selected" :options="zones">
+                <div v-if="this.$route.params.id == 3" class="col-md-6 pt-0" >
+                  <b-form-select v-model="selected" :options="zones" class="data_picker ">
                     <template #first>
                       <b-form-select-option :value="null">- Por favor seleccione la zona -</b-form-select-option>
                     </template>
                   </b-form-select>
                 </div>
                 
-                <div class="col-md-6">
+                <!--div class="col-md-6">
                   <div class="input-group text-buscar mt-4 mb-4">
                     <input 
                       type="search" 
@@ -42,15 +42,38 @@
                       <span class="icon icon-search1"></span>
                     </div>
                   </div>
-                </div>
+                </div-->
+
+ <div class="col-md-6 buscar-empleado ">
+                      <div class=" input-group-prepend">
+                        <span class="icon ">
+                          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.1665 0.666656C12.3065 0.666656 15.6665 4.02666 15.6665 8.16666C15.6665 12.3067 12.3065 15.6667 8.1665 15.6667C4.0265 15.6667 0.666504 12.3067 0.666504 8.16666C0.666504 4.02666 4.0265 0.666656 8.1665 0.666656ZM8.1665 14C11.389 14 13.9998 11.3892 13.9998 8.16666C13.9998 4.94332 11.389 2.33332 8.1665 2.33332C4.94317 2.33332 2.33317 4.94332 2.33317 8.16666C2.33317 11.3892 4.94317 14 8.1665 14ZM15.2373 14.0592L17.0051 15.8263C17.3308 16.1519 17.3309 16.6798 17.0053 17.0054C16.6797 17.331 16.1517 17.331 15.8262 17.0053L14.059 15.2375L15.2373 14.0592Z" fill="#546E7A"/>
+                          </svg>
+                        </span>
+                      </div>
+                      <input 
+                        type="search" 
+                        placeholder="Buscar punto de venta" 
+                        aria-label="Buscar punto de venta" 
+                        autocomplete="off" 
+                        class="form-control body_regular "
+                        v-model="filter"
+                        @keyup="finishTipyng()"
+                        style="border:0px"
+                        
+                      >
+                    </div>
+                  
+                
                 <div class="col-md-12">
-                  <div class="ml-4 mt-2 mb-1 mr-1">
+                  <div class="ml-0 mt-2 mb-1 mr-0">
                     <datatable
                       :columns="datatableDP.columns"
                       :data="datatableDP.rows"
                       :per-page="datatableDP.perPage"
                       :page="datatableDP.page"
-                      class="table table-hover table-borderless rounded-circle"
+                      class="table table-hover table-borderless "
                     >
                       <template scope="{ row, columns }">
                         <tr :class="[(row.selected)?'selection-table':'']" @click="selectRowFind(row)" @dblclick="selectRow(row)">
@@ -71,7 +94,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-4 mt-4">
+            <div class="col-4" style="margin-top:80px;">
             <ProfitsMonth />
             </div>
           </div>
@@ -996,4 +1019,44 @@ export default {
     }
   }
 }
+
+
+.buscar-empleado{
+  /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 8px 12px;
+
+position: relative;
+//width: 220px !important;
+height: 44px;
+//left: 30px;
+top: calc(50% - 44px/2);
+margin-bottom: 24px;
+
+background: #FFFFFF;
+/* content/03 */
+
+border: 1px solid #B0BEC5;
+border-radius: 8px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 1;
+margin: 16px 0px;
+}
+.buscar-empleado .form-control{
+border:0px !important;
+    font-family: Ubuntu !important;
+    font-style: normal  !important;
+    font-weight: normal   !important;
+    font-size: 16px !important;
+    line-height: 28px  !important;
+
+}
+
 </style>

@@ -1,10 +1,16 @@
 <template>  
   <div>
     <span class="icon icon-user-check ml-2 mt-1"></span>
-    <span class="icon icon-lock ml-2 mt-1"></span><br>
+    <span class="icon icon-lock ml-2 mt-1"></span>
+   <!--img class="icon"  scr="@/assets/images/icons/user-check.svg" />
+  <img scr="@/assets/images/icons/bar2.svg"  /-->
+    <br>
     <div class="form-check form-check-inline">
-      <input type="checkbox" class="ml-2 checkbox-blue" v-model="selected" @change="emitSelection" value="1" :disabled="deselected">
-      <input type="checkbox" class="ml-2 checkbox-blue" v-model="deselected" @change="emitSelectionlock" value="2">
+      <input type="checkbox" id="cb1" class="ml-2 " style="display: flex;" v-model="selected" @change="emitSelection" value="1" :disabled="deselected">
+      <label for="cb1" class="cta-small" ></label>
+    
+      <input type="checkbox" id="cb2" class="ml-2 " style="display: flex;" v-model="deselected" @change="emitSelectionlock" value="2">
+      <label for="cb2" class="cta-small" ></label>
     </div>
   </div>
 
@@ -76,5 +82,8 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  
+  input[type=checkbox] + label {
+    margin-left: 25px;
+    display: none;
+}
 </style>

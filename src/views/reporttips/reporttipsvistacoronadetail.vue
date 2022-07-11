@@ -25,7 +25,7 @@
                     <datatable
                       :columns="datatableDP.columns"
                       :data="datatableDP.data"
-                      class="table table-hover table-borderless rounded-circle"
+                      class="table table-hover table-borderless "
                     >
                       <template scope="{ row, columns }">
                         <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">

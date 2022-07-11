@@ -4,22 +4,35 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="page-tips-shift py-3">
-        <div class="content-loader" v-if="getLoading">
+        <!--div class="content-loader" v-if="getLoading">
           <div id="loader"></div>
+        
+        </div-->
+        <div class="content-loader"  v-if="getLoading">
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+</div>
+          <!--div id="loader2"></div-->
         </div>
         <div class="container">
           <p class="mb-4 ml-4" v-if="id==null">
-            <span class="titulo-pagina">Gestiona aquí tu reporte de turnos
-              <h1>{{ this.puntoVenta != null ? this.puntoVenta.name: this.nombreBodega }}</h1>
-            </span>
+            <span class="titulo-pagina">Gestiona aquí tu reporte de turnos </span>
+              <span class="subtitulo-pagina">{{ this.puntoVenta != null ? this.puntoVenta.name : this.nombreBodega | capitalize }}</span>
+           
           </p>
           <div class="titutlo-editar" v-if="id>0">
               <b-button pill class="text-center ver-historial mt-2" variant="light" style="border:none; background:none;">
                 <span class="icon icon-arrow-left2 ml-2 mt-1"></span> Ver historial
               </b-button>
               <p class="mb-4 ml-4">
-                <span class="titulo-pagina">Editar Reporte
-                  <h1>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</h1>
+                <span  >
+                <span class="titulo-pagina " style="margin-right:10px;">Editar Reporte </span>
+                  <h1 > {{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</h1>
                 </span>
               </p>
           </div>
@@ -27,22 +40,23 @@
             <div class="col-md-8">
               <div class="card mb-4 card-personalizada">
                 <div class="card-header card-header-left">
-                  <span class="card-left-titulo">Reporte de turnos</span>
+                  <h3 style="color:color: #263238;" >Reporte de turnos</h3>
                 </div>
                 <div class="card-body">
                   <!-- Managger -->
                   <div class="col-6" v-if="user.core_role_code == 'manager'">
-                    <div class="input-group text-buscar mt-4 mb-4">
-                      <div class="input-group-prepend">
+                    <div class="buscar-empleado mt-4 mb-4">
+                      <div class=" input-group-prepend">
                         <span class="icon icon-search1"></span>
                       </div>
                       <input 
                         type="search" 
-                        placeholder="Aún no has buscado ningún empleado" 
-                        aria-label="Aún no has buscado ningún empleado" 
+                        placeholder="Buscar empleado" 
+                        aria-label="Buscar empleado" 
                         autocomplete="off" 
-                        class="form-control"
+                        class="form-control body_regular "
                         v-model="searchTips"
+                        style="border:0px"
                       >
                     </div>
                   </div>
@@ -70,16 +84,16 @@
                 </div>
               </div>
               <div class="card card-personalizada mb-4">
-                <div class="row">
-                  <div class="col-md-8 mb-3 mt-3 ml-3">
-                    <b-form-checkbox v-model="checkedNovedad" name="check-button" switch size="lg">
-                      ¿Tienes alguna novedad de nómina por reportar?
+                <div class="row" style="flex-direction: row;width:100%;">
+                  <div class="col-xs-12 col-md-9 mb-3 mt-3 ml-1">
+                    <b-form-checkbox v-model="checkedNovedad"  name="check-button" switch size="lg">
+                     <span class="tbl_header" style="color: #546E7A;font-weight: 600;"> ¿Tienes alguna novedad de nómina por reportar?</span>
                     </b-form-checkbox>
                   </div>
-                  <div class="col-md-3 text-center mb-3 mt-3">
+                  <div class="col-xs-6 text-center mb-3 mt-3">
                     <div class="text-novedad-info">
-                      Ver información 
-                      <span class="icon icon-info ml-2 mt-1"></span>
+                     <span class="cta-small" style="color:#B0BEC5;"> Ver información </span>
+                      <span class="icon icon-info ml-2 mt-1" style="color:#B0BEC5;"></span>
                     </div>
                   </div>
                 </div>   
@@ -88,33 +102,41 @@
 
             <div class="col-md-4">
               <div class="row">
-                <div class="col-12 mb-4">
-                  <img class="img-fluid" alt="Responsive image" src="@/assets/images/tipshift/desktop.png" />
-                  <span class="reloj-letras">
-                      {{ timestamp  }}
-                  </span>
+                <div class="col-12 ">
+                  <!--img class="img-fluid" alt="Responsive image" src="@/assets/images/tipshift/desktop.png" /-->
+                  <div class="reloj-letras pl-2" style="display:flex;flex-direction:row;">
+                   <div>
+                    <!--span class="icon icon-clock" ></span-->
+                    <img alt="Calendar" src="@/assets/images/icons/calendar.svg" />
+                   </div> 
+                   <div class="ml-3" style="position:realtive;top:-1px;">
+                      <span class="tbl_header" style="font-weight: bold;color:#color: #546E7A;">Fecha de reporte</span><br>
+                      <span class="label-regular " style="color: #546E7A;">  {{ timestamp  }}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
               <!-- user Manager --->
-              <div class="card card-personalizada" v-if="user.core_role_code == 'manager'">
+              <div class="card card-personalizada2" v-if="user.core_role_code == 'manager'">
                 <div class="card-header">
                   <b class="card-header-text">Empleados seleccionados</b>
                 </div>
-                <div class="card-body">
+                <div class="card-body text-center" style="width:100%;">
                   <h5 class="card-title" v-if="this.algunSeleccionado">
-                    <em class="ml-3">Aún no has seleccionado ningún empleado.</em>
+                    <span class="ml-3 body_regular" style="color: #78909C;">Aún no has seleccionado ningún empleado.</span>
                   </h5>
-                  <div class="col-md-12" style="padding: 0;">
+                  <div class="col-md-12" style="padding: 0; width:300px;" >
                     <ul class="text-left list-group list-group-flush">
                       <div v-for="row in tipshift" :key="row.id">
                         <li v-if="row.selected" class="text-left">
                           <div class="badge">
-                              <div class="btn-group">
-                                  <span v-on:click="seleccionarRow(row,false)" class="chips">
-                                    <span class="icon icon-cross iconClose mr-1"></span>
-                                    <span class="textClose ml-1">Quitar</span>
+                              <div class="btn-group text-left ml-4" style=" border-bottom: 1px solid #ECEFF1;width:340px;">
+                                  <span v-on:click="seleccionarRow(row,false)" class="mr-2" style="width:30px;">
+                                    <!--span class="icon icon-cross iconClose mr-1"></span-->
+                                    <img alt="Eliminar" src="@/assets/images/icons/quitar.svg" /> 
+                                    <!--span class="textClose ml-1">Quitar</span-->
                                   </span>
-                                  <h6 class="card-text-name" v-b-tooltip.hover v-bind:title="row.nombre">{{ row.nombre | capitalize }}</h6>
+                                  <h6 class="card-text-name" v-b-tooltip.hover v-bind:title="row.nombre"> | {{ row.nombre | capitalize }}</h6>
                                   <h6 class="card-text-cargo" v-b-tooltip.hover v-bind:title="row.cargo"> | {{ row.cargo | capitalize }}</h6>
                               </div>
                           </div>
@@ -160,8 +182,239 @@
           
           <div class="row">
             <div class="col-md-12" v-if="checkedNovedad">
-              <h4> Seleccionar tipo de nómina a reportar:</h4>
-              <b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
+              <h3> Selecciona el tipo de novedad a reportar:</h3>
+             
+
+          <div class="content-toggle">
+                <div class="toggle-search">
+
+          <button
+                        type="button"
+                        name="btn_Reemplazos"
+                        class="btn_optionlogin"
+                        @click="ActiveBtnReemplazos"
+                        :class="{ bn_active: activeBtn === 'Reemplazos' }"
+                      >
+
+                      <span class="cta ml-3" > Reemplazos</span>  <div  class="Novedades" v-if="getTotalNovedades > 0" >{{ getTotalNovedades }} </div>
+                     
+               </button>         
+  
+                      <button
+                        type="button"
+                        name="btnRotativos"
+                        class="btn_optionlogin"
+                        @click="ActiveBtnRotativos" 
+                        :class="{ bn_active: activeBtn === 'Rotativos' }"
+                      >
+                        <span class="cta" > Rotativos</span>  <div  class="Novedades" v-if="getTotalRotativos > 0">{{ getTotalRotativos }} </div>
+                      </button>
+        </div>
+      </div>
+             
+             
+             <b-card-text v-if="activeBtn == 'Reemplazos' ">
+                    <div class="card " 
+                     v-bind:class = "(this.novedades.length > 0)?'card-personalizada3':'card-personalizada3-enblanco'" >
+                      <div class="card-header text-left card-header-novedad">
+                        <b>¿Quién realizó el reemplazo?</b>
+                      </div>
+                      <div class="card-body ml-3">
+                        <div class="row">
+                          <div class="col-6 mt-3 mb-4" >
+                            <vue-bootstrap-typeahead
+                              class="typehead typehead-n-border typehead-relative text-buscar"
+                              v-model="buscarNovedad"
+                              :data="listAutocompleteNovedad"
+                              :serializer="item => item.name"
+                              @hit="colaboradorSeleccionado = $event"
+                              placeholder="Aún no has buscado ningún empleado"
+                              style="width: 428px;"
+                              
+                            >
+                              <!-- Append a button -->
+                              <template slot="prepend">
+                                <span class="icon icon-search1"></span>
+                              </template>
+                              
+                            </vue-bootstrap-typeahead>
+                            <!--b-overlay 
+                                :show="loadingAutocomplete" rounded opacity="0.6"
+                                spinner-variant="primary" class="d-inline-block ml-4"
+                              >
+                            </b-overlay-->
+                           
+                             <span v-if="loadingAutocomplete"  role="status" >
+        <img class="spinner-logo mt-2"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+        <span class="sr-only">Loading...</span>
+      </span>  
+
+  
+
+
+                          </div>
+                          <div class="col-12">
+                            <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
+                              <span class="icon-warning text-warning"></span> 
+                              Actualmente <b>{{ msgAlertColaborador }}</b>
+                              tiene un turno registrado en el punto de venta de 
+                              <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>. 
+                              Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
+                            </b-alert>
+                          </div>
+                          <!--div class="col-6 mt-3" v-if="this.novedades.length == 0">
+                              <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                          </div-->
+                        </div>
+                        <div class="ml-4 mt-2 mb-1 mr-1" v-if="this.novedades.length > 0">
+                          <datatable
+                            :columns="datatableNovedad.columns"
+                            :data="this.getNovedades"
+                            class="table table-hover table-borderless rounded-circle"              
+                          >
+                          </datatable>
+                        </div>
+                      </div>
+                      <div class="card-body" style="width:100%; " v-if="this.novedades.length > 0">
+                        <div class="text-left ml-4 text-novedad-descripcion">
+                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                        </div>
+                        <div class="baseline_box ml-4 mr-4" id="baseline_box1">
+                        <!--b-form-group
+                          label="Descripción de la novedad"
+                          label-for="textarea"
+                          class="mb-0 label-textarea"
+                        -->
+                          <textarea
+                            id="textarea"
+                            v-model="descripcion"
+                            class="ml-4 "
+                            width="900px"
+                            placeholder="Descripción de la novedad"
+                            @click="changeborder1(true)"
+                            @blur="changeborder1(false)"
+                            
+                                      ></textarea>
+                           <label  
+                               v-bind:class = "(this.textarea_novedades != '' )?'label-textarea':'label-textarea-content'" 
+                              for="textarea">Descripción de la novedad 
+                          </label>
+
+
+                          
+                        <!--/b-form-group-->
+                             
+                      </div> 
+                      </div> 
+
+                      
+                    </div>
+            </b-card-text>
+
+            <b-card-text v-if="activeBtn == 'Rotativos'">
+                  <div class="card"  v-bind:class = "(this.novedades.length > 0)?'card-personalizada3':'card-personalizada3-enblanco'" >
+                        <div class="card-header text-left card-header-novedad">
+                          <b>¿Quién realizó el turno rotativo?</b>
+                        </div>
+                        <div class="card-body ml-3">
+                          <div class="row">
+                            <div class="mt-3 mb-4 col-6">
+                              <vue-bootstrap-typeahead
+                                class="typehead typehead-n-border typehead-relative text-buscar"
+                                v-model="buscarNovedadRotativo"
+                                :data="listAutocompleteNovedad"
+                                :serializer="item => item.name"
+                                @hit="colaboradorSeleccionadoRotativo = $event"
+                                placeholder="Aún no has buscado ningún empleado"
+                                style="width: 428px;"
+                              >
+                                <!-- Append a button -->
+                                <template slot="prepend">
+                                  <span class="icon icon-search1"></span>
+                                </template>
+                              </vue-bootstrap-typeahead>
+                              <!--b-overlay 
+                                    :show="loadingAutocomplete" rounded opacity="0.6"
+                                    spinner-variant="primary" class="d-inline-block ml-4"
+                                  >
+                                </b-overlay-->
+                                 <span v-if="loadingAutocomplete"  role="status" >
+        <img class="spinner-logo mt-2"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+        <span class="sr-only">Loading...</span>
+      </span>  
+                            </div>
+                            <div class="col-12">
+                              <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
+                                <span class="icon-warning text-warning"></span> 
+                                Actualmente <b>{{ msgAlertColaborador }}</b>
+                                tiene un turno registrado en el punto de venta de 
+                                <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>.  
+                                Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
+                              </b-alert>
+                            </div>
+                            <!--div class="col-6 mt-3" v-if="this.novedades.length == 0">
+                                <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
+                            </div-->
+                          </div>
+                          <div class="ml-4 mt-2 mb-1 mr-1" v-if="this.novedades.length > 0">
+                            <datatable
+                              :columns="datatableNovedad.columns"
+                              :data="this.getRotativos"
+                              class="table table-hover table-borderless rounded-circle"              
+                            >
+                            </datatable>
+                          </div>
+                        </div>
+                        <div class="card-body" style="width:100%;" v-if="this.novedades.length > 0">
+                          <div class="text-left ml-4 text-novedad-descripcion">
+                            <b>¿Tienes algo por contar acerca de esta novedad?</b>
+                          </div>
+                          <!--b-form-group
+                            label="Descripción de la novedad"
+                            label-for="textarea"
+                            class="mb-0 label-textarea"
+                          >
+                            <b-form-textarea
+                              id="textarea"
+                              v-model="descripcion"
+                              class="ml-4 textarea-novedad"
+                            ></b-form-textarea>
+                          </b-form-group-->
+
+                           <div class="baseline_box ml-4 mr-4" id="baseline_box1">
+                        <!--b-form-group
+                          label="Descripción de la novedad"
+                          label-for="textarea"
+                          class="mb-0 label-textarea"
+                        -->
+                          <textarea
+                            id="textarea"
+                            v-model="descripcion"
+                            class="ml-4 "
+                            width="900px"
+                            placeholder="Descripción de la novedad"
+                            @click="changeborder1(true)"
+                            @blur="changeborder1(false)"
+                            
+                                      ></textarea>
+                           <label  
+                               v-bind:class = "(this.textarea_novedades != '' )?'label-textarea':'label-textarea-content'" 
+                              for="textarea">Descripción de la novedad 
+                          </label>
+
+
+                          
+                        <!--/b-form-group-->
+                             
+                      </div> 
+                        </div>
+                      </div>
+                  </b-card-text>
+             
+             
+             
+              
+            <!--b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
                 <b-tab class="text-center" active>
                   <template #title>
                     <div class="tab-title-content">
@@ -188,7 +441,7 @@
                               @hit="colaboradorSeleccionado = $event"
                               placeholder="Aún no has buscado ningún empleado"
                             >
-                              <!-- Append a button -->
+                           
                               <template slot="prepend">
                                 <span class="icon icon-search1"></span>
                               </template>
@@ -213,7 +466,7 @@
                               <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
                           </div>
                         </div>
-                        <div class="table-responsive" v-if="this.novedades.length > 0">
+                        <div class="ml-4 mt-2 mb-1 mr-1" v-if="this.novedades.length > 0">
                           <datatable
                             :columns="datatableNovedad.columns"
                             :data="this.getNovedades"
@@ -222,7 +475,7 @@
                           </datatable>
                         </div>
                       </div>
-                      <div class="card-body" v-if="this.novedades.length > 0">
+                      <div class="card-body" style="width:100%;"  v-if="this.novedades.length > 0">
                         <div class="text-left ml-4 text-novedad-descripcion">
                           <b>¿Tienes algo por contar acerca de esta novedad?</b>
                         </div>
@@ -251,6 +504,7 @@
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
                   </template>
+
                   <b-card-text>
                     <div class="card card-personalizada">
                         <div class="card-header text-left card-header-novedad">
@@ -267,7 +521,7 @@
                                 @hit="colaboradorSeleccionadoRotativo = $event"
                                 placeholder="Aún no has buscado ningún empleado"
                               >
-                                <!-- Append a button -->
+                              
                                 <template slot="prepend">
                                   <span class="icon icon-search1"></span>
                                 </template>
@@ -291,7 +545,7 @@
                                 <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
                             </div>
                           </div>
-                          <div class="table-responsive" v-if="this.novedades.length > 0">
+                          <div class="ml-4 mt-2 mb-1 mr-1" v-if="this.novedades.length > 0">
                             <datatable
                               :columns="datatableNovedad.columns"
                               :data="this.getRotativos"
@@ -300,7 +554,7 @@
                             </datatable>
                           </div>
                         </div>
-                        <div class="card-body" v-if="this.novedades.length > 0">
+                        <div class="card-body" style="width:100%;" v-if="this.novedades.length > 0">
                           <div class="text-left ml-4 text-novedad-descripcion">
                             <b>¿Tienes algo por contar acerca de esta novedad?</b>
                           </div>
@@ -318,36 +572,54 @@
                         </div>
                       </div>
                   </b-card-text>
+
                 </b-tab>
-              </b-tabs>
+              </b-tabs-->
             </div>
 
-            <div class="col-md-12 mt-3 text-center">
-              <b-overlay 
+            <div class="col-md-12 mt-3 " style="display:flex;">
+              <!--b-overlay 
                   :show="loadingConfirmar" rounded opacity="0.6"
                   spinner-variant="primary" class="d-inline-block ml-4"
-                >
-                  <b-button :disabled="loadingConfirmar" variant="success" class="btn-descartar" pill v-on:click="descartar_reporte" size="lg" v-if="id>0">
-                    Descartar cambios <span class="icon icon-cross"></span>
-                  </b-button>
-                  <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="update_reporte" size="lg" v-if="id>0">
-                    Guardar Cambios <span class="icon icon-checkmark"></span>
-                  </b-button>
+               -->
+                  <button :disabled="loadingConfirmar" class="button-danger" style="width:200px; margin-right:20PX;" pill v-on:click="descartar_reporte"  v-if="id>0">
+                      <span class="cta" style="width:80%;" > Descartar cambios  </span> <span class="icon icon-cross" style="margin-left:16px;width:10%;"></span>
+                  </button>
+                  <button :disabled="loadingConfirmar" class="button-primary button-confirmar"  style="border:none;alig-text:right;" pill v-on:click="update_reporte"  v-if="id>0">
+                      <span class="cta" style="width:80%;" > Guardar Cambios </span> <span class="icon icon-checkmark" style="margin-left:16px;width:10%;"></span>
+            
+                  </button>
 
-                  <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="confirmar_reporte" size="lg" v-if="id==null">
-                    Confirmar reporte <span class="icon icon-checkmark"></span>
-                  </b-button>
-              </b-overlay>              
+                  <button :disabled="loadingConfirmar"  class="button-primary button-confirmar"  style="border:none;"  pill v-on:click="confirmar_reporte"  v-if="id==null">
+                   <span class="cta" style="width:80%;" > Confirmar reporte</span> <span class="icon icon-checkmark" style="margin-left:16px;width:10%;"></span>
+                  </button>
+              <!--/b-overlay-->              
             </div>
 
-            <b-modal id="modal-scoped" centered>
+            <!--b-modal class="mymodal"  id="modal-scoped" centered  hide-footer="false"-->
+              <!--b-modal id="modal-scoped"  centered  hide-footer="false" >
               <template>
                 <div class="col-12 text-center">
                   <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
-                  <h3><b>{{modal_title}}</b></h3>
-                  <p>{{modal_msg}}</p>
+                  <h3 class=" mb-12 title-card" style="color: #263238;">{{modal_title}}</h3>
+                  <p class="table-value" style="text-align:center;color: #546E7A;margin-top:12px">{{modal_msg}}</p>
+                 
                 </div>
               </template>
+               <button v-if="!loadingOn" 
+                  v-on:click="sendMsj"
+                  type="button" 
+                  class="button-primary enviar-mensaje">
+                  <span class="cta">Entendido</span>
+                
+                
+                </button>
+                
+              <button v-else-if="loadingOn" class="button-primary enviar-mensaje" role="status" >
+                <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+                <span class="sr-only">Loading...</span>
+              </button>  
+
               
               <template #modal-footer="{ ok }" class="text-center">
                 <div class="col-12 text-center">
@@ -356,7 +628,45 @@
                   </b-button>
                 </div>
               </template>
-            </b-modal>
+            </b-modal-->
+
+<b-modal id="modal-scoped"  centered  hide-footer="false">
+                <div style="position: realtive;
+                display:flex;
+                width:100%;
+                padding-top:20px;
+                padding-bottom:20px;
+                margin-bottom:15px;
+">
+                  <!--svg width="60" height="60" style="margin: auto;" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="60" height="60" fill="white" fill-opacity="0.01"/>
+<path d="M30 55C16.1925 55 5 43.8075 5 30C5 16.1925 16.1925 5 30 5C43.8075 5 55 16.1925 55 30C55 43.8075 43.8075 55 30 55ZM30 50C35.3043 50 40.3914 47.8929 44.1421 44.1421C47.8929 40.3914 50 35.3043 50 30C50 24.6957 47.8929 19.6086 44.1421 15.8579C40.3914 12.1071 35.3043 10 30 10C24.6957 10 19.6086 12.1071 15.8579 15.8579C12.1071 19.6086 10 24.6957 10 30C10 35.3043 12.1071 40.3914 15.8579 44.1421C19.6086 47.8929 24.6957 50 30 50ZM28.2146 39.2929C27.8241 39.6834 27.1909 39.6834 26.8004 39.2929L17.6071 30.0996C17.2166 29.7091 17.2166 29.0759 17.6071 28.6854L19.7279 26.5646C20.1184 26.1741 20.7516 26.1741 21.1421 26.5646L27.5075 32.93L40.9406 19.4945C41.3311 19.104 41.9641 19.1039 42.3547 19.4942L44.4774 21.6154C44.8682 22.0059 44.8683 22.6392 44.4776 23.0299L28.2146 39.2929Z" fill="#0C9E42"/>
+</svg-->
+  <h1 class="display-1" style="margin: auto;width:auto;margin-bottom:15px;"><span v-bind:class="modal_class"></span></h1>
+               
+                </div>
+                 
+                 <h3 class="mt-20 mb-12 title-card" style="color: #263238;">{{modal_title}}</h3>
+              <p class="table-value" style="text-align:center;color: #546E7A;margin-top:12px;margin-bottom:35px;">{{modal_msg}}</p>
+             <div style="width:100%;">   
+             <button v-if="!loadingOn" 
+                  @click="$bvModal.hide('modal-scoped')"
+                  type="button" 
+                  class="button-primary enviar-mensaje"  style="border:none;">
+                  <span class="cta" width="100%">Confirmar</span>
+                
+                
+                </button>
+                
+              <button v-else-if="loadingOn" class="button-primary enviar-mensaje"  style="border:none;" role="status" >
+                <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+                <span class="sr-only">Loading...</span>
+              </button>  
+</div>
+              </b-modal>
+
+
+
           </div>
         <!-- .row -->
         </div>
@@ -388,6 +698,8 @@ export default {
   },
   data() {
     return {
+      textarea_novedades: "",
+      activeBtn:"Reemplazos",
       id: (this.$route.params.id == undefined)? null : this.$route.params.id,
       fecha: (this.$route.params.fecha == undefined)? null : this.$route.params.fecha,
       puntoVentaError: {
@@ -764,6 +1076,24 @@ export default {
       "actSetNovedades",
       "actLoadBodegas"
     ]),
+    changeborder1(change){
+  if(change){
+    document.getElementById("baseline_box1").style.borderColor = "#5D5FEF";
+    this.textarea_novedades="valor";
+  }else{
+    document.getElementById("baseline_box1").style.borderColor = "#78909C";
+    this.textarea_novedades=document.getElementById("textarea").value;
+  } 
+},
+    ActiveBtnReemplazos() {
+      this.activeBtn = "Reemplazos";
+        
+    },
+  
+    ActiveBtnRotativos() {
+      this.activeBtn = "Rotativos";
+        
+    },
 
     cargarBodega(e){
       let bodega = null;
@@ -988,8 +1318,8 @@ export default {
 };
 </script>
 
-<style lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+<style lang="scss" scoped>
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-shift {
   .title-3 {
         font-size: 24px;
@@ -1177,7 +1507,7 @@ export default {
     -webkit-transition: .4s;
     transition: .4s;
   }
-
+/*
   input:checked + .slider {
     background-color: #779B49;
   }
@@ -1190,7 +1520,7 @@ export default {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
-  }
+  }*/
 
   /* Rounded sliders */
   .slider.round {
@@ -1280,9 +1610,12 @@ export default {
     text-align: center;
   }
 
-  .card-header{
+  /*.card-header{
+    
     background-color: none !important;
-  }
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }*/
 
   .chips{
     /* Auto Layout */
@@ -1341,8 +1674,12 @@ export default {
   }
 
   .card-header{
-    background: #EDF9F0;
+    width: 100%;
+    //@errorbackground: #EDF9F0;
     border-bottom: none;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+    background: #ECECFF !important;
   }
 
   .card-header-left{
@@ -1354,31 +1691,130 @@ export default {
     align-self: stretch;
     flex-grow: 0;
     border-bottom: none;
+    
+    widows: 100%;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
   }
 
   .card-header-text{
     /* Header Tablas */
-    font-family: Open Sans;
+    
     font-style: normal;
-
+    //background: #F5F5F5;
     font-size: 16px;
     /* identical to box height */
     /* Alert/Succes */
-    color: #0C9E42;
+    color: #263238 !important;
+    width: 100%;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+
   }
 
   .card-personalizada{
-    flex-direction: column;
-    background: #FFFFFF;
-    /* Neutral / Gray 3 */
-
-    border: 1px solid #DDDDDD;
-    box-sizing: border-box;
-    /* leve */
-    box-shadow: 0px 6px 24px rgb(110 116 134 / 12%);
-    border-radius: 8px;
+  
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+position: static;
+background: #FFFFFF;
+border: 0px solid #ECEFF1 !important;
+box-sizing: border-box;
+box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+border-radius: 12px !important;
+flex: none;
+order: 0;
+flex-grow: 0;
+//margin: 24px 0px;
 
   }
+   .card-personalizada2{
+
+/* employee list / full / master */
+
+
+/* Auto layout */
+
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 0px;
+
+position: static;
+width: 382px;
+height: auto;
+left: calc(50% - 382px/2 + 1px);
+top: calc(50% - 116px/2);
+
+/* content/00 */
+
+background: #FFFFFF;
+/* mid */
+
+box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+border-radius: 8px;
+margin-top: 24px;
+   }
+
+
+.card-personalizada3{
+/* Auto layout */
+
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+
+position: static;
+width: 981px;
+
+  width: auto;
+left: 0px;
+top: 926px;
+
+/* content/00 */
+
+background: #FFFFFF;
+/* content/01 */
+
+border: 1px solid #ECEFF1;
+box-sizing: border-box;
+/* up extra */
+
+box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+border-radius: 12px;
+
+/* Inside auto layout */
+
+
+order: 3;
+flex-grow: 0;
+margin: 32px 0px;
+
+}
+
+
+.card-personalizada3-enblanco{
+  position: static;
+  width: 460px;
+  height: 140px;
+  left: 0px;
+  top: 926px;
+  /* content/00 */
+
+background: #FFFFFF;
+/* content/01 */
+
+border: 1px solid #ECEFF1;
+box-sizing: border-box;
+/* up extra */
+
+box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+border-radius: 12px;
+}
+
   .card-left{
     /* Auto Layout */
     display: flex;
@@ -1388,7 +1824,7 @@ export default {
     /* Neutral / White */
     background: #FFFFFF;
     /* Neutral / Gray 3 */
-    border: 1px solid #DDDDDD;
+    border: 0px solid #DDDDDD;
     box-sizing: border-box;
     /* up extra */
     box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
@@ -1548,17 +1984,48 @@ export default {
   }
 
   .titulo-pagina{
-    /* Subtítulos */
-      font-family: Poppins;
-      font-style: normal;
-      font-weight: 500;
-      font-size: 20px;
-      line-height: 30px;
-      /* identical to box height */
-      /* Primary / 1 */
-      color: #1C3A4E;
-  }
+    font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 700;
+font-size: 26px;
+line-height: 36px;
+/* identical to box height, or 138% */
 
+display: flex;
+align-items: center;
+letter-spacing: -0.02em;
+
+/* content/09 */
+
+color: #263238;
+  }
+.subtitulo-pagina{
+  /* Andino */
+
+position: static;
+width: 70px;
+height: 24px;
+left: 0px;
+top: 44px;
+
+/* h3 */
+
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 21px;
+line-height: 24px;
+/* identical to box height, or 114% */
+
+
+/* content/06 */
+
+color: #546E7A;
+text-transform: lowercase;
+}
+.subtitulo-pagina:first-letter {
+    text-transform: uppercase;
+}
   .card-left-titulo{
     /* Header Tablas */
     font-family: Open Sans;
@@ -1570,31 +2037,46 @@ export default {
     color: #1C3A4E;
   }
 
-  table {
-    //border-collapse: collapse;
+  .table {
+    border-collapse: collapse !important;
     border-radius: 8px !important;
-  }
+    //box-shadow:rgba(0, 0, 0, 0.14);
+    box-shadow : 0px 0px 4px 2px rgba(0, 0, 0, 0.14);
+    
+    //filter: drop-shadow(0px 0px 9px rgba(0, 0, 0, 0.14));
 
+  } 
+
+  
   thead > tr{
       flex-direction: column;
       align-items: flex-start;
       padding: 0px;
       /* Alert / Info Bg */
-      background: #EEF2FA;
+     // background:blue;
       flex: none;
       order: 0;
       align-self: stretch;
       flex-grow: 0;
       margin: 0px 0px;
 
-      /* Body Tablas - Párrafo mediano */
-      font-family: Open Sans;
-      font-style: normal;
-      font-weight: normal;
-      font-size: 14px;
-      line-height: 19px;
-      /* Neutral / Black */
-      color: #000000;
+
+/* table header */
+
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 15px;
+line-height: 20px;
+/* or 133% */
+
+align-items: center;
+
+/* content/06 */
+
+color: #546E7A !important;
+
+
   }
 
   tbody > tr{
@@ -1604,8 +2086,9 @@ export default {
     font-weight: normal;
     font-size: 14px;
     line-height: 19px;
+    border-bottom: 1px solid #ECEFF1;
     /* Neutral / Gray 1 */
-    color: #454545;
+    //color: #454545;
   }
 
   table > input {
@@ -1615,13 +2098,42 @@ export default {
     background: #269887;
   }
 
+  thead th {
+  background-color: #ECEFF1;
+}
+thead th:first-child {
+  border-radius: 8px 0 0 0px;
+}
+thead th:last-child {
+  border-radius: 0 8px 0px 0;
+}
+
+/* remove border from th... */
+/* !important is only required in stack snippet, probably not in your production code */
+
+.table > thead > tr > th {
+  //border: none !important;
+  border-right: #CFD8DC solid 1px;
+}
+.table > tbody > tr > td {
+  //border: none !important;
+  border-right: #CFD8DC solid 1px;
+  border-spacing: 1 !important;
+}
+
+/* remove border from first tbody row... */
+.table > tbody > tr:first-child > td,
+.table > tbody > tr:first-child > th {
+  border-top: none;
+}
+
   .selection-table{
     /* Neutral / Gray blue light */
     background: #F5F5F5;
     border-radius: 8px;
   }
 
-  .custom-control-input:checked ~ .custom-control-label::before {
+  /*.custom-control-input:checked ~ .custom-control-label::before {
       color: #fff;
       border-color: #269887;
       background-color: #269887;
@@ -1631,7 +2143,7 @@ export default {
       color: #fff;
       border-color: #269887;
       background-color: #269887;
-  }
+  }*/
 
   .btn{
     background: #269887;
@@ -1758,27 +2270,41 @@ export default {
       
     }
 
-    .card-header-novedad{
-      /* Header Tablas */
+    /*.card-header-novedad{
+      
       font-family: Open Sans;
       font-style: normal;
       font-weight: 600;
       font-size: 16px;
       line-height: 22px;
-      /* identical to box height */
       color: #2f3d46;
       background: #F5F5F5;
     }
-
+*/
     .text-novedad-descripcion{
       /* Header Tablas */
-      font-family: Open Sans;
-      font-style: normal;
-      font-weight: 600;
-      font-size: 16px;
-      line-height: 22px;
-      /* Neutral / Gray 1 */
-      color: #454545;
+    /* body regular */
+
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 28px;
+/* identical to box height, or 175% */
+
+
+/* content/09 */
+
+color: #263238;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+margin: 4px 0px;
     }
 
     .text-novedad-buscar{
@@ -1798,17 +2324,20 @@ export default {
 .text-buscar{
   background: #FFFFFF;
   /* Neutral / Gray 3 */
-  border: 1px solid #DDDDDD;
-  box-sizing: border-box;
-  border-radius: 8px;
+ border: 1px solid #B0BEC5;
+box-sizing: border-box;
+border-radius: 22px !important;
 
   .input-group-prepend{
     width: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
+   
   }
-
+.input-group {
+  width:50px !important;
+}
   .icon-search1{
     color: #DADADA;        
   }
@@ -1823,10 +2352,12 @@ export default {
     height: 40px;
     border:0px;
     margin-left: -10px;
+    margin-right: 15px;
+    width:300px;
   }
 
   ::placeholder{
-    font-family: Open Sans;
+    //font-family: Open Sans;
     font-style: normal;
     font-weight: normal;
     font-size: 14px;
@@ -1836,10 +2367,12 @@ export default {
 
 .label-textarea{
   margin-top:0px;
+
+  //width:100%;
 }
 
 .label-textarea label{
-  width: 150px;
+  width: 100%;
   position: relative;
   top: 20px; left: 30px;
   margin-top: 0px;
@@ -1881,18 +2414,22 @@ export default {
 }
 
 .reloj-letras{
-  position: absolute;
-  top: 31%;
-  left: 10%;
+ padding: 0px;
 
-  /* Subtítulos */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 30px;
-  /* Neutral / White */
-  color: #FFFFFF;
+position: static !important;
+width: 382px;
+height: 48px;
+left: calc(50% - 382px/2) !important;
+top: calc(50% - 48px/2) !important;
+
+/* highlight/info/background */
+
+background: #E6F7FF;
+/* highlight/info/medium */
+
+border: 1px solid #0075FF;
+box-sizing: border-box;
+border-radius: 4px;
 }
 
 .contenedor-quitar{
@@ -1951,8 +2488,199 @@ export default {
   border:0px;
 }
   
+.buscar-empleado{
+  /* Auto layout */
 
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 8px 12px;
 
-  
+position: static;
+width: 428px;
+height: 44px;
+left: calc(50% - 428px/2);
+top: calc(50% - 44px/2);
+
+/* content/00 */
+
+background: #FFFFFF;
+/* content/03 */
+
+border: 1px solid #B0BEC5;
+box-sizing: border-box;
+border-radius: 22px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 1;
+margin: 0px 0px;
 }
+.buscar-empleado .form-control{
+border:0px !important;
+    font-family: Ubuntu !important;
+    font-style: normal  !important;
+    font-weight: normal   !important;
+    font-size: 16px !important;
+    line-height: 28px  !important;
+
+}
+.custom-control-input:checked ~ .custom-control-label::before {
+    content:"";
+    color: #fff;
+    //border-color: red !important;
+    background-color: blue !important;
+ }  
+
+.button-confirmar{
+position: static;
+width: 221px;
+height: 40px;
+left: 10px;
+top: 32px;
+padding: 8px 8px 8px 16px;
+/* CTA/03 */
+
+background: #5D5FEF;
+border-radius: 8px;
+
+}
+
+  .content-toggle{
+      /* _tab variants / horizontal */
+
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+
+border:none;
+box-sizing: border-box;
+
+
+position: static;
+width: 376px;
+height: 56px;
+left: 28px;
+top: 228px;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 30px 0px;
+.toggle-search{
+        /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 8px;
+
+position: static;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* CTA/00 */
+
+background: #ECECFF;
+/* CTA/01 */
+
+border: 1px solid #C9CAFF;
+box-sizing: border-box;
+border-radius: 48px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px 0px;
+    }
+    }
+
+.Novedades{
+/* Auto layout */
+
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 2px;
+
+position: static;
+width: 16px;
+height: 16px;
+left: 128px;
+top: 12px;
+
+/* highlight/info/medium */
+
+background: #0075FF;
+border-radius: 100px;
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 10px;
+line-height: 11px;
+/* identical to box height */
+
+display: flex;
+align-items: center;
+text-align: center;
+color: #FFFFFF;
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 0px 8px;
+}    
+
+}
+
+input[type=checkbox]:checked + label:before {
+     content: "" !important; ;
+    background: #5D5FEF !important ;
+}
+
+
+.text-buscar{
+  background: #FFFFFF;
+  /* Neutral / Gray 3 */
+  border: 1px solid #DDDDDD;
+  box-sizing: border-box;
+  border-radius: 8px;
+
+  .input-group-prepend{
+    width: 40px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin:5px !important;
+  }
+.input-group {
+  width:50px !important;
+}
+  .icon-search1{
+    color: #DADADA;        
+  }
+
+  .icon-search1::before{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: center;
+  }
+ 
+  }
 </style>

@@ -6,39 +6,105 @@
       <HeadingUser />
       <div class="page-history-detail py-3">
         <div class="content-loader" v-if="loadingH">
-          <div id="loader"></div>
+          <!--div id="loader"></div-->
+           <div id="loader2"></div>
+          <div class="cssload-dots">
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+</div>
+          <!--div id="loader2"></div-->
         </div>
         <div class="container">
           <div class="row">
             <div class="col-md-12">
-              <p class="title-4 mb-4 ml-4">
-                <b class="mr-4">Detalle de tu reporte</b>   
-                <span class="span-reloj pr-4 mr-4 ml-4"><span class="icon icon-check-calendar ml-4"></span>{{ this.$moment(this.fecha).format("LL") }}</span>
-                <span class="span-icon-pendiente ml-4 pl-2 pr-2" v-if="(this.turno == null)? false: (this.turno.status == 1)? true:false">
+              <div style="display:flex;">
+                <label class="mr-2 breadcrumb-link"><a href="../../">Historial de reportes</a></label>
+                <label class="breadcrumb-nolink"> > 
+                Detalle de tu reporte</label>   
+
+
+              </div>
+            </div>
+          </div>
+                  <!--img class="img-fluid" alt="Responsive image" src="@/assets/images/tipshift/desktop.png" /-->
+                  <div class="row">
+            <div class="col-md-12">
+
+           
+
+              <div style="display:flex;">
+               <div >
+
+            
+                   <div class="ml-0" style="position:realtive;top:-1px;">
+                      <h2>Detalle de tu reporte</h2>
+                  
+                      <h3>Bodega</h3>
+               </div>
+              </div>
+
+
+                  <div class="reloj-letras pl-2 mt-2" style="display:flex;flex-direction:row;">
+                   <div>
+                    <!--span class="icon icon-clock" ></span-->
+                    <img alt="Calendar" src="@/assets/images/icons/calendar.svg" />
+                   </div> 
+                   <br>
+                   <div class="ml-3" style="position:realtive;top:-1px;">
+                      <span class="tbl_header" style="font-weight: bold;color:#color: #546E7A;">Fecha de reporte</span><br>
+                      <span class="label-regular " style="color: #546E7A;"> {{ this.$moment(this.fecha).format("LL") }}</span>
+                    </div>
+                  </div>
+
+                
+                   
+                  <div class="box-pendiente pl-2  mt-2" style="display:flex;flex-direction:row;"  v-if="(this.turno == null)? false: (this.turno.status == 1)? true:false">
+                    
+                   <div class="ml-3" style="position:realtive;top:-1px;">
+                      <span class="tbl_header" style="font-weight: bold;color:#color: #546E7A;">Estado de la novedad</span><br>
+                    <img class="leftImg1" src="@/assets/images/icons/pendiente.svg">
+                      </div>
+                  </div>
+
+                  <div class="box-cerrado pl-2  mt-2" style="display:flex;flex-direction:row;" v-if="(this.turno == null)? false: (this.turno.status == 2)? true:false">
+                    
+                   <div class="ml-3" style="position:realtive;top:-1px;">
+                      <span class="tbl_header" style="font-weight: bold;color:#color: #546E7A;">Estado de la novedad</span><br>
+                    <img class="leftImg1" src="@/assets/images/icons/cerrado.svg">
+                      </div>
+                  </div>
+
+                
+
+                <!--span class="span-reloj pr-4 mr-4 ml-4"><span class="icon icon-check-calendar ml-4"></span>{{ this.$moment(this.fecha).format("LL") }}</span-->
+                <!--span class="span-icon-pendiente ml-4 pl-2 pr-2" v-if="(this.turno == null)? false: (this.turno.status == 1)? true:false">
                   <span class="icon icon-circle-clock"> </span> Pendiente
                 </span>
                 <span class="span-icon-cerrado ml-4 pl-2 pr-2" v-if="(this.turno == null)? false: (this.turno.status == 2)? true:false">
                   <span class="icon icon-lock"> </span> Cerrado
-                </span>
-              </p>
+                </span-->
+            </div>
             </div>
           </div>
-          <div class="row">
+          <div class="row" >
             <div class="col-8">
               <!--<div class="alert alert-dark alert-sm alert-info-custom" role="alert">
                 <h5><span class="icon icon-info text-primary mr-2"></span> Recuerda que tienes máximo 3 días hábiles para realizar la modificación de tu reporte.</h5>
               </div>-->
-              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.msgDiasHabiles">
-                <h5><span class="icon icon-info text-primary mr-2"></span> 
+              <div class="alert alert-dark alert-sm alert-info-custom info-alert" role="alert" v-if="this.msgDiasHabiles">
+                <h5><span class="icon icon-info text-primary mr-2" style="margin:8px;margin-roght:36px;"></span> 
                 {{ (this.msgDiasHabiles > 0)? 
                 "Recuerda que tienes máximo "+this.msgDiasHabiles+" días hábiles para realizar la modificación de tu reporte." : 
                 "El tiempo para la modificación de tu reporte ha finalizado." 
                 }} 
                 </h5>
               </div>
-              <div class="card mb-4 card-personalizada">
+              <div class="card mt-4 mb-4 card-personalizada">
                 <div class="card-header text-left card-header-left">
-                  <span class="card-left-titulo">Reporte de turnos</span>
+                  <h3>Reporte de turnos</h3>
                 </div>
                 <div class="card-body">
                   <div class="ml-4 mt-2 mb-1 mr-1">
@@ -54,21 +120,52 @@
             </div>
 
             <div class="col-4">
-              <div class="col-12 mb-4" style="padding-left: 0px;">
-                <b-button pill v-on:click="ver_historial" class="text-center text-ver-historial mt-2" variant="light" style="border:none; background:none;">
-                  Ver historial de modificaciones en el reporte <span class="icon icon-eye1 ml-2 mt-1"></span>
-                </b-button>
-              </div>
+            
               <div class="col-12 mb-4" style="padding-left: 0px;">
                 <ProfitsMonth />
               </div>
+                <div class="col-12 mb-4" style="padding-left: 0px;" >
+                <button pill v-on:click="ver_historial" class="text-center samll-flat mt-2" variant="light" style="border:none;width:100%;">
+                  Ver historial de modificaciones<span class="icon icon-eye1 ml-2 mt-1"></span>
+                </button>
+              </div>
             </div>
           </div>
-
+<br>
           <div class="row">
             <div class="col-md-12">
-              <h4> Novedades reportadas:</h4>
-              <b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
+              <h3> Novedades reportadas:</h3>
+
+     <div class="content-toggle">
+                <div class="toggle-search">
+
+          <button
+                        type="button"
+                        name="btn_Reemplazos"
+                        class="btn_optionlogin"
+                        @click="ActiveBtnReemplazos"
+                        :class="{ bn_active: activeBtn === 'Reemplazos' }"
+                      >
+
+                      <span class="cta ml-3" > Reemplazos</span>  <div  class="Novedades" v-if="getTotalNovedades > 0" >{{ getTotalNovedades }} </div>
+                     
+               </button>         
+  
+                      <button
+                        type="button"
+                        name="btnRotativos"
+                        class="btn_optionlogin"
+                        @click="ActiveBtnRotativos" 
+                        :class="{ bn_active: activeBtn === 'Rotativos' }"
+                      >
+                        <span class="cta" > Rotativos</span>  <div  class="Novedades" v-if="getTotalRotativos > 0">{{ getTotalRotativos }} </div>
+                      </button>
+        </div>
+      </div>
+
+
+
+              <!--b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
                 <b-tab class="text-center" active>
                   <template #title>
                     <div class="tab-title-content">
@@ -78,42 +175,68 @@
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
-                  </template>
-                  <b-card-text>
+                  </template-->
+                  <b-card-text v-if="activeBtn == 'Reemplazos' ">
                     <div class="card card-personalizada">
                       <div class="card-header text-left card-header-novedad">
                         <b>Persona que realiza el reemplazo</b>
                       </div>
                       <div class="card-body ml-3">
-                        <div class="table-responsive">
+                        <!--div class="table-responsive"-->
                           <datatable
                             :columns="datatableNovedad.columns"
                             :data="getNovedades"
-                            class="table table-hover table-borderless rounded-circle"              
+                            class="table table-hover table-borderless"              
                           >
                           </datatable>
-                        </div>
+                        <!--/div-->
                       </div>
-                      <div class="card-body">
+                      <div class="card-body" style="width:100%;">
                         <div class="text-left ml-4 text-novedad-descripcion">
                           <b>¿Tienes algo por contar acerca de esta novedad?</b>
                         </div>
-                        <b-form-group
+                        <!--b-form-group
                           label="Descripción de la novedad"
                           label-for="textarea"
                           class="mb-0 label-textarea"
-                        >
-                          <b-form-textarea
+                        -->
+                          <!--b-form-textarea
                             id="textarea"
                             v-model="descripcion"
                             class="ml-4 textarea-novedad"
                             readonly
-                          ></b-form-textarea>
-                        </b-form-group>
+                          ></b-form-textarea-->
+                        <!--/b-form-group-->
+                           <div class="baseline_box ml-4 mr-4" id="baseline_box1">
+                        <!--b-form-group
+                          label="Descripción de la novedad"
+                          label-for="textarea"
+                          class="mb-0 label-textarea"
+                        -->
+                          <textarea
+                            id="textarea"
+                            v-model="descripcion"
+                            class="ml-4 "
+                            width="900px"
+                            placeholder="Descripción de la novedad"
+                            @click="changeborder1(true)"
+                            @blur="changeborder1(false)"
+                            
+                                      ></textarea>
+                           <label  
+                               v-bind:class = "(this.textarea_novedades != '' )?'label-textarea':'label-textarea-content'" 
+                              for="textarea">Descripción de la novedad 
+                          </label>
+
+
+                          
+                        <!--/b-form-group-->
+                             
+                      </div> 
                       </div>
                     </div>
                   </b-card-text>
-                </b-tab>
+                <!--/b-tab>
                 <b-tab>
                   <template #title>
                     <div class="tab-title-content">
@@ -123,27 +246,27 @@
                       </ul> 
                       <span class="icon icon-ctrl-r tab-title-r"></span>
                     </div>                    
-                  </template>
-                  <b-card-text>
+                  </template-->
+                  <b-card-text v-if="activeBtn == 'Rotativos'">
                     <div class="card card-personalizada">
                       <div class="card-header text-left card-header-novedad">
                         <b>Persona que realiza el reemplazo</b>
                       </div>
-                      <div class="card-body ml-3">
-                        <div class="table-responsive">
+                      <div class="card-body ml-3"  style="width:100%;">
+                        <!--div class="table-responsive"-->
                           <datatable
                             :columns="datatableNovedad.columns"
                             :data="getRotativos"
-                            class="table table-hover table-borderless rounded-circle"              
+                            class="table table-hover table-borderless "              
                           >
                           </datatable>
-                        </div>
+                        <!--/div-->
                       </div>
                       <div class="card-body">
                         <div class="text-left ml-4 text-novedad-descripcion">
                           <b>¿Tienes algo por contar acerca de esta novedad?</b>
                         </div>
-                        <b-form-group
+                        <!--b-form-group
                           label="Descripción de la novedad"
                           label-for="textarea"
                           class="mb-0 label-textarea"
@@ -154,19 +277,39 @@
                             class="ml-4 textarea-novedad"
                             readonly
                           ></b-form-textarea>
-                        </b-form-group>
+                        </b-form-group-->
+                         <div class="baseline_box ml-4 mr-4" id="baseline_box1">
+                         <textarea
+                            id="textarea"
+                            v-model="descripcion"
+                            class="ml-4 "
+                            width="900px"
+                            placeholder="Descripción de la novedad"
+                            @click="changeborder1(true)"
+                            @blur="changeborder1(false)"
+                            
+                                      ></textarea>
+                           <label  
+                               v-bind:class = "(this.textarea_novedades != '' )?'label-textarea':'label-textarea-content'" 
+                              for="textarea">Descripción de la novedad 
+                          </label>
+                       </div>
                       </div>
                     </div>
                   </b-card-text>
-                </b-tab>
-              </b-tabs>
+                <!--/b-tab>
+              </b-tabs-->
             </div>
 
             <div class="col-md-12 mt-3 text-center">
-                <b-button variant="success" pill v-on:click="editar_reporte" size="lg">
+                <!--b-button variant="success" pill v-on:click="editar_reporte" size="lg">
                   Editar reporte
                   <span class="icon icon-checkmark"></span>
-                </b-button>
+                </b-button-->
+
+                   <button  class="button-primary button-confirmar"  style="border:none; width:200px;"  pill v-on:click="editar_reporte"  >
+                   <span class="cta" style="width:80%;" > Editar reporte</span><img class="leftImg1" src="@/assets/images/icons/icon_edit.svg">
+                  </button>
               </div>
           </div>
         <!-- .row -->
@@ -185,7 +328,7 @@
             <datatable
               :columns="datatableHistorial.columns"
               :data="this.historial"
-              class="table table-hover table-borderless rounded-circle"
+              class="table table-hover table-borderless"
               v-if="historial.length > 0"
             >
             </datatable>
@@ -221,6 +364,7 @@ export default {
   },
   data() {
     return {
+      activeBtn:"Reemplazos",
       id: this.$route.params.id,
       fecha: this.$route.params.fecha,
       pdv: this.$route.params.pdv,
@@ -499,6 +643,17 @@ export default {
       "actGetPropinasGeneral", "actSetComponentePropinas"
     ]),
 
+   ActiveBtnReemplazos() {
+      this.activeBtn = "Reemplazos";
+        
+    },
+  
+    ActiveBtnRotativos() {
+      this.activeBtn = "Rotativos";
+        
+    },
+
+
     editar_reporte(){
       this.$router.push({ path:'/tipshiftReport/'+this.id+'/'+this.fecha})
     },
@@ -523,7 +678,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-history-detail {
   .table tbody tr td {
@@ -892,9 +1047,14 @@ export default {
     color: #DA1414;
   }
 
+  
   .card-header{
-    background: #EDF9F0;
+    width: 100%;
+    //@errorbackground: #EDF9F0;
     border-bottom: none;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+    background: #ECECFF !important;
   }
 
   .card-header-left{
@@ -906,29 +1066,62 @@ export default {
     align-self: stretch;
     flex-grow: 0;
     border-bottom: none;
+    
+    widows: 100%;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
   }
 
   .card-header-text{
     /* Header Tablas */
-    font-family: Open Sans;
+    
     font-style: normal;
-
+    //background: #F5F5F5;
     font-size: 16px;
     /* identical to box height */
     /* Alert/Succes */
-    color: #0C9E42;
+    color: #263238 !important;
+    width: 100%;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+
   }
 
-  .card-personalizada{
-    flex-direction: column;
-    background: #FFFFFF;
-    /* Neutral / Gray 3 */
+ /* .card-header-left{
+   
+    background: #F5F5F5;
+ 
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    border-bottom: none;
+  }*/
 
-    border: 1px solid #DDDDDD;
+  
+
+  .card-personalizada{
+    /*flex-direction: column;
+    background: #FFFFFF;
+   border: 1px solid #DDDDDD;
     box-sizing: border-box;
-    /* leve */
     box-shadow: 0px 6px 24px rgb(110 116 134 / 12%);
-    border-radius: 8px;
+    border-radius: 8px;*/
+
+      
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+position: static;
+background: #FFFFFF;
+border: 0px solid #ECEFF1 !important;
+box-sizing: border-box;
+box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+border-radius: 12px !important;
+flex: none;
+order: 0;
+flex-grow: 0;
 
   }
   .card-left{
@@ -1219,27 +1412,50 @@ export default {
       
     }
 
-    .card-header-novedad{
-      /* Header Tablas */
+  /*  .card-header-novedad{
       font-family: Open Sans;
       font-style: normal;
       font-weight: 600;
       font-size: 16px;
       line-height: 22px;
-      /* identical to box height */
       color: #2f3d46;
       background: #F5F5F5;
-    }
+    }*/
 
-    .text-novedad-descripcion{
-      /* Header Tablas */
+   /* .text-novedad-descripcion{
+      
       font-family: Open Sans;
       font-style: normal;
       font-weight: 600;
       font-size: 16px;
       line-height: 22px;
-      /* Neutral / Gray 1 */
+      
       color: #454545;
+    }*/
+        .text-novedad-descripcion{
+      /* Header Tablas */
+    /* body regular */
+
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 28px;
+/* identical to box height, or 175% */
+
+
+/* content/09 */
+
+color: #263238;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+align-self: stretch;
+flex-grow: 0;
+margin: 4px 0px;
     }
 
     .text-novedad-buscar{
@@ -1342,18 +1558,78 @@ export default {
 }
 
 .reloj-letras{
-  position: absolute;
-  top: 31%;
-  left: 8%;
+ padding: 0px;
+margin-left:20px;
+position: relative !important;
+width: 184px;
+height: 52px;
+//left: calc(50% - 382px/2) !important;
+//top: calc(50% - 48px/2) !important;
 
-  /* Subtítulos */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 30px;
-  /* Neutral / White */
-  color: #FFFFFF;
+/* highlight/info/background */
+
+background: #E6F7FF;
+/* highlight/info/medium */
+
+border: 1px solid #0075FF;
+box-sizing: border-box;
+border-radius: 4px;
+}
+
+.info-alert{
+ padding: 0px;
+//margin-left:20px;
+margin-top:20px;
+width: auto;
+height: 64px;
+position: relative !important;
+background: #E6F7FF !important;
+border: 1px solid #0075FF;
+box-sizing: border-box;
+border-radius: 4px;
+span{
+  
+width: 595px;
+height: 56px;
+
+/* body regular */
+
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 28px;
+/* or 175% */
+
+
+/* content/09 */
+
+color: #263238;
+}
+}
+
+
+.box-pendiente{
+padding: 0px;
+margin-left:20px;
+position: relative !important;
+width: 184px;
+height: 52px;
+background: #FFFBE6;
+/* highlight/alert/dark */
+border: 1px solid #E66401;
+border-radius: 4px;
+}
+.box-cerrado{
+padding: 0px;
+margin-left:20px;
+position: relative !important;
+width: 184px;
+height: 52px;
+background: #F6FFED;
+/* highlight/alert/dark */
+border: 1px solid #00761A;
+border-radius: 4px;
 }
 
 .contenedor-quitar{
@@ -1403,13 +1679,8 @@ export default {
 
 .text-ver-historial{
   /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  /* Primary / 3 */
-  color: #269887;
+  
+  color: #5D5FEF;
 }
 
 .text-ver-historial:hover{
@@ -1460,4 +1731,105 @@ export default {
     box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
     border-radius: 16px !important;
   }
+
+   .content-toggle{
+      /* _tab variants / horizontal */
+
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+
+border:none;
+box-sizing: border-box;
+
+
+position: static;
+width: 376px;
+height: 56px;
+left: 28px;
+top: 228px;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 30px 0px;
+
+
+.Novedades{
+/* Auto layout */
+
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 2px;
+
+position: static;
+width: 16px;
+height: 16px;
+left: 128px;
+top: 12px;
+
+/* highlight/info/medium */
+
+background: #0075FF;
+border-radius: 100px;
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 10px;
+line-height: 11px;
+/* identical to box height */
+
+display: flex;
+align-items: center;
+text-align: center;
+color: #FFFFFF;
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 0px 8px;
+}    
+.toggle-search{
+        /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 8px;
+
+position: static;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* CTA/00 */
+
+background: #ECECFF;
+/* CTA/01 */
+
+border: 1px solid #C9CAFF;
+box-sizing: border-box;
+border-radius: 48px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px 0px;
+    }
+    }
+ 
+
 </style>

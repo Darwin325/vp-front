@@ -1098,7 +1098,7 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .btn-reporte {
   color: white;
   background-color: transparent;
