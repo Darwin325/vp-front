@@ -4,10 +4,7 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <b-overlay :show="getLoading">
-        <div class="page-tips-shift py-3">
-          <!--<div class="content-loader" v-if="getLoading">
-            <div id="loader"></div>
-          </div>-->
+          <div class="page-tips-shift py-3"></div>
           <div class="container">
             <p class="mb-4 ml-4" v-if="id==null">
               <span class="titulo-pagina">Gestiona aquí tu reporte de turnos
@@ -87,16 +84,13 @@
                 </div>
               </div>
 
-          </div>
+            </div>
           
-          <div class="row">
+            <div class="row">
             <div class="col-md-12" v-if="checkedNovedad">
               <h3> Selecciona el tipo de novedad a reportar:</h3>
-             
-
           <div class="content-toggle">
                 <div class="toggle-search">
-
           <button
                         type="button"
                         name="btn_Reemplazos"
@@ -615,299 +609,12 @@
 
 
 
-          </div>
-        <!-- .layout-content -->
-        </div>
-        <div class="container">
-          <p class="mb-4 ml-4" v-if="id==null">
-            <span class="titulo-pagina">Gestiona aquí tu reporte de turnos
-              <h1>{{ this.puntoVenta != null ? this.puntoVenta.name: this.nombreBodega }}</h1>
-            </span>
-          </p>
-          <div class="titutlo-editar" v-if="id>0">
-              <b-button pill class="text-center ver-historial mt-2" variant="light" style="border:none; background:none;">
-                <span class="icon icon-arrow-left2 ml-2 mt-1"></span> Ver historial
-              </b-button>
-              <p class="mb-4 ml-4">
-                <span class="titulo-pagina">Editar Reporte
-                  <h1>{{ this.puntoVenta != null ? this.puntoVenta.name:'' }}</h1>
-                </span>
-              </p>
-          </div>
-          <div class="row">
-            <div class="col-md-8">
-              <div class="card mb-4 card-personalizada">
-                <div class="card-header card-header-left">
-                  <span class="card-left-titulo">Reporte de turnos</span>
-                </div>
-                <div class="card-body">
-                  <!-- Managger -->
-                  <div class="col-6" v-if="user.core_role_id == 12">
-                    <div class="input-group text-buscar mt-4 mb-4">
-                      <div class="input-group-prepend">
-                        <span class="icon icon-search1"></span>
-                      </div>
-                    </div>
-                    <!-- Supervisor -->
-                    <div class="col-6" v-if="user.core_role_code == 'supervisor-bodegas'">
-                      <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
-                        <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
-                      </b-form-select>
-                    </div>
-                    <div class="ml-4 mt-2 mb-1 mr-1">
-                      <datatable
-                        :columns="datatableDP.columns"
-                        :data="this.filteredTipshift"
-                        class="table table-hover table-borderless rounded-circle"
-                      >
-                        <template scope="{ row, columns }">
-                          <tr :class="[(row.selected)?'selection-table':'']">
-                              <template>
-                                  <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
-                              </template>
-                          </tr>
-                        </template>
-                      </datatable>
-                    </div>
-                  </div>
-                  <!-- Supervisor -->
-                  <div class="col-6" v-if="user.core_role_id == 16">
-                    <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="bodegas" value-field="id" text-field="name" @change="cargarBodega($event)"> 
-                      <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
-                    </b-form-select>
-                  </div>
-                  <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatableDP.columns"
-                      :data="this.filteredTipshift"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
-                      <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']" v-on:click="seleccionarRow(row,!row.selected)">
-                            <template>
-                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
-                            </template>
-                        </tr>
-                      </template>
-                    </datatable>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-md-4">
-                <div class="row">
-                  <div class="col-12 mb-4">
-                    <div class="card card-personalizada">
-                      <div class="card-header">
-                        <div class="row pb-0">
-                          <div class="col-2 icono-calendar mt-2 mb-0">
-                            <span class="icon-calendar text-info"></span>
-                          </div>
-                          <div class="col-10 mt-4">
-                            <div class="titulo-reloj">Fecha del reporte:</div>
-                            <div class="content-reloj"><b>{{ this.$moment(lastDateTipshiftReport).format("LL")  }}</b></div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- user Manager --->
-                <div class="card card-personalizada" v-if="user.core_role_code == 'manager'">
-                  <div class="card-header">
-                    <b class="card-header-text">Empleados seleccionados</b>
-                  </div>
-                  <div class="card-body">
-                    <h5 class="card-title" v-if="this.algunSeleccionado">
-                      <em class="ml-3">Aún no has seleccionado ningún empleado.</em>
-                    </h5>
-                    <div class="col-md-12" style="padding: 0;">
-                      <ul class="text-left list-group list-group-flush">
-                        <div v-for="row in tipshift" :key="row.id">
-                          <li v-if="row.selected" class="text-left">
-                            <div class="badge">
-                                <div class="btn-group">
-                                    <span v-on:click="seleccionarRow(row,false)" class="chips">
-                                      <span class="icon icon-cross iconClose mr-1"></span>
-                                      <span class="textClose ml-1">Quitar</span>
-                                    </span>
-                                    <h6 class="card-text-name" v-b-tooltip.hover v-bind:title="row.nombre">{{ row.nombre | capitalize }}</h6>
-                                    <h6 class="card-text-cargo" v-b-tooltip.hover v-bind:title="row.cargo"> | {{ row.cargo | capitalize }}</h6>
-                                </div>
-                            </div>
-                          </li>
-                        </div>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- user Supervisor -->
-              <div class="card card-personalizada" v-if="user.core_role_id == 16">
-                <div class="card-header">
-                  <b class="card-header-text">Puntos de venta</b>
-                </div>
-                <div class="card-body">
-                  <div class="col-md-12" style="padding: 0;">
-                    <ul class="text-left list-group list-group-flush">
-                      <div v-for="bodega in bodegas" :key="bodega.id">
-                        <li class="text-left">
-                          <div class="badge ancho-completo">
-                              <div class="btn-group ancho-completo">
-                                  <h6 class="card-text-name-bodega" v-b-tooltip.hover v-bind:title="bodega.name">{{ bodega.name | capitalize }}</h6>
-                                  <span class="chips-bodega-proceso" v-if="bodegaSelected == bodega.id">
-                                    <span class="icon icon-spinner9 iconProceso mr-1"></span>
-                                    <span class="ml-1 text-proceso"> En proceso</span>
-                                  </span>
-                                  <span class="chips-bodega-pendiente" v-if="bodegaSelected != bodega.id">
-                                    <span class="icon icon-circle-clock iconPendiente mr-1"></span>
-                                    <span class="ml-1 text-pendiente"> Pendiente</span>
-                                  </span>
-                              </div>
-                          </div>
-                        </li>
-                      </div>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
             </div>
-            
-            <div class="row">
-              <div class="col-md-12" v-if="checkedNovedad">
-                <h4> Seleccionar tipo de nómina a reportar:</h4>
-                <b-tabs pills card vertical class="tabs-novedades" nav-wrapper-class="w-25">
-                  <b-tab class="text-center" active>
-                    <template #title>
-                      <div class="tab-title-content">
-                        <ul class="tab-title-muted-ul">
-                          <li>Reemplazos</li>
-                          <li class="tab-title-muted" v-if="getTotalNovedades > 0">{{ getTotalNovedades }} novedades</li>
-                        </ul> 
-                        <span class="icon icon-ctrl-r tab-title-r"></span>
-                      </div>                    
-                    </template>
-                    <b-card-text>
-                      <div class="card card-personalizada">
-                        <div class="card-header text-left card-header-novedad">
-                          <b>¿Quién realizó el reemplazo?</b>
-                        </div>
-                        <div class="card-body ml-3">
-                          <div class="row">
-                            <div class="mt-3 mb-4 col-6">
-                              <vue-bootstrap-typeahead
-                                class="typehead typehead-n-border typehead-relative text-buscar"
-                                v-model="buscarNovedad"
-                                :data="listAutocompleteNovedad"
-                                :serializer="item => item.name"
-                                @hit="colaboradorSeleccionado = $event"
-                                placeholder="Aún no has buscado ningún empleado"
-                              >
-                                <!-- Append a button -->
-                                <template slot="prepend">
-                                  <span class="icon icon-search1"></span>
-                                </template>
-                                
-                              </vue-bootstrap-typeahead>
-                              <b-overlay 
-                                  :show="loadingAutocomplete" rounded opacity="0.6"
-                                  spinner-variant="primary" class="d-inline-block ml-4"
-                                >
-                              </b-overlay>
-                            </div>
-                            <div class="col-12">
-                              <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
-                                <span class="icon-warning text-warning"></span> 
-                                Actualmente <b>{{ msgAlertColaborador }}</b>
-                                tiene un turno registrado en el punto de venta de 
-                                <b>{{ this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'' }}</b>. 
-                                Si crees que se requiere corrección, ponte en contacto con el Manager encargado.
-                              </b-alert>
-                            </div>
-                            <div class="col-6 mt-3" v-if="this.novedades.length == 0">
-                                <p class="text-novedad-buscar mt-3">Aún no has seleccionado ningún empleado.</p>
-                            </div>
-                          </div>
-                          <div class="table-responsive" v-if="this.novedades.length > 0">
-                            <datatable
-                              :columns="datatableNovedad.columns"
-                              :data="this.getNovedades"
-                              class="table table-hover table-borderless rounded-circle"              
-                            >
-                            </datatable>
-                          </div>
-                        </div>
-                        <div class="card-body" v-if="this.novedades.length > 0">
-                          <div class="text-left ml-4 text-novedad-descripcion">
-                            <b>¿Tienes algo por contar acerca de esta novedad?</b>
-                          </div>
-                          <b-form-group
-                            label="Descripción de la novedad"
-                            label-for="textarea"
-                            class="mb-0 label-textarea"
-                          >
-                            <b-form-textarea
-                              id="textarea"
-                              v-model="descripcion"
-                              class="ml-4 textarea-novedad"
-                            ></b-form-textarea>
-                          </b-form-group>
-                        </div>
-                      </div>
-                      <div class="card-body" v-if="this.novedades.length > 0">
-                        <div class="text-left ml-4 text-novedad-descripcion">
-                          <b>¿Tienes algo por contar acerca de esta novedad?</b>
-                        </div>
-                    </b-card-text>
-                  </b-tab>
-                </b-tabs>
-              </div>
-
-              <div class="col-md-12 mt-3 text-center">
-                <b-overlay 
-                    :show="loadingConfirmar" rounded opacity="0.6"
-                    spinner-variant="primary" class="d-inline-block ml-4"
-                  >
-                    <b-button :disabled="loadingConfirmar" variant="success" class="btn-descartar" pill v-on:click="descartar_reporte" size="lg" v-if="id>0">
-                      Descartar cambios <span class="icon icon-cross"></span>
-                    </b-button>
-                    <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="update_reporte" size="lg" v-if="id>0">
-                      Guardar Cambios <span class="icon icon-checkmark"></span>
-                    </b-button>
-
-                    <b-button :disabled="loadingConfirmar" variant="success" pill v-on:click="confirmar_reporte" size="lg" v-if="id==null">
-                      Confirmar reporte <span class="icon icon-checkmark"></span>
-                    </b-button>
-                </b-overlay>              
-              </div>
-
-              <b-modal id="modal-scoped" centered>
-                <template>
-                  <div class="col-12 text-center">
-                    <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
-                    <h3><b>{{modal_title}}</b></h3>
-                    <p>{{modal_msg}}</p>
-                  </div>
-                </template>
-                
-                <template #modal-footer="{ ok }" class="text-center">
-                  <div class="col-12 text-center">
-                    <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
-                      Entendido
-                    </b-button>
-                  </div>
-                </template>
-              </b-modal>
-            </div>
-          <!-- .row -->
-          </div>
         <!-- .layout-content -->
-        </div>
+          </div>
       </b-overlay>
     </div>
-  </div>  
+  </div>
   <!-- #page-request -->
 </template>
 
@@ -928,46 +635,49 @@ export default {
   name: "tipshiftReport",
   components: {
     MainBarMenuV2,
-    HeadingUser
+    HeadingUser,
   },
   data() {
     return {
       textarea_novedades: "",
-      activeBtn:"Reemplazos",
-      id: (this.$route.params.id == undefined)? null : this.$route.params.id,
-      fecha: (this.$route.params.fecha == undefined)? null : this.$route.params.fecha,
-      pdv: (this.$route.params.pdv == undefined)? null : this.$route.params.pdv,
-      bodegaSelected: (this.$route.params.pdv == undefined)? null : this.$route.params.pdv,
+      activeBtn: "Reemplazos",
+      id: this.$route.params.id == undefined ? null : this.$route.params.id,
+      fecha:
+        this.$route.params.fecha == undefined ? null : this.$route.params.fecha,
+      pdv: this.$route.params.pdv == undefined ? null : this.$route.params.pdv,
+      bodegaSelected:
+        this.$route.params.pdv == undefined ? null : this.$route.params.pdv,
       puntoVentaError: {
         id: null,
         punto_venta: null,
-        colaborador: null
+        colaborador: null,
       },
       // Autocomplete novedades
-      buscarNovedad: '',
-      buscarNovedadRotativo:'',
+      buscarNovedad: "",
+      buscarNovedadRotativo: "",
       colaboradorSeleccionado: null,
       colaboradorSeleccionadoRotativo: null,
       novedadColaboradores: [],
       timestamp: this.$moment().format("LL"),
       runtime: null,
 
-      validated:false,
-      keyAlert : false,
-      nombreBodega: '',
+      validated: false,
+      keyAlert: false,
+      nombreBodega: "",
 
       // Mensajes alert
-      msgAlertColaborador : '',
+      msgAlertColaborador: "",
 
       // Modal
-      modal_title: '¡Tu reporte se ha realizado exitosamente!',
-      modal_msg: 'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona',
-      modal_class: 'icon icon-success text-success',
+      modal_title: "¡Tu reporte se ha realizado exitosamente!",
+      modal_msg:
+        "No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona",
+      modal_class: "icon icon-success text-success",
 
       // response guardado
       response: [],
       checkedNovedad: false,
-      descripcion: '',
+      descripcion: "",
       serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
@@ -989,13 +699,13 @@ export default {
         last_page: 2,
         page: 1,
         columns: [
-          { 
-            label: '', 
-            align: "left", 
-            headerClass: "text-left", 
+          {
+            label: "",
+            align: "left",
+            headerClass: "text-left",
             sortable: false,
-            component: SelectRow, 
-            headerComponent: SelectAll 
+            component: SelectRow,
+            headerComponent: SelectAll,
           },
           {
             label: "Nombres y apellidos",
@@ -1014,27 +724,33 @@ export default {
             field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (row){
-              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
-              val = (val/1).toFixed(2).replace('.', ',');
+            representedAs: function (row) {
+              let val =
+                row.close_value == undefined
+                  ? 0
+                  : row.close_value == null
+                  ? 0
+                  : row.close_value;
+              val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-              return ' $ '  + val;
-            }
+              return " $ " + val;
+            },
           },
           {
             label: "Puntaje",
             field: "point",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (row){
-              let val =  (row.point == undefined)? 0 : (row.point == null)? 0: row.point;
-              val = (val/1).toFixed(2).replace('.', ',');
+            representedAs: function (row) {
+              let val =
+                row.point == undefined ? 0 : row.point == null ? 0 : row.point;
+              val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return val;
-            }
-          }
+            },
+          },
         ],
-        rows: [],      
+        rows: [],
       },
 
       // Datatable novedades
@@ -1049,7 +765,7 @@ export default {
             label: "Nombres y apellidos",
             field: "name",
             align: "right",
-            component: EditFieldDelete, 
+            component: EditFieldDelete,
             headerClass: "text-right",
           },
           {
@@ -1068,7 +784,7 @@ export default {
             label: "Cargo Reemplazo",
             field: "position.name",
             align: "left",
-            component: EditField, 
+            component: EditField,
             headerClass: "text-left",
           },
           {
@@ -1076,29 +792,37 @@ export default {
             field: "site.name",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (row){
-              if(row.pro_collaborators_point_sale == null){
-                return '';
-              }else{
-                return row.pro_collaborators_point_sale.pro_points_sale.code + ' - ' + row.pro_collaborators_point_sale.pro_points_sale.name;
+            representedAs: function (row) {
+              if (row.pro_collaborators_point_sale == null) {
+                return "";
+              } else {
+                return (
+                  row.pro_collaborators_point_sale.pro_points_sale.code +
+                  " - " +
+                  row.pro_collaborators_point_sale.pro_points_sale.name
+                );
               }
-              
-            }
+            },
           },
           {
             label: "Propina",
             field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (row){
-              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
-              val = (val/1).toFixed(2).replace('.', ',');
+            representedAs: function (row) {
+              let val =
+                row.close_value == undefined
+                  ? 0
+                  : row.close_value == null
+                  ? 0
+                  : row.close_value;
+              val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-              return ' $ '  + val;
-            }
-          }
+              return " $ " + val;
+            },
+          },
         ],
-        rows: [],      
+        rows: [],
       },
 
       // Datatable rotativos
@@ -1113,7 +837,7 @@ export default {
             label: "Nombres y apellidos",
             field: "name",
             align: "right",
-            component: EditFieldDelete, 
+            component: EditFieldDelete,
             headerClass: "text-right",
           },
           {
@@ -1133,19 +857,19 @@ export default {
             field: "is_direct",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (row){
+            representedAs: function (row) {
               //row = row.pro_collaborators_point_sale;
               console.log(row);
-              if(row.type_contract_id == undefined){
-                return '';
-              }else{
-                if(row.type_contract_id==null){
-                  return '';
-                }else{
-                  return (row.type_contract_id==5)?'Directo':'Tercerizado';
+              if (row.type_contract_id == undefined) {
+                return "";
+              } else {
+                if (row.type_contract_id == null) {
+                  return "";
+                } else {
+                  return row.type_contract_id == 5 ? "Directo" : "Tercerizado";
                 }
               }
-            }
+            },
           },
           {
             label: "Punto de venta",
@@ -1158,61 +882,69 @@ export default {
             field: "close_value",
             align: "left",
             headerClass: "text-left",
-            representedAs: function (row){
-              let val =  (row.close_value == undefined)? 0 : (row.close_value == null)? 0: row.close_value;
-              val = (val/1).toFixed(2).replace('.', ',');
+            representedAs: function (row) {
+              let val =
+                row.close_value == undefined
+                  ? 0
+                  : row.close_value == null
+                  ? 0
+                  : row.close_value;
+              val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-              return ' $ '  + val;
-            }
-          }
+              return " $ " + val;
+            },
+          },
         ],
-        rows: [],      
+        rows: [],
       },
 
-      selected_rows: [],  
+      selected_rows: [],
     };
   },
-  
+
   watch: {
-
-    loading: function(val){
-      console.log('tips => loading', val);
-    },
-
-    limpiar(){
-      this.actSetNullNovedades();
-      this.actSetTableNovedades([]);
-      this.actSetTipshift([]);
-      this.actSetNovedades([]);
-    },
-
-    limpiar(){
-      this.actSetNullNovedades();
-      this.actSetTableNovedades([]);
-      this.actSetTipshift([]);
-      this.actSetNovedades([]);
+    // Obtener cambios en el buscador
+    buscarNovedad: function (newVal) {
+      clearTimeout(this.runtime);
+      this.runtime = setTimeout(() => {
+        // Buscar autocomplete
+        newVal = newVal.trim();
+        if (newVal.length > 0) {
+          this.actGetNovedades(newVal)
+            .then(() => {})
+            .catch((response) => {
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message =
+                "No se pudo seleccionar todos los registros: " + response;
+            });
+        }
+      }, 1500);
     },
 
     // Obtener cambios en el buscador
-    buscarNovedad: function(newVal) {
-      // Buscar autocomplete
-      newVal = newVal.trim();
-      if(newVal.length > 0){
-        this.actGetNovedades(newVal).then(() =>{
-
-        })
-        .catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message = "No se pudo seleccionar todos los registros: "+response;
-        });
-      }
+    buscarNovedadRotativo: function (newVal) {
+      clearTimeout(this.runtime);
+      this.runtime = setTimeout(() => {
+        // Buscar autocomplete
+        newVal = newVal.trim();
+        if (newVal.length > 0) {
+          this.actGetNovedades(newVal)
+            .then(() => {})
+            .catch((response) => {
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message =
+                "No se pudo seleccionar todos los registros: " + response;
+            });
+        }
+      }, 1500);
     },
 
-    colaboradorSeleccionado:function(a){
+    colaboradorSeleccionado: function (a) {
       // validar que no este repetido
-      let nombre = a.name, 
-      cargo = (a.position == null)? '':a.position.name;
+      let nombre = a.name,
+        cargo = a.position == null ? "" : a.position.name;
 
       nombre = nombre.toString();
       cargo = cargo.toString();
@@ -1220,32 +952,32 @@ export default {
       nombre = nombre.toLowerCase();
       cargo = cargo.toLowerCase();
 
-      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1)
-      cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1)
+      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+      cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1);
 
       a.name = nombre;
       a.type = 1;
-      a.position == null ? {id:null,name:""} : a.position.name = cargo;
+      a.position == null ? { id: null, name: "" } : (a.position.name = cargo);
 
       a.nuevoCargoId = a.position.id;
       a.nuevoCargoName = a.position.name;
-      if(this.novedades.length == 0){
+      if (this.novedades.length == 0) {
         this.novedades.push(a);
-      }else{
+      } else {
         let encontrado = null;
-        encontrado = this.novedades.find(row => row.id === a.id);
-        if(encontrado == null){
-            this.actPushTableNovedades(a);
+        encontrado = this.novedades.find((row) => row.id === a.id);
+        if (encontrado == null) {
+          this.actPushTableNovedades(a);
         }
       }
-      
+
       console.log(a);
     },
 
-    colaboradorSeleccionadoRotativo:function(a){
+    colaboradorSeleccionadoRotativo: function (a) {
       // validar que no este repetido
-      let nombre = a.name, 
-      cargo = (a.position == null)? '':a.position.name;
+      let nombre = a.name,
+        cargo = a.position == null ? "" : a.position.name;
 
       nombre = nombre.toString();
       cargo = cargo.toString();
@@ -1253,64 +985,67 @@ export default {
       nombre = nombre.toLowerCase();
       cargo = cargo.toLowerCase();
 
-      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1)
-      cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1)
+      nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+      cargo = cargo.charAt(0).toUpperCase() + cargo.slice(1);
 
       a.name = nombre;
       a.type = 2;
-      a.position == null ? {id:"",name:""} : a.position.name = cargo;
-      if(this.novedades.length == 0){
+      a.position == null ? { id: "", name: "" } : (a.position.name = cargo);
+      if (this.novedades.length == 0) {
         this.novedades.push(a);
-      }else{
+      } else {
         let encontrado = null;
-        encontrado = this.novedades.find(row => row.id === a.id);
-        if(encontrado == null){
-            this.actPushTableNovedades(a);
+        encontrado = this.novedades.find((row) => row.id === a.id);
+        if (encontrado == null) {
+          this.actPushTableNovedades(a);
         }
       }
-      
     },
   },
-  beforeMount(){
-    if(this.user.core_role_code == 'supervisor-bodegas'){
+  beforeMount() {
+    if (this.user.core_role_code == "supervisor-bodegas") {
       this.actLoadBodegas();
-      if(this.bodegaSelected != null){
+      if (this.bodegaSelected != null) {
         this.obtenerData();
       }
-    }else{
+    } else {
       this.obtenerData();
-      
     }
   },
-  beforeDestroy (){
+  beforeDestroy() {
     this.limpiar();
   },
-  computed: {    
+  computed: {
     ...mapState("modCore", ["user", "userData"]),
-    ...mapState("modTipshiftReport", 
-      [
-        "tipshift",
-        "tipshiftCopia",
-        "selectAll", 
-        "buscadorNovedad",
-        "novedades",
-        "novedadesCopia",
-        "listAutocompleteNovedad",
-        "listAutocompleteReemplazo",
-        "algunSeleccionado",
-        "loading",
-        "filterTipshift",
-        "bodegas",
-        "puntoVenta",
-        "loadingAutocomplete",
-        "loadingConfirmar",
-        "lastDateTipshiftReport"
-      ]
-    ),
-    ...mapGetters('modTipshiftReport',[
-      "getAllSelected", "getAll", "getAllNovedades", "filteredTipshift", 
-      "getLoading", "getNovedades", "getRotativos", "getTotalNovedades", 
-      "getTotalRotativos", "getCharges"
+    ...mapState("modTipshiftReport", [
+      "tipshift",
+      "tipshiftCopia",
+      "selectAll",
+      "buscadorNovedad",
+      "novedades",
+      "novedadesCopia",
+      "listAutocompleteNovedad",
+      "listAutocompleteReemplazo",
+      "algunSeleccionado",
+      "loading",
+      "filterTipshift",
+      "bodegas",
+      "puntoVenta",
+      "loadingAutocomplete",
+      "loadingConfirmar",
+      "lastDateTipshiftReport",
+    ]),
+    ...mapGetters("modTipshiftReport", [
+      "getAllSelected",
+      "getAll",
+      "getAllNovedades",
+      "filteredTipshift",
+      "getLoading",
+      "getNovedades",
+      "getRotativos",
+      "getTotalNovedades",
+      "getTotalRotativos",
+      "getCharges",
     ]),
 
     /*...mapMutations("modTipshiftReport",[
@@ -1318,49 +1053,54 @@ export default {
     ]),*/
 
     searchTips: {
-        get(){
-          return this.filterTipshift.query;
-        },
-        set(val){
-          this.actSetFilterTipshift(val);
-        }
-    }
-
-  }, 
+      get() {
+        return this.filterTipshift.query;
+      },
+      set(val) {
+        this.actSetFilterTipshift(val);
+      },
+    },
+  },
 
   mounted() {
-    this.$root.$on('bv::modal::hidden', (bvEvent) => {
-      if(bvEvent){
-          if(bvEvent.componentId=='modal-scoped'){
-            if(this.id == null){
-              if(this.response.status == 'success'){
-                this.$router.push({ path:'/tipsreporthistory/'+this.response.cierre.id+'/'+this.response.cierre.date})
-              }
-            }else{
-                this.$router.push({ path:'/tipsreporthistory'})
+    this.$root.$on("bv::modal::hidden", (bvEvent) => {
+      if (bvEvent) {
+        if (bvEvent.componentId == "modal-scoped") {
+          if (this.id == null) {
+            if (this.response.status == "success") {
+              this.$router.push({
+                path:
+                  "/tipsreporthistory/" +
+                  this.response.cierre.id +
+                  "/" +
+                  this.response.cierre.date,
+              });
             }
+          } else {
+            this.$router.push({ path: "/tipsreporthistory" });
           }
+        }
       }
-    })
+    });
   },
 
   filters: {
     capitalize: function (value) {
-      if (!value) return ''
+      if (!value) return "";
       value = value.toString();
       value = value.toLowerCase();
-      return value.charAt(0).toUpperCase() + value.slice(1)
-    }
-  }, 
-  
-  methods:{
+      return value.charAt(0).toUpperCase() + value.slice(1);
+    },
+  },
+
+  methods: {
     ...mapActions("modTipshiftReport", [
       "actSaveTipshift",
       "actGetTipshift",
       "actGetSelectAll",
       "actSelectRow",
       "actCheckedNovedad",
-      'actSetBuscardorNovedad',
+      "actSetBuscardorNovedad",
       "actGetNovedades",
       "actSetNullNovedades",
       "actPushTableNovedades",
@@ -1370,257 +1110,287 @@ export default {
       "actSetFilterTipshift",
       "actSetTipshift",
       "actSetNovedades",
-      "actLoadBodegas"
+      "actLoadBodegas",
     ]),
-    changeborder1(change){
-  if(change){
-    document.getElementById("baseline_box1").style.borderColor = "#5D5FEF";
-    this.textarea_novedades="valor";
-  }else{
-    document.getElementById("baseline_box1").style.borderColor = "#78909C";
-    this.textarea_novedades=document.getElementById("textarea").value;
-  } 
-},
+
+    limpiar() {
+      this.actSetNullNovedades();
+      this.actSetTableNovedades([]);
+      this.actSetTipshift([]);
+      this.actSetNovedades([]);
+    },
+    changeborder1(change) {
+      if (change) {
+        document.getElementById("baseline_box1").style.borderColor = "#5D5FEF";
+        this.textarea_novedades = "valor";
+      } else {
+        document.getElementById("baseline_box1").style.borderColor = "#78909C";
+        this.textarea_novedades = document.getElementById("textarea").value;
+      }
+    },
     ActiveBtnReemplazos() {
       this.activeBtn = "Reemplazos";
-        
-    },
-  
-    ActiveBtnRotativos() {
-      this.activeBtn = "Rotativos";
-        
     },
 
-    cargarBodega(e){
+    ActiveBtnRotativos() {
+      this.activeBtn = "Rotativos";
+    },
+
+    cargarBodega(e) {
       this.actSetNovedades([]);
       let bodega = null;
-      bodega = this.bodegas.find(bodega => bodega.id == e);
-      this.nombreBodega = bodega != null ? bodega.name : '';
-      if(this.bodegaSelected != null){
-        console.log('obtenerData');
+      bodega = this.bodegas.find((bodega) => bodega.id == e);
+      this.nombreBodega = bodega != null ? bodega.name : "";
+      if (this.bodegaSelected != null) {
+        console.log("obtenerData");
         this.obtenerData();
       }
     },
 
-    obtenerData(){
+    obtenerData() {
       let datos, id, editar, fecha, id_user;
-      id = (this.id == null)?this.user.id: this.id;
-      id_user = this.user.id
-      editar = (this.id == null)?false: true;
-      fecha = (this.fecha == null)?null: this.fecha;
+      id = this.id == null ? this.user.id : this.id;
+      id_user = this.user.id;
+      editar = this.id == null ? false : true;
+      fecha = this.fecha == null ? null : this.fecha;
       datos = {
-          id:id,
-          id_user: id_user,
-          fecha: fecha,
-          editar:editar,
-          rol:this.user.core_role_code,
-          point_sale_id: this.bodegaSelected,
-          date: fecha,
-          
-      }
-      this.actGetTipshift(datos).then(() =>{
-        // calcular cantidad de novedades
-        this.checkedNovedad = (this.novedades.length > 0)? true: false;
-        this.descripcion = (this.novedades.length > 0)? this.novedades[0].description: "";
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      });
-
+        id: id,
+        id_user: id_user,
+        fecha: fecha,
+        editar: editar,
+        rol: this.user.core_role_code,
+        point_sale_id: this.bodegaSelected,
+        date: fecha,
+      };
+      this.actGetTipshift(datos)
+        .then(() => {
+          // calcular cantidad de novedades
+          this.checkedNovedad = this.novedades.length > 0 ? true : false;
+          this.descripcion =
+            this.novedades.length > 0 ? this.novedades[0].description : "";
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message =
+            "No se pudo conectar al servicio: error: " + response;
+        });
     },
 
-    seleccionarRow(row, selected){
+    seleccionarRow(row, selected) {
       row.selected = selected;
-      this.actSelectRow(row).then(() =>{
-
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo seleccionar todos los registros: "+response;
-      });
+      this.actSelectRow(row)
+        .then(() => {})
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message =
+            "No se pudo seleccionar todos los registros: " + response;
+        });
     },
 
-    descartar_reporte(){
-      this.$router.push('/tipsreporthistory');
+    descartar_reporte() {
+      this.$router.push("/tipsreporthistory");
     },
 
     // update cambios reporte
-    update_reporte(){
+    update_reporte() {
       this.keyAlert = false;
       let data = {};
       let configData = {
         type: 1,
-        description:this.descripcion,
+        description: this.descripcion,
       };
-      let turnos_seleccionado = this.getAllSelected(true,true,this.fecha);
+      let turnos_seleccionado = this.getAllSelected(true, true, this.fecha);
       let novedades = this.getAllNovedades(configData, this.fecha);
-      if(turnos_seleccionado.length == 0){
-        this.modal_title = "¡Selecciona un turno!"
-        this.modal_msg = ""
-        this.modal_class = "icon icon-deny text-danger"
+      if (turnos_seleccionado.length == 0) {
+        this.modal_title = "¡Selecciona un turno!";
+        this.modal_msg = "";
+        this.modal_class = "icon icon-deny text-danger";
       }
 
       data = {
-          punto_venta_id: this.tipshift[0].pro_point_sale_id,
-          pro_close_point_sale_id: parseInt(this.id),
-          colaboradores: turnos_seleccionado,
-          novedadesNomina: novedades,
-          date: this.lastDateTipshiftReport
+        punto_venta_id: this.tipshift[0].pro_point_sale_id,
+        pro_close_point_sale_id: parseInt(this.id),
+        colaboradores: turnos_seleccionado,
+        novedadesNomina: novedades,
+        date: this.lastDateTipshiftReport,
       };
 
-      this.actUpdateTurnosNovedades(data).then((response) =>{
-        this.error.flag = false;
-        this.response = response;
-        console.log('actUpdateTurnosNovedades');
-        if(!response.error){
-          this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
-          this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
-          this.modal_class= 'icon icon-success text-success';
-          this.$bvModal.show('modal-scoped');
-        }else if(response.error){
-          this.error.flag = true;
-          if(response.key == 0){
-            this.modal_title = "¡Error actualizando los turnos!";
-            this.modal_msg = response.message
-            this.modal_class = "icon icon-deny text-danger"
-
+      this.actUpdateTurnosNovedades(data)
+        .then((response) => {
+          this.error.flag = false;
+          this.response = response;
+          console.log("actUpdateTurnosNovedades");
+          if (!response.error) {
+            this.modal_title = "¡Tu reporte se ha realizado exitosamente!";
+            this.modal_msg =
+              "No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona";
+            this.modal_class = "icon icon-success text-success";
+            this.$bvModal.show("modal-scoped");
+          } else if (response.error) {
             this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message = "No se pudo conectar al servicio: error: "+response.message;
+            if (response.key == 0) {
+              this.modal_title = "¡Error actualizando los turnos!";
+              this.modal_msg = response.message;
+              this.modal_class = "icon icon-deny text-danger";
 
-            this.$bvModal.show('modal-scoped');
-          }else if(response.key == 1){
-            this.keyAlert = true;
-            this.puntoVentaError = response.collaborator;
-            this.msgAlertColaborador = response.collaborator.colaborador
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message =
+                "No se pudo conectar al servicio: error: " + response.message;
 
-            this.modal_title = "¡Error actualizando los turnos!"
-            this.modal_msg = "Actualmente " + this.msgAlertColaborador + " tiene un turno registrado en el punto de venta de " +
-                              (this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'') + "Si crees que se requiere corrección, ponte en contacto con el Manager encargado.";
-            this.modal_class = "icon icon-deny text-danger"
+              this.$bvModal.show("modal-scoped");
+            } else if (response.key == 1) {
+              this.keyAlert = true;
+              this.puntoVentaError = response.collaborator;
+              this.msgAlertColaborador = response.collaborator.colaborador;
 
-            this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message = "";
+              this.modal_title = "¡Error actualizando los turnos!";
+              this.modal_msg =
+                "Actualmente " +
+                this.msgAlertColaborador +
+                " tiene un turno registrado en el punto de venta de " +
+                (this.puntoVentaError != null
+                  ? this.puntoVentaError.punto_venta
+                  : "") +
+                "Si crees que se requiere corrección, ponte en contacto con el Manager encargado.";
+              this.modal_class = "icon icon-deny text-danger";
 
-            this.$bvModal.show('modal-scoped');
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message = "";
+
+              this.$bvModal.show("modal-scoped");
+            }
           }
-        }
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message =
+            "No se pudo conectar al servicio: error: " + response;
 
-        this.modal_title = "¡Error guardando los turnos!"
-        this.modal_msg = ""
-        this.modal_class = "icon icon-deny text-danger"
-        this.$bvModal.show('modal-scoped');
-      });
+          this.modal_title = "¡Error guardando los turnos!";
+          this.modal_msg = "";
+          this.modal_class = "icon icon-deny text-danger";
+          this.$bvModal.show("modal-scoped");
+        });
     },
 
     // Confirmar y guardar reporte
-    confirmar_reporte(){
+    confirmar_reporte() {
       let data = {};
       let configData = {
         type: 1,
-        description:this.descripcion,
+        description: this.descripcion,
       };
-      let turnos_seleccionado = this.getAllSelected(true, false, this.lastDateTipshiftReport);
+      let turnos_seleccionado = this.getAllSelected(
+        true,
+        false,
+        this.lastDateTipshiftReport
+      );
       let novedades = this.getAllNovedades(configData, null);
-      if(turnos_seleccionado.length == 0){
-        this.modal_title = "¡Selecciona un turno!"
-        this.modal_msg = ""
-        this.modal_class = "icon icon-deny text-danger"
+      if (turnos_seleccionado.length == 0) {
+        this.modal_title = "¡Selecciona un turno!";
+        this.modal_msg = "";
+        this.modal_class = "icon icon-deny text-danger";
       }
 
       data = {
-          punto_venta_id: (this.tipshift[0].pro_point_sale_id != undefined)? this.tipshift[0].pro_point_sale_id: this.bodegaSelected,
-          colaboradores: turnos_seleccionado,
-          novedadesNomina: novedades,
-          date: this.lastDateTipshiftReport
+        punto_venta_id:
+          this.tipshift[0].pro_point_sale_id != undefined
+            ? this.tipshift[0].pro_point_sale_id
+            : this.bodegaSelected,
+        colaboradores: turnos_seleccionado,
+        novedadesNomina: novedades,
+        date: this.lastDateTipshiftReport,
       };
 
       console.log(data);
 
-      this.actSaveTurnosNovedades(data).then((response) =>{
-        this.error.flag = false;
-        this.response = response;
-        if(!response.error){
-          this.modal_title = '¡Tu reporte se ha realizado exitosamente!';
-          this.modal_msg =  'No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona';
-          this.modal_class= 'icon icon-success text-success';
-          this.$bvModal.show('modal-scoped');
-        }else if(response.error){
+      this.actSaveTurnosNovedades(data)
+        .then((response) => {
+          this.error.flag = false;
+          this.response = response;
+          if (!response.error) {
+            this.modal_title = "¡Tu reporte se ha realizado exitosamente!";
+            this.modal_msg =
+              "No olvides que tu reporte de novedad depende de la confirmación de tu jefé de Zona";
+            this.modal_class = "icon icon-success text-success";
+            this.$bvModal.show("modal-scoped");
+          } else if (response.error) {
             this.error.flag = true;
-          if(response.key == 0){
-            this.modal_title = "¡Error guardando los turnos!"
-            this.modal_msg = response.message
-            this.modal_class = "icon icon-deny text-danger"
+            if (response.key == 0) {
+              this.modal_title = "¡Error guardando los turnos!";
+              this.modal_msg = response.message;
+              this.modal_class = "icon icon-deny text-danger";
 
-            this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message = "No se pudo conectar al servicio: error: "+response.message;
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message =
+                "No se pudo conectar al servicio: error: " + response.message;
 
-            this.$bvModal.show('modal-scoped');
-          }else if(response.key == 1){
-            this.keyAlert = true;
-            this.puntoVentaError = response.collaborator;
-            this.msgAlertColaborador = response.collaborator.colaborador
+              this.$bvModal.show("modal-scoped");
+            } else if (response.key == 1) {
+              this.keyAlert = true;
+              this.puntoVentaError = response.collaborator;
+              this.msgAlertColaborador = response.collaborator.colaborador;
 
-            this.modal_title = "¡Error guardando los turnos!"
-            this.modal_msg = "Actualmente " + this.msgAlertColaborador + " tiene un turno registrado en el punto de venta de " +
-                              (this.puntoVentaError != null ? this.puntoVentaError.punto_venta:'') + " Si crees que se requiere corrección, ponte en contacto con el Manager encargado.";
-            this.modal_class = "icon icon-deny text-danger"
+              this.modal_title = "¡Error guardando los turnos!";
+              this.modal_msg =
+                "Actualmente " +
+                this.msgAlertColaborador +
+                " tiene un turno registrado en el punto de venta de " +
+                (this.puntoVentaError != null
+                  ? this.puntoVentaError.punto_venta
+                  : "") +
+                " Si crees que se requiere corrección, ponte en contacto con el Manager encargado.";
+              this.modal_class = "icon icon-deny text-danger";
 
-            this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message = "";
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message = "";
 
-            this.$bvModal.show('modal-scoped');
+              this.$bvModal.show("modal-scoped");
+            }
           }
-        }
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message =
+            "No se pudo conectar al servicio: error: " + response;
 
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-
-        this.modal_title = "¡Error guardando los turnos!"
-        this.modal_msg = ''
-        this.modal_class = "icon icon-deny text-danger"
-        this.$bvModal.show('modal-scoped');
-      });
+          this.modal_title = "¡Error guardando los turnos!";
+          this.modal_msg = "";
+          this.modal_class = "icon icon-deny text-danger";
+          this.$bvModal.show("modal-scoped");
+        });
     },
 
-    showModal(msj,flag) {
-        this.msjModal = msj;
-        this.flagPath = flag;
-        this.$refs['my-modal'].show()
-      },
+    showModal(msj, flag) {
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs["my-modal"].show();
+    },
 
     hideModal() {
-        this.$refs['my-modal'].hide()
-        if(this.flagPath == 1){
-          this.$router.push({ path: '/solicitudes' });
-        }
-     },
+      this.$refs["my-modal"].hide();
+      if (this.flagPath == 1) {
+        this.$router.push({ path: "/solicitudes" });
+      }
+    },
 
-     hideModalAvailability(){
-       this.$router.push({ path: '/solicitudes' });
-     },
+    hideModalAvailability() {
+      this.$router.push({ path: "/solicitudes" });
+    },
 
-     hideModalSociety(){
-       this.society = [];
-       this.$refs['my-modal-society'].hide();
-     },
-
-  }, 
-
+    hideModalSociety() {
+      this.society = [];
+      this.$refs["my-modal-society"].hide();
+    },
+  },
 };
 </script>
 
@@ -1628,11 +1398,11 @@ export default {
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-shift {
   .title-3 {
-        font-size: 24px;
-        font-weight: bold;
-        color: #1C3A4E;
-      }
-  .cont-request-text {    
+    font-size: 24px;
+    font-weight: bold;
+    color: #1c3a4e;
+  }
+  .cont-request-text {
     .cont-title {
       color: #1c3a4e;
       .title-1 {
@@ -1650,15 +1420,15 @@ export default {
         }
       }
     }
-    .form-request {         
+    .form-request {
       .button1 {
         font-family: "Open Sans";
-        background: #E9ECEE;
-        color: #1C3A4E;
+        background: #e9ecee;
+        color: #1c3a4e;
         font-weight: bold;
         height: 32px;
         font-size: 14px;
-        text-align: left !important;   
+        text-align: left !important;
         padding-left: 5%;
         padding-right: 5%;
         outline: none;
@@ -1668,7 +1438,7 @@ export default {
           border: none;
         }
       }
-      
+
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -1678,14 +1448,14 @@ export default {
         height: 42px;
         width: 220px;
         font-size: 14px;
-        text-align: center !important;  
+        text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
         &:hover {
           background: darken(#7a7c7e, 5);
         }
 
-        .button3{          
+        .button3 {
           border-radius: 50px;
           font-family: "Open Sans";
           color: #1c3a4e;
@@ -1713,8 +1483,8 @@ export default {
     font-size: 10px;
     line-height: 15px;
     color: #979494;
-    text-align: center !important;  
-  } 
+    text-align: center !important;
+  }
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -1729,22 +1499,22 @@ export default {
   }
 
   .button4 {
-    background: #99A6AF;
+    background: #99a6af;
     color: #ffffff;
     border-radius: 8px;
     height: 20px;
     font-size: 8px;
-    text-align: left !important;   
+    text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
     &:hover {
-      background: darken(#99A6AF, 5);
+      background: darken(#99a6af, 5);
     }
-  }   
+  }
   .collapsed > .when-opened,
-      :not(.collapsed) > .when-closed {
-          display: none;
-      }
+  :not(.collapsed) > .when-closed {
+    display: none;
+  }
 
   .centerImg2 {
     vertical-align: middle;
@@ -1756,14 +1526,13 @@ export default {
   .centerImg1 {
     width: 16px;
     height: 16px;
-    top: 100%; 
+    top: 100%;
     float: right;
   }
-  .mycheck 
-  { 
+  .mycheck {
     width: 1.3em;
     height: 1.3em;
-    
+
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
@@ -1771,10 +1540,10 @@ export default {
   }
 
   .mycheck:checked {
-    background-color: #1C3A4E;
+    background-color: #1c3a4e;
   }
 
-    /* The switch - the box around the slider */
+  /* The switch - the box around the slider */
   .switch {
     position: relative;
     display: inline-block;
@@ -1798,8 +1567,8 @@ export default {
     right: 0;
     bottom: 0;
     background-color: #ccc;
-    -webkit-transition: .4s;
-    transition: .4s;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
   }
 
   .slider:before {
@@ -1810,10 +1579,10 @@ export default {
     left: 4px;
     bottom: 4px;
     background-color: #242424;
-    -webkit-transition: .4s;
-    transition: .4s;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
   }
-/*
+  /*
   input:checked + .slider {
     background-color: #779B49;
   }
@@ -1860,8 +1629,8 @@ export default {
     z-index: 1072;
     left: 50%;
     top: 50%;
-    z-index: 1;    
-    
+    z-index: 1;
+
     margin: -75px 0 0 -75px;
     border: 16px solid #f3f3f3;
     border-radius: 50%;
@@ -1872,7 +1641,7 @@ export default {
     animation: spin 2s linear infinite;
   }
 
-  .content-loader{
+  .content-loader {
     position: fixed;
     width: 100%;
     height: 100%;
@@ -1881,15 +1650,22 @@ export default {
     opacity: 0.9;
   }
 
-
   @-webkit-keyframes spin {
-    0% { -webkit-transform: rotate(0deg); }
-    100% { -webkit-transform: rotate(360deg); }
+    0% {
+      -webkit-transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
   }
 
   @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
   }
 
   /* Add animation to "page content" */
@@ -1898,17 +1674,29 @@ export default {
     -webkit-animation-name: animatebottom;
     -webkit-animation-duration: 1s;
     animation-name: animatebottom;
-    animation-duration: 1s
+    animation-duration: 1s;
   }
 
   @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
-    to { bottom:0px; opacity:1 }
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0px;
+      opacity: 1;
+    }
   }
 
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
-    to{ bottom:0; opacity:1 }
+  @keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0;
+      opacity: 1;
+    }
   }
 
   #myDiv {
@@ -1923,7 +1711,7 @@ export default {
     border-top-right-radius: 8px;
   }*/
 
-  .chips{
+  .chips {
     /* Auto Layout */
     display: flex;
     flex-direction: row;
@@ -1931,11 +1719,11 @@ export default {
     padding: 4px;
     position: static;
     width: 61px;
-    left: calc(50% - 61px/2 - 127.5px);
+    left: calc(50% - 61px / 2 - 127.5px);
     top: 0%;
     bottom: 0%;
     /* Alert / Error Bg */
-    background: #FEEFEF;
+    background: #feefef;
     border-radius: 4px;
     /* Inside Auto Layout */
     flex: none;
@@ -1944,34 +1732,34 @@ export default {
     margin: 0px 16px;
   }
 
-  .iconClose{
+  .iconClose {
     /* Alert/Error */
-    color: #DA1414;
+    color: #da1414;
   }
 
-  .iconPendiente{
+  .iconPendiente {
     /* Alert/Error */
-    color: #E06100;
+    color: #e06100;
   }
 
-  .iconTerminado{
+  .iconTerminado {
     /* Alert/Error */
-    color: #0C9E42;
+    color: #0c9e42;
   }
 
-  .iconProceso{
+  .iconProceso {
     /* Alert/Error */
-    color: #2E5AAC;
+    color: #2e5aac;
     -webkit-animation: spin 2s linear infinite;
     animation: spin 2s linear infinite;
   }
 
-  .textClose{
+  .textClose {
     position: static;
     height: 16px;
     left: 22px;
     right: 4px;
-    top: calc(50% - 16px/2);
+    top: calc(50% - 16px / 2);
     /* Placeholder */
     font-family: Open Sans;
     font-style: italic;
@@ -1981,36 +1769,36 @@ export default {
     display: flex;
     align-items: center;
     /* Alert/Error */
-    color: #DA1414;
+    color: #da1414;
   }
 
-  .card-header{
+  .card-header {
     width: 100%;
     //@errorbackground: #EDF9F0;
     border-bottom: none;
     border-top-left-radius: 8px !important;
     border-top-right-radius: 8px !important;
-    background: #ECECFF !important;
+    background: #ececff !important;
   }
 
-  .card-header-left{
+  .card-header-left {
     /* Neutral / Gray blue light */
-    background: #F5F5F5;
+    background: #f5f5f5;
     /* Inside Auto Layout */
     flex: none;
     order: 0;
     align-self: stretch;
     flex-grow: 0;
     border-bottom: none;
-    
+
     widows: 100%;
     border-top-left-radius: 8px !important;
     border-top-right-radius: 8px !important;
   }
 
-  .card-header-text{
+  .card-header-text {
     /* Header Tablas */
-    
+
     font-style: normal;
     //background: #F5F5F5;
     font-size: 16px;
@@ -2020,129 +1808,120 @@ export default {
     width: 100%;
     border-top-left-radius: 8px !important;
     border-top-right-radius: 8px !important;
-
   }
 
-  .card-personalizada{
-  
-display: flex;
-flex-direction: column;
-align-items: flex-start;
-padding: 0px;
-position: static;
-background: #FFFFFF;
-border: 0px solid #ECEFF1 !important;
-box-sizing: border-box;
-box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-border-radius: 12px !important;
-flex: none;
-order: 0;
-flex-grow: 0;
-//margin: 24px 0px;
-
+  .card-personalizada {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    position: static;
+    background: #ffffff;
+    border: 0px solid #eceff1 !important;
+    box-sizing: border-box;
+    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+    border-radius: 12px !important;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    //margin: 24px 0px;
   }
-   .card-personalizada2{
+  .card-personalizada2 {
+    /* employee list / full / master */
 
-/* employee list / full / master */
+    /* Auto layout */
 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0px;
 
-/* Auto layout */
+    position: static;
+    width: 382px;
+    height: auto;
+    left: calc(50% - 382px / 2 + 1px);
+    top: calc(50% - 116px / 2);
 
-display: flex;
-flex-direction: column;
-align-items: center;
-padding: 0px;
+    /* content/00 */
 
-position: static;
-width: 382px;
-height: auto;
-left: calc(50% - 382px/2 + 1px);
-top: calc(50% - 116px/2);
+    background: #ffffff;
+    /* mid */
 
-/* content/00 */
+    box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+    border-radius: 8px;
+    margin-top: 24px;
+  }
 
-background: #FFFFFF;
-/* mid */
+  .card-personalizada3 {
+    /* Auto layout */
 
-box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
-border-radius: 8px;
-margin-top: 24px;
-   }
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
 
+    position: static;
+    width: 981px;
 
-.card-personalizada3{
-/* Auto layout */
+    width: auto;
+    left: 0px;
+    top: 926px;
 
-display: flex;
-flex-direction: column;
-align-items: flex-start;
-padding: 0px;
+    /* content/00 */
 
-position: static;
-width: 981px;
+    background: #ffffff;
+    /* content/01 */
 
-  width: auto;
-left: 0px;
-top: 926px;
+    border: 1px solid #eceff1;
+    box-sizing: border-box;
+    /* up extra */
 
-/* content/00 */
+    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+    border-radius: 12px;
 
-background: #FFFFFF;
-/* content/01 */
+    /* Inside auto layout */
 
-border: 1px solid #ECEFF1;
-box-sizing: border-box;
-/* up extra */
+    order: 3;
+    flex-grow: 0;
+    margin: 32px 0px;
+  }
 
-box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-border-radius: 12px;
+  .card-personalizada3-enblanco {
+    position: static;
+    width: 460px;
+    height: 140px;
+    left: 0px;
+    top: 926px;
+    /* content/00 */
 
-/* Inside auto layout */
+    background: #ffffff;
+    /* content/01 */
 
+    border: 1px solid #eceff1;
+    box-sizing: border-box;
+    /* up extra */
 
-order: 3;
-flex-grow: 0;
-margin: 32px 0px;
+    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+    border-radius: 12px;
+  }
 
-}
-
-
-.card-personalizada3-enblanco{
-  position: static;
-  width: 460px;
-  height: 140px;
-  left: 0px;
-  top: 926px;
-  /* content/00 */
-
-background: #FFFFFF;
-/* content/01 */
-
-border: 1px solid #ECEFF1;
-box-sizing: border-box;
-/* up extra */
-
-box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-border-radius: 12px;
-}
-
-  .card-left{
+  .card-left {
     /* Auto Layout */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 0px 0px 16px;
     /* Neutral / White */
-    background: #FFFFFF;
+    background: #ffffff;
     /* Neutral / Gray 3 */
-    border: 0px solid #DDDDDD;
+    border: 0px solid #dddddd;
     box-sizing: border-box;
     /* up extra */
     box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
     border-radius: 8px;
   }
 
-  .card-text-name{
+  .card-text-name {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -2166,11 +1945,11 @@ border-radius: 12px;
     overflow: hidden;
   }
 
-  .ancho-completo{
-    width: 100%
+  .ancho-completo {
+    width: 100%;
   }
 
-  .card-text-name-bodega{
+  .card-text-name-bodega {
     /* Body Tablas - Párrafo mediano */
     font-family: Poppins;
     font-style: normal;
@@ -2195,34 +1974,34 @@ border-radius: 12px;
     text-align: left;
   }
 
-  .text-proceso{
+  .text-proceso {
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
     font-size: 12px;
     line-height: 14px;
-    color: #1C3A4E;
+    color: #1c3a4e;
   }
 
-  .text-pendiente{
+  .text-pendiente {
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
     font-size: 12px;
     line-height: 14px;
-    color: #1C3A4E;
+    color: #1c3a4e;
   }
 
-  .text-terminado{
+  .text-terminado {
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
     font-size: 12px;
     line-height: 14px;
-    color: #1C3A4E;
+    color: #1c3a4e;
   }
 
-  .chips-bodega-pendiente{
+  .chips-bodega-pendiente {
     /* Auto Layout */
     text-align: right;
     display: flex;
@@ -2230,12 +2009,12 @@ border-radius: 12px;
     align-items: center;
     padding: 4px;
     position: static;
-    left: calc(50% - 61px/2 - 127.5px);
+    left: calc(50% - 61px / 2 - 127.5px);
     top: 0%;
     bottom: 0%;
     width: 100px;
     /* Alert / Error Bg */
-    background: #FFF4EC;
+    background: #fff4ec;
     border-radius: 20px;
     /* Inside Auto Layout */
     flex: none;
@@ -2244,7 +2023,7 @@ border-radius: 12px;
     margin: 0px 16px;
   }
 
-  .chips-bodega-proceso{
+  .chips-bodega-proceso {
     /* Auto Layout */
     text-align: right;
     display: flex;
@@ -2252,12 +2031,12 @@ border-radius: 12px;
     align-items: center;
     padding: 4px;
     position: static;
-    left: calc(50% - 61px/2 - 127.5px);
+    left: calc(50% - 61px / 2 - 127.5px);
     top: 0%;
     bottom: 0%;
     width: 100px;
     /* Alert / Error Bg */
-    background: #EEF2FA;
+    background: #eef2fa;
     border-radius: 20px;
     /* Inside Auto Layout */
     flex: none;
@@ -2266,7 +2045,7 @@ border-radius: 12px;
     margin: 0px 16px;
   }
 
-  .chips-bodega-terminado{
+  .chips-bodega-terminado {
     /* Auto Layout */
     text-align: right;
     display: flex;
@@ -2274,12 +2053,12 @@ border-radius: 12px;
     align-items: center;
     padding: 4px;
     position: static;
-    left: calc(50% - 61px/2 - 127.5px);
+    left: calc(50% - 61px / 2 - 127.5px);
     top: 0%;
     bottom: 0%;
     width: 100px;
     /* Alert / Error Bg */
-    background: #EDF9F0;
+    background: #edf9f0;
     border-radius: 20px;
     /* Inside Auto Layout */
     flex: none;
@@ -2287,13 +2066,13 @@ border-radius: 12px;
     flex-grow: 0;
     margin: 0px 16px;
   }
-  .card-body{
+  .card-body {
     padding-top: 10px;
     padding-left: 0px;
     padding-bottom: 10px;
   }
 
-  .card-text-cargo{
+  .card-text-cargo {
     /* Body Tablas - Párrafo mediano */
 
     font-family: Open Sans;
@@ -2309,7 +2088,6 @@ border-radius: 12px;
 
     color: #454545;
 
-
     /* Inside Auto Layout */
 
     flex: none;
@@ -2324,50 +2102,49 @@ border-radius: 12px;
     overflow: hidden;
   }
 
-  .titulo-pagina{
-    font-family: 'Ubuntu';
-font-style: normal;
-font-weight: 700;
-font-size: 26px;
-line-height: 36px;
-/* identical to box height, or 138% */
+  .titulo-pagina {
+    font-family: "Ubuntu";
+    font-style: normal;
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 36px;
+    /* identical to box height, or 138% */
 
-display: flex;
-align-items: center;
-letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    letter-spacing: -0.02em;
 
-/* content/09 */
+    /* content/09 */
 
-color: #263238;
+    color: #263238;
   }
-.subtitulo-pagina{
-  /* Andino */
+  .subtitulo-pagina {
+    /* Andino */
 
-position: static;
-width: 70px;
-height: 24px;
-left: 0px;
-top: 44px;
+    position: static;
+    width: 70px;
+    height: 24px;
+    left: 0px;
+    top: 44px;
 
-/* h3 */
+    /* h3 */
 
-font-family: 'Ubuntu';
-font-style: normal;
-font-weight: 500;
-font-size: 21px;
-line-height: 24px;
-/* identical to box height, or 114% */
+    font-family: "Ubuntu";
+    font-style: normal;
+    font-weight: 500;
+    font-size: 21px;
+    line-height: 24px;
+    /* identical to box height, or 114% */
 
+    /* content/06 */
 
-/* content/06 */
-
-color: #546E7A;
-text-transform: lowercase;
-}
-.subtitulo-pagina:first-letter {
+    color: #546e7a;
+    text-transform: lowercase;
+  }
+  .subtitulo-pagina:first-letter {
     text-transform: uppercase;
-}
-  .card-left-titulo{
+  }
+  .card-left-titulo {
     /* Header Tablas */
     font-family: Open Sans;
     font-style: normal;
@@ -2375,102 +2152,97 @@ text-transform: lowercase;
     font-size: 16px;
     line-height: 22px;
     /* Primary / 1 */
-    color: #1C3A4E;
+    color: #1c3a4e;
   }
 
   .table {
     border-collapse: collapse !important;
     border-radius: 8px !important;
     //box-shadow:rgba(0, 0, 0, 0.14);
-    box-shadow : 0px 0px 4px 2px rgba(0, 0, 0, 0.14);
-    
+    box-shadow: 0px 0px 4px 2px rgba(0, 0, 0, 0.14);
+
     //filter: drop-shadow(0px 0px 9px rgba(0, 0, 0, 0.14));
-
-  } 
-
-  
-  thead > tr{
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 0px;
-      /* Alert / Info Bg */
-     // background:blue;
-      flex: none;
-      order: 0;
-      align-self: stretch;
-      flex-grow: 0;
-      margin: 0px 0px;
-
-
-/* table header */
-
-font-family: 'Ubuntu';
-font-style: normal;
-font-weight: 500;
-font-size: 15px;
-line-height: 20px;
-/* or 133% */
-
-align-items: center;
-
-/* content/06 */
-
-color: #546E7A !important;
-
-
   }
 
-  tbody > tr{
+  thead > tr {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    /* Alert / Info Bg */
+    // background:blue;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+
+    /* table header */
+
+    font-family: "Ubuntu";
+    font-style: normal;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 20px;
+    /* or 133% */
+
+    align-items: center;
+
+    /* content/06 */
+
+    color: #546e7a !important;
+  }
+
+  tbody > tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
     font-weight: normal;
     font-size: 14px;
     line-height: 19px;
-    border-bottom: 1px solid #ECEFF1;
+    border-bottom: 1px solid #eceff1;
     /* Neutral / Gray 1 */
     //color: #454545;
   }
 
   table > input {
-    border: 1px solid #AAAAAA;
+    border: 1px solid #aaaaaa;
     box-sizing: border-box;
     border-radius: 2px;
     background: #269887;
   }
 
   thead th {
-  background-color: #ECEFF1;
-}
-thead th:first-child {
-  border-radius: 8px 0 0 0px;
-}
-thead th:last-child {
-  border-radius: 0 8px 0px 0;
-}
+    background-color: #eceff1;
+  }
+  thead th:first-child {
+    border-radius: 8px 0 0 0px;
+  }
+  thead th:last-child {
+    border-radius: 0 8px 0px 0;
+  }
 
-/* remove border from th... */
-/* !important is only required in stack snippet, probably not in your production code */
+  /* remove border from th... */
+  /* !important is only required in stack snippet, probably not in your production code */
 
-.table > thead > tr > th {
-  //border: none !important;
-  border-right: #CFD8DC solid 1px;
-}
-.table > tbody > tr > td {
-  //border: none !important;
-  border-right: #CFD8DC solid 1px;
-  border-spacing: 1 !important;
-}
+  .table > thead > tr > th {
+    //border: none !important;
+    border-right: #cfd8dc solid 1px;
+  }
+  .table > tbody > tr > td {
+    //border: none !important;
+    border-right: #cfd8dc solid 1px;
+    border-spacing: 1 !important;
+  }
 
-/* remove border from first tbody row... */
-.table > tbody > tr:first-child > td,
-.table > tbody > tr:first-child > th {
-  border-top: none;
-}
+  /* remove border from first tbody row... */
+  .table > tbody > tr:first-child > td,
+  .table > tbody > tr:first-child > th {
+    border-top: none;
+  }
 
-  .selection-table{
+  .selection-table {
     /* Neutral / Gray blue light */
-    background: #F5F5F5;
+    background: #f5f5f5;
     border-radius: 8px;
   }
 
@@ -2486,17 +2258,17 @@ thead th:last-child {
       background-color: #269887;
   }*/
 
-  .btn{
+  .btn {
     background: #269887;
     border: transparent;
   }
 
-  .btn:hover{
-    background: #1C6776;
+  .btn:hover {
+    background: #1c6776;
     border: transparent;
   }
 
-  .text-novedad-info{
+  .text-novedad-info {
     /* Body Semibold */
     font-family: Open Sans;
     font-style: normal;
@@ -2512,29 +2284,29 @@ thead th:last-child {
   }
 
   // Tabla de reemplazos, rotativos, editar puntaje
-  .tabs-novedades{
-    .col-auto{
+  .tabs-novedades {
+    .col-auto {
       background-color: transparent;
     }
     ul {
       background-color: transparent;
     }
-    .nav-item{
+    .nav-item {
       background-color: transparent;
-      border-bottom: 1px solid #E9ECEE;
+      border-bottom: 1px solid #e9ecee;
       width: 180px;
-      a{
-        color:black;
+      a {
+        color: black;
       }
     }
 
-    .nav-pills{
+    .nav-pills {
       margin-left: 0px;
-      padding-left:0px;
+      padding-left: 0px;
       margin-top: 10px;
     }
 
-    .nav-link{
+    .nav-link {
       height: 80px;
       margin-left: 0px;
       padding-left: 0px;
@@ -2549,14 +2321,15 @@ thead th:last-child {
       letter-spacing: 0.02em;
     }
 
-    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-        color: black;
-        background-color: white;
-        /* Neutral / Black */
-        color: #000000;
+    .nav-pills .nav-link.active,
+    .nav-pills .show > .nav-link {
+      color: black;
+      background-color: white;
+      /* Neutral / Black */
+      color: #000000;
     }
 
-    .page-tips-shift .tabs .nav-link {        
+    .page-tips-shift .tabs .nav-link {
       /* Botón */
       font-family: Poppins;
       font-style: normal;
@@ -2570,7 +2343,7 @@ thead th:last-child {
       background-color: white;
     }
 
-    .tab-title-content{
+    .tab-title-content {
       height: 60px;
       padding-left: 5px;
       //border-left: 4px solid transparent;
@@ -2579,16 +2352,16 @@ thead th:last-child {
       align-items: center;
     }
 
-    .nav-link.active > .tab-title-content{
+    .nav-link.active > .tab-title-content {
       border-left: 4px solid #269887;
     }
 
-    .tab-title-muted-ul{
+    .tab-title-muted-ul {
       margin: 0px;
       padding: 0px;
     }
 
-    .tab-title-muted{
+    .tab-title-muted {
       /* Body Semibold */
       font-family: Open Sans;
       font-style: normal;
@@ -2599,16 +2372,15 @@ thead th:last-child {
       color: #269887;
     }
 
-    .tab-title-r{
+    .tab-title-r {
       color: #269887;
       //margin-top: 15px;
       vertical-align: middle;
     }
 
-    .tab-title-r-10{
+    .tab-title-r-10 {
       color: #269887;
       margin-top: 3px;
-      
     }
 
     /*.card-header-novedad{
@@ -2622,33 +2394,31 @@ thead th:last-child {
       background: #F5F5F5;
     }
 */
-    .text-novedad-descripcion{
+    .text-novedad-descripcion {
       /* Header Tablas */
-    /* body regular */
+      /* body regular */
 
-font-family: 'Ubuntu';
-font-style: normal;
-font-weight: 400;
-font-size: 16px;
-line-height: 28px;
-/* identical to box height, or 175% */
+      font-family: "Ubuntu";
+      font-style: normal;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 28px;
+      /* identical to box height, or 175% */
 
+      /* content/09 */
 
-/* content/09 */
+      color: #263238;
 
-color: #263238;
+      /* Inside auto layout */
 
-
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-align-self: stretch;
-flex-grow: 0;
-margin: 4px 0px;
+      flex: none;
+      order: 0;
+      align-self: stretch;
+      flex-grow: 0;
+      margin: 4px 0px;
     }
 
-    .text-novedad-buscar{
+    .text-novedad-buscar {
       /* Body Tablas - Párrafo mediano */
       font-family: Open Sans;
       font-style: normal;
@@ -2660,488 +2430,476 @@ margin: 4px 0px;
       /* Neutral / Gray 1 */
       color: #454545;
     }
-}
+  }
 
-.text-buscar{
-  background: #FFFFFF;
-  /* Neutral / Gray 3 */
- border: 1px solid #B0BEC5;
-box-sizing: border-box;
-border-radius: 22px !important;
+  .text-buscar {
+    background: #ffffff;
+    /* Neutral / Gray 3 */
+    border: 1px solid #b0bec5;
+    box-sizing: border-box;
+    border-radius: 22px !important;
 
-  .input-group-prepend{
-    width: 40px;
+    .input-group-prepend {
+      width: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .input-group {
+      width: 50px !important;
+    }
+    .icon-search1 {
+      color: #dadada;
+    }
+
+    .icon-search1::before {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: center;
+    }
+    input {
+      height: 40px;
+      border: 0px;
+      margin-left: -10px;
+      margin-right: 15px;
+      width: 300px;
+    }
+
+    ::placeholder {
+      //font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 14px;
+      color: #aaaaaa;
+    }
+  }
+
+  .label-textarea {
+    margin-top: 0px;
+
+    //width:100%;
+  }
+
+  .label-textarea label {
+    width: 100%;
+    position: relative;
+    top: 20px;
+    left: 30px;
+    margin-top: 0px;
+    border-radius: 1px;
+    background: white;
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 20px;
     display: flex;
     align-items: center;
-    justify-content: center;
-   
-  }
-.input-group {
-  width:50px !important;
-}
-  .icon-search1{
-    color: #DADADA;        
+    /* Neutral / Gray 2 */
+    color: #aaaaaa;
+    text-align: left;
   }
 
-  .icon-search1::before{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    vertical-align: center;
-  }
-  input{
-    height: 40px;
-    border:0px;
-    margin-left: -10px;
-    margin-right: 15px;
-    width:300px;
+  .textarea-novedad {
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    color: #454545;
+
+    background: #ffffff;
+    border: 1px solid #aaaaaa;
+    box-sizing: border-box;
+    border-radius: 8px;
+    width: 98%;
+    height: 92px;
+    margin-top: 10px;
+    padding-top: 10px;
+    scroll-behavior: auto;
+
+    ::placeholder {
+      margin-top: 100px;
+    }
   }
 
-  ::placeholder{
-    //font-family: Open Sans;
+  .reloj-letras {
+    padding: 0px;
+
+    position: static !important;
+    width: 382px;
+    height: 48px;
+    left: calc(50% - 382px / 2) !important;
+    top: calc(50% - 48px / 2) !important;
+
+    /* highlight/info/background */
+
+    background: #e6f7ff;
+    /* highlight/info/medium */
+
+    border: 1px solid #0075ff;
+    box-sizing: border-box;
+    border-radius: 4px;
+  }
+
+  .contenedor-quitar {
+    width: 100%;
+  }
+
+  .ver-historial {
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    /* Primary / 3 */
+    color: #269887;
+  }
+
+  .btn-descartar {
+    /* Primary / 3 */
+    background: white;
+    border-radius: 100px;
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    color: #da1414;
+  }
+
+  .btn-descartar:hover {
+    /* Primary / 3 */
+    background: white;
+    border-radius: 100px;
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    color: #da1414;
+  }
+
+  .alert-custom-danger {
+    /* Alert / Warning Bg */
+    background: #fff4ec;
+    border-radius: 8px;
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
     font-style: normal;
     font-weight: normal;
     font-size: 14px;
-    color: #AAAAAA;
+    line-height: 19px;
+    /* Neutral / Black */
+    color: #000000;
+    border: 0px;
   }
-}
 
-.label-textarea{
-  margin-top:0px;
+  .reloj-letras {
+    position: absolute;
+    top: 31%;
+    left: 7%;
 
-  //width:100%;
-}
-
-.label-textarea label{
-  width: 100%;
-  position: relative;
-  top: 20px; left: 30px;
-  margin-top: 0px;
-  border-radius: 1px;
-  background: white;
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 12px;
-  line-height: 20px;
-  display: flex;
-  align-items: center;
-  /* Neutral / Gray 2 */
-  color: #AAAAAA;
-  text-align: left;
-}
-
-.textarea-novedad{
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #454545;
-
-  background: #FFFFFF;
-  border: 1px solid #AAAAAA;
-  box-sizing: border-box;
-  border-radius: 8px;
-  width:98%;
-  height: 92px;
-  margin-top: 10px;
-  padding-top: 10px;
-  scroll-behavior: auto;
-
-  ::placeholder{
-    margin-top: 100px;
+    /* Subtítulos */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+    /* Neutral / White */
+    color: #ffffff;
   }
-}
 
-.reloj-letras{
- padding: 0px;
+  .contenedor-reloj {
+    background: #edf9f0;
+    border: 1px solid #dddddd;
+    box-sizing: border-box;
+    box-shadow: 0px 0px 6px rgba(110, 116, 134, 0.12);
+    border-radius: 8px;
+  }
 
-position: static !important;
-width: 382px;
-height: 48px;
-left: calc(50% - 382px/2) !important;
-top: calc(50% - 48px/2) !important;
+  .icono-calendar {
+    font-size: 50px;
+    color: #dadada;
+  }
 
-/* highlight/info/background */
+  .titulo-reloj {
+    /* Ag / Menu */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    /* identical to box height, or 117% */
 
-background: #E6F7FF;
-/* highlight/info/medium */
+    letter-spacing: 0.015em;
 
-border: 1px solid #0075FF;
-box-sizing: border-box;
-border-radius: 4px;
-}
+    color: #000000;
+  }
 
-.contenedor-quitar{
-  width: 100%;
-}
+  .content-reloj {
+    /* Botón */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    /* identical to box height */
 
-.ver-historial{
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  /* Primary / 3 */
-  color: #269887;
-}
+    letter-spacing: 0.02em;
 
-.btn-descartar{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
+    /* Neutral / Black */
 
-.btn-descartar:hover{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
+    color: #000000;
+  }
 
-.alert-custom-danger{
-/* Alert / Warning Bg */
-  background: #FFF4EC;
-  border-radius: 8px;
-  /* Body Tablas - Párrafo mediano */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 14px;
-  line-height: 19px;
-  /* Neutral / Black */
-  color: #000000;
-  border:0px;
-}
-  
-.reloj-letras{
-  position: absolute;
-  top: 31%;
-  left: 7%;
+  .reloj-letras {
+    position: absolute;
+    top: 31%;
+    left: 7%;
 
-  /* Subtítulos */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 30px;
-  /* Neutral / White */
-  color: #FFFFFF;
-}
+    /* Subtítulos */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+    /* Neutral / White */
+    color: #ffffff;
+  }
 
-.contenedor-reloj{
-  background: #EDF9F0;
-  border: 1px solid #DDDDDD;
-  box-sizing: border-box;
-  box-shadow: 0px 0px 6px rgba(110, 116, 134, 0.12);
-  border-radius: 8px;
-}
+  .contenedor-reloj {
+    background: #edf9f0;
+    border: 1px solid #dddddd;
+    box-sizing: border-box;
+    box-shadow: 0px 0px 6px rgba(110, 116, 134, 0.12);
+    border-radius: 8px;
+  }
 
-.icono-calendar{
-  font-size: 50px;
-  color: #DADADA;
-}
+  .icono-calendar {
+    font-size: 50px;
+    color: #dadada;
+  }
 
-.titulo-reloj{
-  /* Ag / Menu */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 12px;
-  line-height: 14px;
-  /* identical to box height, or 117% */
+  .titulo-reloj {
+    /* Ag / Menu */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 14px;
+    /* identical to box height, or 117% */
 
-  letter-spacing: 0.015em;
+    letter-spacing: 0.015em;
 
-  color: #000000;
-}
+    color: #000000;
+  }
 
-.content-reloj{
-  /* Botón */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height */
+  .content-reloj {
+    /* Botón */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    /* identical to box height */
 
-  letter-spacing: 0.02em;
+    letter-spacing: 0.02em;
 
-  /* Neutral / Black */
+    /* Neutral / Black */
 
-  color: #000000;
+    color: #000000;
+  }
 
-}
+  .buscar-empleado {
+    /* Auto layout */
 
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
 
-.reloj-letras{
-  position: absolute;
-  top: 31%;
-  left: 7%;
+    position: static;
+    width: 428px;
+    height: 44px;
+    left: calc(50% - 428px / 2);
+    top: calc(50% - 44px / 2);
 
-  /* Subtítulos */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 30px;
-  /* Neutral / White */
-  color: #FFFFFF;
-}
+    /* content/00 */
 
-.contenedor-reloj{
-  background: #EDF9F0;
-  border: 1px solid #DDDDDD;
-  box-sizing: border-box;
-  box-shadow: 0px 0px 6px rgba(110, 116, 134, 0.12);
-  border-radius: 8px;
-}
+    background: #ffffff;
+    /* content/03 */
 
-.icono-calendar{
-  font-size: 50px;
-  color: #DADADA;
-}
+    border: 1px solid #b0bec5;
+    box-sizing: border-box;
+    border-radius: 22px;
 
-.titulo-reloj{
-  /* Ag / Menu */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 12px;
-  line-height: 14px;
-  /* identical to box height, or 117% */
+    /* Inside auto layout */
 
-  letter-spacing: 0.015em;
-
-  color: #000000;
-}
-
-.content-reloj{
-  /* Botón */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 24px;
-  /* identical to box height */
-
-  letter-spacing: 0.02em;
-
-  /* Neutral / Black */
-
-  color: #000000;
-
-}
-
-
-.buscar-empleado{
-  /* Auto layout */
-
-display: flex;
-flex-direction: row;
-align-items: center;
-padding: 8px 12px;
-
-position: static;
-width: 428px;
-height: 44px;
-left: calc(50% - 428px/2);
-top: calc(50% - 44px/2);
-
-/* content/00 */
-
-background: #FFFFFF;
-/* content/03 */
-
-border: 1px solid #B0BEC5;
-box-sizing: border-box;
-border-radius: 22px;
-
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-flex-grow: 1;
-margin: 0px 0px;
-}
-.buscar-empleado .form-control{
-border:0px !important;
+    flex: none;
+    order: 0;
+    flex-grow: 1;
+    margin: 0px 0px;
+  }
+  .buscar-empleado .form-control {
+    border: 0px !important;
     font-family: Ubuntu !important;
-    font-style: normal  !important;
-    font-weight: normal   !important;
+    font-style: normal !important;
+    font-weight: normal !important;
     font-size: 16px !important;
-    line-height: 28px  !important;
-
-}
-.custom-control-input:checked ~ .custom-control-label::before {
-    content:"";
+    line-height: 28px !important;
+  }
+  .custom-control-input:checked ~ .custom-control-label::before {
+    content: "";
     color: #fff;
     //border-color: red !important;
     background-color: blue !important;
- }  
+  }
 
-.button-confirmar{
-position: static;
-width: 221px;
-height: 40px;
-left: 10px;
-top: 32px;
-padding: 8px 8px 8px 16px;
-/* CTA/03 */
+  .button-confirmar {
+    position: static;
+    width: 221px;
+    height: 40px;
+    left: 10px;
+    top: 32px;
+    padding: 8px 8px 8px 16px;
+    /* CTA/03 */
 
-background: #5D5FEF;
-border-radius: 8px;
+    background: #5d5fef;
+    border-radius: 8px;
+  }
 
-}
+  .content-toggle {
+    /* _tab variants / horizontal */
 
-  .content-toggle{
-      /* _tab variants / horizontal */
+    /* Auto layout */
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
 
+    border: none;
+    box-sizing: border-box;
 
-/* Auto layout */
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 0px;
+    position: static;
+    width: 376px;
+    height: 56px;
+    left: 28px;
+    top: 228px;
 
-border:none;
-box-sizing: border-box;
+    /* Inside auto layout */
 
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+    margin: 30px 0px;
+    .toggle-search {
+      /* Auto layout */
 
-position: static;
-width: 376px;
-height: 56px;
-left: 28px;
-top: 228px;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      padding: 8px;
 
+      position: static;
+      left: 0%;
+      right: 0%;
+      top: 0%;
+      bottom: 0%;
 
-/* Inside auto layout */
+      /* CTA/00 */
 
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 30px 0px;
-.toggle-search{
-        /* Auto layout */
+      background: #ececff;
+      /* CTA/01 */
 
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 8px;
+      border: 1px solid #c9caff;
+      box-sizing: border-box;
+      border-radius: 48px;
 
-position: static;
-left: 0%;
-right: 0%;
-top: 0%;
-bottom: 0%;
+      /* Inside auto layout */
 
-/* CTA/00 */
-
-background: #ECECFF;
-/* CTA/01 */
-
-border: 1px solid #C9CAFF;
-box-sizing: border-box;
-border-radius: 48px;
-
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-flex-grow: 0;
-margin: 0px 0px;
+      flex: none;
+      order: 0;
+      flex-grow: 0;
+      margin: 0px 0px;
     }
-    }
+  }
 
-.Novedades{
-/* Auto layout */
+  .Novedades {
+    /* Auto layout */
 
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-padding: 2px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
 
-position: static;
-width: 16px;
-height: 16px;
-left: 128px;
-top: 12px;
+    position: static;
+    width: 16px;
+    height: 16px;
+    left: 128px;
+    top: 12px;
 
-/* highlight/info/medium */
+    /* highlight/info/medium */
 
-background: #0075FF;
-border-radius: 100px;
-font-family: 'Ubuntu';
-font-style: normal;
-font-weight: 500;
-font-size: 10px;
-line-height: 11px;
-/* identical to box height */
+    background: #0075ff;
+    border-radius: 100px;
+    font-family: "Ubuntu";
+    font-style: normal;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 11px;
+    /* identical to box height */
 
-display: flex;
-align-items: center;
-text-align: center;
-color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
 
-/* Inside auto layout */
+    /* Inside auto layout */
 
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 0px 8px;
-}    
-
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+    margin: 0px 8px;
+  }
 }
 
-input[type=checkbox]:checked + label:before {
-     content: "" !important; ;
-    background: #5D5FEF !important ;
+input[type="checkbox"]:checked + label:before {
+  content: "" !important;
+  background: #5d5fef !important ;
 }
 
-
-.text-buscar{
-  background: #FFFFFF;
+.text-buscar {
+  background: #ffffff;
   /* Neutral / Gray 3 */
-  border: 1px solid #DDDDDD;
+  border: 1px solid #dddddd;
   box-sizing: border-box;
   border-radius: 8px;
 
-  .input-group-prepend{
+  .input-group-prepend {
     width: 40px !important;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin:5px !important;
+    margin: 5px !important;
   }
-.input-group {
-  width:50px !important;
-}
-  .icon-search1{
-    color: #DADADA;        
+  .input-group {
+    width: 50px !important;
+  }
+  .icon-search1 {
+    color: #dadada;
   }
 
-  .icon-search1::before{
+  .icon-search1::before {
     display: flex;
     align-items: center;
     justify-content: center;
     vertical-align: center;
   }
- 
-  }
+}
 </style>

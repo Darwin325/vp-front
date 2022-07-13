@@ -111,7 +111,6 @@
       <!-- .cont-heading -->
     </div>
     <!-- .col -->
-  </div>
   <!-- .row -->
 </template>
 
