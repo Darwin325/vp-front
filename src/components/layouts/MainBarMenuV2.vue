@@ -4,8 +4,10 @@
     <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block"
     >
       <!--span class="icon-logovp"></span-->
+    <router-link to="/on-boarding">
       <img v-if="abrir" src="@/assets/images/icons/logovp3_LW40.svg" />
       <img v-else style="align:left;" src="@/assets/images/icons/logovp3_40x40.svg" />
+    </router-link>
     </div>
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">

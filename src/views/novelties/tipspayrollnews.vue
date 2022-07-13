@@ -1608,7 +1608,7 @@ getFilterDp_status(flag){
       font-family: Open Sans;
       font-style: normal;
       font-weight: normal;
-      font-size: 10px;
+      font-size: 14px;
       line-height: 19px;
       /* Neutral / Gray 1 */
       color: #454545;

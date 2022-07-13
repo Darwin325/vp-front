@@ -46,8 +46,8 @@
         </div>
         <div class="row mt-2 line-body" v-for="supportBag in propinasGeneral.supportBags" v-bind:key="supportBag.name">
           <div class="col-8">
-            <h6><b>Bolsas de apoyo</b></h6>
-            <h6>{{supportBag.name}}</h6>
+            <h5><b>Bolsas de apoyo</b></h5>
+            <h5>{{supportBag.name}}</h5>
           </div>
           <div class="col-4 text-right ">
             <span class="tbl_header ">$ {{supportBag.value_finish | cero | formatPrice}}</span>
@@ -57,7 +57,7 @@
       <template #footer>
         <div class="row mt-2 ">
           <div class="col-8">
-            <h5><b>Consolidado total</b></h5>
+            <h4><b>Consolidado total</b></h4>
           </div>
           <div class="col-4 text-right text-success">
             <span class="Cta" style="color: #5D5FEF;">$ {{ propinasGeneral.valor_final | cero | formatPrice }}</span>
