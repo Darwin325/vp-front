@@ -159,11 +159,11 @@
                                           :type="'warning'"
                                           :hide-circle-to-icon="true"
                                           :message="message_of_toaster"
-                                          :show="error_solicited && message_of_toaster !== ''" />
+                                          :show="error_solicited && ticket" />
 
                                       <toaster-informative
                                           :message="message_of_toaster"
-                                          :show="error_solicited === false && message_of_toaster !== ''" />
+                                          :show="error_solicited === false && ticket" />
                                       <!-- end -->
                                       <!--<b-alert show variant="danger">
                                         ATENCIÓN: Estás solicitando un tiquete nacional con menos
@@ -577,15 +577,15 @@ export default {
           message: 'Recuerda que las solicitudes con tiquetes Nacionales deben ser' +
               ' solicitadas con '+ this.getterSetting.national + ' días de anterioridad del permiso sindical, de no ser' +
               ' así no podrás solicitar el permiso sindical.',
-          warning: 'ATENCIÓN: Estás solicitando un tiquete nacional con menos\n'+
-              this.getterSetting.national + ' días de anticipación, esto puede impactar la aprobación de tu solicitud.',
+          warning: 'Estás solicitando un tiquete nacional con menos\n'+
+              this.getterSetting.national + ' días de anticipación, tu solicitud no podrá ser gestionada.',
         },
         Internacional: {
           message: 'Recuerda que las solicitudes con tiquetes Internacionales deben ser solicitados con ' + this.getterSetting.international +
               ' días de anterioridad y máximo 6 meses antes del permiso sindical, de no ser así no ' +
               'podrás solicitar el permiso sindical.',
-          warning: 'ATENCIÓN: Estás solicitando un tiquete internacional con menos\n'+
-              this.getterSetting.international + ' días de anticipación, esto puede impactar la aprobación de tu solicitud.',
+          warning: 'Estás solicitando un tiquete internacional con menos\n'+
+              this.getterSetting.international + ' días de anticipación, tu solicitud no podrá ser gestionada.',
         }
       }
     },
@@ -597,8 +597,8 @@ export default {
     async ticket () {
       if (this.ticket) {
         await this.getSettingOrCustomize(this.type)
-        return this.valid_tickets()
       }
+      this.valid_tickets()
     },
     /**
      * cuando cambia el tipo de tiquete cambia el mensaje
@@ -641,7 +641,7 @@ export default {
      * valida si existe y retorna el mensaje de ser necesario en los toaster Nacional e Internacional
      **/
     valid_exist_ticket_national_or_international () {
-        this.set_message(this.type)
+      if (this.ticket) { this.set_message(this.type) }
     },
     /***
      * Se asigna el memsaje dependdiendo de la llave seleccionada
@@ -649,11 +649,11 @@ export default {
     set_message (key = 'No') {
       if (this.error_solicited) {
         if (this.list_of_ticket_type[key]) {
-          this.message_of_toaster = this.list_of_ticket_type[key].warning
+          return this.message_of_toaster = this.list_of_ticket_type[key].warning
         }
       }
       if (this.list_of_ticket_type[key]) {
-        this.message_of_toaster = this.list_of_ticket_type[key].message
+        return this.message_of_toaster = this.list_of_ticket_type[key].message
       }
     },
     updateComment(){
@@ -821,8 +821,8 @@ export default {
             this.updateState('closed');
           }
         })
-        .catch(err => {
-          console.log(err);
+        .catch(() => {
+          // console.log(err);
         })
     },
     validationRequest(){            
@@ -843,8 +843,8 @@ export default {
             this.updateState('review');
           }
         })
-        .catch(err => {
-          console.log(err);
+        .catch(() => {
+          // console.log(err);
         })
     },
     cancelRequest(){            
@@ -865,8 +865,8 @@ export default {
             this.updateState('cancelled');
           }
         })
-        .catch(err => {
-          console.log(err);
+        .catch(() => {
+          // console.log(err);
         })
     },
     formatDateShow(date){
