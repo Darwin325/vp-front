@@ -32,36 +32,6 @@
                     </template>
                   </b-form-select>
                 </div>                
-                <!--div class="col-md-6">
-                  <div class="input-group text-buscar mt-4 mb-4">
-                    <input
-                      type="search"
-                      placeholder="Buscar punto de venta"
-                      aria-label="Aún no has buscado ningún empleado"
-                      autocomplete="off"
-                      class="form-control"
-                      v-model="filter"
-                      @keydown="startTipyng()"
-                      @keyup="finishTipyng()"
-                    />
-                    <div class="input-group-prepend">
-                      <span class="icon icon-search1"></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-md-6 mt-4" v-if="this.$route.params.id == 3 || this.$route.params.id == 1">
-                  <vue-monthly-picker
-                    v-model="selectedMonth"
-                    dateFormat="MMMM  YYYY"
-                    :max="this.$moment()"
-                    :monthLabels="monthLabels"
-                    alignment="center"
-                    placeHolder="Búsqueda por mes"
-                  ></vue-monthly-picker>
-                </div>
-
-                <!-- Zona -->
                 <div
                   class="col-md-12"
                   v-if="
@@ -613,25 +583,6 @@ export default {
               "No se pudo conectar al servicio: error: " + response;
           }
         });
-    },
-
-    selectRowZona(row) {
-      console.log("selectRowZona");
-      // setear config component
-      let configTips = {
-        id: row.id,
-        name: "linea de negocio " + row.name,
-        title: "Ganancias del mes",
-        general: " - General", // o fecha,
-        nameTitle: row.name,
-      };
-      this.actSetComponentePropinas(configTips);
-      this.selectedZone = this.$route.params.zona;
-      this.actualizarZona();
-      this.$router.push({
-        path: "/reporttipslinedeal/" + this.$route.params.id + "/" + row.id,
-      });
-      this.selectedZone = this.$route.params.zona;
     },
 
     actualizarZona() {

@@ -516,14 +516,10 @@
                   </b-card-text>
 
                 </b-tab>
-              </b-tabs-->
+              </b-tabs>
             </div>
 
             <div class="col-md-12 mt-3 " style="display:flex;">
-              <!--b-overlay 
-                  :show="loadingConfirmar" rounded opacity="0.6"
-                  spinner-variant="primary" class="d-inline-block ml-4"
-               -->
                   <button :disabled="loadingConfirmar" class="button-danger" style="width:200px; margin-right:20PX;" pill v-on:click="descartar_reporte"  v-if="id>0">
                       <span class="cta" style="width:80%;" > Descartar cambios  </span> <span class="icon icon-cross" style="margin-left:16px;width:10%;"></span>
                   </button>
@@ -534,43 +530,8 @@
 
                   <button :disabled="loadingConfirmar"  class="button-primary button-confirmar"  style="border:none;"  pill v-on:click="confirmar_reporte"  v-if="id==null">
                    <span class="cta" style="width:80%;" > Confirmar reporte</span> <span class="icon icon-checkmark" style="margin-left:16px;width:10%;"></span>
-                  </button>
-              <!--/b-overlay-->              
+                  </button>          
             </div>
-
-            <!--b-modal class="mymodal"  id="modal-scoped" centered  hide-footer="false"-->
-              <!--b-modal id="modal-scoped"  centered  hide-footer="false" >
-              <template>
-                <div class="col-12 text-center">
-                  <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
-                  <h3 class=" mb-12 title-card" style="color: #263238;">{{modal_title}}</h3>
-                  <p class="table-value" style="text-align:center;color: #546E7A;margin-top:12px">{{modal_msg}}</p>
-                 
-                </div>
-              </template>
-               <button v-if="!loadingOn" 
-                  v-on:click="sendMsj"
-                  type="button" 
-                  class="button-primary enviar-mensaje">
-                  <span class="cta">Entendido</span>
-                
-                
-                </button>
-                
-              <button v-else-if="loadingOn" class="button-primary enviar-mensaje" role="status" >
-                <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
-                <span class="sr-only">Loading...</span>
-              </button>  
-
-              
-              <template #modal-footer="{ ok }" class="text-center">
-                <div class="col-12 text-center">
-                  <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
-                    Entendido
-                  </b-button>
-                </div>
-              </template>
-            </b-modal-->
 
 <b-modal id="modal-scoped"  centered  hide-footer="false">
                 <div style="position: realtive;
@@ -580,10 +541,7 @@
                 padding-bottom:20px;
                 margin-bottom:15px;
 ">
-                  <!--svg width="60" height="60" style="margin: auto;" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="60" height="60" fill="white" fill-opacity="0.01"/>
-<path d="M30 55C16.1925 55 5 43.8075 5 30C5 16.1925 16.1925 5 30 5C43.8075 5 55 16.1925 55 30C55 43.8075 43.8075 55 30 55ZM30 50C35.3043 50 40.3914 47.8929 44.1421 44.1421C47.8929 40.3914 50 35.3043 50 30C50 24.6957 47.8929 19.6086 44.1421 15.8579C40.3914 12.1071 35.3043 10 30 10C24.6957 10 19.6086 12.1071 15.8579 15.8579C12.1071 19.6086 10 24.6957 10 30C10 35.3043 12.1071 40.3914 15.8579 44.1421C19.6086 47.8929 24.6957 50 30 50ZM28.2146 39.2929C27.8241 39.6834 27.1909 39.6834 26.8004 39.2929L17.6071 30.0996C17.2166 29.7091 17.2166 29.0759 17.6071 28.6854L19.7279 26.5646C20.1184 26.1741 20.7516 26.1741 21.1421 26.5646L27.5075 32.93L40.9406 19.4945C41.3311 19.104 41.9641 19.1039 42.3547 19.4942L44.4774 21.6154C44.8682 22.0059 44.8683 22.6392 44.4776 23.0299L28.2146 39.2929Z" fill="#0C9E42"/>
-</svg-->
+                  
   <h1 class="display-1" style="margin: auto;width:auto;margin-bottom:15px;"><span v-bind:class="modal_class"></span></h1>
                
                 </div>

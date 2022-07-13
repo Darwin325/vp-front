@@ -1,4 +1,4 @@
-,<template>
+<template>
   <div id="page-tips-pint-sale" class="d-flex">
     <MainBarMenuV2 />
     <div class="layout-content container-fluid">
@@ -463,9 +463,9 @@ export default {
       });
     },
 
-    selectRow(row){
+    /*selectRow(row){
       this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date+'/'+row.pro_point_sale_id})
-    },
+    },*/
 
     getFilterDp(page = 1) {
       if (this.filter !== "") {

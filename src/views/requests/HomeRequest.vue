@@ -1002,15 +1002,14 @@ export default {
       this.bpInfo()
     },
 
-    async bpInfo(){
+    bpInfo(){
       var data = [];
       this.colaboradores = [null];
       this.approverSel = [];
       this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
         this.societyHour = this.societiesHours.message;
       });
-      let user = await axiosPermisos.get('/me', true)
-      data[0] = user.data.labor_union_admin_id;
+      data[0] = this.user.labor_union_admin_id;
       data[1] = this.bp.society_id;
       data[2] = this.bp.id;
 
