@@ -2436,12 +2436,7 @@ uploadPhonesEmployees: async (data) => {
 
      deletePCL: async (id) => {
       return await AxiosPermisos.delete(uri.editPCL  + '/' + id, true, 'v2');
-    },
-
-}
-
-    
-   //////+++++++++++ SVE ++++++++++++++/////  getSVETable
+    },    
 
     /**
     * 
