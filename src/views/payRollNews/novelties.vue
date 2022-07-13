@@ -56,8 +56,9 @@
           </div>
         </div>
       </div>
+      </div>
     </div>
-  </div>
+</div>
   <!-- #page-onboarding -->
 </template>
 
