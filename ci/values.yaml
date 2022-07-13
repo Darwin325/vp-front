@@ -4,7 +4,7 @@ devops:
     name: virtual-partner-front
     component: front
     part-of: virtual-partner
-    team: La Tribu EX
+    team: La-Tribu-EX
     version: "1.0.0"
 
   ingress:

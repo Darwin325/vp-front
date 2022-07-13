@@ -8,8 +8,16 @@ export default {
         loading3: false,
         error:{},
         message:{},
-        newSVE:{},
-        tableSVE:{}
+        newGES:{},
+        tableGES:{},
+        tableGESemployees:{},
+        ges:{},
+        gesHistory:{},
+        sveList:{},
+
+        //Potencial Risk
+
+        gesPr:{}
     },
     getters: {},
     mutations: {
@@ -29,12 +37,30 @@ export default {
             state.error = {}
             state.message = message  
         },
-        setNewSVE:(state, newSVE) => {
-            state.newSVE = newSVE.message
+        setNewGES:(state, newGES) => {
+            state.newGES = newGES
         },
-        setSVEsTable:(state,tableSVE) => {
-          state.tableSVE = tableSVE.data
-        }
+        setGESsTable:(state,tableGES) => {
+          state.tableGES = tableGES.data
+        },
+        setGESTableEmployees:(state,tableGESemployees) => {
+          state.tableGESemployees = tableGESemployees.data
+        },
+        setGES:(state,ges) => {
+          state.ges = ges.data
+        },
+        setHistoryGes:(state,gesHistory) => {
+          state.gesHistory = gesHistory.data
+        },
+        setSVElist:(state,sveList) => {
+          state.sveList = sveList.sve_lists
+        },
+
+        //Potencial Risk
+
+        setGesPotencialRisk:(state,gesPr) => {
+          state.gesPr = gesPr
+        },
         
     },
     actions: {   
@@ -61,21 +87,21 @@ export default {
       }
     },
 
-       //Guarda un SVE
+       //Guarda un GES
 
-       actSaveSVE: async ({
+       actSaveGES: async ({
         commit
       }, data) => {
         try {
-          commit('setLoading3', true);
-          let response = await ApiPermisos.saveSVE(data);
-          commit('setLoading3', false);
+          commit('setLoading2', true);
+          let response = await ApiPermisos.saveGES(data);
+          commit('setLoading2', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
           }
           else{
-            commit('setNewSVE', response);
+            commit('setNewGES', response);
           }
         } catch (error) {
           let error2 = error.response
@@ -83,21 +109,244 @@ export default {
         }
       },
 
-        //Trae los SVE paginados
+        //Trae los GES paginados
 
-        actGetSVETable: async ({
+        actGetGESTable: async ({
+          commit
+        }, data) => {
+          try {
+            commit('setLoading', true);
+            let response = await ApiPermisos.getGESTable(data);
+            commit('setLoading', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setGESsTable', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+        //Trae los GES paginados
+
+        actGetSVElist: async ({
+          commit
+        }, data) => {
+          try {
+            commit('setLoading', true);
+            let response = await ApiPermisos.getSVElist(data);
+            commit('setLoading', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setSVElist', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+        
+        //Traer empleados ligados a un GES
+
+        actGetGESTableEmployees: async ({
           commit
         }, data) => {
           try {
             commit('setLoading3', true);
-            let response = await ApiPermisos.getSVETable(data);
+            let response = await ApiPermisos.getGESTableEmployees(data);
             commit('setLoading3', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
                 return response.error;
             }
             else{
-              commit('setSVEsTable', response);
+              commit('setGESTableEmployees', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+        //Guarda empleados en un GES 
+
+        actSaveEmployeeGES: async ({
+          commit
+        }, data) => {
+          try {
+            commit('setLoading3', true);
+            let response = await ApiPermisos.saveEmployeeGES(data);
+            commit('setLoading3', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setMessage', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+        //Elimina empleados ligados a un GES editGES
+
+        actDeleteEmployeeGES: async ({
+          commit
+        }, id) => {
+          try {
+            commit('setLoading3', true);
+            let response = await ApiPermisos.deleteEmployeeGES(id);
+            commit('setLoading3', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setMessage', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+        //Trae la información completa de un GES
+
+        actGetGES: async ({
+          commit
+        }, id) => {
+          try {
+            commit('setLoading', true);
+            let response = await ApiPermisos.getGES(id);
+            commit('setLoading', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setGES', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+        //Edita un GES
+
+        actEditGES: async ({
+          commit
+        }, data) => {
+          try {
+            commit('setLoading2', true);
+            let response = await ApiPermisos.editGES(data);
+            commit('setLoading2', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setMessage', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+        //Elimina un GES
+
+        actDeleteGES: async ({
+          commit
+        }, id) => {
+          try {
+            commit('setLoading2', true);
+            let response = await ApiPermisos.deleteGES(id);
+            commit('setLoading2', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setMessage', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+        //Trae la información completa de un GES
+
+        actGetHistoryGES: async ({
+          commit
+        }, id) => {
+          try {
+            commit('setLoading', true);
+            let response = await ApiPermisos.getHistoryGES(id);
+            commit('setLoading', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setHistoryGes', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+         //////+++++++++++ POTENCIAL RISK ++++++++++++++/////
+
+        //Trae la información completa de un GES  
+
+        actGetGesPotencialRisk: async ({
+          commit
+        }, id) => {
+          try {
+            commit('setLoading', true);
+            let response = await ApiPermisos.getGesPotencialRisk(id);
+            commit('setLoading', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setGesPotencialRisk', response);
+            }
+          } catch (error) {
+            let error2 = error.response
+            commit('setError', error2.data.message);
+          }
+        },
+
+        //Clasifica el Riesgo Potencial de un GES
+
+        actSaveGesPotencialRisk: async ({
+          commit
+        }, data) => {
+          try {
+            commit('setLoading2', true);
+            let response = await ApiPermisos.saveGesPotencialRisk(data);
+            commit('setLoading2', false);
+            if (response.error) {
+                commit('setError', response.error.trace.message[0]);
+                return response.error;
+            }
+            else{
+              commit('setMessage', response);
             }
           } catch (error) {
             let error2 = error.response

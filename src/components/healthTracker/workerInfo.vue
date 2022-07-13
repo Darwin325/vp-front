@@ -82,7 +82,7 @@ export default {
                name:this.dataUser.employee,
                area:this.dataUser.area,
                charge:this.dataUser.charge,
-               startDate:this.dataUser.created_at,
+               startDate:(this.dataUser.created_at?this.dataUser.created_at:'---'),
            })
            this.datatableEmployee2.columns = [
                     {

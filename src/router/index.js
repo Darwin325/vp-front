@@ -159,7 +159,6 @@ import Test from '../views/test.vue'
       /**
  * Health Tracker - Ausentismos
  */
-
    import uploadFiles from '../views/OhSpecialits/uploadFiles.vue'
    import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
    import employee from '../views/OhAnalyst/employee.vue'
@@ -172,6 +171,8 @@ import Test from '../views/test.vue'
  * Health Tracker - SVE
  */
    import sve from '../views/SVE/sve.vue'
+   import Diagnostic from '../views/SVE/diagnostic.vue'
+
    
    
 
@@ -622,6 +623,16 @@ const routes = [
     name: 'sve',
     component: sve
   },
+
+  /**
+  * +++++++++++++++++++++ HEALTH TRACKER -- DIAGNOSTICS ---- +++++++++++++++++++++++++++
+  */
+  {
+    path: '/diagnostic/:id',
+    name: 'Diagnostic',
+    component: Diagnostic
+  },
+
 
 ]
 
