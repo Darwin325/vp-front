@@ -1,11 +1,16 @@
 <template> 
   <div>
     <div  class="btn-group"  v-if="row.status == 2">
-     <img src="@/assets/images/icons/cerrado.svg" />
-                
+      <span class="span-icon-cerrado ml-4 pl-2 pr-2"><span class="icon icon-lock"> </span> Cerrado</span>
+                 
     </div>
     <div  class="btn-group"  v-else>
-     <img src="@/assets/images/icons/pendiente.svg" /> </div>
+      <span class="span-icon-pendiente ml-4 pl-2 pr-2"><span class="icon icon-circle-clock"> </span> Pendiente</span>
+    
+       
+           
+      
+    </div>
   </div>
 </template>
 

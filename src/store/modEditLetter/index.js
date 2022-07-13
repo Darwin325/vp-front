@@ -32,10 +32,8 @@ export default {
      */
     actGetTemplate: async ({
       commit
-      }, data) => {
-        console.log(data);
+      }) => {
         let response = await ApiPermisos.GetTemplate();
-        console.log("response "+response);
         if (response.error) {
             return response.error;
         }

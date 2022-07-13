@@ -23,8 +23,8 @@
             </div>
             <div class="col-md-8 mb-4 mt-4">
               <div class="row">
-                <div v-if="this.$route.params.id == 3" class="col-md-6 pt-0" >
-                  <b-form-select v-model="selected" :options="zones" class="data_picker ">
+                <div v-if="this.$route.params.id == 3" class="col-md-6 mt-4">
+                  <b-form-select v-model="selectedZone" :options="zones">
                     <template #first>
                       <b-form-select-option :value="null"
                         >- Por favor seleccione la zona -</b-form-select-option
@@ -48,32 +48,75 @@
                       <span class="icon icon-search1"></span>
                     </div>
                   </div>
-                </div-->
+                </div>
 
- <div class="col-md-6 buscar-empleado ">
-                      <div class=" input-group-prepend">
-                        <span class="icon ">
-                          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M8.1665 0.666656C12.3065 0.666656 15.6665 4.02666 15.6665 8.16666C15.6665 12.3067 12.3065 15.6667 8.1665 15.6667C4.0265 15.6667 0.666504 12.3067 0.666504 8.16666C0.666504 4.02666 4.0265 0.666656 8.1665 0.666656ZM8.1665 14C11.389 14 13.9998 11.3892 13.9998 8.16666C13.9998 4.94332 11.389 2.33332 8.1665 2.33332C4.94317 2.33332 2.33317 4.94332 2.33317 8.16666C2.33317 11.3892 4.94317 14 8.1665 14ZM15.2373 14.0592L17.0051 15.8263C17.3308 16.1519 17.3309 16.6798 17.0053 17.0054C16.6797 17.331 16.1517 17.331 15.8262 17.0053L14.059 15.2375L15.2373 14.0592Z" fill="#546E7A"/>
-                          </svg>
-                        </span>
-                      </div>
-                      <input 
-                        type="search" 
-                        placeholder="Buscar punto de venta" 
-                        aria-label="Buscar punto de venta" 
-                        autocomplete="off" 
-                        class="form-control body_regular "
-                        v-model="filter"
-                        @keyup="finishTipyng()"
-                        style="border:0px"
-                        
-                      >
-                    </div>
-                  
-                
-                <div class="col-md-12">
-                  <div class="ml-0 mt-2 mb-1 mr-0">
+                <div class="col-md-6 mt-4" v-if="this.$route.params.id == 3 || this.$route.params.id == 1">
+                  <vue-monthly-picker
+                    v-model="selectedMonth"
+                    dateFormat="MMMM  YYYY"
+                    :max="this.$moment()"
+                    :monthLabels="monthLabels"
+                    alignment="center"
+                    placeHolder="Búsqueda por mes"
+                  ></vue-monthly-picker>
+                </div>
+
+                <!-- Zona -->
+                <div
+                  class="col-md-12"
+                  v-if="
+                    this.$route.params.id == 3 &&
+                    this.$route.params.zona == undefined
+                  "
+                >
+                  <div class="ml-4 mt-2 mb-1 mr-1">
+                    <datatable
+                      :columns="datatableZona.columns"
+                      :data="datatableZona.rows"
+                      :per-page="datatableZona.perPage"
+                      :page="datatableZona.page"
+                      class="table table-hover table-borderless rounded-circle"
+                    >
+                      <template scope="{ row, columns }">
+                        <tr
+                          :class="[row.selected ? 'selection-table' : '']"
+                          @click="selectRowFindZona(row)"
+                          @dblclick="selectRowZona(row)"
+                        >
+                          <template>
+                            <datatable-cell
+                              v-for="(column, j) in columns"
+                              :key="j"
+                              :column="column"
+                              :row="row"
+                              class="cell-border"
+                            >
+                            </datatable-cell>
+                          </template>
+                        </tr>
+                      </template>
+                    </datatable>
+                    <div
+                      class="
+                        col-12
+                        cont-pagination
+                        my-5
+                        d-flex
+                        justify-content-center
+                      "
+                    ></div>
+                  </div>
+                </div>
+
+                <!-- Punto de venta -->
+                <div
+                  class="col-md-12"
+                  v-if="
+                    this.$route.params.id == 1 ||
+                    this.$route.params.zona != undefined
+                  "
+                >
+                  <div class="ml-4 mt-2 mb-1 mr-1">
                     <datatable
                       :columns="datatableDP.columns"
                       :data="datatableDP.rows"
@@ -119,8 +162,8 @@
                 </div>
               </div>
             </div>
-            <div class="col-4" style="margin-top:80px;">
-            <ProfitsMonth />
+            <div class="col-4 mt-4">
+              <ProfitsMonth />
             </div>
           </div>
           <!-- .row -->
@@ -490,6 +533,51 @@ export default {
         name: "Punto de venta ",
         title: "Ganancias del mes",
         general: " ", // o fecha,
+        nameTitle: row.name,
+      };
+      this.selectedZone = this.$route.params.zona;
+      this.actSetComponentePropinas(configTips);
+
+      // Obtener propinas por punto de venta
+      let data = {
+        data: {
+          pro_line_deal_id: this.$route.params.id,
+          pro_zone_id: row.id,
+        },
+        func: "getTipsZone",
+      };
+      this.actGetPropinasGeneral(data)
+        .then(() => {
+          // Dibujar contenido
+        })
+        .catch((response) => {
+          if (
+            this.demands.data.error != undefined &&
+            this.demands.data.error.trace.function == "unauthenticated"
+          ) {
+            this.setUser("");
+            localStorage.setItem("token", "");
+            this.showModal(
+              "Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar",
+              1
+            );
+          } else {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message =
+              "No se pudo conectar al servicio: error: " + response;
+          }
+        });
+    },
+
+    selectRowZona(row) {
+      console.log("selectRowZona");
+      // setear config component
+      let configTips = {
+        id: row.id,
+        name: "linea de negocio " + row.name,
+        title: "Ganancias del mes",
+        general: " - General", // o fecha,
         nameTitle: row.name,
       };
       this.selectedZone = this.$route.params.zona;

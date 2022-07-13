@@ -242,10 +242,56 @@ const uri = {
   progressBarPhones:'/health-tracker/phones-employees/data-progress-bar',
   progressBarPhotos:'/health-tracker/images-employees/data-progress-bar',
 
-  ////////////////////// SVE ////////////////////////
+  ////////////////////// GES ////////////////////////
 
-  saveSVE:'/health-tracker/ges/store',
-  getSVETable:'/health-tracker/ges',
+  getSVElist:'/health-tracker/ges/lists',
+  saveGES:'/health-tracker/ges/store',
+  getGES:'/health-tracker/ges',
+  getGESTable:'/health-tracker/ges',
+  getEmployeeGES:'/health-tracker/ges/employees-by-ges',
+  saveEmployeeGES:'/health-tracker/ges/ges-employee',
+  deleteEmployeeGES:'/health-tracker/ges/employee-ges',
+  getHistoryGES:'/health-tracker/ges/history',
+
+  ////////////////////// RIESGO POTENCIAL ////////////////////////
+
+  getGesPotencialRisk:'/health-tracker/risk-potential/get-ges',
+  saveGesPotencialRisk:'/health-tracker/risk-potential/ges',
+
+  ////////////////////// HISTORICO LABORAL ////////////////////////
+
+  uploadFileHistoryWorker:'/health-tracker/worker-history/upload',
+
+  ////////////////////// DIAGNOSTICOS ////////////////////////
+
+  getListsForDiagnostics:'/health-tracker/disease-detail/lists',
+  getAllDiagnostics:'/health-tracker/disease-detail/get-details',
+  saveNewDiagnostic:'/health-tracker/disease-detail/save',
+  getDiagnostic:'/health-tracker/disease-detail',
+  getCompleteDiagnostic:'/health-tracker/health-factors/resume',
+  editDiagnostic:'/health-tracker/disease-detail/update',
+  deleteDiagnostic:'/health-tracker/disease-detail',
+
+  //Calificación del Diagnóstico
+
+  getListCalifications:'/health-tracker/qualification-disease-detail/list',
+  getCalification:'/health-tracker/qualification-disease-detail/show',
+  saveNewCalification:'/health-tracker/qualification-disease-detail/save',
+  editCalification:'/health-tracker/qualification-disease-detail',
+
+  //APT
+
+  getListAPTs:'/health-tracker/apt-disease-detail/list',
+  getAPT:'/health-tracker/apt-disease-detail/show',
+  saveNewAPT:'/health-tracker/apt-disease-detail/save',
+  editAPT:'/health-tracker/apt-disease-detail',
+
+  //PCL
+  getListDiseases:'/health-tracker/pcl-disease-detail/list-diseases',
+  getListPCLs:'/health-tracker/pcl-disease-detail/list',
+  getPCL:'/health-tracker/pcl-disease-detail/show',
+  saveNewPCL:'/health-tracker/pcl-disease-detail/save',
+  editPCL:'/health-tracker/pcl-disease-detail',
 
   //++++++++++++++++++++++++++++++++++++++++++++++++++//
   //////+++++++++++ PROPINA EMPLEADOS ++++++++++++++///// 
@@ -922,11 +968,8 @@ export default {
    * Obtener lista de linea de Negocio
   */
   getLineDeals: async (page) => {
-    let params = ''
-    if (page == undefined) {
-      params = ''
-    } else if (page.page) {
-      params = 'list?'
+    let params = params = 'list?'
+    if (page.page) {
       params += 'page=' + page.page + '&';
     } else if (page.filter) {
       params = page.filter
@@ -1245,10 +1288,13 @@ export default {
    * 
    * Obtener Grupo de Cargos
   */
-  getGroupOfCharges: async (page) => {
+  getGroupOfCharges: async (data) => {
     let params = '?'
-    if (page.page) {
-      params += 'page=' + page.page + '&';
+    if (data.page) {
+      params += 'page=' + data.page + '&';
+    }
+    if (data.filter) {
+      params += 'search=' + data.filter + '&';
     }
     return await AxiosPermisos.get(uri.getGroupOfCharges + params, true, 'v2');
   },
@@ -2060,6 +2106,339 @@ uploadPhonesEmployees: async (data) => {
       return await AxiosPermisos.get(uri.progressBarPhotos, true, 'v2');
     },
 
+   //////+++++++++++ GES ++++++++++++++/////
+
+   /**
+    * 
+    * Traer la lista de SVE
+    */
+
+    getSVElist: async () => {
+      return await AxiosPermisos.get(uri.getSVElist, true, 'v2');
+    },
+
+    /**
+    * 
+    * Guarda un nuevo GES
+    */
+    saveGES: async (data) => {
+      return await AxiosPermisos.post(uri.saveGES , true, data, 'v2');
+    },
+
+    /**
+    * 
+    * Edita un GES
+    */
+     editGES: async (data) => {
+      return await AxiosPermisos.put(uri.getGES + '/' + data.id, true, data, 'v2');
+    },
+
+    /**
+    * 
+    * Elimina un GES
+    */
+     deleteGES: async (id) => {
+      return await AxiosPermisos.delete(uri.getGES + '/' + id, true, 'v2');
+    },
+
+    /**
+    * 
+    * Traer GESs paginados 
+    */
+
+     getGESTable: async (data) => {
+      let link = '?'
+      if(data.type){
+        link += 'type=' + data.type  + '&'
+      }
+      if(data.page){
+        link += 'page=' + data.page
+      }
+      return await AxiosPermisos.get(uri.getGESTable + link, true, 'v2');
+    },
+
+    /**
+    * 
+    * Traer empleados ligados a un GES
+    */
+
+     getGESTableEmployees: async (data) => {
+      let link = `?gesId=${data.id}`
+      if(data.page){
+        link += `&page=${data.page}`
+      }
+      return await AxiosPermisos.get(uri.getEmployeeGES + link, true, 'v2');
+    },
+
+    /**
+    * 
+    * Guarda empleados en un GES  
+    */
+
+     saveEmployeeGES: async (data) => {
+      return await AxiosPermisos.post(uri.saveEmployeeGES, true, data, 'v2');
+    },
+
+    /**
+    * 
+    * Elimina empleados ligados a un GES 
+    */
+
+     deleteEmployeeGES: async (id) => {
+      return await AxiosPermisos.delete(uri.deleteEmployeeGES +'/' + id, true, 'v2');
+    },
+
+    /**
+    * 
+    * Trae la información completa de un GES
+    */
+
+     getGES: async (id) => {
+      return await AxiosPermisos.get(uri.getGES +'/' + id, true, 'v2');
+    },
+
+    /**
+    * 
+    * Trae el Historial de modificaciónes de un GES 
+    */
+
+     getHistoryGES: async (id) => {
+      return await AxiosPermisos.get(uri.getHistoryGES +'/' + id, true, 'v2');
+    },
+
+     //////+++++++++++ POTENCIAL RISK ++++++++++++++/////
+
+     getGesPotencialRisk: async (id) => {
+      return await AxiosPermisos.get(uri.getGesPotencialRisk +'/' + id, true, 'v2');
+    },
+
+    saveGesPotencialRisk: async (data) => {
+      return await AxiosPermisos.put(uri.saveGesPotencialRisk + '/' + data.ges.id, true, data, 'v2');
+    },
+
+    //////+++++++++++ HISTORICO LABORAL ++++++++++++++/////   
+
+    /**
+    * 
+    * Guarda el archivo de historico laboral 
+    */
+
+     uploadFileHistoryWorker: async (data) => {
+      return await AxiosPermisos.post(uri.uploadFileHistoryWorker, true, data, 'v2');
+    },
+
+   //////+++++++++++ REGISTRO DE DIAGNOSTICOS ++++++++++++++///// 
+     /**
+    * 
+    * trae las listas para el formulario 
+    */
+    getListsForDiagnostics: async () => {
+      return await AxiosPermisos.get(uri.getListsForDiagnostics, true, 'v2');
+    },
+    /**
+    * 
+    * trae todos los diagnosticos registrados de una persona 
+    */
+   getAllDiagnostics: async (data) => {
+     let link = ''
+    if(data.page){
+      link += '?page=' + data.page
+    }
+    return await AxiosPermisos.get(uri.getAllDiagnostics +'/' + data.id + link, true, 'v2');
+  },
+
+  /**
+    * 
+    * trae el diagnostico completo de una persona 
+    */
+   getCompleteDiagnostic: async (id) => {
+    return await AxiosPermisos.get(uri.getCompleteDiagnostic +'/' + id, true, 'v2');
+  },
+
+  /**
+    * 
+    * Guarda un nuevo diagnostico 
+    */
+
+   saveNewDiagnostic: async (data) => {
+    return await AxiosPermisos.post(uri.saveNewDiagnostic, true, data, 'v2');
+  },
+
+  /**
+    * 
+    * trae el diagnostico registrado de una persona 
+    */
+   getDiagnostic: async (id) => {
+    return await AxiosPermisos.get(uri.getDiagnostic +'/' + id, true, 'v2');
+  },
+
+   /**
+    * 
+    * Edita un diagnostico 
+    */
+
+    editDiagnostic: async (data) => {
+      return await AxiosPermisos.put(uri.editDiagnostic +'/' + data.id, true, data, 'v2');
+    },
+
+  /**
+    * 
+    * Elimina un diagnóstico
+    */
+   deleteDiagnostic: async (id) => {
+    return await AxiosPermisos.delete(uri.deleteDiagnostic +'/' + id, true, 'v2');
+  },
+
+  //CALIFICACIÓN DE DIAGNOSTICOS
+  /**
+    * 
+    * Guarda una nueva calificación 
+    */
+
+   saveNewCalification: async (data) => {
+    return await AxiosPermisos.post(uri.saveNewCalification, true, data, 'v2');
+  },
+
+    /**
+    * 
+    * trae todos las califiaciones de un diagnostico
+    */
+     getListCalifications: async (id) => {
+      return await AxiosPermisos.get(uri.getListCalifications + '/' + id, true, 'v2');
+    },
+
+    /**
+    * 
+    * trae la califiacion de un diagnostico
+    */
+     getCalification: async (id) => {
+      return await AxiosPermisos.get(uri.getCalification + '/' + id, true, 'v2');
+    },
+
+    /**
+    * 
+    * Edita una nueva calificación 
+    */
+
+     editCalification: async (data) => {
+      var data2
+      data2 = data
+      let id = data2.get('id')
+    return await AxiosPermisos.post(uri.editCalification  + '/' + id, true, data, 'v2');
+    },
+
+    /**
+    * 
+    * Elimina la calificación 
+    */
+
+     deleteCalification: async (id) => {
+      return await AxiosPermisos.delete(uri.editCalification  + '/' + id, true, 'v2');
+    },
+
+    //APT DE DIAGNOSTICOS 
+  /**
+    * 
+    * Guarda un APT
+    */
+
+   saveNewAPT: async (data) => {
+    return await AxiosPermisos.post(uri.saveNewAPT, true, data, 'v2');
+  },
+
+  /**
+    * 
+    * trae las enfermedades que se tienen el empleado con una calificación en firme
+    */
+   getListDiseases: async (id) => {
+    return await AxiosPermisos.get(uri.getListDiseases + '/' + id, true, 'v2');
+  },
+
+    /**
+    * 
+    * trae todos los APTs de un diagnostico
+    */
+     getListAPTs: async (id) => {
+      return await AxiosPermisos.get(uri.getListAPTs + '/' + id, true, 'v2');
+    },
+
+    /**
+    * 
+    * trae un APT
+    */
+     getAPT: async (id) => {
+      return await AxiosPermisos.get(uri.getAPT + '/' + id, true, 'v2');
+    },
+
+    /**
+    * 
+    * Edita un APT
+    */
+
+    editAPT: async (data) => {
+      var data2
+      data2 = data
+      let id = data2.get('id')
+      return await AxiosPermisos.post(uri.editAPT  + '/' + id, true, data, 'v2');
+    },
+
+    /**
+    * 
+    * Elimina un APT
+    */
+
+     deleteAPT: async (id) => {
+      return await AxiosPermisos.delete(uri.editAPT  + '/' + id, true, 'v2');
+    },
+
+    //PCL DE DIAGNOSTICOS
+  /**
+    * 
+    * Guarda un PCL
+    */
+
+   saveNewPCL: async (data) => {
+    return await AxiosPermisos.post(uri.saveNewPCL, true, data, 'v2');
+  },
+
+    /**
+    * 
+    * trae todos los PCLs de un diagnostico
+    */
+     getListPCLs: async (id) => {
+      return await AxiosPermisos.get(uri.getListPCLs + '/' + id, true, 'v2');
+    },
+
+    /**
+    * 
+    * trae un PCL
+    */
+     getPCL: async (id) => {
+      return await AxiosPermisos.get(uri.getPCL + '/' + id, true, 'v2');
+    },
+
+    /**
+    * 
+    * Edita un PCL
+    */
+
+    editPCL: async (data) => {
+      var data2
+      data2 = data
+      let id = data2.get('id')
+      return await AxiosPermisos.post(uri.editPCL  + '/' + id, true, data, 'v2');
+    },
+
+    /**
+    * 
+    * Elimina un PCL
+    */
+
+     deletePCL: async (id) => {
+      return await AxiosPermisos.delete(uri.editPCL  + '/' + id, true, 'v2');
+    },
+
+}
 
     
    //////+++++++++++ SVE ++++++++++++++/////  getSVETable

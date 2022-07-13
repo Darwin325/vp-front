@@ -33,15 +33,25 @@
             <div class="col-md-8 mb-4 pl-4">
               <div class="row">
                 <div class="col-md-6">
-                  <b-form-datepicker :disabled="mes!=null" locale="es" v-model="fechaIni" size="lg" class="data_picker ml-4"  :max="fechaFin"></b-form-datepicker>
-               
-                </div>
-                <div class="col-md-6 ">
-                  <b-form-select v-model="mes" :options="meses"  class="data_picker " style="padding:4px;">
+                  <b-form-select
+                    v-model="pdvSelected"
+                    :options="selectPointSales"
+                  >
                     <template #first>
-                      <b-form-select-option :value="null" style="font-size: 16px !important;">- Por favor seleccione un mes -</b-form-select-option>
+                      <b-form-select-option :value="null"
+                        >- Por favor seleccione el punto de venta
+                        -</b-form-select-option
+                      >
                     </template>
                   </b-form-select>
+                </div>
+                <div class="col-md-6">
+                  <vue-monthly-picker
+                    v-model="selectedMonth"
+                    :max="this.$moment()"
+                    :monthLabels="monthLabels"
+                    alignment="center"
+                  ></vue-monthly-picker>
                 </div>
                 <div class="col-md-12">
                   <div class="ml-4 mt-2 mb-1 mr-1">
@@ -457,9 +467,9 @@ export default {
       this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date+'/'+row.pro_point_sale_id})
     },
 
-    getFilterDp(page = 1){
-      if(this.filter !== ''){
-          //
+    getFilterDp(page = 1) {
+      if (this.filter !== "") {
+        //
       }
       // Obtener listado datatable
       let datalist = {

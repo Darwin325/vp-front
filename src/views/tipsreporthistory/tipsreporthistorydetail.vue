@@ -94,15 +94,21 @@
               <!--<div class="alert alert-dark alert-sm alert-info-custom" role="alert">
                 <h5><span class="icon icon-info text-primary mr-2"></span> Recuerda que tienes máximo 3 días hábiles para realizar la modificación de tu reporte.</h5>
               </div>-->
-              <div class="alert alert-dark alert-sm alert-info-custom info-alert" role="alert" v-if="this.msgDiasHabiles">
-                <h5><span class="icon icon-info text-primary mr-2" style="margin:8px;margin-roght:36px;"></span> 
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.msgDiasHabiles && this.getColaboradores.length > 0">
+                <h5><span class="icon icon-info text-primary mr-2"></span> 
                 {{ (this.msgDiasHabiles > 0)? 
                 "Recuerda que tienes máximo "+this.msgDiasHabiles+" días hábiles para realizar la modificación de tu reporte." : 
                 "El tiempo para la modificación de tu reporte ha finalizado." 
                 }} 
                 </h5>
               </div>
-              <div class="card mt-4 mb-4 card-personalizada">
+
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert" v-if="this.getColaboradores.length == 0">
+                <h5><span class="icon icon-info text-primary mr-2"></span>
+                No se ha realizado ningún reporte de turnos para este día.
+                </h5>
+              </div>
+              <div class="card mb-4 card-personalizada" v-if="this.getColaboradores.length > 0">
                 <div class="card-header text-left card-header-left">
                   <h3>Reporte de turnos</h3>
                 </div>
@@ -131,8 +137,8 @@
               </div>
             </div>
           </div>
-<br>
-          <div class="row">
+
+          <div class="row" v-if="this.getNovedades.length > 0 || this.getRotativos.length > 0">
             <div class="col-md-12">
               <h3> Novedades reportadas:</h3>
 
@@ -300,16 +306,13 @@
                 <!--/b-tab>
               </b-tabs-->
             </div>
-            <div class="col-md-12 mt-3 text-center">
-                <!--b-button variant="success" pill v-on:click="editar_reporte" size="lg">
-                  Editar reporte
-                  <span class="icon icon-checkmark"></span>
-                </b-button-->
-
-                   <button  class="button-primary button-confirmar"  style="border:none; width:200px;"  pill v-on:click="editar_reporte"  >
-                   <span class="cta" style="width:80%;" > Editar reporte</span><img class="leftImg1" src="@/assets/images/icons/icon_edit.svg">
-                  </button>
-              </div>
+          </div>
+          <div class="col-md-12 mt-3 text-center">
+            <b-button variant="success" pill v-on:click="editar_reporte" size="lg"  
+              v-if="user.core_role_code != 'jefe-zona' && user.core_role_code != 'nomina'">
+              Editar reporte
+              <span class="icon icon-checkmark"></span>
+            </b-button>
           </div>
         <!-- .row -->
         </div>

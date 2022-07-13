@@ -197,6 +197,7 @@ export default {
     closeSession() {
       this.setUser("");
       localStorage.setItem("token", "");
+      localStorage.removeItem('employee');
       this.$router.push({ path: "/" });
     },
 
@@ -346,6 +347,22 @@ export default {
   line-height: 30px;
   /* Neutral / White */
   color: #ffffff;
+}
+
+  
+.reloj-letras{
+  position: absolute;
+  top: 21%;
+  left: 10%;
+
+  /* Subtítulos */
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 30px;
+  /* Neutral / White */
+  color: #FFFFFF;
 }
 
   

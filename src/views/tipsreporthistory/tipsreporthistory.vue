@@ -305,13 +305,16 @@ export default {
     },
     
     limpiar(){
-      this.escenario = [];
-      this.bodegaSelected = null;
+      //this.escenario = [];
+      //this.bodegaSelected = null;
+      //this.pagina = 1;
       this.fechaIni=null,
       this.fechaFin=null,
       this.estado=null,
-      this.pagina = 1;
+      this.pagina= null,
       this.obtenerDatatable(this.pagina);
+
+      
     },
 
     getPdv(){
@@ -367,6 +370,11 @@ export default {
 <style lang="scss" scoped>
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-request {
+  .table tbody tr td {
+    font-size: 14px;
+    color: #454545;
+  }
+  
   
   .title-3 {
         font-size: 24px;

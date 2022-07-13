@@ -12,7 +12,10 @@
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Punto de Venta">
                 <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
                 <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb" @change="getZones"></b-form-select>
-                <b-form-select v-if="optionsZ[1]" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select> 
+                <b-form-select v-if="optionsZ[1]" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+                <div v-if="errorLineBusiness" class="alert alert-info mt-3" role="alert">
+                    {{error.message}}
+                </div>
                 <button :disabled="code == '' || nameLN == '' || selectedlb.name == 'default' || (optionsZ[1]? selectedZ.id == null : false)" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1PS('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create-ps')">Cancelar</button>
             </div>
@@ -75,6 +78,9 @@
                 <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
                 <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb" @change="getZones"></b-form-select>
                 <b-form-select v-if="optionsZ[1]" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+                <div v-if="errorLineBusiness" class="alert alert-info mt-3" role="alert">
+                    {{error.message}}
+                </div>
                 <button :disabled="code == '' || nameLN == '' || selectedlb.name == 'default' || (optionsZ[1]? selectedZ.id == null : false)" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2PS('next')">Guardar Cambios</button>
                 <button class="delete" @click="nextStep2PS('nextD')">Borrar Punto de Venta <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
             </div>
@@ -200,6 +206,7 @@ export default {
             nameLN:'',
             modalCreateNew:'',
             filter: "",
+            errorLineBusiness:false,
             datatable: {
                 total: 18,
                 perPage: 9,
@@ -277,6 +284,7 @@ export default {
             this.selectedZ = {id:null,name:''}
             this.optionsZ = [{value:{id:null,name:''}, text:'Seleccione una Zona'}]
             this.$root.$emit('bv::show::modal','modal-create-ps')
+            this.errorLineBusiness = false
         },
 
         getZones(){
@@ -284,22 +292,26 @@ export default {
           this.optionsZ = [{value:{id:null,name:''}, text:'Seleccione una Zona'}]
 
           this.actGetZonesByLB(this.selectedlb.id).then(() =>{
-              this.zones.data.forEach((x) =>{
-                  this.optionsZ.push(
-                      {value:{id:x.id,name:x.name}, text:x.name}
-                  )
-              if(this.pointsSale.pro_zone_id){
-                 this.optionsZ.forEach(x => {
-                    if(x.value.id === this.pointsSale.pro_zone_id){
-                        this.selectedZ = x.value
-                     }
-                  })
-              }
-          })
-          }).catch(() =>{
-              this.selectedZ = {id:null,name:''}
-              this.optionsZ = [{value:{id:null,name:''}, text:'Seleccione una Zona'}]
-          })
+              this.errorLineBusiness = false
+              if(this.zones.data){
+                    this.zones.data.forEach((x) =>{
+                        this.optionsZ.push(
+                            {value:{id:x.id,name:x.name}, text:x.name}
+                        )
+                            if(this.pointsSale.pro_zone_id){
+                                this.optionsZ.forEach(x => {
+                                    if(x.value.id === this.pointsSale.pro_zone_id){
+                                        this.selectedZ = x.value
+                                    }
+                                })
+                            }
+                    })
+                }else{
+                    this.errorLineBusiness = true
+                    this.selectedZ = {id:null,name:''}
+                    this.optionsZ = [{value:{id:null,name:''}, text:'Seleccione una Zona'}]
+                }
+            })
         },
         nextStep1PS(x){
             let data = {
@@ -326,6 +338,7 @@ export default {
                         if(this.error.data){
                             this.$root.$emit('bv::hide::modal','modal-create2-ps')
                             this.$root.$emit('bv::show::modal','modal-fail-ps')
+                            this.getPointsSales()
                             return                 
                         }else{
                             this.nameLN = ''
@@ -395,6 +408,7 @@ export default {
             this.code = ''
             this.selectedlb = {id:0,name:'default'}
             this.selectedZ = {id:null,name:''}
+            this.errorLineBusiness = false
             this.actPointSales(row.id).then(() =>{
                 this.nameLN = this.pointsSale.name
                 this.code = this.pointsSale.code
@@ -434,6 +448,7 @@ export default {
                                     this.code = ''
                                     this.$root.$emit('bv::hide::modal','modal-create2-ps')
                                     this.$root.$emit('bv::show::modal','modal-fail-ps')
+                                    this.getPointsSales()
                                     return                 
                                 }else{
                                     this.nameLN = ''
@@ -441,6 +456,7 @@ export default {
                                     this.code = ''
                                     this.$root.$emit('bv::hide::modal','modal-edit2-ps')
                                     this.$root.$emit('bv::show::modal','modal-edit3-ps')
+                                    this.getPointsSales()
                                 }
                                 this.getPointsSales();
                             })
@@ -466,7 +482,7 @@ export default {
                            this.actSetError(error).then(()=>{
                                 this.$root.$emit('bv::hide::modal','modal-delete-ps')
                                 this.$root.$emit('bv::show::modal','modal-fail')
-                                this.loadRows()
+                                this.getPointsSales()
                             })
           });
                     break;
@@ -480,8 +496,6 @@ export default {
                     'page':page,
                     'filter':this.filter,
                     };
-
-            //alert(JSON.stringify(data));
             this.actPointsSales(data2).then(() =>{
                 this.datatable.rows = []
                 if(this.lineDeals.data){

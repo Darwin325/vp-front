@@ -204,7 +204,6 @@ export default {
       commit
     }) => {
       let response = JSON.parse(localStorage.getItem('userData'));
-      console.log(response)
       commit('setUserData', response);
       return response;
     },

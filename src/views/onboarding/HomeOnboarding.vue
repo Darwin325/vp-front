@@ -145,7 +145,7 @@ top: 140px; "><span class="cta-small" style="width:100%;">Empezar</span></router
     </b-modal>
     <!-- end -->
   <!-- #page-onboarding -->
-  
+  </div>
 </template>
 
   <script>
@@ -186,14 +186,14 @@ top: 140px; "><span class="cta-small" style="width:100%;">Empezar</span></router
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import { mapActions, mapState, mapGetters } from "vuex";
-import ComingSoon from "../../components/healthTracker/comingSoon.vue"
-import serverConfig from "./../../services/config";
- 
-    /* etiqueta las imágenes pra poder rastrearlas, solo por conveniencia */
-  //  let i = 1;
-    //document.getElementById('li').insertAdjacentHTML('beforeend', '<span style="position:absolute;left:0;top:0">'+i+'</span>');
-    
+import {
+  mapActions,
+  mapState,
+  mapGetters
+} from "vuex"
+import ComingSoon from "@/components/healthTracker/comingSoon.vue"
+import serverConfig from "@/services/config";
+
 export default {
   name: 'HomeOnBoarding',
   components: {
@@ -234,8 +234,9 @@ export default {
                   this.error.flag = true;
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: error: "+response;
-                })
-    await this.actUserLocalStorage()
+                });
+    this.actUserLocalStorage()
+    this.modalNPS();
   },
 
   computed: {    
@@ -266,9 +267,11 @@ export default {
     onSlideEnd() {
       this.sliding = false
     },
-
-
-    
+    modalNPS(){
+      if(this.user){
+        window.test(this.user.sharp_id);
+      }
+    }
   },
 
   

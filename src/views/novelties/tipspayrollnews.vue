@@ -28,8 +28,7 @@
         </div>
         <div class="container">
           <div class="row">
-            <div class="col-md-6">
-            </div>
+            <div class="col-md-6"></div>
             <div class="col-md-6 text-right">
                 <!--b-button class="button1"  v-b-toggle.accordion-1 variant="light">
                   <span class="when-opened">                            
