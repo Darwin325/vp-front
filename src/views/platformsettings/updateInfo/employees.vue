@@ -25,7 +25,7 @@
                 <button v-else :disabled="
                     nameLN === '' ||
                     email === '' ||  
-                    selectedDT == null || 
+                    selectedDT.id == null || 
                     numberDT == '' || 
                     selectedCT.id == null ||
                     (selectedCT.name == 'Directo'? numberSH == '': false) ||
@@ -124,7 +124,7 @@
                 <button v-else :disabled="
                     nameLN === '' ||  
                     email === '' ||  
-                    selectedDT == null || 
+                    selectedDT.id == null || 
                     numberDT == '' || 
                     selectedCT.id == null ||
                     (selectedCT.name == 'Directo'? numberSH == '': false) ||
@@ -273,7 +273,7 @@
                 </template>
                 </datatable>
                 <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                    <Pagination :data="employees.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                    <Pagination :data="employees.data" :limit="10" @pagination-change-page="getEmployees"></Pagination>
                 </div>
             </div>
           </div>
@@ -549,18 +549,11 @@ export default {
                 ];
 
         },
-        getEmployees(x){
+        getEmployees(page = 1){
             let data = {};
-            if(x){
-                data = {
-                    'page':x,
-                    'filter': this.filter
-                }
-            }else{
-                data = {
-                    'page':this.datatable.page,
-                    'filter': this.filter
-                }
+            data = {
+                'page':page,
+                'filter': this.filter
             }
 
             this.actGetEmployees(data).then(() => {
@@ -910,14 +903,6 @@ export default {
                     break;
                 default:
             }  
-        },
-
-        getFilterDp(page = 1){
-            let data2 = [];
-            data2 = {
-                    'page':page,
-                    };
-            this.getEmployees(data2)
         },
 
     fileSelected() {

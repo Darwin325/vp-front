@@ -18,6 +18,8 @@
         <Absenteeism v-if="loadData" :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time" :pagination="true"/>
 
         <Stadistics v-if="loadData"  :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" :justStadistics="false"/>
+
+        <hr>
          </div>
     </div>
   </div>
@@ -28,17 +30,18 @@ import { mapState,mapActions } from "vuex";
 import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
 import WorkerInfo from "../../components/healthTracker/workerInfo.vue";
-import Absenteeism from "../../components/healthTracker/absenteeism.vue"
-import Stadistics from "../../components/healthTracker/stadistics.vue"
+import Absenteeism from "../../components/healthTracker/absenteeism.vue";
+import Stadistics from "../../components/healthTracker/stadistics.vue";
+
 export default {
     name: "detailAbsenteeism",
     components: {
-    MainBarMenuV2,
-    HeadingUser,
-    WorkerInfo,
-    Absenteeism,
-    Stadistics
-  },
+        MainBarMenuV2,
+        HeadingUser,
+        WorkerInfo,
+        Absenteeism,
+        Stadistics,
+    },
   data() {
       return {
           loadData: false
