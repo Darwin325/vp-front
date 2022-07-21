@@ -356,8 +356,6 @@ export default {
     text-align: justify;
   }
 
-  .carousel-title {
-  }
 
   #loader2 {
     position: absolute;
