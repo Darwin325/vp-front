@@ -1,64 +1,134 @@
 <template>
 <div id="updatePoints" class="col-12 p-0">
-    <div class="row d-flex justify-content-between">
-        <b-form-select class="col-md-4 col-sm-12 mt-4" v-model="selectLineDeal" :options="optionsLineDeals" @change="getInfo"></b-form-select>
-        <button class="col-md-7 col-sm-12 regular text-left" @click="getHistory()">
+    <div class="row d-flex " style="margin-left:0 !important">
+         <div class="baseline_box" id="baseline_box1"   @click="changeborder1(true)"   @blur="changeborder1(false)">
+           
+        <!--input
+          type="number"
+          v-model="login.cc"
+          class="input-text"
+          id="inputCedula"
+          aria-describedby="numberHelp"
+          required
+          placeholder="Cédula"
+          autocomplete="off"
+          @click="changeborder1(true)"
+          @blur="changeborder1(false)"
+        -->
+          <b-form-select  id="SelectCategoria" class="col-sm-12 mt-4 SelectCategoria" v-model="selectLineDeal" :options="optionsLineDeals" @blur.native="changeborder1(false)"  @change="getInfo" 
+       ></b-form-select>
+  
+         <label  class="label-helper"   for="SelectCategoria">Punto de venta</label>
+      </div>
+        
+              <!--button class="col-md-5 col-sm-12 regular text-left" @click="getHistory()">
             <img class="centerImg1 mr-3" src="@/assets/images/icons/eye.svg" width="20px">Ver historial de modificaciones
-            </button>
+            </button-->
+
+                            <button pill @click="getHistory()" class="text-center samll-flat col-md-5 col-sm-12" variant="light" style="border:none;">
+                  Ver historial de modificaciones<span class="icon icon-eye1 ml-2 mt-1"></span>
+                </button>
     </div>
 
     <!-- Ninguna opción Seleccionada -->
     <div class="mt-5" v-if="loading" id="loader"></div>
 
-    <div v-if="selectLineDeal == null && !loading" class="mt-5 px-4 row col-12">
-    <p class="alert alert-warning col-12" role="alert">Aún no has elegido una línea de negocio</p>
-    <div class="row col-12 d-flex justify-content-center">
+    <div v-if="selectLineDeal == null && !loading" class="mt-5  row col-12">
+    <!--p class="alert alert-warning col-12" role="alert">Aún no has elegido una línea de negocio</p-->
+     <div class="alert alert-dark alert-sm alert-info-custom info-alert" role="alert">
+                <h5><span class="icon icon-info text-primary mr-2 mt-2" style="    margin-left: 10px;
+    position: relative;
+    top: 2px !important;
+}"></span> 
+                Aún no has elegido una línea de negocio
+                </h5>
+              </div>
+    
+    <div class="row col-12 d-flex justify-content-left">
         <img src="@/assets/images/platformSettings/undraw_Dropdown_menu_re_jqqs 1.svg" alt="" class="col-5 mt-5">
     </div>
     </div>
-
-    <div v-if="selectLineDeal !== null && !loading" class="row pt-5 d-flex justify-content-between">
+<p v-if="selectLineDeal !== null && !loading"  class="choose">Escoge alguna de estas opciones:</p>
+    <div v-if="selectLineDeal !== null && !loading" class="row pt-1 pl-4 d-flex justify-content-between ">
 
         <!-- Cargos/Escenarios --Bolsas de apoyo -->
-        <div v-if="!loading" class="col-md-4 col-sm-12">
-            <p class="choose">Escoge alguna de estas opciones:</p>
-            <div v-for="item in itemsLineDeal" :key="item.id" class="d-flex col-12 p-0">
-                <div class="item col-lg-12 col-sm-6" @click="pointsTable(item)">
-                    <h3>{{item.type}}</h3>
-                    <p v-if="item.name !== ''">{{item.name}}</p>
+        <div v-if="!loading" class="col-md-4 col-sm-12 opciones">
+            
+            <div v-for="item in itemsLineDeal" :key="item.id" class="d-flex col-12 p-0 opciones_item ">
+                <div class="item col-lg-12 col-sm-6"  @click="pointsTable(item)">
+                    <span class=".cta-small">{{item.type}}</span>
+                    <p class="label-regular" v-if="item.name !== ''">{{item.name}} 
+       </p>
+        </div>
+          <div class=" col-lg-2 col-sm-2" @click="pointsTable(item)">
+              
+                    <img class=" mt-0 "  src="../../assets/images/icons/icon_mostrar.svg" style=" visibility:hidden;; width:20px; height:20px; align-text:right;"  />
                 </div>
             </div>
         </div>
 
-        <div v-if="loading2" class="col-7">
+         
+
+        <!--div v-if="loading2" class="col-7">
             <div class="mt-5 " v-if="loading2" id="loader2"></div>
+        </div-->
+        <div v-if="loading2" style="width:50%;
+display: flex;
+justify-content: center;">
+         <span >
+        <img class="spinner-logo mt-4"  src="../../assets/images/login/master_isotipo_VP.svg" style=" width:20px; height:20px;"  alt="logo" />
+        <span class="sr-only">Loading...</span>
+      </span>
         </div>
-        
         <!-- Tabla cargos --> 
          <div v-if="checkCharges && !loading2" class="table-responsive col-md-7 col-sm-12 table-views">
-              <div class="t-head">
+              <div class="t-head body_bold">
                   <p>Lista de Cargos por {{contentTableEmployees.name}}</p>
               </div>
-              <div class="px-3 mb-5">
+              <!--div class="px-3 mb-5">
               <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Cargo">
-              </div>
+              </div-->
+                                <div class="col-12" >
+                    <div class="buscar-empleado mt-4 mb-4">
+                      <div class=" input-group-prepend">
+                        <span class="icon icon-search1"></span>
+                      </div>
+                      <input 
+                        type="search" 
+                        placeholder="Buscar Cargo" 
+                        aria-label="Buscar Cargo" 
+                        autocomplete="off" 
+                        class="form-control body_regular "
+                        v-model="datatable.filter"
+                        style="border:0px"
+                        
+                      >
+                    </div>
+                  </div>
               <p v-if="contentTableEmployees.charges.length == 0" class="choose ml-4">No hay cargos asignados a esta bolsa de apoyo</p>
               <div data-spy="scroll" class="info-container">
                   <div v-for="category in contentTableEmployees.charges" :key="category.id">
                         <b-button v-b-toggle="category.name_category" class="col-12 buttonColapse d-flex align-items-center">
-                            <div class="textButtonColapse col-3 d-flex align-items-center justify-content-between">
+                            <div class="textButtonColapse col-3 d-flex align-items-center">
                                 <p class="m-0 pr-2">{{category.name_category}}</p>
-                                <img class="centerImg1 arrow" src="@/assets/images/icons/keyboard_arrow.svg" width="15px">
+                                <img class="centerImg1 arrow" style="color:blue;" src="@/assets/images/icons/arrow-drop-up-line.svg" width="15px">
                             </div>
-                            <div class="restOfButton col-9"></div>
+                            <!--div class="restOfButton col-9"></div-->
                         </b-button>
                         <b-collapse visible :id="category.name_category">
                                 <div v-for="charge in category.charges" :key="charge.id">
                                     <div class="charge d-flex align-items-center justify-content-between" @click="openModals(charge)">
-                                        <p>{{charge.name}}</p> 
-                                        <span v-if="charge.points == 0" class="icon-plus"></span>
+                                        <span  class="tbl_header" charge-name>{{charge.name}}</span> 
+
+                                        <button 
+                type="button"  
+                class="button-secundary" v-if="charge.points == 0">
+                <span class="cta-mall" style="width:100%">Agregar puntaje</span>
+                <img class="ml-2" src="@/assets/images/icons/icon-mas.svg" >
+              </button>
+                                        <!--span v-if="charge.points == 0" class="icon-plus"></span-->
                                         <div v-else class="d-flex align-items-center">
-                                            <p class="m-0 pr-2 points">{{charge.points}}</p><img class="centerImg1" src="@/assets/images/icons/check_circle_24px.svg" width="15px">
+                                            <p class="m-0 pr-2 points cta-small " style="color:#37474F;font-size: 16px;">Puntaje <label style="color:#7A7CFF;font-size: 16px;">{{charge.points}}</label></p><img class="centerImg1 pb-2" src="@/assets/images/icons/edit_pencil.svg" width="15px">
                                         </div>
                                     </div>
                                 </div>
@@ -75,10 +145,16 @@
              <div data-spy="scroll" class="info-container"> 
               <div v-for="item in contentTableSB" :key="item.id">
                     <div class="charge d-flex align-items-center justify-content-between" @click="openModals(item)">
-                        <p>{{item.name}}</p> 
-                        <span v-if="item.points == 0" class="icon-plus"></span>
+                        <span class="tbl_header">{{item.name}}</span> 
+                                              <button 
+                type="button"  
+                class="button-secundary " v-if="item.points == 0">
+                <span class="cta-small" style="width:100%">Agregar puntaje</span>
+                 <img class="ml-2" src="@/assets/images/icons/icon-mas.svg" >
+              </button>
+                        <!--span v-if="item.points == 0" class="icon-plus"></span-->
                         <div v-else class="d-flex align-items-center">
-                                    <p class="m-0 pr-2 points">{{item.points}}</p><img class="centerImg1" src="@/assets/images/icons/check_circle_24px.svg" width="15px">
+                                     <p class="m-0 pr-2 points cta-small " style="color:#37474F;font-size: 16px;">Puntaje <label style="color:#7A7CFF;font-size: 16px;"> {{item.points}}</label></p><img class="centerImg1 pb-2" src="@/assets/images/icons/checkbox-circle-line.svg" width="16px">
                         </div>
                     </div>
               </div>
@@ -89,10 +165,41 @@
         
         <b-modal id="modal-points" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center modal-vp2">
-                <h3 class="pt-5 font-weight-bold">{{type.name}} - {{modal.name}}</h3>
-                <input v-model="modal.points" type="number" class="form-control mt-3 input-vp2" placeholder="Puntaje">
-                <button class="regular mt-3" @click="$bvModal.hide('modal-points')">Cancelar</button>
-                <button class="mt-2 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-points'), $bvModal.show('modal-points2')">Guardar Cambios</button>
+                <h2 class="pt-2 font-weight-bold">{{type.name}} - {{modal.name}}</h2>
+                <label class="pb-2  table-value" style="color: #455A64;">Agregar puntaje para el {{type.name}}   {{modal.name}}</label>
+                <!--input v-model="modal.points" type="number" class="form-control mt-4 input-vp2" placeholder="Puntaje"-->
+                <div class="baseline_box d-flex mr-0 align-items-center"  id="baseline_box">
+                    <input 
+                        v-model="modal.points"
+                        type="number" 
+                
+                    autocomplete="off"
+                  
+                    class="input-text"
+                   style="width:390px;"
+                    placeholder="Puntaje" 
+                     @click="changeborder(true)"   @blur="changeborder(false)"/>
+                  <label  class="label-helper"  for="inputpwdCurrent">Ingresa puntaje</label>
+                </div>
+                
+                 <div style="width:100%;display:flex;margin-top:32px;">
+                <button
+                  @click="$bvModal.hide('modal-points'), $bvModal.show('modal-points2')"
+                  type="button" 
+                  class="button-primary enviar-mensaje"
+                   style="border:none;">
+                  <span class="cta"  style="width:100%">Confirmar</span>
+                </button>
+                    
+              <button 
+                type="button"  
+                class="button-secundary" style="margin:auto;" @click="$bvModal.hide('modal-points')">
+                <span class="cta" style="width:100%">Cancelar</span>
+              </button>
+            </div>
+
+                <!--button class="regular mt-3" @click="$bvModal.hide('modal-points')">Cancelar</button>
+                <button class="mt-2 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-points'), $bvModal.show('modal-points2')">Guardar Cambios</button-->
             </div>
         </b-modal>
 
@@ -100,11 +207,28 @@
         
         <b-modal id="modal-points2" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center modal-vp2">
-                <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Puntaje?</h3>
-                <p class="pt-5 mb-2">{{type.name}} - {{modal.name}}</p>
+                <h2 class="pt-2 font-weight-bold">¿Estás seguro de modificar este Puntaje?</h2>
+                <label class="pb-2  table-value" style="color: #455A64;">{{type.name}} - {{modal.name}}</label>
                 <p style="font-size:16px;"><span class="font-weight-bold">Puntaje: </span>{{modal.points}}</p>
-                <button class="mt-5 col-6 btn btn-success" @click="$bvModal.hide('modal-points2'),savePoints()">Guardar Cambios</button>
-                <button class="regular mt-3 mb-5" @click="$bvModal.hide('modal-points2'),$bvModal.show('modal-points')">Volver</button>
+                
+            <div style="width:100%;display:flex;margin-top:32px;">
+                <button
+                  @click="$bvModal.hide('modal-points2'),savePoints()"
+                  type="button" 
+                  class="button-primary enviar-mensaje"
+                   style="border:none;">
+                  <span class="cta"  style="width:100%;">Guardar cambios</span>
+                </button>
+                    
+              <button 
+                type="button"  
+                class="button-secundary" style="margin:auto;" @click="$bvModal.hide('modal-points2'),$bvModal.show('modal-points')">
+                <span class="cta" style="width:100%;">Volver</span>
+              </button>
+            </div>
+
+                <!--button class="mt-5 col-6 btn btn-success" @click="$bvModal.hide('modal-points2'),savePoints()">Guardar Cambios</button>
+                <button class="regular mt-3 mb-5" @click="$bvModal.hide('modal-points2'),$bvModal.show('modal-points')">Volver</button-->
             </div>
         </b-modal>
 
@@ -112,10 +236,17 @@
 
          <b-modal id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center modal-vp2">
-                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">{{message.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
+                 <img class="centerImg1" src="@/assets/images/icons/checkbox-circle-line.svg" >
+                <h2 class="pt-5 font-weight-bold">¡Proceso exitoso!</h2>
+                <label class="pb-2  table-value" style="color: #455A64;margin-bottom:16px;">{{message.message}}</label>
+                <button
+                 @click="$bvModal.hide('modal-success')"
+                  type="button" 
+                  class="button-primary enviar-mensaje"
+                   style="border:none;">
+                  <span class="cta"  style="width:100%;">Entendido</span>
+                </button>
+                <!--button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button-->
             </div>
         </b-modal>
 
@@ -124,8 +255,8 @@
         <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center modal-vp2">
                  <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-                <p class="pt-5">{{error.message}}</p>
+                <h2 class="pt-5 font-weight-bold">¡Proceso fallido!</h2>
+                <label class="pb-2  table-value" style="color: #455A64;margin-bottom:16px;">{{error.message}}</label>
                 <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
             </div>
         </b-modal>
@@ -134,14 +265,17 @@
         
         <b-modal size='xl' id="modification-history" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center modal-vp2">
-                <h3 class="font-weight-bold">
+                <h2 class="font-weight-bold">
                     <img class="centerImg1 mr-3" src="@/assets/images/icons/blue-eye.svg" width="33px">Historial de modificaciones realizadas
-                </h3>
+                </h2>
 
                 <div v-if="loading2" class="col-12">
                     <div class="mt-5" v-if="loading2" id="loader2"></div>
                 </div>
-
+ <!--span  v-if="loading2" >
+        <img class="spinner-logo mt-2"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+        <span class="sr-only">Loading...</span>
+      </span-->
                 <div v-else class="px-3 table-responsive table-views">
                     <datatable
                     :columns="datatable.columns"
@@ -149,7 +283,7 @@
                     :filter="datatable.filter"
                     :per-page="datatable.perPage"
                     :page="datatable.page"
-                    class="col-12 mt-5"
+                    class="col-12 mt-5 table table-hover table-borderless "
                     >
                     <template slot-scope="{ row, columns }">
                         <tr @click="editEmployee(row)">
@@ -167,7 +301,7 @@
                         <Pagination :data="history" :limit="10" @pagination-change-page="getHistory"></Pagination>
                     </div>
                 </div>
-                <button class="mt-2 mb-5 col-3 btn btn-success" @click="$bvModal.hide('modal-points'), $bvModal.hide('modification-history')">Entendido</button>
+                <button class="button-primary enviar-mensaje" @click="$bvModal.hide('modal-points'), $bvModal.hide('modification-history')"><span class="cta"  style="width:100%;">Entendido</span></button>
             </div>
         </b-modal>
 </div>
@@ -182,6 +316,7 @@ export default {
     components: { Pagination },
     data() {
         return {
+            hover:false,
             arrow:true,
             type:{},
             modal:{},
@@ -232,6 +367,25 @@ export default {
         'actSavePoints',
         'actGetModificationHistory'
     ]),
+
+changeborder(change){
+  if(change){
+     document.getElementById("baseline_box").style.borderColor = "#5D5FEF";
+   
+  }else{
+   
+    document.getElementById("baseline_box").style.borderColor = "#78909C";
+  } 
+  },
+changeborder1(change){
+  if(change){
+     document.getElementById("baseline_box1").style.borderColor = "#5D5FEF";
+   
+  }else{
+   
+    document.getElementById("baseline_box1").style.borderColor = "#78909C";
+  } 
+  },
 
     getHistory(page = 1){
             let data2 = [];
@@ -304,6 +458,7 @@ export default {
         })
     },
     getInfo(){
+        
         this.checkCharges = false
         this.checkScenarios = false
         this.checkSupportBags = false
@@ -506,6 +661,280 @@ export default {
 
 <style lang="scss">
 #updatePoints{
+.baseline_box input {
+width:390px !important; 
+}
+
+.baseline_box{
+position: relative;
+margin-top: 8px;
+margin-bottom: 8px;
+/* content/00 */
+background: #FFFFFF;
+/* content/01 */
+border: 1px solid #ECEFF1;
+box-sizing: border-box;
+border-radius: 8px;
+label{
+ /* label */
+ position:absolute;
+  left:4px;
+  top:-8px;
+  line-height:1;
+  font-weight:bold;
+  padding:4 6px;
+  display:none;
+ 
+/* label regular */
+font-family: Ubuntu;
+font-style: normal;
+font-weight: normal;
+font-size: 12px;
+line-height: 16px;
+/* identical to box height, or 133% */
+display: flex;
+align-items: center;
+/* content/02 */
+color: #CFD8DC;
+background: #ffffff;
+/* Inside auto layout */
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px 4px;
+padding: 0px 4px;
+}
+input{
+  
+position: static;
+width: 412px;
+height: 28px;
+left: calc(50% - 412px/2);
+top: calc(50% - 28px/2);
+background: #ffffff;
+/* body regular */
+font-family: Ubuntu;
+font-style: normal;
+font-weight: normal;
+font-size: 16px;
+line-height: 28px;
+/* content/03 */
+color: #B0BEC5;
+
+margin: 8px;
+border:0;
+ &:focus, &:active {
+            outline: 0;
+            border:0;
+            appearance: none;
+            -moz-appearance: none;
+            -webkit-appearance: none;
+           box-shadow: none;
+          }
+	
+}
+}
+.button-secundary{
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+}
+.charge-name{
+    /* table header */
+
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 16px;
+line-height: 20px;
+/* identical to box height, or 125% */
+
+
+/* content/08 */
+
+color: #37474F;
+}
+.buscar-empleado{
+  /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 8px 12px;
+
+position: static;
+width: 428px;
+height: 44px;
+left: calc(50% - 428px/2);
+top: calc(50% - 44px/2);
+
+/* content/00 */
+
+background: #FFFFFF;
+/* content/03 */
+
+border: 1px solid #B0BEC5;
+box-sizing: border-box;
+border-radius: 22px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 1;
+margin: 0px 0px;
+}
+.buscar-empleado .form-control{
+border:0px !important;
+    font-family: Ubuntu !important;
+    font-style: normal  !important;
+    font-weight: normal   !important;
+    font-size: 16px !important;
+    line-height: 28px  !important;
+
+}    
+.opciones{
+            box-sizing: border-box;
+
+/* Auto layout */
+
+//display: flex;
+flex-direction: column;
+
+padding: 4px;
+gap: 4px;
+
+width: 288px;
+//height:310px;
+
+/* content/00 */
+
+background: #FFFFFF;
+/* CTA/00 */
+
+border: 1px solid #ECECFF;
+border-radius: 8px;
+}
+.opciones_item:hover{
+width: 272px;
+margin-left: 4px;
+padding: 2px;
+gap: 4px;
+img {
+    visibility:visible !important;
+}
+}
+.item{
+    border-bottom: none !important;
+}
+
+.item:hover {
+  
+    background: none !important;
+   // border-left: none !important;
+   border-radius: 4px !important;
+border-left: 4px solid  #5D5FEF !important;
+background: #ECECFF !important;
+height: 48px !important;
+padding-left: 6px;
+ img {
+    visibility:visible;
+ }
+}
+.opciones_item{
+
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 4px;
+gap: 4px;
+
+width: 230px;
+height: 48px;
+
+/* content/00 */
+
+background: #FFFFFF;
+}
+
+.samll-flat{
+ margin-top: 28px;
+}
+.SelectCategoria{
+    border: none !important;
+
+position: static;
+//width: 412px;
+height: 28px;
+left: calc(50% - 412px/2);
+top: calc(50% - 28px/2);
+background: #ffffff;
+/* body regular */
+font-family: Ubuntu;
+font-style: normal;
+font-weight: normal;
+font-size: 16px;
+line-height: 28px;
+
+/* content/03 */
+color: #78909C;
+/* Inside auto layout */
+align-self: stretch;
+flex-grow: 1;
+//margin: 8px;
+border:0;
+ &:focus, &:active {
+            outline: 0;
+            border:0;
+            appearance: none;
+            -moz-appearance: none;
+            -webkit-appearance: none;
+           box-shadow: none;
+          }
+}
+.SelectCategoria:valid + .label-helper {
+  color: #78909C;
+  opacity: 1;
+  }
+.SelectCategoria:focus  + .label-helper ,.SelectCategoria:active + .label-helper{
+   color: #5D5FEF;
+  opacity: 1;
+}
+
+.baseline_box{
+width:383px !important;
+
+    }
+    .info-alert{
+ padding: 0px;
+//margin-left:20px;
+margin-top:20px;
+width: 383px;
+height: 36px;
+position: relative !important;
+background: #E6F7FF !important;
+border: 1px solid #0075FF;
+box-sizing: border-box;
+border-radius: 4px;
+span{
+  
+width: 383px;
+height: 36px;
+
+/* body regular */
+
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 28px;
+/* or 175% */
+
+
+/* content/09 */
+
+color: #263238;
+}
+}
     .custom-select{
         padding: 10px 10px;
         font-size: 15px;
@@ -577,9 +1006,16 @@ export default {
         input{
             padding: 10px 10px;
             font-size: 15px;
-            height: 50px;
+            height: 40px;
             border-radius: 10px;
         }
+        input:focus, input:hover{
+            //Eliminar sombra en focus.
+            box-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
+-webkit-box-shadow: 0px 0px 0px rgba(0, 0, 0, 0); 
+-moz-box-shadow: 0px 0px 0px rgba(0, 0, 0, 0);
+border:none;}
+
         thead tr{
             background-color: #EEF2FA;
             border-radius: 10px;
@@ -605,13 +1041,26 @@ export default {
         }
 
         .textButtonColapse{
-            background-color: #1C6776;
+            //background-color: #1C6776;
             border:none;
             padding: 4px 10px;
             font-size: 11px;
             height: 25px;
             border-radius: 10px;
             margin: 5px 0;
+            font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 700;
+font-size: 12px;
+line-height: 16px;
+/* identical to box height, or 133% */
+
+display: flex;
+align-items: center;
+
+/* CTA/02 */
+
+color: #7A7CFF;
         }
         .restOfButton{
             height: 1px;
@@ -650,8 +1099,9 @@ export default {
         border-bottom: 1px solid #E9ECEE;
     }
         .item:hover{
-            background: #2698870F;
-            border-left: 4px solid #1C6776;
+            //revisar 
+           // background: #2698870F;
+           //@warn border-left: 4px solid #1C6776;
         }
     }
     }
@@ -736,6 +1186,8 @@ export default {
             border:none;
             box-shadow:none;
         }
+    
+
     }
 }
 

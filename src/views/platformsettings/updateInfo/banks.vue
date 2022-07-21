@@ -98,26 +98,34 @@
         <SelectSettings/>
         <!-- Boton Crear Banco -->
         <div class="col-lg-4 col-sm-12 mt-4">
-            <button class="btn-create new-responsive" @click="create">Agregar Banco <span>+</span></button>
+              <button
+                 @click="create"
+                  type="button" 
+                  class="button-primary new-responsive"
+                   style="border:none;">
+                  <span class="cta-small m-2"  style="width:100%">Agregar Banco + </span>
+                </button>
+
+            <!--button class="button-primary new-responsive" @click="create">Agregar Banco <span>+</span></button-->
     </div>
     </div>
     <div class="row">
         <div class="col-md-8 col-sm-12 table-views">
-          <div class="table-responsive">
-              <div class="t-head">
-                  <p>Lista de Bancos</p>
+          <div class="card mb-4 card-personalizada">
+                <div class="card-header card-header-left">
+                  <h3 style="color:color: #263238;" >Lista de Bancos</h3>
               </div>
               <div class="px-3">
               <input v-model="filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Banco" @keydown="startTipyng()" @keyup="finishTipyng()">
               </div>
               <div class="mt-5" v-if="loading" id="loader"></div>
-              <div v-else class="px-3 table-responsive">
+              <div v-else  class="col-12 ml-4 mt-2 mb-1 mr-4">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
                 :per-page="datatable.perPage"
                 :page="datatable.page"
-                class="col-12 mt-5"
+                class="col-12 mt-5 table table-hover table-borderless "
                 >
                 <template slot-scope="{ row, columns }">
                     <tr @click="editBank(row)">
@@ -389,6 +397,54 @@ export default {
 </script>
 <style lang="scss">
 #banks{
+    
+  .card-header-left{
+    /* Neutral / Gray blue light */
+    background: #F5F5F5;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    border-bottom: none;
+    
+    widows: 100%;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+  }
+
+   .card-header-text{
+    /* Header Tablas */
+    
+    font-style: normal;
+    //background: #F5F5F5;
+    font-size: 16px;
+    /* identical to box height */
+    /* Alert/Succes */
+    color: #263238 !important;
+    width: 100%;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+
+  }  
+  .card-personalizada{
+  
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+position: static;
+background: #FFFFFF;
+border: 0px solid #ECEFF1 !important;
+box-sizing: border-box;
+box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+border-radius: 12px !important;
+flex: none;
+order: 0;
+flex-grow: 0;
+//margin: 24px 0px;
+
+  }
     select.custom-select{
             padding: 10px 10px;
             font-size: 15px;

@@ -6,7 +6,6 @@
  <img class="image" src="../../assets/images/login/left_arrow.svg" alt="left arrow" />
       <span> Volver al inicio</span>
        </router-link>
-       
       <div class="cont-frist-icon " align="center">
        
          <img class="image" src="../../assets/images/login/master_isotipo_VP.svg" alt="logo" />

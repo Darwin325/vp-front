@@ -4,8 +4,16 @@
         <SelectSettings v-if="selected === null"/>
     </div>
         <div v-if="selected == null" class="mt-5 px-4 row col-12">
-        <p class="alert alert-warning col-12" role="alert">Aún no has elegido una categoría</p>
-        <div class="row col-12 d-flex justify-content-center">
+         <div class="alert alert-dark alert-sm alert-info-custom info-alert" role="alert">
+                <h5><span class="icon icon-info text-primary mr-2 mt-2" style="    margin-left: 10px;
+    position: relative;
+    top: 2px !important;
+}"></span> 
+                Aún no has elegido una categoría
+                </h5>
+              </div>
+        <!--p class="alert alert-warning col-12" role="alert">Aún no has elegido una categoría</p-->
+        <div class="row col-12 d-flex ">
             <img src="@/assets/images/platformSettings/undraw_Dropdown_menu_re_jqqs 1.svg" alt="" class="col-5 mt-5">
         </div>
         </div>
@@ -87,6 +95,38 @@ export default {
 
 <style lang="scss">
 #updateInfo{
+    
+    .info-alert{
+ padding: 0px;
+//margin-left:20px;
+margin-top:20px;
+width: 383px;
+height: 36px;
+position: relative !important;
+background: #E6F7FF !important;
+border: 1px solid #0075FF;
+box-sizing: border-box;
+border-radius: 4px;
+span{
+  
+width: 383px;
+height: 36px;
+
+/* body regular */
+
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 28px;
+/* or 175% */
+
+
+/* content/09 */
+
+color: #263238;
+}
+}
     .custom-select{
         padding: 10px 10px;
         font-size: 15px;

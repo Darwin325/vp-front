@@ -284,10 +284,6 @@ margin-top:44px;
     text-align: justify;
   }
 
-  .carousel-title{
-
-
-  }
 
   #loader2 {
     position: absolute;
