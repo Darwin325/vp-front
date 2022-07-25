@@ -9,23 +9,79 @@
         <b-modal id="modal-create-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                 <h2 class="text-uppercase font-weight-bold">agregar Banco</h2>
-                <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Banco">
-                <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
-                <button :disabled="code == '' || nameLN == ''" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1PS('next')">Guardar Cambios</button>
-                <button class="regular" @click="$bvModal.hide('modal-create-bk')">Cancelar</button>
+                <!--input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Banco"-->
+                <div class="baseline_box d-flex mr-0 align-items-center"  id="baseline_box">
+                    <input 
+                         v-model="nameLN"
+                        type="text" 
+                
+                    autocomplete="off"
+                  
+                    class="input-text"
+                   style="width:390px;"
+                    placeholder="Nombre del Banco" 
+                     @click="changeborder(true)"   @blur="changeborder(false)"/>
+                  <label  class="label-helper"  for="inputpwdCurrent">Nombre del Banco</label>
+                </div>
+               <!--input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código"-->
+                <div class="baseline_box d-flex mr-0 align-items-center"  id="baseline_box">
+                    <input 
+                       v-model="code"
+                        type="number" 
+                
+                    autocomplete="off"
+                  
+                    class="input-text"
+                   style="width:390px;"
+                    placeholder="Código" 
+                     @click="changeborder(true)"   @blur="changeborder(false)"/>
+                  <label  class="label-helper"  for="inputpwdCurrent">Ingresa código</label>
+                </div>
+               <div style="width:100%;display:flex;margin-top:32px;">
+               <!--button :disabled="code == '' || nameLN == ''" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1PS('next')">Guardar Cambios</button-->
+                 <button
+                  :disabled="code == '' || nameLN == ''"
+                  @click="nextStep1PS('next')"
+                  type="button" 
+                  class="button-primary enviar-mensaje"
+                   style="border:none;">
+                  <span class="cta"  style="width:100%">Confirmar</span>
+                </button>
+ <button 
+                type="button"  
+                class="button-secundary" style="margin:auto;" @click="$bvModal.hide('modal-create-bk')">
+                <span class="cta" style="width:100%">Cancelar</span>
+              </button>
+               <!--button class="regular" @click="$bvModal.hide('modal-create-bk')">Cancelar</button-->
+            </div>
             </div>
         </b-modal>
 
-            <!-- 2 MODAL CREACIÓN BANCO -->
+            <!-- 2 MODAL CREACIÓN BANCO CONFIRMACIÓN -->
 
         <b-modal id="modal-create2-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
-                <h3 class="pt-5 font-weight-bold">¿Estás seguro de guardar este Banco?</h3>
+                 <!--img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%"-->
+                <h2 class="pt-2 font-weight-bold">¿Estás seguro de guardar este Banco?</h2>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Código: </span>{{code}}</p>
-                <button class="regular mt-3" @click="nextStep1PS('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1PS('save')">Guardar Cambios</button>
+                       <div style="width:100%;display:flex;margin-top:32px;">
+                <button
+                   @click="nextStep1PS('save')"
+                  type="button" 
+                  class="button-primary enviar-mensaje"
+                   style="border:none;">
+                  <span class="cta"  style="width:100%;">Guardar cambios</span>
+                </button>
+                    
+              <button 
+                type="button"  
+                class="button-secundary" style="margin:auto;"  @click="nextStep1PS('previous')">
+                <span class="cta" style="width:100%;">Volver</span>
+              </button>
+            </div>     
+            <!--button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1PS('save')">Guardar Cambios</button>
+            <button class="regular mt-3" @click="nextStep1PS('previous')">Seguir Editando</button-->
             </div>
         </b-modal>
 
@@ -33,10 +89,18 @@
 
         <b-modal id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">{{message.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
+                  <img class="centerImg1" src="@/assets/images/icons/checkbox-circle-line.svg" >
+              <h2 class="pt-5 font-weight-bold">¡Proceso exitoso!</h2>
+                <!--p class="pt-5">{{message.message}}</p-->
+                  <label class="pb-2  table-value" style="color: #455A64;margin-bottom:16px;">{{message.message}}</label>
+                <button
+                  @click="$bvModal.hide('modal-success')"
+                  type="button" 
+                  class="button-primary enviar-mensaje"
+                   style="border:none;">
+                  <span class="cta"  style="width:100%;">Entendido</span>
+                </button>
+                <!--button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button-->
             </div>
         </b-modal>
 
@@ -45,8 +109,9 @@
         <b-modal v-if="error.trace" id="modal-fail" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-                <p class="pt-5">{{error.trace.message[0]}}</p>
+                <h2 class="pt-5 font-weight-bold">¡Proceso fallido!</h2>
+                 <label class="pb-2  table-value" style="color: #455A64;margin-bottom:16px;">{{error.trace.message[0]}}</label>
+               <!--p class="pt-5">{{error.trace.message[0]}}</p-->
                 <button class="mt-2 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail-bk')">Entendido</button>
             </div>
         </b-modal>
@@ -110,16 +175,35 @@
     </div>
     </div>
     <div class="row">
-        <div class="col-md-8 col-sm-12 table-views">
+        <div class="col-md-8 col-sm-12 ">
           <div class="card mb-4 card-personalizada">
                 <div class="card-header card-header-left">
                   <h3 style="color:color: #263238;" >Lista de Bancos</h3>
               </div>
-              <div class="px-3">
+                                 <div class="col-12" >
+                    <div class="buscar-empleado mt-4 mb-4">
+                      <div class=" input-group-prepend">
+                        <span class="icon icon-search1"></span>
+                      </div>
+                      <input 
+                        type="search" 
+                        placeholder="Buscar Banco" 
+                        aria-label="Buscar Banco" 
+                        autocomplete="off" 
+                        class="form-control body_regular "
+                         v-model="filter"
+                        style="border:0px"
+                         @keydown="startTipyng()" 
+                         @keyup="finishTipyng()"
+                        
+                      >
+                    </div>
+                    </div>
+              <!--div class="px-3">
               <input v-model="filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Banco" @keydown="startTipyng()" @keyup="finishTipyng()">
-              </div>
+              </div-->
               <div class="mt-5" v-if="loading" id="loader"></div>
-              <div v-else  class="col-12 ml-4 mt-2 mb-1 mr-4">
+              <div v-else  class="col-12 ml-1 mt-2 mb-1 mr-2">
                 <datatable
                 :columns="datatable.columns"
                 :data="datatable.rows"
@@ -401,7 +485,64 @@ export default {
 </script>
 <style lang="scss">
 #banks{
-    
+
+input{
+
+/* body regular */
+font-family: Ubuntu;
+font-style: normal;
+font-weight: normal;
+font-size: 16px;
+line-height: 28px;
+
+
+border:0;
+ &:focus, &:active {
+            outline: 0;
+            border:0;
+            appearance: none;
+            -moz-appearance: none;
+            -webkit-appearance: none;
+           box-shadow: none;
+          }
+}
+.buscar-empleado{
+  /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 8px 12px;
+
+position: relative;
+width: 428px !important;
+height: 44px;
+//left: 30px;
+top: calc(50% - 44px/2);
+margin-bottom: 24px;
+
+background: #FFFFFF;
+/* content/03 */
+
+border: 1px solid #B0BEC5;
+border-radius:22px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 1;
+margin: 16px 0px;
+}
+.buscar-empleado .form-control{
+border:0px !important;
+    font-family: Ubuntu !important;
+    font-style: normal  !important;
+    font-weight: normal   !important;
+    font-size: 16px !important;
+    line-height: 28px  !important;
+}
+
   .card-header-left{
     /* Neutral / Gray blue light */
     background: #F5F5F5;

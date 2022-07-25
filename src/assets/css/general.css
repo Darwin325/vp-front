@@ -2226,3 +2226,23 @@ data_picker button{
 		margin-top: 16px;
 		float: right;
 	}
+
+	input{
+		
+		/* body regular */
+		font-family: Ubuntu;
+		font-style: normal;
+		font-weight: normal;
+		font-size: 16px;
+		line-height: 28px;
+		border:0;
+	}
+		input:focus,input:active {
+					outline: 0;
+					border:0;
+					appearance: none;
+					-moz-appearance: none;
+					-webkit-appearance: none;
+				   box-shadow: none;
+	 }
+	
