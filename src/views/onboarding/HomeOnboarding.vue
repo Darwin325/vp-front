@@ -183,9 +183,20 @@ export default {
       this.sliding = false
     },
     modalNPS(){
-      if(this.user){
+      if(this.validateNPS(this.user)){
         window.test(this.user.sharp_id);
       }
+    },
+
+    validateNPS(user){
+      if(
+        typeof user === 'object' &&
+        user.sharp_id !== null &&
+        user.sharp_id.length < 9
+      )
+        return true;
+
+      return false;
     }
   },
 };
