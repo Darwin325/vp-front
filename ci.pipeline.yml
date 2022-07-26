@@ -135,8 +135,8 @@ stages:
                 scanGitleaks: true
                 ScanFolder: './$(Build.Repository.Name)'
                 FailOnSecrets: false
-                #Snyk Scan
-                scanSnyk: true
+                #Snyk Scan ERROR in pipeline
+                scanSnyk: false
                 SkServiceConnection: "SnykServer"
                 SKFailOnIssues: false
                 SkOrganization: "9134a366-363d-4605-866c-42e698f2f7f1"
