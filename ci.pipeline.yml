@@ -140,7 +140,7 @@ stages:
                 SkServiceConnection: "SnykServer"
                 SKFailOnIssues: false
                 SkOrganization: "9134a366-363d-4605-866c-42e698f2f7f1"
-                SkAdditionalArgs: "--all-projects --detection-depth=4"
+                SkAdditionalArgs: "--all-projects --detection-depth=4 -d"
                 scanCheckmarx: true
                 CxServiceConnection: "CheckmarxServer"
                 CxPreset: "ASA_SDLC_Ready"
