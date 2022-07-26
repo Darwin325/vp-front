@@ -152,23 +152,23 @@ stages:
                 CxTeamName: CxServer\AB-InBev\MAZ\PeopleSquad
 
 
+
           - task: Docker@2
             condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
             displayName: Build and push to ACR
             inputs:
               command: buildAndPush
               repository: apps/$(appName)-$(appEnv)
-              dockerfile: $(dockerfilePath)
+              dockerfile: $(Build.Repository.Name)/$(dockerfilePath)
               containerRegistry: $(dockerRegistryServiceConnection)
               tags: |
-                latest
                 $(tag)
 
           - task: PublishPipelineArtifact@1
             condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
             displayName: Publish Helm Chart
             inputs:
-              targetPath: "ci/"
+              targetPath: "$(Build.Repository.Name)/ci/"
               artifactName: "ContinuousIntegration"
 
   - ${{ if in(variables['Build.Reason'], 'IndividualCI', 'Manual') }}:
