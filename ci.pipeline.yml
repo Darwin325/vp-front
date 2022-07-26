@@ -85,8 +85,8 @@ stages:
 
           # Setup env file for configuration
           - script: |
-              mv "env/$(appEnv).env" ".env.production"
-              cat ".env.production"
+              mv "$(Build.Repository.Name)/env/$(appEnv).env" "$(Build.Repository.Name)/.env.production"
+              cat "$(Build.Repository.Name)/.env.production"
             condition: and(succeeded(), in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/stage', 'refs/heads/master'))
             displayName: 'Generation of env file'
 
