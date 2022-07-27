@@ -5,7 +5,6 @@ export default {
     extends: Pie,
     props: ['data','labels','color'],
     mounted() {
-      console.log(this.data,this.labels)
         this.renderChart(
             {
             hoverBorderWidth: 10,

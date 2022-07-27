@@ -1,7 +1,7 @@
 import {
     getSetting,
     getCustomize
-} from '@/services/settings/service'
+} from '../../../services/settings/service'
 
 const state = () => ({
     setting: {
@@ -33,9 +33,9 @@ const actions = {
     async getSettingOrCustomize({ commit }, key = 'No') {
         commit('SET_DATA', {})
         const values = {
-            No: getCustomize,
-            Nacional: getSetting,
-            Internacional: getSetting
+            'No': getCustomize,
+            'Nacional': getSetting,
+            'Internacional': getSetting
         }
         if (values[key]) {
             if(key === 'No') {

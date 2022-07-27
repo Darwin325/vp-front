@@ -11,15 +11,15 @@
 
          <div class="mt-5" v-if="loading" id="loader"></div>
          <div v-else class="col-10 mx-auto">
-         <!-- Tabla de información de trabajador -->
-         <WorkerInfo :dataUser="employeeInfo.data.employee" />
-         <!-- Botones y filtros de ausentismos -->
+           <!-- Tabla de información de trabajador -->
+           <WorkerInfo :dataUser="employeeInfo.data.employee" />
+           <!-- Botones y filtros de ausentismos -->
 
-        <Absenteeism v-if="loadData" :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time" :pagination="true"/>
+          <Absenteeism v-if="loadData" :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time" :pagination="true"/>
 
-        <Stadistics v-if="loadData"  :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" :justStadistics="false"/>
+          <Stadistics v-if="loadData"  :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" :justStadistics="false"/>
 
-        <hr>
+          <hr>
          </div>
     </div>
   </div>
