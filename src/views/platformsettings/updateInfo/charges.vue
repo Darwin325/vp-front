@@ -501,7 +501,7 @@ export default {
                         "training":(this.training == 'false'? false : true),
                         "id": this.charge.id
                     }
-          switch (x) {
+            switch (x) {
                 case 'next':
                     this.$root.$emit('bv::hide::modal','modal-edit-ch')
                     this.$root.$emit('bv::show::modal','modal-edit2-ch')
@@ -557,7 +557,7 @@ export default {
                     'page':page,
                     };*/
             this.getCharges(page)
-        },
+        }
     },
 }
   

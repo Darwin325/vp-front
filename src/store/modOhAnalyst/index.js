@@ -428,21 +428,33 @@ export default {
       actSaveFileEmployeeHT: async ({
         commit
       }, data) => {
-        try {
+          commit('setLoading2', true)
+          await ApiPermisos.saveFileEmployeeHT(data).then(( { result } ) => {
+              commit('setMessage', result)
+          }).catch(({ response: { data: { message }} }) => {
+              commit('setError', message)
+          }).finally(() => {
+              commit('setLoading2', false)
+          })
+
+        /*try {
           commit('setLoading2', true);
           let response = await ApiPermisos.saveFileEmployeeHT(data);
           commit('setLoading2', false);
-          if (response.error) {
+
+          /*if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
           }
           else{
             commit('setMessage', response);
           }
+            console.log(response)
         } catch (error) {
-          let error2 = error.response
+          /*let error2 = error.response
           commit('setError', error2.data.message);
-        }
+            console.log(error.response)
+        }*/
       },
 
       //Carga el archivo de empleados de HT
@@ -862,6 +874,20 @@ export default {
           commit('setError', error2.data.message);
         }
       },
+
+        /**
+         * Subir el achivo CIE-10
+         **/
+        async act_upload_file_cie10 ({ commit }, data) {
+            commit('setLoading2', true)
+            await ApiPermisos.save_file_cie_10_ht(data).then(( { result } ) => {
+                commit('setMessage', result)
+            }).catch(({ response: { data: { message }} }) => {
+                commit('setError', message)
+            }).finally(() => {
+                commit('setLoading2', false)
+            })
+        }
     },
   }
   
