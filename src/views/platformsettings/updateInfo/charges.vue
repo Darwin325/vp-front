@@ -501,7 +501,7 @@ export default {
                         "training":(this.training == 'false'? false : true),
                         "id": this.charge.id
                     }
-          switch (x) {
+            switch (x) {
                 case 'next':
                     this.$root.$emit('bv::hide::modal','modal-edit-ch')
                     this.$root.$emit('bv::show::modal','modal-edit2-ch')
@@ -551,19 +551,13 @@ export default {
                 default:
             }  
         },
-
-<<<<<<< HEAD
         getFilterDp(page = 1){
             /*let data2 = [];
             data2 = {
                     'page':page,
                     };*/
             this.getCharges(page)
-        },
-
-=======
->>>>>>> vp2-nicolas
-
+        }
     },
 }
   

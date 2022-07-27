@@ -88,12 +88,21 @@ module.exports = {
             const end = end_date ? new Date(end_date) : started
             const values = {
                 days: this.difference_day,
-                months: this.difference_months
+                months: this.difference_months,
+                hours: this.difference_hours
             }
             if (values[type]) {
                 return values[type](started, end)
             }
             return '¡Lo siento!, el tipo de diferencia aun no es soportada'
+        },
+        /***
+         * retorna la diferencia de las hora entre fechas
+         ***/
+        difference_hours (started_date = new Date(), end_date= new Date()) {
+            let difference = (started_date.getTime() - end_date.getTime()) / 1000
+            difference /= (60 * 60)
+            return Math.abs(Math.round(difference))
         },
         /***
          * retorna los dias

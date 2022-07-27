@@ -337,7 +337,10 @@
                         </b-card>
                         <div class="row" v-show="this.statusRequest != 'cancelled' && this.statusRequest != 'closed' && this.user.core_role_id == 1">
                           <div class="col-6 pt-5" align="center" v-if="this.statusRequest === 'pending'">
-                            <button type="button" class="btn btn-block btn-red-1" v-on:click="cancelRequest()">
+                            <button :disabled="getterSetting.load"
+                                    type="button"
+                                    class="btn btn-block btn-red-1"
+                                    @click="cancelRequest()">
                               Cancelar Permiso
                             </button>
                           </div>
@@ -346,8 +349,11 @@
                               Solicitar revision
                             </button>
                           </div-->
-                          <div class="col-6 pt-5" align="center" v-if="this.flagStatus === 0 && error_solicited === false">
-                            <button type="button" class="btn btn-block btn-darkgreen-1" v-on:click="validation()">
+                          <div class="col-6 pt-5" align="center" v-if="valid_button_accept_permission">
+                            <button :disabled="getterSetting.load"
+                                    type="button"
+                                    class="btn btn-block btn-darkgreen-1"
+                                    @click="validation()">
                               <img class="img1" src="@/assets/images/icons/saveWhite.svg">
                               Aceptar permiso
                             </button>
@@ -512,7 +518,12 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request","loading","settings"]),
-
+    /**
+     * Validar el boton de acceptar permiso
+     **/
+    valid_button_accept_permission () {
+      return this.flagStatus === 0 && this.error_solicited === false || this.flagStatus === 0 && this.ticket === false
+    },
     /**
      * Obteniendo las opciones de los tiquetes del Store
      **/

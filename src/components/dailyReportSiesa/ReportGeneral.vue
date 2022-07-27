@@ -7,6 +7,7 @@
       <div class="row mt-3">
         <div class="col-12 mb-4">
           <b-form-datepicker
+              :disabled="processing"
               locale="es"
               v-model="date"
               size="lg"

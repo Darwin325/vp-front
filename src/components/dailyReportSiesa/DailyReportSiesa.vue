@@ -8,6 +8,7 @@
         <!-- Calendar -->
         <div class="col-12 mb-4">
           <b-form-datepicker
+              :disabled="processing"
               locale="es"
               v-model="date"
               size="lg"
@@ -103,7 +104,7 @@ export default {
   },
   beforeMount() {
     this.date_end = this.get_today
-    this.getGetFiles()
+    // this.getGetFiles()
   },
   watch: {
     getFiles() {
@@ -127,7 +128,9 @@ export default {
     async change_date () {
       // query of search create_at
       const query = { created_at: this.date }
+      this.processing = true
       await this.getGetFiles(query)
+      this.processing = false
     },
     async download(file_id = "", name = "", key_file_click = -1) {
       this.processing = true

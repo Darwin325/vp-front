@@ -525,7 +525,7 @@ export default {
             this.tabIndex = 0
             this.newDiagnosticForm = true
             this.newCalificationForm = true
-            this.button1 = 'Siguiente -->'
+            this.button1 = 'Siguiente'
             this.groupDiagnostic = ''
             this.diagnosticSelected = ''
             this.riskClassificationSelected = ''

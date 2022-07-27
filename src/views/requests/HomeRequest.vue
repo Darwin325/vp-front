@@ -629,7 +629,7 @@ export default {
     await this.getSettingOrCustomize()
     this.valid_exist_ticket()
     //this.actGetAvailability().then(() =>{
-      this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{            
+    await this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{
         let date = new Date();
         if(date.getDay() === 6 || date.getDay() === 0 || response.message === true){
           this.dayBusiness=false;
@@ -711,10 +711,10 @@ export default {
      * Calcular la diferencia de tiempo
      ***/
     get_diff_date () {
-      if (this.unDiaPermiso) {
-        return this.get_date_difference(null,this.fechaIni)
-      }
-      return this.get_date_difference(this.fechaIni, this.fechaFin)
+      //if (this.unDiaPermiso) {
+        return this.get_date_difference(this.get_today,this.fechaIni)
+     // }
+      //return this.get_date_difference(this.fechaIni, this.fechaFin)
     },
     /****
      * Lista de menssaje corresponsiente a la solicitud del tiquete
@@ -773,10 +773,11 @@ export default {
     fechaIni () {
     //  await this.valid_exist_ticket()
       this.valid_tickets()
+      this.fechaFin = null
     },
     fechaFin () {
       // await this.valid_exist_ticket()
-      this.valid_tickets()
+      // this.valid_tickets()
     },
     /***
      * esperar que el valor del tique cambie para mostrar el mensaje
