@@ -1,5 +1,6 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
+
 import modCore from './modCore/index'
 import modEditLetter from './modEditLetter/index'
 import modRequest from './modRequest/index'
@@ -26,34 +27,39 @@ import modSiesaReport from './Modules/siesa-report/index'
 import modSiesaTips from './Modules/siesa-tips/index'
 import modLicenseTickets from './Modules/license-tickets/index'
 import modSettings from './Modules/settings/index'
+import modDiagnostics from './modDiagnostics/index'
+
 Vue.use(Vuex)
+
 export default new Vuex.Store({
-    modules: {
-        modCore: modCore,
-        modEditLetter: modEditLetter,
-        modRequest: modRequest,
-        modDemands: modDemands,
-        modApproval: modApproval,
-        modSettle: modSettle,
-        modRightPetition: modRightPetition,
-        modProcesses: modProcesses,
-        modProcessEmployee: modProcessEmployee,
-        modProcessDashboard: modProcessDashboard,
-        modTipshiftReport: modTipshiftReport,
-        modTipshiftReportHistory: modTipshiftReportHistory,
-        modPlatformSettings: modPlatformSettings,
-        modPayRollNews: modPayRollNews,
-        modTipshiftPointSale: modTipshiftPointSale,
-        modReportTips: modReportTips,
-        modOhAnalyst: modOhAnalyst,
-        modTipsEmployee: modTipsEmployee,
-        modTipFileUpload: modTipFileUpload,
-        modNovelties: modNovelties,
-        modSVE:modSVE,
-        modTrainingExtendedForm: modTrainingExtendedForm,
-        modSiesaReport,
-        modSiesaTips,
-        modLicenseTickets,
-        modSettings
-    }
+  modules: {
+    modCore: modCore,
+    modEditLetter: modEditLetter,
+    modRequest: modRequest,
+    modDemands: modDemands,
+    modApproval: modApproval,
+    modSettle: modSettle,
+    modRightPetition: modRightPetition,
+    modProcesses: modProcesses,
+    modProcessEmployee: modProcessEmployee,
+    modProcessDashboard: modProcessDashboard,
+    modTipshiftReport: modTipshiftReport,
+    modTipshiftReportHistory: modTipshiftReportHistory,
+    modPlatformSettings: modPlatformSettings,
+    modPayRollNews: modPayRollNews,
+    modTipshiftPointSale: modTipshiftPointSale,
+    modReportTips: modReportTips,
+    modOhAnalyst: modOhAnalyst,
+    modTipsEmployee: modTipsEmployee,
+    modTipFileUpload: modTipFileUpload,
+    modNovelties: modNovelties,
+    modSVE:modSVE,
+    modTrainingExtendedForm: modTrainingExtendedForm,
+    modSiesaReport,
+    modSiesaTips,
+    modLicenseTickets,
+    modSettings,
+    modDiagnostics:modDiagnostics
+  }
 })
+

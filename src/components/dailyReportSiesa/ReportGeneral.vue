@@ -6,7 +6,16 @@
     <div class="card-body pl-4">
       <div class="row mt-3">
         <div class="col-12 mb-4">
-          <b-form-datepicker locale="es" v-model="fechaini" size="lg" class="mb-2 data_picker" :max="fechafin"></b-form-datepicker>
+          <b-form-datepicker
+              :disabled="processing"
+              locale="es"
+              v-model="date"
+              size="lg"
+              :class="`mb-2 data_picker ${getErrors.date ? 'is-invalid' : null }`"
+              :max="date_end" />
+          <b-form-invalid-feedback>
+            {{ getErrors.date }}
+          </b-form-invalid-feedback>
         </div>
 
         <div class="col-md-9 mt-2">
@@ -35,7 +44,6 @@
           <div class="subtitle-row">Julio de 2021 </div>
         </div>
         <div class="col-md-3 text-right mt-2">
-          <!--<div class="text-mute mt-2">No disponible</div>-->
            <button class="btn_return button-secundary " @click="getReport(3)">
            <span>Descargar</span>  <span class="icon icon-download"></span>
           </button>

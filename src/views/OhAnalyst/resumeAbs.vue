@@ -502,8 +502,12 @@ export default {
                 type:this.typeTable,
                 area: (this.areaSelected[0]?(this.areaSelected[areaSelected - 1] == -1? '': (this.areaSelected[areaSelected - 1].id? this.areaSelected[areaSelected - 1].id:'')):''),
                 page:page,
-                }
-            this.loadRows(data)
+            }
+          if (this.filterFrom !== '' && this.filterTo !== '') {
+            data.start_date = this.filterFrom
+            data.end_date = this.filterTo
+          }
+          this.loadRows(data)
         },
         setFilter(){
             let areaSelected = this.areaSelected.length

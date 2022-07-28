@@ -223,6 +223,7 @@ const uri = {
   getHistoryOfAbsenteeism: '/health-tracker/absenteeism-history',
   getDetailAbsenteeism: '/health-tracker/absenteeism-summary-employee',
   saveFileEmployeeHT: '/health-tracker/import/employees',
+  save_file_cie10_ht: '/health-tracker/absenteeism/import-cie10',
   saveFileAbs: '/health-tracker/absenteeism/upload',
   filterEmployeeDetail: '/health-tracker/absenteeism/filters',
   getAllSocietys: '/health-tracker/reports/all-societies',
@@ -1900,6 +1901,15 @@ export default {
   },
 
   /**
+   * Carga de archivo CIE-10
+   */
+
+  save_file_cie_10_ht: async (data) => {
+    return await AxiosPermisos.post(uri.save_file_cie10_ht, true, data, 'v2');
+  },
+
+
+  /**
    * Carga de archivo del historial de Ausentismos
    */
 
@@ -2077,10 +2087,7 @@ assignResponsiblePhones: async (id) => {
 * 
 * Sube fotografias
 */
-uploadImagesEmployees: async (array) => {
-  let data = {
-    images:array
-  }
+uploadImagesEmployees: async (data) => {
   return await AxiosPermisos.post(uri.uploadImagesEmployees , true, data, 'v2');
 },
 
