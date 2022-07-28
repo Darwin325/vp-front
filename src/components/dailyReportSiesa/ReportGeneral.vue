@@ -1,12 +1,12 @@
 <template> 
-  <div class="card">
-    <div class="card-header">
+  <div class="card-personalizada">
+     <div class="card-header text-left card-header-novedad">
       <b>Reportes del mes Julio - General</b>
     </div>
     <div class="card-body pl-4">
       <div class="row mt-3">
         <div class="col-12 mb-4">
-          <b-form-datepicker locale="es" v-model="fechaini" size="lg" class="mb-2" :max="fechafin"></b-form-datepicker>
+          <b-form-datepicker locale="es" v-model="fechaini" size="lg" class="mb-2 data_picker" :max="fechafin"></b-form-datepicker>
         </div>
 
         <div class="col-md-9 mt-2">
@@ -14,9 +14,10 @@
           <div class="subtitle-row">Julio de 2021 </div>
         </div>
         <div class="col-md-3 text-right mt-2">
-          <b-button pill class="text-center" variant="outline-primary" @click="getReport(1)">
-            Descargar <span class="icon icon-download"></span>
-          </b-button>
+          <button   type="button" 
+                class="button-secundary btn_return"  @click="getReport(1)">
+            <span>Descargar</span> <span class="icon icon-download"></span>
+          </button>
         </div>  
 
         <div class="col-md-9 mt-2">
@@ -24,9 +25,9 @@
           <div class="subtitle-row">Julio de 2021 </div>
         </div>
         <div class="col-md-3 text-right mt-2">
-          <b-button pill class="text-center" variant="outline-primary" :href="serverPath+'/consolidatedtipsexport/2021-11'" download>
-            Descargar <span class="icon icon-download"></span>
-          </b-button>
+          <button class="btn_return button-secundary " :href="serverPath+'/consolidatedtipsexport/2021-11'" download>
+            <span>Descargar</span> <span class="icon icon-download"></span>
+          </button>
         </div>   
 
         <div class="col-md-9 mt-2">
@@ -35,9 +36,9 @@
         </div>
         <div class="col-md-3 text-right mt-2">
           <!--<div class="text-mute mt-2">No disponible</div>-->
-          <b-button pill class="text-center" variant="outline-primary" @click="getReport(3)">
-            Descargar <span class="icon icon-download"></span>
-          </b-button>
+           <button class="btn_return button-secundary " @click="getReport(3)">
+           <span>Descargar</span>  <span class="icon icon-download"></span>
+          </button>
         </div>     
 
       </div>
@@ -99,6 +100,20 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+    .card-personalizada{
+    width: 772px;
+height: 324px;
+left: 112px;
+top: 152px;
+
+/* content/00 */
+
+background: #FFFFFF;
+/* Mid */
+
+box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+border-radius: 8px;
+  }
   .title-row{
     /* Body Semibold */
     font-family: Open Sans;
@@ -138,4 +153,24 @@ export default {
 
     color: #AAAAAA;
   }
+</style>
+<style>
+.btn_return{
+position: absolute;
+bottom: 16px;
+left: 25%;
+margin: auto;
+align-items: center;
+padding: 6px 12px;
+gap: 4px;
+width: 123px;
+height: 32px;
+/* content/00 */
+background: #FFFFFF;
+/* CTA/03 */
+border: 1px solid #5D5FEF;
+border-radius: 4px;
+top:50%;
+}
+
 </style>

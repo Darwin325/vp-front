@@ -39,7 +39,7 @@
                 <h5><span class="icon icon-info text-primary mr-2 mt-2" style="    margin-left: 10px;
     position: relative;
     top: 2px !important;
-}"></span> 
+"></span> 
                 Aún no has elegido una línea de negocio
                 </h5>
               </div>

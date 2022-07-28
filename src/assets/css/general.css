@@ -2196,7 +2196,7 @@ color: #5D5FEF;
 	font-size: 16px;
 	line-height: 20px;
 }
-data_picker button{
+.data_picker button{
 		position: absolute;
 		right: inherit;
 	
@@ -2246,3 +2246,12 @@ data_picker button{
 				   box-shadow: none;
 	 }
 	
+	 .redonder{
+		/* content/00 */
+
+background: #FFFFFF;
+/* content/03 */
+
+border: 1px solid #B0BEC5;
+border-radius: 22px;
+	 }

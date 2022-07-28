@@ -14,12 +14,12 @@
               <h2 class="mb-4 ml-4 text-uppercase">
                 <b>Reportes</b>
               </h2>
-              <h4>Descarga tus reportes mensuales de cada mes.</h4>
+              <h3>Descarga tus reportes mensuales de cada mes.</h3>
             </div>
-            <div class="col-md-6 mb-4 mt-4">
+            <div class="col-md-12 mb-4 mt-4">
               <ReportGeneral />
             </div>
-            <div class="col-6 mt-4">
+            <div class="col-12 mt-4">
               <DailyReportSiesa />
             </div>
           </div>

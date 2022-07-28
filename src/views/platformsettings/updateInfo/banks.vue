@@ -14,31 +14,25 @@
                     <input 
                          v-model="nameLN"
                         type="text" 
-                
-                    autocomplete="off"
-                  
+                        autocomplete="off"
                     class="input-text"
                    style="width:390px;"
                     placeholder="Nombre del Banco" 
                      @click="changeborder(true)"   @blur="changeborder(false)"/>
                   <label  class="label-helper"  for="inputpwdCurrent">Nombre del Banco</label>
                 </div>
-               <!--input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código"-->
-                <div class="baseline_box d-flex mr-0 align-items-center"  id="baseline_box">
+                <div class="baseline_box d-flex mr-0 align-items-center"  id="baseline_box2">
                     <input 
                        v-model="code"
                         type="number" 
-                
-                    autocomplete="off"
-                  
-                    class="input-text"
+                 autocomplete="off"
+                   class="input-text"
                    style="width:390px;"
                     placeholder="Código" 
-                     @click="changeborder(true)"   @blur="changeborder(false)"/>
+                     @click="changeborder2(true)"   @blur="changeborder2(false)"/>
                   <label  class="label-helper"  for="inputpwdCurrent">Ingresa código</label>
                 </div>
                <div style="width:100%;display:flex;margin-top:32px;">
-               <!--button :disabled="code == '' || nameLN == ''" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1PS('next')">Guardar Cambios</button-->
                  <button
                   :disabled="code == '' || nameLN == ''"
                   @click="nextStep1PS('next')"
@@ -52,8 +46,7 @@
                 class="button-secundary" style="margin:auto;" @click="$bvModal.hide('modal-create-bk')">
                 <span class="cta" style="width:100%">Cancelar</span>
               </button>
-               <!--button class="regular" @click="$bvModal.hide('modal-create-bk')">Cancelar</button-->
-            </div>
+             </div>
             </div>
         </b-modal>
 
@@ -85,7 +78,7 @@
             </div>
         </b-modal>
 
-            <!-- 3 MODAL CREACIÓN BANCO -- EXITOSO  -->
+       <!-- 3 MODAL CREACIÓN BANCO -- EXITOSO  -->
 
         <b-modal id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -123,10 +116,45 @@
         <b-modal id="modal-edit-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                 <h2 class="text-uppercase font-weight-bold">Editar Banco</h2>
-                <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Banco">
-                <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
-                <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2PS('next')">Guardar Cambios</button>
-                <button class="delete" @click="nextStep2PS('nextD')">Borrar Banco <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
+                   <div class="baseline_box d-flex mr-0 align-items-center"  id="baseline_box">
+                    <input 
+                         v-model="nameLN"
+                        type="text" 
+                        autocomplete="off"
+                    class="input-text"
+                   style="width:390px;"
+                    placeholder="Nombre del Banco" 
+                     @click="changeborder(true)"   @blur="changeborder(false)"/>
+                  <label  class="label-helper"  for="inputpwdCurrent">Nombre del Banco</label>
+                </div>
+                <!--input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Banco"-->
+               <div class="baseline_box d-flex mr-0 align-items-center"  id="baseline_box2">
+                    <input 
+                       v-model="code"
+                        type="number" 
+                 autocomplete="off"
+                   class="input-text"
+                   style="width:390px;"
+                    placeholder="Código" 
+                     @click="changeborder2(true)"   @blur="changeborder2(false)"/>
+                  <label  class="label-helper"  for="inputpwdCurrent">Ingresa código</label>
+                </div>
+               
+               <!--input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código"-->
+                    <div style="width:100%;display:flex;margin-top:32px;">
+                 <button
+                  :disabled="checkEdit"
+                  @click="nextStep2PS('next')"
+                  type="button" 
+                  class="button-primary enviar-mensaje"
+                   style="border:none;">
+                  <span class="cta"  style="width:100%">Guardar Cambios</span>
+                </button>
+         <button class="delete" style="margin-right:auto;" @click="nextStep2PS('nextD')">Borrar Banco <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
+      
+             </div>
+                <!--button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2PS('next')">Guardar Cambios</button>
+                <button class="delete" @click="nextStep2PS('nextD')">Borrar Banco <img src="@/assets/images/icons/delete_trash.svg" alt=""></button-->
             </div>
         </b-modal>
 
@@ -134,12 +162,27 @@
 
         <b-modal id="modal-edit2-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
-                <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Banco?</h3>
+                 <!--img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%"-->
+                <h3 class="pt-2 font-weight-bold">¿Estás seguro de modificar este Banco?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
                 <p style="font-size:16px;"><span class="font-weight-bold">Código: </span>{{code}}</p>
-                <button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2PS('edit')">Guardar Cambios</button>
+                <div style="width:100%;display:flex;margin-top:32px;">
+                <button
+                  @click="nextStep2PS('edit')"
+                  type="button" 
+                  class="button-primary enviar-mensaje"
+                   style="border:none;">
+                  <span class="cta"  style="width:100%;">Guardar cambios</span>
+                </button>
+                    
+              <button 
+                type="button"  
+                class="button-secundary" style="margin:auto;"  @click="nextStep2PS('previous')">
+                <span class="cta" style="width:100%;">Seguir editando</span>
+              </button>
+              </div>
+                <!--button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2PS('edit')">Guardar Cambios</button-->
             </div>
         </b-modal>
 
@@ -148,13 +191,23 @@
 
        <b-modal id="modal-delete-bk" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
-                <h3 class="pt-5 font-weight-bold">¿Estás seguro de eliminar el Escenario?</h3>
+                 <!--img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%"-->
+                <h2 class="pt-2 font-weight-bold">¿Estás seguro de eliminar el Escenario?</h2>
                 <p class="pt-5 text-danger">Al confirmar no podrás recuperar los cambios.</p>
                 <p class="pt-5"><span class="text-uppercase">{{nameLN}}</span></p>
+                   <div style="width:100%;display:flex;margin-top:32px;">
+                  <button class=" col-4 btn btn-danger" style="margin:auto;" @click="nextStep2PS('delete')"><span class="cta"  style="width:100%;">Borrar Banco</span></button>
+
+                    
+              <button 
+                type="button"  
+                class="button-secundary" style="margin:auto;"  @click="nextStep2PS('previous')">
+                <span class="cta" style="width:100%;">Seguir editando</span>
+              </button>
+              </div>
+
                 <button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2PS('delete')">Borrar Banco</button>
-            </div>
+                          </div>
         </b-modal>
 
 </div>
@@ -287,6 +340,34 @@ export default {
       'actActBank',
       'actDelBank'
       ]),
+      
+changeborder(change){
+  if(change){
+     document.getElementById("baseline_box").style.borderColor = "#5D5FEF";
+   
+  }else{
+   
+    document.getElementById("baseline_box").style.borderColor = "#78909C";
+  } 
+  },
+changeborder1(change){
+  if(change){
+     document.getElementById("baseline_box1").style.borderColor = "#5D5FEF";
+   
+  }else{
+   
+    document.getElementById("baseline_box1").style.borderColor = "#78909C";
+  } 
+  },
+changeborder2(change){
+  if(change){
+     document.getElementById("baseline_box2").style.borderColor = "#5D5FEF";
+   
+  }else{
+   
+    document.getElementById("baseline_box2").style.borderColor = "#78909C";
+  } 
+  },
         getBanks(){
             let data = [];
             data = {
