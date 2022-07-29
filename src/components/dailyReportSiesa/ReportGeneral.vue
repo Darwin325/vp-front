@@ -6,16 +6,25 @@
     <div class="card-body pl-4">
       <div class="row mt-3">
         <div class="col-12 mb-4">
+          <!--b-form-datepicker
+              :disabled="processing"
+              locale="es"
+              v-model="date"
+              size="lg"
+               :class="`mb-2 data_picker ${getErrors.date ? 'is-invalid' : null }`" 
+              :max="date_end" /-->
           <b-form-datepicker
               :disabled="processing"
               locale="es"
               v-model="date"
               size="lg"
-              :class="`mb-2 data_picker ${getErrors.date ? 'is-invalid' : null }`"
+               :class="`mb-2 data_picker `" 
               :max="date_end" />
-          <b-form-invalid-feedback>
+          <!--b-form-invalid-feedback>
             {{ getErrors.date }}
-          </b-form-invalid-feedback>
+            
+          </b-form-invalid-feedback-->
+   
         </div>
 
         <div class="col-md-9 mt-2">
@@ -88,8 +97,8 @@ export default {
     ]),
     
     getReport(val){
-  switch(val){
-        /*    case 1:
+      switch(val){
+        case 1:
           window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/outsourcedexport/2021-11-01','_blank');
           break;
         case 2:
@@ -98,7 +107,7 @@ export default {
         case 3:
           window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/consolidatedtipsexport/2021-11-01','_blank');
           break;
-      */}
+      }
       
       
     }
