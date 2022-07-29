@@ -27,20 +27,38 @@
 
         
 
-        <div>
+       
+
+      <div v-if="user.core_role_code == 'nomina'">
+        <div v-if="abrir">
           <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_code == 'nomina'">
-            <span class="icon icon-download"></span>
-            <p class="mb-0 d-none d-lg-block">Reportes</p>
+            <span class="icon icon-download  mr-4"></span>
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Reportes</p>
           </router-link>
         </div>
+         <div  v-else tooltip="Reportes" flow="right">
+         <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_code == 'nomina'">
+             <span class="icon icon-download"></span>
+          </router-link>
+         </div>
+      </div>
 
-        <div>
+
+        
+
+ <div v-if="user.core_role_code == 'tesoreria'">
+        <div v-if="abrir">
           <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_code == 'tesoreria'">
-            <span class="icon icon-upload"></span>
-            <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
+             <span class="icon icon-upload"></span>
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Carga de archivos</p>
           </router-link>
         </div>
-
+         <div  v-else tooltip="Carga de archivos" flow="right">
+         <router-link to="/tipsfileUpload" class="menu-button" v-if="user.core_role_code == 'tesoreria'">
+            <span class="icon icon-upload"></span>
+          </router-link>
+         </div>
+      </div>
         <!--div  tooltip="Novedades de nomina" flow="right">
           <router-link to="/novelties" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
             <span class="icon icon-spinner9"></span>
@@ -122,22 +140,34 @@
           </router-link>
          </div>
 
-
-
-        <div>
+ <div v-if="user.core_role_code == 'nomina'">
+        <div v-if="abrir">
           <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'nomina'">
-            <span class="icon icon-money"></span>
-            <p class="mb-0 d-none d-lg-block">Consulta de propinas</p>
+            <span class="icon icon-money  mr-4"></span>
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Consulta de propinas</p>
           </router-link>
         </div>
+         <div  v-else tooltip="Consulta de propinas" flow="right">
+         <router-link to="/reporttips" class="menu-button" v-if="user.core_role_code == 'nomina'">
+             <span class="icon icon-money"></span>
+          </router-link>
+         </div>
+      </div>
 
-        <div>
+
+    <div v-if="user.core_role_code == 'nomina'">
+        <div v-if="abrir">
           <router-link to="/allsettings" class="menu-button" v-if="user.core_role_code == 'nomina'">
-            <span class="icon icon-pencil"></span>
-            <p class="mb-0 d-none d-lg-block">Ajuste de la plataforma</p>
+            <span class="icon icon-pencil  mr-4"></span>
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Ajuste de la plataforma</p>
           </router-link>
         </div>
-
+         <div  v-else tooltip="Ajuste de la plataforma" flow="right">
+         <router-link to="/allsettings" class="menu-button" v-if="user.core_role_code == 'nomina'">
+             <span class="icon icon-pencil"></span>
+          </router-link>
+         </div>
+      </div>
         
         
       
@@ -173,6 +203,21 @@
           <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
           <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
         </router-link>
+
+    <div v-if="user.core_role_id==18">
+        <div v-if="abrir">
+          <router-link to="/uploadFiles" class="menu-button" v-if="user.core_role_id==18">
+             <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Carga de archivos</p>
+          </router-link>
+        </div>
+         <div  v-else tooltip="Carga de archivos" flow="right">
+         <router-link to="/uploadFiles" class="menu-button" v-if="user.core_role_id==18">
+             <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
+          </router-link>
+         </div>
+      </div>
+
 
         <router-link to="/employee" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/medic-concepts.svg">

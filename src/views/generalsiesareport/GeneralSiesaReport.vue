@@ -6,7 +6,14 @@
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
-          <div id="loader"></div>
+               <div id="loader2"></div>
+          <div class="cssload-dots">
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+</div>
         </div>
         <div class="container">
           <div class="row">
@@ -16,11 +23,14 @@
               </h2>
               <h3>Descarga tus reportes mensuales de cada mes.</h3>
             </div>
-            <div class="col-md-12 mb-4 mt-4">
+            <div class="col-12 mb-4 mt-4">
               <ReportGeneral />
+            
             </div>
             <div class="col-12 mt-4">
+            
               <DailyReportSiesa />
+
             </div>
           </div>
         <!-- .row -->
@@ -104,7 +114,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-pint-sale {
   .table tbody tr td {
     font-size: 10px;

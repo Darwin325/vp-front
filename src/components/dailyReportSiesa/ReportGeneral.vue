@@ -6,16 +6,25 @@
     <div class="card-body pl-4">
       <div class="row mt-3">
         <div class="col-12 mb-4">
+          <!--b-form-datepicker
+              :disabled="processing"
+              locale="es"
+              v-model="date"
+              size="lg"
+               :class="`mb-2 data_picker ${getErrors.date ? 'is-invalid' : null }`" 
+              :max="date_end" /-->
           <b-form-datepicker
               :disabled="processing"
               locale="es"
               v-model="date"
               size="lg"
-              :class="`mb-2 data_picker ${getErrors.date ? 'is-invalid' : null }`"
+               :class="`mb-2 data_picker `" 
               :max="date_end" />
-          <b-form-invalid-feedback>
+          <!--b-form-invalid-feedback>
             {{ getErrors.date }}
-          </b-form-invalid-feedback>
+            
+          </b-form-invalid-feedback-->
+   
         </div>
 
         <div class="col-md-9 mt-2">
@@ -108,21 +117,21 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-    .card-personalizada{
+ .card-personalizada{
     width: 772px;
 height: 324px;
 left: 112px;
 top: 152px;
 
-/* content/00 */
+
 
 background: #FFFFFF;
-/* Mid */
+
 
 box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
 border-radius: 8px;
   }
-  .title-row{
+   .title-row{
     /* Body Semibold */
     font-family: Open Sans;
     font-style: normal;

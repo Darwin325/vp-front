@@ -3,7 +3,6 @@
     <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
-
       <div class="row-center">
         <div class="col-xs-12 col-md-10 col-lg-10 mx-auto">
           <div class="content-toggle">
