@@ -30,7 +30,8 @@
                       <div class="col-xs-12 col-lg-6 col-xl-6 text-center">                    
                         <img
                           width="100%"
-                          :src="require('@/assets/images/icons/' + slide.image)"
+                          :src="require('@/assets/im
+                          es/icons/' + slide.image)"
                           alt="user print"
                           class="mb-0 mb-md-0"
                         />

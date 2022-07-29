@@ -88,7 +88,7 @@ export default {
     ]),
     
     getReport(val){
-      switch(val){
+    /*  switch(val){
         case 1:
           window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/outsourcedexport/2021-11-01','_blank');
           break;
@@ -98,7 +98,7 @@ export default {
         case 3:
           window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/consolidatedtipsexport/2021-11-01','_blank');
           break;
-      }
+      */}
       
       
     }
@@ -108,21 +108,21 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-    .card-personalizada{
+ .card-personalizada{
     width: 772px;
 height: 324px;
 left: 112px;
 top: 152px;
 
-/* content/00 */
+
 
 background: #FFFFFF;
-/* Mid */
+
 
 box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
 border-radius: 8px;
   }
-  .title-row{
+   .title-row{
     /* Body Semibold */
     font-family: Open Sans;
     font-style: normal;
