@@ -5,6 +5,17 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row">
+        <div class="col-12">
+            <toaster-informative
+                :show="getterTicket.show && can('3')"
+                :type="'notification'"
+                :hide-circle-to-icon="true"
+                :contains-link="true"
+                :link-path="'/solicitudes'"
+                :message="getterTicket.message"
+            />
+
+        </div>
         <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
           <div v-if="loadingOn" id="loader"></div>
           <div v-else class="cont-carousel">
@@ -17,7 +28,7 @@
               background="#fffff"
               img-width="1024"
               img-height="580"
-              style="text-shadow: #00000;"
+              style="text-shadow: #000000"
               @sliding-start="onSlideStart"
               @sliding-end="onSlideEnd"              
             >
@@ -60,25 +71,53 @@
       <!-- .row -->
     </div>
     <!-- .layout-content -->
-  </div>
+    <!-- modal -->
+    <b-modal hide-footer
+             :visible="getterTicket.show && can('3')"
+             no-close-on-esc
+             no-close-on-backdrop centered>
+      <template #modal-title />
+      <div class="d-block text-center">
+        <div class="col-12 pb-3">
+          <i class="icon-notification fa-9x" style="color: #E06100; font-size: 60px;" />
+        </div>
+        <toaster-informative :show="true"
+                             :type="'notification'"
+                             :hide-circle-to-icon="true"
+                             :message="getterTicket.message"/>
+        <a class="h5"
+           style="cursor: pointer; color: #000000;"
+           @click.prevent="$router.push('/solicitudes')">
+          <u> Haz click acá para gestionar tus solicitudes pendientes. </u>
+        </a>
+      </div>
+    </b-modal>
+    <!-- end -->
   <!-- #page-onboarding -->
+  </div>
 </template>
 
 <script>
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import { mapActions, mapState } from "vuex";
-import ComingSoon from "../../components/healthTracker/comingSoon.vue"
-import serverConfig from "./../../services/config";
+import {
+  mapActions,
+  mapState,
+  mapGetters
+} from "vuex"
+import ComingSoon from "@/components/healthTracker/comingSoon.vue"
+import serverConfig from "@/services/config";
 
 export default {
-  name: "HomeOnBoarding",
+  name: 'HomeOnBoarding',
   components: {
     MainBarMenu,
     MainBarMenuV2,
     HeadingUser,
-    ComingSoon
+    ComingSoon,
+    toasterInformative: () => import('@/components/common/toasters/Informative.vue')
+   // modalMixed: () => import('@/components/common/Modals/ModalMixed.vue')
   },
   data() {
     return {
@@ -95,14 +134,15 @@ export default {
       },
       slide: 0,
       sliding: null,
-      onboardingData: [],      
+      onboardingData: []
     };
   },
   created() {
     this.actUser()
   },
-  beforeMount() {      
-    this.actGetOnboarding(this.user.core_role_id).then(() =>{
+  async beforeMount() {
+    await this.getCount()
+    await this.actGetOnboarding(this.user.core_role_id).then(() =>{
                    this.onboardingData = this.onboarding.data;
                 })
                 .catch((response) => {
@@ -121,10 +161,20 @@ export default {
       "loadingOn"
       ]),
       ...mapState("modCore", ["userData"]),
+    ...mapGetters('modLicenseTickets', [
+        'getterTicket'
+    ])
   },
 
   methods: {
-    ...mapActions("modCore", ["actGetOnboarding", "actUser","actUserLocalStorage"]),
+    ...mapActions('modCore', [
+        'actGetOnboarding',
+      'actUser',
+      'actUserLocalStorage'
+    ]),
+    ...mapActions('modLicenseTickets', [
+        'getCount'
+    ]),
     
     onSlideStart() {
       this.sliding = true
@@ -133,9 +183,20 @@ export default {
       this.sliding = false
     },
     modalNPS(){
-      if(this.user){
+      if(this.validateNPS(this.user)){
         window.test(this.user.sharp_id);
       }
+    },
+
+    validateNPS(user){
+      if(
+        typeof user === 'object' &&
+        user.sharp_id !== null &&
+        user.sharp_id.length < 9
+      )
+        return true;
+
+      return false;
     }
   },
 };

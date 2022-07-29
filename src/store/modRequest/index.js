@@ -125,7 +125,6 @@ export default {
   actGetBP: async ({
     commit
     }, data) => {
-        console.log(data);
         let response = await ApiPermisos.GetBP(data);
         //console.log(JSON.stringify(response));
         /*if (response.error) {
@@ -303,8 +302,7 @@ export default {
     //Trae todos los Business Partner
     actGetLaborUnions: async ({
       commit
-    }, data) => {
-        console.log(data);
+    }) => {
         let response = await ApiPermisos.getLaborUnions();
         if (response.error) {
             return response.error;
@@ -316,8 +314,7 @@ export default {
     //trae Help
     actGetFaq: async ({
       commit
-    }, data) => {
-        console.log(data);
+    }) => {
         let response = await ApiPermisos.getFaq();
         if (response.error) {
             return response.error;
@@ -370,8 +367,7 @@ export default {
     //Trae todos la disponibilidad de dias en los tiquetes nacionales e internacionales
     actGetSettings: async ({
     commit
-    }, data) => {
-        console.log(data);
+    }) => {
         let response = await ApiPermisos.getSettings();
         if (response.error) {
             return response.error;
@@ -401,8 +397,7 @@ export default {
     //Trae todos los sites
     actGetSites: async ({
     commit
-    }, data) => {
-        console.log(data);
+    }) => {
         let response = await ApiPermisos.getSites();
         if (response.error) {
             return response.error;
@@ -578,7 +573,6 @@ export default {
     }, data) => {
         commit('setLoading', true);
         let response = await ApiPermisos.getReportHistory(data);
-        console.log('respuesta',response);
         if (response.error) {
             commit('setLoading', false);
             return response.error;

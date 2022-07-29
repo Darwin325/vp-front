@@ -1,7 +1,6 @@
 <template>  
   <div id="main-menu-bar" class="text-center">
     <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
-      <!--span class="icon-logovp"></span-->
       <router-link to="/on-boarding">
         <img src="@/assets/images/icons/logovp.svg" width="100%" />
       </router-link>
@@ -9,7 +8,7 @@
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
 
-      <div v-if="user.core_role_id > 10 && user.core_role_id < 18">
+      <div v-if="user.core_role_id > 10 && user.core_role_id <17">
         <div>
           <router-link to="/tipshiftReport" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'supervisor-bodegas'">
             <span class="icon icon-users"></span>
@@ -98,14 +97,14 @@
 
       <!-- HEALTH TRACKER -->
 
-      <div v-if="user.core_role_id > 17 && user.core_role_id < 21 || user.core_role_code == 'business-partner'">
+      <div v-if="user.core_role_id > 16 && user.core_role_id < 21 || user.core_role_code == 'business-partner'">
 
-        <router-link v-if="user.core_role_id==18" to="/infoManagment" class="menu-button">
+        <router-link v-if="user.core_role_id==17" to="/infoManagment" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/edit.svg">
           <p class="mb-0 d-none d-lg-block">Gestión de la Info.</p>
         </router-link>
 
-        <router-link v-if="user.core_role_id==19" to="/uploadFiles" class="menu-button">
+        <router-link v-if="user.core_role_id==18" to="/uploadFiles" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
           <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
         </router-link>
@@ -115,7 +114,12 @@
           <p class="mb-0 d-none d-lg-block">Conceptos médicos</p>
         </router-link>
 
-        <router-link v-if="user.core_role_id==19 || user.core_role_id == 2" to="/resumeAbs" class="menu-button">
+        <router-link v-if="user.core_role_id==17" to="/sve" class="menu-button">
+          <img class="mb-2" width="50%" src="@/assets/images/icons/notepad.svg">
+          <p class="mb-0 d-none d-lg-block">SVE</p>
+        </router-link>
+
+        <router-link v-if="user.core_role_id==18 || user.core_role_id == 2" to="/resumeAbs" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/document.svg">
           <p class="mb-0 d-none d-lg-block">Informes</p>
         </router-link>

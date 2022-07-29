@@ -18,7 +18,7 @@
                         type="file"
                         id="photos"
                         @change="filesSelected"
-                        accept=".jpg,.png,.jpge"
+                        accept=".jpg,.jpge"
                         multiple
                         />
                         <span>
@@ -46,9 +46,9 @@
              </div>
             <div v-else class="col-12 d-flex flex-column align-items-center modal-vp2 text-center">
                 <img class="col-4 my-3" src="@/assets/images/icons/cloud_upload.svg" />
-                <h1>Se cargarán {{numberFiles}} fotofrafías en segundo plano</h1>
+                <h1>Se cargarán {{ numberFiles }} fotofrafías en segundo plano</h1>
                 <p class="my-3">Si hay alguna novedad en el proceso, te estaremos informando vía email.</p>
-                <button class="my-4 col-6 btn btn-success" @click="saveFilesSelected" >Entendido</button>
+                <button class="my-4 col-6 btn btn-success" @click.prevent="saveFilesSelected()" >Entendido</button>
             </div>
         </b-modal>
 
@@ -130,46 +130,23 @@ export default {
             this.numberFiles = dato.files.length;
             this.$root.$emit('bv::show::modal','modal-upload')
     },
-    saveFilesSelected(){
-        var images = []
-        const dato = document.querySelector("#photos");
-        dato.files.forEach(x => {
-            var reader = new FileReader();
-            reader.readAsDataURL(x);
-            var arrayName = x.name.split('.')
-            var base64 = ''
-            reader.onload = function () {
-                base64 =  reader.result
-            };
-            setTimeout(function () {
-                let a = base64.indexOf('/')
-                let b = base64.indexOf(';')
-                let extension = base64.slice(a + 1,b)
-                images.push({
-                    'cc': arrayName[0],
-                    'base64': base64,
-                    'extension': extension
-                })
-            },300)
-        })
-        
-        setTimeout(() =>{
-        this.actUploadImagesEmployees(images).then(() => {
-            if(this.error.message){
-                this.$root.$emit('bv::hide::modal','modal-upload')
-                this.$root.$emit('bv::show::modal','modal-fail')
+    async saveFilesSelected(){
+      const selector = document.querySelector("#photos")
 
-            }else{
-                this.$root.$emit('bv::hide::modal','modal-upload')
-                this.$root.$emit('bv::show::modal','modal-success')
-            }
-            let data = {
-                    page: ''
-                } 
-            this.$refs.table.loadRowsPhoto(data)
-        })
-        },500)
+      let images = new FormData()
 
+      for (let index = 0; index < this.numberFiles; index++) {
+        images.append('images[]',selector.files[index])
+      }
+
+      await this.actUploadImagesEmployees(images).then(() => {
+        this.$root.$emit('bv::hide::modal','modal-upload')
+        if(this.error.message){
+          return this.$root.$emit('bv::show::modal','modal-fail')
+        }
+        this.$root.$emit('bv::show::modal','modal-success')
+        return this.$refs.table.loadRowsPhoto({ page: null })
+      })
     }
   },
 };

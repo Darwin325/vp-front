@@ -52,43 +52,93 @@
                 </div>
             </div>
           </div>
+          <div class="col-xs-12 col-md-8 mx-auto mt-5 drop-container">
+            <div class="d-flex align-items-md-center flex-md-row flex-sm-column">
+                <div class="col-sm-12 col-md-6">
+                    <div class="d-flex align-items-center mb-4">
+                        <img class="mr-3"  src="@/assets/images/icons/history.svg" width="25px"> <h3 class="m-0">Historico laboral general</h3>
+                    </div>
+                    <p>Archivo plano que contiene toda el histórico laboral registrado de los empleados pertenecientes a la compañía y sus diferentes razones sociales</p>
+                </div>
+                <div class="col-sm-12 col-md-6">
+                    <div class="file-upload-img col-12">
+                        <input
+                        type="file"
+                        id="fileHistory"
+                        @change="fileSelected('history')"
+                        accept=".xlsx"
+                        required
+                        />
+                        <span>
+                        <img class="col-12" src="@/assets/images/settler/uploadFile.jpg" />
+                        </span>
+                    </div>
+                </div>
+            </div>
+          </div>
+          <!-- Subir achivo CIE-10 -->
+          <template v-if="can('18|19')">
+            <div class="col-xs-12 col-md-8 mx-auto mt-5 drop-container">
+              <div class="d-flex align-items-md-center flex-md-row flex-sm-column">
+                <div class="col-sm-12 col-md-6">
+                  <div class="d-flex align-items-center mb-4">
+                    <img class="mr-3"  src="@/assets/images/icons/list_alt.svg" width="25px"> <h3 class="m-0">CIE-10</h3>
+                  </div>
+                  <p>Archivo plano que contiene toda la clasificación internacional de enfermedades y problemas relacionados con la salud.</p>
+                </div>
+                <div class="col-sm-12 col-md-6">
+                  <div class="file-upload-img col-12">
+                    <input
+                        type="file"
+                        id="fileCie10"
+                        @change="fileSelected('cie10')"
+                        accept=".xlsx"
+                        required
+                    />
+                    <span>
+                          <img class="col-12" src="@/assets/images/settler/uploadFile.jpg" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </template>
       </div>
     </div>
-    <b-modal id="modal-upload" hide-footer centered>
+     <!-- modal de carga -->
+     <b-modal id="modal-upload" hide-footer centered>
             <div v-if="loading2" class="col-12 text-center">
                     <h1>Cargando..</h1>
                     <div v-if="loading2" id="loader2"></div>
              </div>
             <div v-else class="col-12 d-flex flex-column align-items-center modal-vp2 text-center">
                 <img class="col-4 my-3" src="@/assets/images/icons/cloud_upload.svg" />
-                <h1>Los archivos de {{typeOfFile}} se cargarán en segundo plano</h1>
+                <h1>El archivo de {{typeOfFile}} se cargará en segundo plano</h1>
                 <h3 class="my-3">{{nameFile}}</h3>
                 <p class="my-3">Si hay alguna novedad en el proceso, te estaremos informando vía email.</p>
                 <button class="my-4 col-6 btn btn-success" @click="saveFileSelected" >Entendido</button>
             </div>
         </b-modal>
 
-        <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
+    <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
+     <b-modal v-if="success_message" id="modal-success" hide-footer centered>
+        <div class="col-12 d-flex flex-column align-items-center">
+             <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
+            <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
+            <p class="pt-5">{{ success_message }}</p>
+            <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
+        </div>
+    </b-modal>
 
-         <b-modal v-if="message.message" id="modal-success" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">{{message.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
-            </div>
-        </b-modal>
-
-        <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
-
-        <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-                <p class="pt-5">{{error.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
-            </div>
-        </b-modal>
+    <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
+     <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
+        <div class="col-12 d-flex flex-column align-items-center">
+             <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
+            <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
+            <p class="pt-5">{{error.message}}</p>
+            <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
+        </div>
+    </b-modal>
   </div>
   
   <!-- #page-onboarding -->
@@ -117,61 +167,164 @@ export default {
         "error",
         "message"
       ]),
-    
     checkEdit: function () {
         return this.nameLN === ''
+    },
+    /**
+     * Verifica el mensaje de exito y lo retorna
+     **/
+    success_message () {
+      const values = {
+        'empleados': this.get_message_success_file_employee,
+        'CIE-10': this.get_message_success_file_employee
+      }
+      if (values[this.typeOfFile]) {
+        if (this.message) {
+            return values[this.typeOfFile]
+        }
+      }
+      return this.get_message_success_file_general
+    },
+    get_message_success_file_employee() {
+      return this.message
+    },
+    get_message_success_file_general () {
+      return this.message.message
     }
   },
-
   methods: {
-      ...mapActions("modOhAnalyst",["actSaveFileEmployeeHT","actSaveFileAbs"]),
-
-      fileSelected(x) {
-          if(x=='employees') {
-            const dato = document.querySelector("#fileDocuEmployees");
-            this.nameFile = dato.files[0].name;
-            this.typeOfFile = 'Empleados'
-          }else{
-            const dato = document.querySelector("#fileDocuAbs");
-            this.nameFile = dato.files[0].name;
-            this.typeOfFile = 'Ausentismos'
-          }
-          this.$root.$emit('bv::show::modal','modal-upload')
-    },
-
-    saveFileSelected() {
-        var formData = new FormData();
-        if(this.typeOfFile == 'Empleados'){
-            const fileSelected = document.querySelector("#fileDocuEmployees");
-            formData.append("file", fileSelected.files[0]);
-            this.actSaveFileEmployeeHT(formData).then(() => {
-                    if(this.error.message){
-                        this.$root.$emit('bv::hide::modal','modal-upload')
-                        this.$root.$emit('bv::show::modal','modal-fail')
-                        this.nameFile = ''
-                    }else{
-                        this.$root.$emit('bv::hide::modal','modal-upload')
-                        this.$root.$emit('bv::show::modal','modal-success')
-                        this.nameFile = ''
-                    }
-            })
-        }else{
-            const fileSelected = document.querySelector("#fileDocuAbs");
-            formData.append("file", fileSelected.files[0]);
-            this.actSaveFileAbs(formData).then(() => {
-                    if(this.error.message){
-                        this.$root.$emit('bv::hide::modal','modal-upload')
-                        this.$root.$emit('bv::show::modal','modal-fail')
-                        this.nameFile = ''
-                    }else{
-                        this.$root.$emit('bv::hide::modal','modal-upload')
-                        this.$root.$emit('bv::show::modal','modal-success')
-                        this.nameFile = ''
-                    }
-            })
+    ...mapActions("modOhAnalyst",[
+        "actSaveFileEmployeeHT",
+        "actSaveFileAbs",
+        "actUploadFileHistoryWorker",
+        'act_upload_file_cie10'
+    ]),
+    fileSelected(x) {
+      const options = {
+        'employees': this.send_file_of_employee,
+        'abs': this.send_file_of_abs,
+        'history': this.send_file_of_history,
+        'cie10': this.send_file_of_cie_10
+      }
+      if (options[x]) {
+          options[x]()
+          return this.$root.$emit('bv::show::modal','modal-upload')
+      }
+        /*let dato = ''
+        switch (x) {
+            case 'employees':
+                  dato = document.querySelector("#fileDocuEmployees");
+                  this.nameFile = dato.files[0].name;
+                  this.typeOfFile = 'Empleados'
+                break;
+              case 'abs':
+                  dato = document.querySelector("#fileDocuAbs");
+                  this.nameFile = dato.files[0].name;
+                  this.typeOfFile = 'Ausentismos'
+                  break;
+              case 'history':
+                  dato = document.querySelector("#fileHistory");
+                  this.nameFile = dato.files[0].name;
+                  this.typeOfFile = 'Historico Laboral'
+                  break;
         }
-      
+        this.$root.$emit('bv::show::modal','modal-upload')*/
+  },
+    send_file_of_employee () {
+      this.nameFile = this.get_name_file_to_selector(this.get_query_selector('fileDocuEmployees'))
+      this.typeOfFile = 'empleados'
     },
+    send_file_of_abs () {
+      this.nameFile = this.get_name_file_to_selector(this.get_query_selector('fileDocuAbs'))
+      this.typeOfFile = 'ausentismos'
+    },
+    send_file_of_history () {
+      this.nameFile = this.get_name_file_to_selector(this.get_query_selector('fileHistory'))
+      this.typeOfFile = 'historico laboral'
+    },
+    send_file_of_cie_10 () {
+      this.nameFile = this.get_name_file_to_selector(this.get_query_selector('fileCie10'))
+      this.typeOfFile = 'CIE-10'
+    },
+    get_query_selector (id = '') {
+      return document.querySelector(`#${id}`)
+    },
+    get_name_file_to_selector(selector) {
+       return selector.files[0].name
+    },
+    get_first_file_to_selector(selector) {
+      return selector.files[0]
+    },
+    saveFileSelected() {
+        const options = {
+          'empleados': this.save_employee_file,
+          'ausentismos': this.save_abs_file,
+          'historico laboral': this.save_history_file,
+          'CIE-10': this.save_cie10_file
+        }
+        if(options[this.typeOfFile]) {
+          return options[this.typeOfFile]()
+        }
+        /*var formData = new FormData();
+        let fileSelected = ''
+        switch (this.typeOfFile) {
+            case 'Empleados':
+                fileSelected = document.querySelector("#fileDocuEmployees");
+                formData.append("file", fileSelected.files[0]);
+                await this.actSaveFileEmployeeHT(formData).then(() => {
+                        this.checkUpload()
+                })
+                break;
+            case 'Ausentismos':
+                fileSelected = document.querySelector("#fileDocuAbs");
+                formData.append("file", fileSelected.files[0]);
+                await this.actSaveFileAbs(formData).then(() => {
+                        this.checkUpload()
+                })
+                break;
+            case 'Historico Laboral':
+                fileSelected = document.querySelector("#fileHistory");
+                formData.append("file", fileSelected.files[0]);
+                await this.actUploadFileHistoryWorker(formData).then(() => {
+                        this.checkUpload()
+                })
+                break;
+
+            default:
+                break;
+        }*/
+
+    },
+    async save_employee_file () {
+      let form_data = new FormData()
+      form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileDocuEmployees')))
+      await this.actSaveFileEmployeeHT(form_data).then(() => { this.checkUpload() })
+    },
+    async save_abs_file () {
+      let form_data = new FormData()
+      form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileDocuAbs')))
+      await this.actSaveFileAbs(form_data).then(() => { this.checkUpload() })
+    },
+    async save_history_file () {
+      let form_data = new FormData()
+      form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileHistory')))
+      await this.actUploadFileHistoryWorker(form_data).then(() => { this.checkUpload() })
+    },
+    async save_cie10_file () {
+      let form_data = new FormData()
+      form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileCie10')))
+      await this.act_upload_file_cie10(form_data).then(() => { this.checkUpload() })
+    },
+    checkUpload(){
+      if(this.error.message){
+          this.$root.$emit('bv::hide::modal','modal-upload')
+          this.$root.$emit('bv::show::modal','modal-fail')
+      }else{
+          this.$root.$emit('bv::hide::modal','modal-upload')
+          this.$root.$emit('bv::show::modal','modal-success')
+      }
+      this.nameFile = ''
+    }
   },
 }
 </script>

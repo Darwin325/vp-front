@@ -4,29 +4,29 @@
         <div>
             <!-- CREAR -->
 
-            <!-- 1 MODAL CREACIÓN BOLSA DE APOYO -->
+            <!-- 1 MODAL CREACIÓN CARGO -->
 
         <b-modal id="modal-create-ch" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                 <h2 class="text-uppercase font-weight-bold">agregar Cargo</h2>
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Cargo">
                 <v-select class="mt-3 col-12 p-0" label="name" v-model="selectedGch" :options="services.section"/>
-                <b-form-select class="mt-3" v-model="selectedch" :options="optionsch" @change="getScenarios"></b-form-select>
+                <b-form-select class="mt-3" v-model="selectedch" :options="optionsch" @change="getRoles"></b-form-select>
+                <b-form-select v-if="checkRoles" class="mt-3" v-model="selectedR" :options="optionsR"></b-form-select>
                 <b-form-select v-if="(scenarios.data ? scenarios.data[0] : false) && selectedch.name !== 'default' && selectedch.categoria_padre_id == 1" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
-                <b-form-select class="mt-3" v-model="selectedR" :options="optionsR"></b-form-select>
                 <b-form-group label="¿Este cargo estará en periodo de entrenamiento?" v-slot="{ ariaDescribedby }" class="mt-4 mb-0 fs-6 col-12 p-0" style="font-size:14px; text-align:left">
-                    <b-form-radio-group>
-                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value= "true" >Si</b-form-radio>
-                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value = "false" >No</b-form-radio>
-                    </b-form-radio-group>
+                    <b-form-group>
+                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value= "true" inline>Si</b-form-radio>
+                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value = "false" inline>No</b-form-radio>
+                    </b-form-group>
                 </b-form-group>
                 <div v-if="loading" class="loaderSmall"></div>
-                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || selectedR.id == null || training == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('next')">Guardar Cambios</button>
+                <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false) || selectedR.id == null || training == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1CH('next')">Guardar Cambios</button>
                 <button class="regular" @click="$bvModal.hide('modal-create-ch')">Cancelar</button>
             </div>
         </b-modal>
 
-            <!-- 2 MODAL CREACIÓN BOLSA DE APOYO -->
+            <!-- 2 MODAL CREACIÓN CARGO -->
 
         <b-modal id="modal-create2-ch" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -43,7 +43,7 @@
             </div>
         </b-modal>
 
-            <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
+            <!-- 3 MODAL CREACIÓN CARGO -- EXITOSO  -->
 
         <b-modal id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -67,19 +67,21 @@
 
         <!-- EDITAR/ELIMINAR -->
 
-        <!-- 1 MODAL EDICIÓN LINEA DE NEGOCIO -->
+        <!-- 1 MODAL EDICIÓN CARGO -->
 
         <b-modal id="modal-edit-ch" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                 <h2 class="text-uppercase font-weight-bold">Editar Cargo</h2>
                 <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Cargo">
                 <v-select class="mt-3 col-12 p-0" label="name" v-model="selectedGch" :options="services.section"/>
-                <b-form-select class="mt-3" v-model="selectedch" :options="optionsch" @change="getScenarios"></b-form-select>
+                <b-form-select class="mt-3" v-model="selectedch" :options="optionsch" @change="getRoles"></b-form-select>
+                <b-form-select v-if="checkRoles" class="mt-3" v-model="selectedR" :options="optionsR"></b-form-select>
                 <b-form-select v-if="(scenarios.data ? scenarios.data[0] : false) && selectedch.name !== 'default' && selectedch.categoria_padre_id == 1" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
-                <b-form-select class="mt-3" v-model="selectedR" :options="optionsR"></b-form-select>
                 <b-form-group label="¿Este cargo estará en periodo de entrenamiento?" v-slot="{ ariaDescribedby }" class="mt-4 mb-0 fs-6 col-12 p-0" style="font-size:14px; text-align:left">
-                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value="true">Si</b-form-radio>
-                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value="false">No</b-form-radio>
+                    <b-form-group>
+                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value = true inline>Si</b-form-radio>
+                        <b-form-radio class="col-4" style="font-size:16px;" v-model="training" :aria-describedby="ariaDescribedby" name="some-radios" value = false inline>No</b-form-radio>
+                    </b-form-group>
                 </b-form-group>
                 <div v-if="loading" class="loaderSmall"></div>
                 <button v-else :disabled="nameLN === '' ||  selectedch.name === 'default'|| selectedGch.name == 'Selecciona un grupo de Cargos' || (((scenarios.data ? scenarios.data[0] : false) && selectedch.categoria_padre_id == 1)? selectedZ.name == 'default': false) || selectedR.id == null || training == null" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2CH('next')">Guardar Cambios</button>
@@ -87,14 +89,14 @@
             </div>
         </b-modal>
 
-        <!-- 2 MODAL EDICIÓN LINEA DE NEGOCIO -->
+        <!-- 2 MODAL EDICIÓN CARGO -->
 
         <b-modal id="modal-edit2-ch" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
                 <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Cargo?</h3>
                 <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
-                <p v-if="training == 'true'" class="mb-4"><span class="text-uppercase" style="color: #ff6700;">Cargo de entrenamiento</span></p>
+                <p v-if="training == true" class="mb-4"><span class="text-uppercase" style="color: #ff6700;">Cargo de entrenamiento</span></p>
                 <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Grupo de Cargos: </span>{{selectedGch.name}}</p>
                 <p v-if="selectedch.id" style="font-size:16px;"><span class="font-weight-bold">Lineas de Negocio: </span>{{selectedch.name}}</p>
                 <p v-if="selectedZ.id" style="font-size:16px;"><span class="font-weight-bold">Escenario: </span>{{selectedZ.name}}</p>
@@ -105,7 +107,7 @@
         </b-modal>
 
 
-        <!-- 4 MODAL ELIMINAR LINEA DE NEGOCIO -->
+        <!-- 4 MODAL ELIMINAR CARGO -->
 
        <b-modal id="modal-delete-ch" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
@@ -114,7 +116,7 @@
                 <p class="pt-5 text-danger">Al confirmar no podrás recuperar los cambios.</p>
                 <p class="pt-5"><span class="text-uppercase">{{nameLN}}</span></p>
                 <button class="regular mt-3" @click="nextStep2CH('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2CH('delete')">Borrar línea de negocio</button>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2CH('delete')">Borrar Cargo</button>
             </div>
         </b-modal>
 
@@ -159,7 +161,7 @@
                 </template>
                 </datatable>
                 <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                    <Pagination :data="charges.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                    <Pagination :data="charges.data" :limit="10" @pagination-change-page="getCharges"></Pagination>
                 </div>
             </div>
           </div>
@@ -186,6 +188,7 @@ export default {
             optionsR:[{ value: {name:'default',id:null}, text: 'Asigna un Rol en la plataforma' }],
             selectedGch: {name:'Selecciona un grupo de Cargos'},
             training:false,
+            checkRoles:false,
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
@@ -202,7 +205,6 @@ export default {
     },
     beforeMount() {
         this.getCharges()
-        this.getRoles()
     },
     computed: {
     ...mapState("modPlatformSettings", [
@@ -253,7 +255,7 @@ export default {
         nextStep1CH(x){
             let data = {
                         "name" : this.nameLN,
-                        "category_type": (this.selectedch.categoria_padre_id == 1? "ld" : "sb"),
+                        "category_type": (this.selectedch.categoria_padre_id == 1? "ln" : "sb"),
                         "pro_category_id": this.selectedch.id,
                         "pro_section_id": this.selectedGch.id,
                         "pro_scene_id":(this.selectedch.categoria_padre_id == 1? this.selectedZ.id : null),
@@ -316,9 +318,32 @@ export default {
                 ];
 
         },
-        getRoles(){
+        getRoles(id){
+            this.checkRoles = false
             this.actGetRoles().then(() => {
-                this.roles.forEach(x => {
+                this.checkRoles = true
+                if(this.selectedch.categoria_padre_id == 1){
+                    if(this.selectedch.id == 3){
+                        let charge = this.roles.filter( (role) => role.id == 16)
+                        this.pushCharges(charge,id)
+                        return
+                    }else{
+                        let charge = this.roles.filter( (role) => role.id == 16 || role.id == 11)
+                        this.pushCharges(charge,id)
+                        return
+                    }
+                }else if(this.selectedch.categoria_padre_id == 3){
+                    let charge = this.roles.filter( (role) => role.id == 13 || role.id == 14)
+                    this.pushCharges(charge,id)
+                    return
+                }else{
+                    this.pushCharges(this.roles,id)
+                }
+            })
+        },
+        pushCharges(arrayRoles,id){
+            this.optionsR = [{ value: {name:'default',id:null}, text: 'Asigna un Rol en la plataforma', disabled: true }],
+            arrayRoles.forEach(x => { 
                     this.optionsR.push({
                         value: {
                             'id':x.id,
@@ -326,10 +351,13 @@ export default {
                             },
                         text: x.name
                     })
-                })
             })
+            if(id){
+                let rol = this.optionsR.filter((x) => x.value.id == id)
+                this.selectedR = rol[0].value
+            }
         },
-        getCharges(x){
+        getCharges(page = 1){
             this.optionsch = [{ value: {name:'default',pro_line_deals:null,categoria_padre_id:0}, text: 'Asigna una categoria' }]
             this.actServices().then(() => {
                 let line_deals = []
@@ -354,6 +382,14 @@ export default {
                             text: x.name
                     })
                 })
+                let withOutTip = [{
+                    value:{
+                        'id':null,
+                        'name':'Personal Sin Propina',
+                        'categoria_padre_id':3
+                    },
+                    text:'Personal Sin Propina'
+                }]
                 this.optionsch.push({
                         label: 'Lineas de Negocio',
                         options: line_deals
@@ -361,35 +397,21 @@ export default {
                         label: 'Bolsas de Apoyo',
                         options: support_bags
                 },{
-                        label: 'Personas que no gana propinas',
-                        options: [{
-                            value: {
-                            'id': null,
-                            'name': 'No aplica',
-                            'categoria_padre_id':1
-                            },
-                            text: 'No aplica'
-                    }]
+                        label: 'Personal Sin Propina',
+                        options: withOutTip
                 })
             })
 
-            let page = {};
-            if(x){
-                page = {
-                    'page': x,
-                    'filter':this.filter
-                    };
-            }else{
-                page = {
-                    'page':this.datatable.page,
-                    'filter':this.filter
-                    };
-            }
-
-            this.actCharges(page).then(() => {
+            let data = {};
+            data = {
+                'page': page,
+                'filter':this.filter
+                }
+            this.datatable.rows = []
+            this.actCharges(data).then(() => {
                 this.loadRows()
                 this.charges.data.data.forEach(x =>{
-                    if(x.category_type == 'ld'){
+                    if(x.category_type == 'ln' && x.pro_category_id){
                          this.services.line_deal.forEach(y => {
                              if(y.id == x.pro_category_id){
                                  this.datatable.rows.push({
@@ -399,30 +421,30 @@ export default {
                                  })
                              }
                          })
-                    }else if(x.category_type == 'sb'){
+                    }else if(x.category_type == 'sb' && x.pro_category_id){
                          this.services.support_bag.forEach(y => {
                              if(y.id == x.pro_category_id){
                                  this.datatable.rows.push({
-                                id:x.id,
-                                 name:x.name,
-                                 category:y.name
+                                    id:x.id,
+                                    name:x.name,
+                                    category:y.name
                                  })
                              }
                          })
                     }
-                    else if(x.category_type == null){
-                                 this.datatable.rows.push({
-                                    id:x.id,
-                                    name:x.name,
-                                    category:'Sin Asignar'
-                                 })
+                    else{
+                        this.datatable.rows.push({
+                        id:x.id,
+                        name:x.name,
+                        category:'Sin Asignar'
+                        })
                     }
                 })
             })
         },
         getScenarios(){
             this.selectedZ = {name:'default',id:null}
-            this.optionsZ = [{ value: {name:'default',id:null}, text: 'No aplica' }]
+            this.optionsZ = [{ value: {name:'default',id:null}, text: 'Asigna un escenario' }]
             if(this.selectedch.categoria_padre_id == 1){
                 this.actScenariosByLd(this.selectedch.id).then(() => {
                     this.scenarios.data.forEach(x => {
@@ -450,7 +472,7 @@ export default {
                         this.selectedGch = x
                     }
                 })
-                if(this.charge.category_type == 'ld'){
+                if(this.charge.category_type == 'ln'){
                     this.optionsch[1].options.forEach(x => {
                      if(x.value.id == this.charge.pro_category_id){
                          this.selectedch = x.value
@@ -464,18 +486,14 @@ export default {
                      }
                     })
                 }
-                this.optionsR.forEach(x => {
-                    if(x.value.id == this.charge.core_role_id){
-                        this.selectedR = x.value
-                    }
-                })
+                this.getRoles(this.charge.core_role_id)
                 this.$root.$emit('bv::show::modal','modal-edit-ch')
             })
         },
         nextStep2CH(x){
             let data = {
                         "name" : this.nameLN,
-                        "category_type": (this.selectedch.categoria_padre_id == 1? "ld" : "sb"),
+                        "category_type": (this.selectedch.categoria_padre_id == 1? "ln" : "sb"),
                         "pro_category_id": this.selectedch.id,
                         "pro_section_id": this.selectedGch.id,
                         "pro_scene_id":(this.selectedch.categoria_padre_id == 1? this.selectedZ.id : null),
@@ -483,7 +501,7 @@ export default {
                         "training":(this.training == 'false'? false : true),
                         "id": this.charge.id
                     }
-          switch (x) {
+            switch (x) {
                 case 'next':
                     this.$root.$emit('bv::hide::modal','modal-edit-ch')
                     this.$root.$emit('bv::show::modal','modal-edit2-ch')
@@ -495,7 +513,6 @@ export default {
                     break;
                 case 'edit':                 
                             this.actUpdateCharge(data).then(() =>{
-                                console.log(this.error)
                                 if(this.error.message){
                                     this.nameLN = ''
                                     this.selectedsc = {name:'default',pro_line_deals:0}
@@ -534,16 +551,13 @@ export default {
                 default:
             }  
         },
-
         getFilterDp(page = 1){
             /*let data2 = [];
             data2 = {
                     'page':page,
                     };*/
             this.getCharges(page)
-        },
-
-
+        }
     },
 }
   

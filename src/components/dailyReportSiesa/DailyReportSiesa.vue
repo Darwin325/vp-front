@@ -1,4 +1,4 @@
-<template> 
+<template>
   <div class="card">
     <div class="card-header">
       <b>Reportes por día SIESA</b>
@@ -8,6 +8,7 @@
         <!-- Calendar -->
         <div class="col-12 mb-4">
           <b-form-datepicker
+              :disabled="processing"
               locale="es"
               v-model="date"
               size="lg"
@@ -49,9 +50,42 @@
           </b-col>
         </b-row>
 
+        <!-- List Files -->
+        <b-row class="col-12">
+          <b-col
+              class="row col-12"
+              v-for="(file, key_files) in getFiles"
+              :key="key_files">
+            <div class="col-md-8 mt-2">
+              <div class="title-row">{{ file.name }}</div><br>
+              <div class="subtitle-row text-success text-uppercase">
+                <span class="icon icon-checkmark mr-1" />
+                Cargado <span class="text-dark"> | {{ $moment(file.created_at).format("LL") }} </span>
+              </div>
+            </div>
+            <div class="col-md-4 text-right mt-2">
+              <b-button
+                  pill
+                  class="text-center"
+                  variant="outline-primary"
+                  @click="download(file.id, file.name, key_files)">
+                <!-- Download file -->
+                <div v-if="processing && click_current === key_files">
+                  Descargando
+                  <b-spinner small />
+                </div>
+                <div v-else>
+                  Descargar
+                  <span class="icon icon-download" />
+                </div>
+              </b-button>
+            </div>
+          </b-col>
+        </b-row>
+        <!-- end -->
       </div>
     </div>
-   <!-- Form -->
+    <!-- Form -->
     <!-- <b-form
         enctype="multipart/form-data"
         @submit.prevent="upload">
@@ -71,24 +105,7 @@
       </b-form-invalid-feedback>
     </b-form>
 
-    <b-button
-        pill
-        class="text-center"
-        variant="outline-primary"
-        :disabled="processing"
-        @click="$refs.submit.click()">
-      <div v-if="processing && click_current === -1">
-        subiendo
-        <b-spinner small />
-      </div>
-      <div v-else>
-        Subir archivo
-        <span class="icon icon-eye" />
-      </div>
-    </b-button> -->
-    <!-- End -->
-
-    <!-- modal -->
+    < modal -->
     <div>
       <b-modal
           :ref="modal_name"
@@ -132,8 +149,8 @@ export default {
   }),
   computed: {
     ...mapGetters("modSiesaTips",[
-        "getFiles",
-        "getErrors"
+      "getFiles",
+      "getErrors"
     ]),
     modal_name () {
       return "modal-daily-report-siesa"
@@ -141,7 +158,7 @@ export default {
   },
   beforeMount() {
     this.date_end = this.get_today
-    this.getGetFiles()
+    // this.getGetFiles()
   },
   watch: {
     getFiles() {
@@ -160,13 +177,15 @@ export default {
       "getGetFiles"
     ]),
     getReport(){
-     // window.open('https://api-dev.virtualpartner.com.co/outsourcedexport/2021-12-01','_blank');
+      // window.open('https://api-dev.virtualpartner.com.co/outsourcedexport/2021-12-01','_blank');
       // await this.uploadFile({})
     },
     async change_date () {
       // query of search create_at
       const query = { created_at: this.date }
+      this.processing = true
       await this.getGetFiles(query)
+      this.processing = false
     },
     async upload() {
       const self = this
@@ -188,25 +207,25 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  .title-row{
-    /* Body Semibold */
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 19px;
-    color: #454545;
-  }
+.title-row{
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #454545;
+}
 
-  .subtitle-row{
-    font-family: Poppins;
-    font-style: normal;
-    font-weight: normal;
-    font-size: 10px;
-    line-height: 15px;
-    color: #454545;
-    opacity: 0.6;
+.subtitle-row{
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 10px;
+  line-height: 15px;
+  color: #454545;
+  opacity: 0.6;
 
-    margin-top: -20px;
-  }
+  margin-top: -20px;
+}
 </style>

@@ -20,6 +20,10 @@ variables:
   azureSubscriptionEndpoint: Azure Resouce Manager MAZ People Squad
   azureResourceGroup: TECH_PEOPLE-RG-MAZ-Non-Prod
   kubernetesCluster: aks-tech-people
+  # SonarCloud
+  sonarCloudServiceConnection: SonarcloudServer
+  sonarCloudProjectKey: MAZ_co-virtual-partner-front
+  sonarCloudProjectName: MAZ_co-virtual-partner-front
   # App Configuration
   appName: virtual-partner-front
   appEnv: ""
@@ -81,8 +85,8 @@ stages:
 
           # Setup env file for configuration
           - script: |
-              mv "env/$(appEnv).env" ".env.production"
-              cat ".env.production"
+              mv "$(Build.Repository.Name)/env/$(appEnv).env" "$(Build.Repository.Name)/.env.production"
+              cat "$(Build.Repository.Name)/.env.production"
             condition: and(succeeded(), in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/stage', 'refs/heads/master'))
             displayName: 'Generation of env file'
 
@@ -100,6 +104,53 @@ stages:
               yarn install
             displayName: Install dependencies
 
+          # Checkout Security tools
+          - checkout: appsectemplates
+
+          - ${{ if in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/stage', 'refs/heads/master') }}:
+            - template: pipeline_templates/Security_tasks/prepareSonarCloud.yml@appsectemplates
+              parameters:
+                SCServiceConnection: 'SonarcloudServer'
+                SCProjectKey: 'MAZ_co-virtual-partner-front'
+                SCProjectName: 'MAZ_co-virtual-partner-front'
+                SCBranchName: '$(Build.SourceBranchName)'
+                SCBaseDirPath: './$(Build.Repository.Name)'
+                SCExclusion: public/js/jquery.validate.js,public/js/popper.js
+            - template: pipeline_templates/secure_code_scan.yml@appsectemplates
+              parameters:
+                # SonarCloud
+                scanSonarCloud: true
+                sonarCloudGate: false
+                SCServiceConnection: 'SonarcloudServer'
+                # Turn Off other tools
+                scanGitleaks: false
+                scanCheckmarx: false
+                scanSnyk: false
+
+          # DevSecOps tools for integration
+          - ${{ if in(variables['Build.SourceBranch'], 'refs/heads/develop')}}:
+            - template: pipeline_templates/secure_code_scan.yml@appsectemplates
+              parameters:
+                # GitLeaks
+                scanGitleaks: true
+                ScanFolder: './$(Build.Repository.Name)'
+                FailOnSecrets: false
+                #Snyk Scan ERROR in pipeline
+                scanSnyk: false
+                SkServiceConnection: "SnykServer"
+                SKFailOnIssues: false
+                SkOrganization: "9134a366-363d-4605-866c-42e698f2f7f1"
+                SkAdditionalArgs: "--all-projects --detection-depth=4 -d"
+                scanCheckmarx: true
+                CxServiceConnection: "CheckmarxServer"
+                CxPreset: "ASA_SDLC_Ready"
+                CxEnableSyncScan: true
+                CxEnableThreshold: true
+                CxThresholdHigh: 15
+                CxThresholdMedium: 20
+                CxThresholdLow: 40
+                CxTeamName: CxServer\AB-InBev\MAZ\PeopleSquad
+
 
 
           - task: Docker@2
@@ -108,17 +159,16 @@ stages:
             inputs:
               command: buildAndPush
               repository: apps/$(appName)-$(appEnv)
-              dockerfile: $(dockerfilePath)
+              dockerfile: $(Build.Repository.Name)/$(dockerfilePath)
               containerRegistry: $(dockerRegistryServiceConnection)
               tags: |
-                latest
                 $(tag)
 
           - task: PublishPipelineArtifact@1
             condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
             displayName: Publish Helm Chart
             inputs:
-              targetPath: "ci/"
+              targetPath: "$(Build.Repository.Name)/ci/"
               artifactName: "ContinuousIntegration"
 
   - ${{ if in(variables['Build.Reason'], 'IndividualCI', 'Manual') }}:
@@ -159,5 +209,5 @@ stages:
                       valueFile: ../ContinuousIntegration/values.yaml
                       install: true
                       waitForExecution: true
-                      arguments: --atomic
+                      arguments: --atomic --timeout 30m0s
                       overrideValues: "devops.app.env=$(appEnv),devops.app.name=$(appName),devops.image.registry=$(containerRegistry),devops.image.tag=$(tag)"

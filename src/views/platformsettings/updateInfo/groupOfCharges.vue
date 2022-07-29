@@ -105,7 +105,7 @@
                   <p>Grupos de Cargos</p>
               </div>
               <div class="px-3">
-              <input v-model="datatable.filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar un Grupo de cargos">
+              <input v-model="filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar un Grupo de cargos" @keydown="startTipyng()" @keyup="finishTipyng()">
               </div>
               <div class="px-3 table-responsive">
                 <datatable
@@ -129,7 +129,7 @@
                 </template>
                 </datatable>
                 <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                    <Pagination :data="groupOfCharges.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                    <Pagination :data="groupOfCharges.data" :limit="10" @pagination-change-page="loadRows"></Pagination>
                 </div>
             </div>
           </div>
@@ -153,6 +153,7 @@ export default {
             indexRow:0,
             nameLN:'',
             modalCreateNew:'',
+            filter:'',
             datatable: {
                 total: 18,
                 filter: "",
@@ -190,20 +191,18 @@ export default {
       'actSetError'
       ]),
 
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyng(){
+            this.runTime = setTimeout(() => {
+                      this.loadRows()
+            }, 500);   
+        },
+
         create(){
             this.nameLN = ''
             this.$root.$emit('bv::show::modal','modal-create-gc')
-        },
-        getFilterDp(page = 1){
-            let data2 = [];
-            data2 = {
-                    'page':page,
-                    };
-
-            //alert(JSON.stringify(data));
-            this.actGroupOfCharges(data2).then(() =>{
-                    this.loadRows()
-                })
         },
 
         nextStep1GC(x){
@@ -238,7 +237,7 @@ export default {
                 default:
             }
         },
-        loadRows(){
+        loadRows(page = 1){
             this.datatable = {
                 total: 18,
                 filter: "",
@@ -257,12 +256,13 @@ export default {
                     }
                 ]
 
-            let page = {};
-            page = {
-                    'page':this.datatable.page,
+            let data = {};
+            data = {
+                    'page':page,
+                    'filter':this.filter
                     };
 
-            this.actGroupOfCharges(page).then(() => {
+            this.actGroupOfCharges(data).then(() => {
                 this.groupOfCharges.data.data.forEach(x => {
                 this.datatable.rows.push({
                         id: x.id,
