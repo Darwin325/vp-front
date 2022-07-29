@@ -9,7 +9,6 @@
         <b-modal id="modal-create-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <h2 class="text-uppercase font-weight-bold">agregar Banco</h2>
-            <!--input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Banco"-->
             <div
               class="baseline_box d-flex mr-0 align-items-center"
               id="baseline_box"
@@ -320,8 +319,6 @@
             >Agregar Banco +
           </span>
         </button>
-
-        <!--button class="button-primary new-responsive" @click="create">Agregar Banco <span>+</span></button-->
       </div>
     </div>
     <div class="row">

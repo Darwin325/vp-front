@@ -263,8 +263,7 @@
       </div>
     </div>
     <div class="row">
-      <div class="mt-5" v-if="loading" id="loader"></div>
-      <div v-else class="col-md-8 col-sm-12">
+      <div class="col-md-8 col-sm-12">
         <div class="card mb-4 card-personalizada">
           <div class="card-header card-header-left">
             <h3 style="color:color: #263238;">Lista de Líneas de Negocio</h3>
@@ -287,7 +286,8 @@
               />
             </div>
           </div>
-          <div class="col-12 ml-1 mt-2 mb-1 mr-2">
+          <div class="mt-5" v-if="loading" id="loader"></div>
+          <div v-else class="col-12 ml-1 mt-2 mb-1 mr-2">
             <datatable
               :columns="datatable.columns"
               :data="datatable.rows"
