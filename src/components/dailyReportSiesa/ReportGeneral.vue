@@ -88,8 +88,8 @@ export default {
     ]),
     
     getReport(val){
-    /*  switch(val){
-        case 1:
+  switch(val){
+        /*    case 1:
           window.open('http://localhost:8000/api/v2/propinas/generalsiesareport/outsourcedexport/2021-11-01','_blank');
           break;
         case 2:
