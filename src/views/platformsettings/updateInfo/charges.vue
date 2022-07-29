@@ -357,14 +357,18 @@
     <div class="row">
       <SelectSettings />
       <!-- Boton Crear Cargo -->
-      <button
-        @click="create"
-        type="button"
-        class="button-primary new-responsive"
-        style="border: none"
-      >
-        <span class="cta-small m-2" style="width: 100%">Agregar Cargo + </span>
-      </button>
+      <div class="col-lg-4 col-sm-12 mt-4">
+        <button
+          @click="create"
+          type="button"
+          class="button-primary new-responsive"
+          style="border: none"
+        >
+          <span class="cta-small m-2" style="width: 100%"
+            >Agregar Cargo +
+          </span>
+        </button>
+      </div>
     </div>
     <div class="row">
       <div class="col-md-8 col-sm-12">
