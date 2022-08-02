@@ -25,7 +25,7 @@
             :message="getterTicket.message"
           />
         </div>
-        <div class="col-xs-12 col-md-8 col-lg-8">
+        <div class="col-xs-12 12 col-md-18 col-lg-8">
           <div class="cont-carousel">
             <div style="margin-bottom: 47px">
               <h3 style="color: #546e7a">
@@ -330,8 +330,12 @@ export default {
 <style lang="scss">
 /** Carousel */
 #page-onboarding {
+   .carousel-inner {
+      overflow:inherit;
+      left:-15%;
+    }
   .cont-carousel {
-    width: 840px;
+    width: 640px;
     /*height: calc(100vh - 70px);
     padding-top: 50px;
     margin-bottom: 70px;
@@ -418,7 +422,7 @@ export default {
 .carousel-control-prev {
   position: absolute !important;
   top: -30px !important;
-  left: 740px !important;
+  left: 630px !important;
   width: 5% !important;
   align-items: flex-start !important;
   opacity: 1 !important;
@@ -426,7 +430,7 @@ export default {
 .carousel-control-next {
   position: absolute !important;
   top: -30px !important;
-  right: 30px !important;
+  right: -50px !important;
   width: 5% !important;
   align-items: flex-start !important;
   opacity: 1 !important;
