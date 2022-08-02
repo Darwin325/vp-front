@@ -37,26 +37,36 @@
             ></b-form-select>
             <div
               v-if="errorLineBusiness"
-              class="alert alert-info mt-3"
+              class="alert alert-info mt-3 mb-4"
               role="alert"
             >
               {{ error.message }}
             </div>
-            <button
-              :disabled="
-                code == '' ||
-                nameLN == '' ||
-                selectedlb.name == 'default' ||
-                (optionsZ[1] ? selectedZ.id == null : false)
-              "
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep1PS('next')"
-            >
-              Guardar Cambios
-            </button>
-            <button class="regular" @click="$bvModal.hide('modal-create-ps')">
-              Cancelar
-            </button>
+
+            <div style="display: flex" class="mt-4">
+              <button
+                :disabled="
+                  code == '' ||
+                  nameLN == '' ||
+                  selectedlb.name == 'default' ||
+                  (optionsZ[1] ? selectedZ.id == null : false)
+                "
+                @click="nextStep1PS('next')"
+                type="button"
+                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
+                style="border: none"
+              >
+                <span class="cta">Guardar Cambios</span>
+              </button>
+              <button
+                type="button"
+                class="button-secundary ml-4"
+                style="margin: auto"
+                @click="$bvModal.hide('modal-create-ps')"
+              >
+                <span class="cta">Cancelar</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -66,7 +76,7 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
             <h3 class="pt-5 font-weight-bold">
@@ -85,15 +95,25 @@
             <p v-if="selectedZ.id" style="font-size: 16px">
               <span class="font-weight-bold">Zona: </span>{{ selectedZ.name }}
             </p>
-            <button class="regular mt-3" @click="nextStep1PS('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep1PS('save')"
-            >
-              Guardar Cambios
-            </button>
+
+            <div style="display: flex" class="pt-2">
+              <button
+                type="button"
+                class="button-secundary mr-4"
+                style="margin: auto"
+                @click="nextStep1PS('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+              <button
+                @click="nextStep1PS('save')"
+                type="button"
+                class="button-primary enviar-mensaje ml-4"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -103,7 +123,7 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
+              src="@/assets/images/icons/checkbox-circle-line.svg"
               width="20%"
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
@@ -195,22 +215,33 @@
             >
               {{ error.message }}
             </div>
-            <button
-              :disabled="
+
+            <div style="display: flex;" class="mt-4">
+              <button
+                :disabled="
                 code == '' ||
                 nameLN == '' ||
                 selectedlb.name == 'default' ||
                 (optionsZ[1] ? selectedZ.id == null : false)
               "
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep2PS('next')"
-            >
-              Guardar Cambios
-            </button>
-            <button class="delete" @click="nextStep2PS('nextD')">
-              Borrar Punto de Venta
-              <img src="@/assets/images/icons/delete_trash.svg" alt="" />
-            </button>
+                @click="nextStep2PS('next')"
+                type="button"
+                class="button-primary enviar-mensaje mr-4"
+                style="border: none"
+              >
+                <span class="cta">Guardar Cambios</span>
+              </button>
+              <button
+                class="delete button-primary enviar-mensaje ml-4"
+                type="button"
+                @click="nextStep2PS('nextD')"
+              >
+                <img
+                  src="@/assets/images/icons/delete_trash_white.svg"
+                />
+                <span class="cta ml-2"> Borrar Banco</span>                
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -220,14 +251,15 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de modificar este Punto de Venta?
             </h3>
             <p class="pt-5">
-              <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
+              <span class="font-weight-bold">Nombre: </span>
+              {{ nameLN }}
             </p>
             <p style="font-size: 16px">
               <span class="font-weight-bold">Código: </span>{{ code }}
@@ -239,15 +271,26 @@
             <p v-if="selectedZ.id" style="font-size: 16px">
               <span class="font-weight-bold">Zona: </span>{{ selectedZ.name }}
             </p>
-            <button class="regular mt-3" @click="nextStep2PS('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep2PS('edit')"
-            >
-              Guardar Cambios
-            </button>
+
+            <div style="width: 100%; display: flex; margin-top: 32px">
+              <button
+                type="button"
+                class="button-secundary"
+                style="margin: auto"
+                @click="nextStep2PS('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+
+              <button
+                @click="nextStep2PS('edit')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>              
+            </div>
           </div>
         </b-modal>
 
@@ -257,7 +300,7 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
+              src="@/assets/images/icons/checkbox-circle-line.svg"
               width="20%"
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
@@ -277,11 +320,11 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
             <h3 class="pt-5 font-weight-bold">
-              ¿Estás seguro de eliminar el Escenario?
+              ¿Estás seguro de eliminar el punto de venta?
             </h3>
             <p class="pt-5 text-danger">
               Al confirmar no podrás recuperar los cambios.
@@ -289,15 +332,27 @@
             <p class="pt-5">
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
-            <button class="regular mt-3" @click="nextStep2PS('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="nextStep2PS('delete')"
-            >
-              Borrar línea de negocio
-            </button>
+            <div style="display: flex;" class="mt-2">
+              <button
+                type="button"
+                class="button-secundary mr-4"
+                style="margin: auto"
+                @click="nextStep2PS('previous')"
+              >
+                <span class="cta" >No borrar</span>
+              </button>
+              <button
+                class="delete button-primary enviar-mensaje ml-4"
+                type="button"
+                @click="nextStep2PS('delete')"
+              >
+                <img
+                  src="@/assets/images/icons/delete_trash_white.svg"
+                  alt=""
+                />
+                <span class="cta ml-2"> Borrar Banco</span>                
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -307,7 +362,7 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
+              src="@/assets/images/icons/checkbox-circle-line.svg"
               width="20%"
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
