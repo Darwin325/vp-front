@@ -45,23 +45,23 @@
                 >Ingresa código</label
               >
             </div>
-            <div style="width: 100%; display: flex; margin-top: 32px">
+            <div style="display: flex;" class="mt-2">
               <button
                 :disabled="code == '' || nameLN == ''"
                 @click="nextStep1PS('next')"
                 type="button"
-                class="button-primary enviar-mensaje"
+                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
                 style="border: none"
               >
-                <span class="cta" style="width: 100%">Confirmar</span>
+                <span class="cta">Guardar Cambios</span>
               </button>
               <button
                 type="button"
-                class="button-secundary"
+                class="button-secundary ml-4"
                 style="margin: auto"
                 @click="$bvModal.hide('modal-create-bk')"
               >
-                <span class="cta" style="width: 100%">Cancelar</span>
+                <span class="cta" >Cancelar</span>
               </button>
             </div>
           </div>
@@ -71,37 +71,36 @@
 
         <b-modal id="modal-create2-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <!--img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%"-->
+            <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%">
             <h2 class="pt-2 font-weight-bold">
               ¿Estás seguro de guardar este Banco?
             </h2>
-            <p class="pt-5">
+            <p class="pt-2 mb-1">
               <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
             </p>
-            <p style="font-size: 16px">
+            <p style="font-size: 16px" class="mt-1">
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
-            <div style="width: 100%; display: flex; margin-top: 32px">
+            <div style="display: flex;" class="pt-2">
+              <button
+                type="button"
+                class="button-secundary mr-4"
+                style="margin: auto"
+                @click="nextStep1PS('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
               <button
                 @click="nextStep1PS('save')"
                 type="button"
-                class="button-primary enviar-mensaje"
+                class="button-primary enviar-mensaje ml-4"
                 style="border: none"
               >
                 <span class="cta" style="width: 100%">Guardar cambios</span>
               </button>
 
-              <button
-                type="button"
-                class="button-secundary"
-                style="margin: auto"
-                @click="nextStep1PS('previous')"
-              >
-                <span class="cta" style="width: 100%">Volver</span>
-              </button>
+              
             </div>
-            <!--button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1PS('save')">Guardar Cambios</button>
-            <button class="regular mt-3" @click="nextStep1PS('previous')">Seguir Editando</button-->
           </div>
         </b-modal>
 
@@ -182,7 +181,6 @@
                 >Nombre del Banco</label
               >
             </div>
-            <!--input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Banco"-->
             <div
               class="baseline_box d-flex mr-0 align-items-center"
               id="baseline_box2"
@@ -202,28 +200,27 @@
               >
             </div>
 
-            <!--input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código"-->
-            <div style="width: 100%; display: flex; margin-top: 32px">
+            <div style="display: flex;" class="mt-4">
               <button
                 :disabled="checkEdit"
                 @click="nextStep2PS('next')"
                 type="button"
-                class="button-primary enviar-mensaje"
+                class="button-primary enviar-mensaje mr-4"
                 style="border: none"
               >
-                <span class="cta" style="width: 100%">Guardar Cambios</span>
+                <span class="cta">Guardar Cambios</span>
               </button>
               <button
-                class="delete"
-                style="margin-right: auto"
+                class="delete button-primary enviar-mensaje ml-4"
+                type="button"
                 @click="nextStep2PS('nextD')"
               >
-                Borrar Banco
-                <img src="@/assets/images/icons/delete_trash.svg" alt="" />
+                <img
+                  src="@/assets/images/icons/delete_trash_white.svg"
+                />
+                <span class="cta ml-2"> Borrar Banco</span>                
               </button>
             </div>
-            <!--button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2PS('next')">Guardar Cambios</button>
-                <button class="delete" @click="nextStep2PS('nextD')">Borrar Banco <img src="@/assets/images/icons/delete_trash.svg" alt=""></button-->
           </div>
         </b-modal>
 
@@ -231,7 +228,7 @@
 
         <b-modal id="modal-edit2-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <!--img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%"-->
+            <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%">
             <h3 class="pt-2 font-weight-bold">
               ¿Estás seguro de modificar este Banco?
             </h3>
@@ -243,15 +240,6 @@
             </p>
             <div style="width: 100%; display: flex; margin-top: 32px">
               <button
-                @click="nextStep2PS('edit')"
-                type="button"
-                class="button-primary enviar-mensaje"
-                style="border: none"
-              >
-                <span class="cta" style="width: 100%">Guardar cambios</span>
-              </button>
-
-              <button
                 type="button"
                 class="button-secundary"
                 style="margin: auto"
@@ -259,9 +247,16 @@
               >
                 <span class="cta" style="width: 100%">Seguir editando</span>
               </button>
+
+              <button
+                @click="nextStep2PS('edit')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>              
             </div>
-            <!--button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
-                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2PS('edit')">Guardar Cambios</button-->
           </div>
         </b-modal>
 
@@ -269,38 +264,37 @@
 
         <b-modal id="modal-delete-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <!--img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%"-->
+            <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%">
             <h2 class="pt-2 font-weight-bold">
-              ¿Estás seguro de eliminar el Escenario?
+              ¿Estás seguro de eliminar el Banco?
             </h2>
-            <p class="pt-5 text-danger">
+            <p class="pt-2 text-danger">
               Al confirmar no podrás recuperar los cambios.
             </p>
-            <p class="pt-5">
+            <p class="pt-2">
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
-            <div style="width: 100%; display: flex; margin-top: 32px">
-              <button
-                class="col-4 btn btn-danger"
-                style="margin: auto"
-                @click="nextStep2PS('delete')"
-              >
-                <span class="cta" style="width: 100%">Borrar Banco</span>
-              </button>
-
+            <div style="display: flex;" class="mt-2">
               <button
                 type="button"
-                class="button-secundary"
+                class="button-secundary mr-4"
                 style="margin: auto"
                 @click="nextStep2PS('previous')"
               >
-                <span class="cta" style="width: 100%">Seguir editando</span>
+                <span class="cta" >No borrar</span>
+              </button>
+              <button
+                class="delete button-primary enviar-mensaje ml-4"
+                type="button"
+                @click="nextStep2PS('delete')"
+              >
+                <img
+                  src="@/assets/images/icons/delete_trash_white.svg"
+                  alt=""
+                />
+                <span class="cta ml-2"> Borrar Banco</span>                
               </button>
             </div>
-
-            <button class="regular mt-3" @click="nextStep2PS('previous')">
-              Seguir Editando
-            </button>
           </div>
         </b-modal>
       </div>

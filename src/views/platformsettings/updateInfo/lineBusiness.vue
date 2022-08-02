@@ -38,16 +38,26 @@
               v-model="selectedPoints"
               :options="optionsPoints"
             ></b-form-select>
-            <button
-              :disabled="nameLN === ''"
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep1LN('next')"
-            >
-              Guardar Cambios
-            </button>
-            <button class="regular" @click="$bvModal.hide('modal-create')">
-              Cancelar
-            </button>
+            <div style="width: 100%; display: flex; margin-top: 32px">
+              <button
+                @click="nextStep1LN('next')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+                :disabled="nameLN === ''"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
+
+              <button
+                type="button"
+                class="button-secundary"
+                style="margin: auto"
+                @click="$bvModal.hide('modal-create-lb')"
+              >
+                <span class="cta" style="width: 100%">Cancelar</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -76,15 +86,25 @@
               <span v-if="selectedPoints == true">Puntajes</span>
               <span v-if="selectedPoints == false">Porcentajes</span>
             </p>
-            <button class="regular mt-3" @click="nextStep1LN('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep1LN('save')"
-            >
-              Guardar Cambios
-            </button>
+            <div style="width: 100%; display: flex; margin-top: 32px">
+              <button
+                type="button"
+                class="button-secundary"
+                style="margin: auto"
+                @click="nextStep1LN('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+
+              <button
+                @click="nextStep1LN('save')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -100,10 +120,12 @@
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
             <button
-              class="mt-5 mb-5 col-6 btn btn-success"
               @click="$bvModal.hide('modal-success')"
+              type="button"
+              class="button-primary enviar-mensaje"
+              style="border: none"
             >
-              Entendido
+              <span class="cta" style="width: 100%">Entendido</span>
             </button>
           </div>
         </b-modal>
@@ -164,17 +186,26 @@
               v-model="selectedPoints"
               :options="optionsPoints"
             ></b-form-select>
-            <button
-              :disabled="checkEdit"
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep2LN('next')"
-            >
-              Guardar Cambios
-            </button>
-            <button class="delete" @click="nextStep2LN('nextD')">
-              Borrar línea de negocio
-              <img src="@/assets/images/icons/delete_trash.svg" alt="" />
-            </button>
+
+            <div style="width: 100%; display: flex; margin-top: 32px">
+              <button
+                :disabled="checkEdit"
+                @click="nextStep2LN('next')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar Cambios</span>
+              </button>
+              <button
+                class="delete"
+                style="margin-right: auto"
+                @click="nextStep2LN('nextD')"
+              >
+                <img src="@/assets/images/icons/delete_trash_white.svg" alt="" class="ml-2 mb-2"/>
+                <span class="cta" style="width: 100%"> Borrar Línea de Negocio</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -203,15 +234,25 @@
               <span v-if="selectedPoints == true">Puntajes</span>
               <span v-if="selectedPoints == false">Porcentajes</span>
             </p>
-            <button class="regular mt-3" @click="nextStep2LN('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep2LN('edit')"
-            >
-              Guardar Cambios
-            </button>
+            <div style="width: 100%; display: flex; margin-top: 32px">
+              <button
+                @click="nextStep2LN('edit')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
+
+              <button
+                type="button"
+                class="button-secundary"
+                style="margin: auto"
+                @click="nextStep2LN('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -666,7 +707,7 @@ export default {
     }
   }
 
-   .buscar-empleado {
+  .buscar-empleado {
     /* Auto layout */
 
     display: flex;
@@ -703,7 +744,6 @@ export default {
     line-height: 28px !important;
   }
 
-  
   .card-header-left {
     /* Neutral / Gray blue light */
     background: #f5f5f5;
@@ -780,9 +820,9 @@ export default {
     color: #269887;
   }
   .delete {
-    background-color: white;
+    background-color: #DA1414 !important;
     border: none;
-    color: #da1414;
+    color: white !important;
   }
   h3 {
     font-weight: 500;
