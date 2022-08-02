@@ -98,8 +98,6 @@
               >
                 <span class="cta" style="width: 100%">Guardar cambios</span>
               </button>
-
-              
             </div>
           </div>
         </b-modal>
@@ -127,7 +125,6 @@
             >
               <span class="cta" style="width: 100%">Entendido</span>
             </button>
-            <!--button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button-->
           </div>
         </b-modal>
 
@@ -229,7 +226,7 @@
         <b-modal id="modal-edit2-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%">
-            <h3 class="pt-2 font-weight-bold">
+            <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de modificar este Banco?
             </h3>
             <p class="pt-5">
