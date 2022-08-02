@@ -34,15 +34,15 @@
               >
             </p>
             <b-form-select
-              class="mt-3"
+              class="mt-3 mb-3"
               v-model="selectedPoints"
               :options="optionsPoints"
             ></b-form-select>
-            <div style="width: 100%; display: flex; margin-top: 32px">
+            <div style="display: flex;" class="pt-2 mt-4">
               <button
                 @click="nextStep1LN('next')"
                 type="button"
-                class="button-primary enviar-mensaje"
+                class="button-primary enviar-mensaje mr-4"
                 style="border: none"
                 :disabled="nameLN === ''"
               >
@@ -51,7 +51,7 @@
 
               <button
                 type="button"
-                class="button-secundary"
+                class="button-secundary ml-4"
                 style="margin: auto"
                 @click="$bvModal.hide('modal-create-lb')"
               >
@@ -67,14 +67,14 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
-              width="15%"
+              src="@/assets/images/icons/warning_.svg"
             />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de guardar está línea de negocio?
             </h3>
             <p class="pt-5">
-              <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
+              <span class="font-weight-bold">Nombre: </span>
+              <span>{{ nameLN }}</span>
             </p>
             <p style="font-size: 16px">
               <span class="font-weight-bold">Puntos de Venta: </span>
@@ -86,10 +86,10 @@
               <span v-if="selectedPoints == true">Puntajes</span>
               <span v-if="selectedPoints == false">Porcentajes</span>
             </p>
-            <div style="width: 100%; display: flex; margin-top: 32px">
+            <div style="display: flex;" class="mt-4">
               <button
                 type="button"
-                class="button-secundary"
+                class="button-secundary mr-4"
                 style="margin: auto"
                 @click="nextStep1LN('previous')"
               >
@@ -99,7 +99,7 @@
               <button
                 @click="nextStep1LN('save')"
                 type="button"
-                class="button-primary enviar-mensaje"
+                class="button-primary enviar-mensaje ml-4"
                 style="border: none"
               >
                 <span class="cta" style="width: 100%">Guardar cambios</span>
@@ -114,8 +114,7 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
-              width="20%"
+              src="@/assets/images/icons/checkbox-circle-line.svg"
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
@@ -203,7 +202,7 @@
                 @click="nextStep2LN('nextD')"
               >
                 <img src="@/assets/images/icons/delete_trash_white.svg" alt="" class="ml-2 mb-2"/>
-                <span class="cta" style="width: 100%"> Borrar Línea de Negocio</span>
+                <span class="cta ml-2"> Borrar Línea de Negocio</span>
               </button>
             </div>
           </div>
@@ -215,14 +214,14 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
-              width="15%"
+              src="@/assets/images/icons/warning_.svg"
             />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de modificar la línea de negocio?
             </h3>
             <p class="pt-5">
-              <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
+              <span class="font-weight-bold">Nombre: </span>
+              <span>{{ nameLN }}</span>
             </p>
             <p style="font-size: 16px">
               <span class="font-weight-bold">Puntos de Venta: </span>
@@ -236,21 +235,21 @@
             </p>
             <div style="width: 100%; display: flex; margin-top: 32px">
               <button
-                @click="nextStep2LN('edit')"
-                type="button"
-                class="button-primary enviar-mensaje"
-                style="border: none"
-              >
-                <span class="cta" style="width: 100%">Guardar cambios</span>
-              </button>
-
-              <button
                 type="button"
                 class="button-secundary"
                 style="margin: auto"
                 @click="nextStep2LN('previous')"
               >
                 <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+
+              <button
+                @click="nextStep2LN('edit')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
               </button>
             </div>
           </div>
@@ -262,27 +261,41 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de eliminar la Línea de Negocio?
             </h3>
-            <p class="pt-5 text-danger">
+            <p class="pt-2 text-danger">
               Al confirmar no podrás recuperar los cambios.
             </p>
-            <p class="pt-5">
-              <span class="text-uppercase">{{ nameLN }}</span>
+            <p class="pt-2">
+              <span class="font-weight-bold">Nombre: </span>
+              <span>{{ nameLN }}</span>
             </p>
-            <button class="regular mt-3" @click="nextStep2LN('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="nextStep2LN('delete')"
-            >
-              Borrar línea de negocio
-            </button>
+
+            <div style="display: flex;" class="mt-2">
+              <button
+                type="button"
+                class="button-secundary mr-4"
+                style="margin: auto"
+                @click="nextStep2LN('previous')"
+              >
+                <span class="cta" >No borrar</span>
+              </button>
+              <button
+                class="delete button-primary enviar-mensaje ml-4"
+                type="button"
+                @click="nextStep2LN('delete')"
+              >
+                <img
+                  src="@/assets/images/icons/delete_trash_white.svg"
+                  alt=""
+                />
+                <span class="cta ml-2"> Borrar línea de negocio</span>                
+              </button>
+            </div>
           </div>
         </b-modal>
       </div>
