@@ -2169,7 +2169,8 @@ input:active {
   color: white !important;
 }
 
-ul.dropdown-menu {
+
+.btn-create ul.dropdown-menu {
   font-family: "Ubuntu";
   font-style: normal;
   font-weight: 500;
@@ -2186,22 +2187,22 @@ ul.dropdown-menu {
   border-radius: 8px !important;
 }
 
-ul.dropdown-menu > li {
+.btn-create ul.dropdown-menu > li {
   margin-left: 10px;
   margin-right: 10px;
 }
 
-ul.dropdown-menu > li > a {
+.btn-create ul.dropdown-menu > li > a {
   padding-top: 1.5rem !important;
 }
 
-ul.dropdown-menu > li > a:hover {
+.btn-create ul.dropdown-menu > li > a:hover {
   background: #1719da;
   border-radius: 4px;
   color: #ffffff;
 }
 
-ul.dropdown-menu > li > a:hover > img {
+.btn-create ul.dropdown-menu > li > a:hover > img {
   color: #ffffff;
 }
 

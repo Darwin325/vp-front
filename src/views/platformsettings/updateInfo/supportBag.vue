@@ -549,7 +549,14 @@
                 :data="supportBags.data"
                 :limit="10"
                 @pagination-change-page="getFilterDp"
-              ></Pagination>
+              >
+                <template #prev-nav>
+                  <span>&lt;</span>
+                </template>
+                <template #next-nav>
+                  <span>&gt;</span>
+                </template>
+              </Pagination>
             </div>
           </div>
         </div>
