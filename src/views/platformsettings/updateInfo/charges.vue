@@ -373,14 +373,14 @@
             <p class="pt-2">
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
-            <div style="display: flex;" class="mt-4">
+            <div style="display: flex" class="mt-4">
               <button
                 type="button"
                 class="button-secundary mr-4"
                 style="margin: auto"
                 @click="nextStep2CH('previous')"
               >
-                <span class="cta" >No borrar</span>
+                <span class="cta">No borrar</span>
               </button>
               <button
                 class="delete button-primary enviar-mensaje ml-4"
@@ -391,7 +391,7 @@
                   src="@/assets/images/icons/delete_trash_white.svg"
                   alt=""
                 />
-                <span class="cta ml-2"> Borrar Banco</span>                
+                <span class="cta ml-2"> Borrar Banco</span>
               </button>
             </div>
           </div>
@@ -469,7 +469,14 @@
                 :data="charges.data"
                 :limit="10"
                 @pagination-change-page="getCharges"
-              ></Pagination>
+              >
+                <template #prev-nav>
+                  <span>&lt;</span>
+                </template>
+                <template #next-nav>
+                  <span>&gt;</span>
+                </template>
+              </Pagination>
             </div>
           </div>
         </div>

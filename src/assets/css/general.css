@@ -2204,3 +2204,22 @@ ul.dropdown-menu > li > a:hover {
 ul.dropdown-menu > li > a:hover > img {
   color: #ffffff;
 }
+
+li.page-item.pagination-page-nav > a{
+  border: none;
+}
+
+li.page-item.pagination-page-nav.active > a{
+  background-color: white !important;
+  color: #1719DA !important;
+}
+
+li.page-item.pagination-next-nav > a{
+  border: none;
+  color: #1719DA !important;
+}
+
+li.page-item.pagination-prev-nav > a{
+  border: none;
+  color: #1719DA !important;
+}

@@ -45,7 +45,7 @@
                 >Ingresa código</label
               >
             </div>
-            <div style="display: flex;" class="mt-2">
+            <div style="display: flex" class="mt-2">
               <button
                 :disabled="code == '' || nameLN == ''"
                 @click="nextStep1PS('next')"
@@ -61,7 +61,7 @@
                 style="margin: auto"
                 @click="$bvModal.hide('modal-create-bk')"
               >
-                <span class="cta" >Cancelar</span>
+                <span class="cta">Cancelar</span>
               </button>
             </div>
           </div>
@@ -71,7 +71,11 @@
 
         <b-modal id="modal-create2-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%">
+            <img
+              class="centerImg1 mb-4"
+              src="@/assets/images/icons/warning_.svg"
+              width="15%"
+            />
             <h2 class="pt-2 font-weight-bold">
               ¿Estás seguro de guardar este Banco?
             </h2>
@@ -81,7 +85,7 @@
             <p style="font-size: 16px" class="mt-1">
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
-            <div style="display: flex;" class="pt-2">
+            <div style="display: flex" class="pt-2">
               <button
                 type="button"
                 class="button-secundary mr-4"
@@ -196,7 +200,7 @@
               >
             </div>
 
-            <div style="display: flex;" class="mt-4">
+            <div style="display: flex" class="mt-4">
               <button
                 :disabled="checkEdit"
                 @click="nextStep2PS('next')"
@@ -211,10 +215,8 @@
                 type="button"
                 @click="nextStep2PS('nextD')"
               >
-                <img
-                  src="@/assets/images/icons/delete_trash_white.svg"
-                />
-                <span class="cta ml-2"> Borrar Banco</span>                
+                <img src="@/assets/images/icons/delete_trash_white.svg" />
+                <span class="cta ml-2"> Borrar Banco</span>
               </button>
             </div>
           </div>
@@ -224,7 +226,11 @@
 
         <b-modal id="modal-edit2-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%">
+            <img
+              class="centerImg1 mb-4"
+              src="@/assets/images/icons/warning_.svg"
+              width="15%"
+            />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de modificar este Banco?
             </h3>
@@ -251,7 +257,7 @@
                 style="border: none"
               >
                 <span class="cta" style="width: 100%">Guardar cambios</span>
-              </button>              
+              </button>
             </div>
           </div>
         </b-modal>
@@ -260,7 +266,11 @@
 
         <b-modal id="modal-delete-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%">
+            <img
+              class="centerImg1 mb-4"
+              src="@/assets/images/icons/warning_.svg"
+              width="15%"
+            />
             <h2 class="pt-2 font-weight-bold">
               ¿Estás seguro de eliminar el Banco?
             </h2>
@@ -270,14 +280,14 @@
             <p class="pt-2">
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
-            <div style="display: flex;" class="mt-2">
+            <div style="display: flex" class="mt-2">
               <button
                 type="button"
                 class="button-secundary mr-4"
                 style="margin: auto"
                 @click="nextStep2PS('previous')"
               >
-                <span class="cta" >No borrar</span>
+                <span class="cta">No borrar</span>
               </button>
               <button
                 class="delete button-primary enviar-mensaje ml-4"
@@ -288,7 +298,7 @@
                   src="@/assets/images/icons/delete_trash_white.svg"
                   alt=""
                 />
-                <span class="cta ml-2"> Borrar Banco</span>                
+                <span class="cta ml-2"> Borrar Banco</span>
               </button>
             </div>
           </div>
