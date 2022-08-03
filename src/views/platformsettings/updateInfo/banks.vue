@@ -111,7 +111,6 @@
               src="@/assets/images/icons/checkbox-circle-line.svg"
             />
             <h2 class="pt-5 font-weight-bold">¡Proceso exitoso!</h2>
-            <!--p class="pt-5">{{message.message}}</p-->
             <label
               class="pb-2 table-value"
               style="color: #455a64; margin-bottom: 16px"
