@@ -21,11 +21,14 @@ devops:
         - vitualpartner-dev.somosmaz.com
     certificates:
       prod:
-        automatic: true
+        automatic: false
+        secretName: simplifica2-ssl
       stage:
-        automatic: true
+        automatic: false
+        secretName: simplifica-ssl
       dev:
-        automatic: true
+        automatic: false
+        secretName: simplifica-ssl
 
   service:
     targetPort: 8888
