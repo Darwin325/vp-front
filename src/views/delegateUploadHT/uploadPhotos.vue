@@ -38,7 +38,7 @@
       </div>
       <!-- .row -->
     </div>
-    <!-- .layout-content -->
+        <!-- .layout-content -->
         <b-modal id="modal-upload" hide-footer centered>
             <div v-if="loading2" class="col-12 text-center">
                     <h1>Cargando..</h1>
@@ -54,11 +54,11 @@
 
         <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
 
-         <b-modal v-if="message.message" id="modal-success" hide-footer centered>
+         <b-modal v-if="message.success" id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">{{message.message}}</p>
+                <p class="pt-5">{{ message.result }}</p>
                 <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
             </div>
         </b-modal>
@@ -100,9 +100,6 @@ export default {
   created() {
     this.actUser();
   },
-  beforeMount() {
-  },
-
   computed: {
     ...mapState("modCore", [
       "user",
@@ -120,33 +117,25 @@ export default {
         "employeesBySearch"
       ]),
   },
-
   methods: {
     ...mapActions("modCore", ["actGetOnboarding", "actUser"]),
     ...mapActions("modOhAnalyst",["actUploadImagesEmployees","actCheckEmployeesWithPhoto"]),
-
-     filesSelected() {
-            const dato = document.querySelector("#photos");
-            this.numberFiles = dato.files.length;
-            this.$root.$emit('bv::show::modal','modal-upload')
+    filesSelected() {
+        const dato = document.querySelector("#photos");
+        this.numberFiles = dato.files.length;
+        this.$root.$emit('bv::show::modal','modal-upload')
     },
     async saveFilesSelected(){
       const selector = document.querySelector("#photos")
-
       let images = new FormData()
-
-      for (let index = 0; index < this.numberFiles; index++) {
-        images.append('images[]',selector.files[index])
-      }
-
-      await this.actUploadImagesEmployees(images).then(() => {
-        this.$root.$emit('bv::hide::modal','modal-upload')
-        if(this.error.message){
-          return this.$root.$emit('bv::show::modal','modal-fail')
-        }
+      for (let index = 0; index < this.numberFiles; index++) { images.append('images[]',selector.files[index]) }
+      await this.actUploadImagesEmployees(images)
+      this.$root.$emit('bv::hide::modal','modal-upload')
+      if (this.message.success) {
         this.$root.$emit('bv::show::modal','modal-success')
-        return this.$refs.table.loadRowsPhoto({ page: null })
-      })
+        this.$refs.table.loadRowsPhoto({ page: null })
+      }
+      if (this.error.message) { this.$root.$emit('bv::show::modal','modal-fail') }
     }
   },
 };

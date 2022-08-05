@@ -3,6 +3,7 @@ import ApiPermisos from './../../services/apiPermisos'
 export default {
     namespaced: true,
     state: {
+        new_format_error: { exist: false, message: null },
         loading: false,
         loading2: false,
         loading3: false,
@@ -124,8 +125,9 @@ export default {
         setProgressBarPhones:(state,progressBarPhones) => {
           state.progressBarPhones = progressBarPhones.data
         },
-        
-        
+        SET_NEW_FORMAT_ERROR: (state, data = { exist: false, message: null }) => {
+            state.new_format_error = data
+        }
     },
     actions: {   
 
@@ -425,17 +427,25 @@ export default {
 
       //Carga el archivo de empleados de HT
 
-      actSaveFileEmployeeHT: async ({
-        commit
-      }, data) => {
+      actSaveFileEmployeeHT: async ({ commit, dispatch }, data) => {
           commit('setLoading2', true)
-          await ApiPermisos.saveFileEmployeeHT(data).then(( { result } ) => {
-              commit('setMessage', result)
+
+          const { success, result, error, message  } = await ApiPermisos.saveFileEmployeeHT(data).finally(() => {
+              commit('setLoading2', false)
+          })
+          dispatch('map_new_data', { success, result, error, message })
+
+              /*.then(( response  ) => {
+              console.log(response)
+              //commit('setMessage', result)
           }).catch(({ response: { data: { message }} }) => {
+              alert(message)
               commit('setError', message)
           }).finally(() => {
               commit('setLoading2', false)
           })
+
+          commit('setLoading2', false)
 
         /*try {
           commit('setLoading2', true);
@@ -723,24 +733,47 @@ export default {
 
        //Carga las fotos de los empleados
 
-       actUploadImagesEmployees: async ({
-        commit
-      },images) => {
-        try {
-          commit('setLoading2', true);
-          let response = await ApiPermisos.uploadImagesEmployees(images);
-          commit('setLoading2', false);
-          if (response.error) {
-              commit('setError', response.error.trace.message[0]);
-              return response.error;
-          }
-          else{
-            commit('setMessage', response);
-          }
-        } catch (error) {
-          let error2 = error.response
-          commit('setError', error2.data.message);
-        }
+       actUploadImagesEmployees: async ({ commit },images) => {
+           commit('setLoading2', true)
+           commit('setMessage', {})
+           commit('setError', null)
+           await ApiPermisos.uploadImagesEmployees(images).then(({ success, result }) => {
+               commit('setMessage', { success, result })
+           }).catch(({ response: { data: { message }} }) => {
+               commit('setError', message)
+           }).finally(() =>
+               commit('setLoading2', false)
+           )
+
+           //const { success, result, message } = await ApiPermisos.uploadImagesEmployees(images).finally(() => commit('setLoading2', false))
+           /*console.log(success)
+           console.log(result)
+           console.log(message)
+           if (success) {
+               alert(result)
+               commit('setError')
+               commit('setMessage', result)
+           } else {
+               commit('setError', message)
+               alert(result)
+               alert(message)
+           }*/
+
+           /*try {
+             commit('setLoading2', true);
+             let response = await ApiPermisos.uploadImagesEmployees(images);
+             commit('setLoading2', false);
+             if (response.error) {
+                 commit('setError', response.error.trace.message[0]);
+                 return response.error;
+             }
+             else{
+               commit('setMessage', response);
+             }
+           } catch (error) {
+             let error2 = error.response
+             commit('setError', error2.data.message);
+           }*/
       },
 
        //Carga las teléfonos de los empleados
@@ -878,15 +911,28 @@ export default {
         /**
          * Subir el achivo CIE-10
          **/
-        async act_upload_file_cie10 ({ commit }, data) {
+        async act_upload_file_cie10 ({ commit, dispatch }, data) {
             commit('setLoading2', true)
-            await ApiPermisos.save_file_cie_10_ht(data).then(( { result } ) => {
-                commit('setMessage', result)
-            }).catch(({ response: { data: { message }} }) => {
-                commit('setError', message)
-            }).finally(() => {
+            const { success, result , error, message } = await ApiPermisos.save_file_cie_10_ht(data).finally(() => {
                 commit('setLoading2', false)
             })
+            dispatch('map_new_data', { success, result, error, message })
+        },
+        map_new_data ({ commit }, { success, result , error, message }) {
+            if (error) {
+                const { detail: { file } } = error
+                const data = { exist: true, message: file[0] }
+                commit('SET_NEW_FORMAT_ERROR', data)
+            }
+            if (success === false) {
+                const data = { exist: true, message }
+                commit('SET_NEW_FORMAT_ERROR', data)
+            }
+            if (success === true) {
+                const data = { exist: false, message: null }
+                commit('SET_NEW_FORMAT_ERROR', data)
+                commit('setMessage', result)
+            }
         }
     },
   }
