@@ -472,8 +472,29 @@ export default {
       actSaveFileAbs: async ({
         commit
       }, data) => {
-        try {
-          commit('setLoading2', true);
+          try {
+              commit('setLoading2', true);
+              const { error, message } = await ApiPermisos.saveFileAbs(data).finally(() => {
+                  commit('setLoading2', false)
+              })
+              if (error === true ) {
+                  const { trace: { message:message_trance } } = error
+                  const data = { exist: true, message: message_trance[0] ?? message }
+                  commit('SET_NEW_FORMAT_ERROR', data)
+              } else {
+                  const data = { exist: false, message: null }
+                  commit('SET_NEW_FORMAT_ERROR', data)
+                  commit('setMessage', message)
+              }
+          } catch ({ response: { data: { message } } }) {
+              const data = { exist: true, message: message }
+              commit('SET_NEW_FORMAT_ERROR', data)
+          }
+
+
+          /*try {
+
+
           let response = await ApiPermisos.saveFileAbs(data);
           commit('setLoading2', false);
           if (response.error) {
@@ -486,7 +507,7 @@ export default {
         } catch (error) {
           let error2 = error.response
           commit('setError', error2.data.message);
-        }
+        }*/
       },
 
       //Carga el archivo de empleados de HT 
