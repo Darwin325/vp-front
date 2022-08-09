@@ -60,6 +60,17 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                      
                     <span class="cta" style="color: #5D5FEF;">Estado</span>
                    <div class="linea">
+                     <b-form-checkbox
+                      id="checkbox-2"
+                      v-model="estado"
+                      name="checkbox-2"
+                      value="2"
+                      @change="obtenerDatatableFilter(1)" 
+                       style="margin-top:20px;"
+                    >
+                   <img class="leftImg1" src="@/assets/images/icons/cerrado.svg">
+                    
+                    </b-form-checkbox>
                     <b-form-checkbox
                       id="checkbox-1"
                       v-model="estado"
@@ -68,20 +79,11 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                       @change="obtenerDatatableFilter(1)"
                        style="margin-top:20px;"
                     >
-                    <img class="leftImg1" src="@/assets/images/icons/cerrado.svg">
+                     <img class="leftImg1" src="@/assets/images/icons/pendiente.svg">
+                    
                     
                     </b-form-checkbox>
-                    <b-form-checkbox
-                      id="checkbox-2"
-                      v-model="estado"
-                      name="checkbox-2"
-                      value="2"
-                      @change="obtenerDatatableFilter(1)" 
-                       style="margin-top:20px;"
-                    >
-                    <img class="leftImg1" src="@/assets/images/icons/pendiente.svg">
-                    
-                    </b-form-checkbox>
+                   
                    </div>
                   </div>
                   <div class="col-md-4">
@@ -104,6 +106,7 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
             </div>
 
           </div>
+          <div class="row">
           <div class="card">
             <div class="ml-4 mt-2 mb-1 mr-1" >
            
@@ -146,6 +149,7 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                 </div-->
               
             </div>
+          </div>
           </div>
         <!-- .row -->
         </div>
@@ -370,6 +374,16 @@ export default {
 <style lang="scss" scoped>
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-request {
+
+		.custom-control-input:checked ~ .custom-control-label::before {
+		content: "\02713" !important ; 
+		}
+
+	.table {
+    width: 1002px;
+    margin-bottom: 1rem;
+    color: #212529;
+}
   .table tbody tr td {
     font-size: 14px;
     color: #454545;
@@ -1090,5 +1104,14 @@ input[type=checkbox] + label {
       vertical-align: middle !important;
 }
 
+	
 
+</style>
+<style>
+#checkbox-1:checked ~ .custom-control-label::before {
+		content: "\02713" !important ; 
+		}
+#checkbox-2:checked ~ .custom-control-label::before {
+		content: "\02713" !important ; 
+		}
 </style>

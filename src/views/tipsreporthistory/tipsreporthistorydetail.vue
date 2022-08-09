@@ -308,11 +308,15 @@
             </div>
           </div>
           <div class="col-md-12 mt-3 text-center">
-            <b-button variant="success" pill v-on:click="editar_reporte" size="lg"  
+            <button   class="button-primary enviar-mensaje"
+                   style="border:none;" v-on:click="editar_reporte" size="lg"  
               v-if="user.core_role_code != 'jefe-zona' && user.core_role_code != 'nomina'">
-              Editar reporte
-              <span class="icon icon-checkmark"></span>
-            </b-button>
+                <span class="cta" style="width: 80%"> Editar reporte </span>
+                <span
+                  class="icon icon-checkmark"
+                  style="margin-left: 16px; width: 10%"
+                ></span>
+            </button>
           </div>
         <!-- .row -->
         </div>
@@ -321,8 +325,12 @@
     </div>
     <b-modal id="modal-historial" size="xl" centered>
         <template>
-          <div class="col-12 text-center">
-            <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
+            <div class="col-12 d-flex flex-column align-items-center mb-4">
+               <!--h1 class="display-1"><span v-bind:class="modal_class"></span></h1-->
+              <span v-bind:class="modal_class" class="display-1"></span>
+              </div>
+          <div class="col-12 d-flex flex-column align-items-center mt-4 mb-4">
+           
             <h3 v-if="historial.length > 0"><b>Historial del modificaciones realizadas</b></h3>
             <h3 v-if="historial.length == 0"><b>No tiene historial</b></h3>
           </div>
@@ -337,11 +345,11 @@
           </div>
         </template>
         
-        <template #modal-footer="{ ok }" class="text-center">
-          <div class="col-12 text-center">
-            <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
-              Volver
-            </b-button>
+        <template #modal-footer="{ ok }" class="w-100">
+          <div class="col-12 d-flex flex-column align-items-center mt-0 w-100" >
+            <button  class="button-primary" size="lg" @click="ok()">
+              <span clas="cta-small">Volver</span>
+            </button>
           </div>
         </template>
       </b-modal>
@@ -688,10 +696,11 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+<style lang="scss" scoped> 
+/*@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');*/
 .page-history-detail {
-  .table tbody tr td {
+
+ .table tbody tr td {
     font-size: 14px;
     color: #454545;
   }
@@ -1840,6 +1849,12 @@ flex-grow: 0;
 margin: 0px 0px;
     }
     }
- 
+
+</style>
+<style>
+.modal-footer {
+  width:inherit !important;
+  border-top:0 !important;
+}
 
 </style>

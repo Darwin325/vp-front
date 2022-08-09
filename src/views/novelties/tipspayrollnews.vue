@@ -1862,10 +1862,10 @@ export default {
   }
 }
 
-input[type="checkbox"] + label {
+/*input[type="checkbox"] + label {
   margin-left: 0px !important;
   margin-top: 20px !important;
-}
+}*/
 .rightImg1 {
   position: absolute;
   right: 0;

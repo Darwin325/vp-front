@@ -6,11 +6,11 @@
   <img scr="@/assets/images/icons/bar2.svg"  /-->
     <br>
     <div class="form-check form-check-inline">
-      <input type="checkbox" id="cb1" class="ml-2 " style="display: flex;" v-model="selected" @change="emitSelection" value="1" :disabled="deselected">
-      <label for="cb1" class="cta-small" ></label>
+      <input type="checkbox" id="cb1-all" class="ml-2 "  v-model="selected" @change="emitSelection" value="1" :disabled="deselected">
+      <label for="cb1-all" class="cta-small" ></label>
     
-      <input type="checkbox" id="cb2" class="ml-2 " style="display: flex;" v-model="deselected" @change="emitSelectionlock" value="2">
-      <label for="cb2" class="cta-small" ></label>
+      <input type="checkbox" id="cb2-all" class="ml-2 "  v-model="deselected" @change="emitSelectionlock" value="2">
+      <label for="cb2-all" class="cta-small" ></label>
     </div>
   </div>
 
@@ -54,6 +54,7 @@ export default {
     emitSelectionlock: function(){
       if(this.deselected){
         this.selected = !this.deselected;
+        console.log("seleccionados todos");
       }
         this.actGetSelectAllLock(this.deselected ? true : false).then(() =>{
         })
@@ -83,7 +84,7 @@ export default {
 
 <style lang="scss" scoped>
   input[type=checkbox] + label {
-    margin-left: 25px;
-    display: none;
+    margin-left: 0px !important;
+   //display: none;
 }
 </style>

@@ -254,7 +254,8 @@ padding: 0px 4px;
 opacity: 0;
 }
 
-input{
+input[type="text"]{
+  position: absolute;
 position: static;
 width: 412px;
 height: 28px;
