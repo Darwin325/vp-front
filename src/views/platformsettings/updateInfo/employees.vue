@@ -49,8 +49,7 @@
               v-model="selectedCA"
               :options="optionsCA"
               @change="getChargesOrZones"
-            ></b-form-select
-            >{{ selectedCA.id }}
+            ></b-form-select>
             <b-form-select
               v-if="zonesCheck"
               class="mt-3"
@@ -65,8 +64,7 @@
               :options="optionsCH"
               multiple
               :select-size="4"
-            ></b-form-select
-            >{{ selectedCH }}
+            ></b-form-select>
             <b-form-select
               v-if="pointsSalesCheck"
               class="mt-3"
@@ -87,33 +85,43 @@
               v-model="selectedLD"
               :options="optionsLD"
             ></b-form-select>
-            <p v-if="error_message" class="alert alert-danger mt-3">
+            <p v-if="error_message" class="alert alert-danger mt-3 mb-3">
               {{ error.message }}
             </p>
             <div v-if="loading" class="loaderSmall"></div>
-            <button
-              v-else
-              :disabled="
-                nameLN === '' ||
-                email === '' ||
-                selectedDT.id == null ||
-                numberDT == '' ||
-                selectedCT.id == null ||
-                (selectedCT.name == 'Directo' ? numberSH == '' : false) ||
-                selectedCA.name === 'default' ||
-                (zonesCheck ? selectedZ.id == null : false) ||
-                (pointsSalesCheck ? selectedPS.id == null : false) ||
-                (chargesCheck ? selectedCH.id == null : false) ||
-                error_message
-              "
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep1CH('next')"
-            >
-              Siguiente
-            </button>
-            <button class="regular" @click="$bvModal.hide('modal-create-em')">
-              Cancelar
-            </button>
+
+            <div style="display: flex" class="mt-4">
+              <button
+                v-if="!loading"
+                :disabled="
+                  nameLN === '' ||
+                  email === '' ||
+                  selectedDT.id == null ||
+                  numberDT == '' ||
+                  selectedCT.id == null ||
+                  (selectedCT.name == 'Directo' ? numberSH == '' : false) ||
+                  selectedCA.name === 'default' ||
+                  (zonesCheck ? selectedZ.id == null : false) ||
+                  (pointsSalesCheck ? selectedPS.id == null : false) ||
+                  (chargesCheck ? selectedCH.id == null : false) ||
+                  error_message
+                "
+                @click="nextStep1CH('next')"
+                type="button"
+                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
+                style="border: none"
+              >
+                <span class="cta">Siguiente</span>
+              </button>
+              <button
+                type="button"
+                class="button-secundary ml-4"
+                style="margin: auto"
+                @click="$bvModal.hide('modal-create-em')"
+              >
+                <span class="cta">Cancelar</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -138,23 +146,35 @@
             <input
               v-model="numberBA"
               type="number"
-              class="form-control mt-3 input-vp2"
+              class="form-control mt-3 mb-4 input-vp2"
               placeholder="# de Cuenta"
             />
             <div v-if="loading" class="loaderSmall"></div>
-            <button
-              v-else
-              :disabled="
-                selectedBK == null || selectedAT.name == null || numberBA == ''
-              "
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep1CH('next2')"
-            >
-              Guardar
-            </button>
-            <button class="regular" @click="nextStep1CH('previous')">
-              Retroceder
-            </button>
+
+            <div style="display: flex" class="mt-4">
+              <button
+                v-if="!loading"
+                :disabled="
+                  selectedBK == null ||
+                  selectedAT.name == null ||
+                  numberBA == ''
+                "
+                @click="nextStep1CH('next2')"
+                type="button"
+                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
+                style="border: none"
+              >
+                <span class="cta">Guardar empleado</span>
+              </button>
+              <button
+                type="button"
+                class="button-secundary ml-4"
+                style="margin: auto"
+                @click="nextStep1CH('previous')"
+              >
+                <span class="cta">Cancelar</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -169,19 +189,20 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
-            <h3 class="pt-5 font-weight-bold">
+            <h3 class="pt-5 mb-5 font-weight-bold">
               ¿Estás seguro de guardar este Empleado?
             </h3>
-            <p class="pt-5">
-              <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
-            </p>
             <p v-if="selectedCH.training" class="mb-5">
               <span class="text-uppercase" style="color: #ff6700"
                 >Empleado en entrenamiento</span
               >
+            </p>
+            <p class="pt-2">
+              <span class="text-uppercase font-weight-bold">Nombre: </span>
+              {{ nameLN }}
             </p>
             <p style="font-size: 16px">
               <span class="font-weight-bold">{{ selectedDT.name }}: </span
@@ -211,6 +232,8 @@
             <p v-if="chargesCheck" style="font-size: 16px">
               <span class="font-weight-bold">Cargo: </span>{{ selectedCH.name }}
             </p>
+            <hr />
+            <h3 class="pt-2 mb-5 font-weight-bold">Información bancaría</h3>
             <p v-if="selectedBK" style="font-size: 16px">
               <span class="font-weight-bold">Banco: </span>{{ selectedBK.name }}
             </p>
@@ -223,15 +246,24 @@
                 }} </span
               >{{ numberBA }}
             </p>
-            <button class="regular mt-3" @click="nextStep1CH('previous2')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep1CH('save')"
-            >
-              Guardar Cambios
-            </button>
+            <div style="display: flex" class="pt-2 mt-4">
+              <button
+                type="button"
+                class="button-secundary mr-4"
+                style="margin: auto"
+                @click="nextStep1CH('previous2')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+              <button
+                @click="nextStep1CH('save')"
+                type="button"
+                class="button-primary enviar-mensaje ml-4"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar Empleado</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -241,16 +273,17 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
-              width="20%"
+              src="@/assets/images/icons/checkbox-circle-line.svg"
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-            <p class="pt-5">{{ message.message }}</p>
+            <p class="pt-2">{{ message.message }}</p>
             <button
-              class="mt-5 mb-5 col-6 btn btn-success"
               @click="$bvModal.hide('modal-success')"
+              type="button"
+              class="button-primary enviar-mensaje"
+              style="border: none"
             >
-              Entendido
+              <span class="cta" style="width: 100%">Entendido</span>
             </button>
           </div>
         </b-modal>
@@ -347,30 +380,39 @@
               {{ error.message }}
             </p>
             <div v-if="loading" class="loaderSmall"></div>
-            <button
-              v-else
-              :disabled="
-                nameLN === '' ||
-                email === '' ||
-                selectedDT.id == null ||
-                numberDT == '' ||
-                selectedCT.id == null ||
-                (selectedCT.name == 'Directo' ? numberSH == '' : false) ||
-                selectedCA.name === 'default' ||
-                (zonesCheck ? selectedZ.id == null : false) ||
-                (pointsSalesCheck ? selectedPS.id == null : false) ||
-                (chargesCheck ? selectedCH.id == null : false) ||
-                error_message
-              "
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep2CH('next')"
-            >
-              Siguiente
-            </button>
-            <button class="delete" @click="nextStep2CH('nextD')">
-              Borrar Empleado
-              <img src="@/assets/images/icons/delete_trash.svg" alt="" />
-            </button>
+
+            <div style="display: flex" class="mt-4">
+              <button
+                v-if="!loading"
+                :disabled="
+                  nameLN === '' ||
+                  email === '' ||
+                  selectedDT.id == null ||
+                  numberDT == '' ||
+                  selectedCT.id == null ||
+                  (selectedCT.name == 'Directo' ? numberSH == '' : false) ||
+                  selectedCA.name === 'default' ||
+                  (zonesCheck ? selectedZ.id == null : false) ||
+                  (pointsSalesCheck ? selectedPS.id == null : false) ||
+                  (chargesCheck ? selectedCH.id == null : false) ||
+                  error_message
+                "
+                @click="nextStep2CH('next')"
+                type="button"
+                class="button-primary enviar-mensaje mr-4"
+                style="border: none"
+              >
+                <span class="cta">Siguiente</span>
+              </button>
+              <button
+                class="delete button-primary enviar-mensaje ml-4"
+                type="button"
+                @click="nextStep2CH('nextD')"
+              >
+                <img src="@/assets/images/icons/delete_trash_white.svg" />
+                <span class="cta ml-2"> Borrar Banco</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -395,23 +437,35 @@
             <input
               v-model="numberBA"
               type="number"
-              class="form-control mt-3 input-vp2"
+              class="form-control mt-3 mb-4 input-vp2"
               placeholder="# de Cuenta"
             />
             <div v-if="loading" class="loaderSmall"></div>
-            <button
-              v-else
-              :disabled="
-                selectedBK == null || selectedAT.name == null || numberBA == ''
-              "
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep2CH('next2')"
-            >
-              Guardar Cambios
-            </button>
-            <button class="regular" @click="nextStep2CH('previous')">
-              Volver
-            </button>
+
+            <div style="display: flex" class="mt-4">
+              <button
+                v-if="!loading"
+                :disabled="
+                  selectedBK == null ||
+                  selectedAT.name == null ||
+                  numberBA == ''
+                "
+                @click="nextStep2CH('next2')"
+                type="button"
+                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
+                style="border: none"
+              >
+                <span class="cta">Guardar Cambios</span>
+              </button>
+              <button
+                type="button"
+                class="button-secundary ml-4"
+                style="margin: auto"
+                @click="nextStep2CH('previous')"
+              >
+                <span class="cta">Regresar</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -421,14 +475,15 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de modificar este Empleado?
             </h3>
             <p class="pt-5">
-              <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
+              <b>Nombre:</b>
+              {{ nameLN }}
             </p>
             <p v-if="selectedCH.training" class="mb-5">
               <span class="text-uppercase" style="color: #ff6700"
@@ -475,15 +530,24 @@
                 }} </span
               >{{ numberBA }}
             </p>
-            <button class="regular mt-3" @click="nextStep2CH('previous2')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep2CH('edit')"
-            >
-              Guardar Cambios
-            </button>
+            <div style="width: 100%; display: flex; margin-top: 32px">
+              <button
+                type="button"
+                class="button-secundary"
+                style="margin: auto"
+                @click="nextStep2CH('previous2')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+              <button
+                @click="nextStep2CH('edit')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -492,28 +556,40 @@
         <b-modal id="modal-delete-em" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              class="centerImg1 mb-4"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
-            <h3 class="pt-5 font-weight-bold">
+            <h3 class="pt-2 font-weight-bold">
               ¿Estás seguro de eliminar el Empleado?
             </h3>
-            <p class="pt-5 text-danger">
+            <p class="pt-2 text-danger">
               Al confirmar no podrás recuperar los cambios.
             </p>
-            <p class="pt-5">
+            <p class="pt-2">
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
-            <button class="regular mt-3" @click="nextStep2CH('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="nextStep2CH('delete')"
-            >
-              Borrar Empleado
-            </button>
+            <div style="display: flex" class="mt-2">
+              <button
+                type="button"
+                class="button-secundary mr-4"
+                style="margin: auto"
+                @click="nextStep2CH('previous')"
+              >
+                <span class="cta">No borrar</span>
+              </button>
+              <button
+                class="delete button-primary enviar-mensaje ml-4"
+                type="button"
+                @click="nextStep2CH('delete')"
+              >
+                <img
+                  src="@/assets/images/icons/delete_trash_white.svg"
+                  alt=""
+                />
+                <span class="cta ml-2"> Borrar Banco</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -565,14 +641,13 @@
     <div class="row">
       <SelectSettings />
       <!-- Boton Crear Empleado -->
-      <div class="col-lg-4 col-sm-12 mt-4">
-        <b-dropdown
-          class="btn-create new-responsive"
-          right
-          text="Agregar Empleado"
-        >
+      <div class="col-lg-3 col-sm-3 mt-4">
+        <b-dropdown class="btn-create" right text="Agregar Empleado">
           <b-dropdown-item @click="create()">
-            <span style="font-size: 15px" class="icon icon icon-plus mt-1 mr-1">
+            <span
+              style="font-size: 15px"
+              class="icon icon icon-plus mt-1 mr-1"
+            >
             </span>
             Crear nuevo empleado</b-dropdown-item
           >
@@ -655,7 +730,14 @@
                 :data="employees.data"
                 :limit="10"
                 @pagination-change-page="getEmployees"
-              ></Pagination>
+              >
+                <template #prev-nav>
+                  <span>&lt;</span>
+                </template>
+                <template #next-nav>
+                  <span>&gt;</span>
+                </template>
+              </Pagination>
             </div>
           </div>
         </div>
@@ -1511,15 +1593,18 @@ export default {
     //margin: 24px 0px;
   }
   .btn-create {
+    font-family: "Ubuntu" !important;
+    font-style: normal !important;
+    font-size: 16px !important;
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
     padding: 4px !important;
-    background: #5d5fef !important;
-    border: 1px solid #5d5fef !important;
+    background: #1719DA !important;
     border-radius: 8px !important;
     margin-top: 24px !important;
     margin-bottom: 4px !important;
+    width: auto !important;
 
     .btn-secondary {
       background-color: transparent;
@@ -1529,16 +1614,17 @@ export default {
       margin: 0px;
       font-size: 16px;
     }
-    .btn-secondary:hover {
-      background-color: transparent;
-    }
     .dropdown-menu {
-      font-size: 12px;
+      font-size: 16px;
       li {
-        padding: 10px 0;
+        padding: 0px 0;
+        a {
+          height: 48px;
+        }
       }
       li:hover {
-        background-color: #f8f9fa;
+        background: #5D5FEF;
+        border-radius: 8px;
       }
     }
   }

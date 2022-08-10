@@ -135,16 +135,26 @@
                 ></multiselect>
               </div>
             </div>
-            <button
-              :disabled="nameLN === '' || !selectedlb[0] || onlyPercent == null"
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep1SB('next')"
-            >
-              Guardar Cambios
-            </button>
-            <button class="regular" @click="$bvModal.hide('modal-create')">
-              Cancelar
-            </button>
+
+            <div style="display: flex;" class="mt-2">
+              <button
+                :disabled="nameLN === '' || !selectedlb[0] || onlyPercent == null"
+                @click="nextStep1SB('next')"
+                type="button"
+                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
+                style="border: none"
+              >
+                <span class="cta">Guardar Cambios</span>
+              </button>
+              <button
+                type="button"
+                class="button-secundary ml-4"
+                style="margin: auto"
+                @click="$bvModal.hide('modal-create')"
+              >
+                <span class="cta" >Cancelar</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -539,7 +549,14 @@
                 :data="supportBags.data"
                 :limit="10"
                 @pagination-change-page="getFilterDp"
-              ></Pagination>
+              >
+                <template #prev-nav>
+                  <span>&lt;</span>
+                </template>
+                <template #next-nav>
+                  <span>&gt;</span>
+                </template>
+              </Pagination>
             </div>
           </div>
         </div>
