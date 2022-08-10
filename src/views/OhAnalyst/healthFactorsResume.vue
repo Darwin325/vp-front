@@ -98,6 +98,15 @@ export default {
             },
         }
     },
+    computed: {
+      status_options () {
+        return {
+          'Qualified': 'Calificada / En firme',
+          'controversy': 'Controversia',
+          'study': 'En estudio'
+        }
+      }
+    },
     beforeMount(){
         this.loadRows()
     },
@@ -121,34 +130,22 @@ export default {
             }
         ];
         this.dataUser.occupational.forEach(x => {
-            let date = {
-                date:x.qualification_date,
-                id:x.id
-            }
-            let status = ''
-              switch (x.status) {
-                  case 'Qualified':
-                      status = 'Calificada / En firme'
-                      break;
-                  case 'controversy':
-                      status = 'Controversia'
-                      break;
-                  case 'study':
-                      status = 'En estudio'
-                      break;
-                  default:
-                      break;
-              }
-            this.tableOccupational.items.push({
-                diagnostic:x.diagnosis,
-                status:status,
-                date:date
-            })
+          let date = {
+            date:x.qualification_date,
+            id:x.id
+          }
+          let status = ''
+          if (this.status_options[x.status]) { status = this.status_options[x.status] }
+          this.tableOccupational.items.push({
+            diagnostic:x.diagnosis,
+            status:status,
+            date:date
+          })
         });
 
       //   Tabla Regular
       this.tableRegular.items = [];
-        this.tableRegular.fields = [
+      this.tableRegular.fields = [
             {
               key: 'diagnostic',
               label: 'Diagnóstico'
@@ -161,30 +158,31 @@ export default {
               label:'Fecha de calificación'
             }
         ];
-        this.dataUser.regular.forEach(x => {
-            let date = {
-                date:x.qualification_date,
-                id:x.id
-            }
-            let status = ''
-              switch (x.status) {
-                  case 'Qualified':
-                      status = 'Calificada / En firme'
-                      break;
-                  case 'controversy':
-                      status = 'Controversia'
-                      break;
-                  case 'study':
-                      status = 'En estudio'
-                      break;
-                  default:
-                      break;
-              }
-            this.tableRegular.items.push({
-                diagnostic:x.diagnosis,
-                status:status,
-                date:date
-            })
+      this.dataUser.regular.forEach(x => {
+        let date = {
+          date:x.qualification_date,
+          id:x.id
+        }
+        let status = ''
+        if (this.status_options[x.status]) { status = this.status_options[x.status] }
+                /*switch (x.status) {
+                    case 'Qualified':
+                        status = 'Calificada / En firme'
+                        break;
+                    case 'controversy':
+                        status = 'Controversia'
+                        break;
+                    case 'study':
+                        status = 'En estudio'
+                        break;
+                    default:
+                        break;
+                  } */
+        this.tableRegular.items.push({
+            diagnostic:x.diagnosis,
+            status:status,
+            date:date
+          })
         });
       },
       newDiagnostic(){
