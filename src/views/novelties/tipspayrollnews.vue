@@ -5,7 +5,14 @@
       <!--<HeadingUser />-->
       <div class="page-tips-shift tab-filtros">
         <div class="content-loader" v-if="loadingNovelties">
-          <div class="loader-novelty"></div>
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
         </div>
         <div class="content-loader" v-if="loadingNoveltiesDetail">
           <!--div class="loader-novelty"></div-->
@@ -69,10 +76,10 @@
                 role="tabpanel"
                 align="left"
               >
-                <b-card-body class="card mb-3 tab-filtros2">
-                  <div class="row">
-                    <div class="col-md-4 ml-8" style="margin-left: 16px">
-                      <span class="cta" style="color: #5d5fef"
+                <b-card-body class=" mb-3 tab-filtros2">
+                  <div class="row" style="flex-wrap:inherit;margin-right: 0px;">
+                    <div class="col-md-4 pl-8" style="margin-left: 16px">
+                      <span class="cta ml-8" style="color: #5d5fef"
                         >Estado de novedad</span
                       >
                       <div class="linea"></div>
@@ -117,7 +124,7 @@
                         />
                       </b-form-checkbox>
                     </div>
-                    <div class="col-md-4 ml-8">
+                    <div class="col-md-4 ml-0">
                       <span class="cta" style="color: #5d5fef"
                         >Punto de venta</span
                       >
@@ -153,7 +160,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="col-3">
+                    <div class="col-4">
                       <img
                         class="rightImg1"
                         src="@/assets/images/onboarding/add_information.svg"
@@ -708,7 +715,10 @@ export default {
 </script>
 <style lang="scss" scoped>
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+
+
 .page-tips-shift {
+
   .filter {
     border: solid rgb(207, 207, 207) 1px;
     border-radius: 10px;
@@ -1862,14 +1872,11 @@ export default {
   }
 }
 
-/*input[type="checkbox"] + label {
-  margin-left: 0px !important;
-  margin-top: 20px !important;
-}*/
+
 .rightImg1 {
   position: absolute;
   right: 0;
-  top: -12px;
+  top: -10px;
   border-radius: 16px;
   height: 216px;
 }
@@ -1920,7 +1927,7 @@ export default {
 .input-checkbox + label:before {
   content: "";
   display: inline-block;
-
+}
   .buscar-empleado {
     /* Auto layout */
 
@@ -1955,13 +1962,14 @@ export default {
     font-weight: normal !important;
     font-size: 16px !important;
     line-height: 28px !important;
+    width: 428px;
   }
   .leftImg1 {
     //width: 16px;
     //height: 16px;
     vertical-align: middle;
     // margin-top: 24px;
-    margin-left: 50px;
+    margin-left: 50px !important;
   }
   .rightImg1 {
     position: relative;
@@ -1974,6 +1982,23 @@ export default {
     background-color: none !important;
     border-color: none !important;
     border: 0px !important;
-  }
+  
+  
 }
+</style>
+<style>
+.custom-control-label {
+    /* position: relative; */
+    margin-bottom: 0;
+    vertical-align: top;
+    left: 0px !important;
+}
+  .leftImg1 {
+  
+    vertical-align: middle;
+    margin-left: 50px !important;
+  }
+  #checkbox-3:checked ~ .custom-control-label::before {
+		content: "\02713" !important ; 
+		}
 </style>

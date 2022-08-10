@@ -42,7 +42,7 @@
       <div v-if="activeBtn == 'Reemplazo extendido' " >
         <p><Trainingextended/></p>
       </div>
-      <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
+      <div class="col-12  mx-auto">
           <b-form-checkbox
             v-model="checkedExtended"
             name="check-button"

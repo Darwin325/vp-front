@@ -70,10 +70,10 @@
         <div v-if="abrir">
           <router-link to="/novelties" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
             <span class="icon icon-spinner9  mr-4"></span>
-            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Novedades de nomina</p>
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Novedades de nómina</p>
           </router-link>
         </div>
-         <div  v-else tooltip="Novedades de nomina" flow="right">
+         <div  v-else tooltip="Novedades de nómina" flow="right">
          <router-link to="/novelties" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
              <span class="icon icon-spinner9"></span>
           </router-link>
