@@ -5,7 +5,15 @@
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
-          <div id="loader"></div>
+            <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
+        
         </div>
         <div class="container">
           <div class="row">
