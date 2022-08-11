@@ -142,30 +142,6 @@ export default {
 </script>
 
 <style lang="scss">
-/*#allsettings{
-  .cont-carousel {
-
-    .carousel-control-next-icon,
-    .carousel-control-prev-icon,
-    .carousel-indicators {
-      filter: invert(1);
-    }
-  }
-    .nav-tabs{
-        a{
-            color:black;
-            padding: 5px 15px;
-        }
-        a.active {
-            background: rgba(38, 152, 135, 0.06);
-            border-radius: 4px;
-            border: 0;
-            border-bottom: solid 3px;
-            border-color: #269887;
-    }
-    }
-}
-*/
 #allsettings {
   .cont-carousel {
     margin-top: 24px;

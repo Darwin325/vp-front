@@ -162,29 +162,38 @@
         <b-modal id="modal-create2-sb" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              class="centerImg1 mb-4"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
-            <h3 class="pt-5 font-weight-bold">
+            <h3 class="pt-2 font-weight-bold">
               ¿Estás seguro de guardar está Bolsa de Apoyo?
             </h3>
-            <p class="pt-5">
+            <p class="pt-2">
               <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
             </p>
             <p>Lineas de Negocio:</p>
             <div v-for="lineB in selectedlb" :key="lineB.item">
               {{ lineB.name }}
             </div>
-            <button class="regular mt-3" @click="nextStep1SB('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep1SB('save')"
-            >
-              Guardar Cambios
-            </button>
+            <div style="display: flex" class="pt-4">
+              <button
+                type="button"
+                class="button-secundary mr-4"
+                style="margin: auto"
+                @click="nextStep1SB('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+              <button
+                @click="nextStep1SB('save')"
+                type="button"
+                class="button-primary enviar-mensaje ml-4"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -388,29 +397,56 @@
         <b-modal id="modal-edit2-sb" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              class="centerImg1 mb-4"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
-            <h3 class="pt-5 font-weight-bold">
+            <h3 class="pt-4 mb-4 font-weight-bold">
               ¿Estás seguro de modificar la Bolsa de Apoyo?
             </h3>
-            <p class="pt-5">
-              <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
+            <p class="mt-2">
+              <span>
+                <b>Bolsa de Apoyo:</b>
+                {{ nameLN }}
+              </span>
             </p>
-            <p>Lineas de Negocio:</p>
-            <div v-for="lineB in selectedlb" :key="lineB.item">
-              {{ lineB.name }}
+            <p class="">
+              <span>
+                <b>Valor Bolsa de Apoyo:</b>
+                {{ onlyPercentOptions.find(elemento => elemento.value == onlyPercent).text }}
+              </span>
+            </p>
+            <p class="text-left">
+              <span>
+                <b>Calcula por:</b>
+                {{ scoreOptions.find(elemento => elemento.value == score).text }}
+              </span>
+            </p>
+             <p class="">
+              <span>
+                <b>Tipo puntaje:</b>
+                {{ scorePdOptions.find(elemento => elemento.value == scorePd).text }}
+              </span>
+            </p>
+            <div style="width: 100%; display: flex; margin-top: 32px">
+              <button
+                type="button"
+                class="button-secundary"
+                style="margin: auto"
+                @click="nextStep2SB('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+
+              <button
+                @click="nextStep2SB('edit')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
             </div>
-            <button class="regular mt-3" @click="nextStep2SB('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep2SB('edit')"
-            >
-              Guardar Cambios
-            </button>
           </div>
         </b-modal>
 
@@ -771,7 +807,7 @@ export default {
         data: "filter/",
       };
       this.actLineDeals(filter).then(() => {
-        this.lineDeals.data.forEach((x) => {
+        this.lineDeals.data.data.forEach((x) => {
           this.optionslb.push({
             item: x.id,
             name: x.name,
