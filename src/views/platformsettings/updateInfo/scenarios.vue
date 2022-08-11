@@ -20,19 +20,28 @@
               v-model="selectedsc"
               :options="optionssc"
             ></b-form-select>
-            <button
-              :disabled="
-                nameLN === '' ||
-                selectedsc === { name: 'default', pro_line_deals: 0 }
-              "
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep1SC('next')"
-            >
-              Guardar Cambios
-            </button>
-            <button class="regular" @click="$bvModal.hide('modal-create')">
-              Cancelar
-            </button>
+            <div style="display: flex" class="mt-4">
+              <button
+                :disabled="
+                  nameLN === '' ||
+                  selectedsc === { name: 'default', pro_line_deals: 0 }
+                "
+                @click="nextStep1SC('next')"
+                type="button"
+                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
+                style="border: none"
+              >
+                <span class="cta">Guardar Cambios</span>
+              </button>
+              <button
+                type="button"
+                class="button-secundary ml-4"
+                style="margin: auto"
+                @click="$bvModal.hide('modal-create')"
+              >
+                <span class="cta">Cancelar</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -305,7 +314,7 @@
               class="col-12 cont-pagination my-5 d-flex justify-content-center"
             >
               <Pagination
-                :data="banks.data"
+                :data="scenarios.data"
                 :limit="10"
                 @pagination-change-page="getFilterDp"
               >
@@ -467,7 +476,21 @@ export default {
           headerClass: "theading",
         },
         {
-          label: "Linea de Negocio",
+          label: "Sub-Escenario",
+          field: "lineDeals",
+          align: "left",
+          headerClass: "theading",
+          interpolate: true,
+        },
+        {
+          label: "Cargos asociados",
+          field: "lineDeals",
+          align: "left",
+          headerClass: "theading",
+          interpolate: true,
+        },
+        {
+          label: "Línea de Negocio",
           field: "lineDeals",
           align: "left",
           headerClass: "theading",
