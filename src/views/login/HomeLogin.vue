@@ -1,13 +1,21 @@
 <template>
   <div id="app" class="homelogin">
-    <img  id="imagen_1" class="visible" src="../../assets/images/login/1_login.svg" >
-		<img   id="imagen_2" class="novisible"  src="../../assets/images/login/2_login.svg" >
+    <img
+      id="imagen_1"
+      class="visible"
+      src="../../assets/images/login/1_login.svg"
+    />
+    <img
+      id="imagen_2"
+      class="novisible"
+      src="../../assets/images/login/2_login.svg"
+    />
     <div class="page-login py-5">
       <div class="container">
         <div class="row">
-          <div >
-             <LoginValidate></LoginValidate>
-            
+          <div>
+            <LoginValidate></LoginValidate>
+
             <!-- .cont-login-text -->
           </div>
           <!-- .col -->
@@ -33,15 +41,14 @@ export default {
   name: "HomeLogin",
   components: {
     LoginInfo,
-    LoginValidate
+    LoginValidate,
   },
-  data(){
-    return{
-    /*imagen_1: "../../assets/images/login/1_login.svg",
+  data() {
+    return {
+      /*imagen_1: "../../assets/images/login/1_login.svg",
     imagen_3: "../../assets/images/login/3_login.svg",*/
-    ChangeImage: "imagen_1",
-    }
-
+      ChangeImage: "imagen_1",
+    };
   },
   methods: {
 	pollData () {
@@ -86,60 +93,37 @@ created () {
 
 <style scoped>
 @media only screen and (min-width: 767px) {
-.homelogin{
-  width: 100%;
-  height: auto;
- /* background: url("../../assets/images/login/1_login.svg") ;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;*/
-  -moz-transition: all 1s ease-in-out;
-	-webkit-transition: all 1s ease-in-out;
-	-o-transition: all 1s ease-in-out;
-	transition: all 1s ease-in-out;
-    
-}
-
- 
-.homelogin img{ position:absolute;
-	top: 0;
+  .homelogin {
     width: 100%;
-  height: auto;
-   -webkit-background-size: cover;
-  -moz-background-size: cover;
-  -o-background-size: cover;
-  background-size: cover;
-	-moz-transition: all 1s ease-in-out;
-	-webkit-transition: all 1s ease-in-out;
-	-o-transition: all 1s ease-in-out;
-	transition: all 1s ease-in-out;
+    height: auto;
+    -moz-transition: all 1s ease-in-out;
+    -webkit-transition: all 1s ease-in-out;
+    -o-transition: all 1s ease-in-out;
+    transition: all 1s ease-in-out;
   }
 
-img.novisible{
-  opacity:1;
-	filter:alpha(opacity=100)}
-img.visible{
-  opacity: 0;
-  filter:alpha(opacity=0)
+  .homelogin img {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: auto;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    -moz-transition: all 1s ease-in-out;
+    -webkit-transition: all 1s ease-in-out;
+    -o-transition: all 1s ease-in-out;
+    transition: all 1s ease-in-out;
+  }
 
-}
-
- /*
-.homelogin img.novisible{
-	opacity:0;
-	filter:alpha(opacity=0);}
- 
-.homelogin:hover img.novisible{
-	opacity:1;
-	filter:alpha(opacity=100);}
- 
-.homelogin:hover img.visible {
-	opacity:0;
-	filter:alpha(opacity=0);}
- 
-.homelogin img.visible:hover {
-	opacity:0;
-	filter:alpha(opacity=0);}*/
-
+  img.novisible {
+    opacity: 1;
+    filter: alpha(opacity=100);
+  }
+  img.visible {
+    opacity: 0;
+    filter: alpha(opacity=0);
+  }
 }
 </style>

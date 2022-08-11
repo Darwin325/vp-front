@@ -135,8 +135,7 @@
                 ></multiselect>
               </div>
             </div>
-
-            <div style="display: flex;" class="mt-2">
+            <div style="display: flex;" class="mt-4">
               <button
                 :disabled="nameLN === '' || !selectedlb[0] || onlyPercent == null"
                 @click="nextStep1SB('next')"
@@ -150,7 +149,7 @@
                 type="button"
                 class="button-secundary ml-4"
                 style="margin: auto"
-                @click="$bvModal.hide('modal-create')"
+                @click="$bvModal.hide('modal-create-sb')"
               >
                 <span class="cta" >Cancelar</span>
               </button>
@@ -163,29 +162,38 @@
         <b-modal id="modal-create2-sb" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              class="centerImg1 mb-4"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
-            <h3 class="pt-5 font-weight-bold">
+            <h3 class="pt-2 font-weight-bold">
               ¿Estás seguro de guardar está Bolsa de Apoyo?
             </h3>
-            <p class="pt-5">
+            <p class="pt-2">
               <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
             </p>
             <p>Lineas de Negocio:</p>
             <div v-for="lineB in selectedlb" :key="lineB.item">
               {{ lineB.name }}
             </div>
-            <button class="regular mt-3" @click="nextStep1SB('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep1SB('save')"
-            >
-              Guardar Cambios
-            </button>
+            <div style="display: flex" class="pt-4">
+              <button
+                type="button"
+                class="button-secundary mr-4"
+                style="margin: auto"
+                @click="nextStep1SB('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+              <button
+                @click="nextStep1SB('save')"
+                type="button"
+                class="button-primary enviar-mensaje ml-4"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -195,16 +203,17 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
-              width="20%"
+              src="@/assets/images/icons/checkbox-circle-line.svg"
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
             <button
-              class="mt-5 mb-5 col-6 btn btn-success"
               @click="$bvModal.hide('modal-create3-sb')"
+              type="button"
+              class="button-primary enviar-mensaje"
+              style="border: none"
             >
-              Entendido
+              <span class="cta" style="width: 100%">Entendido</span>
             </button>
           </div>
         </b-modal>
@@ -361,17 +370,25 @@
                 ></multiselect>
               </div>
             </div>
-            <button
-              :disabled="checkEdit"
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep2SB('next')"
-            >
-              Guardar Cambios
-            </button>
-            <button class="delete" @click="nextStep2SB('nextD')">
-              Borrar Bolsa de Negocio
-              <img src="@/assets/images/icons/delete_trash.svg" alt="" />
-            </button>
+            <div style="display: flex" class="mt-4">
+              <button
+                :disabled="checkEdit"
+                @click="nextStep2SB('next')"
+                type="button"
+                class="button-primary enviar-mensaje mr-4"
+                style="border: none"
+              >
+                <span class="cta">Guardar Cambios</span>
+              </button>
+              <button
+                class="delete button-primary enviar-mensaje ml-4"
+                type="button"
+                @click="nextStep2SB('nextD')"
+              >
+                <img src="@/assets/images/icons/delete_trash_white.svg" />
+                <span class="cta ml-2"> Borrar Banco</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -380,29 +397,56 @@
         <b-modal id="modal-edit2-sb" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              class="centerImg1 mb-4"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
-            <h3 class="pt-5 font-weight-bold">
+            <h3 class="pt-4 mb-4 font-weight-bold">
               ¿Estás seguro de modificar la Bolsa de Apoyo?
             </h3>
-            <p class="pt-5">
-              <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
+            <p class="mt-2">
+              <span>
+                <b>Bolsa de Apoyo:</b>
+                {{ nameLN }}
+              </span>
             </p>
-            <p>Lineas de Negocio:</p>
-            <div v-for="lineB in selectedlb" :key="lineB.item">
-              {{ lineB.name }}
+            <p class="">
+              <span>
+                <b>Valor Bolsa de Apoyo:</b>
+                {{ onlyPercentOptions.find(elemento => elemento.value == onlyPercent).text }}
+              </span>
+            </p>
+            <p class="text-left">
+              <span>
+                <b>Calcula por:</b>
+                {{ scoreOptions.find(elemento => elemento.value == score).text }}
+              </span>
+            </p>
+             <p class="">
+              <span>
+                <b>Tipo puntaje:</b>
+                {{ scorePdOptions.find(elemento => elemento.value == scorePd).text }}
+              </span>
+            </p>
+            <div style="width: 100%; display: flex; margin-top: 32px">
+              <button
+                type="button"
+                class="button-secundary"
+                style="margin: auto"
+                @click="nextStep2SB('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+
+              <button
+                @click="nextStep2SB('edit')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
             </div>
-            <button class="regular mt-3" @click="nextStep2SB('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep2SB('edit')"
-            >
-              Guardar Cambios
-            </button>
           </div>
         </b-modal>
 
@@ -412,16 +456,17 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
-              width="20%"
+              src="@/assets/images/icons/checkbox-circle-line.svg"
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
             <button
-              class="mt-5 mb-5 col-6 btn btn-success"
               @click="$bvModal.hide('modal-edit3-sb')"
+              type="button"
+              class="button-primary enviar-mensaje"
+              style="border: none"
             >
-              Entendido
+              <span class="cta" style="width: 100%">Entendido</span>
             </button>
           </div>
         </b-modal>
@@ -432,27 +477,39 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
-            <h3 class="pt-5 font-weight-bold">
-              ¿Estás seguro de eliminar la Bolsa ed Apoyo?
+            <h3 class="pt-2 font-weight-bold">
+              ¿Estás seguro de eliminar la Bolsa de Apoyo?
             </h3>
-            <p class="pt-5 text-danger">
+            <p class="pt-2 text-danger">
               Al confirmar no podrás recuperar los cambios.
             </p>
-            <p class="pt-5">
+            <p class="pt-2">
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
-            <button class="regular mt-3" @click="nextStep2LN('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="nextStep2SB('delete')"
-            >
-              Borrar línea de negocio
-            </button>
+            <div style="display: flex" class="mt-2">
+              <button
+                type="button"
+                class="button-secundary mr-4"
+                style="margin: auto"
+                @click="nextStep2LN('previous')"
+              >
+                <span class="cta">No borrar</span>
+              </button>
+              <button
+                class="delete button-primary enviar-mensaje ml-4"
+                type="button"
+                @click="nextStep2SB('delete')"
+              >
+                <img
+                  src="@/assets/images/icons/delete_trash_white.svg"
+                  alt=""
+                />
+                <span class="cta ml-2"> Borrar Banco</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -462,16 +519,17 @@
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
-              width="20%"
+              src="@/assets/images/icons/checkbox-circle-line.svg"
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
             <button
-              class="mt-5 mb-5 col-6 btn btn-success"
               @click="$bvModal.hide('modal-delete2-sb')"
+              type="button"
+              class="button-primary enviar-mensaje"
+              style="border: none"
             >
-              Entendido
+              <span class="cta" style="width: 100%">Entendido</span>
             </button>
           </div>
         </b-modal>
@@ -749,7 +807,7 @@ export default {
         data: "filter/",
       };
       this.actLineDeals(filter).then(() => {
-        this.lineDeals.data.forEach((x) => {
+        this.lineDeals.data.data.forEach((x) => {
           this.optionslb.push({
             item: x.id,
             name: x.name,
