@@ -1,0 +1,439 @@
+<template>
+<div id="banks" class="col-12 p-0">
+    <div class="row-center">
+        <div>
+            <!-- CREAR -->
+
+            <!-- 1 MODAL CREACIÓN BANCO -->
+
+        <b-modal id="modal-create-bk" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                <h2 class="text-uppercase font-weight-bold">agregar Banco</h2>
+                <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Banco">
+                <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
+                <button :disabled="code == '' || nameLN == ''" class="mt-5 col-6 btn btn-outline-success" @click="nextStep1PS('next')">Guardar Cambios</button>
+                <button class="regular" @click="$bvModal.hide('modal-create-bk')">Cancelar</button>
+            </div>
+        </b-modal>
+
+            <!-- 2 MODAL CREACIÓN BANCO -->
+
+        <b-modal id="modal-create2-bk" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de guardar este Banco?</h3>
+                <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Código: </span>{{code}}</p>
+                <button class="regular mt-3" @click="nextStep1PS('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep1PS('save')">Guardar Cambios</button>
+            </div>
+        </b-modal>
+
+            <!-- 3 MODAL CREACIÓN BANCO -- EXITOSO  -->
+
+        <b-modal id="modal-success" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
+                <p class="pt-5">{{message.message}}</p>
+                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
+            </div>
+        </b-modal>
+
+        <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
+
+        <b-modal v-if="error.trace" id="modal-fail" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
+                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
+                <p class="pt-5">{{error.trace.message[0]}}</p>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail-bk')">Entendido</button>
+            </div>
+        </b-modal>
+
+        <!-- EDITAR/ELIMINAR -->
+
+        <!-- 1 MODAL EDICIÓN BANCO -->
+
+        <b-modal id="modal-edit-bk" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                <h2 class="text-uppercase font-weight-bold">Editar Banco</h2>
+                <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2" placeholder="Nombre del Banco">
+                <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código">
+                <button :disabled="checkEdit" class="mt-5 col-6 btn btn-outline-success" @click="nextStep2PS('next')">Guardar Cambios</button>
+                <button class="delete" @click="nextStep2PS('nextD')">Borrar Banco <img src="@/assets/images/icons/delete_trash.svg" alt=""></button>
+            </div>
+        </b-modal>
+
+        <!-- 2 MODAL CONFIRMACIÓN EDICIÓN BANCO -->
+
+        <b-modal id="modal-edit2-bk" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de modificar este Banco?</h3>
+                <p class="pt-5"><span class="text-uppercase font-weight-bold">{{nameLN}}</span></p>
+                <p style="font-size:16px;"><span class="font-weight-bold">Código: </span>{{code}}</p>
+                <button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-success" @click="nextStep2PS('edit')">Guardar Cambios</button>
+            </div>
+        </b-modal>
+
+
+        <!-- 4 MODAL ELIMINAR BANCO -->
+
+       <b-modal id="modal-delete-bk" hide-footer centered>
+            <div class="col-12 d-flex flex-column align-items-center">
+                 <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="15%">
+                <h3 class="pt-5 font-weight-bold">¿Estás seguro de eliminar el Escenario?</h3>
+                <p class="pt-5 text-danger">Al confirmar no podrás recuperar los cambios.</p>
+                <p class="pt-5"><span class="text-uppercase">{{nameLN}}</span></p>
+                <button class="regular mt-3" @click="nextStep2PS('previous')">Seguir Editando</button>
+                <button class="mt-2 mb-5 col-6 btn btn-danger" @click="nextStep2PS('delete')">Borrar Banco</button>
+            </div>
+        </b-modal>
+
+</div>
+    </div>
+    <div class="row">
+        <SelectSettings/>
+        <!-- Boton Crear Banco -->
+        <div class="col-lg-4 col-sm-12 mt-4">
+            <button class="btn-create new-responsive" @click="create">Agregar Banco <span>+</span></button>
+    </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8 col-sm-12 table-views">
+          <div class="table-responsive">
+              <div class="t-head">
+                  <p>Lista de Bancos</p>
+              </div>
+              <div class="px-3">
+              <input v-model="filter" type="text" class="form-control mt-5 input-vp2" placeholder="Buscar Banco" @keydown="startTipyng()" @keyup="finishTipyng()">
+              </div>
+              <div class="mt-5" v-if="loading" id="loader"></div>
+              <div v-else class="px-3 table-responsive">
+                <datatable
+                :columns="datatable.columns"
+                :data="datatable.rows"
+                :per-page="datatable.perPage"
+                :page="datatable.page"
+                class="col-12 mt-5"
+                >
+                <template slot-scope="{ row, columns }">
+                    <tr @click="editBank(row)">
+                    <template>
+                        <datatable-cell v-for="(column, j) in columns"
+                        :key="j"
+                        :column="column"
+                        :row="row">
+                        </datatable-cell>
+                    </template>
+                    </tr>
+                </template>
+                </datatable>
+                <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                    <Pagination :data="banks.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
+                </div>
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+</template>
+
+<script>
+import { mapActions, mapState } from "vuex";
+import Pagination from "laravel-vue-pagination";
+import SelectSettings from "@/components/platformSettings/selectSettings.vue"
+export default {
+    name: "Banks",
+    components: { Pagination,SelectSettings },
+    data() {
+        return {
+            runtime:'',
+            selectedlb:{id:0,name:'default'},
+            optionslb:[{ value: {id:0,name:'default'}, text: 'Asigna una categoria' }],
+            code:'',
+            indexRow:0,
+            nameLN:'',
+            modalCreateNew:'',
+            filter: "",
+            datatable: {
+                total: 18,
+                perPage: 9,
+                last_page: 2,
+                page: 1,
+                columns: [],
+                rows: [],
+            },
+        }
+    },
+    beforeMount() {
+        this.getBanks()
+    },
+    computed: {
+    ...mapState("modPlatformSettings", [
+        "typeOfList",
+        "banks",
+        "bank",
+        "loading",
+        "error",
+        "message"
+      ]),
+    
+    checkEdit: function () {
+        return this.nameLN === ''
+    }
+  },
+    methods: {
+
+    ...mapActions("modPlatformSettings", [
+        'actSelectOptions',
+      'actbanks',
+      'actGetBank',
+      'actSaveBank',
+      'actActBank',
+      'actDelBank'
+      ]),
+        getBanks(){
+            let data = [];
+            data = {
+                    'page':this.datatable.page,
+                    'type_list_id':this.typeOfList.banks
+                    };
+
+            this.actSelectOptions(data).then(() => {
+                 if(this.banks.data.data){
+                     this.banks.data.data.forEach(x => {
+                     this.datatable.rows.push({
+                            id:x.id,
+                            code: x.code,
+                            name: x.name,
+                         })  
+                     })
+                 }      
+            })
+            this.loadRows()
+        },
+
+        startTipyng(){
+            clearTimeout(this.runTime)
+        },
+        finishTipyng(){
+            this.runTime = setTimeout(() => {
+                      this.getFilterDp()
+            }, 500);   
+        },
+
+        create(){
+            this.nameLN = ''
+            this.code = ''
+            this.$root.$emit('bv::show::modal','modal-create-bk')
+        },
+        nextStep1PS(x){
+            let data = {
+                        "name" : this.nameLN,
+                        "code": this.code,
+                        "type_list_id": this.typeOfList.banks
+                    }
+            switch (x) {
+                case 'next':
+                    this.$root.$emit('bv::hide::modal','modal-create-bk')
+                    this.$root.$emit('bv::show::modal','modal-create2-bk')
+                    break;
+                case 'previous':
+                    this.$root.$emit('bv::hide::modal','modal-create2-bk')
+                    this.$root.$emit('bv::show::modal','modal-create-bk')
+                    break;
+                case 'save':
+                    this.actSaveBank(data).then(() =>{
+                        if(this.error.data){
+                            this.$root.$emit('bv::hide::modal','modal-create2-bk')
+                            this.$root.$emit('bv::show::modal','modal-fail')
+                            this.getBanks()
+                            return                 
+                        }else{
+                            this.nameLN = ''
+                            this.code = ''
+                            this.$root.$emit('bv::hide::modal','modal-create2-bk')
+                            this.$root.$emit('bv::show::modal','modal-success')
+                            this.getBanks()
+                        }
+                        })
+                    break;
+                default:
+            }
+        },
+        loadRows(){
+            this.datatable = {
+                total: 18,
+                perPage: 9,
+                last_page: 2,
+                page: 1,
+                columns: [],
+                rows: [],
+            }
+            this.datatable.columns =  [
+                    {
+                        label: "Banco",
+                        field: "name",
+                        align: "left",
+                        headerClass: "theading",
+                    },
+                    {
+                        label: "Codigo",
+                        field: "code",
+                        align: "left",
+                        headerClass: "theading",
+                    }
+                ];
+        },
+        editBank(row){
+            this.actGetBank(row.id).then(()=>{
+                this.nameLN = this.bank.name
+                this.code = this.bank.code
+                this.indexRow = this.bank.id
+                this.$root.$emit('bv::show::modal','modal-edit-bk')
+                this.getBanks()
+            })
+        },
+        nextStep2PS(x){
+            let data = {
+                        "name" : this.nameLN,
+                        "type_list_id": this.typeOfList.banks,
+                        "code": this.code,
+                        "id": this.indexRow
+                    }
+          switch (x) {
+                case 'next':
+                    this.$root.$emit('bv::hide::modal','modal-edit-bk')
+                    this.$root.$emit('bv::show::modal','modal-edit2-bk')
+                    break;
+                case 'previous':
+                    this.$root.$emit('bv::hide::modal','modal-edit2-bk')
+                    this.$root.$emit('bv::hide::modal','modal-delete-bk')
+                    this.$root.$emit('bv::show::modal','modal-edit-bk')
+                    break;
+                case 'edit':                 
+                            this.actActBank(data).then(() =>{
+                                if(this.error.data){
+                                    this.nameLN = ''
+                                    this.code = ''
+                                    this.$root.$emit('bv::hide::modal','modal-create2-bk')
+                                    this.$root.$emit('bv::show::modal','modal-fail')
+                                    return                 
+                                }else{
+                                    this.nameLN = ''
+                                    this.code = ''
+                                    this.$root.$emit('bv::hide::modal','modal-edit2-bk')
+                                    this.$root.$emit('bv::show::modal','modal-success')
+                                    this.getBanks()
+                                }
+                            })
+                    break;
+                case 'nextD':
+                    this.$root.$emit('bv::hide::modal','modal-edit-bk')
+                    this.$root.$emit('bv::show::modal','modal-delete-bk')
+                    break;
+                case 'delete':
+                    this.actDelBank(data.id).then(() => {
+                        this.nameLN = ''
+                        this.code = ''
+                        this.$root.$emit('bv::hide::modal','modal-delete-bk')
+                        this.$root.$emit('bv::show::modal','modal-success')
+                        this.getBanks()
+                    }).catch((error2) => {
+                        this.nameLN = ''
+                        this.code = ''
+                        let error = {
+                                trace:{                               
+                                        message:[error2.response.data.message]
+                                }
+                            }
+                            this.actSetError(error).then(()=>{
+                                this.$root.$emit('bv::hide::modal','modal-delete-bk')
+                                this.$root.$emit('bv::show::modal','modal-fail')
+                                this.getBanks()
+                            })
+
+          });
+                    break;
+                default:
+            }  
+        },
+
+        getFilterDp(page = 1){
+            if(this.filter !== ''){
+                console.log('log')
+            }
+            let data = {
+                    'type_list_id':this.typeOfList.banks,
+                    'page': page,
+                    'filter': this.filter
+            };
+
+            this.actSelectOptions(data).then(() =>{
+                    this.loadRows()
+                    if(this.banks.data.data){
+                     this.banks.data.data.forEach(x => {
+                     this.datatable.rows.push({
+                            id:x.id,
+                            code: x.code,
+                            name: x.name,
+                         })  
+                     })
+                 }
+                })
+        },
+
+
+    },
+}
+  
+</script>
+<style lang="scss">
+#banks{
+    select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
+    .table-views{
+        box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+        border-radius: 8px;
+        padding: 0;
+        margin: 30px 5px;
+        .t-head{
+            background-color: #F5F5F5;
+            padding: 5px 15px;
+            text-align: left;
+        }
+        input{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
+        thead tr{
+            background-color: #EEF2FA;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .theading{
+            padding: 15px 15px;
+        }
+        tbody tr {
+            border-radius: 10px;
+        }
+        tbody tr td{
+            padding: 15px 15px;
+            cursor: pointer;
+        }
+        tbody tr:hover{
+            background-color: #F5F5F5;
+        }
+    }
+}
+
+</style>

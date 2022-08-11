@@ -4,15 +4,14 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <!--HeadingUser /-->
-      
       <div class="page-consulRequest py-3">
         <div v-if="loading" id="loader"></div>
-        <div v-if="loading = true" class="container">
+        <div class="container">
           <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
           <p class="title-2 mb-0">Estado:   <b>{{this.estadoSolicitud}}</b></p>
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div class="cont-consulRequest-text d-flex flex-column justify-content-around mt-0 mt-md-1">          
+              <div class="cont-consulRequest-text d-flex flex-column justify-content-around mt-0 mt-md-1">
                 <!-- .cont-title -->
                 <form
                   action=""
@@ -20,16 +19,16 @@
                       <div role="tablist">
                         <b-card no-body class="mb-1 ml-3" style="width: 500px">
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-1 variant="info">                              
+                            <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
                                 Datos de aprobación
-                              <span class="when-opened">                            
+                              <span class="when-opened">
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                               </span>
-                              <span class="when-closed">                            
+                              <span class="when-closed">
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
                               </span>
-                            </b-button>                            
-                          </b-card-header>                          
+                            </b-button>
+                          </b-card-header>
                           <b-collapse id="accordion-1" visible accordion="my-accordion" role="tabpanel">
                             <b-card-body class="px-1">
                               <table class="table table-bordered table-striped table-hover table-lg">
@@ -52,7 +51,7 @@
                                     </td>
                                     <td  align="center" width="150px">
                                       <p class="p3">
-                                        <b>Aprobador</b>                                        
+                                        <b>Aprobador</b>
                                       </p>
                                     </td>
                                   </tr>
@@ -68,26 +67,26 @@
                                       {{worker.approvalString}}
                                     </td>
                                     <td bgcolor="#F7DADA">
-                                      {{worker.rejectedString}}                                      
+                                      {{worker.rejectedString}}
                                     </td>
                                     <td>
                                       <p class="p1">
                                       {{worker.approver.name}}
                                       </p>
-                                    </td>                                                                   
+                                    </td>
                                   </tr>
                                 </tbody>
                               </table>
                             </b-card-body>
                           </b-collapse>
-                        
+
                           <b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-2 variant="info">                              
+                            <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
                               Tiquetes
-                              <span class="when-opened">                            
+                              <span class="when-opened">
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                               </span>
-                              <span class="when-closed">                            
+                              <span class="when-closed">
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
                               </span>
                             </b-button>
@@ -96,32 +95,90 @@
                             <b-card-body class="px-5">
                               <b-card-text>
                                 <div v-show="this.statusTkts == false">
-                                  <div class="row pt-4">                 
+                                  <div class="row">
+                                    <div class="col-4">
+                                      <p class="p1">Fechas del permiso solicitadas </p>
+                                    </div>
+                                    <div class="col-4">
+                                      <p class="p1">Inicio</p>
+                                      <b-form-datepicker
+                                          :value="get_date_start_and_end.started_date"
+                                          class="mb-2"
+                                          :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
+                                          placeholder="AAAA-DD-MM"
+                                          required
+                                          disabled
+                                          readonly />
+                                    </div>
+                                    <div class="col-4">
+                                      <p class="p1">Fin</p>
+                                      <b-form-datepicker
+                                          :value="get_date_start_and_end.end_date"
+                                          class="mb-2"
+                                          :date-format-options="{ year: 'numeric' , month: 'numeric', day: 'numeric' }"
+                                          placeholder="AAAA-DD-MM"
+                                          disabled
+                                          required
+                                          readonly/>
+                                    </div>
+                                  </div>
+                                  <div class="row pt-4">
                                     <div class="col-4">
                                       <p class="p1">Solicitud de tiquetes:</p>
                                     </div>
                                     <div class="col-3 custom-control custom-switch">
                                       <p class="p1">
                                         No
-                                        <label class="switch">                                      
-                                          <input type="checkbox" v-model="ticket">
+                                        <label class="switch">
+                                          <input type="checkbox" v-model="ticket" >
                                           <span class="slider round"></span>
                                         </label>
                                         Si
                                       </p>
                                     </div>
-                                    <div class="col-5">
+                                    <div class="col-5" v-if="ticket">
                                       <p class="p1">
-                                        <input type="radio" id="destino" 
-                                          v-model="type" value="Nacional" />
-                                        Nacional - 
-                                        <input type="radio" id="destino" 
-                                          v-model="type" value="Internacional" />
+                                        <input type="radio"
+                                               v-model="type"
+                                               value="Nacional"
+                                               :disabled="getterSetting.load" />
+                                        Nacional -
+                                        <input type="radio"
+                                               v-model="type"
+                                               value="Internacional"
+                                               :disabled="getterSetting.load" >
                                         Internacional
                                       </p>
-                                    </div>                        
+                                    </div>
                                   </div>
-                                  <div class="row pt-4">                 
+                                  <!-- toaster informativos -->
+                                  <div class="row" v-if="getterSetting.load === false">
+                                    <div class="col-12 pt-3">
+                                      <!-- toaster  -->
+                                      <toaster-informative
+                                          :type="'warning'"
+                                          :hide-circle-to-icon="true"
+                                          :message="message_of_toaster"
+                                          :show="error_solicited && ticket" />
+
+                                      <toaster-informative
+                                          :message="message_of_toaster"
+                                          :show="error_solicited === false && ticket" />
+                                      <!-- end -->
+                                      <!--<b-alert show variant="danger">
+                                        ATENCIÓN: Estás solicitando un tiquete nacional con menos
+                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                      </b-alert> -->
+                                      <!--<small v-show="diffDate > 0 && diffDate <= this.internationalDays && ticket == true && type == 'Internacional'">
+                                        <b-alert show variant="danger">
+                                          ATENCIÓN: Estás solicitando un tiquete Internacional con menos
+                                          de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
+                                        </b-alert>
+                                      </small> -->
+                                    </div>
+                                  </div>
+                                  <!-- end -->
+                                  <div class="row pt-4">
                                     <div class="col-4">
                                       <p class="p1">Horario sugeridos:</p>
                                     </div>
@@ -132,55 +189,40 @@
                                       <p class="p1">Vuelta</p>
                                     </div>
                                   </div>
-                                  <div class="row">    
+                                  <div class="row">
                                     <div class="col-4">
                                       <p class="mb-md-0"></p>
-                                    </div>                        
-                                    <div class="col-4 mb-md-5">                                    
-                                      <input type="text"  
+                                    </div>
+                                    <div class="col-4 mb-md-5">
+                                      <input type="text"
                                       v-model="horaIda" placeholder="00:00am - 00:00am" class="form-control" id="">
                                     </div>
-                                    <div class="col-4 mb-md-5">                                    
-                                      <input type="text" 
+                                    <div class="col-4 mb-md-5">
+                                      <input type="text"
                                       v-model="horaRegreso" placeholder="00:00pm - 00:0pm" class="form-control" id="">
                                     </div>
                                   </div>
                                   <div class="row" v-if="this.user.core_role_id == 1">
                                     <div class="col-12">
                                       <p class="mb-md-0" align="center">
-                                        <button 
-                                          type="button"
-                                          class="button4"
-                                          v-on:click="updateRequestTkts">
+                                        <button v-if="check_if_you_can_request_a_ticket && error_solicited === false && ticket && getterSetting.load === false"
+                                                :disabled="getterSetting.load"
+                                                type="button"
+                                                class="button4"
+                                                v-on:click="updateRequestTkts">
                                           Solicitar tiquetes
                                         </button>
                                       </p>
-                                    </div> 
+                                    </div>
                                   </div>
-                                  <div class="row">
-                                  <div class="col-12 text-center">
-                                    <small v-show="diffDate > 0 && diffDate <= this.nationalDays && ticket == true && type == 'Nacional'">
-                                      <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete nacional con menos
-                                        de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
-                                      </b-alert>
-                                    </small>
-                                    <small v-show="diffDate > 0 && diffDate <= this.internationalDays && ticket == true && type == 'Internacional'">
-                                      <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete Internacional con menos
-                                        de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
-                                      </b-alert>
-                                    </small>
-                                  </div>
-                                </div>
                                 </div>
                                 <div v-show="this.statusTkts == true">
                                   <div class="row">
-                                    <b-table 
-                                      :items="filas" 
+                                    <b-table
+                                      :items="filas"
                                       :fields="campos"
                                       hover
-                                      >                   
+                                      >
                                       <template v-slot:cell(Tiquetes)="row">
                                         <div class="row">
                                           <div class="col-12 text-center">
@@ -191,7 +233,7 @@
                                               :options="opcion"
                                               buttons
                                               button-variant="outline-primary"
-                                              size="sm"                                              
+                                              size="sm"
                                             ></b-form-radio-group-->
                                             <!--label class="switch">
                                               <input type="checkbox" disabled
@@ -203,10 +245,10 @@
                                         </div>
                                       </template>
                                       <template v-slot:cell(Acciones)="row">
-                                        <div class="row">                                                                            
+                                        <div class="row">
                                           <div class="col-12 text-left" v-show="listFilesTkt[row.item.id]">
-                                            <a 
-                                            target="_blank" 
+                                            <a
+                                            target="_blank"
                                             :href="serverPath+'/'+listFilesTkt[row.item.id]">
                                               <p class="td4">
                                                 <img class="img1" src="@/assets/images/icons/clip.svg">
@@ -216,52 +258,52 @@
                                           </div>
                                         </div>
                                       </template>
-                                    </b-table>                                    
+                                    </b-table>
                                   </div>
                                   <!--div class="row">
                                     <div class="col-12">
                                       <p v-show="this.statusTkts == false" class="mb-md-0" align="center">
-                                        <button 
+                                        <button
                                           type="button"
                                           class="button3 default"
                                           v-on:click="addTks = true">
                                           + Solicitar tiquetes
                                         </button>
                                       </p>
-                                    </div> 
+                                    </div>
                                   </div-->
-                                </div>                                  
-                              </b-card-text>                  
+                                </div>
+                              </b-card-text>
                             </b-card-body>
                           </b-collapse>
 
                           <!--b-card-header header-tag="header" class="p-1" role="tab">
-                            <b-button class="button1" block v-b-toggle.accordion-3 variant="info">                              
+                            <b-button class="button1" block v-b-toggle.accordion-3 variant="info">
                               Comentarios
-                              <span class="when-opened">                            
+                              <span class="when-opened">
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                               </span>
-                              <span class="when-closed">                            
+                              <span class="when-closed">
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
                               </span>
                             </b-button>
                           </b-card-header>
                           <b-collapse id="accordion-3" accordion="my-accordion" role="tabpanel">
                             <b-card-body class="px-5">
-                              <b-card-text>    
-                                <div class="row">                 
+                              <b-card-text>
+                                <div class="row">
                                   <div class="col-12 mb-md-1">
                                     <textarea class="form-control"
                                       v-model="comentario"
-                                      placeholder="Ingresar comentario..."               
+                                      placeholder="Ingresar comentario..."
                                       ref="input"
                                       rows="5">
                                     </textarea>
                                   </div>
                                 </div>
                                 <div class="row" align="right">
-                                  <div class="col-12 mb-md-5">                                    
-                                    <button 
+                                  <div class="col-12 mb-md-5">
+                                    <button
                                         type="button"
                                         class="button4"
                                         v-on:click="updateComment()">
@@ -270,10 +312,10 @@
                                   </div>
                                 </div>
                                 <div class="content scrollable">
-                                  <div 
-                                    v-for="comment in this.comments.slice().reverse()" 
+                                  <div
+                                    v-for="comment in this.comments.slice().reverse()"
                                     :key="comment.id">
-                                    <div class="row">                                      
+                                    <div class="row">
                                       <div class="col-9 mb-md-0">
                                         <p class="p1"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
                                       </div>
@@ -295,17 +337,21 @@
                         </b-card>
                         <div class="row" v-show="this.statusRequest != 'cancelled' && this.statusRequest != 'closed' && this.user.core_role_id == 1">
                           <div class="col-6 pt-5" align="center" v-if="this.statusRequest === 'pending'">
-                            <button type="button" class="btn btn-block btn-red-1" v-on:click="cancelRequest()">                            
+                            <button type="button"
+                                    class="btn btn-block btn-red-1"
+                                    @click="cancelRequest()">
                               Cancelar Permiso
                             </button>
                           </div>
                           <!--div class="col-6 pt-5" align="center" v-else-if="this.statusRequest === 'pending'">
-                            <button type="button" class="btn btn-block btn-white-1" v-on:click="validationRequest()">                            
+                            <button type="button" class="btn btn-block btn-white-1" v-on:click="validationRequest()">
                               Solicitar revision
                             </button>
                           </div-->
-                          <div class="col-6 pt-5" align="center" v-if="this.flagStatus == 0">
-                            <button type="button" class="btn btn-block btn-darkgreen-1" v-on:click="validation()">
+                          <div class="col-6 pt-5" align="center" v-if="valid_button_accept_permission">
+                            <button type="button"
+                                    class="btn btn-block btn-darkgreen-1"
+                                    @click="validation()">
                               <img class="img1" src="@/assets/images/icons/saveWhite.svg">
                               Aceptar permiso
                             </button>
@@ -315,7 +361,7 @@
                 </form>
               </div>
               <div>
-                <b-modal 
+                <b-modal
                   ref="my-modal"
                   hide-footer
                   centered
@@ -326,13 +372,13 @@
                     <h3>{{this.msjModal}}</h3>
                   </div>
                   <b-button class="mt-3" variant="outline-danger"
-                    block 
+                    block
                     @click="hideModal">
                       Cerrar
                   </b-button>
                 </b-modal>
-                <!--b-modal 
-                  ref="my-modal-validate"                  
+                <!--b-modal
+                  ref="my-modal-validate"
                   centered
                   title="Atención al mensaje:"
                   no-close-on-backdrop
@@ -340,21 +386,21 @@
                   <div class="d-block text-center">
                     <h3>{{this.msjModal}}</h3>
                   </div>
-                  <template #modal-footer="{ updateState, cancel }">                    
+                  <template #modal-footer="{ updateState, cancel }">
                     <b-button size="lg" variant="success" @click="">
                       OK
                     </b-button>
                     <b-button size="lg" variant="danger" @click="cancel()">
                       Cancel
-                    </b-button>                    
+                    </b-button>
                   </template>
                 </b-modal-->
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <TemplateLetter 
+              <TemplateLetter
                 :key="keyComponent"
-                :id = "this.$route.params.id"                
+                :id = "this.$route.params.id"
               />
             </div>
           <!-- .col -->
@@ -372,7 +418,7 @@
 import TemplateLetter from "../approvals/TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import { mapActions, mapState } from "vuex";
+import {mapActions, mapGetters, mapState} from "vuex";
 import serverConfig from "./../../services/config";
 
 export default {
@@ -380,7 +426,8 @@ export default {
   components: {
     MainBarMenu,
     TemplateLetter,
-    HeadingUser
+    HeadingUser,
+    toasterInformative: () => import("@/components/common/toasters/Informative.vue")
   },
   data() {
     return {   
@@ -437,9 +484,15 @@ export default {
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
       nationalDays: 0,
       internationalDays: 0,
+      message_of_toaster: '',
+      error_solicited: false
     };
   },
   beforeMount() {
+    /*this.actGetSettings().then(() =>{
+      this.nationalDays = this.settings.data.national_tickets_days;
+      this.internationalDays = this.settings.data.international_tickets_days;
+    }); */
     this.actGetRequest(this.$route.params.id).then(() =>{                   
                    this.loadRows();
                    this.flagStatus = this.validateState();
@@ -459,23 +512,109 @@ export default {
                   this.error.class = "is-invalid";
                   this.error.message = "No se pudo conectar al servicio: "+response;
                 });
-
-    this.actGetSettings().then(() =>{
-          this.nationalDays = this.settings.data.national_tickets_days;
-          this.internationalDays = this.settings.data.international_tickets_days;
-        });
   },
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request","loading","settings"]),
+    /**
+     * Validar el boton de acceptar permiso
+     **/
+    valid_button_accept_permission () {
+      return this.flagStatus === 0 && this.error_solicited === false || this.flagStatus === 0 && this.ticket === false
+    },
+    /**
+     * Obteniendo las opciones de los tiquetes del Store
+     **/
+    ...mapGetters('modSettings', [
+      'getterSetting'
+    ]),
 
     diffDate: function(){
       let currentDay = new Date();
       let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    }    
-    
+    },
+
+    /**
+     * obtiene numero de tiquetes por dia configuraciones de fechas
+     **/
+    get_date_ticket_national_and_international() {
+      return {
+        Nacional: this.getterSetting.national,
+        Internacional: this.getterSetting.international
+      }
+    },
+    /**
+     * obtiene la fecha inicial y final
+     **/
+    get_date_start_and_end () {
+      const { data } = this.request
+      if (data) {
+        const { license } = data
+        if (license) {
+          return  {
+            started_date: license.startDate,
+            end_date: license.endDate
+          }
+        }
+      }
+      return {
+        started_date: null,
+        end_date: null
+      }
+    },
+    /**
+     * validar si puede solicitar tiquetes
+     **/
+    check_if_you_can_request_a_ticket () {
+      const { data } = this.request
+      if (data) {
+        const { license } = data
+        if (license) {
+          return license.status === 'pending' && license.tickets === 0
+        }
+      }
+      return false
+    },
+    /**
+     * lista de tipos de tiquetes
+     **/
+    list_of_ticket_type () {
+      return {
+        Nacional: {
+          message: 'Recuerda que las solicitudes con tiquetes Nacionales deben ser' +
+              ' solicitadas con '+ this.getterSetting.national + ' días de anterioridad del permiso sindical, de no ser' +
+              ' así no podrás solicitar el permiso sindical.',
+          warning: 'Estás solicitando un tiquete nacional con menos\n'+
+              this.getterSetting.national + ' días de anticipación, tu solicitud no podrá ser gestionada.',
+        },
+        Internacional: {
+          message: 'Recuerda que las solicitudes con tiquetes Internacionales deben ser solicitados con ' + this.getterSetting.international +
+              ' días de anterioridad y máximo 6 meses antes del permiso sindical, de no ser así no ' +
+              'podrás solicitar el permiso sindical.',
+          warning: 'Estás solicitando un tiquete internacional con menos\n'+
+              this.getterSetting.international + ' días de anticipación, tu solicitud no podrá ser gestionada.',
+        }
+      }
+    },
+  },
+  watch: {
+    /**
+     * cuando cambia el tiquete cambia el mensaje
+     **/
+    async ticket () {
+      if (this.ticket) {
+        await this.getSettingOrCustomize(this.type)
+      }
+      this.valid_tickets()
+    },
+    /**
+     * cuando cambia el tipo de tiquete cambia el mensaje
+     **/
+    type() {
+      this.valid_tickets()
+    }
   },
   methods:{    
     ...mapActions("modRequest", [
@@ -486,7 +625,46 @@ export default {
       //"actRequestReview",
       "actGetSettings",
       "actSetRequestStatus",
-    ]),    
+    ]),
+    ...mapActions('modSettings', [
+      'getSettingOrCustomize'
+    ]),
+    /***
+     * valida la diferencia de los tiquetes
+     **/
+    valid_tickets () {
+      if (this.getterSetting.many_key) {
+        if (this.list_of_ticket_type[this.type]) {
+          if (this.get_date_ticket_national_and_international[this.type]) {
+            if (this.get_date_difference(this.get_date_start_and_end.started_date, this.get_today) <= this.get_date_ticket_national_and_international[this.type]) {
+              this.error_solicited = true
+              return this.valid_exist_ticket_national_or_international()
+            }
+          }
+        }
+      }
+      this.error_solicited = false
+      return this.valid_exist_ticket_national_or_international()
+    },
+    /***
+     * valida si existe y retorna el mensaje de ser necesario en los toaster Nacional e Internacional
+     **/
+    valid_exist_ticket_national_or_international () {
+      if (this.ticket) { this.set_message(this.type) }
+    },
+    /***
+     * Se asigna el memsaje dependdiendo de la llave seleccionada
+     **/
+    set_message (key = 'No') {
+      if (this.error_solicited) {
+        if (this.list_of_ticket_type[key]) {
+          return this.message_of_toaster = this.list_of_ticket_type[key].warning
+        }
+      }
+      if (this.list_of_ticket_type[key]) {
+        return this.message_of_toaster = this.list_of_ticket_type[key].message
+      }
+    },
     updateComment(){
       if(this.comentario){
         let data = "";
@@ -535,29 +713,30 @@ export default {
       
     },
     updateRequestTkts(){
-      if(this.type,this.horaIda,this.horaRegreso,this.ticket){
-        
-        let data = [];
-        data[0] = this.$route.params.id;
-        data[1] = {
-          'tickets': this.ticket,
-          'type': this.type,
-          'departureTime': this.horaIda,
-          'returnTime': this.horaRegreso
-        };
-        //alert(JSON.stringify(data));
-        this.actUpdateRequestTkts(data).then(() =>{
-                    this.success.flag = true;
-                    this.success.class = "is-valid";
-                    this.showModal('¡La solicitud quedó actualizada con exito!',1);
-                  }).catch(() => {
-                    this.error.flag = true;
-                    this.error.class = "is-invalid";
-                    this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
-                  });
-      }
-      else{
-        this.showModal('Debe diligenciar todos los cambios: (Tiquetes - Si, Hora Ida, Hora Regreso)',0);
+      if (this.check_if_you_can_request_a_ticket) {
+        if (this.type, this.horaIda, this.horaRegreso, this.ticket) {
+
+          let data = [];
+          data[0] = this.$route.params.id;
+          data[1] = {
+            'tickets': this.ticket,
+            'type': this.type,
+            'departureTime': this.horaIda,
+            'returnTime': this.horaRegreso
+          };
+          //alert(JSON.stringify(data));
+          this.actUpdateRequestTkts(data).then(() => {
+            this.success.flag = true;
+            this.success.class = "is-valid";
+            this.showModal('¡La solicitud quedó actualizada con exito!', 1);
+          }).catch(() => {
+            this.error.flag = true;
+            this.error.class = "is-invalid";
+            this.error.message = "Ocurrio un error al guardar por favor actualizar la pagina.";
+          });
+        } else {
+          this.showModal('Debe diligenciar todos los cambios: (Tiquetes - Si, Hora Ida, Hora Regreso)', 0);
+        }
       }
     },
     loadRows(){
@@ -651,11 +830,10 @@ export default {
             this.updateState('closed');
           }
         })
-        .catch(err => {
-          console.log(err);
+        .catch(() => {
+          // console.log(err);
         })
     },
-
     validationRequest(){            
       this.$bvModal.msgBoxConfirm('Se enviara una notificación a todos los aprobadores de esta Solicitud. ¿Desea continuar?',
         {
@@ -674,11 +852,10 @@ export default {
             this.updateState('review');
           }
         })
-        .catch(err => {
-          console.log(err);
+        .catch(() => {
+          // console.log(err);
         })
     },
-
     cancelRequest(){            
       this.$bvModal.msgBoxConfirm('Se cancelará esta Solicitud. ¿Desea continuar?',
         {
@@ -697,17 +874,15 @@ export default {
             this.updateState('cancelled');
           }
         })
-        .catch(err => {
-          console.log(err);
+        .catch(() => {
+          // console.log(err);
         })
     },
-
     formatDateShow(date){
       var d = new Date(date);
       var datestring = d.getDate()+" "+this.monthNames[d.getMonth()+1] +" "+ d.getFullYear();
       return datestring;
     },
-
     showModal(msj,flag) {
         this.msjModal = msj;
         this.flagPath = flag;
