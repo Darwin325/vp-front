@@ -51,24 +51,44 @@ export default {
     };
   },
   methods: {
-    pollData() {
-      this.polling = setInterval(() => {
-        console.log("pollData");
-        if (this.ChangeImage === "imagen_1") {
-          document.getElementById("imagen_1").className = "novisible";
-          document.getElementById("imagen_2").className = "visible";
-        } else {
-          this.ChangeImage = "imagen_1";
-          document.getElementById("imagen_1").className = "visible";
-          document.getElementById("imagen_2").className = "novisible";
-        }
-      }, 10000);
-    },
-  },
-  created() {
-    this.pollData();
-  },
-};
+	pollData () {
+		this.polling = setInterval(() => {
+		if(this.ChangeImage === "imagen_1"){
+        this.ChangeImage = "imagen_2";
+        document.getElementById("imagen_1").classList.replace("visible", "novisible");
+      document.getElementById("imagen_2").classList.replace("novisible", "visible");
+      }
+      else{
+        this.ChangeImage = "imagen_1";
+        document.getElementById("imagen_1").classList.replace("novisible", "visible");
+        document.getElementById("imagen_2").classList.replace("visible", "novisible");
+      }
+		}, 10000)
+	}
+},
+created () {
+	this.pollData()
+}
+ 
+
+  }
+  //setInterval('ChangeImage()',5000);
+ 
+
+	/*function contador(){
+	
+    if(document.getElementById("imagen_1").className == "novisible"){
+      document.getElementById("imagen_1").className = "visible";
+      document.getElementById("imagen_3").className = "novisible";
+      
+    }else{
+      document.getElementById("imagen_1").className = "novisible";
+      document.getElementById("imagen_3").className = "visible";
+    }
+	}
+  */
+
+  
 </script>
 
 <style scoped>

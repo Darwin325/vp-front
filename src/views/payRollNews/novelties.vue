@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row-center">
-          <div class="col-xs-12  mxbuscar -4">
+          <div class="col-xs-12">
 
           <div class="content-toggle">
                 <div class="toggle-search">
@@ -105,7 +105,8 @@ export default {
 
 <style lang="scss" scoped>
 #novelties{
-    .nav-tabs{
+
+.nav-tabs{
         a{
             color:black;
             padding: 5px 15px;
@@ -136,7 +137,7 @@ export default {
 display: flex;
 flex-direction: row;
 align-items: flex-start;
-padding: 0px;
+padding-left: 40px;
 
 border:none;
 box-sizing: border-box;
