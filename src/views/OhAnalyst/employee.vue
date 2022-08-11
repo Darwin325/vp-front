@@ -22,7 +22,7 @@
                 <p>Selecciona una Empecemos con la búsqueda de un trabajador</p>
             </div>
             <WorkerInfo v-if="employee.id" :dataUser="employeeInfo.data.employee" />
-                     <!-- Factores de Salud -->
+             <!-- Factores de Salud -->
             <HealthFactors v-if="employee.id" :dataUser="employeeInfo.data.health_factors" />
             <hr class="my-4">
              <!-- Ausentismos -->

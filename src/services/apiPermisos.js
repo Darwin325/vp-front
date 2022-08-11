@@ -224,7 +224,7 @@ const uri = {
   getDetailAbsenteeism: '/health-tracker/absenteeism-summary-employee',
   saveFileEmployeeHT: '/health-tracker/import/employees',
   save_file_cie10_ht: '/health-tracker/absenteeism/import-cie10',
-  saveFileAbs: '/health-tracker/absenteeism/upload',
+  saveFileAbs: '/health-tracker/absenteeism/upload/report',
   filterEmployeeDetail: '/health-tracker/absenteeism/filters',
   getAllSocietys: '/health-tracker/reports/all-societies',
   getAllAreas: '/health-tracker/reports/all-areas',
