@@ -96,17 +96,18 @@
       </b-card>
     </div>
     <div class="col-md-12 mt-2 text-center">
-      <b-button
+      <button
         :disabled="this.start_date != null && this.end_date != null"
         variant=""
-        class="btn-confirm"
+        class="button-primary"
         pill
         v-on:click="confirmar_reporte"
         size="lg"
         v-if="id == null"
+        style="display:initial;"
       >
-        Confirmar reporte <span class="icon icon-checkmark"></span>
-      </b-button>
+        <span class="cta-small">Confirmar reporte</span> <span class="icon icon-checkmark"></span>
+      </button>
     </div></div>
  
   </div>
@@ -322,14 +323,16 @@ border-radius: 8px;
   }
 
   .card-header {
-     background: #FFFFFF;
-  width: 100%;
-  border-bottom: 1px solid #ECEFF1;
- //border-width: 90%;
- 
-filter: drop-shadow(0px 0px 6px rgba(110, 116, 134, 0.12));
-border-top-left-radius: 8px;
-border-top-right-radius: 8px;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    border-bottom: none;
+    widows: 100%;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+ background: #ececff !important;
+
   }
 
   .title-card-body {

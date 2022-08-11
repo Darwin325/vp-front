@@ -48,13 +48,13 @@ export default {
 		this.polling = setInterval(() => {
 		if(this.ChangeImage === "imagen_1"){
         this.ChangeImage = "imagen_2";
-        document.getElementById("imagen_1").className = "novisible";
-      document.getElementById("imagen_2").className = "visible";
+        document.getElementById("imagen_1").classList.replace("visible", "novisible");
+      document.getElementById("imagen_2").classList.replace("novisible", "visible");
       }
       else{
         this.ChangeImage = "imagen_1";
-        document.getElementById("imagen_1").className = "visible";
-        document.getElementById("imagen_2").className = "novisible";
+        document.getElementById("imagen_1").classList.replace("novisible", "visible");
+        document.getElementById("imagen_2").classList.replace("visible", "novisible");
       }
 		}, 10000)
 	}

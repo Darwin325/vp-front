@@ -29,21 +29,7 @@
           <div class="row">
             <div class="col-md-6"></div>
             <div class="col-md-6 text-right">
-              <!--b-button class="button1"  v-b-toggle.accordion-1 variant="light">
-          <div class="loader-novelty"></div>
-                  <span class="when-opened">                            
-                    Ver filtros
-                    <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-up.svg">
-                  </span>
-                  <span class="when-closed">
-                    Ocultar filtros
-                    <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-down.svg">
-                  </span>
-                </b-button-->
-              <!--b-button pill class="text-center button-danger pl-4" size="lg" variant="outline-danger" style="border:none; width:169px;position:relative;top:50px;left:20px;" @click="limpiar()">
-                      Quitar todos los filtros 
-                    </b-button-->
-              <button
+            <button
                 class="button-secundary"
                 style="
                   margin-left: auto;
