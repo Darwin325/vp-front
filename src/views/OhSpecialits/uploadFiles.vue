@@ -106,7 +106,7 @@
       </div>
     </div>
      <!-- modal de carga -->
-     <b-modal id="modal-upload" hide-footer centered>
+     <b-modal id="modal-upload" hide-footer centered no-close-on-backdrop>
             <div v-if="loading2" class="col-12 text-center">
                     <h1>Cargando..</h1>
                     <div v-if="loading2" id="loader2"></div>
@@ -121,7 +121,7 @@
         </b-modal>
 
     <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
-     <b-modal v-if="success_message" id="modal-success" hide-footer centered>
+     <b-modal v-if="success_message" id="modal-success" hide-footer centered no-close-on-backdrop>
         <div class="col-12 d-flex flex-column align-items-center">
              <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
@@ -131,11 +131,11 @@
     </b-modal>
 
     <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
-     <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
+     <b-modal v-if="error.message || new_format_error.exist" id="modal-fail" hide-footer centered no-close-on-backdrop>
         <div class="col-12 d-flex flex-column align-items-center">
              <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
             <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-            <p class="pt-5">{{error.message}}</p>
+          <p class="pt-5">{{ error.message ? error.message : new_format_error.message }}</p>
             <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
         </div>
     </b-modal>
@@ -154,18 +154,17 @@ export default {
     MainBarMenuV2,
     HeadingUser,
   },
-  data() {
-        return {
-            nameFile: "",
-            typeOfFile:""
-        }
-    },
+  data: () => ({
+    nameFile: "",
+    typeOfFile:""
+  }),
   computed: {
     ...mapState("modOhAnalyst", [
         "loading",
         "loading2",
         "error",
-        "message"
+        "message",
+        'new_format_error'
       ]),
     checkEdit: function () {
         return this.nameLN === ''
@@ -298,7 +297,8 @@ export default {
     async save_employee_file () {
       let form_data = new FormData()
       form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileDocuEmployees')))
-      await this.actSaveFileEmployeeHT(form_data).then(() => { this.checkUpload() })
+      await this.actSaveFileEmployeeHT(form_data)
+      this.checkUpload()
     },
     async save_abs_file () {
       let form_data = new FormData()
@@ -313,15 +313,15 @@ export default {
     async save_cie10_file () {
       let form_data = new FormData()
       form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileCie10')))
-      await this.act_upload_file_cie10(form_data).then(() => { this.checkUpload() })
+      await this.act_upload_file_cie10(form_data)
+      this.checkUpload()
     },
     checkUpload(){
-      if(this.error.message){
-          this.$root.$emit('bv::hide::modal','modal-upload')
-          this.$root.$emit('bv::show::modal','modal-fail')
-      }else{
-          this.$root.$emit('bv::hide::modal','modal-upload')
-          this.$root.$emit('bv::show::modal','modal-success')
+      this.$root.$emit('bv::hide::modal','modal-upload')
+      if (this.error.message || this.new_format_error.exist) {
+        this.$root.$emit('bv::show::modal','modal-fail')
+      } else {
+        this.$root.$emit('bv::show::modal','modal-success')
       }
       this.nameFile = ''
     }
