@@ -6,7 +6,7 @@
 
         <!-- 1 MODAL CREACIÓN BOLSA DE APOYO -->
 
-        <b-modal id="modal-create-sc" hide-footer centered>
+        <b-modal id="modal-create-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <h2 class="text-uppercase font-weight-bold">agregar escenario</h2>
             <input
@@ -47,7 +47,7 @@
 
         <!-- 2 MODAL CREACIÓN BOLSA DE APOYO -->
 
-        <b-modal id="modal-create2-sc" hide-footer centered>
+        <b-modal id="modal-create2-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
@@ -76,7 +76,7 @@
 
         <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
 
-        <b-modal id="modal-create3-sc" hide-footer centered>
+        <b-modal id="modal-create3-sc"  hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
@@ -118,7 +118,7 @@
 
         <!-- 1 MODAL EDICIÓN LINEA DE NEGOCIO -->
 
-        <b-modal id="modal-edit-sc" hide-footer centered>
+        <b-modal id="modal-edit-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <h2 class="text-uppercase font-weight-bold">Editar Escenario</h2>
             <input
@@ -148,7 +148,7 @@
 
         <!-- 2 MODAL EDICIÓN LINEA DE NEGOCIO -->
 
-        <b-modal id="modal-edit2-sc" hide-footer centered>
+        <b-modal id="modal-edit2-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
@@ -197,7 +197,7 @@
 
         <!-- 4 MODAL ELIMINAR LINEA DE NEGOCIO -->
 
-        <b-modal id="modal-delete-sc" hide-footer centered>
+        <b-modal id="modal-delete-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
