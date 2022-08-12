@@ -222,13 +222,13 @@
                 {{ this.novedad_selected.fecha }})
               </div>
 
-              <div class="ml-4 mt-4 mb-1 mr-4 display compact">
+              <div class="ml-4 mt-4 mb-1 mr-4 table-responsive">
                 <datatable
                   :columns="detalledatatable.columns"
                   :data="this.detailnoveltiesDatatable"
                   :per-page="detalledatatable.perPage"
                   :page="detalledatatable.page"
-                  class="table table-hover table-borderless rounded-circle mt-4"
+                  class="table table-hover table-borderless  mt-4"
                   id="detalle"
                 >
                   <template scope="{ row, columns }">
@@ -242,7 +242,7 @@
                           :key="j"
                           :column="column"
                           :row="row"
-                          class="cell-border"
+                          class=""
                         ></datatable-cell>
                       </template>
                     </tr>

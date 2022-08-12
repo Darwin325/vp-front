@@ -139,53 +139,39 @@
           </div>
         </div>
 
-        <div class="cont-txt" style="align-items: flex-end">
-          <object
-            :data="serverPath + '/' + userData.image"
-            style="
-              border: 1px solid #3fffff;
-              border-radius: 16px;
-              width: 32px;
-              vertical-align: middle;
-            "
-            type="image/jpeg"
-            @error="imageLoadError"
-            onerror="this.style.border='0';"
-          >
-            <img
-              style="border: 0; width: 32px; margin-left: 4px"
-              src="../../assets/images/login/avatar.svg"
-            />
-          </object>
-          <b-dropdown
-            toggle-class="text-decoration-none"
-            variant="link"
-            size="lg"
-            no-caret
-            style="z-index: 50000"
-          >
-            <template #button-content>
-              <p class="tbl_header mb-0" style="color: #263238" align="left">
-                <b> {{ user.name }}</b>
-                <img
-                  class="centerImg1"
-                  src="@/assets/images/icons/chevron-down.svg"
-                />
-              </p>
-              <p class="label-regular mb-0" style="color: #78909c">
-                {{ user.position }}
-              </p>
-            </template>
-            <b-dropdown-item>
-              <router-link to="/profile" class="menu-button">
-                <p class="name text-capitalize mb-0">Configurar perfil</p>
-              </router-link>
-            </b-dropdown-item>
-            <b-dropdown-item @click="closeSession">
-              <p class="name text-capitalize mb-0">Cerrar sesión</p>
-            </b-dropdown-item>
-          </b-dropdown>
-        </div>
+        <div class="cont-txt" style="align-items: flex-end;">
+            <!--object :data="serverPath + '/' + userData.image" style="border: 1px solid #3FFFFF;
+  border-radius: 16px; width:32px;vertical-align: middle;"  type="image/jpeg" @error="imageLoadError"
+   onerror="this.style.border='0';">
+      <img  style="border: 0;width:32px; margin-left:4px; " src="../../assets/images/login/avatar-small.svg" >
+    </object-->
+
+    <img  v-if="!imageLoadError" style="border: 1px solid #3FFFFF;
+  border-radius: 16px; width:32px;vertical-align: middle; margin-left:4px; " :src="serverPath + '/' + userData.image" >
+     <img  v-else style="border: 0;width:32px; margin-left:4px; " src="../../assets/images/login/avatar-small.svg" >
+            <b-dropdown
+              toggle-class="text-decoration-none"
+              variant="link"
+              size="lg"
+              no-caret
+              style="z-index: 50000;">
+              <template #button-content>
+                <p class="tbl_header  mb-0" style="color: #263238;" align="left">
+                 <b> {{ user.name }}</b>
+                  <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+                  </p>
+                <p class="label-regular mb-0" style="color: #78909C;">{{ user.position }}</p>
+              </template>
+              <b-dropdown-item>
+                <router-link to="/profile" class="menu-button">         
+                  <p class="name text-capitalize mb-0">Configurar perfil</p>
+                </router-link>
+              </b-dropdown-item>
+              <b-dropdown-item @click="closeSession">
+                  <p class="name text-capitalize mb-0">Cerrar sesión</p>
+              </b-dropdown-item>
+            </b-dropdown>
+          </div>
       </div>
 
       <!-- .cont-user-info -->
