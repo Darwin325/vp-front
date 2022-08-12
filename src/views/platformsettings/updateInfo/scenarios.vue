@@ -290,7 +290,7 @@
           <div v-else class="col-12 ml-1 mt-2 mb-1 mr-2">
             <datatable
               :columns="datatable.columns"
-              :data="datatable.rows"
+              :data="this.scenarios.data"
               :filter="datatable.filter"
               :per-page="datatable.perPage"
               :page="datatable.page"
@@ -314,7 +314,7 @@
               class="col-12 cont-pagination my-5 d-flex justify-content-center"
             >
               <Pagination
-                :data="scenarios.data"
+                :data="scenarios"
                 :limit="10"
                 @pagination-change-page="getFilterDp"
               >
@@ -353,9 +353,9 @@ export default {
       nameLN: "",
       modalCreateNew: "",
       datatable: {
-        total: 18,
+        total: null,
         filter: "",
-        perPage: 9,
+        perPage: 10,
         last_page: 2,
         page: 1,
         columns: [],
@@ -364,6 +364,7 @@ export default {
     };
   },
   beforeMount() {
+    this.inicializarTabla();
     this.loadRows();
   },
   computed: {
@@ -388,13 +389,65 @@ export default {
       "actDeleteScenario",
     ]),
 
+    inicializarTabla() {
+      let filter = {
+        filter: "filter/false",
+      };
+      this.actLineDeals(filter).then(() => {
+        this.optionssc = [
+          {
+            value: { id: 0, name: "default" },
+            text: "Asigna una linea de Negocio",
+          },
+        ];
+        this.lineDeals.data.forEach((x) => {
+          this.optionssc.push({
+            value: {
+              id: x.id,
+              name: x.name,
+            },
+            text: x.name,
+          });
+        });
+      });
+      this.datatable.columns = [
+        {
+          label: "Escenario",
+          field: "name",
+          align: "left",
+          headerClass: "theading",
+        },
+        {
+          label: "Sub-Escenario",
+          field: "line_deal_name",
+          align: "left",
+          headerClass: "theading",
+          interpolate: true,
+        },
+        {
+          label: "Cargos asociados",
+          field: "line_deal_name",
+          align: "left",
+          headerClass: "theading",
+          interpolate: true,
+        },
+        {
+          label: "Línea de Negocio",
+          field: "line_deal_name",
+          align: "left",
+          headerClass: "theading",
+          interpolate: true,
+        },
+      ];
+    },
+
     startTipyng() {
       clearTimeout(this.runTime);
     },
     finishTipyng() {
       this.runTime = setTimeout(() => {
         this.getFilterDp();
-      }, 500);
+      }, 1000);
     },
 
     create() {
@@ -439,81 +492,11 @@ export default {
       }
     },
     loadRows() {
-      let filter = {
-        filter: "filter/false",
-      };
-      this.actLineDeals(filter).then(() => {
-        this.optionssc = [
-          {
-            value: { id: 0, name: "default" },
-            text: "Asigna una linea de Negocio",
-          },
-        ];
-        this.lineDeals.data.forEach((x) => {
-          this.optionssc.push({
-            value: {
-              id: x.id,
-              name: x.name,
-            },
-            text: x.name,
-          });
-        });
-      });
-      this.datatable = {
-        total: 18,
-        filter: "",
-        perPage: 9,
-        last_page: 2,
-        page: 1,
-        columns: [],
-        rows: [],
-      };
-      this.datatable.columns = [
-        {
-          label: "Escenario",
-          field: "text",
-          align: "left",
-          headerClass: "theading",
-        },
-        {
-          label: "Sub-Escenario",
-          field: "lineDeals",
-          align: "left",
-          headerClass: "theading",
-          interpolate: true,
-        },
-        {
-          label: "Cargos asociados",
-          field: "lineDeals",
-          align: "left",
-          headerClass: "theading",
-          interpolate: true,
-        },
-        {
-          label: "Línea de Negocio",
-          field: "lineDeals",
-          align: "left",
-          headerClass: "theading",
-          interpolate: true,
-        },
-      ];
-
-      let page = [];
-      page = {
+      let filtros = {
         page: this.datatable.page,
+        filter: this.datatable.filter,
       };
-
-      this.actScenarios(page).then(() => {
-        if (this.lineDeals.data) {
-          this.scenarios.data.data.forEach((x) => {
-            this.datatable.rows.push({
-              value: x.id,
-              text: x.name,
-              lineDeals: x.line_deal_name,
-            });
-          });
-        }
-      });
+      this.actScenarios(filtros);
     },
     editScenarios(row) {
       this.selectedsc = { id: 0, name: "default" };
@@ -588,15 +571,8 @@ export default {
     },
 
     getFilterDp(page = 1) {
-      let data2 = [];
-      data2 = {
-        page: page,
-      };
-
-      //alert(JSON.stringify(data));
-      this.actScenarios(data2).then(() => {
-        this.loadRows();
-      });
+      this.datatable.page = page;
+      this.loadRows();
     },
   },
 };
