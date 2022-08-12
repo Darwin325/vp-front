@@ -1097,7 +1097,7 @@ export default {
   getScenario: async (page) => {
     let params = '?'
     if (page.page) {
-      params += 'page=' + page.page + '&';
+      params += 'page=' + page.page + '&filter=' + page.filter + '&';
     }
     return await AxiosPermisos.get(uri.getScenario + params, true, 'v2');
   },
