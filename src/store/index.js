@@ -28,6 +28,7 @@ import modSiesaTips from './Modules/siesa-tips/index'
 import modLicenseTickets from './Modules/license-tickets/index'
 import modSettings from './Modules/settings/index'
 import modDiagnostics from './modDiagnostics/index'
+import modAuth from './Modules/auth/index'
 
 Vue.use(Vuex)
 
@@ -59,6 +60,7 @@ export default new Vuex.Store({
     modSiesaTips,
     modLicenseTickets,
     modSettings,
+    modAuth,
     modDiagnostics:modDiagnostics
   }
 })

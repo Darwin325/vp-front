@@ -333,8 +333,7 @@
                         </b-card>
                         <div class="row" v-show="this.statusRequest != 'cancelled' && this.statusRequest != 'closed' && this.user.core_role_id == 1">
                           <div class="col-6 pt-5" align="center" v-if="this.statusRequest === 'pending'">
-                            <button :disabled="getterSetting.load"
-                                    type="button"
+                            <button type="button"
                                     class="btn btn-block btn-red-1"
                                     @click="cancelRequest()">
                               Cancelar Permiso
@@ -346,8 +345,7 @@
                             </button>
                           </div-->
                           <div class="col-6 pt-5" align="center" v-if="valid_button_accept_permission">
-                            <button :disabled="getterSetting.load"
-                                    type="button"
+                            <button type="button"
                                     class="btn btn-block btn-darkgreen-1"
                                     @click="validation()">
                               <img class="img1" src="@/assets/images/icons/saveWhite.svg">
