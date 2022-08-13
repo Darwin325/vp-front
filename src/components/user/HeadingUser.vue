@@ -146,10 +146,7 @@
       <img  style="border: 0;width:32px; margin-left:4px; " src="../../assets/images/login/avatar-small.svg" >
     </object>
  
-    <!--img  v-if="!imageLoadError" style="border: 1px solid #3FFFFF;
-  border-radius: 16px; width:32px;vertical-align: middle; margin-left:4px; " :src="serverPath + '/' + userData.image" >
-     <img  v-else style="border: 0;width:32px; margin-left:4px; " src="../../assets/images/login/avatar-small.svg" -->
-            <b-dropdown
+          <b-dropdown
               toggle-class="text-decoration-none"
               variant="link"
               size="lg"

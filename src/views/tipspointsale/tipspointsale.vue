@@ -212,7 +212,7 @@
     <b-modal id="modal-historial" size="xl" centered>
         <template>
           <div class="col-12 text-center">
-            <h1 class="display-1"><span v-bind:class="modal_class"></span></h1>
+            <h1 class="display-1 text-center"><span v-bind:class="modal_class"></span></h1>
             <!--<h3 v-if="historial.length > 0"><b>Historial del modificaciones realizadas</b></h3>
             <h3 v-if="historial.length == 0"><b>No tiene historial</b></h3>-->
             <h3 v-if="datatableHistorial.rows.length > 0"><b>Historial del modificaciones realizadas</b></h3>
@@ -229,18 +229,18 @@
             <datatable
               :columns="datatableHistorial.columns"
               :data="datatableHistorial.rows"
-              class="table table-hover table-borderless rounded-circle"
+              class="table table-hover table-borderless "
               v-if="datatableHistorial.rows.length > 0"
             >
             </datatable>
           </div>
         </template>
         
-        <template #modal-footer="{ ok }" class="text-center">
-          <div class="col-12 text-center">
-            <b-button pill class="text-center" size="lg" variant="success" @click="ok()">
-              Volver
-            </b-button>
+        <template #modal-footer="{ ok }" class="text-center" style="width:100%;display:flex;">
+          <div class="col-12 d-flex flex-column align-items-center mt-0 w-100" >
+            <button class="button-secundary text-center" size="lg"  @click="ok()">
+              <span class="cta-small">Volver</span>
+            </button>
           </div>
         </template>
       </b-modal>
