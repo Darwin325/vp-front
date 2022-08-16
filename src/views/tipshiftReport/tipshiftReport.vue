@@ -162,7 +162,7 @@
                         >Fecha de reporte</span
                       ><br />
                       <span class="label-regular" style="color: #546e7a">
-                        {{ timestamp }}</span
+                        {{ this.$moment(this.lastDateTipshiftReport).format("LL") }}</span
                       >
                     </div>
                   </div>
@@ -597,7 +597,7 @@
               </button>
             </div>
 
-            <b-modal id="modal-scoped" centered hide-footer="false">
+            <b-modal id="modal-scoped" centered>
               <div
                 style="
                   position: realtive;
@@ -707,6 +707,7 @@ export default {
       colaboradorSeleccionadoRotativo: null,
       novedadColaboradores: [],
       timestamp: this.$moment().format("LL"),
+      
       runtime: null,
 
       validated: false,
@@ -1082,6 +1083,7 @@ export default {
       "loadingAutocomplete",
       "loadingConfirmar",
       "lastDateTipshiftReport",
+      "loadingOn"
     ]),
     ...mapGetters("modTipshiftReport", [
       "getAllSelected",
@@ -1354,8 +1356,6 @@ export default {
         novedadesNomina: novedades,
         date: this.lastDateTipshiftReport,
       };
-
-      console.log(data);
 
       this.actSaveTurnosNovedades(data)
         .then((response) => {

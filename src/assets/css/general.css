@@ -838,6 +838,8 @@ button.close {
 	right: 0px;
 	top: 0px;
 	padding: 10px;
+	padding: 0 !important;
+	margin: 0 !important;
 }
 
 .modal-header .close {
@@ -847,8 +849,8 @@ button.close {
     width: 24px;
     height: 24px;*/
 	font-family: Ubuntu;
-	margin-right: 0.1rem;
-	margin-top: 0.1rem;
+	/*margin-right: 0.1rem;*/
+	/*margin-top: 0.1rem;*/
 	font-weight: 500;
 	font-size: 32px;
 	text-transform: uppercase;
