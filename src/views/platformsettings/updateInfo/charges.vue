@@ -313,15 +313,20 @@
         <b-modal id="modal-edit2-ch" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
+              class="centerImg1 mb-4"
+              src="@/assets/images/icons/warning_.svg"
               width="15%"
             />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de modificar este Cargo?
             </h3>
             <p class="pt-5">
-              <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
+              <span class="font-weight-bold">
+                Cargo:
+              </span>
+              <span class="text-uppercase">
+                {{ nameLN }}
+              </span>
             </p>
             <p v-if="training == true" class="mb-4">
               <span class="text-uppercase" style="color: #ff6700"
@@ -329,8 +334,7 @@
               >
             </p>
             <p v-if="selectedch.id" style="font-size: 16px">
-              <span class="font-weight-bold">Grupo de Cargos: </span
-              >{{ selectedGch.name }}
+              <span class="font-weight-bold">Grupo de Cargos: </span>{{ selectedGch.name }}
             </p>
             <p v-if="selectedch.id" style="font-size: 16px">
               <span class="font-weight-bold">Lineas de Negocio: </span
@@ -343,15 +347,24 @@
             <p v-if="selectedR.id" style="font-size: 16px">
               <span class="font-weight-bold">Rol: </span>{{ selectedR.name }}
             </p>
-            <button class="regular mt-3" @click="nextStep2CH('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep2CH('edit')"
-            >
-              Guardar Cambios
-            </button>
+            <div style="width: 100%; display: flex; margin-top: 32px">
+              <button
+                type="button"
+                class="button-secundary"
+                style="margin: auto"
+                @click="nextStep2CH('previous')"
+              >
+                <span class="cta" style="width: 100%">Seguir editando</span>
+              </button>
+              <button
+                @click="nextStep2CH('edit')"
+                type="button"
+                class="button-primary enviar-mensaje"
+                style="border: none"
+              >
+                <span class="cta" style="width: 100%">Guardar cambios</span>
+              </button>
+            </div>
           </div>
         </b-modal>
 
@@ -592,7 +605,7 @@ export default {
     nextStep1CH(x) {
       let data = {
         name: this.nameLN,
-        category_type: this.selectedch.categoria_padre_id == 1 ? "ln" : "sb",
+        category_type: this.selectedch.categoria_padre_id == 1 ? "ld" : "sb",
         pro_category_id: this.selectedch.id,
         pro_section_id: this.selectedGch.id,
         pro_scene_id:

@@ -373,7 +373,7 @@ export default {
             nombre = nombre.toString();
             cargo = cargo.toString();
 
-            nombre = nombre.toLowerCase();
+            nombre = nombre.toUpperCase();
             cargo = cargo.toLowerCase();
 
             nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
@@ -395,6 +395,7 @@ export default {
             datatable.push({
               id: datosDefault[i].id,
               nombre: nombre,
+              cc: datosDefault[i].core_employee.cc,
               core_role_id:
                 datosDefault[i].core_employee.core_role.id == null
                   ? null

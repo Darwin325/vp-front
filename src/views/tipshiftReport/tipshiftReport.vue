@@ -56,7 +56,7 @@
                 <div class="card-header card-header-left">
                   <h3 style="color:color: #263238;" >Reporte de turnos</h3>
                 </div>
-                <div class="card-body">
+                <div class="card-body col-12">
                   <!-- Managger -->
                   <div class="col-6" v-if="user.core_role_code == 'manager'">
                     <div class="buscar-empleado mt-4 mb-4">
@@ -205,7 +205,7 @@
                                 v-b-tooltip.hover
                                 v-bind:title="row.nombre"
                               >
-                                {{ row.nombre | capitalize }}
+                                {{ 'CC ' + row.cc + ' - ' + row.nombre | capitalize }}
                               </h6>
                               <h6
                                 class="card-text-cargo"
@@ -761,6 +761,9 @@ export default {
             field: "nombre",
             align: "left",
             headerClass: "text-left",
+            representedAs: function (row) {
+              return 'CC ' +  row.cc + ' - ' + row.nombre
+            }
           },
           {
             label: "Cargo",
@@ -998,7 +1001,7 @@ export default {
       nombre = nombre.toString();
       cargo = cargo.toString();
 
-      nombre = nombre.toLowerCase();
+      nombre = nombre.toUpperCase();
       cargo = cargo.toLowerCase();
 
       nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
@@ -1031,7 +1034,7 @@ export default {
       nombre = nombre.toString();
       cargo = cargo.toString();
 
-      nombre = nombre.toLowerCase();
+      nombre = nombre.toUpperCase();
       cargo = cargo.toLowerCase();
 
       nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
@@ -1138,7 +1141,7 @@ export default {
     capitalize: function (value) {
       if (!value) return "";
       value = value.toString();
-      value = value.toLowerCase();
+      value = value.toUpperCase();
       return value.charAt(0).toUpperCase() + value.slice(1);
     },
   },
@@ -2186,6 +2189,7 @@ export default {
     font-family: "Ubuntu";
     font-style: normal;
     font-weight: 500;
+    font-weight: bold;
     font-size: 21px;
     line-height: 24px;
     /* identical to box height, or 114% */
@@ -2193,7 +2197,6 @@ export default {
     /* content/06 */
 
     color: #546e7a;
-    text-transform: lowercase;
   }
   .subtitulo-pagina:first-letter {
     text-transform: uppercase;
