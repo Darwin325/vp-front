@@ -767,19 +767,19 @@ export default {
           value: 1,
           text: "Con tiquetes Nacionales",
           value_send: NATIONAL,
-          message: "Recuerda que las solicitudes con tiquetes Nacionales deben ser gestionadas con 20 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 15 días de la fecha del permiso solicitado."
+          message: "Recuerda que las solicitudes con tiquetes Nacionales deben ser gestionadas con 15 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 10 días de la fecha del permiso solicitado."
         },
         {
           value: 2,
           text: "Con tiquetes Internacionales",
           value_send: INTERNATIONAL,
-          message: "Recuerda que las solicitudes con tiquetes Internacionales deben ser gestionados con 30 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 24 días de la fecha del permiso solicitado."
+          message: "Recuerda que las solicitudes con tiquetes Internacionales deben ser gestionados con 25 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 15 días de la fecha del permiso solicitado."
         },
         {
           value: 3,
           text: "Sin tiquetes",
           value_send: "no_aplica",
-          message: "Recuerda que las solicitudes sin tiquetes deben ser gestionados con 10 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 3 días de la fecha del permiso solicitado."
+          message: "Recuerda que las solicitudes sin tiquetes deben ser gestionados con 3 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 1 días de la fecha del permiso solicitado."
         }
       ]
     },
