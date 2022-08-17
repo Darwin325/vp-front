@@ -117,7 +117,7 @@
         <b-card-header header-tag="header" class="p-1" role="tab">
           <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
             Filtros avanzados
-            <span class="when-opened">                            
+            <span class="when-opened">
               <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
             </span>
             <span class="when-closed">
@@ -146,46 +146,13 @@
                               <u> Reporte Consolidado DP</u>
                             </a>
                           </td>
-                          <!-- <td v-if="typeReport === 1" class="td4">
-                            <button class='btn-reporte' @click="$bvModal.show('report')">
+                          <td v-if="typeReport === 1" class="td4">
+                            <button class='btn-reporte' @click.prevent="$refs.consolidatedReport.show()">
                               <img class="leftImg1" src="@/assets/images/icons/excel.svg">
                               <u> Reporte Consolidado PS</u>
                             </button><br>
 
-                            <b-modal 
-                              id="report" 
-                              hide-footer 
-                              centered
-                              class="p-2 d-block"
-                              title="Reporte Consolidado Permisos Sindicales">
-                              <div class="col-12 d-flex my-5">
-                                <div class="col-6 text-center">
-                                      <label for="reportFrom">Desde:</label>
-                                      <b-form-datepicker id="reportFrom" v-model="reportFrom" class="mb-2" @input="maxDateReport"></b-form-datepicker>
-                                </div>
-                                <div class="col-6 text-center">
-                                      <label for="reportTo">Hasta:</label>
-                                      <b-form-datepicker id="reportTo" :min="reportFrom" :max="maxDate" v-model="reportTo" class="mb-2"></b-form-datepicker>
-                                </div>
-                              </div>
-                              <div class="text-center my-5">
-                                <a 
-                                v-show="reportTo != ''"
-                                class="btn btn-success p-3" 
-                                :href="`${serverPath}/LicensesByBpExport?start_date=${reportFrom}&end_date=${reportTo}`"
-                                target="blanck"
-                                download>
-                                Consolidar Reporte
-                                </a>
-                              </div>
-                              <b-button class="mt-3" variant="outline-danger"
-                                block 
-                                @click="hideModal">
-                                  Cerrar
-                              </b-button>
-                            </b-modal>
-
-                          </td> -->
+                          </td>
                         </tr>
                     </table>
                   </td>
@@ -550,7 +517,7 @@
     </div>
     <!-- .layout-content -->
     <!-- Modal repoerte consolidado -->
-    <div v-if="can('3|4')">
+    <div v-if="can('2|3|4')">
       <modal-consolidated-report ref="consolidatedReport"/>
     </div>
 
@@ -800,19 +767,19 @@ export default {
           value: 1,
           text: "Con tiquetes Nacionales",
           value_send: NATIONAL,
-          message: "Recuerda que las solicitudes con tiquetes Nacionales deben ser gestionadas con 20 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 15 días de la fecha del permiso solicitado."
+          message: "Recuerda que las solicitudes con tiquetes Nacionales deben ser gestionadas con 15 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 10 días de la fecha del permiso solicitado."
         },
         {
           value: 2,
           text: "Con tiquetes Internacionales",
           value_send: INTERNATIONAL,
-          message: "Recuerda que las solicitudes con tiquetes Internacionales deben ser gestionados con 30 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 24 días de la fecha del permiso solicitado."
+          message: "Recuerda que las solicitudes con tiquetes Internacionales deben ser gestionados con 25 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 15 días de la fecha del permiso solicitado."
         },
         {
           value: 3,
           text: "Sin tiquetes",
           value_send: "no_aplica",
-          message: "Recuerda que las solicitudes sin tiquetes deben ser gestionados con 10 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 3 días de la fecha del permiso solicitado."
+          message: "Recuerda que las solicitudes sin tiquetes deben ser gestionados con 3 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 1 días de la fecha del permiso solicitado."
         }
       ]
     },
