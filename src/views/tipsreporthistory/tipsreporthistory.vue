@@ -45,7 +45,7 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
             </div>
           </div>
           <div class="row">
-            <div class="ml-8">
+            <div class="ml-8" style="width: -webkit-fill-available;">
               <b-collapse id="accordion-1" class="filtros"  accordion="my-accordion" role="tabpanel" align="left">
                 <b-card-body class="card mb-3 tab-filtros2">
                 <div class="row">
@@ -142,11 +142,11 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                   ></b-pagination>
                 </div>
 
-                <!--div class="cont-no-data" v-show="datatable.rows.length <= 0">
+                <div class="cont-no-data" v-show="datatable.rows.length <= 0">
                   <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
                     <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
                   </div>
-                </div-->
+                </div>
               
             </div>
           </div>
