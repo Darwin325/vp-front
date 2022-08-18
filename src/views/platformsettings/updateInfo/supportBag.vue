@@ -386,7 +386,7 @@
                 @click="nextStep2SB('nextD')"
               >
                 <img src="@/assets/images/icons/delete_trash_white.svg" />
-                <span class="cta ml-2"> Borrar Banco</span>
+                <span class="cta ml-2"> Borrar Bolsa de Apoyo</span>
               </button>
             </div>
           </div>
@@ -507,7 +507,7 @@
                   src="@/assets/images/icons/delete_trash_white.svg"
                   alt=""
                 />
-                <span class="cta ml-2"> Borrar Banco</span>
+                <span class="cta ml-2"> Borrar Bolsa de Apoyo</span>
               </button>
             </div>
           </div>

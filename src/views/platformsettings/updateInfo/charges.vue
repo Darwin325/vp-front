@@ -302,7 +302,7 @@
                 @click="nextStep2CH('nextD')"
               >
                 <img src="@/assets/images/icons/delete_trash_white.svg" />
-                <span class="cta ml-2"> Borrar Banco</span>
+                <span class="cta ml-2"> Borrar Cargo</span>
               </button>
             </div>
           </div>
@@ -404,7 +404,7 @@
                   src="@/assets/images/icons/delete_trash_white.svg"
                   alt=""
                 />
-                <span class="cta ml-2"> Borrar Banco</span>
+                <span class="cta ml-2"> Borrar Cargo</span>
               </button>
             </div>
           </div>
@@ -788,7 +788,7 @@ export default {
       this.actCharges(data).then(() => {
         this.loadRows();
         this.charges.data.data.forEach((x) => {
-          if (x.category_type == "ln" && x.pro_category_id) {
+          if (x.category_type == "ld" && x.pro_category_id) {
             this.services.line_deal.forEach((y) => {
               if (y.id == x.pro_category_id) {
                 this.datatable.rows.push({
@@ -851,7 +851,7 @@ export default {
             this.selectedGch = x;
           }
         });
-        if (this.charge.category_type == "ln") {
+        if (this.charge.category_type == "ld") {
           this.optionsch[1].options.forEach((x) => {
             if (x.value.id == this.charge.pro_category_id) {
               this.selectedch = x.value;
@@ -872,7 +872,7 @@ export default {
     nextStep2CH(x) {
       let data = {
         name: this.nameLN,
-        category_type: this.selectedch.categoria_padre_id == 1 ? "ln" : "sb",
+        category_type: this.selectedch.categoria_padre_id == 1 ? "ld" : "sb",
         pro_category_id: this.selectedch.id,
         pro_section_id: this.selectedGch.id,
         pro_scene_id:
