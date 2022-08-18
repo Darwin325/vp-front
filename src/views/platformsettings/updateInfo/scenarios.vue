@@ -6,7 +6,7 @@
 
         <!-- 1 MODAL CREACIÓN BOLSA DE APOYO -->
 
-        <b-modal id="modal-create-sc" hide-footer centered>
+        <b-modal id="modal-create-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <h2 class="text-uppercase font-weight-bold">agregar escenario</h2>
             <input
@@ -47,7 +47,7 @@
 
         <!-- 2 MODAL CREACIÓN BOLSA DE APOYO -->
 
-        <b-modal id="modal-create2-sc" hide-footer centered>
+        <b-modal id="modal-create2-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
@@ -76,7 +76,7 @@
 
         <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
 
-        <b-modal id="modal-create3-sc" hide-footer centered>
+        <b-modal id="modal-create3-sc"  hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
@@ -118,7 +118,7 @@
 
         <!-- 1 MODAL EDICIÓN LINEA DE NEGOCIO -->
 
-        <b-modal id="modal-edit-sc" hide-footer centered>
+        <b-modal id="modal-edit-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <h2 class="text-uppercase font-weight-bold">Editar Escenario</h2>
             <input
@@ -148,7 +148,7 @@
 
         <!-- 2 MODAL EDICIÓN LINEA DE NEGOCIO -->
 
-        <b-modal id="modal-edit2-sc" hide-footer centered>
+        <b-modal id="modal-edit2-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
@@ -197,7 +197,7 @@
 
         <!-- 4 MODAL ELIMINAR LINEA DE NEGOCIO -->
 
-        <b-modal id="modal-delete-sc" hide-footer centered>
+        <b-modal id="modal-delete-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
@@ -263,7 +263,7 @@
       </div>
     </div>
     <div class="row">
-      <div class="col-md-8 col-sm-12">
+      <div class="col-md-12 col-sm-12">
         <div class="mb-4 card-personalizada">
           <div class="card-header card-header-left">
             <h3 style="color:color: #263238;">Lista de Escenarios</h3>
@@ -422,6 +422,11 @@ export default {
           field: "line_deal_name",
           align: "left",
           headerClass: "theading",
+          representedAs: function (row) {
+            return row.sub_scenarios.map(function (sub_scenario) {
+              return sub_scenario.name;
+            });
+          },
           interpolate: true,
         },
         {
@@ -429,11 +434,26 @@ export default {
           field: "line_deal_name",
           align: "left",
           headerClass: "theading",
+          representedAs: function (row) {
+            let data = row.sub_scenarios.map(function (sub_scenario) {
+              if (sub_scenario.position_sub_scenario.length > 0) {
+                return sub_scenario.position_sub_scenario.map(function (
+                  position_sub_scenario
+                ) {
+                  if (position_sub_scenario.position.name) {
+                    return position_sub_scenario.position.name;
+                  }
+                })/*.join(", ")*/;
+              }
+            })/*.join(", ")*/;
+
+            return data;
+          },
           interpolate: true,
         },
         {
           label: "Línea de Negocio",
-          field: "line_deal_name",
+          field: "line_deal.name",
           align: "left",
           headerClass: "theading",
           interpolate: true,
