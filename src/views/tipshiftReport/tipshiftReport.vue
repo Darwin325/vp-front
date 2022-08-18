@@ -597,7 +597,7 @@
               </button>
             </div>
 
-            <b-modal id="modal-scoped" centered>
+            <b-modal id="modal-scoped" centered hide-footer>
               <div
                 style="
                   position: realtive;
