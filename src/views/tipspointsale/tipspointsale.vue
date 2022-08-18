@@ -44,13 +44,13 @@ position: realtive;
 width: 121px;
 height: 40px;
 border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
-                  <span class="when-opened">                            
+                  <span class="when-opened" style="with:90%;">                            
                    Filtros
                     <img class="centerImg1 pl-0" src="@/assets/images/icons/filter.svg">
                   </span>
                   <span class="when-closed">
                     Filtros 
-                    <img class="centerImg1 pl-0" src="@/assets/images/icons/filter.svg">
+                    <img class="centerImg1 pl-0 mr-2 mt-1" src="@/assets/images/icons/filter.svg">
                   </span>
                 </button>
             </div>
