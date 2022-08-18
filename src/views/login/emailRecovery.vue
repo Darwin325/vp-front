@@ -1,62 +1,70 @@
 <template>
-  <div class="page-recovery py-3" align="center">
-    <div
-      class="cont-form-recovery w-50 px-4 px-md-5 py-5 mt-5 mt-md-0 d-flex flex-column justify-content-center align-items-center"
-    >
-      <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
-        <span class="icon-logovp"></span>
+  <div id="app" class="page-recovery" align="center">
+    <div  class="cont-form-recovery" >
+       <router-link to="/" style="color:#7A7CFF;position: absolute;
+ left: 18px; font-weight:900;align-items: left;top:20px;left:20px"  >
+ <img class="image" src="../../assets/images/login/left_arrow.svg" alt="left arrow" />
+      <span> Volver al inicio</span>
+       </router-link>
+      <div class="cont-frist-icon " align="center">
+       
+         <img class="image" src="../../assets/images/login/master_isotipo_VP.svg" alt="logo" />
+       
       </div>
-      <p class="title text-center mb-3"><b>RECUPERAR CONTRASEÑA</b></p>
-      <p class="title2 text-center mb-5">Ingresa tu correo electronico corporativo</p>
-      <form @submit="validatePwd" onsubmit="return false" class="recovery-form w-100">
-        <div class="form-group mb-5 text-left">
-          <label for="inputCedula">Email</label>
-          <input
+      <h2 style="color: #425777;"><b>Recuperar contraseña</b></h2>
+      <p class="body_regular text-center mb-5" style="color: #607D8B;">Ingresa tu correo electrónico corporativo</p>
+      <form @submit="validatePwd" onsubmit="return false" class="recovery-form">
+        <div class="baseline_box"  id="baseline_boxpwdCurrent">
+            <input
             type="email"
             v-model="email"
-            class="form-control"
+            class="input-text"
             id="inputCedula"
             aria-describedby="numberHelp"
             required
             autocomplete="off"
+            placeholder="Correo electrónico"
+            @click="changeborder(true)"
+            @blur="changeborder(false)" 
           />
+           <label  class="label-helper"  for="inputCedula">Correo electrónico</label>
+                 
         </div>
-        <div v-if="!loadingOn">
-        <button
+        <div >
+        <button v-if="!loadingOn"
           type="submit"
-          class="mt-5 btn btn-block btn-darkblue-1">
-          Recuperar
+          class="btn btn_search">
+          <span class="cta" style="margin:auto;color: #FFFFFF;">Recuperar</span>
+        </button>
+        <button v-else-if="loadingOn"  role="status" class="btn btn_search">
+          <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+          <span class="sr-only">Loading...</span>
         </button>
         </div>
-        <div v-else-if="loadingOn" class="spinner-border" role="status">
-          <span class="sr-only">Loading...</span>
-        </div>
+        
       </form>
-      <router-link to="/">
-        <button
-            type="button"
-            class="mt-5 btn btn-block btn-darkblue-1">
-            Volver
-          </button>
-      </router-link>
+      
       <small v-show="error.flag" class="alert-danger">{{ error.message }}</small>
     </div>
     <div>
       <b-modal 
         ref="my-modal" 
-        hide-footer 
+       
         centered 
-        title="Atención al mensaje:"
+        id="modal-1" class="mymodal"
+        title=""
         no-close-on-backdrop
+        hide-footer="false"
         @hidden="hideModal">
-        <div class="d-block text-center">
-          <h3>{{this.msjModal}}</h3>
-        </div>
-        <b-button class="mt-3" variant="outline-danger"
-          block 
-          @click="hideModal">
-            Cerrar
-        </b-button>
+        <div style="margin-top:15%;">
+       <h3 class=" mb-12 title-card" style="color: #263238;">{{this.msjModal}}</h3>
+         </div>
+       
+        <button 
+                type="button" 
+                class="button-primary btn_return" @click="hideModal">
+                <span class="cta">Volver</span>
+        </button>
       </b-modal>
     </div>
   </div>
@@ -93,7 +101,13 @@ export default {
     ...mapActions("modCore", [
       "actEmailRecovery",
     ]),
-
+  changeborder(change){
+      if(change){
+        document.getElementById("baseline_boxpwdCurrent").style.borderColor = "#5D5FEF";
+      }else{
+        document.getElementById("baseline_boxpwdCurrent").style.borderColor = "#78909C";
+      } 
+    },
     async validatePwd() {
 
       let data = {
@@ -131,13 +145,35 @@ export default {
 
 <style lang="scss">
 .page-recovery {
+  width: 100%;
+  height: auto;
+  background: url("../../assets/images/login/3_login.svg") ;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
   .cont-frist-icon {
     font-size: 80px;
     color: #ffffff;
   }
   .cont-form-recovery {
-    background-color: #1c6776;
-    border-radius: 25px;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 28px;
+
+      position: absolute;
+      width: 621px;
+      left: calc(50% - 621px/2 + 0.5px);
+      top: 20.56%;
+      bottom: 20.56%;
+
+      background: #ffffff;
+
+
+      box-shadow: inset 0px -1px 0px #CFD8DC;
+      border-radius: 24px;
 
     .title {
       color: #ffffff;
@@ -166,23 +202,31 @@ export default {
           font-size: 12px;
         }
 
-        input[type="number"],
-        input[type="password"] {
-          height: 36px;
-          border: 0;
-          border-radius: 4px;
-          outline: 0;
-          font-size: 14px;
+        
+   /*     input[type="email"] {
+         position: static;
+width: 375px;
+height: 44px;
+left: calc(50% - 375px/2);
+top: calc(50% - 52px/2);
+font-size: 16px;
+line-height: 28px;
+color: #78909C;
+
+background: #FFFFFF;
+border: 1px solid #B0BEC5;
+box-sizing: border-box;
+border-radius: 8px;
 
           &:focus {
             outline: 0;
           }
 
           &::placeholder {
-            color: #bbbbbb;
-            font-style: italic;
+            color: #78909C;
+            //font-style: italic;
           }
-        }
+        }*/
       }
     }
 
@@ -192,8 +236,109 @@ export default {
     }
 
     @media (min-width: 768px) {
-      min-height: 100%;
+    /* min-height: 100%;*/
     }
+
+  .btn_search{
+    display: flex;
+flex-direction: row;
+align-items: flex-start;
+/*padding-top: 6px;
+padding-left: 22px;*/
+position: static;
+width: 126px;
+height: 40px;
+left: calc(50% - 153px/2 - 206px);
+top: calc(50% - 40px/2 + 220px);
+/* CTA/03 */
+background: #5D5FEF;
+border-radius: 8px;
+/* Inside auto layout */
+
+margin: 30px 0px;
   }
+.btn_search:hover{
+  background: #7A7CFF;
+}
+  }
+}
+.btn_return{
+position: absolute;
+bottom: 16px;
+left: 25%;
+margin: auto;
+width: 189px;
+}
+
+
+.baseline_box{
+position: relative;
+margin-top: 16px;
+margin-bottom: 16px;
+background: #FFFFFF;
+border: 1px solid #ECEFF1;
+box-sizing: border-box;
+border-radius: 8px;
+label{
+  position:absolute;
+  left:4px;
+  top:-8px;
+  line-height:1;
+  font-weight:bold;
+  //display:none;
+
+font-family: Ubuntu;
+font-style: normal;
+font-weight: normal;
+font-size: 12px;
+line-height: 16px;
+color: #CFD8DC;
+background: #ffffff;
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px 4px;
+padding: 0px 4px;
+}
+
+input{
+position: static;
+width: 412px;
+height: 28px;
+left: calc(50% - 412px/2);
+top: calc(50% - 28px/2);
+background: #ffffff;
+/* body regular */
+font-family: Ubuntu;
+font-style: normal;
+font-weight: normal;
+font-size: 16px;
+line-height: 28px;
+
+/* content/03 */
+color: #78909C;
+/* Inside auto layout */
+align-self: stretch;
+flex-grow: 1;
+margin: 8px;
+border:0;
+ &:focus, &:active {
+            outline: 0;
+            border:0;
+            appearance: none;
+            -moz-appearance: none;
+            -webkit-appearance: none;
+           box-shadow: none;
+          }
+}
+
+.input-text:valid + .label-helper {
+  color: #78909C;
+  opacity: 1;
+  }
+.input-text:focus  + .label-helper ,.input-text:active + .label-helper{
+   color: #5D5FEF;
+  opacity: 1;
+}
 }
 </style>

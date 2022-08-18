@@ -202,7 +202,7 @@ export default {
     .input-vp2, button{
         padding: 10px 10px;
         font-size: 15px;
-        height: 50px;
+        height: 40px;
         border-radius: 10px;
 
     }

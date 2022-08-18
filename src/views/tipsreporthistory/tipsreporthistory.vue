@@ -6,96 +6,117 @@
       <HeadingUser />
       <div class="page-request py-3">
         <div class="content-loader" v-if="loadingH">
-          <div id="loader"></div>
+          <!--div id="loader"></div-->
+            <div id="loader2"></div>
+          <div class="cssload-dots">
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+</div>
         </div>
         <div class="container">
           <div class="row">
             <div class="col-md-3">
-              <p class="title-4 mb-4 ml-4">
-                <b>Historial de reportes</b>   
-              </p>
+              
+                <h2 style="color:#263238;">Historial de reportes</h2>   
+              
             </div>
-            <div class="col-md-3">
-                <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
+            <div class="filtros-open">
+              <b-button pill class="text-center button-danger pl-4" size="lg" variant="outline-danger" style="border:none; width:169px;position:relative;top:50px;left:20px;" @click="limpiar()">
+                      Quitar todos los filtros <!--span class="icon icon-bin" style="width:20%;"></span-->
+                    </b-button>
+                <button class="button-secundary" style="margin-left: auto;
+margin-bottom: 10px;
+position: realtive;
+width: 121px;
+height: 40px;
+border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                   <span class="when-opened">                            
-                    Ver filtros
-                    <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-up.svg">
+                   Filtros
+                    <img class="centerImg1 pl-0" src="@/assets/images/icons/filter.svg">
                   </span>
                   <span class="when-closed">
-                    Ocultar filtros
-                    <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-down.svg">
+                    Filtros 
+                    <img class="centerImg1 pl-0" src="@/assets/images/icons/filter.svg">
                   </span>
-                </b-button>
+                </button>
             </div>
           </div>
           <div class="row">
-            <div class="col-md-9">
-              <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
-                <b-card-body class="card bg-light mb-3 tab-filtros">
+            <div class="ml-8">
+              <b-collapse id="accordion-1" class="filtros"  accordion="my-accordion" role="tabpanel" align="left">
+                <b-card-body class="card mb-3 tab-filtros2">
                 <div class="row">
-                  <div class="col-md-3">
-                    <h5 class="td1">Rango de tiempo</h5>
-                    <b-form-datepicker locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>
-                    <b-form-datepicker locale="es" v-model="fechaFin" size="lg" class="mb-2" :min="fechaIni"></b-form-datepicker>
+                  <div class="col-md-4 ">
+                    <span class="cta" style="color: #5D5FEF;">Fecha</span>
+                    <div class="linea">
+                      <b-form-datepicker  locale="es"    v-model="fechaIni" size="lg" class="mb-2 data_picker" :max="fechaFin"></b-form-datepicker>
+                      <b-form-datepicker locale="es"   v-model="fechaFin" size="lg" class="mb-1 data_picker " :min="fechaIni"></b-form-datepicker>
+                    </div>
                   </div>
-                  <div class="col-md-3">
-                    <h5 class="td1">Estado</h5>
+                  <div class="col-md-4 ml-8">
+                     
+                    <span class="cta" style="color: #5D5FEF;">Estado</span>
+                   <div class="linea">
+                     <b-form-checkbox
+                      id="checkbox-2"
+                      v-model="estado"
+                      name="checkbox-2"
+                      value="2"
+                      @change="obtenerDatatableFilter(1)" 
+                       style="margin-top:20px;"
+                    >
+                   <img class="leftImg1" src="@/assets/images/icons/cerrado.svg">
+                    
+                    </b-form-checkbox>
                     <b-form-checkbox
                       id="checkbox-1"
                       v-model="estado"
                       name="checkbox-1"
-                      value="2"
-                      @change="getFilterEstado"
-                    >
-                    <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
-                    Cerrado
-                    </b-form-checkbox>
-                    <b-form-checkbox
-                      id="checkbox-2"
-                      v-model="estado"
-                      name="checkbox-2"
                       value="1"
-                      @change="getFilterEstado"
+                      @change="obtenerDatatableFilter(1)"
+                       style="margin-top:20px;"
                     >
-                    <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
-                    Pendiente
+                     <img class="leftImg1" src="@/assets/images/icons/pendiente.svg">
+                    
+                    
                     </b-form-checkbox>
+                   
+                   </div>
                   </div>
-                  <div class="col-md-3">
-                    <span class="span-filter">Punto de venta</span>
-                    <input
-                      type="search"
-                      aria-label="Aún no has buscado ningún punto de venta"
-                      autocomplete="off"
-                      class="input-buscar"
-                      v-model="pdv_name"
-                      placeholder="Buscar un punto de venta o nombre"
-                    />
-                  </div>
-                  <div class="col-md-3">
-                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success" @click="obtenerDatatableFilter(1)">
+                  <div class="col-md-4">
+                     <!--img class="leftImg1" src="@/assets/images/onboarding/success.svg"-->
+                     <img class="rightImg1" src="@/assets/images/onboarding/add_information.svg">
+                     <!--img class="leftImg1" src="@/assets/images/onboarding/undraw_personal_finance_tqcd 1.svg"-->
+                  
+                    <!--b-button pill class="text-center mb-4 mt-4" size="lg" variant="success" @click="obtenerDatatableFilter(1)">
                       Aplicar filtro
                     </b-button>
                     <br>
                     <b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none" @click="limpiar()">
                       Limpiar filtro <span class="icon icon-bin"></span>
-                    </b-button>
+                    </b-button-->
                   </div>
+                  
                 </div>
                 </b-card-body>
               </b-collapse>
             </div>
+
           </div>
           <div class="row">
-            <div class="col-8">
-              <div class="table-responsive">
+          <div class="card">
+            <div class="ml-4 mt-2 mb-1 mr-1" >
+           
                 <datatable
                   :columns="datatable.columns"
                   :data="datatable.rows"
                   :filter="datatable.filter"
                   :per-page="datatable.perPage"
                   :page="datatable.page"  
-                  class="table table-hover table-borderless rounded-circle"  
+                  class="table table-hover table-borderless "  
                   id="my-table"           
                 >
                   <template slot-scope="{ row, columns }">
@@ -104,7 +125,8 @@
                         <datatable-cell v-for="(column, j) in columns" 
                           :key="j" 
                           :column="column" 
-                          :row="row">
+                          :row="row"
+                           class="cell-border">
                         </datatable-cell>
                       </template>
                     </tr>
@@ -120,13 +142,14 @@
                   ></b-pagination>
                 </div>
 
-                <div class="cont-no-data" v-show="datatable.rows.length <= 0">
+                <!--div class="cont-no-data" v-show="datatable.rows.length <= 0">
                   <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
                     <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
                   </div>
-                </div>
-              </div>
+                </div-->
+              
             </div>
+          </div>
           </div>
         <!-- .row -->
         </div>
@@ -175,34 +198,34 @@ export default {
             field: "fecha",
             align: "left",
             sortable: true,
-            headerClass: "text-left",
+            headerClass: "text-left table-th",
           },
           {
             label: "PDV",
             field: "points_sale.name",
             align: "left",
             sortable: true,
-            headerClass: "text-left",
+            headerClass: "text-left table-th",
           },
           {
             label: "Código",
             field: "points_sale.code",
             align: "left",
             sortable: true,
-            headerClass: "text-left",
+            headerClass: "text-left table-th",
           },
           {
             label: "Novedades",
             field: "novedades",
             align: "left",            
-            headerClass: "text-left",
+            headerClass: "text-left table-th",
             
           },
           {
             label: "Estado de novedad",
             field: "estado_novedades",
             align: "right",            
-            headerClass: "text-right",
+            headerClass: "text-right table-th",
             component: EstadoNovedad
           }
         ],
@@ -234,6 +257,7 @@ export default {
 
   beforeMount() {
     // obtener pdv
+    this.pagina = 1;
     this.getPdv();
   },
   computed: {    
@@ -301,11 +325,12 @@ export default {
       // Obtener la cargar de la página
       //this.actGetIndex();
       // Obtener el listado de turnos
-      this.obtenerDatatable(1);
+      this.obtenerDatatable(this.pagina);
     },
 
     verRegistro(row){
       this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha+'/'+row.pro_point_sale_id})
+   
     },
 
     actualizarTabla(response){
@@ -338,17 +363,27 @@ export default {
       });
     },
 
-    getFilterEstado(a,b){
+    /*getFilterEstado(a,b){
       console.log(a,b);
-    },
+    },*/
 
   }  
 };
 </script>
 
-<style lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+<style lang="scss" scoped>
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-request {
+
+		.custom-control-input:checked ~ .custom-control-label::before {
+		content: "\02713" !important ; 
+		}
+
+	.table {
+    width: 1002px;
+    margin-bottom: 1rem;
+    color: #212529;
+}
   .table tbody tr td {
     font-size: 14px;
     color: #454545;
@@ -378,25 +413,43 @@ export default {
         }
       }
     }
-    .form-request {         
-      .button1 {
-        font-family: "Open Sans";
+    
+    .form-request {     
+    
+      /*.button1 {
+        /*-moz-backface-visibility: ;font-family: "Open Sans";
         background: #E9ECEE;
         color: #1C3A4E;
         font-weight: bold;
-        //border-radius: 50px;
         height: 32px;
         font-size: 14px;
         text-align: left !important;   
         padding-left: 5%;
         padding-right: 5%;
         outline: none;
-        border: none;
+        border: none; Auto layout 
+
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 0px;
+
+position: static;
+width: 121px;
+height: 40px;
+left: 881px;
+top: 0px;
+
+
+
+background: #FFFFFF;
+border-radius: 20px;
+
         &:hover {
           background: darken(#cddce6, 5);
           border: none;
         }
-      }
+      }*/
       
       .button2 {
         background: #8d9092;
@@ -658,6 +711,11 @@ export default {
   .card-header{
     background-color: none !important;
   }
+  .card{
+    background-color: none !important;
+    border-color: none !important;
+    border:0px !important;
+  }
 
   .cont-search {
       label {
@@ -699,12 +757,12 @@ export default {
       text-decoration: none;
       color: inherit;
     }
-    .button1 {
+   /* .button1 {
       font-family: "Open Sans";
       background: #E9ECEE;
       color: #1C3A4E;
       font-weight: bold;
-      //border-radius: 50px;
+      
       height: 32px;
       font-size: 14px;
       text-align: left !important;   
@@ -716,7 +774,31 @@ export default {
         background: darken(#cddce6, 5);
         border: none;
       }
-    }
+    }*/
+    
+.button1 {
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 7px 10px;
+margin-left: auto;
+margin-bottom: 10px;
+position: realtive;
+width: 121px;
+height: 40px;
+
+/* Neutral / White */
+
+background: #FFFFFF;
+/* Primary / 3 */
+//color: #269887;
+//border: 2px solid #269887;
+box-sizing: border-box;
+border-radius: 100px;
+
+
+      }
+
     .div1 {
       border: 0px solid black;
       margin-top: 0px;
@@ -799,13 +881,17 @@ export default {
     .centerImg1 {
       width: 16px;
       height: 16px;
-      top: 100%; 
+      top: 100%;
+      margin-top: 2px; 
+      margin-right: 10px;
       float: right;
     }
     .leftImg1 {
-      width: 16px;
-      height: 16px;
+      //width: 16px;
+      //height: 16px;
       vertical-align: middle;
+     // margin-top: 24px;
+      margin-left:50px;
     }
     /* Center the loader */
     #loader {
@@ -881,8 +967,8 @@ export default {
     border-radius: 8px;
   }
 
-  table {
-    //border-collapse: collapse;
+ /* table {
+    
     border-radius: 8px !important;
   }
 
@@ -890,7 +976,7 @@ export default {
       flex-direction: column;
       align-items: flex-start;
       padding: 0px;
-      /* Alert / Info Bg */
+
       background: #EEF2FA;
       flex: none;
       order: 0;
@@ -898,24 +984,24 @@ export default {
       flex-grow: 0;
       margin: 0px 0px;
 
-      /* Body Tablas - Párrafo mediano */
+    
       font-family: Open Sans;
       font-style: normal;
       font-weight: normal;
       font-size: 14px;
       line-height: 19px;
-      /* Neutral / Black */
+
       color: #000000;
   }
 
   tbody > tr{
-    /* Body Tablas - Párrafo mediano */
+   
     font-family: Open Sans;
     font-style: normal;
     font-weight: normal;
     font-size: 14px;
     line-height: 19px;
-    /* Neutral / Gray 1 */
+
     color: #454545;
   }
 
@@ -924,6 +1010,108 @@ export default {
     box-sizing: border-box;
     border-radius: 2px;
     background: #269887;
-  }
+  }*/
 }
+
+.filtros-open{
+
+width: 1002px;
+
+}
+
+.filtros {
+
+display: flex;     
+width: 1002px;
+height: 216px;
+margin-left: 15px;
+margin-bottom: 24px;
+
+flex-direction: column;
+
+/* content/00 */
+
+background: #FFFFFF;
+/* Bottom */
+
+box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+border-radius: 12px;
+}
+.linea{
+    padding: 15px 5px;
+    margin-top: 10px;
+    border-top: 1px solid #CFD8DC;
+    -o-border-image: linear-gradient(to right, rgba(66, 87, 119, 0) 5%, #CFD8DC 5%, #CFD8DC 95%, rgba(66, 87, 119, 0) 95%);
+    border-image: linear-gradient(to right, rgba(66, 87, 119, 0) 5%, #CFD8DC 5%, #CFD8DC 95%, rgba(66, 87, 119, 0) 95%);
+    border-image-slice: 1;
+}
+.data_picker{
+
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 8px !important;
+
+position: relative;
+height: 44px  !important;
+left: 0px;
+right: 0px;
+//top: 8px;
+
+/* content/00 */
+
+background: #FFFFFF !important;
+/* content/03 */
+
+border: 1px solid #B0BEC5 !important;
+box-sizing: border-box !important;
+border-radius: 8px !important;
+margin-bottom: 16px !important;
+margin-top: 16px !important;
+float: right;
+button{
+      position: absolute;
+    right: inherit;
+}
+}
+input[type=checkbox] + label {
+   margin-left: 0px !important; 
+   margin-top:20px !important;
+}
+.rightImg1{
+  position: absolute;
+  right: 0;
+  top: -12px;
+  border-radius: 16px;
+  height: 216px;
+}
+
+.table-th {
+  height: 53px !important;
+  vertical-align: middle !important;
+}
+.table > tbody > tr > td {
+  //border: none !important;
+  border-right: #CFD8DC solid 1px;
+  border-spacing: 1 !important;
+}
+
+/* remove border from first tbody row... */
+.table > tbody > tr:first-child > td,
+.table > tbody > tr:first-child > th {
+  border-top: none;
+  height: 53px !important;
+      vertical-align: middle !important;
+}
+
+	
+
+</style>
+<style>
+#checkbox-1:checked ~ .custom-control-label::before {
+		content: "\02713" !important ; 
+		}
+#checkbox-2:checked ~ .custom-control-label::before {
+		content: "\02713" !important ; 
+		}
 </style>

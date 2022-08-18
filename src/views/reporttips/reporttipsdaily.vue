@@ -1,11 +1,19 @@
-,<template>
+<template>
   <div id="page-tips-pint-sale" class="d-flex">
     <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
-          <div id="loader"></div>
+          <!--div id="loader"></div-->
+            <div id="loader2"></div>
+          <div class="cssload-dots">
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+</div>
         </div>
         <div class="container">
           <div class="row">
@@ -22,7 +30,7 @@
                 </b>
               </h2>
             </div>
-            <div class="col-md-8 mb-4 mt-4">
+            <div class="col-md-8 mb-4 pl-4">
               <div class="row">
                 <div class="col-md-6">
                   <b-form-select
@@ -91,7 +99,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-4 mt-4">
+            <div class="col-4 " style="margin-top:65px;">
               <ProfitsMonth />
             </div>
           </div>
@@ -455,6 +463,10 @@ export default {
       });
     },
 
+    /*selectRow(row){
+      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date+'/'+row.pro_point_sale_id})
+    },*/
+
     getFilterDp(page = 1) {
       if (this.filter !== "") {
         //
@@ -508,7 +520,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans&display=swap");
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-pint-sale {
   .table tbody tr td {
     font-size: 10px;
@@ -1182,4 +1194,6 @@ export default {
     }
   }
 }
+
+
 </style>

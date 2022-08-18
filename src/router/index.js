@@ -2,6 +2,12 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 
 /**
+ * ExamplesCss
+ */
+ import ExamplesCss from '../views/ExamplesCss/ExamplesCss.vue'
+
+
+/**
  * Login
  */
 import HomeLogin from '../views/login/HomeLogin.vue'
@@ -179,6 +185,15 @@ import Test from '../views/test.vue'
 Vue.use(VueRouter)
 
 const routes = [
+   /**
+   * ExamplesCss
+   */
+  {
+    path: '/ExamplesCss',
+    name: 'ExamplesCss',
+    component: ExamplesCss
+  },
+
   /**
    * Login
    */
@@ -511,7 +526,6 @@ const routes = [
     name: 'pointsale',
     component: tipspointsale
   },
-
   /**
   * Novedades de Nomina
   */
