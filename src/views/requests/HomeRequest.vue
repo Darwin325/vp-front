@@ -140,20 +140,54 @@
                                 </select>
                               </div-->
                             </div>
-                            <div class="row">
+                            <!-- Solicitud de tiquete -->
+                            <div class="row pt-4">
                               <div class="col-4">
-                                <p class="p1">Fecha Permiso:</p>
+                                <p class="p1">Solicitud de tiquetes:</p>
                               </div>
-                              <div class="col-4">
-                                <p class="p1">Inicio</p>
+                              <div v-if="availabilityTkts === false" class="col-8 text-center">
+                                <b-alert show variant="danger">
+                                  Tu sindicato ha consumido la totalidad de los tiquetes acordados,
+                                  si tienes alguna duda contacta a relaciones laborales.
+                                </b-alert>
                               </div>
-                              <div v-show="!unDiaPermiso" class="col-4">
-                                <p class="p1">Fin</p>
+                              <div v-else class="col-4 custom-control custom-switch">
+                                <p class="p1">
+                                  No <label class="switch">
+                                  <input type="checkbox" v-model="ticket" :disabled="getterSetting.load">
+                                  <span class="slider round"></span>
+                                </label> Si
+                                </p>
                               </div>
-                              <div v-show="unDiaPermiso && societyHour === true" class="col-4">
-                                <p class="p1">Hora inicio:</p>
+                              <div v-show="this.ticket" class="col-4">
+                                <p class="p1">
+                                  <b-form-radio v-model="type" name="some-radios" value="Nacional" v-on:change="cleanCity" :disabled="getterSetting.load">
+                                    Nacional
+                                  </b-form-radio>
+                                  <b-form-radio v-model="type" name="some-radios" value="Internacional" v-on:change="cleanCity" :disabled="getterSetting.load">
+                                    Internacional
+                                  </b-form-radio>
+                                </p>
                               </div>
                             </div>
+                            <!-- end -->
+
+                            <!-- alertas informativas -->
+                            <div class="row pt-2 pb-2 ml-1 mr-1" v-if="getterSetting.load === false">
+
+                              <toaster-informative
+                                  :type="'warning'"
+                                  :hide-circle-to-icon="true"
+                                  :message="message_of_toaster"
+                                  :show="error_solicited_sindical"
+                              />
+                              <toaster-informative
+                                  :message="message_of_toaster"
+                                  :show="error_solicited_sindical === false"
+                              />
+                            </div>
+                            <!-- fin -->
+
                             <div class="row">
                               <div class="col-4 ml-0 mb-md-2">
                                 <label>
@@ -217,51 +251,25 @@
                                        required>
                               </div>
                             </div>
-                            <div class="row pt-4">
+
+                            <!-- fecha de la solicitud -->
+                            <div class="row">
                               <div class="col-4">
-                                <p class="p1">Solicitud de tiquetes:</p>
+                                <p class="p1">Fecha Permiso:</p>
                               </div>
-                              <div v-if="availabilityTkts === false" class="col-8 text-center">
-                                <b-alert show variant="danger">
-                                  Tu sindicato ha consumido la totalidad de los tiquetes acordados,
-                                  si tienes alguna duda contacta a relaciones laborales.
-                                </b-alert>
+                              <div class="col-4">
+                                <p class="p1">Inicio</p>
                               </div>
-                              <div v-else class="col-4 custom-control custom-switch">
-                                <p class="p1">
-                                  No <label class="switch">
-                                  <input type="checkbox" v-model="ticket" :disabled="getterSetting.load">
-                                  <span class="slider round"></span>
-                                </label> Si
-                                </p>
+                              <div v-show="!unDiaPermiso" class="col-4">
+                                <p class="p1">Fin</p>
                               </div>
-                              <div v-show="this.ticket" class="col-4">
-                                <p class="p1">
-                                  <b-form-radio v-model="type" name="some-radios" value="Nacional" v-on:change="cleanCity" :disabled="getterSetting.load">
-                                    Nacional
-                                  </b-form-radio>
-                                  <b-form-radio v-model="type" name="some-radios" value="Internacional" v-on:change="cleanCity" :disabled="getterSetting.load">
-                                    Internacional
-                                  </b-form-radio>
-                                </p>
+                              <div v-show="unDiaPermiso && societyHour === true" class="col-4">
+                                <p class="p1">Hora inicio:</p>
                               </div>
                             </div>
+                            <!-- end -->
 
-                            <!-- alertas informativas -->
-                            <div class="row pt-2 pb-2 ml-1 mr-1" v-if="getterSetting.load === false">
 
-                              <toaster-informative
-                                  :type="'warning'"
-                                  :hide-circle-to-icon="true"
-                                  :message="message_of_toaster"
-                                  :show="error_solicited_sindical"
-                              />
-                              <toaster-informative
-                                  :message="message_of_toaster"
-                                  :show="error_solicited_sindical === false"
-                              />
-                            </div>
-                            <!-- fin -->
                             <!-- Si existe el tiquete -->
                             <div v-if="this.ticket && getterSetting.load === false" class="row pt-4">
                               <div class="col-4">
