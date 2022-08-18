@@ -612,6 +612,7 @@
                   class="display-1"
                   style="margin: auto; width: auto; margin-bottom: 15px"
                 >
+                
                   <span v-bind:class="modal_class"></span>
                 </h1>
               </div>
