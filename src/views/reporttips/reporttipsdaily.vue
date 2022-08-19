@@ -6,14 +6,14 @@
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
           <!--div id="loader"></div-->
-            <div id="loader2"></div>
+          <div id="loader2"></div>
           <div class="cssload-dots">
-	<div class="cssload-dot"></div>
-	<div class="cssload-dot"></div>
-	<div class="cssload-dot"></div>
-	<div class="cssload-dot"></div>
-	<div class="cssload-dot"></div>
-</div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
         </div>
         <div class="container">
           <div class="row">
@@ -99,7 +99,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-4 " style="margin-top:65px;">
+            <div class="col-4" style="margin-top: 65px">
               <ProfitsMonth />
             </div>
           </div>
@@ -133,7 +133,7 @@ export default {
     return {
       pdvs: null,
       pdvSelected: this.$route.params.id,
-      lineDealSelected: this.$route.params.linedeal,      
+      lineDealSelected: this.$route.params.linedeal,
       selectedMonth: "",
       monthLabels: [
         "Ene",
@@ -184,7 +184,7 @@ export default {
       datatableDP: {
         total: 18,
         filter: "",
-        perPage: 9,
+        perPage: 10,
         last_page: 2,
         page: 1,
         columns: [
@@ -1194,6 +1194,4 @@ export default {
     }
   }
 }
-
-
 </style>
