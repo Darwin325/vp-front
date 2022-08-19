@@ -576,9 +576,9 @@ export default {
     });
 
     // obtener el historial
-    this.actGetHistorial(this.id).then((/*res*/) =>{
-      //console.log(res);
-    })
+    this.actGetHistorial(this.id)/*.then((res) =>{
+      console.log(res);
+    })*/
     .catch((response) => {
       this.error.flag = true;
       this.error.class = "is-invalid";
