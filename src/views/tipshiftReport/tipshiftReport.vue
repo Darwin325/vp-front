@@ -911,8 +911,6 @@ export default {
             align: "left",
             headerClass: "text-left",
             representedAs: function (row) {
-              //row = row.pro_collaborators_point_sale;
-              console.log(row);
               if (row.type_contract_id == undefined) {
                 return "";
               } else {
@@ -1023,8 +1021,6 @@ export default {
           this.actPushTableNovedades(a);
         }
       }
-
-      console.log(a);
     },
 
     colaboradorSeleccionadoRotativo: function (a) {
@@ -1196,7 +1192,6 @@ export default {
       bodega = this.bodegas.find((bodega) => bodega.id == e);
       this.nombreBodega = bodega != null ? bodega.name : "";
       if (this.bodegaSelected != null) {
-        console.log("obtenerData");
         this.obtenerData();
       }
     },
@@ -1275,7 +1270,6 @@ export default {
         .then((response) => {
           this.error.flag = false;
           this.response = response;
-          console.log("actUpdateTurnosNovedades");
           if (!response.error) {
             this.modal_title = "¡Tu reporte se ha realizado exitosamente!";
             this.modal_msg =
