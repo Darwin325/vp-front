@@ -246,8 +246,6 @@
                         class="ml-4"
                         width="900px"
                         placeholder="Descripción de la novedad"
-                        @click="changeborder1(true)"
-                        @blur="changeborder1(false)"
                       ></textarea>
                       <label
                         v-bind:class="
@@ -288,8 +286,6 @@
                         class="ml-4"
                         width="900px"
                         placeholder="Descripción de la novedad"
-                        @click="changeborder1(true)"
-                        @blur="changeborder1(false)"
                       ></textarea>
                       <label
                         v-bind:class="

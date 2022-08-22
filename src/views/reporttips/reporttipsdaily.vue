@@ -240,16 +240,10 @@ export default {
 
     selectedMonth: function () {
       this.getFilterDp();
-    },
-
-    pdvSelected: function (a) {
-      if (a != this.pdvSelected) {
-        this.$router.push({ path: "/reporttipsdaily/" + a });
-      }
 
       // setear config component
       let configTips = {
-        id: a,
+        id: this.pdvSelected,
         name: "Punto de venta ",
         title: "Ganancias del mes",
         general: " ", // o fecha,
@@ -260,26 +254,46 @@ export default {
       // Obtener propinas por punto de venta
       let data = {
         data: {
-          pro_point_sale_id: a,
+          pro_point_sale_id: this.pdvSelected,
+          monthYear: this.selectedMonth
+            ? this.selectedMonth.format("YYYY-MM-DD")
+            : null,
         },
         func: "getTipsPointSale",
       };
       this.actGetPropinasGeneral(data);
-      // Obtener listado datatable
-      let datalist = {
-        data: {
-          pro_zone_id:
-            this.$route.params.zona == undefined
-              ? this.selected
-              : this.$route.params.zona,
-          page: this.datatableDP.page,
-        },
-        pro_point_sale_id: this.pro_line_deal_id,
-      };
-      this.actGetPuntosVentaDaily(datalist).then(() => {
-        this.datatableDP.rows = this.listpointsales.data.data;
-      });
+    },
+
+    pdvSelected: function (a) {
+      if (a != this.$route.params.id) {
+        this.$router.push({
+          path: "/reporttipsdaily/" + a + "/" + this.$route.params.linedeal,
+        });
+      }
+
       this.getFilterDp();
+
+      // setear config component
+      let configTips = {
+        id: this.pdvSelected,
+        name: "Punto de venta ",
+        title: "Ganancias del mes",
+        general: " ", // o fecha,
+        nameTitle: null,
+      };
+      this.actSetComponentePropinas(configTips);
+
+      // Obtener propinas por punto de venta
+      let data = {
+        data: {
+          pro_point_sale_id: this.pdvSelected,
+          monthYear: this.selectedMonth
+            ? this.selectedMonth.format("YYYY-MM-DD")
+            : null,
+        },
+        func: "getTipsPointSale",
+      };
+      this.actGetPropinasGeneral(data);
     },
   },
 
@@ -342,6 +356,9 @@ export default {
     let data = {
       data: {
         pro_point_sale_id: this.id,
+        monthYear: this.selectedMonth
+          ? this.selectedMonth.format("YYYY-MM-DD")
+          : null,
       },
       func: "getTipsPointSale",
     };
@@ -412,7 +429,7 @@ export default {
         let configTips = {
           id: row.id,
           name: " Linea de negocio ",
-          title: "Ganancias del mes",
+          title: "Ganancias del día",
           general: " ", // o fecha
         };
         this.actSetComponentePropinas(configTips);
@@ -462,10 +479,6 @@ export default {
           this.$route.params.id,
       });
     },
-
-    /*selectRow(row){
-      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.date+'/'+row.pro_point_sale_id})
-    },*/
 
     getFilterDp(page = 1) {
       if (this.filter !== "") {
