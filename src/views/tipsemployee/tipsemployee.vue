@@ -50,7 +50,44 @@
                   </b-row>
                   <b-row class="mb-4 p-0">
                     <b-col class="mb-0 p-0">
+<div class="content-toggle">
+                <div class="toggle-search">
+
+          <button
+                        type="button"
+                        name="btnSemAct"
+                        class="btn_optionlogin"
+                        @click="activeBtnSA"
+                        :class="{ bn_active: activeBtn === 'Semana actual' }"
+                      >
+
+                      <span class="cta ml-0" > Semana selec.</span>  
+                     
+               </button>         
+  
                       <button
+                        type="button"
+                        name="btnmesactual"
+                        class="btn_optionlogin"
+                        @click="activeBtnMA" 
+                        :class="{ bn_active: activeBtn === 'Mes actual' }"
+                      >
+                        <span class="cta" >  Mes de {{this.mes_abr}}</span>  
+                      </button>
+  
+                      <button
+                        type="button"
+                        name="btnyearactual"
+                        class="btn_optionlogin"
+                        @click="activeBtnYA" 
+                        :class="{ bn_active: activeBtn === 'Year actual' }"
+                      >
+                        <span class="cta" >  Año {{this.year}}</span>  
+                      </button>
+        </div>
+          </div>
+
+                      <!--button
                         width="132px"
                         name="btnSemAct"
                         class="ml-0 p-3 bn_fecha"
@@ -76,7 +113,7 @@
                         :class="{ bn_active: activeBtn === 'Year actual' }"
                       >
                         Año {{this.year}}
-                      </button>
+                      </button-->
                     </b-col>
                   </b-row>
                   <b-row
@@ -220,7 +257,6 @@
                   <b-col class="p-3"
                     ><label
                       style="
-                        font-family: Open Sans;
                         font-size: 16px;
                         font-weight: bold;
                       "
@@ -281,7 +317,7 @@
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
                       class="img_dia_ausente"
-                      src="../../assets/images/tipsemployee/dia_ausente.jpg"
+                      src="../../assets/images/tipsemployee/dia_ausente.svg"
                   /></b-col>
                 </b-row>
                 <b-row class="mb-7">
@@ -300,7 +336,7 @@
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
                       class="img_dia_ausente"
-                      src="../../assets/images/tipsemployee/dia_sin_reporte.jpg"
+                      src="../../assets/images/tipsemployee/dia_sin_reporte.svg"
                   /></b-col>
                 </b-row>
                 <b-row class="mb-7">
@@ -1103,6 +1139,105 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
 </script>
 
 <style lang="scss" scoped>
+
+
+ .content-toggle{
+      /* _tab variants / horizontal */
+
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+
+border:none;
+box-sizing: border-box;
+
+
+position: static;
+width: 376px;
+height: 56px;
+left: 28px;
+top: 228px;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 30px 0px;
+
+
+.Novedades{
+/* Auto layout */
+
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 2px;
+
+position: static;
+width: 16px;
+height: 16px;
+left: 128px;
+top: 12px;
+
+/* highlight/info/medium */
+
+background: #0075FF;
+border-radius: 100px;
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 10px;
+line-height: 11px;
+/* identical to box height */
+
+display: flex;
+align-items: center;
+text-align: center;
+color: #FFFFFF;
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 0px 8px;
+}    
+.toggle-search{
+        /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 8px;
+
+position: static;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* CTA/00 */
+
+background: #ECECFF;
+/* CTA/01 */
+
+border: 1px solid #C9CAFF;
+box-sizing: border-box;
+border-radius: 48px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px 0px;
+    }
+    }
 .btn-reporte {
   color: white;
   background-color: transparent;
@@ -1401,12 +1536,12 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
 .bn_fecha:visited,
 .bn_fecha:link,
 .bn_fecha:focus,
-.bn_active {
+/*.bn_active {
   background-color: rgba(38, 152, 135, 0.14) !important;
   border-radius: 100px;
   border: 2px solid #269887;
   color: #269887;
-}
+}*/
 .img_dia_ausente {
   margin-left: auto;
   margin-right: auto;
