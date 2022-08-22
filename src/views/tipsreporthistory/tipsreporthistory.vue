@@ -891,7 +891,7 @@ border-radius: 100px;
       //height: 16px;
       vertical-align: middle;
      // margin-top: 24px;
-      margin-left:50px;
+    //  margin-left:50px;
     }
     /* Center the loader */
     #loader {

@@ -100,7 +100,7 @@
                           <b-progress
                             :value="setdatas[i-1].percentage"
                             :max="max"
-                            variant="success"
+                            variant="primary"
                           ></b-progress
                         ></b-col>
                         <b-col class="md-2 ml-0 pr-4 text-right" 
@@ -111,11 +111,12 @@
                   </b-row>
                   
                   <b-row
-                    class="mb-0 p-0 spinner-border"
+                    class="mb-0 p-0 "
                     v-else-if="loading"   role="status"
                   >
-                    <b-col class="md-12 ml-5 p-0"> 
-                      <span class="sr-only">Loading...</span>
+                    <b-col class=" p-0"> 
+                       <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+                <span class="sr-only">Loading...</span>
                     </b-col>
                 </b-row>
 
@@ -212,14 +213,10 @@
                   "
                 >
                   <b-col md="0" class="p-3"
-                    ><img
-                      style="
-                        position: static;
-                        background: #edf9f0;
-                        border-radius: 20px;
-                      "
-                      src="../../assets/images/icons/attach_money_24px.png"
-                  /></b-col>
+                    >    <img
+                style="margin: auto"
+                src="../../assets/images/icons/icon-money.svg"
+              /> </b-col>
                   <b-col class="p-3"
                     ><label
                       style="
@@ -228,7 +225,9 @@
                         font-weight: bold;
                       "
                       >Reporte de propinas de {{this.mes}}</label
-                    ></b-col
+                    >
+                   
+                    </b-col
                   >
                 </b-row>
 
@@ -241,13 +240,17 @@
                 >
                   <b-col md="9" class="ml-md-auto p-3"
                     ><label class="info_ava_pro"
-                      >Tienes {{this.days_worked}} 
-                        días reportados y tu consolidado es: </label
+                      >Tienes <b>{{this.days_worked}} 
+                        días</b> reportados y tu consolidado es: </label
                     ></b-col
                   >
                   <b-col md="3" class="ml-md-auto p-3 text-right">
-                    <label v-if="!loading" class="info-card__text ">$ {{this.close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label>
-                    <label v-else-if="loading"  role="status" class="spinner-border "></label>
+                      
+                    <label v-if="!loading" class="Cta" style="color: #5d5fef">
+                    
+                    $ {{this.close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label>
+                    <label v-else-if="loading"  role="status" >   <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+            </label>
                     </b-col
                   >
                 </b-row>
@@ -394,7 +397,7 @@
                       ></b-col
                     >
                     <b-col md="2" class="ml-md-auto p-3 text-right"
-                      ><label class="info-card__text">${{this.setdataTurns.propina_diaria_pdv.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
+                      ><label class="Cta" style="color: #5d5fef">${{this.setdataTurns.propina_diaria_pdv.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
                     >
                   </b-row>
 
@@ -431,8 +434,9 @@
                 </b-container>
               </b-container>
               
-              <b-container class="mb-0 p-0 spinner-border" 
-                      v-else-if="loading"  role="status"></b-container>
+              <b-container class="mb-0 p-0 " 
+                      v-else-if="loading"  role="status">    <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+            </b-container>
               <b-container
                 fluid
                 class="text-left shadow mb-3"
@@ -814,12 +818,12 @@ export default {
         {
 
           highlight: {
-            color: "teal",
+            color: "gray",
             fillMode: "solid",
           },
           dates: this.fecha_calendario,
         },
-        { dot: "teal", dates: new Date() },
+        { dot: "gray", dates: new Date() },
       ];
     });
   },
@@ -948,12 +952,12 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
         this.attributes = [
           {
             highlight: {
-              color: "teal",
+              color: "gray",
               fillMode: "solid",
             },
             dates: this.fecha_calendario,
           },
-          { dot: "teal", dates: this.fecha.replace("-", "/") },
+          { dot: "gray", dates: this.fecha.replace("-", "/") },
         ];
         //}
       });
@@ -1349,7 +1353,8 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
 }
 
 .info-card {
-  background-color: #edf9f0;
+  //background-color: #edf9f0;
+  background: #ECECFF;
   //border-radius: 8px;
 }
 

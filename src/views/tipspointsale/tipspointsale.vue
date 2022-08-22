@@ -46,7 +46,7 @@ height: 40px;
 border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
                   <span class="when-opened" style="with:90%;">                            
                    Filtros
-                    <img class="centerImg1 pl-0" src="@/assets/images/icons/filter.svg">
+                    <img class="centerImg1 pl-0 mr-2 mt-1" src="@/assets/images/icons/filter.svg">
                   </span>
                   <span class="when-closed">
                     Filtros 
@@ -58,43 +58,51 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
           </div>
           <div class="row">
             <div class="ml-8" style="width: -webkit-fill-available;">
-              <b-collapse id="accordion-1" accordion="my-accordion" role="tabpanel" align="left">
+              <b-collapse id="accordion-1" class="filtros" accordion="my-accordion" role="tabpanel" align="left">
                 <b-card-body class="card mb-3 tab-filtros2">
                   <div class="row">
                      <div class="col-md-4 ">
                     <span class="cta" style="color: #5D5FEF;">Escenario</span>
                     <div class="linea">
                           <b-form-group>
-                            <b-form-checkbox-group id="check-scenario" name="flavour-2">
-                              <b-form-checkbox v-for="scenario in pointSaleIndex.scenarios" v-model="escenario"
-                                :key="scenario.id" :value="scenario.id" name="checkScenarios"
-                                 @change="obtenerDatatableFilter(1)" >
-                               
-                              </b-form-checkbox>
-                            </b-form-checkbox-group>
-                          </b-form-group>
+                          <b-form-checkbox-group
+                            id="check-scenario"
+                            name="flavour-2"
+                          >
+                            <b-form-checkbox 
+                              v-for="scenario in pointSaleIndex.scenarios" 
+                              v-model="escenario"
+                              :key="scenario.id"                           
+                              :value="scenario.id"
+                              name="checkScenarios"
+                              >
+                                {{ scenario.name }}
+                            </b-form-checkbox>
+                          </b-form-checkbox-group>
+                        </b-form-group>
                        
                       </div>
                     </div>
                     <div class="col-md-4">
                       <span class="cta" style="color: #5D5FEF;">Punto de venta</span>
-                      <div class="linea"><b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected"
-                        :options="pointSaleIndex.points_sale" value-field="id" text-field="name">
-                        <template #first>
-                          <b-form-select-option :value="null" selected>- Punto de venta -</b-form-select-option>
-                        </template>
-                      </b-form-select></div>
+                      <div class="linea"> <b-form-select class="form-control mt-4 mb-4" v-model="bodegaSelected" :options="pointSaleIndex.points_sale" value-field="id" text-field="name">
+                      <template #first>
+                        <b-form-select-option :value="null" selected>- Punto de venta -</b-form-select-option>
+                      </template>
+                    </b-form-select></div>
                       
                     </div>
                     <div class="col-md-4">
-                      <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success"
+                        <img class="rightImg1" src="@/assets/images/onboarding/add_information.svg">
+                   
+                      <!--b-button pill class="text-center mb-4 mt-4" size="lg" variant="success"
                         @click="obtenerDatatableFilter(1)">
                         Aplicar filtro
                       </b-button>
                       <br>
                       <b-button pill class="text-center" size="lg" variant="outline-danger" @click="limpiar()">
                         Limpiar filtro <span class="icon icon-bin"></span>
-                      </b-button>
+                      </b-button-->
                     </div>
                   </div>
                 </b-card-body>
@@ -146,7 +154,7 @@ border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
             <div class="row">
               <div class="col-md-12">
                 <b-form-checkbox id="checkboxM-1" v-model="escenarioM" name="checkboxM-1" value="1">
-                  <label style="margin-left:50px;">Escenario 1</label>
+                Escenario 1
                 </b-form-checkbox>
               </div>
               <div class="col-md-12">
@@ -512,8 +520,44 @@ export default {
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 
 
+
 .page-tips-pint-sale {
 
+
+  input[type="checkbox"]:checked+label:before {
+    content: "\02713" !important ;
+    color: #fff;
+  }
+.filtros-open{
+
+width: 1002px;
+
+}
+
+.filtros {
+
+display: flex;     
+height: 216px;
+margin-left: 15px;
+margin-bottom: 24px;
+
+flex-direction: column;
+
+/* content/00 */
+
+background: #FFFFFF;
+/* Bottom */
+
+box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+border-radius: 12px;
+}
+.rightImg1{
+  position: absolute;
+  right: 0;
+  top: -12px;
+  border-radius: 16px;
+  height: 216px;
+}
   .linea{
     padding: 15px 5px;
     margin-top: 10px;
@@ -840,9 +884,15 @@ export default {
     background-color: rgba(0, 0, 0, 0.03) !important;
   }
 
-  .card-header {
+  .card-header{
     background-color: none !important;
   }
+  .card{
+    background-color: none !important;
+    border-color: none !important;
+    border:0px !important;
+  }
+
 
   .cont-search {
     label {
@@ -1218,19 +1268,24 @@ export default {
 }
 </style>
 <style>
-/*.custom-control-label {
+  .custom-control-label {
       margin-left: 50px !important;
 }
-input[type="checkbox"]+label {
-    margin-left: 50px !important;
-}
 .custom-control-input + label {
-  position: initial !important ;
+  position: initial  ;
 }
-.custom-control-input:checked ~ .custom-control-label::before {
-    content: "A" !important;
-    color: #fff;
-    
-    background-color: rgb(0, 255, 149) !important;
-  }*/
+
+#checkboxM-1:checked ~ .custom-control-label::before {
+		content: "\02713" !important ; 
+   
+		}
+#checkboxM-2:checked ~ .custom-control-label::before {
+		content: "\02713" !important ;
+  
+		}
+#checkboxM-3:checked ~ .custom-control-label::before {
+		content: "\02713" !important ; 
+
+		}
+
 </style>

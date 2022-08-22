@@ -37,7 +37,7 @@
           <span class="cta" style="margin:auto;color: #FFFFFF;">Recuperar</span>
         </button>
         <button v-else-if="loadingOn"  role="status" class="btn btn_search">
-          <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+          <img class="ner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
           <span class="sr-only">Loading...</span>
         </button>
         </div>

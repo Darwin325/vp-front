@@ -2764,7 +2764,7 @@ export default {
     line-height: 28px !important;
   }
   .custom-control-input:checked ~ .custom-control-label::before {
-    content: "" !important;
+    content: "" ;
     color: #fff;
     //border-color: red !important;
     background-color: blue !important;
@@ -3252,7 +3252,7 @@ margin: 0px 8px;
 }
 
 input[type=checkbox]:checked + label:before {
-     content: "" !important; ;
+     content: "" ;
     background: #5D5FEF !important ;
     margin-bottom: inherit;
 }
