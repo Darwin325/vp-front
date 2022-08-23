@@ -17,6 +17,14 @@
           />
         </div>
 
+        <!--<calendarMonth
+          v-model="date"
+          :max="date_end"
+          :monthLabels="monthLabels"
+          alignment="center"
+          class="col-md-12"
+        ></calendarMonth>-->
+
         <!-- List Files -->
         <b-row class="col-12">
           <b-col
@@ -84,10 +92,15 @@
 </template>
 
 <script>
+//import calendarMonth from "@/components/calendarMonth/calendarMonth.vue";
+
 import { mapActions, mapGetters } from "vuex";
 
 export default {
   name: "DailyReportSiesa",
+  components: {
+    //calendarMonth,
+  },
   data: () => ({
     file: null,
     selected: false,
