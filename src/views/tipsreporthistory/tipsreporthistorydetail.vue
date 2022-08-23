@@ -248,11 +248,6 @@
                         placeholder="Descripción de la novedad"
                       ></textarea>
                       <label
-                        v-bind:class="
-                          this.textarea_novedades != ''
-                            ? 'label-textarea'
-                            : 'label-textarea-content'
-                        "
                         for="textarea"
                         >Descripción de la novedad
                       </label>
@@ -288,11 +283,6 @@
                         placeholder="Descripción de la novedad"
                       ></textarea>
                       <label
-                        v-bind:class="
-                          this.textarea_novedades != ''
-                            ? 'label-textarea'
-                            : 'label-textarea-content'
-                        "
                         for="textarea"
                         >Descripción de la novedad
                       </label>
