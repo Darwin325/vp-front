@@ -21,15 +21,6 @@
            
           </p>
           <div class="titutlo-editar" v-if="id > 0">
-            <!--b-button
-              pill
-              class="text-center ver-historial mt-2"
-              variant="light"
-              style="border: none; background: none"
-            >
-              <span class="icon icon-arrow-left2 ml-2 mt-1"></span> Ver
-              historial
-            </b-button-->
             <div class="row">
             <div class="col-md-12">
               <div style="display:flex;">
@@ -162,7 +153,7 @@
                         >Fecha de reporte</span
                       ><br />
                       <span class="label-regular" style="color: #546e7a">
-                        {{ this.$moment(this.lastDateTipshiftReport).format("LL") }}</span
+                        {{ (this.fecha)? this.$moment(this.fecha).format("LL") : this.$moment(this.lastDateTipshiftReport).format("LL") }}</span
                       >
                     </div>
                   </div>
@@ -429,11 +420,6 @@
                         @blur="changeborder1(false)"
                       ></textarea>
                       <label
-                        v-bind:class="
-                          this.textarea_novedades != ''
-                            ? 'label-textarea'
-                            : 'label-textarea-content'
-                        "
                         for="textarea"
                         >Descripción de la novedad
                       </label>
@@ -535,11 +521,6 @@
                         @blur="changeborder1(false)"
                       ></textarea>
                       <label
-                        v-bind:class="
-                          this.textarea_novedades != ''
-                            ? 'label-textarea'
-                            : 'label-textarea-content'
-                        "
                         for="textarea"
                         >Descripción de la novedad
                       </label>

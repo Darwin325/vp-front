@@ -543,7 +543,7 @@ export default {
       filter: "",
       datatable: {
         total: 18,
-        perPage: 9,
+        perPage: 10,
         last_page: 2,
         page: 1,
         columns: [],
@@ -648,7 +648,7 @@ export default {
       this.datatable = {
         total: 18,
         filter: "",
-        perPage: 9,
+        perPage: 10,
         last_page: 2,
         page: 1,
         columns: [],

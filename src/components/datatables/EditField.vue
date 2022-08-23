@@ -40,9 +40,9 @@ export default {
     emitCargo: function (newVal) {
       let charge = this.getCharges.find(charge => charge.id === newVal);
       this.actSelectCargo({ novedad: this.row, charge: charge })
-        .then(() => {
+        /*.then(() => {
           console.log(this.row);
-        })
+        })*/
         .catch((response) => {
           this.error.flag = true;
           this.error.class = "is-invalid";
