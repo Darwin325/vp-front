@@ -152,7 +152,7 @@
                 <img
                   src="@/assets/images/icons/delete_trash_white.svg"
                 />
-                <span class="cta ml-2"> Borrar Grupo de Cargos</span>                
+                <span class="cta ml-2"> Borrar Grupo</span>                
               </button>
             </div>
           </div>
@@ -234,7 +234,7 @@
                   src="@/assets/images/icons/delete_trash_white.svg"
                   alt=""
                 />
-                <span class="cta ml-2"> Borrar Grupo de Cargos</span>                
+                <span class="cta ml-2"> Borrar Grupo</span>                
               </button>
             </div>
           </div>
@@ -347,7 +347,7 @@ export default {
       datatable: {
         total: 18,
         filter: "",
-        perPage: 9,
+        perPage: 10,
         last_page: 2,
         page: 1,
         columns: [],
@@ -430,7 +430,7 @@ export default {
       this.datatable = {
         total: 18,
         filter: "",
-        perPage: 9,
+        perPage: 10,
         last_page: 2,
         page: 1,
         columns: [],
