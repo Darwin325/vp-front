@@ -63,7 +63,7 @@
             <div class="mt-4">
               <!-- apply filters -->
               <b-button
-                  :disabled="processing"
+                  :disabled="disable_button_to_filter"
                   class="mr-5"
                   pill
                   style="background-color: #1C3A4E; color: #FFFFFF"
@@ -75,7 +75,7 @@
               <!-- end -->
               <!-- reset filters -->
               <b-button
-                  :disabled="processing"
+                  :disabled="disable_button_to_filter"
                   variant="link"
                   style="color: #DA1414;"
                   size="lg"
@@ -110,7 +110,6 @@
         <!-- end -->
       </div>
       <!-- end -->
-
 
      <div v-if="userRolView">
       <b-card no-body class="mb-1" style="background: #E9ECEE">
@@ -520,7 +519,6 @@
     <div v-if="can('2|3|4')">
       <modal-consolidated-report ref="consolidatedReport"/>
     </div>
-
     <!-- end -->
   </div>
   <!-- #page-alldemands -->
@@ -533,8 +531,7 @@ import {mapActions, mapGetters, mapMutations, mapState} from "vuex";
 import serverConfig from "./../../services/config";
 import Pagination from "laravel-vue-pagination";
 import {
-  APROBADOR,
-  SOLICITANTE_SINDICAL
+  APROBADOR
 } from '../../common/constants/roles'
 import {
   NATIONAL,
@@ -807,6 +804,12 @@ export default {
           text: "Sin gestionar"
         }
       ]
+    },
+    /**
+     * Habilitar los botones del filtro
+     **/
+    disable_button_to_filter () {
+      return this.processing || !this.selected_ticket_state && !this.selected_request_state
     }
   },
   watch: {
@@ -854,7 +857,8 @@ export default {
     /**
      * Aplicar filtros
      **/
-    apply_filters () {
+    apply_filters (page = 1) {
+      page = page.type ? 1 : page
       let query = {}
       if (this.selected_ticket_state != null) {
         if (this.list_ticket_status[this.selected_ticket_state]) {
@@ -866,19 +870,19 @@ export default {
           query.tickets_type = this.list_request_status[this.selected_request_state].value_send
         }
       }
-      this.get_database(this.reset_data(), query)
+      this.get_database(this.reset_data(page), query)
     },
 
     /***
      * Resetiando los datos para enviarlos a action
      ***/
-    reset_data () {
+    reset_data (page = 1) {
       return {
         type: this.oneDay,
         range_init: this.fechaIni,
         range_end: this.fechaFin,
         status: this.estado,
-        page: 1,
+        page,
         filter: this.datatable.filter
       }
     },
@@ -888,7 +892,7 @@ export default {
      ***/
     async get_database (data, query = {}) {
       this.processing = true
-      await this.getCount()
+      // await this.getCount()
       await this.actGetfilterAdv({ data, query }).then(() =>{
         this.datatable.rows = []
         this.loadRows()
@@ -915,16 +919,15 @@ export default {
       this.maxDate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
     },
 
-    getFilterDp(page = 1){
-    let data2 = [];
-    data2 = {
-      'status': this.filterDP.state,
-      'page':page,
-      'filter': this.datatableDP.filter,
-      'id':this.filterDP.id,
-      'bp':this.filterDP.bp
-    };
-
+    getFilterDp(page){
+      let data2 = [];
+      data2 = {
+        'status': this.filterDP.state,
+        'page':page,
+        'filter': this.datatableDP.filter,
+        'id':this.filterDP.id,
+        'bp':this.filterDP.bp
+      };
       //alert(JSON.stringify(data));
      this.actGetRightPetition(data2).then(() =>{
             this.datatableDP.rows = []
@@ -937,8 +940,9 @@ export default {
           });
     },
 
-    getFilterAdv(page = 1){
-      let data = [];
+    getFilterAdv(page){
+      this.apply_filters(page)
+      /*let data = [];
       data = {
         'type': this.oneDay,
         'range_init': this.fechaIni,
@@ -957,7 +961,7 @@ export default {
             this.error.flag = true;
             this.error.class = "is-invalid";
             this.error.message = "No se pudo conectar al servicio: error: "+response;
-          });
+          });*/
     },
 
     loadRows(){
@@ -1016,9 +1020,7 @@ export default {
                 }
               }
           })
-        }
-
-        if (core_role_code === SOLICITANTE_SINDICAL) {
+        } else {
           if(dataService.data[i].status === 'closed'){
           statusRequest[i] = {
             icon: 'circle-check',
