@@ -180,7 +180,11 @@
                     aria-controls="my-table"
                   ></b-pagination>
                 </div>
-              </div>
+                <div class="cont-no-data" v-show="datatable.rows.length <= 0">
+                  <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
+                    <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
+                  </div>
+                </div>
             </div>
           </div>
           <!-- .row -->
@@ -188,6 +192,7 @@
         <!-- .layout-content -->
       </div>
     </div>
+  </div>
   </div>
 
   <!-- #page-request -->
@@ -446,41 +451,6 @@ export default {
     }
 
     .form-request {
-      /*.button1 {
-        /*-moz-backface-visibility: ;font-family: "Open Sans";
-        background: #E9ECEE;
-        color: #1C3A4E;
-        font-weight: bold;
-        height: 32px;
-        font-size: 14px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        outline: none;
-        border: none; Auto layout 
-
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 0px;
-
-position: static;
-width: 121px;
-height: 40px;
-left: 881px;
-top: 0px;
-
-
-
-background: #FFFFFF;
-border-radius: 20px;
-
-        &:hover {
-          background: darken(#cddce6, 5);
-          border: none;
-        }
-      }*/
-
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -506,11 +476,6 @@ border-radius: 20px;
           outline: none;
           text-decoration: none;
           border: 2px solid #1c3a4e;
-          /*&:hover {
-              text-decoration: none;
-              color: #ffffff;
-              background: darken(#1c3a4e, 5);
-          }*/
         }
       }
     }

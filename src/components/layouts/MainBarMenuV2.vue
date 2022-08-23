@@ -120,13 +120,17 @@
          </div>
 
 
-
-        <div>
-          <router-link to="/pointsale" class="menu-button" v-if="user.core_role_code=='supervisor-bodegas'">
-            <span class="icon icon-office"></span>
-            <p class="mb-0 d-none d-lg-block">Puntos de ventas</p>
+        <div  v-if="abrir" >
+        <router-link to="/pointsale" class="menu-button" v-if="user.core_role_code == 'supervisor-bodegas'" >
+           <span class="icon icon-office mr-4"></span>
+            <p v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Puntos de ventas</p>
           </router-link>
-        </div>
+         </div>
+        <div  v-else tooltip="Puntos de ventas" flow="right">
+        <router-link to="/pointsale" class="menu-button" v-if="user.core_role_code == 'supervisor-bodegas' ">
+           <span class="icon icon-office"></span>
+          </router-link>
+         </div>
 
         <div  v-if="abrir" >
         <router-link to="/tipsemployee" class="menu-button" v-if="user.core_role_code == 'manager' || user.core_role_code == 'jefe-zona' || user.core_role_code == 'supervisor-bodegas' || user.core_role_code == 'trabajador'">

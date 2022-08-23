@@ -114,7 +114,7 @@
                       name="check-button"
                       switch
                       size="lg"
-                      class="chekbox-novedad"
+                      class="checkbox-slide"
                     >
                         <span class="tbl_header" style="color: #546E7A;font-weight: 600;"> ¿Tienes alguna novedad de nómina por reportar?</span>
                       </b-form-checkbox>
@@ -1469,6 +1469,7 @@ export default {
           background: darken(#cddce6, 5);
           border: none;
         }
+        
       }
 
       .button2 {
@@ -2739,12 +2740,14 @@ export default {
     font-size: 16px !important;
     line-height: 28px !important;
   }
-  .custom-control-input:checked ~ .custom-control-label::before {
-    content: "" !important;
+  /*.chekbox-novedad:checked ~ .custom-control-label::before {
+    content: "" ;
     color: #fff;
+    margin-left:50px;
     //border-color: red !important;
     background-color: blue !important;
-  }
+  }*/
+ 
 
   .button-confirmar {
     position: static;
@@ -3228,7 +3231,7 @@ margin: 0px 8px;
 }
 
 input[type=checkbox]:checked + label:before {
-     content: "" !important; ;
+     content: "" ;
     background: #5D5FEF !important ;
     margin-bottom: inherit;
 }
@@ -3284,5 +3287,7 @@ input[type=checkbox]:checked + label:before {
     background-color: #007bff;
 }
 
-
+.checkbox-slide .custom-control-input + label {
+    position: absolute !important;
+}
 </style>
