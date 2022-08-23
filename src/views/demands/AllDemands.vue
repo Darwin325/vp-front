@@ -565,7 +565,10 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import {mapActions, mapGetters, mapMutations, mapState} from "vuex";
 import serverConfig from "./../../services/config";
 import Pagination from "laravel-vue-pagination";
-
+import {
+  APROBADOR,
+  SOLICITANTE_SINDICAL
+} from '../../common/constants/roles'
 import {
   NATIONAL,
   INTERNATIONAL
@@ -1028,7 +1031,60 @@ export default {
         }
 
         //Estado solicitud
-        if(dataService.data[i].status == "closed"){
+        const { id, core_role_code } = this.user
+
+        if (core_role_code === APROBADOR) {
+          const { license_employees } = dataService.data[i]
+          license_employees.forEach(function ({ approver_id, status }) {
+              if (id === approver_id) {
+                if (status !== 'pending') {
+                  return statusRequest[i] = {
+                    icon: 'circle-check',
+                    text: 'Gestionado'
+                  }
+                }
+                statusRequest[i] = {
+                  icon: 'circle-clock',
+                  text: 'Pendiente',
+                }
+              }
+          })
+        }
+
+        if (core_role_code === SOLICITANTE_SINDICAL) {
+          if(dataService.data[i].status === 'closed'){
+          statusRequest[i] = {
+            icon: 'circle-check',
+            text: 'Cerrado',
+          }
+        }
+          if(dataService.data[i].status === 'pending'){
+            statusRequest[i] = {
+              icon: 'circle-clock',
+              text: 'Pendiente',
+            }
+          }
+          if(dataService.data[i].status === 'review'){
+            statusRequest[i] = {
+              icon: 'eye',
+              text: 'En revisión',
+            }
+          }
+          if(dataService.data[i].status === 'canceled'){
+            statusRequest[i] = {
+              icon: 'deny',
+              text: 'Cancelado',
+            }
+          }
+          if(dataService.data[i].status === 'cancelled'){
+            statusRequest[i] = {
+              icon: 'deny',
+              text: 'Cancelado',
+            }
+          }
+        }
+
+        /*if(dataService.data[i].status == "closed"){
           statusRequest[i] = {
             icon: "circle-check",
             text: "Cerrado",
@@ -1057,7 +1113,7 @@ export default {
             icon: "deny",
             text: "Cancelado",
           }
-        }
+        }*/
       }
       
       //Orden Descendente
