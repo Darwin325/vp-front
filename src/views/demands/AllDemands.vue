@@ -566,8 +566,7 @@ import {mapActions, mapGetters, mapMutations, mapState} from "vuex";
 import serverConfig from "./../../services/config";
 import Pagination from "laravel-vue-pagination";
 import {
-  APROBADOR,
-  SOLICITANTE_SINDICAL
+  APROBADOR
 } from '../../common/constants/roles'
 import {
   NATIONAL,
@@ -1049,9 +1048,7 @@ export default {
                 }
               }
           })
-        }
-
-        if (core_role_code === SOLICITANTE_SINDICAL) {
+        } else {
           if(dataService.data[i].status === 'closed'){
           statusRequest[i] = {
             icon: 'circle-check',
