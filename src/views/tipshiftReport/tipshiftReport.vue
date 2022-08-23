@@ -429,11 +429,6 @@
                         @blur="changeborder1(false)"
                       ></textarea>
                       <label
-                        v-bind:class="
-                          this.textarea_novedades != ''
-                            ? 'label-textarea'
-                            : 'label-textarea-content'
-                        "
                         for="textarea"
                         >Descripción de la novedad
                       </label>
@@ -535,11 +530,6 @@
                         @blur="changeborder1(false)"
                       ></textarea>
                       <label
-                        v-bind:class="
-                          this.textarea_novedades != ''
-                            ? 'label-textarea'
-                            : 'label-textarea-content'
-                        "
                         for="textarea"
                         >Descripción de la novedad
                       </label>
