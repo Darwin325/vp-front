@@ -129,10 +129,12 @@
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
             <button
-              class="mt-5 mb-5 col-6 btn btn-success"
               @click="$bvModal.hide('modal-create3-ps')"
+              type="button"
+              class="button-primary enviar-mensaje"
+              style="border: none"
             >
-              Entendido
+              <span class="cta" style="width: 100%">Entendido</span>
             </button>
           </div>
         </b-modal>
@@ -148,6 +150,7 @@
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
             <p class="pt-5">{{ error.trace.message[0] }}</p>
+
             <button
               class="mt-2 mb-5 col-6 btn btn-danger"
               @click="$bvModal.hide('modal-fail-ps')"
@@ -168,7 +171,7 @@
             <p class="pt-5">{{ msgError }}</p>
             <button
               class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="$bvModal.hide('modal-error')"
+              @click="$bvModal.hide('modal-fail-bk')"
             >
               Entendido
             </button>
@@ -305,12 +308,16 @@
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
+
             <button
-              class="mt-5 mb-5 col-6 btn btn-success"
               @click="$bvModal.hide('modal-edit3-ps')"
+              type="button"
+              class="button-primary enviar-mensaje"
+              style="border: none"
             >
-              Entendido
+              <span class="cta" style="width: 100%">Entendido</span>
             </button>
+
           </div>
         </b-modal>
 
@@ -367,11 +374,14 @@
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
+
             <button
-              class="mt-5 mb-5 col-6 btn btn-success"
               @click="$bvModal.hide('modal-delete2-ps')"
+              type="button"
+              class="button-primary enviar-mensaje"
+              style="border: none"
             >
-              Entendido
+              <span class="cta" style="width: 100%">Entendido</span>
             </button>
           </div>
         </b-modal>
