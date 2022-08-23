@@ -910,7 +910,6 @@ export default {
      * Resetiando los datos para enviarlos a action
      ***/
     reset_data (page = 1) {
-      alert(page)
       return {
         type: this.oneDay,
         range_init: this.fechaIni,
