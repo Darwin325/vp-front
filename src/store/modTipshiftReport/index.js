@@ -457,7 +457,7 @@ export default {
               core_employe.name = nombre;
               core_employe.position.name = cargo;
               core_employe.id_item = datos.novedades[i].id;
-              core_employe.core_employee_id = 13;
+              core_employe.core_employee_id = datos.novedades[i].core_employee.id;
               core_employe.core_role = datos.novedades[i].core_role;
               core_employe.date = datos.novedades[i].date;
               core_employe.description = datos.novedades[i].description;
