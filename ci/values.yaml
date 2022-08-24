@@ -14,7 +14,7 @@ devops:
       nginx.ingress.kubernetes.io/proxy-body-size: "0"
     domains:
       prod:
-        - virtualpartner.com.co
+        - vitualpartner.somosmaz.com
       stage:
         - vitualpartner-stage.somosmaz.com
       dev:
@@ -22,7 +22,7 @@ devops:
     certificates:
       prod:
         automatic: false
-        secretName: simplifica-ssl
+        secretName: simplifica2-ssl
       stage:
         automatic: false
         secretName: simplifica-ssl
