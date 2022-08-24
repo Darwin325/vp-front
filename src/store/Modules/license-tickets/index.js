@@ -34,8 +34,15 @@ const actions = {
             const { count_tickets: count_tickets_national, tickets_type: tickets_type_national } = response_national
             if (count_tickets_national > 0) {
                 sum = sum + count_tickets_national
-                message = count_tickets_national +' permisos con tiquetes ' + tickets_type_national + ', '
-                const initial_message = 'Tienes ' + count_tickets_national + ' solicitudes de permisos con tiquetes ' +tickets_type_national+ ' sin gestionar,' +
+                const s_p = count_tickets_national < 2 ? {
+                    permiso: ' permiso con tiquete ',
+                    solicitud: ' solicitud'
+                } : {
+                    permiso: ' permisos con tiquetes ',
+                    solicitud: ' solicitudes'
+                }
+                message = count_tickets_national +  s_p.permiso + tickets_type_national + ', '
+                const initial_message = 'Tienes ' + count_tickets_national +  + s_p.solicitud +' de permisos con tiquetes ' +tickets_type_national+ ' sin gestionar,' +
                     ' recuerda que se aprobarán automaticamente si no son gestionadas.'
                 commit('SET_DATA', {
                     show:true,
@@ -51,8 +58,15 @@ const actions = {
             const { count_tickets: count_tickets_international, tickets_type: tickets_type_international } = response_international
             if (count_tickets_international > 0) {
                 sum = sum + count_tickets_international
-                message = message + count_tickets_international +' permisos con tiquetes ' + tickets_type_international + ', '
-                const initial_message = 'Tienes ' + count_tickets_international + ' solicitudes de permisos con tiquetes ' +tickets_type_international+ ' sin gestionar,' +
+                const s_p = count_tickets_international < 2 ? {
+                    permiso: ' permiso con tiquete ',
+                    solicitud: ' solicitud'
+                } : {
+                    permiso: ' permisos con tiquetes ',
+                    solicitud: ' solicitudes'
+                }
+                message = message + count_tickets_international + s_p.permiso + tickets_type_international + ', '
+                const initial_message = 'Tienes ' + count_tickets_international +  s_p.solicitud+' de permisos con tiquetes ' +tickets_type_international+ ' sin gestionar,' +
                     ' recuerda que se aprobarán automaticamente si no son gestionadas.'
                 commit('SET_DATA', {
                     show:true,
@@ -68,8 +82,16 @@ const actions = {
             const { count_tickets: count_tickets_nt, has_tickets: has_tickets_nt } = response_no_ticket
             if (count_tickets_nt > 0) {
                 sum = sum + count_tickets_nt
-                message = message + count_tickets_nt + ' permisos sin tiquetes. '
-                const initial_message = 'Tienes ' + count_tickets_nt + ' solicitudes de permisos sin tiquetes y sin gestionar,' +
+                const sp_not_tikect = count_tickets_nt < 2 ? {
+                    permiso: ' permiso sin tiquete. ',
+                    solicitud: ' solicitud'
+                } : {
+                    permiso: ' permisos sin tiquetes. ',
+                    solicitud: ' solicitudes'
+                }
+                console.log(sp_not_tikect)
+                message = message + count_tickets_nt + sp_not_tikect.permiso
+                const initial_message = 'Tienes ' + count_tickets_nt + sp_not_tikect.solicitud +' de permisos sin tiquetes y sin gestionar,' +
                     ' recuerda que se aprobarán automaticamente si no son gestionadas.'
                 commit('SET_DATA', {
                     show:true,

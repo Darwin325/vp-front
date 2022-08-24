@@ -79,6 +79,13 @@ module.exports = {
             const roles = id_roles.split('|')
             return roles.includes(this.user.core_role_id.toString())
         },
+        /**
+         * VALIDAR EL ROL CON EL NOMBRE QUE SE INGRESA
+         **/
+        is_role(code = '') {
+            const { core_role_code } = this.user
+            return code === core_role_code
+        },
         /***
          * obtener la diferencia de fecha
          ***/
