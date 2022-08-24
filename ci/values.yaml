@@ -22,7 +22,7 @@ devops:
     certificates:
       prod:
         automatic: false
-        secretName: simplifica2-ssl
+        secretName: simplifica-ssl
       stage:
         automatic: false
         secretName: simplifica-ssl
