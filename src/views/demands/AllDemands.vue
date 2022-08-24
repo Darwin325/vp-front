@@ -731,14 +731,21 @@ export default {
     processing: false
   }),
   beforeMount() {
+    this.userPermissions()
+
+    if (this.getterTicket.show) {
+      this.selected_ticket_state = 2
+      return this.apply_filters()
+    }
+
     if (!this.getterTicket.is_mixed) {
        this.selected_ticket_state = this.getterTicket.has_tickets ? 2 : null
     }
     if (this.getterTicket.type) {
       this.selected_request_state = this.getterTicket.type === NATIONAL ? 1 : 2
     }
-    let data = []
-    data = {
+
+    const data = {
       'type': this.oneDay,
       'range_init': this.fechaIni,
       'range_end': this.fechaFin,
@@ -755,23 +762,14 @@ export default {
       if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
         this.setUser('');
         localStorage.setItem('token', '');
-        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);
       }
       else{
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: error: "+response;
       }
-    });
-    // let data2 = [];
-    // data2 = {
-    //         'status': this.filterDP.state,
-    //         'page':this.datatable.page
-    //         };
-    // this.actGetRightPetition(data2).then(() =>{
-    //     this.loadRowsDP();                   
-    // })
-    this.userPermissions()
+    })
   },
   computed: {
     ...mapState("modCore", ["user"]),
@@ -828,13 +826,13 @@ export default {
         },
         {
           value: 1,
-          value_send: "managed",
-          text: "Gestionadas"
+          value_send: 'managed',
+          text: 'Gestionadas'
         },
         {
           value: 2,
-          value_send: "not_managed",
-          text: "Sin gestionar"
+          value_send: 'not_managed',
+          text: this.is_role(APROBADOR) ? 'Pendiente' : 'Sin gestionar'
         }
       ]
     },
@@ -1000,6 +998,7 @@ export default {
     loadRows(){
       let statusTikets = [];
       let statusRequest = [];
+      const { id } = this.user
 
       const dataService = this.demands.data;
       this.$store.state.demands = this.demands.data;
@@ -1035,9 +1034,8 @@ export default {
         }
 
         //Estado solicitud
-        const { id, core_role_code } = this.user
 
-        if (core_role_code === APROBADOR) {
+        if (this.is_role(APROBADOR)) {
           const { license_employees } = dataService.data[i]
           license_employees.forEach(function ({ approver_id, status }) {
               if (id === approver_id) {
