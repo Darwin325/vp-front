@@ -14,7 +14,7 @@ devops:
       nginx.ingress.kubernetes.io/proxy-body-size: "0"
     domains:
       prod:
-        - vitualpartner.somosmaz.com
+        - www.virtualpartner.com.co
       stage:
         - vitualpartner-stage.somosmaz.com
       dev:
