@@ -63,7 +63,7 @@
             <div class="mt-4">
               <!-- apply filters -->
               <b-button
-                  :disabled="processing"
+                  :disabled="disable_button_to_filter"
                   class="mr-5"
                   pill
                   style="background-color: #1C3A4E; color: #FFFFFF"
@@ -75,7 +75,7 @@
               <!-- end -->
               <!-- reset filters -->
               <b-button
-                  :disabled="processing"
+                  :disabled="disable_button_to_filter"
                   variant="link"
                   style="color: #DA1414;"
                   size="lg"
@@ -110,7 +110,6 @@
         <!-- end -->
       </div>
       <!-- end -->
-
 
      <div v-if="userRolView">
       <b-card no-body class="mb-1" style="background: #E9ECEE">
@@ -520,7 +519,6 @@
     <div v-if="can('2|3|4')">
       <modal-consolidated-report ref="consolidatedReport"/>
     </div>
-
     <!-- end -->
   </div>
   <!-- #page-alldemands -->
@@ -532,7 +530,9 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import {mapActions, mapGetters, mapMutations, mapState} from "vuex";
 import serverConfig from "./../../services/config";
 import Pagination from "laravel-vue-pagination";
-
+import {
+  APROBADOR
+} from '../../common/constants/roles'
 import {
   NATIONAL,
   INTERNATIONAL
@@ -698,14 +698,21 @@ export default {
     processing: false
   }),
   beforeMount() {
+    this.userPermissions()
+
+    if (this.getterTicket.show) {
+      this.selected_ticket_state = 2
+      return this.apply_filters()
+    }
+
     if (!this.getterTicket.is_mixed) {
        this.selected_ticket_state = this.getterTicket.has_tickets ? 2 : null
     }
     if (this.getterTicket.type) {
       this.selected_request_state = this.getterTicket.type === NATIONAL ? 1 : 2
     }
-    let data = []
-    data = {
+
+    const data = {
       'type': this.oneDay,
       'range_init': this.fechaIni,
       'range_end': this.fechaFin,
@@ -722,23 +729,14 @@ export default {
       if(this.demands.data.error != undefined && this.demands.data.error.trace.function == "unauthenticated"){
         this.setUser('');
         localStorage.setItem('token', '');
-        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);                    
+        this.showModal('Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar',1);
       }
       else{
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: error: "+response;
       }
-    });
-    // let data2 = [];
-    // data2 = {
-    //         'status': this.filterDP.state,
-    //         'page':this.datatable.page
-    //         };
-    // this.actGetRightPetition(data2).then(() =>{
-    //     this.loadRowsDP();                   
-    // })
-    this.userPermissions()
+    })
   },
   computed: {
     ...mapState("modCore", ["user"]),
@@ -795,15 +793,21 @@ export default {
         },
         {
           value: 1,
-          value_send: "managed",
-          text: "Gestionadas"
+          value_send: 'managed',
+          text: 'Gestionadas'
         },
         {
           value: 2,
-          value_send: "not_managed",
-          text: "Sin gestionar"
+          value_send: 'not_managed',
+          text: this.is_role(APROBADOR) ? 'Pendiente' : 'Sin gestionar'
         }
       ]
+    },
+    /**
+     * Habilitar los botones del filtro
+     **/
+    disable_button_to_filter () {
+      return this.processing || !this.selected_ticket_state && !this.selected_request_state
     }
   },
   watch: {
@@ -851,7 +855,8 @@ export default {
     /**
      * Aplicar filtros
      **/
-    apply_filters () {
+    apply_filters (page = 1) {
+      page = page.type ? 1 : page
       let query = {}
       if (this.selected_ticket_state != null) {
         if (this.list_ticket_status[this.selected_ticket_state]) {
@@ -863,19 +868,19 @@ export default {
           query.tickets_type = this.list_request_status[this.selected_request_state].value_send
         }
       }
-      this.get_database(this.reset_data(), query)
+      this.get_database(this.reset_data(page), query)
     },
 
     /***
      * Resetiando los datos para enviarlos a action
      ***/
-    reset_data () {
+    reset_data (page = 1) {
       return {
         type: this.oneDay,
         range_init: this.fechaIni,
         range_end: this.fechaFin,
         status: this.estado,
-        page: 1,
+        page,
         filter: this.datatable.filter
       }
     },
@@ -885,7 +890,7 @@ export default {
      ***/
     async get_database (data, query = {}) {
       this.processing = true
-      await this.getCount()
+      // await this.getCount()
       await this.actGetfilterAdv({ data, query }).then(() =>{
         this.datatable.rows = []
         this.loadRows()
@@ -912,16 +917,15 @@ export default {
       this.maxDate = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate()
     },
 
-    getFilterDp(page = 1){
-    let data2 = [];
-    data2 = {
-      'status': this.filterDP.state,
-      'page':page,
-      'filter': this.datatableDP.filter,
-      'id':this.filterDP.id,
-      'bp':this.filterDP.bp
-    };
-
+    getFilterDp(page){
+      let data2 = [];
+      data2 = {
+        'status': this.filterDP.state,
+        'page':page,
+        'filter': this.datatableDP.filter,
+        'id':this.filterDP.id,
+        'bp':this.filterDP.bp
+      };
       //alert(JSON.stringify(data));
      this.actGetRightPetition(data2).then(() =>{
             this.datatableDP.rows = []
@@ -934,8 +938,9 @@ export default {
           });
     },
 
-    getFilterAdv(page = 1){
-      let data = [];
+    getFilterAdv(page){
+      this.apply_filters(page)
+      /*let data = [];
       data = {
         'type': this.oneDay,
         'range_init': this.fechaIni,
@@ -954,12 +959,13 @@ export default {
             this.error.flag = true;
             this.error.class = "is-invalid";
             this.error.message = "No se pudo conectar al servicio: error: "+response;
-          });
+          });*/
     },
 
     loadRows(){
       let statusTikets = [];
       let statusRequest = [];
+      const { id } = this.user
 
       const dataService = this.demands.data;
       this.$store.state.demands = this.demands.data;
@@ -995,7 +1001,57 @@ export default {
         }
 
         //Estado solicitud
-        if(dataService.data[i].status == "closed"){
+
+        if (this.is_role(APROBADOR)) {
+          const { license_employees } = dataService.data[i]
+          license_employees.forEach(function ({ approver_id, status }) {
+              if (id === approver_id) {
+                if (status !== 'pending') {
+                  return statusRequest[i] = {
+                    icon: 'circle-check',
+                    text: 'Gestionado'
+                  }
+                }
+                statusRequest[i] = {
+                  icon: 'circle-clock',
+                  text: 'Pendiente',
+                }
+              }
+          })
+        } else {
+          if(dataService.data[i].status === 'closed'){
+          statusRequest[i] = {
+            icon: 'circle-check',
+            text: 'Cerrado',
+          }
+        }
+          if(dataService.data[i].status === 'pending'){
+            statusRequest[i] = {
+              icon: 'circle-clock',
+              text: 'Pendiente',
+            }
+          }
+          if(dataService.data[i].status === 'review'){
+            statusRequest[i] = {
+              icon: 'eye',
+              text: 'En revisión',
+            }
+          }
+          if(dataService.data[i].status === 'canceled'){
+            statusRequest[i] = {
+              icon: 'deny',
+              text: 'Cancelado',
+            }
+          }
+          if(dataService.data[i].status === 'cancelled'){
+            statusRequest[i] = {
+              icon: 'deny',
+              text: 'Cancelado',
+            }
+          }
+        }
+
+        /*if(dataService.data[i].status == "closed"){
           statusRequest[i] = {
             icon: "circle-check",
             text: "Cerrado",
@@ -1024,7 +1080,7 @@ export default {
             icon: "deny",
             text: "Cancelado",
           }
-        }
+        }*/
       }
       
       //Orden Descendente
