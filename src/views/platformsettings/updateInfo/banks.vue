@@ -46,23 +46,16 @@
               >
             </div>
             <div style="display: flex" class="mt-2">
-              <button
+              <SaveModal
                 :disabled="code == '' || nameLN == ''"
-                @click="nextStep1PS('next')"
-                type="button"
-                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
-                style="border: none"
+                @click:emit="nextStep1PS('next')"
               >
-                <span class="cta">Guardar Cambios</span>
-              </button>
-              <button
-                type="button"
-                class="button-secundary ml-4"
-                style="margin: auto"
-                @click="$bvModal.hide('modal-create-bk')"
+                Guardar cambios
+              </SaveModal>
+
+              <CancelModal @click:emit="$bvModal.hide('modal-create-bk')"
+                >Cancelar</CancelModal
               >
-                <span class="cta">Cancelar</span>
-              </button>
             </div>
           </div>
         </b-modal>
@@ -86,22 +79,12 @@
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
             <div style="display: flex" class="pt-2">
-              <button
-                type="button"
-                class="button-secundary mr-4"
-                style="margin: auto"
-                @click="nextStep1PS('previous')"
-              >
-                <span class="cta" style="width: 100%">Seguir editando</span>
-              </button>
-              <button
-                @click="nextStep1PS('save')"
-                type="button"
-                class="button-primary enviar-mensaje ml-4"
-                style="border: none"
-              >
-                <span class="cta" style="width: 100%">Guardar cambios</span>
-              </button>
+              <PreviusEditModal @click:emit="nextStep1PS('previous')">
+                Seguir Editando
+              </PreviusEditModal>
+              <SaveModal @click:emit="nextStep1PS('save')">
+                Guardar cambios
+              </SaveModal>
             </div>
           </div>
         </b-modal>
@@ -120,14 +103,9 @@
               style="color: #455a64; margin-bottom: 16px"
               >{{ message.message }}</label
             >
-            <button
-              @click="$bvModal.hide('modal-success')"
-              type="button"
-              class="button-primary enviar-mensaje"
-              style="border: none"
-            >
-              <span class="cta" style="width: 100%">Entendido</span>
-            </button>
+            <OkayModal @click:emit="$bvModal.hide('modal-success')">
+              Entendido
+            </OkayModal>
           </div>
         </b-modal>
 
@@ -146,13 +124,9 @@
               style="color: #455a64; margin-bottom: 16px"
               >{{ error.trace.message[0] }}</label
             >
-            <!--p class="pt-5">{{error.trace.message[0]}}</p-->
-            <button
-              class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="$bvModal.hide('modal-fail-bk')"
-            >
+            <OkayModal @click:emit="$bvModal.hide('modal-fail')">
               Entendido
-            </button>
+            </OkayModal>
           </div>
         </b-modal>
 
@@ -201,23 +175,16 @@
             </div>
 
             <div style="display: flex" class="mt-4">
-              <button
+              <SaveModal
                 :disabled="checkEdit"
-                @click="nextStep2PS('next')"
-                type="button"
-                class="button-primary enviar-mensaje mr-4"
-                style="border: none"
+                @click:emit="nextStep2PS('next')"
               >
-                <span class="cta">Guardar Cambios</span>
-              </button>
-              <button
-                class="delete button-primary enviar-mensaje ml-4"
-                type="button"
-                @click="nextStep2PS('nextD')"
-              >
-                <img src="@/assets/images/icons/delete_trash_white.svg" />
-                <span class="cta ml-2"> Borrar Banco</span>
-              </button>
+                Guardar cambios
+              </SaveModal>
+
+              <DelModal @click:emit="nextStep2PS('nextD')">
+                Borrar Banco
+              </DelModal>
             </div>
           </div>
         </b-modal>
@@ -241,23 +208,12 @@
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
             <div style="width: 100%; display: flex; margin-top: 32px">
-              <button
-                type="button"
-                class="button-secundary"
-                style="margin: auto"
-                @click="nextStep2PS('previous')"
-              >
-                <span class="cta" style="width: 100%">Seguir editando</span>
-              </button>
-
-              <button
-                @click="nextStep2PS('edit')"
-                type="button"
-                class="button-primary enviar-mensaje"
-                style="border: none"
-              >
-                <span class="cta" style="width: 100%">Guardar cambios</span>
-              </button>
+              <PreviusEditModal @click:emit="nextStep2PS('previous')">
+                Seguir Editando
+              </PreviusEditModal>
+              <SaveModal @click:emit="nextStep2PS('edit')">
+                Guardar cambios
+              </SaveModal>
             </div>
           </div>
         </b-modal>
@@ -281,25 +237,13 @@
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
             <div style="display: flex" class="mt-2">
-              <button
-                type="button"
-                class="button-secundary mr-4"
-                style="margin: auto"
-                @click="nextStep2PS('previous')"
-              >
-                <span class="cta">No borrar</span>
-              </button>
-              <button
-                class="delete button-primary enviar-mensaje ml-4"
-                type="button"
-                @click="nextStep2PS('delete')"
-              >
-                <img
-                  src="@/assets/images/icons/delete_trash_white.svg"
-                  alt=""
-                />
-                <span class="cta ml-2"> Borrar Banco</span>
-              </button>
+              <NoDelModal @click:emit="nextStep2PS('previous')">
+                No borrar
+              </NoDelModal>
+
+              <DelModal @click:emit="nextStep2PS('delete')">
+                Borrar Banco
+              </DelModal>
             </div>
           </div>
         </b-modal>
@@ -395,9 +339,25 @@
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
+import DelModal from "@/components/core/button/del-modal.vue";
+import SaveModal from "@/components/core/button/save-modal.vue";
+import CancelModal from "@/components/core/button/cancel-modal.vue";
+import PreviusEditModal from "@/components/core/button/cancel-modal.vue";
+import OkayModal from "@/components/core/button/okay-modal.vue";
+import NoDelModal from "@/components/core/button/no-del-modal.vue";
+
 export default {
   name: "Banks",
-  components: { Pagination, SelectSettings },
+  components: {
+    Pagination,
+    SelectSettings,
+    DelModal,
+    NoDelModal,
+    SaveModal,
+    CancelModal,
+    PreviusEditModal,
+    OkayModal,
+  },
   data() {
     return {
       runtime: "",

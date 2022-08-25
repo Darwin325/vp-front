@@ -2,10 +2,6 @@
   <div id="scenario" class="col-12 p-0">
     <div class="row-center">
       <div>
-        <!-- CREAR -->
-
-        <!-- 1 MODAL CREACIÓN BOLSA DE APOYO -->
-
         <b-modal id="modal-create-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <h2 class="text-uppercase font-weight-bold">agregar escenario</h2>
@@ -21,31 +17,23 @@
               :options="optionssc"
             ></b-form-select>
             <div style="display: flex" class="mt-4">
-              <button
+              <SaveModal
                 :disabled="
                   nameLN === '' ||
                   selectedsc === { name: 'default', pro_line_deals: 0 }
                 "
-                @click="nextStep1SC('next')"
-                type="button"
-                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
-                style="border: none"
+                @click:emit="nextStep1SC('next')"
               >
-                <span class="cta">Guardar Cambios</span>
-              </button>
-              <button
-                type="button"
-                class="button-secundary ml-4"
-                style="margin: auto"
-                @click="$bvModal.hide('modal-create')"
-              >
-                <span class="cta">Cancelar</span>
-              </button>
+                Guardar cambios
+              </SaveModal>
+              <CancelModal @click:emit="$bvModal.hide('modal-create-sc')">
+                Cancelar
+              </CancelModal>
             </div>
           </div>
         </b-modal>
 
-        <!-- 2 MODAL CREACIÓN BOLSA DE APOYO -->
+        <!-- 2 MODAL CREACIÓN  -->
 
         <b-modal id="modal-create2-sc" size="xl" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
@@ -71,12 +59,16 @@
             >
               Guardar Cambios
             </button>
+
+            <SaveModal @click:emit="nextStep1SC('save')">
+              Guardar cambios
+            </SaveModal>
           </div>
         </b-modal>
 
-        <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
+        <!-- 3 MODAL -- EXITOSO  -->
 
-        <b-modal id="modal-create3-sc"  hide-footer centered>
+        <b-modal id="modal-create3-sc" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <img
               class="centerImg1"
@@ -108,137 +100,6 @@
             <button
               class="mt-2 mb-5 col-6 btn btn-danger"
               @click="$bvModal.hide('modal-fail-sc')"
-            >
-              Entendido
-            </button>
-          </div>
-        </b-modal>
-
-        <!-- EDITAR/ELIMINAR -->
-
-        <!-- 1 MODAL EDICIÓN LINEA DE NEGOCIO -->
-
-        <b-modal id="modal-edit-sc" size="xl" hide-footer centered>
-          <div class="col-12 d-flex flex-column align-items-center">
-            <h2 class="text-uppercase font-weight-bold">Editar Escenario</h2>
-            <input
-              v-model="nameLN"
-              type="text"
-              class="form-control mt-5 input-vp2"
-              placeholder="Nombre de la bolsa de apoyo"
-            />
-            <b-form-select
-              class="mt-3"
-              v-model="selectedsc"
-              :options="optionssc"
-            ></b-form-select>
-            <button
-              :disabled="checkEdit"
-              class="mt-5 col-6 btn btn-outline-success"
-              @click="nextStep2SC('next')"
-            >
-              Guardar Cambios
-            </button>
-            <button class="delete" @click="nextStep2SC('nextD')">
-              Borrar Escenario
-              <img src="@/assets/images/icons/delete_trash.svg" alt="" />
-            </button>
-          </div>
-        </b-modal>
-
-        <!-- 2 MODAL EDICIÓN LINEA DE NEGOCIO -->
-
-        <b-modal id="modal-edit2-sc" size="xl" hide-footer centered>
-          <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
-              width="15%"
-            />
-            <h3 class="pt-5 font-weight-bold">
-              ¿Estás seguro de modificar este Escenario?
-            </h3>
-            <p class="pt-5">
-              <span class="text-uppercase font-weight-bold">{{ nameLN }}</span>
-            </p>
-            <p style="font-size: 14px">Lineas de Negocio:</p>
-            <div style="font-size: 13px">{{ selectedsc.name }}</div>
-            <button class="regular mt-3" @click="nextStep2SC('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep2SC('edit')"
-            >
-              Guardar Cambios
-            </button>
-          </div>
-        </b-modal>
-
-        <!-- 3 MODAL EDICIÓN LINEA DE NEGOCIO -->
-
-        <b-modal id="modal-edit3-sc" hide-footer centered>
-          <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
-              width="20%"
-            />
-            <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-            <p class="pt-5">{{ message.message }}</p>
-            <button
-              class="mt-5 mb-5 col-6 btn btn-success"
-              @click="$bvModal.hide('modal-edit3-sc')"
-            >
-              Entendido
-            </button>
-          </div>
-        </b-modal>
-
-        <!-- 4 MODAL ELIMINAR LINEA DE NEGOCIO -->
-
-        <b-modal id="modal-delete-sc" size="xl" hide-footer centered>
-          <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning.svg"
-              width="15%"
-            />
-            <h3 class="pt-5 font-weight-bold">
-              ¿Estás seguro de eliminar el Escenario?
-            </h3>
-            <p class="pt-5 text-danger">
-              Al confirmar no podrás recuperar los cambios.
-            </p>
-            <p class="pt-5">
-              <span class="text-uppercase">{{ nameLN }}</span>
-            </p>
-            <button class="regular mt-3" @click="nextStep2SC('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="nextStep2SC('delete')"
-            >
-              Borrar Escenario
-            </button>
-          </div>
-        </b-modal>
-
-        <!-- 5 MODAL EDICIÓN LINEA DE NEGOCIO -->
-
-        <b-modal id="modal-delete2-sc" hide-footer centered>
-          <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/check_circle_green.svg"
-              width="20%"
-            />
-            <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-            <p class="pt-5">{{ message.message }}</p>
-            <button
-              class="mt-5 mb-5 col-6 btn btn-success"
-              @click="$bvModal.hide('modal-delete2-sc')"
             >
               Entendido
             </button>
@@ -337,9 +198,12 @@
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
+import SaveModal from "@/components/core/button/save-modal.vue";
+import CancelModal from "@/components/core/button/cancel-modal.vue";
+
 export default {
   name: "LineBusiness",
-  components: { Pagination, SelectSettings },
+  components: { Pagination, SelectSettings, SaveModal, CancelModal },
   data() {
     return {
       selectedsc: { id: 0, name: "default" },
@@ -388,6 +252,10 @@ export default {
       "actUpdateScenario",
       "actDeleteScenario",
     ]),
+
+    guardarModal() {
+      alert("guardarModal");
+    },
 
     inicializarTabla() {
       let filter = {
@@ -443,9 +311,9 @@ export default {
                   if (position_sub_scenario.position.name) {
                     return position_sub_scenario.position.name;
                   }
-                })/*.join(", ")*/;
+                }) /*.join(", ")*/;
               }
-            })/*.join(", ")*/;
+            }); /*.join(", ")*/
 
             return data;
           },
