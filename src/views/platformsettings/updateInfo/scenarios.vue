@@ -50,16 +50,10 @@
             </p>
             <p style="font-size: 14px">Lineas de Negocio:</p>
             <div style="font-size: 13px">{{ selectedsc.name }}</div>
-            <button class="regular mt-3" @click="nextStep1SC('previous')">
-              Seguir Editando
-            </button>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-success"
-              @click="nextStep1SC('save')"
-            >
-              Guardar Cambios
-            </button>
 
+            <PreviusEditModal @click:emit="nextStep1SC('previous')">
+              Seguir Editando
+            </PreviusEditModal>
             <SaveModal @click:emit="nextStep1SC('save')">
               Guardar cambios
             </SaveModal>
@@ -77,12 +71,9 @@
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
-            <button
-              class="mt-5 mb-5 col-6 btn btn-success"
-              @click="$bvModal.hide('modal-create3-sc')"
-            >
+            <OkayModal @click:emit="$bvModal.hide('modal-create3-sc')">
               Entendido
-            </button>
+            </OkayModal>
           </div>
         </b-modal>
 
@@ -97,12 +88,9 @@
             />
             <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
             <p class="pt-5">{{ error.trace.message[0] }}</p>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="$bvModal.hide('modal-fail-sc')"
-            >
+            <OkayModal @click:emit="$bvModal.hide('modal-fail-sc')">
               Entendido
-            </button>
+            </OkayModal>
           </div>
         </b-modal>
       </div>

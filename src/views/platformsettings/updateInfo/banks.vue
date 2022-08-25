@@ -45,7 +45,7 @@
                 >Ingresa código</label
               >
             </div>
-            <div style="display: flex" class="mt-2">
+            <div class="mt-4 d-flex">
               <SaveModal
                 :disabled="code == '' || nameLN == ''"
                 @click:emit="nextStep1PS('next')"
@@ -78,7 +78,7 @@
             <p style="font-size: 16px" class="mt-1">
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
-            <div style="display: flex" class="pt-2">
+            <div class="mt-4 d-flex">
               <PreviusEditModal @click:emit="nextStep1PS('previous')">
                 Seguir Editando
               </PreviusEditModal>
@@ -174,7 +174,7 @@
               >
             </div>
 
-            <div style="display: flex" class="mt-4">
+            <div class="mt-4 d-flex">
               <SaveModal
                 :disabled="checkEdit"
                 @click:emit="nextStep2PS('next')"
@@ -207,7 +207,7 @@
             <p style="font-size: 16px">
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
-            <div style="width: 100%; display: flex; margin-top: 32px">
+            <div class="mt-4 d-flex">
               <PreviusEditModal @click:emit="nextStep2PS('previous')">
                 Seguir Editando
               </PreviusEditModal>
@@ -236,7 +236,7 @@
             <p class="pt-2">
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
-            <div style="display: flex" class="mt-2">
+            <div class="mt-4 d-flex">
               <NoDelModal @click:emit="nextStep2PS('previous')">
                 No borrar
               </NoDelModal>
