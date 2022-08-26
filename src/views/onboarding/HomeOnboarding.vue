@@ -316,9 +316,9 @@ export default {
 
     validateNPS(user){
       if(
-        typeof user === 'object' &&
-        user.sharp_id !== null &&
-        user.sharp_id.length < 9
+        typeof user === 'object' 
+        && user.sharp_id !== undefined
+        && user.sharp_id !== null
       )
         return true;
 
