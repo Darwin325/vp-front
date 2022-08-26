@@ -188,6 +188,10 @@ import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
 import SaveModal from "@/components/core/button/save-modal.vue";
 import CancelModal from "@/components/core/button/cancel-modal.vue";
+/*import DelModal from "@/components/core/button/del-modal.vue";
+import PreviusEditModal from "@/components/core/button/cancel-modal.vue";
+import OkayModal from "@/components/core/button/okay-modal.vue";
+import NoDelModal from "@/components/core/button/no-del-modal.vue";*/
 
 export default {
   name: "LineBusiness",
