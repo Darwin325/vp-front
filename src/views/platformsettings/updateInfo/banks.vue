@@ -253,16 +253,7 @@
       <SelectSettings />
       <!-- Boton Crear Banco -->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <button
-          @click="create"
-          type="button"
-          class="button-primary new-responsive"
-          style="border: none"
-        >
-          <span class="cta-small m-2" style="width: 100%"
-            >Agregar Banco +
-          </span>
-        </button>
+        <AddCategory text="Agregar Banco +" @nuevo="create"></AddCategory>
       </div>
     </div>
     <div class="row">
@@ -345,6 +336,7 @@ import CancelModal from "@/components/core/button/cancel-modal.vue";
 import PreviusEditModal from "@/components/core/button/cancel-modal.vue";
 import OkayModal from "@/components/core/button/okay-modal.vue";
 import NoDelModal from "@/components/core/button/no-del-modal.vue";
+import AddCategory from "@/components/core/button/add-category.vue";
 
 export default {
   name: "Banks",
@@ -357,6 +349,7 @@ export default {
     CancelModal,
     PreviusEditModal,
     OkayModal,
+    AddCategory
   },
   data() {
     return {
@@ -455,7 +448,7 @@ export default {
     finishTipyng() {
       this.runTime = setTimeout(() => {
         this.getFilterDp();
-      }, 500);
+      }, 1500);
     },
 
     create() {
