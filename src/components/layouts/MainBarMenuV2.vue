@@ -304,8 +304,7 @@ export default {
   
 
   computed: {
-    ...mapState("modCore", ["user","userData"]),  
-
+    ...mapState("modCore", ["user","userData"]), 
   },
   methods: {
     ...mapActions("modCore", ["actUserLocalStorage"]),
