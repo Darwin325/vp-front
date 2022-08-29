@@ -3,12 +3,16 @@ import ApiPermisos from "./../../../services/apiPermisos";
 export default {
   namespaced: true,
   state: {
-    scenarios: {
-      data: []
+    prueba: {
+      id: 1,
     },
-    scenarioselected: {},
+    scenarios: {
+      data: [],
+    },
+    scenario: { id: null },
+    scenarioselected: { id: null },
     loading: false,
-    lineDeals: [],
+    lineDeals: { data: [] },
     loadingLineDeals: false,
     cargos: [],
     error: {},
@@ -24,6 +28,10 @@ export default {
     setLoading: (state, loading) => {
       state.loading = loading;
     },
+    setLoadingLineDeals: (state, loadingLineDeals) => {
+      state.loadingLineDeals = loadingLineDeals;
+    },
+
     setScenarios: (state, scenarios) => {
       state.scenarios = scenarios;
     },
@@ -33,14 +41,10 @@ export default {
     setLineDeals: (state, lineDeals) => {
       state.lineDeals = lineDeals;
     },
-    actSetError({ commit }, error) {
-      commit("setError", error);
-    },
 
-    // Guarda mensaje de exito
-
-    actSetMessage({ commit }, message) {
-      commit("setMessage", message);
+    setMessage: (state, message) => {
+      state.error = {};
+      state.message = message;
     },
   },
   actions: {
@@ -61,9 +65,9 @@ export default {
     //Trae la lista lineas de Negocio
     actLineDeals: async ({ commit }, data) => {
       try {
-        commit("setLoading", true);
+        commit("setLoadingLineDeals", true);
         let response = await ApiPermisos.getLineDeals(data);
-        commit("setLoading", false);
+        commit("setLoadingLineDeals", false);
         commit("setLineDeals", response);
       } catch (error) {
         return error;
@@ -113,6 +117,16 @@ export default {
         commit("setMessage", response);
         return response;
       }
+    },
+
+    actSetError({ commit }, error) {
+      commit("setError", error);
+    },
+
+    // Guarda mensaje de exito
+
+    actSetMessage({ commit }, message) {
+      commit("setMessage", message);
     },
   },
 };

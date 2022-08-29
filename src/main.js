@@ -34,6 +34,9 @@ import "@/assets/css/general.css";
 // Datepiker 
 import VueMonthlyPicker from 'vue-monthly-picker'
 
+import Vuelidate from 'vuelidate'
+Vue.use(Vuelidate)
+
 //load axios
 Vue.use(VueAxios, axios)
 

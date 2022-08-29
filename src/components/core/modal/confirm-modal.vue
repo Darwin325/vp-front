@@ -8,32 +8,22 @@
           width="15%"
         />
         <div class="title-modal-confirm font-weight-bold">{{ title }}</div>
-        <AlertGeneral :icon="iconAlert" :variant="variantAlert" :text="textAlert"></AlertGeneral>
+        <AlertGeneral
+          :icon="iconAlert"
+          :variant="variantAlert"
+          :text="textAlert"
+        ></AlertGeneral>
         <slot></slot>
-        <div class="mt-2 d-flex">
-          <PreviusEditModal @click:emit="$emit('cancelar')">
-            Seguir Editando
-          </PreviusEditModal>
-          <SaveModal @click:emit="$emit('guardar')">
-            Guardar cambios
-          </SaveModal>
-        </div>
       </div>
     </b-modal>
   </div>
 </template>
 <script>
-import SaveModal from "@/components/core/button/save-modal.vue";
-import PreviusEditModal from "@/components/core/button/previus-edit-modal.vue";
 import AlertGeneral from "@/components/core/alert/alert-general.vue";
 export default {
   name: "confirm-modal",
-  components: { SaveModal, PreviusEditModal, AlertGeneral },
+  components: { AlertGeneral },
   props: {
-    loading: {
-      default: false,
-      type: Boolean,
-    },
     id: {
       default: "",
       type: String,
@@ -55,10 +45,6 @@ export default {
       type: String,
     },
     iconAlert: {
-      default: false,
-      type: Boolean,
-    },
-    disabled: {
       default: false,
       type: Boolean,
     },

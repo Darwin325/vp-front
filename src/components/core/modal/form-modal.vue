@@ -4,29 +4,14 @@
       <div class="col-12 d-flex flex-column align-items-center">
         <div class="title-modal font-weight-bold">{{ title }}</div>
         <slot></slot>
-        <div class="mt-4 d-flex">
-          <SaveModal :disabled="disabled" @click:emit="$emit('guardar')">
-            Guardar cambios
-          </SaveModal>
-          <CancelModal @click:emit="$emit('cancelar')">
-            Cancelar
-          </CancelModal>
-        </div>
       </div>
     </b-modal>
   </div>
 </template>
 <script>
-import SaveModal from "@/components/core/button/save-modal.vue";
-import CancelModal from "@/components/core/button/cancel-modal.vue";
 export default {
   name: "form-modal",
-  components: { SaveModal, CancelModal },
   props: {
-    loading: {
-      default: false,
-      type: Boolean,
-    },
     id: {
       default: "",
       type: String,
@@ -39,12 +24,8 @@ export default {
       default: "",
       type: String,
     },
-    disabled: {
-      default: false,
-      type: Boolean,
-    },
   },
-  emits: ["guardar", "cancelar"],
+  emits: [],
   data() {
     return {};
   },

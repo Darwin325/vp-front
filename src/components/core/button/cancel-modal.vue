@@ -1,5 +1,5 @@
 <template>
-  <div id="cancel-modal">
+  <b-overlay :show="loading">
     <button
       type="button"
       class="button-secundary ml-2 mr-2 pl-3 pr-3"
@@ -9,7 +9,10 @@
         <slot></slot>
       </span>
     </button>
-  </div>
+    <template #overlay>
+      <overlay-button></overlay-button>
+    </template>
+  </b-overlay>
 </template>
 <script>
 export default {
@@ -17,6 +20,10 @@ export default {
   props: {
     disabled: {
       default: true,
+      type: Boolean,
+    },
+    loading: {
+      default: false,
       type: Boolean,
     },
   },
