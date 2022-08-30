@@ -3,7 +3,7 @@
     <button
       type="button"
       class="button-secundary ml-2 mr-2 pl-3 pr-3"
-      @click="$emit('click:emit')"
+      @click="$emit('click')"
     >
       <span class="cta">
         <slot></slot>

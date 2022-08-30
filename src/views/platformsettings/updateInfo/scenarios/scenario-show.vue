@@ -1,21 +1,19 @@
 <template>
   <div class="col-12 d-flex flex-column align-items-center p-0 m-0">
     <div>
+      {{ scenario }}
       <span class="font-weight-bold">Escenario: </span>
-      <span>{{ formulario.name }}</span>
+      <!--<span>{{ formulario.name }}</span>-->
     </div>
     <div>
       <span class="font-weight-bold">Lineas de Negocio: </span>
-      <span>{{ formulario.linedeal_id }}</span>
+      <!--<span>{{ formulario.linedeal_id }}</span>-->
     </div>
     <div class="mt-2 d-flex">
-      <PreviusEditModal
-        @click:emit="$emit('cancelar')"
-        :loading="loadingPrevius"
-      >
+      <PreviusEditModal @click="$emit('cancelar')" :loading="loadingPrevius">
         Seguir Editando
       </PreviusEditModal>
-      <SaveModal @click:emit="$emit('guardar')" :loading="loadingSave">
+      <SaveModal @click="$emit('guardar')" :loading="loadingSave">
         Guardar cambios
       </SaveModal>
     </div>
@@ -24,9 +22,13 @@
 <script>
 import SaveModal from "@/components/core/button/save-modal.vue";
 import PreviusEditModal from "@/components/core/button/previus-edit-modal.vue";
+import { mapState } from "vuex";
 export default {
   name: "scenario-show",
   components: { SaveModal, PreviusEditModal },
+  computed: {
+    ...mapState("modScenarios", ["scenarioselected", "lineDeals", "scenario"]),
+  },
   props: {
     loadingSave: {
       default: false,

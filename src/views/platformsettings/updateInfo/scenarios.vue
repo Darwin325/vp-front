@@ -52,7 +52,7 @@
           />
           <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
           <p class="pt-5">{{ error.trace.message[0] }}</p>
-          <OkayModal @click:emit="$bvModal.hide('modal-fail-sc')">
+          <OkayModal @click="$bvModal.hide('modal-fail-sc')">
             Entendido
           </OkayModal>
         </div>
@@ -144,19 +144,19 @@
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
-//import SaveModal from "@/components/core/button/save-modal.vue";
-//import CancelModal from "@/components/core/button/cancel-modal.vue";
 import FormModal from "@/components/core/modal/form-modal.vue";
 import ComfirmModal from "@/components/core/modal/confirm-modal.vue";
 import InfoModal from "@/components/core/modal/info-modal.vue";
 import OverlayGeneral from "@/components/core/overlay/overlay-general.vue";
 import AddCategory from "@/components/core/button/add-category.vue";
-//import DelModal from "@/components/core/button/del-modal.vue";
-//import PreviusEditModal from "@/components/core/button/cancel-modal.vue";
 import OkayModal from "@/components/core/button/okay-modal.vue";
 import ScenarioForm from "./scenarios/scenario-form.vue";
 import ScenarioShow from "./scenarios/scenario-show.vue";
 //import NoDelModal from "@/components/core/button/no-del-modal.vue";
+//import SaveModal from "@/components/core/button/save-modal.vue";
+//import CancelModal from "@/components/core/button/cancel-modal.vue";
+//import DelModal from "@/components/core/button/del-modal.vue";
+//import PreviusEditModal from "@/components/core/button/cancel-modal.vue";
 
 export default {
   name: "LineBusiness",
@@ -166,14 +166,14 @@ export default {
     SelectSettings,
     OkayModal,
     InfoModal,
-    //SaveModal,
-    /*CancelModal,*/
     FormModal,
     ComfirmModal,
-    //PreviusEditModal,
     OverlayGeneral,
     AddCategory,
     ScenarioShow,
+    //PreviusEditModal,
+    //SaveModal,
+    /*CancelModal,*/
   },
   watch: {
     "datatable.filter"(a) {
@@ -342,7 +342,6 @@ export default {
     },
 
     nextStep1SC(x) {
-      console.log(x, "nextStep1SC");
       let data = {
         name: this.nameLN,
         pro_line_deal_id: this.selectedsc.id,

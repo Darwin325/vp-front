@@ -2,12 +2,11 @@
   <div class="col-12 d-flex flex-column align-items-center p-0 m-0">
     <div class="col-12 m-0 p-0 mt-4">
       <div class="col-12 m-0 p-0 mt-2">
+        {{ scenario }}
         <b-form-group class="input-vp3" label="Nombre">
           <b-form-input
             v-model.trim="$v.name.$model"
-            :state="
-              !$v.name.$dirty ? null : !$v.name.$error ? null : !$v.name.$error
-            "
+            :state="validateName"
             class="input-vp2"
             trim
           ></b-form-input>
@@ -22,15 +21,9 @@
       <div class="col-12 m-0 p-0 mt-2">
         <b-form-group class="input-vp3" label="Línea de negocio">
           <b-form-select
-            v-model="$v.linedeal_id.$model"
+            v-model="$v.pro_line_deal_id.$model"
             :options="lineDeals.data"
-            :state="
-              !$v.linedeal_id.$dirty
-                ? null
-                : !$v.linedeal_id.$error
-                ? null
-                : !$v.linedeal_id.$error
-            "
+            :state="validateLineDealID"
             value-field="id"
             text-field="name"
           >
@@ -39,7 +32,9 @@
             </b-form-select-option>
           </b-form-select>
           <b-form-invalid-feedback
-            :state="!$v.linedeal_id.$dirty ? null : $v.linedeal_id.required"
+            :state="
+              !$v.pro_line_deal_id.$dirty ? null : $v.pro_line_deal_id.required
+            "
           >
             <span class="icon icon-info"></span> Obligatorio
           </b-form-invalid-feedback>
@@ -49,12 +44,12 @@
     <div class="mt-4 d-flex">
       <SaveModal
         :disabled="this.$v.$invalid"
-        @click:emit="$emit('guardar')"
+        @click="guardar"
         :loading="loadingSave"
       >
         Guardar cambios
       </SaveModal>
-      <CancelModal @click:emit="$emit('cancelar')" :loading="loadingCancel">
+      <CancelModal @click="cancelar" :loading="loadingCancel">
         Cancelar
       </CancelModal>
     </div>
@@ -62,14 +57,28 @@
 </template>
 <script>
 const { required } = require("vuelidate/lib/validators");
-import { mapState } from "vuex";
+import { mapActions, mapState } from "vuex";
 import SaveModal from "@/components/core/button/save-modal.vue";
 import CancelModal from "@/components/core/button/cancel-modal.vue";
 export default {
   name: "scenario-form",
   components: { SaveModal, CancelModal },
   computed: {
-    ...mapState("modScenarios", ["scenarioselected", "lineDeals"]),
+    ...mapState("modScenarios", ["scenarioselected", "lineDeals", "scenario"]),
+    validateName() {
+      return !this.$v.name.$dirty
+        ? null
+        : !this.$v.name.$error
+        ? null
+        : !this.$v.name.$error;
+    },
+    validateLineDealID() {
+      return !this.$v.pro_line_deal_id.$dirty
+        ? null
+        : !this.$v.pro_line_deal_id.$error
+        ? null
+        : !this.$v.pro_line_deal_id.$error;
+    },
   },
   props: {
     loadingSave: {
@@ -89,20 +98,84 @@ export default {
   data() {
     return {
       id: null,
+      escenario: {
+        id: null,
+        name: null,
+        pro_line_deal_id: null,
+      },
       name: null,
-      linedeal_id: null,
+      pro_line_deal_id: null,
     };
   },
   validations: {
     name: {
       required,
     },
-    linedeal_id: {
+    pro_line_deal_id: {
       required,
     },
   },
   beforeMount() {},
-  methods: {},
+  methods: {
+    ...mapActions("modScenarios", [
+      "actSetScenario",
+      "actLineDeals",
+      "actScenarios",
+      "actSaveScenario",
+      "actUpdateScenario",
+      "actDeleteScenario",
+    ]),
+
+    guardar() {
+      // Revalidar formulario
+      this.$v.$touch();
+
+      if (this.validarFormulario()) {
+        return false;
+      }
+      if (this.validarSubScenarios()) {
+        return false;
+      }
+      if (this.validarCargos()) {
+        return false;
+      }
+
+      this.guardarEstadoScenario();
+
+      this.$emit("guardar");
+    },
+
+    cancelar() {
+      this.limpiarEstadoScenario();
+      this.$emit("cancelar");
+    },
+
+    validarFormulario() {
+      return this.$v.$invalid;
+    },
+
+    validarSubScenarios() {
+      return false;
+    },
+
+    validarCargos() {
+      return false;
+    },
+
+    guardarEstadoScenario() {
+      let scenario = {
+        id: this.id,
+        name: this.$v.name.$model,
+        pro_line_deal_id: this.$v.pro_line_deal_id.$model,
+      };
+      this.actSetScenario(scenario);
+      return true;
+    },
+
+    limpiarEstadoScenario() {
+      return true;
+    },
+  },
 };
 </script>
 <style lang="scss">

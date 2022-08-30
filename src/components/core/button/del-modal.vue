@@ -3,7 +3,7 @@
     <button
       type="button"
       class="delete button-primary ml-2 mr-2 pl-3 pr-3"
-      @click="$emit('click:emit')"
+      @click="$emit('click')"
     >
       <img src="@/assets/images/icons/delete_trash_white.svg" />
       <span class="cta ml-2">

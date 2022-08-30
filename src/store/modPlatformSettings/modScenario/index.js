@@ -23,6 +23,14 @@ export default {
     getScenarios: (state) => {
       return state.scenarios;
     },
+
+    getScenario: (state) => {
+      return state.scenario;
+    },
+
+    getScenarioSelected: (state) => {
+      return state.scenarioselected;
+    },
   },
   mutations: {
     setLoading: (state, loading) => {
@@ -30,6 +38,14 @@ export default {
     },
     setLoadingLineDeals: (state, loadingLineDeals) => {
       state.loadingLineDeals = loadingLineDeals;
+    },
+
+    setScenario: (state, scenario) => {
+      state.scenario = scenario;
+    },
+
+    setScenarioSelected: (state, scenarioSelected) => {
+      state.scenarioSelected = scenarioSelected;
     },
 
     setScenarios: (state, scenarios) => {
@@ -48,6 +64,13 @@ export default {
     },
   },
   actions: {
+
+    // Trae los Escenarios
+    actSetScenario: async ({ commit }, scenario) => {
+      commit("setScenario", scenario);
+      return scenario;
+    },
+
     // Trae los Escenarios
     actScenarios: async ({ commit }, page) => {
       commit("setLoading", true);

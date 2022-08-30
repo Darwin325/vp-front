@@ -2,7 +2,7 @@
   <b-overlay :show="loading">
     <button
       :disabled="disabled"
-      @click="$emit('click:emit')"
+      @click="$emit('click')"
       class="button-primary button-save-modal ml-2 mr-2 pl-3 pr-3"
       :class="clase"
       type="button"
@@ -40,7 +40,7 @@ export default {
       type: String,
     },
   },
-  emits: ["click:emit"],
+  emits: ["click"],
   data() {
     return {};
   },
