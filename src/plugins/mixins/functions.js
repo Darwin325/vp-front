@@ -83,11 +83,12 @@ module.exports = {
          * obtener la diferencia de fecha
          ***/
         get_date_difference (started_date = '', end_date = '', type = 'days') {
-            const started = new Date(started_date)
-            const end = new Date(end_date)
+            const started = started_date ? new Date(started_date) : new Date()
+            const end = end_date ? new Date(end_date) : started
             const values = {
                 days: this.difference_day,
-                months: this.difference_months
+                months: this.difference_months,
+                hours: this.difference_hours
             }
             if (values[type]) {
                 return values[type](started, end)
@@ -95,10 +96,18 @@ module.exports = {
             return '¡Lo siento!, el tipo de diferencia aun no es soportada'
         },
         /***
+         * retorna la diferencia de las hora entre fechas
+         ***/
+        difference_hours (started_date = new Date(), end_date= new Date()) {
+            let difference = (started_date.getTime() - end_date.getTime()) / 1000
+            difference /= (60 * 60)
+            return Math.abs(Math.round(difference))
+        },
+        /***
          * retorna los dias
          ***/
         difference_day(started_date = new Date(), end_date= new Date()) {
-            const difference = Math.abs(started_date - end_date)
+            const difference = Math.abs(started_date.getTime() - end_date.getTime())
             return Math.ceil(difference/(1000 * 3600 * 24))
         },
         /***

@@ -11,13 +11,15 @@
 
          <div class="mt-5" v-if="loading" id="loader"></div>
          <div v-else class="col-10 mx-auto">
-         <!-- Tabla de información de trabajador -->
-         <WorkerInfo :dataUser="employeeInfo.data.employee" />
-         <!-- Botones y filtros de ausentismos -->
+           <!-- Tabla de información de trabajador -->
+           <WorkerInfo :dataUser="employeeInfo.data.employee" />
+           <!-- Botones y filtros de ausentismos -->
 
-        <Absenteeism v-if="loadData" :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time" :pagination="true"/>
+          <Absenteeism v-if="loadData" :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time" :pagination="true"/>
 
-        <Stadistics v-if="loadData"  :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" :justStadistics="false"/>
+          <Stadistics v-if="loadData"  :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" :justStadistics="false"/>
+
+          <hr>
          </div>
     </div>
   </div>
@@ -28,17 +30,18 @@ import { mapState,mapActions } from "vuex";
 import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
 import WorkerInfo from "../../components/healthTracker/workerInfo.vue";
-import Absenteeism from "../../components/healthTracker/absenteeism.vue"
-import Stadistics from "../../components/healthTracker/stadistics.vue"
+import Absenteeism from "../../components/healthTracker/absenteeism.vue";
+import Stadistics from "../../components/healthTracker/stadistics.vue";
+
 export default {
     name: "detailAbsenteeism",
     components: {
-    MainBarMenuV2,
-    HeadingUser,
-    WorkerInfo,
-    Absenteeism,
-    Stadistics
-  },
+        MainBarMenuV2,
+        HeadingUser,
+        WorkerInfo,
+        Absenteeism,
+        Stadistics,
+    },
   data() {
       return {
           loadData: false
@@ -199,7 +202,7 @@ export default {
     .input-vp2, button{
         padding: 10px 10px;
         font-size: 15px;
-        height: 50px;
+        height: 40px;
         border-radius: 10px;
 
     }

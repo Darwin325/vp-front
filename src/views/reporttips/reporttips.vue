@@ -6,15 +6,23 @@
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
-          <div id="loader"></div>
+          <!--div id="loader"></div-->
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+	<div class="cssload-dot"></div>
+</div>
         </div>
         <div class="container">
           <div class="row">
             <div class="col-md-12">
-              <h2 class="mb-4 ml-4 text-uppercase">
+              <h2 class="mb-2">
                 <b>Consulta de reportes</b>
               </h2>
-              <h4>Selecciona la línea de negocio que quieres consultar</h4>
+              <span class="body_regular" style="color:#546E7A">Selecciona la línea de negocio que quieres consultar</span>
             </div>
             <div class="col-md-12 mb-4 mt-4">
               <Businessline />

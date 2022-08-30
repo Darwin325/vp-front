@@ -1,19 +1,20 @@
-<template> 
-  <div class="card">
-    <div class="card-header">
+<template>
+  <div class="card-personalizada">
+    <div class="card-header text-left card-header-novedad">
       <b>Reportes del mes {{ get_mont_name(get_mont) }} - General</b>
     </div>
     <div class="card-body pl-4">
       <div class="row mt-3">
         <div class="col-12 mb-4">
           <b-form-datepicker
-              locale="es"
-              v-model="date"
-              size="lg"
+            locale="es"
+            v-model="date"
+            size="lg"
               :class="`mb-2 ${getErrors.date ? 'is-invalid' : null }`"
               :max="date_end" />
           <b-form-invalid-feedback>
             {{ getErrors.date }}
+            
           </b-form-invalid-feedback>
         </div>
 
@@ -21,11 +22,11 @@
           <div class="row"
                v-for="(report, key_report) in list_report"
                :key="key_report">
-            <div class="col-md-9 mt-2">
+        <div class="col-md-9 mt-2">
               <div class="title-row">{{ report.title }}</div><br>
               <!--<div class="subtitle-row">Julio de 2021 </div>-->
-            </div>
-            <div class="col-md-3 text-right mt-2">
+        </div>
+        <div class="col-md-3 text-right mt-2">
               <b-button
                   :disabled="processing"
                   pill
@@ -41,23 +42,25 @@
                   <span class="icon icon-download" />
                 </div>
               </b-button>
-            </div>
-          </div>
         </div>
-      </div>
-    </div>
+
+        </div>
+        </div>
+
+        </div>
+        </div>
     <!-- modal -->
       <div>
         <b-modal
             :ref="modal_name"
             hide-footer
             centered
-            title="Atención al mensaje:"
+            title="Atenci�n al mensaje:"
             no-close-on-backdrop
             @hidden="hideModal(modal_name)">
           <div class="d-block text-center">
             <h3>{{ message_of_modal }}</h3>
-          </div>
+      </div>
           <b-button
               class="mt-3"
               variant="outline-danger"
@@ -66,7 +69,7 @@
             Cerrar
           </b-button>
         </b-modal>
-      </div>
+    </div>
     <!-- end -->
   </div>
 </template>
@@ -79,7 +82,6 @@ import {
 
 import exportFromJSON from "export-from-json"
 import XLSX from 'xlsx'
-
 export default {
   name: "ReportGeneral",
   data: () => ({
@@ -124,6 +126,7 @@ export default {
         "directExport",
         "consolidatedTipsExport"
     ]),
+
     async getReport(val){
       const values = {
         1: this.retrieveOutSourcedExport,
@@ -136,8 +139,7 @@ export default {
         await values[val](this.date)
         return this.processing = false
       }
-      this.message_of_modal = "¡Por favor!, valida la información"
-
+      this.message_of_modal = "�Por favor!, valida la informaci�n"
       this.showModal(this.modal_name)
     // data of date in noviembre 2021-11-18
       /*switch(val){
@@ -175,7 +177,7 @@ export default {
           exportType: exportFromJSON.types.xls
         })
       } else {
-        this.message_of_modal = `¡Lo sentimos!, no se encontraron datos para la fecha: ${this.date}`
+        this.message_of_modal = `�Lo sentimos!, no se encontraron datos para la fecha: ${this.date}`
         this.showModal(this.modal_name)
       }
     },
@@ -198,43 +200,73 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-  .title-row{
-    /* Body Semibold */
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 19px;
-    color: #454545;
-  }
+.card-personalizada {
+  //width: 772px;
+  height: auto;
+  left: 112px;
+  top: 152px;
 
-  .subtitle-row{
-    font-family: Poppins;
-    font-style: normal;
-    font-weight: normal;
-    font-size: 10px;
-    line-height: 15px;
-    color: #454545;
-    opacity: 0.6;
+  background: #ffffff;
 
-    margin-top: -20px;
-  }
+  box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+  border-radius: 8px;
+}
+.title-row {
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #454545;
+}
 
-  .text-mute{
-    /* Body Semibold */
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 19px;
-    /* identical to box height */
+.subtitle-row {
+  font-family: Poppins;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 10px;
+  line-height: 15px;
+  color: #454545;
+  opacity: 0.6;
 
-    display: flex;
-    align-items: center;
-    text-align: center;
+  margin-top: -20px;
+}
 
-    /* Neutral / Gray 2 */
+.text-mute {
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* identical to box height */
 
-    color: #AAAAAA;
-  }
+  display: flex;
+  align-items: center;
+  text-align: center;
+
+  /* Neutral / Gray 2 */
+
+  color: #aaaaaa;
+}
+</style>
+<style>
+.btn_return {
+  position: absolute;
+  bottom: 16px;
+  left: 25%;
+  margin: auto;
+  align-items: center;
+  padding: 6px 12px;
+  gap: 4px;
+  width: 123px;
+  height: 32px;
+  /* content/00 */
+  background: #ffffff;
+  /* CTA/03 */
+  border: 1px solid #5d5fef;
+  border-radius: 4px;
+  top: 50%;
+}
 </style>

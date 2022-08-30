@@ -18,7 +18,7 @@
                         type="file"
                         id="photos"
                         @change="filesSelected"
-                        accept=".jpg,.png,.jpge"
+                        accept=".jpg,.jpge"
                         multiple
                         />
                         <span>
@@ -38,7 +38,7 @@
       </div>
       <!-- .row -->
     </div>
-    <!-- .layout-content -->
+        <!-- .layout-content -->
         <b-modal id="modal-upload" hide-footer centered>
             <div v-if="loading2" class="col-12 text-center">
                     <h1>Cargando..</h1>
@@ -46,19 +46,19 @@
              </div>
             <div v-else class="col-12 d-flex flex-column align-items-center modal-vp2 text-center">
                 <img class="col-4 my-3" src="@/assets/images/icons/cloud_upload.svg" />
-                <h1>Se cargarán {{numberFiles}} fotofrafías en segundo plano</h1>
+                <h1>Se cargarán {{ numberFiles }} fotofrafías en segundo plano</h1>
                 <p class="my-3">Si hay alguna novedad en el proceso, te estaremos informando vía email.</p>
-                <button class="my-4 col-6 btn btn-success" @click="saveFilesSelected" >Entendido</button>
+                <button class="my-4 col-6 btn btn-success" @click.prevent="saveFilesSelected()" >Entendido</button>
             </div>
         </b-modal>
 
         <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
 
-         <b-modal v-if="message.message" id="modal-success" hide-footer centered>
+         <b-modal v-if="message.success" id="modal-success" hide-footer centered>
             <div class="col-12 d-flex flex-column align-items-center">
                  <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
                 <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">{{message.message}}</p>
+                <p class="pt-5">{{ message.result }}</p>
                 <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
             </div>
         </b-modal>
@@ -100,9 +100,6 @@ export default {
   created() {
     this.actUser();
   },
-  beforeMount() {
-  },
-
   computed: {
     ...mapState("modCore", [
       "user",
@@ -120,56 +117,25 @@ export default {
         "employeesBySearch"
       ]),
   },
-
   methods: {
     ...mapActions("modCore", ["actGetOnboarding", "actUser"]),
     ...mapActions("modOhAnalyst",["actUploadImagesEmployees","actCheckEmployeesWithPhoto"]),
-
-     filesSelected() {
-            const dato = document.querySelector("#photos");
-            this.numberFiles = dato.files.length;
-            this.$root.$emit('bv::show::modal','modal-upload')
-    },
-    saveFilesSelected(){
-        var images = []
+    filesSelected() {
         const dato = document.querySelector("#photos");
-        dato.files.forEach(x => {
-            var reader = new FileReader();
-            reader.readAsDataURL(x);
-            var arrayName = x.name.split('.')
-            var base64 = ''
-            reader.onload = function () {
-                base64 =  reader.result
-            };
-            setTimeout(function () {
-                let a = base64.indexOf('/')
-                let b = base64.indexOf(';')
-                let extension = base64.slice(a + 1,b)
-                images.push({
-                    'cc': arrayName[0],
-                    'base64': base64,
-                    'extension': extension
-                })
-            },300)
-        })
-        
-        setTimeout(() =>{
-        this.actUploadImagesEmployees(images).then(() => {
-            if(this.error.message){
-                this.$root.$emit('bv::hide::modal','modal-upload')
-                this.$root.$emit('bv::show::modal','modal-fail')
-
-            }else{
-                this.$root.$emit('bv::hide::modal','modal-upload')
-                this.$root.$emit('bv::show::modal','modal-success')
-            }
-            let data = {
-                    page: ''
-                } 
-            this.$refs.table.loadRowsPhoto(data)
-        })
-        },500)
-
+        this.numberFiles = dato.files.length;
+        this.$root.$emit('bv::show::modal','modal-upload')
+    },
+    async saveFilesSelected(){
+      const selector = document.querySelector("#photos")
+      let images = new FormData()
+      for (let index = 0; index < this.numberFiles; index++) { images.append('images[]',selector.files[index]) }
+      await this.actUploadImagesEmployees(images)
+      this.$root.$emit('bv::hide::modal','modal-upload')
+      if (this.message.success) {
+        this.$root.$emit('bv::show::modal','modal-success')
+        this.$refs.table.loadRowsPhoto({ page: null })
+      }
+      if (this.error.message) { this.$root.$emit('bv::show::modal','modal-fail') }
     }
   },
 };

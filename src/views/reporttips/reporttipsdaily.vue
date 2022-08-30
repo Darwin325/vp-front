@@ -1,11 +1,19 @@
-,<template>
+<template>
   <div id="page-tips-pint-sale" class="d-flex">
     <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
-          <div id="loader"></div>
+          <!--div id="loader"></div-->
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
         </div>
         <div class="container">
           <div class="row">
@@ -22,7 +30,7 @@
                 </b>
               </h2>
             </div>
-            <div class="col-md-8 mb-4 mt-4">
+            <div class="col-md-8 mb-4 pl-4">
               <div class="row">
                 <div class="col-md-6">
                   <b-form-select
@@ -91,7 +99,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-4 mt-4">
+            <div class="col-4" style="margin-top: 65px">
               <ProfitsMonth />
             </div>
           </div>
@@ -125,7 +133,7 @@ export default {
     return {
       pdvs: null,
       pdvSelected: this.$route.params.id,
-      lineDealSelected: this.$route.params.linedeal,      
+      lineDealSelected: this.$route.params.linedeal,
       selectedMonth: "",
       monthLabels: [
         "Ene",
@@ -176,7 +184,7 @@ export default {
       datatableDP: {
         total: 18,
         filter: "",
-        perPage: 9,
+        perPage: 10,
         last_page: 2,
         page: 1,
         columns: [
@@ -232,16 +240,10 @@ export default {
 
     selectedMonth: function () {
       this.getFilterDp();
-    },
-
-    pdvSelected: function (a) {
-      if (a != this.pdvSelected) {
-        this.$router.push({ path: "/reporttipsdaily/" + a });
-      }
 
       // setear config component
       let configTips = {
-        id: a,
+        id: this.pdvSelected,
         name: "Punto de venta ",
         title: "Ganancias del mes",
         general: " ", // o fecha,
@@ -252,26 +254,46 @@ export default {
       // Obtener propinas por punto de venta
       let data = {
         data: {
-          pro_point_sale_id: a,
+          pro_point_sale_id: this.pdvSelected,
+          monthYear: this.selectedMonth
+            ? this.selectedMonth.format("YYYY-MM-DD")
+            : null,
         },
         func: "getTipsPointSale",
       };
       this.actGetPropinasGeneral(data);
-      // Obtener listado datatable
-      let datalist = {
-        data: {
-          pro_zone_id:
-            this.$route.params.zona == undefined
-              ? this.selected
-              : this.$route.params.zona,
-          page: this.datatableDP.page,
-        },
-        pro_point_sale_id: this.pro_line_deal_id,
-      };
-      this.actGetPuntosVentaDaily(datalist).then(() => {
-        this.datatableDP.rows = this.listpointsales.data.data;
-      });
+    },
+
+    pdvSelected: function (a) {
+      if (a != this.$route.params.id) {
+        this.$router.push({
+          path: "/reporttipsdaily/" + a + "/" + this.$route.params.linedeal,
+        });
+      }
+
       this.getFilterDp();
+
+      // setear config component
+      let configTips = {
+        id: this.pdvSelected,
+        name: "Punto de venta ",
+        title: "Ganancias del mes",
+        general: " ", // o fecha,
+        nameTitle: null,
+      };
+      this.actSetComponentePropinas(configTips);
+
+      // Obtener propinas por punto de venta
+      let data = {
+        data: {
+          pro_point_sale_id: this.pdvSelected,
+          monthYear: this.selectedMonth
+            ? this.selectedMonth.format("YYYY-MM-DD")
+            : null,
+        },
+        func: "getTipsPointSale",
+      };
+      this.actGetPropinasGeneral(data);
     },
   },
 
@@ -334,6 +356,9 @@ export default {
     let data = {
       data: {
         pro_point_sale_id: this.id,
+        monthYear: this.selectedMonth
+          ? this.selectedMonth.format("YYYY-MM-DD")
+          : null,
       },
       func: "getTipsPointSale",
     };
@@ -404,7 +429,7 @@ export default {
         let configTips = {
           id: row.id,
           name: " Linea de negocio ",
-          title: "Ganancias del mes",
+          title: "Ganancias del día",
           general: " ", // o fecha
         };
         this.actSetComponentePropinas(configTips);
@@ -508,7 +533,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans&display=swap");
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-pint-sale {
   .table tbody tr td {
     font-size: 10px;

@@ -2,7 +2,7 @@
   <div id="page-homeletter" class="d-flex">
     <MainBarMenu />
     <div class="layout-content container-fluid">
-      <HeadingUser />      
+      <!--HeadingUser /-->      
       <div class="page-letter py-3">
         <div class="container">
           <p class="title-3 mb-0">EDICIÓN DE PLANTILLA: PERMISOS SINDICALES</p>
@@ -235,7 +235,6 @@
 <script>
 import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
-import HeadingUser from "../../components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
 
@@ -243,8 +242,7 @@ export default {
   name: "HomeLetter",
   components: {
     MainBarMenu,
-    TemplateLetter,
-    HeadingUser  
+    TemplateLetter,    
   },
   data() {
     return {

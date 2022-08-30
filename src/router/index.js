@@ -2,6 +2,12 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 
 /**
+ * ExamplesCss
+ */
+ import ExamplesCss from '../views/ExamplesCss/ExamplesCss.vue'
+
+
+/**
  * Login
  */
 import HomeLogin from '../views/login/HomeLogin.vue'
@@ -159,7 +165,6 @@ import Test from '../views/test.vue'
       /**
  * Health Tracker - Ausentismos
  */
-
    import uploadFiles from '../views/OhSpecialits/uploadFiles.vue'
    import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
    import employee from '../views/OhAnalyst/employee.vue'
@@ -172,12 +177,23 @@ import Test from '../views/test.vue'
  * Health Tracker - SVE
  */
    import sve from '../views/SVE/sve.vue'
+   import Diagnostic from '../views/SVE/diagnostic.vue'
+
    
    
 
 Vue.use(VueRouter)
 
 const routes = [
+   /**
+   * ExamplesCss
+   */
+  {
+    path: '/ExamplesCss',
+    name: 'ExamplesCss',
+    component: ExamplesCss
+  },
+
   /**
    * Login
    */
@@ -510,7 +526,6 @@ const routes = [
     name: 'pointsale',
     component: tipspointsale
   },
-
   /**
   * Novedades de Nomina
   */
@@ -622,6 +637,16 @@ const routes = [
     name: 'sve',
     component: sve
   },
+
+  /**
+  * +++++++++++++++++++++ HEALTH TRACKER -- DIAGNOSTICS ---- +++++++++++++++++++++++++++
+  */
+  {
+    path: '/diagnostic/:id',
+    name: 'Diagnostic',
+    component: Diagnostic
+  },
+
 
 ]
 

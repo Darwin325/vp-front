@@ -2,109 +2,170 @@
   <div id="page-request" class="d-flex">
     <MainBarMenuV2 />
     <div class="layout-content container-fluid">
-
       <HeadingUser />
       <div class="page-request py-3">
         <div class="content-loader" v-if="loadingH">
-          <div id="loader"></div>
+          <!--div id="loader"></div-->
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
         </div>
         <div class="container">
           <div class="row">
             <div class="col-md-3">
-              <p class="title-4 mb-4 ml-4">
-                <b>Historial de reportes</b>   
-              </p>
+              <h2 style="color: #263238">Historial de reportes</h2>
             </div>
-            <div class="col-md-3">
-                <b-button class="button1"  v-b-toggle.accordion-1 variant="light">
-                  <span class="when-opened">                            
-                    Ver filtros
-                    <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-up.svg">
-                  </span>
-                  <span class="when-closed">
-                    Ocultar filtros
-                    <img class="centerImg1 pl-2" src="@/assets/images/icons/chevron-down.svg">
-                  </span>
-                </b-button>
+            <div class="filtros-open">
+              <b-button
+                pill
+                class="text-center button-danger pl-4"
+                size="lg"
+                variant="outline-danger"
+                style="
+                  border: none;
+                  width: 169px;
+                  position: relative;
+                  top: 50px;
+                  left: 20px;
+                "
+                @click="limpiar()"
+              >
+                Quitar todos los filtros
+                <!--span class="icon icon-bin" style="width:20%;"></span-->
+              </b-button>
+              <button
+                class="button-secundary"
+                style="
+                  margin-left: auto;
+                  margin-bottom: 10px;
+                  position: realtive;
+                  width: 121px;
+                  height: 40px;
+                  border-radius: 100px;
+                "
+                v-b-toggle.accordion-1
+                variant="light"
+              >
+                <span class="when-opened">
+                  Filtros
+                  <img
+                    class="centerImg1 pl-0"
+                    src="@/assets/images/icons/filter.svg"
+                  />
+                </span>
+                <span class="when-closed">
+                  Filtros
+                  <img
+                    class="centerImg1 pl-0"
+                    src="@/assets/images/icons/filter.svg"
+                  />
+                </span>
+              </button>
             </div>
           </div>
           <div class="row">
-            <div class="col-md-9">
-              <b-collapse id="accordion-1"  accordion="my-accordion" role="tabpanel" align="left">
-                <b-card-body class="card bg-light mb-3 tab-filtros">
-                <div class="row">
-                  <div class="col-md-3">
-                    <h5 class="td1">Rango de tiempo</h5>
-                    <b-form-datepicker locale="es" v-model="fechaIni" size="lg" class="mb-2" :max="fechaFin"></b-form-datepicker>
-                    <b-form-datepicker locale="es" v-model="fechaFin" size="lg" class="mb-2" :min="fechaIni"></b-form-datepicker>
+            <div class="ml-8">
+              <b-collapse
+                id="accordion-1"
+                class="filtros"
+                accordion="my-accordion"
+                role="tabpanel"
+                align="left"
+              >
+                <b-card-body class="card mb-3 tab-filtros2">
+                  <div class="row">
+                    <div class="col-md-4">
+                      <span class="cta" style="color: #5d5fef">Fecha</span>
+                      <div class="linea">
+                        <b-form-datepicker
+                          locale="es"
+                          v-model="fechaIni"
+                          size="lg"
+                          class="mb-2 data_picker"
+                          :max="fechaFin"
+                        ></b-form-datepicker>
+                        <b-form-datepicker
+                          locale="es"
+                          v-model="fechaFin"
+                          size="lg"
+                          class="mb-1 data_picker"
+                          :min="fechaIni"
+                        ></b-form-datepicker>
+                      </div>
+                    </div>
+                    <div class="col-md-4 ml-8">
+                      <span class="cta" style="color: #5d5fef">Estado</span>
+                      <div class="linea">
+                        <b-form-checkbox
+                          id="checkbox-2"
+                          v-model="estado"
+                          name="checkbox-2"
+                          value="2"
+                          @change="obtenerDatatableFilter(1)"
+                          style="margin-top: 20px"
+                        >
+                          <img
+                            class="leftImg1"
+                            src="@/assets/images/icons/cerrado.svg"
+                          />
+                        </b-form-checkbox>
+                        <b-form-checkbox
+                          id="checkbox-1"
+                          v-model="estado"
+                          name="checkbox-1"
+                          value="1"
+                          @change="obtenerDatatableFilter(1)"
+                          style="margin-top: 20px"
+                        >
+                          <img
+                            class="leftImg1"
+                            src="@/assets/images/icons/pendiente.svg"
+                          />
+                        </b-form-checkbox>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <img
+                        class="rightImg1"
+                        src="@/assets/images/onboarding/add_information.svg"
+                      />
+                    </div>
                   </div>
-                  <div class="col-md-3">
-                    <h5 class="td1">Estado</h5>
-                    <b-form-checkbox
-                      id="checkbox-1"
-                      v-model="estado"
-                      name="checkbox-1"
-                      value="2"
-                      @change="getFilterEstado"
-                    >
-                    <img class="leftImg1" src="@/assets/images/icons/circle-check.svg">
-                    Cerrado
-                    </b-form-checkbox>
-                    <b-form-checkbox
-                      id="checkbox-2"
-                      v-model="estado"
-                      name="checkbox-2"
-                      value="1"
-                      @change="getFilterEstado"
-                    >
-                    <img class="leftImg1" src="@/assets/images/icons/circle-clock.svg">
-                    Pendiente
-                    </b-form-checkbox>
-                  </div>
-                  <div class="col-md-3">
-                    <span class="span-filter">Punto de venta</span>
-                    <input
-                      type="search"
-                      aria-label="Aún no has buscado ningún punto de venta"
-                      autocomplete="off"
-                      class="input-buscar"
-                      v-model="pdv_name"
-                      placeholder="Buscar un punto de venta o nombre"
-                    />
-                  </div>
-                  <div class="col-md-3">
-                    <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success" @click="obtenerDatatableFilter(1)">
-                      Aplicar filtro
-                    </b-button>
-                    <br>
-                    <b-button pill class="text-center" size="lg" variant="outline-danger" style="border:none" @click="limpiar()">
-                      Limpiar filtro <span class="icon icon-bin"></span>
-                    </b-button>
-                  </div>
-                </div>
                 </b-card-body>
               </b-collapse>
             </div>
           </div>
           <div class="row">
-            <div class="col-8">
-              <div class="table-responsive">
+            <div class="card">
+              <div class="ml-4 mt-2 mb-1 mr-1">
                 <datatable
                   :columns="datatable.columns"
                   :data="datatable.rows"
                   :filter="datatable.filter"
                   :per-page="datatable.perPage"
-                  :page="datatable.page"  
-                  class="table table-hover table-borderless rounded-circle"  
-                  id="my-table"           
+                  :page="datatable.page"
+                  class="table table-hover table-borderless"
+                  id="my-table"
                 >
                   <template slot-scope="{ row, columns }">
-                    <tr @dblclick="verRegistro(row)" v-b-tooltip.hover :title="row.diasHabileTxt">
+                    <tr
+                      @dblclick="verRegistro(row)"
+                      v-b-tooltip.hover
+                      :title="row.diasHabileTxt"
+                    >
                       <template>
-                        <datatable-cell v-for="(column, j) in columns" 
-                          :key="j" 
-                          :column="column" 
-                          :row="row">
+                        <datatable-cell
+                          v-for="(column, j) in columns"
+                          :key="j"
+                          :column="column"
+                          :row="row"
+                          class="cell-border"
+                        >
                         </datatable-cell>
                       </template>
                     </tr>
@@ -119,22 +180,21 @@
                     aria-controls="my-table"
                   ></b-pagination>
                 </div>
-
                 <div class="cont-no-data" v-show="datatable.rows.length <= 0">
                   <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
                     <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
                   </div>
                 </div>
-              </div>
             </div>
           </div>
-        <!-- .row -->
+          <!-- .row -->
         </div>
-      <!-- .layout-content -->
+        <!-- .layout-content -->
       </div>
     </div>
   </div>
-  
+  </div>
+
   <!-- #page-request -->
 </template>
 
@@ -151,15 +211,15 @@ export default {
   components: {
     MainBarMenuV2,
     //TemplateLetter,
-    HeadingUser,    
+    HeadingUser,
   },
   data() {
     return {
-      fechaIni:null,
-      fechaFin:null,
-      estado:null,
+      fechaIni: null,
+      fechaFin: null,
+      estado: null,
       pagina: null,
-      pdv_name:null,
+      pdv_name: null,
       tooltips: null,
 
       // Listado de turnos
@@ -175,43 +235,42 @@ export default {
             field: "fecha",
             align: "left",
             sortable: true,
-            headerClass: "text-left",
+            headerClass: "text-left table-th",
           },
           {
             label: "PDV",
             field: "points_sale.name",
             align: "left",
             sortable: true,
-            headerClass: "text-left",
+            headerClass: "text-left table-th",
           },
           {
             label: "Código",
             field: "points_sale.code",
             align: "left",
             sortable: true,
-            headerClass: "text-left",
+            headerClass: "text-left table-th",
           },
           {
             label: "Novedades",
             field: "novedades",
-            align: "left",            
-            headerClass: "text-left",
-            
+            align: "left",
+            headerClass: "text-left table-th",
           },
           {
             label: "Estado de novedad",
             field: "estado_novedades",
-            align: "right",            
-            headerClass: "text-right",
-            component: EstadoNovedad
-          }
+            align: "right",
+            headerClass: "text-right table-th",
+            component: EstadoNovedad,
+          },
         ],
         rows: [],
       },
 
       selected: [], // Must be an array reference!
-      checked: false, 
-      text: '',
+      checked: false,
+      text: "",
       serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
@@ -227,140 +286,152 @@ export default {
   },
 
   watch: {
-    pagina: function(pagina){
+    pagina: function (pagina) {
       this.obtenerDatatable(pagina);
-    }
+    },
   },
 
   beforeMount() {
     // obtener pdv
+    this.pagina = 1;
     this.getPdv();
   },
-  computed: {    
-    ...mapState("modCore", [
-      "user", "userData"
-    ]),
-    ...mapState("modTipshiftReportHistory", [
-      "turnos", "loadingH"
-    ]),
-  }, 
-  
-  methods:{
-    ...mapActions("modRequest", [
-      "actGetSettings",
+  computed: {
+    ...mapState("modCore", ["user", "userData"]),
+    ...mapState("modTipshiftReportHistory", ["turnos", "loadingH"]),
+  },
+
+  methods: {
+    ...mapActions("modRequest", ["actGetSettings"]),
+
+    ...mapActions("modTipshiftReportHistory", ["actGetTurnos"]),
+
+    ...mapActions("modTipshiftPointSale", [
+      "actGetDatatable",
+      "actSavePdvEscenarios",
+      "actGetIndex",
     ]),
 
-    ...mapActions("modTipshiftReportHistory",[
-      "actGetTurnos"
-    ]),
-
-    ...mapActions("modTipshiftPointSale",[
-      "actGetDatatable", "actSavePdvEscenarios", "actGetIndex"
-    ]),
-
-     obtenerDatatable(pagina){
+    obtenerDatatable(pagina) {
       let data = [];
       data = {
-        'fecha_inicio': this.fechaIni,
-        'fecha_fin': this.fechaFin,
-        'estado': (this.estado == null )? this.estado:[this.estado],
-        'pdv': this.pdv_name,
-        'page': pagina,
-        'filter': this.datatable.filter
+        fecha_inicio: this.fechaIni,
+        fecha_fin: this.fechaFin,
+        estado: this.estado == null ? this.estado : [this.estado],
+        pdv: this.pdv_name,
+        page: pagina,
+        filter: this.datatable.filter,
       };
-      
-      this.actGetTurnos(data).then((response) =>{
-        this.actualizarTabla(response);
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      });
+
+      this.actGetTurnos(data)
+        .then((response) => {
+          this.actualizarTabla(response);
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message =
+            "No se pudo conectar al servicio: error: " + response;
+        });
     },
 
-    obtenerDatatableFilter(pagina){
+    obtenerDatatableFilter(pagina) {
       this.pagina = pagina;
       this.obtenerDatatable(this.pagina);
     },
-    
-    limpiar(){
+
+    limpiar() {
       //this.escenario = [];
       //this.bodegaSelected = null;
       //this.pagina = 1;
-      this.fechaIni=null,
-      this.fechaFin=null,
-      this.estado=null,
-      this.pagina= null,
-      this.obtenerDatatable(this.pagina);
-
-      
+      (this.fechaIni = null),
+        (this.fechaFin = null),
+        (this.estado = null),
+        (this.pagina = null),
+        this.obtenerDatatable(this.pagina);
     },
 
-    getPdv(){
+    getPdv() {
       // Obtener la cargar de la página
       //this.actGetIndex();
       // Obtener el listado de turnos
-      this.obtenerDatatable(1);
+      this.obtenerDatatable(this.pagina);
     },
 
-    verRegistro(row){
-      this.$router.push({ path:'/tipsreporthistory/'+row.id+'/'+row.fecha+'/'+row.pro_point_sale_id})
+    verRegistro(row) {
+      this.$router.push({
+        path:
+          "/tipsreporthistory/" +
+          row.id +
+          "/" +
+          row.fecha +
+          "/" +
+          row.pro_point_sale_id,
+      });
     },
 
-    actualizarTabla(response){
+    actualizarTabla(response) {
       this.datatable.rows = response.data.data;
       this.datatable.last_page = response.data.last_page;
       this.datatable.per_page = response.data.per_page;
       this.datatable.total = response.data.total;
     },
 
-    getFilterAdv(page = 1){
+    getFilterAdv(page = 1) {
       let data = [];
       data = {
-        'type': this.oneDay,
-        'fecha_inicio': this.fechaIni,
-        'fecha_fin': this.fechaFin,
-        'estado': (this.estado == null )? this.estado:[this.estado],
-        'page': page,
-        'filter': this.datatable.filter
+        type: this.oneDay,
+        fecha_inicio: this.fechaIni,
+        fecha_fin: this.fechaFin,
+        estado: this.estado == null ? this.estado : [this.estado],
+        page: page,
+        filter: this.datatable.filter,
       };
 
       console.log(page, data);
-      
-      this.actGetTurnos(data).then((response) =>{
-        this.datatable.rows = response.data.data;
-      })
-      .catch((response) => {
-        this.error.flag = true;
-        this.error.class = "is-invalid";
-        this.error.message = "No se pudo conectar al servicio: error: "+response;
-      });
+
+      this.actGetTurnos(data)
+        .then((response) => {
+          this.datatable.rows = response.data.data;
+        })
+        .catch((response) => {
+          this.error.flag = true;
+          this.error.class = "is-invalid";
+          this.error.message =
+            "No se pudo conectar al servicio: error: " + response;
+        });
     },
 
-    getFilterEstado(a,b){
+    /*getFilterEstado(a,b){
       console.log(a,b);
-    },
-
-  }  
+    },*/
+  },
 };
 </script>
 
-<style lang="scss">
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+<style lang="scss" scoped>
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-request {
+  .custom-control-input:checked ~ .custom-control-label::before {
+    content: "\02713" !important ;
+  }
+
+  .table {
+    width: 1002px;
+    margin-bottom: 1rem;
+    color: #212529;
+  }
   .table tbody tr td {
     font-size: 14px;
     color: #454545;
   }
-  
-  
+
   .title-3 {
-        font-size: 24px;
-        font-weight: bold;
-        color: #1C3A4E;
-      }
-  .cont-request-text {    
+    font-size: 24px;
+    font-weight: bold;
+    color: #1c3a4e;
+  }
+  .cont-request-text {
     .cont-title {
       color: #1c3a4e;
       .title-1 {
@@ -378,26 +449,8 @@ export default {
         }
       }
     }
-    .form-request {         
-      .button1 {
-        font-family: "Open Sans";
-        background: #E9ECEE;
-        color: #1C3A4E;
-        font-weight: bold;
-        //border-radius: 50px;
-        height: 32px;
-        font-size: 14px;
-        text-align: left !important;   
-        padding-left: 5%;
-        padding-right: 5%;
-        outline: none;
-        border: none;
-        &:hover {
-          background: darken(#cddce6, 5);
-          border: none;
-        }
-      }
-      
+
+    .form-request {
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -407,14 +460,14 @@ export default {
         height: 42px;
         width: 220px;
         font-size: 14px;
-        text-align: center !important;  
+        text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
         &:hover {
           background: darken(#7a7c7e, 5);
         }
 
-        .button3{          
+        .button3 {
           border-radius: 50px;
           font-family: "Open Sans";
           color: #1c3a4e;
@@ -423,11 +476,6 @@ export default {
           outline: none;
           text-decoration: none;
           border: 2px solid #1c3a4e;
-          /*&:hover {
-              text-decoration: none;
-              color: #ffffff;
-              background: darken(#1c3a4e, 5);
-          }*/
         }
       }
     }
@@ -447,8 +495,8 @@ export default {
     font-size: 10px;
     line-height: 15px;
     //color: #979494;
-    text-align: center !important;  
-  } 
+    text-align: center !important;
+  }
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -463,22 +511,22 @@ export default {
   }
 
   .button4 {
-    background: #99A6AF;
+    background: #99a6af;
     color: #ffffff;
     border-radius: 8px;
     height: 20px;
     font-size: 8px;
-    text-align: left !important;   
+    text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
     &:hover {
-      background: darken(#99A6AF, 5);
+      background: darken(#99a6af, 5);
     }
-  }   
+  }
   .collapsed > .when-opened,
-      :not(.collapsed) > .when-closed {
-          display: none;
-      }
+  :not(.collapsed) > .when-closed {
+    display: none;
+  }
 
   .centerImg2 {
     vertical-align: middle;
@@ -490,14 +538,13 @@ export default {
   .centerImg1 {
     width: 16px;
     height: 16px;
-    top: 100%; 
+    top: 100%;
     float: right;
   }
-  .mycheck 
-  { 
+  .mycheck {
     width: 1.3em;
     height: 1.3em;
-    
+
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
@@ -505,10 +552,10 @@ export default {
   }
 
   .mycheck:checked {
-    background-color: #1C3A4E;
+    background-color: #1c3a4e;
   }
 
-    /* The switch - the box around the slider */
+  /* The switch - the box around the slider */
   .switch {
     position: relative;
     display: inline-block;
@@ -532,8 +579,8 @@ export default {
     right: 0;
     bottom: 0;
     background-color: #ccc;
-    -webkit-transition: .4s;
-    transition: .4s;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
   }
 
   .slider:before {
@@ -544,16 +591,16 @@ export default {
     left: 4px;
     bottom: 4px;
     background-color: #242424;
-    -webkit-transition: .4s;
-    transition: .4s;
+    -webkit-transition: 0.4s;
+    transition: 0.4s;
   }
 
   input:checked + .slider {
-    background-color: #779B49;
+    background-color: #779b49;
   }
 
   input:focus + .slider {
-    box-shadow: 0 0 1px #779B49;
+    box-shadow: 0 0 1px #779b49;
   }
 
   input:checked + .slider:before {
@@ -594,8 +641,8 @@ export default {
     z-index: 1072;
     left: 50%;
     top: 50%;
-    z-index: 1;    
-    
+    z-index: 1;
+
     margin: -75px 0 0 -75px;
     border: 16px solid #f3f3f3;
     border-radius: 50%;
@@ -606,7 +653,7 @@ export default {
     animation: spin 2s linear infinite;
   }
 
-  .content-loader{
+  .content-loader {
     position: fixed;
     width: 100%;
     height: 100%;
@@ -615,13 +662,21 @@ export default {
     opacity: 0.9;
   }
   @-webkit-keyframes spin {
-    0% { -webkit-transform: rotate(0deg); }
-    100% { -webkit-transform: rotate(360deg); }
+    0% {
+      -webkit-transform: rotate(0deg);
+    }
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
   }
 
   @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
   }
 
   /* Add animation to "page content" */
@@ -630,17 +685,29 @@ export default {
     -webkit-animation-name: animatebottom;
     -webkit-animation-duration: 1s;
     animation-name: animatebottom;
-    animation-duration: 1s
+    animation-duration: 1s;
   }
 
   @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
-    to { bottom:0px; opacity:1 }
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0px;
+      opacity: 1;
+    }
   }
 
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
-    to{ bottom:0; opacity:1 }
+  @keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0;
+      opacity: 1;
+    }
   }
 
   #myDiv {
@@ -648,282 +715,377 @@ export default {
     text-align: center;
   }
 
-  .nav-item{
+  .nav-item {
     text-decoration-color: #1c6776 !important;
-    border-left-color:#1c6776 !important;
+    border-left-color: #1c6776 !important;
     border-left-width: thick !important;
     background-color: rgba(0, 0, 0, 0.03) !important;
   }
 
-  .card-header{
+  .card-header {
     background-color: none !important;
+  }
+  .card {
+    background-color: none !important;
+    border-color: none !important;
+    border: 0px !important;
   }
 
   .cont-search {
-      label {
-        font-size: 11px;
-        color: #454545;
-      }
-      .cont-input {
-        background: #1c3a4e;
+    label {
+      font-size: 11px;
+      color: #454545;
+    }
+    .cont-input {
+      background: #1c3a4e;
+      border-radius: 4px;
+      padding: 1px;
+      width: fit-content;
+      float: left;
+
+      .input-text {
+        padding: 8px;
+        min-width: 160px;
         border-radius: 4px;
-        padding: 1px;
-        width: fit-content;
-        float: left;
-
-        .input-text {
-          padding: 8px;
-          min-width: 160px;
-          border-radius: 4px;
-          font-style: italic;
-          font-weight: 300;
-          font-size: 12px;
-          color: #bbbbbb;
-          border: 0 none;
-          &:focus {
-            outline: none;
-          }
-        }
-        button {
-          background: transparent;
-          border: 0 none;
-          color: #ffffff;
-        }
-
-        @media (min-width: 768px) {
-          float: right;
+        font-style: italic;
+        font-weight: 300;
+        font-size: 12px;
+        color: #bbbbbb;
+        border: 0 none;
+        &:focus {
+          outline: none;
         }
       }
-    }
-    a:hover, a:focus, a:active {
-      text-decoration: none;
-      color: inherit;
-    }
-    .button1 {
-      font-family: "Open Sans";
-      background: #E9ECEE;
-      color: #1C3A4E;
-      font-weight: bold;
-      //border-radius: 50px;
-      height: 32px;
-      font-size: 14px;
-      text-align: left !important;   
-      padding-left: 5%;
-      padding-right: 5%;
-      outline: none;
-      border: none;
-      &:hover {
-        background: darken(#cddce6, 5);
-        border: none;
+      button {
+        background: transparent;
+        border: 0 none;
+        color: #ffffff;
+      }
+
+      @media (min-width: 768px) {
+        float: right;
       }
     }
-    .div1 {
-      border: 0px solid black;
-      margin-top: 0px;
-      margin-bottom: 0px;
-      margin-right: 40px;
-      margin-left: 40px;    
-    }
-    .tabla1{  
-      border-radius: 5px;
-      border: 3px solid #E9ECEE;
-      border-color: #E9ECEE;  
-      background: #E9ECEE;
-      -moz-border-radius: 6px;
-      border-collapse: separate;
-      border-spacing: 0px;    
-      padding-left: 5%;
-      align-self: left;
-    }
-    .td1 {
-      color: #1C3A4E;
-      font-family: "Open Sans";
-      font-weight: bold;
-      font-size: 16px;
-      line-height: 19px;
-      padding-left: 0%;
-      padding-right: 3%;
-      text-align: left;
-    }
-    .td2 {
-      background: #E9ECEE;
-      color: #1C3A4E;
-      font-family: "Open Sans";
-      font-weight: normal;
-      font-style: normal;
-      font-size: 13px;
-      line-height: 14px;
-      text-align: left;
-      padding-left: 4%;
-      padding-right: 4%;
-    }
-    .td3 {
-      background: #ffffff;
-      color: #1C3A4E;
-      font-family: "Open Sans";
-      font-weight: normal;
-      font-style: normal;
-      font-size: 13px;
-      line-height: 40px;
-      //width: 50px;
-      text-align: left;
-      padding-left: 4%;
-      padding-right: 4%;
-    }
-    .td4 {
-      background: #1C3A4E;
-      color: #ffffff;
-      font-family: "Open Sans";
-      //font-weight: bold;
-      font-size: 12px;
-      line-height: 25px;
-      padding-left: 1%;
-      padding-right: 1%;
-      width: 100px;
-      text-align: left;
-    }
-    .p2 {
-      font-family: "Open Sans";
-      font-style: normal;
-      //font-weight: 600;
-      font-size: 14px;
-      line-height: 15px;
-      //color: #454545;
-      text-align: left !important;
-      
-    }
-    .collapsed > .when-opened,
-        :not(.collapsed) > .when-closed {
-            display: none;
-        }
-    .centerImg1 {
-      width: 16px;
-      height: 16px;
-      top: 100%; 
-      float: right;
-    }
-    .leftImg1 {
-      width: 16px;
-      height: 16px;
-      vertical-align: middle;
-    }
-    /* Center the loader */
-    #loader {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      z-index: 1;
-      width: 150px;
-      height: 150px;
-      margin: 85px 0 0 -75px;
-      border: 16px solid #f3f3f3;
-      border-radius: 50%;
-      border-top: 16px solid #3498db;
-      width: 120px;
-      height: 120px;
-      -webkit-animation: spin 2s linear infinite;
-      animation: spin 2s linear infinite;
-    }
+  }
+  a:hover,
+  a:focus,
+  a:active {
+    text-decoration: none;
+    color: inherit;
+  }
+  .button1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 7px 10px;
+    margin-left: auto;
+    margin-bottom: 10px;
+    position: realtive;
+    width: 121px;
+    height: 40px;
 
-    @-webkit-keyframes spin {
-      0% { -webkit-transform: rotate(0deg); }
-      100% { -webkit-transform: rotate(360deg); }
-    }
+    /* Neutral / White */
 
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
+    background: #ffffff;
+    /* Primary / 3 */
+    //color: #269887;
+    //border: 2px solid #269887;
+    box-sizing: border-box;
+    border-radius: 100px;
+  }
 
-    /* Add animation to "page content" */
-    .animate-bottom {
-      position: relative;
-      -webkit-animation-name: animatebottom;
-      -webkit-animation-duration: 1s;
-      animation-name: animatebottom;
-      animation-duration: 1s
-    }
+  .div1 {
+    border: 0px solid black;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-right: 40px;
+    margin-left: 40px;
+  }
+  .tabla1 {
+    border-radius: 5px;
+    border: 3px solid #e9ecee;
+    border-color: #e9ecee;
+    background: #e9ecee;
+    -moz-border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0px;
+    padding-left: 5%;
+    align-self: left;
+  }
+  .td1 {
+    color: #1c3a4e;
+    font-family: "Open Sans";
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 19px;
+    padding-left: 0%;
+    padding-right: 3%;
+    text-align: left;
+  }
+  .td2 {
+    background: #e9ecee;
+    color: #1c3a4e;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 14px;
+    text-align: left;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .td3 {
+    background: #ffffff;
+    color: #1c3a4e;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 40px;
+    //width: 50px;
+    text-align: left;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+  .td4 {
+    background: #1c3a4e;
+    color: #ffffff;
+    font-family: "Open Sans";
+    //font-weight: bold;
+    font-size: 12px;
+    line-height: 25px;
+    padding-left: 1%;
+    padding-right: 1%;
+    width: 100px;
+    text-align: left;
+  }
+  .p2 {
+    font-family: "Open Sans";
+    font-style: normal;
+    //font-weight: 600;
+    font-size: 14px;
+    line-height: 15px;
+    //color: #454545;
+    text-align: left !important;
+  }
+  .collapsed > .when-opened,
+  :not(.collapsed) > .when-closed {
+    display: none;
+  }
+  .centerImg1 {
+    width: 16px;
+    height: 16px;
+    top: 100%;
+    margin-top: 2px;
+    margin-right: 10px;
+    float: right;
+  }
+  .leftImg1 {
+    //width: 16px;
+    //height: 16px;
+    vertical-align: middle;
+    // margin-top: 24px;
+    margin-left: 50px;
+  }
+  /* Center the loader */
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: 85px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
 
-    @-webkit-keyframes animatebottom {
-      from { bottom:-100px; opacity:0 } 
-      to { bottom:0px; opacity:1 }
+  @-webkit-keyframes spin {
+    0% {
+      -webkit-transform: rotate(0deg);
     }
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
+  }
 
-    @keyframes animatebottom { 
-      from{ bottom:-100px; opacity:0 } 
-      to{ bottom:0; opacity:1 }
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
     }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
 
-    #myDiv {
-      display: none;
-      text-align: center;
+  /* Add animation to "page content" */
+  .animate-bottom {
+    position: relative;
+    -webkit-animation-name: animatebottom;
+    -webkit-animation-duration: 1s;
+    animation-name: animatebottom;
+    animation-duration: 1s;
+  }
+
+  @-webkit-keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0;
     }
-    .mycheck 
-    { 
-      vertical-align: middle;
-      position: relative;
-      bottom: 1px;
+    to {
+      bottom: 0px;
+      opacity: 1;
     }
-    @media only screen and (max-width: 600px) {
+  }
+
+  @keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0;
+    }
+    to {
+      bottom: 0;
+      opacity: 1;
+    }
+  }
+
+  #myDiv {
+    display: none;
+    text-align: center;
+  }
+  .mycheck {
+    vertical-align: middle;
+    position: relative;
+    bottom: 1px;
+  }
+  @media only screen and (max-width: 600px) {
     .td2 {
       width: 33%;
     }
   }
 
-  .tab-filtros{
+  .tab-filtros {
     /* Neutral / Gray blue light */
-    background: #F5F5F5;
+    background: #f5f5f5;
     /* Neutral / Gray 3 */
-    border: 1px solid #DDDDDD;
+    border: 1px solid #dddddd;
     box-sizing: border-box;
     /* up leve */
     box-shadow: 0px 8px 8px rgba(110, 116, 134, 0.16);
     border-radius: 8px;
   }
+  
+}
 
-  table {
-    //border-collapse: collapse;
-    border-radius: 8px !important;
+.filtros-open {
+  width: 1002px;
+}
+
+.filtros {
+  display: flex;
+  width: 1002px;
+  height: 216px;
+  margin-left: 15px;
+  margin-bottom: 24px;
+
+  flex-direction: column;
+
+  /* content/00 */
+
+  background: #ffffff;
+  /* Bottom */
+
+  box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+}
+.linea {
+  padding: 15px 5px;
+  margin-top: 10px;
+  border-top: 1px solid #cfd8dc;
+  -o-border-image: linear-gradient(
+    to right,
+    rgba(66, 87, 119, 0) 5%,
+    #cfd8dc 5%,
+    #cfd8dc 95%,
+    rgba(66, 87, 119, 0) 95%
+  );
+  border-image: linear-gradient(
+    to right,
+    rgba(66, 87, 119, 0) 5%,
+    #cfd8dc 5%,
+    #cfd8dc 95%,
+    rgba(66, 87, 119, 0) 95%
+  );
+  border-image-slice: 1;
+}
+.data_picker {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px !important;
+
+  position: relative;
+  height: 44px !important;
+  left: 0px;
+  right: 0px;
+  //top: 8px;
+
+  /* content/00 */
+
+  background: #ffffff !important;
+  /* content/03 */
+
+  border: 1px solid #b0bec5 !important;
+  box-sizing: border-box !important;
+  border-radius: 8px !important;
+  margin-bottom: 16px !important;
+  margin-top: 16px !important;
+  float: right;
+  button {
+    position: absolute;
+    right: inherit;
   }
+}
+input[type="checkbox"] + label {
+  margin-left: 0px !important;
+  margin-top: 20px !important;
+}
+.rightImg1 {
+  position: absolute;
+  right: 0;
+  top: -12px;
+  border-radius: 16px;
+  height: 216px;
+}
 
-  thead > tr{
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 0px;
-      /* Alert / Info Bg */
-      background: #EEF2FA;
-      flex: none;
-      order: 0;
-      align-self: stretch;
-      flex-grow: 0;
-      margin: 0px 0px;
+.table-th {
+  height: 53px !important;
+  vertical-align: middle !important;
+}
+.table > tbody > tr > td {
+  //border: none !important;
+  border-right: #cfd8dc solid 1px;
+  border-spacing: 1 !important;
+}
 
-      /* Body Tablas - Párrafo mediano */
-      font-family: Open Sans;
-      font-style: normal;
-      font-weight: normal;
-      font-size: 14px;
-      line-height: 19px;
-      /* Neutral / Black */
-      color: #000000;
-  }
-
-  tbody > tr{
-    /* Body Tablas - Párrafo mediano */
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: normal;
-    font-size: 14px;
-    line-height: 19px;
-    /* Neutral / Gray 1 */
-    color: #454545;
-  }
-
-  table > input {
-    border: 1px solid #AAAAAA;
-    box-sizing: border-box;
-    border-radius: 2px;
-    background: #269887;
-  }
+/* remove border from first tbody row... */
+.table > tbody > tr:first-child > td,
+.table > tbody > tr:first-child > th {
+  border-top: none;
+  height: 53px !important;
+  vertical-align: middle !important;
+}
+</style>
+<style>
+#checkbox-1:checked ~ .custom-control-label::before {
+  content: "\02713" !important ;
+}
+#checkbox-2:checked ~ .custom-control-label::before {
+  content: "\02713" !important ;
 }
 </style>

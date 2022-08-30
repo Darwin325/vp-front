@@ -95,9 +95,7 @@ const actions = {
     }
 }
 const getters = {
-    getterTicket: (state) => {
-        return state.ticket
-    }
+    getterTicket: (state) => { return state.ticket }
 }
 
 export default {
