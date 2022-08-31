@@ -152,6 +152,7 @@ import AddCategory from "@/components/core/button/add-category.vue";
 import OkayModal from "@/components/core/button/okay-modal.vue";
 import ScenarioForm from "./scenarios/scenario-form.vue";
 import ScenarioShow from "./scenarios/scenario-show.vue";
+import PopoverCell from "@/components/datatables/PopoverCell.vue";
 //import NoDelModal from "@/components/core/button/no-del-modal.vue";
 //import SaveModal from "@/components/core/button/save-modal.vue";
 //import CancelModal from "@/components/core/button/cancel-modal.vue";
@@ -214,7 +215,7 @@ export default {
   mounted() {},
   computed: {
     ...mapState("modScenarios", [
-      "prueba",
+      "scenario",
       "scenarios",
       "scenarioselected",
       "loading",
@@ -230,25 +231,14 @@ export default {
     },
   },
   methods: {
-    /*...mapActions("modPlatformSettings", [
-      "actLineDeals",
-      "actScenarios",
-      "actSaveScenario",
-      "actUpdateScenario",
-      "actDeleteScenario",
-    ]),*/
-
     ...mapActions("modScenarios", [
+      "actSetScenario",
       "actLineDeals",
       "actScenarios",
       "actSaveScenario",
       "actUpdateScenario",
       "actDeleteScenario",
     ]),
-
-    guardarModal() {
-      alert("guardarModal");
-    },
 
     obtenerLineasDeNegocio() {
       let filter = {
@@ -282,37 +272,19 @@ export default {
           headerClass: "theading",
         },
         {
-          label: "Sub-Escenario",
+          label: "Sub-Escenarios",
           field: "line_deal_name",
           align: "left",
           headerClass: "theading",
-          representedAs: function (row) {
-            return row.sub_scenarios.map(function (sub_scenario) {
-              return sub_scenario.name;
-            });
-          },
+          component: PopoverCell,
           interpolate: true,
         },
         {
           label: "Cargos asociados",
-          field: "line_deal_name",
+          field: "sub_scenarios",
           align: "left",
           headerClass: "theading",
-          representedAs: function (row) {
-            let data = row.sub_scenarios.map(function (sub_scenario) {
-              if (sub_scenario.position_sub_scenario.length > 0) {
-                return sub_scenario.position_sub_scenario.map(function (
-                  position_sub_scenario
-                ) {
-                  if (position_sub_scenario.position.name) {
-                    return position_sub_scenario.position.name;
-                  }
-                }) /*.join(", ")*/;
-              }
-            }); /*.join(", ")*/
-
-            return data;
-          },
+          component: PopoverCell,
           interpolate: true,
         },
         {
@@ -343,8 +315,8 @@ export default {
 
     nextStep1SC(x) {
       let data = {
-        name: this.nameLN,
-        pro_line_deal_id: this.selectedsc.id,
+        name: this.scenario.name,
+        pro_line_deal_id: this.scenario.pro_line_deal_id,
       };
       switch (x) {
         case "next":
@@ -372,9 +344,17 @@ export default {
               this.loadRows();
             }
           });
+          this.limpiarEstadoScenario();
+          this.setSce;
           break;
         default:
       }
+    },
+    limpiarEstadoScenario() {
+      let scenario = {
+        id: null,
+      };
+      this.actSetScenario(scenario);
     },
     loadRows() {
       let filtros = {

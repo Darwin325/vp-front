@@ -21,7 +21,7 @@ export default {
       type: Boolean,
     }
   },
-  emits: ["click:emit"],
+  emits: ["click"],
   data() {
     return {};
   },

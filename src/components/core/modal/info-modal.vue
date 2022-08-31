@@ -18,7 +18,7 @@
         <div class="content-modal-info" v-html="content"></div>
         <slot></slot>
         <div class="mt-2 d-flex">
-          <OkayModal @click:emit="$emit('entendido')"> Entendido </OkayModal>
+          <OkayModal @click="$emit('entendido')"> Entendido </OkayModal>
         </div>
       </div>
     </b-modal>

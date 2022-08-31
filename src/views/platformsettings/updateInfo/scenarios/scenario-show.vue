@@ -1,13 +1,12 @@
 <template>
   <div class="col-12 d-flex flex-column align-items-center p-0 m-0">
     <div>
-      {{ scenario }}
       <span class="font-weight-bold">Escenario: </span>
-      <!--<span>{{ formulario.name }}</span>-->
+      <span>{{ scenario.name }}</span>
     </div>
     <div>
-      <span class="font-weight-bold">Lineas de Negocio: </span>
-      <!--<span>{{ formulario.linedeal_id }}</span>-->
+      <span class="font-weight-bold">Líneas de Negocio: </span>
+      <span>{{ scenario.pro_line_deal_id }}</span>
     </div>
     <div class="mt-2 d-flex">
       <PreviusEditModal @click="$emit('cancelar')" :loading="loadingPrevius">

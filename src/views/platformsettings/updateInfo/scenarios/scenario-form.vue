@@ -2,7 +2,6 @@
   <div class="col-12 d-flex flex-column align-items-center p-0 m-0">
     <div class="col-12 m-0 p-0 mt-4">
       <div class="col-12 m-0 p-0 mt-2">
-        {{ scenario }}
         <b-form-group class="input-vp3" label="Nombre">
           <b-form-input
             v-model.trim="$v.name.$model"
@@ -41,7 +40,7 @@
         </b-form-group>
       </div>
     </div>
-    <div class="mt-4 d-flex">
+    <div class="mt-4 d-flex" v-if="this.id == null">
       <SaveModal
         :disabled="this.$v.$invalid"
         @click="guardar"
@@ -53,6 +52,7 @@
         Cancelar
       </CancelModal>
     </div>
+    <div class="mt-4 d-flex" v-else>Editar</div>
   </div>
 </template>
 <script>
@@ -98,11 +98,6 @@ export default {
   data() {
     return {
       id: null,
-      escenario: {
-        id: null,
-        name: null,
-        pro_line_deal_id: null,
-      },
       name: null,
       pro_line_deal_id: null,
     };
@@ -115,7 +110,9 @@ export default {
       required,
     },
   },
-  beforeMount() {},
+  beforeMount() {
+    this.setData();
+  },
   methods: {
     ...mapActions("modScenarios", [
       "actSetScenario",
@@ -125,6 +122,14 @@ export default {
       "actUpdateScenario",
       "actDeleteScenario",
     ]),
+
+    setData() {
+      this.id = this.scenario.id;
+      this.name = this.scenario.name ? this.scenario.name : null;
+      this.pro_line_deal_id = this.scenario.pro_line_deal_id
+        ? this.scenario.pro_line_deal_id
+        : null;
+    },
 
     guardar() {
       // Revalidar formulario
