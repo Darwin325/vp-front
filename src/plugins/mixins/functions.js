@@ -153,6 +153,12 @@ module.exports = {
                     show: true
                 }))
             }
+        },
+        /***
+         * Valida si exite en la lista de roles que recibe
+         ***/
+        roleCan(...roles) {
+            return roles.includes(this.user.core_role_id.toString())
         }
     }
 }

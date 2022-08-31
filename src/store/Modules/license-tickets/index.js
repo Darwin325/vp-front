@@ -1,29 +1,33 @@
 import {
-   getCount
-} from '@/services/license-tickets/service'
-
-import {
+    getCount
+ } from '@/services/license-tickets/service'
+ 
+ import {
     NATIONAL,
     INTERNATIONAL
-} from '@/common/constants/ticket-types'
-
-const state = () => ({
+ } from '@/common/constants/ticket-types'
+ 
+ const state = () => ({
     ticket: {
         show: false,
         has_tickets: false,
         count: 0,
         is_mixed: false,
         type: null,
+        clicked: false,
         message: null
     }
-})
-
-const mutations = {
+ })
+ 
+ const mutations = {
     SET_DATA (state, data = { }) {
         state.ticket = data
+    },
+    SET_CLICKED (state) {
+        state.ticket.clicked = true
     }
-}
-const actions = {
+ }
+ const actions = {
     async getCount ({ commit }, data = { has_tickets: 1, ticket_type: NATIONAL }) {
         const { data: response_national } = await getCount(data)
         const { data: response_international } = await getCount({ has_tickets: 1, ticket_type: INTERNATIONAL })
@@ -89,7 +93,6 @@ const actions = {
                     permiso: ' permisos sin tiquetes. ',
                     solicitud: ' solicitudes'
                 }
-                console.log(sp_not_tikect)
                 message = message + count_tickets_nt + sp_not_tikect.permiso
                 const initial_message = 'Tienes ' + count_tickets_nt + sp_not_tikect.solicitud +' de permisos sin tiquetes y sin gestionar,' +
                     ' recuerda que se aprobarán automaticamente si no son gestionadas.'
@@ -114,16 +117,20 @@ const actions = {
                 message: msg
             })
         }
-    }
-}
-const getters = {
+    },
+    setClickedToaster ({ commit }) {
+        commit('SET_CLICKED')
+    }   
+ }
+ const getters = {
     getterTicket: (state) => { return state.ticket }
-}
-
-export default {
+ }
+ 
+ export default {
     namespaced: true,
     state,
     getters,
     mutations,
-    actions,
-}
+    actions
+ }
+ 
