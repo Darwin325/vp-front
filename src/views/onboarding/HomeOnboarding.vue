@@ -8,7 +8,7 @@
       <OnboardinVP2 />
      </div>
     <div  v-if="user.core_role_id < 11 && user.core_role_id > 0" >
-      <OnboardingVP1 />
+      <!--OnboardingVP1 /-->
      </div>
  
   </div>
@@ -21,11 +21,12 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 
+
 import { mapActions, mapState, mapGetters } from "vuex";
 
 import serverConfig from "@/services/config";
 import OnboardinVP2 from "@/components/onboarding/onboardinVP2.vue";
-import OnboardingVP1 from "@/components/onboarding/onboardingVP1.vue";
+//import OnboardingVP1 from "@/components/onboarding/onboardingVP1.vue";
 
 export default {
   name: "HomeOnBoarding",
@@ -35,7 +36,7 @@ export default {
     HeadingUser,
 
     OnboardinVP2,
-    OnboardingVP1
+    //OnboardingVP1
 },
   data() {
     return {

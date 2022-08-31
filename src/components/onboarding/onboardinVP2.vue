@@ -188,56 +188,15 @@
 </template> 
 
 <script>
-/* etiqueta las imágenes pra poder rastrearlas, solo por conveniencia */
-let i = 1;
-for (let li of document.getElementById("carousel").querySelectorAll("li")) {
-  li.style.position = "relative";
-  li.insertAdjacentHTML(
-    "beforeend",
-    `<span style="position:absolute;left:0;top:0">${i}</span>`
-  );
-  i++;
-}
-
-/* configuración */
-let width = 130; // ancho de las imágenes
-let count = 2; // conteo de las imágenes visibles
-
-let list = document.getElementById("carousel").querySelector("ul");
-let listElems = document.getElementById("carousel").querySelectorAll("li");
-
-let position = 0; // posición del desplazamiento del carrete
-
-document.getElementById("carousel").querySelector(".prev").onclick =
-  function () {
-    // desplazamiento izquierdo
-    position += width * count;
-    // no podemos mover demasiado a la izquierda, se acaban las imágenes
-    position = Math.min(position, 0);
-    list.style.marginLeft = position + "px";
-  };
-
-document.getElementById("carousel").querySelector(".next").onclick =
-  function () {
-    // desplazamiento derecho
-    position -= width * count;
-    // solo se puede desplazar el carrete de imágenes (longitud total de la cinta - conteo visibles)
-    position = Math.max(position, -width * (listElems.length - count));
-    list.style.marginLeft = position + "px";
-  };
-</script>
-<script>
-
-import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
-
 import { mapActions, mapState, mapGetters } from "vuex";
 import ComingSoon from "@/components/healthTracker/comingSoon.vue";
 import serverConfig from "@/services/config";
 
+
 export default {
   name: "OnboardinVP2",
   components: {
-    MainBarMenuV2,
+    
     ComingSoon,
     toasterInformative: () =>
       import("@/components/common/toasters/Informative.vue"),

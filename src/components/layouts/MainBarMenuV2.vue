@@ -284,12 +284,16 @@ import { mapState,mapActions } from "vuex";
 import serverConfig from "../../services/config";
 import "@/assets/css/general.css";
 
+
+
 export default {
   name: "MainBarMenuV2",
   data() {
     return {
       serverPath: serverConfig.permisosURL,
       abrir: false,
+     
+   
      
     }
   },
@@ -298,6 +302,18 @@ export default {
       this.abrir = localStorage.abrir;
       console.log(this.abrir);
     }
+    
+   
+      if (this.user.core_role_id > 10 && this.user.core_role_id < 18) this.menucolor_flag = 'propinas';
+      if (this.user.core_role_id > 17 && this.user.core_role_id < 21) this.menucolor_flag = 'HT';
+       
+       if(this.menucolor_flag == 'propinas'){
+      this.menucolor='color naranaja 2';
+  
+    }else   if(this.menucolor_flag == 'HT'){
+      this.menucolor='color azul 2';
+
+    }
 
     },
   
@@ -305,13 +321,15 @@ export default {
 
   computed: {
     ...mapState("modCore", ["user","userData"]), 
+   
   },
   methods: {
     ...mapActions("modCore", ["actUserLocalStorage"]),
     open_menu() {
       this.abrir = !this.abrir;
-      console.log(this.abrir + ' en open_menu');
+      console.log(this.abrir + ' en open_menu' );
       localStorage.abrir = this.abrir;
+     
     },
     
    
@@ -320,6 +338,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+
 /* Barra lateral sin abrir main-menu-bar */
 .main-menu-bar {
    width: 72px;
@@ -331,8 +350,10 @@ export default {
     top: 0px;
 //  width: 100%;
   background-color: #384C69;
+  
   border-radius: 5px 5px 0 0;
   color: #ffffff;
+
   //position: fixed;
   z-index: 50;
   bottom: 0;
@@ -392,7 +413,9 @@ export default {
       }
 
       &:hover {
-        background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+        //background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+  
+    background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
   
    
      
@@ -503,6 +526,7 @@ box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
       width: 100%;
       height: 1px;
       background-color: #384C69;
+
     }
 
     .menu-button {
