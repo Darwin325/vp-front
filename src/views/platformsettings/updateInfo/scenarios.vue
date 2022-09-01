@@ -1,7 +1,6 @@
 <template>
   <div id="scenario" class="col-12 p-0">
     <div>
-      <v-date-picker v-model="picker" type="month"></v-date-picker>
       <!-- Modal crear y editar -->
       <FormModal :id="idFormModal" :title="formModalTitle">
         <scenario-form
@@ -153,9 +152,6 @@ export default {
         columns: [],
         rows: [],
       },
-      picker: new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
-        .toISOString()
-        .substr(0, 10),
     };
   },
   watch: {
