@@ -203,10 +203,10 @@
           <p class="mb-0 d-none d-lg-block">Gestión de la Info.</p>
         </router-link>
 
-        <router-link v-if="user.core_role_id==18" to="/uploadFiles" class="menu-button">
+        <!--router-link v-if="user.core_role_id==18" to="/uploadFiles" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
           <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
-        </router-link>
+        </router-link-->
 
     <div v-if="user.core_role_id==18">
         <div v-if="abrir">
@@ -282,13 +282,15 @@
 <script>
 import { mapState,mapActions } from "vuex";
 import serverConfig from "../../services/config";
+import "@/assets/css/general.css";
+
 export default {
   name: "MainBarMenuV2",
   data() {
     return {
       serverPath: serverConfig.permisosURL,
       abrir: false,
-       
+     
     }
   },
   beforeMount() {
@@ -296,14 +298,14 @@ export default {
       this.abrir = localStorage.abrir;
       console.log(this.abrir);
     }
-    
+
     },
   
   
 
   computed: {
     ...mapState("modCore", ["user","userData"]),  
-      
+
   },
   methods: {
     ...mapActions("modCore", ["actUserLocalStorage"]),
@@ -392,6 +394,9 @@ export default {
 
       &:hover {
         background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+  
+   
+     
       /* Mid */
 
       box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
@@ -417,6 +422,7 @@ export default {
 
     .router-link-exact-active {
       background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+       
       /* Mid */
       box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
       border-radius: 4px;
@@ -547,7 +553,10 @@ margin-right: none !important;
       }
 
       &:hover {
+        
         background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+     
+   
       /* Mid */
 
       box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
@@ -572,7 +581,8 @@ margin-right: none !important;
     }
 
     .router-link-exact-active {
-      background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+     background: linear-gradient(96.63deg, #F96419 -3.39%, #FFD730 103%);
+
       /* Mid */
       box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
       border-radius: 4px;

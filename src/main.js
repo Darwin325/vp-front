@@ -29,7 +29,7 @@ import { VuejsDatatableFactory } from 'vuejs-datatable';
 import '@/assets/scss/app.scss'
 
 //general css
-import "@/assets/css/general.css";
+//import "@/assets/css/general.css";
 
 // Datepiker 
 import VueMonthlyPicker from 'vue-monthly-picker'

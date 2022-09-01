@@ -181,7 +181,7 @@
 
 <script>
 import { mapState, mapMutations, mapActions } from "vuex";
-import serverConfig from "./../../services/config";
+import serverConfig from "@/services/config";
 import ChangeVersion from "./ChangeVersion.vue";
 export default {
   serverPath: serverConfig.permisosURL,
