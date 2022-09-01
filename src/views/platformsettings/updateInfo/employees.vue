@@ -1600,8 +1600,8 @@ export default {
     flex-direction: row !important;
     align-items: center !important;
     padding: 4px !important;
-    background: #1719DA !important;
-    border-radius: 8px !important;
+    background: #5D5FEF !important;
+    border-radius: 4px !important;
     margin-top: 24px !important;
     margin-bottom: 4px !important;
     width: auto !important;
@@ -1628,6 +1628,16 @@ export default {
       }
     }
   }
+
+   .btn-create:hover {
+    background: #7A7CFF;
+
+   }
+
+   .btn-create:active {
+    background: #1719DA;
+
+   }
   select.custom-select {
     padding: 10px 10px;
     font-size: 15px;
