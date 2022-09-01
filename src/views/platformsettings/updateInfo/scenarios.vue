@@ -47,23 +47,6 @@
         @entendido="$bvModal.hide(idInfoModal)"
       >
       </InfoModal>
-
-      <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
-
-      <b-modal v-if="error" id="modal-fail-sc" hide-footer centered>
-        <div class="col-12 d-flex flex-column align-items-center">
-          <img
-            class="centerImg1"
-            src="@/assets/images/icons/close.svg"
-            width="20%"
-          />
-          <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-          <p class="pt-5">{{ error }}</p>
-          <OkayModal @click="$bvModal.hide('modal-fail-sc')">
-            Entendido
-          </OkayModal>
-        </div>
-      </b-modal>
     </div>
     <div class="row">
       <SelectSettings />
@@ -79,21 +62,11 @@
             <h3 style="color:color: #263238;">Lista de {{ titulo }}</h3>
           </div>
           <div class="col-12">
-            <div class="buscar-empleado mt-4 mb-4">
-              <div class="input-group-prepend">
-                <span class="icon icon-search1"></span>
-              </div>
-              <input
-                type="search"
-                placeholder="Buscar Escenario"
-                aria-label="Buscar Escenario"
-                autocomplete="off"
-                class="form-control body_regular"
-                v-model="datatable.filter"
-                style="border: 0px"
-                @keyup="finishTipyng()"
-              />
-            </div>
+            <SearchTable
+              @buscar="finishTipyng"
+              :title="titulo"
+              :delay="delay"
+            ></SearchTable>
           </div>
 
           <div class="col-12 d-flex flex-column align-items-center">
@@ -115,8 +88,8 @@ import SelectSettings from "@/components/platformSettings/selectSettings.vue";
 import FormModal from "@/components/core/modal/form-modal.vue";
 import ComfirmModal from "@/components/core/modal/confirm-modal.vue";
 import InfoModal from "@/components/core/modal/info-modal.vue";
+import SearchTable from "@/components/core/search/search-table.vue";
 import AddCategory from "@/components/core/button/add-category.vue";
-import OkayModal from "@/components/core/button/okay-modal.vue";
 import ScenarioForm from "./scenarios/scenario-form.vue";
 import ScenarioShow from "./scenarios/scenario-show.vue";
 import ScenarioDatatable from "./scenarios/scenario-datatable.vue";
@@ -125,10 +98,10 @@ export default {
   name: "LineBusiness",
   components: {
     SelectSettings,
-    OkayModal,
     InfoModal,
     FormModal,
     ComfirmModal,
+    SearchTable,
     AddCategory,
     ScenarioForm,
     ScenarioShow,
@@ -152,14 +125,8 @@ export default {
         columns: [],
         rows: [],
       },
+      delay: 1000,
     };
-  },
-  watch: {
-    "datatable.filter"(a) {
-      if (a == "") {
-        this.finishTipyng(0);
-      }
-    },
   },
   computed: {
     ...mapState("modScenarios", [
@@ -352,14 +319,10 @@ export default {
       this.loadRows();
     },
 
-    finishTipyng(delay = 1000) {
-      if (this.runTime) {
-        clearTimeout(this.runTime);
-        this.runTime = null;
-      }
-      this.runTime = setTimeout(() => {
-        this.getFilterDp();
-      }, delay);
+    finishTipyng(filtro = "") {
+      this.datatable.filter = filtro;
+      console.log(this.datatable.filter, filtro, "finishTipyng");
+      this.getFilterDp();
     },
     limpiarEstadoScenario() {
       let scenario = {
@@ -370,8 +333,7 @@ export default {
   },
   errorCaptured: function (err) {
     console.log("Level 1 error", err);
-    alert("ErrorCapture");
-    return false;
+    return true;
   },
 };
 </script>
