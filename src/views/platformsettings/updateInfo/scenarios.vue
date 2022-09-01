@@ -26,12 +26,13 @@
         <scenario-show
           @guardar="guardar"
           @editar="editar"
-          @cancelar="nextStep1SC('previous')"
+          @cancelar="cancelar"
           @eliminar="eliminar"
           :formulario="this.$refs.scenario_form"
           :loadingSave="loading"
           :loadingEdit="loading"
           :loadingDel="loading"
+          :loadingPrevius="loading"
           :eliminarRegistro="eliminarRegistro"
           :textDel="titulo"
         ></scenario-show>
@@ -233,6 +234,11 @@ export default {
       "actSetScenario",
     ]),
 
+    cancelar() {
+      this.$root.$emit("bv::hide::modal", this.idConfirModal);
+      this.$root.$emit("bv::show::modal", this.idFormModal);
+    },
+
     nuevo() {
       this.actSetScenario({ id: null });
       this.$root.$emit("bv::show::modal", this.idFormModal);
@@ -352,20 +358,6 @@ export default {
         this.getFilterDp();
       }, delay);
     },
-
-    nextStep1SC(x) {
-      /*let data = {
-        name: this.scenario.name,
-        pro_line_deal_id: this.scenario.pro_line_deal_id,
-      };*/
-      switch (x) {
-        case "previous":
-          this.$root.$emit("bv::hide::modal", this.idConfirModal);
-          this.$root.$emit("bv::show::modal", this.idFormModal);
-          break;
-        default:
-      }
-    },
     limpiarEstadoScenario() {
       let scenario = {
         id: null,
@@ -378,29 +370,6 @@ export default {
         filter: this.datatable.filter,
       };
       this.actScenarios(filtros);
-    },
-    nextStep2SC(x) {
-      /*let data = {
-        name: this.scenario.name,
-        pro_line_deal_id: this.scenario.pro_line_deal_id,
-        id: this.scenario.id,
-      };*/
-
-      switch (x) {
-        case "next":
-          //  Esto nos se usa
-          this.$root.$emit("bv::hide::modal", "modal-edit-sc");
-          this.$root.$emit("bv::show::modal", "modal-edit2-sc");
-          break;
-        case "previous":
-          this.$root.$emit("bv::hide::modal", "modal-edit2-sc");
-          this.$root.$emit("bv::hide::modal", this.idInfoModal);
-          this.$root.$emit("bv::show::modal", "modal-edit-sc");
-          break;
-        case "delete":
-          break;
-        default:
-      }
     },
   },
 };
