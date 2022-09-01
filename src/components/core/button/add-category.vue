@@ -2,7 +2,7 @@
   <button
     @click="$emit('nuevo')"
     type="button"
-    class="button-primary button-primary-lf"
+    class="button-primary button-primary-lf mt-4"
     style="border: none"
   >
     <span class="cta-small m-2" style="width: 100%"> {{ text }} </span>

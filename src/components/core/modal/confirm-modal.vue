@@ -12,6 +12,7 @@
           :icon="iconAlert"
           :variant="variantAlert"
           :text="textAlert"
+          v-if="!eliminarRegistro"
         ></AlertGeneral>
         <slot></slot>
       </div>
@@ -45,6 +46,10 @@ export default {
       type: String,
     },
     iconAlert: {
+      default: false,
+      type: Boolean,
+    },
+    eliminarRegistro: {
       default: false,
       type: Boolean,
     },

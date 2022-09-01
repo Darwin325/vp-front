@@ -1,5 +1,6 @@
 import ApiPermisos from "./../../../services/apiPermisos";
-
+// response.response.data.message
+// response.isAxiosError
 export default {
   namespaced: true,
   state: {
@@ -15,8 +16,8 @@ export default {
     lineDeals: { data: [] },
     loadingLineDeals: false,
     cargos: [],
-    error: {},
-    message: {},
+    error: null,
+    message: null,
     history: {},
   },
   getters: {
@@ -59,12 +60,16 @@ export default {
     },
 
     setMessage: (state, message) => {
-      state.error = {};
+      state.error = null;
       state.message = message;
+    },
+
+    setError: (state, error) => {
+      state.message = null;
+      state.error = error;
     },
   },
   actions: {
-
     // Trae los Escenarios
     actSetScenario: async ({ commit }, scenario) => {
       commit("setScenario", scenario);
@@ -73,16 +78,21 @@ export default {
 
     // Trae los Escenarios
     actScenarios: async ({ commit }, page) => {
-      commit("setLoading", true);
-      let response = await ApiPermisos.getScenario(page);
-      if (response.error) {
-        commit("setError", response.error);
-        return response.error;
-      } else {
-        commit("setLoading", false);
-        commit("setScenarios", response);
+      try {
+        commit("setLoading", true);
+        let response = await ApiPermisos.getScenario(page);
+        if (response.error) {
+          commit("setError", response.error);
+          return response.error;
+        } else {
+          commit("setLoading", false);
+          commit("setScenarios", response);
+        }
+        return true;
+      } catch (error) {
+        commit("setError", error);
+        return error;
       }
-      return true;
     },
 
     //Trae la lista lineas de Negocio
@@ -93,6 +103,7 @@ export default {
         commit("setLoadingLineDeals", false);
         commit("setLineDeals", response);
       } catch (error) {
+        commit("setError", error);
         return error;
       }
     },
@@ -104,7 +115,7 @@ export default {
         commit("setLoading", true);
         let response = await ApiPermisos.saveScenario(data);
         commit("setLoading", false);
-        commit("setMessage", response);
+        commit("setMessage", response.message);
       } catch (error) {
         commit("setError", error);
         return error;
@@ -116,29 +127,53 @@ export default {
     actUpdateScenario: async ({ commit }, data) => {
       try {
         commit("setLoading", true);
-        let response = await ApiPermisos.uptScenario(data);
+        await ApiPermisos.uptScenario(data)
+          .then((response) => {
+            commit("setLoading", false);
+            if (response.error) {
+              commit("setError", response.error);
+              return response;
+            } else {
+              commit("setMessage", response.message);
+              return response;
+            }
+          })
+          .catch((response) => {
+            commit("setLoading", false);
+            commit("setError", response.response.data.message);
+            return response;
+          });
+      } catch (response) {
         commit("setLoading", false);
-        if (response.error) {
-          commit("setError", response.error);
-        } else {
-          commit("setMessage", response);
-        }
-      } catch (error) {
-        commit("setError", error);
+        commit("setError", response.response.data.message);
+        return response;
       }
     },
     // Elimina un escenario
 
     actDeleteScenario: async ({ commit }, id) => {
-      commit("setLoading", true);
-      let response = await ApiPermisos.delScenario(id);
-      commit("setLoading", false);
-      if (response.error) {
-        commit("setError", response.error);
-        return response.error;
-      } else {
-        commit("setMessage", response);
-        return response;
+      try {
+        commit("setLoading", true);
+        await ApiPermisos.delScenario(id)
+          .then((response) => {
+            commit("setLoading", false);
+            if (response.error) {
+              commit("setError", response.error);
+              return response;
+            } else {
+              commit("setMessage", response.message);
+              return response;
+            }
+          })
+          .catch((response) => {
+            commit("setLoading", false);
+            commit("setError", response.response.data.message);
+            return response;
+          });
+      } catch (error) {
+        commit("setLoading", false);
+        commit("setError", error);
+        return error;
       }
     },
 

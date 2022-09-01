@@ -18,14 +18,10 @@
 </template>
 <script>
 import overlayButton from "../overlay/overlay-button.vue";
-import OverlayButtonnnnnn from "../overlay/overlay-button.vue";
 
 export default {
   components: { overlayButton },
   name: "save-modal",
-  component: {
-    OverlayButtonnnnnn,
-  },
   props: {
     disabled: {
       default: false,

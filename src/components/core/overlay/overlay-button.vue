@@ -1,7 +1,8 @@
 <template>
-  <div class="cont-frist-icon" align="center">
+  <div align="center">
     <img
       class="spinner-logo img-buton-overlay mt-2"
+      :class="clase"
       src="../../../assets/images/login/master_isotipo_VP.svg"
       alt="logo"
     />
@@ -14,6 +15,10 @@ export default {
     loading: {
       default: true,
       type: Boolean,
+    },
+    clase: {
+      default: "",
+      type: String,
     },
   },
   emits: [],
@@ -30,9 +35,5 @@ export default {
   vertical-align: middle;
   width: 20px;
   height: 20px;
-}
-.cont-frist-icon {
-  font-size: 80px;
-  color: #ffffff;
 }
 </style>

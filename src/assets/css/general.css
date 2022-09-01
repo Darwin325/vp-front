@@ -865,8 +865,8 @@ button.close {
   background: #5d5fef;
   border: 1px solid #5d5fef;
   border-radius: 8px;
-  margin-top: 24px;
-  margin-bottom: 4px;
+  /*margin-top: 24px;
+  margin-bottom: 4px;*/
 }
 
 .button-primary span {
@@ -892,8 +892,8 @@ button.close {
   border: 1px solid #5d5fef;
   border-radius: 8px;
   box-shadow: none;
-  margin-top: 24px;
-  margin-bottom: 4px;
+  /*margin-top: 24px;
+  margin-bottom: 4px;*/
 }
 
 .button-secundary span {

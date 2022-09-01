@@ -15,7 +15,7 @@
           width="20%"
         />
         <div class="title-modal-confirm font-weight-bold mt-4 mb-2">{{ title }}</div>
-        <div class="content-modal-info" v-html="content"></div>
+        <div class="content-modal-info my-3" v-html="content"></div>
         <slot></slot>
         <div class="mt-2 d-flex">
           <OkayModal @click="$emit('entendido')"> Entendido </OkayModal>

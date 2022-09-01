@@ -1,5 +1,5 @@
 <template>
-  <div id="cancel-modal">
+  <b-overlay :show="loading">
     <button
       type="button"
       class="delete button-primary ml-2 mr-2 pl-3 pr-3"
@@ -10,18 +10,27 @@
         <slot></slot>
       </span>
     </button>
-  </div>
+    <template #overlay>
+      <overlay-button></overlay-button>
+    </template>
+  </b-overlay>
 </template>
 <script>
+import overlayButton from "../overlay/overlay-button.vue";
 export default {
   name: "del-modal",
+  components: { overlayButton },
   props: {
     disabled: {
       default: true,
       type: Boolean,
     },
+    loading: {
+      default: false,
+      type: Boolean,
+    },
   },
-  emits: ["click:emit"],
+  emits: ["click"],
   data() {
     return {};
   },

@@ -40,7 +40,7 @@
         </b-form-group>
       </div>
     </div>
-    <div class="mt-4 d-flex" v-if="this.id == null">
+    <div class="mt-4 d-flex">
       <SaveModal
         :disabled="this.$v.$invalid"
         @click="guardar"
@@ -48,11 +48,17 @@
       >
         Guardar cambios
       </SaveModal>
-      <CancelModal @click="cancelar" :loading="loadingCancel">
+      <CancelModal
+        @click="cancelar"
+        :loading="loadingCancel"
+        v-if="this.id == null"
+      >
         Cancelar
       </CancelModal>
+      <DelModal :loading="loadingDel" @click="eliminar" v-else>
+        Borrar {{ textDel }}
+      </DelModal>
     </div>
-    <div class="mt-4 d-flex" v-else>Editar</div>
   </div>
 </template>
 <script>
@@ -60,9 +66,10 @@ const { required } = require("vuelidate/lib/validators");
 import { mapActions, mapState } from "vuex";
 import SaveModal from "@/components/core/button/save-modal.vue";
 import CancelModal from "@/components/core/button/cancel-modal.vue";
+import DelModal from "@/components/core/button/del-modal.vue";
 export default {
   name: "scenario-form",
-  components: { SaveModal, CancelModal },
+  components: { SaveModal, CancelModal, DelModal },
   computed: {
     ...mapState("modScenarios", ["scenarioselected", "lineDeals", "scenario"]),
     validateName() {
@@ -81,11 +88,19 @@ export default {
     },
   },
   props: {
+    textDel: {
+      default: "",
+      type: String,
+    },
     loadingSave: {
       default: false,
       type: Boolean,
     },
     loadingCancel: {
+      default: false,
+      type: Boolean,
+    },
+    loadingDel: {
       default: false,
       type: Boolean,
     },
@@ -153,6 +168,10 @@ export default {
     cancelar() {
       this.limpiarEstadoScenario();
       this.$emit("cancelar");
+    },
+
+    eliminar() {
+      this.$emit("eliminar");
     },
 
     validarFormulario() {

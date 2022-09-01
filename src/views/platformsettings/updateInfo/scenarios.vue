@@ -1,49 +1,55 @@
 <template>
   <div id="scenario" class="col-12 p-0">
     <div>
-      <FormModal id="modal-create-sc" title="Agregar Escenario">
+      <!-- Modal crear y editar -->
+      <FormModal :id="idFormModal" :title="formModalTitle">
         <scenario-form
           ref="scenario_form"
-          @guardar="nextStep1SC('next')"
-          @cancelar="$bvModal.hide('modal-create-sc')"
+          @guardar="abrirConfirModal"
+          @cancelar="$bvModal.hide(idFormModal)"
+          @eliminar="abrirConfirDelModal"
           :loadingSave="loadingLineDeals"
+          :textDel="titulo"
         ></scenario-form>
       </FormModal>
 
-      <!-- 2 MODAL CREACIÓN  -->
+      <!-- Confirmar editar, crear y eliminar  -->
       <ComfirmModal
-        id="modal-create2-sc"
-        title="¿Estás seguro de guardar este Escenario?"
-        size="lg"
+        :id="idConfirModal"
+        :title="eliminarRegistro ? confirmDelModalTitle : confirmModalTitle"
+        :size="eliminarRegistro ? 'md' : 'lg'"
         variantAlert="warning"
-        textAlert="Por favor verifica la siguiente información antes de guardar este escenario."
+        :textAlert="textAlertModal"
         :iconAlert="true"
+        :eliminarRegistro="eliminarRegistro"
       >
         <scenario-show
-          @guardar="nextStep1SC('save')"
+          @guardar="guardar"
+          @editar="editar"
           @cancelar="nextStep1SC('previous')"
+          @eliminar="eliminar"
           :formulario="this.$refs.scenario_form"
           :loadingSave="loading"
+          :loadingEdit="loading"
+          :loadingDel="loading"
+          :eliminarRegistro="eliminarRegistro"
+          :textDel="titulo"
         ></scenario-show>
       </ComfirmModal>
 
       <!-- 3 MODAL -- EXITOSO  -->
       <InfoModal
-        id="modal-create3-sc"
-        title="¡Proceso exitoso!"
-        :content="message.message"
-        status="success"
-        @entendido="$bvModal.hide('modal-create3-sc')"
-        :loadingSave="loading"
-        :disabled="
-          nameLN === '' || selectedsc === { name: 'default', pro_line_deals: 0 }
-        "
+        :id="idInfoModal"
+        :title="titleInfo"
+        :content="error ? error : message"
+        :status="error ? 'danger' : 'success'"
+        @entendido="$bvModal.hide(idInfoModal)"
       >
       </InfoModal>
 
       <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
 
-      <b-modal v-if="error.trace" id="modal-fail-sc" hide-footer centered>
+      <b-modal v-if="error" id="modal-fail-sc" hide-footer centered>
         <div class="col-12 d-flex flex-column align-items-center">
           <img
             class="centerImg1"
@@ -51,7 +57,7 @@
             width="20%"
           />
           <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-          <p class="pt-5">{{ error.trace.message[0] }}</p>
+          <p class="pt-5">{{ error }}</p>
           <OkayModal @click="$bvModal.hide('modal-fail-sc')">
             Entendido
           </OkayModal>
@@ -62,7 +68,7 @@
       <SelectSettings />
       <!-- Boton Crear Escenario -->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <AddCategory text="Agregar Escenario +" @nuevo="create"></AddCategory>
+        <AddCategory text="Agregar Escenario +" @nuevo="nuevo"></AddCategory>
       </div>
     </div>
     <div class="row">
@@ -89,50 +95,12 @@
             </div>
           </div>
 
-          <div class="col-12 ml-1 mt-2 mb-1 mr-2">
-            <b-overlay :show="loading || loadingLineDeals" class="col-12">
-              <template #overlay>
-                <OverlayGeneral></OverlayGeneral>
-              </template>
-              <datatable
-                :columns="datatable.columns"
-                :data="this.scenarios.data"
-                :per-page="datatable.perPage"
-                :page="datatable.page"
-                class="mt-5 table table-hover table-borderless"
-                style="width: 100%"
-              >
-                <template slot-scope="{ row, columns }">
-                  <tr @click="editScenarios(row)">
-                    <template>
-                      <datatable-cell
-                        v-for="(column, j) in columns"
-                        :key="j"
-                        :column="column"
-                        :row="row"
-                      >
-                      </datatable-cell>
-                    </template>
-                  </tr>
-                </template>
-              </datatable>
-            </b-overlay>
-            <div
-              class="col-12 cont-pagination my-5 d-flex justify-content-center"
-            >
-              <Pagination
-                :data="scenarios"
-                :limit="10"
-                @pagination-change-page="getFilterDp"
-              >
-                <template #prev-nav>
-                  <span>&lt;</span>
-                </template>
-                <template #next-nav>
-                  <span>&gt;</span>
-                </template>
-              </Pagination>
-            </div>
+          <div class="col-12 d-flex flex-column align-items-center">
+            <ScenarioDatatable
+              class="col-12 d-flex flex-column align-items-center my-0 py-0"
+              @ver="ver"
+              @paginar="getFilterDp"
+            ></ScenarioDatatable>
           </div>
         </div>
       </div>
@@ -142,39 +110,33 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
-import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
 import FormModal from "@/components/core/modal/form-modal.vue";
 import ComfirmModal from "@/components/core/modal/confirm-modal.vue";
 import InfoModal from "@/components/core/modal/info-modal.vue";
-import OverlayGeneral from "@/components/core/overlay/overlay-general.vue";
 import AddCategory from "@/components/core/button/add-category.vue";
 import OkayModal from "@/components/core/button/okay-modal.vue";
 import ScenarioForm from "./scenarios/scenario-form.vue";
 import ScenarioShow from "./scenarios/scenario-show.vue";
-import PopoverCell from "@/components/datatables/PopoverCell.vue";
-//import NoDelModal from "@/components/core/button/no-del-modal.vue";
-//import SaveModal from "@/components/core/button/save-modal.vue";
-//import CancelModal from "@/components/core/button/cancel-modal.vue";
-//import DelModal from "@/components/core/button/del-modal.vue";
-//import PreviusEditModal from "@/components/core/button/cancel-modal.vue";
+import ScenarioDatatable from "./scenarios/scenario-datatable.vue";
 
 export default {
   name: "LineBusiness",
   components: {
-    ScenarioForm,
-    Pagination,
     SelectSettings,
     OkayModal,
     InfoModal,
     FormModal,
     ComfirmModal,
-    OverlayGeneral,
     AddCategory,
+    ScenarioForm,
     ScenarioShow,
-    //PreviusEditModal,
-    //SaveModal,
-    /*CancelModal,*/
+    ScenarioDatatable,
+  },
+  errorCaptured: function (err) {
+    console.log("Level 1 error", err);
+    alert("ErrorCapture");
+    return false;
   },
   watch: {
     "datatable.filter"(a) {
@@ -185,18 +147,14 @@ export default {
   },
   data() {
     return {
+      titulo: "Escenario",
+      idFormModal: "modal-create-edit",
+      idConfirModal: "modal-confir-create-edit",
+      idInfoModal: "modal-info",
+      eliminarRegistro: false,
       runTime: null,
-      selectedsc: { id: 0, name: "default" },
-      optionssc: [
-        {
-          value: { id: 0, name: "default" },
-          text: "Asigna una linea de Negocio",
-        },
-      ],
-      indexRow: 0,
-      nameLN: "",
-      modalCreateNew: "",
       datatable: {
+        fields: [],
         total: null,
         filter: "",
         perPage: 10,
@@ -209,8 +167,8 @@ export default {
   },
   beforeMount() {
     this.inicializarTabla();
-    this.obtenerLineasDeNegocio();
     this.loadRows();
+    this.obtenerLineasDeNegocio();
   },
   mounted() {},
   computed: {
@@ -226,8 +184,42 @@ export default {
       "history",
     ]),
 
-    checkEdit: function () {
-      return this.nameLN === "";
+    titleInfo() {
+      return this.error ? "¡Error!" : "¡Proceso exitoso!";
+    },
+
+    formModalTitle: function () {
+      return this.scenario.id == null
+        ? "Agregar " + this.titulo
+        : "Editar " + this.titulo;
+    },
+
+    labelGuardarModificar: function () {
+      return this.scenario.id == null ? "guardar" : "modificar";
+    },
+
+    confirmDelModalTitle: function () {
+      return "¿Estás seguro de eliminar '" + this.scenario.name + "'?";
+    },
+
+    confirmModalTitle: function () {
+      return (
+        "¿Estás seguro de " +
+        this.labelGuardarModificar +
+        " este " +
+        this.titulo +
+        "?"
+      );
+    },
+
+    textAlertModal: function () {
+      return (
+        "Por favor verifica la siguiente información antes de " +
+        this.labelGuardarModificar +
+        " este " +
+        this.titulo +
+        "."
+      );
     },
   },
   methods: {
@@ -238,61 +230,115 @@ export default {
       "actSaveScenario",
       "actUpdateScenario",
       "actDeleteScenario",
+      "actSetScenario",
     ]),
+
+    nuevo() {
+      this.actSetScenario({ id: null });
+      this.$root.$emit("bv::show::modal", this.idFormModal);
+    },
+
+    ver(row) {
+      this.actSetScenario(row);
+      this.$root.$emit("bv::show::modal", this.idFormModal);
+    },
+
+    guardar() {
+      let data = {
+        name: this.scenario.name,
+        pro_line_deal_id: this.scenario.pro_line_deal_id,
+      };
+      this.actSaveScenario(data)
+        .then(() => {
+          this.$root.$emit("bv::hide::modal", this.idConfirModal);
+          this.$root.$emit("bv::show::modal", this.idInfoModal);
+          this.loadRows();
+        })
+        .catch(() => {
+          this.$root.$emit("bv::hide::modal", this.idConfirModal);
+          this.$root.$emit("bv::show::modal", this.idInfoModal);
+          this.loadRows();
+        });
+    },
+
+    editar() {
+      let data = {
+        name: this.scenario.name,
+        pro_line_deal_id: this.scenario.pro_line_deal_id,
+        id: this.scenario.id,
+      };
+      this.actUpdateScenario(data)
+        .then(() => {
+          this.$root.$emit("bv::hide::modal", this.idConfirModal);
+          this.$root.$emit("bv::show::modal", this.idInfoModal);
+          this.loadRows();
+        })
+        .catch(() => {
+          this.$root.$emit("bv::hide::modal", this.idConfirModal);
+          this.$root.$emit("bv::show::modal", this.idInfoModal);
+          this.loadRows();
+        });
+    },
+
+    eliminar() {
+      this.actDeleteScenario(this.scenario.id)
+        .then(() => {
+          this.$root.$emit("bv::hide::modal", this.idConfirModal);
+          this.$root.$emit("bv::show::modal", this.idInfoModal);
+          this.loadRows();
+        })
+        .catch(() => {
+          this.$root.$emit("bv::hide::modal", this.idConfirModal);
+          this.$root.$emit("bv::show::modal", this.idInfoModal);
+          this.loadRows();
+        });
+    },
+
+    abrirConfirModal() {
+      this.eliminarRegistro = false;
+      this.$root.$emit("bv::hide::modal", this.idFormModal);
+      this.$root.$emit("bv::show::modal", this.idConfirModal);
+    },
+
+    abrirConfirDelModal() {
+      this.eliminarRegistro = true;
+      this.$root.$emit("bv::hide::modal", this.idFormModal);
+      this.$root.$emit("bv::show::modal", this.idConfirModal);
+    },
 
     obtenerLineasDeNegocio() {
       let filter = {
         filter: "filter/false",
       };
-      this.actLineDeals(filter).then(() => {
-        this.optionssc = [
-          {
-            value: { id: 0, name: "default" },
-            text: "Asigna una linea de Negocio",
-          },
-        ];
-        this.lineDeals.data.forEach((x) => {
-          this.optionssc.push({
-            value: {
-              id: x.id,
-              name: x.name,
-            },
-            text: x.name,
-          });
-        });
-      });
+      this.actLineDeals(filter);
+    },
+
+    getFilterDp(page = 1) {
+      this.datatable.page = page;
+      this.loadRows();
     },
 
     inicializarTabla() {
-      this.datatable.columns = [
+      this.datatable.fields = [
         {
           label: "Escenario",
-          field: "name",
-          align: "left",
-          headerClass: "theading",
+          key: "name",
+          sortable: true,
         },
         {
           label: "Sub-Escenarios",
-          field: "line_deal_name",
-          align: "left",
-          headerClass: "theading",
-          component: PopoverCell,
-          interpolate: true,
+          key: "id",
+          sortable: true,
         },
         {
           label: "Cargos asociados",
-          field: "sub_scenarios",
-          align: "left",
-          headerClass: "theading",
-          component: PopoverCell,
-          interpolate: true,
+          key: "line_deal.id",
+          sortable: true,
         },
         {
           label: "Línea de Negocio",
-          field: "line_deal.name",
-          align: "left",
-          headerClass: "theading",
-          interpolate: true,
+          key: "line_deal.name",
+          sortable: true,
         },
       ];
     },
@@ -307,45 +353,15 @@ export default {
       }, delay);
     },
 
-    create() {
-      this.nameLN = "";
-      (this.selectedsc = { id: 0, name: "default" }),
-        this.$root.$emit("bv::show::modal", "modal-create-sc");
-    },
-
     nextStep1SC(x) {
-      let data = {
+      /*let data = {
         name: this.scenario.name,
         pro_line_deal_id: this.scenario.pro_line_deal_id,
-      };
+      };*/
       switch (x) {
-        case "next":
-          this.$root.$emit("bv::hide::modal", "modal-create-sc");
-          this.$root.$emit("bv::show::modal", "modal-create2-sc");
-          break;
         case "previous":
-          this.$root.$emit("bv::hide::modal", "modal-create2-sc");
-          this.$root.$emit("bv::show::modal", "modal-create-sc");
-          break;
-        case "save":
-          this.actSaveScenario(data).then(() => {
-            if (this.error.data) {
-              this.$root.$emit("bv::hide::modal", "modal-create2-sc");
-              this.$root.$emit("bv::show::modal", "modal-fail-sc");
-              return;
-            } else {
-              this.nameLN = "";
-              this.selectedsc = { name: "default", pro_line_deals: 0 };
-              /*this.optionssc = [
-                { value: null, text: "Asigna una linea de Negocio" },
-              ];*/
-              this.$root.$emit("bv::hide::modal", "modal-create2-sc");
-              this.$root.$emit("bv::show::modal", "modal-create3-sc");
-              this.loadRows();
-            }
-          });
-          this.limpiarEstadoScenario();
-          this.setSce;
+          this.$root.$emit("bv::hide::modal", this.idConfirModal);
+          this.$root.$emit("bv::show::modal", this.idFormModal);
           break;
         default:
       }
@@ -363,81 +379,28 @@ export default {
       };
       this.actScenarios(filtros);
     },
-    editScenarios(row) {
-      this.selectedsc = { id: 0, name: "default" };
-      this.nameLN = row.text;
-      this.optionssc.forEach((x) => {
-        if (x.text === row.lineDeals) {
-          this.selectedsc = x.value;
-        }
-      });
-      this.indexRow = row.value - 1;
-      this.$root.$emit("bv::show::modal", "modal-edit-sc");
-    },
     nextStep2SC(x) {
-      let id = this.indexRow + 1;
-      let data = {
-        name: this.nameLN,
-        pro_line_deal_id: this.selectedsc.id,
-        id: id,
-      };
+      /*let data = {
+        name: this.scenario.name,
+        pro_line_deal_id: this.scenario.pro_line_deal_id,
+        id: this.scenario.id,
+      };*/
 
       switch (x) {
         case "next":
+          //  Esto nos se usa
           this.$root.$emit("bv::hide::modal", "modal-edit-sc");
           this.$root.$emit("bv::show::modal", "modal-edit2-sc");
           break;
         case "previous":
           this.$root.$emit("bv::hide::modal", "modal-edit2-sc");
-          this.$root.$emit("bv::hide::modal", "modal-delete-sc");
+          this.$root.$emit("bv::hide::modal", this.idInfoModal);
           this.$root.$emit("bv::show::modal", "modal-edit-sc");
           break;
-        case "edit":
-          this.actUpdateScenario(data).then(() => {
-            if (this.error.data) {
-              this.nameLN = "";
-              this.selectedsc = { name: "default", pro_line_deals: 0 };
-              this.$root.$emit("bv::hide::modal", "modal-create2-sc");
-              this.$root.$emit("bv::show::modal", "modal-fail-sc");
-              return;
-            } else {
-              this.nameLN = "";
-              this.selectedsc = { name: "default", pro_line_deals: 0 };
-              this.$root.$emit("bv::hide::modal", "modal-edit2-sc");
-              this.$root.$emit("bv::show::modal", "modal-edit3-sc");
-              this.loadRows();
-            }
-          });
-          break;
-        case "nextD":
-          this.$root.$emit("bv::hide::modal", "modal-edit-sc");
-          this.$root.$emit("bv::show::modal", "modal-delete-sc");
-          break;
         case "delete":
-          this.actDeleteScenario(id)
-            .then(() => {
-              this.nameLN = "";
-              this.selectedlb = [];
-              this.$root.$emit("bv::hide::modal", "modal-delete-sc");
-              this.$root.$emit("bv::show::modal", "modal-delete2-sc");
-              this.loadRows();
-            })
-            .catch((response) => {
-              this.$root.$emit("bv::hide::modal", "modal-delete-sc");
-              this.$root.$emit("bv::show::modal", "modal-fail-sc");
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message =
-                "No se pudo conectar al servicio: error: " + response;
-            });
           break;
         default:
       }
-    },
-
-    getFilterDp(page = 1) {
-      this.datatable.page = page;
-      this.loadRows();
     },
   },
 };
