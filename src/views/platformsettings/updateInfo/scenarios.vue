@@ -1,6 +1,7 @@
 <template>
   <div id="scenario" class="col-12 p-0">
     <div>
+      <v-date-picker v-model="picker" type="month"></v-date-picker>
       <!-- Modal crear y editar -->
       <FormModal :id="idFormModal" :title="formModalTitle">
         <scenario-form
@@ -76,7 +77,7 @@
       <div class="col-md-12 col-sm-12">
         <div class="mb-4 card-personalizada">
           <div class="card-header card-header-left">
-            <h3 style="color:color: #263238;">Lista de Escenarios</h3>
+            <h3 style="color:color: #263238;">Lista de {{ titulo }}</h3>
           </div>
           <div class="col-12">
             <div class="buscar-empleado mt-4 mb-4">
@@ -134,18 +135,6 @@ export default {
     ScenarioShow,
     ScenarioDatatable,
   },
-  errorCaptured: function (err) {
-    console.log("Level 1 error", err);
-    alert("ErrorCapture");
-    return false;
-  },
-  watch: {
-    "datatable.filter"(a) {
-      if (a == "") {
-        this.finishTipyng(0);
-      }
-    },
-  },
   data() {
     return {
       titulo: "Escenario",
@@ -164,14 +153,18 @@ export default {
         columns: [],
         rows: [],
       },
+      picker: new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+        .toISOString()
+        .substr(0, 10),
     };
   },
-  beforeMount() {
-    this.inicializarTabla();
-    this.loadRows();
-    this.obtenerLineasDeNegocio();
+  watch: {
+    "datatable.filter"(a) {
+      if (a == "") {
+        this.finishTipyng(0);
+      }
+    },
   },
-  mounted() {},
   computed: {
     ...mapState("modScenarios", [
       "scenario",
@@ -223,6 +216,12 @@ export default {
       );
     },
   },
+  beforeMount() {
+    this.inicializarTabla();
+    this.loadRows();
+    this.obtenerLineasDeNegocio();
+  },
+
   methods: {
     ...mapActions("modScenarios", [
       "actSetScenario",
@@ -233,6 +232,46 @@ export default {
       "actDeleteScenario",
       "actSetScenario",
     ]),
+
+    inicializarTabla() {
+      this.datatable.fields = [
+        {
+          label: "Escenario",
+          key: "name",
+          sortable: true,
+        },
+        {
+          label: "Sub-Escenarios",
+          key: "id",
+          sortable: true,
+        },
+        {
+          label: "Cargos asociados",
+          key: "line_deal.id",
+          sortable: true,
+        },
+        {
+          label: "Línea de Negocio",
+          key: "line_deal.name",
+          sortable: true,
+        },
+      ];
+    },
+
+    loadRows() {
+      let filtros = {
+        page: this.datatable.page,
+        filter: this.datatable.filter,
+      };
+      this.actScenarios(filtros);
+    },
+
+    obtenerLineasDeNegocio() {
+      let filter = {
+        filter: "filter/false",
+      };
+      this.actLineDeals(filter);
+    },
 
     cancelar() {
       this.$root.$emit("bv::hide::modal", this.idConfirModal);
@@ -312,41 +351,9 @@ export default {
       this.$root.$emit("bv::show::modal", this.idConfirModal);
     },
 
-    obtenerLineasDeNegocio() {
-      let filter = {
-        filter: "filter/false",
-      };
-      this.actLineDeals(filter);
-    },
-
     getFilterDp(page = 1) {
       this.datatable.page = page;
       this.loadRows();
-    },
-
-    inicializarTabla() {
-      this.datatable.fields = [
-        {
-          label: "Escenario",
-          key: "name",
-          sortable: true,
-        },
-        {
-          label: "Sub-Escenarios",
-          key: "id",
-          sortable: true,
-        },
-        {
-          label: "Cargos asociados",
-          key: "line_deal.id",
-          sortable: true,
-        },
-        {
-          label: "Línea de Negocio",
-          key: "line_deal.name",
-          sortable: true,
-        },
-      ];
     },
 
     finishTipyng(delay = 1000) {
@@ -364,13 +371,11 @@ export default {
       };
       this.actSetScenario(scenario);
     },
-    loadRows() {
-      let filtros = {
-        page: this.datatable.page,
-        filter: this.datatable.filter,
-      };
-      this.actScenarios(filtros);
-    },
+  },
+  errorCaptured: function (err) {
+    console.log("Level 1 error", err);
+    alert("ErrorCapture");
+    return false;
   },
 };
 </script>
