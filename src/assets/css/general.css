@@ -831,7 +831,7 @@ input:checked + .toggle > .slider {
   width: -webkit-fill-available;
 }
 
-button.close {
+.modal-header button.close {
   position: absolute;
   width: 44px;
   height: 44px;
@@ -2472,6 +2472,12 @@ input[type="checkbox"]:hover + label:before {
   color: white !important;
 }
 
+.add-btn {
+  background-color: #5d5fef !important;
+  border: none;
+  color: white !important;
+}
+
 .btn-create ul.dropdown-menu {
   font-family: "Ubuntu";
   font-style: normal;
@@ -2530,4 +2536,74 @@ li.page-item.pagination-prev-nav > a {
 .table td {
   border-left: none !important;
   border-right: none !important;
+}
+
+.nav-tabs .nav-link {
+  border: none;
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar {
+  width: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #d6dee1;
+  border-radius: 20px;
+  border: 6px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #a8bbbf;
+}
+
+.border-punteado {
+  border-style: dashed dashed dashed dashed !important;
+}
+
+.border-informacion {
+  border-color: #5d5fef !important;
+  border-width: 1.5px !important;
+  border-radius:8px !important;
+  border-style: solid;
+}
+
+.border-informacion-lf {
+  border-color: #C9CAFF !important;
+  border-width: 1.5px !important;
+  border-radius:8px !important;
+  border-style: solid;
+}
+
+
+.color-bg-info {
+  background-color: #e6f7ff !important;
+}
+
+.color-text-info {
+  color: #004bd1 !important;
+}
+
+.badge-trans {
+  background-color: transparent;
+}
+
+.border-none {
+  border: none !important;
+}
+
+.color-info-lf {
+  color: #5d5fef !important;
+}
+
+.redondo-8 {
+  border-radius: 8px !important;
+}
+.xxl {
+  height: 44px !important;
 }

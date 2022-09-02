@@ -11,7 +11,7 @@
         <img
           v-if="status === 'danger'"
           class="centerImg1"
-          src="@/assets/images/icons/close.svg"
+          src="@/assets/images/icons/close-line.svg"
           width="20%"
         />
         <div class="title-modal-confirm font-weight-bold mt-4 mb-2">{{ title }}</div>

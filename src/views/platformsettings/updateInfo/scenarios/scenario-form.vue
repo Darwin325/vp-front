@@ -2,11 +2,12 @@
   <div class="col-12 d-flex flex-column align-items-center p-0 m-0">
     <div class="col-12 m-0 p-0 mt-4">
       <div class="col-12 m-0 p-0 mt-2">
-        <b-form-group class="input-vp3" label="Nombre">
+        <b-form-group this.idInfoModal label="Nombre">
           <b-form-input
             v-model.trim="$v.name.$model"
             :state="validateName"
-            class="input-vp2"
+            size="lg"
+            class="redondo-8 xxl"
             trim
           ></b-form-input>
           <b-form-invalid-feedback
@@ -18,13 +19,15 @@
       </div>
 
       <div class="col-12 m-0 p-0 mt-2">
-        <b-form-group class="input-vp3" label="Línea de negocio">
+        <b-form-group this.idInfoModal label="Línea de negocio">
           <b-form-select
             v-model="$v.pro_line_deal_id.$model"
             :options="lineDeals.data"
             :state="validateLineDealID"
             value-field="id"
             text-field="name"
+            size="lg"
+            class="redondo-8 xxl"
           >
             <b-form-select-option :value="null">
               Asigna una linea de Negocio
@@ -38,6 +41,41 @@
             <span class="icon icon-info"></span> Obligatorio
           </b-form-invalid-feedback>
         </b-form-group>
+      </div>
+
+      <div class="col-12 m-0 p-0 mt-2">
+        <label class="col-form-label pt-0 flex flex-column">
+          Sub Escenarios agregados:
+          <b-button  class="button-primary button-nuevo ml-4" size="lg">Nuevo +</b-button>
+        </label>
+        <div
+          class="border-informacion border-punteado"
+          v-if="this.scenario.sub_scenarios"
+        >
+          <span
+            type="button"
+            class="
+              btn btn-primary
+              border-none
+              color-bg-info color-text-info
+              m-2
+              pr-1
+            "
+            v-for="(sub_scenario, index) in this.scenario.sub_scenarios"
+            :key="index"
+            @dblclick="alert('asass')"
+          >
+            {{ sub_scenario.name }}
+            <span class="badge badge-trans color-info-lf mr-0">x</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="col-12 m-0 p-0 mt-2" v-if="scenario.sub_scenarios">
+        <label class="col-form-label pt-0 flex flex-column">
+          Cargos en Sub - Escenarios:
+        </label>
+        <sub-scenario ref="sub-scenario"></sub-scenario>
       </div>
     </div>
     <div class="mt-4 d-flex">
@@ -67,9 +105,10 @@ import { mapActions, mapState } from "vuex";
 import SaveModal from "@/components/core/button/save-modal.vue";
 import CancelModal from "@/components/core/button/cancel-modal.vue";
 import DelModal from "@/components/core/button/del-modal.vue";
+import SubScenario from "./sub-scenario.vue";
 export default {
   name: "scenario-form",
-  components: { SaveModal, CancelModal, DelModal },
+  components: { SaveModal, CancelModal, DelModal, SubScenario },
   computed: {
     ...mapState("modScenarios", ["scenarioselected", "lineDeals", "scenario"]),
     validateName() {
@@ -139,7 +178,7 @@ export default {
     ]),
 
     setData() {
-      this.id = this.scenario.id;
+      this.id = this.scenario.id ? this.scenario.id : null;
       this.name = this.scenario.name ? this.scenario.name : null;
       this.pro_line_deal_id = this.scenario.pro_line_deal_id
         ? this.scenario.pro_line_deal_id
@@ -203,4 +242,26 @@ export default {
 };
 </script>
 <style lang="scss">
+.btn-small {
+  padding: 0.25rem 0.5rem !important;
+  font-size: 0.875rem !important;
+  line-height: 1.5 !important;
+  border-radius: 0.2rem !important;
+  height: 25px !important;
+}
+
+.button-nuevo {
+  background: #5d5fef !important;
+  border-radius: 8px !important;
+  border: none !important;
+  color: white !important;
+}
+
+.button-nuevo:hover {
+  background: #7a7cff;
+}
+
+.button-nuevo:active {
+  background: #1719da;
+}
 </style>

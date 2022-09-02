@@ -16,6 +16,7 @@ export default {
     lineDeals: { data: [] },
     loadingLineDeals: false,
     cargos: [],
+    cargo: {},
     error: null,
     message: null,
     history: {},

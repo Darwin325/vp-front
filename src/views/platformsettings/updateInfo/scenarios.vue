@@ -10,7 +10,7 @@
           @eliminar="abrirConfirDelModal"
           :loadingSave="loadingLineDeals"
           :textDel="titulo"
-        ></scenario-form>
+        />
       </FormModal>
 
       <!-- Confirmar editar, crear y eliminar  -->
@@ -35,7 +35,7 @@
           :loadingPrevius="loading"
           :eliminarRegistro="eliminarRegistro"
           :textDel="titulo"
-        ></scenario-show>
+        />
       </ComfirmModal>
 
       <!-- 3 MODAL -- EXITOSO  -->
@@ -45,14 +45,14 @@
         :content="error ? error : message"
         :status="error ? 'danger' : 'success'"
         @entendido="$bvModal.hide(idInfoModal)"
-      >
-      </InfoModal>
+      />
     </div>
+
     <div class="row">
       <SelectSettings />
       <!-- Boton Crear Escenario -->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <AddCategory text="Agregar Escenario +" @nuevo="nuevo"></AddCategory>
+        <AddCategory text="Agregar Escenario +" @nuevo="nuevo" />
       </div>
     </div>
     <div class="row">
@@ -66,7 +66,7 @@
               @buscar="finishTipyng"
               :title="titulo"
               :delay="delay"
-            ></SearchTable>
+            />
           </div>
 
           <div class="col-12 d-flex flex-column align-items-center">
@@ -74,7 +74,7 @@
               class="col-12 d-flex flex-column align-items-center my-0 py-0"
               @ver="ver"
               @paginar="getFilterDp"
-            ></ScenarioDatatable>
+            />
           </div>
         </div>
       </div>
@@ -321,7 +321,6 @@ export default {
 
     finishTipyng(filtro = "") {
       this.datatable.filter = filtro;
-      console.log(this.datatable.filter, filtro, "finishTipyng");
       this.getFilterDp();
     },
     limpiarEstadoScenario() {
@@ -421,12 +420,13 @@ export default {
     //margin: 24px 0px;
   }
 
-  select.custom-select {
+  /*select.custom-select {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
     border-radius: 10px;
-  }
+  }*/
+
   .table-views {
     box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
     border-radius: 8px;
