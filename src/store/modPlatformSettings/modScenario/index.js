@@ -12,6 +12,8 @@ export default {
     },
     scenario: { id: null },
     scenarioselected: { id: null },
+    subScenario: { id: null },
+    subScenarioSelected: { id: null },
     loading: false,
     lineDeals: { data: [] },
     loadingLineDeals: false,
@@ -33,6 +35,10 @@ export default {
     getScenarioSelected: (state) => {
       return state.scenarioselected;
     },
+
+    subScenarioRepetido: (state) => (subScenario) => {
+      console.log(state.scenario.sub_scenarios, subScenario);
+    },
   },
   mutations: {
     setLoading: (state, loading) => {
@@ -44,6 +50,18 @@ export default {
 
     setScenario: (state, scenario) => {
       state.scenario = scenario;
+    },
+
+    setSubScenario: (state, subScenario) => {
+      state.subScenario = subScenario;
+    },
+
+    pushSubScenario: (state, subScenario) => {
+      state.scenario.sub_scenarios.push(subScenario);
+    },
+
+    delSubScenario: (state, indice) => {
+      state.scenario.sub_scenarios.splice(indice, 1);
     },
 
     setScenarioSelected: (state, scenarioSelected) => {
@@ -176,6 +194,18 @@ export default {
         commit("setError", error);
         return error;
       }
+    },
+
+    actSetSubEscenarios({ commit }, subScenario) {
+      commit("setSubScenario", subScenario);
+    },
+
+    actPushSubEscenarios({ commit }, subScenario) {
+      commit("pushSubScenario", subScenario);
+    },
+
+    actDelSubEscenarios({ commit }, index) {
+      commit("delSubScenario", index);
     },
 
     actSetError({ commit }, error) {

@@ -46,11 +46,30 @@
       <div class="col-12 m-0 p-0 mt-2">
         <label class="col-form-label pt-0 flex flex-column">
           Sub Escenarios agregados:
-          <b-button  class="button-primary button-nuevo ml-4" size="lg">Nuevo +</b-button>
         </label>
+        <b-input-group size="lg" class="mb-3">
+          <b-form-input
+            v-on:keyup.enter="crearSubEscenario"
+            v-model.trim="subEscenarioSeleccionado.name"
+            :state="!subScenarioRepetidoStado ? null : false"
+          ></b-form-input>
+          <b-input-group-append>
+            <b-button
+              @click="crearSubEscenario"
+              size="lg"
+              text="Button"
+              class="add-btn"
+            >
+              Agregar
+            </b-button>
+          </b-input-group-append>
+          <b-form-invalid-feedback :state="!subScenarioRepetidoStado">
+            <span class="icon icon-info"></span> Escenario repetido
+          </b-form-invalid-feedback>
+        </b-input-group>
         <div
           class="border-informacion border-punteado"
-          v-if="this.scenario.sub_scenarios"
+          v-if="this.scenario.sub_scenarios.length > 0"
         >
           <span
             type="button"
@@ -63,10 +82,15 @@
             "
             v-for="(sub_scenario, index) in this.scenario.sub_scenarios"
             :key="index"
-            @dblclick="alert('asass')"
+            @dblclick="seleccionarSubEscenario(sub_scenario)"
           >
             {{ sub_scenario.name }}
-            <span class="badge badge-trans color-info-lf mr-0">x</span>
+            <span
+              class="badge badge-trans color-info-lf mr-0"
+              style="font-size: 12px"
+              @click="eliminarSubEscenario(index)"
+              >x</span
+            >
           </span>
         </div>
       </div>
@@ -110,7 +134,13 @@ export default {
   name: "scenario-form",
   components: { SaveModal, CancelModal, DelModal, SubScenario },
   computed: {
-    ...mapState("modScenarios", ["scenarioselected", "lineDeals", "scenario"]),
+    ...mapState("modScenarios", [
+      "scenarioselected",
+      "lineDeals",
+      "scenario",
+      "subScenario",
+    ]),
+
     validateName() {
       return !this.$v.name.$dirty
         ? null
@@ -154,6 +184,13 @@ export default {
       id: null,
       name: null,
       pro_line_deal_id: null,
+      subEscenarioSeleccionado: {
+        id: null,
+        name: null,
+        pro_scene_id: null,
+        position_sub_scenario: [],
+      },
+      subScenarioRepetidoStado: false,
     };
   },
   validations: {
@@ -175,6 +212,9 @@ export default {
       "actSaveScenario",
       "actUpdateScenario",
       "actDeleteScenario",
+      "actSetSubEscenarios",
+      "actPushSubEscenarios",
+      "actDelSubEscenarios",
     ]),
 
     setData() {
@@ -237,6 +277,51 @@ export default {
 
     limpiarEstadoScenario() {
       return true;
+    },
+
+    crearSubEscenario() {
+      if (!this.nombreSubScenarioEsInValido()) {
+        if (this.subEscenarioSeleccionado.id) {
+          this.actSetSubEscenarios(this.subEscenarioSeleccionado);
+          this.setScenarioEmpty();
+        } else {
+          if (!this.subScenarioRepetido()) {
+            this.subEscenarioSeleccionado.pro_scene_id = this.scenario.id;
+            this.subEscenarioSeleccionado.position_sub_scenario = [];
+            this.actPushSubEscenarios(this.subEscenarioSeleccionado);
+            this.setScenarioEmpty();
+          }
+        }
+      }
+    },
+
+    setScenarioEmpty() {
+      this.subEscenarioSeleccionado = {
+        id: null,
+        pro_scene_id: this.scenario.id,
+      };
+    },
+
+    seleccionarSubEscenario(sub_scenario) {
+      this.subEscenarioSeleccionado = sub_scenario;
+    },
+
+    eliminarSubEscenario(index) {
+      this.actDelSubEscenarios(index);
+    },
+
+    nombreSubScenarioEsInValido() {
+      return this.subEscenarioSeleccionado.name == null
+        ? true
+        : this.subEscenarioSeleccionado.name.trim() == "";
+    },
+
+    subScenarioRepetido() {
+      this.subScenarioRepetidoStado = this.scenario.sub_scenarios.filter(
+        (sub_scenario) =>
+          sub_scenario.name == this.subEscenarioSeleccionado.name
+      ).length;
+      return this.subScenarioRepetidoStado;
     },
   },
 };
