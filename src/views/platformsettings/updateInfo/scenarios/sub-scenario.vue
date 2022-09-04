@@ -43,7 +43,8 @@ export default {
     ]),
   },
   methods: {
-    agregar() {
+    agregar(position_sub_scenario) {
+        console.log('position_sub_scenario', position_sub_scenario)
       alert("agregar - sub-scenario");
     },
   },

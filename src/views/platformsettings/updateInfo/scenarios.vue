@@ -1,6 +1,5 @@
 <template>
   <div id="scenario" class="col-12 p-0">
-    {{ typeof error }}
     <div>
       <!-- Modal crear y editar -->
       <FormModal :id="idFormModal" :title="formModalTitle">
