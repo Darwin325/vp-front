@@ -12,7 +12,7 @@
           value-field="id"
           text-field="name"
           :options="cargos"
-          :v-model="position_id"
+          :v-model="position_sub_scenario.position.id"
         >
           <b-form-select-option :value="null">
             Asigna un cargo
@@ -29,7 +29,7 @@
         <b-form-input
           size="lg"
           placeholder="Puntaje"
-          v-model="puntos"
+          v-model="position_sub_scenario.pints"
           type="number"
         ></b-form-input>
         <b-form-invalid-feedback :state="true">
