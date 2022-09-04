@@ -40,6 +40,8 @@ export default {
       "error",
       "message",
       "history",
+      "cargos",
+      "loadingCargos",
     ]),
   },
   methods: {

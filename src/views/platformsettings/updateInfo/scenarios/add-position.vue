@@ -2,14 +2,17 @@
   <div
     class="d-flex flex-row add-position p-2 ml-0"
     :class="{ 'border-informacion-lf': btnNuevo }"
+    v-if="!loadingCargos"
   >
+    {{ position_sub_scenario.position.id }}
     <div class="col-6 m-0 p-2">
       <b-form-group class="" label="Cargo">
         <b-form-select
           size="lg"
           value-field="id"
           text-field="name"
-          v-model="position_id"
+          :options="cargos"
+          :v-model="position_id"
         >
           <b-form-select-option :value="null">
             Asigna un cargo
@@ -61,6 +64,7 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
 export default {
   name: "add-position",
   data() {
@@ -98,7 +102,9 @@ export default {
   },
   emits: ["agregar", "eliminar"],
   beforeMount() {},
-  computed: {},
+  computed: {
+    ...mapState("modScenarios", ["loadingCargos", "cargos"]),
+  },
   methods: {},
 };
 </script>

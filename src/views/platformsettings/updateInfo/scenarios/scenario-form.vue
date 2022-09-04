@@ -184,6 +184,7 @@ export default {
       id: null,
       name: null,
       pro_line_deal_id: null,
+      sub_scenarios: [],
       subEscenarioSeleccionado: {
         id: null,
         name: null,
@@ -223,6 +224,7 @@ export default {
       this.pro_line_deal_id = this.scenario.pro_line_deal_id
         ? this.scenario.pro_line_deal_id
         : null;
+      this.sub_scenarios = this.scenario.sub_scenarios;
     },
 
     guardar() {
@@ -265,12 +267,17 @@ export default {
       return false;
     },
 
-    guardarEstadoScenario() {
-      let scenario = {
+    getDataScenario() {
+      return {
         id: this.id,
         name: this.$v.name.$model,
         pro_line_deal_id: this.$v.pro_line_deal_id.$model,
+        sub_scenarios: this.scenario.sub_scenarios,
       };
+    },
+
+    guardarEstadoScenario() {
+      let scenario = this.getDataScenario();
       this.actSetScenario(scenario);
       return true;
     },

@@ -10,8 +10,8 @@ export default {
     scenarios: {
       data: [],
     },
-    scenario: { id: null },
-    scenarioselected: { id: null },
+    scenario: { id: null, sub_scenarios: [] },
+    scenarioselected: { id: null, sub_scenarios: [] },
     subScenario: { id: null },
     subScenarioSelected: { id: null },
     loading: false,
@@ -19,6 +19,7 @@ export default {
     loadingLineDeals: false,
     cargos: [],
     cargo: {},
+    loadingCargos: false,
     error: null,
     message: null,
     history: {},
@@ -46,6 +47,10 @@ export default {
     },
     setLoadingLineDeals: (state, loadingLineDeals) => {
       state.loadingLineDeals = loadingLineDeals;
+    },
+
+    setLoadingCargos: (state, loadingCargos) => {
+      state.loadingCargos = loadingCargos;
     },
 
     setScenario: (state, scenario) => {
@@ -76,6 +81,14 @@ export default {
     },
     setLineDeals: (state, lineDeals) => {
       state.lineDeals = lineDeals;
+    },
+
+    setCargos: (state, cargos) => {
+      state.cargos = cargos;
+    },
+
+    setCargo: (state, cargo) => {
+      state.cargo = cargo;
     },
 
     setMessage: (state, message) => {
@@ -191,6 +204,25 @@ export default {
           });
       } catch (error) {
         commit("setLoading", false);
+        commit("setError", error);
+        return error;
+      }
+    },
+
+    // Trae los Escenarios
+    actGetCargos: async ({ commit }, data) => {
+      try {
+        commit("setLoadingCargos", true);
+        let response = await ApiPermisos.getCargos(data);
+        if (response.error) {
+          commit("setError", response.error);
+          return response.error;
+        } else {
+          commit("setLoadingCargos", false);
+          commit("setCargos", response.data);
+        }
+        return true;
+      } catch (error) {
         commit("setError", error);
         return error;
       }

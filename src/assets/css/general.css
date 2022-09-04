@@ -2569,17 +2569,16 @@ li.page-item.pagination-prev-nav > a {
 .border-informacion {
   border-color: #5d5fef !important;
   border-width: 1.5px !important;
-  border-radius:8px !important;
+  border-radius: 8px !important;
   border-style: solid;
 }
 
 .border-informacion-lf {
-  border-color: #C9CAFF !important;
+  border-color: #c9caff !important;
   border-width: 1.5px !important;
-  border-radius:8px !important;
+  border-radius: 8px !important;
   border-style: solid;
 }
-
 
 .color-bg-info {
   background-color: #e6f7ff !important;
@@ -2606,4 +2605,32 @@ li.page-item.pagination-prev-nav > a {
 }
 .xxl {
   height: 44px !important;
+}
+
+.was-validated .form-control:invalid,
+.form-control.is-invalid {
+  background-image: none !important;
+}
+
+.was-validated .form-control:valid,
+.form-control.is-valid {
+  background-image: none !important;
+}
+
+.was-validated .custom-select:invalid,
+.custom-select.is-invalid {
+  background-image: none !important;
+}
+
+.was-validated .custom-select:valid,
+.custom-select.is-valid {
+  background-image: none !important;
+}
+
+.valid-feedback {
+  color: #00761a;
+}
+
+.invalid-feedback {
+  color: #ac0000;
 }

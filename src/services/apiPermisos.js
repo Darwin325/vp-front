@@ -131,6 +131,7 @@ const uri = {
   getScenario: '/propinas/scenarios',
   getScenarioByLd: '/propinas/scenarios/by-line-deal',
   saveScenario: '/propinas/scenarios/store',
+  getCargos: '/propinas/scenarios/positions',
 
   getServices: '/propinas/charges/list',
   getCharges: '/propinas/charges/index',
@@ -1100,6 +1101,10 @@ export default {
       params += 'page=' + page.page + '&filter=' + page.filter + '&';
     }
     return await AxiosPermisos.get(uri.getScenario + params, true, 'v2');
+  },
+
+  getCargos: async (data) => {
+    return await AxiosPermisos.post(uri.getCargos, true, data, 'v2');
   },
 
   /**

@@ -1,5 +1,6 @@
 <template>
   <div id="scenario" class="col-12 p-0">
+    {{ typeof error }}
     <div>
       <!-- Modal crear y editar -->
       <FormModal :id="idFormModal" :title="formModalTitle">
@@ -42,7 +43,13 @@
       <InfoModal
         :id="idInfoModal"
         :title="titleInfo"
-        :content="error ? error : message"
+        :content="
+          error
+            ? typeof error === 'object'
+              ? 'Error consultando los datos'
+              : error
+            : message
+        "
         :status="error ? 'danger' : 'success'"
         @entendido="$bvModal.hide(idInfoModal)"
       />
@@ -139,6 +146,7 @@ export default {
       "error",
       "message",
       "history",
+      "cargos",
     ]),
 
     titleInfo() {
@@ -183,6 +191,7 @@ export default {
     this.inicializarTabla();
     this.loadRows();
     this.obtenerLineasDeNegocio();
+    this.actGetCargos();
   },
 
   methods: {
@@ -193,7 +202,7 @@ export default {
       "actSaveScenario",
       "actUpdateScenario",
       "actDeleteScenario",
-      "actSetScenario",
+      "actGetCargos",
     ]),
 
     inicializarTabla() {
@@ -242,7 +251,7 @@ export default {
     },
 
     nuevo() {
-      this.actSetScenario({ id: null });
+      this.actSetScenario({ id: null, name: null, sub_scenarios: [] });
       this.$root.$emit("bv::show::modal", this.idFormModal);
     },
 
@@ -255,6 +264,7 @@ export default {
       let data = {
         name: this.scenario.name,
         pro_line_deal_id: this.scenario.pro_line_deal_id,
+        sub_scenarios: this.scenario.sub_scenarios,
       };
       this.actSaveScenario(data)
         .then(() => {
@@ -326,6 +336,7 @@ export default {
     limpiarEstadoScenario() {
       let scenario = {
         id: null,
+        sub_scenarios: [],
       };
       this.actSetScenario(scenario);
     },
