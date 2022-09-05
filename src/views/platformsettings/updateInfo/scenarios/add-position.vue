@@ -16,6 +16,15 @@
           placeholder="Buscar..."
         >
         </vue-bootstrap-typeahead>
+        <b-form-invalid-feedback
+          :state="
+            !$v.position_sub_scenario.position.name.$dirty
+              ? null
+              : $v.position_sub_scenario.position.name.required
+          "
+        >
+          <span class="icon icon-info"></span> Obligatorio
+        </b-form-invalid-feedback>
       </b-form-group>
     </div>
 
@@ -74,7 +83,7 @@
 
 <script>
 const { required } = require("vuelidate/lib/validators");
-import { mapState } from "vuex";
+import { mapActions, mapState } from "vuex";
 export default {
   name: "add-position",
   data() {
@@ -89,6 +98,10 @@ export default {
   },
   props: {
     index: {
+      default: null,
+      type: Number,
+    },
+    indexSubScenario: {
       default: null,
       type: Number,
     },
@@ -158,16 +171,24 @@ export default {
     ...mapState("modScenarios", ["loadingCargos", "cargos"]),
   },
   methods: {
+    ...mapActions("modScenarios", ["actSetPostion"]),
     agregar() {
       this.$v.position_sub_scenario.$touch();
       if (this.$v.position_sub_scenario.$invalid) {
         return false;
       }
-      this.sub_scenario.position_sub_scenario.push(this.position_sub_scenario);
-      this.$emit("agregar", this.position_sub_scenario);
-      this.position_sub_scenario = this.setSubScenarioPosition();
-      this.$v.position_sub_scenario.$reset();
+      this.position_sub_scenario.indexSubScenario = this.indexSubScenario;
+      this.actSetPostion(Object.assign({}, this.position_sub_scenario));
+      this.limpiar();
     },
+
+    limpiar() {
+      this.setSubScenarioPosition();
+      this.$v.position_sub_scenario.$reset();
+      this.$refs.vueBootstrapTypeahead.inputValue = "";
+      this.$emit("agregar", this.position_sub_scenario);
+    },
+
     eliminar(index) {
       // Crear ventana para validar la eliminación del cargo.
       let cargo = this.cargos.find(
@@ -199,20 +220,16 @@ export default {
     },
 
     setSubScenarioPosition() {
-      return {
+      this.position_sub_scenario.pro_position_id = null;
+      this.position_sub_scenario.points = null;
+      this.position_sub_scenario.position = {
         id: null,
-        pro_position_id: null,
-        pro_subscenario_id: null,
-        points: null,
-        position: {
-          id: null,
-          name: null,
-          category_type: null,
-          pro_category_id: null,
-          pro_section_id: null,
-          training: null,
-          core_role_id: null,
-        },
+        name: null,
+        category_type: null,
+        pro_category_id: null,
+        pro_section_id: null,
+        training: null,
+        core_role_id: null,
       };
     },
   },

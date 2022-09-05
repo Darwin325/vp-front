@@ -16,6 +16,8 @@
       :puntos="parseFloat(position_sub_scenario.points)"
       :position_sub_scenario="position_sub_scenario"
       :sub_scenario="sub_scenario"
+      :indexSubScenario="indexSubScenario"
+      @eliminar="renderizar"
     ></add-position>
   </div>
 </template>
@@ -29,7 +31,7 @@ export default {
   data() {
     return {};
   },
-  props: ["sub_scenario"],
+  props: ["sub_scenario", "indexSubScenario"],
   computed: {
     ...mapState("modScenarios", [
       "scenario",
@@ -44,7 +46,11 @@ export default {
       "loadingCargos",
     ]),
   },
-  methods: {},
+  methods: {
+    renderizar() {
+      this.$forceUpdate();
+    },
+  },
 };
 </script>
 

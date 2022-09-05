@@ -65,6 +65,12 @@ export default {
       state.scenario.sub_scenarios.push(subScenario);
     },
 
+    pushPosition: (state, subScenario) => {
+      state.scenario.sub_scenarios[
+        subScenario.indexSubScenario
+      ].position_sub_scenario.push(subScenario);
+    },
+
     delSubScenario: (state, indice) => {
       state.scenario.sub_scenarios.splice(indice, 1);
     },
@@ -238,6 +244,10 @@ export default {
 
     actDelSubEscenarios({ commit }, index) {
       commit("delSubScenario", index);
+    },
+
+    actSetPostion({ commit }, position) {
+      commit("pushPosition", position);
     },
 
     actSetError({ commit }, error) {
