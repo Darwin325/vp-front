@@ -52,15 +52,16 @@
             v-on:keyup.enter="crearSubEscenario"
             v-model.trim="subEscenarioSeleccionado.name"
             :state="!subScenarioRepetidoStado ? null : false"
+            class="redondo-8 mr-2"
           ></b-form-input>
           <b-input-group-append>
             <b-button
               @click="crearSubEscenario"
               size="lg"
               text="Button"
-              class="add-btn"
+              class="add-btn redondo-8"
             >
-              Agregar
+              {{ this.editarSubScenario ? "Editar" : "Agregar" }}
             </b-button>
           </b-input-group-append>
           <b-form-invalid-feedback :state="!subScenarioRepetidoStado">
@@ -99,7 +100,12 @@
         <label class="col-form-label pt-0 flex flex-column">
           Cargos en Sub - Escenarios:
         </label>
-        <sub-scenario ref="sub-scenario"></sub-scenario>
+        <b-overlay :show="loadingCargos">
+          <sub-scenario ref="sub-scenario"></sub-scenario>
+          <template #overlay>
+            <OverlayButton clase="overlay-md"></OverlayButton>
+          </template>
+        </b-overlay>
       </div>
     </div>
     <div class="mt-4 d-flex">
@@ -130,15 +136,17 @@ import SaveModal from "@/components/core/button/save-modal.vue";
 import CancelModal from "@/components/core/button/cancel-modal.vue";
 import DelModal from "@/components/core/button/del-modal.vue";
 import SubScenario from "./sub-scenario.vue";
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 export default {
   name: "scenario-form",
-  components: { SaveModal, CancelModal, DelModal, SubScenario },
+  components: { SaveModal, CancelModal, DelModal, SubScenario, OverlayButton },
   computed: {
     ...mapState("modScenarios", [
       "scenarioselected",
       "lineDeals",
       "scenario",
       "subScenario",
+      "loadingCargos",
     ]),
 
     validateName() {
@@ -192,6 +200,7 @@ export default {
         position_sub_scenario: [],
       },
       subScenarioRepetidoStado: false,
+      editarSubScenario: false,
     };
   },
   validations: {
@@ -287,22 +296,26 @@ export default {
     },
 
     crearSubEscenario() {
-      if (!this.nombreSubScenarioEsInValido()) {
-        if (this.subEscenarioSeleccionado.id) {
+      if (this.editarSubScenario) {
+        if (!this.nombreSubScenarioEsInValido()) {
           this.actSetSubEscenarios(this.subEscenarioSeleccionado);
-          this.setScenarioEmpty();
-        } else {
+        }
+      } else {
+        if (!this.nombreSubScenarioEsInValido()) {
           if (!this.subScenarioRepetido()) {
             this.subEscenarioSeleccionado.pro_scene_id = this.scenario.id;
             this.subEscenarioSeleccionado.position_sub_scenario = [];
             this.actPushSubEscenarios(this.subEscenarioSeleccionado);
-            this.setScenarioEmpty();
+          } else {
+            return false;
           }
         }
       }
+      this.setScenarioEmpty();
     },
 
     setScenarioEmpty() {
+      this.editarSubScenario = false;
       this.subEscenarioSeleccionado = {
         id: null,
         pro_scene_id: this.scenario.id,
@@ -310,6 +323,7 @@ export default {
     },
 
     seleccionarSubEscenario(sub_scenario) {
+      this.editarSubScenario = true;
       this.subEscenarioSeleccionado = sub_scenario;
     },
 

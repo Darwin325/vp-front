@@ -8,14 +8,14 @@
         position_sub_scenario, index
       ) in sub_scenario.position_sub_scenario"
       :key="index"
-      :ref="'add-position' + position_sub_scenario.id"
+      :index="index"
+      :ref="'add-position' + index"
       :btnNuevo="false"
       :btnEditar="true"
       :position_id="position_sub_scenario.position.id"
-      :puntos="parseFloat(position_sub_scenario.pints)"
+      :puntos="parseFloat(position_sub_scenario.points)"
       :position_sub_scenario="position_sub_scenario"
-      :id="position_sub_scenario.id"
-      @eliminar="eliminar"
+      :sub_scenario="sub_scenario"
     ></add-position>
   </div>
 </template>
@@ -44,11 +44,7 @@ export default {
       "loadingCargos",
     ]),
   },
-  methods: {
-    eliminar() {
-      alert("sub-escenario-cargo elimiinar");
-    },
-  },
+  methods: {},
 };
 </script>
 

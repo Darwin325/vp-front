@@ -7,7 +7,7 @@
         :title="sub_scenario.name"
       >
         <b-card-text>
-          <add-position @agregar="agregar"></add-position>
+          <add-position :sub_scenario="sub_scenario"></add-position>
           <sub-scenario-cargo
             :sub_scenario="sub_scenario"
             :ref="'sub_scenario' + index"
@@ -42,12 +42,7 @@ export default {
       "history",
     ]),
   },
-  methods: {
-    agregar(position_sub_scenario) {
-        console.log('position_sub_scenario', position_sub_scenario)
-      alert("agregar - sub-scenario");
-    },
-  },
+  methods: {},
 };
 </script>
 

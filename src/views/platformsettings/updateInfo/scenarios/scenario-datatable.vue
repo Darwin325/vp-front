@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-table
-      :busy="loading || loadingLineDeals"
+      :busy="loading"
       hover
       :items="this.scenarios.data"
       :fields="this.fields"
@@ -100,7 +100,7 @@ export default {
     ]),
   },
   methods: {
-    ver(item/*, index, event*/) {
+    ver(item /*, index, event*/) {
       this.$emit("ver", item);
     },
     eventoPaginar(page = 1) {

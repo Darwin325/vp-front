@@ -340,10 +340,10 @@ export default {
       this.actSetScenario(scenario);
     },
   },
-  errorCaptured: function (err) {
+  /*errorCaptured: function (err) {
     console.log("Level 1 error", err);
     return true;
-  },
+  },*/
 };
 </script>
 <style lang="scss">

@@ -6,56 +6,40 @@
   >
     <div class="col-6 m-0 p-2">
       <b-form-group class="" label="Cargo">
-        <b-form-select
-          size="lg"
-          value-field="id"
-          text-field="name"
-          :options="cargos"
-          v-model="$v.position_sub_scenario.pro_position_id.$model"
-          :state="
-            !this.$v.position_sub_scenario.pro_position_id.$dirty
-              ? null
-              : !this.$v.position_sub_scenario.pro_position_id.$error
-              ? null
-              : !this.$v.position_sub_scenario.pro_position_id.$error
-          "
+        <vue-bootstrap-typeahead
+          ref="vueBootstrapTypeahead"
+          inputClass="redondo-8 form-control form-control-lg"
+          v-model="$v.position_sub_scenario.position.name.$model"
+          :data="cargos"
+          :serializer="(item) => item.name"
+          @hit="cargoSeleccionado = $event"
+          placeholder="Buscar..."
         >
-          <b-form-select-option :value="null">
-            Asigna un cargo
-          </b-form-select-option>
-        </b-form-select>
-        <b-form-invalid-feedback
-          :state="
-            !$v.position_sub_scenario.pro_position_id.$dirty
-              ? null
-              : $v.position_sub_scenario.pro_position_id.required
-          "
-        >
-          <span class="icon icon-info"></span> Obligatorio
-        </b-form-invalid-feedback>
+        </vue-bootstrap-typeahead>
       </b-form-group>
     </div>
 
     <div class="col-4 m-0 p-2">
       <b-form-group class="" label="Puntaje">
         <b-form-input
+          class="redondo-8"
           size="lg"
           placeholder="Puntaje"
-          v-model="$v.position_sub_scenario.pints.$model"
+          v-model="$v.position_sub_scenario.points.$model"
           type="number"
           :state="
-            !this.$v.position_sub_scenario.pints.$dirty
+            !this.$v.position_sub_scenario.points.$dirty
               ? null
-              : !this.$v.position_sub_scenario.pints.$error
+              : !this.$v.position_sub_scenario.points.$error
               ? null
-              : !this.$v.position_sub_scenario.pints.$error
+              : !this.$v.position_sub_scenario.points.$error
           "
         ></b-form-input>
         <b-form-invalid-feedback
           :state="
-            !$v.position_sub_scenario.pints.$dirty
+            !$v.position_sub_scenario.points.$dirty
               ? null
-              : $v.position_sub_scenario.pints.required
+              : $v.position_sub_scenario.points.required
           "
         >
           <span class="icon icon-info"></span> Obligatorio
@@ -81,7 +65,7 @@
         v-b-tooltip.hover
         title="Eliminar"
         v-if="btnEditar"
-        @click="eliminar"
+        @click="eliminar(index)"
         >X</b-button
       >
     </div>
@@ -94,13 +78,23 @@ import { mapState } from "vuex";
 export default {
   name: "add-position",
   data() {
-    return {};
+    return {
+      cargoSeleccionado: null,
+    };
+  },
+  watch: {
+    cargoSeleccionado: function (event) {
+      this.position_sub_scenario.position = event;
+    },
+    position_sub_scenario: {
+      position: {
+        name: function (newValue, oldValue) {
+          console.log(newValue, oldValue);
+        },
+      },
+    },
   },
   props: {
-    id: {
-      default: null,
-      type: Number,
-    },
     index: {
       default: null,
       type: Number,
@@ -121,6 +115,10 @@ export default {
       default: null,
       type: Number,
     },
+    sub_scenario: {
+      default: null,
+      type: Object,
+    },
     position_sub_scenario: {
       type: Object,
       default() {
@@ -128,7 +126,7 @@ export default {
           id: null,
           pro_position_id: null,
           pro_subscenario_id: null,
-          pints: null,
+          points: null,
           position: {
             id: null,
             name: null,
@@ -144,15 +142,25 @@ export default {
   },
   validations: {
     position_sub_scenario: {
-      pro_position_id: {
+      points: {
         required,
       },
-      pints: {
-        required,
+      position: {
+        name: {
+          required,
+        },
       },
     },
   },
   beforeMount() {},
+  mounted() {
+    // Se llena el campo del autocomplete manualmente por que el campo no tiene
+    // un valor por defecto.
+    this.$refs.vueBootstrapTypeahead.inputValue =
+      typeof this.position_sub_scenario.position.name === "string"
+        ? this.position_sub_scenario.position.name
+        : "";
+  },
   computed: {
     ...mapState("modScenarios", ["loadingCargos", "cargos"]),
   },
@@ -162,11 +170,32 @@ export default {
       if (this.$v.position_sub_scenario.$invalid) {
         return false;
       }
+      this.sub_scenario.position_sub_scenario.push(this.position_sub_scenario);
       this.$emit("agregar", this.position_sub_scenario);
     },
-    eliminar() {
+    eliminar(index) {
       // Crear ventana para validar la eliminación del cargo.
-      this.$emit("eliminar", this.position_sub_scenario);
+      let cargo = this.cargos.find(
+        (item) => item.id === this.position_sub_scenario.position.id
+      );
+      this.$bvModal
+        .msgBoxConfirm(cargo.name + " - " + this.position_sub_scenario.points, {
+          title: "¿Está seguro de eliminar este cargo?",
+          size: "md",
+          buttonSize: "md",
+          okVariant: "danger",
+          okTitle: "Si",
+          cancelTitle: "No",
+          footerClass: "p-2",
+          hideHeaderClose: false,
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.sub_scenario.position_sub_scenario.splice(index, 1);
+            this.$emit("eliminar", index);
+          }
+        });
     },
   },
 };
