@@ -49,7 +49,9 @@
               : error
             : message
         "
-        :status="error ? 'danger' : 'success'"
+        :status="
+          typeof error === 'object' ? 'danger' : error ? 'danger' : 'success'
+        "
         @entendido="$bvModal.hide(idInfoModal)"
       />
     </div>
