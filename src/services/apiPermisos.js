@@ -976,6 +976,7 @@ export default {
     } else if (page.filter) {
       params = page.filter
     }
+    console.log(uri.getLineDeal + '/' + params, 'getLineDeals');
     return await AxiosPermisos.get(uri.getLineDeal + '/' + params, true, 'v2');
   },
 
