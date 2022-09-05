@@ -5,38 +5,47 @@
       <HeadingUser />
       <div class="page-tips-shift py-3">
         <div class="content-loader" v-if="getLoading">
-        <div id="loader2"></div>
-        <div class="cssload-dots">
-          <div class="cssload-dot"></div>
-          <div class="cssload-dot"></div>
-          <div class="cssload-dot"></div>
-          <div class="cssload-dot"></div>
-          <div class="cssload-dot"></div>
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
         </div>
-      </div>
         <div class="container">
-          <p class="mb-4 ml-4" v-if="id==null">
-            <span class="titulo-pagina">Gestiona aquí tu reporte de turnos </span>
-            <br> <span class="subtitulo-pagina">{{ this.puntoVenta != null ? this.puntoVenta.name : this.nombreBodega | capitalize }}</span>
-           
+          <p class="mb-4 ml-4" v-if="id == null">
+            <span class="titulo-pagina"
+              >Gestiona aquí tu reporte de turnos
+            </span>
+            <br />
+            <span class="subtitulo-pagina">{{
+              this.puntoVenta != null
+                ? this.puntoVenta.name
+                : this.nombreBodega | capitalize
+            }}</span>
           </p>
           <div class="titutlo-editar" v-if="id > 0">
             <div class="row">
-            <div class="col-md-12">
-              <div style="display:flex;">
-                <label class="mr-2 breadcrumb-link"><a href="../../../tipsreporthistory">Historial de reportes</a></label>
-                <label class="breadcrumb-nolink"> > 
-                Detalle de tu reporte</label>   
-
-
+              <div class="col-md-12">
+                <div style="display: flex">
+                  <label class="mr-2 breadcrumb-link"
+                    ><a href="../../../tipsreporthistory"
+                      >Historial de reportes</a
+                    ></label
+                  >
+                  <label class="breadcrumb-nolink">
+                    > Detalle de tu reporte</label
+                  >
+                </div>
               </div>
             </div>
-          </div>    
             <p class="mb-4 ml-4">
-              <span class="titulo-pagina"
-                >
+              <span class="titulo-pagina">
                 <h1>
-                Editar Reporte  {{ this.puntoVenta != null ? this.puntoVenta.name : "" }}
+                  Editar Reporte
+                  {{ this.puntoVenta != null ? this.puntoVenta.name : "" }}
                 </h1>
               </span>
             </p>
@@ -45,7 +54,7 @@
             <div class="col-md-8">
               <div class="card mb-4 card-personalizada">
                 <div class="card-header card-header-left">
-                  <h3 style="color:color: #263238;" >Reporte de turnos</h3>
+                  <h3 style="color:color: #263238;">Reporte de turnos</h3>
                 </div>
                 <div class="card-body col-12">
                   <!-- Managger -->
@@ -56,12 +65,12 @@
                       </div>
                       <input
                         type="search"
-                         placeholder="Buscar empleado" 
-                        aria-label="Buscar empleado" 
+                        placeholder="Buscar empleado"
+                        aria-label="Buscar empleado"
                         autocomplete="off"
-                         class="form-control body_regular "
+                        class="form-control body_regular"
                         v-model="searchTips"
-                        style="border:0px"
+                        style="border: 0px"
                       />
                     </div>
                   </div>
@@ -87,7 +96,7 @@
                     <datatable
                       :columns="datatableDP.columns"
                       :data="this.filteredTipshift"
-                      class="table table-hover table-borderless "
+                      class="table table-hover table-borderless"
                     >
                       <template scope="{ row, columns }">
                         <tr :class="[row.selected ? 'selection-table' : '']">
@@ -107,7 +116,7 @@
                 </div>
               </div>
               <div class="card card-personalizada mb-4">
-                <div class="row" style="flex-direction: row;width:100%;">
+                <div class="row" style="flex-direction: row; width: 100%">
                   <div class="col-xs-12 col-md-9 mb-3 mt-3 ml-1">
                     <b-form-checkbox
                       v-model="checkedNovedad"
@@ -116,18 +125,28 @@
                       size="lg"
                       class="checkbox-slide"
                     >
-                        <span class="tbl_header" style="color: #546E7A;font-weight: 600;"> ¿Tienes alguna novedad de nómina por reportar?</span>
-                      </b-form-checkbox>
+                      <span
+                        class="tbl_header"
+                        style="color: #546e7a; font-weight: 600"
+                      >
+                        ¿Tienes alguna novedad de nómina por reportar?</span
+                      >
+                    </b-form-checkbox>
                   </div>
-                 <div class="col-xs-6 text-center mb-3 mt-3">
+                  <div class="col-xs-6 text-center mb-3 mt-3">
                     <div
                       class="text-novedad-info"
                       v-b-popover.hover.topright="
                         'Un reporte de novedad de nómina puede llegar a ser un reemplazo o un rotativo'
                       "
                     >
-                       <span class="cta-small" style="color:#B0BEC5;"> Ver información </span>
-                      <span class="icon icon-info ml-2 mt-1" style="color:#B0BEC5;"></span>
+                      <span class="cta-small" style="color: #b0bec5">
+                        Ver información
+                      </span>
+                      <span
+                        class="icon icon-info ml-2 mt-1"
+                        style="color: #b0bec5"
+                      ></span>
                     </div>
                   </div>
                 </div>
@@ -137,7 +156,7 @@
               <div class="row">
                 <div class="col-12">
                   <div
-                    class="reloj-letras pl-2 "
+                    class="reloj-letras pl-2"
                     style="display: flex; flex-direction: row"
                   >
                     <div>
@@ -153,7 +172,15 @@
                         >Fecha de reporte</span
                       ><br />
                       <span class="label-regular" style="color: #546e7a">
-                        {{ (this.fecha)? this.$moment(this.fecha).format("LL") : this.$moment(this.lastDateTipshiftReport).format("LL") }}</span
+                        {{
+                          this.fecha
+                            ? this.$moment(this.fecha).format("LL")
+                            : this.lastDateTipshiftReport
+                            ? this.$moment(this.lastDateTipshiftReport).format(
+                                "LL"
+                              )
+                            : "Seleccione un punto de venta"
+                        }}</span
                       >
                     </div>
                   </div>
@@ -179,7 +206,10 @@
                           <div class="badge">
                             <div
                               class="btn-group text-left ml-4"
-                              style="border-bottom: 1px solid #eceff1;width:340px;"
+                              style="
+                                border-bottom: 1px solid #eceff1;
+                                width: 340px;
+                              "
                             >
                               <span
                                 v-on:click="seleccionarRow(row, false)"
@@ -190,13 +220,16 @@
                                   alt="Eliminar"
                                   src="@/assets/images/icons/quitar.svg"
                                 />
-                                </span>
+                              </span>
                               <h6
                                 class="card-text-name"
                                 v-b-tooltip.hover
                                 v-bind:title="row.nombre"
                               >
-                                {{ 'CC ' + row.cc + ' - ' + row.nombre | capitalize }}
+                                {{
+                                  ("CC " + row.cc + " - " + row.nombre)
+                                    | capitalize
+                                }}
                               </h6>
                               <h6
                                 class="card-text-cargo"
@@ -221,10 +254,7 @@
                 <div class="card-header">
                   <b class="card-header-text">Puntos de venta</b>
                 </div>
-                <div
-                  class="card-body"
-                  
-                >
+                <div class="card-body">
                   <div class="col-md-12" style="padding: 0">
                     <ul class="text-left list-group list-group-flush">
                       <div v-for="bodega in bodegas" :key="bodega.id">
@@ -394,9 +424,7 @@
                       <datatable
                         :columns="datatableNovedad.columns"
                         :data="this.getNovedades"
-                        class="
-                          table table-hover table-borderless                         
-                        "
+                        class="table table-hover table-borderless"
                       >
                       </datatable>
                     </div>
@@ -419,10 +447,7 @@
                         @click="changeborder1(true)"
                         @blur="changeborder1(false)"
                       ></textarea>
-                      <label
-                        for="textarea"
-                        >Descripción de la novedad
-                      </label>
+                      <label for="textarea">Descripción de la novedad </label>
                     </div>
                   </div>
                 </div>
@@ -495,9 +520,7 @@
                       <datatable
                         :columns="datatableNovedad.columns"
                         :data="this.getRotativos"
-                        class="
-                          table table-hover table-borderless
-                        "
+                        class="table table-hover table-borderless"
                       >
                       </datatable>
                     </div>
@@ -520,10 +543,7 @@
                         @click="changeborder1(true)"
                         @blur="changeborder1(false)"
                       ></textarea>
-                      <label
-                        for="textarea"
-                        >Descripción de la novedad
-                      </label>
+                      <label for="textarea">Descripción de la novedad </label>
                     </div>
                   </div>
                 </div>
@@ -593,7 +613,6 @@
                   class="display-1"
                   style="margin: auto; width: auto; margin-bottom: 15px"
                 >
-                
                   <span v-bind:class="modal_class"></span>
                 </h1>
               </div>
@@ -689,7 +708,7 @@ export default {
       colaboradorSeleccionadoRotativo: null,
       novedadColaboradores: [],
       timestamp: this.$moment().format("LL"),
-      
+
       runtime: null,
 
       validated: false,
@@ -744,8 +763,8 @@ export default {
             align: "left",
             headerClass: "text-left",
             representedAs: function (row) {
-              return 'CC ' +  row.cc + ' - ' + row.nombre
-            }
+              return "CC " + row.cc + " - " + row.nombre;
+            },
           },
           {
             label: "Cargo",
@@ -1064,7 +1083,7 @@ export default {
       "loadingAutocomplete",
       "loadingConfirmar",
       "lastDateTipshiftReport",
-      "loadingOn"
+      "loadingOn",
     ]),
     ...mapGetters("modTipshiftReport", [
       "getAllSelected",
@@ -1424,11 +1443,7 @@ export default {
 <style lang="scss" scoped>
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 
-
-
 .page-tips-shift {
-
-
   .title-3 {
     font-size: 24px;
     font-weight: bold;
@@ -1469,7 +1484,6 @@ export default {
           background: darken(#cddce6, 5);
           border: none;
         }
-        
       }
 
       .button2 {
@@ -2473,8 +2487,6 @@ export default {
     box-sizing: border-box;
     border-radius: 22px !important;
 
-  
-
     .input-group-prepend {
       width: 40px;
       display: flex;
@@ -2747,7 +2759,6 @@ export default {
     //border-color: red !important;
     background-color: blue !important;
   }*/
- 
 
   .button-confirmar {
     position: static;
@@ -2893,30 +2904,30 @@ input[type="checkbox"]:checked + label:before {
   }
 }
 
-.reloj-letras{
- padding: 0px;
+.reloj-letras {
+  padding: 0px;
 
-position: static !important;
-width: 382px;
-height: 48px;
-left: calc(50% - 382px/2) !important;
-top: calc(50% - 48px/2) !important;
+  position: static !important;
+  width: 382px;
+  height: 48px;
+  left: calc(50% - 382px / 2) !important;
+  top: calc(50% - 48px / 2) !important;
 
-/* highlight/info/background */
+  /* highlight/info/background */
 
-background: #E6F7FF;
-/* highlight/info/medium */
+  background: #e6f7ff;
+  /* highlight/info/medium */
 
-border: 1px solid #0075FF;
-box-sizing: border-box;
-border-radius: 4px;
+  border: 1px solid #0075ff;
+  box-sizing: border-box;
+  border-radius: 4px;
 }
 
-.contenedor-quitar{
+.contenedor-quitar {
   width: 100%;
 }
 
-.ver-historial{
+.ver-historial {
   /* Body Semibold */
   font-family: Open Sans;
   font-style: normal;
@@ -2927,7 +2938,7 @@ border-radius: 4px;
   color: #269887;
 }
 
-.btn-descartar{
+.btn-descartar {
   /* Primary / 3 */
   background: white;
   border-radius: 100px;
@@ -2937,10 +2948,10 @@ border-radius: 4px;
   font-weight: 600;
   font-size: 14px;
   line-height: 19px;
-  color: #DA1414;
+  color: #da1414;
 }
 
-.btn-descartar:hover{
+.btn-descartar:hover {
   /* Primary / 3 */
   background: white;
   border-radius: 100px;
@@ -2950,12 +2961,12 @@ border-radius: 4px;
   font-weight: 600;
   font-size: 14px;
   line-height: 19px;
-  color: #DA1414;
+  color: #da1414;
 }
 
-.alert-custom-danger{
-/* Alert / Warning Bg */
-  background: #FFF4EC;
+.alert-custom-danger {
+  /* Alert / Warning Bg */
+  background: #fff4ec;
   border-radius: 8px;
   /* Body Tablas - Párrafo mediano */
   font-family: Open Sans;
@@ -2965,60 +2976,59 @@ border-radius: 4px;
   line-height: 19px;
   /* Neutral / Black */
   color: #000000;
-  border:0px;
+  border: 0px;
 }
-  
-.buscar-empleado{
+
+.buscar-empleado {
   /* Auto layout */
 
-display: flex;
-flex-direction: row;
-align-items: center;
-padding: 8px 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 12px;
 
-position: static;
-width: 428px;
-height: 44px;
-left: calc(50% - 428px/2);
-top: calc(50% - 44px/2);
+  position: static;
+  width: 428px;
+  height: 44px;
+  left: calc(50% - 428px / 2);
+  top: calc(50% - 44px / 2);
 
-/* content/00 */
+  /* content/00 */
 
-background: #FFFFFF;
-/* content/03 */
+  background: #ffffff;
+  /* content/03 */
 
-border: 1px solid #B0BEC5;
-box-sizing: border-box;
-border-radius: 22px;
+  border: 1px solid #b0bec5;
+  box-sizing: border-box;
+  border-radius: 22px;
 
-/* Inside auto layout */
+  /* Inside auto layout */
 
-flex: none;
-order: 0;
-flex-grow: 1;
-margin: 0px 0px;
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+  margin: 0px 0px;
 }
-.buscar-empleado .form-control{
-border:0px !important;
-    font-family: Ubuntu !important;
-    font-style: normal  !important;
-    font-weight: normal   !important;
-    font-size: 16px !important;
-    line-height: 28px  !important;
-
+.buscar-empleado .form-control {
+  border: 0px !important;
+  font-family: Ubuntu !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-size: 16px !important;
+  line-height: 28px !important;
 }
 .custom-control-input:checked ~ .custom-control-label::before {
-    content:"";
-    color: #fff;
-    //border-color: red !important;
-    background-color: blue !important;
- }  
- 
-.contenedor-quitar{
+  content: "";
+  color: #fff;
+  //border-color: red !important;
+  background-color: blue !important;
+}
+
+.contenedor-quitar {
   width: 100%;
 }
 
-.ver-historial{
+.ver-historial {
   /* Body Semibold */
   font-family: Open Sans;
   font-style: normal;
@@ -3029,7 +3039,7 @@ border:0px !important;
   color: #269887;
 }
 
-.btn-descartar{
+.btn-descartar {
   /* Primary / 3 */
   background: white;
   border-radius: 100px;
@@ -3039,10 +3049,10 @@ border:0px !important;
   font-weight: 600;
   font-size: 14px;
   line-height: 19px;
-  color: #DA1414;
+  color: #da1414;
 }
 
-.btn-descartar:hover{
+.btn-descartar:hover {
   /* Primary / 3 */
   background: white;
   border-radius: 100px;
@@ -3052,12 +3062,12 @@ border:0px !important;
   font-weight: 600;
   font-size: 14px;
   line-height: 19px;
-  color: #DA1414;
+  color: #da1414;
 }
 
-.alert-custom-danger{
-/* Alert / Warning Bg */
-  background: #FFF4EC;
+.alert-custom-danger {
+  /* Alert / Warning Bg */
+  background: #fff4ec;
   border-radius: 8px;
   /* Body Tablas - Párrafo mediano */
   font-family: Open Sans;
@@ -3067,227 +3077,218 @@ border:0px !important;
   line-height: 19px;
   /* Neutral / Black */
   color: #000000;
-  border:0px;
+  border: 0px;
 }
-  
-.buscar-empleado{
+
+.buscar-empleado {
   /* Auto layout */
 
-display: flex;
-flex-direction: row;
-align-items: center;
-padding: 8px 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 12px;
 
-position: static;
-width: 428px;
-height: 44px;
-left: calc(50% - 428px/2);
-top: calc(50% - 44px/2);
+  position: static;
+  width: 428px;
+  height: 44px;
+  left: calc(50% - 428px / 2);
+  top: calc(50% - 44px / 2);
 
-/* content/00 */
+  /* content/00 */
 
-background: #FFFFFF;
-/* content/03 */
+  background: #ffffff;
+  /* content/03 */
 
-border: 1px solid #B0BEC5;
-box-sizing: border-box;
-border-radius: 22px;
+  border: 1px solid #b0bec5;
+  box-sizing: border-box;
+  border-radius: 22px;
 
-/* Inside auto layout */
+  /* Inside auto layout */
 
-flex: none;
-order: 0;
-flex-grow: 1;
-margin: 0px 0px;
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+  margin: 0px 0px;
 }
-.buscar-empleado .form-control{
-border:0px !important;
-    font-family: Ubuntu !important;
-    font-style: normal  !important;
-    font-weight: normal   !important;
-    font-size: 16px !important;
-    line-height: 28px  !important;
-
+.buscar-empleado .form-control {
+  border: 0px !important;
+  font-family: Ubuntu !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-size: 16px !important;
+  line-height: 28px !important;
 }
 .custom-control-input:checked ~ .custom-control-label::before {
-    content:"";
-    color: #fff;
-    //border-color: red !important;
-    background-color: blue !important;
- }  
-
-.button-confirmar{
-position: static;
-width: 221px;
-height: 40px;
-left: 10px;
-top: 32px;
-padding: 8px 8px 8px 16px;
-/* CTA/03 */
-
-background: #5D5FEF;
-border-radius: 8px;
-
+  content: "";
+  color: #fff;
+  //border-color: red !important;
+  background-color: blue !important;
 }
 
-  .content-toggle{
-      /* _tab variants / horizontal */
+.button-confirmar {
+  position: static;
+  width: 221px;
+  height: 40px;
+  left: 10px;
+  top: 32px;
+  padding: 8px 8px 8px 16px;
+  /* CTA/03 */
 
-
-/* Auto layout */
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 0px;
-
-border:none;
-box-sizing: border-box;
-
-
-position: static;
-width: 376px;
-height: 56px;
-left: 28px;
-top: 228px;
-
-
-/* Inside auto layout */
-
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 30px 0px;
-.toggle-search{
-        /* Auto layout */
-
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 8px;
-
-position: static;
-left: 0%;
-right: 0%;
-top: 0%;
-bottom: 0%;
-
-/* CTA/00 */
-
-background: #ECECFF;
-/* CTA/01 */
-
-border: 1px solid #C9CAFF;
-box-sizing: border-box;
-border-radius: 48px;
-
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-flex-grow: 0;
-margin: 0px 0px;
-    }
-    }
-
-.Novedades{
-/* Auto layout */
-
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-padding: 2px;
-
-position: static;
-width: 16px;
-height: 16px;
-left: 128px;
-top: 12px;
-
-/* highlight/info/medium */
-
-background: #0075FF;
-border-radius: 100px;
-font-family: 'Ubuntu';
-font-style: normal;
-font-weight: 500;
-font-size: 10px;
-line-height: 11px;
-/* identical to box height */
-
-display: flex;
-align-items: center;
-text-align: center;
-color: #FFFFFF;
-
-/* Inside auto layout */
-
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 0px 8px;
-   
-
+  background: #5d5fef;
+  border-radius: 8px;
 }
 
-input[type=checkbox]:checked + label:before {
-     content: "" ;
-    background: #5D5FEF !important ;
-    margin-bottom: inherit;
+.content-toggle {
+  /* _tab variants / horizontal */
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+
+  border: none;
+  box-sizing: border-box;
+
+  position: static;
+  width: 376px;
+  height: 56px;
+  left: 28px;
+  top: 228px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+  margin: 30px 0px;
+  .toggle-search {
+    /* Auto layout */
+
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 8px;
+
+    position: static;
+    left: 0%;
+    right: 0%;
+    top: 0%;
+    bottom: 0%;
+
+    /* CTA/00 */
+
+    background: #ececff;
+    /* CTA/01 */
+
+    border: 1px solid #c9caff;
+    box-sizing: border-box;
+    border-radius: 48px;
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 0px;
+  }
 }
 
+.Novedades {
+  /* Auto layout */
 
-.text-buscar{
-  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+
+  position: static;
+  width: 16px;
+  height: 16px;
+  left: 128px;
+  top: 12px;
+
+  /* highlight/info/medium */
+
+  background: #0075ff;
+  border-radius: 100px;
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 11px;
+  /* identical to box height */
+
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+  margin: 0px 8px;
+}
+
+input[type="checkbox"]:checked + label:before {
+  content: "";
+  background: #5d5fef !important ;
+  margin-bottom: inherit;
+}
+
+.text-buscar {
+  background: #ffffff;
   /* Neutral / Gray 3 */
-  border: 1px solid #DDDDDD;
+  border: 1px solid #dddddd;
   box-sizing: border-box;
   border-radius: 8px;
 
-  .input-group-prepend{
+  .input-group-prepend {
     width: 40px !important;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin:5px !important;
+    margin: 5px !important;
   }
-.input-group {
-  width:50px !important;
-}
-  .icon-search1{
-    color: #DADADA;        
+  .input-group {
+    width: 50px !important;
+  }
+  .icon-search1 {
+    color: #dadada;
   }
 
-  .icon-search1::before{
+  .icon-search1::before {
     display: flex;
     align-items: center;
     justify-content: center;
     vertical-align: center;
   }
- 
-  }
-
-  input{
-   &:focus, &:active {
-            outline: 0;
-            border:0;
-            appearance: none;
-            -moz-appearance: none;
-            -webkit-appearance: none;
-           box-shadow: none;
-          }
 }
-	
+
+input {
+  &:focus,
+  &:active {
+    outline: 0;
+    border: 0;
+    appearance: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    box-shadow: none;
+  }
+}
 </style>
 <style>
 .custom-control-input:checked ~ .custom-control-label::before {
-  content:"" !important;
-    color: #fff;
-    border-color: #007bff;
-    background-color: #007bff;
+  content: "" !important;
+  color: #fff;
+  border-color: #007bff;
+  background-color: #007bff;
 }
 
 .checkbox-slide .custom-control-input + label {
-    position: absolute !important;
+  position: absolute !important;
 }
 </style>

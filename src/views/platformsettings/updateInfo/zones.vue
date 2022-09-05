@@ -264,16 +264,7 @@
       <SelectSettings />
       <!-- Boton Crear Linea de Negocio -->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <button
-          @click="create"
-          type="button"
-          class="button-primary new-responsive"
-          style="border: none"
-        >
-          <span class="cta-small m-2" style="width: 100%">
-            Agregar Zona +
-          </span>
-        </button>
+        <AddCategory text="Agregar Zona +" @nuevo="create"></AddCategory>
       </div>
     </div>
     <div class="row">      
@@ -334,10 +325,12 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
+import AddCategory from "@/components/core/button/add-category.vue";
 export default {
   name: "LineBusiness",
   components: {
     SelectSettings,
+    AddCategory
   },
   data() {
     return {

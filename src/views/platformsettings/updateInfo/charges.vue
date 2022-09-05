@@ -321,9 +321,7 @@
               ¿Estás seguro de modificar este Cargo?
             </h3>
             <p class="pt-5">
-              <span class="font-weight-bold">
-                Cargo:
-              </span>
+              <span class="font-weight-bold"> Cargo: </span>
               <span class="text-uppercase">
                 {{ nameLN }}
               </span>
@@ -334,7 +332,8 @@
               >
             </p>
             <p v-if="selectedch.id" style="font-size: 16px">
-              <span class="font-weight-bold">Grupo de Cargos: </span>{{ selectedGch.name }}
+              <span class="font-weight-bold">Grupo de Cargos: </span
+              >{{ selectedGch.name }}
             </p>
             <p v-if="selectedch.id" style="font-size: 16px">
               <span class="font-weight-bold">Lineas de Negocio: </span
@@ -415,16 +414,7 @@
       <SelectSettings />
       <!-- Boton Crear Cargo -->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <button
-          @click="create"
-          type="button"
-          class="button-primary new-responsive"
-          style="border: none"
-        >
-          <span class="cta-small m-2" style="width: 100%"
-            >Agregar Cargo +
-          </span>
-        </button>
+        <AddCategory text="Agregar Cargo +" @nuevo="create"></AddCategory>
       </div>
     </div>
     <div class="row">
@@ -502,9 +492,10 @@
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
+import AddCategory from "@/components/core/button/add-category.vue";
 export default {
   name: "LineBusiness",
-  components: { Pagination, SelectSettings },
+  components: { Pagination, SelectSettings, AddCategory },
   data() {
     return {
       runTime: "",

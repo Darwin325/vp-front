@@ -131,6 +131,7 @@ const uri = {
   getScenario: '/propinas/scenarios',
   getScenarioByLd: '/propinas/scenarios/by-line-deal',
   saveScenario: '/propinas/scenarios/store',
+  getCargos: '/propinas/scenarios/positions',
 
   getServices: '/propinas/charges/list',
   getCharges: '/propinas/charges/index',
@@ -1102,6 +1103,10 @@ export default {
     return await AxiosPermisos.get(uri.getScenario + params, true, 'v2');
   },
 
+  getCargos: async (data) => {
+    return await AxiosPermisos.post(uri.getCargos, true, data, 'v2');
+  },
+
   /**
      * 
      * Obtener escenario por Linea de Negocio 
@@ -1125,11 +1130,7 @@ export default {
    * Editar escenario
   */
   uptScenario: async (data) => {
-    let data1 = {
-      "name": data.name,
-      "pro_line_deal_id": data.pro_line_deal_id
-    }
-    return await AxiosPermisos.put(uri.getScenario + '/' + data.id, true, data1, 'v2');
+    return await AxiosPermisos.put(uri.getScenario + '/' + data.id, true, data, 'v2');
   },
   /**
    * 

@@ -219,14 +219,14 @@
               {{ error.message }}
             </div>
 
-            <div style="display: flex;" class="mt-4">
+            <div style="display: flex" class="mt-4">
               <button
                 :disabled="
-                code == '' ||
-                nameLN == '' ||
-                selectedlb.name == 'default' ||
-                (optionsZ[1] ? selectedZ.id == null : false)
-              "
+                  code == '' ||
+                  nameLN == '' ||
+                  selectedlb.name == 'default' ||
+                  (optionsZ[1] ? selectedZ.id == null : false)
+                "
                 @click="nextStep2PS('next')"
                 type="button"
                 class="button-primary enviar-mensaje mr-4"
@@ -239,10 +239,8 @@
                 type="button"
                 @click="nextStep2PS('nextD')"
               >
-                <img
-                  src="@/assets/images/icons/delete_trash_white.svg"
-                />
-                <span class="cta ml-2"> Borrar Punto de venta</span>                
+                <img src="@/assets/images/icons/delete_trash_white.svg" />
+                <span class="cta ml-2"> Borrar Punto de venta</span>
               </button>
             </div>
           </div>
@@ -292,7 +290,7 @@
                 style="border: none"
               >
                 <span class="cta" style="width: 100%">Guardar cambios</span>
-              </button>              
+              </button>
             </div>
           </div>
         </b-modal>
@@ -317,7 +315,6 @@
             >
               <span class="cta" style="width: 100%">Entendido</span>
             </button>
-
           </div>
         </b-modal>
 
@@ -339,14 +336,14 @@
             <p class="pt-5">
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
-            <div style="display: flex;" class="mt-2">
+            <div style="display: flex" class="mt-2">
               <button
                 type="button"
                 class="button-secundary mr-4"
                 style="margin: auto"
                 @click="nextStep2PS('previous')"
               >
-                <span class="cta" >No borrar</span>
+                <span class="cta">No borrar</span>
               </button>
               <button
                 class="delete button-primary enviar-mensaje ml-4"
@@ -357,7 +354,7 @@
                   src="@/assets/images/icons/delete_trash_white.svg"
                   alt=""
                 />
-                <span class="cta ml-2"> Borrar punto de venta</span>                
+                <span class="cta ml-2"> Borrar punto de venta</span>
               </button>
             </div>
           </div>
@@ -391,16 +388,10 @@
       <SelectSettings />
       <!-- Boton Crear Punto de venta -->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <button
-          @click="create"
-          type="button"
-          class="button-primary new-responsive"
-          style="border: none"
-        >
-          <span class="cta-small m-2" style="width: 100%"
-            >Agregar Punto de Venta +
-          </span>
-        </button>
+        <AddCategory
+          text="Agregar Punto de Venta +"
+          @nuevo="create"
+        ></AddCategory>
       </div>
     </div>
     <div class="row">
@@ -478,9 +469,10 @@
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
+import AddCategory from "@/components/core/button/add-category.vue";
 export default {
   name: "LineBusiness",
-  components: { Pagination, SelectSettings },
+  components: { Pagination, SelectSettings, AddCategory },
   data() {
     return {
       msgError: "",

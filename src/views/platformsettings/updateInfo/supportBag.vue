@@ -135,9 +135,11 @@
                 ></multiselect>
               </div>
             </div>
-            <div style="display: flex;" class="mt-4">
+            <div style="display: flex" class="mt-4">
               <button
-                :disabled="nameLN === '' || !selectedlb[0] || onlyPercent == null"
+                :disabled="
+                  nameLN === '' || !selectedlb[0] || onlyPercent == null
+                "
                 @click="nextStep1SB('next')"
                 type="button"
                 class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
@@ -151,7 +153,7 @@
                 style="margin: auto"
                 @click="$bvModal.hide('modal-create-sb')"
               >
-                <span class="cta" >Cancelar</span>
+                <span class="cta">Cancelar</span>
               </button>
             </div>
           </div>
@@ -413,19 +415,28 @@
             <p class="">
               <span>
                 <b>Valor Bolsa de Apoyo:</b>
-                {{ onlyPercentOptions.find(elemento => elemento.value == onlyPercent).text }}
+                {{
+                  onlyPercentOptions.find(
+                    (elemento) => elemento.value == onlyPercent
+                  ).text
+                }}
               </span>
             </p>
             <p class="text-left">
               <span>
                 <b>Calcula por:</b>
-                {{ scoreOptions.find(elemento => elemento.value == score).text }}
+                {{
+                  scoreOptions.find((elemento) => elemento.value == score).text
+                }}
               </span>
             </p>
-             <p class="">
+            <p class="">
               <span>
                 <b>Tipo puntaje:</b>
-                {{ scorePdOptions.find(elemento => elemento.value == scorePd).text }}
+                {{
+                  scorePdOptions.find((elemento) => elemento.value == scorePd)
+                    .text
+                }}
               </span>
             </p>
             <div style="width: 100%; display: flex; margin-top: 32px">
@@ -539,16 +550,7 @@
       <SelectSettings />
       <!-- Boton Crear Bolsa de Apoyo -->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <button
-          @click="create"
-          type="button"
-          class="button-primary new-responsive"
-          style="border: none"
-        >
-          <span class="cta-small m-2" style="width: 100%"
-            >Agregar Bolsa de Apoyo +
-          </span>
-        </button>
+        <AddCategory text="Agregar Bolsa de Apoyo +" @nuevo="create"></AddCategory>
       </div>
     </div>
 
@@ -628,9 +630,10 @@ import { mapActions, mapState } from "vuex";
 import Multiselect from "vue-multiselect";
 import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
+import AddCategory from "@/components/core/button/add-category.vue";
 export default {
   name: "LineBusiness",
-  components: { Multiselect, Pagination, SelectSettings },
+  components: { Multiselect, Pagination, SelectSettings, AddCategory },
   data() {
     return {
       selectedlb: [],
