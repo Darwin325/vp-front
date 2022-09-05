@@ -6,10 +6,18 @@
   >
     <span class="col-10 text-left">{{ this.row.value }}</span>
     <div class="" v-if="!hover">
-      <span class="icon-circle-right" style="color: #546e7a"></span>
+      <span
+        class="icon-circle-right"
+        v-show="opcionVer"
+        style="color: #546e7a"
+      ></span>
     </div>
     <div class="" v-else @click="$emit('ver')">
-      <span class="icon-eye" style="color: #c9caff; position: absolute"></span>
+      <span
+        class="icon-eye"
+        v-show="opcionVer"
+        style="color: #c9caff; position: absolute"
+      ></span>
     </div>
   </div>
 </template>
@@ -23,8 +31,8 @@ export default {
     };
   },
   beforeMount() {},
-  props: ["row"],
-  emits: ['ver']
+  props: ["row", "opcionVer"],
+  emits: ["ver"],
 };
 </script>
 

@@ -280,6 +280,7 @@ export default {
       return {
         id: this.id,
         name: this.$v.name.$model,
+        line_deal: this.scenario.line_deal,
         pro_line_deal_id: this.$v.pro_line_deal_id.$model,
         sub_scenarios: this.scenario.sub_scenarios,
       };

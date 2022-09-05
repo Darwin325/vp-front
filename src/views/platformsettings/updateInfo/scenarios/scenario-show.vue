@@ -4,14 +4,12 @@
       class="col-12 d-flex flex-column align-items-center p-0 m-0"
       v-if="!eliminarRegistro"
     >
-      <div>
-        <span class="font-weight-bold">Escenario: </span>
-        <span>{{ scenario.name }}</span>
-      </div>
-      <div>
-        <span class="font-weight-bold">Líneas de Negocio: </span>
-        <span>{{ scenario.pro_line_deal_id }}</span>
-      </div>
+      <ScenarioDatatable
+        class="col-12 d-flex flex-column align-items-center mb-4 mt-4"
+        :opcionVer="false"
+        :scenarios="{ data: [scenario] }"
+      />
+
       <div class="mt-2 d-flex">
         <PreviusEditModal @click="$emit('cancelar')" :loading="loadingPrevius">
           Seguir Editando
@@ -49,14 +47,20 @@
 </template>
 <script>
 import SaveModal from "@/components/core/button/save-modal.vue";
+import ScenarioDatatable from "./scenario-datatable.vue";
 import DelModal from "@/components/core/button/del-modal.vue";
 import PreviusEditModal from "@/components/core/button/previus-edit-modal.vue";
 import { mapState } from "vuex";
 export default {
   name: "scenario-show",
-  components: { SaveModal, PreviusEditModal, DelModal },
+  components: { SaveModal, PreviusEditModal, DelModal, ScenarioDatatable },
   computed: {
-    ...mapState("modScenarios", ["scenarioselected", "lineDeals", "scenario"]),
+    ...mapState("modScenarios", [
+      "scenarioselected",
+      "lineDeals",
+      "scenario",
+      "scenarios",
+    ]),
   },
   props: {
     textDel: {

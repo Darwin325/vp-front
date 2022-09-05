@@ -80,6 +80,7 @@
               class="col-12 d-flex flex-column align-items-center my-0 py-0"
               @ver="ver"
               @paginar="getFilterDp"
+              :scenarios="scenarios"
             />
           </div>
         </div>

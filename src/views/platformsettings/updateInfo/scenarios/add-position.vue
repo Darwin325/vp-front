@@ -86,13 +86,6 @@ export default {
     cargoSeleccionado: function (event) {
       this.position_sub_scenario.position = event;
     },
-    position_sub_scenario: {
-      position: {
-        name: function (newValue, oldValue) {
-          console.log(newValue, oldValue);
-        },
-      },
-    },
   },
   props: {
     index: {

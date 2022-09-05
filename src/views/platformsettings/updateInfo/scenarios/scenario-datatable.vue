@@ -20,7 +20,7 @@
 
       <!-- VerRegistro -->
       <template #cell(line_deal)="data">
-        <VerRegistro :row="data" @ver="$emit('ver', data.item)"></VerRegistro>
+        <VerRegistro :row="data" :opcionVer="opcionVer" @ver="$emit('ver', data.item)"></VerRegistro>
       </template>
 
       <template #table-busy>
@@ -85,11 +85,18 @@ export default {
       ],
     };
   },
-  props: ["parametros"],
+  props: {
+    parametros: { type: Object, default: null },
+    scenarios: { type: Object, default: null },
+    opcionVer: {
+      type: Boolean,
+      default: true,
+    },
+  },
   computed: {
     ...mapState("modScenarios", [
       "scenario",
-      "scenarios",
+      //"scenarios",
       "scenarioselected",
       "loading",
       "loadingLineDeals",
