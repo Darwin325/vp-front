@@ -261,12 +261,7 @@ export default {
     },
 
     guardar() {
-      let data = {
-        name: this.scenario.name,
-        pro_line_deal_id: this.scenario.pro_line_deal_id,
-        sub_scenarios: this.scenario.sub_scenarios,
-      };
-      this.actSaveScenario(data)
+      this.actSaveScenario(this.scenario)
         .then(() => {
           this.$root.$emit("bv::hide::modal", this.idConfirModal);
           this.$root.$emit("bv::show::modal", this.idInfoModal);
@@ -280,12 +275,7 @@ export default {
     },
 
     editar() {
-      let data = {
-        name: this.scenario.name,
-        pro_line_deal_id: this.scenario.pro_line_deal_id,
-        id: this.scenario.id,
-      };
-      this.actUpdateScenario(data)
+      this.actUpdateScenario(this.scenario)
         .then(() => {
           this.$root.$emit("bv::hide::modal", this.idConfirModal);
           this.$root.$emit("bv::show::modal", this.idInfoModal);

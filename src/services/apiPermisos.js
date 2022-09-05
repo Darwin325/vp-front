@@ -1130,11 +1130,7 @@ export default {
    * Editar escenario
   */
   uptScenario: async (data) => {
-    let data1 = {
-      "name": data.name,
-      "pro_line_deal_id": data.pro_line_deal_id
-    }
-    return await AxiosPermisos.put(uri.getScenario + '/' + data.id, true, data1, 'v2');
+    return await AxiosPermisos.put(uri.getScenario + '/' + data.id, true, data, 'v2');
   },
   /**
    * 
