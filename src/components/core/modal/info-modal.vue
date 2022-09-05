@@ -11,10 +11,12 @@
         <img
           v-if="status === 'danger'"
           class="centerImg1"
-          src="@/assets/images/icons/close-line.svg"
+          src="@/assets/images/icons/close-circle-line.svg"
           width="20%"
         />
-        <div class="title-modal-confirm font-weight-bold mt-4 mb-2">{{ title }}</div>
+        <div class="title-modal-confirm font-weight-bold mt-4 mb-2">
+          {{ title }}
+        </div>
         <div class="content-modal-info my-3" v-html="content"></div>
         <slot></slot>
         <div class="mt-2 d-flex">

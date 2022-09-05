@@ -135,6 +135,7 @@ export default {
 
     //Trae la lista lineas de Negocio
     actLineDeals: async ({ commit }, data) => {
+      console.log("actLineDeals", data);
       try {
         commit("setLoadingLineDeals", true);
         let response = await ApiPermisos.getLineDeals(data);
