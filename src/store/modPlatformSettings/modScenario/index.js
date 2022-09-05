@@ -135,13 +135,32 @@ export default {
 
     //Trae la lista lineas de Negocio
     actLineDeals: async ({ commit }, data) => {
-      console.log("actLineDeals", data);
       try {
         commit("setLoadingLineDeals", true);
-        let response = await ApiPermisos.getLineDeals(data);
-        commit("setLoadingLineDeals", false);
-        commit("setLineDeals", response);
+        await await ApiPermisos.getLineDeals(data)
+          .then((response) => {
+            console.log(".then((response) => {", response);
+            commit("setLoadingLineDeals", false);
+            commit("setLineDeals", response);
+            if (response.error) {
+              console.log("response.error true", response);
+              commit("setError", response.error);
+              return response;
+            } else {
+              console.log("response.error false", response);
+              commit("setMessage", response.message);
+              return response;
+            }
+          })
+          .catch((response) => {
+            console.log(".catch((response) => {", response);
+            commit("setLoadingLineDeals", false);
+            commit("setError", response.response.data.message);
+            return response;
+          });
       } catch (error) {
+        console.log("} catch (error) {", error);
+        commit("setLoadingLineDeals", false);
         commit("setError", error);
         return error;
       }
