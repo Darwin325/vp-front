@@ -242,6 +242,7 @@ export default {
       let filter = {
         filter: "filter/false",
       };
+      console.log("obtenerLineasDeNegocio", filter);
       this.actLineDeals(filter);
     },
 
