@@ -165,6 +165,8 @@ export default {
       }
       this.sub_scenario.position_sub_scenario.push(this.position_sub_scenario);
       this.$emit("agregar", this.position_sub_scenario);
+      this.position_sub_scenario = this.setSubScenarioPosition();
+      this.$v.position_sub_scenario.$reset();
     },
     eliminar(index) {
       // Crear ventana para validar la eliminación del cargo.
@@ -194,6 +196,24 @@ export default {
             this.$emit("eliminar", index);
           }
         });
+    },
+
+    setSubScenarioPosition() {
+      return {
+        id: null,
+        pro_position_id: null,
+        pro_subscenario_id: null,
+        points: null,
+        position: {
+          id: null,
+          name: null,
+          category_type: null,
+          pro_category_id: null,
+          pro_section_id: null,
+          training: null,
+          core_role_id: null,
+        },
+      };
     },
   },
 };
