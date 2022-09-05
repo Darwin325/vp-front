@@ -142,7 +142,7 @@ export default {
           data,
           "await ApiPermisos.getLineDeals(data)"
         );
-        await ApiPermisos.getLineDeals(data)
+        ApiPermisos.getLineDeals(data)
           .then((response) => {
             console.log(".then((response) => {", response);
             commit("setLoadingLineDeals", false);
