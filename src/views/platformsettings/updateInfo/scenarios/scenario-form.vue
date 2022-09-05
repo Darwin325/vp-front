@@ -45,7 +45,7 @@
 
       <div class="col-12 m-0 p-0 mt-2">
         <label class="col-form-label pt-0 flex flex-column">
-          Sub Escenarios agregados:
+          Sub Escenarios:
         </label>
         <b-input-group size="lg" class="mb-3">
           <b-form-input
@@ -89,7 +89,7 @@
             <span
               class="badge badge-trans color-info-lf mr-0"
               style="font-size: 12px"
-              @click="eliminarSubEscenario(index)"
+              @click="eliminarSubEscenario(index, sub_scenario)"
               >x</span
             >
           </span>
@@ -327,8 +327,23 @@ export default {
       this.subEscenarioSeleccionado = sub_scenario;
     },
 
-    eliminarSubEscenario(index) {
-      this.actDelSubEscenarios(index);
+    eliminarSubEscenario(index, sub_scenario) {
+      this.$bvModal
+        .msgBoxConfirm(sub_scenario.name, {
+          title: "¿Está seguro de eliminar este Sub-scenario?",
+          buttonSize: "lg",
+          okVariant: "danger",
+          okTitle: "Si",
+          cancelTitle: "No",
+          footerClass: "p-2",
+          hideHeaderClose: false,
+          centered: true,
+        })
+        .then((value) => {
+          if (value) {
+            this.actDelSubEscenarios(index);
+          }
+        });
     },
 
     nombreSubScenarioEsInValido() {

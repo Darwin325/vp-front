@@ -179,17 +179,22 @@ export default {
         (item) => item.id === this.position_sub_scenario.position.id
       );
       this.$bvModal
-        .msgBoxConfirm(cargo.name + " - " + this.position_sub_scenario.points, {
-          title: "¿Está seguro de eliminar este cargo?",
-          size: "md",
-          buttonSize: "md",
-          okVariant: "danger",
-          okTitle: "Si",
-          cancelTitle: "No",
-          footerClass: "p-2",
-          hideHeaderClose: false,
-          centered: true,
-        })
+        .msgBoxConfirm(
+          "Nombre: " +
+            cargo.name +
+            " Puntos: " +
+            this.position_sub_scenario.points,
+          {
+            title: "¿Está seguro de eliminar este cargo?",
+            buttonSize: "lg",
+            okVariant: "danger",
+            okTitle: "Si",
+            cancelTitle: "No",
+            footerClass: "p-2",
+            hideHeaderClose: false,
+            centered: true,
+          }
+        )
         .then((value) => {
           if (value) {
             this.sub_scenario.position_sub_scenario.splice(index, 1);

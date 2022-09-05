@@ -49,6 +49,6 @@ export default {
 </script>
 
 <style>
-.sub-scenario-cargo {
-}
+/*.sub-scenario-cargo {
+}*/
 </style>
