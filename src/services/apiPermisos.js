@@ -1147,13 +1147,18 @@ export default {
    */
   getLineDeals: async (page) => {
     try {
+      console.log("debuug 11");
       let params = (params = "list?");
       if (page.page) {
+        console.log("debuug 22");
         params += "page=" + page.page + "&";
       } else if (page.filter) {
+        console.log("debuug 33");
         params = page.filter;
       }
       console.log(page, params, uri.getLineDeal + "/" + params);
+      /*let datos = params.abc.aaa / 0;
+      console.log(datos);*/
       return await AxiosPermisos.get(
         uri.getLineDeal + "/" + params,
         true,
@@ -1161,6 +1166,7 @@ export default {
       );
     } catch (error) {
       console.log(error, "Servicio getLineDeals");
+      return error;
     }
   },
 
