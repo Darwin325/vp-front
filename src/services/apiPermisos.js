@@ -1146,28 +1146,13 @@ export default {
    * Obtener lista de linea de Negocio
    */
   getLineDeals: async (page) => {
-    try {
-      console.log("debuug 11");
-      let params = (params = "list?");
-      if (page.page) {
-        console.log("debuug 22");
-        params += "page=" + page.page + "&";
-      } else if (page.filter) {
-        console.log("debuug 33");
-        params = page.filter;
-      }
-      console.log(page, params, uri.getLineDeal + "/" + params);
-      /*let datos = params.abc.aaa / 0;
-      console.log(datos);*/
-      return await AxiosPermisos.get(
-        uri.getLineDeal + "/" + params,
-        true,
-        "v2"
-      );
-    } catch (error) {
-      console.log(error, "Servicio getLineDeals");
-      return error;
+    let params = "list?";
+    if (page.page) {
+      params += "page=" + page.page + "&";
+    } else if (page.filter) {
+      params = page.filter;
     }
+    return await AxiosPermisos.get(uri.getLineDeal + "/" + params, true, "v2");
   },
 
   /**
