@@ -137,28 +137,19 @@ export default {
     actLineDeals: async ({ commit }, data) => {
       try {
         commit("setLoadingLineDeals", true);
-        console.log(
-          "setLoadingLineDeals",
-          data,
-          "await ApiPermisos.getLineDeals(data)"
-        );
         ApiPermisos.getLineDeals(data)
           .then((response) => {
-            console.log(".then((response) => {", response);
             commit("setLoadingLineDeals", false);
             commit("setLineDeals", response);
             if (response.error) {
-              console.log("response.error true", response);
               commit("setError", response.error);
               return response;
             } else {
-              console.log("response.error false", response);
               commit("setMessage", response.message);
               return response;
             }
           })
           .catch((response) => {
-            console.log(".catch((response) => {", response);
             commit("setLoadingLineDeals", false);
             commit(
               "setError",
@@ -167,7 +158,6 @@ export default {
             return response;
           });
       } catch (error) {
-        console.log("} catch (error) {", error);
         commit("setLoadingLineDeals", false);
         commit("setError", error);
         return error;
