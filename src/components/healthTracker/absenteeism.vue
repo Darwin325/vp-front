@@ -149,7 +149,8 @@
               <b-tab title="Caracterización" active>
                 <div class="col-8 mx-auto d-flex flex-column">
                   <!-- Buscar tipo de aucensia -->
-                  <v-select placeholder="Busca algún tipo de ausentismo..." class="mt-3 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(),checkTypeOfAbs()">
+                  <v-select placeholder="Busca algún tipo de ausentismo..." class="mt-3 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence"
+                            @search="filterTypesAbs" @input="actGetRiskClassification(),checkTypeOfAbs()">
                     <template slot="no-options">
                       Ningun resultado encontrado...
                     </template>
@@ -282,29 +283,29 @@
               <div v-if="selectedCertificate" class="d-flex justify-content-between  align-items-center pt-3 border-top">
                 <p style="font-size:14px">Estado del certificado del ausentismo</p>
                 <div v-if="selectedCertificate.id == 'received'" class="m-3">
-                                                    <span class="status mt-4" style="background-color:#EDF9F0">
-                                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Recibido
-                                                    </span>
+                  <span class="status mt-4" style="background-color:#EDF9F0">
+                      <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Recibido
+                  </span>
                 </div>
                 <div v-if="selectedCertificate.id == 'pending'" class="m-3">
-                                                    <span class="status" style="background-color:#FFF4EC">
-                                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
-                                                    </span>
+                  <span class="status" style="background-color:#FFF4EC">
+                    <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                  </span>
                 </div>
                 <div v-if="selectedCertificate.id == 'not-apply'" class="m-3">
-                                                    <span class="status" style="background-color:#F5F5F5">
-                                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/close_gray.svg" width="20px">No Aplica
-                                                    </span>
+                  <span class="status" style="background-color:#F5F5F5">
+                      <img class="centerImg1 mr-3"  src="@/assets/images/icons/close_gray.svg" width="20px">No Aplica
+                  </span>
                 </div>
               </div>
             </div>
-            <div v-if="!editAbsForm">
-              <button class="regular mt-3" @click="$bvModal.hide('modal-confirm'), $bvModal.show('modal-new-abs')">Seguir Editando</button>
-              <button class="mt-2 mb-5 col-6 btn btn-success" @click="saveNewAbs()">Guardar</button>
+            <div v-if="!editAbsForm" class="row d-flex justify-content-center">
+              <button class="regular mt-3 col-8" @click="$bvModal.hide('modal-confirm'), $bvModal.show('modal-new-abs')">Seguir Editando</button>
+              <button class="mt-2 mb-5 col-7 btn btn-success" @click="saveNewAbs()">Guardar</button>
             </div>
-            <div v-else>
-              <button class="regular mt-3" @click="$bvModal.hide('modal-confirm'), $bvModal.show('modal-edit-abs')">Seguir Editando</button>
-              <button class="mt-2 mb-5 col-6 btn btn-success" @click="SaveEditAbs()">Guardar Cambios</button>
+            <div v-else class="row d-flex justify-content-center">
+              <button class="regular mt-3 col-8" @click="$bvModal.hide('modal-confirm'), $bvModal.show('modal-edit-abs')">Seguir Editando</button>
+              <button class="mt-2 mb-5 col-7 btn btn-success" @click="SaveEditAbs()">Guardar Cambios</button>
             </div>
           </div>
         </div>
