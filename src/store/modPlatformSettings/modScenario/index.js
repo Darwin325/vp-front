@@ -169,11 +169,25 @@ export default {
     actSaveScenario: async ({ commit }, data) => {
       try {
         commit("setLoading", true);
-        let response = await ApiPermisos.saveScenario(data);
-        commit("setLoading", false);
-        commit("setMessage", response.message);
+        await ApiPermisos.saveScenario(data)
+          .then((response) => {
+            response.error
+              ? commit("setError", response.message)
+              : commit("setMessage", response.message);
+            commit("setLoading", false);
+            return response;
+          })
+          .catch((response) => {
+            commit("setLoading", false);
+            commit("setMessage", "Ocurrió un error guardando el scenario");
+            return response;
+          });
       } catch (error) {
-        commit("setError", error);
+        commit("setLoading", false);
+        commit(
+          "setError",
+          "Ocurrió un error guardando el scenario. 'store'"
+        );
         return error;
       }
     },
@@ -185,24 +199,24 @@ export default {
         commit("setLoading", true);
         await ApiPermisos.uptScenario(data)
           .then((response) => {
+            response.error
+              ? commit("setError", response.message)
+              : commit("setMessage", response.message);
             commit("setLoading", false);
-            if (response.error) {
-              commit("setError", response.error);
-              return response;
-            } else {
-              commit("setMessage", response.message);
-              return response;
-            }
+            return response;
           })
           .catch((response) => {
             commit("setLoading", false);
-            commit("setError", response.response.data.message);
+            commit("setMessage", "Ocurrió un error actualizando el scenario");
             return response;
           });
-      } catch (response) {
+      } catch (error) {
         commit("setLoading", false);
-        commit("setError", response.response.data.message);
-        return response;
+        commit(
+          "setError",
+          "Ocurrió un error actualizando el scenario. 'store'"
+        );
+        return error;
       }
     },
     // Elimina un escenario
@@ -212,23 +226,20 @@ export default {
         commit("setLoading", true);
         await ApiPermisos.delScenario(id)
           .then((response) => {
+            response.error
+              ? commit("setError", response.message)
+              : commit("setMessage", response.message);
             commit("setLoading", false);
-            if (response.error) {
-              commit("setError", response.error);
-              return response;
-            } else {
-              commit("setMessage", response.message);
-              return response;
-            }
+            return response;
           })
           .catch((response) => {
             commit("setLoading", false);
-            commit("setError", response.response.data.message);
+            commit("setMessage", "Ocurrió un error eliminado el scenario");
             return response;
           });
       } catch (error) {
         commit("setLoading", false);
-        commit("setError", error);
+        commit("setError", "Ocurrió un error eliminado el scenario. 'store'");
         return error;
       }
     },
