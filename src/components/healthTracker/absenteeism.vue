@@ -1300,6 +1300,7 @@ export default {
         }else{
           this.$root.$emit('bv::hide::modal','modal-confirm')
           this.$root.$emit('bv::show::modal','modal-success')
+          this.actGetEmployeeInfo(this.dataUser.id)
         }
       })
     }
