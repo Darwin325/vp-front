@@ -4,7 +4,9 @@
     @mouseover="hover = true"
     @mouseleave="hover = false"
   >
-    <span class="col-10 text-left">{{ this.row.value }}</span>
+    <span class="col-10 text-left">
+      <slot></slot>
+    </span>
     <div class="" v-if="!hover">
       <span
         class="icon-circle-right"

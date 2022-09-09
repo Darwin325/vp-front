@@ -858,15 +858,9 @@ input:checked + .toggle > .slider {
 }
 
 .button-primary {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 4px;
   background: #5d5fef;
   border: 1px solid #5d5fef;
   border-radius: 8px;
-  /*margin-top: 24px;
-  margin-bottom: 4px;*/
 }
 
 .button-primary span {
@@ -2603,6 +2597,10 @@ li.page-item.pagination-prev-nav > a {
 .redondo-8 {
   border-radius: 8px !important;
 }
+.redondo-2 {
+  border-radius: 2px !important;
+}
+ 
 .xxl {
   height: 44px !important;
 }
@@ -2633,4 +2631,13 @@ li.page-item.pagination-prev-nav > a {
 
 .invalid-feedback {
   color: #ac0000;
+}
+
+.title-view {
+  font-family: "Ubuntu" !important;
+  font-weight: 700 !important;
+  font-size: 26px !important;
+  line-height: 36px !important;
+  letter-spacing: -0.02em !important;
+  color: #263238 !important;
 }
