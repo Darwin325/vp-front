@@ -14,7 +14,13 @@
           :opcionVer="opcionVer"
           @ver="$emit('ver', data.item)"
         >
-          <h1>{{ data.value.name }}</h1>
+          <alert-sin-asignar
+            :icon="true"
+            variant="danger"
+            text="Sin asignar"
+            v-if="!data.value.name"
+          ></alert-sin-asignar>
+          {{ data.value.name }}
         </VerRegistro>
       </template>
       <template #table-busy>
@@ -28,6 +34,7 @@
       :data="registros"
       :limit="limit"
       @pagination-change-page="eventoPaginar"
+      align="center"
     >
       <template #prev-nav>
         <span>&lt;</span>
@@ -39,13 +46,20 @@
   </div>
 </template>
 
+
 <script>
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
-import VerRegistro from "@//components/datatables/VerRegistro.vue";
+import VerRegistro from "@/components/datatables/VerRegistro.vue";
+import AlertSinAsignar from "@/components/core/alert/alert-sin-asignar.vue";
 export default {
   name: "tips-point-sale-table",
-  components: { OverlayButton, Pagination, VerRegistro },
+  components: {
+    OverlayButton,
+    Pagination,
+    VerRegistro,
+    AlertSinAsignar,
+  },
   emits: ["paginar", "ver"],
   data() {
     return {

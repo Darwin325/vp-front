@@ -1,9 +1,9 @@
 <template>
-  <div id="page-tips-pint-sale" class="d-flex">
+  <div class="d-flex pagetipspintsale">
     <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
-      <div class="page-tips-pint-sale py-3">
+      <div class="py-3">
         <div class="container">
           <div class="row">
             <div class="col-md-12">
@@ -58,6 +58,7 @@
             <div class="col col-lg-9">
               <Tipspointsaletable
                 @ver="verRegistro"
+                @paginar="obtenerDatatableFilter"
                 :registros="pointSales"
                 :loading="loading"
               ></Tipspointsaletable>
@@ -293,7 +294,7 @@ export default {
     },
     bodegaSelected: function () {
       this.obtenerDatatable();
-    }
+    },
   },
   mounted() {
     if (localStorage.user) {
@@ -438,7 +439,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.page-tips-pint-sale {
+.pagetipspintsale {
   input[type="checkbox"]:checked + label:before {
     content: "\02713" !important ;
     color: #fff;

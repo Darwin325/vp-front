@@ -27,14 +27,7 @@
           v-b-toggle.accordion-1
           variant="light"
         >
-          <span class="when-opened ml-2">
-            Filtros
-            <img
-              class="centerImg1 pl-0 ml-2 mr-2 mt-1"
-              src="@/assets/images/icons/filter.svg"
-            />
-          </span>
-          <span class="when-closed ml-2">
+          <span class="ml-2">
             Filtros
             <img
               class="centerImg1 pl-0 ml-2 mr-2 mt-1"
