@@ -558,35 +558,6 @@
             </button>
           </b-col>
         </b-row>
-        <!-- <h3 class="font-weight-bold mb-4" style="background-color: #00E455">
-            <img class="centerImg1 mr-3" src="@/assets/images/icons/blue-eye.svg" width="33px">Historial de modificaciones realizadas
-        </h3> -->
-
-        <!-- <div class="col-12 d-flex flex-column align-items-center">
-            <div class="col-12">
-                <b-table
-                :items="itemsHistoryAbs"
-                :fields="fieldsHistoryAbs">
-
-                    <template #cell(Detalles)="row" @click="row.toggleDetails">
-                        <template @click="row.toggleDetails">
-                            <a v-if="row.item.details[0]" size="sm" @click="row.toggleDetails" class="mr-2" style="cursor: pointer;">
-                            {{ row.detailsShowing ? 'Ocultar' : 'Mostar'}} Detalles <img class="centerImg1" src="@/assets/images/icons/blue-eye.svg" width="15px">
-                            </a>
-                            <p v-else>---</p>
-                        </template>
-                    </template>
-
-                    <template #row-details="row">
-                        <b-table :items="row.item.details" style="background-color:#f3f3f3;"></b-table>
-                    </template>
-                </b-table>
-                <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                    <Pagination :data="historyAbs" :limit="10" @pagination-change-page="getHistory"></Pagination>
-                </div>
-            </div>
-            <button class="mt-5 mb-5 col-4 btn btn-success" @click="$bvModal.hide('modal-history-abs')">Entendido</button>
-        </div> -->
       </b-modal>
     </div>
   </div>
