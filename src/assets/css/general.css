@@ -2113,46 +2113,6 @@ input:checked + .toggle > .slider {
   vertical-align: center;
 }
 
-input[type="checkbox"] {
-  display: none;
-}
-
-input[type="checkbox"] + label {
-  margin-left: 25px;
-}
-
-input[type="checkbox"] + label:before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  border: 1px solid #7a7cff;
-  box-sizing: border-box;
-  border-radius: 2px;
-  text-align: center;
-  line-height: 14px;
-  margin: 0px 3px 0px 0px;
-  padding: 0px;
-  left: 28px;
-}
-
-input[type="checkbox"]:checked + label:before {
-  content: "\02713";
-
-  background: #5d5fef;
-  border-radius: 2px;
-  color: #fff;
-  margin-bottom: inherit;
-}
-
-input[type="checkbox"]:focus + label:before {
-  box-shadow: 0px 0px 3px 1px #ccc;
-}
-
-input[type="checkbox"]:hover + label:before {
-  box-shadow: 0px 0px 4px #5d5fef;
-}
-
 .table-th {
   height: 53px !important;
   vertical-align: middle !important;
@@ -2248,48 +2208,6 @@ input[type="checkbox"]:hover + label:before {
   align-items: center;
   justify-content: center;
   vertical-align: center;
-}
-
-input[type="checkbox"] {
-  display: none;
-}
-
-input[type="checkbox"] + label {
-  margin-left: 25px;
-}
-
-input[type="checkbox"] + label:before {
-  content: "";
-  display: inline-block;
-
-  width: 20px;
-  height: 20px;
-
-  border: 1px solid #7a7cff;
-  box-sizing: border-box;
-  border-radius: 2px;
-  text-align: center;
-  line-height: 14px;
-  margin: 0px 3px 0px 0px;
-  padding: 0px;
-  /*position:absolute;  */
-  left: 28px;
-}
-
-input[type="checkbox"]:checked + label:before {
-  content: "\02713";
-
-  background: #5d5fef;
-  border-radius: 2px;
-  color: #fff;
-}
-
-input[type="checkbox"]:focus + label:before {
-  box-shadow: 0px 0px 3px 1px #ccc;
-}
-
-input[type="checkbox"]:hover + label:before {
-  box-shadow: 0px 0px 4px #5d5fef;
 }
 
 .table-th {
@@ -2600,7 +2518,7 @@ li.page-item.pagination-prev-nav > a {
 .redondo-2 {
   border-radius: 2px !important;
 }
- 
+
 .xxl {
   height: 44px !important;
 }

@@ -123,7 +123,6 @@
                       name="check-button"
                       switch
                       size="lg"
-                      class="checkbox-slide"
                     >
                       <span
                         class="tbl_header"
@@ -2294,18 +2293,6 @@ export default {
     border-radius: 8px;
   }
 
-  /*.custom-control-input:checked ~ .custom-control-label::before {
-      color: #fff;
-      border-color: #269887;
-      background-color: #269887;
-  }
-
-  .checkbox-blue:checked ~ .checkbox-blue::before {
-      color: #fff;
-      border-color: #269887;
-      background-color: #269887;
-  }*/
-
   .btn {
     background: #269887;
     border: transparent;
@@ -2752,13 +2739,6 @@ export default {
     font-size: 16px !important;
     line-height: 28px !important;
   }
-  /*.chekbox-novedad:checked ~ .custom-control-label::before {
-    content: "" ;
-    color: #fff;
-    margin-left:50px;
-    //border-color: red !important;
-    background-color: blue !important;
-  }*/
 
   .button-confirmar {
     position: static;
@@ -2867,12 +2847,6 @@ export default {
     flex-grow: 0;
     margin: 0px 8px;
   }
-}
-
-input[type="checkbox"]:checked + label:before {
-  content: "" !important;
-  background: #5d5fef !important ;
-  margin-bottom: inherit;
 }
 
 .text-buscar {
@@ -3017,12 +2991,6 @@ input[type="checkbox"]:checked + label:before {
   font-size: 16px !important;
   line-height: 28px !important;
 }
-.custom-control-input:checked ~ .custom-control-label::before {
-  content: "";
-  color: #fff;
-  //border-color: red !important;
-  background-color: blue !important;
-}
 
 .contenedor-quitar {
   width: 100%;
@@ -3117,12 +3085,6 @@ input[type="checkbox"]:checked + label:before {
   font-weight: normal !important;
   font-size: 16px !important;
   line-height: 28px !important;
-}
-.custom-control-input:checked ~ .custom-control-label::before {
-  content: "";
-  color: #fff;
-  //border-color: red !important;
-  background-color: blue !important;
 }
 
 .button-confirmar {
@@ -3233,12 +3195,6 @@ input[type="checkbox"]:checked + label:before {
   margin: 0px 8px;
 }
 
-input[type="checkbox"]:checked + label:before {
-  content: "";
-  background: #5d5fef !important ;
-  margin-bottom: inherit;
-}
-
 .text-buscar {
   background: #ffffff;
   /* Neutral / Gray 3 */
@@ -3278,17 +3234,5 @@ input {
     -webkit-appearance: none;
     box-shadow: none;
   }
-}
-</style>
-<style>
-.custom-control-input:checked ~ .custom-control-label::before {
-  content: "" !important;
-  color: #fff;
-  border-color: #007bff;
-  background-color: #007bff;
-}
-
-.checkbox-slide .custom-control-input + label {
-  position: absolute !important;
 }
 </style>

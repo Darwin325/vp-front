@@ -66,7 +66,7 @@ export default {
       limit: 10,
       fields: [
         {
-          label: "Nombre del punto de venta",
+          label: "Punto de Venta",
           key: "name",
           sortable: true,
         },

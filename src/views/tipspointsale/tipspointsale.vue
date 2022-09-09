@@ -20,19 +20,16 @@
             <div class="col-md-6 mt-4">
               <span class="cta" style="color: #5d5fef">Escenario</span>
               <div class="border-top pt-4">
-                <b-form-group>
-                  <b-form-checkbox-group id="check-scenario" name="flavour-2">
-                    <b-form-checkbox
-                      v-for="scenario in pointSaleIndex.scenarios"
-                      v-model="escenario"
-                      :key="scenario.id"
-                      :value="scenario.id"
-                      name="checkScenarios"
-                    >
-                      {{ scenario.name }}
-                    </b-form-checkbox>
-                  </b-form-checkbox-group>
-                </b-form-group>
+                <b-form-checkbox-group size="lg">
+                  <b-form-checkbox
+                    v-for="scenario in pointSaleIndex.scenarios"
+                    v-model="escenario"
+                    :key="scenario.id"
+                    :value="scenario.id"
+                  >
+                    {{ scenario.name }}
+                  </b-form-checkbox>
+                </b-form-checkbox-group>
               </div>
             </div>
             <div class="col-md-6 mt-4">
@@ -69,72 +66,26 @@
         <!-- .layout-content -->
       </div>
 
-      <!-- modal -->
-      <b-modal id="modal-scoped" centered>
-        <template>
-          <div class="col-12 text-center">
-            <h2>
-              <b>{{ bodega_title }}</b>
-            </h2>
-            <p>Asignación de escenario</p>
-            <div class="row">
-              <div class="col-md-12">
-                <b-form-checkbox
-                  id="checkboxM-1"
-                  v-model="escenarioM"
-                  name="checkboxM-1"
-                  value="1"
-                >
-                  Escenario 1
-                </b-form-checkbox>
-              </div>
-              <div class="col-md-12">
-                <b-form-checkbox
-                  id="checkboxM-2"
-                  v-model="escenarioM"
-                  name="checkboxM-2"
-                  value="2"
-                >
-                  Escenario 2
-                </b-form-checkbox>
-              </div>
-              <div class="col-md-12">
-                <b-form-checkbox
-                  id="checkboxM-3"
-                  v-model="escenarioM"
-                  name="checkboxM-3"
-                  value="3"
-                >
-                  Escenario 3
-                </b-form-checkbox>
-              </div>
-            </div>
-          </div>
-        </template>
-
-        <template #modal-footer="{}" class="text-center">
-          <div class="col-12 text-center">
-            <b-overlay
-              :show="loadingSave"
-              rounded
-              opacity="0.6"
-              spinner-variant="primary"
-              class="d-inline-block mr-4"
-            >
-              <button
-                pill
-                class="button-primary"
-                :disabled="loadingSave"
-                size="lg"
-                variant="success"
-                @click="confirmar()"
-              >
-                <span class="cta">Confirmar</span>
-              </button>
-            </b-overlay>
-          </div>
-        </template>
-      </b-modal>
+      <!-- Modal editar -->
+      <FormModal :id="idFormModal" :title="bodega_title">
+        <TipspointsaleForm
+          @confirmar="abriModalConfirmar"
+          :list="pointSaleIndex"
+          :pointsale="pointsale"
+        />
+      </FormModal>
+      <!-- Modal Confirmar -->
+      <confirm-modal
+        :id="idConfirModal"
+        title="ComfirmModal"
+        size="md"
+        variantAlert="warning"
+        textAlert="textAlertModal"
+        :iconAlert="true"
+        :eliminarRegistro="eliminarRegistro"
+      >
+        coNFIRAMR MODAL
+      </confirm-modal>
 
       <!-- Mensaje modal -->
       <b-modal id="modal-msg" centered @hidden="obtenerDatatable()">
@@ -213,6 +164,9 @@ import FilterContent from "@/components/core/filters/filter-content.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 import Tipspointsaletable from "./components/tips-point-sale-table.vue";
+import TipspointsaleForm from "./components/tispointsale-form.vue";
+import FormModal from "@/components/core/modal/form-modal.vue";
+import ConfirmModal from "@/components/core/modal/confirm-modal.vue";
 
 export default {
   name: "tipspointsale",
@@ -221,10 +175,16 @@ export default {
     HeadingUser,
     FilterContent,
     Tipspointsaletable,
+    FormModal,
+    TipspointsaleForm,
+    ConfirmModal,
   },
   data() {
     return {
       id: [],
+      idFormModal: "modal-scoped",
+      idConfirModal: "modal-confir",
+      eliminarRegistro: true,
       fecha: this.$route.params.fecha,
       pdv: this.$route.params.pdv,
       escenario: [],
@@ -312,7 +272,7 @@ export default {
       "historial",
       "loading",
       "pointSales",
-      "pointSale",
+      "pointsale",
     ]),
 
     disabledBtnLimpiar() {
@@ -329,6 +289,7 @@ export default {
       "actGetDatatable",
       "actSavePdvEscenarios",
       "actGetIndex",
+      "actSetPointSale",
     ]),
 
     obtenerDatatableFilter(pagina) {
@@ -360,6 +321,7 @@ export default {
 
     verRegistro(row) {
       // ABRIR MODAL
+      this.actSetPointSale(row);
       this.message = "";
       this.escenarioM = row.pro_scene_id;
       this.pdvSelected = row;
@@ -367,16 +329,54 @@ export default {
       this.$bvModal.show("modal-scoped");
     },
 
-    confirmar() {
-      if (this.escenarioM) {
-        this.modalConfirmar();
-      }
-    },
-
-    modalConfirmar() {
-      alert("asas");
+    abriModalConfirmar() {
+      this.$root.$emit("bv::hide::modal", this.idFormModal);
+      this.$root.$emit("bv::show::modal", this.idConfirModal);
+      /*this.$bvModal
+        .msgBoxConfirm(
+          "¿Estás segura/o de asignarle a la bodega " +
+            this.pointsale.name +
+            " el escenario " +
+            this.pointSaleIndex.scenarios.find(
+              (scenario) => scenario.id == this.pointsale.pro_scene_id
+            ).name +
+            "?",
+          {
+            title: "¿Está seguro de eliminar este Sub-scenario?",
+            buttonSize: "lg",
+            okVariant: "danger",
+            okTitle: "Si",
+            cancelTitle: "No",
+            footerClass: "p-2",
+            hideHeaderClose: false,
+            centered: true,
+          }
+        )
+        .then((value) => {
+          // si es false => confirmar cambio
+          if (!value) {
+            // Guardar escenario
+            let data = {
+              pro_scene_id: this.escenarioM,
+              id: this.pdvSelected.id,
+            };
+            this.actSavePdvEscenarios(data)
+              .then((res) => {
+                // mostrar msg
+                this.mensaje = res.message;
+                this.$bvModal.hide("modal-scoped");
+                this.$bvModal.show("modal-msg");
+              })
+              .catch((response) => {
+                this.error.flag = true;
+                this.error.class = "is-invalid";
+                this.error.message =
+                  "No se pudo conectar al servicio: error: " + response;
+              });
+          }
+        });*/
       // Mostrar ventana para confirmar
-      this.boxTwo = "";
+      /*this.boxTwo = "";
       this.$bvModal
         .msgBoxConfirm(
           "¿Estás segura/o de asignarle a la bodega " +
@@ -421,7 +421,7 @@ export default {
         .catch((err) => {
           // An error occurred
           console.error(err);
-        });
+        });*/
     },
 
     actualizarTabla(response) {
@@ -440,46 +440,9 @@ export default {
 
 <style lang="scss" scoped>
 .pagetipspintsale {
-  input[type="checkbox"]:checked + label:before {
-    content: "\02713" !important ;
-    color: #fff;
-  }
-
   .collapsed > .when-opened,
   :not(.collapsed) > .when-closed {
     display: none;
   }
-
-  input:checked + .slider {
-    background-color: #779b49;
-  }
-
-  input:focus + .slider {
-    box-shadow: 0 0 1px #779b49;
-  }
-
-  input:checked + .slider:before {
-    -webkit-transform: translateX(26px);
-    -ms-transform: translateX(26px);
-    transform: translateX(26px);
-  }
-}
-</style>
-<style>
-.custom-control-label {
-  margin-left: 50px !important;
-}
-.custom-control-input + label {
-  position: initial;
-}
-
-#checkboxM-1:checked ~ .custom-control-label::before {
-  content: "\02713" !important ;
-}
-#checkboxM-2:checked ~ .custom-control-label::before {
-  content: "\02713" !important ;
-}
-#checkboxM-3:checked ~ .custom-control-label::before {
-  content: "\02713" !important ;
 }
 </style>

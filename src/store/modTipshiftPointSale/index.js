@@ -90,5 +90,9 @@ export default {
       commit("setLoadingSave", false);
       return response;
     },
+
+    actSetPointSale: async ({ commit }, data) => {
+      commit("setPointSale", data);
+    },
   },
 };
