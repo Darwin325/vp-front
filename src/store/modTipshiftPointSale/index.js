@@ -46,6 +46,10 @@ export default {
       state.pointSaleIndex = pointSaleIndex;
     },
 
+    setHistorial: (state, historial) => {
+      state.historial = historial;
+    },
+
     setMessage: (state, message) => {
       state.error = null;
       state.message = message;

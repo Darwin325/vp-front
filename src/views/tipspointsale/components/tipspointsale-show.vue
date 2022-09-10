@@ -41,7 +41,7 @@ import SaveModal from "@/components/core/button/save-modal.vue";
 import DelModal from "@/components/core/button/del-modal.vue";
 import PreviusEditModal from "@/components/core/button/previus-edit-modal.vue";
 export default {
-  name: "tispointsale-show",
+  name: "tipspointsale-show",
   components: { SaveModal, PreviusEditModal, DelModal },
   props: {
     textDel: {

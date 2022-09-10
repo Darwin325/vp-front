@@ -116,49 +116,14 @@
         @entendido="$bvModal.hide(idInfoModal)"
       />
 
-      <b-modal id="modal-historial" size="xl" centered>
-        <template>
-          <div class="col-12 text-center">
-            <h1
-              class="display-1 text-center"
-              style="margin: auto; width: auto; margin-bottom: 35px"
-            >
-              <span v-bind:class="modal_class"></span>
-            </h1>
-            <h3 v-if="datatableHistorial.rows.length > 0">
-              <b>Historial del modificaciones realizadas</b>
-            </h3>
-            <h3 v-if="datatableHistorial.rows.length == 0">
-              <b>No tiene historial</b>
-            </h3>
-          </div>
-          <div class="col-12">
-            <datatable
-              :columns="datatableHistorial.columns"
-              :data="datatableHistorial.rows"
-              class="table table-hover table-borderless"
-              v-if="datatableHistorial.rows.length > 0"
-            >
-            </datatable>
-          </div>
-        </template>
-
-        <template
-          #modal-footer="{ ok }"
-          class="text-center"
-          style="width: 100%; display: flex"
-        >
-          <div class="col-12 d-flex flex-column align-items-center mt-0 w-100">
-            <button
-              class="button-secundary text-center"
-              size="lg"
-              @click="ok()"
-            >
-              <span class="cta-small">Volver</span>
-            </button>
-          </div>
-        </template>
-      </b-modal>
+      <!-- Historial -->
+      <HistoryModal
+        :id="idHistoryModal"
+        size="lg"
+        title="Historial de modificaciones realizadas"
+      >
+        <TipspointsaleTableHistory />
+      </HistoryModal>
     </div>
   </div>
 
@@ -169,13 +134,14 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import FilterContent from "@/components/core/filters/filter-content.vue";
 import { mapActions, mapState } from "vuex";
-import serverConfig from "../../services/config";
 import Tipspointsaletable from "./components/tips-point-sale-table.vue";
-import TipspointsaleForm from "./components/tispointsale-form.vue";
-import TipspointsaleShow from "./components/tispointsale-show.vue";
+import TipspointsaleForm from "./components/tipspointsale-form.vue";
+import TipspointsaleShow from "./components/tipspointsale-show.vue";
+import TipspointsaleTableHistory from "./components/tipspointsale-table-history.vue";
 import FormModal from "@/components/core/modal/form-modal.vue";
 import ConfirmModal from "@/components/core/modal/confirm-modal.vue";
 import InfoModal from "@/components/core/modal/info-modal.vue";
+import HistoryModal from "@/components/core/modal/history-modal.vue";
 
 export default {
   name: "tipspointsale",
@@ -184,11 +150,13 @@ export default {
     HeadingUser,
     FilterContent,
     Tipspointsaletable,
+    TipspointsaleTableHistory,
     FormModal,
     TipspointsaleForm,
     ConfirmModal,
     TipspointsaleShow,
     InfoModal,
+    HistoryModal,
   },
   data() {
     return {
@@ -196,67 +164,11 @@ export default {
       idFormModal: "modal-scoped",
       idConfirModal: "modal-confir",
       idInfoModal: "modal-ok",
+      idHistoryModal: "modal-history",
       eliminarRegistro: true,
-      fecha: this.$route.params.fecha,
-      pdv: this.$route.params.pdv,
       escenario: [],
       pagina: 1,
       bodegaSelected: null,
-      bodegas: [],
-      mensaje: "",
-      serverPath: serverConfig.permisosURL,
-
-      // Modal
-      bodega_title: "",
-      pdvSelected: {},
-      escenarioM: null,
-      // Modal
-      modal_title: "",
-      modal_msg: "",
-      modal_class: "icon icon-success text-success",
-
-      // Datatable historial
-      datatableHistorial: {
-        total: 18,
-        filter: "",
-        perPage: 9,
-        last_page: 2,
-        page: 1,
-        columns: [
-          {
-            label: "Usuario",
-            align: "left",
-            field: "usuario",
-            sortable: false,
-          },
-          {
-            label: "Tipo de modificación",
-            field: "accion",
-            align: "left",
-            representedAs: function (row) {
-              return row.accion + " - " + row.colaborador;
-            },
-          },
-          {
-            label: "Origen",
-            field: "origen",
-            align: "left",
-          },
-          {
-            label: "Fecha y hora",
-            field: "fecha",
-            align: "right",
-          },
-        ],
-        rows: [
-          {
-            usuario: "15 - Supervisor de bodega - SALUSTIANO SALCEDO AMAYA",
-            accion: "Relacionar Bodega chapinero con el Escenario 1",
-            origen: "Editar escenario",
-            fecha: "2022-04-07 11:43:19",
-          },
-        ],
-      },
     };
   },
 
@@ -379,7 +291,7 @@ export default {
       this.datatable.total = response.data.total;
     },
     ver_historial() {
-      this.$bvModal.show("modal-historial");
+      this.$bvModal.show(this.idHistoryModal);
       this.actGetHistorial(this.id);
     },
   },

@@ -37,7 +37,7 @@
 <script>
 import SaveModal from "@/components/core/button/save-modal.vue";
 export default {
-  name: "tispointsale-form",
+  name: "tipspointsale-form",
   components: {
     SaveModal,
   },
