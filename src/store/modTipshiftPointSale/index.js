@@ -9,10 +9,11 @@ export default {
     pointsale: { id: null },
     loading: false,
     loadingSave: false,
+    loadingIndex: false,
     pointSaleIndex: [],
     historial: [],
-    error: null,
-    message: null,
+    error: "",
+    message: "",
   },
   getters: {
     getAllTurnos: (state) => {
@@ -31,6 +32,11 @@ export default {
     setLoading: (state, loading) => {
       state.loading = loading;
     },
+
+    setLoadingIndex: (state, loadingIndex) => {
+      state.loadingIndex = loadingIndex;
+    },
+
     setLoadingSave: (state, loadingSave) => {
       state.loadingSave = loadingSave;
     },
@@ -69,12 +75,12 @@ export default {
 
     // Obtener carga de la página
     actGetIndex: async ({ commit }) => {
-      commit("setLoading", true);
+      commit("setLoadingIndex", true);
       let response = await ApiPermisos.actGetIndex();
       if (response.error) {
         return response.error;
       } else {
-        commit("setLoading", false);
+        commit("setLoadingIndex", false);
         commit("setPointSaleIndex", response);
       }
       return response;
@@ -82,17 +88,43 @@ export default {
 
     //Guardar escenarios con los PDV
     actSavePdvEscenarios: async ({ commit }, data) => {
-      commit("setLoadingSave", true);
-      let response = await ApiPermisos.saveReportPdvEscenarios(data);
-      if (response.error) {
-        return response.error;
+      try {
+        commit("setLoadingSave", true);
+        await ApiPermisos.saveReportPdvEscenarios(data)
+          .then((response) => {
+            response.error
+              ? commit("setError", response.message)
+              : commit("setMessage", response.message);
+            commit("setLoadingSave", false);
+            return response;
+          })
+          .catch((response) => {
+            commit("setLoadingSave", false);
+            commit("setMessage", "Ocurrió un error actualizando el scenario");
+            return response;
+          });
+      } catch (error) {
+        commit("setLoadingSave", false);
+        commit(
+          "setError",
+          "Ocurrió un error actualizando el scenario. 'store'"
+        );
+        return error;
       }
-      commit("setLoadingSave", false);
-      return response;
     },
 
     actSetPointSale: async ({ commit }, data) => {
       commit("setPointSale", data);
+    },
+
+    actSetError({ commit }, error) {
+      commit("setError", error);
+    },
+
+    // Guarda mensaje de exito
+
+    actSetMessage({ commit }, message) {
+      commit("setMessage", message);
     },
   },
 };

@@ -57,19 +57,26 @@
         role="tabpanel"
         align="left"
       >
-        <b-card-body class="card mb-3 py-0 pb-4">
-          <div class="row">
-            <slot></slot>
-          </div>
-        </b-card-body>
+        <b-overlay :show="loading">
+          <b-card-body class="card mb-3 py-0 pb-4">
+            <div class="row">
+              <slot></slot>
+            </div>
+          </b-card-body>
+          <template #overlay>
+            <overlay-button></overlay-button>
+          </template>
+        </b-overlay>
       </b-collapse>
     </div>
   </div>
 </template>
 
 <script>
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 export default {
   name: "filter-content",
+  components: { OverlayButton },
   props: {
     imgClass: {
       type: String,
@@ -82,6 +89,10 @@ export default {
     disabledBtnLimpiar: {
       type: Boolean,
       default: true,
+    },
+    loading: {
+      type: Boolean,
+      default: false,
     },
   },
   emits: ["limpiar", "historial"],

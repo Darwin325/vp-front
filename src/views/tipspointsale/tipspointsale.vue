@@ -13,6 +13,7 @@
           <filter-content
             @limpiar="limpiar"
             @historial="ver_historial"
+            :loading="loadingIndex"
             :showHistorial="false"
             imgClass="col-md-4"
             :disabledBtnLimpiar="disabledBtnLimpiar"
@@ -67,7 +68,7 @@
       </div>
 
       <!-- Modal editar -->
-      <FormModal :id="idFormModal" :title="bodega_title">
+      <FormModal :id="idFormModal" :title="pointsale.name">
         <TipspointsaleForm
           @confirmar="abriModalConfirmar"
           :list="pointSaleIndex"
@@ -77,37 +78,43 @@
       <!-- Modal Confirmar -->
       <confirm-modal
         :id="idConfirModal"
-        title="ComfirmModal"
+        title=""
         size="md"
         variantAlert="warning"
         textAlert="textAlertModal"
         :iconAlert="true"
         :eliminarRegistro="eliminarRegistro"
       >
-        coNFIRAMR MODAL
+        <TipspointsaleShow
+          :pointsale="pointsale"
+          :scenario="scenarioSeleccionado"
+          :loadingPrevius="loadingSave"
+          :loadingSave="loadingSave"
+          @editar="editar"
+          @cancelar="cancelar"
+        />
       </confirm-modal>
 
-      <!-- Mensaje modal -->
-      <b-modal id="modal-msg" centered @hidden="obtenerDatatable()">
-        <template>
-          <div class="col-12 text-center">
-            <h3>{{ this.mensaje }}</h3>
-          </div>
-        </template>
-        <template #modal-footer="{ ok }" class="text-center">
-          <div class="col-12 text-center">
-            <b-button
-              pill
-              class="text-center"
-              size="lg"
-              variant="success"
-              @click="ok()"
-            >
-              Entendido
-            </b-button>
-          </div>
-        </template>
-      </b-modal>
+      <!-- Modal OK -->
+      <InfoModal
+        :id="idInfoModal"
+        :title="titleInfo"
+        :content="
+          this.error
+            ? typeof this.error === 'object'
+              ? 'Error consultando los datos'
+              : this.error
+            : this.message
+        "
+        :status="
+          this.error
+            ? typeof this.error === 'object'
+              ? 'danger'
+              : 'danger'
+            : 'success'
+        "
+        @entendido="$bvModal.hide(idInfoModal)"
+      />
 
       <b-modal id="modal-historial" size="xl" centered>
         <template>
@@ -165,8 +172,10 @@ import { mapActions, mapState } from "vuex";
 import serverConfig from "../../services/config";
 import Tipspointsaletable from "./components/tips-point-sale-table.vue";
 import TipspointsaleForm from "./components/tispointsale-form.vue";
+import TipspointsaleShow from "./components/tispointsale-show.vue";
 import FormModal from "@/components/core/modal/form-modal.vue";
 import ConfirmModal from "@/components/core/modal/confirm-modal.vue";
+import InfoModal from "@/components/core/modal/info-modal.vue";
 
 export default {
   name: "tipspointsale",
@@ -178,12 +187,15 @@ export default {
     FormModal,
     TipspointsaleForm,
     ConfirmModal,
+    TipspointsaleShow,
+    InfoModal,
   },
   data() {
     return {
       id: [],
       idFormModal: "modal-scoped",
       idConfirModal: "modal-confir",
+      idInfoModal: "modal-ok",
       eliminarRegistro: true,
       fecha: this.$route.params.fecha,
       pdv: this.$route.params.pdv,
@@ -273,12 +285,25 @@ export default {
       "loading",
       "pointSales",
       "pointsale",
+      "loadingIndex",
+      "error",
+      "message",
     ]),
+
+    titleInfo() {
+      return this.error ? "¡Error!" : "¡Proceso exitoso!";
+    },
 
     disabledBtnLimpiar() {
       return this.escenario.length > 0 || this.bodegaSelected != null
         ? false
         : true;
+    },
+
+    scenarioSeleccionado() {
+      return this.pointSaleIndex.scenarios.find(
+        (scenario) => scenario.id == this.pointsale.pro_scene_id
+      );
     },
   },
 
@@ -322,106 +347,29 @@ export default {
     verRegistro(row) {
       // ABRIR MODAL
       this.actSetPointSale(row);
-      this.message = "";
-      this.escenarioM = row.pro_scene_id;
-      this.pdvSelected = row;
-      this.bodega_title = row.name;
-      this.$bvModal.show("modal-scoped");
+      this.$bvModal.show(this.idFormModal);
     },
 
     abriModalConfirmar() {
       this.$root.$emit("bv::hide::modal", this.idFormModal);
       this.$root.$emit("bv::show::modal", this.idConfirModal);
-      /*this.$bvModal
-        .msgBoxConfirm(
-          "¿Estás segura/o de asignarle a la bodega " +
-            this.pointsale.name +
-            " el escenario " +
-            this.pointSaleIndex.scenarios.find(
-              (scenario) => scenario.id == this.pointsale.pro_scene_id
-            ).name +
-            "?",
-          {
-            title: "¿Está seguro de eliminar este Sub-scenario?",
-            buttonSize: "lg",
-            okVariant: "danger",
-            okTitle: "Si",
-            cancelTitle: "No",
-            footerClass: "p-2",
-            hideHeaderClose: false,
-            centered: true,
-          }
-        )
-        .then((value) => {
-          // si es false => confirmar cambio
-          if (!value) {
-            // Guardar escenario
-            let data = {
-              pro_scene_id: this.escenarioM,
-              id: this.pdvSelected.id,
-            };
-            this.actSavePdvEscenarios(data)
-              .then((res) => {
-                // mostrar msg
-                this.mensaje = res.message;
-                this.$bvModal.hide("modal-scoped");
-                this.$bvModal.show("modal-msg");
-              })
-              .catch((response) => {
-                this.error.flag = true;
-                this.error.class = "is-invalid";
-                this.error.message =
-                  "No se pudo conectar al servicio: error: " + response;
-              });
-          }
-        });*/
-      // Mostrar ventana para confirmar
-      /*this.boxTwo = "";
-      this.$bvModal
-        .msgBoxConfirm(
-          "¿Estás segura/o de asignarle a la bodega " +
-            this.pdvSelected.name +
-            " el escenario " +
-            this.escenarioM +
-            "?",
-          {
-            title: "",
-            okVariant: "",
-            cancelVariant: "success",
-            okTitle: "No, seguir editando",
-            cancelTitle: "Si, estoy seguro",
-            footerClass: "p-2",
-            hideHeaderClose: false,
-            centered: true,
-          }
-        )
-        .then((value) => {
-          // si es false => confirmar cambio
-          if (!value) {
-            // Guardar escenario
-            let data = {
-              pro_scene_id: this.escenarioM,
-              id: this.pdvSelected.id,
-            };
-            this.actSavePdvEscenarios(data)
-              .then((res) => {
-                // mostrar msg
-                this.mensaje = res.message;
-                this.$bvModal.hide("modal-scoped");
-                this.$bvModal.show("modal-msg");
-              })
-              .catch((response) => {
-                this.error.flag = true;
-                this.error.class = "is-invalid";
-                this.error.message =
-                  "No se pudo conectar al servicio: error: " + response;
-              });
-          }
-        })
-        .catch((err) => {
-          // An error occurred
-          console.error(err);
-        });*/
+    },
+
+    editar() {
+      // Guardar escenario
+      let data = {
+        pro_scene_id: this.pointsale.pro_scene_id,
+        id: this.pointsale.id,
+      };
+      this.actSavePdvEscenarios(data).then(() => {
+        this.$bvModal.hide(this.idConfirModal);
+        this.$bvModal.show(this.idInfoModal);
+      });
+    },
+
+    cancelar() {
+      this.$bvModal.hide(this.idConfirModal);
+      this.$bvModal.show(this.idFormModal);
     },
 
     actualizarTabla(response) {
