@@ -130,7 +130,7 @@ export default {
         return response.error;
       } else {
         commit("setLoadingHistorial", false);
-        commit("setHistorial", response.data);
+        commit("setHistorial", response);
       }
       return response;
     },

@@ -122,7 +122,11 @@
         size="lg"
         title="Historial de modificaciones realizadas"
       >
-        <TipspointsaleTableHistory :loading="loadingHistorial" />
+        <TipspointsaleTableHistory
+          :loading="loadingHistorial"
+          :registros="historial"
+          @paginar="paginarHistory"
+        />
       </HistoryModal>
     </div>
   </div>
@@ -168,7 +172,9 @@ export default {
       eliminarRegistro: true,
       escenario: [],
       pagina: 1,
+      pageHistorial: 1,
       bodegaSelected: null,
+      modification_type: 2,
     };
   },
 
@@ -200,7 +206,7 @@ export default {
       "loadingIndex",
       "error",
       "message",
-      "loadingHistorial"
+      "loadingHistorial",
     ]),
 
     titleInfo() {
@@ -293,7 +299,18 @@ export default {
     },
     ver_historial() {
       this.$bvModal.show(this.idHistoryModal);
-      this.actGetHistorialTables(this.id);
+      this.actGetHistorialTables({
+        modification_type: this.modification_type,
+        page: this.pageHistorial,
+      });
+    },
+
+    paginarHistory(page) {
+      this.pageHistorial = page;
+      this.actGetHistorialTables({
+        modification_type: this.modification_type,
+        page: this.pageHistorial,
+      });
     },
   },
 };

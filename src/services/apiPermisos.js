@@ -1135,9 +1135,10 @@ export default {
   },
 
   getReportHistoryTables: async (data) => {
-    return await AxiosPermisos.get(
-      uri.getReportHistoryTables + "/" + data,
+    return await AxiosPermisos.post(
+      uri.getReportHistoryTables,
       true,
+      data,
       "v2"
     );
   },

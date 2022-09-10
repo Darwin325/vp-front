@@ -1,13 +1,15 @@
 <template>
   <div>
     <b-table
-      :busy="loading"
+      sticky-header
+      responsive
+      show-empty
       hover
+      fixed
+      :busy="loading"
       :items="registros.data"
       :fields="fields"
       @row-dblclicked="ver"
-      show-empty
-      fixed 
     >
       <template #cell(fecha)="data">
         <VerRegistro
@@ -48,71 +50,75 @@
 </template>
 
 <script>
-  import OverlayButton from "@/components/core/overlay/overlay-button.vue";
-  import Pagination from "laravel-vue-pagination";
-  import VerRegistro from "@/components/datatables/VerRegistro.vue";
-  import AlertSinAsignar from "@/components/core/alert/alert-sin-asignar.vue";
-  export default {
-    name: "tipspointsale-table-history",
-    components: {
-      OverlayButton,
-      Pagination,
-      VerRegistro,
-      AlertSinAsignar,
-    },
-    emits: ["paginar", "ver"],
-    data() {
-      return {
-        limit: 10,
-        fields: [
-          {
-            label: "Usuario",
-            key: "usuario",
-            sortable: true,
-          },
-          {
-            label: "Tipo de modificación",
-            key: "accion",
-            sortable: true,
-          },
-          {
-            label: "Sección de Origen",
-            key: "scenario",
-            sortable: true,
-          },
-          {
-            label: "Fecha y hora",
-            key: "fecha",
-            sortable: true,
-          },
-        ],
-      };
-    },
-    props: {
-      registros: {
-        type: Object,
-        default() {
-          return { data: [] };
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+import Pagination from "laravel-vue-pagination";
+import VerRegistro from "@/components/datatables/VerRegistro.vue";
+import AlertSinAsignar from "@/components/core/alert/alert-sin-asignar.vue";
+export default {
+  name: "tipspointsale-table-history",
+  components: {
+    OverlayButton,
+    Pagination,
+    VerRegistro,
+    AlertSinAsignar,
+  },
+  emits: ["paginar", "ver"],
+  data() {
+    return {
+      limit: 10,
+      fields: [
+        {
+          label: "Usuario",
+          key: "user_id",
+          sortable: true,
         },
-      },
-      opcionVer: {
-        type: Boolean,
-        default: false,
-      },
-      loading: {
-        type: Boolean,
-        default: false,
+        {
+          label: "Tipo de modificación",
+          key: "modification_type",
+          sortable: true,
+        },
+        {
+          label: "Sección de Origen",
+          key: "origin",
+          sortable: true,
+        },
+        {
+          label: "Fecha y hora",
+          key: "updated_at",
+          sortable: true,
+        },
+      ],
+    };
+  },
+  props: {
+    registros: {
+      type: Object,
+      default() {
+        return {
+          data: null,
+          links: null,
+          meta: null,
+        };
       },
     },
-    methods: {
-      ver(item /*index, event*/) {
-        this.$emit("ver", item);
-      },
-      eventoPaginar(page = 1) {
-        this.$emit("paginar", page);
-      },
+    opcionVer: {
+      type: Boolean,
+      default: false,
     },
-  };
+    loading: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  methods: {
+    ver(item /*index, event*/) {
+      this.$emit("ver", item);
+    },
+    eventoPaginar(page = 1) {
+      this.$emit("paginar", page);
+    },
+  },
+};
 </script>
 
 <style></style>
