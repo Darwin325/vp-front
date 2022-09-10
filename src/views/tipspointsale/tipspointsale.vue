@@ -122,7 +122,7 @@
         size="lg"
         title="Historial de modificaciones realizadas"
       >
-        <TipspointsaleTableHistory />
+        <TipspointsaleTableHistory :loading="loadingHistorial" />
       </HistoryModal>
     </div>
   </div>
@@ -200,6 +200,7 @@ export default {
       "loadingIndex",
       "error",
       "message",
+      "loadingHistorial"
     ]),
 
     titleInfo() {
@@ -220,13 +221,12 @@ export default {
   },
 
   methods: {
-    ...mapActions("modRequest", ["actGetSettings", "actGetHistorial"]),
-
     ...mapActions("modTipshiftPointSale", [
       "actGetDatatable",
       "actSavePdvEscenarios",
       "actGetIndex",
       "actSetPointSale",
+      "actGetHistorialTables",
     ]),
 
     obtenerDatatableFilter(pagina) {
@@ -276,6 +276,7 @@ export default {
       this.actSavePdvEscenarios(data).then(() => {
         this.$bvModal.hide(this.idConfirModal);
         this.$bvModal.show(this.idInfoModal);
+        this.obtenerDatatable();
       });
     },
 
@@ -292,7 +293,7 @@ export default {
     },
     ver_historial() {
       this.$bvModal.show(this.idHistoryModal);
-      this.actGetHistorial(this.id);
+      this.actGetHistorialTables(this.id);
     },
   },
 };

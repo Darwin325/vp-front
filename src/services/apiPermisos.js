@@ -107,6 +107,7 @@ const uri = {
   saveReportPdvEscenarios: "/propinas/points-sale/update-scene",
   getReportColaboradoresNovedades: "/propinas/report/show",
   getReportHistory: "/propinas/report/changeHistory",
+  getReportHistoryTables: "/propinas/report/changeHistoryTables",
   getBodegasSupervisorUrl: "/propinas/supervisor/points",
 
   //////////// PERFIL DE NOMINA ///// ACTUALIZACIÓN DE LA INFORMACIÓN
@@ -1128,6 +1129,14 @@ export default {
   getReportHistory: async (data) => {
     return await AxiosPermisos.get(
       uri.getReportHistory + "/" + data,
+      true,
+      "v2"
+    );
+  },
+
+  getReportHistoryTables: async (data) => {
+    return await AxiosPermisos.get(
+      uri.getReportHistoryTables + "/" + data,
       true,
       "v2"
     );

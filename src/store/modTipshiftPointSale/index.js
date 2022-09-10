@@ -12,6 +12,7 @@ export default {
     loadingIndex: false,
     pointSaleIndex: [],
     historial: [],
+    loadingHistorial: false,
     error: "",
     message: "",
   },
@@ -31,6 +32,10 @@ export default {
     },
     setLoading: (state, loading) => {
       state.loading = loading;
+    },
+
+    setLoadingHistorial: (state, loadingHistorial) => {
+      state.loadingHistorial = loadingHistorial;
     },
 
     setLoadingIndex: (state, loadingIndex) => {
@@ -115,6 +120,19 @@ export default {
         );
         return error;
       }
+    },
+
+    actGetHistorialTables: async ({ commit }, data) => {
+      commit("setLoadingHistorial", true);
+      let response = await ApiPermisos.getReportHistoryTables(data);
+      if (response.error) {
+        commit("setLoadingHistorial", false);
+        return response.error;
+      } else {
+        commit("setLoadingHistorial", false);
+        commit("setHistorial", response.data);
+      }
+      return response;
     },
 
     actSetPointSale: async ({ commit }, data) => {
