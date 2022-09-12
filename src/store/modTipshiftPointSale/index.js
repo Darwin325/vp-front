@@ -13,6 +13,8 @@ export default {
     pointSaleIndex: [],
     historial: [],
     loadingHistorial: false,
+    pdvs: [],
+    loadingPdvs: false,
     error: "",
     message: "",
   },
@@ -53,6 +55,14 @@ export default {
 
     setHistorial: (state, historial) => {
       state.historial = historial;
+    },
+
+    setPdvs: (state, pdvs) => {
+      state.pdvs = pdvs;
+    },
+
+    setLoadingPdvs: (state, loadingPdvs) => {
+      state.loadingPdvs = loadingPdvs;
     },
 
     setMessage: (state, message) => {
@@ -131,6 +141,19 @@ export default {
       } else {
         commit("setLoadingHistorial", false);
         commit("setHistorial", response);
+      }
+      return response;
+    },
+
+    actGetPdvs: async ({ commit }, data) => {
+      commit("setLoadingPdvs", true);
+      let response = await ApiPermisos.getAutocompletePdvs(data);
+      if (response.error) {
+        commit("setLoadingPdvs", false);
+        return response.error;
+      } else {
+        commit("setLoadingPdvs", false);
+        commit("setPdvs", response.data);
       }
       return response;
     },

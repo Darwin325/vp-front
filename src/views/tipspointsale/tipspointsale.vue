@@ -33,22 +33,24 @@
                 </b-form-checkbox-group>
               </div>
             </div>
-            <div class="col-md-6 mt-4">
+            <div class="col-md-6 mt-4 pb-4">
               <span class="cta" style="color: #5d5fef">Punto de venta</span>
               <div class="border-top pt-4">
-                <b-form-select
-                  class="form-control mb-4"
-                  v-model="bodegaSelected"
-                  :options="pointSaleIndex.points_sale"
-                  value-field="id"
-                  text-field="name"
-                >
-                  <template #first>
-                    <b-form-select-option :value="null" selected
-                      >- Punto de venta -</b-form-select-option
-                    >
+                <b-overlay :show="loadingPdvs">
+                  <vue-bootstrap-typeahead
+                    ref="vueBootstrapTypeaheadPDV"
+                    inputClass="redondo-8 form-control form-control-lg mb-2"
+                    v-model="bodegaSelectedName"
+                    :data="pdvs"
+                    :serializer="(item) => item.name"
+                    @hit="pdvSeleccionado = $event"
+                    placeholder="Buscar ..."
+                  >
+                  </vue-bootstrap-typeahead>
+                  <template #overlay>
+                    <overlay-button class="float-none"></overlay-button>
                   </template>
-                </b-form-select>
+                </b-overlay>
               </div>
             </div>
           </filter-content>
@@ -146,6 +148,7 @@ import FormModal from "@/components/core/modal/form-modal.vue";
 import ConfirmModal from "@/components/core/modal/confirm-modal.vue";
 import InfoModal from "@/components/core/modal/info-modal.vue";
 import HistoryModal from "@/components/core/modal/history-modal.vue";
+import overlayButton from "@/components/core/overlay/overlay-button.vue";
 
 export default {
   name: "tipspointsale",
@@ -161,6 +164,7 @@ export default {
     TipspointsaleShow,
     InfoModal,
     HistoryModal,
+    overlayButton,
   },
   data() {
     return {
@@ -173,11 +177,14 @@ export default {
       escenario: [],
       pagina: 1,
       bodegaSelected: null,
+      bodegaSelectedName: null,
+      pdvSeleccionado: null,
       paramHistory: {
         modification_type: 2,
         origin: [1],
         page: 1,
       },
+      delay: 1500,
     };
   },
 
@@ -187,6 +194,16 @@ export default {
     },
     bodegaSelected: function () {
       this.obtenerDatatable();
+    },
+    bodegaSelectedName: function () {
+      clearTimeout(this.runtime);
+      this.runtime = setTimeout(() => {
+        this.actGetPdvs({ string: this.bodegaSelectedName });
+      }, this.delay);
+    },
+    pdvSeleccionado: function (event) {
+      this.bodegaSelected = event.id;
+      this.pdvSeleccionado = event;
     },
   },
   mounted() {
@@ -210,6 +227,8 @@ export default {
       "error",
       "message",
       "loadingHistorial",
+      "pdvs",
+      "loadingPdvs",
     ]),
 
     titleInfo() {
@@ -236,6 +255,7 @@ export default {
       "actGetIndex",
       "actSetPointSale",
       "actGetHistorialTables",
+      "actGetPdvs",
     ]),
 
     obtenerDatatableFilter(pagina) {
@@ -256,6 +276,7 @@ export default {
     limpiar() {
       this.bodegaSelected = null;
       this.escenario = [];
+      this.$refs.vueBootstrapTypeaheadPDV.inputValue = "";
     },
 
     getPdv() {

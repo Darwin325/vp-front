@@ -109,6 +109,7 @@ const uri = {
   getReportHistory: "/propinas/report/changeHistory",
   getReportHistoryTables: "/propinas/report/changeHistoryTables",
   getBodegasSupervisorUrl: "/propinas/supervisor/points",
+  getAutocompletePdvs: "/propinas/points-sale/autocompletePDVS",
 
   //////////// PERFIL DE NOMINA ///// ACTUALIZACIÓN DE LA INFORMACIÓN
 
@@ -1141,6 +1142,10 @@ export default {
       data,
       "v2"
     );
+  },
+
+  getAutocompletePdvs: async (data) => {
+    return await AxiosPermisos.post(uri.getAutocompletePdvs, true, data, "v2");
   },
   /**
    *
