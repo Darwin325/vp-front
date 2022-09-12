@@ -20,7 +20,13 @@
 
       <!-- VerRegistro -->
       <template #cell(line_deal)="data">
-        <VerRegistro :row="data" :opcionVer="opcionVer" @ver="$emit('ver', data.item)"></VerRegistro>
+        <VerRegistro
+          :row="data"
+          :opcionVer="opcionVer"
+          @ver="$emit('ver', data.item)"
+        >
+          {{ data.value }}
+        </VerRegistro>
       </template>
 
       <template #table-busy>
