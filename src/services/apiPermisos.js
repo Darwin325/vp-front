@@ -1144,7 +1144,7 @@ export default {
     );
   },
 
-  getAutocompletePdvs: async (data) => {
+  getAutocompletePdvs: async (data = null) => {
     return await AxiosPermisos.post(uri.getAutocompletePdvs, true, data, "v2");
   },
   /**

@@ -5,13 +5,13 @@ export default {
   state: {
     errorMsj: "",
     categories: [],
-    pointSales: null,
+    pointSales: { data: null, meta: null, links: null },
     pointsale: { id: null },
     loading: false,
     loadingSave: false,
     loadingIndex: false,
     pointSaleIndex: [],
-    historial: [],
+    historial: { data: null, meta: null, links: null },
     loadingHistorial: false,
     pdvs: [],
     loadingPdvs: false,
@@ -145,9 +145,9 @@ export default {
       return response;
     },
 
-    actGetPdvs: async ({ commit }, data) => {
+    actGetPdvs: async ({ commit }) => {
       commit("setLoadingPdvs", true);
-      let response = await ApiPermisos.getAutocompletePdvs(data);
+      let response = await ApiPermisos.getAutocompletePdvs();
       if (response.error) {
         commit("setLoadingPdvs", false);
         return response.error;

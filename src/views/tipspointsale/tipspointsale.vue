@@ -195,12 +195,6 @@ export default {
     bodegaSelected: function () {
       this.obtenerDatatable();
     },
-    bodegaSelectedName: function () {
-      clearTimeout(this.runtime);
-      this.runtime = setTimeout(() => {
-        this.actGetPdvs({ string: this.bodegaSelectedName });
-      }, this.delay);
-    },
     pdvSeleccionado: function (event) {
       this.bodegaSelected = event.id;
       this.pdvSeleccionado = event;
@@ -242,9 +236,11 @@ export default {
     },
 
     scenarioSeleccionado() {
-      return this.pointSaleIndex.scenarios.find(
-        (scenario) => scenario.id == this.pointsale.pro_scene_id
-      );
+      return this.pointSaleIndex.scenarios
+        ? this.pointSaleIndex.scenarios.find(
+            (scenario) => scenario.id == this.pointsale.pro_scene_id
+          )
+        : null;
     },
   },
 
@@ -284,6 +280,8 @@ export default {
       this.actGetIndex();
       // Obtener el listado de turnos
       this.obtenerDatatable();
+      // Obtener el listado de autocomplete
+      this.actGetPdvs();
     },
 
     verRegistro(row) {

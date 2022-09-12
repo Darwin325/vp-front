@@ -3,7 +3,7 @@
     <b-table
       :busy="loading"
       hover
-      :items="registros.data"
+      :items="registros ? registros.data : null"
       :fields="fields"
       @row-dblclicked="ver"
       show-empty
@@ -31,7 +31,7 @@
     </b-table>
 
     <Pagination
-      :data="registros"
+      :data="registros ? registros : null"
       :limit="limit"
       @pagination-change-page="eventoPaginar"
       align="center"
@@ -89,7 +89,7 @@ export default {
     registros: {
       type: Object,
       default() {
-        return { data: [] };
+        return { data: null, meta: null, links: null };
       },
     },
     opcionVer: {

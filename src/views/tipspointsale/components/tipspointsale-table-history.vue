@@ -7,7 +7,7 @@
       hover
       fixed
       :busy="loading"
-      :items="registros.data"
+      :items="registros ? registros.data : null"
       :fields="fields"
       @row-dblclicked="ver"
     >
@@ -105,11 +105,7 @@ export default {
     registros: {
       type: Object,
       default() {
-        return {
-          data: null,
-          links: null,
-          meta: null,
-        };
+        return { data: null, meta: null, links: null };
       },
     },
     opcionVer: {
