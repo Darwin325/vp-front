@@ -172,9 +172,12 @@ export default {
       eliminarRegistro: true,
       escenario: [],
       pagina: 1,
-      pageHistorial: 1,
       bodegaSelected: null,
-      modification_type: 2,
+      paramHistory: {
+        modification_type: 2,
+        origin: [1],
+        page: 1,
+      },
     };
   },
 
@@ -299,18 +302,12 @@ export default {
     },
     ver_historial() {
       this.$bvModal.show(this.idHistoryModal);
-      this.actGetHistorialTables({
-        modification_type: this.modification_type,
-        page: this.pageHistorial,
-      });
+      this.actGetHistorialTables(this.paramHistory);
     },
 
     paginarHistory(page) {
-      this.pageHistorial = page;
-      this.actGetHistorialTables({
-        modification_type: this.modification_type,
-        page: this.pageHistorial,
-      });
+      this.paramHistory.page = page;
+      this.actGetHistorialTables(this.paramHistory);
     },
   },
 };

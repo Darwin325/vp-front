@@ -11,6 +11,13 @@
       :fields="fields"
       @row-dblclicked="ver"
     >
+      <template #cell(modification_type_text)="data">
+        <AlertTypeModification
+          :modification_type="data.item.modification_type"
+          :msgToolTips="data.item.modification_type_text"
+          :modification_type_text="data.item.new_record.scenario.name"
+        />
+      </template>
       <template #cell(fecha)="data">
         <VerRegistro
           :row="data"
@@ -54,6 +61,7 @@ import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
 import VerRegistro from "@/components/datatables/VerRegistro.vue";
 import AlertSinAsignar from "@/components/core/alert/alert-sin-asignar.vue";
+import AlertTypeModification from "@/components/core/datatable/alert-type-modification.vue";
 export default {
   name: "tipspointsale-table-history",
   components: {
@@ -61,6 +69,7 @@ export default {
     Pagination,
     VerRegistro,
     AlertSinAsignar,
+    AlertTypeModification,
   },
   emits: ["paginar", "ver"],
   data() {
@@ -69,22 +78,24 @@ export default {
       fields: [
         {
           label: "Usuario",
-          key: "user_id",
+          key: "user",
+          formatter: "name_user",
           sortable: true,
         },
         {
           label: "Tipo de modificación",
-          key: "modification_type",
+          key: "modification_type_text",
           sortable: true,
         },
         {
           label: "Sección de Origen",
-          key: "origin",
+          key: "origin_text",
           sortable: true,
         },
         {
           label: "Fecha y hora",
-          key: "updated_at",
+          key: "created_at",
+          formatter: "fechaHora",
           sortable: true,
         },
       ],
@@ -116,6 +127,12 @@ export default {
     },
     eventoPaginar(page = 1) {
       this.$emit("paginar", page);
+    },
+    name_user(value) {
+      return "CC " + value.cc + " - " + value.name;
+    },
+    fechaHora(value) {
+      return this.$moment(value).format("YYYY-MM-DD hh:mm a");
     },
   },
 };
