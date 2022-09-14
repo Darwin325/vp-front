@@ -1,29 +1,84 @@
 import ApiPermisos from "./../../../services/apiPermisos";
-
+// response.response.data.message
+// response.isAxiosError
 export default {
   namespaced: true,
   state: {
-    scenarios: {
-      data: []
+    prueba: {
+      id: 1,
     },
-    scenarioselected: {},
+    scenarios: {
+      data: [],
+    },
+    scenario: { id: null, sub_scenarios: [] },
+    scenarioselected: { id: null, sub_scenarios: [] },
+    subScenario: { id: null },
+    subScenarioSelected: { id: null },
     loading: false,
-    lineDeals: [],
+    lineDeals: { data: [] },
     loadingLineDeals: false,
     cargos: [],
-    error: {},
-    message: {},
+    cargo: {},
+    loadingCargos: false,
+    error: null,
+    message: null,
     history: {},
   },
   getters: {
     getScenarios: (state) => {
       return state.scenarios;
     },
+
+    getScenario: (state) => {
+      return state.scenario;
+    },
+
+    getScenarioSelected: (state) => {
+      return state.scenarioselected;
+    },
+
+    subScenarioRepetido: (state) => (subScenario) => {
+      console.log(state.scenario.sub_scenarios, subScenario);
+    },
   },
   mutations: {
     setLoading: (state, loading) => {
       state.loading = loading;
     },
+    setLoadingLineDeals: (state, loadingLineDeals) => {
+      state.loadingLineDeals = loadingLineDeals;
+    },
+
+    setLoadingCargos: (state, loadingCargos) => {
+      state.loadingCargos = loadingCargos;
+    },
+
+    setScenario: (state, scenario) => {
+      state.scenario = scenario;
+    },
+
+    setSubScenario: (state, subScenario) => {
+      state.subScenario = subScenario;
+    },
+
+    pushSubScenario: (state, subScenario) => {
+      state.scenario.sub_scenarios.push(subScenario);
+    },
+
+    pushPosition: (state, subScenario) => {
+      state.scenario.sub_scenarios[
+        subScenario.indexSubScenario
+      ].position_sub_scenario.push(subScenario);
+    },
+
+    delSubScenario: (state, indice) => {
+      state.scenario.sub_scenarios.splice(indice, 1);
+    },
+
+    setScenarioSelected: (state, scenarioSelected) => {
+      state.scenarioSelected = scenarioSelected;
+    },
+
     setScenarios: (state, scenarios) => {
       state.scenarios = scenarios;
     },
@@ -33,39 +88,78 @@ export default {
     setLineDeals: (state, lineDeals) => {
       state.lineDeals = lineDeals;
     },
-    actSetError({ commit }, error) {
-      commit("setError", error);
+
+    setCargos: (state, cargos) => {
+      state.cargos = cargos;
     },
 
-    // Guarda mensaje de exito
+    setCargo: (state, cargo) => {
+      state.cargo = cargo;
+    },
 
-    actSetMessage({ commit }, message) {
-      commit("setMessage", message);
+    setMessage: (state, message) => {
+      state.error = null;
+      state.message = message;
+    },
+
+    setError: (state, error) => {
+      state.message = null;
+      state.error = error;
     },
   },
   actions: {
     // Trae los Escenarios
+    actSetScenario: async ({ commit }, scenario) => {
+      commit("setScenario", scenario);
+      return scenario;
+    },
+
+    // Trae los Escenarios
     actScenarios: async ({ commit }, page) => {
-      commit("setLoading", true);
-      let response = await ApiPermisos.getScenario(page);
-      if (response.error) {
-        commit("setError", response.error);
-        return response.error;
-      } else {
-        commit("setLoading", false);
-        commit("setScenarios", response);
+      try {
+        commit("setLoading", true);
+        let response = await ApiPermisos.getScenario(page);
+        if (response.error) {
+          commit("setError", response.error);
+          return response.error;
+        } else {
+          commit("setLoading", false);
+          commit("setScenarios", response);
+        }
+        return true;
+      } catch (error) {
+        commit("setError", error);
+        return error;
       }
-      return true;
     },
 
     //Trae la lista lineas de Negocio
     actLineDeals: async ({ commit }, data) => {
       try {
-        commit("setLoading", true);
-        let response = await ApiPermisos.getLineDeals(data);
-        commit("setLoading", false);
-        commit("setLineDeals", response);
+        commit("setLoadingLineDeals", true);
+        ApiPermisos.getLineDeals(data)
+          .then((response) => {
+            commit("setLoadingLineDeals", false);
+            commit("setLineDeals", response);
+            if (response.error) {
+              commit("setError", response.error);
+              return response;
+            } else {
+              commit("setMessage", response.message);
+              return response;
+            }
+          })
+          .catch((response) => {
+            commit("setLoadingLineDeals", false);
+            commit(
+              "setError",
+              response.response ? response.response.data.message : null
+            );
+            return response;
+          });
       } catch (error) {
+        commit("setLoadingLineDeals", false);
+        commit("setError", error);
         return error;
       }
     },
@@ -75,11 +169,25 @@ export default {
     actSaveScenario: async ({ commit }, data) => {
       try {
         commit("setLoading", true);
-        let response = await ApiPermisos.saveScenario(data);
-        commit("setLoading", false);
-        commit("setMessage", response);
+        await ApiPermisos.saveScenario(data)
+          .then((response) => {
+            response.error
+              ? commit("setError", response.message)
+              : commit("setMessage", response.message);
+            commit("setLoading", false);
+            return response;
+          })
+          .catch((response) => {
+            commit("setLoading", false);
+            commit("setMessage", "Ocurrió un error guardando el scenario");
+            return response;
+          });
       } catch (error) {
-        commit("setError", error);
+        commit("setLoading", false);
+        commit(
+          "setError",
+          "Ocurrió un error guardando el scenario. 'store'"
+        );
         return error;
       }
     },
@@ -89,30 +197,96 @@ export default {
     actUpdateScenario: async ({ commit }, data) => {
       try {
         commit("setLoading", true);
-        let response = await ApiPermisos.uptScenario(data);
-        commit("setLoading", false);
-        if (response.error) {
-          commit("setError", response.error);
-        } else {
-          commit("setMessage", response);
-        }
+        await ApiPermisos.uptScenario(data)
+          .then((response) => {
+            response.error
+              ? commit("setError", response.message)
+              : commit("setMessage", response.message);
+            commit("setLoading", false);
+            return response;
+          })
+          .catch((response) => {
+            commit("setLoading", false);
+            commit("setMessage", "Ocurrió un error actualizando el scenario");
+            return response;
+          });
       } catch (error) {
-        commit("setError", error);
+        commit("setLoading", false);
+        commit(
+          "setError",
+          "Ocurrió un error actualizando el scenario. 'store'"
+        );
+        return error;
       }
     },
     // Elimina un escenario
 
     actDeleteScenario: async ({ commit }, id) => {
-      commit("setLoading", true);
-      let response = await ApiPermisos.delScenario(id);
-      commit("setLoading", false);
-      if (response.error) {
-        commit("setError", response.error);
-        return response.error;
-      } else {
-        commit("setMessage", response);
-        return response;
+      try {
+        commit("setLoading", true);
+        await ApiPermisos.delScenario(id)
+          .then((response) => {
+            response.error
+              ? commit("setError", response.message)
+              : commit("setMessage", response.message);
+            commit("setLoading", false);
+            return response;
+          })
+          .catch((response) => {
+            commit("setLoading", false);
+            commit("setMessage", "Ocurrió un error eliminado el scenario");
+            return response;
+          });
+      } catch (error) {
+        commit("setLoading", false);
+        commit("setError", "Ocurrió un error eliminado el scenario. 'store'");
+        return error;
       }
+    },
+
+    // Trae los Escenarios
+    actGetCargos: async ({ commit }, data) => {
+      try {
+        commit("setLoadingCargos", true);
+        let response = await ApiPermisos.getCargos(data);
+        if (response.error) {
+          commit("setError", response.error);
+          return response.error;
+        } else {
+          commit("setLoadingCargos", false);
+          commit("setCargos", response.data);
+        }
+        return true;
+      } catch (error) {
+        commit("setError", error);
+        return error;
+      }
+    },
+
+    actSetSubEscenarios({ commit }, subScenario) {
+      commit("setSubScenario", subScenario);
+    },
+
+    actPushSubEscenarios({ commit }, subScenario) {
+      commit("pushSubScenario", subScenario);
+    },
+
+    actDelSubEscenarios({ commit }, index) {
+      commit("delSubScenario", index);
+    },
+
+    actSetPostion({ commit }, position) {
+      commit("pushPosition", position);
+    },
+
+    actSetError({ commit }, error) {
+      commit("setError", error);
+    },
+
+    // Guarda mensaje de exito
+
+    actSetMessage({ commit }, message) {
+      commit("setMessage", message);
     },
   },
 };

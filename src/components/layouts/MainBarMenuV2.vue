@@ -9,7 +9,6 @@
     </div>
     <!-- Propinas -->
     <div class="cont-buttons d-flex flex-lg-column justify-content-around">
-
       <div v-if="user.core_role_id > 10 && user.core_role_id < 17">
         <div v-if="abrir">
           <router-link to="/tipshiftReport" class="menu-button"
@@ -65,7 +64,6 @@
             
           </router-link>
         </div-->
-
 
         <div v-if="abrir">
           <router-link to="/novelties" class="menu-button" v-if="user.core_role_code == 'jefe-zona'">
@@ -196,7 +194,6 @@
         </div>
 
       </div>
-
 
       <!-- HEALTH TRACKER -->
 
@@ -390,7 +387,6 @@ export default {
   beforeMount() {
     if (localStorage.abrir) {
       this.abrir = localStorage.abrir;
-      console.log(this.abrir);
     }
 
 
@@ -417,7 +413,7 @@ export default {
     ...mapActions("modCore", ["actUserLocalStorage"]),
     open_menu() {
       this.abrir = !this.abrir;
-      console.log(this.abrir + ' en open_menu');
+      console.log(this.abrir + " en open_menu");
       localStorage.abrir = this.abrir;
 
     },
@@ -449,10 +445,9 @@ export default {
   left: 0;
   //height: 50px;
 
-
   .cont-frist-icon {
     font-size: 20px;
-    background-color: #384C69;
+    background-color: #384c69;
     padding: 16px;
     border-bottom: 2px solid #425777;
     border-image: linear-gradient(to right, rgba(66, 87, 119, 0) 10%, rgba(66, 87, 119, 1) 10%, rgba(66, 87, 119, 1) 90%, rgba(66, 87, 119, 0) 90%);
@@ -466,15 +461,13 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
-
     .separator {
       width: 100%;
       height: 1px;
-      background-color: #384C69;
+      background-color: #384c69;
     }
 
     .menu-button {
-
       color: #ffffff;
       /*display: block;*/
       border-radius: 4px;
@@ -487,7 +480,6 @@ export default {
       display: flex;
       align-items: center;
 
-
       .icon {
         font-size: 24px;
         margin-left: 3px;
@@ -495,7 +487,6 @@ export default {
 
       }
 
-      .img-icon {
         font-size: 24px;
         margin-left: 12px;
 
@@ -503,8 +494,6 @@ export default {
 
       }
 
-      p {
-        font-size: 12px;
         line-height: 16px;
         margin-left: 4px;
         //margin-right: auto;
@@ -554,9 +543,8 @@ export default {
       align-items: center;
       margin-top: 8px;
       margin-bottom: 0px;
-
     }
-  }
+  //}
 
   footer {
     background: #384C69;
@@ -579,7 +567,7 @@ export default {
     top: 0px;
     
   }*/
-}
+//}
 
 
 
@@ -607,7 +595,7 @@ export default {
 
   .cont-frist-icon {
     font-size: 20px;
-    background-color: #384C69;
+    background-color: #384c69;
     padding: 16px;
     border-bottom: 2px solid #425777;
     border-image: linear-gradient(to right, rgba(66, 87, 119, 0) 10%, rgba(66, 87, 119, 1) 10%, rgba(66, 87, 119, 1) 90%, rgba(66, 87, 119, 0) 90%);
@@ -643,8 +631,6 @@ export default {
       display: flex;
       align-items: left !important;
 
-
-      .icon {
         font-size: 24px;
         //margin-left: initial !important;
         margin-left: 14px;
@@ -697,7 +683,23 @@ export default {
 
       }
 
+        margin-left: 4px !important;
+      }
 
+      &:hover {
+        background: linear-gradient(96.63deg, #f96419 -3.39%, #ffd730 103%);
+        /* Mid */
+
+        box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+        border-radius: 4px;
+        margin-top: 8px;
+        margin-bottom: 2px;
+        width: 40px;
+        height: 40px;
+
+        display: flex;
+        align-items: center;
+      }
 
       @media (min-width: 992px) {
         padding: 15px 5px;
@@ -717,9 +719,8 @@ export default {
       align-items: center;
       margin-top: 8px;
       margin-bottom: 0px;
-
     }
-  }
+ // }
 
   footer {
     background: #384C69;
@@ -731,7 +732,7 @@ export default {
     border-image: linear-gradient(to right, rgba(66, 87, 119, 0) 10%, rgba(66, 87, 119, 1) 10%, rgba(66, 87, 119, 1) 90%, rgba(66, 87, 119, 0) 90%);
     border-image-slice: 1;
   }
-}
+//}
 
 
 .main-menu-bar .cont-buttons .color-azul:hover {

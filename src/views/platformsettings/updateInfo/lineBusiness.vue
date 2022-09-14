@@ -807,12 +807,12 @@ export default {
     border: none;
   }
   .input-vp2,
-  button {
+  /*button {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
     border-radius: 10px;
-  }
+  }*/
   .btn-outline-success {
     border-radius: 20px;
     color: #269887;

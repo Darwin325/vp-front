@@ -2,7 +2,7 @@
   <div id="save-modal">
     <button
       :disabled=disabled
-      @click="$emit('click:emit')"
+      @click="$emit('click')"
       type="button"
       class="button-primary button-save-modal ml-2 mr-2 pl-3 pr-3"
     >
@@ -21,7 +21,7 @@ export default {
       type: Boolean,
     }
   },
-  emits: ["click:emit"],
+  emits: ["click"],
   data() {
     return {};
   },

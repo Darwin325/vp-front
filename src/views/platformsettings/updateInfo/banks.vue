@@ -48,12 +48,12 @@
             <div class="mt-4 d-flex">
               <SaveModal
                 :disabled="code == '' || nameLN == ''"
-                @click:emit="nextStep1PS('next')"
+                @click="nextStep1PS('next')"
               >
                 Guardar cambios
               </SaveModal>
 
-              <CancelModal @click:emit="$bvModal.hide('modal-create-bk')"
+              <CancelModal @click="$bvModal.hide('modal-create-bk')"
                 >Cancelar</CancelModal
               >
             </div>
@@ -79,10 +79,10 @@
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
             <div class="mt-4 d-flex">
-              <PreviusEditModal @click:emit="nextStep1PS('previous')">
+              <PreviusEditModal @click="nextStep1PS('previous')">
                 Seguir Editando
               </PreviusEditModal>
-              <SaveModal @click:emit="nextStep1PS('save')">
+              <SaveModal @click="nextStep1PS('save')">
                 Guardar cambios
               </SaveModal>
             </div>
@@ -103,7 +103,7 @@
               style="color: #455a64; margin-bottom: 16px"
               >{{ message.message }}</label
             >
-            <OkayModal @click:emit="$bvModal.hide('modal-success')">
+            <OkayModal @click="$bvModal.hide('modal-success')">
               Entendido
             </OkayModal>
           </div>
@@ -124,7 +124,7 @@
               style="color: #455a64; margin-bottom: 16px"
               >{{ error.trace.message[0] }}</label
             >
-            <OkayModal @click:emit="$bvModal.hide('modal-fail')">
+            <OkayModal @click="$bvModal.hide('modal-fail')">
               Entendido
             </OkayModal>
           </div>
@@ -177,12 +177,12 @@
             <div class="mt-4 d-flex">
               <SaveModal
                 :disabled="checkEdit"
-                @click:emit="nextStep2PS('next')"
+                @click="nextStep2PS('next')"
               >
                 Guardar cambios
               </SaveModal>
 
-              <DelModal @click:emit="nextStep2PS('nextD')">
+              <DelModal @click="nextStep2PS('nextD')">
                 Borrar Banco
               </DelModal>
             </div>
@@ -208,10 +208,10 @@
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
             <div class="mt-4 d-flex">
-              <PreviusEditModal @click:emit="nextStep2PS('previous')">
+              <PreviusEditModal @click="nextStep2PS('previous')">
                 Seguir Editando
               </PreviusEditModal>
-              <SaveModal @click:emit="nextStep2PS('edit')">
+              <SaveModal @click="nextStep2PS('edit')">
                 Guardar cambios
               </SaveModal>
             </div>
@@ -237,11 +237,11 @@
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
             <div class="mt-4 d-flex">
-              <NoDelModal @click:emit="nextStep2PS('previous')">
+              <NoDelModal @click="nextStep2PS('previous')">
                 No borrar
               </NoDelModal>
 
-              <DelModal @click:emit="nextStep2PS('delete')">
+              <DelModal @click="nextStep2PS('delete')">
                 Borrar Banco
               </DelModal>
             </div>

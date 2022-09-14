@@ -296,21 +296,6 @@ export default {
       }
     },
 
-    // Trae los Escenarios
-
-    actScenarios: async ({ commit }, page) => {
-      commit("setLoading", true);
-      let response = await ApiPermisos.getScenario(page);
-      if (response.error) {
-        commit("setError", response.error);
-        return response.error;
-      } else {
-        commit("setLoading", false);
-        commit("setScenarios", response);
-      }
-      return true;
-    },
-
     // Trae los Escenarios por Linea de Negocio
 
     actScenariosByLd: async ({ commit }, id) => {
@@ -322,51 +307,6 @@ export default {
       } catch (error) {
         commit("setError", error);
         return error;
-      }
-    },
-
-    // Guarda un escenario
-
-    actSaveScenario: async ({ commit }, data) => {
-      try {
-        commit("setLoading", true);
-        let response = await ApiPermisos.saveScenario(data);
-        commit("setLoading", false);
-        commit("setMessage", response);
-      } catch (error) {
-        commit("setError", error);
-        return error;
-      }
-    },
-
-    // Actualiza un escenario
-
-    actUpdateScenario: async ({ commit }, data) => {
-      try {
-        commit("setLoading", true);
-        let response = await ApiPermisos.uptScenario(data);
-        commit("setLoading", false);
-        if (response.error) {
-          commit("setError", response.error);
-        } else {
-          commit("setMessage", response);
-        }
-      } catch (error) {
-        commit("setError", error);
-      }
-    },
-    // Elimina un escenario
-
-    actDeleteScenario: async ({ commit }, id) => {
-      commit("setLoading", true);
-      let response = await ApiPermisos.delScenario(id);
-      commit("setLoading", false);
-      if (response.error) {
-        commit("setError", response.error);
-        return response.error;
-      } else {
-        commit("setMessage", response);
-        return response;
       }
     },
 
