@@ -350,7 +350,6 @@
               class="form-control mt-3 input-vp2"
               placeholder="Sharp ID"
             />
-            {{ selectedCA }}
             <b-form-select
               class="mt-3"
               v-model="selectedCA"
