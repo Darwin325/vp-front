@@ -67,7 +67,7 @@ import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
 import Tipspayrollnews from "../novelties/tipspayrollnews.vue";
 import Training from "../payRollNews/training.vue";
-import  "@/assets/css/general.css";
+//import  "@/assets/css/general.css";
 import Trainingextended from "../payRollNews/trainingextended.vue";
 import TrainingextendedForm from "../payRollNews/trainingextendedform.vue";
 //import DeleteRow from "@/components/datatables/DeleteRow.vue";
