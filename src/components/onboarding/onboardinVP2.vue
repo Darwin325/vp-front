@@ -99,6 +99,7 @@
                           height: 32px;
                           left: 0px;
                           top: 140px;
+                          padding:4px 10px;
                         "
                         ><span class="cta-small" style="width: 100%"
                           >Empezar</span
