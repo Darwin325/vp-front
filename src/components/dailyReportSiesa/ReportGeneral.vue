@@ -174,7 +174,7 @@ export default {
         const book = XLSX.utils.book_new()
 
         XLSX.utils.book_append_sheet(book, sheet, `${file_name}`)
-        // Personalizar lo encabezados
+        // Personalizar los encabezados
         const headings = [ ['Nombre', 'Cédula', 'Sharp Id', 'Propina', 'Banco', 'Tipo de cuenta', 'Número de cuenta'] ]
         XLSX.utils.sheet_add_aoa(sheet, headings)
         XLSX.writeFile(book, `${file_name} - ${this.date}.xlsx`)
@@ -195,6 +195,14 @@ export default {
       XLSX.utils.book_append_sheet(excel, business_line, `Linea de negocio - ${this.date}`)
       XLSX.utils.book_append_sheet(excel, point_of_sale, `Punto de venta - ${this.date}`)
       XLSX.utils.book_append_sheet(excel, daily, `Diario - ${this.date}`)
+
+      // Personalizar encabezados
+      const headings_point_of_sale = [ ['Línea de negocio', 'Código punto de venta', 'Punto de venta', 'Propina'] ]
+      XLSX.utils.sheet_add_aoa(point_of_sale, headings_point_of_sale)
+
+      const headings_daily = [ ['Línea de negocio', 'Código punto de venta', 'Punto de venta', 'Propina', 'Fecha'] ]
+      XLSX.utils.sheet_add_aoa(daily, headings_daily)
+
       // Write and download document
       XLSX.writeFile(excel, `${file_name} - ${this.date}.xlsx`)
     }
