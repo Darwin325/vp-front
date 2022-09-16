@@ -3,76 +3,174 @@
     <MainBarMenuV2 v-if="user.core_role_id > 10 && user.core_role_id < 20"/>
     <MainBarMenu v-if="user.core_role_id < 11 && user.core_role_id > 0"/>
     <div class="layout-content container-fluid">
-      <HeadingUser />
-      <div class="col-10 mx-auto my-5" id="uploadPhotos">
-        <h4>Selecciona un responsable</h4>
-        <p>Recuerda que la persona seleccionada, tendrá habilitado en el sistema la funcionalidad para poder cargar las fotografías de todas las personas asociadas a tu filial.</p>
-        <div class="d-flex p-0 mt-5">
-            <div class="col-6 ">
-                <div class="alert alert-success d-flex align-items-center">
-                        <span class="icon icon-info text-success mr-4"></span>
-                        <h3 class="p-0 m-0"><b>Carga de archivo Fotografía de empleados</b></h3>
-                </div>
-                <div class="file-upload-img col-12">
-                        <input
-                        type="file"
-                        id="photos"
-                        @change="filesSelected"
-                        accept=".jpg,.jpge"
-                        multiple
-                        />
-                        <span>
-                        <img class="col-md-12 col-lg-9" src="@/assets/images/settler/uploadFile.jpg" />
+      
+      <heading-user />
+
+      <!-- Gestión de la Información -->
+      <header-v2 :title="'Gestión de la Información'"/>
+      <!-- end -->
+
+      <b-col cols="10" class="p-2 mx-auto">
+        <nav-bar-v2 
+          :items="itemsNavBar"> 
+          <!-- Empleado -->
+          <template v-slot:nav-empleados>
+            <b-col cols="11" class="my-5">
+              <h2 class="text-formatting-v2">
+                <strong>
+                  Fotografía de empleados
+                </strong> 
+              </h2>
+              <p class="text-formatting-v2">
+                Selecciona un máximo de 100 archivos de imagen para poder cargar dentro del sistema; 
+                no olvides cumplir los requerimientos necesarios para evitar posibles inconvenientes.
+              </p>
+
+              <b-row>
+                <!-- carga del archivo -->
+                <b-col cols="12" sm="6">
+                  <div class="alert alert-primary d-flex align-items-center with-border-v2 primary-v2">
+                    <span class="icon icon-info text-primary mr-4"></span>
+                    <p class="text-formatting-v2 p-0 m-0">
+                      Carga de archivo <strong>Fotografía</strong> de empleados
+                    </p>
+                  </div>
+
+                  <form id="file-upload-form" class="uploader">
+                    <input 
+                      id="photos" 
+                      type="file"
+                      @change="filesSelected"
+                      accept=".jpg,.jpge"
+                      multiple />
+
+                    <label for="photos" id="file-drag" class="pointer">
+                      <img 
+                        id="file-image" 
+                        src="@/assets/images/icons/ht_icon_upload.svg">
+                      <div id="start">
+                        <div class="text-formatting-v2">
+                          <strong>
+                            Arrastra aquí la imagen (fotografía del empleado)
+                          </strong> 
+                        </div>
+                        <div class="text-formatting-v2">
+                          JPG ó JPEG
+                        </div>
+                        <br>
+                        <span id="photos-btn" class="button-v2 primary text-formatting-v2"> 
+                          <strong>
+                            Subir fotografía
+                          </strong>
                         </span>
-                </div>
-            </div>
-            <div class="col-6">
-                <div class="alert alert-primary d-flex align-items-center">
-                        <span class="icon icon-info text-primary mr-4"></span>
-                        <p class="p-0 m-0">El sistema solo recibe archivos de imagen en formato <b>JPG</b>  ó <b>JPEG</b>, con un peso máximo de <b>1Mb</b> por cada uno.
-                        Para poder relacionar la fotografía a una persona, cada archivo requiere estar nombrado con el <b>número de identificación del empleado.</b></p>
-                </div>
-            </div>
-        </div>
-        <TablePhoto ref="table"/>
-      </div>
-      <!-- .row -->
+                      </div>
+                    </label>
+                  </form>
+                </b-col>
+                <!-- end -->
+                
+                <!-- alerta de archivos permitidos -->
+                <b-col cols="12" sm="6">
+                  <div class="alert d-flex align-items-center with-border-v2 primary-v2">
+                      <span class="icon icon-info text-primary mr-4"></span>
+                      <p class="text-formatting-v2 p-0 m-0">El sistema solo recibe archivos de imagen en formato <b>JPG</b>  ó <b>JPEG</b>, con un peso máximo de <b>1Mb</b> por cada uno.
+                      Para poder relacionar la fotografía a una persona, cada archivo requiere estar nombrado con el <b>número de identificación del empleado.</b></p>
+                  </div>
+                </b-col>
+                <!-- end -->
+              </b-row>
+
+            </b-col>
+            <b-col cols="12" class="my-5">
+              <b-col> 
+                <table-photo ref="table"/> 
+              </b-col>
+            </b-col>
+          </template>
+        </nav-bar-v2>
+      </b-col>
+
+    <!-- modal de subida de archivo -->
+    <modal-confirmation 
+      modal-id="modal-upload"
+      includeLoader
+      :processing="loading2"
+      @click:accepted="saveFilesSelected">
+        <template #body>
+          <img class="col-4 my-3" src="@/assets/images/icons/ht_icon_upload_cloud_2_line.svg" />
+          <p class="text-formatting-v2 h2-v2 text-center">
+            <strong>
+              Se cargarán {{ numberFiles }}  {{ numberFiles > 1 ? 'fotografías': 'fotografía' }} en segundo plano
+            </strong> 
+          </p>
+            <p class="text-formatting-v2 text-center">
+              Si hay alguna novedad en el proceso, te estaremos informando vía email. <br>
+              Si deseas, puedes seguir cargando archivos de imagen.
+            </p>
+        </template>
+        <template #buttonText>
+          <strong>
+            Entendido
+          </strong>
+        </template>
+    </modal-confirmation>
+    <!-- end -->
+
+      
+    <!-- modal para todo ok -->
+    <modal-confirmation 
+      modal-id="modal-success"
+      v-if="message.success"
+      @click:accepted="$bvModal.hide('modal-success')">
+        <template #body>
+          <img 
+            class="col-4 my-3" 
+            src="@/assets/images/icons/ht_icon_checkbox_circle_line.svg" />
+          <p class="text-formatting-v2 h2-v2 text-center">
+            <strong>
+              ¡Proceso exitoso!
+            </strong> 
+          </p>
+            <p class="text-formatting-v2 text-center">
+              {{ message.result }}
+            </p>
+        </template>
+        <template #buttonText>
+          <strong>
+            Entendido
+          </strong>
+        </template>
+    </modal-confirmation>
+    <!-- end -->
+    
+
+    <!-- Modal error -->
+    <modal-confirmation 
+      v-if="error.message || message.error_code"
+      modal-id="modal-fail"
+      @click:accepted="$bvModal.hide('modal-fail')">
+        <template #body>
+          <img 
+            class="col-4 my-3" 
+            src="@/assets/images/icons/ht_icon_close_circle_line.svg" />
+          <p class="text-formatting-v2 h2-v2 text-center">
+            <strong>
+              ¡Proceso fallido!
+            </strong> 
+          </p>
+            <p class="text-formatting-v2 text-center">
+              {{ error.message ? error.message : message.message }}
+            </p>
+        </template>
+        <template #buttonText>
+          <strong>
+            Entendido
+          </strong>
+        </template>
+    </modal-confirmation>
+    <!-- end -->
+      
     </div>
-        <!-- .layout-content -->
-        <b-modal id="modal-upload" hide-footer centered>
-            <div v-if="loading2" class="col-12 text-center">
-                    <h1>Cargando..</h1>
-                    <div v-if="loading2" id="loader2"></div>
-             </div>
-            <div v-else class="col-12 d-flex flex-column align-items-center modal-vp2 text-center">
-                <img class="col-4 my-3" src="@/assets/images/icons/cloud_upload.svg" />
-                <h1>Se cargarán {{ numberFiles }} fotofrafías en segundo plano</h1>
-                <p class="my-3">Si hay alguna novedad en el proceso, te estaremos informando vía email.</p>
-                <button class="my-4 col-6 btn btn-success" @click.prevent="saveFilesSelected()" >Entendido</button>
-            </div>
-        </b-modal>
-
-        <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
-
-         <b-modal v-if="message.success" id="modal-success" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">{{ message.result }}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
-            </div>
-        </b-modal>
-
-        <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
-
-        <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-                <p class="pt-5">{{error.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
-            </div>
-        </b-modal>
   </div>
   <!-- #page-onboarding -->
 </template>
@@ -82,7 +180,7 @@ import { mapActions, mapState } from "vuex";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-import TablePhoto from "./tables/tablePhoto.vue"
+// import TablePhoto from "./tables/tablePhoto.vue"
 
 export default {
   name: "HomeOnBoarding",
@@ -90,7 +188,10 @@ export default {
     MainBarMenu,
     MainBarMenuV2,
     HeadingUser,
-    TablePhoto
+    TablePhoto: () => import('./tables/tablePhoto.vue'),
+    NavBarV2: () => import('@/components/common/navs/NavBarV2.vue'),
+    HeaderV2: () => import('../../components/common/header/HeaderV2.vue'),
+    ModalConfirmation: () => import('../../components/common/modal/ModalConfirmation.vue')
   },
   data() {
     return {
@@ -116,6 +217,30 @@ export default {
         "employeeInfo",
         "employeesBySearch"
       ]),
+    itemsNavBar () {
+      return [
+        {
+          name: 'Ausentismos',
+          path: 'nav-'
+        },
+        {
+          name: 'Históricos Laborales',
+          path: 'nav-'
+        },
+        {
+          name: 'Examen Médico Periódico',
+          path: 'nav-'
+        },
+        {
+          name: 'Factores de salud',
+          path: 'nav-'
+        },
+        {
+          name: 'Empleados',
+          path: 'nav-empleados'
+        }
+      ]
+    }
   },
   methods: {
     ...mapActions("modCore", ["actGetOnboarding", "actUser"]),
@@ -135,7 +260,7 @@ export default {
         this.$root.$emit('bv::show::modal','modal-success')
         this.$refs.table.loadRowsPhoto({ page: null })
       }
-      if (this.error.message) { this.$root.$emit('bv::show::modal','modal-fail') }
+      if (this.error.message || this.message.error_code) { this.$root.$emit('bv::show::modal','modal-fail') }
     }
   },
 };
@@ -256,32 +381,7 @@ export default {
         font-size: 14px;
         }
     }
-    .file-upload-img {
-        height: 200px;
-        border-radius: 15px;
-        text-align: center;
-        display: flex;
-        align-items: center;
-        border: 2px #0C9E42 dashed;
-        margin-bottom: 15px;
-        box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-
-            input[type="file"] {
-            opacity: 0;
-            filter: alpha(opacity=0);
-            display: block;
-            position: absolute;
-            cursor: pointer;
-            z-index: 1;
-            height: 150px;
-            }
-
-            span p{
-                height: 150px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-    }
+    
 }
+
 </style>

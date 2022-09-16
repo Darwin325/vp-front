@@ -1,6 +1,9 @@
 const {
     mapState
 } = require('vuex')
+const {
+    HEALTH_TRACKER
+} = require('../../common/constants/roles')
 module.exports = {
     computed: {
         // get current day
@@ -30,6 +33,47 @@ module.exports = {
             this.valid_pop_ups()
             const storage = JSON.parse(localStorage.getItem('pop_ups_' + this.user.id))
             return storage.show
+        },
+        /***
+         * Retorna la lista de roles de HT
+         **/
+        HTRoleList () {
+            return HEALTH_TRACKER
+        },
+        /***
+         * Formato de humano para moment
+        */
+        getHumanDate() {
+            return 'DD/MM/YYYY'
+        },
+        /***
+         * Formato de humano que incluye hour para moment
+        */
+        getHumanDateWithHour () {
+            return 'DD/MM/YYYY hh:mm:ss:A'
+        },
+        /*
+         ** Lista de colores
+        */
+        COLORS() {
+            return {
+                OUTLINE_PRIMARY: '#ECECFF',
+                PRIMARY: '#7A7CFF'
+            }
+        },
+        /*
+         ** Retorna el mensaje en la tabla si no existen los datos
+        */
+        tableNoDataMessage () {
+            return '¡Lo sentimos!, no se encontro información.'
+        },
+        /***
+         * Obtener la ubicacion actual del usuario loqueado
+         **/
+        currentUserLocation() {
+            const { site } = JSON.parse(localStorage.getItem('userData'))
+            const { city } = site
+            return site.name + ' - ' + city.name
         },
         /***
          * Obtener el usuaruario logueqado
@@ -158,7 +202,40 @@ module.exports = {
          * Valida si exite en la lista de roles que recibe
          ***/
         roleCan(...roles) {
-            return roles.includes(this.user.core_role_id.toString())
-        }
+            const { core_role_id } = this.user
+            return roles.includes(core_role_id)
+        },
+        /**
+         * Cortar string 
+        */
+        cutText(text = '', cutIn = 1) {
+            if (text.length > cutIn) {
+                return text.substr(0, cutIn).concat('...')
+            }
+            return text
+        },
+        /**
+         * Aplicar estilos a x elemento 
+        */
+         applyStyles (element, keys = {}) {
+            Object.entries(keys).forEach(entry  => {
+                const [ key, value ] = entry 
+                element[key] = value
+            });
+        },
+        /***
+         * Eliminar estilos de las tablas b-table
+         **/
+        forgetTableStyleById (idTable = 'b-table') {
+            const tableSelected = document.getElementById(idTable)
+            if (tableSelected != null) {
+                this.$nextTick(() => {           
+                    tableSelected.classList.forEach(element => {
+                        tableSelected.classList.remove(element)
+                    })
+                    tableSelected.classList.add('col-12')
+                })
+            }
+        }        
     }
 }

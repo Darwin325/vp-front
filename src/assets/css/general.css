@@ -2539,3 +2539,7 @@ li.page-item.pagination-prev-nav>a {
 	border: none;
 	color: #1719DA !important;
 }
+
+.form-control:disabled, .form-control[readonly] {
+    background-color: #e9ecef00;
+}

@@ -758,8 +758,13 @@ export default {
            commit('setLoading2', true)
            commit('setMessage', {})
            commit('setError', null)
-           await ApiPermisos.uploadImagesEmployees(images).then(({ success, result }) => {
-               commit('setMessage', { success, result })
+           await ApiPermisos.uploadImagesEmployees(images).then(({ error, success, result, message, error_code }) => {
+              if(error) {
+                const { detail } = error
+                commit('setError', detail)
+              } else {
+                commit('setMessage', { success, result, message, error_code })
+              }
            }).catch(({ response: { data: { message }} }) => {
                commit('setError', message)
            }).finally(() =>

@@ -195,32 +195,31 @@
 
 
       <!-- HEALTH TRACKER -->
+      <div v-if="roleCan(HTRoleList.OH_ANALYST._id, HTRoleList.OH_LEAD._id, HTRoleList.RESPONSIBLE_INFORMATION._id, HTRoleList.OCCUPATIONAL_DOCTOR._id) || is_role('business-partner')">
 
-      <div v-if="user.core_role_id > 16 && user.core_role_id < 21 || user.core_role_code == 'business-partner'">
-
-        <router-link v-if="user.core_role_id==17" to="/infoManagment" class="menu-button">
+        <router-link v-if="can(HTRoleList.OH_ANALYST._id.toString())" to="/infoManagment" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/edit.svg">
           <p class="mb-0 d-none d-lg-block">Gestión de la Info.</p>
         </router-link>
 
-        <router-link v-if="user.core_role_id==18" to="/uploadFiles" class="menu-button">
+        <router-link v-if="can(HTRoleList.OH_LEAD._id.toString())" to="/uploadFiles" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
           <p class="mb-0 d-none d-lg-block">Carga de archivos</p>
         </router-link>
 
-    <div v-if="user.core_role_id==18">
-        <div v-if="abrir">
+        <div v-if="can(HTRoleList.OH_LEAD._id.toString())">
+          <div v-if="abrir">
+            <router-link to="/uploadFiles" class="menu-button" v-if="user.core_role_id==18">
+              <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
+              <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Carga de archivos</p>
+            </router-link>
+          </div>
+          <div  v-else tooltip="Carga de archivos" flow="right">
           <router-link to="/uploadFiles" class="menu-button" v-if="user.core_role_id==18">
-             <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
-            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Carga de archivos</p>
-          </router-link>
+              <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
+            </router-link>
+          </div>
         </div>
-         <div  v-else tooltip="Carga de archivos" flow="right">
-         <router-link to="/uploadFiles" class="menu-button" v-if="user.core_role_id==18">
-             <img class="mb-2" width="50%" src="@/assets/images/icons/archive.svg">
-          </router-link>
-         </div>
-      </div>
 
 
         <router-link to="/employee" class="menu-button">
@@ -228,31 +227,31 @@
           <p class="mb-0 d-none d-lg-block">Conceptos médicos</p>
         </router-link>
 
-        <router-link v-if="user.core_role_id==17" to="/sve" class="menu-button">
+        <router-link v-if="can(HTRoleList.OH_ANALYST._id.toString())" to="/sve" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/notepad.svg">
           <p class="mb-0 d-none d-lg-block">SVE</p>
         </router-link>
 
-        <router-link v-if="user.core_role_id==18 || user.core_role_id == 2" to="/resumeAbs" class="menu-button">
+        <router-link v-if="roleCan(HTRoleList.OH_LEAD._id, 2)" to="/resumeAbs" class="menu-button">
           <img class="mb-2" width="50%" src="@/assets/images/icons/document.svg">
           <p class="mb-0 d-none d-lg-block">Informes</p>
         </router-link>
 
-       <!-- MENU ASIGNADO DE LA CARGA DE FOTOS Y TELEFONOS -->
+        <!-- MENU ASIGNADO DE LA CARGA DE FOTOS Y TELEFONOS -->
 
-      <div v-if="userData.responsible_upload_photos">
-        <router-link to="/uploadPhotos" class="menu-button">
-          <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/photo.svg">
-          <p class="mb-0 d-none d-lg-block">Carga de fotografías</p>
-        </router-link>
-      </div>
+        <div v-if="userData.responsible_upload_photos">
+          <router-link to="/uploadPhotos" class="menu-button">
+            <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/photo.svg">
+            <p class="mb-0 d-none d-lg-block">Carga de fotografías</p>
+          </router-link>
+        </div>
 
-      <div v-if="userData.responsible_upload_phones">
-        <router-link to="/uploadPhones" class="menu-button">
-          <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/phone.svg">
-          <p class="mb-0 d-none d-lg-block">Teléfono de contacto</p>
-        </router-link>
-      </div>
+        <div v-if="userData.responsible_upload_phones">
+          <router-link to="/uploadPhones" class="menu-button">
+            <img class="p-0 mx-auto mb-3" src="@/assets/images/icons/phone.svg">
+            <p class="mb-0 d-none d-lg-block">Teléfono de contacto</p>
+          </router-link>
+        </div>
 
         <div>
         <a class="menu-button" href="https://anheuserbuschinbev.sharepoint.com/sites/PeopleparaPeople" target="blanck">
@@ -294,7 +293,6 @@ export default {
   beforeMount() {
      if(localStorage.abrir) {
       this.abrir = localStorage.abrir;
-      console.log(this.abrir);
     }
     
     },
