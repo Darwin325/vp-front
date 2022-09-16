@@ -58,15 +58,7 @@
               @change="getPointsSalesbyZone"
             ></b-form-select>
             <b-form-select
-              v-if="selectedCA.id == 2"
-              class="mt-3"
-              v-model="selectedCH"
-              :options="optionsCH"
-              multiple
-              :select-size="4"
-            ></b-form-select>
-            <b-form-select
-              v-if="pointsSalesCheck"
+              v-if="selectedCA.id == 2 || selectedCA.id == 4"
               class="mt-3"
               v-model="selectedCH"
               :options="optionsCH"
@@ -78,7 +70,12 @@
               :options="optionsPS"
               @change="getChargesbyPointsSales"
             ></b-form-select>
-
+            <b-form-select
+              v-if="pointsSalesCheck"
+              class="mt-3"
+              v-model="selectedCH"
+              :options="optionsCH"
+            ></b-form-select>
             <b-form-select
               v-if="selectedCH.rol_id == 13"
               class="mt-3"
@@ -1226,7 +1223,7 @@ export default {
               }
             });
           }
-        } else if (this.charges[0]) {
+        } else if (this.charges[0] || this.pointsSales[0]) {
           (this.selectedCH = {
             name: "default",
             id: null,
