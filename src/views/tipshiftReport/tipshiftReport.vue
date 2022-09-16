@@ -551,7 +551,11 @@
           </div>
 
           <div class="row">
-            <div class="col-md-12 mt-3" style="display: flex">
+            <div
+              class="col-md-12 mt-3"
+              v-if="tienePdvAsignado"
+              style="display: flex"
+            >
               <button
                 :disabled="loadingConfirmar"
                 class="button-danger"
@@ -596,6 +600,15 @@
                 ></span>
               </button>
             </div>
+
+            <!-- 3 MODAL -- EXITOSO  -->
+            <InfoModal
+              :id="idModalInfo"
+              :title="titleModalInfo"
+              :content="contentModalInfo"
+              :status="statusClassModalInfo"
+              @entendido="$bvModal.hide(idModalInfo)"
+            />
 
             <b-modal id="modal-scoped" centered hide-footer>
               <div
@@ -674,6 +687,7 @@ import SelectRow from "@/components/datatables/SelectRow.vue";
 import SelectAll from "@/components/datatables/SelectAll.vue";
 import EditField from "@/components/datatables/EditField.vue";
 import EditFieldDelete from "@/components/datatables/EditFieldDelete.vue";
+import InfoModal from "@/components/core/modal/info-modal.vue";
 //import moment from 'moment';
 
 import { mapActions, mapState, mapGetters } from "vuex";
@@ -684,6 +698,7 @@ export default {
   components: {
     MainBarMenuV2,
     HeadingUser,
+    InfoModal,
   },
   data() {
     return {
@@ -700,6 +715,7 @@ export default {
         punto_venta: null,
         colaborador: null,
       },
+      tienePdvAsignado: true,
       // Autocomplete novedades
       buscarNovedad: "",
       buscarNovedadRotativo: "",
@@ -714,6 +730,10 @@ export default {
       keyAlert: false,
       nombreBodega: "",
 
+      idModalInfo: "idInfoModal",
+      titleModalInfo: "¡Error!",
+      contentModalInfo: "¡No tienes un punto de venta asignado!",
+      statusClassModalInfo: "danger",
       // Mensajes alert
       msgAlertColaborador: "",
 
@@ -1116,17 +1136,27 @@ export default {
       if (bvEvent) {
         if (bvEvent.componentId == "modal-scoped") {
           if (this.id == null) {
-            if (this.response.status == "success") {
+            if (!this.response.error) {
               this.$router.push({
                 path:
                   "/tipsreporthistory/" +
                   this.response.cierre.id +
                   "/" +
-                  this.response.cierre.date,
+                  this.response.cierre.date +
+                  "/" +
+                  this.response.cierre.pro_point_sale_id,
               });
             }
           } else {
-            this.$router.push({ path: "/tipsreporthistory" });
+            this.$router.push({
+              path:
+                "/tipsreporthistory/" +
+                this.response.cierre.id +
+                "/" +
+                this.response.cierre.date +
+                "/" +
+                this.response.cierre.pro_point_sale_id,
+            });
           }
         }
       }
@@ -1211,11 +1241,15 @@ export default {
         date: fecha,
       };
       this.actGetTipshift(datos)
-        .then(() => {
+        .then((datos) => {
           // calcular cantidad de novedades
           this.checkedNovedad = this.novedades.length > 0 ? true : false;
           this.descripcion =
             this.novedades.length > 0 ? this.novedades[0].description : "";
+          if (datos.error) {
+            this.tienePdvAsignado = false;
+            this.$bvModal.show(this.idModalInfo);
+          }
         })
         .catch((response) => {
           this.error.flag = true;
