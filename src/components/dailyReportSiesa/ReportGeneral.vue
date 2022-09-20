@@ -55,7 +55,7 @@
             :ref="modal_name"
             hide-footer
             centered
-            title="Atenci�n al mensaje:"
+            title="Atención al mensaje:"
             no-close-on-backdrop
             @hidden="hideModal(modal_name)">
           <div class="d-block text-center">
@@ -80,7 +80,6 @@ import {
   mapGetters
 } from "vuex"
 
-import exportFromJSON from "export-from-json"
 import XLSX from 'xlsx'
 export default {
   name: "ReportGeneral",
@@ -139,7 +138,7 @@ export default {
         await values[val](this.date)
         return this.processing = false
       }
-      this.message_of_modal = "�Por favor!, valida la informaci�n"
+      this.message_of_modal = "¡Por favor!, valida la información"
       this.showModal(this.modal_name)
     // data of date in noviembre 2021-11-18
       /*switch(val){
@@ -171,13 +170,17 @@ export default {
       const data = this.getExportList
       // Validation if content data
       if (data.length) {
-        await exportFromJSON({
-          data,
-          fileName: `${file_name} - ${this.date}`,
-          exportType: exportFromJSON.types.xls
-        })
+        const sheet = XLSX.utils.json_to_sheet(data)
+        const book = XLSX.utils.book_new()
+
+        XLSX.utils.book_append_sheet(book, sheet, `${file_name}`)
+        // Personalizar los encabezados
+        const headings = [ ['Nombre', 'Cédula', 'Sharp Id', 'Propina', 'Banco', 'Tipo de cuenta', 'Número de cuenta'] ]
+        XLSX.utils.sheet_add_aoa(sheet, headings)
+        XLSX.writeFile(book, `${file_name} - ${this.date}.xlsx`)
+
       } else {
-        this.message_of_modal = `�Lo sentimos!, no se encontraron datos para la fecha: ${this.date}`
+        this.message_of_modal = `¡Lo sentimos!, no se encontraron datos para la fecha: ${this.date}`
         this.showModal(this.modal_name)
       }
     },
@@ -189,9 +192,17 @@ export default {
       // Constructor of document
       const excel = XLSX.utils.book_new()
       // Open and writing data in sheet
-      XLSX.utils.book_append_sheet(excel, business_line, "linea_de_negocio")
-      XLSX.utils.book_append_sheet(excel, point_of_sale, "punto_de_venta")
-      XLSX.utils.book_append_sheet(excel, daily, "diario")
+      XLSX.utils.book_append_sheet(excel, business_line, `Linea de negocio - ${this.date}`)
+      XLSX.utils.book_append_sheet(excel, point_of_sale, `Punto de venta - ${this.date}`)
+      XLSX.utils.book_append_sheet(excel, daily, `Diario - ${this.date}`)
+
+      // Personalizar encabezados
+      const headings_point_of_sale = [ ['Línea de negocio', 'Código punto de venta', 'Punto de venta', 'Propina'] ]
+      XLSX.utils.sheet_add_aoa(point_of_sale, headings_point_of_sale)
+
+      const headings_daily = [ ['Línea de negocio', 'Código punto de venta', 'Punto de venta', 'Propina', 'Fecha'] ]
+      XLSX.utils.sheet_add_aoa(daily, headings_daily)
+
       // Write and download document
       XLSX.writeFile(excel, `${file_name} - ${this.date}.xlsx`)
     }
