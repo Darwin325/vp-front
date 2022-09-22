@@ -53,21 +53,15 @@
 
             <!-- Filtro -->
             <b-popover
+                id="popover"
                 target="popover-reactive-1"
                 triggers="click"
                 :show.sync="popoverShow"
                 placement="auto"
                 container="filterContainer"
-                class="p-3 popFilter"
+                class="p-3"
                 ref="popover"
                 >
-                <template #title>
-                    <b-button @click="cleanDataFilter" class="close" aria-label="Close">
-                    <span class="d-inline-block" aria-hidden="true">&times;</span>
-                    </b-button>
-                    Filtro de Busqueda
-                </template>
-
                 <b-col 
                     cols="12" 
                     v-if="loading2">
@@ -75,35 +69,80 @@
                 </b-col>
 
                 <div v-else>
-                    <p class="my-1 separate" style="font-size:14px">Fecha</p>
-                        <div class="d-flex justify-content-between mt-2">
-                        <div>
-                            <p class="my-1">Desde</p>
-                            <b-form-datepicker 
-                            :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                            v-model="filterFrom"  
-                            locale="es-CO"></b-form-datepicker>
+                    <p class="my-1 separate pb-2">
+                        <strong>Fecha de ausentismos</strong>
+                    </p>
+
+                        <div class="row d-flex justify-content-between mt-2">
+                            <div class="col-12 col-sm-6">
+                                <p class="my-1">Fecha inicio</p>
+                                <b-form-datepicker 
+                                    :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                                    size="lg"
+                                    v-model="filterFrom"
+                                    placeholder="Fecha inicio" 
+                                    locale="es-CO"></b-form-datepicker>
                             </div>
                         <!-- Selecciona fecha final -->
-                        <div>
-                            <p class="my-1">Hasta</p>
-                            <b-form-datepicker 
-                            :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                            :min="filterFrom" 
-                            v-model="filterTo" 
-                            locale="es-CO"></b-form-datepicker>
-                        </div>
+                            <div class="col-12 col-sm-6">
+                                <p class="my-1">Fecha fin</p>
+                                <b-form-datepicker 
+                                    :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                                    :min="filterFrom" 
+                                    size="lg"
+                                    v-model="filterTo"
+                                    placeholder="Fecha fin"
+                                    locale="es-CO"></b-form-datepicker>
+                            </div>
                         </div>
                         <hr>
-                    <p class="my-3 separate" style="font-size:14px">Detalle del ausentismo</p>
 
-                        <multiselect v-model="selectedAbsFilter" selectLabel="Seleccionar" deselectLabel="Eliminar" placeholder="Tipo de Ausentismo" label="name" track-by="item" :options="optionsAbsFilter" :multiple="true" :taggable="true" @tag="addTag"></multiselect>
+                    <p class="my-3 separate pb-4"> 
+                        <strong>Detalle del ausentismo</strong> 
+                    </p>
 
-                        <b-form-select class="mt-3" v-model="selectedDiagFilter" :options="optionsDiagFilter"></b-form-select> 
-                        <div class="my-4 d-flex justify-content-around">
-                            <b-button @click="cleanDataFilter" size="sm" class="p-2 delete">Borrar Filtros</b-button>
-                            <b-button @click="setFilter" size="sm" class="p-2 btn-success">Aplicar Filtros</b-button>
-                        </div>
+                    <multiselect
+                        v-model="selectedAbsFilter" 
+                        class="mb-3"
+                        selectLabel="Seleccionar" 
+                        deselectLabel="Eliminar" 
+                        placeholder="Tipo de Ausentismo" 
+                        label="name" 
+                        track-by="item"
+                        :options="optionsAbsFilter" 
+                        :multiple="true" 
+                        :taggable="true" 
+                        @tag="addTag"></multiselect>
+
+                    <b-form-select 
+                        class="mt-3 mb-3" 
+                        v-model="selectedDiagFilter" 
+                        :options="optionsDiagFilter"></b-form-select> 
+
+                    <div class="my-4 d-flex justify-content-around">
+                        <button 
+                            @click="cleanDataFilter" 
+                            class="p-2 button-v2 outline-danger text-left">
+                                <strong>
+                                    Borrar Filtros
+                                </strong>
+                                <img 
+                                    class="centerImg1 ml-2" 
+                                    src="@/assets/images/icons/ht_icon_draft.svg" 
+                                    width="20px">
+                            </button>
+                        <button 
+                            @click="setFilter"
+                            class="p-2 button-v2 primary text-left">
+                                <strong>
+                                Aplicar Filtros
+                                </strong>
+                                <img 
+                                    class="centerImg1 ml-2" 
+                                    src="@/assets/images/icons/ht_icon_check.svg" 
+                                    width="20px">
+                            </button>
+                    </div>
                 </div>
             </b-popover>
 
@@ -1166,7 +1205,7 @@ export default {
                     dx:x.diagnosis,
                     origin: 'Este dado aun no llega',
                     view: `<span style="cursor: pointer;"><img class="centerImg1 mr-1" src="${require('@/assets/images/icons/eye-line.png')}" width="20px"/> </span>`,
-                    certificate: `<span class="status" style="background-color:${status.backgroundColor}; color:${status.color}"><img class="centerImg1 mr-1"  src="${require('@/assets/images/icons/' + status.icon)}" width="20px">${status.text}</span>`
+                    certificate: `<span class="d-inline-flex" style="background-color:${status.backgroundColor}; color:${status.color}"><img class="centerImg1 mr-1"  src="${require('@/assets/images/icons/' + status.icon)}" width="20px">${status.text}</span>`
                 })
            })
             this.chartLabels= [
@@ -1512,74 +1551,93 @@ export default {
 </script>
 
 <style lang="scss">
+
+#popover {
+    font-family: 'Ubuntu';
+    font-style: normal;
+    font-size: 16px;
+    border: 0;
+    height: auto;
+    word-wrap: break-word;
+    p {
+        font-size: 12px;
+    }
+}
 .b-popover {
     border-radius: 10px;
-
-    #loader2 {
-            margin: 20px auto;
-            z-index: 1;
-            width: 100px;
-            height: 100px;
-            border: 15px solid #f3f3f3;
-            border-radius: 50%;
-            border-top: 15px solid #8f8f8f;
-            -webkit-animation: spin 2s linear infinite;
-            animation: spin 2s linear infinite;
-    }
+    border: 0;
+    font-family: 'Ubuntu';
+    font-style: normal;
+    font-size: 16px;
 
     p.separate{
-    color: #1C6776;
-    font-family: Open Sans;
-    font-size: 14px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 19px;
-    letter-spacing: 0em;
+        color: #0075FF; 
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 16px;
+        letter-spacing: 0em;
     }
     .popover-header{
         border-radius: 10px;
     }
     .popover-body{
         .b-form-datepicker{
-        padding: 3px;
-        border-radius: 5px;
-        border: #d8d8d8 1px solid !important;
+            padding: 3px;
+            border: #d8d8d8 1px solid !important;
         }
-        select.custom-select, input{
-        padding: 5px;
-        height: 40px;
-        border-radius: 5px;
+        select, input{
+            padding: 5px;
+            height: 40px;
+            border-radius: 8px;
         }
-    }
-    .btn-success{
-        padding: 5px;
-        color: white;
-        background-color: #269887;
-        border-color: #269887;
-        font-size: 13px;
-        border-radius: 15px;
-    }
-    .btn-success:hover{
-        background-color: #27a391;
-        border: none;
-    }
-    .delete{
-        padding: 5px;
-        background-color: white;
-        border: 1px solid white;
-        color: #DA1414;
-        font-size: 13px;
-        border-radius: 15px;
-    }
-    .delete:hover{
-        background-color: white;
-        border: 1px solid #DA1414;
-        color: #DA1414;
-        transition: 0.5;
     }
 }
 
+.btn .b-icon.bi, .nav-link .b-icon.bi, .dropdown-toggle .b-icon.bi, .dropdown-item .b-icon.bi, .input-group-text .b-icon.bi {
+    color: var(--main-primary-color);
+    font-size: 130%;
+}
+
+.popover-body {
+    width: 348px;
+    height: auto;
+    word-wrap: break-word;
+
+    /* Neutral / White */
+    background: #FFFFFF;
+
+    /* Neutral / Gray blue light */
+    border: 1px solid #F5F5F5;
+
+    /* Mid */
+    box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+    border-radius: 8px;
+}
+
+.multiselect__option--highlight {
+    background: var(--main-primary-color);
+}
+
+.multiselect__option--highlight::after {
+    background: var(--main-primary-color);
+}
+
+.multiselect__tag {
+    background: var(--main-primary-color);
+}
+
+.multiselect__tag-icon::after {
+    background: var(--main-primary-color);
+}
+
+.multiselect__tag-icon:hover {
+    background: var(--main-primary-color);
+}
+
+
+
 #absenteeism{
+
     .cardEstadistics {
         border: 1.0263px solid #F5F5F5;
         border-radius: 25px;
@@ -1682,11 +1740,10 @@ export default {
     }
     .theading{
         padding: 10px 10px;
-        background-color: #EEF2FA;
         text-align: left;
     }
-    tbody tr td{
-        padding: 10px 10px;
+    tbody tr td {
+        padding: 10px 2px;
     }
 }
 .modal-abs, #modal-edit-abs, #modal-history-abs {

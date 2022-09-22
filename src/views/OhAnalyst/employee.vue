@@ -211,6 +211,9 @@ export default {
 
 <style lang="scss">
 #employee {
+    tbody tr td {
+        padding: 10px 2px;
+    }
     .choose{
         color:#454545;
         font-family: Open Sans;

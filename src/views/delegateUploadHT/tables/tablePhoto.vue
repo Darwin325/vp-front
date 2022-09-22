@@ -153,82 +153,6 @@
                             </b-col> 
                         </b-row>
                     </b-container>
-                  
-                    <!--<div class="d-flex flex-wrap">
-                        <b-col class="12" style="background-color: red;"> uno</b-col>
-                        <div class="col-xl-5 col-sm-10 my-3">
-                            <h3 class="text-formatting-v2">
-                                <strong>Buscar</strong> 
-                            </h3>
-                            <hr>
-                            <input 
-                                v-model="filter" 
-                                @keydown="startTipyng()" 
-                                @keyup="finishTipyng()" 
-                                type="text" 
-                                class="form-control my-3 input-vp2 " 
-                                placeholder="Busqueda por nombre o ID">
-                        </div>
-                        <div class="col-xl-5 col-sm-10">
-                            <h3 class="text-formatting-v2">
-                                <strong>Estado</strong> 
-                            </h3>
-                            <hr>
-                            <div class="d-flex flex-wrap">
-                                <div class="m-3 d-flex align-items-center">
-                                    <input 
-                                        v-model="filterSelected" 
-                                        type="radio" 
-                                        v-on:change="filterStatus()" 
-                                        id="approved" 
-                                        name="approved" 
-                                        value="approved"
-                                        class="mr-2">
-                                    <label for="approved"> 
-                                        <span 
-                                            class="status mt-4 p-1" 
-                                            style="background-color:#EDF9F0; color: #00761A; border-radius: 8px;">
-                                            <img 
-                                                class="centerImg1 mr-3"  
-                                                src="@/assets/images/icons/check.svg" 
-                                                width="20px">Cargado
-                                        </span>    
-                                    </label>
-                                </div>
-                                <div class="m-3 d-flex align-items-center">
-                                    <input 
-                                        v-model="filterSelected" 
-                                        type="radio" 
-                                        v-on:change="filterStatus()" 
-                                        id="pending" 
-                                        name="pending" 
-                                        value="pending"
-                                        class="mr-2">
-                                    <label for="pending"> 
-                                        <span 
-                                            class="status mt-4 p-1" 
-                                            style="background-color:#FFF4EC; color: #E66401; border-radius: 8px;">
-                                            <img 
-                                                class="centerImg1 mr-3"
-                                                src="@/assets/images/icons/orange-clock.svg" 
-                                                width="20px">Pendiente
-                                        </span>   
-                                    </label>
-                                </div>
-                                <div class="m-3 d-flex align-items-center">
-                                    <input 
-                                        v-model="filterSelected" 
-                                        type="radio" 
-                                        v-on:change="filterStatus()" 
-                                        id="pending" 
-                                        name="pending"
-                                        value=""
-                                        class="mr-2">
-                                        <p class="m-0">Todos</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div> -->
                 </b-collapse>
             </b-col>
             <!-- end -->
@@ -242,6 +166,7 @@
                     :items="dataTable.rows"
                     head-variant="light">
                         <template #cell(name)="row">
+                            <td class="pl-2">
                                 {{row.item.name.name}}<br>
                                 <span class="status p-1 d-flex">
                                     <img 
@@ -252,6 +177,7 @@
                                         {{ row.item.name.cc }}
                                     </strong> 
                                 </span>
+                            </td>
                         </template>
                         <template #cell(state)="row" >
                                 <span 

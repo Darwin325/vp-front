@@ -18,6 +18,14 @@
 .principal-color-v2 {
     color: var(--main-primary-color);
 }
+ 
+.a-v2 {
+    opacity: 0.9;
+    color: var(--main-primary-color);
+    :hover {
+        opacity: 1
+    }
+}
 
 .pointer {
     cursor: pointer;
@@ -49,8 +57,16 @@
         color: var(--main-primary-color);
         border-color: var(--main-outline-primary-color);
         border: 1px solid var(--main-primary-color);
-        background-color: transparent;
-        border-radius: 4px;
+        background-color: transparent !important;
+        :hover {
+            opacity: 1
+        }
+    }
+
+    &.outline-danger {
+        color: var(--main-danger-color);
+        border: 1px solid var(--main-danger-color);
+        background-color: transparent !important;
         :hover {
             opacity: 1
         }
@@ -62,7 +78,13 @@
         color: var(--main-primary-color);
         background-color: transparent;
     }
+    
+}
 
+.button-v2:disabled, button[disabled]{
+    border: 1px solid #ECEFF1;
+    background-color: #ECEFF1;
+    color: #B0BEC5;
 }
 
 .button-v2:hover {
@@ -272,6 +294,9 @@
     &.primary-v2 {
         border: 1px solid #0075FF;
     }
+    &.success-v2 {
+        border: 1px solid #28a745;
+    }
 }
 
 .uploader {
@@ -349,6 +374,20 @@
     outline: none !important;
     border: 2px solid var(--main-primary-color);
     box-shadow: 0 0 5px #719ECE;
+}
+
+.input-v2 {
+    height: 44px;
+    /* content/00 */
+    background: #FFFFFF;
+    /* content/03 */
+    border: 1px solid #B0BEC5;
+    border-radius: 8px;
+    :focus {
+        outline: none !important;
+        border: 2px solid var(--main-primary-color);
+        box-shadow: 0 0 5px #719ECE;
+    }
 }
 
 

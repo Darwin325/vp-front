@@ -307,7 +307,6 @@ export default {
     ...mapActions("modCore", ["actUserLocalStorage"]),
     open_menu() {
       this.abrir = !this.abrir;
-      console.log(this.abrir + ' en open_menu');
       localStorage.abrir = this.abrir;
     },
     

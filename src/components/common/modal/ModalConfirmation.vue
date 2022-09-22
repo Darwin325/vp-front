@@ -19,12 +19,26 @@
                     class="mx-auto d-flex flex-column align-items-center">
                     <slot name="body">
                     </slot>
-                    <button 
-                        class="button-v2 primary" 
-                        @click.prevent="$emit('click:accepted')">
-                        <slot name="buttonText">sa
-                        </slot>
-                    </button>
+                    <!-- botones -->
+                    <div 
+                        :class="includeButtonCancel ? 'd-flex col-12 col-sm-8 justify-content-between m-3' : 'm-3' ">
+                        <button 
+                            class="button-v2 primary" 
+                            :disabled="disableAcceptedButton"
+                            @click.prevent="$emit('click:accepted')">
+                            <slot name="buttonText">
+                            </slot>
+                        </button>
+                        <button
+                            v-if="includeButtonCancel"
+                            class="button-v2 outline-primary " 
+                            @click.prevent="$bvModal.hide(modalId)">
+                            <slot name="buttonCancel">
+                              <strong>Cancelar</strong>
+                            </slot>
+                        </button>
+                    </div>
+                    <!-- end -->
                 </b-col>
             </b-row>
       </b-modal>
@@ -37,7 +51,9 @@ export default {
     props: {
         includeLoader: Boolean,
         processing: Boolean,
-        modalId: String
+        modalId: String,
+        includeButtonCancel: Boolean,
+        disableAcceptedButton: Boolean
     }
 }
 </script>

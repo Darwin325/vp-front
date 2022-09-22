@@ -60,7 +60,7 @@
                         <br>
                         <span id="photos-btn" class="button-v2 primary text-formatting-v2"> 
                           <strong>
-                            Subir fotografía
+                            Subir archivo
                           </strong>
                         </span>
                       </div>
@@ -79,7 +79,6 @@
                 </b-col>
                 <!-- end -->
               </b-row>
-
             </b-col>
             <b-col cols="12" class="my-5">
               <b-col> 
@@ -219,22 +218,6 @@ export default {
       ]),
     itemsNavBar () {
       return [
-        {
-          name: 'Ausentismos',
-          path: 'nav-'
-        },
-        {
-          name: 'Históricos Laborales',
-          path: 'nav-'
-        },
-        {
-          name: 'Examen Médico Periódico',
-          path: 'nav-'
-        },
-        {
-          name: 'Factores de salud',
-          path: 'nav-'
-        },
         {
           name: 'Empleados',
           path: 'nav-empleados'

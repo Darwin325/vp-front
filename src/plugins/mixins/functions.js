@@ -217,7 +217,7 @@ module.exports = {
         /**
          * Aplicar estilos a x elemento 
         */
-         applyStyles (element, keys = {}) {
+        applyStyles (element, keys = {}) {
             Object.entries(keys).forEach(entry  => {
                 const [ key, value ] = entry 
                 element[key] = value
@@ -236,6 +236,15 @@ module.exports = {
                     tableSelected.classList.add('col-12')
                 })
             }
-        }        
+        },
+        /**
+         *  Mapea texto | primera en mayuscula y el resto a minuscula
+         */
+        mapperText (text = 'palabra que quiere mappear') {
+            const array = text.split(' ')
+            return array.map((palabra) => { 
+                return palabra[0].toUpperCase().concat(palabra.slice(1).toLowerCase())
+            }).join(' ')
+        }
     }
 }
