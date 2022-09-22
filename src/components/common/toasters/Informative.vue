@@ -9,7 +9,7 @@
       <a v-if="containsLink"
          class="font-weight-bold"
          style="color: black; cursor: pointer;"
-         @click.prevent="$router.push(linkPath)">
+         @click.prevent="clicked">
         <u>Haz click acá para gestionar</u>
       </a>
     </small>
@@ -69,6 +69,12 @@ export default {
           border_color: '#ffffff'
         }
       }
+    }
+  },
+  methods: {
+    clicked() {
+      this.$emit('submit:click')
+      this.$router.push(this.linkPath)
     }
   }
 }
