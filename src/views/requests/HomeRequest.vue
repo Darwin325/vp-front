@@ -638,8 +638,8 @@ export default {
     this.valid_exist_ticket()
     //this.actGetAvailability().then(() =>{
     await this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{
-        let date = new Date();
-        if(date.getDay() === 6 || date.getDay() === 0 || response.message === true){
+        // let date = new Date();
+        if(/* date.getDay() === 6 || date.getDay() === 0 ||*/ response.message === true){
           this.dayBusiness=false;
         }
         
