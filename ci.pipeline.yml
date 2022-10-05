@@ -34,6 +34,7 @@ resources:
     - repository: appsectemplates
       type: git
       name: DevSecOps/DevSecOps
+      endpoint: CrossOrg-DevSecOps
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -135,6 +136,7 @@ stages:
                 scanGitleaks: true
                 ScanFolder: './$(Build.Repository.Name)'
                 FailOnSecrets: false
+                Scanmode: 'changes'
                 #Snyk Scan ERROR in pipeline
                 scanSnyk: false
                 SkServiceConnection: "SnykServer"
@@ -144,7 +146,7 @@ stages:
                 scanCheckmarx: true
                 CxServiceConnection: "CheckmarxServer"
                 CxPreset: "ASA_SDLC_Ready"
-                CxEnableSyncScan: true
+                CxEnableSyncScan: false
                 CxEnableThreshold: true
                 CxThresholdHigh: 15
                 CxThresholdMedium: 20
