@@ -1,0 +1,37 @@
+button {
+  height: var(--height);
+  border-radius: var(--rounded);
+  background: var(--bg-color);
+  text-align: center;
+  color: var(--color-text);
+  font-weight: var(--font-weight);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  padding: var(--padding-button);
+  display: flex;
+  align-items: center;
+  flex-direction: var(--flex-direction);
+  min-width: var(--min-width);
+  justify-content: center;
+  border: var(--border);
+}
+button:hover {
+  background: var(--bg-color-hover);
+}
+button:active {
+  background: var(--bg-color-pressed);
+  color: var(--color-text-pressed);
+}
+button[disabled] {
+  background: var(--bg-color-disabled);
+  color: var(--color-text-disabled);
+  border: var(--border-disabled);
+}
+svg {
+  margin-left: var(--margin-left);
+  margin-right: var(--margin-right);
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
