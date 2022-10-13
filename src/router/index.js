@@ -259,9 +259,9 @@ const routes = [
    * Demands
    */
   {
-    path: '/solicitudes',
+    path: '/solicitudes/:type?',
     name: 'AllDemands',
-    component: AllDemands
+    component: AllDemands,
   },
   /**
    * Dashboard
@@ -448,7 +448,7 @@ const routes = [
    *
    *
    */
-  {
+/*  {
     path: '/homeProcesses',
     name: 'homeProcesses',
     component: HomeProcesses
@@ -467,12 +467,7 @@ const routes = [
     path: '/processDashboard',
     name: 'ProcessDashboard',
     component: ProcessDashboard
-  },
-  {
-    path: '/allProcess',
-    name: 'allProcess',
-    component: AllProcess
-  },
+  },*/
 
   /**
    * Test

@@ -4,15 +4,15 @@ import config from "./config";
 
 //CALLBACKS
 const callback = {
-  success: (response) => {
+  success: response => {
     return response.data;
-  },
-  errorConn: (error) => {
-    return error;
-  },
+  }
+  /*errorConn: (error) => {
+        return false;
+    }*/
 };
 
-Axios.interceptors.response.use((resp) => {
+Axios.interceptors.response.use(resp => {
   let v = resp.headers["vers"] || "default";
   if (v !== localStorage.getItem("vers") && resp.config.method == "get") {
     localStorage.setItem("vers", v);
@@ -61,5 +61,5 @@ export default {
       config.axiosConf(token)
     );
     return request.then(callback.success).catch(callback.errorConn);
-  },
+  }
 };
