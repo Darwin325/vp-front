@@ -50,7 +50,44 @@
                   </b-row>
                   <b-row class="mb-4 p-0">
                     <b-col class="mb-0 p-0">
+<div class="content-toggle">
+                <div class="toggle-search">
+
+          <button
+                        type="button"
+                        name="btnSemAct"
+                        class="btn_optionlogin"
+                        @click="activeBtnSA"
+                        :class="{ bn_active: activeBtn === 'Semana actual' }"
+                      >
+
+                      <span class="cta ml-0" > Semana selec.</span>  
+                     
+               </button>         
+  
                       <button
+                        type="button"
+                        name="btnmesactual"
+                        class="btn_optionlogin"
+                        @click="activeBtnMA" 
+                        :class="{ bn_active: activeBtn === 'Mes actual' }"
+                      >
+                        <span class="cta" >  Mes de {{this.mes_abr}}</span>  
+                      </button>
+  
+                      <button
+                        type="button"
+                        name="btnyearactual"
+                        class="btn_optionlogin"
+                        @click="activeBtnYA" 
+                        :class="{ bn_active: activeBtn === 'Year actual' }"
+                      >
+                        <span class="cta" >  Año {{this.year}}</span>  
+                      </button>
+        </div>
+          </div>
+
+                      <!--button
                         width="132px"
                         name="btnSemAct"
                         class="ml-0 p-3 bn_fecha"
@@ -76,7 +113,7 @@
                         :class="{ bn_active: activeBtn === 'Year actual' }"
                       >
                         Año {{this.year}}
-                      </button>
+                      </button-->
                     </b-col>
                   </b-row>
                   <b-row
@@ -100,7 +137,7 @@
                           <b-progress
                             :value="setdatas[i-1].percentage"
                             :max="max"
-                            variant="success"
+                            variant="primary"
                           ></b-progress
                         ></b-col>
                         <b-col class="md-2 ml-0 pr-4 text-right" 
@@ -111,11 +148,12 @@
                   </b-row>
                   
                   <b-row
-                    class="mb-0 p-0 spinner-border"
+                    class="mb-0 p-0 "
                     v-else-if="loading"   role="status"
                   >
-                    <b-col class="md-12 ml-5 p-0"> 
-                      <span class="sr-only">Loading...</span>
+                    <b-col class=" p-0"> 
+                       <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+                <span class="sr-only">Loading...</span>
                     </b-col>
                 </b-row>
 
@@ -212,23 +250,20 @@
                   "
                 >
                   <b-col md="0" class="p-3"
-                    ><img
-                      style="
-                        position: static;
-                        background: #edf9f0;
-                        border-radius: 20px;
-                      "
-                      src="../../assets/images/icons/attach_money_24px.png"
-                  /></b-col>
+                    >    <img
+                style="margin: auto"
+                src="../../assets/images/icons/icon-money.svg"
+              /> </b-col>
                   <b-col class="p-3"
                     ><label
                       style="
-                        font-family: Open Sans;
                         font-size: 16px;
                         font-weight: bold;
                       "
                       >Reporte de propinas de {{this.mes}}</label
-                    ></b-col
+                    >
+                   
+                    </b-col
                   >
                 </b-row>
 
@@ -241,13 +276,17 @@
                 >
                   <b-col md="9" class="ml-md-auto p-3"
                     ><label class="info_ava_pro"
-                      >Tienes {{this.days_worked}} 
-                        días reportados y tu consolidado es: </label
+                      >Tienes <b>{{this.days_worked}} 
+                        días</b> reportados y tu consolidado es: </label
                     ></b-col
                   >
                   <b-col md="3" class="ml-md-auto p-3 text-right">
-                    <label v-if="!loading" class="info-card__text ">$ {{this.close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label>
-                    <label v-else-if="loading"  role="status" class="spinner-border "></label>
+                      
+                    <label v-if="!loading" class="Cta" style="color: #5d5fef">
+                    
+                    $ {{this.close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label>
+                    <label v-else-if="loading"  role="status" >   <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+            </label>
                     </b-col
                   >
                 </b-row>
@@ -278,7 +317,7 @@
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
                       class="img_dia_ausente"
-                      src="../../assets/images/tipsemployee/dia_ausente.jpg"
+                      src="../../assets/images/tipsemployee/dia_ausente.svg"
                   /></b-col>
                 </b-row>
                 <b-row class="mb-7">
@@ -297,7 +336,7 @@
                   <b-col class="mx-auto p-3" style="text-align: center"
                     ><img
                       class="img_dia_ausente"
-                      src="../../assets/images/tipsemployee/dia_sin_reporte.jpg"
+                      src="../../assets/images/tipsemployee/dia_sin_reporte.svg"
                   /></b-col>
                 </b-row>
                 <b-row class="mb-7">
@@ -394,7 +433,7 @@
                       ></b-col
                     >
                     <b-col md="2" class="ml-md-auto p-3 text-right"
-                      ><label class="info-card__text">${{this.setdataTurns.propina_diaria_pdv.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
+                      ><label class="Cta" style="color: #5d5fef">${{this.setdataTurns.propina_diaria_pdv.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
                     >
                   </b-row>
 
@@ -431,8 +470,9 @@
                 </b-container>
               </b-container>
               
-              <b-container class="mb-0 p-0 spinner-border" 
-                      v-else-if="loading"  role="status"></b-container>
+              <b-container class="mb-0 p-0 " 
+                      v-else-if="loading"  role="status">    <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
+            </b-container>
               <b-container
                 fluid
                 class="text-left shadow mb-3"
@@ -814,12 +854,12 @@ export default {
         {
 
           highlight: {
-            color: "teal",
+            color: "gray",
             fillMode: "solid",
           },
           dates: this.fecha_calendario,
         },
-        { dot: "teal", dates: new Date() },
+        { dot: "gray", dates: new Date() },
       ];
     });
   },
@@ -948,12 +988,12 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
         this.attributes = [
           {
             highlight: {
-              color: "teal",
+              color: "gray",
               fillMode: "solid",
             },
             dates: this.fecha_calendario,
           },
-          { dot: "teal", dates: this.fecha.replace("-", "/") },
+          { dot: "gray", dates: this.fecha.replace("-", "/") },
         ];
         //}
       });
@@ -1098,7 +1138,106 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
+
+
+ .content-toggle{
+      /* _tab variants / horizontal */
+
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+
+border:none;
+box-sizing: border-box;
+
+
+position: static;
+width: 376px;
+height: 56px;
+left: 28px;
+top: 228px;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 30px 0px;
+
+
+.Novedades{
+/* Auto layout */
+
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 2px;
+
+position: static;
+width: 16px;
+height: 16px;
+left: 128px;
+top: 12px;
+
+/* highlight/info/medium */
+
+background: #0075FF;
+border-radius: 100px;
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 10px;
+line-height: 11px;
+/* identical to box height */
+
+display: flex;
+align-items: center;
+text-align: center;
+color: #FFFFFF;
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 0px 8px;
+}    
+.toggle-search{
+        /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 8px;
+
+position: static;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* CTA/00 */
+
+background: #ECECFF;
+/* CTA/01 */
+
+border: 1px solid #C9CAFF;
+box-sizing: border-box;
+border-radius: 48px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px 0px;
+    }
+    }
 .btn-reporte {
   color: white;
   background-color: transparent;
@@ -1349,7 +1488,8 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
 }
 
 .info-card {
-  background-color: #edf9f0;
+  //background-color: #edf9f0;
+  background: #ECECFF;
   //border-radius: 8px;
 }
 
@@ -1396,12 +1536,12 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
 .bn_fecha:visited,
 .bn_fecha:link,
 .bn_fecha:focus,
-.bn_active {
+/*.bn_active {
   background-color: rgba(38, 152, 135, 0.14) !important;
   border-radius: 100px;
   border: 2px solid #269887;
   color: #269887;
-}
+}*/
 .img_dia_ausente {
   margin-left: auto;
   margin-right: auto;

@@ -1,7 +1,7 @@
 <template>
   <div id="training" class="row">
     <div class="col-12 m-0 p-0">
-      <b-button
+      <!--b-button
         v-b-toggle.filtro
         class="buttonColapse d-flex align-items-center float-right"
       >
@@ -21,9 +21,24 @@
             width="15px"
           />
         </div>
-      </b-button>
+      </b-button-->
+                           <button class="button-secundary" style="margin-left: auto;
+margin-bottom: 10px;
+position: realtive;
+width: 121px;
+height: 40px;
+border-radius: 100px;" v-b-toggle.filtro variant="light">
+                  <span class="when-opened">                            
+                   Filtros
+                    <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+                  </span>
+                  <span class="when-closed">
+                    Filtros 
+                    <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+                  </span>
+                </button>
     </div>
-    <b-collapse id="filtro" class="col-12 mt-4 py-5 filter">
+    <!--b-collapse id="filtro" class="col-12 mt-4 py-5 filter">
       <div class="row">
         <div class="col-md-9">
           <div class="col-md-9 col-sm-10 my-3">
@@ -174,40 +189,254 @@
           </b-button>
         </div>
       </div>
-    </b-collapse>
+    </b-collapse-->
+
+
+ <b-collapse id="filtro" class="col-12 mt-2 py-2 filtros ">
+
+
+ <div class="row">
+                  <div class="col-md-5 ml-8 " style="margin-left: 16px;">
+
+                    <span class="cta" style="color: #5D5FEF;">Estado de novedad</span>
+                    <div class="linea">
+                      </div>
+                 
+
+                 
+                       <div class="d-flex flex-wrap">
+                                                  <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="approved" name="approved" value="approved">
+                                <label for="approved"> 
+                                    <span class="status mt-4" style="background-color:#EDF9F0">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Aprobado
+                                    </span>    
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="rejected" name="rejected" value="rejected">
+                                <label for="rejected"> 
+                                    <span class="status my-2" style="background-color:#FEEFEF">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/deny-red.svg" width="20px">Rechazado
+                                    </span>    
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="pending" name="pending" value="pending">
+                                <label for="pending"> 
+                                    <span class="status" style="background-color:#FFF4EC">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                                    </span>   
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="cancelled" name="cancelled" value="cancelled">
+                                <label for="cancelled"> 
+                                    <span class="status" style="background-color:#F5F5F5">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/close_gray.svg" width="20px">Cancelado
+                                    </span> 
+                                </label>
+                            </div>
+                            <div class="mt-3 ml-3 mr-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="training2" name="training2" value="training">
+                                <label for="training2"> 
+                                    <span class="status" style="background-color:#FEFFC8">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/weight.svg" width="20px">Entrenando
+                                    </span> 
+                                </label>
+                            </div>
+                            <div class="mt-3 ml-0">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="ending" name="ending" value="ending">
+                                <label for="ending"> 
+                                    <span class="status" style="background-color:#F7E7FF">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/timelapse.svg" width="20px">Finalizando
+                                    </span>
+                                </label>
+                            </div>
+
+                        </div>
+                                
+                         
+                            <!--div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="rejected" name="rejected" value="rejected">
+                                <label for="rejected"> 
+                                    <span class="status my-2" style="background-color:#FEEFEF">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/deny-red.svg" width="20px">Rechazado
+                                    </span>    
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="pending" name="pending" value="pending">
+                                <label for="pending"> 
+                                    <span class="status" style="background-color:#FFF4EC">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                                    </span>   
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="cancelled" name="cancelled" value="cancelled">
+                                <label for="cancelled"> 
+                                    <span class="status" style="background-color:#F5F5F5">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/close_gray.svg" width="20px">Cancelado
+                                    </span> 
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="training" name="training" value="training">
+                                <label for="training"> 
+                                    <span class="status" style="background-color:#FEFFC8">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/weight.svg" width="20px">Entrenando
+                                    </span> 
+                                </label>
+                            </div>
+                            <div class="m-3">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="ending" name="ending" value="ending">
+                                <label for="ending"> 
+                                    <span class="status" style="background-color:#F7E7FF">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/timelapse.svg" width="20px">Finalizando
+                                    </span>
+                                </label>
+                            </div-->
+
+              
+              
+                  </div>
+
+
+
+                  <div class="col-md-4 ml-8">
+                     
+                    <span class="cta" style="color: #5D5FEF;">Punto de venta</span>
+                   <div class="linea">
+                    
+                  </div>
+                     <div class="col-md-5">
+
+                   
+                    <div class="buscar-empleado mt-4 mb-4">
+                      <div class=" input-group-prepend">
+                        <span class="icon ">
+                          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8.1665 0.666656C12.3065 0.666656 15.6665 4.02666 15.6665 8.16666C15.6665 12.3067 12.3065 15.6667 8.1665 15.6667C4.0265 15.6667 0.666504 12.3067 0.666504 8.16666C0.666504 4.02666 4.0265 0.666656 8.1665 0.666656ZM8.1665 14C11.389 14 13.9998 11.3892 13.9998 8.16666C13.9998 4.94332 11.389 2.33332 8.1665 2.33332C4.94317 2.33332 2.33317 4.94332 2.33317 8.16666C2.33317 11.3892 4.94317 14 8.1665 14ZM15.2373 14.0592L17.0051 15.8263C17.3308 16.1519 17.3309 16.6798 17.0053 17.0054C16.6797 17.331 16.1517 17.331 15.8262 17.0053L14.059 15.2375L15.2373 14.0592Z" fill="#546E7A"/>
+                          </svg>
+                        </span>
+                      </div>
+                      <input 
+                        type="search" 
+                        placeholder="Buscar punto de venta" 
+                        aria-label="Buscar punto de venta" 
+                        autocomplete="off" 
+                        class="form-control body_regular "
+                        
+                        style="border:0px"
+                        v-model="filter"
+                        @keydown="startTipyng()" 
+                        @keyup="finishTipyng()" 
+                      >
+                    </div>
+                  
+
+                  
+                   
+                  </div>
+                  </div>
+
+
+                  </div>
+
+                  
+
+
+
+
+                    <!--div class="col-xl-6 col-sm-10 my-3">
+                        <h3>Busqueda:</h3>
+                        <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text" class="form-control my-3 input-vp2" placeholder="Busqueda por Nombre o punto de venta">
+                    </div>
+                    <div class="col-xl-8 col-sm-10">
+                        <h3>Estado de novedad:</h3>
+                        <div class="d-flex flex-wrap">
+                            <div class="m-2">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="approved" name="approved" value="approved">
+                                <label for="approved"> 
+                                    <span class="status mt-4" style="background-color:#EDF9F0">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Aprobado
+                                    </span>    
+                                </label>
+                            </div>
+                            <div class="m-2">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="rejected" name="rejected" value="rejected">
+                                <label for="rejected"> 
+                                    <span class="status my-2" style="background-color:#FEEFEF">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/deny-red.svg" width="20px">Rechazado
+                                    </span>    
+                                </label>
+                            </div>
+                            <div class="m-2">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="pending" name="pending" value="pending">
+                                <label for="pending"> 
+                                    <span class="status" style="background-color:#FFF4EC">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                                    </span>   
+                                </label>
+                            </div>
+                            <div class="m-2">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="cancelled" name="cancelled" value="cancelled">
+                                <label for="cancelled"> 
+                                    <span class="status" style="background-color:#F5F5F5">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/close_gray.svg" width="20px">Cancelado
+                                    </span> 
+                                </label>
+                            </div>
+                            <div class="m-2">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="training" name="training" value="training">
+                                <label for="training"> 
+                                    <span class="status" style="background-color:#FEFFC8">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/weight.svg" width="20px">Entrenando
+                                    </span> 
+                                </label>
+                            </div>
+                            <div class="m-2">
+                                <input v-model="filterSelected" type="checkbox" v-on:change="loadRows()" id="ending" name="ending" value="ending">
+                                <label for="ending"> 
+                                    <span class="status" style="background-color:#F7E7FF">
+                                        <img class="centerImg1 mr-3"  src="@/assets/images/icons/timelapse.svg" width="20px">Finalizando
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div-->
+   </b-collapse>
+
+
+
     <div v-if="loading" class="col-12">
-      <div class="mt-5" v-if="loading" id="loader"></div>
-    </div>
-    <div v-else class="px-3 table-responsive table-views">
-      <datatable
-        :columns="datatable.columns"
-        :data="datatable.rows"
-        :per-page="datatable.perPage"
-        :page="datatable.page"
-        class="col-12 mt-2"
-      >
-        <template slot-scope="{ row, columns }">
-          <tr @click="editTraining(row.id)">
-            <template>
-              <datatable-cell
-                v-for="(column, j) in columns"
-                :key="j"
-                :column="column"
-                :row="row"
-              >
-              </datatable-cell>
-            </template>
-          </tr>
-        </template>
-      </datatable>
-      <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-        <Pagination
-          :data="trainingInfo"
-          :limit="10"
-          @pagination-change-page="loadRows"
-        ></Pagination>
-      </div>
-    </div>
+                <div class="mt-2" v-if="loading" id="loader"></div>
+                </div>
+                <div v-else class="px-3 table-responsive table-views">
+                    <datatable
+                    :columns="datatable.columns"
+                    :data="datatable.rows"
+                    :per-page="datatable.perPage"
+                    :page="datatable.page"
+                     class="table table-hover table-borderless "
+                    >
+                    <template slot-scope="{ row, columns }">
+                        <tr @click="editTraining(row.id)">
+                        <template>
+                            <datatable-cell v-for="(column, j) in columns"
+                            :key="j"
+                            :column="column"
+                            :row="row">
+                            </datatable-cell>
+                        </template>
+                        </tr>
+                    </template>
+                    </datatable>
+                    <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                        <Pagination :data="trainingInfo" :limit="10" @pagination-change-page="loadRows"></Pagination>
+                    </div>
+                </div>
 
     <!-- Modal de Edición/Infomativo de la novedad -->
 
@@ -481,7 +710,8 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
-import serverConfig from "./../../services/config";
+import serverConfig from "@/services/config";
+//import  "@/assets/css/general.css";
 
 export default {
   name: "training",
@@ -550,9 +780,8 @@ export default {
     },
     finishTipyng() {
       this.runTime = setTimeout(() => {
-        //this.loadRows();
-        console.log('this.loadRows()');
-      }, 1500);
+                      this.loadRows()
+            }, 1500); 
     },
     limpiar(){
       // Estados
@@ -867,197 +1096,342 @@ export default {
 };
 </script>
 
-<style lang="scss">
-#training {
-  .filter {
-    border: solid rgb(207, 207, 207) 1px;
-    border-radius: 10px;
-    background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
-    background-repeat: no-repeat;
-    background-position: right bottom;
-    background-size: 20%;
-    h3 {
-      font-weight: 600;
-      color: #1c6776;
+
+<style lang="scss"  >
+#training{
+    .filter{
+        border: solid rgb(207, 207, 207) 1px;
+        border-radius: 10px;
+        background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+        background-repeat: no-repeat;
+        background-position: right bottom;
+        background-size: 20%;
+        h3{
+            font-weight: 600;
+            color:#1C6776;
+        }
     }
-  }
-  .input-vp2 {
-    padding: 10px 10px;
-    font-size: 15px;
-    height: 50px;
-    border-radius: 10px;
-  }
-  .custom-checkbox {
-    margin: 15px 0;
-  }
-  .buttonColapse {
-    background: rgba(38, 152, 135, 0.14);
-    border: 2px solid #269887;
-    color: #269887;
-    font-size: 12px;
-    border-radius: 100px;
-  }
-  select.custom-select {
-    padding: 10px 10px;
-    font-size: 15px;
-    height: 50px;
-    border-radius: 10px;
-  }
-  .status {
-    padding: 5px 15px;
-    border-radius: 20px;
-  }
-  .table-views {
-    border-radius: 8px;
-    padding: 0;
-    margin: 30px 5px;
-    .t-head {
-      background-color: #f5f5f5;
-      padding: 5px 15px;
-      text-align: left;
-    }
-    input {
-      padding: 10px 10px;
-      font-size: 15px;
-      height: 50px;
-      border-radius: 10px;
-    }
-    thead tr {
-      background-color: #eef2fa;
-      border-radius: 10px;
-      text-align: left;
-    }
-    .theading {
-      padding: 15px 15px;
-    }
-    tbody tr {
-      border-radius: 10px;
-    }
-    tbody tr td {
-      padding: 15px 15px;
-      cursor: pointer;
-    }
-    tbody tr:hover {
-      background-color: #f5f5f5;
-    }
-  }
-}
-.modal-content .modal-training {
-  font-family: Open Sans;
-  select.custom-select {
-    padding: 10px 10px;
-    font-size: 15px;
-    height: 50px;
-    border-radius: 10px;
-  }
-  .charge {
-    border: 1px dashed #dddddd;
-    border-radius: 8px;
-  }
-  .modal-header {
-    border: none;
-  }
-  .input-vp2,
-  button {
-    padding: 10px 10px;
-    font-size: 15px;
-    height: 50px;
-    border-radius: 10px;
-  }
-  .btn-outline-success {
-    border-radius: 20px;
-    color: #269887;
-    border-color: #269887;
-  }
-  .btn-outline-success:hover,
-  .btn-success {
-    color: white;
-    background-color: #269887;
-    border-color: #269887;
-  }
-  .btn-success:hover {
-    background-color: #27a391;
-  }
-  .regular {
-    background-color: white;
-    border: none;
-    color: #269887;
-  }
-  .delete {
-    background-color: white;
-    border: none;
-    color: #da1414;
-  }
-  h3 {
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 30px;
-    text-align: center;
-  }
-  #loader2 {
-    margin: 20px auto;
-    z-index: 1;
-    width: 100px;
-    height: 100px;
-    border: 15px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 15px solid #8f8f8f;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
-  }
-  .table-views {
-    height: fit-content;
-    border-radius: 8px;
-    padding: 0;
-    .t-head {
-      background-color: #f5f5f5;
-      padding: 5px 15px;
-      text-align: left;
-      font-size: 15px;
-    }
-    thead tr {
-      background-color: #eef2fa;
-      border-radius: 10px;
-      text-align: left !important;
-    }
-    .theading {
-      padding: 15px 10px;
-    }
-    th.theading span {
-      font-size: 15px;
-    }
-    tbody tr {
-      border-radius: 10px;
-      border-bottom: 1px solid #e9ecee;
-    }
-    tbody tr td {
-      padding: 15px 10px;
-      font-size: 14px;
-    }
-    .buttonColapse,
-    .buttonColapse:hover,
-    .buttonColapse:active {
-      background-color: transparent;
-      border: none;
-      box-shadow: none;
-    }
-  }
-  .formulario {
-    h3 {
-      font-size: 16px;
-      color: #1c3a4e;
-      font-weight: 600;
-    }
-    .vc-container {
-      font-family: Poppins;
-      box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-      border: none;
-      .vc-grid-cell {
-        margin: 5px;
+    .collapsed > .when-opened,
+      :not(.collapsed) > .when-closed {
+          display: none;
       }
+
+input[type="checkbox"]+label {
+     margin-left: 5px !important; 
+}
+
+.filtros-open{
+
+width: 1002px;
+
+}
+
+.filtros {
+
+display: flex;     
+width: 1002px;
+height: 216px;
+margin-left: 15px;
+margin-bottom: 24px;
+
+flex-direction: column;
+
+/* content/00 */
+
+background: #FFFFFF;
+/* Bottom */
+//background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+ background-image: url("../../assets/images/onboarding/add_information.svg");
+        background-repeat: no-repeat;
+        background-position: right bottom;
+        background-size: 20%;
+box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+border-radius: 12px;
+}
+.linea{
+    padding: 5px 5px;
+    margin-top: 10px;
+    border-top: 1px solid #CFD8DC;
+    -o-border-image: linear-gradient(to right, rgba(66, 87, 119, 0) 5%, #CFD8DC 5%, #CFD8DC 95%, rgba(66, 87, 119, 0) 95%);
+    border-image: linear-gradient(to right, rgba(66, 87, 119, 0) 5%, #CFD8DC 5%, #CFD8DC 95%, rgba(66, 87, 119, 0) 95%);
+    border-image-slice: 1;
+}
+    .input-vp2{
+        padding: 10px 10px;
+        font-size: 15px;
+        height: 50px;
+        border-radius: 10px;
+
     }
-  }
+    .custom-checkbox{
+        margin: 15px 0; 
+    }
+    .buttonColapse{
+        background: rgba(38, 152, 135, 0.14);
+        border: 2px solid #269887;
+        color:#269887;
+        font-size: 12px;
+        border-radius: 100px;
+    }
+    select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
+    .status{
+        padding: 5px 15px;
+        border-radius: 20px;
+    }
+    .table-views{
+        border-radius: 8px;
+        width: 100%;
+        padding: 0;
+        margin: 10px 5px;
+        .t-head{
+            background-color: #F5F5F5;
+            padding: 5px 15px;
+            text-align: left;
+        }
+        input{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
+        thead tr{
+            background-color: #EEF2FA;
+            border-radius: 10px;
+            text-align: left;
+        }
+        .theading{
+            padding: 15px 15px;
+        }
+        tbody tr {
+            border-radius: 10px;
+        }
+        tbody tr td{
+            padding: 15px 15px;
+            cursor: pointer;
+        }
+        tbody tr:hover{
+            background-color: #F5F5F5;
+        }
+    }
+
+
+.buscar-empleado{
+  /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: center;
+padding: 8px 12px;
+
+position: static;
+width: 358px;
+height: 44px;
+left: calc(50% - 428px/2);
+top: calc(50% - 44px/2);
+
+background: #FFFFFF;
+/* content/03 */
+
+border: 1px solid #B0BEC5;
+border-radius: 8px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 1;
+margin: 0px 0px;
+}
+.buscar-empleado .form-control{
+border:0px !important;
+    font-family: Ubuntu !important;
+    font-style: normal  !important;
+    font-weight: normal   !important;
+    font-size: 16px !important;
+    line-height: 28px  !important;
+
+}
+
+
+}
+.modal-content{
+    height: auto !important;
+    left:0px !important;
+   background: #FFFFFF;
+box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14) !important;
+border-radius: 16px !important;
+}
+
+.modal-content #modal-confirm {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 16px;
+gap: 16px;
+left:0;
+
+position: absolute;
+width: 805px !important;
+height: 842px !important;
+left:0px !important;
+top: 60px;
+
+/* content/00 */
+left: 0;
+background: #FFFFFF;
+/* Mid */
+
+box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+border-radius: 16px;
+    select.custom-select{
+            padding: 10px 10px;
+            font-size: 15px;
+            height: 50px;
+            border-radius: 10px;
+        }
+    .charge{
+        border: 1px dashed #DDDDDD;
+        border-radius: 8px;
+    }
+    .modal-header{
+        border: none;
+    }
+    .input-vp2, button{
+        padding: 10px 10px;
+        font-size: 15px;
+        height: 50px;
+        border-radius: 10px;
+
+    }
+    .btn-outline-success{
+        border-radius: 20px;
+        color: #269887;
+        border-color: #269887;
+    }
+    .btn-outline-success:hover, .btn-success{
+        color: white;
+        background-color: #269887;
+        border-color: #269887;
+    }
+    .btn-success:hover{
+        background-color: #27a391;
+    }
+    .regular{
+        background-color: white;
+        border: none;
+        color: #269887;
+    }
+    .delete{
+        background-color: white;
+        border: none;
+        color: #DA1414;
+    }
+    h3{ 
+        font-family: Open Sans;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 30px;
+        text-align: center;
+    }
+    #loader2 {
+            margin: 20px auto;
+            z-index: 1;
+            width: 100px;
+            height: 100px;
+            border: 15px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 15px solid #8f8f8f;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+        }
+    .table-views{
+        height: fit-content;
+        border-radius: 8px;
+        padding: 0;
+        .t-head{
+            background-color: #F5F5F5;
+            padding: 5px 15px;
+            text-align: left;
+            font-size: 15px;
+        }
+        thead tr{
+            background-color: #EEF2FA;
+            border-radius: 10px;
+            text-align: left !important;
+        }
+        .theading{
+            padding: 15px 10px;
+        }
+        th.theading span{
+            font-size: 15px;
+        }
+        tbody tr {
+            border-radius: 10px;
+            border-bottom: 1px solid #E9ECEE;
+        }
+        tbody tr td{
+            padding: 15px 10px;
+            font-size: 14px;
+        }
+        .buttonColapse, .buttonColapse:hover,.buttonColapse:active{
+            background-color: transparent;
+            border:none;
+            box-shadow:none;
+        }
+    }
+    .formulario{
+        h3{
+            font-size: 16px;
+            color: #1C3A4E;
+            font-weight: 600;
+        }
+        .vc-container{
+            font-family: Poppins;
+            box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+            border: none;
+                .vc-grid-cell{
+                    margin: 5px;
+                }
+        }
+    }
+}
+
+</style>
+<style lang="scss"  scoped>
+
+
+.custom-control-input:checked ~ .custom-control-label::before {
+    color: #fff;
+    border: solid 5px;
+    border-color: #007bff;
+    background-color: #FFFFFF !important; ;
+}
+.custom-radio .custom-control-label::before {
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+}
+.custom-radio .custom-control-input:disabled:checked ~ .custom-control-label::before {
+    background-color: #FFFFFF;
+}
+.custom-control-label::before {
+    border: solid 1px;
+    border-color: #007bff !important;
+ 
+}
+.custom-radio .custom-control-input:checked ~ .custom-control-label::after {
+ width: 0px;
+    height: 0px;
+
+}
+
+.button-confirmar{
+    width: 258px !important;
 }
 </style>

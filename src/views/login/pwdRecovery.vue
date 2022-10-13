@@ -288,7 +288,7 @@ export default {
     }
 
     @media (min-width: 768px) {
-      min-height: 100%;
+     // min-height: 100%;
     }
   }
 }

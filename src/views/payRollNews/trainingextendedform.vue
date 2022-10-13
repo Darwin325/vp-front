@@ -1,7 +1,7 @@
 <template>
-  <div class="trainingForm">
-    <div class="col-md-12">
-      <b-card header-tag="header" footer-tag="footer">
+  <div class="trainingForm ml-4 mt-2 mb-1 mr-1">
+    <div class="row ml-4 mr-4">   <div class="ml-4 mt-2 mb-1 mr-1">
+      <b-card class="card-personalizada" header-tag="header" footer-tag="footer">
         <template #header>
           <h4 class="mb-0"><b>Reemplazo extendido</b></h4>
         </template>
@@ -43,8 +43,7 @@
                 :data="reemplazar"
                 :columns="columns"
                 class="
-                  table table-hover table-borderless
-                  rounded-circle
+                  table table-hover table-borderless                  
                   table-reemplazo
                 "
               >
@@ -59,7 +58,6 @@
                 :columns="columnsR"
                 class="
                   table table-hover table-borderless
-                  rounded-circle
                   table-reemplazo
                 "
               ></datatable>
@@ -98,18 +96,20 @@
       </b-card>
     </div>
     <div class="col-md-12 mt-2 text-center">
-      <b-button
+      <button
         :disabled="this.start_date != null && this.end_date != null"
         variant=""
-        class="btn-confirm"
+        class="button-primary"
         pill
         v-on:click="confirmar_reporte"
         size="lg"
         v-if="id == null"
+        style="display:initial;"
       >
-        Confirmar reporte <span class="icon icon-checkmark"></span>
-      </b-button>
-    </div>
+        <span class="cta-small">Confirmar reporte</span> <span class="icon icon-checkmark"></span>
+      </button>
+    </div></div>
+ 
   </div>
 </template>
 
@@ -298,42 +298,49 @@ export default {
 
 <style lang="scss">
 .trainingForm {
+  
   .card {
-    /* Neutral / White */
+   font-family: 'Ubuntu';
+font-style: normal;
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+padding: 0px;
+position: static;
+background: #FFFFFF;
+margin-top: 16px;
+border: 1px solid #ECEFF1 !important;
+box-sizing: border-box;
+box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+border-radius: 12px !important;
+flex: none;
+order: 0;
+flex-grow: 0;
+order: 1px solid #C9CAFF;
+/* leve */
 
-    background: #ffffff;
-    /* Neutral / Gray 3 */
-
-    border: 1px solid #dddddd;
-    box-sizing: border-box;
-    /* up extra */
-
-    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-    border-radius: 8px;
+filter: drop-shadow(0px 0px 6px rgba(110, 116, 134, 0.12));
+border-radius: 8px;
   }
 
   .card-header {
-    background: #f5f5f5;
-    border-radius: 4px;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
     border-bottom: none;
-    padding: 8px 16px;
+    widows: 100%;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+ background: #ececff !important;
 
-    /* Header Tablas */
-    font-family: "Open Sans";
-    font-style: normal;
-    color: #1c3a4e;
   }
 
   .title-card-body {
-    /* Body Semibold */
-
-    font-family: "Open Sans";
-    font-style: normal;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 19px;
-    text-align: center;
-    color: #1c3a4e;
+    width: 95%;
+background: #FFFFFF;
+padding-top: 0px;
+padding-bottom: 0px;
   }
 
   .table-reemplazo > thead {

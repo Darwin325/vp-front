@@ -5,7 +5,14 @@
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
-          <div id="loader"></div>
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
         </div>
         <div class="container">
           <div class="row">
@@ -32,37 +39,6 @@
                     </template>
                   </b-form-select>
                 </div>
-
-                <div class="col-md-6" v-if="this.$route.params.id != 3">
-                  <div class="input-group text-buscar mt-4 mb-4">
-                    <input
-                      type="search"
-                      placeholder="Buscar punto de venta"
-                      aria-label="Aún no has buscado ningún empleado"
-                      autocomplete="off"
-                      class="form-control"
-                      v-model="filter"
-                      @keydown="startTipyng()"
-                      @keyup="finishTipyng()"
-                    />
-                    <div class="input-group-prepend">
-                      <span class="icon icon-search1"></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-md-6 mt-4" v-if="this.$route.params.id == 3 || this.$route.params.id == 1">
-                  <vue-monthly-picker
-                    v-model="selectedMonth"
-                    dateFormat="MMMM  YYYY"
-                    :max="this.$moment()"
-                    :monthLabels="monthLabels"
-                    alignment="center"
-                    placeHolder="Búsqueda por mes"
-                  ></vue-monthly-picker>
-                </div>
-
-                <!-- Zona -->
                 <div
                   class="col-md-12"
                   v-if="
@@ -123,7 +99,7 @@
                       :data="datatableDP.rows"
                       :per-page="datatableDP.perPage"
                       :page="datatableDP.page"
-                      class="table table-hover table-borderless rounded-circle"
+                      class="table table-hover table-borderless"
                     >
                       <template scope="{ row, columns }">
                         <tr
@@ -303,7 +279,9 @@ export default {
       if (this.$route.params.id == 3 && this.$route.params.zona == undefined) {
         this.getFilterZones();
       } else {
-        this.$router.push({path: "/reporttipslinedeal/" + this.$route.params.id + "/" + a,});
+        this.$router.push({
+          path: "/reporttipslinedeal/" + this.$route.params.id + "/" + a,
+        });
         this.getFilterDp();
       }
     },
@@ -486,7 +464,7 @@ export default {
       let data = {
         data: {
           pro_point_sale_id: row.id,
-          monthYear: this.selectedMonth
+          monthYear: this.selectedMonth,
         },
         func: "getTipsPointSale",
       };
@@ -524,70 +502,65 @@ export default {
         nameTitle: row.name,
       };
       this.actSetComponentePropinas(configTips);
-      this.$router.push({ path: "/reporttipsdaily/" + row.id + "/" + this.$route.params.id});
+      this.$router.push({
+        path: "/reporttipsdaily/" + row.id + "/" + this.$route.params.id,
+      });
     },
 
     selectRowFindZona(row) {
-      // setear config component
-      let configTips = {
-        id: row.id,
-        name: "Punto de venta ",
-        title: "Ganancias del mes",
-        general: " ", // o fecha,
-        nameTitle: row.name,
-      };
-      this.selectedZone = this.$route.params.zona;
-      this.actSetComponentePropinas(configTips);
+      clearTimeout(this.runTime);
+      this.runTime = setTimeout(() => {
+        // setear config component
+        let configTips = {
+          id: row.id,
+          name: "Punto de venta ",
+          title: "Ganancias del mes",
+          general: " ", // o fecha,
+          nameTitle: row.name,
+        };
+        this.selectedZone = this.$route.params.zona;
+        this.actSetComponentePropinas(configTips);
 
-      // Obtener propinas por punto de venta
-      let data = {
-        data: {
-          pro_line_deal_id: this.$route.params.id,
-          pro_zone_id: row.id,
-        },
-        func: "getTipsZone",
-      };
-      this.actGetPropinasGeneral(data)
-        .then(() => {
-          // Dibujar contenido
-        })
-        .catch((response) => {
-          if (
-            this.demands.data.error != undefined &&
-            this.demands.data.error.trace.function == "unauthenticated"
-          ) {
-            this.setUser("");
-            localStorage.setItem("token", "");
-            this.showModal(
-              "Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar",
-              1
-            );
-          } else {
-            this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message =
-              "No se pudo conectar al servicio: error: " + response;
-          }
-        });
+        // Obtener propinas por punto de venta
+        let data = {
+          data: {
+            pro_line_deal_id: this.$route.params.id,
+            pro_zone_id: row.id,
+          },
+          func: "getTipsZone",
+        };
+        this.actGetPropinasGeneral(data)
+          .then(() => {
+            // Dibujar contenido
+          })
+          .catch((response) => {
+            if (
+              this.demands.data.error != undefined &&
+              this.demands.data.error.trace.function == "unauthenticated"
+            ) {
+              this.setUser("");
+              localStorage.setItem("token", "");
+              this.showModal(
+                "Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar",
+                1
+              );
+            } else {
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message =
+                "No se pudo conectar al servicio: error: " + response;
+            }
+          });
+      }, 200);
     },
 
     selectRowZona(row) {
-      console.log("selectRowZona");
-      // setear config component
-      let configTips = {
-        id: row.id,
-        name: "linea de negocio " + row.name,
-        title: "Ganancias del mes",
-        general: " - General", // o fecha,
-        nameTitle: row.name,
-      };
-      this.actSetComponentePropinas(configTips);
-      this.selectedZone = this.$route.params.zona;
-      this.actualizarZona();
+      clearTimeout(this.runTime);
+      console.log(row, this.pro_line_deal_id);
+      this.selectedZone = row.id;
       this.$router.push({
-        path: "/reporttipslinedeal/" + this.$route.params.id + "/" + row.id,
+        path: "/reporttipslinedeal/" + this.pro_line_deal_id + "/" + row.id,
       });
-      this.selectedZone = this.$route.params.zona;
     },
 
     actualizarZona() {
@@ -1395,5 +1368,42 @@ export default {
       color: #aaaaaa;
     }
   }
+}
+
+.buscar-empleado {
+  /* Auto layout */
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 12px;
+
+  position: relative;
+  //width: 220px !important;
+  height: 44px;
+  //left: 30px;
+  top: calc(50% - 44px / 2);
+  margin-bottom: 24px;
+
+  background: #ffffff;
+  /* content/03 */
+
+  border: 1px solid #b0bec5;
+  border-radius: 8px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+  margin: 16px 0px;
+}
+.buscar-empleado .form-control {
+  border: 0px !important;
+  font-family: Ubuntu !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-size: 16px !important;
+  line-height: 28px !important;
 }
 </style>

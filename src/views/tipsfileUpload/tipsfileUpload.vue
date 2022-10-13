@@ -10,12 +10,14 @@
       <div class="page-tipsfileUpload py-3">
         <div class="container">
           <!-- header siesa -->
-            <p class="mb-4 ml-4">
-              <span class="titulo-pagina">
-                Carga de archivo siesa
-                Carga y consulta diariamente tus archivos de propinas SIESA
-              </span>
-            </p>
+          <h2 class="mb-4 ml-4"> <b>Carga de archivo AS400</b></h2>
+           
+              
+              <h3 class="mb-4 ml-4">
+               
+                Carga y consulta diariamente tus archivos de propinas AS400
+              </h3>
+           
           <div class="row">
             <!--<FileUpload />-->
             <div class="col-md-6" >
@@ -26,9 +28,9 @@
                   class="col-md-12" >
 
                 <!-- carga de archivo -->
-                <div class="alert alert-success">
-                  <span class="icon icon-info" />
-                  <b style="color: #000000;"> Carga el archivo de propinas SIESA </b>
+                <div class="alert highlight-success">
+                 <img class="mr-2 mt-1" style="margin-left: 5px; position: relative; top: 1px !important;" src="@/assets/images/icons/icon-information-fill.svg" />
+                  <span class="body_regular " style="color: #000000;"> Carga el archivo de propinas <b>AS400</b> del día de ayer </span>
                 </div>
                 <!-- end -->
 
@@ -46,15 +48,17 @@
                   <!-- subida de file -->
                   <div class="col-12" v-else>
                     <!-- logica para subir el archivo -->
-                    <div>
+                    <div style="margin-top:32px;">
                         <!-- subir archivo -->
                         <div v-if="file[0] == null">
+                         <img class="mb-6 ml-4" src="@/assets/images/icons/inbox-unarchive-fill.svg" />
                           <h1 style="font-size:100px;">
-                            <span class="icon icon-upload" />
+                         
+                         
                           </h1>
                           <p>
-                            Arrastra aquí el archivo de reporte mensual de AS400 o haz
-                            <label class="btn btn-link">clic aquí
+                            Arrastra aquí el archivo de reporte <b>AS400</b> o haz  
+                            <label class=" table-value" style="color:#0C9E42;text-decoration: underline #0C9E42; ">clic aquí
                               <input
                                   type="file"
                                   id="file_drop"
@@ -332,6 +336,26 @@ export default {
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tipsfileUpload {
+ 
+
+  .highlight-success{
+    display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 4px;
+gap: 8px;
+
+width: 444px;
+height: 36px;
+
+/* highlight/success ok/background */
+
+background: #F6FFED;
+/* highlight/success ok/medium */
+
+border: 1px solid #0C9E42;
+border-radius: 4px;
+  }
   .title-3 {
         font-size: 24px;
         font-weight: bold;
@@ -680,10 +704,7 @@ export default {
     color: #DA1414;
   }
 
-  .card-header{
-    background: #EDF9F0;
-    border-bottom: none;
-  }
+ 
 
   .card-header-left{
     /* Neutral / Gray blue light */
@@ -706,19 +727,19 @@ export default {
     /* Alert/Succes */
     color: #0C9E42;
   }
-
+/*
   .card-personalizada{
     flex-direction: column;
     background: #FFFFFF;
-    /* Neutral / Gray 3 */
+  
 
     border: 1px solid #DDDDDD;
     box-sizing: border-box;
-    /* leve */
+   
     box-shadow: 0px 6px 24px rgb(110 116 134 / 12%);
     border-radius: 8px;
 
-  }
+  }*/
   .card-left{
     /* Auto Layout */
     display: flex;
@@ -1401,10 +1422,27 @@ export default {
 
   .drag-file{
     text-align: center;
-    border: 1px dashed #0C9E42;
-    background: #FFFFFF;
-    width:100%; 
-    height:250px;
+    /* Auto layout */
+
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 16px;
+gap: 20px;
+
+width: 444px;
+height: 260px;
+
+/* content/00 */
+
+background: #FFFFFF;
+/* highlight/success ok/medium */
+
+border: 1px dashed #0C9E42;
+/* Bottom */
+
+box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+border-radius: 16px;
   }
   
 

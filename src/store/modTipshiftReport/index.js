@@ -90,20 +90,24 @@ export default {
       return state.novedades.map(function(novedad) {
         if (date == null) {
           return {
-            id:novedad.id,
+            id: novedad.id,
             type: novedad.type,
             description: data.description,
-            core_employee_id: (novedad.core_employees_id)? novedad.core_employees_id: novedad.core_employee_id,
+            core_employee_id: novedad.core_employees_id
+              ? novedad.core_employees_id
+              : novedad.core_employee_id,
             position_id: novedad.position_id,
             position_replacement_id: novedad.nuevoCargoId,
             status: novedad.status == undefined ? 1 : novedad.status,
           };
         } else {
           return {
-            id:novedad.id,
+            id: novedad.id,
             type: novedad.type,
             description: data.description,
-            core_employee_id: (novedad.core_employees_id)? novedad.core_employees_id: novedad.core_employee_id,
+            core_employee_id: novedad.core_employees_id
+              ? novedad.core_employees_id
+              : novedad.core_employee_id,
             position_id: novedad.position_id,
             position_replacement_id: novedad.nuevoCargoId,
             date: date,
@@ -126,7 +130,10 @@ export default {
           let cargo = item.cargo
             .toLowerCase()
             .includes(state.filterTipshift.query.toLowerCase());
-          if (nombre || cargo) {
+          let cc = item.cc
+            .toLowerCase()
+            .includes(state.filterTipshift.query.toLowerCase());
+          if (nombre || cargo || cc) {
             return true;
           }
           return false;
@@ -163,15 +170,13 @@ export default {
 
     setCharge: (state, data) => {
       state.novedades = state.novedades.map(function(novedad) {
-        if(novedad.id != data.charge.id){
-          novedad.nuevoCargoId = data.charge.id
-          novedad.nuevoCargoName = data.charge.name
+        if (novedad.id != data.charge.id) {
+          novedad.nuevoCargoId = data.charge.id;
+          novedad.nuevoCargoName = data.charge.name;
         }
         return novedad;
       });
     },
-
-
 
     setTipshift: (state, tipshift) => {
       state.tipshift = [];
@@ -357,7 +362,7 @@ export default {
         }
         if (response.error) {
           commit("setLoading", false);
-          return response.error;
+          return response;
         } else {
           commit("setLastDateTipshiftReport", response.lastDate);
           // data
@@ -373,7 +378,7 @@ export default {
             nombre = nombre.toString();
             cargo = cargo.toString();
 
-            nombre = nombre.toLowerCase();
+            nombre = nombre.toUpperCase();
             cargo = cargo.toLowerCase();
 
             nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
@@ -395,6 +400,7 @@ export default {
             datatable.push({
               id: datosDefault[i].id,
               nombre: nombre,
+              cc: datosDefault[i].core_employee.cc,
               core_role_id:
                 datosDefault[i].core_employee.core_role.id == null
                   ? null
@@ -451,18 +457,23 @@ export default {
               core_employe.name = nombre;
               core_employe.position.name = cargo;
               core_employe.id_item = datos.novedades[i].id;
-              core_employe.core_employee_id = 13;
+              core_employe.core_employee_id =
+                datos.novedades[i].core_employee.id;
               core_employe.core_role = datos.novedades[i].core_role;
               core_employe.date = datos.novedades[i].date;
               core_employe.description = datos.novedades[i].description;
               core_employe.points = datos.novedades[i].points;
               core_employe.position_id = datos.novedades[i].position_id;
               core_employe.pro_close_point = datos.novedades[i].pro_close_point;
-              core_employe.pro_close_point_sale_id = datos.novedades[i].pro_close_point_sale_id;
-              core_employe.pro_point_sale_id = datos.novedades[i].pro_point_sale_id;
+              core_employe.pro_close_point_sale_id =
+                datos.novedades[i].pro_close_point_sale_id;
+              core_employe.pro_point_sale_id =
+                datos.novedades[i].pro_point_sale_id;
               core_employe.status = datos.novedades[i].status;
-              core_employe.is_direct = datos.novedades[i].pro_collaborators_point_sale.is_direct;
-              core_employe.close_value =datos.novedades[i].pro_collaborators_point_sale.is_direct;
+              core_employe.is_direct =
+                datos.novedades[i].pro_collaborators_point_sale.is_direct;
+              core_employe.close_value =
+                datos.novedades[i].pro_collaborators_point_sale.is_direct;
               core_employe.type = datos.novedades[i].type;
 
               core_employe.nuevoCargoId = datos.novedades[i].position.id;
@@ -473,7 +484,7 @@ export default {
           }
           commit("setLoading", false);
         }
-        return true;
+        return response;
       } catch (error) {
         console.log(error);
       }
