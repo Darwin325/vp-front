@@ -425,7 +425,7 @@ const routes = [
    *
    *
    */
-  {
+/*  {
     path: '/homeProcesses',
     name: 'homeProcesses',
     component: HomeProcesses
@@ -444,12 +444,7 @@ const routes = [
     path: '/processDashboard',
     name: 'ProcessDashboard',
     component: ProcessDashboard
-  },
-  {
-    path: '/allProcess',
-    name: 'allProcess',
-    component: AllProcess
-  },
+  },*/
 
   /**
    * Test
