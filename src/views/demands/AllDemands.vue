@@ -12,7 +12,7 @@
         </div>
         <!-- .col -->
         <!-- buscar -->
-        <div class="col-12 col-md-4 text-left text-lg-right mb-3 border-danger">
+        <div class="col-12 col-md-4 text-left text-lg-right mb-3">
           <div
             class="cont-search d-flex flex-column align-items-start align-items-md-end"
           >
@@ -488,9 +488,6 @@
         <div class="col-12">
           <div v-if="loading" id="loader"></div>
           <div v-else class="table-responsive">
-            <b-row>
-              <b-col cols="8"> filter </b-col>
-            </b-row>
             <datatable
               :columns="datatable.columns"
               :data="datatable.rows"
@@ -836,18 +833,19 @@ export default {
   }),
   beforeMount() {
     this.userPermissions();
-    console.log("beforeMount");
-    console.log(this.getterTicket);
-    if (this.getterTicket.show) {
-      this.selected_ticket_state = 2;
-      return this.apply_filters();
-    }
+    if (this.$route.params.type === "pending") {
+      if (this.getterTicket.show) {
+        this.selected_ticket_state = 2;
+        return this.apply_filters();
+      }
 
-    if (!this.getterTicket.is_mixed) {
-      this.selected_ticket_state = this.getterTicket.has_tickets ? 2 : null;
-    }
-    if (this.getterTicket.type) {
-      this.selected_request_state = this.getterTicket.type === NATIONAL ? 1 : 2;
+      if (!this.getterTicket.is_mixed) {
+        this.selected_ticket_state = this.getterTicket.has_tickets ? 2 : null;
+      }
+      if (this.getterTicket.type) {
+        this.selected_request_state =
+          this.getterTicket.type === NATIONAL ? 1 : 2;
+      }
     }
 
     const data = {
@@ -1679,8 +1677,6 @@ export default {
     left: 50%;
     top: 50%;
     z-index: 1;
-    width: 150px;
-    height: 150px;
     margin: 85px 0 0 -75px;
     border: 16px solid #f3f3f3;
     border-radius: 50%;

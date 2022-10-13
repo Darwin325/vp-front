@@ -236,9 +236,9 @@ const routes = [
    * Demands
    */
   {
-    path: '/solicitudes',
+    path: '/solicitudes/:type?',
     name: 'AllDemands',
-    component: AllDemands
+    component: AllDemands,
   },
   /**
    * Dashboard
