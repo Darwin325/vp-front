@@ -34,7 +34,7 @@
                     >
                       <b-card-header header-tag="header" class="p-1" role="tab">
                         <b-button
-                          class="button1 border border-secondary d-flex flex-row justify-content-center align-items-center"
+                          class="button1 d-flex flex-row justify-content-center align-items-center"
                           block
                           v-b-toggle.accordion-1
                           variant="info"
