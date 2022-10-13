@@ -45,7 +45,10 @@
         </div>
         <!-- end -->
         <!-- filtros -->
-        <div class="row col-12 ml-4 mb-1" v-if="can('3|4')">
+        <div
+          class="row col-12 ml-4 mb-1"
+          v-if="can('3|4')"
+        >
           <div
             class="row col-9"
             style="background-color: #E5E5E5; min-height: 60px"
@@ -98,7 +101,7 @@
           <div
             :class="
               `${
-                can('4') ? 'col-12 ml-0' : 'col-3 ml-5'
+                can('4') ? 'col ml-0' : 'col ml-5'
               } d-flex justify-content-end align-items-end`
             "
           >
