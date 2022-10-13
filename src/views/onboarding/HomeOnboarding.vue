@@ -9,7 +9,8 @@
           <toaster-informative
             :contains-link="true"
             :hide-circle-to-icon="true"
-            :link-path="'/solicitudes'"
+            :link-path="'AllDemands'"
+            :type-path="'pending'"
             :message="getterTicket.message"
             :show="getterTicket.show && can('3')"
             :type="'notification'"
