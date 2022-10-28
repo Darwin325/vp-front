@@ -223,8 +223,8 @@ export default {
           font-size: 12px;
         }
 
-        input[type="number"],
-        input[type="password"] {
+        input[type=number],
+        input[type=password] {
           height: 36px;
           border: 0;
           border-radius: 4px;
