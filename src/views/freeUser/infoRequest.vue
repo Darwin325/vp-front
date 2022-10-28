@@ -117,7 +117,7 @@
                     </div>
                     <div class="col-3 mb-md-0">
                      <p class="title-3 text-left">
-                        <a :href="pathOfLicensePDF" target="_blank">
+                        <a :href="pathLicensePDF" target="_blank">
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>|                        
@@ -129,7 +129,7 @@
                         >
                       </p>
                       <p class="title-3 text-left">
-                        <a :href="pathOfApprovalPDF" target="_blank">
+                        <a :href="pathToApprovalPDF" target="_blank">
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
                           Ver
                         </a>|                        
@@ -314,11 +314,11 @@ export default {
   },
   computed: {
     ...mapState("modRequest", ["requestFree","modals","loading"]),
-    pathOfLicensePDF () {
-      return `${this.serverPath}/licensePDF/${this.$route.params.id}`
+    pathToApprovalPDF() {
+      return this.serverPath+'/approvalPDF/'+this.$route.params.id+'/'+this.society
     },
-    pathOfApprovalPDF () {
-      return `${this.serverPath}/approvalPDF/${this.$route.params.id}/${this.society}`
+    pathLicensePDF() {
+      return this.serverPath+'/licensePDF/'+this.$route.params.id
     }
   },
   methods: {
