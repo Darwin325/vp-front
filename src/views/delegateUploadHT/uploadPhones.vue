@@ -3,81 +3,207 @@
     <MainBarMenuV2 v-if="user.core_role_id > 11 && user.core_role_id < 20"/>
     <MainBarMenu v-if="user.core_role_id < 12 && user.core_role_id > 0"/>
     <div class="layout-content container-fluid">
+      <!-- Encabezado del usuario -->
       <HeadingUser />
-      <div class="col-10 mx-auto my-5" id="uploadPhones">
-        <h4>Carga de teléfonos</h4>
-        <p>Selecciona un archivo Excel para poder hacer la carga masiva de números de contacto de empleados. No olvides cumplir los requerimientos necesarios para evitar posibles inconvenientes.</p>
-        <div class="d-flex p-0 mt-5">
-            <div class="col-6 ">
-                <div class="alert alert-success d-flex align-items-center">
-                        <span class="icon icon-info text-success mr-4"></span>
-                        <h3 class="p-0 m-0"><b>Carga de archivo teléfonos de empleados</b></h3>
-                </div>
-                <div class="file-upload-img col-12">
-                        <input
+      <!-- end -->
+
+      <!-- Titulo -->
+      <header-v2 :title="'Gestión de la Información'"/>
+      <!-- end -->
+
+      <!-- contenido -->
+      <b-col cols="10" class="col-10 mx-auto" id="uploadPhones">
+        <!-- contenido de la navegacion -->
+        <nav-bar-v2
+            :items="itemsNavBar">
+            <template v-slot:nav-empleados>
+              <b-col cols="11" class="my-5">
+                <h4 class="text-formatting-v2">
+                  <strong>Carga de teléfonos</strong> 
+                </h4>
+
+                <!-- mensaje informativo-->
+                <p class="text-formatting-v2">
+                  Selecciona un archivo <mark> Excel </mark> 
+                  para poder hacer la carga masiva de números de contacto de empleados.
+                <br>
+                  No olvides cumplir los requerimientos necesarios para evitar posibles inconvenientes.
+                </p>
+                <!-- end -->
+
+                <b-row>
+                  <!-- cargar archivo -->
+                  <b-col cols="12" sm="5">
+
+                    <!-- alerta -->
+                    <div class="alert alert-success d-flex align-items-center with-border-v2 success-v2">
+                      <span class="icon icon-info text-success mr-4"></span>
+                      <p class="text-formatting-v2 p-0 m-0">
+                        Carga de archivo <strong>teléfonos</strong> de empleados.
+                      </p>
+                    </div>
+                    <!--- end -->
+
+                    <!-- form -->
+                    <form id="file-upload-form" class="uploader">
+                      <input 
+                        id="phones" 
                         type="file"
-                        id="phones"
                         @change="filesSelected"
-                        accept=".csv"
-                        />
-                        <span>
-                        <img class="col-md-12 col-lg-9" src="@/assets/images/settler/uploadFile.jpg" />
-                        </span>
-                </div>
-            </div>
-            <div class="col-6">
-                <div class="alert alert-primary d-flex align-items-center">
-                        <span class="icon icon-info text-primary mr-4"></span>
-                        <p class="p-0 m-0">El sistema permite ingresar la información por medio de la carga de un <b>archivo Excel.</b>
-Este debe contener tan solo dos columnas,<b> el numero de identificación del empleado y su numero de contacto.</b></p>
-                </div>
-                <a :href="serverPath + '/storage/docs_vp2/health_tracker/phones-health-tracker.csv'">
-                 <span style="font-size:15px" class="icon icon icon-download3 mt-1 mr-1"> </span>
-                 Descargar Plantilla
-                </a>
-            </div>
-        </div>
-        <TablePhone ref="table"/>
-      </div>
-      <!-- .row -->
+                        accept=".csv" />
+
+                      <label for="phones" id="file-drag" class="pointer">
+                        <img 
+                          id="file-image" 
+                          src="@/assets/images/icons/ht_icon_upload.svg">
+                        <div id="start">
+                          <div class="text-formatting-v2">
+                            <strong>
+                              Arrastra aquí el archivo Excel (teléfonos de empleados)
+                            </strong> 
+                          </div>
+                          <div class="text-formatting-v2">
+                            CSV
+                          </div>
+                          <br>
+                          <span id="phones-btn" class="button-v2 primary text-formatting-v2"> 
+                            <strong>
+                              Subir archivo
+                            </strong>
+                          </span>
+                        </div>
+                      </label>
+                    </form>
+                    <!-- end -->
+
+                  </b-col>
+                  <!-- end -->
+
+                  <!-- alerta del archivo y soporte -->
+                  <b-col cols="12" sm="7">
+
+                    <!-- alerta -->
+                    <div class="alert d-flex align-items-center with-border-v2 primary-v2">
+                      <span class="icon icon-info text-primary mr-4"></span>
+                      <p class="text-formatting-v2 p-0 m-0">
+                        El sistema permite ingresar la información de manera manual o por medio de la carga de un archivo Excel.
+                        <br>
+                        <br>
+                        Recuerda que si decides hacer la carga del <b>archivo Excel</b>, 
+                        este debe contener tan solo dos columnas, 
+                        <b>el número de identificación del empleado y su número de contacto.</b>
+                        <br>
+                        <br>
+                        Para que puedas realizar el proceso de manera <b>manual</b> e individual, 
+                        por favor dirígete a la <b>sección de resumen.</b>
+                      </p>
+                    </div>
+                    <!--end -->
+
+                    <!-- link de plantilla -->
+                    <a 
+                      class="text-formatting-v2 a-v2"
+                      :href="serverPath + '/storage/docs_vp2/health_tracker/phones-health-tracker.csv'">
+                      Descargar plantilla de contactos 
+                      <span 
+                        style="font-size:15px" 
+                        class="icon icon icon-download3 mt-1 ml-1"> </span>
+                    </a>
+                  </b-col>
+                  <!-- end -->
+                </b-row>
+              </b-col>
+              <b-col cols="12" class="my-5">
+                <table-phone ref="table"/>
+              </b-col>
+            </template>
+        </nav-bar-v2>
+        <!-- end -->
+      </b-col>
+      <!-- end -->
+
+       <!-- modal de subida de archivo -->
+      <modal-confirmation 
+        modal-id="modal-upload"
+        include-loader
+        :processing="loading2"
+        @click:accepted="saveFilesSelected">
+          <template #body>
+            <img class="col-4 my-3" src="@/assets/images/icons/ht_icon_upload_cloud_2_line.svg" />
+            <p class="text-formatting-v2 h2-v2 text-center">
+              <strong>
+                Se cargarán un archivo de teléfonos 
+              </strong>
+            </p>
+            <h3>{{fileName}}</h3>
+            <p class="text-formatting-v2 text-center">
+              Recuerda que este debe contener tan solo dos columnas,<b> 
+              el numero de identificación del empleado y su numero de contacto.</b>
+            </p>
+          </template>
+          <template #buttonText>
+            <strong>
+              Entendido
+            </strong>
+          </template>
+      </modal-confirmation>
+      <!-- end -->
+
+      <!-- modal para todo ok -->
+      <modal-confirmation 
+        modal-id="modal-success"
+        v-if="message.message"
+        @click:accepted="$bvModal.hide('modal-success')">
+          <template #body>
+            <img 
+              class="col-4 my-3" 
+              src="@/assets/images/icons/ht_icon_checkbox_circle_line.svg" />
+            <p class="text-formatting-v2 h2-v2 text-center">
+              <strong>
+                ¡Proceso exitoso!
+              </strong> 
+            </p>
+            <p class="text-formatting-v2 text-center">
+              {{ message.message }}
+            </p>
+          </template>
+          <template #buttonText>
+            <strong>
+              Entendido
+            </strong>
+          </template>
+      </modal-confirmation>
+      <!-- end -->
+      
+
+      <!-- modal error -->
+      <modal-confirmation 
+        v-if="error.message"
+        modal-id="modal-fail"
+        @click:accepted="$bvModal.hide('modal-fail')">
+          <template #body>
+            <img 
+              class="col-4 my-3" 
+              src="@/assets/images/icons/ht_icon_close_circle_line.svg" />
+            <p class="text-formatting-v2 h2-v2 text-center">
+              <strong>
+                ¡Proceso fallido!
+              </strong> 
+            </p>
+              <p class="text-formatting-v2 text-center">
+                {{ error.message }}
+              </p>
+          </template>
+          <template #buttonText>
+            <strong>
+              Entendido
+            </strong>
+          </template>
+      </modal-confirmation>
+      <!-- end -->
     </div>
-    <!-- .layout-content -->
-        <b-modal id="modal-upload" hide-footer centered>
-            <div v-if="loading2" class="col-12 text-center">
-                    <h1>Cargando..</h1>
-                    <div v-if="loading2" id="loader2"></div>
-             </div>
-            <div v-else class="col-12 d-flex flex-column align-items-center modal-vp2 text-center">
-                <img class="col-4 my-3" src="@/assets/images/icons/cloud_upload.svg" />
-                <h1>Se cargarán un archivo de Teléfonos</h1>
-                <h3>{{fileName}}</h3>
-                <p class="my-3">Recuerda que este debe contener tan solo dos columnas,<b> el numero de identificación del empleado y su numero de contacto.</b></p>
-                <button class="my-4 col-6 btn btn-success" @click="saveFilesSelected" >Entendido</button>
-            </div>
-        </b-modal>
-
-        <!-- 3 MODAL CREACIÓN LINEA DE NEGOCIO -- EXITOSO  -->
-
-         <b-modal v-if="message.message" id="modal-success" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                <p class="pt-5">{{message.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
-            </div>
-        </b-modal>
-
-        <!-- 3 MODAL FALLO DE OPERACIÓN -- FALLIDO -->
-
-        <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
-            <div class="col-12 d-flex flex-column align-items-center">
-                 <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
-                <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-                <p class="pt-5">{{error.message}}</p>
-                <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
-            </div>
-        </b-modal>
   </div>
+  <!-- #page-onboarding -->
 </template>
 
 <script>
@@ -94,7 +220,10 @@ export default {
     MainBarMenu,
     MainBarMenuV2,
     HeadingUser,
-    TablePhone
+    TablePhone,
+    NavBarV2: () => import('@/components/common/navs/NavBarV2.vue'),
+    HeaderV2: () => import('../../components/common/header/HeaderV2.vue'),
+    ModalConfirmation: () => import('../../components/common/modal/ModalConfirmation.vue')
   },
   data() {
     return {
@@ -124,6 +253,14 @@ export default {
         "employeeInfo",
         "employeesBySearch"
       ]),
+    itemsNavBar() {
+      return [
+        {
+          name: 'Empleados',
+          path: 'nav-empleados'
+        }
+      ]
+    }
   },
 
   methods: {

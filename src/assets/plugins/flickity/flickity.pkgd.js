@@ -242,7 +242,7 @@
      * @preserve
      */
     
-    ;(function () {
+    (function () {
         
     
         /**

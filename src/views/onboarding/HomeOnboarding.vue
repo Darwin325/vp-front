@@ -11,9 +11,9 @@
                 :type="'notification'"
                 :hide-circle-to-icon="true"
                 :contains-link="true"
-                :link-path="'/solicitudes'"
+                :link-path="requestRoute"
                 :message="getterTicket.message"
-            />
+                @submit:click="setClickedToaster()" />
 
         </div>
         <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
@@ -81,13 +81,15 @@
         <div class="col-12 pb-3">
           <i class="icon-notification fa-9x" style="color: #E06100; font-size: 60px;" />
         </div>
-        <toaster-informative :show="true"
-                             :type="'notification'"
-                             :hide-circle-to-icon="true"
-                             :message="getterTicket.message"/>
-        <a class="h5"
-           style="cursor: pointer; color: #000000;"
-           @click.prevent="$router.push('/solicitudes')">
+        <toaster-informative
+          :show="true"
+          :type="'notification'"
+          :hide-circle-to-icon="true"
+          :message="getterTicket.message" />
+          <a 
+            class="h5" 
+            style="cursor: pointer; color: #000000;" 
+            @click.prevent="setClickedToaster(), $router.push(requestRoute)">
           <u> Haz click acá para gestionar tus solicitudes pendientes. </u>
         </a>
       </div>
@@ -151,7 +153,7 @@ export default {
                   this.error.message = "No se pudo conectar al servicio: error: "+response;
                 });
     this.actUserLocalStorage()
-    this.modalNPS();
+    this.modalNPS()
   },
 
   computed: {    
@@ -163,7 +165,10 @@ export default {
       ...mapState("modCore", ["userData"]),
     ...mapGetters('modLicenseTickets', [
         'getterTicket'
-    ])
+    ]),
+    requestRoute () {
+      return '/solicitudes'
+    }
   },
 
   methods: {
@@ -173,7 +178,8 @@ export default {
       'actUserLocalStorage'
     ]),
     ...mapActions('modLicenseTickets', [
-        'getCount'
+        'getCount',
+        'setClickedToaster'
     ]),
     
     onSlideStart() {

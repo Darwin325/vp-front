@@ -6,9 +6,8 @@
       <div class="row mt-5 mt-md-5">
         <div class="col-12 col-md-8">
           <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
-          <small
-              v-if="can('3')"
-              class="text-dark">
+          <small v-if="roleCan(3)"
+          class="text-dark">
             Filtrar información
           </small>
         </div>
@@ -700,18 +699,21 @@ export default {
   beforeMount() {
     this.userPermissions()
 
-    if (this.getterTicket.show) {
-      this.selected_ticket_state = 2
-      return this.apply_filters()
-    }
+    if (this.getterTicket.clicked) {
+      if (this.getterTicket.show) {
+        this.selected_ticket_state = 2
+        return this.apply_filters()
+      }
 
-    if (!this.getterTicket.is_mixed) {
-       this.selected_ticket_state = this.getterTicket.has_tickets ? 2 : null
-    }
-    if (this.getterTicket.type) {
-      this.selected_request_state = this.getterTicket.type === NATIONAL ? 1 : 2
-    }
+      if (!this.getterTicket.is_mixed) {
+        this.selected_ticket_state = this.getterTicket.has_tickets ? 2 : null
+      }
 
+      if (this.getterTicket.type) {
+        this.selected_request_state = this.getterTicket.type === NATIONAL ? 1 : 2
+      }
+    }
+    
     const data = {
       'type': this.oneDay,
       'range_init': this.fechaIni,

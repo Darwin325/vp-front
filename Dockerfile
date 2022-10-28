@@ -1,5 +1,5 @@
 # Build stage
-FROM node:lts-alpine AS build-stage
+FROM node:16.18.0-alpine AS build-stage
 WORKDIR /app
 COPY package.json yarn.lock ./
 RUN yarn install
