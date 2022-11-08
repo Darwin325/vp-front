@@ -199,6 +199,9 @@ const uri = {
   confirmNoveltie: '/propinas/novelty/status',
 
 
+  iAmIsLocked: '/propinas/manager/iam-blocked',
+  enableToTurnReport: '/propinas/manager/blocks/',
+  turnReportLock: '/propinas/manager/my-locks',
 
   //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
 
@@ -591,6 +594,21 @@ export default {
 
   saveRightPetition: async (data) => {
     return await AxiosPermisos.post(uri.saveRightPetitionUri, true, data);
+  },
+
+  async enableToTurnReport (id,data)
+  {
+    return await AxiosPermisos.patch(uri.enableToTurnReport.concat(id), true, data, 'v2');
+  },
+
+  async getTurnReportLock ()
+  {
+    return await AxiosPermisos.get(uri.turnReportLock, true, 'v2');
+  },
+
+  async getIamIsLocked ()
+  {
+    return await AxiosPermisos.get(uri.iAmIsLocked, true, 'v2');
   },
 
   getRightPetition: async (data) => {

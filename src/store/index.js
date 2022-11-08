@@ -30,6 +30,7 @@ import modSettings from "./Modules/settings/index";
 import modDiagnostics from "./modDiagnostics/index";
 import modAuth from "./Modules/auth/index";
 import modScenarios from "./modPlatformSettings/modScenario/index";
+import modShiftReport from "./Modules/propinas/shift-report/index"
 
 Vue.use(Vuex);
 
@@ -64,5 +65,6 @@ export default new Vuex.Store({
     modAuth,
     modDiagnostics: modDiagnostics,
     modScenarios: modScenarios,
+    modShiftReport
   },
 });

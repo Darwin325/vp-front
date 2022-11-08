@@ -68,7 +68,9 @@ Vue.component('vue-monthly-picker', VueMonthlyPicker)
 
 // Elemento de carga de la version 2
 import LoaderV2 from '../src/components/common/loaders/LoaderV2.vue'
+import LoaderDotsV2 from '../src/components/common/loaders/LoaderDotsV2.vue'
 Vue.component('loaderVersion2', LoaderV2)
+Vue.component('loaderDotsV2', LoaderDotsV2)
 
 // Mixis if using global
 import functions from "@/plugins/mixins/functions"

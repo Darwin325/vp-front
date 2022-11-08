@@ -141,7 +141,7 @@
                                     class="centerImg1 ml-2" 
                                     src="@/assets/images/icons/ht_icon_check.svg" 
                                     width="20px">
-                            </button>
+                        </button>
                     </div>
                 </div>
             </b-popover>
