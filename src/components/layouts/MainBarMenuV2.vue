@@ -26,22 +26,38 @@
 
 
 
-
-
         <div v-if="user.core_role_code == 'nomina'">
           <div v-if="abrir">
-            <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_code == 'nomina'">
+            <router-link to="#" class="menu-button btn-group" id="tooltip-target-reports">
               <span class="icon icon-download  mr-4"></span>
               <p class="mb-0 ml-4 d-none d-lg-block">Reportes</p>
             </router-link>
           </div>
-          <div v-else tooltip="Reportes" flow="right">
-            <router-link to="/generalsiesareport" class="menu-button" v-if="user.core_role_code == 'nomina'">
+          <div v-else>
+            <router-link to="#" class="menu-button" id="tooltip-target-reports">
               <span class="icon icon-download"></span>
             </router-link>
           </div>
+            <b-tooltip
+                :custom-class="abrir ? null: 'my-tooltip'"
+                variant="light"
+                placement="right"
+                target="tooltip-target-reports"
+                triggers="hover">
+              <b-button-group vertical size="lg">
+                <b-button
+                    class="button-tooltip"
+                    to="generalsiesareport">
+                  Todos los reportes
+                </b-button>
+                <b-button
+                    class="button-tooltip"
+                    to="habilitar-reportes-de-turno">
+                  Habilitación reportes de turnos
+                </b-button>
+              </b-button-group>
+            </b-tooltip>
         </div>
-
 
 
 
@@ -408,10 +424,7 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
-      abrir: false,
-
-
-
+      abrir: false
     }
   },
   beforeMount() {
@@ -430,14 +443,11 @@ export default {
       this.menucolor = 'color azul 2';
 
     }
-
   },
-
 
 
   computed: {
     ...mapState("modCore", ["user", "userData"]),
-
   },
   methods: {
     ...mapActions("modCore", ["actUserLocalStorage"]),
@@ -454,6 +464,29 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.my-tooltip {
+  padding-left: 20px;
+}
+.button-tooltip {
+  background-color: #4E6990;
+  opacity: 0.8;
+}
+.btn-secondary {
+  border-color: #4E6990 !important;
+}
+.btn-secondary:hover {
+  background-color: #4E6990;
+}
+.button-tooltip:hover {
+  opacity: 1
+}
+.btn-lg, .btn-group-lg > .btn {
+  font-family: 'Ubuntu';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+}
+
 /* Barra lateral sin abrir main-menu-bar */
 .main-menu-bar {
   width: 72px;

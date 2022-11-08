@@ -1,7 +1,7 @@
 <template>
     <!-- Modal -->
       <b-modal 
-        :id="modalId" 
+        :id="modalId"
         hide-footer 
         centered
         no-close-on-backdrop

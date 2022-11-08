@@ -1,33 +1,16 @@
 <template>
   <b-alert
-    :show="show"
-    class="d-flex justify-content-start align-items-start"
-    :style="
-      `background-color: ${selected_option.background_color}; border-color: ${selected_option.border_color}`
-    "
-  >
-    <i
-      :class="
-        `${selected_is_circle} icon-${selected_option.icon} text-${selected_option.icon_color} mr-2`
-      "
-      :style="
-        `${
-          hideCircleToIcon
-            ? null
-            : `background-color: ${selected_option.icon_background_color};`
-        }`
-      "
-    />
-    <small class="text-dark">
-      {{ message }}
+      :show="show"
+      class="d-flex justify-content-start align-items-start"
+      :style="`background-color: ${selected_option.background_color}; border-color: ${selected_option.border_color}`">
+    <i :class="`${selected_is_circle} icon-${selected_option.icon} text-${selected_option.icon_color} mr-2`"
+       :style="`${hideCircleToIcon ? null : `background-color: ${selected_option.icon_background_color};`}`"/>
+    <small class="text-dark"> {{ message }}
       <a
-        v-if="containsLink"
-        class="font-weight-bold"
-        style="color: black; cursor: pointer;"
-        @click.prevent="
-          $router.push({ name: linkPath, params: { type: typePath } })
-        "
-      >
+          v-if="containsLink"
+          class="font-weight-bold"
+          style="color: black; cursor: pointer;"
+          @click.prevent=" $router.push({ name: linkPath, params: { type: typePath } })">
         <u>Haz click acá para gestionar</u>
       </a>
     </small>
@@ -55,12 +38,12 @@ export default {
         return this.allowed_options[this.type];
       }
       return {
-        icon: "info",
-        icon_background_color: "#2E5AAC",
-        icon_color: "white",
-        background_color: "#EEF2FA",
-        border_color: "#ffffff"
-      };
+        icon: 'info',
+        icon_background_color: '#004BD1',
+        icon_color: '#004BD1',
+        background_color: '#EEF2FA',
+        border_color: '#ffffff'
+      }
     },
     /**
      * valida si se oculta o no el circulo del icono

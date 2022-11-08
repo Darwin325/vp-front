@@ -161,6 +161,7 @@ import Test from '../views/test.vue'
    import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
    import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
    import generalSiesaReport from '../views/generalsiesareport/GeneralSiesaReport.vue'
+   import enableShiftReports from '../views/enableShiftReports/enableShiftReports.vue'
 
       /**
  * Health Tracker - Ausentismos
@@ -586,10 +587,17 @@ const routes = [
     component: generalSiesaReport
   },
 
-  
+  {
+    path: '/habilitar-reportes-de-turno',
+    name: 'enableShiftReports',
+    component: enableShiftReports
+  },
 
-  
-  
+
+
+
+
+
   /**
   * +++++++++++++++++++++ HEALTH TRACKER -- VP2 ---- +++++++++++++++++++++++++++
   */
