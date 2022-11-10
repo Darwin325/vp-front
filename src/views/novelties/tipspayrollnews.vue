@@ -791,7 +791,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    // -webkit-appearance: none;
+   // -webkit-appearance: none;
   }
 
   .mycheck:checked {
@@ -1657,8 +1657,8 @@ export default {
   color: #1c3a4e;
 }
 
-//#detalle {
-/* table {
+/*#detalle {
+   table {
       //border-collapse: collapse;
       border-radius: 8px !important;
     }
@@ -1707,8 +1707,8 @@ export default {
       /* Neutral / Gray blue light */
 /*     background: #F5F5F5;
       border-radius: 8px;
-    }*/
-//}
+    }
+}*/
 
 .icon-circle-check {
   color: #779b49;

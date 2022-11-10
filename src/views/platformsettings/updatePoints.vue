@@ -1178,18 +1178,17 @@ export default {
     }
 
     @media only screen and (max-width: 600px) {
-        .item {
-            justify-content: center;
-            padding-left: 10px;
-            border-left: 4px solid white;
-            border-bottom: 1px solid #E9ECEE;
-        }
-
-        // .item:hover{
-        //     //revisar 
-        //    // background: #2698870F;
-        //    //@warn border-left: 4px solid #1C6776;
-        // }
+        .item{
+        justify-content: center;
+        padding-left: 10px;
+        border-left: 4px solid white;
+        border-bottom: 1px solid #E9ECEE;
+    }
+        //.item:hover{
+            //revisar 
+           // background: #2698870F;
+           //@warn border-left: 4px solid #1C6776;
+        //}
     }
 }
 

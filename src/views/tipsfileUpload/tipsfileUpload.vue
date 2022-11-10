@@ -493,7 +493,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+    //-webkit-appearance: none;
   }
 
   .mycheck:checked {
