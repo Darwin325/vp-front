@@ -123,9 +123,9 @@
                   v-for="(block, blockKey) in getBlocks.data"
                   :key="blockKey"
                   cols="12"
-                  class="mb-4 mt-4" >
+                  class="mb-4 mt-4">
                <shift-report
-                   :manager-name="block.manager_name"
+                   :manager-name="block.manager_name ? block.manager_name : 'null' "
                    :block-id="block.block_id"
                    :is-blocked="block.is_blocked"
                    :path-image="block.image"
