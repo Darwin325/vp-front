@@ -9,53 +9,22 @@
         <b-modal id="modal-create-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <h2 class="text-uppercase font-weight-bold">agregar Banco</h2>
-            <div
-              class="baseline_box d-flex mr-0 align-items-center"
-              id="baseline_box"
-            >
-              <input
-                v-model="nameLN"
-                type="text"
-                autocomplete="off"
-                class="input-text"
-                style="width: 390px"
-                placeholder="Nombre del Banco"
-                @click="changeborder(true)"
-                @blur="changeborder(false)"
-              />
-              <label class="label-helper" for="inputpwdCurrent"
-                >Nombre del Banco</label
-              >
+            <div class="baseline_box d-flex mr-0 align-items-center" id="baseline_box">
+              <input v-model="nameLN" type="text" autocomplete="off" class="input-text" style="width: 390px"
+                placeholder="Nombre del Banco" @click="changeborder(true)" @blur="changeborder(false)" />
+              <label class="label-helper" for="inputpwdCurrent">Nombre del Banco</label>
             </div>
-            <div
-              class="baseline_box d-flex mr-0 align-items-center"
-              id="baseline_box2"
-            >
-              <input
-                v-model="code"
-                type="number"
-                autocomplete="off"
-                class="input-text"
-                style="width: 390px"
-                placeholder="Código"
-                @click="changeborder2(true)"
-                @blur="changeborder2(false)"
-              />
-              <label class="label-helper" for="inputpwdCurrent"
-                >Ingresa código</label
-              >
+            <div class="baseline_box d-flex mr-0 align-items-center" id="baseline_box2">
+              <input v-model="code" type="number" autocomplete="off" class="input-text" style="width: 390px"
+                placeholder="Código" @click="changeborder2(true)" @blur="changeborder2(false)" />
+              <label class="label-helper" for="inputpwdCurrent">Ingresa código</label>
             </div>
             <div class="mt-4 d-flex">
-              <SaveModal
-                :disabled="code == '' || nameLN == ''"
-                @click="nextStep1PS('next')"
-              >
+              <SaveModal :disabled="code == '' || nameLN == ''" @click="nextStep1PS('next')">
                 Guardar cambios
               </SaveModal>
 
-              <CancelModal @click="$bvModal.hide('modal-create-bk')"
-                >Cancelar</CancelModal
-              >
+              <CancelModal @click="$bvModal.hide('modal-create-bk')">Cancelar</CancelModal>
             </div>
           </div>
         </b-modal>
@@ -64,11 +33,7 @@
 
         <b-modal id="modal-create2-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1 mb-4"
-              src="@/assets/images/icons/warning_.svg"
-              width="15%"
-            />
+            <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%" />
             <h2 class="pt-2 font-weight-bold">
               ¿Estás seguro de guardar este Banco?
             </h2>
@@ -93,16 +58,9 @@
 
         <b-modal id="modal-success" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/checkbox-circle-line.svg"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/checkbox-circle-line.svg" />
             <h2 class="pt-5 font-weight-bold">¡Proceso exitoso!</h2>
-            <label
-              class="pb-2 table-value"
-              style="color: #455a64; margin-bottom: 16px"
-              >{{ message.message }}</label
-            >
+            <label class="pb-2 table-value" style="color: #455a64; margin-bottom: 16px">{{ message.message }}</label>
             <OkayModal @click="$bvModal.hide('modal-success')">
               Entendido
             </OkayModal>
@@ -113,17 +71,10 @@
 
         <b-modal v-if="error.trace" id="modal-fail" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/close.svg"
-              width="20%"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%" />
             <h2 class="pt-5 font-weight-bold">¡Proceso fallido!</h2>
-            <label
-              class="pb-2 table-value"
-              style="color: #455a64; margin-bottom: 16px"
-              >{{ error.trace.message[0] }}</label
-            >
+            <label class="pb-2 table-value" style="color: #455a64; margin-bottom: 16px">{{ error.trace.message[0]
+            }}</label>
             <OkayModal @click="$bvModal.hide('modal-fail')">
               Entendido
             </OkayModal>
@@ -137,48 +88,19 @@
         <b-modal id="modal-edit-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
             <h2 class="text-uppercase font-weight-bold">Editar Banco</h2>
-            <div
-              class="baseline_box d-flex mr-0 align-items-center"
-              id="baseline_box"
-            >
-              <input
-                v-model="nameLN"
-                type="text"
-                autocomplete="off"
-                class="input-text"
-                style="width: 390px"
-                placeholder="Nombre del Banco"
-                @click="changeborder(true)"
-                @blur="changeborder(false)"
-              />
-              <label class="label-helper" for="inputpwdCurrent"
-                >Nombre del Banco</label
-              >
+            <div class="baseline_box d-flex mr-0 align-items-center" id="baseline_box">
+              <input v-model="nameLN" type="text" autocomplete="off" class="input-text" style="width: 390px"
+                placeholder="Nombre del Banco" @click="changeborder(true)" @blur="changeborder(false)" />
+              <label class="label-helper" for="inputpwdCurrent">Nombre del Banco</label>
             </div>
-            <div
-              class="baseline_box d-flex mr-0 align-items-center"
-              id="baseline_box2"
-            >
-              <input
-                v-model="code"
-                type="number"
-                autocomplete="off"
-                class="input-text"
-                style="width: 390px"
-                placeholder="Código"
-                @click="changeborder2(true)"
-                @blur="changeborder2(false)"
-              />
-              <label class="label-helper" for="inputpwdCurrent"
-                >Ingresa código</label
-              >
+            <div class="baseline_box d-flex mr-0 align-items-center" id="baseline_box2">
+              <input v-model="code" type="number" autocomplete="off" class="input-text" style="width: 390px"
+                placeholder="Código" @click="changeborder2(true)" @blur="changeborder2(false)" />
+              <label class="label-helper" for="inputpwdCurrent">Ingresa código</label>
             </div>
 
             <div class="mt-4 d-flex">
-              <SaveModal
-                :disabled="checkEdit"
-                @click="nextStep2PS('next')"
-              >
+              <SaveModal :disabled="checkEdit" @click="nextStep2PS('next')">
                 Guardar cambios
               </SaveModal>
 
@@ -193,11 +115,7 @@
 
         <b-modal id="modal-edit2-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1 mb-4"
-              src="@/assets/images/icons/warning_.svg"
-              width="15%"
-            />
+            <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%" />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de modificar este Banco?
             </h3>
@@ -222,11 +140,7 @@
 
         <b-modal id="modal-delete-bk" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1 mb-4"
-              src="@/assets/images/icons/warning_.svg"
-              width="15%"
-            />
+            <img class="centerImg1 mb-4" src="@/assets/images/icons/warning_.svg" width="15%" />
             <h2 class="pt-2 font-weight-bold">
               ¿Estás seguro de eliminar el Banco?
             </h2>
@@ -267,50 +181,26 @@
               <div class="input-group-prepend">
                 <span class="icon icon-search1"></span>
               </div>
-              <input
-                type="search"
-                placeholder="Buscar Banco"
-                aria-label="Buscar Banco"
-                autocomplete="off"
-                class="form-control body_regular"
-                v-model="filter"
-                style="border: 0px"
-                @keydown="startTipyng()"
-                @keyup="finishTipyng()"
-              />
+              <input type="search" placeholder="Buscar Banco" aria-label="Buscar Banco" autocomplete="off"
+                class="form-control body_regular" v-model="filter" style="border: 0px" @keydown="startTipyng()"
+                @keyup="finishTipyng()" />
             </div>
           </div>
           <div class="mt-5" v-if="loading" id="loader"></div>
           <div v-else class="col-12 ml-1 mt-2 mb-1 mr-2">
-            <datatable
-              :columns="datatable.columns"
-              :data="datatable.rows"
-              :per-page="datatable.perPage"
-              :page="datatable.page"
-              class="col-12 mt-5 table table-hover table-borderless"
-            >
+            <datatable :columns="datatable.columns" :data="datatable.rows" :per-page="datatable.perPage"
+              :page="datatable.page" class="col-12 mt-5 table table-hover table-borderless">
               <template slot-scope="{ row, columns }">
                 <tr @click="editBank(row)">
                   <template>
-                    <datatable-cell
-                      v-for="(column, j) in columns"
-                      :key="j"
-                      :column="column"
-                      :row="row"
-                    >
+                    <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row">
                     </datatable-cell>
                   </template>
                 </tr>
               </template>
             </datatable>
-            <div
-              class="col-12 cont-pagination my-5 d-flex justify-content-center"
-            >
-              <Pagination
-                :data="banks.data"
-                :limit="10"
-                @pagination-change-page="getFilterDp"
-              >
+            <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+              <Pagination :data="banks.data" :limit="10" @pagination-change-page="getFilterDp">
                 <template #prev-nav>
                   <span>&lt;</span>
                 </template>
@@ -590,9 +480,9 @@ export default {
     },
 
     getFilterDp(page = 1) {
-      if (this.filter !== "") {
+      /*if (this.filter !== "") {
         console.log("log");
-      }
+      }*/
       let data = {
         type_list_id: this.typeOfList.banks,
         page: page,
@@ -626,6 +516,7 @@ export default {
     line-height: 28px;
 
     border: 0;
+
     &:focus,
     &:active {
       outline: 0;
@@ -636,6 +527,7 @@ export default {
       box-shadow: none;
     }
   }
+
   .buscar-empleado {
     /* Auto layout */
 
@@ -664,6 +556,7 @@ export default {
     flex-grow: 1;
     margin: 16px 0px;
   }
+
   .buscar-empleado .form-control {
     border: 0px !important;
     font-family: Ubuntu !important;
@@ -701,6 +594,7 @@ export default {
     border-top-left-radius: 8px !important;
     border-top-right-radius: 8px !important;
   }
+
   .card-personalizada {
     display: flex;
     flex-direction: column;
@@ -717,43 +611,52 @@ export default {
     flex-grow: 0;
     //margin: 24px 0px;
   }
+
   select.custom-select {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
     border-radius: 10px;
   }
+
   .table-views {
     box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
     border-radius: 8px;
     padding: 0;
     margin: 30px 5px;
+
     .t-head {
       background-color: #f5f5f5;
       padding: 5px 15px;
       text-align: left;
     }
+
     input {
       padding: 10px 10px;
       font-size: 15px;
       height: 50px;
       border-radius: 10px;
     }
+
     thead tr {
       background-color: #eef2fa;
       border-radius: 10px;
       text-align: left;
     }
+
     .theading {
       padding: 15px 15px;
     }
+
     tbody tr {
       border-radius: 10px;
     }
+
     tbody tr td {
       padding: 15px 15px;
       cursor: pointer;
     }
+
     tbody tr:hover {
       background-color: #f5f5f5;
     }

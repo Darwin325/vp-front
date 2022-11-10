@@ -7,57 +7,71 @@
         <div class="col-xs-12 col-md-10 col-lg-10 mx-auto">
           <div class="content-toggle">
             <div class="toggle-search">
-              <button
-                type="button"
-                name="btn_Comofunciona"
-                class="btn_optionlogin"
-                @click="ActiveBtnComofunciona"
-                :class="{ bn_active: activeBtn === 'Comofunciona' }"
-              >
+              <button type="button" name="btn_Comofunciona" class="btn_optionlogin" @click="ActiveBtnComofunciona"
+                :class="{ bn_active: activeBtn === 'Comofunciona' }">
                 <span class="cta ml-0"> ¿Cómo funciona?</span>
               </button>
 
-              <button
-                type="button"
-                name="btn_Ajustes"
-                class="btn_optionlogin"
-                @click="ActivebtnAjustes"
-                :class="{ bn_active: activeBtn === 'Ajustes' }"
-              >
+              <button type="button" name="btn_Ajustes" class="btn_optionlogin" @click="ActivebtnAjustes"
+                :class="{ bn_active: activeBtn === 'Ajustes' }">
                 <span class="cta"> Ajustes de puntajes</span>
               </button>
-              <button
-                type="button"
-                name="btn_Actualizacion"
-                class="btn_optionlogin"
-                @click="ActivebtnActualizacion"
-                :class="{ bn_active: activeBtn === 'Actualizacion' }"
-              >
+              <button type="button" name="btn_Actualizacion" class="btn_optionlogin" @click="ActivebtnActualizacion"
+                :class="{ bn_active: activeBtn === 'Actualizacion' }">
                 <span class="cta"> Actualización de la información</span>
               </button>
             </div>
           </div>
 
           <div v-if="activeBtn == 'Comofunciona'">
-            <b-carousel
-              id="carousel-1"
-              v-model="slide"
-              :interval="5000"
-              controls
-              indicators
-              background="#fffff"
-              img-width="524"
-              img-height="280"
-              style="text-shadow: #00000; margin-top: 56px"
-              @sliding-start="onSlideStart"
-              @sliding-end="onSlideEnd"
-            >
+
+            <vueper-slides autoplay :pause-on-hover="pauseOnHover" :slide-content-outside="contentPosition"
+              class="no-shadow" :visible-slides="1.5" :gap="1" :slide-ratio="1 / 4" :dragging-distance="170">
+              <vueper-slide v-for="(slide, index) in data" :key="slide.id"
+                :style="'background-color: ' + ['#ff5252', '#42b983'][i % 2]">
+                <template #content>
+
+                  <img :src="require('@/assets/images/icons/' + slide.image)" alt="user print"
+                    class="mb-0 mb-md-0 img_carousel" />
+                  <div class="row">
+                    <div class="col-xs-12 col-lg-12 col-xl-12 text-center"></div>
+                    <div class="mt-0 text-left" style=" width: 428px;
+                      heigh: 84px;
+                      position: absolute;
+                      top: 20px;
+                      left: 60px;">
+                      <h3 style="color: #f96419; margin-top: 48px">
+                        {{ slide.title }}
+                      </h3>
+                      <p class="body_regular" style="color: #37474f">
+                        {{ slide.text }}
+                      </p>
+                      <div v-if="index + 1 == data.length" class="mt-3 mt-md-5 mb-3" align="left">
+                        <router-link to="/solicitudes" class="button-primary" style="
+                          position: static;
+                          width: 89px;
+                          height: 32px;
+                          left: 0px;
+                          top: 140px;
+                          padding:4px 10px;
+                        "><span class="cta-small" style="width: 100%">Empezar</span></router-link>
+                      </div>
+
+
+                    </div>
+                  </div>
+                </template>
+              </vueper-slide>
+            </vueper-slides>
+
+
+
+            <b-carousel id="carousel-1" v-model="slide" :interval="5000" controls indicators background="#fffff"
+              img-width="524" img-height="280" style="text-shadow: #00000; margin-top: 56px"
+              @sliding-start="onSlideStart" @sliding-end="onSlideEnd">
               <b-carousel-slide img-blank v-for="slide in data" :key="slide.id">
-                <img
-                  :src="require('@/assets/images/icons/' + slide.image)"
-                  alt="user print"
-                  class="mb-0 mb-md-0 img_carousel"
-                />
+                <img :src="require('@/assets/images/icons/' + slide.image)" alt="user print"
+                  class="mb-0 mb-md-0 img_carousel" />
                 <div class="row">
                   <div class="col-xs-8 col-lg-8 col-xl-8 text-left ml-4">
                     <h3 style="color: #f96419; margin-top: 48px">
@@ -73,10 +87,14 @@
             </b-carousel>
           </div>
           <div v-if="activeBtn == 'Ajustes'">
-            <p><UpdatePoints /></p>
+            <p>
+              <UpdatePoints />
+            </p>
           </div>
           <div v-if="activeBtn == 'Actualizacion'">
-            <p><UpdateInfo /></p>
+            <p>
+              <UpdateInfo />
+            </p>
           </div>
         </div>
       </div>
@@ -91,6 +109,9 @@ import HeadingUser from "../../components/user/HeadingUser.vue";
 import UpdateInfo from "../platformsettings/updateInfo.vue";
 import UpdatePoints from "../platformsettings/updatePoints.vue";
 import serverConfig from "./../../services/config";
+import { VueperSlides, VueperSlide } from 'vueperslides'
+import 'vueperslides/dist/vueperslides.css'
+
 
 export default {
   name: "AllSettings",
@@ -99,6 +120,8 @@ export default {
     HeadingUser,
     UpdateInfo,
     UpdatePoints,
+    VueperSlides,
+    VueperSlide,
   },
   data() {
     return {
@@ -147,17 +170,21 @@ export default {
     margin-top: 24px;
     left: 6%;
   }
+
   .carousel-inner {
     overflow: inherit;
     left: -15%;
   }
+
   .carousel-indicators {
     // left:-15%;
     margin-left: 0;
   }
+
   .carousel-control-next {
     left: 670px !important;
   }
+
   .carousel-control-prev {
     left: 640px !important;
   }
@@ -170,6 +197,7 @@ export default {
       color: black;
       padding: 5px 15px;
     }
+
     a.active {
       background: rgba(38, 152, 135, 0.06);
       border-radius: 4px;
@@ -242,7 +270,10 @@ export default {
     order: 2;
     flex-grow: 0;
     margin: 0px 8px;
+
+
   }
+
   .toggle-search {
     /* Auto layout */
 
@@ -273,5 +304,15 @@ export default {
     flex-grow: 0;
     margin: 0px 0px;
   }
+
+
+
+}
+
+.img_carousel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  border-radius: 16px;
 }
 </style>

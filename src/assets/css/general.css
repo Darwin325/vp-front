@@ -195,11 +195,11 @@ table td,
   flex-grow: 0;
 }
 
-input:checked + .toggle {
+input:checked+.toggle {
   background-color: #5d5fef;
 }
 
-input:checked + .toggle > .slider {
+input:checked+.toggle>.slider {
   align-self: flex-end;
   margin-right: 4px;
 }
@@ -1804,19 +1804,19 @@ input:checked + .toggle > .slider {
   -webkit-appearance: none;
 }
 
-.baseline_box textarea:valid + .label-textarea {
+.baseline_box textarea:valid+.label-textarea {
   color: #78909c;
   opacity: 1;
 }
 
-.baseline_box textarea + .label-textarea-content {
+.baseline_box textarea+.label-textarea-content {
   /* Se aplica específicamente
 			   al texto del placeholder */
   opacity: 0;
 }
 
-.baseline_box textarea:focus + .label-textarea,
-.baseline_box textarea:active + .label-textarea {
+.baseline_box textarea:focus+.label-textarea,
+.baseline_box textarea:active+.label-textarea {
   color: #5d5fef !important;
   opacity: 1 !important;
 }
@@ -1835,7 +1835,7 @@ input:checked + .toggle > .slider {
   box-shadow: 0px 0px 4px 2px rgb(0 0 0 / 14%);
 }
 
-.table thead > tr {
+.table thead>tr {
   flex-direction: column;
   align-items: flex-start;
   padding: 0px;
@@ -1863,7 +1863,7 @@ input:checked + .toggle > .slider {
   color: #546e7a !important;
 }
 
-.table thead > tr {
+.table thead>tr {
   flex-direction: column;
   align-items: flex-start;
   padding: 0px;
@@ -1891,7 +1891,7 @@ input:checked + .toggle > .slider {
   color: #546e7a !important;
 }
 
-.table tbody > tr {
+.table tbody>tr {
   /* Body Tablas - Párrafo mediano */
   font-family: Open Sans;
   font-style: normal;
@@ -1924,18 +1924,18 @@ input:checked + .toggle > .slider {
 /* remove border from th... */
 /* !important is only required in stack snippet, probably not in your production code */
 
-.table > thead > tr > th {
+.table>thead>tr>th {
   border-right: #cfd8dc solid 1px;
 }
 
-.table > tbody > tr > td {
+.table>tbody>tr>td {
   border-right: #cfd8dc solid 1px;
   border-spacing: 1 !important;
 }
 
 /* remove border from first tbody row... */
-.table > tbody > tr:first-child > td,
-.table > tbody > tr:first-child > th {
+.table>tbody>tr:first-child>td,
+.table>tbody>tr:first-child>th {
   border-top: none;
 }
 
@@ -2021,18 +2021,18 @@ input:checked + .toggle > .slider {
 /* remove border from th... */
 /* !important is only required in stack snippet, probably not in your production code */
 
-.table > thead > tr > th {
+.table>thead>tr>th {
   border-right: #cfd8dc solid 1px;
 }
 
-.table > tbody > tr > td {
+.table>tbody>tr>td {
   border-right: #cfd8dc solid 1px;
   border-spacing: 1 !important;
 }
 
 /* remove border from first tbody row... */
-.table > tbody > tr:first-child > td,
-.table > tbody > tr:first-child > th {
+.table>tbody>tr:first-child>td,
+.table>tbody>tr:first-child>th {
   border-top: none;
 }
 
@@ -2235,6 +2235,8 @@ input:checked + .toggle > .slider {
 				   box-shadow: none;
 	 }
 	*/
+
+
 .redonder {
   /* content/00 */
 
@@ -2273,40 +2275,40 @@ input:checked + .toggle > .slider {
   border-radius: 8px !important;
 }
 
-.btn-create ul.dropdown-menu > li {
+.btn-create ul.dropdown-menu>li {
   margin-left: 10px;
   margin-right: 10px;
 }
 
-.btn-create ul.dropdown-menu > li > a {
+.btn-create ul.dropdown-menu>li>a {
   padding-top: 1.5rem !important;
 }
 
-.btn-create ul.dropdown-menu > li > a:hover {
+.btn-create ul.dropdown-menu>li>a:hover {
   background: #1719da;
   border-radius: 4px;
   color: #ffffff;
 }
 
-.btn-create ul.dropdown-menu > li > a:hover > img {
+.btn-create ul.dropdown-menu>li>a:hover>img {
   color: #ffffff;
 }
 
-li.page-item.pagination-page-nav > a {
+li.page-item.pagination-page-nav>a {
   border: none;
 }
 
-li.page-item.pagination-page-nav.active > a {
+li.page-item.pagination-page-nav.active>a {
   background-color: white !important;
   color: #1719da !important;
 }
 
-li.page-item.pagination-next-nav > a {
+li.page-item.pagination-next-nav>a {
   border: none;
   color: #1719da !important;
 }
 
-li.page-item.pagination-prev-nav > a {
+li.page-item.pagination-prev-nav>a {
   border: none;
   color: #1719da !important;
 }
@@ -2382,6 +2384,7 @@ li.page-item.pagination-prev-nav > a {
 .redondo-8 {
   border-radius: 8px !important;
 }
+
 .redondo-2 {
   border-radius: 2px !important;
 }
@@ -2425,4 +2428,94 @@ li.page-item.pagination-prev-nav > a {
   line-height: 36px !important;
   letter-spacing: -0.02em !important;
   color: #263238 !important;
+}
+
+
+.titulo-pagina {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 36px;
+  /* identical to box height, or 138% */
+
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.02em;
+
+  /* content/09 */
+
+  color: #263238;
+}
+
+.subtitulo-pagina {
+  /* Andino */
+
+  position: static;
+  /* width: 70px;
+  height: 24px;*/
+  left: 0px;
+  top: 44px;
+
+  /* h3 */
+
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 500;
+  font-weight: bold;
+  font-size: 21px;
+  /*line-height: 24px;*/
+  /* identical to box height, or 114% */
+
+  /* content/06 */
+
+  color: #546e7a;
+}
+
+.subtitulo-pagina:first-letter {
+  text-transform: uppercase;
+}
+
+/* PAginación para los que están con bootstrap*/
+
+.page-item.active .page-link {
+  background-color: white !important;
+  color: #1719da !important;
+  border: 0px;
+}
+
+.page-item.active .page-link:hover {
+  background-color: #e9ecef !important;
+  border-color: #dee2e6 !important;
+}
+
+.page-item.disabled .page-link {
+  background-color: white !important;
+
+  border: 0px;
+}
+
+.page-item.disabled .page-link :hover {
+  background-color: #e9ecef !important;
+  border-color: #dee2e6 !important;
+}
+
+
+.page-link {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.75rem;
+  margin-left: -1px;
+  line-height: 1.25;
+  color: #007bff;
+  background-color: #fff;
+  border: 0px solid #dee2e6;
+}
+
+.page-link:hover {
+  z-index: 2;
+  color: #0056b3;
+  text-decoration: none;
+  background-color: #e9ecef !important;
+  border-color: #dee2e6 !important;
 }

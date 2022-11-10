@@ -15,12 +15,44 @@
             <div class="cssload-dot"></div>
           </div>
         </div>
-        <div class="container">
-          <div class="row">
-            <div class="col-md-3">
+        <!--div class="container"-->
+        <p class="mb-4 ml-4" v-if="id == null">
+          <span class="titulo-pagina">Historial de reportes
+          </span>
+          <span class="subtitulo-pagina"></span>
+        </p>
+        <div class="row mb-3">
+          <!--div class="col-md-3">
               <h2 style="color: #263238">Historial de reportes</h2>
+            </div-->
+          <div class="d-flex flex-row col-12">
+            <div class="col col-md-3 pl-4 pr-0">
+              <b-button pill class="text-center button-danger pl-4 ml-0" size="lg" variant="outline-danger" style=" border: none;width: 169px; 
+                " @click="limpiar()">
+                Quitar todos los filtros
+
+              </b-button>
             </div>
-            <div class="filtros-open">
+            <div class="col col-md-9 p-0">
+              <button class="button-secundary rounded-pill mt-4 " v-b-toggle.accordion-1 variant="light" style="margin-left: auto;
+margin-bottom: 10px;
+margin-right: 0px;
+position: realtive;
+width: 121px;
+height: 40px;
+border-radius: 100px;">
+                <span class="when-opened">
+                  Filtros
+                  <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+                </span>
+                <span class="when-closed">
+                  Filtros
+                  <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+                </span>
+              </button>
+            </div>
+          </div>
+          <!--div class="filtros-open">
               <b-button
                 pill
                 class="text-center button-danger pl-4"
@@ -36,7 +68,7 @@
                 @click="limpiar()"
               >
                 Quitar todos los filtros
-                <!--span class="icon icon-bin" style="width:20%;"></span-->
+               
               </b-button>
               <button
                 class="button-secundary"
@@ -66,42 +98,41 @@
                   />
                 </span>
               </button>
-            </div>
-          </div>
-          <div class="row">
-            <div class="ml-8">
-              <b-collapse
-                id="accordion-1"
-                class="filtros"
-                accordion="my-accordion"
-                role="tabpanel"
-                align="left"
-              >
-                <b-card-body class="card mb-3 tab-filtros2">
-                  <div class="row">
-                    <div class="col-md-4">
-                      <span class="cta" style="color: #5d5fef">Fecha</span>
-                      <div class="linea">
-                        <b-form-datepicker
-                          locale="es"
-                          v-model="fechaIni"
-                          size="lg"
-                          class="mb-2 data_picker"
-                          :max="fechaFin"
-                        ></b-form-datepicker>
-                        <b-form-datepicker
-                          locale="es"
-                          v-model="fechaFin"
-                          size="lg"
-                          class="mb-1 data_picker"
-                          :min="fechaIni"
-                        ></b-form-datepicker>
+            </div-->
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <b-collapse id="accordion-1" class="filtros" accordion="my-accordion" role="tabpanel" align="left">
+              <b-card-body class=" mb-3 tab-filtros2">
+
+                <div class="row" style="flex-wrap:inherit;margin-right: 0px;">
+                  <div class="col-md-4 pl-8" style="margin-left: 16px">
+                    <span class="cta ml-8" style="color: #5d5fef">Fecha</span>
+                    <div class="linea"></div>
+                    <b-form-datepicker locale="es" v-model="fechaIni" size="lg" class="mb-1 data_picker"
+                      :max="fechaFin"></b-form-datepicker>
+                    <b-form-datepicker locale="es" v-model="fechaFin" size="lg" class="mb-1 data_picker"
+                      :min="fechaIni"></b-form-datepicker>
+                  </div>
+
+                  <div class="col-md-4 ml-0">
+                    <span class="cta" style="color: #5d5fef">Estado</span>
+                    <div class="linea">
+                      <div class="m-3">
+                        <input v-model="estado" type="checkbox" @change="obtenerDatatableFilter(1)" id="checkbox-1"
+                          name="checkbox-1" value="1">
+                        <label for="checkbox-1">
+                          <img class="leftImg1 mr-3" src="@/assets/images/icons/pendiente.svg">
+                        </label>
                       </div>
-                    </div>
-                    <div class="col-md-4 ml-8">
-                      <span class="cta" style="color: #5d5fef">Estado</span>
-                      <div class="linea">
-                        <b-form-checkbox
+                      <div class="m-3">
+                        <input v-model="estado" type="checkbox" @change="obtenerDatatableFilter(1)" id="checkbox-2"
+                          name="checkbox-2" value="2">
+                        <label for="checkbox-2">
+                          <img class="leftImg1 mr-3" src="@/assets/images/icons/cerrado.svg">
+                        </label>
+                      </div>
+                      <!-- <b-form-checkbox
                           id="checkbox-2"
                           v-model="estado"
                           name="checkbox-2"
@@ -126,73 +157,66 @@
                             class="leftImg1"
                             src="@/assets/images/icons/pendiente.svg"
                           />
-                        </b-form-checkbox>
-                      </div>
-                    </div>
-                    <div class="col-md-4">
-                      <img
-                        class="rightImg1"
-                        src="@/assets/images/onboarding/add_information.svg"
-                      />
+                        </b-form-checkbox> -->
                     </div>
                   </div>
-                </b-card-body>
-              </b-collapse>
-            </div>
-          </div>
-          <div class="row">
-            <div class="card">
-              <div class="ml-4 mt-2 mb-1 mr-1">
-                <datatable
-                  :columns="datatable.columns"
-                  :data="datatable.rows"
-                  :filter="datatable.filter"
-                  :per-page="datatable.perPage"
-                  :page="datatable.page"
-                  class="table table-hover table-borderless"
-                  id="my-table"
-                >
-                  <template slot-scope="{ row, columns }">
-                    <tr
-                      @dblclick="verRegistro(row)"
-                      v-b-tooltip.hover
-                      :title="row.diasHabileTxt"
-                    >
-                      <template>
-                        <datatable-cell
-                          v-for="(column, j) in columns"
-                          :key="j"
-                          :column="column"
-                          :row="row"
-                          class="cell-border"
-                        >
-                        </datatable-cell>
-                      </template>
-                    </tr>
-                  </template>
-                </datatable>
-                <div class="col-12">
-                  <b-pagination
-                    align="center"
-                    v-model="pagina"
-                    :total-rows="datatable.total"
-                    :per-page="datatable.per_page"
-                    aria-controls="my-table"
-                  ></b-pagination>
+                  <div class="col-4">
+                    <img class="rightImg1" src="@/assets/images/onboarding/add_information.svg" />
+                  </div>
                 </div>
-                <div class="cont-no-data" v-show="datatable.rows.length <= 0">
+              </b-card-body>
+            </b-collapse>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="ml-4 mt-2 mb-1 mr-0">
+              <datatable :columns="datatable.columns" :data="datatable.rows" :filter="datatable.filter"
+                :per-page="datatable.perPage" :page="datatable.page" class="table table-hover table-borderless "
+                id="my-table">
+                <template slot-scope="{ row, columns }">
+                  <tr @dblclick="verRegistro(row)" v-b-tooltip.hover :title="row.diasHabileTxt">
+                    <template>
+                      <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"
+                        class="cell-border">
+                      </datatable-cell>
+                    </template>
+                  </tr>
+                </template>
+              </datatable>
+              <div class="col-12">
+                <b-pagination align="center" v-model="pagina" :total-rows="datatable.total"
+                  :per-page="datatable.per_page" aria-controls="my-table"></b-pagination>
+                <!-- <div  class="col-12 cont-pagination my-5 d-flex justify-content-center" >
+              <Pagination
+                :data="datatable"
+                :limit="10"
+                @pagination-change-page="getPdv"
+              >
+                <template #prev-nav>
+                  <span>&lt;</span>
+                </template>
+                <template #next-nav>
+                  <span>&gt;</span>
+                </template>
+              </Pagination> -->
+
+
+
+              </div>
+              <!--div class="cont-no-data" v-show="datatable.rows.length <= 0">
                   <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
                     <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
                   </div>
-                </div>
+                </div-->
             </div>
           </div>
           <!-- .row -->
         </div>
         <!-- .layout-content -->
+        <!--/div-->
       </div>
     </div>
-  </div>
   </div>
 
   <!-- #page-request -->
@@ -200,6 +224,7 @@
 
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
+//import Pagination from "laravel-vue-pagination";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
@@ -209,6 +234,7 @@ import serverConfig from "../../services/config";
 export default {
   name: "tipsreporthistory",
   components: {
+    //Pagination,
     MainBarMenuV2,
     //TemplateLetter,
     HeadingUser,
@@ -217,7 +243,7 @@ export default {
     return {
       fechaIni: null,
       fechaFin: null,
-      estado: null,
+      estado: [],
       pagina: null,
       pdv_name: null,
       tooltips: null,
@@ -226,7 +252,7 @@ export default {
       datatable: {
         filter: "",
         total: 18,
-        per_page: 9,
+        per_page: 10,
         page: 1,
         last_page: 2,
         columns: [
@@ -312,16 +338,24 @@ export default {
       "actGetIndex",
     ]),
 
-    obtenerDatatable(pagina) {
+    obtenerDatatable(pagina = 1) {
+      this.pagina = pagina;
       let data = [];
+      let status = [];
+      if (this.estado[0] == null) status = [1, 2];
+      else status = this.estado;
       data = {
         fecha_inicio: this.fechaIni,
         fecha_fin: this.fechaFin,
-        estado: this.estado == null ? this.estado : [this.estado],
+        // estado: this.estado == [] ? this.estado : [this.estado],
+        estado: status,
+        //estado: this.estado,
         pdv: this.pdv_name,
-        page: pagina,
+        page: this.pagina,
         filter: this.datatable.filter,
       };
+
+
 
       this.actGetTurnos(data)
         .then((response) => {
@@ -335,18 +369,19 @@ export default {
         });
     },
 
-    obtenerDatatableFilter(pagina) {
-      this.pagina = pagina;
-      this.obtenerDatatable(this.pagina);
+    obtenerDatatableFilter(status) {
+      this.pagina = 1;
+      this.obtenerDatatable(status);
+      console.log("datos1", this.estado);
     },
 
     limpiar() {
       //this.escenario = [];
       //this.bodegaSelected = null;
-      //this.pagina = 1;
+      this.pagina = 1;
       (this.fechaIni = null),
         (this.fechaFin = null),
-        (this.estado = null),
+        (this.estado = []),
         (this.pagina = null),
         this.obtenerDatatable(this.pagina);
     },
@@ -356,8 +391,39 @@ export default {
       //this.actGetIndex();
       // Obtener el listado de turnos
       this.obtenerDatatable(this.pagina);
-    },
+      // let data = [];
+      // data = {
+      //   page: this.datatable.page,
+      //   type_list_id: this.typeOfList.hostorial,
+      // };
 
+      // this.actSelectOptions(data).then(() => {
+      //   if (this.hostorial.data.data) {
+      //     this.hostorial.data.data.forEach((x) => {
+      //       this.datatable.rows.push({
+      //         id: x.id,
+      //         code: x.code,
+      //         name: x.name,
+      //       });
+      //     });
+      //   }
+      // });
+      // this.loadRows();
+
+    },
+    // loadRows() {
+    //   this.datatable = {
+    //     total: 18,
+    //     perPage: 10,
+    //     last_page: 2,
+    //     page: 1,
+    //     columns: [],
+    //     rows: [],
+    //   };
+    //   this.datatable.columns = [
+
+    //   ];
+    // },
     verRegistro(row) {
       this.$router.push({
         path:
@@ -412,11 +478,21 @@ export default {
 <style lang="scss" scoped>
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-request {
-  .custom-control-input:checked ~ .custom-control-label::before {
-    content: "\02713" !important ;
+  .custom-control-input:checked~.custom-control-label::before {
+    content: "\02713" !important;
   }
 
-  .table {
+  .page-item.active .page-link {
+    color: #fff !important;
+    background-color: red !important;
+    border-color: #1c6776 !important;
+  }
+
+  .page-link {
+    color: blue !important;
+  }
+
+  /*.table {
     width: 1002px;
     margin-bottom: 1rem;
     color: #212529;
@@ -424,20 +500,23 @@ export default {
   .table tbody tr td {
     font-size: 14px;
     color: #454545;
-  }
+  }*/
 
   .title-3 {
     font-size: 24px;
     font-weight: bold;
     color: #1c3a4e;
   }
+
   .cont-request-text {
     .cont-title {
       color: #1c3a4e;
+
       .title-1 {
         font-size: 40px;
         font-weight: bold;
       }
+
       .title-2 {
         font-weight: bold;
         font-size: 25px;
@@ -463,6 +542,7 @@ export default {
         text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
+
         &:hover {
           background: darken(#7a7c7e, 5);
         }
@@ -480,6 +560,7 @@ export default {
       }
     }
   }
+
   .p1 {
     font-family: "Open Sans";
     font-style: normal;
@@ -488,6 +569,7 @@ export default {
     line-height: 16px;
     color: #454545;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -497,6 +579,7 @@ export default {
     //color: #979494;
     text-align: center !important;
   }
+
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -505,6 +588,7 @@ export default {
     line-height: 16px;
     color: #999797;
   }
+
   .center {
     display: flex;
     align-items: center;
@@ -519,12 +603,14 @@ export default {
     text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
+
     &:hover {
       background: darken(#99a6af, 5);
     }
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
 
@@ -541,6 +627,7 @@ export default {
     top: 100%;
     float: right;
   }
+
   .mycheck {
     width: 1.3em;
     height: 1.3em;
@@ -548,7 +635,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+    // -webkit-appearance: none;
   }
 
   .mycheck:checked {
@@ -595,15 +682,15 @@ export default {
     transition: 0.4s;
   }
 
-  input:checked + .slider {
+  input:checked+.slider {
     background-color: #779b49;
   }
 
-  input:focus + .slider {
+  input:focus+.slider {
     box-shadow: 0 0 1px #779b49;
   }
 
-  input:checked + .slider:before {
+  input:checked+.slider:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
@@ -661,10 +748,12 @@ export default {
     background-color: #fff;
     opacity: 0.9;
   }
+
   @-webkit-keyframes spin {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -674,6 +763,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -693,6 +783,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -704,6 +795,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -725,6 +817,7 @@ export default {
   .card-header {
     background-color: none !important;
   }
+
   .card {
     background-color: none !important;
     border-color: none !important;
@@ -736,6 +829,7 @@ export default {
       font-size: 11px;
       color: #454545;
     }
+
     .cont-input {
       background: #1c3a4e;
       border-radius: 4px;
@@ -752,10 +846,12 @@ export default {
         font-size: 12px;
         color: #bbbbbb;
         border: 0 none;
+
         &:focus {
           outline: none;
         }
       }
+
       button {
         background: transparent;
         border: 0 none;
@@ -767,12 +863,14 @@ export default {
       }
     }
   }
+
   a:hover,
   a:focus,
   a:active {
     text-decoration: none;
     color: inherit;
   }
+
   .button1 {
     display: flex;
     flex-direction: column;
@@ -801,6 +899,7 @@ export default {
     margin-right: 40px;
     margin-left: 40px;
   }
+
   .tabla1 {
     border-radius: 5px;
     border: 3px solid #e9ecee;
@@ -812,6 +911,7 @@ export default {
     padding-left: 5%;
     align-self: left;
   }
+
   .td1 {
     color: #1c3a4e;
     font-family: "Open Sans";
@@ -822,6 +922,7 @@ export default {
     padding-right: 3%;
     text-align: left;
   }
+
   .td2 {
     background: #e9ecee;
     color: #1c3a4e;
@@ -834,6 +935,7 @@ export default {
     padding-left: 4%;
     padding-right: 4%;
   }
+
   .td3 {
     background: #ffffff;
     color: #1c3a4e;
@@ -847,6 +949,7 @@ export default {
     padding-left: 4%;
     padding-right: 4%;
   }
+
   .td4 {
     background: #1c3a4e;
     color: #ffffff;
@@ -859,6 +962,7 @@ export default {
     width: 100px;
     text-align: left;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -868,10 +972,12 @@ export default {
     //color: #454545;
     text-align: left !important;
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
+
   .centerImg1 {
     width: 16px;
     height: 16px;
@@ -880,6 +986,7 @@ export default {
     margin-right: 10px;
     float: right;
   }
+
   .leftImg1 {
     //width: 16px;
     //height: 16px;
@@ -887,6 +994,7 @@ export default {
     // margin-top: 24px;
     margin-left: 50px;
   }
+
   /* Center the loader */
   #loader {
     position: absolute;
@@ -909,6 +1017,7 @@ export default {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -918,6 +1027,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -937,6 +1047,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -948,6 +1059,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -958,11 +1070,13 @@ export default {
     display: none;
     text-align: center;
   }
+
   .mycheck {
     vertical-align: middle;
     position: relative;
     bottom: 1px;
   }
+
   @media only screen and (max-width: 600px) {
     .td2 {
       width: 33%;
@@ -979,7 +1093,7 @@ export default {
     box-shadow: 0px 8px 8px rgba(110, 116, 134, 0.16);
     border-radius: 8px;
   }
-  
+
 }
 
 .filtros-open {
@@ -988,7 +1102,7 @@ export default {
 
 .filtros {
   display: flex;
-  width: 1002px;
+
   height: 216px;
   margin-left: 15px;
   margin-bottom: 24px;
@@ -1003,26 +1117,24 @@ export default {
   box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
   border-radius: 12px;
 }
+
 .linea {
-  padding: 15px 5px;
+  //padding: 15px 5px;
   margin-top: 10px;
   border-top: 1px solid #cfd8dc;
-  -o-border-image: linear-gradient(
-    to right,
-    rgba(66, 87, 119, 0) 5%,
-    #cfd8dc 5%,
-    #cfd8dc 95%,
-    rgba(66, 87, 119, 0) 95%
-  );
-  border-image: linear-gradient(
-    to right,
-    rgba(66, 87, 119, 0) 5%,
-    #cfd8dc 5%,
-    #cfd8dc 95%,
-    rgba(66, 87, 119, 0) 95%
-  );
+  -o-border-image: linear-gradient(to right,
+      rgba(66, 87, 119, 0) 5%,
+      #cfd8dc 5%,
+      #cfd8dc 95%,
+      rgba(66, 87, 119, 0) 95%);
+  border-image: linear-gradient(to right,
+      rgba(66, 87, 119, 0) 5%,
+      #cfd8dc 5%,
+      #cfd8dc 95%,
+      rgba(66, 87, 119, 0) 95%);
   border-image-slice: 1;
 }
+
 .data_picker {
   display: flex;
   flex-direction: row;
@@ -1046,15 +1158,18 @@ export default {
   margin-bottom: 16px !important;
   margin-top: 16px !important;
   float: right;
+
   button {
     position: absolute;
     right: inherit;
   }
 }
-input[type="checkbox"] + label {
+
+input[type="checkbox"]+label {
   margin-left: 0px !important;
   margin-top: 20px !important;
 }
+
 .rightImg1 {
   position: absolute;
   right: 0;
@@ -1067,25 +1182,88 @@ input[type="checkbox"] + label {
   height: 53px !important;
   vertical-align: middle !important;
 }
-.table > tbody > tr > td {
+
+.table>tbody>tr>td {
   //border: none !important;
   border-right: #cfd8dc solid 1px;
   border-spacing: 1 !important;
 }
 
 /* remove border from first tbody row... */
-.table > tbody > tr:first-child > td,
-.table > tbody > tr:first-child > th {
+.table>tbody>tr:first-child>td,
+.table>tbody>tr:first-child>th {
   border-top: none;
   height: 53px !important;
   vertical-align: middle !important;
 }
-</style>
-<style>
-#checkbox-1:checked ~ .custom-control-label::before {
-  content: "\02713" !important ;
+
+
+input[type="checkbox"] {
+  display: none;
+
+
 }
-#checkbox-2:checked ~ .custom-control-label::before {
-  content: "\02713" !important ;
+
+input[type="checkbox"]+label {
+
+  margin-left: 25px;
+
+}
+
+input[ type=checkbox]+label:before {
+  content: "";
+  display: inline-block;
+
+
+  width: 20px;
+  height: 20px;
+
+
+  border: 1px solid #7A7CFF;
+  box-sizing: border-box;
+  border-radius: 2px;
+  text-align: center;
+  vertical-align: text-top;
+  line-height: 15px;
+  margin: 3px 12px -3px 1px;
+  padding: 0px;
+  position: realtive;
+  left: 28px;
+
+}
+
+input[ type=checkbox]:checked+label:before {
+  content: "\02713";
+  //font-size:10px;
+  background: #5D5FEF;
+  border-radius: 2px;
+  color: #fff;
+
+}
+
+input[ type=checkbox]:focus+label:before {
+  box-shadow: 0px 0px 3px 1px #ccc;
+}
+
+input[ type=checkbox]:hover+label:before {
+  box-shadow: 0px 0px 4px #5D5FEF;
+}
+
+.pagination {
+  color: red !important;
+
+  li .page-item.active .page-link {
+    color: #fff !important;
+    background-color: blue !important;
+    border-color: blue !important;
+  }
+
+  button.page-link {
+    color: red !important;
+  }
+}
+
+li button.page-link>.pagination {
+  color: red !important;
 }
 </style>

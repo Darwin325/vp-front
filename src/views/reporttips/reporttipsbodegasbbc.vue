@@ -21,20 +21,16 @@
                 <div class="col-md-6 pt-4">
                   <b-form-select v-model="selected" :options="options">
                     <template #first>
-                      <b-form-select-option :value="null" disabled>- Por favor seleccionela zona -</b-form-select-option>
+                      <b-form-select-option :value="null" disabled>- Por favor seleccionela zona -
+                      </b-form-select-option>
                     </template>
                   </b-form-select>
                 </div>
                 <div class="col-md-6">
                   <div class="input-group text-buscar mt-4 mb-4">
-                    <input 
-                      type="search" 
-                      placeholder="Buscar punto de venta" 
-                      aria-label="Aún no has buscado ningún empleado" 
-                      autocomplete="off" 
-                      class="form-control"
-                      v-model="searchTips"
-                    >
+                    <input type="search" placeholder="Buscar punto de venta"
+                      aria-label="Aún no has buscado ningún empleado" autocomplete="off" class="form-control"
+                      v-model="searchTips">
                     <div class="input-group-prepend">
                       <span class="icon icon-search1"></span>
                     </div>
@@ -42,16 +38,14 @@
                 </div>
                 <div class="col-md-12">
                   <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatableDP.columns"
-                      :data="datatableDP.data"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
+                    <datatable :columns="datatableDP.columns" :data="datatableDP.data"
+                      class="table table-hover table-borderless rounded-circle">
                       <template scope="{ row, columns }">
-                        <tr :class="[(row.selected)?'selection-table':'']" @click="selectRow(row)">
-                            <template>
-                                <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="cell-border"></datatable-cell>
-                            </template>
+                        <tr :class="[(row.selected) ? 'selection-table' : '']" @click="selectRow(row)">
+                          <template>
+                            <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"
+                              class="cell-border"></datatable-cell>
+                          </template>
                         </tr>
                       </template>
                     </datatable>
@@ -63,7 +57,7 @@
               <div class="card">
                 <div class="card-header">
                   <b class="text-center">
-                    <span class="icon icon-money mr-2 text-success"></span> Ganancias del mes 
+                    <span class="icon icon-money mr-2 text-success"></span> Ganancias del mes
                   </b>
                   <h5 class="text-center">Línea de Negocio PUB BBC - General</h5>
                 </div>
@@ -97,7 +91,7 @@
                       <h6>$ 500.000</h6>
                     </div>
                   </div>
-                  
+
                   <div class="row mt-3">
                     <div class="col-8">
                       <h6><b>Bolsas de apoyo</b></h6>
@@ -133,14 +127,14 @@
               </div>
             </div>
           </div>
-        <!-- .row -->
+          <!-- .row -->
         </div>
-      <!-- .layout-content -->
+        <!-- .layout-content -->
       </div>
 
     </div>
   </div>
-  
+
   <!-- #page-tips-pint-sale -->
 </template>
 
@@ -157,7 +151,7 @@ export default {
   components: {
     MainBarMenuV2,
     //TemplateLetter,
-    HeadingUser,    
+    HeadingUser,
   },
   data() {
     return {
@@ -204,66 +198,70 @@ export default {
             headerClass: "text-right",
           }
         ],
-        rows: [],      
+        rows: [],
       },
 
     };
   },
 
   watch: {
-    
+
   },
 
   beforeMount() {
 
   },
-  computed: {    
+  computed: {
     ...mapState("modCore", [
       "user", "userData"
     ]),
     ...mapState("modTipshiftPointSale", [
       "turnos", "loadingH"
     ]),
-  }, 
-  
-  methods:{
+  },
+
+  methods: {
     ...mapActions("modRequest", [
       "actGetSettings",
     ]),
 
-    ...mapActions("modTipshiftPointSale",[
+    ...mapActions("modTipshiftPointSale", [
       "actGetDatatable", "actSavePdvEscenarios"
     ]),
 
-    selectRow(){
-      this.$router.push({ path:'/reporttipspubbbcdetail'})
+    selectRow() {
+      this.$router.push({ path: '/reporttipspubbbcdetail' })
     }
 
-  }  
+  }
 };
 </script>
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+
 .page-tips-pint-sale {
   .table tbody tr td {
     font-size: 10px;
     color: #454545;
   }
-  
-  
+
+
   .title-3 {
-        font-size: 24px;
-        font-weight: bold;
-        color: #1C3A4E;
-      }
-  .cont-request-text {    
+    font-size: 24px;
+    font-weight: bold;
+    color: #1C3A4E;
+  }
+
+  .cont-request-text {
     .cont-title {
       color: #1c3a4e;
+
       .title-1 {
         font-size: 40px;
         font-weight: bold;
       }
+
       .title-2 {
         font-weight: bold;
         font-size: 25px;
@@ -275,7 +273,8 @@ export default {
         }
       }
     }
-    .form-request {         
+
+    .form-request {
       .button1 {
         font-family: "Open Sans";
         background: #E9ECEE;
@@ -284,17 +283,18 @@ export default {
         //border-radius: 50px;
         height: 32px;
         font-size: 14px;
-        text-align: left !important;   
+        text-align: left !important;
         padding-left: 5%;
         padding-right: 5%;
         outline: none;
         border: none;
+
         &:hover {
           background: darken(#cddce6, 5);
           border: none;
         }
       }
-      
+
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -304,14 +304,15 @@ export default {
         height: 42px;
         width: 220px;
         font-size: 14px;
-        text-align: center !important;  
+        text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
+
         &:hover {
           background: darken(#7a7c7e, 5);
         }
 
-        .button3{          
+        .button3 {
           border-radius: 50px;
           font-family: "Open Sans";
           color: #1c3a4e;
@@ -329,6 +330,7 @@ export default {
       }
     }
   }
+
   .p1 {
     font-family: "Open Sans";
     font-style: normal;
@@ -337,6 +339,7 @@ export default {
     line-height: 16px;
     color: #454545;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -344,8 +347,9 @@ export default {
     font-size: 10px;
     line-height: 15px;
     //color: #979494;
-    text-align: center !important;  
-  } 
+    text-align: center !important;
+  }
+
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -354,6 +358,7 @@ export default {
     line-height: 16px;
     color: #999797;
   }
+
   .center {
     display: flex;
     align-items: center;
@@ -365,17 +370,19 @@ export default {
     border-radius: 8px;
     height: 20px;
     font-size: 8px;
-    text-align: left !important;   
+    text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
+
     &:hover {
       background: darken(#99A6AF, 5);
     }
-  }   
-  .collapsed > .when-opened,
-      :not(.collapsed) > .when-closed {
-          display: none;
-      }
+  }
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
+    display: none;
+  }
 
   .centerImg2 {
     vertical-align: middle;
@@ -387,14 +394,14 @@ export default {
   .centerImg1 {
     width: 16px;
     height: 16px;
-    top: 100%; 
+    top: 100%;
     float: right;
   }
-  .mycheck 
-  { 
+
+  .mycheck {
     width: 1.3em;
     height: 1.3em;
-    
+
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
@@ -405,7 +412,7 @@ export default {
     background-color: #1C3A4E;
   }
 
-    /* The switch - the box around the slider */
+  /* The switch - the box around the slider */
   .switch {
     position: relative;
     display: inline-block;
@@ -445,15 +452,15 @@ export default {
     transition: .4s;
   }
 
-  input:checked + .slider {
+  input:checked+.slider {
     background-color: #779B49;
   }
 
-  input:focus + .slider {
+  input:focus+.slider {
     box-shadow: 0 0 1px #779B49;
   }
 
-  input:checked + .slider:before {
+  input:checked+.slider:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
@@ -491,8 +498,8 @@ export default {
     z-index: 1072;
     left: 50%;
     top: 50%;
-    z-index: 1;    
-    
+    z-index: 1;
+
     margin: -75px 0 0 -75px;
     border: 16px solid #f3f3f3;
     border-radius: 50%;
@@ -503,7 +510,7 @@ export default {
     animation: spin 2s linear infinite;
   }
 
-  .content-loader{
+  .content-loader {
     position: fixed;
     width: 100%;
     height: 100%;
@@ -511,14 +518,25 @@ export default {
     background-color: #fff;
     opacity: 0.9;
   }
+
   @-webkit-keyframes spin {
-    0% { -webkit-transform: rotate(0deg); }
-    100% { -webkit-transform: rotate(360deg); }
+    0% {
+      -webkit-transform: rotate(0deg);
+    }
+
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
   }
 
   @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
   }
 
   /* Add animation to "page content" */
@@ -531,13 +549,27 @@ export default {
   }
 
   @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
-    to { bottom:0px; opacity:1 }
+    from {
+      bottom: -100px;
+      opacity: 0
+    }
+
+    to {
+      bottom: 0px;
+      opacity: 1
+    }
   }
 
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
-    to{ bottom:0; opacity:1 }
+  @keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0
+    }
+
+    to {
+      bottom: 0;
+      opacity: 1
+    }
   }
 
   #myDiv {
@@ -545,229 +577,273 @@ export default {
     text-align: center;
   }
 
-  .nav-item{
+  .nav-item {
     text-decoration-color: #1c6776 !important;
-    border-left-color:#1c6776 !important;
+    border-left-color: #1c6776 !important;
     border-left-width: thick !important;
     background-color: rgba(0, 0, 0, 0.03) !important;
   }
 
-  .card-header{
+  .card-header {
     background-color: none !important;
   }
 
   .cont-search {
-      label {
-        font-size: 11px;
-        color: #454545;
-      }
-      .cont-input {
-        background: #1c3a4e;
+    label {
+      font-size: 11px;
+      color: #454545;
+    }
+
+    .cont-input {
+      background: #1c3a4e;
+      border-radius: 4px;
+      padding: 1px;
+      width: fit-content;
+      float: left;
+
+      .input-text {
+        padding: 8px;
+        min-width: 160px;
         border-radius: 4px;
-        padding: 1px;
-        width: fit-content;
-        float: left;
+        font-style: italic;
+        font-weight: 300;
+        font-size: 12px;
+        color: #bbbbbb;
+        border: 0 none;
 
-        .input-text {
-          padding: 8px;
-          min-width: 160px;
-          border-radius: 4px;
-          font-style: italic;
-          font-weight: 300;
-          font-size: 12px;
-          color: #bbbbbb;
-          border: 0 none;
-          &:focus {
-            outline: none;
-          }
-        }
-        button {
-          background: transparent;
-          border: 0 none;
-          color: #ffffff;
-        }
-
-        @media (min-width: 768px) {
-          float: right;
+        &:focus {
+          outline: none;
         }
       }
+
+      button {
+        background: transparent;
+        border: 0 none;
+        color: #ffffff;
+      }
+
+      @media (min-width: 768px) {
+        float: right;
+      }
     }
-    a:hover, a:focus, a:active {
-      text-decoration: none;
-      color: inherit;
-    }
-    .button1 {
-      font-family: "Open Sans";
-      background: #E9ECEE;
-      color: #1C3A4E;
-      font-weight: bold;
-      //border-radius: 50px;
-      height: 32px;
-      font-size: 14px;
-      text-align: left !important;   
-      padding-left: 5%;
-      padding-right: 5%;
-      outline: none;
+  }
+
+  a:hover,
+  a:focus,
+  a:active {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .button1 {
+    font-family: "Open Sans";
+    background: #E9ECEE;
+    color: #1C3A4E;
+    font-weight: bold;
+    //border-radius: 50px;
+    height: 32px;
+    font-size: 14px;
+    text-align: left !important;
+    padding-left: 5%;
+    padding-right: 5%;
+    outline: none;
+    border: none;
+
+    &:hover {
+      background: darken(#cddce6, 5);
       border: none;
-      &:hover {
-        background: darken(#cddce6, 5);
-        border: none;
-      }
     }
-    .div1 {
-      border: 0px solid black;
-      margin-top: 0px;
-      margin-bottom: 0px;
-      margin-right: 40px;
-      margin-left: 40px;    
-    }
-    .tabla1{  
-      border-radius: 5px;
-      border: 3px solid #E9ECEE;
-      border-color: #E9ECEE;  
-      background: #E9ECEE;
-      -moz-border-radius: 6px;
-      border-collapse: separate;
-      border-spacing: 0px;    
-      padding-left: 5%;
-      align-self: left;
-    }
-    .td1 {
-      color: #1C3A4E;
-      font-family: "Open Sans";
-      font-weight: bold;
-      font-size: 16px;
-      line-height: 19px;
-      padding-left: 0%;
-      padding-right: 3%;
-      text-align: left;
-    }
-    .td2 {
-      background: #E9ECEE;
-      color: #1C3A4E;
-      font-family: "Open Sans";
-      font-weight: normal;
-      font-style: normal;
-      font-size: 13px;
-      line-height: 14px;
-      text-align: left;
-      padding-left: 4%;
-      padding-right: 4%;
-    }
-    .td3 {
-      background: #ffffff;
-      color: #1C3A4E;
-      font-family: "Open Sans";
-      font-weight: normal;
-      font-style: normal;
-      font-size: 13px;
-      line-height: 40px;
-      //width: 50px;
-      text-align: left;
-      padding-left: 4%;
-      padding-right: 4%;
-    }
-    .td4 {
-      background: #1C3A4E;
-      color: #ffffff;
-      font-family: "Open Sans";
-      //font-weight: bold;
-      font-size: 12px;
-      line-height: 25px;
-      padding-left: 1%;
-      padding-right: 1%;
-      width: 100px;
-      text-align: left;
-    }
-    .p2 {
-      font-family: "Open Sans";
-      font-style: normal;
-      //font-weight: 600;
-      font-size: 14px;
-      line-height: 15px;
-      //color: #454545;
-      text-align: left !important;
-      
-    }
-    .collapsed > .when-opened,
-        :not(.collapsed) > .when-closed {
-            display: none;
-        }
-    .centerImg1 {
-      width: 16px;
-      height: 16px;
-      top: 100%; 
-      float: right;
-    }
-    .leftImg1 {
-      width: 16px;
-      height: 16px;
-      vertical-align: middle;
-    }
-    /* Center the loader */
-    #loader {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      z-index: 1;
-      width: 150px;
-      height: 150px;
-      margin: 85px 0 0 -75px;
-      border: 16px solid #f3f3f3;
-      border-radius: 50%;
-      border-top: 16px solid #3498db;
-      width: 120px;
-      height: 120px;
-      -webkit-animation: spin 2s linear infinite;
-      animation: spin 2s linear infinite;
+  }
+
+  .div1 {
+    border: 0px solid black;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-right: 40px;
+    margin-left: 40px;
+  }
+
+  .tabla1 {
+    border-radius: 5px;
+    border: 3px solid #E9ECEE;
+    border-color: #E9ECEE;
+    background: #E9ECEE;
+    -moz-border-radius: 6px;
+    border-collapse: separate;
+    border-spacing: 0px;
+    padding-left: 5%;
+    align-self: left;
+  }
+
+  .td1 {
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 19px;
+    padding-left: 0%;
+    padding-right: 3%;
+    text-align: left;
+  }
+
+  .td2 {
+    background: #E9ECEE;
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 14px;
+    text-align: left;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .td3 {
+    background: #ffffff;
+    color: #1C3A4E;
+    font-family: "Open Sans";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 13px;
+    line-height: 40px;
+    //width: 50px;
+    text-align: left;
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .td4 {
+    background: #1C3A4E;
+    color: #ffffff;
+    font-family: "Open Sans";
+    //font-weight: bold;
+    font-size: 12px;
+    line-height: 25px;
+    padding-left: 1%;
+    padding-right: 1%;
+    width: 100px;
+    text-align: left;
+  }
+
+  .p2 {
+    font-family: "Open Sans";
+    font-style: normal;
+    //font-weight: 600;
+    font-size: 14px;
+    line-height: 15px;
+    //color: #454545;
+    text-align: left !important;
+
+  }
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
+    display: none;
+  }
+
+  .centerImg1 {
+    width: 16px;
+    height: 16px;
+    top: 100%;
+    float: right;
+  }
+
+  .leftImg1 {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+  }
+
+  /* Center the loader */
+  #loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 150px;
+    height: 150px;
+    margin: 85px 0 0 -75px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    width: 120px;
+    height: 120px;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  @-webkit-keyframes spin {
+    0% {
+      -webkit-transform: rotate(0deg);
     }
 
-    @-webkit-keyframes spin {
-      0% { -webkit-transform: rotate(0deg); }
-      100% { -webkit-transform: rotate(360deg); }
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
     }
 
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Add animation to "page content" */
+  .animate-bottom {
+    position: relative;
+    -webkit-animation-name: animatebottom;
+    -webkit-animation-duration: 1s;
+    animation-name: animatebottom;
+    animation-duration: 1s
+  }
+
+  @-webkit-keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0
     }
 
-    /* Add animation to "page content" */
-    .animate-bottom {
-      position: relative;
-      -webkit-animation-name: animatebottom;
-      -webkit-animation-duration: 1s;
-      animation-name: animatebottom;
-      animation-duration: 1s
+    to {
+      bottom: 0px;
+      opacity: 1
+    }
+  }
+
+  @keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0
     }
 
-    @-webkit-keyframes animatebottom {
-      from { bottom:-100px; opacity:0 } 
-      to { bottom:0px; opacity:1 }
+    to {
+      bottom: 0;
+      opacity: 1
     }
+  }
 
-    @keyframes animatebottom { 
-      from{ bottom:-100px; opacity:0 } 
-      to{ bottom:0; opacity:1 }
-    }
+  #myDiv {
+    display: none;
+    text-align: center;
+  }
 
-    #myDiv {
-      display: none;
-      text-align: center;
-    }
-    .mycheck 
-    { 
-      vertical-align: middle;
-      position: relative;
-      bottom: 1px;
-    }
-    @media only screen and (max-width: 600px) {
+  .mycheck {
+    vertical-align: middle;
+    position: relative;
+    bottom: 1px;
+  }
+
+  @media only screen and (max-width: 600px) {
     .td2 {
       width: 33%;
     }
   }
 
-  .tab-filtros{
+  .tab-filtros {
     /* Neutral / Gray blue light */
     background: #F5F5F5;
     /* Neutral / Gray 3 */
@@ -783,29 +859,29 @@ export default {
     border-radius: 8px !important;
   }
 
-  thead > tr{
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 0px;
-      /* Alert / Info Bg */
-      background: #EEF2FA;
-      flex: none;
-      order: 0;
-      align-self: stretch;
-      flex-grow: 0;
-      margin: 0px 0px;
+  thead>tr {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    /* Alert / Info Bg */
+    background: #EEF2FA;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
 
-      /* Body Tablas - Párrafo mediano */
-      font-family: Open Sans;
-      font-style: normal;
-      font-weight: normal;
-      font-size: 14px;
-      line-height: 19px;
-      /* Neutral / Black */
-      color: #000000;
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    /* Neutral / Black */
+    color: #000000;
   }
 
-  tbody > tr{
+  tbody>tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -816,62 +892,53 @@ export default {
     color: #454545;
   }
 
-  table > input {
+  table>input {
     border: 1px solid #AAAAAA;
     box-sizing: border-box;
     border-radius: 2px;
     background: #269887;
   }
 
-  .selection-table{
+  .selection-table {
     /* Neutral / Gray blue light */
     background: #F5F5F5;
     border-radius: 8px;
   }
 
-  .titulo-pagina{
-    /* Subtítulos */
-      font-family: Poppins;
-      font-style: normal;
-      font-weight: 500;
-      font-size: 20px;
-      line-height: 30px;
-      /* identical to box height */
-      /* Primary / 1 */
-      color: #1C3A4E;
-  }
 
-  .text-buscar{
+
+  .text-buscar {
     background: #FFFFFF;
     /* Neutral / Gray 3 */
     border: 1px solid #DDDDDD;
     box-sizing: border-box;
     border-radius: 8px;
 
-    .input-group-prepend{
+    .input-group-prepend {
       width: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .icon-search1{
-      color: #DADADA;        
+    .icon-search1 {
+      color: #DADADA;
     }
 
-    .icon-search1::before{
+    .icon-search1::before {
       display: flex;
       align-items: center;
       justify-content: center;
       vertical-align: center;
     }
-    input{
+
+    input {
       height: 25px;
-      border:0px;
+      border: 0px;
       margin-left: 0px;
     }
 
-    ::placeholder{
+    ::placeholder {
       font-family: Open Sans;
       font-style: normal;
       font-weight: normal;

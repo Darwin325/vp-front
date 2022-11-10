@@ -7,14 +7,8 @@
       <div class="row mt-3">
         <!-- Calendar -->
         <div class="col-12 mb-4">
-          <b-form-datepicker
-            locale="es"
-            v-model="date"
-            size="lg"
-            class="mb-2 data_picker"
-            :max="date_end"
-            @input="change_date()"
-          />
+          <b-form-datepicker locale="es" v-model="date" size="lg" class="mb-2 data_picker" :max="date_end"
+            @input="change_date()" />
         </div>
 
         <!--<calendarMonth
@@ -27,11 +21,7 @@
 
         <!-- List Files -->
         <b-row class="col-12">
-          <b-col
-            class="row col-12"
-            v-for="(file, key_files) in getFiles"
-            :key="key_files"
-          >
+          <b-col class="row col-12" v-for="(file, key_files) in getFiles" :key="key_files">
             <div class="col-md-8 mt-2">
               <div class="title-row">{{ file.name }}</div>
               <br />
@@ -44,12 +34,8 @@
               </div>
             </div>
             <div class="col-md-4 text-right mt-2">
-              <b-button
-                pill
-                class="text-center"
-                variant="outline-primary"
-                @click="download(file.id, file.name, key_files)"
-              >
+              <b-button pill class="text-center" variant="outline-primary"
+                @click="download(file.id, file.name, key_files)">
                 <!-- Download file -->
                 <div v-if="processing && click_current === key_files">
                   Descargando
@@ -66,23 +52,12 @@
       </div>
     </div>
     <div>
-      <b-modal
-        :ref="modal_name"
-        hide-footer
-        centered
-        title="Atención al mensaje:"
-        no-close-on-backdrop
-        @hidden="hideModal(modal_name)"
-      >
+      <b-modal :ref="modal_name" hide-footer centered title="Atención al mensaje:" no-close-on-backdrop
+        @hidden="hideModal(modal_name)">
         <div class="d-block text-center">
           <h3 v-text="message_of_modal" />
         </div>
-        <b-button
-          class="mt-3"
-          variant="outline-danger"
-          block
-          @click="hideModal(modal_name)"
-        >
+        <b-button class="mt-3" variant="outline-danger" block @click="hideModal(modal_name)">
           Cerrar
         </b-button>
       </b-modal>
@@ -228,7 +203,7 @@ export default {
 
 .title-row {
   /* Body Semibold */
-  font-family: Open Sans;
+  //font-family: Open Sans;
   font-style: normal;
   font-weight: 600;
   font-size: 14px;
@@ -246,7 +221,7 @@ export default {
   padding: 2px 5px;
   gap: 4px;
 
-  width: 95px;
+  //width: 95px;
   height: 24px;
   margin-top: -20px;
 }

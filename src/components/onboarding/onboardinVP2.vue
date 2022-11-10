@@ -832,4 +832,7 @@ span.carousel-control-prev-icon:hover {
   justify-content: left !important;
   left:355px !important;
 }
+.vueperslides__parallax-wrapper{
+      padding-bottom: 300px !important;
+    }
 </style>

@@ -4,24 +4,30 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="py-3">
-        <div class="container">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="title-view">Ajuste de Puntos de Ventas</div>
-            </div>
+        <!-- <div class="content-loader" v-if="loading">
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
           </div>
-          <filter-content
-            @limpiar="limpiar"
-            @historial="ver_historial"
-            :loading="loadingIndex"
-            :showHistorial="false"
-            imgClass="col-md-4"
-            :disabledBtnLimpiar="disabledBtnLimpiar"
-          >
-            <div class="col-md-6 mt-4">
-              <span class="cta" style="color: #5d5fef">Escenario</span>
-              <div class="border-top pt-4">
-                <b-form-checkbox-group size="lg">
+        </div> -->
+        <!--div class="container"-->
+        <div class="row mb-4">
+          <div class="col-12 m-0 pl-4">
+            <div class="title-view ml-4">Ajuste de Puntos de Ventas</div>
+          </div>
+        </div>
+        <div class="row ">
+          <div class="col-12 m-0 pl-4 ">
+            <filter-content @limpiar="limpiar" @historial="ver_historial" :loading="loadingIndex" :showHistorial="false"
+              imgClass="col-md-4" :disabledBtnLimpiar="disabledBtnLimpiar">
+              <div class="col-md-6 mt-4">
+                <span class="cta" style="color: #5d5fef">Escenario</span>
+                <div class="border-top pt-4">
+                  <!-- <b-form-checkbox-group size="lg">
                   <b-form-checkbox
                     v-for="scenario in pointSaleIndex.scenarios"
                     v-model="escenario"
@@ -30,105 +36,93 @@
                   >
                     {{ scenario.name }}
                   </b-form-checkbox>
-                </b-form-checkbox-group>
+                </b-form-checkbox-group>  -->
+
+                  <select @change="cambioelselect($event)" v-model="escenario"
+                    class="buscar-empleado redondo-8 w-100 mt-4 mb-2">
+                    <!--option hidden selected="selected" value="">Selecciona una opción</option-->
+                    <option v-for="scenario in pointSaleIndex.scenarios" :key="scenario.id" :value="scenario.id">
+                      {{ scenario.name }}
+                    </option>
+                  </select>
+
+                </div>
               </div>
-            </div>
-            <div class="col-md-6 mt-4 pb-4">
-              <span class="cta" style="color: #5d5fef">Punto de venta</span>
-              <div class="border-top pt-4">
-                <b-overlay :show="loadingPdvs">
-                  <vue-bootstrap-typeahead
-                    ref="vueBootstrapTypeaheadPDV"
-                    inputClass="redondo-8 form-control form-control-lg mb-2"
-                    v-model="bodegaSelectedName"
-                    :data="pdvs"
-                    :serializer="(item) => item.name"
-                    @hit="pdvSeleccionado = $event"
-                    placeholder="Buscar ..."
-                  >
-                  </vue-bootstrap-typeahead>
-                  <template #overlay>
-                    <overlay-button class="float-none"></overlay-button>
-                  </template>
-                </b-overlay>
+              <div class="col-md-6 mt-4 pb-4">
+                <span class="cta" style="color: #5d5fef">Punto de venta</span>
+                <div class="border-top pt-4">
+
+                  <div class="buscar-empleado mt-4 mb-4">
+                    <div class="input-group-prepend">
+                      <span class="icon">
+                        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path
+                            d="M8.1665 0.666656C12.3065 0.666656 15.6665 4.02666 15.6665 8.16666C15.6665 12.3067 12.3065 15.6667 8.1665 15.6667C4.0265 15.6667 0.666504 12.3067 0.666504 8.16666C0.666504 4.02666 4.0265 0.666656 8.1665 0.666656ZM8.1665 14C11.389 14 13.9998 11.3892 13.9998 8.16666C13.9998 4.94332 11.389 2.33332 8.1665 2.33332C4.94317 2.33332 2.33317 4.94332 2.33317 8.16666C2.33317 11.3892 4.94317 14 8.1665 14ZM15.2373 14.0592L17.0051 15.8263C17.3308 16.1519 17.3309 16.6798 17.0053 17.0054C16.6797 17.331 16.1517 17.331 15.8262 17.0053L14.059 15.2375L15.2373 14.0592Z"
+                            fill="#546E7A" />
+                        </svg>
+                      </span>
+                    </div>
+                    <b-overlay :show="loadingPdvs" class="w-100">
+                      <vue-bootstrap-typeahead ref="vueBootstrapTypeaheadPDV"
+                        inputClass="redondo-8 form-control form-control-lg  w-100" v-model="bodegaSelectedName"
+                        :data="pdvs" :serializer="(item) => item.name" @hit="pdvSeleccionado = $event"
+                        placeholder="Buscar ...">
+                      </vue-bootstrap-typeahead>
+                      <template #overlay>
+                        <overlay-button class="float-none"></overlay-button>
+                      </template>
+                    </b-overlay>
+                  </div>
+
+
+                </div>
               </div>
-            </div>
-          </filter-content>
-          <div class="row">
-            <div class="col col-lg-9">
-              <Tipspointsaletable
-                @ver="verRegistro"
-                @paginar="obtenerDatatableFilter"
-                :registros="pointSales"
-                :loading="loading"
-              ></Tipspointsaletable>
+            </filter-content>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="ml-4 mt-2 mb-1 mr-0">
+              <Tipspointsaletable @ver="verRegistro" @paginar="obtenerDatatableFilter" :registros="pointSales"
+                :loading="loading"></Tipspointsaletable>
             </div>
           </div>
-          <!-- .row -->
         </div>
+        <!-- .row -->
+        <!--/div-->
         <!-- .layout-content -->
       </div>
 
       <!-- Modal editar -->
       <FormModal :id="idFormModal" :title="pointsale.name">
-        <TipspointsaleForm
-          @confirmar="abriModalConfirmar"
-          :list="pointSaleIndex"
-          :pointsale="pointsale"
-        />
+        <TipspointsaleForm @confirmar="abriModalConfirmar" :list="pointSaleIndex" :pointsale="pointsale" />
       </FormModal>
       <!-- Modal Confirmar -->
-      <confirm-modal
-        :id="idConfirModal"
-        title=""
-        size="md"
-        variantAlert="warning"
-        textAlert="textAlertModal"
-        :iconAlert="true"
-        :eliminarRegistro="eliminarRegistro"
-      >
-        <TipspointsaleShow
-          :pointsale="pointsale"
-          :scenario="scenarioSeleccionado"
-          :loadingPrevius="loadingSave"
-          :loadingSave="loadingSave"
-          @editar="editar"
-          @cancelar="cancelar"
-        />
+      <confirm-modal :id="idConfirModal" title="" size="md" variantAlert="warning" textAlert="textAlertModal"
+        :iconAlert="true" :eliminarRegistro="eliminarRegistro">
+        <TipspointsaleShow :pointsale="pointsale" :scenario="scenarioSeleccionado" :loadingPrevius="loadingSave"
+          :loadingSave="loadingSave" @editar="editar" @cancelar="cancelar" />
       </confirm-modal>
 
       <!-- Modal OK -->
-      <InfoModal
-        :id="idInfoModal"
-        :title="titleInfo"
-        :content="
-          this.error
-            ? typeof this.error === 'object'
-              ? 'Error consultando los datos'
-              : this.error
-            : this.message
-        "
-        :status="
-          this.error
-            ? typeof this.error === 'object'
-              ? 'danger'
-              : 'danger'
-            : 'success'
-        "
-        @entendido="$bvModal.hide(idInfoModal)"
-      />
+      <InfoModal :id="idInfoModal" :title="titleInfo" :content="
+        this.error
+          ? typeof this.error === 'object'
+            ? 'Error consultando los datos'
+            : this.error
+          : this.message
+      " :status="
+  this.error
+    ? typeof this.error === 'object'
+      ? 'danger'
+      : 'danger'
+    : 'success'
+" @entendido="$bvModal.hide(idInfoModal)" />
 
       <!-- Historial -->
-      <HistoryModal
-        :id="idHistoryModal"
-        size="lg"
-        title="Historial de modificaciones realizadas"
-      >
-        <TipspointsaleTableHistory
-          :loading="loadingHistorial"
-          :registros="historial"
-          @paginar="paginarHistory"
-        />
+      <HistoryModal :id="idHistoryModal" size="lg" title="Historial de modificaciones realizadas">
+        <TipspointsaleTableHistory :loading="loadingHistorial" :registros="historial" @paginar="paginarHistory" />
       </HistoryModal>
     </div>
   </div>
@@ -238,8 +232,8 @@ export default {
     scenarioSeleccionado() {
       return this.pointSaleIndex.scenarios
         ? this.pointSaleIndex.scenarios.find(
-            (scenario) => scenario.id == this.pointsale.pro_scene_id
-          )
+          (scenario) => scenario.id == this.pointsale.pro_scene_id
+        )
         : null;
     },
   },
@@ -253,7 +247,10 @@ export default {
       "actGetHistorialTables",
       "actGetPdvs",
     ]),
+    cambioelselect(event) {
+      this.escenario = event.target.value;
 
+    },
     obtenerDatatableFilter(pagina) {
       this.pagina = pagina;
       this.obtenerDatatable();
@@ -334,9 +331,91 @@ export default {
 
 <style lang="scss" scoped>
 .pagetipspintsale {
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
+
+  input[type="checkbox"] {
+    display: none;
+
+
+  }
+
+  input[type="checkbox"]+label {
+
+    margin-left: 25px;
+
+  }
+
+  input[ type=checkbox]+label:before {
+    content: "";
+    display: inline-block;
+
+
+    width: 20px;
+    height: 20px;
+
+
+    border: 1px solid #7A7CFF;
+    box-sizing: border-box;
+    border-radius: 2px;
+    text-align: center;
+    vertical-align: text-top;
+    line-height: 15px;
+    margin: 3px 12px -3px 1px;
+    padding: 0px;
+    position: realtive;
+    left: 28px;
+
+  }
+
+  input[ type=checkbox]:checked+label:before {
+    content: "\02713";
+    //font-size:10px;
+    background: #5D5FEF;
+    border-radius: 2px;
+    color: #fff;
+
+  }
+
+  input[ type=checkbox]:focus+label:before {
+    box-shadow: 0px 0px 3px 1px #ccc;
+  }
+
+  input[ type=checkbox]:hover+label:before {
+    box-shadow: 0px 0px 4px #5D5FEF;
+  }
+
+}
+
+.filtros-open {
+  width: 1002px;
+}
+
+
+.filtros {
+
+  display: flex;
+  width: 100%;
+  height: 216px;
+
+  margin-bottom: 24px;
+
+  flex-direction: column;
+
+  /* content/00 */
+
+  background: #FFFFFF;
+  /* Bottom */
+  //background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+  background-image: url("../../assets/images/onboarding/add_information.svg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 20%;
+
+  box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
 }
 </style>

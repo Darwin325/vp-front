@@ -1,25 +1,16 @@
 <template>
   <div class="row trainingtable">
     <div class="col-12 m-0 p-0">
-      <b-button
-        v-b-toggle.filtro
-        class="buttonColapse d-flex align-items-center float-right"
-      >
-        <div
-          class="
+      <b-button v-b-toggle.filtro class="buttonColapse d-flex align-items-center float-right">
+        <div class="
             textButtonColapse
             m-3
             d-flex
             align-items-center
             justify-content-between
-          "
-        >
+          ">
           <p class="m-0 pr-2">Filtro</p>
-          <img
-            class="centerImg1 arrow"
-            src="@/assets/images/icons/filter_list.svg"
-            width="15px"
-          />
+          <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px" />
         </div>
       </b-button>
     </div>
@@ -28,14 +19,8 @@
         <div class="col-md-9">
           <div class="col-md-9 col-sm-10 my-3">
             <h3>Busqueda:</h3>
-            <input
-              v-model="filter"
-              @keydown="startTipyng()"
-              @keyup="finishTipyng()"
-              type="text"
-              class="form-control my-3 input-vp2"
-              placeholder="Búsqueda por nombre"
-            />
+            <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text"
+              class="form-control my-3 input-vp2" placeholder="Búsqueda por nombre" />
           </div>
           <!--<div class="col-md-11">
             <h3>Punto de venta:</h3>
@@ -152,24 +137,11 @@
           </div>-->
         </div>
         <div class="col-md-3">
-          <b-button
-            pill
-            class="text-center mb-4 mt-4"
-            size="lg"
-            variant="success"
-            @click="loadRows()"
-          >
+          <b-button pill class="text-center mb-4 mt-4" size="lg" variant="success" @click="loadRows()">
             Aplicar filtro
           </b-button>
           <br />
-          <b-button
-            pill
-            class="text-center"
-            size="lg"
-            variant="outline-danger"
-            style="border: none"
-            @click="limpiar()"
-          >
+          <b-button pill class="text-center" size="lg" variant="outline-danger" style="border: none" @click="limpiar()">
             Limpiar filtro <span class="icon icon-bin"></span>
           </b-button>
         </div>
@@ -179,33 +151,19 @@
       <div class="mt-5" v-if="loading" id="loader"></div>
     </div>
     <div v-else class="px-3 table-responsive table-views">
-      <datatable
-        :columns="datatable.columns"
-        :data="datatable.rows"
-        :per-page="datatable.perPage"
-        :page="datatable.page"
-        class="col-12 mt-2"
-      >
+      <datatable :columns="datatable.columns" :data="datatable.rows" :per-page="datatable.perPage"
+        :page="datatable.page" class="col-12 mt-2">
         <template slot-scope="{ row, columns }">
           <tr @click="editTraining(row.id)">
             <template>
-              <datatable-cell
-                v-for="(column, j) in columns"
-                :key="j"
-                :column="column"
-                :row="row"
-              >
+              <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row">
               </datatable-cell>
             </template>
           </tr>
         </template>
       </datatable>
       <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-        <Pagination
-          :data="trainingInfo"
-          :limit="10"
-          @pagination-change-page="loadRows"
-        ></Pagination>
+        <Pagination :data="trainingInfo" :limit="10" @pagination-change-page="loadRows"></Pagination>
       </div>
     </div>
 
@@ -616,20 +574,24 @@ export default {
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: 20%;
+
     h3 {
       font-weight: 600;
       color: #1c6776;
     }
   }
+
   .input-vp2 {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
     border-radius: 10px;
   }
+
   .custom-checkbox {
     margin: 15px 0;
   }
+
   .buttonColapse {
     background: rgba(38, 152, 135, 0.14);
     border: 2px solid #269887;
@@ -637,66 +599,81 @@ export default {
     font-size: 12px;
     border-radius: 100px;
   }
+
   select.custom-select {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
     border-radius: 10px;
   }
+
   .status {
     padding: 5px 15px;
     border-radius: 20px;
   }
+
   .table-views {
     border-radius: 8px;
     padding: 0;
     margin: 30px 5px;
+
     .t-head {
       background-color: #f5f5f5;
       padding: 5px 15px;
       text-align: left;
     }
+
     input {
       padding: 10px 10px;
       font-size: 15px;
       height: 50px;
       border-radius: 10px;
     }
+
     thead tr {
       background-color: #eef2fa;
       border-radius: 10px;
       text-align: left;
     }
+
     .theading {
       padding: 15px 15px;
     }
+
     tbody tr {
       border-radius: 10px;
     }
+
     tbody tr td {
       padding: 15px 15px;
       cursor: pointer;
     }
+
     tbody tr:hover {
       background-color: #f5f5f5;
     }
   }
 }
+
 .modal-content .modal-training {
   font-family: Open Sans;
+
   select.custom-select {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
     border-radius: 10px;
   }
+
   .charge {
     border: 1px dashed #dddddd;
     border-radius: 8px;
   }
+
   .modal-header {
     border: none;
   }
+
   .input-vp2,
   button {
     padding: 10px 10px;
@@ -704,30 +681,36 @@ export default {
     height: 50px;
     border-radius: 10px;
   }
+
   .btn-outline-success {
     border-radius: 20px;
     color: #269887;
     border-color: #269887;
   }
+
   .btn-outline-success:hover,
   .btn-success {
     color: white;
     background-color: #269887;
     border-color: #269887;
   }
+
   .btn-success:hover {
     background-color: #27a391;
   }
+
   .regular {
     background-color: white;
     border: none;
     color: #269887;
   }
+
   .delete {
     background-color: white;
     border: none;
     color: #da1414;
   }
+
   h3 {
     font-family: Open Sans;
     font-style: normal;
@@ -736,6 +719,7 @@ export default {
     line-height: 30px;
     text-align: center;
   }
+
   #loader2 {
     margin: 20px auto;
     z-index: 1;
@@ -747,35 +731,43 @@ export default {
     -webkit-animation: spin 2s linear infinite;
     animation: spin 2s linear infinite;
   }
+
   .table-views {
     height: fit-content;
     border-radius: 8px;
     padding: 0;
+
     .t-head {
       background-color: #f5f5f5;
       padding: 5px 15px;
       text-align: left;
       font-size: 15px;
     }
+
     thead tr {
       background-color: #eef2fa;
       border-radius: 10px;
       text-align: left !important;
     }
+
     .theading {
       padding: 15px 10px;
     }
+
     th.theading span {
       font-size: 15px;
     }
+
     tbody tr {
       border-radius: 10px;
       border-bottom: 1px solid #e9ecee;
     }
+
     tbody tr td {
       padding: 15px 10px;
       font-size: 14px;
     }
+
     .buttonColapse,
     .buttonColapse:hover,
     .buttonColapse:active {
@@ -784,16 +776,19 @@ export default {
       box-shadow: none;
     }
   }
+
   .formulario {
     h3 {
       font-size: 16px;
       color: #1c3a4e;
       font-weight: 600;
     }
+
     .vc-container {
       font-family: Poppins;
       box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
       border: none;
+
       .vc-grid-cell {
         margin: 5px;
       }

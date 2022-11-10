@@ -18,17 +18,14 @@
         <div class="container">
           <div class="row">
             <div class="col-md-12">
-              <h2 class="mb-2">
-                <b>Consulta de reportes</b>
-              </h2>
-              <span class="body_regular" style="color: #546e7a"
-                >Selecciona la línea de negocio que quieres consultar</span
-              >
+              <span class="titulo-pagina">Consulta de reportes</span>
+
+              <span class="subtitulo-pagina">Selecciona la línea de negocio que quieres consultar</span>
             </div>
-            <div class="col-md-12 mb-4 mt-4">
+            <div class="col-md-12 mb-2 mt-4">
               <Businessline />
             </div>
-            <div class="col-4 mt-4">
+            <div class="col-4 mt-2">
               <ProfitsMonth />
             </div>
           </div>
@@ -142,6 +139,7 @@ export default {
 
 <style lang="scss">
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans&display=swap");
+
 .page-tips-pint-sale {
   .table tbody tr td {
     font-size: 10px;
@@ -153,13 +151,16 @@ export default {
     font-weight: bold;
     color: #1c3a4e;
   }
+
   .cont-request-text {
     .cont-title {
       color: #1c3a4e;
+
       .title-1 {
         font-size: 40px;
         font-weight: bold;
       }
+
       .title-2 {
         font-weight: bold;
         font-size: 25px;
@@ -171,6 +172,7 @@ export default {
         }
       }
     }
+
     .form-request {
       .button1 {
         font-family: "Open Sans";
@@ -185,6 +187,7 @@ export default {
         padding-right: 5%;
         outline: none;
         border: none;
+
         &:hover {
           background: darken(#cddce6, 5);
           border: none;
@@ -203,6 +206,7 @@ export default {
         text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
+
         &:hover {
           background: darken(#7a7c7e, 5);
         }
@@ -225,6 +229,7 @@ export default {
       }
     }
   }
+
   .p1 {
     font-family: "Open Sans";
     font-style: normal;
@@ -233,6 +238,7 @@ export default {
     line-height: 16px;
     color: #454545;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -242,6 +248,7 @@ export default {
     //color: #979494;
     text-align: center !important;
   }
+
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -250,6 +257,7 @@ export default {
     line-height: 16px;
     color: #999797;
   }
+
   .center {
     display: flex;
     align-items: center;
@@ -264,12 +272,14 @@ export default {
     text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
+
     &:hover {
       background: darken(#99a6af, 5);
     }
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
 
@@ -286,6 +296,7 @@ export default {
     top: 100%;
     float: right;
   }
+
   .mycheck {
     width: 1.3em;
     height: 1.3em;
@@ -340,15 +351,15 @@ export default {
     transition: 0.4s;
   }
 
-  input:checked + .slider {
+  input:checked+.slider {
     background-color: #779b49;
   }
 
-  input:focus + .slider {
+  input:focus+.slider {
     box-shadow: 0 0 1px #779b49;
   }
 
-  input:checked + .slider:before {
+  input:checked+.slider:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
@@ -406,10 +417,12 @@ export default {
     background-color: #fff;
     opacity: 0.9;
   }
+
   @-webkit-keyframes spin {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -419,6 +432,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -438,6 +452,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -449,6 +464,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -476,6 +492,7 @@ export default {
       font-size: 11px;
       color: #454545;
     }
+
     .cont-input {
       background: #1c3a4e;
       border-radius: 4px;
@@ -492,10 +509,12 @@ export default {
         font-size: 12px;
         color: #bbbbbb;
         border: 0 none;
+
         &:focus {
           outline: none;
         }
       }
+
       button {
         background: transparent;
         border: 0 none;
@@ -507,12 +526,14 @@ export default {
       }
     }
   }
+
   a:hover,
   a:focus,
   a:active {
     text-decoration: none;
     color: inherit;
   }
+
   .button1 {
     font-family: "Open Sans";
     background: #e9ecee;
@@ -526,11 +547,13 @@ export default {
     padding-right: 5%;
     outline: none;
     border: none;
+
     &:hover {
       background: darken(#cddce6, 5);
       border: none;
     }
   }
+
   .div1 {
     border: 0px solid black;
     margin-top: 0px;
@@ -538,6 +561,7 @@ export default {
     margin-right: 40px;
     margin-left: 40px;
   }
+
   .tabla1 {
     border-radius: 5px;
     border: 3px solid #e9ecee;
@@ -549,6 +573,7 @@ export default {
     padding-left: 5%;
     align-self: left;
   }
+
   .td1 {
     color: #1c3a4e;
     font-family: "Open Sans";
@@ -559,6 +584,7 @@ export default {
     padding-right: 3%;
     text-align: left;
   }
+
   .td2 {
     background: #e9ecee;
     color: #1c3a4e;
@@ -571,6 +597,7 @@ export default {
     padding-left: 4%;
     padding-right: 4%;
   }
+
   .td3 {
     background: #ffffff;
     color: #1c3a4e;
@@ -584,6 +611,7 @@ export default {
     padding-left: 4%;
     padding-right: 4%;
   }
+
   .td4 {
     background: #1c3a4e;
     color: #ffffff;
@@ -596,6 +624,7 @@ export default {
     width: 100px;
     text-align: left;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -605,21 +634,25 @@ export default {
     //color: #454545;
     text-align: left !important;
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
+
   .centerImg1 {
     width: 16px;
     height: 16px;
     top: 100%;
     float: right;
   }
+
   .leftImg1 {
     width: 16px;
     height: 16px;
     vertical-align: middle;
   }
+
   /* Center the loader */
   #loader {
     position: absolute;
@@ -642,6 +675,7 @@ export default {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -651,6 +685,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -670,6 +705,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -681,6 +717,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -691,11 +728,13 @@ export default {
     display: none;
     text-align: center;
   }
+
   .mycheck {
     vertical-align: middle;
     position: relative;
     bottom: 1px;
   }
+
   @media only screen and (max-width: 600px) {
     .td2 {
       width: 33%;
@@ -718,7 +757,7 @@ export default {
     border-radius: 8px !important;
   }
 
-  thead > tr {
+  thead>tr {
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
@@ -740,7 +779,7 @@ export default {
     color: #000000;
   }
 
-  tbody > tr {
+  tbody>tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -751,23 +790,13 @@ export default {
     color: #454545;
   }
 
-  table > input {
+  table>input {
     border: 1px solid #aaaaaa;
     box-sizing: border-box;
     border-radius: 2px;
     background: #269887;
   }
 
-  .titulo-pagina {
-    /* Subtítulos */
-    font-family: Poppins;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 30px;
-    /* identical to box height */
-    /* Primary / 1 */
-    color: #1c3a4e;
-  }
+
 }
 </style>
