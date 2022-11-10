@@ -256,7 +256,7 @@ module.exports = {
          * @returns {string}
          */
         mapSizeText(text = 'text', length = 2, initial = 0) {
-            return text.slice(initial,length)
+            return text ? text.slice(initial,length) : null
         }
     }
 }

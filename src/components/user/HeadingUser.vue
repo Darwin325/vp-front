@@ -1,108 +1,69 @@
 <template>
   <div v-if="user.core_role_id < 11 && user.core_role_id > 0">
-    <HeadingUserVP1/>
+    <HeadingUserVP1 />
   </div>
   <div v-else class="row" style="margin-left: 0px; margin-right: 0px">
     <div class="col-12">
-      <div
-        class="
+      <div class="
           cont-heading
           d-flex
           justify-content-between
           align-items-center
-          col-12
+         
           float-right
-        "
-      >
-        <div class="col-md-4">
+        ">
+        <div class="">
           <ChangeVersion v-if="user.core_role_id == 2" />
-          <!--h1 class="text-uppercase mb-0">{{title}}</h1--><!-- Este contenido debe ser dinámico -->
+          <!--h1 class="text-uppercase mb-0">{{title}}</h1-->
+          <!-- Este contenido debe ser dinámico -->
         </div>
         <div class="ml-3 d-flex align-items-center"></div>
 
         <div class="cont-user-info ml-3 d-flex align-items-center">
           <div class="info_day">
-            <img src="@/assets/images/icons/icon_callendar.svg" /><span
-              class="label-regular"
-              style="color: #0075ff; margin-left: 8px"
-            >
-              {{ this.fecha }}</span
-            >
+            <img src="@/assets/images/icons/icon_callendar.svg" /><span class="label-regular"
+              style="color: #0075ff; margin-left: 8px">
+              {{ this.fecha }}</span>
           </div>
           <img src="@/assets/images/icons/logo_people_master.svg" />
           <div class="cont-symbol">
-            <b-button
-              v-b-toggle.sidebar-right
-              size="lg"
-              class="notification"
-              variant="light"
-            >
+            <b-button v-b-toggle.sidebar-right size="lg" class="notification" variant="light">
               <!--span class="icon-bell"></span-->
               <img src="@/assets/images/icons/icon-bell.svg" />
               <span class="badge" v-show="this.unread > 0">{{
-                this.unread
+                  this.unread
               }}</span>
             </b-button>
-            <b-sidebar
-              id="sidebar-right"
-              title="NOTIFICACIONES"
-              right
-              backdrop
-              shadow
-            >
+            <b-sidebar id="sidebar-right" title="NOTIFICACIONES" right backdrop shadow>
               <div class="px-5 py-5" style="background-color: #ffffff">
-                <div
-                  v-for="data in this.notificationRol"
-                  :key="data.notification_id"
-                >
-                  <a
-                    href="#"
-                    @click="routeTo(data.license_id, data.notification_id)"
-                  >
+                <div v-for="data in this.notificationRol" :key="data.notification_id">
+                  <a href="#" @click="routeTo(data.license_id, data.notification_id)">
                     <div v-if="data.read_at != 'null'">
-                      <div
-                        class="row"
-                        style="
+                      <div class="row" style="
                           margin-left: 0px;
                           margin-right: 0px;
                           background-color: #ffffff;
-                        "
-                      >
+                        ">
                         <div class="col-7 mb-md-0">
                           <p class="text">{{ data.time }}</p>
                         </div>
                         <div class="row">
-                          <div
-                            class="col-12 mb-md-0"
-                            align="left"
-                            style="background-color: #ffffff"
-                          >
+                          <div class="col-12 mb-md-0" align="left" style="background-color: #ffffff">
                             <p class="text">{{ data.text }}</p>
                           </div>
                         </div>
-                        <div
-                          class="col-12 mb-md-0"
-                          style="background-color: #ffffff"
-                        >
+                        <div class="col-12 mb-md-0" style="background-color: #ffffff">
                           <p class="text">
                             <b>Leido: {{ data.read_at }}</b>
                           </p>
                         </div>
                         <div class="row">
-                          <div
-                            class="col-12 mb-md-0"
-                            align="left"
-                            style="background-color: #ffffff"
-                          >
+                          <div class="col-12 mb-md-0" align="left" style="background-color: #ffffff">
                             <img src="@/assets/images/icons/bar2.svg" />
                           </div>
                         </div>
                       </div>
-                      <div
-                        class="col-5 mb-md-0"
-                        align="right"
-                        style="background-color: #ffffff"
-                      >
+                      <div class="col-5 mb-md-0" align="right" style="background-color: #ffffff">
                         <p class="text">Solicitud: {{ data.license_id }}</p>
                       </div>
                     </div>
@@ -115,9 +76,7 @@
                         </div>
                         <div class="col-5 mb-md-0" align="right">
                           <p class="text2">
-                            <b
-                              ><u>Solicitud: {{ data.license_id }}</u></b
-                            >
+                            <b><u>Solicitud: {{ data.license_id }}</u></b>
                           </p>
                         </div>
                         <div class="col-12 mb-md-0" align="left">
@@ -143,35 +102,30 @@
         </div>
 
         <div class="cont-txt" style="align-items: flex-end;">
-            <object :data="serverPath + '/' + userData.image" style="border: 1px solid #3FFFFF;
-  border-radius: 16px; width:32px;height:32px; vertical-align: middle;"  type="image/jpeg" @error="imageLoadError"
-   onerror="this.style.border='0';">
-      <img  style="border: 0;width:32px; margin-left:4px; " src="../../assets/images/login/avatar-small.svg" >
-    </object>
- 
-          <b-dropdown
-              toggle-class="text-decoration-none"
-              variant="link"
-              size="lg"
-              no-caret
-              style="z-index: 50000;">
-              <template #button-content>
-                <p class="tbl_header  mb-0" style="color: #263238;" align="left">
-                 <b> {{ user.name }}</b>
-                  <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
-                  </p>
-                <p class="label-regular mb-0" style="color: #78909C;">{{ user.position }}</p>
-              </template>
-              <b-dropdown-item>
-                <router-link to="/profile" class="menu-button">         
-                  <p class="name text-capitalize mb-0">Configurar perfil</p>
-                </router-link>
-              </b-dropdown-item>
-              <b-dropdown-item @click="closeSession">
-                  <p class="name text-capitalize mb-0">Cerrar sesión</p>
-              </b-dropdown-item>
-            </b-dropdown>
-          </div>
+          <object :data="serverPath + '/' + userData.image" style="border: 1px solid #3FFFFF;
+  border-radius: 16px; width:32px;height:32px; vertical-align: middle;" type="image/jpeg" @error="imageLoadError"
+            onerror="this.style.border='0';">
+            <img style="border: 0;width:32px; margin-left:4px; " src="../../assets/images/login/avatar-small.svg">
+          </object>
+
+          <b-dropdown toggle-class="text-decoration-none" variant="link" size="lg" no-caret style="z-index: 50000;">
+            <template #button-content>
+              <p class="tbl_header line-clamp mb-0 w-20" style="color: #263238;" align="left">
+                <b> {{ user.name }}</b>
+                <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
+              </p>
+              <p class="label-regular mb-0" style="color: #78909C;">{{ user.position }}</p>
+            </template>
+            <b-dropdown-item>
+              <router-link to="/profile" class="menu-button">
+                <p class="name text-capitalize mb-0">Configurar perfil</p>
+              </router-link>
+            </b-dropdown-item>
+            <b-dropdown-item @click="closeSession">
+              <p class="name text-capitalize mb-0">Cerrar sesión</p>
+            </b-dropdown-item>
+          </b-dropdown>
+        </div>
       </div>
 
       <!-- .cont-user-info -->
@@ -294,6 +248,14 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.line-clamp {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  width: 350px;
+
+}
+
 .cont-heading {
   h1 {
     font-size: 18px;
@@ -327,6 +289,7 @@ export default {
       margin-left: 2px;
     }
   }
+
   .notification {
     position: relative;
     display: inline-block;
@@ -353,6 +316,7 @@ export default {
     font-size: 12px;
     line-height: 12px;
   }
+
   .text2 {
     background-color: #eae8e4;
     color: #454545;
@@ -375,6 +339,7 @@ export default {
     float: right;
     //clear: right;
   }
+
   .info_day {
     /* Auto layout */
 
@@ -403,6 +368,7 @@ export default {
     margin: 10px 12px;
   }
 }
+
 .reloj-letras {
   position: absolute;
   top: 21%;
