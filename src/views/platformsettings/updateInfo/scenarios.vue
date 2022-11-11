@@ -50,12 +50,11 @@
             : message
         "
         :status="
-          typeof error === 'object' ? 'danger' : error ? 'danger' : 'success'
+          error ? (typeof error === 'object' ? 'danger' : 'danger') : 'success'
         "
         @entendido="$bvModal.hide(idInfoModal)"
       />
     </div>
-
     <div class="row">
       <SelectSettings />
       <!-- Boton Crear Escenario -->

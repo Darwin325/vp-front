@@ -1,119 +1,316 @@
 <template>
   <div id="tablePhone">
-      <h4 class="mt-5 col-12">Progreso de perfiles actualizados</h4>
-      <div class="d-flex align-items-center my-3">
-      <div class="col-6">
-          <b-progress :value="progressBarPhones.employees_with_photo" :max="progressBarPhones.total" class="mt-3"></b-progress>
-      </div>
-      <p class="col-4 m-0 font-italic .text-black-50">{{progressBarPhones.percentage}}% Cargados</p>
-      </div>
-      
-      <!------------------ Filtro --------------------->
-                <div class="col-12 m-0 p-0 d-flex justify-content-between">
-                    <h4 class="mt-5">Resumen</h4>
-                    <b-button v-b-toggle.filtroPhotos class="buttonColapse d-flex align-items-center float-right">
-                        <div class="textButtonColapse m-3 d-flex align-items-center justify-content-between">
-                            <p class="m-0 pr-2">Filtro</p>
-                            <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
-                        </div>
-                    </b-button>
-                </div>
-                <b-collapse id="filtroPhotos" class="col-12 mt-4 py-5 filter">
-                    <div class=" d-flex flex-wrap">
-                        <div class="col-xl-5 col-sm-10 my-3">
-                            <h3>Busqueda:</h3>
-                            <input v-model="filterPhone" @keydown="startTipyngPhone()" @keyup="finishTipyngPhone()" type="text" class="form-control my-3 input-vp2" placeholder="Busqueda por Nombre o punto de venta">
-                        </div>
-                        <div class="col-xl-5 col-sm-10">
-                            <h3>Estado de novedad:</h3>
-                            <div class="d-flex flex-wrap">
-                                <div class="m-3 d-flex align-items-center">
-                                    <input v-model="filterSelectedPhone" type="radio" v-on:change="filterStatusPhone()" id="approved" name="approved" value="approved">
+    <!-- barra de progreso -->
+    <b-row class="col-8"
+        style="border: 1px solid #ECEFF1; border-radius: 8px;">
+        <!-- titulo -->
+        <b-col cols="12" class="mt-4">
+            <h4 
+                class="col-12 text-formatting-v2"
+                style="font-size: 24px;">
+                <strong>
+                    Progreso de perfiles actualizados
+                </strong>
+            </h4>
+        </b-col>
+        <!-- end -->
+        <!-- barra de progreso -->
+        <b-col cols="12" class="d-flex align-items-center mb-4">
+            <div class="col-9">
+                <b-progress
+                    :value="progressBarPhones.employees_with_photo" 
+                    :max="progressBarPhones.total">
+                </b-progress>
+            </div>
+            <div>
+                <p class="col text-formatting-v2 ">
+                    <strong>
+                        {{progressBarPhones.percentage}}% cargado
+                    </strong> 
+                </p>
+            </div>
+        </b-col>
+        <!-- end -->
+    </b-row>
+    <!-- end -->
+
+    <template  v-if="loading3">
+        <loader-version2 />
+    </template>
+
+    <template v-else>
+        <b-row 
+            class="pt-5" 
+            style="margin-left: -30px;">
+
+            <!-- boton de filtro -->
+            <b-col cols="12"  class="mb-3">
+                <button v-b-toggle.filtroPhotos class="button-v2 outline-primary border-round d-flex float-left">
+                    <div class="m-1 d-flex align-items-center">
+                        <p class="m-0 pr-2">Filtro</p>
+                        <img class="centerImg1 arrow" src="@/assets/images/icons/ht_icon_stack.svg" width="15px">
+                    </div>
+                </button>
+            </b-col>
+            <!-- end -->
+
+            <!-- filtro -->
+            <b-col cols="12" class="mb-3">
+                <b-collapse 
+                    id="filtroPhotos" 
+                    class="col-12 mt-4 py-5 filter card-v2 with-border">
+                    <b-container>
+                        <b-row>
+                            <b-col class="8">
+
+                                <!-- busqueda -->
+                                <b-col>
+                                    <h3 class="text-formatting-v2" style="font-weight: 700; font-size: 18px; line-height: 24px;">
+                                        <strong>Buscar</strong> 
+                                    </h3>
+                                    <hr>
+                                </b-col>
+                                <b-col>
+                                    <div 
+                                        class="left-and-right-inner-addon" 
+                                        style="top: -10px;">
+                                        <input 
+                                            v-model="filterPhone" 
+                                            @keydown="startTipyngPhone()" 
+                                            @keyup="finishTipyngPhone()" 
+                                            type="text" 
+                                            class="col-12 my-3 input-v2 input-v2-by-search with-image-left" 
+                                            placeholder="Busqueda por nombre o ID">
+                                    </div>                                   
+                                </b-col>
+                                <!-- end -->
+
+                                <!-- quitar filtros -->
+                                <b-col>
+                                    <button 
+                                        class="button-v2 danger border-round mt-2 mb-4" 
+                                        @click.prevent="filterPhone = '',  filterSelectedPhone = null, filterStatusPhone()">
+                                        <strong class="text-formatting-v2">
+                                            Quitar todos los filtros
+                                        </strong> 
+                                    </button>
+                                </b-col>
+                                <!-- end -->
+                            </b-col>
+                            <b-col class="4">
+                                <b-col>
+                                    <h3 class="text-formatting-v2" style="font-weight: 700; font-size: 18px; line-height: 24px;">
+                                        <strong>Estado</strong> 
+                                    </h3>
+                                    <hr>
+                                </b-col>
+                                <!-- estados -->
+                                <b-col class="ml-4 mt-4">
+                                    <input 
+                                        v-model="filterSelectedPhone" 
+                                        type="radio" 
+                                        v-on:change="filterStatusPhone()" 
+                                        id="approved" 
+                                        name="approved" 
+                                        value="approved"
+                                        class="mr-2">
                                     <label for="approved"> 
-                                        <span class="status mt-4 p-3" style="background-color:#EDF9F0">
-                                            <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Cargado
+                                        <span 
+                                            class="status mt-4 p-1 text-formatting-v2" 
+                                            style="background-color:#EDF9F0; color: #00761A; border-radius: 8px;">
+                                            <img 
+                                                class="centerImg1 mr-2"  
+                                                src="@/assets/images/icons/check.svg" 
+                                                width="20px">Cargado
                                         </span>    
                                     </label>
-                                </div>
-                                <div class="m-3 d-flex align-items-center">
-                                    <input v-model="filterSelectedPhone" type="radio" v-on:change="filterStatusPhone()" id="pending" name="pending" value="pending">
+                                </b-col>
+                                <b-col class="ml-4 mt-2">
+                                    <input 
+                                        v-model="filterSelectedPhone" 
+                                        type="radio" 
+                                        v-on:change="filterStatusPhone()" 
+                                        id="pending" 
+                                        name="pending" 
+                                        value="pending"
+                                        class="mr-2 ">
                                     <label for="pending"> 
-                                        <span class="status mt-4 p-3" style="background-color:#FFF4EC">
-                                            <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                                        <span 
+                                            class="status mt-4 p-1 text-formatting-v2" 
+                                            style="background-color:#FFF4EC; color: #E66401; border-radius: 8px;">
+                                            <img 
+                                                class="centerImg1 mr-2"
+                                                src="@/assets/images/icons/orange-clock.svg" 
+                                                width="20px">Pendiente
                                         </span>   
                                     </label>
-                                </div>
-                                <div class="m-3 d-flex align-items-center">
-                                    <input v-model="filterSelectedPhone" type="radio" v-on:change="filterStatusPhone()" id="all" name="all" value=""> <p class="m-0">Todos</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                                </b-col>
+                                <b-col class="ml-4 mt-2">
+                                    <input 
+                                        v-model="filterSelectedPhone" 
+                                        type="radio" 
+                                        v-on:change="filterStatusPhone()" 
+                                        id="all" 
+                                        name="all"
+                                        value=""
+                                        class="mr-2"> 
+                                        <span class="status mt-4 p-1 text-formatting-v2">
+                                            Todos
+                                        </span>
+                                </b-col>
+                                <!-- end -->
+                            </b-col> 
+                        </b-row>
+                    </b-container>
                 </b-collapse>
+            </b-col>
+            <!-- end -->
 
-    <!------------------------ table --------------------------------------->
+            <!-- tabla -->
+            <b-col 
+                cols="12" 
+                class="table-responsive datatable no-box-shadow table-with-borders-and-box-shadow">
+                <b-table
+                    id="b-table"
+                    :fields="fields"
+                    :items="dataTablePhone.rows"
+                    class="col-12 mt-2">
+                    <template #cell(edit)="row">
+                        <span
+                            style="font-size:10px;" 
+                            class="pointer ml-3 mr-3"
+                            @click.prevent="editPhone(row.item.edit)">
+                            <img 
+                                class="centerImg1 ml-3" 
+                                :src="require('@/assets/images/icons/ht_icon_edit_v2.svg')"
+                                width="20px"/> 
+                        </span>
+                    </template>
+                    <template #cell(name)="row">
+                        <td class="pl-2">
+                            {{row.item.name.name}}<br>
+                            <b>
+                                <img 
+                                    class="centerImg1"
+                                    :src="require('@/assets/images/icons/ht_icon_user.svg')" 
+                                    width="20px">
+                                {{row.item.name.cc}}
+                            </b>
+                        </td>
+                    </template>
+                </b-table>
 
+                <!-- paginacion -->
+                <b-col 
+                    cols="12" 
+                    class="pagination-v2 my-5 d-flex justify-content-center">
+                    <Pagination 
+                        :data="tablePhone" 
+                        :limit="10" 
+                        @pagination-change-page="loadRowsPhonePag" />
+                </b-col>
+                <!-- end -->
+            </b-col>
+            <!-- end -->
+        </b-row>
 
-      <div class="mt-5" v-if="loading3" id="loader"></div>
-      <div v-else>
-                        <div class="mt-3 table-responsive tableAbs  check-status">
-                            <b-table
-                            :items="dataTablePhone.rows"
-                            class="col-12 mt-2"
-                            >
-                            <template #cell(Editar)="row">
-                                <img class="centerImg1 mr-3"  src="@/assets/images/icons/edit-blue.svg" width="20px" @click="editPhone(row.item.Editar)" style="cursor: pointer;">
-                            </template>
-                                <template #cell(Nombre)="row">
-                                    {{row.item.Nombre.name}}<br>
-                                    <b>c.c. {{row.item.Nombre.cc}}</b>
-                                </template>
-                            </b-table>
-                            <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                                <Pagination :data="tablePhone" :limit="10" @pagination-change-page="loadRowsPhonePag"></Pagination>
-                            </div>
-                        </div>
-        </div>
+        <!-- modal de creacion|edicion -->
+        <modal-confirmation
+        v-if="userEditOrCreate.id"
+        modal-id="modal-create-edit-phone"
+        include-loader
+        :processing="processing"
+        :disable-accepted-button="validPhone"
+        include-button-cancel
+        @click:accepted="savePhone">
+            <template #body>
+                <!-- titulo & nomvre del usuario que se edita -->
+                <p class="text-formatting-v2 h2-v2 text-center">
+                    <strong>
+                        Ingresar teléfono de <br> 
+                        {{ mapperText(userEditOrCreate.name) }}
+                    </strong>
+                </p>
+                <!-- end -->
 
+                <!-- telefono actual & se muestra si tiene un telefono -->
+                <p 
+                    v-if="userEditOrCreate.phone"
+                    class="text-formatting-v2 text-center pt-2" >
+                    Su teléfono actual es: {{ userEditOrCreate.phone }}
+                </p>
+                <!-- end -->
 
-        <!-- 3 MODAL EDITAR  -->
+                <!-- numero de telefono -->
+                <input 
+                    type="number" 
+                    v-model.trim="userEditOrCreate.newPhone" 
+                    class="p-2 mt-3 input-v2 text-center" 
+                    placeholder="Ingresa número">
+                <!-- end -->
+            </template>
+            <template #buttonText>
+                <strong>
+                    Confirmar
+                </strong>
+            </template>
+        </modal-confirmation>
+        <!-- end -->
 
-           <b-modal v-if="employeeInfoPhone" id="modal-confirm" hide-footer centered>
-                <div class="col-12 d-flex flex-column align-items-center">
-                    <div v-if="employeeInfoPhone.phone" class="text-center">
-                        <h3 class="pt-5 font-weight-bold">Actualizar teléfono de {{employeeInfoPhone.name}}? </h3>
-                        <p>Su teléfono actual es</p><p class="font-weight-bold">{{employeeInfoPhone.phone}}</p>
-                    </div>
-                    <h3 v-else class="pt-5 font-weight-bold">Ingresar teléfono de {{employeeInfoPhone.name}}? </h3>
-                    <input type="number" v-model="newPhone" class="p-2 form-control mt-3 input-vp2 text-center" placeholder="Ingresa el nuevo número">
-                    <button class="regular mt-3" @click="$bvModal.hide('modal-confirm')">Cancelar</button>
-                    <button class="mt-2 mb-5 col-6 btn btn-success" @click="savePhone()">Guardar Cambios</button>
-                </div>
-            </b-modal>
+        <!-- modal para todo ok -->
+        <modal-confirmation 
+            modal-id="modal-success"
+            v-if="message.message"
+            @click:accepted="$bvModal.hide('modal-success')">
+            <template #body>
+                <img 
+                class="col-4 my-3" 
+                src="@/assets/images/icons/ht_icon_checkbox_circle_line.svg" />
+                <p class="text-formatting-v2 h2-v2 text-center">
+                <strong>
+                    ¡Proceso exitoso!
+                </strong> 
+                </p>
+                <p class="text-formatting-v2 text-center">
+                {{ message.message }}
+                </p>
+            </template>
+            <template #buttonText>
+                <strong>
+                Entendido
+                </strong>
+            </template>
+        </modal-confirmation>
+        <!-- end -->
+      
 
-            <!-- 3 MODAL PROCESO EXITOSO  -->
-
-            <b-modal id="modal-success" hide-footer centered>
-                <div class="col-12 d-flex flex-column align-items-center">
-                    <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
-                    <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-                    <p class="pt-5">{{message.message}}</p>
-                    <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">Entendido</button>
-                </div>
-            </b-modal>
-
-            <!-- 4 MODAL PROCESO FALLIDO -->
-
-            <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
-                <div class="col-12 d-flex flex-column align-items-center">
-                    <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%">
-                    <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-                    <p class="pt-5">{{error.message}}</p>
-                    <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">Entendido</button>
-                </div>
-            </b-modal>
+        <!-- modal error -->
+        <modal-confirmation 
+            v-if="error.message"
+            modal-id="modal-fail"
+            @click:accepted="$bvModal.hide('modal-fail')">
+            <template #body>
+                <img 
+                class="col-4 my-3" 
+                src="@/assets/images/icons/ht_icon_close_circle_line.svg" />
+                <p class="text-formatting-v2 h2-v2 text-center">
+                <strong>
+                    ¡Proceso fallido!
+                </strong> 
+                </p>
+                <p class="text-formatting-v2 text-center">
+                    {{ error.message }}
+                </p>
+            </template>
+            <template #buttonText>
+                <strong>
+                Entendido
+                </strong>
+            </template>
+        </modal-confirmation>
+        <!-- end -->
+    </template>
   </div>
-
 </template>
 
 <script>
@@ -121,7 +318,8 @@ import { mapState,mapActions } from "vuex";
 import Pagination from "laravel-vue-pagination";
 export default {
     components: {
-        Pagination
+        Pagination,
+        ModalConfirmation: () => import('@/components/common/modal/ModalConfirmation.vue')
      },
     data() {
         return {
@@ -131,18 +329,57 @@ export default {
             runtimePhone:'',
             filterPhone:'',
             filterSelectedPhone:[],
-            newPhone:''
+            newPhone:'',
+            userEditOrCreate: {
+                id: null,
+                name: null,
+                phone: null,
+                newPhone: ''
+            },
+            processing: false
         }
     },
     computed: {
         ...mapState("modOhAnalyst", [
-        "loading3",
-        "tablePhone",
-        "employeeInfoPhone",
-        "error",
-        "message",
-        "progressBarPhones"
+            "loading3",
+            "tablePhone",
+            "employeeInfoPhone",
+            "error",
+            "message",
+            "progressBarPhones"
       ]),
+      fields () {
+        return [
+            {
+                label: 'Nombre / C.C',
+                key: 'name',
+                sortable: true
+            },
+            {
+                label: 'Cargo',
+                key: 'position',
+                sortable: true
+            },
+            {
+                label: 'Área',
+                key: 'area',
+                sortable: true
+            },
+            {
+                label: 'Telefonó',
+                key: 'phone',
+                sortable: true
+            },
+            {
+                label: 'Editar',
+                key: 'edit',
+                sortable: false
+            },
+        ]
+      },
+      validPhone () {
+        return this.userEditOrCreate.newPhone.length !== 10 || this.userEditOrCreate.newPhone === this.userEditOrCreate.phone
+      }
      },
     beforeMount(){    
         let data = {
@@ -153,36 +390,40 @@ export default {
     },
     methods: {
         ...mapActions("modOhAnalyst", [
-        'actCheckEmployeesWithPhone',
-        'actGetEmployeePhone',
-        'actSaveEmployeePhone',
-        'actGetProgressBarPhones'
+            'actCheckEmployeesWithPhone',
+            'actGetEmployeePhone',
+            'actSaveEmployeePhone',
+            'actGetProgressBarPhones'
         ]),
         startTipyngPhone(){
             clearTimeout(this.runTime)
         },
-        editPhone(x){
-            this.actGetEmployeePhone(x).then(() => {
-                this.$root.$emit('bv::show::modal','modal-confirm')
-            })
+        editPhone({ id, name, phone }){
+            this.userEditOrCreate.id = id
+            this.userEditOrCreate.name = name
+            this.userEditOrCreate.phone = phone
+            this.userEditOrCreate.newPhone = ''
+            this.$root.$emit('bv::show::modal','modal-create-edit-phone')
         },
-        savePhone(){
-            let data = {
-                phone:this.newPhone,
-                id:this.employeeInfoPhone.id
-            }
-            this.actSaveEmployeePhone(data).then(() => {
+        async savePhone(){
+            if (this.validPhone) { return }
+            this.processing = true 
+            await this.actSaveEmployeePhone({
+                phone:this.userEditOrCreate.newPhone,
+                id:this.userEditOrCreate.id
+            }).then(() => {
                 if(this.error.message){
-                        this.$root.$emit('bv::hide::modal','modal-confirm')
-                        this.$root.$emit('bv::show::modal','modal-fail')
-                        this.loadResponsablePhoto()
+                    this.$root.$emit('bv::hide::modal','modal-confirm')
+                    this.$root.$emit('bv::show::modal','modal-fail')
 
                 }else{
                     this.$root.$emit('bv::hide::modal','modal-confirm')
                     this.$root.$emit('bv::show::modal','modal-success')
-                    this.loadResponsablePhoto()
+                    this.loadRowsPhone({ page: 1})
+                    this.actGetProgressBarPhones()
                 }
             })
+            this.processing = false
         },
         finishTipyngPhone(){
             let data = {
@@ -190,7 +431,7 @@ export default {
                 status: this.filterSelectedPhone
             } 
             this.runTimePhone = setTimeout(() => {
-                      this.loadRowsPhone(data)
+                this.loadRowsPhone(data)
             }, 1500);   
         },
         filterStatusPhone(){
@@ -200,24 +441,25 @@ export default {
             } 
             this.loadRowsPhone(data)
         },
-    loadRowsPhone(data){
-            this.actCheckEmployeesWithPhone(data).then(() =>{
+        async loadRowsPhone(data){
+            await this.actCheckEmployeesWithPhone(data).then(() =>{
                 this.dataTablePhone.rows = []
                 
                 this.tablePhone.data.forEach(x => {
-                    let employee = {
-                        name:x.name,
-                        cc: x.cc
-                        }
+                   
                     this.dataTablePhone.rows.push({
-                            Nombre:employee,
-                            Cargo:x.charge,
-                            Area:x.area,
-                            Telefonó:(x.phone?x.phone: '---'),
-                            Editar:x.id
+                        name: {
+                            name:x.name,
+                            cc: x.cc
+                        },
+                        position: x.charge,
+                        area: x.area,
+                        phone: (x.phone ? x.phone:'---'),
+                        edit: x
                     })
                 })
             })
+            this.forgetTableStyleById()
         },
         loadRowsPhonePag(page = 1){
             let data = {
@@ -233,10 +475,12 @@ export default {
 
 <style lang="scss">
 #tablePhone {
+    .progress-bar {
+        background: linear-gradient(270deg, #0C9E42 -0.16%, #7DFFA9 100%);
+    }
     .filter{
     border: solid rgb(207, 207, 207) 1px;
     border-radius: 10px;
-    background-image: url("../../../assets/images/icons/vector-seacrh-filter.svg");
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: 15%;

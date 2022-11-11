@@ -58,15 +58,7 @@
               @change="getPointsSalesbyZone"
             ></b-form-select>
             <b-form-select
-              v-if="selectedCA.id == 2"
-              class="mt-3"
-              v-model="selectedCH"
-              :options="optionsCH"
-              multiple
-              :select-size="4"
-            ></b-form-select>
-            <b-form-select
-              v-if="pointsSalesCheck"
+              v-if="selectedCA.id == 2 || selectedCA.id == 4"
               class="mt-3"
               v-model="selectedCH"
               :options="optionsCH"
@@ -78,7 +70,12 @@
               :options="optionsPS"
               @change="getChargesbyPointsSales"
             ></b-form-select>
-
+            <b-form-select
+              v-if="pointsSalesCheck"
+              class="mt-3"
+              v-model="selectedCH"
+              :options="optionsCH"
+            ></b-form-select>
             <b-form-select
               v-if="selectedCH.rol_id == 13"
               class="mt-3"
@@ -644,10 +641,7 @@
       <div class="col-lg-3 col-sm-3 mt-4">
         <b-dropdown class="btn-create" right text="Agregar Empleado">
           <b-dropdown-item @click="create()">
-            <span
-              style="font-size: 15px"
-              class="icon icon icon-plus mt-1 mr-1"
-            >
+            <span style="font-size: 15px" class="icon icon icon-plus mt-1 mr-1">
             </span>
             Crear nuevo empleado</b-dropdown-item
           >
@@ -1229,7 +1223,7 @@ export default {
               }
             });
           }
-        } else if (this.charges[0]) {
+        } else if (this.charges[0] || this.pointsSales[0]) {
           (this.selectedCH = {
             name: "default",
             id: null,
@@ -1600,7 +1594,7 @@ export default {
     flex-direction: row !important;
     align-items: center !important;
     padding: 4px !important;
-    background: #5D5FEF !important;
+    background: #5d5fef !important;
     border-radius: 4px !important;
     margin-top: 24px !important;
     margin-bottom: 4px !important;
@@ -1623,21 +1617,19 @@ export default {
         }
       }
       li:hover {
-        background: #5D5FEF;
+        background: #5d5fef;
         border-radius: 8px;
       }
     }
   }
 
-   .btn-create:hover {
-    background: #7A7CFF;
+  .btn-create:hover {
+    background: #7a7cff;
+  }
 
-   }
-
-   .btn-create:active {
-    background: #1719DA;
-
-   }
+  .btn-create:active {
+    background: #1719da;
+  }
   select.custom-select {
     padding: 10px 10px;
     font-size: 15px;

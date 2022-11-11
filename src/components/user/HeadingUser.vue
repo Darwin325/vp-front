@@ -1,5 +1,8 @@
 <template>
-  <div class="row" style="margin-left: 0px; margin-right: 0px">
+  <div v-if="user.core_role_id < 11 && user.core_role_id > 0">
+    <HeadingUserVP1/>
+  </div>
+  <div v-else class="row" style="margin-left: 0px; margin-right: 0px">
     <div class="col-12">
       <div
         class="
@@ -181,13 +184,16 @@
 
 <script>
 import { mapState, mapMutations, mapActions } from "vuex";
-import serverConfig from "./../../services/config";
+import serverConfig from "@/services/config";
 import ChangeVersion from "./ChangeVersion.vue";
+import HeadingUserVP1 from "./HeadingUserVP1.vue";
 export default {
   serverPath: serverConfig.permisosURL,
   name: "HeadingUser",
   components: {
     ChangeVersion,
+    HeadingUserVP1,
+
   },
   props: {
     title: {

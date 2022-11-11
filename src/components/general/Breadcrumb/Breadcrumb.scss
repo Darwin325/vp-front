@@ -1,0 +1,27 @@
+.breadcrumb {
+  background-color: transparent;
+  padding: 0;
+  a {
+    position: relative;
+    cursor: pointer;
+    p {
+      color: #5D5FEF;
+    }
+    &:not(:first-child){
+      margin-left: 28px;
+      &:before {
+        content: ">";
+        position: absolute;
+    left: -19px;
+    top: -3px;
+      }
+    }
+    &.active {
+      color: #78909C;
+      cursor: default;
+      p {
+        color: #78909C;
+      }
+    }
+  }
+}

@@ -19,8 +19,11 @@ import VueBootstrapTypeahead from 'vue-bootstrap-typeahead'
 //import VuePageTransition from 'vue-page-transition'
 import CKEditor from '@ckeditor/ckeditor5-vue2';
 
-//bootstrap , IconsPlugin
-import { BootstrapVue } from 'bootstrap-vue'
+//bootstrap, IconsPlugin
+import { BootstrapVue, BootstrapVueIcons } from 'bootstrap-vue'
+
+// Import L&F V2 
+import '@/assets/css/L&F/version-two.scss'
 
 //Datatable
 import { VuejsDatatableFactory } from 'vuejs-datatable';
@@ -29,7 +32,7 @@ import { VuejsDatatableFactory } from 'vuejs-datatable';
 import '@/assets/scss/app.scss'
 
 //general css
-import "@/assets/css/general.css";
+//import "@/assets/css/general.css";
 
 // Datepiker 
 import VueMonthlyPicker from 'vue-monthly-picker'
@@ -42,6 +45,7 @@ Vue.use(VueAxios, axios)
 
 // Install BootstrapVue
 Vue.use(BootstrapVue)
+Vue.use(BootstrapVueIcons)
 
 //Use Datatable
 Vue.use(VuejsDatatableFactory);
@@ -62,6 +66,12 @@ Vue.component('v-select', vSelect)
 Vue.component('vue-bootstrap-typeahead', VueBootstrapTypeahead)
 Vue.component('vue-monthly-picker', VueMonthlyPicker)
 
+// Elemento de carga de la version 2
+import LoaderV2 from '../src/components/common/loaders/LoaderV2.vue'
+import LoaderDotsV2 from '../src/components/common/loaders/LoaderDotsV2.vue'
+Vue.component('loaderVersion2', LoaderV2)
+Vue.component('loaderDotsV2', LoaderDotsV2)
+
 // Mixis if using global
 import functions from "@/plugins/mixins/functions"
 Vue.mixin(functions)
@@ -71,3 +81,4 @@ new Vue({
   store,
   render: h => h(App),
 }).$mount('#app')
+

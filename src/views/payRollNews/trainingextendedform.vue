@@ -20,7 +20,7 @@
                   "
                   v-model="buscarRemplazar"
                   :data="listAutocompleteReemplazar"
-                  :serializer="(item) => item.name"
+                  :serializer="item => item.name"
                   @hit="colaboradorReemplazar = $event"
                   placeholder="Búsqueda por nombre o cédula"
                 >
@@ -146,20 +146,20 @@ export default {
           field: "name",
           align: "right",
           component: DeleteRow,
-          headerClass: "text-right",
+          headerClass: "text-right"
         },
         {
           label: "Cargo",
           field: "position.name",
           align: "left",
-          headerClass: "text-left",
+          headerClass: "text-left"
         },
         {
           label: "Punto de venta",
           field: "pdv",
           align: "left",
-          headerClass: "text-left",
-        },
+          headerClass: "text-left"
+        }
       ],
 
       columnsR: [
@@ -168,27 +168,27 @@ export default {
           field: "name",
           align: "right",
           component: DeleteRow,
-          headerClass: "text-right",
+          headerClass: "text-right"
         },
         {
           label: "Cargo",
           field: "cargo",
           align: "left",
-          headerClass: "text-left",
+          headerClass: "text-left"
         },
         {
           label: "P.V. origen",
           field: "pdvOrigen",
           align: "left",
-          headerClass: "text-left",
+          headerClass: "text-left"
         },
         {
           label: "P.V. destino",
           field: "pdvDestino",
           align: "left",
-          headerClass: "text-left",
-        },
-      ],
+          headerClass: "text-left"
+        }
+      ]
     };
   },
   beforeMount() {
@@ -201,7 +201,7 @@ export default {
       "loading",
       "loading2",
       "error",
-      "message",
+      "message"
     ]),
 
     ...mapState("modTrainingExtendedForm", [
@@ -209,32 +209,33 @@ export default {
       "reemplazar",
       "loadingAutocomplete",
       "listAutocompleteReemplazar",
-      "listAutocompleteReemplazo",
+      "listAutocompleteReemplazo"
     ]),
 
-    ...mapState("modTipshiftReport", ["listAutocompleteNovedad"]),
+    ...mapState("modTipshiftReport", ["listAutocompleteNovedad"])
   },
   methods: {
-
-    ...mapActions("modTrainingExtendedForm"[
+    ...mapActions("modTrainingExtendedForm", [
       "actPushTableReemplazar",
       "actGetReemplazar"
     ]),
 
     confirmar_reporte() {
       alert("confirmar");
-    },
+    }
   },
 
   watch: {
     // Obtener cambios en el buscador
-    buscarRemplazar: function (newVal) {
+    buscarRemplazar: function(newVal) {
       clearTimeout(this.runtime);
       this.runtime = setTimeout(() => {
         // Buscar autocomplete
         newVal = newVal.trim();
         if (newVal.length > 0) {
-          this.actGetReemplazar(newVal).then(() => {}).catch((response) => {
+          this.actGetReemplazar(newVal)
+            .then(() => {})
+            .catch(response => {
               this.error.flag = true;
               this.error.class = "is-invalid";
               this.error.message =
@@ -245,7 +246,7 @@ export default {
     },
 
     // Obtener cambios en el buscador
-    buscarRemplazo: function (newVal) {
+    buscarRemplazo: function(newVal) {
       console.log("buscarRemplazo");
       clearTimeout(this.runtime);
       this.runtime = setTimeout(() => {
@@ -254,7 +255,7 @@ export default {
         if (newVal.length > 0) {
           this.actGetReemplazo(newVal)
             .then(() => {})
-            .catch((response) => {
+            .catch(response => {
               this.error.flag = true;
               this.error.class = "is-invalid";
               this.error.message =
@@ -264,7 +265,7 @@ export default {
       }, 1500);
     },
 
-    colaboradorReemplazar: function (a) {
+    colaboradorReemplazar: function(a) {
       // validar que no este repetido
       let nombre = a.name,
         cargo = a.position == null ? "" : a.position.name;
@@ -285,13 +286,13 @@ export default {
         this.novedades.push(a);
       } else {
         let encontrado = null;
-        encontrado = this.novedades.find((row) => row.id === a.id);
+        encontrado = this.novedades.find(row => row.id === a.id);
         if (encontrado == null) {
           this.actPushTableReemplazar(a);
         }
       }
-    },
-  },
+    }
+  }
 };
 </script>
 

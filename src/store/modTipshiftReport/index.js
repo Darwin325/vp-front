@@ -28,8 +28,31 @@ export default {
     bodegaSelected: null,
     lastDateTipshiftReport: null,
     charges: [],
+    /**
+     * variables para todo lo del bloqueo del manager
+     */
+    isBlocked: {
+      id: null,
+      block: false,
+      reason: ''
+    },
+    processing: false,
+    processingReportLock: true,
+    errors: [],
+    reportLocks: []
   },
   getters: {
+    /**
+     * getters de bloqueo de manager
+     * @param state
+     * @returns boolean
+     */
+    getProcessingReportLock: (state) => { return state.processingReportLock },
+    getReportLock: (state) => { return state.reportLocks },
+    getProcessing: (state) => { return state.processing },
+    getErrorsToBlocked: (state) => { return state.errors },
+    getIsBlocked: (state) => { return state.isBlocked },
+
     getLastDateTipshiftReport: (state) => {
       return state.lastDateTipshiftReport;
     },
@@ -148,6 +171,44 @@ export default {
   },
 
   mutations: {
+    SET_PROCESSING_REPORT_LOCK(state, value = false) {
+      state.processingReportLock = value
+    },
+    /**
+     * Asigna valores a reports
+     * @param state
+     * @param value
+     */
+    SET_REPORT_LOCKS (state, value = []) {
+      state.reportLocks = value
+    },
+    /**
+     * Asigna el valor negativo a la carga
+     * @param state
+     * @param value
+     * @constructor
+     */
+    SET_PROCESSING (state, value = true ) {
+      state.processing = value
+    },
+    /**
+     * Asigna el valor de bloqueo
+     * @param state
+     * @param vale
+     */
+    SET_IS_BLOCKED (state, vale = { id: null, block: false, reason: '' }) {
+      state.isBlocked = vale
+    },
+
+    /**
+     * Asigna el valor de entrada al state
+     * @param state
+     * @param errors
+     */
+    SET_ERRORS (state, errors = []) {
+      state.errors = errors
+    },
+
     setLastDateTipshiftReport: (state, lastDateTipshiftReport) => {
       state.lastDateTipshiftReport = [];
       state.lastDateTipshiftReport = lastDateTipshiftReport;
@@ -324,6 +385,52 @@ export default {
   },
 
   actions: {
+
+    async getTurnReportLock ({ commit },) {
+      commit('SET_PROCESSING_REPORT_LOCK', true )
+      const { data, error } = await ApiPermisos.getTurnReportLock().finally(() => {
+        //commit('SET_PROCESSING', false )
+        commit('SET_PROCESSING_REPORT_LOCK')
+      })
+      if ( error ) {
+        alert('¡Error en lista tu lista de reportes!')
+      }
+      if ( data ) {
+        commit('SET_REPORT_LOCKS', data)
+      }
+
+    },
+
+    /**
+     * Habilita el reporte del turno
+     * @param commit
+     * @param state
+     * @param object
+     */
+    async enableToTurnReport ({ commit, state }, object = { reason: '' }) {
+      commit('SET_PROCESSING')
+      await ApiPermisos.enableToTurnReport(state.isBlocked.id, object).finally(() => {
+        commit('SET_PROCESSING', false )
+      })
+    },
+    /**
+     * Verifica si esta bloqueado
+     * @param commit
+     * @returns {Promise<void>}
+     */
+    async IamIsLocked ({ commit })
+    {
+      const { error, data } = await ApiPermisos.getIamIsLocked()
+      if (error) {
+        const { trace: { message } } = error
+        commit('SET_ERRORS', message)
+      }
+      if (data) {
+        const { id, block, reason } = data
+        commit('SET_IS_BLOCKED', { id, block, reason })
+      }
+    },
+
     // Guarda los reportes de turnos
     actSaveTipshift: async ({ commit }, data) => {
       commit("setLoading", true);
@@ -362,7 +469,7 @@ export default {
         }
         if (response.error) {
           commit("setLoading", false);
-          return response.error;
+          return response;
         } else {
           commit("setLastDateTipshiftReport", response.lastDate);
           // data
@@ -457,7 +564,8 @@ export default {
               core_employe.name = nombre;
               core_employe.position.name = cargo;
               core_employe.id_item = datos.novedades[i].id;
-              core_employe.core_employee_id = datos.novedades[i].core_employee.id;
+              core_employe.core_employee_id =
+                datos.novedades[i].core_employee.id;
               core_employe.core_role = datos.novedades[i].core_role;
               core_employe.date = datos.novedades[i].date;
               core_employe.description = datos.novedades[i].description;
@@ -483,7 +591,7 @@ export default {
           }
           commit("setLoading", false);
         }
-        return true;
+        return response;
       } catch (error) {
         console.log(error);
       }

@@ -710,7 +710,7 @@ border-radius: 100px;" v-b-toggle.filtro variant="light">
 <script>
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
-import serverConfig from "./../../services/config";
+import serverConfig from "@/services/config";
 //import  "@/assets/css/general.css";
 
 export default {

@@ -858,15 +858,9 @@ input:checked + .toggle > .slider {
 }
 
 .button-primary {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 4px;
   background: #5d5fef;
   border: 1px solid #5d5fef;
   border-radius: 8px;
-  /*margin-top: 24px;
-  margin-bottom: 4px;*/
 }
 
 .button-primary span {
@@ -1654,139 +1648,6 @@ input:checked + .toggle > .slider {
   margin-left: 0px;
 }
 
-/* inicio menu-button- ayuda */
-.main-menu-bar .menu-button-help {
-  color: #ffffff;
-  /*display: block;*/
-  border-radius: 4px;
-  margin-top: 8px;
-  margin-left: 5px;
-  margin-right: 5px;
-  width: 40px;
-  height: 40px;
-
-  display: flex;
-  align-items: center;
-  padding: 15px 5px;
-}
-
-.main-menu-bar .menu-button-help .icon {
-  font-size: 24px;
-  margin-left: 3px;
-  margin-right: auto;
-}
-
-.main-menu-bar .menu-button-help p {
-  font-size: 12px;
-  line-height: 16px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.main-menu-bar .menu-button-help:hover {
-  /* CTA/08 bg */
-
-  background: #4e6991;
-  /* Mid */
-
-  box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
-  border-radius: 4px;
-  margin-top: 8px;
-  margin-bottom: 2px;
-  width: 40px;
-  height: 40px;
-
-  display: flex;
-  align-items: center;
-}
-
-.main-menu-bar .menu-button-help .router-link-exact-active {
-  background: #4e6991;
-  /* Mid */
-
-  box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
-  border-radius: 4px;
-  width: 40px;
-  height: 40px;
-
-  display: flex;
-  align-items: center;
-  margin-top: 8px;
-  margin-bottom: 0px;
-}
-
-/* Fin menu button ayuda */
-
-/* inicio menu-button- ayuda */
-.main_open .menu-button-help {
-  color: #ffffff;
-  /*display: block;*/
-  border-radius: 4px;
-  margin-top: 8px;
-
-  width: 246px !important;
-  left: calc(50% - 246px / 2) !important;
-  height: 40px;
-
-  display: flex;
-  align-items: left !important;
-}
-
-.main_open .menu-button-help .icon {
-  font-size: 24px;
-  margin-left: 14px !important;
-  margin-right: 0px !important;
-}
-
-.main_open .menu-button-help p {
-  font-family: "Ubuntu";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 20px;
-  /* identical to box height, or 125% */
-
-  display: flex;
-  align-items: left !important;
-  text-align: left !important;
-
-  margin-right: none !important;
-
-  margin-left: 4px !important;
-}
-
-.main_open .menu-button-help:hover {
-  background: #4e6991;
-  /* Mid */
-
-  box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
-  border-radius: 4px;
-  margin-top: 8px;
-  margin-bottom: 2px;
-  width: 40px;
-  height: 40px;
-
-  display: flex;
-  align-items: center;
-}
-
-.main_open .menu-button-help .router-link-exact-active {
-  background: #4e6991;
-  /* Mid */
-
-  box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
-  border-radius: 4px;
-  width: 40px;
-  height: 40px;
-
-  display: flex;
-  align-items: center;
-  margin-top: 8px;
-  margin-bottom: 0px;
-}
-
-/* Fin menu button ayuda */
-
 /* botón primary*/
 
 .btn_optionlogin {
@@ -2119,46 +1980,6 @@ input:checked + .toggle > .slider {
   vertical-align: center;
 }
 
-input[type="checkbox"] {
-  display: none;
-}
-
-input[type="checkbox"] + label {
-  margin-left: 25px;
-}
-
-input[type="checkbox"] + label:before {
-  content: "";
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  border: 1px solid #7a7cff;
-  box-sizing: border-box;
-  border-radius: 2px;
-  text-align: center;
-  line-height: 14px;
-  margin: 0px 3px 0px 0px;
-  padding: 0px;
-  left: 28px;
-}
-
-input[type="checkbox"]:checked + label:before {
-  content: "\02713";
-
-  background: #5d5fef;
-  border-radius: 2px;
-  color: #fff;
-  margin-bottom: inherit;
-}
-
-input[type="checkbox"]:focus + label:before {
-  box-shadow: 0px 0px 3px 1px #ccc;
-}
-
-input[type="checkbox"]:hover + label:before {
-  box-shadow: 0px 0px 4px #5d5fef;
-}
-
 .table-th {
   height: 53px !important;
   vertical-align: middle !important;
@@ -2254,48 +2075,6 @@ input[type="checkbox"]:hover + label:before {
   align-items: center;
   justify-content: center;
   vertical-align: center;
-}
-
-input[type="checkbox"] {
-  display: none;
-}
-
-input[type="checkbox"] + label {
-  margin-left: 25px;
-}
-
-input[type="checkbox"] + label:before {
-  content: "";
-  display: inline-block;
-
-  width: 20px;
-  height: 20px;
-
-  border: 1px solid #7a7cff;
-  box-sizing: border-box;
-  border-radius: 2px;
-  text-align: center;
-  line-height: 14px;
-  margin: 0px 3px 0px 0px;
-  padding: 0px;
-  /*position:absolute;  */
-  left: 28px;
-}
-
-input[type="checkbox"]:checked + label:before {
-  content: "\02713";
-
-  background: #5d5fef;
-  border-radius: 2px;
-  color: #fff;
-}
-
-input[type="checkbox"]:focus + label:before {
-  box-shadow: 0px 0px 3px 1px #ccc;
-}
-
-input[type="checkbox"]:hover + label:before {
-  box-shadow: 0px 0px 4px #5d5fef;
 }
 
 .table-th {
@@ -2603,6 +2382,10 @@ li.page-item.pagination-prev-nav > a {
 .redondo-8 {
   border-radius: 8px !important;
 }
+.redondo-2 {
+  border-radius: 2px !important;
+}
+
 .xxl {
   height: 44px !important;
 }
@@ -2633,4 +2416,13 @@ li.page-item.pagination-prev-nav > a {
 
 .invalid-feedback {
   color: #ac0000;
+}
+
+.title-view {
+  font-family: "Ubuntu" !important;
+  font-weight: 700 !important;
+  font-size: 26px !important;
+  line-height: 36px !important;
+  letter-spacing: -0.02em !important;
+  color: #263238 !important;
 }

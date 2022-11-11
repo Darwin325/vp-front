@@ -93,6 +93,7 @@ export default {
   },
   watch: {
     cargoSeleccionado: function (event) {
+      this.position_sub_scenario.pro_position_id = event.id;
       this.position_sub_scenario.position = event;
     },
   },
