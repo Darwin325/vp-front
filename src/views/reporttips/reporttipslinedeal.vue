@@ -78,8 +78,13 @@
                   this.$route.params.zona != undefined
                 ">
                   <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable :columns="datatableDP.columns" :data="datatableDP.rows" :per-page="datatableDP.perPage"
-                      :page="datatableDP.page" class="table table-hover table-borderless">
+                    <datatable
+                      :columns="datatableDP.columns"
+                      :data="datatableDP.rows"
+                      :per-page="datatableDP.perPage"
+                      :page="datatableDP.page"
+                      class="table table-hover table-borderless"
+                    >
                       <template scope="{ row, columns }">
                         <tr :class="[row.selected ? 'selection-table' : '']" @click="selectRowFind(row)"
                           @dblclick="selectRow(row)">
@@ -827,7 +832,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+ 
   }
 
   .mycheck:checked {
@@ -1397,13 +1402,12 @@ export default {
   flex-grow: 1;
   margin: 16px 0px;
 }
-
-.buscar-empleado .form-control {
+/*.buscar-empleado .form-control {
   border: 0px !important;
   font-family: Ubuntu !important;
   font-style: normal !important;
   font-weight: normal !important;
   font-size: 16px !important;
   line-height: 28px !important;
-}
+}*/
 </style>
