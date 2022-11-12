@@ -42,11 +42,7 @@
     "vue-typeahead-bootstrap": "^2.12.0",
     "vuejs-datatable": "^2.0.0-alpha.7",
     "vuelidate": "^0.7.7",
-<<<<<<< HEAD
     "vueperslides": "^2.16.0",
-=======
-    "vueperslides": "^3.4.2",
->>>>>>> develop
     "vuex": "^3.6.2",
     "weekstart": "^1.1.0",
     "xlsx": "^0.16.9",
