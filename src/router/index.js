@@ -2,6 +2,12 @@ import Vue from 'vue'
 import VueRouter from 'vue-router'
 
 /**
+ * ExamplesCss
+ */
+ import ExamplesCss from '../views/ExamplesCss/ExamplesCss.vue'
+
+
+/**
  * Login
  */
 import HomeLogin from '../views/login/HomeLogin.vue'
@@ -155,6 +161,7 @@ import Test from '../views/test.vue'
    import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
    import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
    import generalSiesaReport from '../views/generalsiesareport/GeneralSiesaReport.vue'
+   import enableShiftReports from '../views/enableShiftReports/enableShiftReports.vue'
 
       /**
  * Health Tracker - Ausentismos
@@ -173,12 +180,29 @@ import Test from '../views/test.vue'
    import sve from '../views/SVE/sve.vue'
    import Diagnostic from '../views/SVE/diagnostic.vue'
 
+   /* Legal App */
+import DashboardLegal from '../views/Legal/Dashboard'
+import ProcessLegal from '../views/Legal/Process/view'
+import CreateProcessLegal from '../views/Legal/Process/create'
+import EditProcessLegal from '../views/Legal/Process/edit'
+import EvaluateProcessLegal from '../views/Legal/Process/evaluate'
+import HistoryProcessLegal from '../views/Legal/Process/history'
+import IndicatorsLegal from '../views/Legal/Indicators'
    
    
 
 Vue.use(VueRouter)
 
 const routes = [
+   /**
+   * ExamplesCss
+   */
+  {
+    path: '/ExamplesCss',
+    name: 'ExamplesCss',
+    component: ExamplesCss
+  },
+
   /**
    * Login
    */
@@ -236,9 +260,9 @@ const routes = [
    * Demands
    */
   {
-    path: '/solicitudes',
+    path: '/solicitudes/:type?',
     name: 'AllDemands',
-    component: AllDemands
+    component: AllDemands,
   },
   /**
    * Dashboard
@@ -425,7 +449,7 @@ const routes = [
    *
    *
    */
-  {
+/*  {
     path: '/homeProcesses',
     name: 'homeProcesses',
     component: HomeProcesses
@@ -444,12 +468,7 @@ const routes = [
     path: '/processDashboard',
     name: 'ProcessDashboard',
     component: ProcessDashboard
-  },
-  {
-    path: '/allProcess',
-    name: 'allProcess',
-    component: AllProcess
-  },
+  },*/
 
   /**
    * Test
@@ -511,7 +530,6 @@ const routes = [
     name: 'pointsale',
     component: tipspointsale
   },
-
   /**
   * Novedades de Nomina
   */
@@ -569,10 +587,17 @@ const routes = [
     component: generalSiesaReport
   },
 
-  
+  {
+    path: '/habilitar-reportes-de-turno',
+    name: 'enableShiftReports',
+    component: enableShiftReports
+  },
 
-  
-  
+
+
+
+
+
   /**
   * +++++++++++++++++++++ HEALTH TRACKER -- VP2 ---- +++++++++++++++++++++++++++
   */
@@ -632,6 +657,42 @@ const routes = [
     name: 'Diagnostic',
     component: Diagnostic
   },
+  /********************* LEGAL APP ****************************************/
+  {
+    path: '/legal',
+    name: 'Legal App',
+    component: DashboardLegal
+  },
+  {
+    path: '/legal/process',
+    name: 'Legal_process',
+    component: ProcessLegal
+  },
+  {
+    path: '/legal/process/create',
+    name: 'Legal_process_create',
+    component: CreateProcessLegal
+  },
+  {
+    path: '/legal/process/:id',
+    name: 'Legal_process_edit',
+    component: EditProcessLegal
+  },
+  {
+    path: '/legal/process/evaluate/:id',
+    name: 'Legal_process_evaluate',
+    component: EvaluateProcessLegal
+  },
+  {
+    path: '/legal/process/history/:id',
+    name: 'Legal_process_history',
+    component: HistoryProcessLegal
+  },
+  {
+    path: '/legal/indicators',
+    name: 'Legal_indicators',
+    component: IndicatorsLegal
+  }
 
 
 ]

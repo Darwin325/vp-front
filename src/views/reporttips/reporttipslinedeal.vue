@@ -5,12 +5,25 @@
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
-          <div id="loader"></div>
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
         </div>
         <div class="container">
           <div class="row">
             <div class="col-md-12">
-              <h2 class="mb-4 ml-4 text-uppercase">
+              <span class="titulo-pagina" v-if="this.$route.params.id == 1">Reportes PUB BBC</span>
+              <span class="titulo-pagina" v-if="this.$route.params.id == 3">Historial de reportes - Bodegas BBC</span>
+              <span class="titulo-pagina" v-if="this.$route.params.zona != null">
+                {{ " - Zona " + this.$route.params.zona }}</span>
+
+
+              <!--h2 class="mb-4 ml-4">
                 <b v-if="this.$route.params.id == 1">Reportes PUB BBC</b>
                 <b v-if="this.$route.params.id == 3"
                   >Historial de reportes - Bodegas BBC
@@ -18,7 +31,7 @@
                     {{ " - Zona " + this.$route.params.zona }}
                   </b>
                 </b>
-              </h2>
+              </h2-->
               <!--<h4>Selecciona la línea de negocio que quieres consultar</h4>-->
             </div>
             <div class="col-md-8 mb-4 mt-4">
@@ -26,144 +39,73 @@
                 <div v-if="this.$route.params.id == 3" class="col-md-6 mt-4">
                   <b-form-select v-model="selectedZone" :options="zones">
                     <template #first>
-                      <b-form-select-option :value="null"
-                        >- Por favor seleccione la zona -</b-form-select-option
-                      >
+                      <b-form-select-option :value="null">- Por favor seleccione la zona -</b-form-select-option>
                     </template>
                   </b-form-select>
                 </div>
-
-                <div class="col-md-6" v-if="this.$route.params.id != 3">
-                  <div class="input-group text-buscar mt-4 mb-4">
-                    <input
-                      type="search"
-                      placeholder="Buscar punto de venta"
-                      aria-label="Aún no has buscado ningún empleado"
-                      autocomplete="off"
-                      class="form-control"
-                      v-model="filter"
-                      @keydown="startTipyng()"
-                      @keyup="finishTipyng()"
-                    />
-                    <div class="input-group-prepend">
-                      <span class="icon icon-search1"></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-md-6 mt-4" v-if="this.$route.params.id == 3 || this.$route.params.id == 1">
-                  <vue-monthly-picker
-                    v-model="selectedMonth"
-                    dateFormat="MMMM  YYYY"
-                    :max="this.$moment()"
-                    :monthLabels="monthLabels"
-                    alignment="center"
-                    placeHolder="Búsqueda por mes"
-                  ></vue-monthly-picker>
-                </div>
-
-                <!-- Zona -->
-                <div
-                  class="col-md-12"
-                  v-if="
-                    this.$route.params.id == 3 &&
-                    this.$route.params.zona == undefined
-                  "
-                >
+                <div class="col-md-12" v-if="
+                  this.$route.params.id == 3 &&
+                  this.$route.params.zona == undefined
+                ">
                   <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatableZona.columns"
-                      :data="datatableZona.rows"
-                      :per-page="datatableZona.perPage"
-                      :page="datatableZona.page"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
+                    <datatable :columns="datatableZona.columns" :data="datatableZona.rows"
+                      :per-page="datatableZona.perPage" :page="datatableZona.page"
+                      class="table table-hover table-borderless rounded-circle">
                       <template scope="{ row, columns }">
-                        <tr
-                          :class="[row.selected ? 'selection-table' : '']"
-                          @click="selectRowFindZona(row)"
-                          @dblclick="selectRowZona(row)"
-                        >
+                        <tr :class="[row.selected ? 'selection-table' : '']" @click="selectRowFindZona(row)"
+                          @dblclick="selectRowZona(row)">
                           <template>
-                            <datatable-cell
-                              v-for="(column, j) in columns"
-                              :key="j"
-                              :column="column"
-                              :row="row"
-                              class="cell-border"
-                            >
+                            <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"
+                              class="cell-border">
                             </datatable-cell>
                           </template>
                         </tr>
                       </template>
                     </datatable>
-                    <div
-                      class="
+                    <div class="
                         col-12
                         cont-pagination
                         my-5
                         d-flex
                         justify-content-center
-                      "
-                    ></div>
+                      "></div>
                   </div>
                 </div>
 
                 <!-- Punto de venta -->
-                <div
-                  class="col-md-12"
-                  v-if="
-                    this.$route.params.id == 1 ||
-                    this.$route.params.zona != undefined
-                  "
-                >
+                <div class="col-md-12" v-if="
+                  this.$route.params.id == 1 ||
+                  this.$route.params.zona != undefined
+                ">
                   <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatableDP.columns"
-                      :data="datatableDP.rows"
-                      :per-page="datatableDP.perPage"
-                      :page="datatableDP.page"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
+                    <datatable :columns="datatableDP.columns" :data="datatableDP.rows" :per-page="datatableDP.perPage"
+                      :page="datatableDP.page" class="table table-hover table-borderless">
                       <template scope="{ row, columns }">
-                        <tr
-                          :class="[row.selected ? 'selection-table' : '']"
-                          @click="selectRowFind(row)"
-                          @dblclick="selectRow(row)"
-                        >
+                        <tr :class="[row.selected ? 'selection-table' : '']" @click="selectRowFind(row)"
+                          @dblclick="selectRow(row)">
                           <template>
-                            <datatable-cell
-                              v-for="(column, j) in columns"
-                              :key="j"
-                              :column="column"
-                              :row="row"
-                              class="cell-border"
-                            >
+                            <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"
+                              class="cell-border">
                             </datatable-cell>
                           </template>
                         </tr>
                       </template>
                     </datatable>
-                    <div
-                      class="
+                    <div class="
                         col-12
                         cont-pagination
                         my-5
                         d-flex
                         justify-content-center
-                      "
-                    >
-                      <Pagination
-                        :data="listpointsales.data"
-                        :limit="10"
-                        @pagination-change-page="getFilterDp"
-                      ></Pagination>
+                      ">
+                      <Pagination :data="listpointsales.data" :limit="10" @pagination-change-page="getFilterDp">
+                      </Pagination>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="col-4 mt-4">
+            <div class="col-4 mt-0">
               <ProfitsMonth />
             </div>
           </div>
@@ -251,8 +193,8 @@ export default {
                 row.close_value == undefined
                   ? 0
                   : row.close_value == null
-                  ? 0
-                  : row.close_value;
+                    ? 0
+                    : row.close_value;
               val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return " $ " + val;
@@ -285,8 +227,8 @@ export default {
                 row.point_sale_suma == undefined
                   ? 0
                   : row.point_sale_suma == null
-                  ? 0
-                  : row.point_sale_suma;
+                    ? 0
+                    : row.point_sale_suma;
               val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return " $ " + val;
@@ -303,7 +245,9 @@ export default {
       if (this.$route.params.id == 3 && this.$route.params.zona == undefined) {
         this.getFilterZones();
       } else {
-        this.$router.push({path: "/reporttipslinedeal/" + this.$route.params.id + "/" + a,});
+        this.$router.push({
+          path: "/reporttipslinedeal/" + this.$route.params.id + "/" + a,
+        });
         this.getFilterDp();
       }
     },
@@ -486,7 +430,7 @@ export default {
       let data = {
         data: {
           pro_point_sale_id: row.id,
-          monthYear: this.selectedMonth
+          monthYear: this.selectedMonth,
         },
         func: "getTipsPointSale",
       };
@@ -524,70 +468,65 @@ export default {
         nameTitle: row.name,
       };
       this.actSetComponentePropinas(configTips);
-      this.$router.push({ path: "/reporttipsdaily/" + row.id + "/" + this.$route.params.id});
+      this.$router.push({
+        path: "/reporttipsdaily/" + row.id + "/" + this.$route.params.id,
+      });
     },
 
     selectRowFindZona(row) {
-      // setear config component
-      let configTips = {
-        id: row.id,
-        name: "Punto de venta ",
-        title: "Ganancias del mes",
-        general: " ", // o fecha,
-        nameTitle: row.name,
-      };
-      this.selectedZone = this.$route.params.zona;
-      this.actSetComponentePropinas(configTips);
+      clearTimeout(this.runTime);
+      this.runTime = setTimeout(() => {
+        // setear config component
+        let configTips = {
+          id: row.id,
+          name: "Punto de venta ",
+          title: "Ganancias del mes",
+          general: " ", // o fecha,
+          nameTitle: row.name,
+        };
+        this.selectedZone = this.$route.params.zona;
+        this.actSetComponentePropinas(configTips);
 
-      // Obtener propinas por punto de venta
-      let data = {
-        data: {
-          pro_line_deal_id: this.$route.params.id,
-          pro_zone_id: row.id,
-        },
-        func: "getTipsZone",
-      };
-      this.actGetPropinasGeneral(data)
-        .then(() => {
-          // Dibujar contenido
-        })
-        .catch((response) => {
-          if (
-            this.demands.data.error != undefined &&
-            this.demands.data.error.trace.function == "unauthenticated"
-          ) {
-            this.setUser("");
-            localStorage.setItem("token", "");
-            this.showModal(
-              "Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar",
-              1
-            );
-          } else {
-            this.error.flag = true;
-            this.error.class = "is-invalid";
-            this.error.message =
-              "No se pudo conectar al servicio: error: " + response;
-          }
-        });
+        // Obtener propinas por punto de venta
+        let data = {
+          data: {
+            pro_line_deal_id: this.$route.params.id,
+            pro_zone_id: row.id,
+          },
+          func: "getTipsZone",
+        };
+        this.actGetPropinasGeneral(data)
+          .then(() => {
+            // Dibujar contenido
+          })
+          .catch((response) => {
+            if (
+              this.demands.data.error != undefined &&
+              this.demands.data.error.trace.function == "unauthenticated"
+            ) {
+              this.setUser("");
+              localStorage.setItem("token", "");
+              this.showModal(
+                "Su sesión ha terminado o ha iniciado sesión en otro dispositivo, por favor vuelva a ingresar",
+                1
+              );
+            } else {
+              this.error.flag = true;
+              this.error.class = "is-invalid";
+              this.error.message =
+                "No se pudo conectar al servicio: error: " + response;
+            }
+          });
+      }, 200);
     },
 
     selectRowZona(row) {
-      console.log("selectRowZona");
-      // setear config component
-      let configTips = {
-        id: row.id,
-        name: "linea de negocio " + row.name,
-        title: "Ganancias del mes",
-        general: " - General", // o fecha,
-        nameTitle: row.name,
-      };
-      this.actSetComponentePropinas(configTips);
-      this.selectedZone = this.$route.params.zona;
-      this.actualizarZona();
+      clearTimeout(this.runTime);
+      console.log(row, this.pro_line_deal_id);
+      this.selectedZone = row.id;
       this.$router.push({
-        path: "/reporttipslinedeal/" + this.$route.params.id + "/" + row.id,
+        path: "/reporttipslinedeal/" + this.pro_line_deal_id + "/" + row.id,
       });
-      this.selectedZone = this.$route.params.zona;
     },
 
     actualizarZona() {
@@ -723,6 +662,7 @@ export default {
 
 <style lang="scss">
 @import url("https://fonts.googleapis.com/css2?family=Open+Sans&display=swap");
+
 .page-tips-pint-sale {
   .table tbody tr td {
     font-size: 10px;
@@ -734,13 +674,16 @@ export default {
     font-weight: bold;
     color: #1c3a4e;
   }
+
   .cont-request-text {
     .cont-title {
       color: #1c3a4e;
+
       .title-1 {
         font-size: 40px;
         font-weight: bold;
       }
+
       .title-2 {
         font-weight: bold;
         font-size: 25px;
@@ -752,6 +695,7 @@ export default {
         }
       }
     }
+
     .form-request {
       .button1 {
         font-family: "Open Sans";
@@ -766,6 +710,7 @@ export default {
         padding-right: 5%;
         outline: none;
         border: none;
+
         &:hover {
           background: darken(#cddce6, 5);
           border: none;
@@ -784,6 +729,7 @@ export default {
         text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
+
         &:hover {
           background: darken(#7a7c7e, 5);
         }
@@ -806,6 +752,7 @@ export default {
       }
     }
   }
+
   .p1 {
     font-family: "Open Sans";
     font-style: normal;
@@ -814,6 +761,7 @@ export default {
     line-height: 16px;
     color: #454545;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -823,6 +771,7 @@ export default {
     //color: #979494;
     text-align: center !important;
   }
+
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -831,6 +780,7 @@ export default {
     line-height: 16px;
     color: #999797;
   }
+
   .center {
     display: flex;
     align-items: center;
@@ -845,12 +795,14 @@ export default {
     text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
+
     &:hover {
       background: darken(#99a6af, 5);
     }
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
 
@@ -867,6 +819,7 @@ export default {
     top: 100%;
     float: right;
   }
+
   .mycheck {
     width: 1.3em;
     height: 1.3em;
@@ -874,7 +827,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+    //-webkit-appearance: none;
   }
 
   .mycheck:checked {
@@ -921,15 +874,15 @@ export default {
     transition: 0.4s;
   }
 
-  input:checked + .slider {
+  input:checked+.slider {
     background-color: #779b49;
   }
 
-  input:focus + .slider {
+  input:focus+.slider {
     box-shadow: 0 0 1px #779b49;
   }
 
-  input:checked + .slider:before {
+  input:checked+.slider:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
@@ -987,10 +940,12 @@ export default {
     background-color: #fff;
     opacity: 0.9;
   }
+
   @-webkit-keyframes spin {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -1000,6 +955,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -1019,6 +975,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -1030,6 +987,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -1057,6 +1015,7 @@ export default {
       font-size: 11px;
       color: #454545;
     }
+
     .cont-input {
       background: #1c3a4e;
       border-radius: 4px;
@@ -1073,10 +1032,12 @@ export default {
         font-size: 12px;
         color: #bbbbbb;
         border: 0 none;
+
         &:focus {
           outline: none;
         }
       }
+
       button {
         background: transparent;
         border: 0 none;
@@ -1088,12 +1049,14 @@ export default {
       }
     }
   }
+
   a:hover,
   a:focus,
   a:active {
     text-decoration: none;
     color: inherit;
   }
+
   .button1 {
     font-family: "Open Sans";
     background: #e9ecee;
@@ -1107,11 +1070,13 @@ export default {
     padding-right: 5%;
     outline: none;
     border: none;
+
     &:hover {
       background: darken(#cddce6, 5);
       border: none;
     }
   }
+
   .div1 {
     border: 0px solid black;
     margin-top: 0px;
@@ -1119,6 +1084,7 @@ export default {
     margin-right: 40px;
     margin-left: 40px;
   }
+
   .tabla1 {
     border-radius: 5px;
     border: 3px solid #e9ecee;
@@ -1130,6 +1096,7 @@ export default {
     padding-left: 5%;
     align-self: left;
   }
+
   .td1 {
     color: #1c3a4e;
     font-family: "Open Sans";
@@ -1140,6 +1107,7 @@ export default {
     padding-right: 3%;
     text-align: left;
   }
+
   .td2 {
     background: #e9ecee;
     color: #1c3a4e;
@@ -1152,6 +1120,7 @@ export default {
     padding-left: 4%;
     padding-right: 4%;
   }
+
   .td3 {
     background: #ffffff;
     color: #1c3a4e;
@@ -1165,6 +1134,7 @@ export default {
     padding-left: 4%;
     padding-right: 4%;
   }
+
   .td4 {
     background: #1c3a4e;
     color: #ffffff;
@@ -1177,6 +1147,7 @@ export default {
     width: 100px;
     text-align: left;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -1186,21 +1157,25 @@ export default {
     //color: #454545;
     text-align: left !important;
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
+
   .centerImg1 {
     width: 16px;
     height: 16px;
     top: 100%;
     float: right;
   }
+
   .leftImg1 {
     width: 16px;
     height: 16px;
     vertical-align: middle;
   }
+
   /* Center the loader */
   #loader {
     position: absolute;
@@ -1223,6 +1198,7 @@ export default {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -1232,6 +1208,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -1251,6 +1228,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -1262,6 +1240,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -1272,11 +1251,13 @@ export default {
     display: none;
     text-align: center;
   }
+
   .mycheck {
     vertical-align: middle;
     position: relative;
     bottom: 1px;
   }
+
   @media only screen and (max-width: 600px) {
     .td2 {
       width: 33%;
@@ -1299,7 +1280,7 @@ export default {
     border-radius: 8px !important;
   }
 
-  thead > tr {
+  thead>tr {
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
@@ -1321,7 +1302,7 @@ export default {
     color: #000000;
   }
 
-  tbody > tr {
+  tbody>tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -1332,7 +1313,7 @@ export default {
     color: #454545;
   }
 
-  table > input {
+  table>input {
     border: 1px solid #aaaaaa;
     box-sizing: border-box;
     border-radius: 2px;
@@ -1345,17 +1326,7 @@ export default {
     border-radius: 8px;
   }
 
-  .titulo-pagina {
-    /* Subtítulos */
-    font-family: Poppins;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 30px;
-    /* identical to box height */
-    /* Primary / 1 */
-    color: #1c3a4e;
-  }
+
 
   .text-buscar {
     background: #ffffff;
@@ -1381,6 +1352,7 @@ export default {
       justify-content: center;
       vertical-align: center;
     }
+
     input {
       height: 25px;
       border: 0px;
@@ -1395,5 +1367,43 @@ export default {
       color: #aaaaaa;
     }
   }
+}
+
+.buscar-empleado {
+  /* Auto layout */
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 12px;
+
+  position: relative;
+  //width: 220px !important;
+  height: 44px;
+  //left: 30px;
+  top: calc(50% - 44px / 2);
+  margin-bottom: 24px;
+
+  background: #ffffff;
+  /* content/03 */
+
+  border: 1px solid #b0bec5;
+  border-radius: 8px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+  margin: 16px 0px;
+}
+
+.buscar-empleado .form-control {
+  border: 0px !important;
+  font-family: Ubuntu !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-size: 16px !important;
+  line-height: 28px !important;
 }
 </style>

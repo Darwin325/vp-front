@@ -69,4 +69,5 @@ export default {
     background: #EDF9F0;
     border-radius: 20px;
 }
+
 </style>

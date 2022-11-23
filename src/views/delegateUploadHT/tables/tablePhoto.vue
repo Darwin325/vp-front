@@ -1,90 +1,230 @@
 <template>
   <div id="tablePhoto">
-      <h4 class="mt-5 col-12">Progreso de perfiles actualizados</h4>
-      <div class="d-flex align-items-center my-3">
-      <div class="col-6">
-          <b-progress :value="progressBarPhotos.employees_with_photo" :max="progressBarPhotos.total" class="mt-3"></b-progress>
-      </div>
-      <p class="col-4 m-0 font-italic .text-black-50">{{progressBarPhotos.percentage}}% Cargados</p>
-      </div>
-      <!------------------ Filtro -->
-                <div class="col-12 m-0 p-0 d-flex justify-content-between">
-                    <h4 class="mt-5">Resumen</h4>
-                    <b-button v-b-toggle.filtroPhotos class="buttonColapse d-flex align-items-center float-right">
-                        <div class="textButtonColapse m-3 d-flex align-items-center justify-content-between">
-                            <p class="m-0 pr-2">Filtro</p>
-                            <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
-                        </div>
-                    </b-button>
+    <b-row
+        class="col-8"
+        style="border: 1px solid #ECEFF1; border-radius: 8px;">
+        <b-col 
+            cols="12"
+            class="mt-4">
+            <h4 
+                class="col-12 text-formatting-v2"
+                style="font-size: 24px;">
+                <strong>
+                    Progreso de perfiles actualizados
+                </strong>
+            </h4>
+        </b-col>
+        <b-col 
+            cols="12" 
+            class="d-flex align-items-center mb-4">
+                <div class="col-9">
+                    <b-progress
+                        :value="progressBarPhotos.employees_with_photo" 
+                        :max="progressBarPhotos.total">
+                    </b-progress>
                 </div>
-                <b-collapse id="filtroPhotos" class="col-12 mt-4 py-5 filter">
-                    <div class=" d-flex flex-wrap">
-                        <div class="col-xl-5 col-sm-10 my-3">
-                            <h3>Busqueda:</h3>
-                            <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text" class="form-control my-3 input-vp2" placeholder="Busqueda por Nombre o punto de venta">
-                        </div>
-                        <div class="col-xl-5 col-sm-10">
-                            <h3>Estado de novedad:</h3>
-                            <div class="d-flex flex-wrap">
-                                <div class="m-3 d-flex align-items-center">
-                                    <input v-model="filterSelected" type="radio" v-on:change="filterStatus()" id="approved" name="approved" value="approved">
+                <div>
+                    <p class="col text-formatting-v2 ">
+                        <strong>
+                            {{progressBarPhotos.percentage}}% cargado
+                        </strong> 
+                    </p>
+                </div>
+        </b-col>
+    </b-row>
+
+    <template  v-if="loading3">
+        <loader-version2 />
+    </template>
+
+    <template v-else>
+        <b-row 
+            class="pt-5" 
+            style="margin-left: -30px;">
+
+            <b-col cols="12"  class="mb-3">
+                <button v-b-toggle.filtroPhotos class="button-v2 outline-primary border-round d-flex float-left">
+                    <div class="m-1 d-flex align-items-center">
+                        <p class="m-0 pr-2">Filtro</p>
+                        <img class="centerImg1 arrow" src="@/assets/images/icons/ht_icon_stack.svg" width="15px">
+                    </div>
+                </button>
+            </b-col>
+            <!-- Carta de busqueda -->
+            <b-col cols="12" class="mb-3">
+                <b-collapse 
+                    id="filtroPhotos" 
+                    class="col-12 mt-4 py-5 filter card-v2 with-border">
+                    <b-container>
+                        <b-row>
+                            <b-col class="8">
+                                <b-col>
+                                    <h3 class="text-formatting-v2" style="font-weight: 700; font-size: 18px; line-height: 24px;">
+                                        <strong>Buscar</strong> 
+                                    </h3>
+                                    <hr>
+                                </b-col>
+                                <b-col>
+                                    <div 
+                                        class="left-and-right-inner-addon" 
+                                        style="top: -10px;">
+                                        <img
+                                            class="right"
+                                            :src="require('@/assets/images/icons/ht_icon_store_3_line.svg')">
+                                        <input 
+                                            v-model="filter" 
+                                            @keydown="startTipyng()" 
+                                            @keyup="finishTipyng()" 
+                                            type="text" 
+                                            class="col-12 my-3 input-v2 input-v2-by-search with-image-left" 
+                                            placeholder="Busqueda por nombre o ID">
+                                    </div>                                   
+                                </b-col>
+                                <b-col>
+                                    <button 
+                                        class="button-v2 danger border-round mt-2 mb-4" 
+                                        @click.prevent="filter = '',  filterSelected = null, filterStatus()">
+                                        <strong class="text-formatting-v2">
+                                            Quitar todos los filtros
+                                        </strong> 
+                                    </button>
+                                </b-col>
+                            </b-col>
+                            <b-col class="4">
+                                <b-col>
+                                    <h3 class="text-formatting-v2" style="font-weight: 700; font-size: 18px; line-height: 24px;">
+                                        <strong>Estado</strong> 
+                                    </h3>
+                                    <hr>
+                                </b-col>
+                                <b-col class="ml-4 mt-4">
+                                    <input 
+                                        v-model="filterSelected" 
+                                        type="radio" 
+                                        v-on:change="filterStatus()" 
+                                        id="approved" 
+                                        name="approved" 
+                                        value="approved"
+                                        class="mr-2">
                                     <label for="approved"> 
-                                        <span class="status mt-4 p-3" style="background-color:#EDF9F0">
-                                            <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Cargado
+                                        <span 
+                                            class="status mt-4 p-1 text-formatting-v2" 
+                                            style="background-color:#EDF9F0; color: #00761A; border-radius: 8px;">
+                                            <img 
+                                                class="centerImg1 mr-2"  
+                                                src="@/assets/images/icons/check.svg" 
+                                                width="20px">Cargado
                                         </span>    
                                     </label>
-                                </div>
-                                <div class="m-3 d-flex align-items-center">
-                                    <input v-model="filterSelected" type="radio" v-on:change="filterStatus()" id="pending" name="pending" value="pending">
+                                </b-col>
+                                <b-col class="ml-4 mt-2">
+                                    <input 
+                                        v-model="filterSelected" 
+                                        type="radio" 
+                                        v-on:change="filterStatus()" 
+                                        id="pending" 
+                                        name="pending" 
+                                        value="pending"
+                                        class="mr-2 ">
                                     <label for="pending"> 
-                                        <span class="status mt-4 p-3" style="background-color:#FFF4EC">
-                                            <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
+                                        <span 
+                                            class="status mt-4 p-1 text-formatting-v2" 
+                                            style="background-color:#FFF4EC; color: #E66401; border-radius: 8px;">
+                                            <img 
+                                                class="centerImg1 mr-2"
+                                                src="@/assets/images/icons/orange-clock.svg" 
+                                                width="20px">Pendiente
                                         </span>   
                                     </label>
-                                </div>
-                                <div class="m-3 d-flex align-items-center">
-                                    <input v-model="filterSelected" type="radio" v-on:change="filterStatus()" id="pending" name="pending" value=""> <p class="m-0">Todos</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                                </b-col>
+                                <b-col class="ml-4 mt-2">
+                                    <input 
+                                        v-model="filterSelected" 
+                                        type="radio" 
+                                        v-on:change="filterStatus()" 
+                                        id="all" 
+                                        name="all"
+                                        value=""
+                                        class="mr-2"> 
+                                        <span class="status mt-4 p-1 text-formatting-v2">
+                                            Todos
+                                        </span>
+                                </b-col>
+                            </b-col> 
+                        </b-row>
+                    </b-container>
                 </b-collapse>
-
-      <div class="mt-5" v-if="loading3" id="loader"></div>
-      <div v-else>
-                        <div class="mt-3 table-responsive tableAbs  check-status">
-                            <b-table
-                            :items="dataTable.rows"
-                            class="col-12 mt-2"
-                            >
-                            <template #cell(Nombre)="row">
-                                    {{row.item.Nombre.name}}<br>
-                                    <b>c.c. {{row.item.Nombre.cc}}</b>
-                            </template>
-                            <template #cell(Foto)="row" >
-                                    <span class="status" :style="'background-color:' + row.item.Foto.color">
-                                        <img class="centerImg1 mr-1"  :src="require('@/assets/images/icons/' + row.item.Foto.icon)" width="20px">
-                                        {{row.item.Foto.text}}
+            </b-col>
+            <!-- end -->
+            <!-- Tabla -->
+            <b-col 
+                cols="12" 
+                class="table-responsive datatable no-box-shadow table-with-borders-and-box-shadow">
+                <b-table 
+                    id="b-table"
+                    :fields="fields"
+                    :items="dataTable.rows"
+                    head-variant="light">
+                        <template #cell(name)="row">
+                            <td class="pl-2">
+                                {{row.item.name.name}}<br>
+                                <span class="status p-1 d-flex">
+                                    <img 
+                                        class="centerImg1"
+                                        :src="require('@/assets/images/icons/ht_icon_user.svg')" 
+                                        width="20px">
+                                    <strong>
+                                        {{ row.item.name.cc }}
+                                    </strong> 
+                                </span>
+                            </td>
+                        </template>
+                        <template #cell(state)="row" >
+                                <span 
+                                    class="status" 
+                                    :style="`background-color: ${row.item.state.color}; color: ${row.item.state.text  === 'Cargada' ?  '#00761A':'#E66401'}; border-radius: 8px;`">
+                                    <img 
+                                        class="centerImg1 mr-1"
+                                        :src="require('@/assets/images/icons/' + row.item.state.icon)" 
+                                        width="20px">
+                                    {{row.item.state.text}}
+                                </span>
+                        </template>
+                        <template #cell(view)="row">
+                            <div v-if="row.item.state.img">
+                                    <span 
+                                        :id="row.item.name.cc" 
+                                        style="font-size:10px;" 
+                                        class="pointer">
+                                        <img 
+                                            class="centerImg1 mr-1" 
+                                            :src="require('@/assets/images/icons/eye-line.png')" 
+                                            width="20px"/> 
                                     </span>
-                            </template>
-                            <template #cell(Ver)="row">
-                                <div v-if="row.item.Foto.img">
-                                        <span :id="row.item.Nombre.cc" style="font-size:10px;" class="icon icon-eye text-info"></span>
-                                        <b-popover
-                                        :target="row.item.Nombre.cc"
-                                        triggers="hover focus"
-                                        >
-                                            <img :src="serverPath + '/' + row.item.Foto.link" width="80px" height="80px">
-                                        </b-popover>
-                                </div>
-                                <p v-else>--</p>
-                            </template>
-                            </b-table>
-                            <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                                <Pagination :data="tablePhoto" :limit="10" @pagination-change-page="loadRowsPhotoPag"></Pagination>
+                                    <b-popover
+                                        :target="row.item.name.cc"
+                                        triggers="hover focus">
+                                        <img 
+                                            :src="serverPath + '/' + row.item.state.link" 
+                                            width="80px" 
+                                            height="80px">
+                                    </b-popover>
                             </div>
-                        </div>
-        </div>
+                            <p v-else>--</p>
+                        </template>
+                </b-table>
+                <b-col 
+                    cols="12" 
+                    class="pagination-v2 my-5 d-flex justify-content-center">
+                    <Pagination 
+                        :data="tablePhoto" 
+                        :limit="10" 
+                        @pagination-change-page="loadRowsPhotoPag" />
+                </b-col>
+            </b-col>
+            <!-- end -->
+        </b-row>
+    </template>
   </div>
 </template>
 
@@ -114,7 +254,36 @@ export default {
         "tablePhoto",
         "progressBarPhotos"
       ]),
-     },
+      fields () {
+        return [
+            {
+                label: 'Nombre / C.C',
+                key: 'name',
+                sortable: true
+            },
+            {
+                label: 'Cargo',
+                key: 'position',
+                sortable: true
+            },
+            {
+                label: 'Área',
+                key: 'area',
+                sortable: true
+            },
+            {
+                label: 'Fotografía',
+                key: 'state',
+                sortable: true
+            },
+            {
+                label: '',
+                key: 'view',
+                sortable: false
+            },
+        ]
+      }
+    },
     beforeMount(){    
         let data = {
             page: ''
@@ -146,9 +315,9 @@ export default {
             } 
             this.loadRowsPhoto(data)
         },
-        loadRowsPhoto(data){
+        async loadRowsPhoto(data){
             this.photo = true
-            this.actCheckEmployeesWithPhoto(data).then(() =>{
+            await this.actCheckEmployeesWithPhoto(data).then(() =>{
                 this.dataTable.rows = []
                 
                 this.tablePhoto.data.forEach(x => {
@@ -164,7 +333,7 @@ export default {
                         status = {
                             color:'#EDF9F0',
                             icon: 'check.svg',
-                            text: 'Cargado',
+                            text: 'Cargada',
                             img: true,
                             link: x.image
                         }
@@ -174,14 +343,16 @@ export default {
                         cc: x.cc
                     }
                     this.dataTable.rows.push({
-                            Nombre:employee,
-                            Cargo:x.charge,
-                            Area:x.area,
-                            Foto:status,
-                            Ver:(status.img?status.link:'')
+                        name: employee,
+                        position: x.charge,
+                        area: x.area,
+                        state: status,
+                        view: (status.img ? status.link:'')
                     })
                 })
             })
+            
+            this.forgetTableStyleById()
         },
         loadRowsPhotoPag(page = 1){
             let data = {
@@ -199,14 +370,36 @@ export default {
 #tablePhoto{
     .filter{
         border: solid rgb(207, 207, 207) 1px;
-        border-radius: 10px;
-        background-image: url("../../../assets/images/icons/vector-seacrh-filter.svg");
+        border-radius: 12px;
         background-repeat: no-repeat;
+        background: #FFFFFF;
         background-position: right bottom;
         background-size: 15%;
         h3{
             font-weight: 600;
-            color:#1C6776;
+            color:var(--main-primary-color);
+        }
+    }
+    .progress {
+        height: 2rem;
+        border: 1px solid #ECEFF1;
+        border-radius: 8px;
+    }
+    .progress-bar {
+        background: linear-gradient(270deg, #0C9E42 -0.16%, #7DFFA9 100%);
+    }
+    .datatable table thead tr th {
+        width: 0;
+    }
+
+    .left-and-right-inner-addon {
+        position: relative;
+
+        img.right {
+            position: absolute;
+            right: 0px;
+            padding: 30px 6px;
+            pointer-events: none;
         }
     }
 }

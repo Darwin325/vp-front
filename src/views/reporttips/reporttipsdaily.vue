@@ -1,16 +1,35 @@
-,<template>
+<template>
   <div id="page-tips-pint-sale" class="d-flex">
     <MainBarMenuV2 />
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="page-tips-pint-sale py-3">
         <div class="content-loader" v-if="loading">
-          <div id="loader"></div>
+          <!--div id="loader"></div-->
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
         </div>
         <div class="container">
           <div class="row">
-            <div class="col-md-12">
-              <h2 class="mb-4 ml-4 text-uppercase">
+            <div class="col-12 d-flex" style="
+    align-items: baseline;">
+              <span class="titulo-pagina"> Historial de reportes {{ tipsConfig.nameTitle }} &nbsp; </span>
+              <span class="subtitulo-pagina" v-if="propinasGeneral.lineDeal != undefined">
+                - {{ propinasGeneral.lineDeal.name }}
+              </span>
+              <span class="subtitulo-pagina" v-if="propinasGeneral.pointSale != undefined">
+                / {{ propinasGeneral.pointSale.name }}
+              </span>
+
+
+
+              <!--h2 class="mb-4 ml-4 ">
                 <b>
                   Historial de reportes - {{ tipsConfig.nameTitle }}
                   <strong v-if="propinasGeneral.lineDeal != undefined">
@@ -20,78 +39,52 @@
                     / {{ propinasGeneral.pointSale.name }}
                   </strong>
                 </b>
-              </h2>
+              </h2-->
             </div>
-            <div class="col-md-8 mb-4 mt-4">
+            <div class="col-md-8 mb-4 pl-4">
               <div class="row">
-                <div class="col-md-6">
-                  <b-form-select
-                    v-model="pdvSelected"
-                    :options="selectPointSales"
-                  >
+                <div class="col-sd-6 buscar-empleado m-4">
+                  <b-form-select v-model="pdvSelected" :options="selectPointSales">
                     <template #first>
-                      <b-form-select-option :value="null"
-                        >- Por favor seleccione el punto de venta
-                        -</b-form-select-option
-                      >
+                      <b-form-select-option :value="null" class="form-control body_regular">- Por favor seleccione el
+                        punto de venta
+                        -</b-form-select-option>
                     </template>
                   </b-form-select>
                 </div>
-                <div class="col-md-6">
-                  <vue-monthly-picker
-                    v-model="selectedMonth"
-                    :max="this.$moment()"
-                    :monthLabels="monthLabels"
-                    alignment="center"
-                  ></vue-monthly-picker>
+                <div class="col-sd-6 buscar-empleado m-4">
+                  <vue-monthly-picker v-model="selectedMonth" :max="this.$moment()" :monthLabels="monthLabels"
+                    alignment="center" style="border: 0px" class="form-control body_regular"></vue-monthly-picker>
                 </div>
                 <div class="col-md-12">
-                  <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatableDP.columns"
-                      :data="datatableDP.rows"
-                      :per-page="datatableDP.perPage"
-                      :page="datatableDP.page"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
+                  <div class="ml-0 mt-2 mb-1 mr-1">
+                    <datatable :columns="datatableDP.columns" :data="datatableDP.rows" :per-page="datatableDP.perPage"
+                      :page="datatableDP.page" class="table table-hover table-borderless rounded-circle">
                       <template scope="{ row, columns }">
-                        <tr
-                          :class="[row.selected ? 'selection-table' : '']"
-                          @click="selectRowFind(row)"
-                          @dblclick="selectRow(row)"
-                        >
+                        <tr :class="[row.selected ? 'selection-table' : '']" @click="selectRowFind(row)"
+                          @dblclick="selectRow(row)">
                           <template>
-                            <datatable-cell
-                              v-for="(column, j) in columns"
-                              :key="j"
-                              :column="column"
-                              :row="row"
-                              class="cell-border"
-                            ></datatable-cell>
+                            <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"
+                              class="cell-border"></datatable-cell>
                           </template>
                         </tr>
                       </template>
                     </datatable>
-                    <div
-                      class="
+                    <div class="
                         col-12
                         cont-pagination
                         my-5
                         d-flex
                         justify-content-center
-                      "
-                    >
-                      <Pagination
-                        :data="listtipsdaily.data"
-                        :limit="10"
-                        @pagination-change-page="getFilterDp"
-                      ></Pagination>
+                      ">
+                      <Pagination :data="listtipsdaily.data" :limit="10" @pagination-change-page="getFilterDp">
+                      </Pagination>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <div class="col-4 mt-4">
+            <div class="col-4 mt-0">
               <ProfitsMonth />
             </div>
           </div>
@@ -125,7 +118,7 @@ export default {
     return {
       pdvs: null,
       pdvSelected: this.$route.params.id,
-      lineDealSelected: this.$route.params.linedeal,      
+      lineDealSelected: this.$route.params.linedeal,
       selectedMonth: "",
       monthLabels: [
         "Ene",
@@ -176,7 +169,7 @@ export default {
       datatableDP: {
         total: 18,
         filter: "",
-        perPage: 9,
+        perPage: 10,
         last_page: 2,
         page: 1,
         columns: [
@@ -232,16 +225,10 @@ export default {
 
     selectedMonth: function () {
       this.getFilterDp();
-    },
-
-    pdvSelected: function (a) {
-      if (a != this.pdvSelected) {
-        this.$router.push({ path: "/reporttipsdaily/" + a });
-      }
 
       // setear config component
       let configTips = {
-        id: a,
+        id: this.pdvSelected,
         name: "Punto de venta ",
         title: "Ganancias del mes",
         general: " ", // o fecha,
@@ -252,26 +239,46 @@ export default {
       // Obtener propinas por punto de venta
       let data = {
         data: {
-          pro_point_sale_id: a,
+          pro_point_sale_id: this.pdvSelected,
+          monthYear: this.selectedMonth
+            ? this.selectedMonth.format("YYYY-MM-DD")
+            : null,
         },
         func: "getTipsPointSale",
       };
       this.actGetPropinasGeneral(data);
-      // Obtener listado datatable
-      let datalist = {
-        data: {
-          pro_zone_id:
-            this.$route.params.zona == undefined
-              ? this.selected
-              : this.$route.params.zona,
-          page: this.datatableDP.page,
-        },
-        pro_point_sale_id: this.pro_line_deal_id,
-      };
-      this.actGetPuntosVentaDaily(datalist).then(() => {
-        this.datatableDP.rows = this.listpointsales.data.data;
-      });
+    },
+
+    pdvSelected: function (a) {
+      if (a != this.$route.params.id) {
+        this.$router.push({
+          path: "/reporttipsdaily/" + a + "/" + this.$route.params.linedeal,
+        });
+      }
+
       this.getFilterDp();
+
+      // setear config component
+      let configTips = {
+        id: this.pdvSelected,
+        name: "Punto de venta ",
+        title: "Ganancias del mes",
+        general: " ", // o fecha,
+        nameTitle: null,
+      };
+      this.actSetComponentePropinas(configTips);
+
+      // Obtener propinas por punto de venta
+      let data = {
+        data: {
+          pro_point_sale_id: this.pdvSelected,
+          monthYear: this.selectedMonth
+            ? this.selectedMonth.format("YYYY-MM-DD")
+            : null,
+        },
+        func: "getTipsPointSale",
+      };
+      this.actGetPropinasGeneral(data);
     },
   },
 
@@ -334,6 +341,9 @@ export default {
     let data = {
       data: {
         pro_point_sale_id: this.id,
+        monthYear: this.selectedMonth
+          ? this.selectedMonth.format("YYYY-MM-DD")
+          : null,
       },
       func: "getTipsPointSale",
     };
@@ -404,7 +414,7 @@ export default {
         let configTips = {
           id: row.id,
           name: " Linea de negocio ",
-          title: "Ganancias del mes",
+          title: "Ganancias del día",
           general: " ", // o fecha
         };
         this.actSetComponentePropinas(configTips);
@@ -508,7 +518,7 @@ export default {
 </script>
 
 <style lang="scss">
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans&display=swap");
+//@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .page-tips-pint-sale {
   .table tbody tr td {
     font-size: 10px;
@@ -520,13 +530,16 @@ export default {
     font-weight: bold;
     color: #1c3a4e;
   }
+
   .cont-request-text {
     .cont-title {
       color: #1c3a4e;
+
       .title-1 {
         font-size: 40px;
         font-weight: bold;
       }
+
       .title-2 {
         font-weight: bold;
         font-size: 25px;
@@ -538,6 +551,7 @@ export default {
         }
       }
     }
+
     .form-request {
       .button1 {
         font-family: "Open Sans";
@@ -552,6 +566,7 @@ export default {
         padding-right: 5%;
         outline: none;
         border: none;
+
         &:hover {
           background: darken(#cddce6, 5);
           border: none;
@@ -570,6 +585,7 @@ export default {
         text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
+
         &:hover {
           background: darken(#7a7c7e, 5);
         }
@@ -592,6 +608,7 @@ export default {
       }
     }
   }
+
   .p1 {
     font-family: "Open Sans";
     font-style: normal;
@@ -600,6 +617,7 @@ export default {
     line-height: 16px;
     color: #454545;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -609,6 +627,7 @@ export default {
     //color: #979494;
     text-align: center !important;
   }
+
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -617,6 +636,7 @@ export default {
     line-height: 16px;
     color: #999797;
   }
+
   .center {
     display: flex;
     align-items: center;
@@ -631,12 +651,14 @@ export default {
     text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
+
     &:hover {
       background: darken(#99a6af, 5);
     }
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
 
@@ -653,6 +675,7 @@ export default {
     top: 100%;
     float: right;
   }
+
   .mycheck {
     width: 1.3em;
     height: 1.3em;
@@ -660,7 +683,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+    //-webkit-appearance: none;
   }
 
   .mycheck:checked {
@@ -707,15 +730,15 @@ export default {
     transition: 0.4s;
   }
 
-  input:checked + .slider {
+  input:checked+.slider {
     background-color: #779b49;
   }
 
-  input:focus + .slider {
+  input:focus+.slider {
     box-shadow: 0 0 1px #779b49;
   }
 
-  input:checked + .slider:before {
+  input:checked+.slider:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
@@ -773,10 +796,12 @@ export default {
     background-color: #fff;
     opacity: 0.9;
   }
+
   @-webkit-keyframes spin {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -786,6 +811,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -805,6 +831,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -816,6 +843,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -843,6 +871,7 @@ export default {
       font-size: 11px;
       color: #454545;
     }
+
     .cont-input {
       background: #1c3a4e;
       border-radius: 4px;
@@ -859,10 +888,12 @@ export default {
         font-size: 12px;
         color: #bbbbbb;
         border: 0 none;
+
         &:focus {
           outline: none;
         }
       }
+
       button {
         background: transparent;
         border: 0 none;
@@ -874,12 +905,14 @@ export default {
       }
     }
   }
+
   a:hover,
   a:focus,
   a:active {
     text-decoration: none;
     color: inherit;
   }
+
   .button1 {
     font-family: "Open Sans";
     background: #e9ecee;
@@ -893,11 +926,13 @@ export default {
     padding-right: 5%;
     outline: none;
     border: none;
+
     &:hover {
       background: darken(#cddce6, 5);
       border: none;
     }
   }
+
   .div1 {
     border: 0px solid black;
     margin-top: 0px;
@@ -905,6 +940,7 @@ export default {
     margin-right: 40px;
     margin-left: 40px;
   }
+
   .tabla1 {
     border-radius: 5px;
     border: 3px solid #e9ecee;
@@ -916,6 +952,7 @@ export default {
     padding-left: 5%;
     align-self: left;
   }
+
   .td1 {
     color: #1c3a4e;
     font-family: "Open Sans";
@@ -926,6 +963,7 @@ export default {
     padding-right: 3%;
     text-align: left;
   }
+
   .td2 {
     background: #e9ecee;
     color: #1c3a4e;
@@ -938,6 +976,7 @@ export default {
     padding-left: 4%;
     padding-right: 4%;
   }
+
   .td3 {
     background: #ffffff;
     color: #1c3a4e;
@@ -951,6 +990,7 @@ export default {
     padding-left: 4%;
     padding-right: 4%;
   }
+
   .td4 {
     background: #1c3a4e;
     color: #ffffff;
@@ -963,6 +1003,7 @@ export default {
     width: 100px;
     text-align: left;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -972,21 +1013,25 @@ export default {
     //color: #454545;
     text-align: left !important;
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
+
   .centerImg1 {
     width: 16px;
     height: 16px;
     top: 100%;
     float: right;
   }
+
   .leftImg1 {
     width: 16px;
     height: 16px;
     vertical-align: middle;
   }
+
   /* Center the loader */
   #loader {
     position: absolute;
@@ -1009,6 +1054,7 @@ export default {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -1018,6 +1064,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -1037,6 +1084,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -1048,6 +1096,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -1058,11 +1107,13 @@ export default {
     display: none;
     text-align: center;
   }
+
   .mycheck {
     vertical-align: middle;
     position: relative;
     bottom: 1px;
   }
+
   @media only screen and (max-width: 600px) {
     .td2 {
       width: 33%;
@@ -1085,7 +1136,7 @@ export default {
     border-radius: 8px !important;
   }
 
-  thead > tr {
+  thead>tr {
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
@@ -1107,7 +1158,7 @@ export default {
     color: #000000;
   }
 
-  tbody > tr {
+  tbody>tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -1118,7 +1169,7 @@ export default {
     color: #454545;
   }
 
-  table > input {
+  table>input {
     border: 1px solid #aaaaaa;
     box-sizing: border-box;
     border-radius: 2px;
@@ -1131,17 +1182,6 @@ export default {
     border-radius: 8px;
   }
 
-  .titulo-pagina {
-    /* Subtítulos */
-    font-family: Poppins;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 30px;
-    /* identical to box height */
-    /* Primary / 1 */
-    color: #1c3a4e;
-  }
 
   .text-buscar {
     background: #ffffff;
@@ -1167,6 +1207,7 @@ export default {
       justify-content: center;
       vertical-align: center;
     }
+
     input {
       height: 25px;
       border: 0px;
@@ -1180,6 +1221,26 @@ export default {
       font-size: 14px;
       color: #aaaaaa;
     }
+  }
+
+  .form-control {
+    border: 0px !important;
+    font-family: Ubuntu !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+    font-size: 16px !important;
+    line-height: 28px !important;
+
+
+  }
+
+  .buscar-empleado .custom-select {
+    border: 0px !important;
+  }
+
+  .buscar-empleado .month-year-display {
+    border: 0px;
+    // -webkit-box-shadow: none;
   }
 }
 </style>

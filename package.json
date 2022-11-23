@@ -41,9 +41,12 @@
     "vue-select": "^3.18.3",
     "vue-typeahead-bootstrap": "^2.12.0",
     "vuejs-datatable": "^2.0.0-alpha.7",
+    "vuelidate": "^0.7.7",
+    "vueperslides": "^3.4.2",
     "vuex": "^3.6.2",
     "weekstart": "^1.1.0",
-    "xlsx": "^0.16.9"
+    "xlsx": "^0.16.9",
+    "yup": "^0.32.11"
   },
   "devDependencies": {
     "@vue/cli-plugin-babel": "~4.4.0",
@@ -72,7 +75,9 @@
     "parserOptions": {
       "parser": "babel-eslint"
     },
-    "rules": {}
+    "rules": {
+      "vue/no-unused-components": "off"
+    }
   },
   "browserslist": [
     "> 1%",

@@ -1,0 +1,48 @@
+a {
+  color: #5d5fef;
+  cursor: pointer;
+}
+.max-w-50 {
+  max-width: 50%;
+}
+.col-12 {
+  flex: 1 0;
+}
+.space-y-8 {
+  & > div:not(:first-child) {
+    margin-top: 2rem;
+  }
+}
+
+.space-y-12 {
+  & > div:not(:first-child) {
+    margin-top: 3rem;
+  }
+}
+
+.space-y-6 {
+  & > div:not(:first-child) {
+    margin-top: 1.5rem;
+  }
+}
+
+.space-x-4 {
+  & > div:not(:first-child) {
+    margin-left: 1rem;
+  }
+}
+
+.child-flex-0 > div {
+  flex: 0;
+}
+.min-h-245 {
+  min-height: 245px;
+}
+.container-buttons{
+  display: flex;
+  justify-content: flex-end;
+  position: absolute;
+  right: 0;
+  bottom: -5rem;
+
+}

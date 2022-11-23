@@ -199,6 +199,9 @@ const uri = {
   confirmNoveltie: '/propinas/novelty/status',
 
 
+  iAmIsLocked: '/propinas/manager/iam-blocked',
+  enableToTurnReport: '/propinas/manager/blocks/',
+  turnReportLock: '/propinas/manager/my-locks',
 
   //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
 
@@ -301,7 +304,6 @@ const uri = {
 
 
   getTipsEmployee: '/propinas/reportCollaborator/getTips',
-
 }
 
 
@@ -592,6 +594,21 @@ export default {
 
   saveRightPetition: async (data) => {
     return await AxiosPermisos.post(uri.saveRightPetitionUri, true, data);
+  },
+
+  async enableToTurnReport (id,data)
+  {
+    return await AxiosPermisos.patch(uri.enableToTurnReport.concat(id), true, data, 'v2');
+  },
+
+  async getTurnReportLock ()
+  {
+    return await AxiosPermisos.get(uri.turnReportLock, true, 'v2');
+  },
+
+  async getIamIsLocked ()
+  {
+    return await AxiosPermisos.get(uri.iAmIsLocked, true, 'v2');
   },
 
   getRightPetition: async (data) => {
@@ -936,8 +953,6 @@ export default {
     return await AxiosPermisos.post(uri.SetUpdateNovedadesUrl, true, data, 'v2');
   },
 
-
-
   /**
     * 
     * Obtener autocomplete novedades V 2.0
@@ -957,7 +972,6 @@ export default {
   getReportHistory: async (data) => {
     return await AxiosPermisos.get(uri.getReportHistory + '/' + data, true, 'v2');
   },
-
   /**
    * 
    * Obtner bodegas por supervisor
@@ -1101,7 +1115,7 @@ export default {
   getScenario: async (page) => {
     let params = '?'
     if (page.page) {
-      params += 'page=' + page.page + '&';
+      params += 'page=' + page.page + '&filter=' + page.filter + '&';
     }
     return await AxiosPermisos.get(uri.getScenario + params, true, 'v2');
   },
@@ -2117,8 +2131,6 @@ uploadPhonesEmployees: async (data) => {
       return await AxiosPermisos.get(uri.progressBarPhotos, true, 'v2');
     },
 
-
-    
    //////+++++++++++ GES ++++++++++++++/////
 
    /**
@@ -2449,7 +2461,32 @@ uploadPhonesEmployees: async (data) => {
 
      deletePCL: async (id) => {
       return await AxiosPermisos.delete(uri.editPCL  + '/' + id, true, 'v2');
+    },    
+
+    /**
+    * 
+    * Guarda un nuevo SVE
+    */
+    saveSVE: async (data) => {
+      return await AxiosPermisos.post(uri.saveSVE , true, data, 'v2');
     },
 
-}
+    /**
+    * 
+    * Traer SVEs paginados
+    */
 
+     getSVETable: async (data) => {
+      let link = '?'
+      if(data.type){
+        link += 'type=' + data.type  + '&'
+      }
+      if(data.page){
+        link += 'page=' + data.page
+      }
+      return await AxiosPermisos.get(uri.getSVETable + link, true, 'v2');
+    },
+
+    
+
+}

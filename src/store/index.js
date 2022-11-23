@@ -1,36 +1,38 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
+import Vue from "vue";
+import Vuex from "vuex";
 
-import modCore from './modCore/index'
-import modEditLetter from './modEditLetter/index'
-import modRequest from './modRequest/index'
-import modDemands from './modDemands/index'
-import modApproval from './modApproval/index'
-import modSettle from './modSettle/index'
-import modRightPetition from './modRightPetition/index'
-import modProcesses from './modProcesses/index'
-import modProcessEmployee from './modProcessEmployee/index'
-import modProcessDashboard from './modProcessDashboard/index'
-import modTipshiftReport from './modTipshiftReport/index'
-import modTipshiftReportHistory from './modTipshiftReportHistory/index'
-import modPlatformSettings from './modPlatformSettings/index'
-import modPayRollNews from './modPayRollNews/index'
-import modTipshiftPointSale from './modTipshiftPointSale/index'
-import modReportTips from './modReportTips/index'
-import modOhAnalyst from './modOhAnalyst/index'
-import modTipsEmployee from './modTipsEmployee/index'
-import modTipFileUpload from './modTipFileUpload/index'
-import modNovelties from './modNovelties/index'
-import modSVE from './modSVE/index'
-import modTrainingExtendedForm from './modTrainingExtendedForm/index'
-import modSiesaReport from './Modules/siesa-report/index'
-import modSiesaTips from './Modules/siesa-tips/index'
-import modLicenseTickets from './Modules/license-tickets/index'
-import modSettings from './Modules/settings/index'
-import modDiagnostics from './modDiagnostics/index'
-import modAuth from './Modules/auth/index'
+import modCore from "./modCore/index";
+import modEditLetter from "./modEditLetter/index";
+import modRequest from "./modRequest/index";
+import modDemands from "./modDemands/index";
+import modApproval from "./modApproval/index";
+import modSettle from "./modSettle/index";
+import modRightPetition from "./modRightPetition/index";
+import modProcesses from "./modProcesses/index";
+import modProcessEmployee from "./modProcessEmployee/index";
+import modProcessDashboard from "./modProcessDashboard/index";
+import modTipshiftReport from "./modTipshiftReport/index";
+import modTipshiftReportHistory from "./modTipshiftReportHistory/index";
+import modPlatformSettings from "./modPlatformSettings/index";
+import modPayRollNews from "./modPayRollNews/index";
+import modTipshiftPointSale from "./modTipshiftPointSale/index";
+import modReportTips from "./modReportTips/index";
+import modOhAnalyst from "./modOhAnalyst/index";
+import modTipsEmployee from "./modTipsEmployee/index";
+import modTipFileUpload from "./modTipFileUpload/index";
+import modNovelties from "./modNovelties/index";
+import modSVE from "./modSVE/index";
+import modTrainingExtendedForm from "./modTrainingExtendedForm/index";
+import modSiesaReport from "./Modules/siesa-report/index";
+import modSiesaTips from "./Modules/siesa-tips/index";
+import modLicenseTickets from "./Modules/license-tickets/index";
+import modSettings from "./Modules/settings/index";
+import modDiagnostics from "./modDiagnostics/index";
+import modAuth from "./Modules/auth/index";
+import modScenarios from "./modPlatformSettings/modScenario/index";
+import modShiftReport from "./Modules/propinas/shift-report/index"
 
-Vue.use(Vuex)
+Vue.use(Vuex);
 
 export default new Vuex.Store({
   modules: {
@@ -54,14 +56,15 @@ export default new Vuex.Store({
     modTipsEmployee: modTipsEmployee,
     modTipFileUpload: modTipFileUpload,
     modNovelties: modNovelties,
-    modSVE:modSVE,
+    modSVE: modSVE,
     modTrainingExtendedForm: modTrainingExtendedForm,
     modSiesaReport,
     modSiesaTips,
     modLicenseTickets,
     modSettings,
     modAuth,
-    modDiagnostics:modDiagnostics
-  }
-})
-
+    modDiagnostics: modDiagnostics,
+    modScenarios: modScenarios,
+    modShiftReport
+  },
+});
