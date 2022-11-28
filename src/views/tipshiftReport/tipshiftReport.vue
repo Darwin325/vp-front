@@ -2857,7 +2857,6 @@ export default {
   font-weight: normal !important;
   font-size: 16px !important;
   line-height: 28px !important;
-
 }
 
 .contenedor-quitar {
