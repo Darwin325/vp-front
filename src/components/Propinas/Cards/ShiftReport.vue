@@ -87,7 +87,7 @@
             <button
                 v-if="isBlocked"
                 @click.prevent="forgetBlock({ id: blockId, index })"
-                :disabled="getForgetProcessing == true "
+                :disabled="getForgetProcessing === true "
                 class="button-v2 primary">
               Habiliar
             </button>
