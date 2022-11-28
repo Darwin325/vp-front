@@ -4,7 +4,7 @@
     <div class="layout-content container-fluid">
       <HeadingUser />
       <div class="row-center">
-        <div class="col-xs-12 col-md-10 col-lg-10 mx-auto">
+        <div class="col-12  mb-4 ml-4">
           <div class="content-toggle">
             <div class="toggle-search">
               <button type="button" name="btn_Comofunciona" class="btn_optionlogin" @click="ActiveBtnComofunciona"

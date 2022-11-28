@@ -45,8 +45,7 @@ export default {
 };
 </script>
 <style lang="scss">
-.button-primary {
-}
+
 
 .button-primary.disabled,
 .button-primary:disabled {

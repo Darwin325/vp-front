@@ -1,5 +1,5 @@
 <template>
-  <div id="pointsSales" class="d-flex">
+  <div id="pointsSales" class="col-12 p-0 ml-4">
     <div class="row-center">
       <div>
         <!-- CREAR -->
@@ -244,14 +244,16 @@
       <div class="col-lg-4 col-sm-12 mt-4">
         <AddCategory text="Agregar Punto de Venta +" @nuevo="create"></AddCategory>
       </div>
-    </div>
+          </div>
+    
     <div class="row">
-      <div class="col-md-8 col-sm-12">
+   
+      <div class="col-md-8 col-sm-12 mt-4">
         <div class="mb-4 card-personalizada">
           <div class="card-header card-header-left">
             <h3 style="color:color: #263238;">Lista de Puntos de Venta</h3>
           </div>
-          <div class="col-12">
+          <div class="col-md-8 col-sm-12">
             <div class="buscar-empleado mt-4 mb-4">
               <div class="input-group-prepend">
                 <span class="icon icon-search1"></span>
@@ -261,6 +263,7 @@
                 @keydown="startTipyng()" @keyup="finishTipyng()" />
             </div>
           </div>
+      
           <div class="mt-5" v-if="loading" id="loader"></div>
           <div v-else class="col-12 ml-1 mt-2 mb-1 mr-2">
             <datatable :columns="datatable.columns" :data="datatable.rows" :filter="datatable.filter"
