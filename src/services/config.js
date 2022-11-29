@@ -1,5 +1,5 @@
-//const permisos = process.env.VUE_APP_URL_API;
-const permisos = "http://co-virtual-partner-core.test";
+const permisos = process.env.VUE_APP_URL_API;
+//const permisos = "http://co-virtual-partner-core.test";
 
 export default {
     permisosURL: permisos,
