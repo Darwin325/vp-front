@@ -3,6 +3,17 @@
     <MainBarMenuV2/>
     <div class="layout-content container-fluid">
       <HeadingUser />
+      <div class="content-loader" v-if="loading">
+          <!--div id="loader"></div-->
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
+        </div>git 
       <div class="col-10 mx-auto my-5">
           <b-form-select class="col-md-4 col-sm-12 mt-4 input-vp2" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
 
