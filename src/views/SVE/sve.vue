@@ -1,15 +1,31 @@
 <template>
    <div id="sve" class="d-flex">
     <MainBarMenuV2/>
-    <div class="layout-content container-fluid">
-      <HeadingUser />
-      <div class="col-10 mx-auto my-5">
+     <div class="header-top">
+       <div class="container-fluid">
+         <HeadingUser />
+       </div>
+     </div>
+
+    <div class="layout-content container-fluid mt-5">
+      <div class="row mt-5">
+        <div class="col-10 mx-auto my-5">
+          <div class="align-items-center">
+            <h2 class="m-0">
+              <strong>
+                Sistema de vigilancia epidemiológico
+              </strong>
+            </h2>
+          </div>
+          <p class="mt-1">📍{{ currentUserLocation }} </p>
           <b-form-select class="col-md-4 col-sm-12 mt-4 input-vp2" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
 
           <Tables v-if="selectSve == 'GES' || selectSve == 'potencialRisk'" ref="tables" :risk="(selectSve == 'potencialRisk'?true:false)"/>
           <Diagnostics v-if="selectSve == 'diagnosticsRegister'" />
 
+        </div>
       </div>
+
     </div>
    </div>  
 </template>
@@ -27,6 +43,8 @@ export default {
     Tables,
     Diagnostics
   },
+
+
   data() {
       return {
           selectSve:null,
@@ -71,6 +89,9 @@ export default {
         height: 40px;
         border-radius: 10px;
     }
+  button{
+    padding: 0 10px;
+  }
     .vs__dropdown-toggle{
                 font-size: 15px;
                 height: 50px;
@@ -79,5 +100,13 @@ export default {
                     margin-top:0px
                 }
             }
+}
+.header-top{
+  background-color: #F8FCFF;
+  width: 100%;
+  position: fixed;
+  border-width: 0 0 4px 0;
+  border-style: solid;
+  border-image: linear-gradient(to left, #00A4AC, #00A4AC, #13CCD6) 1;
 }
 </style>

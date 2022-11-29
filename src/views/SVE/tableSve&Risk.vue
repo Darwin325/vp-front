@@ -295,133 +295,143 @@
     <!-- 3 MODAL CREACIÓN y EDICION GES-->
 
     <b-modal id="modal-create-ges" hide-footer centered>
-      <div class="col-12 d-flex flex-column align-items-center p-0 modalsTables">
-        <h3 class="pt-2 mb-2 font-weight-bold">{{ titleModalGes }}</h3>
-        <p v-if="!editGesValue" class="mb-5">
-          Asignale un tipo de GES y un nuevo nombre
-        </p>
-        <div class="mt-5" v-if="loading2" id="loader2"></div>
-        <b-tabs v-else v-model="tabIndex" content-class="mt-5 text-center col-12 p-0">
-          <b-tab title="Identifica el GES">
-            <div class="d-flex flex-column align-items-center mb-4">
-              <b-form-select
-                :disabled="editBasicInfo"
-                class="mt-2"
-                v-model="selectedGES"
-                :options="optionsGES"
-              />
-              <b-form-select
-                :disabled="editBasicInfo"
-                class="mt-3"
-                v-model="sve"
-                :options="optionsSVE"
-              />
-              <input
-                :disabled="editBasicInfo"
-                type="text"
-                class="col-12 my-3 input-vp2"
-                v-model="nameGES"
-                placeholder="Nombre del GES"
-              />
-              <button
-                v-if="!editGesValue"
-                class="regular"
-                @click="$bvModal.hide('modal-create-ges')"
-              >
-                Cancelar
-              </button>
-              <button
-                :disabled="selectedGES == null || nameGES == ''"
-                class="mt-2 mb-2 col-6 btn btn-success"
-                @click="createEditGes()"
-              >
-                {{ actionButton }} GES
-              </button>
-              <button
-                v-if="editGesValue"
-                class="delete col-6"
-                @click="
+      <div class="row">
+        <div class="col-12 d-flex flex-column align-items-center modalsTables">
+          <h3 class="pt-2 mb-2 font-weight-bold">{{ titleModalGes }}</h3>
+          <p v-if="!editGesValue" class="mb-5">
+            Asignale un tipo de GES y un nuevo nombre
+          </p>
+          <div class="mt-5" v-if="loading2" id="loader2"></div>
+          <b-tabs v-else v-model="tabIndex" content-class="mt-5 text-center ">
+            <b-tab title="Identifica el GES">
+              <div class="align-items-center mb-4">
+                <b-form-select
+                    :disabled="editBasicInfo"
+                    class="mt-2"
+                    v-model="selectedGES"
+                    :options="optionsGES"
+                />
+                <b-form-select
+                    :disabled="editBasicInfo"
+                    class="mt-3"
+                    v-model="sve"
+                    :options="optionsSVE"
+                />
+                <input
+                    :disabled="editBasicInfo"
+                    type="text"
+                    class="col-12 my-3 input-vp2"
+                    v-model="nameGES"
+                    placeholder="Nombre del GES"
+                />
+                <div class="row">
+                  <div class="col-md-6">
+                    <button
+                        v-if="!editGesValue"
+                        class="regular"
+                        @click="$bvModal.hide('modal-create-ges')"
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                  <div class="col-md-6">
+                    <button
+                        :disabled="selectedGES == null || nameGES == ''"
+                        class="mt-2 mb-2 col-6 btn btn-success"
+                        @click="createEditGes()"
+                    >
+                      {{ actionButton }} GES
+                    </button>
+                  </div>
+                  <div class="col-md-6">
+                    <button
+                        v-if="editGesValue"
+                        class="delete col-6"
+                        @click="
                   confirm('delete')
                 "
-              >
-                Borrar GES
-                <img src="@/assets/images/icons/delete_trash.svg" alt="" />
-              </button>
-            </div>
-          </b-tab>
-          <b-tab :disabled="gesCreate" title="Agregar empleados">
-            <div>
-              <v-select
-                class="mt-3 col-12 p-0 "
-                label="name_cc_sharp_id"
-                :options="employeesBySearch"
-                v-model="employee"
-                @search="filterEmployees"
-                @input="actGetEmployeeInfo(employee.id)"
-              >
-                <template slot="no-options">
-                  No se encontro ningun trabajador
-                </template>
-              </v-select>
-              <div v-if="employeeInfo.data" class=" col-12 p-0 my-5 mx-auto">
-                <div
-                  class="p-2 d-flex align-items-center justify-content-center border rounded"
-                >
-                  <p class="col-8 m-0">
-                    {{ employeeInfo.data.employee.employee }}
-                  </p>
-                  <button
-                    class=" alert alert-success col-3 m-0 addEmployee"
-                    @click="addEmployee()"
-                  >
-                    + Agregar
-                  </button>
+                    >
+                      Borrar GES
+                      <img src="@/assets/images/icons/delete_trash.svg" alt="" />
+                    </button>
+                  </div>
                 </div>
               </div>
-              <b-alert v-model="alert.show" :variant="alert.color" dismissible>{{
-                alert.text
-              }}</b-alert>
-            </div>
-            <div class="col-12 m-0">
-              <p>Personas relacionadas con el GES:</p>
-              <div class="mt-5" v-if="loading2" id="loader"></div>
-              <b-table
-                v-else
-                small
-                :items="tableGesEmployeesLocal.rows"
-                class="col-12 mt-2 table-views p-0"
-              >
-                <template #cell(Nombre)="row">
-                  {{ row.item.Nombre.name }}<br />
-                  <b>c.c. {{ row.item.Nombre.cc }}</b>
-                </template>
-                <template #cell(delete)="row">
+            </b-tab>
+            <b-tab :disabled="gesCreate" title="Agregar empleados">
+              <div>
+                <v-select
+                    class="mt-3 col-12 p-0 "
+                    label="name_cc_sharp_id"
+                    :options="employeesBySearch"
+                    v-model="employee"
+                    @search="filterEmployees"
+                    @input="actGetEmployeeInfo(employee.id)"
+                >
+                  <template slot="no-options">
+                    No se encontro ningun trabajador
+                  </template>
+                </v-select>
+                <div v-if="employeeInfo.data" class=" col-12 p-0 my-5 mx-auto">
+                  <div
+                      class="p-2 d-flex align-items-center justify-content-center border rounded"
+                  >
+                    <p class="col-8 m-0">
+                      {{ employeeInfo.data.employee.employee }}
+                    </p>
+                    <button
+                        class=" alert alert-success col-3 m-0 addEmployee"
+                        @click="addEmployee()"
+                    >
+                      + Agregar
+                    </button>
+                  </div>
+                </div>
+                <b-alert v-model="alert.show" :variant="alert.color" dismissible>{{
+                    alert.text
+                  }}</b-alert>
+              </div>
+              <div class="col-12 m-0">
+                <p>Personas relacionadas con el GES:</p>
+                <div class="mt-5" v-if="loading2" id="loader"></div>
+                <b-table
+                    v-else
+                    small
+                    :items="tableGesEmployeesLocal.rows"
+                    class="col-12 mt-2 table-views p-0"
+                >
+                  <template #cell(Nombre)="row">
+                    {{ row.item.Nombre.name }}<br />
+                    <b>c.c. {{ row.item.Nombre.cc }}</b>
+                  </template>
+                  <template #cell(delete)="row">
                   <span
-                    class="status deleteWorker"
-                    :style="'background-color:#FEEFEF'"
-                    @click="deleteEmployee(row.item.delete)"
+                      class="status deleteWorker"
+                      :style="'background-color:#FEEFEF'"
+                      @click="deleteEmployee(row.item.delete)"
                   >
                     <img
-                      class="centerImg1 mr-1"
-                      src="@/assets/images/icons/close.svg"
-                      width="20px"
+                        class="centerImg1 mr-1"
+                        src="@/assets/images/icons/close.svg"
+                        width="20px"
                     />
                     Quitar
                   </span>
-                </template>
-              </b-table>
-              <div
-                class="col-12 cont-pagination my-5 d-flex justify-content-center"
-              >
-                <Pagination
-                  :data="tableGESemployees"
-                  :limit="10"
-                  @pagination-change-page="tableEmployeesPagination"
-                ></Pagination>
+                  </template>
+                </b-table>
+                <div
+                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
+                >
+                  <Pagination
+                      :data="tableGESemployees"
+                      :limit="10"
+                      @pagination-change-page="tableEmployeesPagination"
+                  ></Pagination>
+                </div>
               </div>
-            </div>
-          </b-tab>
-        </b-tabs>
+            </b-tab>
+          </b-tabs>
+        </div>
       </div>
     </b-modal>
 
@@ -1303,17 +1313,21 @@ input:checked + .slider:before {
             -webkit-animation: spin 2s linear infinite;
             animation: spin 2s linear infinite;
         }
+  .nav.nav-tabs{
+    border: 1px solid #C9CAFF !important;
+    border-radius: 100px;
+    padding: 2px;
+  }
+  .nav-link.active{
+    border: 0 !important;
+    background-color: #5D5FEF;
+    border-radius: 100px;
+    color: #FFFFFF !important;
+  }
   .nav-tabs {
     a {
       color: black;
       padding: 5px 15px;
-    }
-    a.active {
-      background: rgba(38, 152, 135, 0.06);
-      border-radius: 4px;
-      border: 0;
-      border-bottom: solid 3px;
-      border-color: #269887;
     }
   }
   select.custom-select {
