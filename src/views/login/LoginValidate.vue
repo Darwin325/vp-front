@@ -93,14 +93,11 @@
       <!--div v-else-if="loadingOn" class="spinner-border" role="status" style="margin:30px;">
         <span class="sr-only">Loading...</span>
       </div-->  
-
      
       </div>
       <div v-if="activeBtn === 'search'" class="form-group mb-5">
        <LoginInfo></LoginInfo>
       </div>
-
-
 
       </div>
                 
