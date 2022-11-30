@@ -1,8 +1,14 @@
 <template>
 <div name="OnboardingVP2" style="width: -webkit-fill-available;" >
-  <div class="layout-content container-fluid" >
+
+  <div class="header-top">
+    <div class="container-fluid">
       <HeadingUser />
-      <div class="content-loader " v-if="loadingOn">
+    </div>
+  </div>
+  <div class="layout-content container-fluid mt-5" >
+
+      <div class="content-loader mt-5" v-if="loadingOn">
 
         <div id="loader2"></div>
         <div class="cssload-dots">

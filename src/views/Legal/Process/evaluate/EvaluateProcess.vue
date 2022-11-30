@@ -1,37 +1,44 @@
 <template>
   <div class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
-      <div class="col-10 mx-auto my-5">
-        <Breadcrumb :items="breadcrumb" />
-        <div class="d-flex justify-content-between align-items-center">
-          <Typography text="Evaluar proceso" variant="h1" class="m-0" />
-        </div>
-
-        <Typography
-          text="Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet."
-          variant="body" class="m-0 pt-3 mt-3 max-w-75" />
-        <Typography variant="body" class="m-0 pt-3 mt-3"><b>Radicado:</b> {{file_number}}</Typography>
-        <section class="w-100">
-          <form onsubmit="return false" @submit="submitData">
-            <div :class="['row col-12 p-0 min-h-245 justify-content-between mx-0']">
-              <Select v-for="impact in fields.impact" :label="impact.label" :key="impact.id" :name="impact.name"
-                :options="impact.options" :value="formData[impact.name]" v-model="formData[impact.name]"
-                :errors="computedErrors" @input="validate(impact.name)" required col="6" class="px-1 mt-5" />
-              <Select v-for="probability in fields.probability" :label="probability.label" :key="probability.id"
-                :name="probability.name" :options="probability.options" :value="formData[probability.name]"
-                v-model="formData[probability.name]" :errors="computedErrors" @input="validate(probability.name)"
-                required col="6" class="px-1 mt-5" />
-            </div>
-            <div class="container-buttons">
-              <Button label="Cancelar" showIcon icon="cancel" variant="secondary" colorIcon="#5D5FEF"
-                @click="confirmCancel" />
-              <Button label="Evaluar" type="submit" showIcon icon="check" variant="primary" class="ml-4" />
-            </div>
-          </form>
-        </section>
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
       </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
+      <div class="row mt-5">
+        <div class="col-10 mx-auto my-5">
+          <Breadcrumb :items="breadcrumb" />
+          <div class="d-flex justify-content-between align-items-center">
+            <Typography text="Evaluar proceso" variant="h1" class="m-0" />
+          </div>
+
+          <Typography
+              text="Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet."
+              variant="body" class="m-0 pt-3 mt-3 max-w-75" />
+          <Typography variant="body" class="m-0 pt-3 mt-3"><b>Radicado:</b> {{file_number}}</Typography>
+          <section class="w-100">
+            <form onsubmit="return false" @submit="submitData">
+              <div :class="['row col-12 p-0 min-h-245 justify-content-between mx-0']">
+                <Select v-for="impact in fields.impact" :label="impact.label" :key="impact.id" :name="impact.name"
+                        :options="impact.options" :value="formData[impact.name]" v-model="formData[impact.name]"
+                        :errors="computedErrors" @input="validate(impact.name)" required col="6" class="px-1 mt-5" />
+                <Select v-for="probability in fields.probability" :label="probability.label" :key="probability.id"
+                        :name="probability.name" :options="probability.options" :value="formData[probability.name]"
+                        v-model="formData[probability.name]" :errors="computedErrors" @input="validate(probability.name)"
+                        required col="6" class="px-1 mt-5" />
+              </div>
+              <div class="container-buttons">
+                <Button label="Cancelar" showIcon icon="cancel" variant="secondary" colorIcon="#5D5FEF"
+                        @click="confirmCancel" />
+                <Button label="Evaluar" type="submit" showIcon icon="check" variant="primary" class="ml-4" />
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+
       <!--Modal Section-->
       <div>
         <b-modal id="modal-confirm" centered hide-footer>

@@ -2,9 +2,13 @@
   <div id="page-profile" class="d-flex">
     <MainBarMenuV2 v-if="user.core_role_id > 10 && user.core_role_id < 21" />
     <MainBarMenu v-if="user.core_role_id < 11 && user.core_role_id > 0" />
-    <div class="layout-content container-fluid div1">
-      <HeadingUser />
-      <div class="row col-12 col-md-8 col-lg-8 col-xl-8 mx-auto" align="center">
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid div1 mt-5">
+      <div class="row col-12 col-md-8 col-lg-8 col-xl-8 mx-auto mt-5" align="center">
         <form action="#" class="form-approval mt-0 mb-0 mb-md-0">
           <div class="row col-12  align-items-center">
             <b-card-group deck>

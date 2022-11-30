@@ -1,27 +1,33 @@
 <template>
   <div id="employee" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
       <!-- Conceptos medicos -->
       <header-v2 :title="'Conceptos Médicos'"/>
       <!-- end -->
       <!-- Buscador -->
-      <div class="col-10 p-2 mx-auto mt-3">
-        <div class="col-6 p-0 d-flex align-items-center">
-          <img class="centerImg1 mr-2" src="@/assets/images/icons/user-2-line.svg" width="15px">
-          <h3 class="m-0">Datos del trabajador</h3>
+      <div class="row mt-5">
+        <div class="col-10 p-2 mx-auto mt-3">
+          <div class="col-6 p-0 d-flex align-items-center">
+            <img class="centerImg1 mr-2" src="@/assets/images/icons/user-2-line.svg" width="15px">
+            <h3 class="m-0">Datos del trabajador</h3>
+          </div>
+          <v-select class="mt-3 col-6 p-0 search-box"
+                    label="name_cc_sharp_id"
+                    :options="employeesBySearch"
+                    v-model="employee"
+                    @search="filterEmployees"
+                    @input="actGetEmployeeInfo(employee.id)">
+            <template slot="no-options">
+              No se encontro ningun trabajador
+            </template>
+          </v-select>
         </div>
-        <v-select class="mt-3 col-6 p-0 search-box"
-                  label="name_cc_sharp_id"
-                  :options="employeesBySearch"
-                  v-model="employee"
-                  @search="filterEmployees"
-                  @input="actGetEmployeeInfo(employee.id)">
-          <template slot="no-options">
-            No se encontro ningun trabajador
-          </template>
-        </v-select>
       </div>
       <!-- end -->
       <template v-if="loading" >

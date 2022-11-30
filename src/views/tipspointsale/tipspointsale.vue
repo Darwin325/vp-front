@@ -1,8 +1,12 @@
 <template>
   <div class="d-flex pagetipspintsale">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
       <div class="py-3">
         <!-- <div class="content-loader" v-if="loading">
           <div id="loader2"></div>

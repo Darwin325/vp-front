@@ -3,10 +3,15 @@
     <!-- main bar -->
     <MainBarMenuV2 />
     <!-- end -->
-    <div class="layout-content container-fluid">
-      <!-- header -->
-      <HeadingUser />
-      <!-- end -->
+    <div class="header-top">
+      <div class="container-fluid">
+        <!-- header -->
+        <HeadingUser />
+        <!-- end -->
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5" >
+
       <div class="page-tipsfileUpload py-3">
         <div class="container">
           <!-- header siesa -->

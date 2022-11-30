@@ -1,8 +1,12 @@
 <template>
   <div id="page-alldemands" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid div1">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid div1 mt-5">
       <div class="row mt-5 mt-md-5">
         <div class="col-12 col-md-8">
           <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>

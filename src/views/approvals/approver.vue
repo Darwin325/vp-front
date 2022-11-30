@@ -1,8 +1,12 @@
 <template>
   <div id="page-homeapproval" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
       <div class="page-approval py-0 mt-0 mb-0">
         <div class="container">
           <p class="title-1 mb-0">

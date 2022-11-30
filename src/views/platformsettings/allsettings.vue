@@ -1,9 +1,13 @@
 <template>
   <div id="allsettings" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
-      <div class="row-center">
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
+      <div class="row-center mt-5">
         <div class="col-xs-12 col-md-10 col-lg-10 mx-auto">
           <div class="content-toggle">
             <div class="toggle-search">

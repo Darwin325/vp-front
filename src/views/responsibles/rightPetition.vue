@@ -1,8 +1,12 @@
 <template>
   <div id="page-rightpetition" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
       <div class="page-rightpetition py-0">
         <div class="container">
           <p class="title-1 mb-0 mt-0">
