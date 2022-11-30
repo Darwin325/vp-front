@@ -1,9 +1,13 @@
 <template>
    <div id="uploadFiles" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
-      <div class="row-center">
+     <div class="header-top">
+       <div class="container-fluid">
+         <HeadingUser />
+       </div>
+     </div>
+    <div class="layout-content container-fluid mt-5">
+      <div class="row-center mt-5">
           <div class="col-xs-12 col-md-8 mx-auto mt-5 drop-container">
             <div class="d-flex align-items-md-center flex-md-row flex-sm-column">
                 <div class="col-sm-12 col-md-6">

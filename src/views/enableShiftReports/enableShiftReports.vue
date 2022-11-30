@@ -1,8 +1,12 @@
 <template>
   <div id="page-tips-pint-sale" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
 
       <template v-if="getProcessing">
         <div class="page-tips-shift py-3">

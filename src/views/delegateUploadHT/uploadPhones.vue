@@ -2,10 +2,15 @@
   <div id="pageUploadPhones" class="d-flex">
     <MainBarMenuV2 v-if="user.core_role_id > 11 && user.core_role_id < 20"/>
     <MainBarMenu v-if="user.core_role_id < 12 && user.core_role_id > 0"/>
-    <div class="layout-content container-fluid">
-      <!-- Encabezado del usuario -->
-      <HeadingUser />
-      <!-- end -->
+    <div class="header-top">
+      <div class="container-fluid">
+        <!-- Encabezado del usuario -->
+        <HeadingUser />
+        <!-- end -->
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
+
 
       <!-- Titulo -->
       <header-v2 :title="'Gestión de la Información'"/>

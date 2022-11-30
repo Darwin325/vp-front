@@ -1,9 +1,13 @@
 <template>
   <div id="page-Settle" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid div1">
-      <HeadingUser />
-        <div class="layout-content container-fluid">
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid div1 mt-5">
+        <div class="layout-content container-fluid mt-5">
           <div class="row">
             <div class="col-12">
               <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>

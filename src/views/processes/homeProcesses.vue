@@ -1,9 +1,13 @@
 <template>
   <div id="page-onboarding" class="processes d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
-      <div class="row">
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
+      <div class="row mt-5">
         <div class="col-md-6 pt-4">
           <h2 class="mb-4">NUEVO REPORTE DISCIPLINARIO</h2>
           <div class="alert alert-warning text-center mb-4">

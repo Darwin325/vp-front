@@ -1,8 +1,12 @@
 <template>
   <div id="page-request" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
       <div class="page-request py-3">
         <div class="content-loader" v-if="loadingH">
           <!--div id="loader"></div-->
