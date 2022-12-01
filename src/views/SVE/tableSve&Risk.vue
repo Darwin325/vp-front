@@ -302,7 +302,7 @@
             Asignale un tipo de GES y un nuevo nombre
           </p>
           <div class="mt-5" v-if="loading2" id="loader2"></div>
-          <b-tabs v-else v-model="tabIndex" content-class="mt-5 text-center ">
+          <div v-else class="text-center"> <b-tabs v-model="tabIndex"  content-class="mt-5 ">
             <b-tab title="Identifica el GES">
               <div class="align-items-center mb-4">
                 <b-form-select
@@ -324,23 +324,23 @@
                     v-model="nameGES"
                     placeholder="Nombre del GES"
                 />
-                <div class="row">
-                  <div class="col-md-6">
+                <div class="row align-content-center">
+                  <div class="col-md-auto ml-auto">
                     <button
                         v-if="!editGesValue"
-                        class="regular"
+                        class="btn btn-primary"
                         @click="$bvModal.hide('modal-create-ges')"
                     >
-                      Cancelar
+                      Agregar GES
                     </button>
                   </div>
-                  <div class="col-md-6">
+                  <div class="col-md-auto mr-auto">
                     <button
                         :disabled="selectedGES == null || nameGES == ''"
-                        class="mt-2 mb-2 col-6 btn btn-success"
+                        class="btn btn-primary"
                         @click="createEditGes()"
                     >
-                      {{ actionButton }} GES
+                      Agregar empleados
                     </button>
                   </div>
                   <div class="col-md-6">
@@ -376,11 +376,11 @@
                   <div
                       class="p-2 d-flex align-items-center justify-content-center border rounded"
                   >
-                    <p class="col-8 m-0">
+                    <p>
                       {{ employeeInfo.data.employee.employee }}
                     </p>
                     <button
-                        class=" alert alert-success col-3 m-0 addEmployee"
+                        class=" alert alert-success addEmployee"
                         @click="addEmployee()"
                     >
                       + Agregar
@@ -391,20 +391,21 @@
                     alert.text
                   }}</b-alert>
               </div>
-              <div class="col-12 m-0">
-                <p>Personas relacionadas con el GES:</p>
-                <div class="mt-5" v-if="loading2" id="loader"></div>
-                <b-table
-                    v-else
-                    small
-                    :items="tableGesEmployeesLocal.rows"
-                    class="col-12 mt-2 table-views p-0"
-                >
-                  <template #cell(Nombre)="row">
-                    {{ row.item.Nombre.name }}<br />
-                    <b>c.c. {{ row.item.Nombre.cc }}</b>
-                  </template>
-                  <template #cell(delete)="row">
+              <div class="row d-none" id="table_add_employee">
+                <div class="col-12" >
+                  <p>Personas relacionadas con el GES:</p>
+                  <div class="mt-5" v-if="loading2" id="loader"></div>
+                  <b-table
+                      v-else
+                      small
+                      :items="tableGesEmployeesLocal.rows"
+                      class="col-12 mt-2 table-views p-0"
+                  >
+                    <template #cell(Nombre)="row">
+                      {{ row.item.Nombre.name }}<br />
+                      <b>c.c. {{ row.item.Nombre.cc }}</b>
+                    </template>
+                    <template #cell(delete)="row">
                   <span
                       class="status deleteWorker"
                       :style="'background-color:#FEEFEF'"
@@ -417,20 +418,37 @@
                     />
                     Quitar
                   </span>
-                  </template>
-                </b-table>
-                <div
-                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                >
-                  <Pagination
-                      :data="tableGESemployees"
-                      :limit="10"
-                      @pagination-change-page="tableEmployeesPagination"
-                  ></Pagination>
+                    </template>
+                  </b-table>
+                  <div
+                      class="col-12 cont-pagination my-5 d-flex justify-content-center"
+                  >
+                    <Pagination
+                        :data="tableGESemployees"
+                        :limit="10"
+                        @pagination-change-page="tableEmployeesPagination"
+                    ></Pagination>
+                  </div>
+                </div>
+              </div>
+              <div class="row mt-4">
+                <div class="col-md-auto ml-auto">
+                  <button class="btn btn-primary">
+                    confirmar
+                  </button>
+                </div>
+                <div class="col-md-auto mr-auto">
+                  <button
+                      class="btn btn-primary-outline"
+                  >
+                    Cancelar
+                  </button>
                 </div>
               </div>
             </b-tab>
-          </b-tabs>
+          </b-tabs></div>
+
+
         </div>
       </div>
     </b-modal>
@@ -1080,6 +1098,9 @@ export default {
         ht_ges_id: id,
         core_employee_id: this.employeeInfo.data.employee.id,
       };
+      let element = document.getElementById("table_add_employee");
+      element.classList.remove("d-none");
+
       this.actSaveEmployeeGES(data).then(() => {
         this.tableEmployees(id);
         this.getGes(this.gesInfo.id)
@@ -1313,6 +1334,9 @@ input:checked + .slider:before {
             -webkit-animation: spin 2s linear infinite;
             animation: spin 2s linear infinite;
         }
+  .nav{
+    display: inline-flex;
+  }
   .nav.nav-tabs{
     border: 1px solid #C9CAFF !important;
     border-radius: 100px;
@@ -1351,12 +1375,19 @@ input:checked + .slider:before {
     border-radius: 10px;
     border: solid 1px gray;
   }
+  .alert-dismissible .close{
+    height: auto;
+    padding: 5px;
+    border: 0;
+  }
   .addEmployee {
     border-radius: 10px;
     border: none;
-    font-size: 12px !important;
+    font-size: 14px !important;
     transition: 0.2s;
-    height: 40px;
+    height: auto;
+    padding: 8px 10px;
+    margin-left: 10px;
   }
   .addEmployee:hover {
     box-shadow: rgba(0, 0, 0, 0.185) 1px 1px 3px;
@@ -1366,11 +1397,21 @@ input:checked + .slider:before {
     border: none;
     height: auto;
   }
-  .regular{
-        border: none !important;
-    }
+  button.btn-primary{
+    background-color: #5D5FEF;
+    border-color: #5D5FEF;
+    padding: 5px 10px;
+    height: auto;
+    border-radius: 8px;
+  }
+  button.btn-primary-outline{
+    background-color: #FFFFFF;
+    border-color: #5D5FEF;
+    padding: 5px 10px;
+    height: auto;
+    border-radius: 8px;
+  }
   .table-views {
-    height: 400px;
     border-radius: 8px;
     padding: 0;
     thead {
@@ -1408,6 +1449,9 @@ input:checked + .slider:before {
     border: 1px solid #da1414;
     color: #da1414;
     transition: 0.5;
+  }
+  .disabled-table{
+    display: none;
   }
 }
 </style>
