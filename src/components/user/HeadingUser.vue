@@ -3,7 +3,7 @@
     <HeadingUserVP1 />
   </div>
   <div v-else class="row">
-    <div class="col-12">
+    <div class="col-md-6 ml-auto">
         <div class="
             cont-heading
             d-flex
@@ -113,10 +113,10 @@
             <b-dropdown toggle-class="text-decoration-none" variant="link" size="lg" no-caret style="z-index: 5;">
               <template #button-content>
                 <p class="tbl_header line-clamp mb-0 w-20" style="color: #263238;" align="left">
-                  <b> {{ user.name }}</b>
+                  <b class="d-none d-md-inline-block"> {{ user.name }}</b>
                   <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
                 </p>
-                <p class="label-regular mb-0" style="color: #78909C;">{{ user.position }}</p>
+                <p class="label-regular mb-0 pr-5 d-none d-md-flex " style="color: #78909C;">{{ user.position }}</p>
               </template>
               <b-dropdown-item>
                 <router-link to="/profile" class="menu-button">
@@ -253,8 +253,6 @@ export default {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  width: 350px;
-
 }
 
 .cont-heading {
@@ -315,13 +313,13 @@ export default {
 
   .notification .badge {
     position: absolute;
-    top: -10px;
-    right: -10px;
-    padding: 5px 10px;
-    border-radius: 10%;
+    top: -2px;
+    right: -7px;
+    padding: 4px 4px 2px 4px;
+    border-radius: 4px;
     background-color: red;
     color: white;
-    font-size: 12px;
+    font-size: 9px;
   }
 
   .text {
