@@ -887,7 +887,7 @@ export default {
       this.uniqueUserTable = this.filterUnique(this.uniqueUserTable)
       this.items = []
       this.uniqueUserTable.forEach(element =>
-          this.items.push({ cargo: element.id, nombre: element.name, area: element.cc })
+          this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name })
       )
       let element = document.getElementById('table_add_employee')
       element.classList.remove('d-none')
