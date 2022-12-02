@@ -292,7 +292,7 @@ export default {
       serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
-        class: "", //is-valid
+        class: "datatable", //is-valid
         message: "",
       },
       success: {

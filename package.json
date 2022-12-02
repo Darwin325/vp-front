@@ -1,6 +1,6 @@
 {
   "name": "VirtualPartner",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
@@ -42,7 +42,7 @@
     "vue-typeahead-bootstrap": "^2.12.0",
     "vuejs-datatable": "^2.0.0-alpha.7",
     "vuelidate": "^0.7.7",
-    "vueperslides": "^3.4.2",
+    "vueperslides": "^2.16.0",
     "vuex": "^3.6.2",
     "weekstart": "^1.1.0",
     "xlsx": "^0.16.9",

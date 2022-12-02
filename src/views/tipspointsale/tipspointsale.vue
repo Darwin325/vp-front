@@ -31,7 +31,7 @@
               <div class="col-md-6 mt-4">
                 <span class="cta" style="color: #5d5fef">Escenario</span>
                 <div class="border-top pt-4">
-                  <!-- <b-form-checkbox-group size="lg">
+                   <b-form-checkbox-group size="lg">
                   <b-form-checkbox
                     v-for="scenario in pointSaleIndex.scenarios"
                     v-model="escenario"
@@ -40,15 +40,14 @@
                   >
                     {{ scenario.name }}
                   </b-form-checkbox>
-                </b-form-checkbox-group>  -->
+                </b-form-checkbox-group>  
 
-                  <select @change="cambioelselect($event)" v-model="escenario"
+                  <!--select @change="cambioelselect($event)" v-model="escenario"
                     class="buscar-empleado redondo-8 w-100 mt-4 mb-2">
-                    <!--option hidden selected="selected" value="">Selecciona una opción</option-->
                     <option v-for="scenario in pointSaleIndex.scenarios" :key="scenario.id" :value="scenario.id">
                       {{ scenario.name }}
                     </option>
-                  </select>
+                  </select-->
 
                 </div>
               </div>
@@ -76,6 +75,8 @@
                         <overlay-button class="float-none"></overlay-button>
                       </template>
                     </b-overlay>
+
+                   
                   </div>
 
 
@@ -86,9 +87,65 @@
         </div>
 
         <div class="row">
+
+
+
+          <div class="col-md-8 col-sm-12">
+            <div class="buscar-empleado mt-4 mb-4">
+              <div class="input-group-prepend">
+                <span class="icon icon-search1"></span>
+              </div>
+              <input type="search" placeholder="Buscar Punto de Venta" aria-label="Buscar Punto de Venta"
+                autocomplete="off" class="form-control body_regular" v-model="filter" style="border: 0px"
+                @keydown="startTipyng()" @keyup="finishTipyng()" />
+            </div>
+          </div>
+      
+          <div class="mt-5" v-if="loading" id="loader"></div>
+          <div v-else class="col-12 ml-1 mt-2 mb-1 mr-2">
+            <datatable :columns="datatable.columns" :data="datatable.rows" :filter="datatable.filter"
+              :per-page="datatable.perPage" :page="datatable.page"
+              class="col-12 mt-5 table table-hover table-borderless">
+              <template slot-scope="{ row, columns }">
+                <tr @click="editPointsSales(row)">
+                  <template>
+                    <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row">
+                    </datatable-cell>
+                  </template>
+                </tr>
+              </template>
+            </datatable>
+            <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+              <Pagination :data="pointsSales.data" :limit="10" @pagination-change-page="getFilterDp">
+                <template #prev-nav>
+                  <span>&lt;</span>
+                </template>
+                <template #next-nav>
+                  <span>&gt;</span>
+                </template>
+              </Pagination>
+            </div>
+          </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
           <div class="col-md-12">
             <div class="ml-4 mt-2 mb-1 mr-0">
               <Tipspointsaletable @ver="verRegistro" @paginar="obtenerDatatableFilter" :registros="pointSales"
+                :loading="loading"></Tipspointsaletable>
+            </div>
+            <div class="ml-4 mt-2 mb-1 mr-0">
+              <Tipspointsaletable @ver="verRegistro" @paginar="getFilterDp" :registros="pointsSales.data"
                 :loading="loading"></Tipspointsaletable>
             </div>
           </div>
@@ -177,6 +234,20 @@ export default {
       bodegaSelected: null,
       bodegaSelectedName: null,
       pdvSeleccionado: null,
+
+filter:"",//agregado para prueba
+datatable: {
+        total: 18,
+        perPage: 10,
+        last_page: 2,
+        page: 1,
+        columns: [],
+        rows: [],
+      },
+
+
+
+
       paramHistory: {
         modification_type: 2,
         origin: [1],
@@ -196,6 +267,7 @@ export default {
     pdvSeleccionado: function (event) {
       this.bodegaSelected = event.id;
       this.pdvSeleccionado = event;
+      console.log("bo",this.bodegaSelected );
     },
   },
   mounted() {
@@ -223,7 +295,19 @@ export default {
       "loadingPdvs",
     ]),
 
+
+    ...mapState("modPlatformSettings", [
+      "pointsSales",
+      "pointsSale",
+      "loading",
+      "error",
+      "message",
+    ]),//Agregado para Prueba
+
+
+
     titleInfo() {
+      console.log("E-",this.error);
       return this.error ? "¡Error!" : "¡Proceso exitoso!";
     },
 
@@ -251,6 +335,73 @@ export default {
       "actGetHistorialTables",
       "actGetPdvs",
     ]),
+
+//Agregado para prueba
+
+...mapActions("modPlatformSettings", [
+      "actLineDeals",
+      "actGetZonesByLB",
+      "actPointsSales",
+      "actPointSales",
+      "actSavePointSale",
+      "actUpdatePointSale",
+      "actDeletePointSale",
+    ]),
+    startTipyng() {
+      clearTimeout(this.runTime);
+    },
+    finishTipyng() {
+      this.runTime = setTimeout(() => {
+        this.getFilterDp();
+      }, 1500);
+    },
+    getPointsSales() {
+      let page = [];
+      page = {
+        page: this.datatable.page,
+      };
+
+      this.actPointsSales(page).then(() => {
+        if (this.lineDeals.data) {
+          this.pointsSales.data.data.forEach((x) => {
+            this.datatable.rows.push({
+              id: x.id,
+              code: x.code,
+              name: x.name,
+              line_deal_name: x.line_deal_name,
+            });
+          });
+        }
+      });
+         },
+    
+         getFilterDp(page = 1) {
+      let data2 = [];
+      data2 = {
+        page: page,
+        filter: this.filter,
+      };
+      this.actPointsSales(data2).then(() => {
+        this.datatable.rows = [];
+        if (this.lineDeals.data) {
+          this.pointsSales.data.data.forEach((x) => {
+            this.datatable.rows.push({
+              id: x.id,
+              code: x.code,
+              name: x.name,
+              line_deal_name: x.line_deal_name,
+            });
+          });
+        }
+      });
+     // this.loadRows();
+    },
+
+
+
+
+
+
     cambioelselect(event) {
       this.escenario = event.target.value;
 
@@ -267,7 +418,8 @@ export default {
         pro_scene_id: this.escenario,
         point_sale_id: this.bodegaSelected,
       };
-      this.actGetDatatable(data);
+      console.log("datatable",data);
+      console.log("datatable2",this.actGetDatatable(data));
     },
 
     limpiar() {
@@ -282,7 +434,8 @@ export default {
       // Obtener el listado de turnos
       this.obtenerDatatable();
       // Obtener el listado de autocomplete
-      this.actGetPdvs();
+      this.getFilterDp();
+     // this.actGetPdvs();
     },
 
     verRegistro(row) {
@@ -302,8 +455,14 @@ export default {
         pro_scene_id: this.pointsale.pro_scene_id,
         id: this.pointsale.id,
       };
+      //this.bodegaSelected =  this.pointsale.pro_scene_id;
+      //this.pdvSeleccionado = this.pointsale.id;
+      console.log("editar",data);
       this.actSavePdvEscenarios(data).then(() => {
         this.$bvModal.hide(this.idConfirModal);
+        console.log("desp_editar",data);
+        console.log("hay error",this.error,this.message);
+
         this.$bvModal.show(this.idInfoModal);
         this.obtenerDatatable();
       });
