@@ -29,6 +29,8 @@ export default {
     },
 
     setPointSale: (state, pointsale) => {
+      console.log("state ",state);
+      console.log("pointsale ",pointsale);
       state.pointsale = [];
       state.pointsale = pointsale;
     },
@@ -59,10 +61,14 @@ export default {
 
     setPdvs: (state, pdvs) => {
       state.pdvs = pdvs;
+      console.log("pdvs", pdvs);
     },
 
     setLoadingPdvs: (state, loadingPdvs) => {
+
+      console.log("load_pdvs",state.loadingPdvs);
       state.loadingPdvs = loadingPdvs;
+      console.log("pdvs", loadingPdvs);
     },
 
     setMessage: (state, message) => {
@@ -112,21 +118,21 @@ export default {
         await ApiPermisos.saveReportPdvEscenarios(data)
           .then((response) => {
             response.error
-              ? commit("setError", response.message)
+              ? commit("setError", response.error)
               : commit("setMessage", response.message);
             commit("setLoadingSave", false);
             return response;
           })
           .catch((response) => {
             commit("setLoadingSave", false);
-            commit("setMessage", "Ocurrió un error actualizando el scenario");
+            commit("setMessage", "Ocurrió un error actualizando el escenario");
             return response;
           });
       } catch (error) {
         commit("setLoadingSave", false);
         commit(
           "setError",
-          "Ocurrió un error actualizando el scenario. 'store'"
+          "Ocurrió un error actualizando el escenario. 'store'"
         );
         return error;
       }
@@ -148,17 +154,23 @@ export default {
     actGetPdvs: async ({ commit }) => {
       commit("setLoadingPdvs", true);
       let response = await ApiPermisos.getAutocompletePdvs();
+     // let response = await ApiPermisos.getPointsSales(data);
       if (response.error) {
+        console.log("auto-com",response.error);
         commit("setLoadingPdvs", false);
         return response.error;
       } else {
         commit("setLoadingPdvs", false);
+        console.log("rersponde",response.data);
         commit("setPdvs", response.data);
       }
+
+      console.log("pdv", response.data);
       return response;
     },
 
     actSetPointSale: async ({ commit }, data) => {
+      console.log("data_editar",data);
       commit("setPointSale", data);
     },
 

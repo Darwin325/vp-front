@@ -87,7 +87,6 @@ export default {
 .card-header {
   background-color: none !important;
 }
-
 .card {
   background: #ffffff !important;
   box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14) !important;

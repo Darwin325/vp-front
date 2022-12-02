@@ -56,53 +56,7 @@ border-radius: 100px;">
               </button>
             </div>
           </div>
-          <!--div class="filtros-open">
-              <b-button
-                pill
-                class="text-center button-danger pl-4"
-                size="lg"
-                variant="outline-danger"
-                style="
-                  border: none;
-                  width: 169px;
-                  position: relative;
-                  top: 50px;
-                  left: 20px;
-                "
-                @click="limpiar()"
-              >
-                Quitar todos los filtros
-               
-              </b-button>
-              <button
-                class="button-secundary"
-                style="
-                  margin-left: auto;
-                  margin-bottom: 10px;
-                  position: realtive;
-                  width: 121px;
-                  height: 40px;
-                  border-radius: 100px;
-                "
-                v-b-toggle.accordion-1
-                variant="light"
-              >
-                <span class="when-opened">
-                  Filtros
-                  <img
-                    class="centerImg1 pl-0"
-                    src="@/assets/images/icons/filter.svg"
-                  />
-                </span>
-                <span class="when-closed">
-                  Filtros
-                  <img
-                    class="centerImg1 pl-0"
-                    src="@/assets/images/icons/filter.svg"
-                  />
-                </span>
-              </button>
-            </div-->
+         
         </div>
         <div class="row">
           <div class="col-md-12">
@@ -136,33 +90,7 @@ border-radius: 100px;">
                           <img class="leftImg1 mr-3" src="@/assets/images/icons/cerrado.svg">
                         </label>
                       </div>
-                      <!-- <b-form-checkbox
-                          id="checkbox-2"
-                          v-model="estado"
-                          name="checkbox-2"
-                          value="2"
-                          @change="obtenerDatatableFilter(1)"
-                          style="margin-top: 20px"
-                        >
-                          <img
-                            class="leftImg1"
-                            src="@/assets/images/icons/cerrado.svg"
-                          />
-                        </b-form-checkbox>
-                        <b-form-checkbox
-                          id="checkbox-1"
-                          v-model="estado"
-                          name="checkbox-1"
-                          value="1"
-                          @change="obtenerDatatableFilter(1)"
-                          style="margin-top: 20px"
-                        >
-                          <img
-                            class="leftImg1"
-                            src="@/assets/images/icons/pendiente.svg"
-                          />
-                        </b-form-checkbox> -->
-                    </div>
+                   </div>
                   </div>
                   <div class="col-4">
                     <img class="rightImg1" src="@/assets/images/onboarding/add_information.svg" />
@@ -189,7 +117,12 @@ border-radius: 100px;">
                 </template>
               </datatable>
               <div class="col-12">
-                <b-pagination align="center" v-model="pagina" :total-rows="datatable.total"
+                <b-pagination class=" col-12
+                        pagination_light
+                        my-5
+                        d-flex
+                        justify-content-center"
+                        align="center" v-model="pagina" :total-rows="datatable.total"
                   :per-page="datatable.per_page" aria-controls="my-table"></b-pagination>
                 <!-- <div  class="col-12 cont-pagination my-5 d-flex justify-content-center" >
               <Pagination
@@ -205,9 +138,8 @@ border-radius: 100px;">
                 </template>
               </Pagination> -->
 
-
-
               </div>
+       
               <!--div class="cont-no-data" v-show="datatable.rows.length <= 0">
                   <div class="col-12 col-md-8 col-lg-7 mx-auto mt-3">
                     <img src="@/assets/images/demands/user-mail.svg" alt="user email" width="100%" />
@@ -229,6 +161,7 @@ border-radius: 100px;">
 <script>
 //import TemplateLetter from "./TemplateLetter.vue";
 //import Pagination from "laravel-vue-pagination";
+import  "@/assets/scss/components/tables.scss";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import EstadoNovedad from "@/components/datatables/EstadoNovedad.vue";
@@ -238,7 +171,7 @@ import serverConfig from "../../services/config";
 export default {
   name: "tipsreporthistory",
   components: {
-    //Pagination,
+   // Pagination,
     MainBarMenuV2,
     //TemplateLetter,
     HeadingUser,
@@ -481,6 +414,8 @@ export default {
 
 <style lang="scss" scoped>
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+
+
 .page-request {
   .custom-control-input:checked~.custom-control-label::before {
     content: "\02713" !important;
@@ -1253,12 +1188,13 @@ input[ type=checkbox]:hover+label:before {
   box-shadow: 0px 0px 4px #5D5FEF;
 }
 
-.pagination {
+
+.pagination{
   color: red !important;
 
-  li .page-item.active .page-link {
+  .page-item.active .page-link {
     color: #fff !important;
-    background-color: blue !important;
+    background-color:red !important;
     border-color: blue !important;
   }
 
@@ -1269,5 +1205,23 @@ input[ type=checkbox]:hover+label:before {
 
 li button.page-link>.pagination {
   color: red !important;
+}
+</style>
+<style >
+
+
+.pagination .page-item.active .page-link {
+   /* color: #fff !important;*/
+    background-color: #e9ecef !important;
+    border-color: #dee2e6 !important;
+  }
+
+  .pagination  button.page-link {
+    color: #eceff1  !important;
+  }
+
+
+li button.page-link>.pagination {
+  color: #eceff1 !important;
 }
 </style>

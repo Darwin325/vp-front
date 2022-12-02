@@ -31,8 +31,7 @@ export default {
 </script>
 <style lang="scss">
 #save-modal {
-  .button-primary {
-  }
+  
   .button-save-modal {
     background: #5d5fef !important;
     border-radius: 8px !important;
