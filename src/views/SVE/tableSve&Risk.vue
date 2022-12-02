@@ -194,35 +194,67 @@
             </div>
           </div>
         </div>
-        <button v-if="!risk" class="regular text-left mt-5" @click="getHistoryGes">
-          <img
-            class="centerImg1 mr-3"
-            src="@/assets/images/icons/eye.svg"
-            width="20px"
-          />Ver historial de modificaciones
-        </button>
-        <div v-if="!risk">
-            <div class="mt-5" v-if="loading3" id="loader"></div>
-            <b-table
-            v-else
-            :items="tableGesEmployeesDetail.rows"
-            class="col-12 mt-5 table-views p-0"
-            >
-            <template #cell(Nombre)="row">
-                {{ row.item.Nombre.name }}<br />
-                <b>c.c. {{ row.item.Nombre.cc }}</b>
-            </template>
-            </b-table>
-            <div
-                class="col-12 cont-pagination my-5 d-flex justify-content-center"
+        <b-tabs content-class="mt-5" v-model="tabsGesEmployees">
+          <b-tab title="Información de personas">
+            <div v-if="!risk">
+              <div class="mt-5" v-if="loading3" id="loader"></div>
+              <b-table
+                  v-else
+                  :items="tableGesEmployeesDetail.rows"
+                  class="col-12 mt-5 table-views p-0"
+              >
+                <template #cell(Nombre)="row">
+                  {{ row.item.Nombre.name }}<br />
+                  <b>c.c. {{ row.item.Nombre.cc }}</b>
+                </template>
+              </b-table>
+              <div
+                  class="col-12 cont-pagination my-5 d-flex justify-content-center"
               >
                 <Pagination
-                  :data="tableGESemployees"
-                  :limit="10"
-                  @pagination-change-page="tableEmployeesDetailPagination"
+                    :data="tableGESemployees"
+                    :limit="10"
+                    @pagination-change-page="tableEmployeesDetailPagination"
                 ></Pagination>
               </div>
-        </div>
+            </div>
+          </b-tab>
+          <b-tab title="Historial de modificaciones" class="regular text-left">
+            <!-- Se comenta funcion de data-->
+            <!--@click="getHistoryGes"-->
+            <div class="col-12" id="modal-history-ges">
+              <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes">
+              <template #cell(Detalles)="row" @click="row.toggleDetails">
+                <template @click="row.toggleDetails">
+                  <a
+                      v-if="row.item.details[0]"
+                      size="sm"
+                      @click="row.toggleDetails"
+                      class="mr-2"
+                      style="cursor: pointer;"
+                  >
+                    {{ row.detailsShowing ? "Ocultar" : "Mostar" }} Detalles
+                    <img
+                        class="centerImg1"
+                        src="@/assets/images/icons/blue-eye.svg"
+                        width="15px"
+                    />
+                  </a>
+                  <p v-else>---</p>
+                </template>
+              </template>
+
+              <template #row-details="row">
+                <b-table
+                    :items="row.item.details"
+                    style="background-color:#f3f3f3;"
+                ></b-table>
+              </template>
+            </b-table>
+            </div>
+          </b-tab>
+
+        </b-tabs>
         <div v-if="risk" class="">
             <h2 class="mt-5">Identificación de riesgo potencial</h2>
             <div class="col-12 mt-5 p-3 shadow">
@@ -236,13 +268,7 @@
                         <p class="ml-3 p-0">Habilitar edición</p>
                     </div>
                     <div v-else></div>
-                    <button class="regular text-left" @click="getHistoryGes">
-                    <img
-                        class="centerImg1 mr-3"
-                        src="@/assets/images/icons/eye.svg"
-                        width="20px"
-                    />Ver historial de modificaciones
-                    </button>
+
                 </div>
                 <div class="col-12 d-flex flex-wrap p-0">
                     <div class="col-6">
@@ -565,73 +591,6 @@
 
     <!-- 3 MODAL HISTORIAL CAMBIOS  -->
 
-    <b-modal
-      id="modal-history-ges"
-      hide-footer
-      centered
-      size="lg"
-      class="text-center"
-    >
-    <div class="modalsTables">
-      <h3 class="font-weight-bold mb-4">
-        <img
-          class="centerImg1 mr-3"
-          src="@/assets/images/icons/blue-eye.svg"
-          width="33px"
-        />Historial de modificaciones realizadas
-      </h3>
-      <div v-if="loading2" class="col-12">
-        <div class="mt-5" v-if="loading2" id="loader2"></div>
-      </div>
-      <div v-else class="col-12 d-flex flex-column align-items-center">
-        <div class="col-12">
-          <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes">
-            <template #cell(Detalles)="row" @click="row.toggleDetails">
-              <template @click="row.toggleDetails">
-                <a
-                  v-if="row.item.details[0]"
-                  size="sm"
-                  @click="row.toggleDetails"
-                  class="mr-2"
-                  style="cursor: pointer;"
-                >
-                  {{ row.detailsShowing ? "Ocultar" : "Mostar" }} Detalles
-                  <img
-                    class="centerImg1"
-                    src="@/assets/images/icons/blue-eye.svg"
-                    width="15px"
-                  />
-                </a>
-                <p v-else>---</p>
-              </template>
-            </template>
-
-            <template #row-details="row">
-              <b-table
-                :items="row.item.details"
-                style="background-color:#f3f3f3;"
-              ></b-table>
-            </template>
-          </b-table>
-          <div
-            class="col-12 cont-pagination my-5 d-flex justify-content-center"
-          >
-            <Pagination
-              :data="gesHistory"
-              :limit="10"
-              @pagination-change-page="getHistoryGes"
-            ></Pagination>
-          </div>
-        </div>
-        <button
-          class="mt-5 mb-5 col-4 btn btn-success"
-          @click="$bvModal.hide('modal-history-ges')"
-        >
-          Entendido
-        </button>
-      </div>
-    </div>
-    </b-modal>
   </div>
 </template>
 
@@ -687,7 +646,8 @@ export default {
       riskEvaluated:'',
       observations:'',
       newCalification:false,
-      confirmation:{}
+      confirmation:{},
+      tabsGesEmployees: 0,
     };
   },
   computed: {
@@ -715,6 +675,13 @@ export default {
     };
     this.loadRows(data);
     this.listSVE()
+  },
+  watch:{
+    tabsGesEmployees(){
+      if (this.tabsGesEmployees === 1){
+        this.getHistoryGes()
+      }
+    },
   },
   methods: {
     ...mapActions("modSVE", [
@@ -924,7 +891,7 @@ export default {
     },
     getHistoryGes() {
       this.itemsHistoryGes = [];
-      this.$root.$emit("bv::show::modal", "modal-history-ges");
+      this.$root.$emit("modal-history-ges")
       let id = (this.risk? this.gesInfo.id:this.ges.id)
       this.actGetHistoryGES(id).then(() => {
         (this.fieldsHistoryGes = ["Id", "Tipo", "Fecha", "Detalles"]),
