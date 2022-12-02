@@ -124,7 +124,7 @@
           <div class="d-flex justify-content-between">
             <div>
               <p class="font-weight-bold font-italic" style="font-size:14px">
-                GES {{ gesInfo.code_type_ges }}
+                GES {{ gesInfo.type }}
               </p>
               <h2>{{ gesInfo.name }}</h2>
             </div>
@@ -145,7 +145,7 @@
             <div class="col-3 p-0">
               <p>Total de personas</p>
               <div class="d-flex align-items-center">
-                <h2 class="font-weight-bold m-0">{{ gesInfo.total_people }}</h2>
+                <h2 class="font-weight-bold m-0">{{ gesInfo.total_employees }}</h2>
                 <img
                   class="centerImg1 ml-3"
                   src="@/assets/images/icons/people.svg"
@@ -202,26 +202,66 @@
           />Ver historial de modificaciones
         </button>
         <div v-if="!risk">
-            <div class="mt-5" v-if="loading3" id="loader"></div>
+          <template v-if="getProcessingEmployees">
+            <loader-version2 />
+          </template>
+          <template v-else>
             <b-table
-            v-else
-            :items="tableGesEmployeesDetail.rows"
-            class="col-12 mt-5 table-views p-0"
+                :fields="[
+                    {
+                      key: 'charge',
+                      label: 'Cargo',
+                      sortable: true,
+                    },
+                    {
+                      key: 'name',
+                      label: 'Nombre / C.C',
+                      sortable: true,
+                    },
+                    {
+                      key: 'area',
+                      label: 'Área',
+                      sortable: true,
+                    },
+                    {
+                      key: 'health_condition',
+                      label: 'Condición de salud',
+                      sortable: true,
+                    },
+                    {
+                      key: 'option',
+                      label: '',
+                    }
+                ]"
+                :items="getEmployeesGES.data"
+                class="col-12 mt-5 table-views p-0"
             >
-            <template #cell(Nombre)="row">
-                {{ row.item.Nombre.name }}<br />
-                <b>c.c. {{ row.item.Nombre.cc }}</b>
-            </template>
+              <template #cell(name)="row">
+                {{ row.item.name }}<br />
+                <b>c.c. {{ row.item.cc }}</b>
+              </template>
+
+<!--              <template #cell(option)="row">
+                    <span class="status deleteWorker" style="cursor: pointer">
+                      Ver conceptos médicos
+                      <img
+                          :key="row.item.id"
+                          class="centerImg1 mr-1"
+                          src="@/assets/images/icons/eye-line.png"
+                          width="20px" />
+                    </span>
+              </template>-->
             </b-table>
             <div
                 class="col-12 cont-pagination my-5 d-flex justify-content-center"
-              >
-                <Pagination
-                  :data="tableGESemployees"
+            >
+              <Pagination
+                  :data="getEmployeesGES"
                   :limit="10"
-                  @pagination-change-page="tableEmployeesDetailPagination"
-                ></Pagination>
-              </div>
+                  @pagination-change-page="paginateEmployeeGES"
+              ></Pagination>
+            </div>
+          </template>
         </div>
         <div v-if="risk" class="">
             <h2 class="mt-5">Identificación de riesgo potencial</h2>
@@ -302,153 +342,171 @@
             Asignale un tipo de GES y un nuevo nombre
           </p>
           <div class="mt-5" v-if="loading2" id="loader2"></div>
-          <div v-else class="text-center"> <b-tabs v-model="tabIndex"  content-class="mt-5 ">
-            <b-tab title="Identifica el GES">
-              <div class="align-items-center mb-4">
-                <b-form-select
-                    :disabled="editBasicInfo"
-                    class="mt-2"
-                    v-model="selectedGES"
-                    :options="optionsGES"
-                />
-                <b-form-select
-                    :disabled="editBasicInfo"
-                    class="mt-3"
-                    v-model="sve"
-                    :options="optionsSVE"
-                />
-                <input
-                    :disabled="editBasicInfo"
-                    type="text"
-                    class="col-12 my-3 input-vp2"
-                    v-model="nameGES"
-                    placeholder="Nombre del GES"
-                />
-                <div class="row align-content-center">
+          <div v-else class="text-center">
+            <b-tabs v-model="tabIndex"  content-class="mt-5 ">
+              <b-tab title="Identifica el GES">
+                <div class="align-items-center mb-4">
+                  <ul>
+                    <li v-for="error in getErrors" :key="error" style="color: red;">
+                      {{ error }}
+                    </li>
+                  </ul>
+                  <b-form-select
+                      :disabled="editBasicInfo"
+                      class="mt-2"
+                      v-model="selectedGES"
+                      :options="optionsGES"
+                  />
+                  <b-form-select
+                      :disabled="editBasicInfo"
+                      class="mt-3"
+                      v-model="sve"
+                      :options="optionsSVE"
+                  />
+                  <input
+                      :disabled="editBasicInfo"
+                      type="text"
+                      class="col-12 my-3 input-vp2"
+                      v-model="nameGES"
+                      placeholder="Nombre del GES"
+                  />
+                  <div class="row align-content-center">
+                    <div class="col-md-auto ml-auto">
+                      <button
+                          :disabled="getProcessing || validGes === false"
+                          v-if="!editGesValue"
+                          class="btn btn-primary"
+                          @click="saveGes()/*$bvModal.hide('modal-create-ges')*/" >
+                        Agregar GES
+                      </button>
+                    </div>
+                    <div class="col-md-auto mr-auto">
+                      <button
+                          :disabled="validGes === false"
+                          class="btn btn-primary"
+                          @click.prevent="addEmployeeToGES() /*createEditGes()*/" >
+                        Agregar empleados
+                      </button>
+                    </div>
+                    <div class="col-md-6">
+                      <button
+                          v-if="editGesValue"
+                          class="delete col-6"
+                          @click="confirm('delete')" >
+                        Borrar GES
+                        <img src="@/assets/images/icons/delete_trash.svg" alt="" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </b-tab>
+              <b-tab :disabled="validGes === false" title="Agregar empleados">
+                <div>
+                  <ul>
+                    <li v-for="(error, iError) in getErrors" :key="iError" style="color: red;">
+                      {{iError}} {{ error }}
+                    </li>
+                  </ul>
+                  <v-select
+                      class="mt-3 col-12 p-0 "
+                      label="name_cc_sharp_id"
+                      :options="employeesBySearch"
+                      v-model="employee"
+                      @search="filterEmployees"
+                      @input="addTempEmployee()/*actGetEmployeeInfo(employee.id)*/"
+                  >
+                    <template slot="no-options">
+                      No se encontro ningun trabajador
+                    </template>
+                  </v-select>
+                  <div class=" col-12 p-0 my-5 mx-auto">
+                    <div v-for="(temp, tKey) in tempEmployees" :key="tKey" class="p-2 d-flex align-items-start justify-content-center border rounded" >
+                      <div class="row" >
+                        <div class="col-6">
+                          {{ temp.name }}
+                          <p>
+                            {{ temp.cc }}
+                          </p>
+                        </div>
+                        <div>
+                          <button
+                              class="alert alert-success addEmployee"
+                              @click="addIdEmployee(temp)">
+                            + Agregar
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+<!--                  <div v-if="employeeInfo.data" class=" col-12 p-0 my-5 mx-auto">-->
+<!--                    <div class="p-2 d-flex align-items-center justify-content-center border rounded" >-->
+<!--                      <p> {{ employeeInfo.data.employee.employee }} </p>-->
+<!--                      <button-->
+<!--                          class=" alert alert-success addEmployee"-->
+<!--                          @click="addEmployee()">-->
+<!--                        + Agregar-->
+<!--                      </button>-->
+<!--                    </div>-->
+<!--                  </div>-->
+                  <b-alert v-model="alert.show" :variant="alert.color" dismissible>{{ alert.text }}</b-alert>
+                </div>
+                <div class="row d-none" id="table_add_employee">
+                  <div class="col-12" >
+                    <p>Personas relacionadas con el GES:</p>
+                    <b-table
+                        small
+                        hover
+                        :fields="fields"
+                        :items="items"
+                        class="col-12 mt-2 table-views p-0">
+<!--                      <template #cell(Nombre)="row">-->
+<!--                        {{ row.item.Nombre.name }}<br />-->
+<!--                        <b>c.c. {{ row.item.Nombre.cc }}</b>-->
+<!--                      </template>-->
+                      <template #cell(option)="row">
+                    <span
+                        class="status deleteWorker"
+                        :style="'background-color:#FEEFEF'"
+                        @click="forgetTempEmployee(row.item)"
+                    >
+                      <img
+                          class="centerImg1 mr-1"
+                          src="@/assets/images/icons/close.svg"
+                          width="20px"
+                      />
+                    </span>
+                      </template>
+                    </b-table>
+<!--                    <div-->
+<!--                        class="col-12 cont-pagination my-5 d-flex justify-content-center"-->
+<!--                    >-->
+<!--                      <Pagination-->
+<!--                          :data="tableGESemployees"-->
+<!--                          :limit="10"-->
+<!--                          @pagination-change-page="tableEmployeesPagination"-->
+<!--                      ></Pagination>-->
+<!--                    </div>-->
+                  </div>
+                </div>
+                <div class="row mt-4">
                   <div class="col-md-auto ml-auto">
                     <button
-                        v-if="!editGesValue"
-                        class="btn btn-primary"
-                        @click="$bvModal.hide('modal-create-ges')"
-                    >
-                      Agregar GES
+                        :disabled="getProcessing || validGes === false"
+                        class="btn btn-primary" @click.prevent="saveGes()">
+                      confirmar
                     </button>
                   </div>
                   <div class="col-md-auto mr-auto">
                     <button
-                        :disabled="selectedGES == null || nameGES == ''"
-                        class="btn btn-primary"
-                        @click="createEditGes()"
-                    >
-                      Agregar empleados
-                    </button>
-                  </div>
-                  <div class="col-md-6">
-                    <button
-                        v-if="editGesValue"
-                        class="delete col-6"
-                        @click="
-                  confirm('delete')
-                "
-                    >
-                      Borrar GES
-                      <img src="@/assets/images/icons/delete_trash.svg" alt="" />
+                        class="btn btn-primary-outline"
+                        @click.prevent="$bvModal.hide('modal-create-ges')">
+                      Cancelar
                     </button>
                   </div>
                 </div>
-              </div>
-            </b-tab>
-            <b-tab :disabled="gesCreate" title="Agregar empleados">
-              <div>
-                <v-select
-                    class="mt-3 col-12 p-0 "
-                    label="name_cc_sharp_id"
-                    :options="employeesBySearch"
-                    v-model="employee"
-                    @search="filterEmployees"
-                    @input="actGetEmployeeInfo(employee.id)"
-                >
-                  <template slot="no-options">
-                    No se encontro ningun trabajador
-                  </template>
-                </v-select>
-                <div v-if="employeeInfo.data" class=" col-12 p-0 my-5 mx-auto">
-                  <div
-                      class="p-2 d-flex align-items-center justify-content-center border rounded"
-                  >
-                    <p>
-                      {{ employeeInfo.data.employee.employee }}
-                    </p>
-                    <button
-                        class=" alert alert-success addEmployee"
-                        @click="addEmployee()"
-                    >
-                      + Agregar
-                    </button>
-                  </div>
-                </div>
-                <b-alert v-model="alert.show" :variant="alert.color" dismissible>{{
-                    alert.text
-                  }}</b-alert>
-              </div>
-              <div class="row d-none" id="table_add_employee">
-                <div class="col-12" >
-                  <p>Personas relacionadas con el GES:</p>
-                  <div class="mt-5" v-if="loading2" id="loader"></div>
-                  <b-table
-                      v-else
-                      small
-                      :items="tableGesEmployeesLocal.rows"
-                      class="col-12 mt-2 table-views p-0"
-                  >
-                    <template #cell(Nombre)="row">
-                      {{ row.item.Nombre.name }}<br />
-                      <b>c.c. {{ row.item.Nombre.cc }}</b>
-                    </template>
-                    <template #cell(delete)="row">
-                  <span
-                      class="status deleteWorker"
-                      :style="'background-color:#FEEFEF'"
-                      @click="deleteEmployee(row.item.delete)"
-                  >
-                    <img
-                        class="centerImg1 mr-1"
-                        src="@/assets/images/icons/close.svg"
-                        width="20px"
-                    />
-                    Quitar
-                  </span>
-                    </template>
-                  </b-table>
-                  <div
-                      class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                  >
-                    <Pagination
-                        :data="tableGESemployees"
-                        :limit="10"
-                        @pagination-change-page="tableEmployeesPagination"
-                    ></Pagination>
-                  </div>
-                </div>
-              </div>
-              <div class="row mt-4">
-                <div class="col-md-auto ml-auto">
-                  <button class="btn btn-primary">
-                    confirmar
-                  </button>
-                </div>
-                <div class="col-md-auto mr-auto">
-                  <button
-                      class="btn btn-primary-outline"
-                  >
-                    Cancelar
-                  </button>
-                </div>
-              </div>
-            </b-tab>
-          </b-tabs></div>
-
-
+              </b-tab>
+            </b-tabs>
+          </div>
         </div>
       </div>
     </b-modal>
@@ -533,7 +591,7 @@
           width="20%"
         />
         <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-        <p class="pt-5">{{ message.message }}</p>
+        <p class="pt-5">{{ messageSuccess }}</p>
         <button
           class="mt-5 mb-5 col-6 btn btn-success"
           @click="$bvModal.hide('modal-success')"
@@ -636,7 +694,7 @@
 </template>
 
 <script>
-import { mapState, mapActions } from "vuex";
+import {mapState, mapActions, mapGetters} from "vuex";
 import Pagination from "laravel-vue-pagination";
 export default {
     props:{
@@ -687,7 +745,33 @@ export default {
       riskEvaluated:'',
       observations:'',
       newCalification:false,
-      confirmation:{}
+      confirmation:{},
+      messageModal: '',
+      tempEmployees: [],
+      tempIdEmployees: [],
+      fields: [
+        {
+          key: 'cargo',
+          label: 'Cargo',
+          sortable: true,
+        },
+        {
+          key: 'nombre',
+          label: 'Nombre / C.C',
+          sortable: true,
+        },
+        {
+          key: 'area',
+          label: 'Área',
+          sortable: true,
+        },
+        {
+          key: 'option',
+          label: '',
+        }
+      ],
+      items: [],
+      uniqueUserTable:[]
     };
   },
   computed: {
@@ -705,7 +789,26 @@ export default {
       "gesPr",
       "sveList"
     ]),
+    /**
+     * Validacion para crear un nuevo GES
+     */
+    validGes () {
+      return !!(this.selectedGES && this.sve && this.nameGES)
+    },
+    /**
+     * Mensage que se muestra en la modal de succes
+     */
+    messageSuccess() {
+      return this.message.message ?? this.messageModal
+    },
     ...mapState("modOhAnalyst", ["employeeInfo", "employeesBySearch"]),
+    ...mapGetters('htGes', [
+        'getProcessing',
+        'getErrors',
+        'getIsSuccess',
+        'getEmployeesGES',
+        'getProcessingEmployees'
+    ]),
   },
   beforeMount() {
     this.navButtonSelect[0] = "navButtonSelect";
@@ -735,6 +838,91 @@ export default {
       "actGetEmployeeInfo",
       "actGetEmployeesBySearch",
     ]),
+    ...mapActions('htGes', [
+        'store',
+        'indexEmployee'
+    ]),
+    /**
+     * Nuevo Ges
+     */
+    async saveGes() {
+      if (this.validGes) {
+        await this.store({ name: this.nameGES, code_type_ges: this.selectedGES, sve_id: this.sve, employees:this.tempIdEmployees })
+        if (this.getIsSuccess) {
+          this.$bvModal.hide('modal-create-ges')
+          this.messageModal = `Se ha agregado correctamente ${this.nameGES} GES`
+          this.$bvModal.show('modal-success')
+          this.tempEmployees = []
+          this.tempIdEmployees = []
+          this.uniqueUserTable = []
+          this.items = []
+        }
+        return
+      }
+      alert('¡Lo sentimos!, debes validar tu información')
+    },
+
+    /**
+     * Tab de empleados para el GES
+     */
+    addEmployeeToGES() {
+      this.tabIndex = 1
+    },
+
+    /**
+     * Agregar empleados temporales
+     */
+    addTempEmployee() {
+      this.tempEmployees.push(this.employee)
+    },
+
+    /**
+     * Agrega los id temporales de los usuarios
+     */
+    addIdEmployee (employee) {
+      this.tempEmployees = []
+      this.tempIdEmployees.push(employee.id)
+      this.tempIdEmployees = this.filterUnique(this.tempIdEmployees)
+      this.uniqueUserTable.push(employee)
+      this.uniqueUserTable = this.filterUnique(this.uniqueUserTable)
+      this.items = []
+      this.uniqueUserTable.forEach(element =>
+          this.items.push({ cargo: element.id, nombre: element.name, area: element.cc })
+      )
+      let element = document.getElementById('table_add_employee')
+      element.classList.remove('d-none')
+    },
+
+    /**
+     * Elimina el empleado del GES
+     * @param employee
+     */
+    forgetTempEmployee(employee) {
+      this.tempIdEmployees = this.tempIdEmployees.filter((item) => item !== employee.cargo)
+      this.uniqueUserTable = this.uniqueUserTable.filter((item) => item.id !== employee.cargo)
+      this.items = []
+      this.uniqueUserTable.forEach(element =>
+          this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name })
+      )
+    },
+
+    /**
+     * filtra los modelos a unico
+     * @param model
+     * @returns {*}
+     */
+    filterUnique(model) {
+      return model.filter(function (value, index, self) {
+        return self.indexOf(value) === index;
+      })
+    },
+
+    /**
+     * Paginacion de los empleados al GES
+     */
+    paginateEmployeeGES (page = 1) {
+      this.indexEmployee({ id:this.ges.id, values: { page } })
+    },
 
     createNewGES(){
       this.actionButton = "Nuevo";
@@ -742,7 +930,7 @@ export default {
       this.nameGES = "";
       this.selectedGES = null;
       this.gesCreate = true;
-      this.tableEmployees(this.ges.id);
+      // this.tableEmployees(this.ges.id);
       this.editGesValue = false;
       this.tables = true;
       this.$root.$emit("bv::show::modal", "modal-create-ges");
@@ -777,7 +965,8 @@ export default {
     if(!this.risk){
         this.actGetGES(x).then(() => {
         this.gesInfo = this.ges
-        this.getEmployeesTable(this.gesInfo.id)
+          this.indexEmployee({ id:this.gesInfo.id })
+        // this.getEmployeesTable(this.gesInfo.id)
       });
     }else{
         this.actGetGesPotencialRisk(x).then(() => {
@@ -1092,32 +1281,35 @@ export default {
         });
       });
     },
-    addEmployee() {
-      let id = this.editGesValue ? this.ges.id : this.newGES.id;
-      let data = {
-        ht_ges_id: id,
-        core_employee_id: this.employeeInfo.data.employee.id,
-      };
-      let element = document.getElementById("table_add_employee");
-      element.classList.remove("d-none");
 
-      this.actSaveEmployeeGES(data).then(() => {
-        this.tableEmployees(id);
-        this.getGes(this.gesInfo.id)
-        if (this.error.message) {
-          this.alert = {
-            text: this.error.message,
-            color: "danger",
-            show:true
-          };
-        } else {
-          this.alert = {
-            text: this.message.message,
-            color: "success",
-            show:true
-          };
-        }
-      });
+    addEmployee() {
+      // let id = this.editGesValue ? this.ges.id : this.newGES.id;
+      // let data = {
+      //   ht_ges_id: id,
+      //   core_employee_id: this.employeeInfo.data.employee.id,
+      // };
+      // let element = document.getElementById("table_add_employee");
+      // element.classList.remove("d-none");
+      //
+      // console.log(data )
+
+      // this.actSaveEmployeeGES(data).then(() => {
+      //   this.tableEmployees(id);
+      //   this.getGes(this.gesInfo.id)
+      //   if (this.error.message) {
+      //     this.alert = {
+      //       text: this.error.message,
+      //       color: "danger",
+      //       show:true
+      //     };
+      //   } else {
+      //     this.alert = {
+      //       text: this.message.message,
+      //       color: "success",
+      //       show:true
+      //     };
+      //   }
+      // });
     },
     evaluateRisk(){
         let answersTRUE = 0

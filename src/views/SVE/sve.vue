@@ -43,8 +43,6 @@ export default {
     Tables,
     Diagnostics
   },
-
-
   data() {
       return {
           selectSve:null,
