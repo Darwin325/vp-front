@@ -1,32 +1,14 @@
 <template>
-  <div id="tablesSve6Risk" class="mt-5 col-12">
+  <div id="tablesSve6Risk" class="mt-5 col-xs-12">
+
+
+
     <!-- TABLAS DE GES -->
 
     <div v-if="tables">
-      <div class="d-flex col-6 buttons-tables justify-content-end float-right">
-        <b-button
-          v-b-toggle.filtroTablesSve
-          class="buttonColapse d-flex align-items-center float-right"
-        >
-          <div class="m-3 d-flex align-items-center justify-content-between">
-            <p class="m-0 pr-2">Filtro</p>
-            <img
-              class="centerImg1 arrow"
-              src="@/assets/images/icons/filter_list.svg"
-              width="15px"
-            />
-          </div>
-        </b-button>
-        <button
-          v-if="!risk"
-          @click="createNewGES()"
-          class="btn-create new-responsive ml-3"
-        >
-          Agregar nuevo GES<span>+</span>
-        </button>
-      </div>
+
       <div class="mb-5">
-        <button
+        <!-- <button
           class="navButtons"
           :class="navButtonSelect[0]"
           @click="changeTable('adm')"
@@ -39,9 +21,84 @@
           @click="changeTable('opt')"
         >
           GES Operativo
-        </button>
+        </button> -->
       </div>
-      <b-collapse id="filtroTablesSve" class="col-12 mt-4 py-5 filter">
+
+      <div class="content-toggle">
+                <div class="toggle-search">
+
+          <button
+                        type="button"
+                        name="btn_adm"
+                        class="btn_optionlogin"
+                        @click="changeTable('adm')"
+                        :class="{ bn_active: activeBtn === 'adm' }"
+                      >
+
+                      <span class="cta ml-0" > GES Administrativo</span> 
+                     
+               </button>         
+  
+                      <button
+                        type="button"
+                        name="btnopt"
+                        class="btn_optionlogin"
+                        @click="changeTable('opt')" 
+                        :class="{ bn_active: activeBtn === 'opt' }"
+                      >
+                        <span class="cta" > GES Operativo</span>  
+                      </button>
+        </div>
+
+
+
+        <div class="d-flex w-100 justify-content-end float-right">
+
+        <!-- <b-button
+          v-b-toggle.filtroTablesSve
+          class="buttonColapse d-flex align-items-center float-right"
+        >
+          <div class="m-3 d-flex align-items-center justify-content-between">
+            <p class="m-0 pr-2">Filtro</p>
+            <img
+              class="centerImg1 arrow"
+              src="@/assets/images/icons/filter_list.svg"
+              width="15px"
+            />
+          </div>
+
+        </b-button> -->
+
+        <button
+          v-if="!risk"
+          @click="createNewGES()"
+          class="button-primary"
+        >
+          <span>Agregar nuevo GES  <img class=" pl-1 mb-2" src="@/assets/images/icons/add.svg"></span>
+        </button>
+       
+            <button class="button-secundary" style="margin-left: auto;
+                margin-left: 20px;
+                position: realtive;
+                width: 121px;
+                height: 40px;
+                border-radius: 100px;" v-b-toggle.filtroTablesSve variant="light">
+              <span class="when-opened">
+                Filtros
+                <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+              </span>
+              <span class="when-closed">
+                Filtros
+                <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+              </span>
+            </button>
+       
+
+      </div>
+
+
+          </div>
+      <b-collapse id="filtroTablesSve2" class="col-12 mt-4 py-5 filter">
         <!-- <div class=" d-flex flex-wrap">
                             <div class="col-xl-5 col-sm-10 my-3">
                                 <h3>Busqueda:</h3>
@@ -73,9 +130,111 @@
                             </div>
                         </div> -->
       </b-collapse>
-      <div class="mt-5" v-if="loading" id="loader"></div>
-      <div v-else>
+
+
+      <div class="row">
+          <div class="col-md-12">
+            <b-collapse id="filtroTablesSve" class="filtros" accordion="my-accordion" role="tabpanel" align="left">
+              <b-card-body class=" mb-3 tab-filtros2">
+
+
+
+
+
+                
+                <div class="row" style="flex-wrap:inherit;margin-right: 0px;">
+                  <div class="col-md-4 pl-8" style="margin-left: 16px">
+                    <span class="cta ml-8" style="color: #5d5fef">Caracterización del GES </span>
+                    <div class="linea"></div>
+
+                    <b-form-select
+                      id="SelectCaracterizacion"
+                      class=" pl-4 mt-4 mb-4 w-100 input-vp2"
+                      v-model="selected_C"
+                      :options="options_C"
+                     
+                    ></b-form-select>
+                    <!-- <div class="m-3">
+                      <input v-model="status" type="checkbox" @change="getFilterDp_status($event)" id="checkbox-1"
+                        name="checkbox-1" value="1">
+                      <label for="checkbox-1">
+                        <img class="leftImg1 mr-3" src="@/assets/images/icons/pendiente.svg">
+                      </label>
+                    </div>
+                    <div class="m-3">
+                      <input v-model="status" type="checkbox" @change="getFilterDp_status($event)" id="checkbox-2"
+                        name="checkbox-2" value="2">
+                      <label for="checkbox-2">
+                        <img class="leftImg1 mr-3" src="@/assets/images/icons/cerrado.svg">
+                      </label>
+                    </div>
+                    <div class="m-3">
+                      <input v-model="status" type="checkbox" @change="getFilterDp_status($event)" id="checkbox-3"
+                        name="checkbox-3" value="3">
+                      <label for="checkbox-3">
+                        <img class="leftImg1 mr-3" src="@/assets/images/icons/rechazado.svg">
+                      </label>
+                    </div> -->
+              
+                  </div>
+                  <div class="col-md-4 ml-0">
+                    <span class="cta" style="color: #5d5fef">Tipo del SVE</span>
+                    <div class="linea"></div>
+                    <div class="col-md-12">
+                      <b-form-select
+               
+                class="input-vp2 pl-4 mt-4 mb- w-100"
+                v-model="sve"
+                :options="optionsSVE"
+                @change="change_T"
+              >
+
+            </b-form-select>
+
+                      <!-- <div class="buscar-empleado mt-4 mb-4">
+                        <div class="input-group-prepend">
+                          <span class="icon">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                d="M8.1665 0.666656C12.3065 0.666656 15.6665 4.02666 15.6665 8.16666C15.6665 12.3067 12.3065 15.6667 8.1665 15.6667C4.0265 15.6667 0.666504 12.3067 0.666504 8.16666C0.666504 4.02666 4.0265 0.666656 8.1665 0.666656ZM8.1665 14C11.389 14 13.9998 11.3892 13.9998 8.16666C13.9998 4.94332 11.389 2.33332 8.1665 2.33332C4.94317 2.33332 2.33317 4.94332 2.33317 8.16666C2.33317 11.3892 4.94317 14 8.1665 14ZM15.2373 14.0592L17.0051 15.8263C17.3308 16.1519 17.3309 16.6798 17.0053 17.0054C16.6797 17.331 16.1517 17.331 15.8262 17.0053L14.059 15.2375L15.2373 14.0592Z"
+                                fill="#546E7A" />
+                            </svg>
+                          </span>
+                        </div>
+                        <input type="search" placeholder="Buscar punto de venta" aria-label="Buscar punto de venta"
+                          autocomplete="off" class="form-control body_regular" v-model="pro_point_sale_id"
+                          style="border: 0px" @keypress="getFilterDp" />
+                      </div> -->
+                    </div>
+                  </div>
+                  <div class="col-4">
+                   
+                  </div>
+            
+                </div>
+              </b-card-body>
+            </b-collapse>
+          </div>
+        </div>
+
+
+
+      
+     
+      <!--div class="mb-0 p-0 " v-if="loading" >  
+        <div class="col-12 my-5 d-flex justify-content-center">               
+         <img class="spinner-logo" src="../../assets/images/login/master_isotipo_VP.svg"
+                        style="margin:auto;width:20px; height:20px;" alt="logo" />
+                      <span class="sr-only">Loading...</span>                
+                  </div>
+        </div-->
+        
+              
+
+      <div >
         <b-table
+          :busy="loading"        
           :items="dataTable.rows"
           :fields="dataTable.fields"
           hover
@@ -97,7 +256,13 @@
               {{ row.item.type.text }}
             </span>
           </template>
+          <template #table-busy>
+        <div class="text-center my-2 mb-3">
+          <OverlayButton clase="overlay-md"></OverlayButton>
+        </div>
+      </template>
         </b-table>
+        
         <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
           <Pagination
             :data="tableGES"
@@ -111,27 +276,37 @@
     <!-- GES INDIVIDUAL -->
 
     <div v-if="!tables">
-      <button
+
+      <div style="display: flex;position:absolute;  top:-45px;">
+                <label class="mr-2 breadcrumb-link"><button  class="mt-0 p-0 pb-1 d-flex align-items-center breadcrumb-link back" @click="backTables">Todos los Ges</button></label>
+                <label class="breadcrumb-nolink">
+                  > {{ gesInfo.name }}</label>
+              </div>
+
+      <!-- <button
         class="mt-4 p-2 d-flex align-items-center back"
         @click="backTables"
       >
         <span class="icon-arrow-left2 mr-4"></span>
         <p class="mb-0 d-none d-lg-block">Volver a la lista de GES</p>
-      </button>
+      </button> -->
       <div class="mt-5" v-if="loading" id="loader"></div>
       <div v-else>
         <div class="infoGES p-5">
-          <div class="d-flex justify-content-between">
+          <div class="d-flex ">
             <div>
-              <p class="font-weight-bold font-italic" style="font-size:14px">
+              <label class="body_bold " style="color: #607D8B;">
                 GES {{ gesInfo.code_type_ges }}
-              </p>
-              <h2>{{ gesInfo.name }}</h2>
+              </label><label class="body_bold " style="color: #5D5FEF;"> / </label> 
+              <label class="body_bold ">{{ gesInfo.name }}</label>
             </div>
-            <button v-if="!risk" @click="editGes()" class="btn-create new-responsive ml-3">
-              Editar Ges
-              <span class="icon-pencil ml-3" style="font-size:16px"> </span>
+            <button v-if="!risk" @click="editGes()" class="button-secundary " style="width: 126px;
+height: 32px;margin-left:24px">
+              <span style="width:90%">Editar Ges</span>
+              <span class="icon-pencil ml-3" style="width:10%" > </span>
             </button>
+          <br>
+        
             <button v-if="risk" @click="$bvModal.show('modal-employees'),getEmployeesTable(gesInfo.id)" class="btn-create new-responsive ml-3">
               Ver trabajadores
               <img
@@ -141,66 +316,110 @@
                />
             </button>
           </div>
+          <div class="linea"></div>
           <div class="d-flex flex-wrap numbersGES col-12 p-0 mt-4">
-            <div class="col-3 p-0">
-              <p>Total de personas</p>
-              <div class="d-flex align-items-center">
-                <h2 class="font-weight-bold m-0">{{ gesInfo.total_people }}</h2>
-                <img
-                  class="centerImg1 ml-3"
+            <div class="col-ms-3 ml-2 p-2 card-color">
+              <img
+                  class="centerImg1 ml-3 mt-2"
                   src="@/assets/images/icons/people.svg"
-                  width="20px"
+                  
                 />
+            
+              <div class=" align-items-center">
+                <div class="row">
+                  <div class="col">  <span class="table-value ">Total personas</span></div>
+                </div>
+                <div class="row">
+                  <div class="col">  <h2 class="font-weight-bold m-0">{{ gesInfo.total_people }}</h2></div>
+                </div>
+              
+               
+              
               </div>
+              
             </div>
-            <div v-if="!newCalification" class="col-3 p-0">
-              <p>Personas con Diagnósticos</p>
-              <div class="d-flex align-items-center">
-                <h2 class="font-weight-bold m-0">{{ gesInfo.total_diseases }}</h2>
+            <div v-if="!newCalification" class="col-ms-3 ml-3 p-2 card-color gray">
+              
                 <img
-                  class="centerImg1 ml-3"
+                  class="centerImg1 ml-3 mt-2"
                   src="@/assets/images/icons/stethoscope.svg"
-                  width="20px"
+                  
                 />
-              </div>
+
+                <div class=" align-items-center">
+                <div class="row">
+                  <div class="col">  <span class="table-value ">Casos enfermedades</span></div>
+                </div>
+                <div class="row">
+                  <div class="col">  <h2 class="font-weight-bold m-0">{{ gesInfo.total_diseases }}</h2></div>
+                </div>
+
+              
             </div>
-            <div v-if="!newCalification" class="col-3 p-0">
-              <p>IPT Requeridas por GES</p>
-              <div class="d-flex align-items-center">
-                <h2 class="font-weight-bold m-0">{{ gesInfo.ipts }}</h2>
-                <img
-                  class="centerImg1 ml-3"
+            </div>
+
+
+            <div v-if="!newCalification" class="col-ms-3 ml-3 p-2 card-color orange">
+              <img
+                  class="centerImg1 ml-3 mt-2"
                   src="@/assets/images/icons/security.svg"
-                  width="20px"
+                  
                 />
+                <div class=" align-items-center">
+                <div class="row">
+                  <div class="col">  <span class="table-value ">IPT Requeridas por GES</span></div>
+                </div>
+                <div class="row">
+                  <div class="col">  <h2 class="font-weight-bold m-0">{{ gesInfo.ipts }}</h2></div>
+                </div>
+
               </div>
+           
             </div>
-            <div class="col-3 p-0">
-              <p>Caracterización GES</p>
-              <div class="d-flex align-items-center">
-                <h2 class="font-weight-bold m-0">
-                  {{
+
+
+            <div class="col-ms-3 ml-3 p-2 card-color red">
+              <img
+                  class="centerImg1 ml-3 mt-2"
+                  src="@/assets/images/icons/help_outline.svg"
+                
+                />
+                <div class=" align-items-center">
+                <div class="row">
+                  <div class="col">  <span class="table-value ">Caracterización GES</span></div>
+                </div>
+                <div class="row">
+                  <div class="col">  <h2 class="font-weight-bold m-0">{{
                     gesInfo.characterization_code == null
                       ? "Sin Asignar"
                       : gesInfo.characterization_code
-                  }}
-                </h2>
-                <img
-                  class="centerImg1 ml-3"
-                  src="@/assets/images/icons/help_outline.svg"
-                  width="20px"
-                />
+                  }}</h2></div>
+                </div>
+
               </div>
+
+             
             </div>
           </div>
         </div>
+
+        <button pill v-if="!risk" @click="getHistoryGes" class="text-center samll-flat col-md-5 col-sm-12" variant="light"
+                style="border:none; position:absolute; top:0px;right:10px">
+              Historial de modificaciones
+              <img
+            class="centerImg1 ml-2 mr-3"
+            src="@/assets/images/icons/clock_historial.svg"
+           
+          />
+            </button>
+<!-- 
         <button v-if="!risk" class="regular text-left mt-5" @click="getHistoryGes">
           <img
             class="centerImg1 mr-3"
             src="@/assets/images/icons/eye.svg"
             width="20px"
           />Ver historial de modificaciones
-        </button>
+        </button> -->
         <div v-if="!risk">
             <div class="mt-5" v-if="loading3" id="loader"></div>
             <b-table
@@ -552,9 +771,15 @@
           width="33px"
         />Historial de modificaciones realizadas
       </h3>
-      <div v-if="loading2" class="col-12">
+      <!-- <div v-if="loading2" class="col-12">
         <div class="mt-5" v-if="loading2" id="loader2"></div>
-      </div>
+      </div> -->
+      <div class="mb-0 p-0 " v-if="loading2" role="status">                 
+         <img class="spinner-logo" src="../../assets/images/login/master_isotipo_VP.svg"
+                        style="margin:auto;width:20px; height:20px;" alt="logo" />
+                      <span class="sr-only">Loading...</span>                
+                  </div>
+
       <div v-else class="col-12 d-flex flex-column align-items-center">
         <div class="col-12">
           <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes">
@@ -608,6 +833,7 @@
 </template>
 
 <script>
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import { mapState, mapActions } from "vuex";
 import Pagination from "laravel-vue-pagination";
 export default {
@@ -615,6 +841,7 @@ export default {
         risk:Boolean
     },
     components: {
+    OverlayButton,
     Pagination,
   },
   data() {
@@ -628,6 +855,7 @@ export default {
       editGesValue: false,
       typeGes: "",
       nameGES: "",
+      activeBtn:"adm",
       optionsGES: [
         { value: null, text: "Selecciona un tipo de Ges" },
         { value: "administrative", text: "GES Administrativo" },
@@ -636,6 +864,27 @@ export default {
       optionsSVE: [
         { value: null, text: "Selecciona SVE", disabled: true},
       ],
+
+      selected_C: null,
+      options_C: [
+        { value: null, text: "Caracterización del GES", disabled: false },
+        { value: "Realizar riesgo potencial", text: "Realizar riesgo potencial" },
+        { value: "Riesgo bajo", text: "Riesgo bajo" },
+        { value: "Riesgo medio", text: "Riesgo medio" },
+        { value: "Riesgo alto", text: "Riesgo alto" },
+     
+      ],
+      selected_T: null,
+      options_T: [
+        { value: null, text: "Tipo de SVE" },
+        { value: "Desordenes músculo esquelético", text: "Desordenes músculo esquelético" },
+        { value: "Conservación visual", text: "Conservación visual" },
+        { value: "Cardiovascular", text: "Cardiovascular" },
+        { value: "Psicosocial", text: "Psicosocial" },
+        { value: "Respiratorio", text: "Respiratorio" },
+     
+      ],
+
       sve:null,
       actionButton: "Crear",
       gesCreate: true,
@@ -707,6 +956,18 @@ export default {
       "actGetEmployeeInfo",
       "actGetEmployeesBySearch",
     ]),
+
+    
+  ActiveBtnadm() {
+      this.activeBtn = "adm";
+        
+    },
+  
+    ActiveBtnopt() {
+      this.activeBtn = "opt";
+        
+    },
+
 
     createNewGES(){
       this.actionButton = "Nuevo";
@@ -1002,7 +1263,7 @@ export default {
           },
           {
             key:"sve",
-            label:"SVE"
+            label:"Tipo de SVE"
           }
         ]
 
@@ -1012,15 +1273,21 @@ export default {
                 label: "N° enfermedades laborales",
             },{
             key: "type",
-            label: "Caracterización del GES",
+            label: "Caracterización GES",
             }
             )
         }else{
             this.dataTable.fields.push({
             key: "type",
-            label: "Caracterización del GES",
+            label: "Caracterización GES",
             })
         }
+
+       /* this.dataTable.fields.push({
+            key: "cosos",
+            label: "",
+            })*/
+
           this.dataTable.rows = []
 
         this.tableGES.data.forEach((x) => {
@@ -1062,6 +1329,8 @@ export default {
             sve:x.sve
           });
         });
+      
+      
       });
     },
     addEmployee() {
@@ -1115,7 +1384,7 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 #tablesSve6Risk {
     .regular{
         border: none !important;
@@ -1125,13 +1394,17 @@ export default {
     color: #269887;
   }
   .back {
-    color: #269887;
+    //color: #269887;
     background-color: white;
     border: none;
+    
   }
   .infoGES {
-    background: #edf9f0;
-    border-radius: 10px;
+    background: #FFFFFF;
+/* content/02 */
+
+border: 1px solid #CFD8DC;
+border-radius: 8px;
   }
   .numbersGES {
     p {
@@ -1153,7 +1426,7 @@ export default {
   }
   .filter {
     border: solid rgb(207, 207, 207) 1px;
-    border-radius: 10px;
+   // border-radius: 10px;
     background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
     background-repeat: no-repeat;
     background-position: right bottom;
@@ -1208,7 +1481,7 @@ export default {
     padding: 0;
     thead {
       background-color: #eef2fa;
-      border-radius: 10px;
+     // border-radius: 10px;
       border: none;
       th {
         font-size: 14px;
@@ -1282,12 +1555,145 @@ input:checked + .slider:before {
 .slider.round:before {
   border-radius: 50%;
 }
+
+.content-toggle{
+      /* _tab variants / horizontal */
+
+
+/* Auto layout */
+display: flex;
+flex-direction: row;
+align-items: center;
+//padding-left: 40px;
+
+border:none;
+box-sizing: border-box;
+
+
+position: static;
+//width: 376px;
+height: 56px;
+left: 28px;
+top: 228px;
+
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 30px 0px;
+
+
+.adm{
+/* Auto layout */
+
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 2px;
+
+position: static;
+width: 16px;
+height: 16px;
+left: 128px;
+top: 12px;
+
+/* highlight/info/medium */
+
+background: #0075FF;
+border-radius: 100px;
+font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 500;
+font-size: 10px;
+line-height: 11px;
+/* identical to box height */
+
+display: flex;
+align-items: center;
+text-align: center;
+color: #FFFFFF;
+
+/* Inside auto layout */
+
+flex: none;
+order: 2;
+flex-grow: 0;
+margin: 0px 8px;
+}    
+.toggle-search{
+        /* Auto layout */
+
+display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 8px;
+
+position: static;
+left: 0%;
+right: 0%;
+top: 0%;
+bottom: 0%;
+
+/* CTA/00 */
+
+background: #ECECFF;
+/* CTA/01 */
+
+border: 1px solid #C9CAFF;
+box-sizing: border-box;
+border-radius: 48px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+margin: 0px 0px;
+    }
+    }
+    .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
+    display: none;
+  }
+
+  
+.filtros-open {
+  width: 1002px;
+}
+
+
+.filtros {
+
+  display: flex;
+  width: 100%;
+  height: 216px;
+
+  margin-bottom: 24px;
+
+  flex-direction: column;
+
+  /* content/00 */
+
+  background: #FFFFFF;
+  /* Bottom */
+  //background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+  background-image: url("../../assets/images/platformSettings/ht_img_tablet.svg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 20%;
+
+  box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+}
 }
 .modal-content .modalsTables {
   .vs__dropdown-toggle{
             font-size: 15px;
             height: 50px;
-            border-radius: 10px;
+           // border-radius: 10px;
             input{
                 margin-top:0px
             }
@@ -1320,25 +1726,25 @@ input:checked + .slider:before {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
-    border-radius: 10px;
+    //border-radius: 10px;
   }
   .input-vp2,
   button {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
-    border-radius: 10px;
+    //border-radius: 10px;
     border: solid 1px gray;
   }
   .input-vp2 {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
-    border-radius: 10px;
+   // border-radius: 10px;
     border: solid 1px gray;
   }
   .addEmployee {
-    border-radius: 10px;
+   // border-radius: 10px;
     border: none;
     font-size: 12px !important;
     transition: 0.2s;
@@ -1361,7 +1767,7 @@ input:checked + .slider:before {
     padding: 0;
     thead {
       background-color: #eef2fa;
-      border-radius: 10px;
+      //border-radius: 10px;
       border: none;
       th {
         font-size: 14px;
@@ -1396,4 +1802,57 @@ input:checked + .slider:before {
     transition: 0.5;
   }
 }
+
+
+.content-loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 1071;
+  background-color: #fff;
+  opacity: 0.9;
+}
+.linea {
+  //padding: 15px 5px;
+  margin-top: 10px;
+  border-top: 1px solid #cfd8dc;
+ 
+  border-image-slice: 1;
+}
+.card-color{
+  display: flex;
+flex-direction: row;
+align-items: flex-start;
+padding: 8px;
+gap: 8px;
+
+width: 232px;
+height: 80px;
+
+/* highlight/info/background */
+
+background: #E6F7FF;
+/* highlight/info/light */
+
+border: 1.0263px solid #8DEAFF;
+border-radius: 4px;
+
+/* Inside auto layout */
+
+flex: none;
+order: 0;
+flex-grow: 0;
+}
+.card-color.gray {
+background: #F6FFED;
+border: 1.0263px solid #C3F0D2;
+border-radius: 4px;}
+.card-color.orange {
+background: #FFFBE6;
+border: 1.0263px solid #FFD97C;
+border-radius: 4px;}
+.card-color.red {
+background: #FFF1F0;
+border: 1.0263px solid #FFABAB;
+border-radius: 4px;}
 </style>

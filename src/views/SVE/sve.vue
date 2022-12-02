@@ -3,24 +3,28 @@
     <MainBarMenuV2/>
     <div class="layout-content container-fluid">
       <HeadingUser />
-      <div class="content-loader" v-if="loading">
-          <!--div id="loader"></div-->
-          <div id="loader2"></div>
-          <div class="cssload-dots">
-            <div class="cssload-dot"></div>
-            <div class="cssload-dot"></div>
-            <div class="cssload-dot"></div>
-            <div class="cssload-dot"></div>
-            <div class="cssload-dot"></div>
-          </div>
-        </div>git 
-      <div class="col-10 mx-auto my-5">
+
+        <div class="col-12  mx-auto  mt-4">
+            <div class="baseline_box" id="baseline_box1" @click="changeborder1(true)" @blur="changeborder1(false)">
+                <b-form-select class="mt-4 mb-1 SelectCategoria" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
+                <label class="label-helper" for="SelectCategoria">Categoria</label>
+            </div>
+
+            <Tables v-if="selectSve == 'GES' || selectSve == 'potencialRisk'" ref="tables" :risk="(selectSve == 'potencialRisk'?true:false)"/>
+          <Diagnostics v-if="selectSve == 'diagnosticsRegister'" />
+
+        </div>
+
+      <!-- <div class="col-10 mx-auto my-5">
           <b-form-select class="col-md-4 col-sm-12 mt-4 input-vp2" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
 
           <Tables v-if="selectSve == 'GES' || selectSve == 'potencialRisk'" ref="tables" :risk="(selectSve == 'potencialRisk'?true:false)"/>
           <Diagnostics v-if="selectSve == 'diagnosticsRegister'" />
 
-      </div>
+      </div> -->
+
+     
+      
     </div>
    </div>  
 </template>
@@ -69,8 +73,17 @@ export default {
             };
           this.$refs.tables.loadRows(data)
           }
-      }
-  },
+      },
+
+    changeborder1(cambio) {
+      if (cambio) {
+        document.getElementById("baseline_box1").style.borderColor = "#5D5FEF";
+        
+      } else {
+        document.getElementById("baseline_box1").style.borderColor = "#78909C";
+        }
+    },
+}
 }
 </script>
 
@@ -80,15 +93,68 @@ export default {
         padding: 10px 10px;
         font-size: 15px;
         height: 40px;
-        border-radius: 10px;
+       // border-radius: 10px;
     }
     .vs__dropdown-toggle{
                 font-size: 15px;
                 height: 50px;
-                border-radius: 10px;
+                //border-radius: 10px;
                 input{
                     margin-top:0px
                 }
             }
 }
+
+.SelectCategoria {
+        border: none !important;
+
+        position: static;
+        //width: 412px;
+        height: 28px;
+        left: calc(50% - 412px/2);
+        top: calc(50% - 28px/2);
+        background: #ffffff;
+        /* body regular */
+        font-family: Ubuntu;
+        font-style: normal;
+        font-weight: normal;
+        font-size: 16px !important;
+        line-height: 28px;
+
+        /* content/03 */
+        color: #78909C;
+        /* Inside auto layout */
+        align-self: stretch;
+        flex-grow: 1;
+        //margin: 8px;
+        border: 0;
+
+        &:focus,
+        &:active {
+            outline: 0;
+            border: 0;
+            appearance: none;
+            -moz-appearance: none;
+            -webkit-appearance: none;
+            box-shadow: none;
+        }
+    }
+
+    .SelectCategoria:valid+.label-helper {
+        color: #78909C;
+        opacity: 1;
+    }
+
+    .SelectCategoria:focus+.label-helper,
+    .SelectCategoria:active+.label-helper {
+        color: #5D5FEF;
+        opacity: 1;
+    }
+
+    .baseline_box {
+        width: 383px !important;
+        margin-top: 60px;
+
+    }
+
 </style>
