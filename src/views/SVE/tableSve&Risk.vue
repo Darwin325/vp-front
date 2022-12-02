@@ -1331,9 +1331,9 @@ export default {
         this.gesHistory.data.forEach((x) => {
           this.itemsHistoryGes.push({
             Id: x.id,
-            Tipo: x.modification_type == "new" ? "Nuevo" : "Edición",
+            Tipo: x.modification_type,
             Fecha: x.date,
-            details: x.ht_absenteeism_history,
+            details: x.history,
           });
         });
       });
