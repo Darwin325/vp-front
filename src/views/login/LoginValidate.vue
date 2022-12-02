@@ -244,7 +244,8 @@ display: flex;
 flex-direction: column;
 align-items: flex-start;
 padding: 28px;
-
+  max-width: 600px;
+width: 100%;
 position: absolute;
 left: 1.88%;
 right: 60%;

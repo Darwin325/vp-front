@@ -108,5 +108,6 @@ export default {
   border-width: 0 0 4px 0;
   border-style: solid;
   border-image: linear-gradient(to left, #00A4AC, #00A4AC, #13CCD6) 1;
+  z-index: 9;
 }
 </style>
