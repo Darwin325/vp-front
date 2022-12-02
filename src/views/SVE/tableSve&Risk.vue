@@ -492,6 +492,12 @@
                 ></b-table>
               </template>
             </b-table>
+              <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                <Pagination
+                    :data="gesHistory"
+                    @pagination-change-page="getHistoryGes"
+                ></Pagination>
+              </div>
             </div>
           </b-tab>
 
@@ -509,7 +515,7 @@
                         <p class="ml-3 p-0">Habilitar edición</p>
                     </div>
                     <div v-else></div>
-                    <button class="regular text-left" @click="getHistoryGes">
+                    <button class="regular text-left" @click="getHistoryGes()">
                     <img
                         class="centerImg1 mr-3"
                         src="@/assets/images/icons/eye.svg"
@@ -1321,11 +1327,11 @@ export default {
         }
         return questionsBack
     },
-    getHistoryGes() {
+    getHistoryGes( page = 1 ) {
       this.itemsHistoryGes = [];
       this.$root.$emit("modal-history-ges")
       let id = (this.risk? this.gesInfo.id:this.ges.id)
-      this.actGetHistoryGES(id).then(() => {
+      this.actGetHistoryGES({ id, page }).then(() => {
         (this.fieldsHistoryGes = ["Id", "Tipo", "Fecha", "Detalles"]),
           (this.itemsHistoryGes = []);
         this.gesHistory.data.forEach((x) => {
