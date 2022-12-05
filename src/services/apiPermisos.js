@@ -2227,8 +2227,8 @@ uploadPhonesEmployees: async (data) => {
     * Trae el Historial de modificaciónes de un GES 
     */
 
-     getHistoryGES: async (id) => {
-      return await AxiosPermisos.get(uri.getHistoryGES +'/' + id, true, 'v2');
+     getHistoryGES: async ({ id, page }) => {
+      return await AxiosPermisos.get(uri.getHistoryGES +'/' + id + '?page=' + page, true, 'v2');
     },
 
      //////+++++++++++ POTENCIAL RISK ++++++++++++++/////
