@@ -254,7 +254,7 @@
           hover 
           @row-selected="onRowSelected"
           class="col-12 mt-2 table-views"
-          @row-dblclicked="onRowSelected"
+         
         >
         <!-- 
           select-mode="single"
@@ -320,28 +320,36 @@
     <!-- GES INDIVIDUAL -->
 
     <div v-if="!tables">
-      <button
+      <div style="display: flex;position:absolute; top: -150px; left: -10px;">
+                  <label class="mr-2 breadcrumb-link"><button  class="mt-0 p-0 pb-1 d-flex align-items-center breadcrumb-link back" @click="backTables">Todos los Ges</button></label>
+                  <label class="breadcrumb-nolink">
+                    > {{ gesInfo.name }}</label>
+                </div>
+      <!-- <button
         class="mt-4 p-2 d-flex align-items-center back"
         @click="backTables"
       >
         <span class="icon-arrow-left2 mr-4"></span>
         <p class="mb-0 d-none d-lg-block">Volver a la lista de GES</p>
-      </button>
+      </button> -->
       <div class="mt-5" v-if="loading" id="loader"></div>
       <div v-else>
-        <div class="infoGES p-5">
+        <div class="infoGES p-5 mb-4">
           <div class="d-flex ">
             <div>
               <label class="body_bold " style="color: #607D8B;">
-                GES {{ gesInfo.code_type_ges }}
-              </label><label class="body_bold " style="color: #5D5FEF;"> / </label>
+                GES {{ gesInfo.type }}
+              </label><label class="body_bold ml-2 mr-2" style="color: #5D5FEF;"> / </label>
               <label class="body_bold ">{{ gesInfo.name }}</label>
             </div>
-            <button v-if="!risk" @click="editGes()" 
-            class="button-secundary " style="width: 126px;height: 32px;margin-left:24px">
-              <span style="width:90%">Editar Ges</span>
-              <span class="icon-pencil ml-3" style="width:10%" > </span>
+            <div style="position:absolute;width:90%;">
+              <button v-if="!risk" @click="editGes()" 
+            class="button-secundary " style="width: 126px;height: 32px;margin-left:auto;margin-right:auto;">
+              <span style="width:80%">Editar Ges</span>
+              <span class="icon-pencil ml-0" style="width:10%" > </span>
             </button>
+            </div>
+           
             <br>
 
             <button v-if="risk" @click="$bvModal.show('modal-employees'),getEmployeesTable(gesInfo.id)" class="btn-create new-responsive ml-3">
@@ -354,7 +362,7 @@
             </button>
           </div>
           <div class="linea"></div>
-          <div class="d-flex flex-wrap numbersGES col-12 p-0 mt-4">
+          <div class="d-flex flex-nowrap numbersGES col-12 p-0 mt-4">
             <div class="col-ms-3 ml-2 p-2 card-color">
               <img
                   class="centerImg1 ml-3 mt-2"
@@ -394,8 +402,6 @@
 
               </div>
             </div>
-
-
             <div v-if="!newCalification" class="col-ms-3 ml-3 p-2 card-color orange">
               <img
                   class="centerImg1 ml-3 mt-2"
@@ -413,8 +419,6 @@
               </div>
 
             </div>
-
-
             <div class="col-ms-3 ml-3 p-2 card-color red">
               <img
                   class="centerImg1 ml-3 mt-2"
@@ -440,13 +444,14 @@
           </div>
         </div>
 
-        <b-tabs content-class="mt-5" v-model="tabsGesEmployees">
-          <b-tab title="Información de personas">
+        <b-tabs content-class="mt-4" >
+          <b-tab title="Información de personas" v-model="tabsGesEmployees">
             <div v-if="!risk">
-              <template v-if="getProcessingEmployees">
+              <!-- <template v-if="getProcessingEmployees">
                 <loader-version2 />
-              </template>
-              <template v-else>
+              </template> -->
+              <!-- <template v-else> -->
+              <template>
                 <b-table
                     :fields="[
                     {
@@ -474,6 +479,7 @@
                       label: '',
                     }
                 ]"
+                    :busy="getProcessingEmployees"
                     :items="getEmployeesGES.data"
                     class="col-12 mt-5 table-views p-0"
                 >
@@ -481,6 +487,11 @@
                     {{ row.item.name }}<br />
                     <b>c.c. {{ row.item.cc }}</b>
                   </template>
+                  <template #table-busy>
+        <div class="text-center my-2 mb-3">
+          <OverlayButton clase="overlay-md"></OverlayButton>
+        </div>
+      </template>
 
                   <!--              <template #cell(option)="row">
                                       <span class="status deleteWorker" style="cursor: pointer">
@@ -508,8 +519,8 @@
           <b-tab title="Historial de modificaciones" class="regular text-left">
             <!-- Se comenta funcion de data-->
             <!--@click="getHistoryGes"-->
-            <div class="col-12" id="modal-history-ges">
-              <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes">
+            <div  id="modal-history-ges">
+              <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes" :busy="loading"   class="col-12 mt-5 table-views p-0">
               <template #cell(Detalles)="row" @click="row.toggleDetails">
                 <template @click="row.toggleDetails">
                   <a
@@ -529,7 +540,11 @@
                   <p v-else>---</p>
                 </template>
               </template>
-
+              <template #table-busy>
+        <div class="text-center my-2 mb-3">
+          <OverlayButton clase="overlay-md"></OverlayButton>
+        </div>
+      </template>
               <template #row-details="row">
                 <b-table
                     :items="row.item.details"
@@ -1323,7 +1338,7 @@ export default {
         id: this.ges.id ? this.ges.id : "",
         sve_id:this.sve
       };
-      if (!this.etypeGesditGesValue) {
+      if (!this.editGesValue) {
         this.actSaveGES(data).then(() => {
           this.editBasicInfo = true
           this.gesCreate = false;
@@ -1646,18 +1661,21 @@ export default {
     .regular{
         border: none !important;
     }
-  .regular {
-    background-color: white;
-    color: #269887;
-  }
+  // .regular {
+  //   background-color: white;
+  //   color: #269887;
+  // }
   .back {
     //color: #269887;
     background-color: white;
     border: none;
   }
   .infoGES {
-    background: #edf9f0;
-    border-radius: 10px;
+    background: #FFFFFF;
+  /* content/02 */
+  
+  border: 1px solid #CFD8DC;
+  border-radius: 8px;
   }
   .numbersGES {
     p {
@@ -1734,7 +1752,7 @@ export default {
     padding: 0;
     thead {
       background-color: #eef2fa;
-      border-radius: 10px;
+      //border-radius: 10px;
       border: none;
       th {
         font-size: 14px;
@@ -2012,21 +2030,21 @@ margin: 0px 0px;
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
-    border-radius: 10px;
+    //border-radius: 10px;
   }
   .input-vp2,
   button {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
-    border-radius: 10px;
+    //border-radius: 10px;
     border: solid 1px gray;
   }
   .input-vp2 {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
-    border-radius: 10px;
+    //border-radius: 10px;
     border: solid 1px gray;
   }
   .alert-dismissible .close{
@@ -2035,7 +2053,7 @@ margin: 0px 0px;
     border: 0;
   }
   .addEmployee {
-    border-radius: 10px;
+    //border-radius: 10px;
     border: none;
     font-size: 14px !important;
     transition: 0.2s;
@@ -2125,6 +2143,7 @@ margin: 0px 0px;
 .card-color{
   display: flex;
 flex-direction: row;
+flex-shrink: initial;
 align-items: flex-start;
 padding: 8px;
 gap: 8px;
@@ -2141,21 +2160,22 @@ border: 1.0263px solid #8DEAFF;
 border-radius: 4px;
 
 /* Inside auto layout */
-
-flex: none;
 order: 0;
 flex-grow: 0;
 }
 .card-color.gray {
 background: #F6FFED;
+flex-shrink: initial;
 border: 1.0263px solid #C3F0D2;
 border-radius: 4px;}
 .card-color.orange {
 background: #FFFBE6;
+flex-shrink: initial;
 border: 1.0263px solid #FFD97C;
 border-radius: 4px;}
 .card-color.red {
 background: #FFF1F0;
+flex-shrink: initial;
 border: 1.0263px solid #FFABAB;
 border-radius: 4px;}
 
