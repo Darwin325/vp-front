@@ -7,19 +7,12 @@
       </div>
     </div>
     <div class="layout-content container-fluid mt-5">
-      <div class="row mt-5">
-        <div class="col-10 mx-auto my-5">
-          <div class="align-items-center">
-            <h2 class="m-0">
-              <strong>
-                Sistema de vigilancia epidemiológico
-              </strong>
-            </h2>
-          </div>
-          <p class="mt-1">:tachuela_redonda:{{ currentUserLocation }} </p>
-          <div class="col-12  mx-auto  mt-4">
+      <div class="row">
+        <header-v2 :title="'Sistema de vigilancia epidemiológico'"/>
+        <div class="col-10 mx-auto mt-0">
+           <div class="col-12  mx-auto  mt-4">
             <div class="baseline_box" id="baseline_box1" @click="changeborder1(true)" @blur="changeborder1(false)">
-              <b-form-select class="mt-4 mb-1 SelectCategoria" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
+              <b-form-select class="ml-1 mt-4 mb-1 SelectCategoria" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
               <label class="label-helper" for="SelectCategoria">Categoria</label>
             </div>
             <Tables v-if="selectSve == 'GES' || selectSve == 'potencialRisk'" ref="tables" :risk="(selectSve == 'potencialRisk'?true:false)"/>
@@ -46,7 +39,8 @@ export default {
     MainBarMenuV2,
     HeadingUser,
     Tables,
-    Diagnostics
+    Diagnostics,
+    HeaderV2: () => import('../../components/common/header/HeaderV2.vue')
   },
   data() {
     return {
@@ -74,10 +68,11 @@ export default {
       if(this.selectSve == 'diagnosticsRegister'){
         return
       }else{
-        let data = {
-          type: 'administrative',
-        };
-        this.$refs.tables.loadRows(data)
+       // let data = {
+         // type: 'operative',
+        //};
+       // console.log('salado1');
+      //  this.$refs.tables.loadRows(data)
       }
     },
     changeborder1(cambio) {
@@ -93,9 +88,9 @@ export default {
 <style lang="scss">
 #sve{
   .input-vp2, button{
-    padding: 10px 10px;
+    //padding: 10px 10px;
     font-size: 15px;
-    height: 40px;
+    //height: 40px;
     // border-radius: 10px;
   }
   /*button{
@@ -110,7 +105,7 @@ export default {
     }
   }
 }
-.header-top{
+/*.header-top{
   background-color: #F8FCFF;
   width: 100%;
   position: fixed;
@@ -118,11 +113,11 @@ export default {
   border-style: solid;
   border-image: linear-gradient(to left, #00A4AC, #00A4AC, #13CCD6) 1;
   z-index: 9;
-}
+}*/
 .SelectCategoria {
   border: none !important;
   position: static;
-  //width: 412px;
+  width: 98% !important;
   height: 28px;
   left: calc(50% - 412px/2);
   top: calc(50% - 28px/2);
@@ -147,7 +142,7 @@ export default {
     appearance: none;
     -moz-appearance: none;
     -webkit-appearance: none;
-    box-shadow: none;
+    box-shadow: none !important;
   }
 }
 .SelectCategoria:valid+.label-helper {

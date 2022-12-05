@@ -1,7 +1,11 @@
 <template>
-  <div name="OnboardingVP2" style="width: -webkit-fill-available;" >
-    <div class="layout-content container-fluid" >
-      <HeadingUser />
+  <div name="OnboardingVP2" class="d-felx"  >
+  
+      <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
       <div class="content-loader " v-if="loadingOn">
         <div id="loader2"></div>
         <div class="cssload-dots">
@@ -12,7 +16,8 @@
           <div class="cssload-dot"></div>
         </div>
       </div>
-      <div class="row">
+      <div class="layout-content container-fluid mt-5">
+      <div class="row mt-5">
         <div class="col-12">
           <toaster-informative
               :show="getterTicket.show && can('3')"

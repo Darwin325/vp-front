@@ -142,7 +142,13 @@ table td,
 }
 
 /* label bold */
-
+.label-bold{
+  font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 700;
+font-size: 12px;
+line-height: 16px;
+}
 /* label regular */
 .label-regular {
   font-family: Ubuntu;
@@ -2519,4 +2525,13 @@ li.page-item.pagination-prev-nav>a {
   border-color: #dee2e6 !important;
 }
 
-
+.header-top{
+  background-color: #F8FCFF;
+  width: 100%;
+  position: fixed;
+  left:0;
+  border-width: 0 0 4px 0;
+  border-style: solid;
+  border-image: linear-gradient(to left, #00A4AC, #00A4AC, #13CCD6) 1;
+  z-index: 9;
+}

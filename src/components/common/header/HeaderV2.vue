@@ -1,13 +1,13 @@
 <template>
     <div class="col-10 p-2 mx-auto mt-5">
-        <div class="col-6 p-0 d-flex align-items-center">
+        <div class="col-6 p-0 d-flex align-items-center mt-5">
             <h2 class="m-0"> 
                 <strong> 
                     {{ title }}
                 </strong>
             </h2>
         </div>
-        <p class="mt-1">📍{{ currentUserLocation }} </p>
+        <h3 class="mt-1" style="color:color: #78909C;">📍{{ currentUserLocation }} </h3>
     </div>
 </template>
 

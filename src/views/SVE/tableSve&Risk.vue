@@ -24,13 +24,16 @@
         </button> -->
       </div>
 
-      <div class="content-toggle">
-                <div class="toggle-search">
 
+      
+      <div class="content-toggle">
+     
+                <!-- <div class="toggle-search">
+              
           <button
                         type="button"
                         name="btn_adm"
-                        class="btn_optionlogin"
+                        class=""
                         @click="changeTable('adm')"
                         :class="{ bn_active: activeBtn === 'adm' }"
                       >
@@ -42,16 +45,30 @@
                       <button
                         type="button"
                         name="btnopt"
-                        class="btn_optionlogin"
+                        class=""
                         @click="changeTable('opt')"
                         :class="{ bn_active: activeBtn === 'opt' }"
                       >
                         <span class="cta" > GES Operativo</span>
                       </button>
-        </div>
+        </div> -->
+<div class="w-100 align-items-center d-flex">   
+      <button
+        class="mt-0 mr-3 p-0 d-flex align-items-center back"
+        @click="changeTable('opt')"
+        :class="{ ges_active: activeBtn === 'opt',ges_inactive:  activeBtn === 'adm'}"
+      >
+               <p class="mb-0 d-none d-lg-block label-bold ">GES operativos</p>
+      </button>
+      <button
+        class="ml- 2 mt-0 p-0 d-flex align-items-center back"
+        @click="changeTable('adm')"
+        :class="{ ges_active: activeBtn === 'adm',ges_inactive:  activeBtn === 'opt' }"
+      >
+               <p class="mb-0 d-none d-lg-block label-bold ">GES administrativos</p>
+      </button>
 
-
-
+     </div>
         <div class="d-flex w-100 justify-content-end float-right">
 
         <!-- <b-button
@@ -77,12 +94,8 @@
           <span>Agregar nuevo GES  <img class=" pl-1 mb-2" src="@/assets/images/icons/add.svg"></span>
         </button>
 
-            <button class="button-secundary" style="margin-left: auto;
-                margin-left: 20px;
-                position: realtive;
-                width: 121px;
-                height: 40px;
-                border-radius: 100px;" v-b-toggle.filtroTablesSve variant="light">
+            <button class="button-secundary" 
+                style="margin-left: auto;margin-left: 20px; position: realtive;width: 121px;height: 40px; border-radius: 100px;" v-b-toggle.filtroTablesSve variant="light">
               <span class="when-opened">
                 Filtros
                 <img class=" pl-0" src="@/assets/images/icons/filter.svg">
@@ -152,7 +165,7 @@
                       class=" pl-4 mt-4 mb-4 w-100 input-vp2"
                       v-model="selected_C"
                       :options="options_C"
-
+                     
                     ></b-form-select>
                     <!-- <div class="m-3">
                       <input v-model="status" type="checkbox" @change="getFilterDp_status($event)" id="checkbox-1"
@@ -186,12 +199,11 @@
                 class="input-vp2 pl-4 mt-4 mb- w-100"
                 v-model="sve"
                 :options="optionsSVE"
-                @change="change_T"
+                @change="change_T($event)"
               >
 
             </b-form-select>
-
-                      <!-- <div class="buscar-empleado mt-4 mb-4">
+                       <!-- <div class="buscar-empleado mt-4 mb-4">
                         <div class="input-group-prepend">
                           <span class="icon">
                             <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
@@ -236,18 +248,24 @@
         <b-table
           :items="dataTable.rows"
           :fields="dataTable.fields"
-          hover
+          :busy="loading"
           select-mode="single"
-          selectable
-          class="col-12 mt-2 table-views"
+          selectable 
+          hover 
           @row-selected="onRowSelected"
+          class="col-12 mt-2 table-views"
+          @row-dblclicked="onRowSelected"
         >
+        <!-- 
+          select-mode="single"
+          selectable hover @row-selected="onRowSelected" -->
           <template #cell(type)="row">
             <span
               class="status"
-              :style="'background-color:' + row.item.type.color"
+              :style="'color:' + row.item.type.textcolor +  ';padding: 10px;border-radius: 8px;border: 1px solid ' + row.item.type.color"
+              
             >
-              <img
+              <img v-if="row.item.type.icon"
                 class="centerImg1 mr-1"
                 :src="require('@/assets/images/icons/' + row.item.type.icon)"
                 width="20px"
@@ -255,6 +273,33 @@
               {{ row.item.type.text }}
             </span>
           </template>
+             <!-- VerRegistro -->
+             <template #cell(view)="row">
+        <span style="cursor: pointer;" class="p-1 ">
+          <img class="centerImg1 mr-1 resaltar" 
+          :src="require('@/assets/images/icons/eye-line.svg')"
+          @click="getGes_Ant(row.item.type.id)" /> 
+          </span>
+       
+         
+           <span style="cursor: pointer;" class="p-1 ">
+          <img class="centerImg1 mr-1 resaltar icondelete" 
+          :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
+          @click="icon_Delete(row.item.type.id,row.item.name)" 
+          /> 
+          </span>
+      
+    
+    </template>
+      <template #cell(view3)>
+        <span style="cursor: pointer;">
+          <img class="centerImg1 mr-1" 
+          :src="require('@/assets/images/icons/ht_icon_eye.svg')"
+           @click="onRowSelected(row-selected)"/> 
+          
+        </span>
+     
+      </template>
           <template #table-busy>
         <div class="text-center my-2 mb-3">
           <OverlayButton clase="overlay-md"></OverlayButton>
@@ -292,8 +337,8 @@
               </label><label class="body_bold " style="color: #5D5FEF;"> / </label>
               <label class="body_bold ">{{ gesInfo.name }}</label>
             </div>
-            <button v-if="!risk" @click="editGes()" class="button-secundary " style="width: 126px;
-            height: 32px;margin-left:24px">
+            <button v-if="!risk" @click="editGes()" 
+            class="button-secundary " style="width: 126px;height: 32px;margin-left:24px">
               <span style="width:90%">Editar Ges</span>
               <span class="icon-pencil ml-3" style="width:10%" > </span>
             </button>
@@ -865,8 +910,9 @@ import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
 export default {
     props:{
-        risk:Boolean
-    },
+        risk:Boolean,
+        
+  },
     components: {
     OverlayButton,
     Pagination,
@@ -882,7 +928,7 @@ export default {
       editGesValue: false,
       typeGes: "",
       nameGES: "",
-      activeBtn:"adm",
+      activeBtn:"opt",
       optionsGES: [
         { value: null, text: "Selecciona un tipo de Ges" },
         { value: "administrative", text: "GES Administrativo" },
@@ -894,24 +940,14 @@ export default {
 
       selected_C: null,
       options_C: [
-        { value: null, text: "Caracterización del GES", disabled: false },
+        { value: null, text: "Caracterización del GES", disabled: true },
         { value: "Realizar riesgo potencial", text: "Realizar riesgo potencial" },
         { value: "Riesgo bajo", text: "Riesgo bajo" },
         { value: "Riesgo medio", text: "Riesgo medio" },
         { value: "Riesgo alto", text: "Riesgo alto" },
 
       ],
-      selected_T: null,
-      options_T: [
-        { value: null, text: "Tipo de SVE" },
-        { value: "Desordenes músculo esquelético", text: "Desordenes músculo esquelético" },
-        { value: "Conservación visual", text: "Conservación visual" },
-        { value: "Cardiovascular", text: "Cardiovascular" },
-        { value: "Psicosocial", text: "Psicosocial" },
-        { value: "Respiratorio", text: "Respiratorio" },
-
-      ],
-
+  
       sve:null,
       actionButton: "Crear",
       gesCreate: true,
@@ -963,7 +999,9 @@ export default {
       uniqueUserTable:[],
       confirmation:{},
       tabsGesEmployees: 0,
+      tiposve:'',
     };
+    
   },
   computed: {
     ...mapState("modSVE", [
@@ -1002,8 +1040,8 @@ export default {
     ]),
   },
   beforeMount() {
-    this.navButtonSelect[0] = "navButtonSelect";
-    this.typeGes = "administrative";
+    //this.navButtonSelect[0] = "navButtonSelect";
+    this.typeGes = "operative";
     let data = {
       type: this.typeGes,
     };
@@ -1030,7 +1068,9 @@ export default {
       "actGetHistoryGES",
       "actGetGesPotencialRisk",
       "actSaveGesPotencialRisk",
-      "actGetSVElist"
+      "actGetSVElist",
+      "actGetCaract",
+
     ]),
     ...mapActions("modOhAnalyst", [
       "actGetEmployeeInfo",
@@ -1123,17 +1163,7 @@ export default {
     },
 
 
-  ActiveBtnadm() {
-      this.activeBtn = "adm";
-
-    },
-
-    ActiveBtnopt() {
-      this.activeBtn = "opt";
-
-    },
-
-
+  
     createNewGES(){
       this.actionButton = "Nuevo";
       this.titleModalGes = "Nuevo Ges";
@@ -1153,12 +1183,18 @@ export default {
       this.loadRows(data);
       this.tables = true;
     },
+    icon_Delete(id,name){
+      this.ges.id=id;
+      this.gesInfo.name=name;
+      this.confirm('delete');
+    },
     confirm(x){
         if (x == 'delete') {
             this.confirmation = {
                 type: x,
-                text: '¿Estás seguro de eliminar a Nombre GES?'
+                text: `¿Estás seguro de eliminar a Nombre GES ${this.gesInfo.name}?`,
             }
+
             this.$root.$emit("bv::hide::modal", "modal-create-ges");
             this.$root.$emit("bv::show::modal", "modal-confirm");
             return
@@ -1171,7 +1207,11 @@ export default {
             return
         }
     },
-    getGes(x) {
+    getGes_Ant(id){
+      this.tables = false;
+      this.getGes(id);
+    },
+    getGes(x){
     if(!this.risk){
         this.actGetGES(x).then(() => {
         this.gesInfo = this.ges
@@ -1239,6 +1279,16 @@ export default {
         })
       })
     },
+    // listCaract(){
+    //   this.actGetCaract().then(() => {
+    //     this.caract.map(x => {
+    //       this.optionsCaract.push({
+    //         value:x.id,
+    //         text:x.name
+    //       })
+    //     })
+    //   })
+    // },
     onRowSelected(items) {
       this.tables = false;
       this.getGes(items[0].type.id);
@@ -1273,7 +1323,7 @@ export default {
         id: this.ges.id ? this.ges.id : "",
         sve_id:this.sve
       };
-      if (!this.editGesValue) {
+      if (!this.etypeGesditGesValue) {
         this.actSaveGES(data).then(() => {
           this.editBasicInfo = true
           this.gesCreate = false;
@@ -1397,21 +1447,40 @@ export default {
         // this.loadRows(data);
       });
     },
+    //Filtros Cambios en el select
+    change_T(value) {
+  
+    this.optionsSVE.forEach((item, index) => {
+      if (this.optionsSVE[index].value==value) {
+        this.tiposve= this.optionsSVE[index].text;
+        }
+         })
+   let data = {
+            type: this.typeGes,
+             q: this.tiposve
+          };
+          this.loadRows(data);
+
+    },
+ 
     changeTable(x) {
+      this.activeBtn = x;
       if (x == "adm") {
-        this.navButtonSelect[0] = "navButtonSelect";
-        this.navButtonSelect[1] = "";
+        /*this.navButtonSelect[0] = "navButtonSelect";
+        this.navButtonSelect[1] = "";*/
         this.typeGes = "administrative";
         let data = {
           type: this.typeGes,
+          q: this.tiposve,
         };
         this.loadRows(data);
       } else {
-        this.navButtonSelect[1] = "navButtonSelect";
-        this.navButtonSelect[0] = "";
+       /* this.navButtonSelect[1] = "navButtonSelect";
+        this.navButtonSelect[0] = "";*/
         this.typeGes = "operative";
         let data = {
           type: this.typeGes,
+          q:this.tiposve,
         };
         this.loadRows(data);
       }
@@ -1449,28 +1518,45 @@ export default {
             })
         }
 
-       /* this.dataTable.fields.push({
-            key: "cosos",
-            label: "",
-            })*/
+        this.dataTable.fields.push({
+          label: "",
+          key: "view",
+          //formatter: "line_deal_name",
+          sortable: true,
+            })
 
           this.dataTable.rows = []
-
         this.tableGES.data.forEach((x) => {
           let status = {};
           switch (x.characterization_code) {
             case null:
               status = {
-                color: "#F5F5F5",
-                icon: "close_gray.svg",
-                text: "Pendiente",
+                color: "#5D5FEF",
+                textcolor: "#5D5FEF",
+                text: "Realizar riesgo potencial",
                 id: x.id,
               };
             break;
-            case 'Alto Riesgo':
+            case 'Riesgo bajo':
               status = {
-                color: "#FEEFEF",
-                icon: "warning_red.svg",
+                textcolor: "#0C9E42",
+                icon: "warning_yellow.svg",
+                text: x.characterization_code,
+                id: x.id,
+              };
+              break;
+            case 'Riesgo medio':
+              status = {
+                textcolor: "#FF9900",
+                icon: "warning_orange.svg",
+                text: x.characterization_code,
+                id: x.id,
+              };
+              break;
+            case 'Riesgo alto':
+              status = {
+               textcolor: "#DA1414",
+                icon: "alarm-warning-line.svg",
                 text: x.characterization_code,
                 id: x.id,
               };
@@ -1492,8 +1578,9 @@ export default {
             people: x.total_employees,
             diseases:x.total_diseases,
             type: status,
-            sve:x.sve
-          });
+            sve:x.sve,
+         
+          });         
         });
       });
     },
@@ -1750,7 +1837,33 @@ order: 2;
 flex-grow: 0;
 margin: 30px 0px;
 
+.ges_active{
+  font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 700;
+font-size: 12px;
+line-height: 16px;
+/* identical to box height, or 133% */
 
+display: flex;
+align-items: center;
+border-bottom: 1px solid #5D5FEF;
+
+/* CTA/03 */
+p { 
+  color: #5D5FEF;
+
+}
+}
+.ges_inactive{
+  p{color: #546E7A;}
+  &:hover  {
+    p{color: #5D5FEF;}
+     border-bottom: 1px solid #5D5FEF;
+  }
+
+ 
+}
 .adm{
 /* Auto layout */
 
@@ -1808,9 +1921,9 @@ bottom: 0%;
 background: #ECECFF;
 /* CTA/01 */
 
-border: 1px solid #C9CAFF;
-box-sizing: border-box;
-border-radius: 48px;
+//border: 1px solid #C9CAFF;
+//box-sizing: border-box;
+//border-radius: 48px;
 
 /* Inside auto layout */
 
@@ -2045,4 +2158,18 @@ border-radius: 4px;}
 background: #FFF1F0;
 border: 1.0263px solid #FFABAB;
 border-radius: 4px;}
+
+.resaltar {
+  filter: brightness(2.0);
+&:hover {
+  filter: brightness(1.0);
+ }
+}
+.resaltar.icondelete{
+  filter: brightness(5.0);
+  &:hover {
+  filter: brightness(1.0);
+ }
+}
+
 </style>
