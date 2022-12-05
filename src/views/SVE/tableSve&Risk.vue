@@ -24,13 +24,16 @@
         </button> -->
       </div>
 
-      <div class="content-toggle">
-                <div class="toggle-search">
 
+
+      <div class="content-toggle">
+
+        <!-- <div class="toggle-search">
+              
           <button
                         type="button"
                         name="btn_adm"
-                        class="btn_optionlogin"
+                        class=""
                         @click="changeTable('adm')"
                         :class="{ bn_active: activeBtn === 'adm' }"
                       >
@@ -42,19 +45,27 @@
                       <button
                         type="button"
                         name="btnopt"
-                        class="btn_optionlogin"
+                        class=""
                         @click="changeTable('opt')"
                         :class="{ bn_active: activeBtn === 'opt' }"
                       >
                         <span class="cta" > GES Operativo</span>
                       </button>
+        </div> -->
+        <div class="w-100 align-items-center d-flex">
+          <button class="mt-0 mr-3 p-0 d-flex align-items-center back" @click="changeTable('opt')"
+            :class="{ ges_active: activeBtn === 'opt', ges_inactive: activeBtn === 'adm' }">
+            <p class="mb-0 d-none d-lg-block label-bold ">GES operativos</p>
+          </button>
+          <button class="ml- 2 mt-0 p-0 d-flex align-items-center back" @click="changeTable('adm')"
+            :class="{ ges_active: activeBtn === 'adm', ges_inactive: activeBtn === 'opt' }">
+            <p class="mb-0 d-none d-lg-block label-bold ">GES administrativos</p>
+          </button>
+
         </div>
-
-
-
         <div class="d-flex w-100 justify-content-end float-right">
 
-        <!-- <b-button
+          <!-- <b-button
           v-b-toggle.filtroTablesSve
           class="buttonColapse d-flex align-items-center float-right"
         >
@@ -69,35 +80,28 @@
 
         </b-button> -->
 
-        <button
-          v-if="!risk"
-          @click="createNewGES()"
-          class="button-primary"
-        >
-          <span>Agregar nuevo GES  <img class=" pl-1 mb-2" src="@/assets/images/icons/add.svg"></span>
-        </button>
+          <button v-if="!risk" @click="createNewGES()" class="button-primary">
+            <span>Agregar nuevo GES <img class=" pl-1 mb-2" src="@/assets/images/icons/add.svg"></span>
+          </button>
 
-            <button class="button-secundary" style="margin-left: auto;
-                margin-left: 20px;
-                position: realtive;
-                width: 121px;
-                height: 40px;
-                border-radius: 100px;" v-b-toggle.filtroTablesSve variant="light">
-              <span class="when-opened">
-                Filtros
-                <img class=" pl-0" src="@/assets/images/icons/filter.svg">
-              </span>
-              <span class="when-closed">
-                Filtros
-                <img class=" pl-0" src="@/assets/images/icons/filter.svg">
-              </span>
-            </button>
+          <button class="button-secundary"
+            style="margin-left: auto;margin-left: 20px; position: realtive;width: 121px;height: 40px; border-radius: 100px;"
+            v-b-toggle.filtroTablesSve variant="light">
+            <span class="when-opened">
+              Filtros
+              <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+            </span>
+            <span class="when-closed">
+              Filtros
+              <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+            </span>
+          </button>
+
+
+        </div>
 
 
       </div>
-
-
-          </div>
       <b-collapse id="filtroTablesSve2" class="col-12 mt-4 py-5 filter">
         <!-- <div class=" d-flex flex-wrap">
                             <div class="col-xl-5 col-sm-10 my-3">
@@ -133,28 +137,23 @@
 
 
       <div class="row">
-          <div class="col-md-12">
-            <b-collapse id="filtroTablesSve" class="filtros" accordion="my-accordion" role="tabpanel" align="left">
-              <b-card-body class=" mb-3 tab-filtros2">
+        <div class="col-md-12">
+          <b-collapse id="filtroTablesSve" class="filtros" accordion="my-accordion" role="tabpanel" align="left">
+            <b-card-body class=" mb-3 tab-filtros2">
 
 
 
 
 
 
-                <div class="row" style="flex-wrap:inherit;margin-right: 0px;">
-                  <div class="col-md-4 pl-8" style="margin-left: 16px">
-                    <span class="cta ml-8" style="color: #5d5fef">Caracterización del GES </span>
-                    <div class="linea"></div>
+              <div class="row" style="flex-wrap:inherit;margin-right: 0px;">
+                <div class="col-md-4 pl-8" style="margin-left: 16px">
+                  <span class="cta ml-8" style="color: #5d5fef">Caracterización del GES </span>
+                  <div class="linea"></div>
 
-                    <b-form-select
-                      id="SelectCaracterizacion"
-                      class=" pl-4 mt-4 mb-4 w-100 input-vp2"
-                      v-model="selected_C"
-                      :options="options_C"
-
-                    ></b-form-select>
-                    <!-- <div class="m-3">
+                  <b-form-select id="SelectCaracterizacion" class=" pl-4 mt-4 mb-4 w-100 input-vp2" v-model="selected_C"
+                    :options="options_C"></b-form-select>
+                  <!-- <div class="m-3">
                       <input v-model="status" type="checkbox" @change="getFilterDp_status($event)" id="checkbox-1"
                         name="checkbox-1" value="1">
                       <label for="checkbox-1">
@@ -176,22 +175,16 @@
                       </label>
                     </div> -->
 
-                  </div>
-                  <div class="col-md-4 ml-0">
-                    <span class="cta" style="color: #5d5fef">Tipo del SVE</span>
-                    <div class="linea"></div>
-                    <div class="col-md-12">
-                      <b-form-select
+                </div>
+                <div class="col-md-4 ml-0">
+                  <span class="cta" style="color: #5d5fef">Tipo del SVE</span>
+                  <div class="linea"></div>
+                  <div class="col-md-12">
+                    <b-form-select class="input-vp2 pl-4 mt-4 mb- w-100" v-model="sve" :options="optionsSVE"
+                      @change="change_T($event)">
 
-                class="input-vp2 pl-4 mt-4 mb- w-100"
-                v-model="sve"
-                :options="optionsSVE"
-                @change="change_T"
-              >
-
-            </b-form-select>
-
-                      <!-- <div class="buscar-empleado mt-4 mb-4">
+                    </b-form-select>
+                    <!-- <div class="buscar-empleado mt-4 mb-4">
                         <div class="input-group-prepend">
                           <span class="icon">
                             <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
@@ -206,17 +199,17 @@
                           autocomplete="off" class="form-control body_regular" v-model="pro_point_sale_id"
                           style="border: 0px" @keypress="getFilterDp" />
                       </div> -->
-                    </div>
                   </div>
-                  <div class="col-4">
-
-                  </div>
+                </div>
+                <div class="col-4">
 
                 </div>
-              </b-card-body>
-            </b-collapse>
-          </div>
+
+              </div>
+            </b-card-body>
+          </b-collapse>
         </div>
+      </div>
 
 
 
@@ -232,42 +225,53 @@
 
 
 
-      <div >
-        <b-table
-          :items="dataTable.rows"
-          :fields="dataTable.fields"
-          hover
+      <div>
+        <b-table :items="dataTable.rows" :fields="dataTable.fields" :busy="loading" select-mode="single" selectable
+          hover @row-selected="onRowSelected" class="col-12 mt-2 table-views">
+          <!-- 
           select-mode="single"
-          selectable
-          class="col-12 mt-2 table-views"
-          @row-selected="onRowSelected"
-        >
+          selectable hover @row-selected="onRowSelected" -->
           <template #cell(type)="row">
-            <span
-              class="status"
-              :style="'background-color:' + row.item.type.color"
-            >
-              <img
-                class="centerImg1 mr-1"
-                :src="require('@/assets/images/icons/' + row.item.type.icon)"
-                width="20px"
-              />
+            <span class="status"
+              :style="'color:' + row.item.type.textcolor + ';padding: 10px;border-radius: 8px;border: 1px solid ' + row.item.type.color">
+              <img v-if="row.item.type.icon" class="centerImg1 mr-1"
+                :src="require('@/assets/images/icons/' + row.item.type.icon)" width="20px" />
               {{ row.item.type.text }}
             </span>
           </template>
+          <!-- VerRegistro -->
+          <template #cell(view)="row">
+            <span style="cursor: pointer;" class="p-1 ">
+              <img class="centerImg1 mr-1 resaltar" :src="require('@/assets/images/icons/eye-line.svg')"
+                @click="getGes_Ant(row.item.type.id)" />
+            </span>
+
+
+            <span style="cursor: pointer;" class="p-1 ">
+              <img class="centerImg1 mr-1 resaltar icondelete"
+                :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
+                @click="icon_Delete(row.item.type.id, row.item.name)" />
+            </span>
+
+
+          </template>
+          <template #cell(view3)>
+            <span style="cursor: pointer;">
+              <img class="centerImg1 mr-1" :src="require('@/assets/images/icons/ht_icon_eye.svg')"
+                @click="onRowSelected(row - selected)" />
+
+            </span>
+
+          </template>
           <template #table-busy>
-        <div class="text-center my-2 mb-3">
-          <OverlayButton clase="overlay-md"></OverlayButton>
-        </div>
-      </template>
+            <div class="text-center my-2 mb-3">
+              <OverlayButton clase="overlay-md"></OverlayButton>
+            </div>
+          </template>
         </b-table>
 
         <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-          <Pagination
-            :data="tableGES"
-            :limit="10"
-            @pagination-change-page="loadRowsPag"
-          ></Pagination>
+          <Pagination :data="tableGES" :limit="10" @pagination-change-page="loadRowsPag"></Pagination>
         </div>
       </div>
     </div>
@@ -275,54 +279,58 @@
     <!-- GES INDIVIDUAL -->
 
     <div v-if="!tables">
-      <button
+      <div style="display: flex;position:absolute; top: -150px; left: -10px;">
+        <label class="mr-2 breadcrumb-link"><button class="mt-0 p-0 pb-1 d-flex align-items-center breadcrumb-link back"
+            @click="backTables">Todos los Ges</button></label>
+        <label class="breadcrumb-nolink">
+          > {{ gesInfo.name }}</label>
+      </div>
+      <!-- <button
         class="mt-4 p-2 d-flex align-items-center back"
         @click="backTables"
       >
         <span class="icon-arrow-left2 mr-4"></span>
         <p class="mb-0 d-none d-lg-block">Volver a la lista de GES</p>
-      </button>
+      </button> -->
       <div class="mt-5" v-if="loading" id="loader"></div>
       <div v-else>
-        <div class="infoGES p-5">
+        <div class="infoGES p-5 mb-4">
           <div class="d-flex ">
             <div>
               <label class="body_bold " style="color: #607D8B;">
-                GES {{ gesInfo.code_type_ges }}
-              </label><label class="body_bold " style="color: #5D5FEF;"> / </label>
+                GES {{ gesInfo.type }}
+              </label><label class="body_bold ml-2 mr-2" style="color: #5D5FEF;"> / </label>
               <label class="body_bold ">{{ gesInfo.name }}</label>
             </div>
-            <button v-if="!risk" @click="editGes()" class="button-secundary " style="width: 126px;
-            height: 32px;margin-left:24px">
-              <span style="width:90%">Editar Ges</span>
-              <span class="icon-pencil ml-3" style="width:10%" > </span>
-            </button>
+            <div style="position:absolute;width:90%;">
+              <button v-if="!risk" @click="editGes()" class="button-secundary "
+                style="width: 126px;height: 32px;margin-left:auto;margin-right:auto;">
+                <span style="width:80%">Editar Ges</span>
+                <span class="icon-pencil ml-0" style="width:10%"> </span>
+              </button>
+            </div>
+
             <br>
 
-            <button v-if="risk" @click="$bvModal.show('modal-employees'),getEmployeesTable(gesInfo.id)" class="btn-create new-responsive ml-3">
+            <button v-if="risk" @click="$bvModal.show('modal-employees'), getEmployeesTable(gesInfo.id)"
+              class="btn-create new-responsive ml-3">
               Ver trabajadores
-              <img
-                  class="centerImg1 ml-3"
-                  src="@/assets/images/icons/people-white.svg"
-                  width="20px"
-              />
+              <img class="centerImg1 ml-3" src="@/assets/images/icons/people-white.svg" width="20px" />
             </button>
           </div>
           <div class="linea"></div>
-          <div class="d-flex flex-wrap numbersGES col-12 p-0 mt-4">
+          <div class="d-flex flex-nowrap numbersGES col-12 p-0 mt-4">
             <div class="col-ms-3 ml-2 p-2 card-color">
-              <img
-                  class="centerImg1 ml-3 mt-2"
-                  src="@/assets/images/icons/people.svg"
-
-              />
+              <img class="centerImg1 ml-3 mt-2" src="@/assets/images/icons/people.svg" />
 
               <div class=" align-items-center">
                 <div class="row">
-                  <div class="col">  <span class="table-value ">Total personas</span></div>
+                  <div class="col"> <span class="table-value ">Total personas</span></div>
                 </div>
                 <div class="row">
-                  <div class="col">  <h2 class="font-weight-bold m-0">{{ gesInfo.total_employees }}</h2></div>
+                  <div class="col">
+                    <h2 class="font-weight-bold m-0">{{ gesInfo.total_employees }}</h2>
+                  </div>
                 </div>
 
 
@@ -332,60 +340,50 @@
             </div>
             <div v-if="!newCalification" class="col-ms-3 ml-3 p-2 card-color gray">
 
-              <img
-                  class="centerImg1 ml-3 mt-2"
-                  src="@/assets/images/icons/stethoscope.svg"
-
-              />
+              <img class="centerImg1 ml-3 mt-2" src="@/assets/images/icons/stethoscope.svg" />
 
               <div class=" align-items-center">
                 <div class="row">
-                  <div class="col">  <span class="table-value ">Casos enfermedades</span></div>
+                  <div class="col"> <span class="table-value ">Casos enfermedades</span></div>
                 </div>
                 <div class="row">
-                  <div class="col">  <h2 class="font-weight-bold m-0">{{ gesInfo.total_diseases }}</h2></div>
+                  <div class="col">
+                    <h2 class="font-weight-bold m-0">{{ gesInfo.total_diseases }}</h2>
+                  </div>
                 </div>
 
 
               </div>
             </div>
-
-
             <div v-if="!newCalification" class="col-ms-3 ml-3 p-2 card-color orange">
-              <img
-                  class="centerImg1 ml-3 mt-2"
-                  src="@/assets/images/icons/security.svg"
-
-              />
+              <img class="centerImg1 ml-3 mt-2" src="@/assets/images/icons/security.svg" />
               <div class=" align-items-center">
                 <div class="row">
-                  <div class="col">  <span class="table-value ">IPT Requeridas por GES</span></div>
+                  <div class="col"> <span class="table-value ">IPT Requeridas por GES</span></div>
                 </div>
                 <div class="row">
-                  <div class="col">  <h2 class="font-weight-bold m-0">{{ gesInfo.ipts }}</h2></div>
+                  <div class="col">
+                    <h2 class="font-weight-bold m-0">{{ gesInfo.ipts }}</h2>
+                  </div>
                 </div>
 
               </div>
 
             </div>
-
-
             <div class="col-ms-3 ml-3 p-2 card-color red">
-              <img
-                  class="centerImg1 ml-3 mt-2"
-                  src="@/assets/images/icons/help_outline.svg"
-
-              />
+              <img class="centerImg1 ml-3 mt-2" src="@/assets/images/icons/help_outline.svg" />
               <div class=" align-items-center">
                 <div class="row">
-                  <div class="col">  <span class="table-value ">Caracterización GES</span></div>
+                  <div class="col"> <span class="table-value ">Caracterización GES</span></div>
                 </div>
                 <div class="row">
-                  <div class="col">  <h2 class="font-weight-bold m-0">{{
-                      gesInfo.characterization_code == null
+                  <div class="col">
+                    <h2 class="font-weight-bold m-0">{{
+                        gesInfo.characterization_code == null
                           ? "Sin Asignar"
                           : gesInfo.characterization_code
-                    }}</h2></div>
+                    }}</h2>
+                  </div>
                 </div>
 
               </div>
@@ -395,46 +393,48 @@
           </div>
         </div>
 
-        <b-tabs content-class="mt-5" v-model="tabsGesEmployees">
-          <b-tab title="Información de personas">
+        <b-tabs content-class="mt-4">
+          <b-tab title="Información de personas" v-model="tabsGesEmployees">
             <div v-if="!risk">
-              <template v-if="getProcessingEmployees">
+              <!-- <template v-if="getProcessingEmployees">
                 <loader-version2 />
-              </template>
-              <template v-else>
-                <b-table
-                    :fields="[
-                    {
-                      key: 'charge',
-                      label: 'Cargo',
-                      sortable: true,
-                    },
-                    {
-                      key: 'name',
-                      label: 'Nombre / C.C',
-                      sortable: true,
-                    },
-                    {
-                      key: 'area',
-                      label: 'Área',
-                      sortable: true,
-                    },
-                    {
-                      key: 'health_condition',
-                      label: 'Condición de salud',
-                      sortable: true,
-                    },
-                    {
-                      key: 'option',
-                      label: '',
-                    }
-                ]"
-                    :items="getEmployeesGES.data"
-                    class="col-12 mt-5 table-views p-0"
-                >
+              </template> -->
+              <!-- <template v-else> -->
+              <template>
+                <b-table :fields="[
+                  {
+                    key: 'charge',
+                    label: 'Cargo',
+                    sortable: true,
+                  },
+                  {
+                    key: 'name',
+                    label: 'Nombre / C.C',
+                    sortable: true,
+                  },
+                  {
+                    key: 'area',
+                    label: 'Área',
+                    sortable: true,
+                  },
+                  {
+                    key: 'health_condition',
+                    label: 'Condición de salud',
+                    sortable: true,
+                  },
+                  {
+                    key: 'option',
+                    label: '',
+                  }
+                ]" :busy="getProcessingEmployees" :items="getEmployeesGES.data" class="col-12 mt-5 table-views p-0">
                   <template #cell(name)="row">
                     {{ row.item.name }}<br />
                     <b>c.c. {{ row.item.cc }}</b>
+                  </template>
+                  <template #table-busy>
+                    <div class="text-center my-2 mb-3">
+                      <OverlayButton clase="overlay-md"></OverlayButton>
+                    </div>
                   </template>
 
                   <!--              <template #cell(option)="row">
@@ -448,14 +448,9 @@
                                       </span>
                                 </template>-->
                 </b-table>
-                <div
-                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                >
-                  <Pagination
-                      :data="getEmployeesGES"
-                      :limit="10"
-                      @pagination-change-page="paginateEmployeeGES"
-                  ></Pagination>
+                <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                  <Pagination :data="getEmployeesGES" :limit="10" @pagination-change-page="paginateEmployeeGES">
+                  </Pagination>
                 </div>
               </template>
             </div>
@@ -463,110 +458,94 @@
           <b-tab title="Historial de modificaciones" class="regular text-left">
             <!-- Se comenta funcion de data-->
             <!--@click="getHistoryGes"-->
-            <div class="col-12" id="modal-history-ges">
-              <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes">
-              <template #cell(Detalles)="row" @click="row.toggleDetails">
-                <template @click="row.toggleDetails">
-                  <a
-                      v-if="row.item.details[0]"
-                      size="sm"
-                      @click="row.toggleDetails"
-                      class="mr-2"
-                      style="cursor: pointer;"
-                  >
-                    {{ row.detailsShowing ? "Ocultar" : "Mostar" }} Detalles
-                    <img
-                        class="centerImg1"
-                        src="@/assets/images/icons/blue-eye.svg"
-                        width="15px"
-                    />
-                  </a>
-                  <p v-else>---</p>
+            <div id="modal-history-ges">
+              <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes" :busy="loading"
+                class="col-12 mt-5 table-views p-0">
+                <template #cell(Detalles)="row" @click="row.toggleDetails">
+                  <template @click="row.toggleDetails">
+                    <a v-if="row.item.details[0]" size="sm" @click="row.toggleDetails" class="mr-2"
+                      style="cursor: pointer;">
+                      {{ row.detailsShowing ? "Ocultar" : "Mostar" }} Detalles
+                      <img class="centerImg1" src="@/assets/images/icons/blue-eye.svg" width="15px" />
+                    </a>
+                    <p v-else>---</p>
+                  </template>
                 </template>
-              </template>
-
-              <template #row-details="row">
-                <b-table
-                    :items="row.item.details"
-                    style="background-color:#f3f3f3;"
-                ></b-table>
-              </template>
-            </b-table>
-              <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                <Pagination
-                    :data="gesHistory"
-                    @pagination-change-page="getHistoryGes"
-                ></Pagination>
-              </div>
+                <template #table-busy>
+                  <div class="text-center my-2 mb-3">
+                    <OverlayButton clase="overlay-md"></OverlayButton>
+                  </div>
+                </template>
+                <template #row-details="row">
+                  <b-table :items="row.item.details" style="background-color:#f3f3f3;"></b-table>
+                </template>
+              </b-table>
             </div>
           </b-tab>
 
         </b-tabs>
         <div v-if="risk" class="">
-            <h2 class="mt-5">Identificación de riesgo potencial</h2>
-            <div class="col-12 mt-5 p-3 shadow">
-                <h3>Caracterización</h3>
-                <div class="col-12 my-5 d-flex align-items-center justify-content-between">
-                    <div v-if="!newCalification" class="d-flex align-items-center col-6 p-0">
-                        <label class="switch">
-                            <input v-model="editCheck"  type="checkbox">
-                            <span class="slider round"></span>
-                        </label>
-                        <p class="ml-3 p-0">Habilitar edición</p>
-                    </div>
-                    <div v-else></div>
-                    <button class="regular text-left" @click="getHistoryGes()">
-                    <img
-                        class="centerImg1 mr-3"
-                        src="@/assets/images/icons/eye.svg"
-                        width="20px"
-                    />Ver historial de modificaciones
-                    </button>
-                </div>
-                <div class="col-12 d-flex flex-wrap p-0">
-                    <div class="col-6">
-                        <div v-for="(question,index) in gesPr.questions" :key="index">
-                        <b-form-group :label="question.name" class="col-12 p-0">
-                            <b-form-radio v-model="answer[index]"  :name="question.index" value="true" inline :disabled="!editCheck" @change="evaluateRisk">Si</b-form-radio>
-                            <b-form-radio v-model="answer[index]"  :name="question.index" value="false" inline :disabled="!editCheck" @change="evaluateRisk">No</b-form-radio>
-                            </b-form-group>
-                            <hr>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <textarea v-model="observations" name="" id="" cols="30" rows="10" placeholder="Observaciónes" class="p-3 col-12"></textarea>
-                    </div>
-                    <div class="p-3 col-12 border">
-                            <h4 class="col-12">Resultados por diagnóstico formulado:</h4>
-                            <div class="p-3 d-flex flex-wrap numbersGES justify-content-between">
-                                <div class="p-1">
-                                    <span v-if="riskEvaluated !== 'Alto Riesgo'"  class="status" style="background-color:#FEFFC8">
-                                            <img class="centerImg1 mr-3"  src="@/assets/images/icons/weight.svg" width="20px">{{riskEvaluated}}
-                                    </span>
-                                    <span v-if="riskEvaluated == 'Alto Riesgo'" class="status" style="background-color:#FEEFEF">
-                                            <img class="centerImg1 mr-3"  src="@/assets/images/icons/deny-red.svg" width="20px">{{riskEvaluated}}
-                                    </span>
-                                    <p class="mt-2">Caracterización GES</p>
-                                </div>
-                                <div v-if="newCalification">
-                                    <h2 class="font-weight-bold m-0">{{ gesInfo.diseases_cases }}</h2>
-                                    <p>Casos de enfermedades</p>
-                                </div>
-                                <div v-if="newCalification">
-                                    <h2 class="font-weight-bold m-0">{{ gesInfo.ipts }}</h2>
-                                    <p>IPT Requeridas por GES</p>
-                                </div>
-                                </div>
-                        </div>
-                        <button
-                        v-if="editCheck"
-                        @click="confirm('risk')"
-                        class="btn-create new-responsive ml-3 mx-auto my-5"
-                        >
-                        Confirmar<span class="icon-checkmark ml-3" style="font-size:16px"> </span>
-                        </button>
-                </div>
+          <h2 class="mt-5">Identificación de riesgo potencial</h2>
+          <div class="col-12 mt-5 p-3 shadow">
+            <h3>Caracterización</h3>
+            <div class="col-12 my-5 d-flex align-items-center justify-content-between">
+              <div v-if="!newCalification" class="d-flex align-items-center col-6 p-0">
+                <label class="switch">
+                  <input v-model="editCheck" type="checkbox">
+                  <span class="slider round"></span>
+                </label>
+                <p class="ml-3 p-0">Habilitar edición</p>
+              </div>
+              <div v-else></div>
+              <button class="regular text-left" @click="getHistoryGes">
+                <img class="centerImg1 mr-3" src="@/assets/images/icons/eye.svg" width="20px" />Ver historial de
+                modificaciones
+              </button>
             </div>
+            <div class="col-12 d-flex flex-wrap p-0">
+              <div class="col-6">
+                <div v-for="(question, index) in gesPr.questions" :key="index">
+                  <b-form-group :label="question.name" class="col-12 p-0">
+                    <b-form-radio v-model="answer[index]" :name="question.index" value="true" inline
+                      :disabled="!editCheck" @change="evaluateRisk">Si</b-form-radio>
+                    <b-form-radio v-model="answer[index]" :name="question.index" value="false" inline
+                      :disabled="!editCheck" @change="evaluateRisk">No</b-form-radio>
+                  </b-form-group>
+                  <hr>
+                </div>
+              </div>
+              <div class="col-6">
+                <textarea v-model="observations" name="" id="" cols="30" rows="10" placeholder="Observaciónes"
+                  class="p-3 col-12"></textarea>
+              </div>
+              <div class="p-3 col-12 border">
+                <h4 class="col-12">Resultados por diagnóstico formulado:</h4>
+                <div class="p-3 d-flex flex-wrap numbersGES justify-content-between">
+                  <div class="p-1">
+                    <span v-if="riskEvaluated !== 'Alto Riesgo'" class="status" style="background-color:#FEFFC8">
+                      <img class="centerImg1 mr-3" src="@/assets/images/icons/weight.svg" width="20px">{{ riskEvaluated }}
+                    </span>
+                    <span v-if="riskEvaluated == 'Alto Riesgo'" class="status" style="background-color:#FEEFEF">
+                      <img class="centerImg1 mr-3" src="@/assets/images/icons/deny-red.svg"
+                        width="20px">{{ riskEvaluated }}
+                    </span>
+                    <p class="mt-2">Caracterización GES</p>
+                  </div>
+                  <div v-if="newCalification">
+                    <h2 class="font-weight-bold m-0">{{ gesInfo.diseases_cases }}</h2>
+                    <p>Casos de enfermedades</p>
+                  </div>
+                  <div v-if="newCalification">
+                    <h2 class="font-weight-bold m-0">{{ gesInfo.ipts }}</h2>
+                    <p>IPT Requeridas por GES</p>
+                  </div>
+                </div>
+              </div>
+              <button v-if="editCheck" @click="confirm('risk')" class="btn-create new-responsive ml-3 mx-auto my-5">
+                Confirmar<span class="icon-checkmark ml-3" style="font-size:16px"> </span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -582,7 +561,7 @@
           </p>
           <div class="mt-5" v-if="loading2" id="loader2"></div>
           <div v-else class="text-center">
-            <b-tabs v-model="tabIndex"  content-class="mt-5 ">
+            <b-tabs v-model="tabIndex" content-class="mt-5 ">
               <b-tab title="Identifica el GES">
                 <div class="align-items-center mb-4">
                   <ul>
@@ -590,48 +569,25 @@
                       {{ error }}
                     </li>
                   </ul>
-                  <b-form-select
-                      :disabled="editBasicInfo"
-                      class="mt-2"
-                      v-model="selectedGES"
-                      :options="optionsGES"
-                  />
-                  <b-form-select
-                      :disabled="editBasicInfo"
-                      class="mt-3"
-                      v-model="sve"
-                      :options="optionsSVE"
-                  />
-                  <input
-                      :disabled="editBasicInfo"
-                      type="text"
-                      class="col-12 my-3 input-vp2"
-                      v-model="nameGES"
-                      placeholder="Nombre del GES"
-                  />
+                  <b-form-select :disabled="editBasicInfo" class="mt-2" v-model="selectedGES" :options="optionsGES" />
+                  <b-form-select :disabled="editBasicInfo" class="mt-3" v-model="sve" :options="optionsSVE" />
+                  <input :disabled="editBasicInfo" type="text" class="col-12 my-3 input-vp2" v-model="nameGES"
+                    placeholder="Nombre del GES" />
                   <div class="row align-content-center">
                     <div class="col-md-auto ml-auto">
-                      <button
-                          :disabled="getProcessing || validGes === false"
-                          v-if="!editGesValue"
-                          class="btn btn-primary"
-                          @click="saveGes()/*$bvModal.hide('modal-create-ges')*/" >
+                      <button :disabled="getProcessing || validGes === false" v-if="!editGesValue"
+                        class="btn btn-primary" @click="saveGes()/*$bvModal.hide('modal-create-ges')*/">
                         Agregar GES
                       </button>
                     </div>
                     <div class="col-md-auto mr-auto">
-                      <button
-                          :disabled="validGes === false"
-                          class="btn btn-primary"
-                          @click.prevent="addEmployeeToGES() /*createEditGes()*/" >
+                      <button :disabled="validGes === false" class="btn btn-primary"
+                        @click.prevent="addEmployeeToGES() /*createEditGes()*/">
                         Agregar empleados
                       </button>
                     </div>
                     <div class="col-md-6">
-                      <button
-                          v-if="editGesValue"
-                          class="delete col-6"
-                          @click="confirm('delete')" >
+                      <button v-if="editGesValue" class="delete col-6" @click="confirm('delete')">
                         Borrar GES
                         <img src="@/assets/images/icons/delete_trash.svg" alt="" />
                       </button>
@@ -643,24 +599,20 @@
                 <div>
                   <ul>
                     <li v-for="(error, iError) in getErrors" :key="iError" style="color: red;">
-                      {{iError}} {{ error }}
+                      {{ iError }} {{ error }}
                     </li>
                   </ul>
-                  <v-select
-                      class="mt-3 col-12 p-0 "
-                      label="name_cc_sharp_id"
-                      :options="employeesBySearch"
-                      v-model="employee"
-                      @search="filterEmployees"
-                      @input="addTempEmployee()/*actGetEmployeeInfo(employee.id)*/"
-                  >
+                  <v-select class="mt-3 col-12 p-0 " label="name_cc_sharp_id" :options="employeesBySearch"
+                    v-model="employee" @search="filterEmployees"
+                    @input="addTempEmployee()/*actGetEmployeeInfo(employee.id)*/">
                     <template slot="no-options">
                       No se encontro ningun trabajador
                     </template>
                   </v-select>
                   <div class=" col-12 p-0 my-5 mx-auto">
-                    <div v-for="(temp, tKey) in tempEmployees" :key="tKey" class="p-2 d-flex align-items-start justify-content-center border rounded" >
-                      <div class="row" >
+                    <div v-for="(temp, tKey) in tempEmployees" :key="tKey"
+                      class="p-2 d-flex align-items-start justify-content-center border rounded">
+                      <div class="row">
                         <div class="col-6">
                           {{ temp.name }}
                           <p>
@@ -668,77 +620,60 @@
                           </p>
                         </div>
                         <div>
-                          <button
-                              class="alert alert-success addEmployee"
-                              @click="addIdEmployee(temp)">
+                          <button class="alert alert-success addEmployee" @click="addIdEmployee(temp)">
                             + Agregar
                           </button>
                         </div>
                       </div>
                     </div>
                   </div>
-<!--                  <div v-if="employeeInfo.data" class=" col-12 p-0 my-5 mx-auto">-->
-<!--                    <div class="p-2 d-flex align-items-center justify-content-center border rounded" >-->
-<!--                      <p> {{ employeeInfo.data.employee.employee }} </p>-->
-<!--                      <button-->
-<!--                          class=" alert alert-success addEmployee"-->
-<!--                          @click="addEmployee()">-->
-<!--                        + Agregar-->
-<!--                      </button>-->
-<!--                    </div>-->
-<!--                  </div>-->
+                  <!--                  <div v-if="employeeInfo.data" class=" col-12 p-0 my-5 mx-auto">-->
+                  <!--                    <div class="p-2 d-flex align-items-center justify-content-center border rounded" >-->
+                  <!--                      <p> {{ employeeInfo.data.employee.employee }} </p>-->
+                  <!--                      <button-->
+                  <!--                          class=" alert alert-success addEmployee"-->
+                  <!--                          @click="addEmployee()">-->
+                  <!--                        + Agregar-->
+                  <!--                      </button>-->
+                  <!--                    </div>-->
+                  <!--                  </div>-->
                   <b-alert v-model="alert.show" :variant="alert.color" dismissible>{{ alert.text }}</b-alert>
                 </div>
                 <div class="row d-none" id="table_add_employee">
-                  <div class="col-12" >
+                  <div class="col-12">
                     <p>Personas relacionadas con el GES:</p>
-                    <b-table
-                        small
-                        hover
-                        :fields="fields"
-                        :items="items"
-                        class="col-12 mt-2 table-views p-0">
-<!--                      <template #cell(Nombre)="row">-->
-<!--                        {{ row.item.Nombre.name }}<br />-->
-<!--                        <b>c.c. {{ row.item.Nombre.cc }}</b>-->
-<!--                      </template>-->
+                    <b-table small hover :fields="fields" :items="items" class="col-12 mt-2 table-views p-0">
+                      <!--                      <template #cell(Nombre)="row">-->
+                      <!--                        {{ row.item.Nombre.name }}<br />-->
+                      <!--                        <b>c.c. {{ row.item.Nombre.cc }}</b>-->
+                      <!--                      </template>-->
                       <template #cell(option)="row">
-                    <span
-                        class="status deleteWorker"
-                        :style="'background-color:#FEEFEF'"
-                        @click="forgetTempEmployee(row.item)"
-                    >
-                      <img
-                          class="centerImg1 mr-1"
-                          src="@/assets/images/icons/close.svg"
-                          width="20px"
-                      />
-                    </span>
+                        <span class="status deleteWorker" :style="'background-color:#FEEFEF'"
+                          @click="forgetTempEmployee(row.item)">
+                          <img class="centerImg1 mr-1" src="@/assets/images/icons/close.svg" width="20px" />
+                        </span>
                       </template>
                     </b-table>
-<!--                    <div-->
-<!--                        class="col-12 cont-pagination my-5 d-flex justify-content-center"-->
-<!--                    >-->
-<!--                      <Pagination-->
-<!--                          :data="tableGESemployees"-->
-<!--                          :limit="10"-->
-<!--                          @pagination-change-page="tableEmployeesPagination"-->
-<!--                      ></Pagination>-->
-<!--                    </div>-->
+                    <!--                    <div-->
+                    <!--                        class="col-12 cont-pagination my-5 d-flex justify-content-center"-->
+                    <!--                    >-->
+                    <!--                      <Pagination-->
+                    <!--                          :data="tableGESemployees"-->
+                    <!--                          :limit="10"-->
+                    <!--                          @pagination-change-page="tableEmployeesPagination"-->
+                    <!--                      ></Pagination>-->
+                    <!--                    </div>-->
                   </div>
                 </div>
                 <div class="row mt-4">
                   <div class="col-md-auto ml-auto">
-                    <button
-                        :disabled="getProcessing || validGes === false"
-                        class="btn btn-primary" @click.prevent="saveGes()">
+                    <button :disabled="getProcessing || validGes === false" class="btn btn-primary"
+                      @click.prevent="saveGes()">
                       confirmar
                     </button>
                   </div>
                   <div class="col-md-auto mr-auto">
-                    <button
-                        class="btn btn-primary-outline"
-                        @click.prevent="$bvModal.hide('modal-create-ges')">
+                    <button class="btn btn-primary-outline" @click.prevent="$bvModal.hide('modal-create-ges')">
                       Cancelar
                     </button>
                   </div>
@@ -754,21 +689,15 @@
 
     <b-modal id="modal-employees" size="lg" hide-footer centered>
       <div class="col-12 d-flex flex-column align-items-center modalsTables">
-         <h3 class="mb-3 font-weight-bold">Lista de trabajadores</h3>
+        <h3 class="mb-3 font-weight-bold">Lista de trabajadores</h3>
         <div class="mt-5" v-if="loading3" id="loader2"></div>
-            <b-table
-            v-else
-            :items="tableGesEmployeesDetail.rows"
-            class="col-12 mt-5 table-views p-0"
-            >
-            <template #cell(Nombre)="row">
-                {{ row.item.Nombre.name }}<br />
-                <b>c.c. {{ row.item.Nombre.cc }}</b>
-            </template>
-         </b-table>
-         <button
-            class="mt-5 col-3 btn btn-success"
-            @click="$bvModal.hide('modal-employees')">
+        <b-table v-else :items="tableGesEmployeesDetail.rows" class="col-12 mt-5 table-views p-0">
+          <template #cell(Nombre)="row">
+            {{ row.item.Nombre.name }}<br />
+            <b>c.c. {{ row.item.Nombre.cc }}</b>
+          </template>
+        </b-table>
+        <button class="mt-5 col-3 btn btn-success" @click="$bvModal.hide('modal-employees')">
           Entendido
         </button>
       </div>
@@ -778,43 +707,25 @@
 
     <b-modal id="modal-confirm" hide-footer centered>
       <div class="col-12 d-flex flex-column align-items-center modalsTables">
-        <img
-          class="centerImg1"
-          src="@/assets/images/icons/warning.svg"
-          width="20%"
-        />
+        <img class="centerImg1" src="@/assets/images/icons/warning.svg" width="20%" />
         <h3 class="pt-5 font-weight-bold">
-          {{confirmation.text}}
+          {{ confirmation.text }}
         </h3>
         <p class="pt-5">Al confirmar no podrás recuperar los cambios.</p>
-        <button
-        v-if="confirmation.type == 'delete'"
-        class="mt-5 col-6 btn btn-danger"
-        @click="deleteGes">
+        <button v-if="confirmation.type == 'delete'" class="mt-5 col-6 btn btn-danger" @click="deleteGes">
           Borrar GES
         </button>
-        <button
-        v-if="confirmation.type == 'risk'"
-        class="mt-5 col-6 btn btn-success"
-        @click="savePotencialRisk">
+        <button v-if="confirmation.type == 'risk'" class="mt-5 col-6 btn btn-success" @click="savePotencialRisk">
           Guardar
         </button>
-        <button
-            v-if="confirmation.type == 'delete'"
-          class="regular"
-          @click="
-            $bvModal.hide('modal-confirm'), $bvModal.show('modal-create-ges')
-          "
-        >
+        <button v-if="confirmation.type == 'delete'" class="regular" @click="
+          $bvModal.hide('modal-confirm'), $bvModal.show('modal-create-ges')
+        ">
           Cancelar
         </button>
-        <button
-            v-if="confirmation.type == 'risk'"
-          class="regular"
-          @click="
-            $bvModal.hide('modal-confirm')
-          "
-        >
+        <button v-if="confirmation.type == 'risk'" class="regular" @click="
+          $bvModal.hide('modal-confirm')
+        ">
           Cancelar
         </button>
       </div>
@@ -824,17 +735,10 @@
 
     <b-modal id="modal-success" hide-footer centered>
       <div class="col-12 d-flex flex-column align-items-center modalsTables">
-        <img
-          class="centerImg1"
-          src="@/assets/images/icons/check_circle_green.svg"
-          width="20%"
-        />
+        <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%" />
         <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
         <p class="pt-5">{{ message.message }}</p>
-        <button
-          class="mt-5 mb-5 col-6 btn btn-success"
-          @click="$bvModal.hide('modal-success')"
-        >
+        <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success')">
           Entendido
         </button>
       </div>
@@ -844,17 +748,10 @@
 
     <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
       <div class="col-12 d-flex flex-column align-items-center modalsTables">
-        <img
-          class="centerImg1"
-          src="@/assets/images/icons/close.svg"
-          width="20%"
-        />
+        <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%" />
         <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
         <p class="pt-5">{{ error.message }}</p>
-        <button
-          class="mt-5 mb-5 col-6 btn btn-danger"
-          @click="$bvModal.hide('modal-fail')"
-        >
+        <button class="mt-5 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail')">
           Entendido
         </button>
       </div>
@@ -870,10 +767,11 @@ import { mapState, mapActions, mapGetters } from "vuex";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
 export default {
-    props:{
-        risk:Boolean
-    },
-    components: {
+  props: {
+    risk: Boolean,
+
+  },
+  components: {
     OverlayButton,
     Pagination,
   },
@@ -888,37 +786,27 @@ export default {
       editGesValue: false,
       typeGes: "",
       nameGES: "",
-      activeBtn:"adm",
+      activeBtn: "opt",
       optionsGES: [
         { value: null, text: "Selecciona un tipo de Ges" },
         { value: "administrative", text: "GES Administrativo" },
         { value: "operative", text: "GES Operativo" },
       ],
       optionsSVE: [
-        { value: null, text: "Selecciona SVE", disabled: true},
+        { value: null, text: "Selecciona SVE", disabled: true },
       ],
 
       selected_C: null,
       options_C: [
-        { value: null, text: "Caracterización del GES", disabled: false },
+        { value: null, text: "Caracterización del GES", disabled: true },
         { value: "Realizar riesgo potencial", text: "Realizar riesgo potencial" },
         { value: "Riesgo bajo", text: "Riesgo bajo" },
         { value: "Riesgo medio", text: "Riesgo medio" },
         { value: "Riesgo alto", text: "Riesgo alto" },
 
       ],
-      selected_T: null,
-      options_T: [
-        { value: null, text: "Tipo de SVE" },
-        { value: "Desordenes músculo esquelético", text: "Desordenes músculo esquelético" },
-        { value: "Conservación visual", text: "Conservación visual" },
-        { value: "Cardiovascular", text: "Cardiovascular" },
-        { value: "Psicosocial", text: "Psicosocial" },
-        { value: "Respiratorio", text: "Respiratorio" },
 
-      ],
-
-      sve:null,
+      sve: null,
       actionButton: "Crear",
       gesCreate: true,
       dataTable: {
@@ -935,12 +823,12 @@ export default {
       navButtonSelect: [],
       tables: true,
       gesInfo: {},
-      answer:[],
-      editCheck:false,
-      editBasicInfo:false,
-      riskEvaluated:'',
-      observations:'',
-      newCalification:false,
+      answer: [],
+      editCheck: false,
+      editBasicInfo: false,
+      riskEvaluated: '',
+      observations: '',
+      newCalification: false,
       messageModal: '',
       tempEmployees: [],
       tempIdEmployees: [],
@@ -966,10 +854,12 @@ export default {
         }
       ],
       items: [],
-      uniqueUserTable:[],
-      confirmation:{},
+      uniqueUserTable: [],
+      confirmation: {},
       tabsGesEmployees: 0,
+      tiposve: '',
     };
+
   },
   computed: {
     ...mapState("modSVE", [
@@ -989,7 +879,7 @@ export default {
     /**
      * Validacion para crear un nuevo GES
      */
-    validGes () {
+    validGes() {
       return !!(this.selectedGES && this.sve && this.nameGES)
     },
     /**
@@ -1000,25 +890,25 @@ export default {
     },
     ...mapState("modOhAnalyst", ["employeeInfo", "employeesBySearch"]),
     ...mapGetters('htGes', [
-        'getProcessing',
-        'getErrors',
-        'getIsSuccess',
-        'getEmployeesGES',
-        'getProcessingEmployees'
+      'getProcessing',
+      'getErrors',
+      'getIsSuccess',
+      'getEmployeesGES',
+      'getProcessingEmployees'
     ]),
   },
   beforeMount() {
-    this.navButtonSelect[0] = "navButtonSelect";
-    this.typeGes = "administrative";
+    //this.navButtonSelect[0] = "navButtonSelect";
+    this.typeGes = "operative";
     let data = {
       type: this.typeGes,
     };
     this.loadRows(data);
     this.listSVE()
   },
-  watch:{
-    tabsGesEmployees(){
-      if (this.tabsGesEmployees === 1){
+  watch: {
+    tabsGesEmployees() {
+      if (this.tabsGesEmployees === 1) {
         this.getHistoryGes()
       }
     },
@@ -1036,22 +926,24 @@ export default {
       "actGetHistoryGES",
       "actGetGesPotencialRisk",
       "actSaveGesPotencialRisk",
-      "actGetSVElist"
+      "actGetSVElist",
+      "actGetCaract",
+
     ]),
     ...mapActions("modOhAnalyst", [
       "actGetEmployeeInfo",
       "actGetEmployeesBySearch",
     ]),
     ...mapActions('htGes', [
-        'store',
-        'indexEmployee'
+      'store',
+      'indexEmployee'
     ]),
     /**
      * Nuevo Ges
      */
     async saveGes() {
       if (this.validGes) {
-        await this.store({ name: this.nameGES, code_type_ges: this.selectedGES, sve_id: this.sve, employees:this.tempIdEmployees })
+        await this.store({ name: this.nameGES, code_type_ges: this.selectedGES, sve_id: this.sve, employees: this.tempIdEmployees })
         if (this.getIsSuccess) {
           this.$bvModal.hide('modal-create-ges')
           this.messageModal = `Se ha agregado correctamente ${this.nameGES} GES`
@@ -1083,7 +975,7 @@ export default {
     /**
      * Agrega los id temporales de los usuarios
      */
-    addIdEmployee (employee) {
+    addIdEmployee(employee) {
       this.tempEmployees = []
       this.tempIdEmployees.push(employee.id)
       this.tempIdEmployees = this.filterUnique(this.tempIdEmployees)
@@ -1091,7 +983,7 @@ export default {
       this.uniqueUserTable = this.filterUnique(this.uniqueUserTable)
       this.items = []
       this.uniqueUserTable.forEach(element =>
-          this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name })
+        this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name })
       )
       let element = document.getElementById('table_add_employee')
       element.classList.remove('d-none')
@@ -1106,7 +998,7 @@ export default {
       this.uniqueUserTable = this.uniqueUserTable.filter((item) => item.id !== employee.cargo)
       this.items = []
       this.uniqueUserTable.forEach(element =>
-          this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name })
+        this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name })
       )
     },
 
@@ -1124,23 +1016,13 @@ export default {
     /**
      * Paginacion de los empleados al GES
      */
-    paginateEmployeeGES (page = 1) {
-      this.indexEmployee({ id:this.ges.id, values: { page } })
+    paginateEmployeeGES(page = 1) {
+      this.indexEmployee({ id: this.ges.id, values: { page } })
     },
 
 
-  ActiveBtnadm() {
-      this.activeBtn = "adm";
 
-    },
-
-    ActiveBtnopt() {
-      this.activeBtn = "opt";
-
-    },
-
-
-    createNewGES(){
+    createNewGES() {
       this.actionButton = "Nuevo";
       this.titleModalGes = "Nuevo Ges";
       this.nameGES = "";
@@ -1154,72 +1036,82 @@ export default {
 
     backTables() {
       let data = {
-      type: this.typeGes,
+        type: this.typeGes,
       }
       this.loadRows(data);
       this.tables = true;
     },
-    confirm(x){
-        if (x == 'delete') {
-            this.confirmation = {
-                type: x,
-                text: '¿Estás seguro de eliminar a Nombre GES?'
-            }
-            this.$root.$emit("bv::hide::modal", "modal-create-ges");
-            this.$root.$emit("bv::show::modal", "modal-confirm");
-            return
-        }else{
-            this.confirmation = {
-                type: x,
-                text: `¿Estás seguro de guardar los cambios para Riesgo potencial en el GES ${this.gesInfo.name}?`
-            }
-            this.$root.$emit("bv::show::modal", "modal-confirm");
-            return
+    icon_Delete(id, name) {
+      this.ges.id = id;
+      this.gesInfo.name = name;
+      this.confirm('delete');
+    },
+    confirm(x) {
+      if (x == 'delete') {
+        this.confirmation = {
+          type: x,
+          text: `¿Estás seguro de eliminar a Nombre GES ${this.gesInfo.name}?`,
         }
+
+        this.$root.$emit("bv::hide::modal", "modal-create-ges");
+        this.$root.$emit("bv::show::modal", "modal-confirm");
+        return
+      } else {
+        this.confirmation = {
+          type: x,
+          text: `¿Estás seguro de guardar los cambios para Riesgo potencial en el GES ${this.gesInfo.name}?`
+        }
+        this.$root.$emit("bv::show::modal", "modal-confirm");
+        return
+      }
+    },
+    getGes_Ant(id) {
+      this.tables = false;
+      this.getGes(id);
     },
     getGes(x) {
-    if(!this.risk){
+      if (!this.risk) {
         this.actGetGES(x).then(() => {
-        this.gesInfo = this.ges
-          this.indexEmployee({ id:this.gesInfo.id })
-        // this.getEmployeesTable(this.gesInfo.id)
-      });
-    }else{
+          this.gesInfo = this.ges
+          this.indexEmployee({ id: this.gesInfo.id })
+          // this.getEmployeesTable(this.gesInfo.id)
+        });
+      } else {
         this.actGetGesPotencialRisk(x).then(() => {
-            this.gesInfo = this.gesPr.ges
-            if (this.gesInfo.characterization_code == null) {
-                this.newCalification = true
-                 this.editCheck = true
-            } else {
-                this.newCalification = false
-                this.editCheck = false
+          this.gesInfo = this.gesPr.ges
+          if (this.gesInfo.characterization_code == null) {
+            this.newCalification = true
+            this.editCheck = true
+          } else {
+            this.newCalification = false
+            this.editCheck = false
 
-            }
-            for (let i = 0; i < this.gesPr.questions.length; i++) {
-                this.answer[i] = (this.gesPr.questions[i].response == 1? 'true':'false')
-            }
-            this.evaluateRisk()
+          }
+          for (let i = 0; i < this.gesPr.questions.length; i++) {
+            this.answer[i] = (this.gesPr.questions[i].response == 1 ? 'true' : 'false')
+          }
+          this.evaluateRisk()
         })
-    }
+      }
     },
-    getEmployeesTable(x){
-        let data = {
-          id:x
-        }
-        this.actGetGESTableEmployees(data).then(() => {
-          this.buildTableEmployeesDetail()
-        });
+    getEmployeesTable(x) {
+      let data = {
+        id: x
+      }
+      this.actGetGESTableEmployees(data).then(() => {
+        this.buildTableEmployeesDetail()
+      });
     },
-    tableEmployeesDetailPagination(page=1){
-        let data = {
-          id:this.ges.id,
-          page:page
-        }
-        this.actGetGESTableEmployees(data).then(() => {
-          this.buildTableEmployeesDetail()
-        });
+    tableEmployeesDetailPagination(page = 1) {
+      let data = {
+        id: this.ges.id,
+        page: page
+      }
+      this.actGetGESTableEmployees(data).then(() => {
+        this.buildTableEmployeesDetail()
+      });
     },
-    buildTableEmployeesDetail(){
+    buildTableEmployeesDetail() {
       this.tableGesEmployeesDetail.rows = [];
 
       this.tableGESemployees.data.forEach((x) => {
@@ -1235,16 +1127,26 @@ export default {
         });
       });
     },
-    listSVE(){
+    listSVE() {
       this.actGetSVElist().then(() => {
         this.sveList.map(x => {
           this.optionsSVE.push({
-            value:x.id,
-            text:x.name
+            value: x.id,
+            text: x.name
           })
         })
       })
     },
+    // listCaract(){
+    //   this.actGetCaract().then(() => {
+    //     this.caract.map(x => {
+    //       this.optionsCaract.push({
+    //         value:x.id,
+    //         text:x.name
+    //       })
+    //     })
+    //   })
+    // },
     onRowSelected(items) {
       this.tables = false;
       this.getGes(items[0].type.id);
@@ -1277,7 +1179,7 @@ export default {
         name: this.nameGES,
         code_type_ges: this.selectedGES,
         id: this.ges.id ? this.ges.id : "",
-        sve_id:this.sve
+        sve_id: this.sve
       };
       if (!this.editGesValue) {
         this.actSaveGES(data).then(() => {
@@ -1296,42 +1198,42 @@ export default {
         });
       }
     },
-    async savePotencialRisk(){
-            let questionsBack = await this.setDataPotencialRisk()
-            let data = {
-            ges:{
-                id:this.gesInfo.id,
-                characterization_code: this.riskEvaluated,
-                observations: this.observations
-            },
-            questions:questionsBack
-            }
-            this.actSaveGesPotencialRisk(data).then(() => {
-                if (this.error.message) {
-                this.$root.$emit("bv::hide::modal", "modal-confirm");
-                this.$root.$emit("bv::show::modal", "modal-fail");
-                } else {
-                this.$root.$emit("bv::hide::modal", "modal-confirm");
-                this.$root.$emit("bv::show::modal", "modal-success");
-                this.getGes(this.gesInfo.id)
-                }
-            })
-    },
-    async setDataPotencialRisk()  {
-        const questionsBack = []
-        for (let i = 0; i < this.answer.length; i++) {
-            questionsBack.push({
-                response:(this.answer[i] == 'true'?true:false),
-                id:this.gesPr.questions[i].id
-            })
+    async savePotencialRisk() {
+      let questionsBack = await this.setDataPotencialRisk()
+      let data = {
+        ges: {
+          id: this.gesInfo.id,
+          characterization_code: this.riskEvaluated,
+          observations: this.observations
+        },
+        questions: questionsBack
+      }
+      this.actSaveGesPotencialRisk(data).then(() => {
+        if (this.error.message) {
+          this.$root.$emit("bv::hide::modal", "modal-confirm");
+          this.$root.$emit("bv::show::modal", "modal-fail");
+        } else {
+          this.$root.$emit("bv::hide::modal", "modal-confirm");
+          this.$root.$emit("bv::show::modal", "modal-success");
+          this.getGes(this.gesInfo.id)
         }
-        return questionsBack
+      })
     },
-    getHistoryGes( page = 1 ) {
+    async setDataPotencialRisk() {
+      const questionsBack = []
+      for (let i = 0; i < this.answer.length; i++) {
+        questionsBack.push({
+          response: (this.answer[i] == 'true' ? true : false),
+          id: this.gesPr.questions[i].id
+        })
+      }
+      return questionsBack
+    },
+    getHistoryGes() {
       this.itemsHistoryGes = [];
       this.$root.$emit("modal-history-ges")
-      let id = (this.risk? this.gesInfo.id:this.ges.id)
-      this.actGetHistoryGES({ id, page }).then(() => {
+      let id = (this.risk ? this.gesInfo.id : this.ges.id)
+      this.actGetHistoryGES(id).then(() => {
         (this.fieldsHistoryGes = ["Id", "Tipo", "Fecha", "Detalles"]),
           (this.itemsHistoryGes = []);
         this.gesHistory.data.forEach((x) => {
@@ -1353,7 +1255,7 @@ export default {
     },
     tableEmployees(id) {
       let data = {
-        id:id
+        id: id
       }
       this.actGetGESTableEmployees(data).then(() => {
         this.buildTableEmployees()
@@ -1361,14 +1263,14 @@ export default {
     },
     tableEmployeesPagination(page = 1) {
       let data = {
-        id:this.ges.id,
-        page:page
+        id: this.ges.id,
+        page: page
       }
       this.actGetGESTableEmployees(data).then(() => {
         this.buildTableEmployees()
       });
     },
-    buildTableEmployees(){
+    buildTableEmployees() {
       this.tableGesEmployeesLocal.rows = [];
 
       this.tableGESemployees.data.forEach((x) => {
@@ -1403,21 +1305,40 @@ export default {
         // this.loadRows(data);
       });
     },
+    //Filtros Cambios en el select
+    change_T(value) {
+
+      this.optionsSVE.forEach((item, index) => {
+        if (this.optionsSVE[index].value == value) {
+          this.tiposve = this.optionsSVE[index].text;
+        }
+      })
+      let data = {
+        type: this.typeGes,
+        q: this.tiposve
+      };
+      this.loadRows(data);
+
+    },
+
     changeTable(x) {
+      this.activeBtn = x;
       if (x == "adm") {
-        this.navButtonSelect[0] = "navButtonSelect";
-        this.navButtonSelect[1] = "";
+        /*this.navButtonSelect[0] = "navButtonSelect";
+        this.navButtonSelect[1] = "";*/
         this.typeGes = "administrative";
         let data = {
           type: this.typeGes,
+          q: this.tiposve,
         };
         this.loadRows(data);
       } else {
-        this.navButtonSelect[1] = "navButtonSelect";
-        this.navButtonSelect[0] = "";
+        /* this.navButtonSelect[1] = "navButtonSelect";
+         this.navButtonSelect[0] = "";*/
         this.typeGes = "operative";
         let data = {
           type: this.typeGes,
+          q: this.tiposve,
         };
         this.loadRows(data);
       }
@@ -1434,53 +1355,70 @@ export default {
             label: "Total de Personas",
           },
           {
-            key:"sve",
-            label:"Tipo de SVE"
+            key: "sve",
+            label: "Tipo de SVE"
           }
         ]
 
-        if(this.risk){
-            this.dataTable.fields.push({
-                key: "diseases",
-                label: "N° enfermedades laborales",
-            },{
+        if (this.risk) {
+          this.dataTable.fields.push({
+            key: "diseases",
+            label: "N° enfermedades laborales",
+          }, {
             key: "type",
             label: "Caracterización GES",
-            }
-            )
-        }else{
-            this.dataTable.fields.push({
+          }
+          )
+        } else {
+          this.dataTable.fields.push({
             key: "type",
             label: "Caracterización GES",
-            })
+          })
         }
 
-       /* this.dataTable.fields.push({
-            key: "cosos",
-            label: "",
-            })*/
+        this.dataTable.fields.push({
+          label: "",
+          key: "view",
+          //formatter: "line_deal_name",
+          sortable: true,
+        })
 
-          this.dataTable.rows = []
-
+        this.dataTable.rows = []
         this.tableGES.data.forEach((x) => {
           let status = {};
           switch (x.characterization_code) {
             case null:
               status = {
-                color: "#F5F5F5",
-                icon: "close_gray.svg",
-                text: "Pendiente",
+                color: "#5D5FEF",
+                textcolor: "#5D5FEF",
+                text: "Realizar riesgo potencial",
                 id: x.id,
               };
-            break;
-            case 'Alto Riesgo':
+              break;
+            case 'Riesgo bajo':
               status = {
-                color: "#FEEFEF",
-                icon: "warning_red.svg",
+                textcolor: "#0C9E42",
+                icon: "warning_yellow.svg",
                 text: x.characterization_code,
                 id: x.id,
               };
-            break;
+              break;
+            case 'Riesgo medio':
+              status = {
+                textcolor: "#FF9900",
+                icon: "warning_orange.svg",
+                text: x.characterization_code,
+                id: x.id,
+              };
+              break;
+            case 'Riesgo alto':
+              status = {
+                textcolor: "#DA1414",
+                icon: "alarm-warning-line.svg",
+                text: x.characterization_code,
+                id: x.id,
+              };
+              break;
             case 'Por Definir en IPT':
               status = {
                 color: "#FEFFC8",
@@ -1488,7 +1426,7 @@ export default {
                 text: x.characterization_code,
                 id: x.id,
               };
-            break;
+              break;
 
             default:
               break;
@@ -1496,9 +1434,10 @@ export default {
           this.dataTable.rows.push({
             name: x.name,
             people: x.total_employees,
-            diseases:x.total_diseases,
+            diseases: x.total_diseases,
             type: status,
-            sve:x.sve
+            sve: x.sve,
+
           });
         });
       });
@@ -1533,28 +1472,28 @@ export default {
       //   }
       // });
     },
-    evaluateRisk(){
-        let answersTRUE = 0
-        setTimeout(() => {
-            this.answer.forEach(x=> {
-                if(x == 'true'){
-                    answersTRUE++
-                }
-            })
-            if(answersTRUE > 4){
-                this.riskEvaluated = 'Alto Riesgo'
-                return
-            }else if (answersTRUE >= 2){
-                if(this.gesInfo.total_diseases >= 2){
-                    this.riskEvaluated = 'Alto Riesgo'
-                    return
-                }else{
-                    this.riskEvaluated = 'Por Definir en IPT'
-                }
-            }else{
-                this.riskEvaluated = 'Por Definir en IPT'
-            }
-        }, 100)
+    evaluateRisk() {
+      let answersTRUE = 0
+      setTimeout(() => {
+        this.answer.forEach(x => {
+          if (x == 'true') {
+            answersTRUE++
+          }
+        })
+        if (answersTRUE > 4) {
+          this.riskEvaluated = 'Alto Riesgo'
+          return
+        } else if (answersTRUE >= 2) {
+          if (this.gesInfo.total_diseases >= 2) {
+            this.riskEvaluated = 'Alto Riesgo'
+            return
+          } else {
+            this.riskEvaluated = 'Por Definir en IPT'
+          }
+        } else {
+          this.riskEvaluated = 'Por Definir en IPT'
+        }
+      }, 100)
     }
   },
 };
@@ -1562,33 +1501,41 @@ export default {
 
 <style lang="scss" scoped>
 #tablesSve6Risk {
-    .regular{
-        border: none !important;
-    }
   .regular {
-    background-color: white;
-    color: #269887;
+    border: none !important;
   }
+
+  // .regular {
+  //   background-color: white;
+  //   color: #269887;
+  // }
   .back {
     //color: #269887;
     background-color: white;
     border: none;
   }
+
   .infoGES {
-    background: #edf9f0;
-    border-radius: 10px;
+    background: #FFFFFF;
+    /* content/02 */
+
+    border: 1px solid #CFD8DC;
+    border-radius: 8px;
   }
+
   .numbersGES {
     p {
       font-size: 12px;
     }
   }
+
   .navButtons {
     color: black;
     padding: 5px 15px;
     background-color: white;
     border: none;
   }
+
   .navButtonSelect {
     background: rgba(38, 152, 135, 0.06);
     border-radius: 4px;
@@ -1596,18 +1543,21 @@ export default {
     border-bottom: solid 3px;
     border-color: #269887;
   }
+
   .filter {
     border: solid rgb(207, 207, 207) 1px;
-   // border-radius: 10px;
+    // border-radius: 10px;
     background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
     background-repeat: no-repeat;
     background-position: right bottom;
     background-size: 15%;
+
     h3 {
       font-weight: 600;
       color: #1c6776;
     }
   }
+
   .textButtonColapse {
     border: none;
     padding: 4px 10px;
@@ -1616,6 +1566,7 @@ export default {
     border-radius: 10px;
     margin: 5px 0;
   }
+
   .buttonColapse {
     background: rgba(38, 152, 135, 0.14);
     border: 2px solid #269887;
@@ -1623,6 +1574,7 @@ export default {
     font-size: 14px;
     border-radius: 100px;
   }
+
   .btn-create {
     padding: 12px;
     border-radius: 20px;
@@ -1640,295 +1592,351 @@ export default {
       font-weight: 500;
     }
   }
+
   .buttons-tables {
     margin-bottom: -30px;
   }
+
   .status {
     padding: 5px 10px;
     border-radius: 20px;
     font-size: 14px;
   }
+
   .table-views {
     border-radius: 8px;
     padding: 0;
+
     thead {
       background-color: #eef2fa;
-      border-radius: 10px;
+      //border-radius: 10px;
       border: none;
+
       th {
         font-size: 14px;
         border: none;
       }
     }
-    tr td{
-        background-color: white;
-        margin: 0;
-      }
+
+    tr td {
+      background-color: white;
+      margin: 0;
+    }
+
     .theading {
       padding: 15px 15px;
     }
   }
+
   .switch {
-  position: relative;
-  display: inline-block;
-  width: 60px;
-  height: 34px;
-}
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+  }
 
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
 
-.slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  -webkit-transition: .4s;
-  transition: .4s;
-}
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
 
-.slider:before {
-  position: absolute;
-  content: "";
-  height: 26px;
-  width: 26px;
-  left: 4px;
-  bottom: 4px;
-  background-color: white;
-  -webkit-transition: .4s;
-  transition: .4s;
-}
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+  }
 
-input:checked + .slider {
-  background-color: #269887;
-}
+  input:checked+.slider {
+    background-color: #269887;
+  }
 
-input:focus + .slider {
-  box-shadow: 0 0 1px #269887;
-}
+  input:focus+.slider {
+    box-shadow: 0 0 1px #269887;
+  }
 
-input:checked + .slider:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
-}
+  input:checked+.slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+  }
 
-/* Rounded sliders */
-.slider.round {
-  border-radius: 34px;
-}
+  /* Rounded sliders */
+  .slider.round {
+    border-radius: 34px;
+  }
 
-.slider.round:before {
-  border-radius: 50%;
-}
+  .slider.round:before {
+    border-radius: 50%;
+  }
 
-.content-toggle{
-      /* _tab variants / horizontal */
-
-
-/* Auto layout */
-display: flex;
-flex-direction: row;
-align-items: center;
-//padding-left: 40px;
-
-border:none;
-box-sizing: border-box;
+  .content-toggle {
+    /* _tab variants / horizontal */
 
 
-position: static;
-//width: 376px;
-height: 56px;
-left: 28px;
-top: 228px;
+    /* Auto layout */
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    //padding-left: 40px;
+
+    border: none;
+    box-sizing: border-box;
 
 
-/* Inside auto layout */
+    position: static;
+    //width: 376px;
+    height: 56px;
+    left: 28px;
+    top: 228px;
 
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 30px 0px;
 
+    /* Inside auto layout */
 
-.adm{
-/* Auto layout */
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+    margin: 30px 0px;
 
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-padding: 2px;
+    .ges_active {
+      font-family: 'Ubuntu';
+      font-style: normal;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 16px;
+      /* identical to box height, or 133% */
 
-position: static;
-width: 16px;
-height: 16px;
-left: 128px;
-top: 12px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #5D5FEF;
 
-/* highlight/info/medium */
+      /* CTA/03 */
+      p {
+        color: #5D5FEF;
 
-background: #0075FF;
-border-radius: 100px;
-font-family: 'Ubuntu';
-font-style: normal;
-font-weight: 500;
-font-size: 10px;
-line-height: 11px;
-/* identical to box height */
-
-display: flex;
-align-items: center;
-text-align: center;
-color: #FFFFFF;
-
-/* Inside auto layout */
-
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 0px 8px;
-}
-.toggle-search{
-        /* Auto layout */
-
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 8px;
-
-position: static;
-left: 0%;
-right: 0%;
-top: 0%;
-bottom: 0%;
-
-/* CTA/00 */
-
-background: #ECECFF;
-/* CTA/01 */
-
-border: 1px solid #C9CAFF;
-box-sizing: border-box;
-border-radius: 48px;
-
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-flex-grow: 0;
-margin: 0px 0px;
+      }
     }
+
+    .ges_inactive {
+      p {
+        color: #546E7A;
+      }
+
+      &:hover {
+        p {
+          color: #5D5FEF;
+        }
+
+        border-bottom: 1px solid #5D5FEF;
+      }
+
+
     }
-    .collapsed>.when-opened,
+
+    .adm {
+      /* Auto layout */
+
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2px;
+
+      position: static;
+      width: 16px;
+      height: 16px;
+      left: 128px;
+      top: 12px;
+
+      /* highlight/info/medium */
+
+      background: #0075FF;
+      border-radius: 100px;
+      font-family: 'Ubuntu';
+      font-style: normal;
+      font-weight: 500;
+      font-size: 10px;
+      line-height: 11px;
+      /* identical to box height */
+
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #FFFFFF;
+
+      /* Inside auto layout */
+
+      flex: none;
+      order: 2;
+      flex-grow: 0;
+      margin: 0px 8px;
+    }
+
+    .toggle-search {
+      /* Auto layout */
+
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      padding: 8px;
+
+      position: static;
+      left: 0%;
+      right: 0%;
+      top: 0%;
+      bottom: 0%;
+
+      /* CTA/00 */
+
+      background: #ECECFF;
+      /* CTA/01 */
+
+      //border: 1px solid #C9CAFF;
+      //box-sizing: border-box;
+      //border-radius: 48px;
+
+      /* Inside auto layout */
+
+      flex: none;
+      order: 0;
+      flex-grow: 0;
+      margin: 0px 0px;
+    }
+  }
+
+  .collapsed>.when-opened,
   :not(.collapsed)>.when-closed {
     display: none;
   }
 
 
-.filtros-open {
-  width: 1002px;
+  .filtros-open {
+    width: 1002px;
+  }
+
+
+  .filtros {
+
+    display: flex;
+    width: 100%;
+    height: 216px;
+
+    margin-bottom: 24px;
+
+    flex-direction: column;
+
+    /* content/00 */
+
+    background: #FFFFFF;
+    /* Bottom */
+    //background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+    background-image: url("../../assets/images/platformSettings/ht_img_tablet.svg");
+    background-repeat: no-repeat;
+    background-position: right bottom;
+    background-size: 20%;
+
+    box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+    border-radius: 12px;
+  }
 }
 
-
-.filtros {
-
-  display: flex;
-  width: 100%;
-  height: 216px;
-
-  margin-bottom: 24px;
-
-  flex-direction: column;
-
-  /* content/00 */
-
-  background: #FFFFFF;
-  /* Bottom */
-  //background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
-  background-image: url("../../assets/images/platformSettings/ht_img_tablet.svg");
-  background-repeat: no-repeat;
-  background-position: right bottom;
-  background-size: 20%;
-
-  box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
-  border-radius: 12px;
-}
-}
 .modal-content .modalsTables {
-  .vs__dropdown-toggle{
-            font-size: 15px;
-            height: 50px;
-           // border-radius: 10px;
-            input{
-                margin-top:0px
-            }
-        }
-   #loader2 {
-            margin: 20px auto;
-            z-index: 1;
-            width: 100px;
-            height: 100px;
-            border: 15px solid #f3f3f3;
-            border-radius: 50%;
-            border-top: 15px solid #8f8f8f;
-            -webkit-animation: spin 2s linear infinite;
-            animation: spin 2s linear infinite;
-        }
-  .nav{
+  .vs__dropdown-toggle {
+    font-size: 15px;
+    height: 50px;
+
+    // border-radius: 10px;
+    input {
+      margin-top: 0px
+    }
+  }
+
+  #loader2 {
+    margin: 20px auto;
+    z-index: 1;
+    width: 100px;
+    height: 100px;
+    border: 15px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 15px solid #8f8f8f;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+  }
+
+  .nav {
     display: inline-flex;
   }
-  .nav.nav-tabs{
+
+  .nav.nav-tabs {
     border: 1px solid #C9CAFF !important;
     border-radius: 100px;
     padding: 2px;
   }
-  .nav-link.active{
+
+  .nav-link.active {
     border: 0 !important;
     background-color: #5D5FEF;
     border-radius: 100px;
     color: #FFFFFF !important;
   }
+
   .nav-tabs {
     a {
       color: black;
       padding: 5px 15px;
     }
   }
+
   select.custom-select {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
-    border-radius: 10px;
+    //border-radius: 10px;
   }
+
   .input-vp2,
   button {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
-    border-radius: 10px;
+    //border-radius: 10px;
     border: solid 1px gray;
   }
+
   .input-vp2 {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
-    border-radius: 10px;
+    //border-radius: 10px;
     border: solid 1px gray;
   }
-  .alert-dismissible .close{
+
+  .alert-dismissible .close {
     height: auto;
     padding: 5px;
     border: 0;
   }
+
   .addEmployee {
-    border-radius: 10px;
+    //border-radius: 10px;
     border: none;
     font-size: 14px !important;
     transition: 0.2s;
@@ -1936,53 +1944,65 @@ margin: 0px 0px;
     padding: 8px 10px;
     margin-left: 10px;
   }
+
   .addEmployee:hover {
     box-shadow: rgba(0, 0, 0, 0.185) 1px 1px 3px;
   }
+
   .vs__clear {
     padding: 5px;
     border: none;
     height: auto;
   }
-  button.btn-primary{
+
+  button.btn-primary {
     background-color: #5D5FEF;
     border-color: #5D5FEF;
     padding: 5px 10px;
     height: auto;
     border-radius: 8px;
   }
-  button.btn-primary-outline{
+
+  button.btn-primary-outline {
     background-color: #FFFFFF;
     border-color: #5D5FEF;
     padding: 5px 10px;
     height: auto;
     border-radius: 8px;
   }
+
   .table-views {
     border-radius: 8px;
     padding: 0;
+
     thead {
       background-color: #eef2fa;
       //border-radius: 10px;
       border: none;
+
       th {
         font-size: 14px;
         border: none;
       }
     }
+
     .theading {
       padding: 15px 15px;
     }
+
     td {
       font-size: 12px;
     }
+
     .deleteWorker {
       cursor: pointer;
     }
+
     .deleteWorker:hover {
       box-shadow: rgba(0, 0, 0, 0.185) 1px 1px 3px;
     }
   }
+
   .delete {
     padding: 5px;
     background-color: white;
@@ -1991,6 +2011,7 @@ margin: 0px 0px;
     font-size: 13px;
     border-radius: 15px;
   }
+
   .delete:hover {
     background-color: white;
     border: 1px solid #da1414;
@@ -2008,6 +2029,7 @@ margin: 0px 0px;
   background-color: #fff;
   opacity: 0.9;
 }
+
 .linea {
   //padding: 15px 5px;
   margin-top: 10px;
@@ -2015,40 +2037,65 @@ margin: 0px 0px;
 
   border-image-slice: 1;
 }
-.card-color{
+
+.card-color {
   display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 8px;
-gap: 8px;
+  flex-direction: row;
+  flex-shrink: initial;
+  align-items: flex-start;
+  padding: 8px;
+  gap: 8px;
 
-width: 232px;
-height: 80px;
+  width: 232px;
+  height: 80px;
 
-/* highlight/info/background */
+  /* highlight/info/background */
 
-background: #E6F7FF;
-/* highlight/info/light */
+  background: #E6F7FF;
+  /* highlight/info/light */
 
-border: 1.0263px solid #8DEAFF;
-border-radius: 4px;
+  border: 1.0263px solid #8DEAFF;
+  border-radius: 4px;
 
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-flex-grow: 0;
+  /* Inside auto layout */
+  order: 0;
+  flex-grow: 0;
 }
+
 .card-color.gray {
-background: #F6FFED;
-border: 1.0263px solid #C3F0D2;
-border-radius: 4px;}
+  background: #F6FFED;
+  flex-shrink: initial;
+  border: 1.0263px solid #C3F0D2;
+  border-radius: 4px;
+}
+
 .card-color.orange {
-background: #FFFBE6;
-border: 1.0263px solid #FFD97C;
-border-radius: 4px;}
+  background: #FFFBE6;
+  flex-shrink: initial;
+  border: 1.0263px solid #FFD97C;
+  border-radius: 4px;
+}
+
 .card-color.red {
-background: #FFF1F0;
-border: 1.0263px solid #FFABAB;
-border-radius: 4px;}
+  background: #FFF1F0;
+  flex-shrink: initial;
+  border: 1.0263px solid #FFABAB;
+  border-radius: 4px;
+}
+
+.resaltar {
+  filter: brightness(2.0);
+
+  &:hover {
+    filter: brightness(1.0);
+  }
+}
+
+.resaltar.icondelete {
+  filter: brightness(5.0);
+
+  &:hover {
+    filter: brightness(1.0);
+  }
+}
 </style>

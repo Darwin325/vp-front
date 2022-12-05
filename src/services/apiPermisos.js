@@ -2173,9 +2173,9 @@ uploadPhonesEmployees: async (data) => {
 
      getGESTable: async (data) => {
       let link = '?'
-      if(data.type){
-        link += 'type=' + data.type  + '&'
-      }
+      if(data.q){
+        link += 'type=' + data.type  + '&' + 'q=' + data.q 
+      }else   link += 'type=' + data.type
       if(data.page){
         link += 'page=' + data.page
       }

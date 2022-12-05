@@ -1,5 +1,5 @@
 <template>
-  <div id="page-onboarding" className="d-flex">
+  <div id="page-onboarding" class="d-flex">
     <MainBarMenuV2 v-if="user.core_role_id > 10 && user.core_role_id < 21"/>
     <MainBarMenu v-if="user.core_role_id < 11 && user.core_role_id > 0"/>
     <OnboardinVP2 v-if="user.core_role_id > 10 && user.core_role_id < 21"/>
@@ -15,7 +15,7 @@ import OnboardingVP1 from "../../components/onboarding/onboardingVP1.vue";
 import OnboardinVP2 from "../../components/onboarding/onboardinVP2.vue";
 
 export default {
-  name: 'HomeOnboatding',
+  name: 'HomeOnboarding',
   components: {
     MainBarMenu,
     MainBarMenuV2,

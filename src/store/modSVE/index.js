@@ -55,6 +55,9 @@ export default {
         setSVElist:(state,sveList) => {
           state.sveList = sveList.sve_lists
         },
+        setCaract:(state,svecaract) => {
+          state.svecaract = svecaract.caract_lists
+        },
 
         //Potencial Risk
 
@@ -152,8 +155,7 @@ export default {
             commit('setError', error2.data.message);
           }
         },
-
-        
+                
         //Traer empleados ligados a un GES
 
         actGetGESTableEmployees: async ({
