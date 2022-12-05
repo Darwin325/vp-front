@@ -1,12 +1,14 @@
 <template>
-  <div name="OnboardingVP2" class="d-felx"  >
+  <div name="OnboardingVP2" class="d-felx" style=" width: -webkit-fill-available;" >
   
       <div class="header-top">
       <div class="container-fluid">
         <HeadingUser />
       </div>
     </div>
-      <div class="content-loader " v-if="loadingOn">
+    <OverlayGeneral v-if="loadingOn"></OverlayGeneral>
+      <!-- <div class="content-loader " v-if="loadingOn">
+        
         <div id="loader2"></div>
         <div class="cssload-dots">
           <div class="cssload-dot"></div>
@@ -15,8 +17,8 @@
           <div class="cssload-dot"></div>
           <div class="cssload-dot"></div>
         </div>
-      </div>
-      <div class="layout-content container-fluid mt-5">
+      </div> -->
+      <div class="layout-content container-fluid mt-5" >
       <div class="row mt-5">
         <div class="col-12">
           <toaster-informative
@@ -157,206 +159,6 @@
                 </template>
               </vueper-slide>
             </vueper-slides>
-            <!--div class="row">
-              <div class="col-xs-12 col-lg-12 col-xl-12 text-center"></div>
-              <div
-                class="mt-0 text-left"
-                style="
-                  width: 428px;
-                  heigh: 84px;
-                  position: absolute;
-                  top: 20px;
-                  left: 60px;
-                "
-              >
-                <h3 style="color: #F96419; margin-top: 48px">
-                  {{ data.title }}
-                </h3>
-                <p class="body_regular" style="color: #37474F">
-                  {{ data.text }}
-                </p>
-                <div
-                  v-if="
-                    index + 1 == onboardingData.length &&
-                    user.core_role_id != 6
-                  "
-                  class="mt-3 mt-md-5 mb-3"
-                  align="left"
-                >
-                  <router-link
-                    to="/solicitudes"
-                    class="button-primary"
-                    style="
-                      position: static;
-                      width: 89px;
-                      height: 32px;
-                      left: 0px;
-                      top: 140px;
-                    "
-                    ><span class="cta-small" style="width: 100%"
-                      >Empezar</span
-                    ></router-link
-                  >
-                </div>
-                <div
-                  v-else-if="
-                    index + 1 == onboardingData.length &&
-                    user.core_role_id == 6
-                  "
-                  class="mt-3 mt-md-5 mb-3"
-                  align="left"
-                >
-                  <router-link
-                    to="/settle"
-                    class="button-primary"
-                    style="
-                      position: static;
-                      width: 89px;
-                      height: 32px;
-                      left: 0px;
-                      top: 140px;
-                    "
-                    ><span class="cta-small" style="width: 100%"
-                      >Empezar</span
-                    ></router-link
-                  >
-                </div>
-                <div
-                  v-else-if="data.link != null && onboardingData.length > 0"
-                  class="mt-3 mt-md-5 mb-3"
-                  align="left"
-                >
-                  <router-link
-                    :to="{ path: data.link }"
-                    class="button-primary"
-                    style="
-                      position: static;
-                      width: 89px;
-                      height: 32px;
-                      left: 0px;
-                      top: 140px;
-                    "
-                    ><span class="cta-small" style="width: 100%"
-                      >Empezar</span
-                    ></router-link
-                  >
-                </div>
-              </div>
-            </div>
-</vueper-slide>
-
-</vueper-slides-->
-            <!--b-carousel
-              id="carousel-1"
-              v-model="slide"
-              :interval="5000"
-              controls
-              indicators
-              background="#fffff"
-              img-width="524"
-              img-height="280"
-              style="text-shadow: #00000"
-              @sliding-start="onSlideStart"
-              @sliding-end="onSlideEnd"
-            >
-              <b-carousel-slide
-                img-blank
-                v-for="(data, index) in onboardingData"
-                :key="data.id"
-              >
-                <img
-                  :src="serverPath + '/' + data.image"
-                  alt="user print"
-                  class="mb-0 mb-md-0 img_carousel"
-                />
-                <div class="row">
-                  <div class="col-xs-12 col-lg-12 col-xl-12 text-center"></div>
-                  <div
-                    class="mt-0 text-left"
-                    style="
-                      width: 428px;
-                      heigh: 84px;
-                      position: absolute;
-                      top: 20px;
-                      left: 60px;
-                    "
-                  >
-                    <h3 style="color: #F96419; margin-top: 48px">
-                      {{ data.title }}
-                    </h3>
-                    <p class="body_regular" style="color: #37474F">
-                      {{ data.text }}
-                    </p>
-                    <div
-                      v-if="
-                        index + 1 == onboardingData.length &&
-                        user.core_role_id != 6
-                      "
-                      class="mt-3 mt-md-5 mb-3"
-                      align="left"
-                    >
-                      <router-link
-                        to="/solicitudes"
-                        class="button-primary"
-                        style="
-                          position: static;
-                          width: 89px;
-                          height: 32px;
-                          left: 0px;
-                          top: 140px;
-                        "
-                        ><span class="cta-small" style="width: 100%"
-                          >Empezar</span
-                        ></router-link
-                      >
-                    </div>
-                    <div
-                      v-else-if="
-                        index + 1 == onboardingData.length &&
-                        user.core_role_id == 6
-                      "
-                      class="mt-3 mt-md-5 mb-3"
-                      align="left"
-                    >
-                      <router-link
-                        to="/settle"
-                        class="button-primary"
-                        style="
-                          position: static;
-                          width: 89px;
-                          height: 32px;
-                          left: 0px;
-                          top: 140px;
-                        "
-                        ><span class="cta-small" style="width: 100%"
-                          >Empezar</span
-                        ></router-link
-                      >
-                    </div>
-                    <div
-                      v-else-if="data.link != null && onboardingData.length > 0"
-                      class="mt-3 mt-md-5 mb-3"
-                      align="left"
-                    >
-                      <router-link
-                        :to="{ path: data.link }"
-                        class="button-primary"
-                        style="
-                          position: static;
-                          width: 89px;
-                          height: 32px;
-                          left: 0px;
-                          top: 140px;
-                        "
-                        ><span class="cta-small" style="width: 100%"
-                          >Empezar</span
-                        ></router-link
-                      >
-                    </div>
-                  </div>
-                </div>
-              </b-carousel-slide>
-            </b-carousel-->
           </div>
         </div>
         <ComingSoon
@@ -408,6 +210,7 @@ import serverConfig from "@/services/config";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { VueperSlides, VueperSlide } from 'vueperslides'
 import 'vueperslides/dist/vueperslides.css'
+import OverlayGeneral from "@/components/core/overlay/overlay-general.vue";
 export default {
   name: "OnboardinVP2",
   components: {
@@ -415,6 +218,7 @@ export default {
     ComingSoon,
     VueperSlides,
     VueperSlide,
+    OverlayGeneral,
     toasterInformative: () =>
         import("@/components/common/toasters/Informative.vue"),
     // modalMixed: () => import('@/components/common/Modals/ModalMixed.vue')
@@ -493,6 +297,7 @@ export default {
 <style lang="scss" scoped>
 /** Carousel */
 #OnboardingVP2{
+ 
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
