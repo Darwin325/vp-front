@@ -181,13 +181,14 @@ import Test from '../views/test.vue'
    import Diagnostic from '../views/SVE/diagnostic.vue'
 
    /* Legal App */
-import DashboardLegal from '../views/Legal/Dashboard'
-import ProcessLegal from '../views/Legal/Process/view'
-import CreateProcessLegal from '../views/Legal/Process/create'
-import EditProcessLegal from '../views/Legal/Process/edit'
-import EvaluateProcessLegal from '../views/Legal/Process/evaluate'
-import HistoryProcessLegal from '../views/Legal/Process/history'
-import IndicatorsLegal from '../views/Legal/Indicators'
+   import DashboardLegal from '../views/Legal/Dashboard'
+   import ProcessLegal from '../views/Legal/Process/view'
+   import CreateProcessLegal from '../views/Legal/Process/create'
+   import EditProcessLegal from '../views/Legal/Process/edit'
+   import EvaluateProcessLegal from '../views/Legal/Process/evaluate'
+   import HistoryProcessLegal from '../views/Legal/Process/history'
+   import IndicatorsLegal from '../views/Legal/Indicators'
+   import HelpLegal from '../views/Legal/Process/help'
    
    
 
@@ -692,6 +693,11 @@ const routes = [
     path: '/legal/indicators',
     name: 'Legal_indicators',
     component: IndicatorsLegal
+  },
+  {
+    path: '/legal/help',
+    name: 'Legal_help',
+    component: HelpLegal
   }
 
 

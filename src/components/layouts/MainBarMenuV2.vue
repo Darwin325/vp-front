@@ -213,33 +213,40 @@
               <!-- LEGAL LABOR -->
 
               <div v-if="user.core_role_id > 20 && user.core_role_id < 23">
-          <div v-if="abrir">
-            <router-link to="/legal/process" class="menu-button labor"
-              v-if="user.core_role_code == 'abogado' || user.core_role_code == 'super-abogado'">
-              <img src="@/assets/images/icons/icon-document-download.svg" class="icon mr-4" />
-              <p v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Procesos</p>
-            </router-link>
-          </div>
-          <div v-else tooltip="Procesos" flow="right">
-            <router-link to="/legal/process" class="menu-button labor"
-              v-if="user.core_role_code == 'abogado' || user.core_role_code == 'super-abogado'">
-              <img src="@/assets/images/icons/icon-document-download.svg" class="icon mr-4" />
-            </router-link>
-          </div>
-          <div v-if="abrir">
-            <router-link to="/legal/indicators" class="menu-button labor"
-              v-if="user.core_role_code == 'abogado' || user.core_role_code == 'super-abogado'">
-              <img src="@/assets/images/icons/icon-chart-bar.svg" class="icon mr-4" />
-              <p v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Indicadores</p>
-            </router-link>
-          </div>
-          <div v-else tooltip="Indicadores" flow="right">
-            <router-link to="/legal/indicators" class="menu-button labor"
-              v-if="user.core_role_code == 'abogado' || user.core_role_code == 'super-abogado'">
-              <img src="@/assets/images/icons/icon-chart-bar.svg" class="icon mr-4" />
-            </router-link>
-          </div>
+      <div v-if="abrir">
+        <router-link to="/legal/process" class="menu-button labor" v-if="user.core_role_code == 'user-litigios' || user.core_role_code == 'admin-litigios'">
+          <img src="@/assets/images/icons/icon-document-download.svg" class="icon mr-4" />
+          <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Procesos</p>
+        </router-link>
+      </div>
+        <div  v-else tooltip="Procesos" flow="right">
+        <router-link to="/legal/process" class="menu-button labor" v-if="user.core_role_code == 'user-litigios' || user.core_role_code == 'admin-litigios'">
+        <img src="@/assets/images/icons/icon-document-download.svg" class="icon mr-4" />  
+        </router-link>
         </div>
+        <div v-if="abrir">
+          <router-link to="/legal/indicators" class="menu-button labor" v-if="user.core_role_code == 'user-litigios' || user.core_role_code == 'admin-litigios'">
+            <img src="@/assets/images/icons/icon-chart-bar.svg" class="icon mr-4" />
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Indicadores</p>
+          </router-link>
+        </div>
+        <div  v-else tooltip="Indicadores" flow="right">
+          <router-link to="/legal/indicators" class="menu-button labor" v-if="user.core_role_code == 'user-litigios' || user.core_role_code == 'admin-litigios'">
+          <img src="@/assets/images/icons/icon-chart-bar.svg" class="icon mr-4" />  
+          </router-link>
+        </div>
+        <div v-if="abrir">
+          <router-link to="/legal/help" class="menu-button labor" v-if="user.core_role_code == 'user-litigios' || user.core_role_code == 'admin-litigios'">
+            <img src="@/assets/images/icons/icon-help.svg" class="icon mr-4" />
+            <p  v-if="abrir" class="mb-0 ml-4 d-none d-lg-block">Ayuda</p>
+          </router-link>
+        </div>
+        <div  v-else tooltip="Ayuda" flow="right">
+          <router-link to="/legal/help" class="menu-button labor" v-if="user.core_role_code == 'user-litigios' || user.core_role_code == 'admin-litigios'">
+          <img src="@/assets/images/icons/icon-help.svg" class="icon mr-4" />  
+          </router-link>
+        </div>
+    </div>
 
       <!-- HEALTH TRACKER -->
 

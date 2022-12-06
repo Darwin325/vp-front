@@ -1,4 +1,5 @@
 import { defineComponent } from "vue";
+import { mapState } from "vuex";
 
 // Components
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
@@ -13,7 +14,7 @@ import ActionsLegal from "@/components/datatables/ActionsLegal.vue";
 // services
 import processSevices from "@/services/legal/service.js";
 
-const { Input, Select, Date } = useInputs();
+const { Input, Select, Date, File } = useInputs();
 
 export default defineComponent({
   components: {
@@ -24,6 +25,7 @@ export default defineComponent({
     Input,
     Select,
     Date,
+    File
   },
   data() {
     return {
@@ -59,14 +61,14 @@ export default defineComponent({
             headerClass: "text-left table-th",
           },
           {
-            label: "Nombre del Demandante",
+            label: "Demandante",
             field: "plaintiff_name",
             align: "left",
             sortable: true,
             headerClass: "text-left table-th",
           },
           {
-            label: "Tipo de proceso",
+            label: "Tipo",
             field: "process_type.name",
             align: "left",
             sortable: true,
@@ -80,7 +82,7 @@ export default defineComponent({
             headerClass: "text-left table-th",
           },
           {
-            label: "Fecha de ultima actualización",
+            label: "Ultima actualización",
             field: "updated_at",
             align: "left",
             sortable: true,
@@ -104,10 +106,17 @@ export default defineComponent({
             component: EstadoLegal,
           },
           {
-            label: "Administrar",
+            label: "Predicción",
+            field: "prediction",
             align: "left",
-            component: ActionsLegal,
+            sortable: true,
             headerClass: "text-left table-th",
+          },
+          {
+            label: "Administrar",
+            align: "center",
+            component: ActionsLegal,
+            headerClass: "text-center table-th",
           },
         ],
         rows: [],
@@ -173,6 +182,77 @@ export default defineComponent({
         this.datatable.page = response.meta.current_page;
       });
     },
+    closeModal(id) {
+      this.$bvModal.hide(id);
+    },
+    deleteProcess() {
+      processSevices.deleteProcess(this.process.idDelete).then((response) => {
+        if (!response.error) {
+          this.initData();
+          this.closeModal('modal-delete')
+          this.$bvToast.toast('Los Datos se guardaron correctamente', {
+            title: 'Datos guardados',
+            autoHideDelay: 7000,
+            appendToast: true,
+            variant: 'success',
+            solid: true,
+            noCloseButton: true
+          })
+        } else {
+          this.$bvToast.toast('Los Datos no se guardaron correctamente', {
+            title: 'Datos no guardados',
+            autoHideDelay: 7000,
+            appendToast: true,
+            variant: 'danger',
+            solid: true,
+            noCloseButton: true
+          })
+        }
+      });
+    },
+    exportReport() {
+      const data = {
+        ...(this.valuesFilter.start_date && {start_date: this.valuesFilter.start_date }),
+        ...(this.valuesFilter.end_date && {end_date: this.valuesFilter.end_date}),
+        ...(this.valuesFilter.status && {status: this.valuesFilter.status.id}),
+        ...(this.valuesFilter.file_number && {file_number: this.valuesFilter.file_number}),
+        ...(this.valuesFilter.courts && {courts: this.valuesFilter.courts.id}),
+        ...(this.valuesFilter.demandante && {plaintiff: this.valuesFilter.demandante}),
+        ...(this.valuesFilter.defendants && {defendants: this.valuesFilter.defendants.id}),
+      }
+      processSevices.getExportProcess(data).then((response)=>{
+        const url = window.URL.createObjectURL(new Blob([response]));
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `reporte_procesos.xlsx`); //or any other extension
+        document.body.appendChild(link);
+        link.click();
+      })
+    },
+    importData(e) {
+      const formData = new FormData();
+      formData.append('file', e.target.files[0]);
+      processSevices.sendImport(formData).then((response) => {
+        if(!response.error) {
+          this.makeToast('Los datos se guardaron correctamente.', 'success')
+          this.initData();
+        } else {
+          Object.values(response.data).forEach(v => this.makeToast(v, 'danger'))
+        }
+      });
+    },
+    makeToast(msg, color) {
+      this.toastCount++
+      this.$bvToast.toast(msg, {
+        title: 'Importación de datos',
+        autoHideDelay: 7000,
+        appendToast: true,
+        variant: color,
+        solid: true,
+        noCloseButton: true
+      })
+    },
   },
   mounted() {
     this.initData();
@@ -183,5 +263,17 @@ export default defineComponent({
         (filter) => filter !== null && filter !== ""
       );
     },
+    ...mapState(["process"]),
   },
+  watch: {
+    pagina() {
+      processSevices.getListProcess({page: this.pagina}).then((response) => {
+        this.datatable.rows = response.data;
+        this.datatable.total = response.meta.total;
+        this.datatable.per_page = response.meta.per_page;
+        this.datatable.last_page = response.meta.last_page;
+        this.datatable.page = response.meta.current_page;
+      });
+    }
+  }
 });

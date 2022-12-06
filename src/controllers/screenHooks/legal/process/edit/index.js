@@ -29,10 +29,10 @@ const object = yup
   .nullable();
 
 const stepThreeProcessFormSchema = yup.object().shape({
-  risk_type: object.required("Campo requerido"),
-  management_option: object.required("Campo requerido"),
-  actions: string.required("Campo requerido"),
-  tracking: object.required("Campo requerido"),
+  risk_type: object,
+  management_option: object,
+  actions: string,
+  tracking: object,
 });
 
 const stepTwoProcessFormSchema = yup.object().shape({
@@ -48,14 +48,14 @@ const stepTwoProcessFormSchema = yup.object().shape({
 });
 
 const stepOneProcessFormSchema = yup.object().shape({
-  control_type: object.required("Campo requerido"),
-  position: object.required("Campo requerido"),
-  description: string.required("Campo requerido"),
-  objective: string.required("Campo requerido"),
-  controlEvidence: string.required("Campo requerido"),
-  procedure: string.required("Campo requerido"),
-  periodicity: object.required("Campo requerido"),
-  evaluation: object.required("Campo requerido"),
+  control_type: object,
+  position: object,
+  description: string,
+  objective: string,
+  controlEvidence: string,
+  procedure: string,
+  periodicity: object,
+  evaluation: object,
 });
 
 export default defineComponent({
@@ -113,6 +113,10 @@ export default defineComponent({
         management_option: null,
         actions: null,
         tracking: null,
+        type: null,
+        dateNotification: '',
+        worker: null,
+        cc: null
       },
       options: {
         control_type: [],
@@ -131,6 +135,8 @@ export default defineComponent({
         risk_types: [],
         management_option: [],
         tracking: [],
+        plaintiff_type: [],
+        process_types: [],
       },
     };
   },
@@ -175,34 +181,39 @@ export default defineComponent({
       }
     },
     submitData() {
+      console.log(this.formData)
       stepThreeProcessFormSchema
         .validate(this.formData)
         .then(() => {
           const formData = {
-            risk_type_id: this.formData.risk_type.id,
-            court_id: this.formData.court.id,
-            guardianship_action: this.formData.guardianship_action.id,
-            complain: this.formData.complain.id,
-            result: this.formData.result.id,
-            evidence: this.formData.evidence.id,
-            prescription: this.formData.prescription.id,
-            provision: this.formData.provision.id,
+            risk_type_id: this.formData.risk_type?.id,
+            court_id: this.formData.court?.id,
+            guardianship_action: this.formData.guardianship_action?.id,
+            complain: this.formData.complain?.id,
+            result: this.formData.result?.id,
+            evidence: this.formData.evidence?.id,
+            prescription: this.formData.prescription?.id,
+            provision: this.formData.provision?.id,
+            plaintiff_type: this.formData.worker?.id,
+            plaintiff_document: this.formData.cc,
+            notification_date: this.formData.dateNotification,
+            process_type_id: this.formData.type?.id,
             risk_management: {
-                options: this.formData.management_option.id,
+                options: this.formData.management_option?.id,
                 actions: this.formData.actions,
-                tracking: this.formData.tracking.id
+                tracking: this.formData.tracking?.id
             },
-            status: this.formData.status.id,
-            lawyer_id: this.formData.lawyer.id,
+            status: this.formData.status?.id,
+            lawyer_id: this.formData.lawyer?.id,
             control_analyses: {
-                type: this.formData.control_type.id,
+                type: this.formData.control_type?.id,
                 description: this.formData.description,
-                position_id: this.formData.position.id,
+                position_id: this.formData.position?.id,
                 objective: this.formData.objective,
                 procedure: this.formData.procedure,
                 evidence: this.formData.controlEvidence,
-                periodicity: this.formData.periodicity.id,
-                evaluation: this.formData.evaluation.id
+                periodicity: this.formData.periodicity?.id,
+                evaluation: this.formData.evaluation?.id
             }
         };
           processSevices.updateProcess(this.$route.params.id,formData).then((response) => {
@@ -218,7 +229,7 @@ export default defineComponent({
         });
     },
     nextStep() {
-      if (this.step === 0) {
+     /*  if (this.step === 0) {
         stepOneProcessFormSchema
           .validate(this.formData)
           .then(() => {
@@ -236,7 +247,8 @@ export default defineComponent({
           .catch((err) => {
             this.computedErrors = err;
           });
-      }
+      } */
+      this.step++;
     },
     prevStep() {
       this.step--;
@@ -244,10 +256,8 @@ export default defineComponent({
     initData() {
       processSevices.getOptions().then((response) => {
         this.options = response.data;
-        if (this.user.core_role_id !== 21) {
-          this.formData.lawyer = { id: this.user.id, name: this.user.name };
-        }
         processSevices.getProcess(this.$route.params.id).then((response) => {
+          this.formData.lawyer = {id: response.data.lawyer.id, name: response.data.lawyer.name};
           this.formData.result = response.data.result;
           this.formData.status= response.data.status;
           this.formData.court= response.data.court;
@@ -256,18 +266,22 @@ export default defineComponent({
           this.formData.guardianship_action= response.data.guardianship_action;
           this.formData.complain= response.data.complain;
           this.formData.evidence= response.data.evidence;
-          this.formData.control_type = response.data.control_analysis.type
-          this.formData.position = response.data.control_analysis.position_id
-          this.formData.description = response.data.control_analysis.description
-          this.formData.objective = response.data.control_analysis.objective
-          this.formData.controlEvidence = response.data.control_analysis.evidence
-          this.formData.procedure = response.data.control_analysis.procedure
-          this.formData.periodicity = response.data.control_analysis.periodicity
-          this.formData.evaluation = response.data.control_analysis.evaluation
+          this.formData.control_type = response.data.control_analysis?.type
+          this.formData.position = response.data.control_analysis?.position
+          this.formData.description = response.data.control_analysis?.description
+          this.formData.objective = response.data.control_analysis?.objective
+          this.formData.controlEvidence = response.data.control_analysis?.evidence
+          this.formData.procedure = response.data.control_analysis?.procedure
+          this.formData.periodicity = response.data.control_analysis?.periodicity
+          this.formData.evaluation = response.data.control_analysis?.evaluation
           this.formData.risk_type = response.data.risk_type
-          this.formData.management_option = response.data.risk_management?.management_option
-          this.formData.actions = response.data.risk_management?.actions
-          this.formData.tracking = response.data.risk_management?.tracking
+          this.formData.management_option = response.data.risk_management?.options ?? null
+          this.formData.actions = response.data.risk_management?.actions ?? null
+          this.formData.tracking = response.data.risk_management?.tracking ?? null
+          this.formData.type = response.data.process_type
+          this.formData.dateNotification = response.data.notification_date
+          this.formData.worker = response.data.plaintiff_type
+          this.formData.cc = response.data.plaintiff_document
         })
       });
     },

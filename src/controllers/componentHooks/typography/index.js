@@ -10,7 +10,6 @@ export default defineComponent({
     },
     variant: { type: String, required: true, default: "body" },
     color: { type: String, required: false },
-    class: { type: String, required: false },
   },
   computed: {
     cssProps() {

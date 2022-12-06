@@ -1,10 +1,16 @@
 import { defineComponent } from "vue";
 
+// services
+import processSevices from "@/services/legal/service.js";
+
 // Components
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import Typography from "@/components/general/Typography";
 import BarChart from "@/components/charts/BarChart.js";
+import useInputs from "@/components/general/Inputs";
+
+const { Select } = useInputs();
 
 export default defineComponent({
   components: {
@@ -12,73 +18,119 @@ export default defineComponent({
     HeadingUser,
     Typography,
     BarChart,
+    Select,
   },
   methods: {
     redirect() {
       alert("Redirigiendo");
     },
+    initData() {
+      processSevices.getIndicators({}).then(resp => {
+        this.results = resp.results;
+        this.areas = resp.areas;
+        this.cities = resp.cities;
+        this.courts = resp.courts;
+        this.status = resp.status;
+        this.unions = resp.unions;
+        this.chartData = {
+          barchart: {
+            labels: Object.keys(resp.results.labels).map((v) =>
+              parseInt(v) + 1 < 10 ? "0" + (parseInt(v) + 1) : parseInt(v) + 1
+            ),
+            datasets: [
+              {
+                label: "A favor",
+                data: resp.results.fvb,
+                backgroundColor: "#2EBFCA",
+                stack: "Stack 0",
+              },
+              {
+                label: "En Contra",
+                data: resp.results.dfv,
+                backgroundColor: "#DA1414",
+                stack: "Stack 0",
+              },
+              {
+                label: "En Curso",
+                data: resp.results.enc,
+                backgroundColor: "#FFB200",
+                stack: "Stack 0",
+              },
+            ],
+          },
+        }
+      })
+      processSevices.getOptions().then((resp) => {
+        this.options = resp.data;
+      });
+    },
+    getIndicators() {
+      const data = {
+        city_id: this.valueFilters.city_id?.id,
+        defendants: this.valueFilters.defendants?.id,
+        result: this.valueFilters.result?.id,
+      }
+      processSevices.getIndicators(data).then(resp => {
+        this.results = resp.results;
+        this.areas = resp.areas;
+        this.cities = resp.cities;
+        this.courts = resp.courts;
+        this.status = resp.status;
+        this.unions = resp.unions;
+        this.chartData = {
+          barchart: {
+            labels: Object.keys(resp.results.labels).map((v) =>
+              parseInt(v) + 1 < 10 ? "0" + (parseInt(v) + 1) : parseInt(v) + 1
+            ),
+            datasets: [
+              {
+                label: "A favor",
+                data: resp.results.fvb,
+                backgroundColor: "#2EBFCA",
+                stack: "Stack 0",
+              },
+              {
+                label: "En Contra",
+                data: resp.results.dfv,
+                backgroundColor: "#DA1414",
+                stack: "Stack 0",
+              },
+              {
+                label: "En Curso",
+                data: resp.results.enc,
+                backgroundColor: "#FFB200",
+                stack: "Stack 0",
+              },
+            ],
+          },
+        }
+      })
+    }
   },
   data() {
     return {
-      labels: [
-        "Contrato realidad",
-        "Solidaridad",
-        "Derechos pensionales",
-        "Reconocimiento de régimen anterior",
-        "Nulidad de transacción",
-        "Reconocimiento de cláusulas convencionales o pacto",
-        "Protección especial por fuero",
-        "Acoso Laboral",
-        "Culpa Patronal",
-        "Sanción Moratoria",
-        "Reintegro",
-        "Acreencias laborales insolutas",
-        "Reinstalación",
-      ],
-      litigios: [
-        { name: "Procurement", value: 139 },
-        { name: "Logística", value: 139 },
-        { name: "Pensiones", value: 139 },
-        { name: "Security", value: 139 },
-        { name: "Finanzas", value: 139 },
-        { name: "Solutions", value: 139 },
-      ],
-      juzgados: [
-        { name: "Nombre Juzgado 001 de medellin municipal", fav: 139, con: 150 },
-        { name: "Nombre Juzgado 002 de medellin municipal", fav: 139, con: 150 },
-        { name: "Nombre Juzgado 003 de medellin municipal", fav: 139, con: 150 },
-        { name: "Nombre Juzgado 004 de medellin municipal", fav: 139, con: 150 },
-        { name: "Nombre Juzgado 005 de medellin municipal", fav: 139, con: 150 },
-      ],
-      sindicato: [
-        { name: "SINALTRAINBEC", fav: 139, con: 150 },
-        { name: "SINALTRACERVCOL", fav: 139, con: 150 },
-        { name: "SINALTRACEBA", fav: 139, con: 150 },
-        { name: "SINALTRACEBA", fav: 139, con: 150 },
-        { name: "ASOINDUCERNA", fav: 139, con: 150 },
-      ],
-      chartData: {
-        barchart: {
-          labels: Object.keys(Array.from({ length: 13 })).map((v) =>
-            parseInt(v) + 1 < 10 ? "0" + (parseInt(v) + 1) : parseInt(v) + 1
-          ),
-          datasets: [
-            {
-              label: "A favor",
-              data: [40, 20, 12],
-              backgroundColor: "#2EBFCA",
-              stack: "Stack 0",
-            },
-            {
-              label: "En Contra",
-              data: [40, 20, 12],
-              backgroundColor: "#DA1414",
-              stack: "Stack 0",
-              borderRadius: 50,
-            },
-          ],
-        },
+      results: {
+        labels: [],
+        dfv: [],
+        enc: [],
+        fvb: []
       },
+      valueFilters: {
+        city_id: null,
+        defendants: null,
+        result: null,
+      },
+      options: {
+        cities: [],
+        result: [],
+        defendants: [],
+      },
+      areas:[],
+      cities:[],
+      status: [],
+      courts: [],
+      unions: [],
+      chartData: {barchart: null},
       chartOptions: {
         barchart: {
           responsive: true,
@@ -86,5 +138,8 @@ export default defineComponent({
         },
       },
     };
+  },
+  mounted() {
+    this.initData();
   },
 });

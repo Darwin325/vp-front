@@ -7,6 +7,7 @@ import Typography from "@/components/general/Typography";
 import Button from "@/components/general/Button";
 import useInputs from "@/components/general/Inputs";
 import Breadcrumb from "@/components/general/Breadcrumb";
+import ChangeHistoryLegal from "@/components/datatables/ChangeHistoryLegal.vue";
 
 // services
 import processSevices from "@/services/legal/service.js";
@@ -62,14 +63,14 @@ export default defineComponent({
             sortable: true,
             headerClass: "text-left table-th",
           },
-          /* {
-            label: "Abogado",
-            field: "lawyer.name",
+          {
+            label: "Cambios",
             align: "left",
             sortable: true,
+            component: ChangeHistoryLegal,
             headerClass: "text-left table-th",
           },
-          {
+          /*{
             label: "Abogado",
             field: "lawyer.name",
             align: "left",
