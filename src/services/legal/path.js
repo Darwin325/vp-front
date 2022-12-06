@@ -5,5 +5,6 @@ const path = {
     optionsEvaluation: `${base}/options/evaluations`,
     evaluation: `${base}/evaluations`,
     modifications: `${base}/modifications`,
+    indicators: `${base}/indicators`,
 }
 export { path }

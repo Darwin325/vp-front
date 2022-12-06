@@ -4,11 +4,17 @@
     <div class="layout-content container-fluid px-0 bg-indicators">
       <HeadingUser class="bg-white"/>
       <div class="px-4">
-        <div class="col-12 mx-0 my-5">
+        <div class="col-12 mx-0 my-3 d-flex align-items-center">
           <Typography text="Indicadores" variant="h1" class="pt-4" />
+            <Select label="Ciudad" name="cities" :options="options.cities" :value="valueFilters.city_id"
+                    v-model="valueFilters.city_id" col="2" @input="getIndicators" class="ml-4"/>
+            <Select label="Demandado" name="defendants" :options="options.defendants" :value="valueFilters.defendants"
+                    v-model="valueFilters.defendants" col="2" @input="getIndicators" class="ml-4"/>
+            <Select label="Resultado" name="status" :options="options.result" :value="valueFilters.result"
+                    v-model="valueFilters.result" col="2" @input="getIndicators" class="ml-4"/>
         </div>
         <div class="d-flex justify-content-between px-0 mx-0">
-          <div class="card_indicator col-7">
+          <div class="card_indicator shadow-lg col-7">
             <Typography text="Resultados" variant="h2" class="p-1 border-bottom" />
             <div class="d-flex">
               <BarChart
@@ -16,61 +22,53 @@
               :options="chartOptions.barchart"
               cssClasses="chartLegal col-9"
               />
-              <div class="col-3 border-left">
-                <Typography v-for="(v, index) in labels" :key="index" :text="index+' - '+v" variant="label" color="#455A64" class="overflow-ellipsis truncate" :title="v"/>
+              <div class="col-3 border-left overflow-auto h-400px">
+                <Typography v-for="(v, index) in results.labels" :key="index" :text="index+' - '+v" variant="label" color="#455A64" class="overflow-ellipsis truncate" :title="v"/>
               </div>
             </div>
           </div>
-          <div class="card_indicator col-2 mt-0 ml-4">
-            <Typography text="Litigios" variant="h2" class="p-1 border-bottom" />
-            <div class="d-flex flex-column justify-content-around h-75">
-              <Typography variant="labelBold" color="#B0BEC5">Área<span class="float-right">Cant.</span></Typography>
-              <Typography v-for="(v, index) in litigios" :key="index" variant="label" color="#455A64">{{v.name}}<span class="float-right">{{v.value}}</span></Typography>
+          <div class="card_indicator shadow-lg col-2 mt-0 ml-4">
+            <Typography text="Áreas" variant="h2" class="p-1 border-bottom" />
+            <div class="d-flex flex-column h-75">
+              <Typography variant="labelBold" color="#B0BEC5">Área<span class="float-right">Litigio</span></Typography>
+              <Typography v-for="(v, index) in areas" :key="index" variant="label" color="#455A64">{{v.name}}<span class="float-right">{{v.value}}</span></Typography>
             </div>
           </div>
-          <div class="card_indicator col-2 mt-0 ml-4 mr-5">
+          <div class="card_indicator shadow-lg col-2 mt-0 ml-4 mr-5">
             <Typography text="Top Ciudades" variant="h2" class="p-1 border-bottom" />
-            <div class="d-flex flex-column justify-content-around h-75">
-              <Typography variant="labelBold" color="#B0BEC5">Ciudad<span class="float-right">Cant.</span></Typography>
-              <Typography v-for="(v, index) in litigios" :key="index" variant="label" color="#455A64">{{v.name}}<span class="float-right">{{v.value}}</span></Typography>
+            <div class="d-flex flex-column h-75">
+              <Typography variant="labelBold" color="#B0BEC5">Ciudad<span class="float-right">Litigio</span></Typography>
+              <Typography v-for="(v, index) in cities" :key="index" variant="label" color="#455A64">{{v.name}}<span class="float-right">{{v.value}}</span></Typography>
             </div>
           </div>
         </div>
         <div class="d-flex justify-content-between px-0 mx-0 mt-5 mb-4">
-          <div class="card_indicator col-4">
-            <Typography text="Resultado por Estado" variant="h2" class="p-1 border-bottom" />
-            <div>
-              <Typography variant="label" class="mb-0">1a Instancia<span class="float-right orange">46% Favorable</span></Typography>
-              <b-progress :value="50" :max="100" class="mb-4 color-orange"></b-progress>
-            </div>
-            <div>
-              <Typography variant="label" class="mb-0">2a Instancia<span class="float-right purple">46% Favorable</span></Typography>
-              <b-progress :value="50" :max="100" class="mb-4 color-purple"></b-progress>
-            </div>
-            <div>
-              <Typography variant="label" class="mb-0">Casación<span class="float-right blue">46% Favorable</span></Typography>
-              <b-progress :value="50" :max="100" class="mb-4 color-blue"></b-progress>
+          <div class="card_indicator shadow-lg col-4">
+            <Typography text="Resultado por Instancia" variant="h2" class="p-1 border-bottom" />
+            <div v-for="(v, index) in status" :key="index">
+              <Typography variant="label" class="mb-0">{{v.name}}<span :class='["float-right", v.id === "pri" ? "orange" : v.id === "sgd" ? "purple" : "blue"]'>{{v.value}}</span></Typography>
+              <b-progress :value="v.percentage" :max="100" :class='["mb-4", v.id === "pri" ? "color-orange" : v.id === "sgd" ? "color-purple" : "color-blue"]'></b-progress>
             </div>
           </div>
-          <div class="card_indicator col-3 mt-0">
+          <div class="card_indicator shadow-lg col-3 mt-0">
             <Typography text="Juzgados" variant="h2" class="p-1 border-bottom" />
-            <div class="d-flex flex-column justify-content-around h-75">
+            <div class="d-flex flex-column h-75">
               <Typography variant="labelBold" color="#B0BEC5">Nombre<span class="float-right">Fav|con</span></Typography>
-              <div  v-for="(v, index) in juzgados" :key="index"  class="d-flex justify-content-between">
+              <div  v-for="(v, index) in courts" :key="index"  class="d-flex justify-content-between">
                 <Typography variant="label" color="#455A64" class="truncate w-75" :title="v.name">{{v.name}}</Typography>
                 <Typography variant="label" class="font-weight-bold"><span class="cyan">{{v.fav}}</span> | <span class="red">{{v.con}}</span></Typography>
               </div>
             </div>
           </div>
-          <div class="card_indicator col-4 mt-0 mx-5">
+          <div class="card_indicator shadow-lg col-4 mt-0 mx-5">
             <Typography text="Sindicatos" variant="h2" class="p-1 border-bottom" />
-            <div class="d-flex flex-column justify-content-around h-75">
+            <div class="d-flex flex-column h-75">
               <div class="d-flex justify-content-between">
                 <Typography variant="labelBold" color="#B0BEC5" class="w-25">Nombre</Typography>
                 <Typography variant="labelBold" color="#B0BEC5">Total Procesos</Typography>
                 <Typography variant="labelBold" color="#B0BEC5">Fav | Con</Typography>
               </div>
-              <div class="d-flex justify-content-between" v-for="(v, index) in sindicato" :key="index">
+              <div class="d-flex justify-content-between" v-for="(v, index) in unions" :key="index">
                 <Typography variant="label" color="#455A64" class="w-25">{{v.name}}</Typography>
                 <Typography variant="label" color="#455A64">{{v.fav + v.con}}</Typography>
                 <Typography variant="label" color="#455A64"><span class="cyan">{{v.fav}}</span> | <span class="red">{{v.con}}</span></Typography>
@@ -94,7 +92,8 @@ export default useIndicator;
 
 <style scope>
   .bg-indicators {
-    background: #ECEFF1;
+    /* background: #ECEFF1; */
+    background: white;
   }
 .card_indicator {
   background: rgba(255, 255, 255, 0.88);
@@ -144,5 +143,8 @@ export default useIndicator;
 }
 .red {
   color: #E22613;
+}
+.h-400px {
+  height: 400px;
 }
 </style>

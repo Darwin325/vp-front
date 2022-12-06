@@ -1,24 +1,17 @@
 <template>
     <div id="sve" class="d-flex">
     <MainBarMenuV2/>
-      <div class="header-top">
-        <div class="container-fluid">
-          <HeadingUser />
+    <div class="layout-content container-fluid">
+      <HeadingUser />
+      <div class="col-10 mx-auto my-5">
+        <Typography text="👋🏻 Hola David" variant="h3" class="pt-4"/>
+        <Typography text="Te damos la bienvenida a tu herramienta de monitoreo y evaluación" variant="h2"/>
+        <div class="card_welcome ml-4">
+          <Typography text="Puede dirigir al usuario a las evaluaciones" variant="h3"/>
+          <Typography text="Siempre que realices una actualización al proceso recuerda evaluarlo, siempre puedes descargar el reporte actualizado." variant="body" class="w-75"/>
+          <Button label="Empezar" variant="primary" small="true" :onClick="redirect"/>
         </div>
       </div>
-    <div class="layout-content container-fluid mt-5">
-      <div class="row mt-5">
-        <div class="col-10 mx-auto my-5">
-          <Typography text="👋🏻 Hola David" variant="h3" class="pt-4"/>
-          <Typography text="Te damos la bienvenida a tu herramienta de monitoreo y evaluación" variant="h2"/>
-          <div class="card_welcome ml-4">
-            <Typography text="Puede dirigir al usuario a las evaluaciones" variant="h3"/>
-            <Typography text="Siempre que realices una actualización al proceso recuerda evaluarlo, siempre puedes descargar el reporte actualizado." variant="body" class="w-75"/>
-            <Button label="Empezar" variant="primary" small="true" :onClick="redirect"/>
-          </div>
-        </div>
-      </div>
-
     </div>
    </div>  
 </template>
