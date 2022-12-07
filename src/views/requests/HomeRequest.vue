@@ -772,6 +772,10 @@ export default {
      **/
     ...mapGetters('modSettings', [
         'getterSetting'
+    ]),
+
+    ...mapGetters('modRequest', [
+      'getBusinessDate'
     ])
   }, 
   watch: {
@@ -779,10 +783,14 @@ export default {
      * validar cuando la fecha cambie
      ***/
     fechaIni () {
-    //  await this.valid_exist_ticket()
-      this.valid_tickets()
+    //   this.valid_tickets()
       this.fechaFin = null
     },
+
+    getBusinessDate() {
+      this.valid_tickets()
+    },
+
     fechaFin () {
       // await this.valid_exist_ticket()
       // this.valid_tickets()
@@ -796,9 +804,11 @@ export default {
       } else {
         await this.getSettingOrCustomize(this.type)
       }
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
     },
-    type () {
+    async type () {
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
     }
   },
@@ -815,7 +825,8 @@ export default {
       "actGetStates",
       "actGetCountries",
       "actCheckHoliday",
-      "actGetAllSitesBP"
+      "actGetAllSitesBP",
+      "actGetBusinessDate"
     ]),
     ...mapActions('modSettings', [
         'getSettingOrCustomize'
@@ -837,16 +848,28 @@ export default {
     valid_tickets () {
       if (this.get_diff_date > -1) {
         if (this.ticket && this.getterSetting.many_key) {
-          if (this.type === NATIONAL && this.get_diff_date <= this.getterSetting.national) {
+          /*if (this.type === NATIONAL && this.get_diff_date <= this.getterSetting.national) {
             this.error_solicited_sindical = true
             return this.valid_exist_ticket()
           }
           if (this.type === INTERNATIONAL && this.get_diff_date <= this.getterSetting.international) {
             this.error_solicited_sindical = true
             return this.valid_exist_ticket()
+          }*/
+          if (this.type === NATIONAL && !this.getBusinessDate.is_business_date) {
+            this.error_solicited_sindical = true
+            return this.valid_exist_ticket()
+          }
+          if (this.type === INTERNATIONAL && !this.getBusinessDate.is_business_date) {
+            this.error_solicited_sindical = true
+            return this.valid_exist_ticket()
           }
         }
-        if (this.get_diff_date < this.getterSetting.value) {
+        /*if (this.get_diff_date < this.getterSetting.value) {
+          this.error_solicited_sindical = true
+          return this.valid_exist_ticket()
+        }*/
+        if (!this.getBusinessDate.is_business_date) {
           this.error_solicited_sindical = true
           return this.valid_exist_ticket()
         }
@@ -980,8 +1003,9 @@ export default {
       }
     },
 
-    unDiaPermisoF(){
-      //alert(this.unDiaPermiso);
+    async unDiaPermisoF(){
+
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.fechaFin = (this.unDiaPermiso === true) ? this.fechaIni : this.fechaFin;
     },
 
