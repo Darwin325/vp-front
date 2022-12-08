@@ -535,7 +535,7 @@ import {
 } from '../../common/constants/roles'
 import {
   NATIONAL,
-  INTERNATIONAL
+  INTERNATIONAL, AUTHORIZATIONS_NATIONAL_TICKETS, AUTHORIZATIONS_INTERNATIONAL_TICKETS, AUTHORIZATIONS_WITHOUT_TICKETS
 } from '@/common/constants/ticket-types'
 
 export default {
@@ -745,6 +745,10 @@ export default {
     ...mapGetters('modLicenseTickets', [
       'getterTicket'
     ]),
+    ...mapGetters('modSettings', [
+      'getterAuthorizationsTime'
+    ]),
+
     countAllDemands() {
       return this.datatable.rows.length;
     },
@@ -765,19 +769,22 @@ export default {
           value: 1,
           text: "Con tiquetes Nacionales",
           value_send: NATIONAL,
-          message: "Recuerda que las solicitudes con tiquetes Nacionales deben ser gestionadas con 15 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 10 días de la fecha del permiso solicitado."
+          message: "Recuerda que las solicitudes de permisos sindicales con tiquetes nacionales deben ser gestionados mínimo con " + this.getterAuthorizationsTime +
+              " días hábiles de anterioridad de la fecha del permiso, de no ser así, serán aprobados automáticamente."
         },
         {
           value: 2,
           text: "Con tiquetes Internacionales",
           value_send: INTERNATIONAL,
-          message: "Recuerda que las solicitudes con tiquetes Internacionales deben ser gestionados con 25 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 15 días de la fecha del permiso solicitado."
+          message: "Recuerda que las solicitudes de permisos sindicales con tiquetes internacionales deben ser gestionados mínimo con " + this.getterAuthorizationsTime +
+              " días hábiles de anterioridad de la fecha del permiso, de no ser así, serán aprobados automáticamente."
         },
         {
           value: 3,
           text: "Sin tiquetes",
           value_send: "no_aplica",
-          message: "Recuerda que las solicitudes sin tiquetes deben ser gestionados con 3 días de anterioridad, de no ser así, seran aprobados automaticamente faltando 1 días de la fecha del permiso solicitado."
+          message: "Recuerda que las solicitudes de permisos sindicales sin tiquetes deben ser gestionados mínimo con "  + this.getterAuthorizationsTime +
+              " días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente."
         }
       ]
     },
@@ -811,7 +818,16 @@ export default {
     }
   },
   watch: {
-    selected_request_state () {
+    async selected_request_state () {
+      this.SET_AUTHORIZATIONS_TIME('')
+      if (this.selected_request_state === 1 ) {
+        await this.getAuthorizationsTime({ value: AUTHORIZATIONS_NATIONAL_TICKETS })
+      } else if(this.selected_request_state === 2) {
+        await this.getAuthorizationsTime({ value: AUTHORIZATIONS_INTERNATIONAL_TICKETS })
+      } else {
+        await this.getAuthorizationsTime({ value: AUTHORIZATIONS_WITHOUT_TICKETS })
+      }
+
       this.change_select_request_state(this.selected_request_state)
     }
   },
@@ -827,6 +843,12 @@ export default {
     ...mapActions('modLicenseTickets', [
       'getCount'
     ]),
+    ...mapActions('modSettings', [
+      'getAuthorizationsTime'
+    ]),
+    ...mapMutations('modSettings', [
+      'SET_AUTHORIZATIONS_TIME'
+    ]),
     ...mapMutations("modCore", ["setUser"]),
 
     /***
@@ -838,7 +860,7 @@ export default {
           return this.message_of_request_state = this.list_request_status[event].message
         }
       }
-      return this.message_of_request_state = 'Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que estan arriba.'
+      return this.message_of_request_state = 'Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que están arriba.'
     },
 
     /**
