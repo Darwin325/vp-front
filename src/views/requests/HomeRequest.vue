@@ -730,25 +730,26 @@ export default {
     list_of_message_to_toaster () {
       return {
         No: {
-          message: 'Recuerda que las solicitudes sin tiquetes deben ser solicitadas con ' + this.getterSetting.value +' días de ' +
-              'anterioridad del permiso sindical, de no ser así no ' +
-              'podrás solicitar el permiso sindical.',
+          message: 'Recuerda que las solicitudes sin tiquetes deben ser solicitadas mínimo con ' + this.getterSetting.value +' días hábiles de ' +
+              'anterioridad a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
+
           message_warning: 'Estás solicitando un permiso sindical sin tiquetes con menos de '+ this.getterSetting.value +
-              ' días de anticipación, tu solicitud no podrá ser gestionada.'
+              ' días hábiles de anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         Nacional: {
-          message: 'Recuerda que las solicitudes con tiquetes Nacionales deben ser' +
-              ' solicitadas con '+ this.getterSetting.national + ' días de anterioridad del permiso sindical, de no ser' +
-              ' así no podrás solicitar el permiso sindical.',
-          message_warning: 'Estás solicitando un permiso sindical con tiquetes nacionales' +
-              ' con menos de '+ this.getterSetting.national +' días de anticipación, tu solicitud no podrá ser gestionada.'
+          message: 'Recuerda que las solicitudes con tiquetes nacionales deben ser solicitadas mínimo con ' +
+              this.getterSetting.national + ' días hábiles de anterioridad ' +
+              'a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
+          message_warning: 'Estás solicitando un permiso sindical con tiquetes nacionales con menos de ' +
+              this.getterSetting.national + ' días hábiles de ' +
+              'anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         Internacional: {
-          message: 'Recuerda que las solicitudes con tiquetes Internacionales deben ser solicitados con ' + this.getterSetting.international +
-              ' días de anterioridad y máximo 6 meses antes del permiso sindical, de no ser así no ' +
-              'podrás solicitar el permiso sindical.',
-          message_warning: 'Estás solicitando un permiso sindical con tiquetes Internacionales con menos de '+ this.getterSetting.international +' días ' +
-              'de anticipación, tu solicitud no podrá ser gestionada.'
+          message: 'Recuerda que las solicitudes ' +
+              'con tiquetes internacionales deben ser solicitadas mínimo con ' + this.getterSetting.international +
+              ' días hábiles de anterioridad a la fecha inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
+          message_warning: 'Estás solicitando un permiso sindical con tiquetes internacionales con menos de '+ this.getterSetting.international +
+              ' días hábiles de anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         warning: {
           message: 'Tu sindicato ha consumido la totalidad de los tiquetes acordados, si tienes alguna duda contacta a relaciones laborales.'
