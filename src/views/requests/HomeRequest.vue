@@ -804,7 +804,8 @@ export default {
       } else {
         await this.getSettingOrCustomize(this.type)
       }
-      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
+      if (this.fechaIni)
+        await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
     },
     async type () {
@@ -846,16 +847,10 @@ export default {
      * Validacion de los  tiquetes nacionales e internaciones y sino aplica
      ***/
     valid_tickets () {
+      if (!this.fechaIni) return this.valid_exist_ticket()
+
       if (this.get_diff_date > -1) {
         if (this.ticket && this.getterSetting.many_key) {
-          /*if (this.type === NATIONAL && this.get_diff_date <= this.getterSetting.national) {
-            this.error_solicited_sindical = true
-            return this.valid_exist_ticket()
-          }
-          if (this.type === INTERNATIONAL && this.get_diff_date <= this.getterSetting.international) {
-            this.error_solicited_sindical = true
-            return this.valid_exist_ticket()
-          }*/
           if (this.type === NATIONAL && !this.getBusinessDate.is_business_date) {
             this.error_solicited_sindical = true
             return this.valid_exist_ticket()
@@ -865,10 +860,6 @@ export default {
             return this.valid_exist_ticket()
           }
         }
-        /*if (this.get_diff_date < this.getterSetting.value) {
-          this.error_solicited_sindical = true
-          return this.valid_exist_ticket()
-        }*/
         if (!this.getBusinessDate.is_business_date) {
           this.error_solicited_sindical = true
           return this.valid_exist_ticket()
