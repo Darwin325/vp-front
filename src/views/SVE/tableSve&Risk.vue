@@ -28,30 +28,6 @@
 
       <div class="content-toggle">
 
-        <!-- <div class="toggle-search">
-              
-          <button
-                        type="button"
-                        name="btn_adm"
-                        class=""
-                        @click="changeTable('adm')"
-                        :class="{ bn_active: activeBtn === 'adm' }"
-                      >
-
-                      <span class="cta ml-0" > GES Administrativo</span>
-
-               </button>
-
-                      <button
-                        type="button"
-                        name="btnopt"
-                        class=""
-                        @click="changeTable('opt')"
-                        :class="{ bn_active: activeBtn === 'opt' }"
-                      >
-                        <span class="cta" > GES Operativo</span>
-                      </button>
-        </div> -->
         <div class="w-100 align-items-center d-flex">
           <button class="mt-0 mr-3 p-0 d-flex align-items-center back" @click="changeTable('opt')"
             :class="{ ges_active: activeBtn === 'opt', ges_inactive: activeBtn === 'adm' }">
@@ -64,26 +40,9 @@
 
         </div>
         <div class="d-flex w-100 justify-content-end float-right">
-
-          <!-- <b-button
-          v-b-toggle.filtroTablesSve
-          class="buttonColapse d-flex align-items-center float-right"
-        >
-          <div class="m-3 d-flex align-items-center justify-content-between">
-            <p class="m-0 pr-2">Filtro</p>
-            <img
-              class="centerImg1 arrow"
-              src="@/assets/images/icons/filter_list.svg"
-              width="15px"
-            />
-          </div>
-
-        </b-button> -->
-
           <button v-if="!risk" @click="createNewGES()" class="button-primary">
             <span>Agregar nuevo GES <img class=" pl-1 mb-2" src="@/assets/images/icons/add.svg"></span>
           </button>
-
           <button class="button-secundary"
             style="margin-left: auto;margin-left: 20px; position: realtive;width: 121px;height: 40px; border-radius: 100px;"
             v-b-toggle.filtroTablesSve variant="light">
@@ -96,56 +55,14 @@
               <img class=" pl-0" src="@/assets/images/icons/filter.svg">
             </span>
           </button>
-
-
         </div>
-
-
       </div>
-      <b-collapse id="filtroTablesSve2" class="col-12 mt-4 py-5 filter">
-        <!-- <div class=" d-flex flex-wrap">
-                            <div class="col-xl-5 col-sm-10 my-3">
-                                <h3>Busqueda:</h3>
-                                <input v-model="filter" @keydown="startTipyng()" @keyup="finishTipyng()" type="text" class="form-control my-3 input-vp2" placeholder="Busqueda por Nombre o punto de venta">
-                            </div>
-                            <div class="col-xl-5 col-sm-10">
-                                <h3>Estado de novedad:</h3>
-                                <div class="d-flex flex-wrap">
-                                    <div class="m-3 d-flex align-items-center">
-                                        <input v-model="filterSelected" type="radio" v-on:change="filterStatus()" id="approved" name="approved" value="approved">
-                                        <label for="approved">
-                                            <span class="status mt-4 p-3" style="background-color:#EDF9F0">
-                                                <img class="centerImg1 mr-3"  src="@/assets/images/icons/check.svg" width="20px">Cargado
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="m-3 d-flex align-items-center">
-                                        <input v-model="filterSelected" type="radio" v-on:change="filterStatus()" id="pending" name="pending" value="pending">
-                                        <label for="pending">
-                                            <span class="status mt-4 p-3" style="background-color:#FFF4EC">
-                                                <img class="centerImg1 mr-3"  src="@/assets/images/icons/orange-clock.svg" width="20px">Pendiente
-                                            </span>
-                                        </label>
-                                    </div>
-                                    <div class="m-3 d-flex align-items-center">
-                                        <input v-model="filterSelected" type="radio" v-on:change="filterStatus()" id="pending" name="pending" value=""> <p class="m-0">Todos</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> -->
-      </b-collapse>
-
-
+   
+<!--Filtros-->
       <div class="row">
         <div class="col-md-12">
           <b-collapse id="filtroTablesSve" class="filtros" accordion="my-accordion" role="tabpanel" align="left">
             <b-card-body class=" mb-3 tab-filtros2">
-
-
-
-
-
-
               <div class="row" style="flex-wrap:inherit;margin-right: 0px;">
                 <div class="col-md-4 pl-8" style="margin-left: 16px">
                   <span class="cta ml-8" style="color: #5d5fef">Caracterización del GES </span>
@@ -212,22 +129,9 @@
       </div>
 
 
-
-
-
-      <!--div class="mb-0 p-0 " v-if="loading" >
-        <div class="col-12 my-5 d-flex justify-content-center">
-         <img class="spinner-logo" src="../../assets/images/login/master_isotipo_VP.svg"
-                        style="margin:auto;width:20px; height:20px;" alt="logo" />
-                      <span class="sr-only">Loading...</span>
-                  </div>
-        </div-->
-
-
-
       <div>
         <b-table :items="dataTable.rows" :fields="dataTable.fields" :busy="loading" select-mode="single" selectable
-          hover @row-selected="onRowSelected" class="col-12 mt-2 table-views">
+          hover  class="col-12 mt-2 table-views">
           <!-- 
           select-mode="single"
           selectable hover @row-selected="onRowSelected" -->
@@ -552,38 +456,59 @@
 
     <!-- 3 MODAL CREACIÓN y EDICION GES-->
 
-    <b-modal id="modal-create-ges" hide-footer centered>
-      <div class="row">
-        <div class="col-12 d-flex flex-column align-items-center modalsTables">
+    <b-modal id="modal-create-ges" style=" width: min-content;" hide-footer centered>
+      <div class="row" style=" width: min-content;  margin-left: auto; margin-right: auto;">
+        <div class="col-12 d-flex flex-column align-items-center modalsTables" 
+          style="display: flex; justify-content: center;">
           <h3 class="pt-2 mb-2 font-weight-bold">{{ titleModalGes }}</h3>
           <p v-if="!editGesValue" class="mb-5">
-            Asignale un tipo de GES y un nuevo nombre
+            Asígnale un tipo de GES y un nuevo nombre
           </p>
           <div class="mt-5" v-if="loading2" id="loader2"></div>
-          <div v-else class="text-center">
-            <b-tabs v-model="tabIndex" content-class="mt-5 ">
-              <b-tab title="Identifica el GES">
-                <div class="align-items-center mb-4">
-                  <ul>
+          <div v-else style="display: flex;  justify-content: center;">
+            <b-tabs v-model="tabIndex" content-class="mt-5 "  >
+              <b-tab  title="Identifica el GES">
+                <div class="mb-4" >
+                  <ul v-if="this.error">
                     <li v-for="error in getErrors" :key="error" style="color: red;">
                       {{ error }}
                     </li>
                   </ul>
-                  <b-form-select :disabled="editBasicInfo" class="mt-2" v-model="selectedGES" :options="optionsGES" />
-                  <b-form-select :disabled="editBasicInfo" class="mt-3" v-model="sve" :options="optionsSVE" />
-                  <input :disabled="editBasicInfo" type="text" class="col-12 my-3 input-vp2" v-model="nameGES"
+                  
+                  <div class="baseline_box mb-4" tabindex="0" id="baseline_box_GES" >
+                    <b-form-select :disabled="editBasicInfo" class="ml-1 mt-2 mb-1 SelectCategoria" v-model="selectedGES" :options="optionsGES" />
+                  <label class="label-helper" for="SelectCategoria">Tipo de GES</label>
+                 </div>
+                  <div class="baseline_box  mb-4" tabindex="0" id="baseline_box_SVE" >
+                    <b-form-select :disabled="editBasicInfo"  class="ml-1 mt-2 mb-1 SelectCategoria" v-model="sve" :options="optionsSVE" />
+                  <label class="label-helper" for="SelectCategoria">SVE</label>
+                 </div>
+                
+                 <div class="baseline_box  mb-4" tabindex="0" id="baseline_box_name" >
+                  <input :disabled="editBasicInfo" type="text" class=" mt-4 mb-4 SelectCategoria" v-model="nameGES"
                     placeholder="Nombre del GES" />
+                  <label class="label-helper" for="SelectCategoria">Nombre GES</label>
+                 </div>  
+       
                   <div class="row align-content-center">
                     <div class="col-md-auto ml-auto">
-                      <button :disabled="getProcessing || validGes === false" v-if="!editGesValue"
+                      <!-- <button :disabled="getProcessing || validGes === false" v-if="!editGesValue"
                         class="btn btn-primary" @click="saveGes()/*$bvModal.hide('modal-create-ges')*/">
                         Agregar GES
+                      </button> -->
+                      <button :disabled="getProcessing || validGes === false" v-if="!editGesValue"
+                        class=" button-primary" @click="saveGes()/*$bvModal.hide('modal-create-ges')*/">
+                        <span>Agregar GES</span>
                       </button>
                     </div>
                     <div class="col-md-auto mr-auto">
-                      <button :disabled="validGes === false" class="btn btn-primary"
+                      <!-- <button :disabled="validGes === false" class="btn btn-primary"
                         @click.prevent="addEmployeeToGES() /*createEditGes()*/">
                         Agregar empleados
+                      </button> -->
+                      <button :disabled="validGes === false" class=" button-primary"
+                        @click.prevent="addEmployeeToGES() /*createEditGes()*/">
+                        <span>Agregar empleados</span>
                       </button>
                     </div>
                     <div class="col-md-6">
@@ -597,7 +522,7 @@
               </b-tab>
               <b-tab :disabled="validGes === false" title="Agregar empleados">
                 <div>
-                  <ul>
+                  <ul v-if="this.error">
                     <li v-for="(error, iError) in getErrors" :key="iError" style="color: red;">
                       {{ iError }} {{ error }}
                     </li>
@@ -611,19 +536,19 @@
                   </v-select>
                   <div class=" col-12 p-0 my-5 mx-auto">
                     <div v-for="(temp, tKey) in tempEmployees" :key="tKey"
-                      class="p-2 d-flex align-items-start justify-content-center border rounded">
-                      <div class="row">
-                        <div class="col-6">
-                          {{ temp.name }}
-                          <p>
-                            {{ temp.cc }}
-                          </p>
+                      class="p-2 d-flex align-items-start  border redondo-8">
+                      <div class="row" style=" margin-left:0px; width: 100%;">
+                        <div style=" width: 75%; ">
+                          <span class="table-value" style="font-size:14px;color: #546E7A;">{{ temp.name }}</span>
+                          <br>
+                          <p class="label-bold" style="color: #546E7A;"><img class="centerImg1 mr-1" src="@/assets/images/icons/icon_user.svg" />{{ temp.cc }}</p>
+                        
                         </div>
-                        <div>
-                          <button class="alert alert-success addEmployee" @click="addIdEmployee(temp)">
-                            + Agregar
+                        <div style=" width: 25%; align-items: center;display: flex; justify-content: end;">
+                          <button class="addEmployee" @click="addIdEmployee(temp)">
+                           <span class="table-value" style="font-size:14px;color: #00761A;"> + Agregar </span> 
                           </button>
-                        </div>
+                        </div> 
                       </div>
                     </div>
                   </div>
@@ -639,19 +564,30 @@
                   <!--                  </div>-->
                   <b-alert v-model="alert.show" :variant="alert.color" dismissible>{{ alert.text }}</b-alert>
                 </div>
-                <div class="row d-none" id="table_add_employee">
+                
+                <div class=" mb-4 card-personalizada row d-none" id="table_add_employee" style=" right: 28px; width: 123%;">
+                <div class="card-header card-header-left">
+                  <span class="label-bold" style="    line-height: inherit;font-size: 16px;color: #263238;">Personas relacionadas con el GES:</span>
+                </div>
+                <div class="card-body col-12">
+                <div class="row " id="table_add_employee_into">
                   <div class="col-12">
-                    <p>Personas relacionadas con el GES:</p>
+                    
                     <b-table small hover :fields="fields" :items="items" class="col-12 mt-2 table-views p-0">
-                      <!--                      <template #cell(Nombre)="row">-->
-                      <!--                        {{ row.item.Nombre.name }}<br />-->
-                      <!--                        <b>c.c. {{ row.item.Nombre.cc }}</b>-->
-                      <!--                      </template>-->
+                                           <template #cell(Nombre)="row">
+                                             {{ row.item.Nombre.name }}<br />
+                                             <b>c.c. {{ row.item.Nombre.cc }}</b>
+                                           </template>
                       <template #cell(option)="row">
-                        <span class="status deleteWorker" :style="'background-color:#FEEFEF'"
+                        <!-- <span class="status deleteWorker" :style="'background-color:#FEEFEF'"
                           @click="forgetTempEmployee(row.item)">
                           <img class="centerImg1 mr-1" src="@/assets/images/icons/close.svg" width="20px" />
-                        </span>
+                        </span> -->
+                        <span style="cursor: pointer;" class="p-1 ">
+                        <img class="centerImg1 mr-1 resaltar icondelete"
+                          :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
+                          @click="forgetTempEmployee(row.item)" />
+                      </span>
                       </template>
                     </b-table>
                     <!--                    <div-->
@@ -665,17 +601,26 @@
                     <!--                    </div>-->
                   </div>
                 </div>
+                </div>
+                </div>
                 <div class="row mt-4">
                   <div class="col-md-auto ml-auto">
-                    <button :disabled="getProcessing || validGes === false" class="btn btn-primary"
+                    <!-- <button :disabled="getProcessing || validGes === false" class="btn btn-primary"
                       @click.prevent="saveGes()">
                       confirmar
+                    </button> -->
+                    <button :disabled="getProcessing || validGes === false" class=" button-primary"
+                      @click.prevent="saveGes()">
+                      <span>Confirmar</span>
                     </button>
                   </div>
                   <div class="col-md-auto mr-auto">
-                    <button class="btn btn-primary-outline" @click.prevent="$bvModal.hide('modal-create-ges')">
-                      Cancelar
+                    <button class="button-secundary" @click.prevent="$bvModal.hide('modal-create-ges')">
+                      <span>Cancelar</span>
                     </button>
+                    <!-- <button class="btn btn-primary-outline" @click.prevent="$bvModal.hide('modal-create-ges')">
+                      Cancelar
+                    </button> -->
                   </div>
                 </div>
               </b-tab>
@@ -733,7 +678,7 @@
 
     <!-- 3 MODAL PROCESO EXITOSO  -->
 
-    <b-modal id="modal-success" hide-footer centered>
+    <!-- <b-modal id="modal-success" hide-footer centered>
       <div class="col-12 d-flex flex-column align-items-center modalsTables">
         <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%" />
         <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
@@ -742,7 +687,18 @@
           Entendido
         </button>
       </div>
-    </b-modal>
+    </b-modal> -->
+
+    <b-modal id="modal-success" hide-footer centered>
+          <div class="col-12 d-flex flex-column align-items-center">
+            <img class="centerImg1" src="@/assets/images/icons/checkbox-circle-line.svg" />
+            <h2 class="pt-5 font-weight-bold">¡Proceso exitoso!</h2>
+            <label class="pb-2 table-value" style="color: #455a64; margin-bottom: 16px">{{ this.messageModal }}</label>
+            <OkayModal @click="$bvModal.hide('modal-success')">
+              Entendido
+            </OkayModal>
+          </div>
+        </b-modal>
 
     <!-- 4 MODAL PROCESO FALLIDO -->
 
@@ -766,6 +722,7 @@
 import { mapState, mapActions, mapGetters } from "vuex";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
+import OkayModal from "@/components/core/button/okay-modal.vue";
 export default {
   props: {
     risk: Boolean,
@@ -774,6 +731,7 @@ export default {
   components: {
     OverlayButton,
     Pagination,
+    OkayModal,
   },
   data() {
     return {
@@ -858,6 +816,7 @@ export default {
       confirmation: {},
       tabsGesEmployees: 0,
       tiposve: '',
+      error:false,
     };
 
   },
@@ -880,7 +839,7 @@ export default {
      * Validacion para crear un nuevo GES
      */
     validGes() {
-      return !!(this.selectedGES && this.sve && this.nameGES)
+      return !!(this.selectedGES && this.sve && this.nameGES)      
     },
     /**
      * Mensage que se muestra en la modal de succes
@@ -938,10 +897,14 @@ export default {
       'store',
       'indexEmployee'
     ]),
+   
+   
     /**
      * Nuevo Ges
      */
+    
     async saveGes() {
+      this.error=true 
       if (this.validGes) {
         await this.store({ name: this.nameGES, code_type_ges: this.selectedGES, sve_id: this.sve, employees: this.tempIdEmployees })
         if (this.getIsSuccess) {
@@ -952,7 +915,7 @@ export default {
           this.tempIdEmployees = []
           this.uniqueUserTable = []
           this.items = []
-        }
+        }   
         return
       }
       alert('¡Lo sentimos!, debes validar tu información')
@@ -969,6 +932,7 @@ export default {
      * Agregar empleados temporales
      */
     addTempEmployee() {
+      this.tempEmployees=[]
       this.tempEmployees.push(this.employee)
     },
 
@@ -983,7 +947,7 @@ export default {
       this.uniqueUserTable = this.filterUnique(this.uniqueUserTable)
       this.items = []
       this.uniqueUserTable.forEach(element =>
-        this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name })
+        this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name,id:element.id })
       )
       let element = document.getElementById('table_add_employee')
       element.classList.remove('d-none')
@@ -994,12 +958,22 @@ export default {
      * @param employee
      */
     forgetTempEmployee(employee) {
+      console.log('eliminando empleado',employee);
       this.tempIdEmployees = this.tempIdEmployees.filter((item) => item !== employee.cargo)
-      this.uniqueUserTable = this.uniqueUserTable.filter((item) => item.id !== employee.cargo)
-      this.items = []
-      this.uniqueUserTable.forEach(element =>
-        this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name })
+      this.uniqueUserTable = this.uniqueUserTable.filter((item) => item.id !== employee.id)
+      this.items.length = 0;  
+      if (this.uniqueUserTable.length==0) {
+        this.items=[]
+        let element = document.getElementById('table_add_employee')
+        element.classList.add('d-none')
+      }
+      else{
+        this.uniqueUserTable.forEach(element =>
+        this.items.push({ cargo: element.position_name, nombre: element.name, area: element.area_name,id:element.id })
       )
+      }
+      console.log('eliminando empleado sin el sapo',this.items);
+     
     },
 
     /**
@@ -1027,10 +1001,17 @@ export default {
       this.titleModalGes = "Nuevo Ges";
       this.nameGES = "";
       this.selectedGES = null;
+      this.sve = null;
       this.gesCreate = true;
       // this.tableEmployees(this.ges.id);
       this.editGesValue = false;
       this.tables = true;
+      this.error = false;
+      this.employee = null;
+      this.tempEmployees = []
+      this.tempIdEmployees = []
+      this.uniqueUserTable = []
+      this.items = []
       this.$root.$emit("bv::show::modal", "modal-create-ges");
     },
 
@@ -1229,11 +1210,11 @@ export default {
       }
       return questionsBack
     },
-    getHistoryGes() {
+    getHistoryGes( page = 1 ) {
       this.itemsHistoryGes = [];
       this.$root.$emit("modal-history-ges")
       let id = (this.risk ? this.gesInfo.id : this.ges.id)
-      this.actGetHistoryGES(id).then(() => {
+      this.actGetHistoryGES({ id, page }).then(() => {
         (this.fieldsHistoryGes = ["Id", "Tipo", "Fecha", "Detalles"]),
           (this.itemsHistoryGes = []);
         this.gesHistory.data.forEach((x) => {
@@ -1499,7 +1480,7 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped>
+<style lang="scss" >
 #tablesSve6Risk {
   .regular {
     border: none !important;
@@ -1859,13 +1840,26 @@ export default {
 }
 
 .modal-content .modalsTables {
-  .vs__dropdown-toggle {
+  .vs__dropdown-toggle { 
     font-size: 15px;
     height: 50px;
-
-    // border-radius: 10px;
+    padding-left: 10px;
+     border-radius: 22px;
     input {
-      margin-top: 0px
+      margin-top: 0px;
+      font-family: 'Ubuntu';
+font-style: normal;
+font-weight: 400;
+font-size: 16px;
+line-height: 28px;
+/* identical to box height, or 175% */
+
+display: flex;
+align-items: center;
+
+/* content/09 */
+
+color: #263238;
     }
   }
 
@@ -1888,7 +1882,7 @@ export default {
   .nav.nav-tabs {
     border: 1px solid #C9CAFF !important;
     border-radius: 100px;
-    padding: 2px;
+    padding: 4px;
   }
 
   .nav-link.active {
@@ -1901,7 +1895,7 @@ export default {
   .nav-tabs {
     a {
       color: black;
-      padding: 5px 15px;
+      padding: 8px 16px;
     }
   }
 
@@ -1913,13 +1907,13 @@ export default {
   }
 
   .input-vp2,
-  button {
-    padding: 10px 10px;
-    font-size: 15px;
-    height: 50px;
-    //border-radius: 10px;
-    border: solid 1px gray;
-  }
+  // button {
+  //   padding: 10px 10px;
+  //   font-size: 15px;
+  //   height: 50px;
+  //   //border-radius: 10px;
+  //   border: solid 1px gray;
+  // }
 
   .input-vp2 {
     padding: 10px 10px;
@@ -1937,16 +1931,18 @@ export default {
 
   .addEmployee {
     //border-radius: 10px;
+    background: none;
     border: none;
     font-size: 14px !important;
     transition: 0.2s;
     height: auto;
-    padding: 8px 10px;
+    //padding: 8px 10px;
     margin-left: 10px;
   }
 
-  .addEmployee:hover {
-    box-shadow: rgba(0, 0, 0, 0.185) 1px 1px 3px;
+  .addEmployee span:hover {
+    //box-shadow: rgba(0, 0, 0, 0.185) 1px 1px 3px;
+    font-weight: bold;
   }
 
   .vs__clear {
@@ -2098,4 +2094,98 @@ export default {
     filter: brightness(1.0);
   }
 }
+.SelectCategoria {
+  border: none !important;
+  position: static;
+  width: 97% !important;
+  height: 28px;
+  left: calc(50% - 412px/2);
+  top: calc(50% - 28px/2);
+  background: #FFFFFF;
+  /* body regular */
+  font-family: Ubuntu;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 16px !important;
+  line-height: 28px;
+  /* content/03 */
+  color: #78909C;
+  /* Inside auto layout */
+  align-self: stretch;
+  flex-grow: 1;
+  //margin: 8px;
+  border: 0;
+  &:focus,
+  &:active {
+    outline: 0;
+    border: 0;
+    appearance: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    box-shadow: none !important;
+  }
+}
+.SelectCategoria:valid+.label-helper {
+  color: #78909C;
+  opacity: 1;
+}
+.SelectCategoria:focus+.label-helper,
+.SelectCategoria:active+.label-helper {
+  color: #5D5FEF;
+  opacity: 1;
+}
+
+#baseline_box_GES:focus-within {
+  border-color: #5D5FEF;
+}
+#baseline_box_SVE:focus-within {
+  border-color: #5D5FEF;
+}
+#baseline_box_name:focus-within {
+  border-color: #5D5FEF;
+}
+
+
+.card-header {
+    width: 100%;
+    //@errorbackground: #EDF9F0;
+    border-bottom: none !important;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+    background: #ececff !important;
+    justify-content: left;
+    display: flex;
+  }
+
+  .card-header-left {
+    /* Neutral / Gray blue light */
+    background: #f5f5f5;
+    /* Inside Auto Layout */
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    border-bottom: none;
+
+    widows: 100%;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+  }
+  .card-personalizada {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    position: relative;
+    background: #ffffff;
+    border: 0px solid #eceff1 !important;
+    box-sizing: border-box;
+    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
+    border-radius: 12px !important;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+
+    //margin: 24px 0px;
+  }
 </style>

@@ -292,10 +292,10 @@ export default {
 
         actGetHistoryGES: async ({
           commit
-        }, id) => {
+        }, { id, page }) => {
           try {
             commit('setLoading', true);
-            let response = await ApiPermisos.getHistoryGES(id);
+            let response = await ApiPermisos.getHistoryGES({ id, page });
             commit('setLoading', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);

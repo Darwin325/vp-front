@@ -11,7 +11,7 @@
         <header-v2 :title="'Sistema de vigilancia epidemiológico'"/>
         <div class="col-10 mx-auto mt-0">
            <div class="col-12  mx-auto  mt-4">
-            <div class="baseline_box" id="baseline_box1" @click="changeborder1(true)" @blur="changeborder1(false)">
+            <div class="baseline_box" id="baseline_box1" >
               <b-form-select class="ml-1 mt-4 mb-1 SelectCategoria" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
               <label class="label-helper" for="SelectCategoria">Categoria</label>
             </div>
@@ -75,17 +75,12 @@ export default {
       //  this.$refs.tables.loadRows(data)
       }
     },
-    changeborder1(cambio) {
-      if (cambio) {
-        document.getElementById("baseline_box1").style.borderColor = "#5D5FEF";
-      } else {
-        document.getElementById("baseline_box1").style.borderColor = "#78909C";
-      }
-    },
+    
   }
 }
 </script>
-<style lang="scss">
+
+<style lang="scss" scoped>
 #sve{
   .input-vp2, button{
     //padding: 10px 10px;
@@ -104,16 +99,8 @@ export default {
       margin-top:0px
     }
   }
-}
-/*.header-top{
-  background-color: #F8FCFF;
-  width: 100%;
-  position: fixed;
-  border-width: 0 0 4px 0;
-  border-style: solid;
-  border-image: linear-gradient(to left, #00A4AC, #00A4AC, #13CCD6) 1;
-  z-index: 9;
-}*/
+  .layout-content{
+    
 .SelectCategoria {
   border: none !important;
   position: static;
@@ -156,6 +143,20 @@ export default {
 }
 .baseline_box {
   width: 383px !important;
-  margin-top: 60px;
+  //margin-top: 60px;
 }
+#baseline_box1:focus-within {
+  border-color: #5D5FEF;
+}
+  }
+}
+/*.header-top{
+  background-color: #F8FCFF;
+  width: 100%;
+  position: fixed;
+  border-width: 0 0 4px 0;
+  border-style: solid;
+  border-image: linear-gradient(to left, #00A4AC, #00A4AC, #13CCD6) 1;
+  z-index: 9;
+}*/
 </style>
