@@ -1294,7 +1294,7 @@ export default {
           this.$root.$emit("bv::hide::modal", "modal-confirm");
           this.$root.$emit("bv::show::modal", "modal-fail");
         } else {
-          this.messageModal="Has Borrado el GES"
+          this.messageModal=`Has Borrado ${this.nameGES} GES`
           this.$root.$emit("bv::hide::modal", "modal-confirm");
           this.$root.$emit("bv::show::modal", "modal-success");
           this.backTables();
@@ -1324,16 +1324,14 @@ export default {
        await this.deleteEmployee(this.ges.id,data);
         }
         if (this.uniqueUserTable.length>0){
-          this.uniqueUserTable.forEach(element =>this.addEmployee(element.id)) 
+         this.uniqueUserTable.forEach(async element => await this.addEmployee(element.id)) 
    
         }
 
-      this.messageModal="Se ha Editado Correctamente GES"      
+      this.messageModal=`Los cambios de ${this.nameGES}  GES han sido guardados.`       
           this.$root.$emit("bv::hide::modal", "modal-create-ges");
-          this.getGes_Ant(this.ges.id);
-          this.loadRows(data);
-          this.backTables();
-          this.$root.$emit("bv::show::modal", "modal-success");
+          //await this.getGes(this.ges.id);
+       
                   
           
        // });
@@ -1349,10 +1347,12 @@ export default {
         id: this.ges.id ? this.ges.id : "",
         sve_id: this.sve
       };
-      this.actEditGES(data).then(() => {
-          this.getGes(data.id);
+      this.actEditGES(data).then(async () => {
+         await this.getGes(data.id);
         });
-      
+        await this.loadRows(data);
+          this.backTables();
+          this.$root.$emit("bv::show::modal", "modal-success");
       // else {
       //   this.actEditGES(data).then(() => {
       //     this.getGes(data.id);
@@ -1530,7 +1530,7 @@ export default {
         this.loadRows(data);
       }
     },
-    loadRows(data) {
+    async loadRows(data) {
       this.actGetGESTable(data).then(() => {
         this.dataTable.fields = [
           {
@@ -1630,7 +1630,7 @@ export default {
       });
     },
  
-    addEmployee(x) {
+    async addEmployee(x) {
       //let id = this.editGesValue ? this.ges.id : this.newGES.id;
       let id =this.ges.id ;
       let data = {
