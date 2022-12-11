@@ -39,6 +39,5 @@ export default {
 };
 </script>
 <style lang="scss">
-#cancel-modal {
-}
+
 </style>

@@ -67,7 +67,7 @@ const actions = {
         if(error) { return alert(`/¡Lo sentimos!, ocurrio un error cargando los empleados. ${error.detail}`) }
         commit('SET_EMPLOYEES', { data, links, meta })
 
-        console.log(data, error)
+        //console.log(data, error,"fdgdffg")
 
         // commit('SET_ERROR',[])
         // commit('SET_IS_SUCCESS')

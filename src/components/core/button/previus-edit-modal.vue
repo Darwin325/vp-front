@@ -37,7 +37,3 @@ export default {
   methods: {},
 };
 </script>
-<style lang="scss">
-#cancel-modal {
-}
-</style>

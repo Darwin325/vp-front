@@ -253,8 +253,10 @@ const uri = {
   getGES:'/health-tracker/ges',
   getGESTable:'/health-tracker/ges',
   getEmployeeGES:'/health-tracker/ges/employees-by-ges',
-  saveEmployeeGES:'/health-tracker/ges/ges-employee',
-  deleteEmployeeGES:'/health-tracker/ges/employee-ges',
+  //saveEmployeeGES:'/health-tracker/ges/ges-employee',
+  saveEmployeeGES:'/health-tracker/ges',
+  //deleteEmployeeGES:'/health-tracker/ges/employee-ges',
+  deleteEmployeeGES:'/health-tracker/ges',
   getHistoryGES:'/health-tracker/ges/history',
 
   ////////////////////// RIESGO POTENCIAL ////////////////////////
@@ -2201,16 +2203,18 @@ uploadPhonesEmployees: async (data) => {
     */
 
      saveEmployeeGES: async (data) => {
-      return await AxiosPermisos.post(uri.saveEmployeeGES, true, data, 'v2');
-    },
+      const data2="";
+       return await AxiosPermisos.post(uri.saveEmployeeGES +'/' + data.ht_ges_id +'/employees?employees[1]=' + data.core_employee_id, true,data2, 'v2');
+      },
 
     /**
     * 
     * Elimina empleados ligados a un GES 
     */
 
-     deleteEmployeeGES: async (id) => {
-      return await AxiosPermisos.delete(uri.deleteEmployeeGES +'/' + id, true, 'v2');
+     deleteEmployeeGES: async (data) => {
+      console.log(data);
+      return await AxiosPermisos.delete(uri.deleteEmployeeGES +'/' + data.ges_id +'/employees?' + data.employee, true, 'v2');
     },
 
     /**
