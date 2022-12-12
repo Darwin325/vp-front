@@ -83,7 +83,7 @@
                   <div class="baseline_box mb-2" tabindex="0" id="baseline_box_T" >
                       <b-form-select id="SelectChangeT"  class="ml-1 mt-2 mb-1 SelectCategoria"  v-model="sve" :options="optionsSVE_F"
                       @change="change_T($event)" />
-                      <label class="label-helper" for="SelectChangeT">Caracterización del GES</label>
+                      <label class="label-helper" for="SelectChangeT">Tipo del GES</label>
                     </div>
                   
 <!--                   
@@ -252,7 +252,7 @@
               <button v-if="!risk" @click="editGes()" class="button-secundary "
                 style="width: 126px;height: 32px;margin-left:auto;margin-right:auto;">
                 <span style="width:80%">Editar Ges</span>
-                <span class="icon-pencil ml-2" style="width:10%; margin-top: auto;"> </span>
+                <span class="icon-pencil ml-2" style="width:10%;"> </span>
               </button>
             </div>
             <br>
@@ -567,20 +567,43 @@
                       {{ iError }} {{ error }}
                     </li>
                   </ul>
-                  <v-select class="mt-3 col-12 p-0 " prepend-inner-icon="edit" placeholder=" Buscar empleado por nombre o cédula" label="name_cc_sharp_id" :options="employeesBySearch"
+
+                  <template>
+  <v-select :loading="true">
+    <template #spinner="{ loading }">
+      <div
+        v-if="loading"
+        style="border-left-color: rgba(88, 151, 251, 0.71)"
+        class="vs__spinner"
+      >
+        The .vs__spinner class will hide the text for me.
+      </div>
+    </template>
+  </v-select>
+</template>
+<v-select :options="countries" append-to-body :calculate-position="withPopper" />
+
+                  <v-select class="mt-3 col-12 p-0 " placeholder=" Buscar empleado por nombre o cédula" label="name_cc_sharp_id" :options="employeesBySearch"
                     v-model="employee" @search="filterEmployees"
                     @input="addTempEmployee()/*actGetEmployeeInfo(employee.id)*/">
                     <template slot="no-options">
                       No se encontró ningún trabajador
                     </template>
+                    <template slot="prepend">
+                            <!-- <span class="icon icon-search1"></span> -->
+                            <v-icon color="green" class="with-image-left">edit</v-icon>
+               
+                          </template>
                     <template v-slot:prepend>
                       <v-icon color="green" class="with-image-left">edit</v-icon>
                     </template>
+                    
                   </v-select>
             
-                  <div v-if="tempEmployees==''"  >
+                  <!-- <div v-if="tempEmployees==''"  >
                   <img src="../../assets/images/icons/ht_icon_search_2_line.svg" 
-                    style="position: absolute; bottom: 105px; left: 25px;"  /></div>
+                    style="position: absolute; bottom: 105px; left: 25px;"  />
+                  </div> -->
                   <div v-if="(tempEmployees=='' && !this.items[0])"><span class="label-regular mt-2" style="color: #546E7A; justify-content: center;">Aún no has buscado ningún empleado</span></div>
                   <div class=" col-12 p-0 my-5 mx-auto">                   
                     <div v-for="(temp, tKey) in tempEmployees" :key="tKey"
@@ -1092,6 +1115,7 @@ export default {
 
 
     createNewGES() {
+      this.mostrar_table_employee=false;
       this.actionButton = "Nuevo";
       this.titleModalGes = "Nuevo Ges";
       this.nameGES = "";
@@ -1264,7 +1288,9 @@ export default {
 
          this.mostrar_table_employee=true;
       
-      }
+      }else  this.mostrar_table_employee=false;
+
+
       // let data = {
       //   id: this.ges.id,
       //   page: 1
