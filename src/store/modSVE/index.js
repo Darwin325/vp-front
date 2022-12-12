@@ -204,10 +204,12 @@ export default {
 
         actDeleteEmployeeGES: async ({
           commit
-        }, id) => {
+        }, {ges_id,employee}) => {
           try {
             commit('setLoading3', true);
-            let response = await ApiPermisos.deleteEmployeeGES(id);
+            console.log(ges_id,'id a eliminar df');
+            // console.log(id.employee_id,'id a eliminar df');
+            let response = await ApiPermisos.deleteEmployeeGES({ges_id,employee});
             commit('setLoading3', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
@@ -294,6 +296,7 @@ export default {
           commit
         }, { id, page }) => {
           try {
+            console.log(id,'delhistory');
             commit('setLoading', true);
             let response = await ApiPermisos.getHistoryGES({ id, page });
             commit('setLoading', false);

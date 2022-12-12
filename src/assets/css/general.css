@@ -867,6 +867,7 @@ input:checked+.toggle>.slider {
   background: #5d5fef;
   border: 1px solid #5d5fef;
   border-radius: 8px;
+  padding:5px 10px;
 }
 
 .button-primary span {
@@ -887,7 +888,7 @@ input:checked+.toggle>.slider {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 4px;
+  padding:5px 10px;
   background: #ffffff;
   border: 1px solid #5d5fef;
   border-radius: 8px;
