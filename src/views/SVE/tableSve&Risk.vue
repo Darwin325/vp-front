@@ -394,16 +394,18 @@
               </template>
             </div>
           </b-tab>
-          <b-tab  title="Historial de modificaciones"  class="regular text-left">
+
+          <b-tab title="Historial de modificaciones" @click="getHistoryGes()" class="regular text-left">
             <!-- Se comenta funcion de data-->
             
-            <div id="modal-history-ges"  >
-              <b-table   @click="getHistoryGes()"  :items="itemsHistoryGes"  :fields="fieldsHistoryGes" :busy="loading"
+            <div id="modal-history-ges">
+              <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes" :busy="loading"
                 class="col-12 mt-5 table-views p-0">
                 <template #cell(Detalles)="row" @click="row.toggleDetails">
                   <template @click="row.toggleDetails">
                     <a v-if="row.item.details[0]" size="sm" @click="row.toggleDetails" class="mr-2"
-                      style="cursor: pointer;">
+                      style="cursor: pointer;"
+                    >
                       {{ row.detailsShowing ? "Ocultar" : "Mostar" }} Detalles
                       <img class="centerImg1" src="@/assets/images/icons/blue-eye.svg" width="15px" />
                     </a>
@@ -419,6 +421,12 @@
                   <b-table :items="row.item.details" style="background-color:#f3f3f3;"></b-table>
                 </template>
               </b-table>
+              <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+                <Pagination
+                    :data="gesHistory"
+                    @pagination-change-page="getHistoryGes"
+                ></Pagination>
+              </div>
             </div>
           </b-tab>
 
@@ -1394,9 +1402,7 @@ export default {
       }
       return questionsBack
     },
-    getHistoryGes() {
-      const page=1;
-      console.log('entramos al history');
+    getHistoryGes( page = 1 ) {
       this.itemsHistoryGes = [];
       this.$root.$emit("modal-history-ges")
       let id = (this.risk ? this.gesInfo.id : this.ges.id)
