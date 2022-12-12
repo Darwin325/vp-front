@@ -18,7 +18,7 @@
   line-height: 20px;
 }
 
-.form-datepicker button {
+.form-datepicker > button {
   position: absolute;
   right: inherit;
 }
@@ -141,4 +141,8 @@
   margin-right: 5px;
   height: 16px;
   width: 16px;
+}
+
+.form-datepicker .dropdown-menu.show {
+  width: auto;
 }

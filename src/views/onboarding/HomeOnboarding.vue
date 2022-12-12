@@ -1,8 +1,8 @@
 <template>
   <div id="page-onboarding" class="d-flex">
-    <MainBarMenuV2 v-if="user.core_role_id > 10 && user.core_role_id < 21"/>
+    <MainBarMenuV2 v-if="(user.core_role_id > 10 && user.core_role_id < 23)"/>
     <MainBarMenu v-if="user.core_role_id < 11 && user.core_role_id > 0"/>
-    <OnboardinVP2 v-if="user.core_role_id > 10 && user.core_role_id < 21"/>
+    <OnboardinVP2 v-if="(user.core_role_id > 10 && user.core_role_id < 23)"/>
     <OnboardingVP1 v-if="user.core_role_id < 11 && user.core_role_id > 0"/>
     <!-- end -->
     <!-- #page-onboarding -->

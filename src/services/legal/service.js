@@ -34,6 +34,29 @@ async function createEvaluation(data) {
   return await AxiosPermisos.post(path.evaluation, true, data, "v2");
 }
 
+async function deleteProcess(id) {
+  return await AxiosPermisos.delete(path.list+`/${id}`, true, "v2");
+}
+async function getDownloadProcess(id) {
+  return await AxiosPermisos.post(path.list+`/${id}/report-pdf`, true, null, "v2", 'blob');
+}
+
+async function getHelpProcess() {
+  return await AxiosPermisos.post(path.options+`/user-manual`, true, null, "v2", 'blob');
+}
+
+async function getExportProcess(data) {
+  return await AxiosPermisos.post(path.list+`/export`, true, data, "v2", 'blob');
+}
+
+async function getIndicators(data) {
+  return await AxiosPermisos.get(path.indicators, true, "v2", data);
+}
+
+async function sendImport(data) {
+  return await AxiosPermisos.post(path.list+`/import`, true, data, "v2");
+}
+
 export default {
   getProcess,
   getOptions,
@@ -42,5 +65,11 @@ export default {
   updateProcess,
   getOptionsEvaluation,
   createEvaluation,
-  getModifications
+  getModifications,
+  deleteProcess,
+  getDownloadProcess,
+  getExportProcess,
+  getIndicators,
+  sendImport,
+  getHelpProcess,
 };
