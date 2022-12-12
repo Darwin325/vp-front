@@ -554,18 +554,14 @@
                     </ul>
 
 
-                    <v-select :loading="true" class="mt-3 col-12 p-0 "
+                    <v-select class="mt-3 col-12 p-0 "
                       placeholder=" Buscar empleado por nombre o cédula" label="name_cc_sharp_id"
                       :options="employeesBySearch" v-model="employee" @search="filterEmployees"
                       @input="addTempEmployee()/*actGetEmployeeInfo(employee.id)*/">
                       <template slot="no-options">
                         No se encontró ningún trabajador
                       </template>
-                      <template #spinner="{ loading }">
-                        <div v-if="loading" style="border-left-color: rgba(88, 151, 251, 0.71)" class="vs__spinner">
-                          The .vs__spinner class will hide the text for me.
-                        </div>
-                      </template>
+                      
                     </v-select>
 
                     <!-- <div v-if="tempEmployees==''"  >
@@ -1101,7 +1097,7 @@ export default {
       this.$root.$emit("bv::show::modal", "modal-create-ges");
     },
 
-    backTables() {
+   async backTables() {
       let data = {
         type: this.typeGes,
       }
@@ -1138,10 +1134,10 @@ export default {
     },
     async getGes(x) {
       if (!this.risk) {
-        this.actGetGES(x).then(() => {
-          this.gesInfo = this.ges
-          this.indexEmployee({ id: this.gesInfo.id })
-          this.getEmployeesTable(this.gesInfo.id)
+         this.actGetGES(x).then(async () => {
+           this.gesInfo = this.ges
+           await this.indexEmployee({ id: this.gesInfo.id })
+           this.getEmployeesTable(this.gesInfo.id)
         });
       } else {
         this.actGetGesPotencialRisk(x).then(() => {
@@ -1221,6 +1217,7 @@ export default {
       this.getGes(items[0].type.id);
     },
     editGes() {
+      this.tabIndex=0;
       this.actionButton = "Editar";
       this.editGesValue = true;
       this.titleModalGes = "Editar Ges";
@@ -1295,7 +1292,7 @@ export default {
     async createEditGes() {
 
 
-
+      this.tabIndex=0;
       if (this.editGesValue) {
 
         if (this.getEmployeesGES.data.length > 0) {
@@ -1338,7 +1335,7 @@ export default {
         await this.getGes(data.id);
       });
       await this.loadRows(data);
-      this.backTables();
+     // await this.backTables();
       this.$root.$emit("bv::show::modal", "modal-success");
       // else {
       //   this.actEditGES(data).then(() => {
@@ -2094,15 +2091,24 @@ export default {
 
   .nav-link.active {
     border: 0 !important;
-    background-color: #5D5FEF;
-    border-radius: 100px;
+    background-color: #5D5FEF !important; 
+    border-radius: 50px;
     color: #FFFFFF !important;
   }
+ 
+  .nav-link:hover {
+  background: #c9caff ;
+  border: 0 !important;
+  border-radius: 50px !important;
+  color: black;
 
+}
   .nav-tabs {
     a {
       color: black;
       padding: 8px 16px;
+      border: 0 !important;
+  border-radius: 50px !important;
     }
   }
 
@@ -2470,4 +2476,6 @@ export default {
   font-size: 16px !important;
   line-height: 28px !important;
 }
+
+
 </style>
