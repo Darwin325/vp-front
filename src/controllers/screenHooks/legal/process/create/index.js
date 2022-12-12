@@ -19,7 +19,7 @@ const string = yup
   .string()
   .nullable()
   .transform((curr, orig) => (orig === "" ? "" : curr));
-const number = yup.number().nullable();
+const number = yup.number().nullable(true);
 const object = yup
   .object()
   .shape({
@@ -48,7 +48,7 @@ const stepThreeProcessFormSchema = yup.object().shape({
 
 const stepTwoProcessFormSchema = yup.object().shape({
   radicado: string.required("Campo requerido"),
-  dateNotification: string.required("Campo requerido"),
+  dateNotification: string,
   juzgado: object.required("Campo requerido"),
   causa: string.required("Campo requerido"),
   type: object.required("Campo requerido"),
@@ -63,16 +63,14 @@ const stepTwoProcessFormSchema = yup.object().shape({
 
 const stepOneProcessFormSchema = yup.object().shape({
   demandante: string.required("Campo requerido").matches(/[a-zA-Z ]{2,254}/, 'Solo se permite texto'),
-  cc: string.required("Campo requerido"),
+  cc: string,
   city: object.required("Campo requerido"),
   fuero: array,
   sindicato: array,
   age: number
-    .required("Campo requerido")
-    .typeError("age must be a number")
     .min(0, "Solo numero positivos")
     .integer("Solo numeros enteros"),
-  worker: object.required("Campo requerido"),
+  worker: object,
 });
 
 export default defineComponent({
@@ -106,6 +104,7 @@ export default defineComponent({
         { title: "Demandado", icon: "defendants" },
       ],
       isEdit: false,
+      idCreate: 0,
       errors: {},
       formData: {
         cc: "",
@@ -116,6 +115,7 @@ export default defineComponent({
         demandados: null,
         type: null,
         juzgado: "",
+        court_places: null,
         city: null,
         tests: null,
         cuantia: null,
@@ -133,6 +133,7 @@ export default defineComponent({
         object: null,
         status: null,
       },
+      saveCourts: [],
       options: {
         plaintiff_type: [],
         process_types: [],
@@ -143,7 +144,8 @@ export default defineComponent({
         prescription: [],
         areas: [],
         lawyers: [], 
-        courts: [], 
+        courts: [],
+        court_places: [],
         cities: [],
         charters: [],
         unions: [],
@@ -198,7 +200,7 @@ export default defineComponent({
         .validate(this.formData)
         .then(() => {
           const formData = {
-            plaintiff_type: this.formData.worker.id,
+            plaintiff_type: this.formData?.worker?.id,
             plaintiff_name: this.formData.demandante,
             plaintiff_document: this.formData.cc,
             plaintiff_age: this.formData.age,
@@ -227,10 +229,12 @@ export default defineComponent({
             lawyer_id: this.formData.layer.id
         }
           processSevices.createProcess(formData).then((response) => {
-            if(!response.error)
+            if(!response.error) {
               this.$bvModal.show("modal-message");
-            else
+              this.idCreate = response.data.id;
+            } else {
               Object.values(response.error.detail).forEach(v => this.makeToast(v))
+            }
           });
         })
         .catch((err) => {
@@ -264,10 +268,16 @@ export default defineComponent({
     initData() {
       processSevices.getOptions().then((response) => {
         this.options = response.data;
-        if (this.user.core_role_id !== 21) {
-          this.formData.layer = {id: this.user.id, name: this.user.name}
-        }
+        this.saveCourts = response.data.courts;
+        this.formData.layer = {id: this.user.id, name: this.user.name}
       });
+    },
+    filterCourt() {
+      if(this.formData.court_places?.id){
+        this.options.courts = this.saveCourts.filter(v => v.city === this.formData.court_places?.id)
+      } else {
+        this.options.courts = this.saveCourts
+      }
     },
     makeToast(msg) {
       this.toastCount++
@@ -279,6 +289,9 @@ export default defineComponent({
         solid: true,
         noCloseButton: true
       })
+    },
+    goEvaluate() {
+      this.$router.push(`/legal/process/evaluate/${this.idCreate}`);
     }
   },
   mounted() {
@@ -304,5 +317,12 @@ export default defineComponent({
       },
     },
     ...mapState("modCore", ["user"]),  
+  },
+  watch: {
+    court_places: {
+      handler() {
+        // this will be run immediately on component creation.
+      },
+    }
   }
 });

@@ -23,11 +23,11 @@ Axios.interceptors.response.use(resp => {
 
 //all services of Permisos , data
 export default {
-  get: (uri, token /*, data*/, version = "v1") => {
+  get: (uri, token, version = "v1", data = null) => {
     version = typeof version === "object" ? "v1" : version;
     const request = Axios.get(
       config.permisosApi + version + uri,
-      config.axiosConf(token)
+      {...config.axiosConf(token), ...(data && {params: data})}
     );
     return request.then(callback.success).catch(callback.errorConn);
   },
