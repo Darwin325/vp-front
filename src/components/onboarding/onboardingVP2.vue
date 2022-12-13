@@ -37,13 +37,13 @@
                                 top: 20px;
                                 left: 60px;
                               ">
-                      <h3 style="color: #F96419; margin-top: 48px">
+                      <h3 style="color: #F96419; margin-top: 20px">
                         {{ data.title }}
                       </h3>
                       <p class="body_regular" style="color: #37474F">
                         {{ data.text }}
                       </p>
-                      <div v-if="
+                      <!-- <div v-if="
                         index + 1 == onboardingData.length &&
                         user.core_role_id != 6
                       " class="mt-3 mt-md-5 mb-3" align="left">
@@ -55,8 +55,8 @@
                                     top: 140px;
                                     padding:4px 10px;
                                   "><span class="cta-small" style="width: 100%">Empezar</span></router-link>
-                      </div>
-                      <div v-else-if="
+                      </div> -->
+                      <div v-if="
                         index + 1 == onboardingData.length &&
                         user.core_role_id == 6
                       " class="mt-3 mt-md-5 mb-3" align="left">
@@ -70,7 +70,7 @@
                                   "><span class="cta-small" style="width: 100%">Empezar</span></router-link>
                       </div>
                       <div v-else-if="data.link != null && onboardingData.length > 0" class="mt-3 mt-md-5 mb-3"
-                        align="left">
+                        align="left" style="bottom: 40px;position:fixed">
                         <router-link :to="{ path: data.link }" class="button-primary" style="
                                     position: static;
                                     width: 89px;
@@ -87,7 +87,7 @@
             </vueper-slides>
           </div>
         </div>
-        <ComingSoon v-if="userData.core_role.module == 'health_tracker'" class="col-10 mx-auto" />
+        <!-- <ComingSoon v-if="userData.core_role.module == 'health_tracker'" class="col-10 mx-auto" /> -->
         <!-- .col -->
       </div>
       <!-- .row -->
@@ -118,7 +118,7 @@ import { VueperSlides, VueperSlide } from 'vueperslides'
 import 'vueperslides/dist/vueperslides.css'
 import OverlayGeneral from "@/components/core/overlay/overlay-general.vue";
 export default {
-  name: "OnboardinVP2",
+  name: "OnboardingVP2",
   components: {
     HeadingUser,
     ComingSoon,
