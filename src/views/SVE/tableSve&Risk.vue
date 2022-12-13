@@ -536,7 +536,7 @@
                           <span class=" cta">Agregar empleados</span>
                         </button>
                       </div>
-                      <div class="d-flex w-50" style="justify-content: center;" v-if="editGesValue">
+                      <div class="d-flex w-50" style="justify-content: right;" v-if="editGesValue">
                         <button class="button-danger" style="margin:0; padding:8px 16px;" @click="confirm('delete')">
                           <span class="mr-3 cta">Borrar GES</span>
                           <img src="@/assets/images/icons/delete_trash_white.svg" alt="" />
@@ -929,7 +929,7 @@ export default {
     };
     this.loadRows(data);
     this.listSVE();
-    this.getHistoryGes();
+   // this.getHistoryGes();
 
   },
   watch: {
@@ -1449,63 +1449,43 @@ export default {
     },
     //Filtros Cambios en el select
     change_T(value) {
-      this.selected_C = null;
-      this.filter = null,
-        this.optionsSVE_F.forEach((item, index) => {
-          if (this.optionsSVE_F[index].value == value) {
-            this.tiposve_F = this.optionsSVE_F[index].text;
-          }
-        }
-        )
-      this.valor_filtro(this.tiposve_F);
+      //this.selected_C = null;
+      //this.filter = null,
+        // this.optionsSVE_F.forEach((item, index) => {
+        //   if (this.optionsSVE_F[index].value == value) {
+        //     this.tiposve_F = this.optionsSVE_F[index].text;
+        //   }
+        // }
+        // )
+        this.tiposve_F=value;
+        this.valor_filtro();
     },
     change_C(value) {
-      this.sve = null;
-      this.filter = null,
-        this.valor_filtro(value);
+        this.selected_C = value;
+        this.valor_filtro();
     },
     getFilter() {
-      this.sve = null;
-      this.selected_C = null;
-      this.valor_filtro(this.filter);
+         this.valor_filtro();
     },
-    valor_filtro(value) {
-      if (value != "") {
-        let data = {
+    valor_filtro() {
+          let data = {
           type: this.typeGes,
-          q: value
-        }; this.loadRows(data);
-      } else {
-        let data = {
-          type: this.typeGes,
-        }; this.loadRows(data);
-      }
-
+          q: this.filter,
+          characterization: this.selected_C ,
+          type_sve : this.tiposve_F
+        }; this.loadRows(data);    
     },
 
     changeTable(x) {
-      this.sve = null;
-      this.selected_C = null;
-      this.filter = null,
-        this.activeBtn = x;
+      this.activeBtn = x;
       if (x == "adm") {
-        /*this.navButtonSelect[0] = "navButtonSelect";
-        this.navButtonSelect[1] = "";*/
         this.typeGes = "administrative";
-        let data = {
-          type: this.typeGes,
-          q: this.tiposve,
-        };
-        this.loadRows(data);
+        this.valor_filtro()
+       
       } else {
-        /* this.navButtonSelect[1] = "navButtonSelect";
-         this.navButtonSelect[0] = "";*/
         this.typeGes = "operative";
-        let data = {
-          type: this.typeGes,
-          q: this.tiposve,
-        };
-        this.loadRows(data);
+        this.valor_filtro()
+        
       }
     },
     async loadRows(data) {
