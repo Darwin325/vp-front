@@ -2175,11 +2175,18 @@ uploadPhonesEmployees: async (data) => {
 
      getGESTable: async (data) => {
       let link = '?'
-      if(data.q){
-        link += 'type=' + data.type  + '&' + 'q=' + data.q 
-      }else   link += 'type=' + data.type
+      link += 'type=' + data.type 
+      if(data.q !='' && data.q != null){
+        link +=  '&q=' + data.q 
+      }     
+      if(data.characterization !='' && data.characterization != null){
+        link +=   '&characterization=' + data.characterization 
+      }
+      if(data.type_sve !='' && data.type_sve != null){
+        link +=  '&type_sve=' + data.type_sve 
+      }
       if(data.page){
-        link += 'page=' + data.page
+        link += `&page=${data.page}`
       }
       return await AxiosPermisos.get(uri.getGESTable + link, true, 'v2');
     },
