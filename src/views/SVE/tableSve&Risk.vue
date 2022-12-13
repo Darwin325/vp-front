@@ -481,7 +481,7 @@
 
     <!-- 3 MODAL CREACIÓN y EDICION GES-->
 
-    <b-modal id="modal-create-ges" style=" width: min-content;" hide-footer centered>
+    <b-modal id="modal-create-ges" style=" width: min-content;" hide-footer centered @hidden="employeesToRemove = []">
       <b-overlay :show="loading" rounded="sm">
         <template #overlay>
           <OverlayButton clase="overlay-md"></OverlayButton>
@@ -889,6 +889,7 @@ export default {
       tiposve: '',
       tiposve_F: '',
       error: false,
+      employeesToRemove: [],
     };
 
   },
@@ -1039,7 +1040,7 @@ export default {
      * @param employee
      */
     forgetTempEmployee(employee) {
-
+      this.employeesToRemove.push(employee)
       this.tempIdEmployees = this.tempIdEmployees.filter((item) => item !== employee.id)
       this.uniqueUserTable = this.uniqueUserTable.filter((item) => item.id !== employee.id)
       this.items.length = 0;
@@ -1305,29 +1306,24 @@ export default {
       if (this.editGesValue) {
 
         if (this.getEmployeesGES.data.length > 0) {
-          let empleadosGES = [];
-          //let ges_id= this.getEmployeesGES.data[0].ges_id;
-          this.getEmployeesGES.data.forEach(element =>
-            empleadosGES.push(element.employee_id)
-          )
-          let data = "";
-          for (var i = 0; i < empleadosGES.length; i++) {
-            data = data + "employee[" + i + "]=" + empleadosGES[i] + "&";
+          //Eliminar empleados en caso de haber quitado
+          if(this.employeesToRemove.length > 0){
+            let data = "";
+            for (let i = 0; i < this.employeesToRemove.length; i++) {
+              data = data + "employee[" + i + "]=" + this.employeesToRemove[i].id + "&";
+            }
+            await this.deleteEmployee(this.ges.id, data);
           }
-          await this.deleteEmployee(this.ges.id, data);
         }
-        if (this.uniqueUserTable.length > 0) {
-          this.uniqueUserTable.forEach(async element => await this.addEmployee(element.id))
 
+        //Agregar empleados en caso haber agregado
+        if (this.uniqueUserTable.length > 0) {
+          await this.addEmployee(this.tempIdEmployees)
         }
 
         this.messageModal = `Los cambios de ${this.nameGES}  GES han sido guardados.`
         this.$root.$emit("bv::hide::modal", "modal-create-ges");
-        //await this.getGes(this.ges.id);
-
-
-
-        // });
+        this.tempIdEmployees = []
 
       }
       this.error = true
@@ -1449,7 +1445,9 @@ export default {
       let data = {
         search: search,
       };
-      this.actGetEmployeesBySearch(data).then(() => loading(false));
+      this.actGetEmployeesBySearch(data).then(() => {
+        loading(false)
+      });
     },
 
     async deleteEmployee(ges_id, employee) {
@@ -1605,13 +1603,20 @@ export default {
       });
     },
 
-    async addEmployee(x) {
+    async addEmployee(ids) {
       //let id = this.editGesValue ? this.ges.id : this.newGES.id;
-      let id = this.ges.id;
+
       let data = {
-        ht_ges_id: id,
-        core_employee_id: x,
+        ht_ges_id:  this.ges.id,
       };
+
+      let employees = "";
+      for (var i = 0; i < ids.length; i++) {
+        employees = employees + "employees[" + i + "]=" + ids[i] + "&";
+      }
+      data.employees = employees
+      console.log(data, 'USUARIOS NUEVOS EN EL GES', data.ht_ges_id)
+
       this.mostrar_table_employee = true;
 
       this.actSaveEmployeeGES(data).then(() => {
