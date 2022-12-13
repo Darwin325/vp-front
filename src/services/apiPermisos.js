@@ -2204,7 +2204,7 @@ uploadPhonesEmployees: async (data) => {
 
      saveEmployeeGES: async (data) => {
       const data2="";
-       return await AxiosPermisos.post(uri.saveEmployeeGES +'/' + data.ht_ges_id +'/employees?employees[1]=' + data.core_employee_id, true,data2, 'v2');
+       return await AxiosPermisos.post(uri.saveEmployeeGES +'/' + data.ht_ges_id +'/employees?' + data.employees, true,data2, 'v2');
       },
 
     /**
