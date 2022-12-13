@@ -214,7 +214,7 @@
           <template #overlay>
             <OverlayButton clase="overlay-md"></OverlayButton>
           </template>
-          <div class="infoGES p-5 mb-4">
+          <div class="infoGES p-4 mb-4">
             <div class="d-flex ">
               <div>
                 <label class="body_bold " style="color: #607D8B;">
@@ -223,12 +223,19 @@
                 </label><label class="body_bold ml-2 mr-2" style="color: #5D5FEF;"> / </label>
                 <label class="body_bold ">{{ gesInfo.name }}</label>
               </div>
-              <div v-if="!getProcessingEmployees" style="position:absolute;width:90%;">
+              <div  style="position:absolute;width:90%;">
+                
                 <button v-if="!risk" @click="editGes()" class="button-secundary "
                   style="width: 126px;height: 32px;margin-left:auto;margin-right:auto;">
-                  <span style="width:80%">Editar Ges</span>
+                  <b-overlay :show="getProcessingEmployees" rounded="sm">
+          <template #overlay>
+            <OverlayButton clase="overlay-md"></OverlayButton>
+          </template>
+            <span style="width:80%">Editar Ges</span>
                   <span class="icon-pencil ml-2" style="width:10%;"> </span>
+                </b-overlay>
                 </button>
+              
               </div>
               <br>
               <button v-if="risk" @click="$bvModal.show('modal-employees'), getEmployeesTable(gesInfo.id)"
@@ -240,28 +247,28 @@
             <div class="linea"></div>
             <div class="d-flex flex-nowrap numbersGES col-12 p-0 mt-4">
               <div class="col-ms-3 ml-2 p-2 card-color">
-                <img class="centerImg1 ml-3 mt-2" src="@/assets/images/icons/people.svg" />
+                <img class="centerImg1 ml-2 mt-2" src="@/assets/images/icons/people.svg" />
 
-                <div class=" align-items-center">
+                <div class=" align-items-center mt-1">
                   <div class="row">
-                    <div class="col"> <span class="table-value ">Total personas</span></div>
+                    <div class="col"> <span class="table-value" style="font-size: 1.4rem;">Total personas</span></div>
                   </div>
                   <div class="row">
                     <div class="col">
-                      <h2 class="font-weight-bold m-0">{{ gesInfo.total_employees }}</h2>
+                      <h3 class="font-weight-bold m-0">{{ gesInfo.total_employees }}</h3>
                     </div>
                   </div>
                 </div>
               </div>
               <div v-if="!newCalification" class="col-ms-3 ml-3 p-2 card-color gray">
-                <img class="centerImg1 ml-3 mt-2" src="@/assets/images/icons/stethoscope.svg" />
-                <div class=" align-items-center">
+                <img class="centerImg1 ml-2 mt-2" src="@/assets/images/icons/stethoscope.svg" />
+                <div class=" align-items-center mt-1">
                   <div class="row">
-                    <div class="col"> <span class="table-value ">Casos enfermedades</span></div>
+                    <div class="col"> <span class="table-value " style="font-size: 1.4rem;">Casos enfermedades</span></div>
                   </div>
                   <div class="row">
                     <div class="col">
-                      <h2 class="font-weight-bold m-0">{{ gesInfo.total_diseases }}</h2>
+                      <h3 class="font-weight-bold m-0">{{ gesInfo.total_diseases }}</h3>
                     </div>
                   </div>
 
@@ -269,33 +276,33 @@
                 </div>
               </div>
               <div v-if="!newCalification" class="col-ms-3 ml-3 p-2 card-color orange">
-                <img class="centerImg1 ml-3 mt-2" src="@/assets/images/icons/security.svg" />
-                <div class=" align-items-center">
+                <img class="centerImg1 ml-2 mt-2" src="@/assets/images/icons/security.svg" />
+                <div class=" align-items-center mt-1">
                   <div class="row">
-                    <div class="col"> <span class="table-value ">IPT Requeridas por GES</span></div>
+                    <div class="col "> <span class="table-value " style="font-size: 1.4rem;">IPT Requeridas por GES</span></div>
                   </div>
                   <div class="row">
                     <div class="col">
-                      <h2 class="font-weight-bold m-0">{{ gesInfo.ipts }}</h2>
+                      <h3 class="font-weight-bold m-0">{{ gesInfo.ipts }}</h3>
                     </div>
                   </div>
 
                 </div>
 
               </div>
-              <div class="col-ms-3 ml-3 p-2 card-color red">
-                <img class="centerImg1 ml-3 mt-2" src="@/assets/images/icons/help_outline.svg" />
-                <div class=" align-items-center">
+              <div class="col-ms-3 ml-2 p-2 card-color red">
+                <img class="centerImg1 ml-2 mt-2" src="@/assets/images/icons/help_outline.svg" />
+                <div class=" align-items-center mt-1">
                   <div class="row">
-                    <div class="col"> <span class="table-value ">Caracterización GES</span></div>
+                    <div class="col"> <span class="table-value " style="font-size: 1.4rem;">Caracterización GES</span></div>
                   </div>
                   <div class="row">
                     <div class="col">
-                      <h2 class="font-weight-bold m-0">{{
+                      <h3 class="font-weight-bold m-0">{{
                           gesInfo.characterization_code == null
                             ? "Sin Asignar"
                             : gesInfo.characterization_code
-                      }}</h2>
+                      }}</h3>
                     </div>
                   </div>
 
@@ -1698,6 +1705,7 @@ export default {
   }
 
   .numbersGES {
+    justify-content: space-between;
     p {
       font-size: 12px;
     }
@@ -2246,7 +2254,7 @@ export default {
   gap: 8px;
 
   width: 232px;
-  height: 80px;
+  height: 68px;
 
   /* highlight/info/background */
 
@@ -2255,7 +2263,7 @@ export default {
 
   border: 1.0263px solid #8DEAFF;
   border-radius: 4px;
-
+  color: #263238 !important;
   /* Inside auto layout */
   order: 0;
   flex-grow: 0;
