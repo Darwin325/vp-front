@@ -167,7 +167,7 @@
             <span style="cursor: pointer;" class="p-1 ">
               <img class="centerImg1 mr-1 resaltar icondelete"
                 :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
-                @click="icon_Delete(row.item.type.id, row.item.name)" />
+                @click.prevent="icon_Delete(row.item.type.id, row.item.name)" />
             </span>
 
           </template>
@@ -1107,7 +1107,8 @@ export default {
     icon_Delete(id, name) {
       this.ges.id = id;
       this.gesInfo.name = name;
-      this.confirm('delete');
+      console.log('id ',id,'name ',name, 'ges ', this.ges.id);
+     this.confirm('delete');
     },
     confirm(x) {
       if (x == 'delete') {
@@ -1130,6 +1131,7 @@ export default {
     },
     getGes_Ant(id) {
       this.tables = false;
+      console.log('i ',id);
       this.getGes(id);
     },
     async getGes(x) {
@@ -1533,6 +1535,14 @@ export default {
           let status = {};
           switch (x.characterization_code) {
             case null:
+              status = {
+                color: "#5D5FEF",
+                textcolor: "#5D5FEF",
+                text: "Realizar riesgo potencial",
+                id: x.id,
+              };
+              break;
+            case '':
               status = {
                 color: "#5D5FEF",
                 textcolor: "#5D5FEF",
