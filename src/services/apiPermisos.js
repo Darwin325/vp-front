@@ -2185,6 +2185,9 @@ uploadPhonesEmployees: async (data) => {
       if(data.type_sve !='' && data.type_sve != null){
         link +=  '&type_sve=' + data.type_sve 
       }
+      if(data.page){
+        link += `&page=${data.page}`
+      }
       return await AxiosPermisos.get(uri.getGESTable + link, true, 'v2');
     },
 

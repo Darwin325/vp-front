@@ -187,7 +187,7 @@
         </b-table>
 
         <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-          <Pagination :data="tableGES" :limit="10" @pagination-change-page="loadRowsPag"></Pagination>
+          <Pagination :data="tableGES" :limit="15" @pagination-change-page="loadRowsPag"></Pagination>
         </div>
       </div>
     </div>
@@ -1474,7 +1474,7 @@ export default {
           type: this.typeGes,
           q: this.filter,
           characterization: this.selected_C ,
-          type_sve : this.tiposve_F
+          type_sve : this.tiposve_F,
         }; this.loadRows(data);    
     },
 
