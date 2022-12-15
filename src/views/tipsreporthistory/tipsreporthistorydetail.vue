@@ -128,7 +128,7 @@
                 <ProfitsMonth />
               </div>
               <div class="col-12 mb-4" style="padding-left: 0px">
-                <button pill v-on:click="ver_historial" class="text-center samll-flat mt-2" variant="light"
+                <button pill v-on:click="ver_historial" class="text-center small-flat mt-2" variant="light"
                   style="border: none; width: 100%">
                   Ver historial de modificaciones<span class="icon icon-eye1 ml-2 mt-1"></span>
                 </button>

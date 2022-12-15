@@ -258,7 +258,9 @@ const uri = {
   //deleteEmployeeGES:'/health-tracker/ges/employee-ges',
   deleteEmployeeGES:'/health-tracker/ges',
   getHistoryGES:'/health-tracker/ges/history',
-
+  ////////////////////// GESDASHBOARD ////////////////////////
+  getSveDash:'/health-tracker/ges/dashboard/sve',
+  
   ////////////////////// RIESGO POTENCIAL ////////////////////////
 
   getGesPotencialRisk:'/health-tracker/risk-potential/get-ges',
@@ -2241,6 +2243,16 @@ uploadPhonesEmployees: async (data) => {
      getHistoryGES: async ({ id, page }) => {
       return await AxiosPermisos.get(uri.getHistoryGES +'/' + id + '?page=' + page, true, 'v2');
     },
+
+
+     /**
+    * 
+    * Trae sve para el dashboard
+    */
+     getSveDash: async () => {
+      return await AxiosPermisos.get(uri.getSveDash, true, 'v2');
+    },
+
 
      //////+++++++++++ POTENCIAL RISK ++++++++++++++/////
 

@@ -179,7 +179,7 @@ import Test from '../views/test.vue'
  */
    import sve from '../views/SVE/sve.vue'
    import Diagnostic from '../views/SVE/diagnostic.vue'
-
+   import sveManagement from '../views/SVE/sveManagement.vue'
    /* Legal App */
    import DashboardLegal from '../views/Legal/Dashboard'
    import ProcessLegal from '../views/Legal/Process/view'
@@ -649,6 +649,11 @@ const routes = [
     name: 'sve',
     component: sve
   },
+  {
+    path: '/sveManagement',
+    name: 'sveManagement',
+    component: sveManagement,
+},
 
   /**
   * +++++++++++++++++++++ HEALTH TRACKER -- DIAGNOSTICS ---- +++++++++++++++++++++++++++
