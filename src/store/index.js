@@ -22,6 +22,7 @@ import modTipsEmployee from "./modTipsEmployee/index";
 import modTipFileUpload from "./modTipFileUpload/index";
 import modNovelties from "./modNovelties/index";
 import modSVE from "./modSVE/index";
+import modSVEMnet from "./modSVEMnet/index";
 import modTrainingExtendedForm from "./modTrainingExtendedForm/index";
 import modSiesaReport from "./Modules/siesa-report/index";
 import modSiesaTips from "./Modules/siesa-tips/index";
@@ -58,6 +59,7 @@ export default new Vuex.Store({
     modTipFileUpload: modTipFileUpload,
     modNovelties: modNovelties,
     modSVE: modSVE,
+    modSVEMnet: modSVEMnet,
     modTrainingExtendedForm: modTrainingExtendedForm,
     modSiesaReport,
     modSiesaTips,

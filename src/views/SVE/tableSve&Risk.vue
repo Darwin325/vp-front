@@ -23,9 +23,6 @@
           GES Operativo
         </button> -->
       </div>
-
-
-
       <div class="content-toggle">
 
         <div class="w-100 align-items-center d-flex">
@@ -77,8 +74,6 @@
                       :options="options_C" @change="change_C($event)" />
                     <label class="label-helper" for="SelectChangeC">Caracterización del GES</label>
                   </div>
-
-
                   <span class="cta" style="color: #5d5fef">Tipo del SVE</span>
                   <div class="linea"></div>
                   <div class="baseline_box mb-2" tabindex="0" id="baseline_box_T">

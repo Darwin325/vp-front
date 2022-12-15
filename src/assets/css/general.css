@@ -2112,7 +2112,7 @@ input:checked+.toggle>.slider {
 
 /* Boton Small-Flat*/
 
-.samll-flat {
+.small-flat {
   /* CTA small */
 
   font-family: "Ubuntu";
@@ -2130,11 +2130,12 @@ input:checked+.toggle>.slider {
   height: 32px;
 
   /* CTA/03 */
+  border:0;
   background: #ffffff;
   color: #5d5fef;
 }
 
-.samll-flat:hover {
+.small-flat:hover {
   /* Auto layout */
 
   display: flex;
@@ -2151,7 +2152,7 @@ input:checked+.toggle>.slider {
   color: #5d5fef;
 }
 
-.samll-flat::after {
+.small-flat::after {
   /* Auto layout */
   display: flex;
   flex-direction: row;
@@ -2535,4 +2536,24 @@ li.page-item.pagination-prev-nav>a {
   border-style: solid;
   border-image: linear-gradient(to left, #00A4AC, #00A4AC, #13CCD6) 1;
   z-index: 9;
+}
+
+/** POPOVER**/
+.popover.b-popover {
+  border: 0;
+  background-color: transparent;
+}
+.popover .popover-body{
+  max-width: 180px;
+  background-color: #263238;
+  color: #FFFFFF;
+  font-size: 14px;
+  border: 0;
+  box-shadow: 0 0 0 transparent;
+}
+.bs-popover-top > .arrow::after, .bs-popover-auto[x-placement^=top] > .arrow::after{
+  border-top-color: #263238 !important;
+}
+.bs-popover-top > .arrow::before, .bs-popover-auto[x-placement^=top] > .arrow::before{
+  border-top-color: #263238;
 }

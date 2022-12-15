@@ -25,7 +25,7 @@
             <img class="centerImg1 mr-3" src="@/assets/images/icons/eye.svg" width="20px">Ver historial de modificaciones
             </button-->
 
-            <button pill @click="getHistory()" class="text-center samll-flat col-md-5 col-sm-12" variant="light"
+            <button pill @click="getHistory()" class="text-center small-flat col-md-5 col-sm-12" variant="light"
                 style="border:none;">
                 Ver historial de modificaciones<span class="icon icon-eye1 ml-2 mt-1"></span>
             </button>
@@ -904,7 +904,7 @@ export default {
         background: #FFFFFF;
     }
 
-    .samll-flat {
+    .small-flat {
         margin-top: 28px;
     }
 
