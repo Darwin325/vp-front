@@ -6,6 +6,7 @@
           <HeadingUser />
         </div>
       </div>
+      <OverlayGeneral v-if="loadingOn"></OverlayGeneral>
       <div class="layout-content container-fluid mt-5">
         <b-row class="p-2 mx-auto mt-5">
           <header-v2 :title="'Sistema de vigilancia epidemiológico'"/>
@@ -40,17 +41,17 @@
               </b-col>
             </b-row>
           </b-col>
-          <b-col md="7" class="pt-4">
-            <div class="main-types-ges">
-              <ul>
+          <b-col md="7" class="pt-4"  v-if="!loadingOn">
+            <div class="main-types-ges" v-for="i in  SveDash.data.length" :key="i">
+              <ul  >
                 <li>
                   <div class="title-graphics">
                     <span>
-                      Desordenes músculo esqueléticos
+                      {{ SveDash.data[i - 1].name}}
                     </span>
                   </div>
                   <div class="types-ges-graphics">
-                    <ProgressBar v-b-popover.hover.top="'3 GES que representan un X% de los ges operativos'"  />
+                    <ProgressBar :value="SveDash.data[i - 1].operative.percent" v-b-popover.hover.top="SveDash.data[i - 1].ges_count + ' GES que representan un X% de los ges operativos'"  />
                   </div>
                 </li>
               </ul>
@@ -90,11 +91,11 @@
                 </div>
               </b-col>
               <b-col md="5">
-                <div class="doughnut-main-ges">
-                  <div class="doughnut-chart-ges py-4">
-                    <DoughnutChart :chart-data="ratingGes" :options="ChartOptions"  />
+                <div class="doughnut-main-ges" v-if="!loadingOn">
+                  <div class="doughnut-chart-ges py-4" >
+                    <DoughnutChart :chart-data="this.ratingGes" :options="this.ChartOptions"  />
                     <div class="percentage-chart-ges">
-                          20
+                         {{this.TotalratingGes}} 
                         <span>
                           Total
                         </span>
@@ -108,8 +109,7 @@
                           Operativos
                         </div>
                         <div class="text-graphic">
-                          16 personas que representan
-                          un X% de la planta
+                          {{SveDash_cl.data.ges.operative.message}} 
                         </div>
                       </li>
                       <li>
@@ -118,8 +118,7 @@
                           Administrativos
                         </div>
                         <div class="text-graphic">
-                          4 personas que representan
-                          un X% de la planta
+                          {{SveDash_cl.data.ges.administrative.message}} 
                         </div>
                       </li>
                     </ul>
@@ -213,6 +212,7 @@
   import BarChart from "@/components/charts/BarChart";
   import Pagination from "laravel-vue-pagination";
   import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+  import OverlayGeneral from "@/components/core/overlay/overlay-general.vue";
 
   export default {
     name: 'Management',
@@ -223,6 +223,7 @@
       HeadingUser,
       Pagination,
       OverlayButton,
+      OverlayGeneral,
       HeaderV2: () => import('@/components/common/header/HeaderV2.vue'),
       ProgressBar: () => import('@/components/progress/ProgressBar'),
     },
@@ -236,8 +237,10 @@
         activeBtn:"opt",
         isDisabledA:false,
         isDisabledO:true,
+        TotalratingGes:0,
 
       },
+      dataSvePercent:[],
       typeGes: "",
         items: [
           { age: 40, first_name: 'Dickerson', last_name: 'Macdonald' },
@@ -254,7 +257,7 @@
           datasets: [
             {
               backgroundColor: ['#FF9900', '#5D5FEF'],
-              data: [20, 80]
+              data: [0, 100]
             }
           ],
         },
@@ -329,12 +332,17 @@
       "message",      
       "tableGES",     
       "ges",      
+      "sveList"
     ]),
     ...mapState("modSVEMnet", [
-      "loading",   
+      "loadingOn",   
       "error",
       "message",      
       "SveDash",  
+      "SveDash_id",  
+      "SveDash_cl",  
+      "SveDash_percent",
+      "SveDash_char",
     ]),
     },
     beforeMount() {
@@ -345,11 +353,15 @@
     let data = {
       type: this.typeGes,
     };
+    this.actGetSveDash();
+    this.actGetSveGesClDash();
     this.loadRows(data);
+      
+
   },
     methods: {
     ...mapActions("modSVE", ["actGetGESTable", ]),
-    ...mapActions("modSVEMnet", ["actGetSveDash", ]),
+    ...mapActions("modSVEMnet", ["actGetSveDash","actGetSveGesDash","actGetSveGesClDash","actGetSvePercDash","actGetSveDash_Char"  ]),
     loadRowsPag(page = 1) {
       let data = {
         type: this.typeGes,
@@ -376,7 +388,29 @@
       this.loadRows(data);
     },
     async loadRows(data) {
-      this.actGetSveDash();
+      
+      this.ratingGes.datasets.data=[this.SveDash_cl.data.ges.administrative.count,this.SveDash_cl.data.ges.operative.count]
+    this.TotalratingGes=this.SveDash_cl.data.ges.administrative.count + this.SveDash_cl.data.ges.operative.count;
+   
+     // await this.actGetSveDash();
+     // this.dataSvePercent=this.SveDash;
+     
+      // this.actGetSveDash_Char();
+      // let data2 ={
+      //   ges_id:24544,
+      //   code_type_ges:'operative'
+      // }
+      // this.actGetSvePercDash(data2);
+      //
+      
+      //await this.actGetSveGesClDash();
+      // this.ratingGes.datasets.data=[];
+      // this.ratingGes.datasets.data=[this.SveDash_cl.data.ges.administrative.count,this.SveDash_cl.data.ges.operative.count]
+      // console.log(this.SveDash_cl.data.ges.administrative.message);
+      // console.log(this.SveDash_cl.data.ges.administrative.count,'count adm');
+      // console.log(this.ratingGes,'rat');
+      // let id = 24544;
+      // this.actGetSveGesDash(id);
       this.actGetGESTable(data).then(() => {
         this.dataTable.fields = [
           {

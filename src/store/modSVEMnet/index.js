@@ -3,17 +3,19 @@ import ApiPermisos from '../../services/apiPermisos'
 export default {    
     namespaced: true,
     state: {
-        loading: false,
+        loadingOn: false,
         error:{},
         message:{},
         SveDash:{},
         SveDash_id:{},
         SveDash_cl:{},
+        SveDash_percent:{},
+        SveDash_char:{},
     },
 getters: {},
 mutations: {
-    setLoading: (state, loading) => {
-        state.loading = loading;
+    setLoading: (state, loadingOn) => {
+        state.loadingOn = loadingOn;
     },
     setError:(state, error) => {
         state.error.message = error  
@@ -22,8 +24,8 @@ mutations: {
         state.error = {}
         state.message = message  
     },
-    setSveDash: (state, sveDash) => {
-        state.sveDash = sveDash  
+    setSveDash: (state, SveDash) => {
+        state.SveDash = SveDash  
     },
     SetSveDash_id:(state, SveDash_id) => {
         state.SveDash_id = SveDash_id  
@@ -31,12 +33,37 @@ mutations: {
     SetSveDash_cl:(state, SveDash_cl) => {
         state.SveDash_cl = SveDash_cl   
     },
+    SetSveDash_pr:(state, SveDash_percent) => {
+        state.SveDash_percent = SveDash_percent   
+    },
+    SetSveDash_Char:(state, SveDash_char) => {
+        state.SveDash_char = SveDash_char   
+    },
 
 },
 actions: {   
 
     //Trae los Sve para el Dashboard 
 
+actGetSveDash_Char: async ({
+  commit
+}) => {
+  try {
+    commit('setLoading', true);
+    let response = await ApiPermisos.getSveDash_Char();
+    commit('setLoading', false);
+    if (response.error) {
+        commit('setError', response.error.trace.message[0]);
+        return response.error;
+    }
+    else{
+      commit('SetSveDash_Char', response);
+    }
+  } catch (error) {
+    let error2 = error.response
+    commit('setError', error2.data.message);
+  }
+  },
 actGetSveDash: async ({
   commit
 }) => {
@@ -56,5 +83,71 @@ actGetSveDash: async ({
     commit('setError', error2.data.message);
   }
   },
-    },
+
+actGetSveGesDash: async ({
+  commit,
+},id) => {
+  try {
+    commit('setLoading', true);
+    let response = await ApiPermisos.getSveGesDash(id);
+    commit('setLoading', false);
+    if (response.error) {
+        commit('setError', response.error.trace.message[0]);
+        return response.error;
+    }
+    else{
+      commit('SetSveDash_id', response);
+    }
+  } catch (error) {
+    let error2 = error.response
+    commit('setError', error2.data.message);
+    }
+  },
+
+
+actGetSvePercDash: async ({
+  commit,
+},data) => {
+  try {
+    commit('setLoading', true);
+    let response = await ApiPermisos.getSvePercDash(data);
+    commit('setLoading', false);
+    if (response.error) {
+        commit('setError', response.error.trace.message[0]);
+        return response.error;
+    }
+    else{
+      commit('SetSveDash_pr', response);
+    }
+  } catch (error) {
+    let error2 = error.response
+    commit('setError', error2.data.message);
+  }
+  },
+  
+actGetSveGesClDash: async ({
+  commit,
+},) => {
+  try {
+    commit('setLoading', true);
+    let response = await ApiPermisos.getSveGesClDash();
+    commit('setLoading', false);
+    if (response.error) {
+        commit('setError', response.error.trace.message[0]);
+        return response.error;
+    }
+    else{
+      commit('SetSveDash_cl', response);
+    }
+  } catch (error) {
+    let error2 = error.response
+    commit('setError', error2.data.message);
+  }
+  },
+
+
+},
+
+
+
 }

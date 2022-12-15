@@ -1,22 +1,27 @@
 <template>
     <div>
       <b-progress :max="max">
-        <b-progress-bar :value="value"></b-progress-bar>
+        <b-progress-bar :value=value></b-progress-bar>
       </b-progress>
     </div>
   </template>
   
   <script>
-  
   export default {
     name: 'ProgressBar',
     data() {
       return {
-        value: 55,
+        
         max: 100
       }
     },
-  }
+    props:{
+      value:{
+      default: 0,
+      type: Number
+    }
+  },
+}
   </script>
   
   
