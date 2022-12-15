@@ -389,7 +389,7 @@
     async LoadInit(){
     this.actGetSveDash();
     this.actGetSveGesClDash();
-    this.ratingGes.datasets.data=[this.SveDash_cl.data.ges.administrative.count,this.SveDash_cl.data.ges.operative.count]
+    //this.ratingGes.datasets.data=[this.SveDash_cl.data.ges.administrative.count,this.SveDash_cl.data.ges.operative.count]
     this.TotalratingGes=this.SveDash_cl.data.ges.administrative.count + this.SveDash_cl.data.ges.operative.count;
    
     },
