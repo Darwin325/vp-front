@@ -353,8 +353,7 @@
     let data = {
       type: this.typeGes,
     };
-    this.actGetSveDash();
-    this.actGetSveGesClDash();
+   this.LoadInit();
     this.loadRows(data);
       
 
@@ -387,10 +386,14 @@
       };
       this.loadRows(data);
     },
-    async loadRows(data) {
-      
-      this.ratingGes.datasets.data=[this.SveDash_cl.data.ges.administrative.count,this.SveDash_cl.data.ges.operative.count]
+    async LoadInit(){
+    this.actGetSveDash();
+    this.actGetSveGesClDash();
+    this.ratingGes.datasets.data=[this.SveDash_cl.data.ges.administrative.count,this.SveDash_cl.data.ges.operative.count]
     this.TotalratingGes=this.SveDash_cl.data.ges.administrative.count + this.SveDash_cl.data.ges.operative.count;
+   
+    },
+    async loadRows(data) {
    
      // await this.actGetSveDash();
      // this.dataSvePercent=this.SveDash;
