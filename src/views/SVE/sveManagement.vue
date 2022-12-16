@@ -66,23 +66,30 @@
               Selecciona un SVE en la lista de la izquierda
               para ver sus áreas relacionadas                    
             </div>
-            <div class="d-flex" v-else style="flex-wrap: wrap; margin-left: auto; margin-right: auto;">
-              <b-table :items="this.dataTableAdm.rows" :fields="this.dataTableAdm.fields" :busy="loadingarea" select-mode="single" selectable
-              hover class="col-12 mt-2 table-views text-center">
-              <template #table-busy>
-              <div class="text-center my-2 mb-3">
-              <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
+            <div  v-else class="col-12">
+
+              <div class="row">
+                <div class="col-6">
+                  <b-table :items="this.dataTableAdm.rows" :fields="this.dataTableAdm.fields" :busy="loadingarea" select-mode="single" selectable
+                           hover class="col-12 mt-2 table-views text-center">
+                    <template #table-busy>
+                      <div class="text-center my-2 mb-3">
+                        <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
+                      </div>
+                    </template>
+                  </b-table>
+                </div>
+                <div class="col-6">
+                  <b-table :items="dataTableOper.rows" :fields="dataTableOper.fields" :busy="loadingarea" select-mode="single" selectable
+                           hover class="col-12 mt-2 table-views text-center">
+                    <template #table-busy>
+                      <div class="text-center my-2 mb-3">
+                        <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
+                      </div>
+                    </template>
+                  </b-table>
+                </div>
               </div>
-              </template>
-              </b-table>
-              <b-table :items="dataTableOper.rows" :fields="dataTableOper.fields" :busy="loadingarea" select-mode="single" selectable
-              hover class="col-12 mt-2 table-views text-center">
-              <template #table-busy>
-              <div class="text-center my-2 mb-3">
-              <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
-              </div>
-              </template>
-              </b-table>
             </div>
             </div>
             
@@ -298,7 +305,7 @@
           datasets: [
             {
               backgroundColor: ['#FF9900', '#5D5FEF'],
-              data: [20, 80]
+              data: [0, 0]
             }
           ],
         },
@@ -318,7 +325,7 @@
           datasets: [
             {
               label: "Administrativo",
-              data:[20, 5, 15 ],
+              data:[0, 0, 0 ],
               backgroundColor: "#5D5FEF",
               borderRadius: 40,
               maxBarThickness: 30,
@@ -327,7 +334,7 @@
               label: "Operativo",
               borderRadius: 40,
               maxBarThickness: 30,
-              data: [15, 10, 5 ],
+              data: [0, 0, 0 ],
               backgroundColor: "#FF9900",
   
             },
@@ -494,7 +501,7 @@
       this.TotalratingGesOper=this.SveDash_cl.data.ges.operative.count*100/this.TotalratingGes
       this.TotalratingGesAdm=this.SveDash_cl.data.ges.administrative.count*100/this.TotalratingGes
       this.ratingGes.datasets.data=[]
-      this.ratingGes.datasets.data=[this.TotalratingGesAdm,this.TotalratingGesOper]
+      this.ratingGes.datasets[0].data=[this.TotalratingGesAdm,this.TotalratingGesOper]
       console.log(this.ratingGes.datasets.data,'rat');
       console.log(this.TotalratingGesAdm,'rat adm');
     });
