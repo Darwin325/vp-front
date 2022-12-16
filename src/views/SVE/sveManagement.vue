@@ -9,7 +9,7 @@
       <OverlayGeneral v-if="loadingOn"></OverlayGeneral>
       <div class="layout-content container-fluid mt-5">
         <b-row class="p-2 mx-auto mt-5">
-          <header-v2 :title="'Sistema de vigilancia epidemiológico'"/>
+          <header-v2 title="Sistema de vigilancia epidemiológico"/>
           <b-col cols="12">
             <b-row class="p-2 mx-auto mt-5 align-items-end">
               <b-col md="7" class="pt-4">
@@ -42,16 +42,20 @@
             </b-row>
           </b-col>
           <b-col md="7" class="pt-4"  v-if="!loadingOn">
-            <div class="main-types-ges" v-for="i in  SveDash.data.length" :key="i">
+            <div class="main-types-ges" v-for="(SVE, keySVE) in  SveDash.data" :key="keySVE">
               <ul  >
                 <li>
                   <div class="title-graphics">
                     <span>
-                      {{ SveDash.data[i - 1].name}}
+                      {{ SVE.name }}
                     </span>
                   </div>
                   <div class="types-ges-graphics">
-                    <ProgressBar :value="SveDash.data[i - 1].operative.percent" v-b-popover.hover.top="SveDash.data[i - 1].ges_count + ' GES que representan un X% de los ges operativos'"  />
+                    <ProgressBar
+                        :value-operative="SVE.operative.percent"
+                        :message-operative="SVE.operative.message"
+                        :value-administrative="SVE.administrative.percent"
+                        :message-administrative="SVE.administrative.message" />
                   </div>
                 </li>
               </ul>
@@ -517,6 +521,9 @@
     ul {
       padding: 0;
       margin: 0;
+    }
+    li{
+      margin-bottom: 10px;
     }
   }
   .title-graphics{
