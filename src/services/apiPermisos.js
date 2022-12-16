@@ -263,6 +263,9 @@ const uri = {
   getSveGesDash:'/health-tracker/ges/dashboard/sve',
   getSveGesClDash:'/health-tracker/ges/dashboard/classification',
   getSvePercDash:'/health-tracker/ges/percentage-by-sve',
+  getSveDash_Char:'/health-tracker/ges/dashboard/characterization',
+  getSveDashPandA:'/health-tracker/ges/dashboard/case-management-by-process-and-areas',
+
 
   
   ////////////////////// RIESGO POTENCIAL ////////////////////////
@@ -2262,11 +2265,14 @@ uploadPhonesEmployees: async (data) => {
     getSveGesClDash: async () => {
       return await AxiosPermisos.get(uri.getSveGesClDash, true, 'v2');
     },
-     getSveGesDash: async () => {
-      return await AxiosPermisos.get(uri.getSveGesDash, true, 'v2');
+    getSveDashPandA: async () => {
+      return await AxiosPermisos.get(uri.getSveDashPandA, true, 'v2');
+    },
+     getSveGesDash: async (id) => {
+      return await AxiosPermisos.get(uri.getSveGesDash + '/' + id, true, 'v2');
     },
     getSvePercDash: async (data) => {
-      return await AxiosPermisos.get(uri.getSvePercDash+'/' + data.ges_id +'?code_type_ges=' + data.code_type_ges, true, 'v2');
+      return await AxiosPermisos.get(uri.getSvePercDash +'/' + data.ges_id +'?code_type_ges=' + data.code_type_ges, true, 'v2');
     },
 
 
