@@ -6,48 +6,51 @@
           <HeadingUser />
         </div>
       </div>
-      <OverlayGeneral v-if="loadingOn"></OverlayGeneral>
+   
       <div class="layout-content container-fluid mt-5">
-        <b-row class="p-2 mx-auto mt-5">
+        <OverlayGeneral v-if="loadingOn"></OverlayGeneral>
+        <b-row v-else class="p-2 mx-auto mt-5">
           <header-v2 :title="'Sistema de vigilancia epidemiológico'"/>
           <b-col cols="12">
             <b-row class="p-2 mx-auto mt-5 align-items-end">
-              <b-col md="7" class="pt-4">
+              <b-col md="6" class="pt-4">
                 <b-row>
                   <b-col md="4">
-                    <div class="title-generic">
-                      Tipos de SVE
+                    <div class="title-generic ">
+                      <span class="body_bold">
+                        Tipos de SVE
+                      </span>                     
                     </div>
                   </b-col>
                   <b-col md="4">
                     <div class="subtitle-graphic">
                       <span class="blue"></span>
-                      Operativos
+                      <span class="ml-1 body_bold"> Operativos</span>
                     </div>
   
                   </b-col>
                   <b-col md="4">
                     <div class="subtitle-graphic">
-                      <span class="orange"></span>
-                      Administrativos
+                      <span class="orange "></span>
+                      <span class="ml-1 body_bold">Administrativos</span>
                     </div>
                   </b-col>
                 </b-row>
               </b-col>
-              <b-col md="5">
+              <b-col md="6">
                 <div class="title-generic">
-                  Área Ges
+                  <span class="cta">Áreas de Ges</span> 
                 </div>
               </b-col>
             </b-row>
           </b-col>
-          <b-col md="7" class="pt-4"  v-if="!loadingOn">
+          <b-col md="6" class="pt-4"  v-if="!loadingOn">
             <div class="main-types-ges" v-for="i in  SveDash.data.length" :key="i">
               <ul  >
                 <li>
                   <div class="title-graphics">
-                    <span>
-                      {{ SveDash.data[i - 1].name}}
+                    <span  @click="VerAreaGes(SveDash.data[i - 1].id)" style="cursor:pointer;" >
+                     {{ SveDash.data[i - 1].name}}
                     </span>
                   </div>
                   <div class="types-ges-graphics">
@@ -57,11 +60,32 @@
               </ul>
             </div>
           </b-col>
-          <b-col md="5">
+          <b-col md="6">
             <div class="box-area-ges">
+            <div v-if="!this.verarea" >
               Selecciona un SVE en la lista de la izquierda
-              para ver sus áreas relacionadas
+              para ver sus áreas relacionadas                    
             </div>
+            <div class="d-flex" v-else style="flex-wrap: wrap; margin-left: auto; margin-right: auto;">
+              <b-table :items="this.dataTableAdm.rows" :fields="this.dataTableAdm.fields" :busy="loadingarea" select-mode="single" selectable
+              hover class="col-12 mt-2 table-views text-center">
+              <template #table-busy>
+              <div class="text-center my-2 mb-3">
+              <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
+              </div>
+              </template>
+              </b-table>
+              <b-table :items="dataTableOper.rows" :fields="dataTableOper.fields" :busy="loadingarea" select-mode="single" selectable
+              hover class="col-12 mt-2 table-views text-center">
+              <template #table-busy>
+              <div class="text-center my-2 mb-3">
+              <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
+              </div>
+              </template>
+              </b-table>
+            </div>
+            </div>
+            
           </b-col>
           <b-col cols="12">
             <div class="py-4">
@@ -74,7 +98,15 @@
             </div>
             <template>
               <div>
-                <b-table striped :items="items"></b-table>
+                <!-- <b-table striped :items="items"></b-table> -->
+                <b-table :items="dataTablePandA.rows" :fields="dataTablePandA.fields" :busy="loadingOn" select-mode="single" selectable
+              hover class="col-12 mt-2 table-views text-center">
+              <template #table-busy>
+              <div class="text-center my-2 mb-3">
+              <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
+              </div>
+              </template>
+              </b-table>
               </div>
             </template>
           </b-col>
@@ -93,7 +125,7 @@
               <b-col md="5">
                 <div class="doughnut-main-ges" v-if="!loadingOn">
                   <div class="doughnut-chart-ges py-4" >
-                    <DoughnutChart :chart-data="this.ratingGes" :options="this.ChartOptions"  />
+                    <DoughnutChart :chart-data="ratingGes" :options="ChartOptions"  />
                     <div class="percentage-chart-ges">
                          {{this.TotalratingGes}} 
                         <span>
@@ -125,10 +157,10 @@
                   </div>
                 </div>
                 <div class="title-generic mb-4 mt-5">
-                  Calificación de GES
+                  Caracterización del GES
                 </div>
                 <div class="bar-main-ges">
-                    <BarChart :chart-data="barchart" :options="BarChartOptions" />
+                    <BarChart :chart-data="this.barchart" :options="BarChartOptions" />
                 </div>
               </b-col>
               <b-col md="7">
@@ -153,7 +185,7 @@
           </div>
           
         </div>
-                      <b-table :items="dataTable.rows" :fields="dataTable.fields" :busy="loading" select-mode="single" selectable
+        <b-table :items="dataTable.rows" :fields="dataTable.fields" :busy="loading" select-mode="single" selectable
           hover class="col-12 mt-2 table-views text-center">
            <template #cell(type)="row">
             <span class="status"
@@ -162,28 +194,7 @@
                 :src="require('@/assets/images/icons/' + row.item.type.icon)" width="20px" />
               {{ row.item.type.text }}
             </span>
-          </template>
-          <!-- VerRegistro -->
-          <template #cell(view)="row">
-            <span style="cursor: pointer;" class="p-1 ">
-              <img class="centerImg1 mr-1 resaltar" :src="require('@/assets/images/icons/eye-line.svg')"
-                @click="getGes_Ant(row.item.type.id)" />
-            </span>
-
-            <span style="cursor: pointer;" class="p-1 ">
-              <!-- <img class="centerImg1 mr-1 resaltar icondelete"
-                :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
-                @click.prevent="icon_Delete(row.item.type.id, row.item.name)" /> -->
-            </span>
-
-          </template>
-          <template #cell(view3)>
-            <span style="cursor: pointer;">
-              <!-- <img class="centerImg1 mr-1" :src="require('@/assets/images/icons/ht_icon_eye.svg')"
-                @click="onRowSelected(row - selected)" /> -->
-            </span>
-
-          </template>
+          </template>      
           <template #table-busy>
             <div class="text-center my-2 mb-3">
               <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
@@ -237,9 +248,38 @@
         activeBtn:"opt",
         isDisabledA:false,
         isDisabledO:true,
-        TotalratingGes:0,
-
       },
+      
+        dataTableAdm: {
+        rows: [],
+        fields: [],       
+      },
+        dataTableOper: {
+        rows: [],
+        fields: [],       
+      },
+        dataTablePandA: {
+        rows: [],
+        fields: [],       
+      },
+
+      TotalratingGes:0,
+      TotalratingGesOper:0,
+      TotalratingGesAdm:0,
+      tableRiskadministrative:[],
+      tableRiskoperative:[],
+      tableRiskadm_high:0,
+      tableRiskadm_medium:0,
+      tableRiskadm_low:0,
+      tableRiskadm_List:[],
+
+      tableRiskoper_high:0,
+      tableRiskoper_medium:0,
+      tableRiskoper_low:0,
+      tableRiskoper_List:[],
+      verarea:false,
+
+
       dataSvePercent:[],
       typeGes: "",
         items: [
@@ -252,12 +292,13 @@
           { age: 40, first_name: 'Dickerson', last_name: 'Macdonald' },
           { age: 21, first_name: 'Larsen', last_name: 'Shaw' },
         ],
+       
         ratingGes: {
           labels: ['Administrativos', 'Operativos'],
           datasets: [
             {
               backgroundColor: ['#FF9900', '#5D5FEF'],
-              data: [0, 100]
+              data: [20, 80]
             }
           ],
         },
@@ -276,14 +317,14 @@
           ],
           datasets: [
             {
-              label: "A favor",
+              label: "Administrativo",
               data:[20, 5, 15 ],
               backgroundColor: "#5D5FEF",
               borderRadius: 40,
               maxBarThickness: 30,
             },
             {
-              label: "En Contra",
+              label: "Operativo",
               borderRadius: 40,
               maxBarThickness: 30,
               data: [15, 10, 5 ],
@@ -336,6 +377,7 @@
     ]),
     ...mapState("modSVEMnet", [
       "loadingOn",   
+      "loadingarea",   
       "error",
       "message",      
       "SveDash",  
@@ -343,6 +385,7 @@
       "SveDash_cl",  
       "SveDash_percent",
       "SveDash_char",
+      "SveDashPandA",
     ]),
     },
     beforeMount() {
@@ -353,14 +396,14 @@
     let data = {
       type: this.typeGes,
     };
-   this.LoadInit();
+    this.LoadInit();
     this.loadRows(data);
       
 
   },
     methods: {
     ...mapActions("modSVE", ["actGetGESTable", ]),
-    ...mapActions("modSVEMnet", ["actGetSveDash","actGetSveGesDash","actGetSveGesClDash","actGetSvePercDash","actGetSveDash_Char"  ]),
+    ...mapActions("modSVEMnet", ["actGetSveDash","actGetSveGesDash","actGetSveGesClDash","actGetSvePercDash","actGetSveDash_Char","actSveDashPandA"  ]),
     loadRowsPag(page = 1) {
       let data = {
         type: this.typeGes,
@@ -386,13 +429,174 @@
       };
       this.loadRows(data);
     },
-    async LoadInit(){
-    this.actGetSveDash();
-    this.actGetSveGesClDash();
-    //this.ratingGes.datasets.data=[this.SveDash_cl.data.ges.administrative.count,this.SveDash_cl.data.ges.operative.count]
-    //this.TotalratingGes=this.SveDash_cl.data.ges.administrative.count + this.SveDash_cl.data.ges.operative.count;
+    VerAreaGes(id){
+      // let data2 ={
+      //   ges_id:id,
+      //   code_type_ges:'administrative'
+      // }
+      this.verarea=true;
+     console.log(id,'el id');
+      this.actGetSveGesDash(id).then(() => {
+      this.dataTableAdm.fields = [
+          {
+            key: "tipo",
+            label: "Administrativo",
+          },
+          {
+            key: "cantidad",
+            label: "Cantidad",
+          },
+         
+        ]
+        
+        this.dataTableAdm.rows = [];
+        console.log(this.SveDash_id.data,'la data');
+        this.SveDash_id.data.administrative.forEach((x) => {                 
+          this.dataTableAdm.rows.push({
+            tipo: x.core_area.name,
+            cantidad: x.count_employees,
+            
+
+          });
+        });
+        console.log(this.dataTableAdm,'areas');
+
+        this.dataTableOper.fields = [
+          {
+            key: "tipo",
+            label: "Operativo",
+          },
+          {
+            key: "cantidad",
+            label: "Cantidad",
+          },
+         
+        ]
+        
+        this.dataTableOper.rows = []
+        this.SveDash_id.data.operative.forEach((x) => {
+                 
+          this.dataTableOper.rows.push({
+            tipo: x.core_area.name,
+            cantidad: x.count_employees,
+            
+
+          });
+        });
+        console.log(this.dataTableOper,'areas');
+      })
    
     },
+    async LoadInit(){
+    this.actGetSveDash();
+    this.actGetSveGesClDash().then(() => {
+      this.TotalratingGes=this.SveDash_cl.data.ges.administrative.count + this.SveDash_cl.data.ges.operative.count
+      this.TotalratingGesOper=this.SveDash_cl.data.ges.operative.count*100/this.TotalratingGes
+      this.TotalratingGesAdm=this.SveDash_cl.data.ges.administrative.count*100/this.TotalratingGes
+      this.ratingGes.datasets.data=[]
+      this.ratingGes.datasets.data=[this.TotalratingGesAdm,this.TotalratingGesOper]
+      console.log(this.ratingGes.datasets.data,'rat');
+      console.log(this.TotalratingGesAdm,'rat adm');
+    });
+    this.barchart.datasets.data = []
+    this.actGetSveDash_Char().then(() => {
+      this.tableRiskadministrative= this.SveDash_char.data.ges.administrative;
+      this.tableRiskadm_high=this.tableRiskadministrative.high_risk.count;
+      this.tableRiskadm_medium=this.tableRiskadministrative.medium_risk.count;
+      this.tableRiskadm_low=this.tableRiskadministrative.low_risk.count;
+      this.tableRiskadm_List=[this.tableRiskadm_high,this.tableRiskadm_medium,this.tableRiskadm_low]
+      console.log(this.tableRiskadm_List,'Admin');
+      this.tableRiskoperative= this.SveDash_char.data.ges.operative;
+      this.tableRiskoper_high=this.tableRiskoperative.high_risk.count;
+      this.tableRiskoper_medium=this.tableRiskoperative.medium_risk.count;
+      this.tableRiskoper_low=this.tableRiskoperative.low_risk.count;
+      this.tableRiskoper_List=[this.tableRiskoper_high,this.tableRiskoper_medium,this.tableRiskoper_low]
+      console.log(this.tableRiskoper_List,'oper');
+      
+      console.log(this.tableRiskadministrative,'Risk adm');
+      console.log(this.tableRiskoperative,'Risk oper');
+
+      this.barchart.datasets[0].data=this.tableRiskadm_List;
+      this.barchart.datasets[1].data=this.tableRiskoper_List;
+      console.log(this.barchart);
+    });
+   
+      //this.actGetSveGesDash(id);
+      
+      // this.actGetSveDash_Char.data.ges.forEach((x) => {
+      //     this.barchart.datasets.data.push({
+      //       []
+
+      //     });
+        
+     // this.actSveDashPandA();
+     
+     this.actSveDashPandA().then(() => {
+      this.dataTablePandA.fields = [
+          // {
+          //   risk_level_worker_classification: "Nivel",
+          //   Riesgo_alto: "Alto",
+          //   Riesgo_medio: "Medio",
+          //   Riesgo_bajo: "bajo",
+          // },
+          {
+            key: "Nivel",
+            label: "Nivel",
+          },
+          {
+            key: "Alto",
+            label: "Alto",
+          },
+          {
+            key: "Medio",
+            label: "Medio",
+          },
+         
+          {
+            key: "Bajo",
+            label: "Bajo",
+          },
+         
+          {
+            key: "SinEval",
+            label: "Sin evaluación",
+          },
+          {
+            key: "total",
+            label: "Total",
+          },
+         
+        ]
+        
+        this.dataTablePandA.rows = [];
+        console.log(this.SveDashPandA.data,'la data Panda');
+        console.log(this.SveDashPandA.data['Riesgo alto'],'la data Panda ra');
+        this.dataTablePandA.rows.push({
+            Nivel: this.SveDashPandA.data.risk_level_worker_classification,
+            Alto:this.SveDashPandA.data.high_risk,
+            Medio:this.SveDashPandA.data.medium_risk,
+            Bajo:this.SveDashPandA.data.low_risk,
+            SinEval: this.SveDashPandA.data.no_evaluation,
+            Total: this.SveDashPandA.data.total,
+            
+
+          });
+
+        //  this.SveDashPandA.data.forEach((x) => {                 
+        //   this.dataTablePandA.rows.push({
+        //     Nivel: x.risk_level_worker_classification,
+        //     Alto:1,
+        //     Medio:1,
+        //     Bajo:1,
+        //     SinEval: x.no_evaluation,
+        //     Total: x.total,
+            
+
+        //   });
+        // });
+        });
+
+  },
     async loadRows(data) {
    
      // await this.actGetSveDash();
@@ -535,10 +739,16 @@
     border-radius: 8px !important;
     box-shadow: 0px 0px 4px 2px rgb(0 0 0 / 14%);
     min-height: 300px;
-    padding-top: 25%;
+    //padding-top: 25%;
+    padding-top: 20px;
     padding-left: 20px;
     padding-right: 20px;
     text-align: center;
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: auto;
+    margin-right: auto;
   }
   .title-generic{
     font-size: 18px;
