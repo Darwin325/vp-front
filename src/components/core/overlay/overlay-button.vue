@@ -1,6 +1,7 @@
 <template>
-  <div align="center">
+  <div align="center" >
     <img
+      opacity="0.6"
       class="spinner-logo img-buton-overlay mt-2"
       :class="clase"
       src="../../../assets/images/login/master_isotipo_VP.svg"

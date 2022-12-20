@@ -5,6 +5,8 @@ export default {
     state: {
         loadingOn: false,
         loadingarea:false,
+        loadingcl:false,
+        loadingcar:false,
         error:{},
         message:{},
         SveDash:{},
@@ -21,6 +23,12 @@ mutations: {
     },
     setLoadingarea: (state, loadingarea) => {
         state.loadingarea = loadingarea;
+    },
+    setLoadingcl: (state, loadingcl) => {
+        state.loadingcl = loadingcl;
+    },
+    setLoadingcar: (state, loadingcar) => {
+        state.loadingcar = loadingcar;
     },
     setError:(state, error) => {
         state.error.message = error  
@@ -57,9 +65,9 @@ actGetSveDash_Char: async ({
   commit
 }) => {
   try {
-    commit('setLoading', true);
+    commit('setLoadingcar', true);
     let response = await ApiPermisos.getSveDash_Char();
-    commit('setLoading', false);
+    commit('setLoadingcar', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
         return response.error;
@@ -157,9 +165,9 @@ actGetSveGesClDash: async ({
   commit,
 },) => {
   try {
-    commit('setLoading', true);
+    commit('setLoadingcl', true);
     let response = await ApiPermisos.getSveGesClDash();
-    commit('setLoading', false);
+    commit('setLoadingcl', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
         return response.error;
