@@ -1,4 +1,5 @@
 import ApiPermisos from './../../services/apiPermisos'
+import {searchEmployeeByLocation} from '../../../src/services/health-tracker/ges/service'
 
 export default {
     namespaced: true,
@@ -137,7 +138,7 @@ export default {
         commit
       },data) => {
         try {
-          let response = await ApiPermisos.getEmployeesBySearch(data);
+          let response = await searchEmployeeByLocation(data);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
