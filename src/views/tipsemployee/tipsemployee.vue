@@ -1,8 +1,12 @@
 <template>
   <div id="page-alldemands" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid div1">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid div1 mt-5">
       <div class="row mt-5 mt-md-5">
         <div class="col-12 col-md-12">
           <div class="row">
@@ -13,7 +17,7 @@
                     <label class="info-title1">
                       Aquí puedes consultar el estado de tus propinas del día de
                       hoy o de días anteriores.</label>
-                      <!--h1> A {{this.activeBtn}} </h1-->
+                    <!--h1> A {{this.activeBtn}} </h1-->
                   </b-col>
                   <b-col md="1"></b-col>
                 </b-row>
@@ -28,13 +32,9 @@
                 <b-container class="max-content">
                   <b-row>
                     <b-col class="fluid p-0 shadow" style="border-radius: 8px">
-                      <vc-calendar
-                      @dayclick="viewDay"
-                        is-expanded
-                        :max-date="new Date()"
-                        :attributes="attributes"
-                        show-caps
-                    /></b-col>                
+                      <vc-calendar @dayclick="viewDay" is-expanded :max-date="new Date()" :attributes="attributes"
+                        show-caps />
+                    </b-col>
                     <b-col md="3"></b-col>
                   </b-row>
                 </b-container>
@@ -42,50 +42,31 @@
               <div class="col-11">
                 <b-container class="max-content">
                   <b-row class="mb-3 p-0">
-                    <b-col class="ml-auto p-0"
-                      ><label class="info-title1"
-                        >Avance de propinas</label
-                      ></b-col
-                    >
+                    <b-col class="ml-auto p-0"><label class="info-title1">Avance de propinas</label></b-col>
                   </b-row>
                   <b-row class="mb-4 p-0">
                     <b-col class="mb-0 p-0">
-<div class="content-toggle">
-                <div class="toggle-search">
+                      <div class="content-toggle">
+                        <div class="toggle-search">
 
-          <button
-                        type="button"
-                        name="btnSemAct"
-                        class="btn_optionlogin"
-                        @click="activeBtnSA"
-                        :class="{ bn_active: activeBtn === 'Semana actual' }"
-                      >
+                          <button type="button" name="btnSemAct" class="btn_optionlogin" @click="activeBtnSA"
+                            :class="{ bn_active: activeBtn === 'Semana actual' }">
 
-                      <span class="cta ml-0" > Semana selec.</span>  
-                     
-               </button>         
-  
-                      <button
-                        type="button"
-                        name="btnmesactual"
-                        class="btn_optionlogin"
-                        @click="activeBtnMA" 
-                        :class="{ bn_active: activeBtn === 'Mes actual' }"
-                      >
-                        <span class="cta" >  Mes de {{this.mes_abr}}</span>  
-                      </button>
-  
-                      <button
-                        type="button"
-                        name="btnyearactual"
-                        class="btn_optionlogin"
-                        @click="activeBtnYA" 
-                        :class="{ bn_active: activeBtn === 'Year actual' }"
-                      >
-                        <span class="cta" >  Año {{this.year}}</span>  
-                      </button>
-        </div>
-          </div>
+                            <span class="cta ml-0"> Semana selec.</span>
+
+                          </button>
+
+                          <button type="button" name="btnmesactual" class="btn_optionlogin" @click="activeBtnMA"
+                            :class="{ bn_active: activeBtn === 'Mes actual' }">
+                            <span class="cta"> Mes de {{ this.mes_abr }}</span>
+                          </button>
+
+                          <button type="button" name="btnyearactual" class="btn_optionlogin" @click="activeBtnYA"
+                            :class="{ bn_active: activeBtn === 'Year actual' }">
+                            <span class="cta"> Año {{ this.year }}</span>
+                          </button>
+                        </div>
+                      </div>
 
                       <!--button
                         width="132px"
@@ -116,74 +97,47 @@
                       </button-->
                     </b-col>
                   </b-row>
-                  <b-row
-                    class="mb-0 p-0 info-card3"
-                    v-if="activeBtn == 'Semana actual' && !loading"
-                  >
-                  
-                    <b-col class="ml-0 p-3">
-                      <b-row
-                        class="mb-1 p-1"
-                        v-for="i in  setdatas.length"
-                        :key="i"
-                      >
-                        <b-col class="md-6 ml-3 p-0"
-                          ><label class="info_ava_pro"
-                            >  {{ setdatas[i-1].date}} 
+                  <b-row class="mb-0 p-0 info-card3" v-if="activeBtn == 'Semana actual' && !loading">
 
-                          </label></b-col
-                        >
+                    <b-col class="ml-0 p-3">
+                      <b-row class="mb-1 p-1" v-for="i in  setdatas.length" :key="i">
+                        <b-col class="md-6 ml-3 p-0"><label class="info_ava_pro"> {{ setdatas[i - 1].date }}
+
+                          </label></b-col>
                         <b-col class="md-4 ml-0 pt-2 pl-5 pr-5">
-                          <b-progress
-                            :value="setdatas[i-1].percentage"
-                            :max="max"
-                            variant="primary"
-                          ></b-progress
-                        ></b-col>
-                        <b-col class="md-2 ml-0 pr-4 text-right" 
-                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}} </label></b-col >
-                        
+                          <b-progress :value="setdatas[i - 1].percentage" :max="max" variant="primary"></b-progress>
+                        </b-col>
+                        <b-col class="md-2 ml-0 pr-4 text-right"><label class="info_ava_pro">$ {{
+                            setdatas[i - 1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })
+                        }}
+                          </label></b-col>
+
                       </b-row>
                     </b-col>
                   </b-row>
-                  
-                  <b-row
-                    class="mb-0 p-0 "
-                    v-else-if="loading"   role="status"
-                  >
-                    <b-col class=" p-0"> 
-                       <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
-                <span class="sr-only">Loading...</span>
+
+                  <b-row class="mb-0 p-0 " v-else-if="loading" role="status">
+                    <b-col class=" p-0">
+                      <img class="spinner-logo" src="../../assets/images/login/master_isotipo_VP.svg"
+                        style="margin:auto;width:20px; height:20px;" alt="logo" />
+                      <span class="sr-only">Loading...</span>
                     </b-col>
-                </b-row>
+                  </b-row>
 
 
 
-                  <b-row  
-                    class="mb-0 p-0 info-card3"
-                    v-if="activeBtn == 'Mes actual' && !loading"
-                  >
+                  <b-row class="mb-0 p-0 info-card3" v-if="activeBtn == 'Mes actual' && !loading">
                     <b-col class="ml-0 p-3">
-                      <b-row
-                        class="mb-1 p-1"
-                        v-for="i in  setdatas.length"
-                        :key="i"
-                      >
-                        <b-col class="md-6 ml-3 p-0"
-                          ><label class="info_ava_pro"
-                            >  {{ setdatas[i-1].date}} 
-                          </label></b-col
-                        >
+                      <b-row class="mb-1 p-1" v-for="i in  setdatas.length" :key="i">
+                        <b-col class="md-6 ml-3 p-0"><label class="info_ava_pro"> {{ setdatas[i - 1].date }}
+                          </label></b-col>
                         <b-col class="md-4 ml-0 pt-2 pl-5 pr-5">
-                          <b-progress
-                            :value="setdatas[i-1].percentage"
-                            :max="max"
-                            variant="success"
-                          ></b-progress
-                        ></b-col>
-                        <b-col class="md-2 ml-0 pr-4 text-right" 
-                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}} </label></b-col
-                        >
+                          <b-progress :value="setdatas[i - 1].percentage" :max="max" variant="primary"></b-progress>
+                        </b-col>
+                        <b-col class="md-2 ml-0 pr-4 text-right"><label class="info_ava_pro">$ {{
+                            setdatas[i - 1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })
+                        }}
+                          </label></b-col>
                       </b-row>
                     </b-col>
                   </b-row>
@@ -196,31 +150,18 @@
                     </b-col>
                 </b-row-->
 
-                  <b-row
-                    class="mb-0 p-0 info-card3"
-                    v-if="activeBtn == 'Year actual' && !loading"
-                  >
+                  <b-row class="mb-0 p-0 info-card3" v-if="activeBtn == 'Year actual' && !loading">
                     <b-col class="ml-1 p-3">
-                      <b-row
-                        class="mb-1 p-1"
-                        v-for="i in setdatas.length"
-                        :key="i"
-                      >
-                        <b-col class="md-6 ml-3 p-0"
-                          ><label class="info_ava_pro"
-                            >{{ setdatas[i-1].month}} 
-                          </label></b-col
-                        >
+                      <b-row class="mb-1 p-1" v-for="i in setdatas.length" :key="i">
+                        <b-col class="md-6 ml-3 p-0"><label class="info_ava_pro">{{ setdatas[i - 1].month }}
+                          </label></b-col>
                         <b-col class="md-4 ml-0 pt-2 pl-5 pr-5">
-                          <b-progress
-                            :value="setdatas[i-1].percentage"
-                            :max="max"
-                            variant="success"
-                          ></b-progress
-                        ></b-col>
-                        <b-col class="md-2 ml-0 pr-4 text-right" 
-                          ><label class="info_ava_pro">$ {{ setdatas[i-1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}} </label></b-col
-                        >
+                          <b-progress :value="setdatas[i - 1].percentage" :max="max" variant="primary"></b-progress>
+                        </b-col>
+                        <b-col class="md-2 ml-0 pr-4 text-right"><label class="info_ava_pro">$ {{
+                            setdatas[i - 1].close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })
+                        }}
+                          </label></b-col>
                       </b-row>
                     </b-col>
                   </b-row>
@@ -237,107 +178,68 @@
             </div>
 
             <div class="col-sm-7 p-3">
-              <b-container
-                fluid
-                class="text-left shadow"
-                style="border-radius: 8px"
-              >
-                <b-row
-                  class="mb-0"
-                  style="
+              <b-container fluid class="text-left shadow" style="border-radius: 8px">
+                <b-row class="mb-0" style="
                     border-top-left-radius: 8px;
                     border-top-right-radius: 8px;
-                  "
-                >
-                  <b-col md="0" class="p-3"
-                    >    <img
-                style="margin: auto"
-                src="../../assets/images/icons/icon-money.svg"
-              /> </b-col>
-                  <b-col class="p-3"
-                    ><label
-                      style="
+                  ">
+                  <b-col md="0" class="p-3"> <img style="margin: auto" src="../../assets/images/icons/icon-money.svg" />
+                  </b-col>
+                  <b-col class="p-3"><label style="
                         font-size: 16px;
                         font-weight: bold;
-                      "
-                      >Reporte de propinas de {{this.mes}}</label
-                    >
-                   
-                    </b-col
-                  >
+                      ">Reporte de propinas de {{ this.mes }}</label>
+
+                  </b-col>
                 </b-row>
 
-                <b-row
-                  class="mb-5 info-card"
-                  style="
+                <b-row class="mb-5 info-card" style="
                     border-bottom-left-radius: 8px;
                     border-bottom-right-radius: 8px;
-                  "
-                >
-                  <b-col md="9" class="ml-md-auto p-3"
-                    ><label class="info_ava_pro"
-                      >Tienes <b>{{this.days_worked}} 
-                        días</b> reportados y tu consolidado es: </label
-                    ></b-col
-                  >
+                  ">
+                  <b-col md="9" class="ml-md-auto p-3"><label class="info_ava_pro">Tienes <b>{{ this.days_worked }}
+                        días</b> reportados y tu consolidado es: </label></b-col>
                   <b-col md="3" class="ml-md-auto p-3 text-right">
-                      
+
                     <label v-if="!loading" class="Cta" style="color: #5d5fef">
-                    
-                    $ {{this.close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label>
-                    <label v-else-if="loading"  role="status" >   <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
-            </label>
-                    </b-col
-                  >
+
+                      $ {{ this.close_value.toLocaleString('de-DE', { style: 'decimal', decimal: '2' }) }}</label>
+                    <label v-else-if="loading" role="status"> <img class="spinner-logo"
+                        src="../../assets/images/login/master_isotipo_VP.svg"
+                        style="margin:auto;width:20px; height:20px;" alt="logo" />
+                    </label>
+                  </b-col>
                 </b-row>
               </b-container>
 
-              <b-container fluid class="text-left shadow-sm info-card2"
-               v-if="false">
+              <b-container fluid class="text-left shadow-sm info-card2" v-if="false">
                 <b-row class="mb-5 info-card2">
-                  <b-col md="0" class="p-3"
-                    ><img
-                      class="icon_info"
-                      src="../../assets/images/icons/info_24px_rounded.png"
-                  /></b-col>
-                  <b-col class="p-3"
-                    ><label class="info_ava_pro"
-                      ><b
-                        >Recuerda que si tu consolidado total de propinas excede
+                  <b-col md="0" class="p-3"><img class="icon_info"
+                      src="../../assets/images/icons/info_24px_rounded.png" /></b-col>
+                  <b-col class="p-3"><label class="info_ava_pro"><b>Recuerda que si tu consolidado total de propinas
+                        excede
                         el 40% de tu salario recibido a fin de mes, se te
-                        descontará 7% para el aporte de tus cesantías.</b
-                      ></label
-                    ></b-col
-                  >
+                        descontará 7% para el aporte de tus cesantías.</b></label></b-col>
                 </b-row>
               </b-container>
 
-              <b-container fluid class="dia_ausencia" v-if="Turns==false && hoy==false && !loading">
+              <b-container fluid class="dia_ausencia" v-if="Turns == false && hoy == false && !loading">
                 <b-row class="mb-7">
-                  <b-col class="mx-auto p-3" style="text-align: center"
-                    ><img
-                      class="img_dia_ausente"
-                      src="../../assets/images/tipsemployee/dia_ausente.svg"
-                  /></b-col>
+                  <b-col class="mx-auto p-3" style="text-align: center"><img class="img_dia_ausente"
+                      src="../../assets/images/tipsemployee/dia_ausente.svg" /></b-col>
                 </b-row>
                 <b-row class="mb-7">
-                  <b-col class="mx-auto p-3" style="text-align: center"
-                    ><label class="info_reporte_text"
-                      >El día seleccionado tuviste descanso o te ausentaste.
-                    </label></b-col
-                  >
+                  <b-col class="mx-auto p-3" style="text-align: center"><label class="info_reporte_text">El día
+                      seleccionado tuviste descanso o te ausentaste.
+                    </label></b-col>
                 </b-row>
               </b-container>
-              <b-container class="mb-0 p-0 " 
-                      v-else-if="loading"  role="status"></b-container>
+              <b-container class="mb-0 p-0 " v-else-if="loading" role="status"></b-container>
 
-              <b-container fluid class="dia_sin_reporte" v-if="Turns==false && hoy==true && !loading">
+              <b-container fluid class="dia_sin_reporte" v-if="Turns == false && hoy == true && !loading">
                 <b-row class="mb-7">
-                  <b-col class="mx-auto p-3" style="text-align: center"
-                    ><img
-                      class="img_dia_ausente"
-                      src="../../assets/images/tipsemployee/dia_sin_reporte.svg"
-                  /></b-col>
+                  <b-col class="mx-auto p-3" style="text-align: center"><img class="img_dia_ausente"
+                      src="../../assets/images/tipsemployee/dia_sin_reporte.svg" /></b-col>
                 </b-row>
                 <b-row class="mb-7">
                   <!--b-col class="mx-auto p-3" style="text-align: center"
@@ -346,205 +248,129 @@
                       realizado por tu Manager. Intenta revisarlo en otro
                       momento.
                     </label></b-col-->
-                  <b-col class="mx-auto p-3" style="text-align: center"
-                    ><label class="info_reporte_text"
-                      >El reporte de turno no se ha
-                      realizado por tu Manager. 
-                    </label></b-col
-                  >
+                  <b-col class="mx-auto p-3" style="text-align: center"><label class="info_reporte_text">El reporte de
+                      turno no se ha
+                      realizado por tu Manager.
+                    </label></b-col>
                 </b-row>
               </b-container>
-              <b-container class="mb-0 p-0 " 
-                      v-else-if="loading"  role="status"></b-container>
+              <b-container class="mb-0 p-0 " v-else-if="loading" role="status"></b-container>
 
-              <b-container
-                fluid
-                class="text-left shadow mb-3"
-                style="border-radius: 8px"
-                v-if="Turns==true && (this.setdataTurns.status=='1' || this.setdataTurns.status=='2') && !loading"
-              >
+              <b-container fluid class="text-left shadow mb-3" style="border-radius: 8px"
+                v-if="Turns == true && (this.setdataTurns.status == '1' || this.setdataTurns.status == '2') && !loading">
                 <b-row class="mb-2 titulo_detalle_turno">
-                  <b-col class="ml-auto p-1"
-                    ><label class="ml-3 info_reporte_text"
-                      ><b>Detalle del reporte de turno</b></label
-                    ></b-col
-                  >
+                  <b-col class="ml-auto p-1"><label class="ml-3 info_reporte_text"><b>Detalle del reporte de
+                        turno</b></label></b-col>
                 </b-row>
                 <b-container fluid class="text-center p-3">
-                  <b-row
-                    class="mb-1 p-3 shadow-sm text-center info-card"
-                    style="
+                  <b-row class="mb-1 p-3 shadow-sm text-center info-card" style="
                       background: #eef2fa;
                       border-radius: 8px;
                       display: flex;
                       align-items: center;
-                    "
-                  >
-                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_detalle"
-                        >Punto de venta
-                      </label></b-col
-                    >
-                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_detalle" style="text-align: right"
-                        >Fecha</label
-                      ></b-col
-                    >
-                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_detalle">Cargo </label></b-col
-                    >
-                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_detalle" style="text-align: right"
-                        >Puntaje</label
-                      ></b-col
-                    >
-                    <b-col md="2" class="ml-mb-auto p-auto"
-                      ><label class="info_detalle"
-                        >Propina del día</label
-                      ></b-col
-                    >
+                    ">
+                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"><label class="info_detalle">Punto de
+                        venta
+                      </label></b-col>
+                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"><label class="info_detalle"
+                        style="text-align: right">Fecha</label></b-col>
+                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"><label class="info_detalle">Cargo
+                      </label></b-col>
+                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"><label class="info_detalle"
+                        style="text-align: right">Puntaje</label></b-col>
+                    <b-col md="2" class="ml-mb-auto p-auto"><label class="info_detalle">Propina del día</label></b-col>
                   </b-row>
                   <b-row class="mb-1 p-3 text-center">
-                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro">{{this.setdataTurns.nombre_pdv}} </label></b-col
-                    >
-                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro" style="text-align: right"
-                        >{{this.setdataTurns.fecha_turno}}</label
-                      ></b-col
-                    >
-                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro">Mesero</label></b-col
-                    >
-                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro" style="text-align: right"
-                        >{{this.setdataTurns.puntaje}}</label
-                      ></b-col
-                    >
-                    <b-col md="2" class="ml-mb-auto p-auto"
-                      ><label class="info_ava_pro">${{this.setdataTurns.propina_dia_colaborador.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
-                    >
+                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"><label
+                        class="info_ava_pro">{{ this.setdataTurns.nombre_pdv }} </label></b-col>
+                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"><label class="info_ava_pro"
+                        style="text-align: right">{{ this.setdataTurns.fecha_turno }}</label></b-col>
+                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"><label
+                        class="info_ava_pro">Mesero</label></b-col>
+                    <b-col md="2" class="ml-mb-auto p-auto info_border_titulo"><label class="info_ava_pro"
+                        style="text-align: right">{{ this.setdataTurns.puntaje }}</label></b-col>
+                    <b-col md="2" class="ml-mb-auto p-auto"><label
+                        class="info_ava_pro">${{ this.setdataTurns.propina_dia_colaborador.toLocaleString('de-DE', {
+                            style: 'decimal', decimal: '2'
+                          })
+                        }}</label></b-col>
                   </b-row>
 
                   <b-row class="mb-3 info-card p-1" style="border-radius: 8px">
-                    <b-col md="10" class="ml-md-auto p-3 text-left"
-                      ><label class="info_ava_pro"
-                        >Propinas del día del Punto de venta</label
-                      ></b-col
-                    >
-                    <b-col md="2" class="ml-md-auto p-3 text-right"
-                      ><label class="Cta" style="color: #5d5fef">${{this.setdataTurns.propina_diaria_pdv.toLocaleString('de-DE', { style: 'decimal', decimal: '2' })}}</label></b-col
-                    >
+                    <b-col md="10" class="ml-md-auto p-3 text-left"><label class="info_ava_pro">Propinas del día del
+                        Punto de venta</label></b-col>
+                    <b-col md="2" class="ml-md-auto p-3 text-right"><label class="Cta"
+                        style="color: #5d5fef">${{ this.setdataTurns.propina_diaria_pdv.toLocaleString('de-DE', {
+                            style:
+                              'decimal', decimal: '2'
+                          })
+                        }}</label></b-col>
                   </b-row>
 
-          <b-row class="mb-3 info-card p-1" style="border-radius: 8px"  v-if="Turns==true &&  this.novedad==true" >
-                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo text-left"
-                      ><label class="info_detalle"
-                        >Tipo de novedad</label
-                      ></b-col
-                    >
-                    <b-col md="8" class="ml-mb-auto p-auto  text-right"
-                      ><label class="info_ava_pro">{{this.setdataTurns.tipo_novedad}}</label></b-col
-                    >
-                  
-                    
+                  <b-row class="mb-3 info-card p-1" style="border-radius: 8px"
+                    v-if="Turns == true && this.novedad == true">
+                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo text-left"><label
+                        class="info_detalle">Tipo de novedad</label></b-col>
+                    <b-col md="8" class="ml-mb-auto p-auto  text-right"><label
+                        class="info_ava_pro">{{ this.setdataTurns.tipo_novedad }}</label></b-col>
+
+
                   </b-row>
-                  
+
 
                   <b-row class="text-left info-card2">
-                    <b-col md="0" class="p-3"
-                      ><img
-                        class="info_icon"
-                        src="../../assets/images/icons/info_24px_rounded.png"
-                    /></b-col>
-                    <b-col class="p-3"
-                      ><label class="info_ava_pro"
-                        ><b
-                          >Si tienes dudas con tu reporte de turnos, ponte en
+                    <b-col md="0" class="p-3"><img class="info_icon"
+                        src="../../assets/images/icons/info_24px_rounded.png" /></b-col>
+                    <b-col class="p-3"><label class="info_ava_pro"><b>Si tienes dudas con tu reporte de turnos, ponte en
                           contacto con el Mánager encargado de tu Punto de
-                          Venta.</b
-                        ></label
-                      ></b-col
-                    >
+                          Venta.</b></label></b-col>
                   </b-row>
                 </b-container>
               </b-container>
-              
-              <b-container class="mb-0 p-0 " 
-                      v-else-if="loading"  role="status">    <img class="spinner-logo"  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"  alt="logo" />
-            </b-container>
-              <b-container
-                fluid
-                class="text-left shadow mb-3"
-                style="border-radius: 8px"
-                v-if="false"
-              >
+
+              <b-container class="mb-0 p-0 " v-else-if="loading" role="status"> <img class="spinner-logo"
+                  src="../../assets/images/login/master_isotipo_VP.svg" style="margin:auto;width:20px; height:20px;"
+                  alt="logo" />
+              </b-container>
+              <b-container fluid class="text-left shadow mb-3" style="border-radius: 8px" v-if="false">
                 <b-row class="mb-2 titulo_detalle_turno">
-                  <b-col class="ml-auto p-1"
-                    ><label
-                      class="ml-3"
-                      style="
+                  <b-col class="ml-auto p-1"><label class="ml-3" style="
                         font-family: Open Sans;
                         font-size: 16px;
                         color: #1c3a4e;
-                      "
-                      ><b>Detalle de novedad de nómina</b></label
-                    ></b-col
-                  >
+                      "><b>Detalle de novedad de nómina</b></label></b-col>
                 </b-row>
                 <b-container fluid class="text-center p-3">
-                  <b-row
-                    class="mb-1 p-3 shadow-sm text-center"
-                    style="
+                  <b-row class="mb-1 p-3 shadow-sm text-center" style="
                       background: #eef2fa;
                       border-radius: 8px;
                       display: flex;
                       align-items: center;
-                    "
-                  >
-                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_detalle"
-                        >Tipo de novedad</label
-                      ></b-col
-                    >
-                    <b-col md="3" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_detalle"
-                        >Aprobado jefe de zona</label
-                      ></b-col
-                    >
+                    ">
+                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"><label class="info_detalle">Tipo de
+                        novedad</label></b-col>
+                    <b-col md="3" class="ml-mb-auto p-auto info_border_titulo"><label class="info_detalle">Aprobado jefe
+                        de zona</label></b-col>
                     <!--b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
                       ><label class="info_detalle">Propina </label></b-col
                     -->
-                    <b-col md="3" class="ml-mb-auto p-auto"
-                      ><label class="info_detalle"
-                        >Estado de novedad</label
-                      ></b-col
-                    >
+                    <b-col md="3" class="ml-mb-auto p-auto"><label class="info_detalle">Estado de novedad</label>
+                    </b-col>
                   </b-row>
                   <b-row class="mb-1 p-3 text-center">
-                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro">{{this.setdataTurns.tipo_novedad}}</label></b-col
-                    >
-                    <b-col md="3" class="ml-mb-auto p-auto info_border_titulo"
-                      ><label class="info_ava_pro" style="text-align: right"
-                        >-</label
-                      ></b-col
-                    >
+                    <b-col md="4" class="ml-mb-auto p-auto info_border_titulo"><label
+                        class="info_ava_pro">{{ this.setdataTurns.tipo_novedad }}</label></b-col>
+                    <b-col md="3" class="ml-mb-auto p-auto info_border_titulo"><label class="info_ava_pro"
+                        style="text-align: right">-</label></b-col>
                     <!--b-col md="2" class="ml-mb-auto p-auto info_border_titulo"
                       ><label class="info_ava_pro">$--20.000</label></b-col
                     -->
-                    <b-col md="3" class="ml-mb-auto p-auto"
-                       v-if="confirmado==true" ><img
-                        style="position: static"
-                        src="../../assets/images/tipsemployee/status_report.jpg"
-                    />
-                    
+                    <b-col md="3" class="ml-mb-auto p-auto" v-if="confirmado == true"><img style="position: static"
+                        src="../../assets/images/tipsemployee/status_report.jpg" />
+
                     </b-col>
-                    <b-col md="3" class="ml-mb-auto p-auto"
-                       v-else-if="confirmado==false" ><img
-                        style="position: static"
-                        src="../../assets/images/tipsemployee/status_report_ok.jpg"
-                    /></b-col>
+                    <b-col md="3" class="ml-mb-auto p-auto" v-else-if="confirmado == false"><img style="position: static"
+                        src="../../assets/images/tipsemployee/status_report_ok.jpg" /></b-col>
                   </b-row>
                 </b-container>
               </b-container>
@@ -779,10 +605,10 @@ export default {
       money_month: {},
       days_worked: 0,
       close_value: 0,
-      Turns:false,
-      novedad:false,
-      confirmado:false,
-      hoy:true,
+      Turns: false,
+      novedad: false,
+      confirmado: false,
+      hoy: true,
       date: new Date(),
       mes_abr: "",
       mes: "",
@@ -822,34 +648,34 @@ export default {
       if (this.setdataTurns == null) {
         this.Turns = false;
         this.hoy = true;
-        this.novedad=false;
+        this.novedad = false;
       } else {
         this.Turns = true;
-        if (this.setdataTurns.bandera_novedad_turno == 2)  this.novedad=true;
-        else this.novedad=false;
-       
+        if (this.setdataTurns.bandera_novedad_turno == 2) this.novedad = true;
+        else this.novedad = false;
+
       }
-      
+
       if (
         this.setmoney_months != null &&
         this.setmoney_months.close_value !== undefined
       ) {
         this.days_worked = this.setmoney_months.days_worked;
         this.close_value = parseFloat(this.setmoney_months.close_value);
-        
+
       } else {
         this.days_worked = 0;
         this.close_value = 0;
       }
-     
+
 
       this.fecha_calendario = this.setdaysWorkedInTheMonths;
-    
+
       for (var i = 0; i < this.setdaysWorkedInTheMonths.length; i++) {
         this.fecha_calendario[i] = this.fecha_calendario[i].replace("-", "/");
-       
-        }
-     
+
+      }
+
       this.attributes = [
         {
 
@@ -865,7 +691,7 @@ export default {
   },
   mounted() {
     let fecha = new Date();
-    
+
     const meses = [
       "enero",
       "febrero",
@@ -922,7 +748,7 @@ export default {
       this.activeBtn = "Mes actual";
       this.type_report = 3;
       this.viewDay({ date: this.fecha });
-     // this.weeksdays();
+      // this.weeksdays();
 
       //  alert(this.activeBtn);
     },
@@ -938,7 +764,7 @@ export default {
       //alert(day.date);
       let Today = new Date();
       let Day = new Date(day.date);
-      
+
       this.fecha = Day.toISOString().slice(0, 10);
       //alert(this.fecha);
       let data1 = {
@@ -946,21 +772,21 @@ export default {
         type_report: this.type_report,
       };
       this.actGetTipsEmployee(data1).then(() => {
-if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy = true;
-      else this.hoy = false;
+        if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy = true;
+        else this.hoy = false;
         if (this.setdataTurns == null) {
-        this.Turns = false;
-        //this.hoy = true;
-        this.novedad=false;
-      } else {
-        this.Turns = true;
-        if (this.setdataTurns.bandera_novedad_turno == 2) {
-          this.novedad=true;
-          if(this.setdataTurns.status==2) this.confirmado == true;
-          else this.confirmado == false;
-        } 
-        else this.novedad=false;
-      }
+          this.Turns = false;
+          //this.hoy = true;
+          this.novedad = false;
+        } else {
+          this.Turns = true;
+          if (this.setdataTurns.bandera_novedad_turno == 2) {
+            this.novedad = true;
+            if (this.setdataTurns.status == 2) this.confirmado == true;
+            else this.confirmado == false;
+          }
+          else this.novedad = false;
+        }
 
         if (
           this.setmoney_months != null &&
@@ -968,7 +794,7 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
         ) {
           this.days_worked = this.setmoney_months.days_worked;
           this.close_value = parseFloat(this.setmoney_months.close_value);
-           this.setmoney_months.close_value=0;
+          this.setmoney_months.close_value = 0;
         } else {
           this.days_worked = 0;
           this.close_value = 0;
@@ -1139,119 +965,112 @@ if (Today.toISOString().slice(0, 10) == Day.toISOString().slice(0, 10)) this.hoy
 </script>
 
 <style lang="scss" scoped>
+.content-toggle {
+  /* _tab variants / horizontal */
 
 
- .content-toggle{
-      /* _tab variants / horizontal */
+  /* Auto layout */
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+
+  border: none;
+  box-sizing: border-box;
 
 
-/* Auto layout */
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-
-border:none;
-box-sizing: border-box;
+  position: static;
+  width: 376px;
+  height: 56px;
+  left: 28px;
+  top: 228px;
 
 
-position: static;
-width: 376px;
-height: 56px;
-left: 28px;
-top: 228px;
+  /* Inside auto layout */
+
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+  margin: 30px 0px;
 
 
-/* Inside auto layout */
+  .Novedades {
+    /* Auto layout */
 
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 30px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2px;
 
+    position: static;
+    width: 16px;
+    height: 16px;
+    left: 128px;
+    top: 12px;
 
-.Novedades{
-/* Auto layout */
+    /* highlight/info/medium */
 
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-padding: 2px;
+    background: #0075FF;
+    border-radius: 100px;
+    font-family: 'Ubuntu';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 11px;
+    /* identical to box height */
 
-position: static;
-width: 16px;
-height: 16px;
-left: 128px;
-top: 12px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #FFFFFF;
 
-/* highlight/info/medium */
+    /* Inside auto layout */
 
-background: #0075FF;
-border-radius: 100px;
-font-family: 'Ubuntu';
-font-style: normal;
-font-weight: 500;
-font-size: 10px;
-line-height: 11px;
-/* identical to box height */
+    flex: none;
+    order: 2;
+    flex-grow: 0;
+    margin: 0px 8px;
+  }
 
-display: flex;
-align-items: center;
-text-align: center;
-color: #FFFFFF;
+  .toggle-search {
+    /* Auto layout */
 
-/* Inside auto layout */
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 8px;
 
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 0px 8px;
-}    
-.toggle-search{
-        /* Auto layout */
+    position: static;
+    left: 0%;
+    right: 0%;
+    top: 0%;
+    bottom: 0%;
 
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 8px;
+    /* CTA/00 */
 
-position: static;
-left: 0%;
-right: 0%;
-top: 0%;
-bottom: 0%;
+    background: #ECECFF;
+    /* CTA/01 */
 
-/* CTA/00 */
+    border: 1px solid #C9CAFF;
+    box-sizing: border-box;
+    border-radius: 48px;
 
-background: #ECECFF;
-/* CTA/01 */
+    /* Inside auto layout */
 
-border: 1px solid #C9CAFF;
-box-sizing: border-box;
-border-radius: 48px;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 0px;
+  }
+}
 
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-flex-grow: 0;
-margin: 0px 0px;
-    }
-    }
 .btn-reporte {
   color: white;
   background-color: transparent;
   border: none;
   padding: 2px 3px;
 }
-.page-item.active .page-link {
-  color: #fff !important;
-  background-color: #1c6776 !important;
-  border-color: #1c6776 !important;
-}
-.page-link {
-  color: #1c6776 !important;
-}
+
 #page-alldemands {
   .data-table {
     tr {
@@ -1259,15 +1078,19 @@ margin: 0px 0px;
         &:nth-child(1) {
           min-width: 120px;
         }
+
         &:nth-child(2) {
           min-width: 170px;
         }
+
         &:nth-child(3) {
           min-width: 110px;
         }
+
         &:nth-child(4) {
           min-width: 210px;
         }
+
         &:nth-child(5) {
           min-width: 110px;
         }
@@ -1285,6 +1108,7 @@ margin: 0px 0px;
       color: #454545;
       font-family: Open Sans;
     }
+
     .cont-input {
       background: #1c3a4e;
       border-radius: 4px;
@@ -1301,10 +1125,12 @@ margin: 0px 0px;
         font-size: 12px;
         color: #bbbbbb;
         border: 0 none;
+
         &:focus {
           outline: none;
         }
       }
+
       button {
         background: transparent;
         border: 0 none;
@@ -1316,12 +1142,14 @@ margin: 0px 0px;
       }
     }
   }
+
   a:hover,
   a:focus,
   a:active {
     text-decoration: none;
     color: inherit;
   }
+
   .button1 {
     font-family: "Open Sans";
     background: #e9ecee;
@@ -1335,11 +1163,13 @@ margin: 0px 0px;
     padding-right: 5%;
     outline: none;
     border: none;
+
     &:hover {
       background: darken(#cddce6, 5);
       border: none;
     }
   }
+
   .div1 {
     border: 0px solid black;
     margin-top: 0px;
@@ -1357,21 +1187,25 @@ margin: 0px 0px;
     color: #454545;
     text-align: left !important;
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
+
   .centerImg1 {
     width: 16px;
     height: 16px;
     top: 100%;
     float: right;
   }
+
   .leftImg1 {
     width: 16px;
     height: 16px;
     vertical-align: middle;
   }
+
   /* Center the loader */
   #loader {
     position: absolute;
@@ -1394,6 +1228,7 @@ margin: 0px 0px;
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -1403,6 +1238,7 @@ margin: 0px 0px;
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -1422,6 +1258,7 @@ margin: 0px 0px;
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -1433,6 +1270,7 @@ margin: 0px 0px;
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -1443,18 +1281,22 @@ margin: 0px 0px;
     display: none;
     text-align: center;
   }
+
   .mycheck {
     vertical-align: middle;
     position: relative;
     bottom: 1px;
   }
+
   @media only screen and (max-width: 600px) {
     .td2 {
       width: 33%;
     }
+
     .bn_fecha {
       font-size: 1.2rem;
     }
+
     .max-content {
       width: max-content;
     }
@@ -1497,6 +1339,7 @@ margin: 0px 0px;
   background-color: #eef2fa;
   border-radius: 8px;
 }
+
 .info-card3 {
   background-color: #f8f8f8;
   border-radius: 8px;
@@ -1508,6 +1351,7 @@ margin: 0px 0px;
   color: #0c9e42;
   text-align: right;
 }
+
 .info-title1 {
   /* Header Tablas */
 
@@ -1518,6 +1362,7 @@ margin: 0px 0px;
   line-height: 22px;
   color: #1c3a4e;
 }
+
 .bn_fecha {
   background-color: #ffffff;
   border-radius: 100px;
@@ -1641,16 +1486,19 @@ margin: 0px 0px;
   font-size: 14px;
   color: #454545;
 }
+
 .info_icon {
   position: static;
   background: #eef2fa;
   border-radius: 20px;
 }
+
 .info_reporte_text {
   font-family: Open Sans;
   font-size: 16px;
   color: #1c3a4e;
 }
+
 .info_border_titulo {
   border-right: 1px solid #dddddd;
 }

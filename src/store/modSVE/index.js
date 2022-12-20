@@ -55,6 +55,9 @@ export default {
         setSVElist:(state,sveList) => {
           state.sveList = sveList.sve_lists
         },
+        setCaract:(state,svecaract) => {
+          state.svecaract = svecaract.caract_lists
+        },
 
         //Potencial Risk
 
@@ -152,8 +155,7 @@ export default {
             commit('setError', error2.data.message);
           }
         },
-
-        
+                
         //Traer empleados ligados a un GES
 
         actGetGESTableEmployees: async ({
@@ -202,10 +204,12 @@ export default {
 
         actDeleteEmployeeGES: async ({
           commit
-        }, id) => {
+        }, {ges_id,employee}) => {
           try {
             commit('setLoading3', true);
-            let response = await ApiPermisos.deleteEmployeeGES(id);
+            console.log(ges_id,'id a eliminar df');
+            // console.log(id.employee_id,'id a eliminar df');
+            let response = await ApiPermisos.deleteEmployeeGES({ges_id,employee});
             commit('setLoading3', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
@@ -290,10 +294,11 @@ export default {
 
         actGetHistoryGES: async ({
           commit
-        }, id) => {
+        }, { id, page }) => {
           try {
+            console.log(id,'delhistory');
             commit('setLoading', true);
-            let response = await ApiPermisos.getHistoryGES(id);
+            let response = await ApiPermisos.getHistoryGES({ id, page });
             commit('setLoading', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);

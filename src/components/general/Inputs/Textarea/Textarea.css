@@ -1,0 +1,124 @@
+/* necessary to give position: relative to parent. */
+textarea {
+  font: 15px/24px "Muli", sans-serif;
+  color: #263238;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cfd8dc;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 7px 14px;
+  transition: 0.4s;
+  background: transparent;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 28px;
+}
+
+:focus {
+  border: 1px solid #5d5fef;
+  border-radius: 8px;
+  outline: none;
+}
+
+.col-3 {
+  float: left;
+  width: 27.33%;
+  margin: 2% 2% 0;
+  position: relative;
+}
+
+textarea ~ label {
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  color: #78909c;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 28px;
+  transition: 0.3s;
+  z-index: -1;
+}
+
+textarea:not(:placeholder-shown) ~ label {
+  top: -8px;
+  left: 10px;
+  color: #78909c;
+  transition: 0.3s;
+  background: white;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  z-index: 1;
+  padding: 0 4px;
+}
+
+textarea:focus ~ label {
+  top: -8px;
+  left: 10px;
+  color: #5d5fef;
+  transition: 0.3s;
+  background: white;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  z-index: 1;
+  padding: 0 4px;
+}
+
+textarea[disabled] {
+  color: #b0bec5;
+}
+textarea[disabled] ~ label {
+  color: #cfd8dc;
+}
+
+.has-error {
+  border-color: #da1414;
+}
+.has-error ~ label {
+  color: #da1414 !important;
+}
+
+.message {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.error {
+  color: #da1414;
+}
+
+.infromation {
+  color: #004BD1;
+}
+
+
+.error::before {
+  content: url("../../../../assets/images/icons/icon-warning-hex.svg");
+  margin-right: 5px;
+  height: 16px;
+  width: 16px;
+}
+
+.infromation::before {
+  content: url("../../../../assets/images/icons/icon-information-circle.svg");
+  margin-right: 5px;
+  height: 16px;
+  width: 16px;
+}

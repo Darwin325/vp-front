@@ -304,16 +304,7 @@
       <SelectSettings />
       <!-- Boton Crear Linea de Negocio -->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <button
-          @click="create"
-          type="button"
-          class="button-primary new-responsive"
-          style="border: none"
-        >
-          <span class="cta-small m-2" style="width: 100%">
-            Agregar Línea de Negocio +
-          </span>
-        </button>
+        <AddCategory text="Agregar Línea de Negocio +" @nuevo="create"></AddCategory>
       </div>
     </div>
     <div class="row">
@@ -391,11 +382,13 @@
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
+import AddCategory from "@/components/core/button/add-category.vue";
 export default {
   name: "LineBusiness",
   components: {
     SelectSettings,
     Pagination,
+    AddCategory
   },
   data() {
     return {
@@ -814,12 +807,12 @@ export default {
     border: none;
   }
   .input-vp2,
-  button {
+  /*button {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
     border-radius: 10px;
-  }
+  }*/
   .btn-outline-success {
     border-radius: 20px;
     color: #269887;

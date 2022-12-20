@@ -1,22 +1,30 @@
 <template>
   <div id="resumeAbs" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
-      <div class="col-10 mx-auto mt-5">
-      <h1>Resumen de Ausentismos</h1>
-      <div class="d-flex align-items-center mt-3">
-          <b-form-select class="col-4" v-model="selectedGrafic" :options="optionsGrafic" @change="selectFilter()"></b-form-select>
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
+      <div class="row mt-5">
+        <div class="col-10 mx-auto mt-5">
+          <div>
+            <h1>Resumen de Ausentismos</h1>
+          </div>
+
+          <div class="d-flex align-items-center pt-4">
+            <b-form-select class="col-4" v-model="selectedGrafic" :options="optionsGrafic" @change="selectFilter()"></b-form-select>
             <v-select v-if="societyFilter && user.core_role_id == 19" class="col-5" label="name" :options="optionsSocietys" v-model="selectedSociety" @input="filterBySociety(selectedSociety.id)">
-                <template slot="no-options">
+              <template slot="no-options">
                 No se encontro ninguna sociedad
-                </template>
+              </template>
             </v-select>
             <b-button v-if="show == 'tables' || show == 'stadistics'" @click="popoverShow = !popoverShow" id="popover-reactive-1" variant="primary" ref="button" class="buttonColapse d-flex align-items-center ml-5">
-                    <div class="textButtonColapse mx-4 d-flex align-items-center justify-content-between">
-                        <p class="m-0 pr-2">Filtro</p>
-                        <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
-                    </div>
+              <div class="textButtonColapse mx-4 d-flex align-items-center justify-content-between">
+                <p class="m-0 pr-2">Filtro</p>
+                <img class="centerImg1 arrow" src="@/assets/images/icons/filter_list.svg" width="15px">
+              </div>
             </b-button>
             <b-popover
                 target="popover-reactive-1"
@@ -26,51 +34,53 @@
                 container="filterContainer"
                 class="p-3 popFilter"
                 ref="popover"
-                >
-                <template #title>
-                    <b-button @click="cleanDataFilter" class="close" aria-label="Close">
-                    <span class="d-inline-block" aria-hidden="true">&times;</span>
-                    </b-button>
-                    Filtro de Busqueda
-                </template>
+            >
+              <template #title>
+                <b-button @click="cleanDataFilter" class="close" aria-label="Close">
+                  <span class="d-inline-block" aria-hidden="true">&times;</span>
+                </b-button>
+                Filtro de Busqueda
+              </template>
 
-                    <p class="my-1 separate" style="font-size:14px">Fecha</p>
-                        <div class="d-flex flex-column mt-2">
-                        <div>
-                            <p class="my-1">Desde</p>
-                            <b-form-datepicker 
-                            :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                            v-model="filterFrom"  
-                            locale="es-CO"></b-form-datepicker>
-                            </div>
-                        <!-- Selecciona fecha final -->
-                        <div>
-                            <p class="my-1">Hasta</p>
-                            <b-form-datepicker 
-                            :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                            :min="filterFrom" 
-                            v-model="filterTo" 
-                            locale="es-CO"></b-form-datepicker>
-                        </div>
-                        </div>
-                    <b-button @click="setFilter" size="sm" class="px-3 btn-success mt-3 mx-auto">Aplicar Filtros</b-button>
-                </b-popover>
-      </div>
-      </div>
-      <div class="col-10 mx-auto mt-5 d-flex align-items-center" style="width:100%;">
-            <div class="filter-areas col-12 p-0 mb-5">
-                <div v-if="areaTree[0]">
-                    <div class="col-12 p-0 m-0">
-                        <div class=""><p>Filtros por áreas</p></div><div class=""><hr></div>
-                    </div>
-                    <div class="d-flex">
-                        <div v-for="(area,index) in areaTree" :key="index" class="col-2 p-0 ml-1">
-                            <v-select class="p-0 ml-1" label="name" :options="areaTree[index].optSelect" v-model="areaSelected[index]" @input="incrementFilter(index + 1)"></v-select>
-                    </div>
-                    </div>
+              <p class="my-1 separate" style="font-size:14px">Fecha</p>
+              <div class="d-flex flex-column mt-2">
+                <div>
+                  <p class="my-1">Desde</p>
+                  <b-form-datepicker
+                      :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                      v-model="filterFrom"
+                      locale="es-CO"></b-form-datepicker>
                 </div>
+                <!-- Selecciona fecha final -->
+                <div>
+                  <p class="my-1">Hasta</p>
+                  <b-form-datepicker
+                      :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                      :min="filterFrom"
+                      v-model="filterTo"
+                      locale="es-CO"></b-form-datepicker>
+                </div>
+              </div>
+              <b-button @click="setFilter" size="sm" class="px-3 btn-success mt-3 mx-auto">Aplicar Filtros</b-button>
+            </b-popover>
+          </div>
+        </div>
+        <div class="col-10 mx-auto mt-5 d-flex align-items-center" style="width:100%;">
+          <div class="filter-areas col-12 p-0 mb-5">
+            <div v-if="areaTree[0]">
+              <div class="col-12 p-0 m-0">
+                <div class=""><p>Filtros por áreas</p></div><div class=""><hr></div>
+              </div>
+              <div class="d-flex">
+                <div v-for="(area,index) in areaTree" :key="index" class="col-2 p-0 ml-1">
+                  <v-select class="p-0 ml-1" label="name" :options="areaTree[index].optSelect" v-model="areaSelected[index]" @input="incrementFilter(index + 1)"></v-select>
+                </div>
+              </div>
             </div>
+          </div>
+        </div>
       </div>
+
       
       <div class="mt-5" v-if="loading" id="loader"></div>
       <div v-else class="p-0 col-10 mx-auto">

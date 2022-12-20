@@ -27,8 +27,18 @@
     }
 }
 
+.margin-auto {
+    margin: auto;
+}
+
 .pointer {
     cursor: pointer;
+}
+.center-div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 .button-v2 {
@@ -57,6 +67,16 @@
         color: var(--main-primary-color);
         border-color: var(--main-outline-primary-color);
         border: 1px solid var(--main-primary-color);
+        background-color: transparent !important;
+        :hover {
+            opacity: 1
+        }
+    }
+
+    &.outline-light {
+        color: #000000;
+        border: none;
+        box-shadow: 1px 1px 1px 2px #ced0d2;
         background-color: transparent !important;
         :hover {
             opacity: 1
@@ -234,11 +254,43 @@
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
-    line-height: 28px;
     &.h2-v2 {
         font-size: 26px;
         font-weight: bold;
     }
+    &.h4-v2 {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    &.h5-v2 {
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    &.h6-v2 {
+        font-size: 12px;
+        font-weight: bold;
+    }
+}
+.h2-v2 {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.h4-v2 {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.h5-v2 {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.h6-v2 {
+    font-size: 12px;
+    font-weight: bold;
 }
 
 .col-with-border-dotted {
@@ -391,3 +443,22 @@
 }
 
 
+/**
+* Div con estilo de bottones
+*/
+.div-style-btn-v2 {
+    color: var(--main-outline-primary-color);
+    /* CTA/03 */
+    background: var(--main-primary-color);
+
+    /* Mid */
+    box-shadow: 0px 0px 9px rgba(0, 0, 0, 0.14);
+    border-radius: 8px;
+
+    &.outline {
+        color: var(--main-primary-color);
+        border-color: var(--main-outline-primary-color);
+        border: 1px solid var(--main-primary-color);
+        background-color: transparent !important;
+    }
+}

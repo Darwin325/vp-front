@@ -1,9 +1,13 @@
 <template>
   <div id="novelties" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
-      <div class="row-center">
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
+      <div class="row-center mt-5">
           <div class="col-xs-12">
 
           <div class="content-toggle">
@@ -67,7 +71,7 @@ import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
 import Tipspayrollnews from "../novelties/tipspayrollnews.vue";
 import Training from "../payRollNews/training.vue";
-import  "@/assets/css/general.css";
+//import  "@/assets/css/general.css";
 import Trainingextended from "../payRollNews/trainingextended.vue";
 import TrainingextendedForm from "../payRollNews/trainingextendedform.vue";
 //import DeleteRow from "@/components/datatables/DeleteRow.vue";

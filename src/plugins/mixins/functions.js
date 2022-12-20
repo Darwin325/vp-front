@@ -4,6 +4,7 @@ const {
 const {
     HEALTH_TRACKER
 } = require('../../common/constants/roles')
+
 module.exports = {
     computed: {
         // get current day
@@ -245,6 +246,17 @@ module.exports = {
             return array.map((palabra) => { 
                 return palabra[0].toUpperCase().concat(palabra.slice(1).toLowerCase())
             }).join(' ')
+        },
+
+        /**
+         * Mapea el texto a la cantidad necesaria
+         * @param text
+         * @param length
+         * @param initial
+         * @returns {string}
+         */
+        mapSizeText(text = 'text', length = 2, initial = 0) {
+            return text ? text.slice(initial,length) : null
         }
     }
 }

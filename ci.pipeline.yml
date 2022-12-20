@@ -119,30 +119,17 @@ stages:
                 SCExclusion: public/js/jquery.validate.js,public/js/popper.js
             - template: pipeline_templates/secure_code_scan.yml@appsectemplates
               parameters:
-                # SonarCloud
-                scanSonarCloud: true
-                sonarCloudGate: false
-                SCServiceConnection: 'SonarcloudServer'
-                # Turn Off other tools
-                scanGitleaks: false
-                scanCheckmarx: false
-                scanSnyk: false
-
-          # DevSecOps tools for integration
-          - ${{ if in(variables['Build.SourceBranch'], 'refs/heads/develop')}}:
-            - template: pipeline_templates/secure_code_scan.yml@appsectemplates
-              parameters:
                 # GitLeaks
                 scanGitleaks: true
                 ScanFolder: './$(Build.Repository.Name)'
                 FailOnSecrets: false
                 Scanmode: 'changes'
                 #Snyk Scan ERROR in pipeline
-                scanSnyk: false
+                scanSnyk: true
                 SkServiceConnection: "SnykServer"
                 SKFailOnIssues: false
                 SkOrganization: "9134a366-363d-4605-866c-42e698f2f7f1"
-                SkAdditionalArgs: "--all-projects --detection-depth=4 -d"
+                SkAdditionalArgs: "--all-projects --detection-depth=2 -d"
                 scanCheckmarx: true
                 CxServiceConnection: "CheckmarxServer"
                 CxPreset: "ASA_SDLC_Ready"

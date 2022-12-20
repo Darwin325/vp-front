@@ -25,52 +25,58 @@
             <div class="cssload-dot"></div>
           </div>
         </div>
-        <div class="container">
-          <div class="row">
-            <div class="col-md-6"></div>
-            <div class="col-md-6 text-right">
-            <button
-                class="button-secundary"
-                style="
-                  margin-left: auto;
-                  margin-bottom: 10px;
-                  position: realtive;
-                  width: 121px;
-                  height: 40px;
-                  border-radius: 100px;
-                "
-                v-b-toggle.accordion-1
-                variant="light"
-              >
-                <span class="when-opened">
-                  Filtros
-                  <img class="pl-0" src="@/assets/images/icons/filter.svg" />
-                </span>
-                <span class="when-closed">
-                  Filtros
-                  <img class="pl-0" src="@/assets/images/icons/filter.svg" />
-                </span>
-              </button>
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-12">
-              <b-collapse
-                id="accordion-1"
-                class="filtros"
-                accordion="my-accordion"
-                role="tabpanel"
-                align="left"
-              >
-                <b-card-body class=" mb-3 tab-filtros2">
-                  <div class="row" style="flex-wrap:inherit;margin-right: 0px;">
-                    <div class="col-md-4 pl-8" style="margin-left: 16px">
-                      <span class="cta ml-8" style="color: #5d5fef"
-                        >Estado de novedad</span
-                      >
-                      <div class="linea"></div>
+        <!--div class="container"-->
+        <div class="row">
 
-                      <b-form-checkbox
+          <div class="col-12 m-0 p-0">
+            <button class="button-secundary" style="margin-left: auto;
+margin-bottom: 10px;
+margin-right: 15px;
+position: realtive;
+width: 121px;
+height: 40px;
+border-radius: 100px;" v-b-toggle.accordion-1 variant="light">
+              <span class="when-opened">
+                Filtros
+                <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+              </span>
+              <span class="when-closed">
+                Filtros
+                <img class=" pl-0" src="@/assets/images/icons/filter.svg">
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <b-collapse id="accordion-1" class="filtros" accordion="my-accordion" role="tabpanel" align="left">
+              <b-card-body class=" mb-3 tab-filtros2">
+                <div class="row" style="flex-wrap:inherit;margin-right: 0px;">
+                  <div class="col-md-4 pl-8" style="margin-left: 16px">
+                    <span class="cta ml-8" style="color: #5d5fef">Estado de novedad</span>
+                    <div class="linea"></div>
+                    <div class="m-3">
+                      <input v-model="status" type="checkbox" @change="getFilterDp_status($event)" id="checkbox-1"
+                        name="checkbox-1" value="1">
+                      <label for="checkbox-1">
+                        <img class="leftImg1 mr-3" src="@/assets/images/icons/pendiente.svg">
+                      </label>
+                    </div>
+                    <div class="m-3">
+                      <input v-model="status" type="checkbox" @change="getFilterDp_status($event)" id="checkbox-2"
+                        name="checkbox-2" value="2">
+                      <label for="checkbox-2">
+                        <img class="leftImg1 mr-3" src="@/assets/images/icons/cerrado.svg">
+                      </label>
+                    </div>
+                    <div class="m-3">
+                      <input v-model="status" type="checkbox" @change="getFilterDp_status($event)" id="checkbox-3"
+                        name="checkbox-3" value="3">
+                      <label for="checkbox-3">
+                        <img class="leftImg1 mr-3" src="@/assets/images/icons/rechazado.svg">
+                      </label>
+                    </div>
+                    <!--b-form-checkbox
                         id="checkbox-1"
                         class="ml-0"
                         v-model="status"
@@ -108,240 +114,148 @@
                           class="leftImg1"
                           src="@/assets/images/icons/rechazado.svg"
                         />
-                      </b-form-checkbox>
-                    </div>
-                    <div class="col-md-4 ml-0">
-                      <span class="cta" style="color: #5d5fef"
-                        >Punto de venta</span
-                      >
-                      <div class="linea"></div>
-                      <div class="col-md-5">
-                        <div class="buscar-empleado mt-4 mb-4">
-                          <div class="input-group-prepend">
-                            <span class="icon">
-                              <svg
-                                width="18"
-                                height="18"
-                                viewBox="0 0 18 18"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  d="M8.1665 0.666656C12.3065 0.666656 15.6665 4.02666 15.6665 8.16666C15.6665 12.3067 12.3065 15.6667 8.1665 15.6667C4.0265 15.6667 0.666504 12.3067 0.666504 8.16666C0.666504 4.02666 4.0265 0.666656 8.1665 0.666656ZM8.1665 14C11.389 14 13.9998 11.3892 13.9998 8.16666C13.9998 4.94332 11.389 2.33332 8.1665 2.33332C4.94317 2.33332 2.33317 4.94332 2.33317 8.16666C2.33317 11.3892 4.94317 14 8.1665 14ZM15.2373 14.0592L17.0051 15.8263C17.3308 16.1519 17.3309 16.6798 17.0053 17.0054C16.6797 17.331 16.1517 17.331 15.8262 17.0053L14.059 15.2375L15.2373 14.0592Z"
-                                  fill="#546E7A"
-                                />
-                              </svg>
-                            </span>
-                          </div>
-                          <input
-                            type="search"
-                            placeholder="Buscar punto de venta"
-                            aria-label="Buscar punto de venta"
-                            autocomplete="off"
-                            class="form-control body_regular"
-                            v-model="pro_point_sale_id"
-                            style="border: 0px"
-                            @keypress="getFilterDp"
-                          />
+                      </b-form-checkbox-->
+                  </div>
+                  <div class="col-md-4 ml-0">
+                    <span class="cta" style="color: #5d5fef">Punto de venta</span>
+                    <div class="linea"></div>
+                    <div class="col-md-5">
+                      <div class="buscar-empleado mt-4 mb-4">
+                        <div class="input-group-prepend">
+                          <span class="icon">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                d="M8.1665 0.666656C12.3065 0.666656 15.6665 4.02666 15.6665 8.16666C15.6665 12.3067 12.3065 15.6667 8.1665 15.6667C4.0265 15.6667 0.666504 12.3067 0.666504 8.16666C0.666504 4.02666 4.0265 0.666656 8.1665 0.666656ZM8.1665 14C11.389 14 13.9998 11.3892 13.9998 8.16666C13.9998 4.94332 11.389 2.33332 8.1665 2.33332C4.94317 2.33332 2.33317 4.94332 2.33317 8.16666C2.33317 11.3892 4.94317 14 8.1665 14ZM15.2373 14.0592L17.0051 15.8263C17.3308 16.1519 17.3309 16.6798 17.0053 17.0054C16.6797 17.331 16.1517 17.331 15.8262 17.0053L14.059 15.2375L15.2373 14.0592Z"
+                                fill="#546E7A" />
+                            </svg>
+                          </span>
                         </div>
+                        <input type="search" placeholder="Buscar punto de venta" aria-label="Buscar punto de venta"
+                          autocomplete="off" class="form-control body_regular" v-model="pro_point_sale_id"
+                          style="border: 0px" @keypress="getFilterDp" />
                       </div>
                     </div>
-                    <div class="col-4">
-                      <img
+                  </div>
+                  <div class="col-4">
+                    <!--img
                         class="rightImg1"
                         src="@/assets/images/onboarding/add_information.svg"
-                      />
-                    </div>
-                    <!--div class="col-md-3">
+                      /-->
+                  </div>
+                  <!--div class="col-md-3">
                     <b-button  @click="getFilterDp" class="text-center mb-4 mt-4" size="lg" variant="success">
                       Aplicar filtro
                     </b-button>
                     <br>
                   </div-->
-                  </div>
-                </b-card-body>
-              </b-collapse>
-            </div>
+                </div>
+              </b-card-body>
+            </b-collapse>
           </div>
-          <div class="row">
-            <div class="col-md-12">
-              <div class="ml-4 mt-2 mb-1 mr-1">
-                <datatable
-                  :columns="datatable.columns"
-                  :data="novelties.data.data"
-                  :per-page="datatable.perPage"
-                  :page="datatable.page"
-                  class="table table-hover table-borderless rounded-circle"
-                >
-                  <template scope="{ row, columns }">
-                    <tr
-                      :class="[row.selected ? 'selection-table' : '']"
-                      @dblclick="selectRow(row)"
-                    >
-                      <template>
-                        <datatable-cell
-                          v-for="(column, j) in columns"
-                          :key="j"
-                          :column="column"
-                          :row="row"
-                          class="cell-border"
-                        ></datatable-cell>
-                      </template>
-                    </tr>
-                  </template>
-                </datatable>
-                <div
-                  class="
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <div class="ml-2 mt-2 mb-1 mr-0">
+              <datatable :columns="datatable.columns" :data="novelties.data.data" :per-page="datatable.perPage"
+                :page="datatable.page" class="table table-hover table-borderless ">
+                <template scope="{ row, columns }">
+                  <tr :class="[row.selected ? 'selection-table' : '']" @dblclick="selectRow(row)">
+                    <template>
+                      <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"
+                        class="cell-border"></datatable-cell>
+                    </template>
+                  </tr>
+                </template>
+              </datatable>
+              <div class="
                     col-12
                     cont-pagination
                     my-5
                     d-flex
                     justify-content-center
-                  "
-                >
-                  <Pagination
-                    :data="novelties.data"
-                    :limit="10"
-                    @pagination-change-page="getFilterDp"
-                  ></Pagination>
-                </div>
+                  ">
+                <Pagination :data="novelties.data" :limit="10" @pagination-change-page="getFilterDp"></Pagination>
               </div>
             </div>
           </div>
-          <!-- .row -->
-
-          <!-- modal -->
-          <b-modal id="modal-scoped" size="xl" centered>
-            <template>
-              <div
-                v-if="this.novedad_selected != null"
-                class="title-detail mb-4"
-              >
-                Detalle de la Novedad (
-                {{ this.novedad_selected.pro_point_sale }} -
-                {{ this.novedad_selected.fecha }})
-              </div>
-
-              <div class="ml-4 mt-4 mb-1 mr-4 table-responsive">
-                <datatable
-                  :columns="detalledatatable.columns"
-                  :data="this.detailnoveltiesDatatable"
-                  :per-page="detalledatatable.perPage"
-                  :page="detalledatatable.page"
-                  class="table table-hover table-borderless  mt-4"
-                  id="detalle"
-                >
-                  <template scope="{ row, columns }">
-                    <tr
-                      :class="[row.selected ? 'selection-table' : '']"
-                      @click="selectRowDetail(row)"
-                    >
-                      <template>
-                        <datatable-cell
-                          v-for="(column, j) in columns"
-                          :key="j"
-                          :column="column"
-                          :row="row"
-                          class=""
-                        ></datatable-cell>
-                      </template>
-                    </tr>
-                  </template>
-                </datatable>
-              </div>
-              <div class="col-md-12 mt-2">
-                <div class="text-left ml-2 mr-4 text-novedad-descripcion">
-                  <b>Acerca de esta novedad</b>
-                </div>
-                <b-form-group label-for="textarea" class="mr-4 label-textarea">
-                  <b-form-textarea
-                    id="textarea"
-                    v-model="descripcion"
-                    class="ml-4 textarea-novedad"
-                    rows="5"
-                    :disabled="novedad_selected.status != 1 ? true : false"
-                  ></b-form-textarea>
-                </b-form-group>
-              </div>
-            </template>
-
-            <template #modal-footer="{}" class="text-center">
-              <div
-                class="col-12 text-center"
-                v-if="novedad_selected.status == 1"
-              >
-                <b-overlay
-                  :show="loadingNoveltiesDetailModal"
-                  rounded
-                  opacity="0.6"
-                  spinner-variant="primary"
-                  class="d-inline-block mr-4"
-                >
-                  <b-button
-                    pill
-                    class="text-center"
-                    :disabled="loadingNoveltiesDetailModal"
-                    size="lg"
-                    variant="success"
-                    @click="confirmar()"
-                  >
-                    Confirmar novedad
-                  </b-button>
-                </b-overlay>
-
-                <b-overlay
-                  :show="loadingNoveltiesDetailModal"
-                  rounded
-                  opacity="0.6"
-                  spinner-variant="primary"
-                  class="d-inline-block ml-4"
-                >
-                  <b-button
-                    pill
-                    class="text-center"
-                    :disabled="loadingNoveltiesDetailModal"
-                    size="lg"
-                    variant="outline-danger"
-                    @click="rechazar()"
-                  >
-                    Rechazar novedad
-                  </b-button>
-                </b-overlay>
-              </div>
-              <div></div>
-            </template>
-          </b-modal>
-
-          <b-modal
-            id="modal-confirm"
-            size="ls"
-            centered
-            @hidden="resetnovedades"
-          >
-            <template>
-              <div class="col-12 text-center mb-4">
-                <h1 style="font-size: 100px; color: #0c9e42">
-                  <span class="icon icon-checkmark"></span>
-                </h1>
-                <b v-if="success.message != ''">{{ success.message }}</b>
-              </div>
-            </template>
-
-            <template #modal-footer="{}" class="text-center">
-              <div class="col-12 text-center">
-                <b-button
-                  pill
-                  class="text-center"
-                  size="lg"
-                  variant="success"
-                  @click="entendido()"
-                >
-                  Entendido
-                </b-button>
-              </div>
-            </template>
-          </b-modal>
         </div>
+        <!-- .row -->
+
+        <!-- modal -->
+        <b-modal id="modal-scoped" size="xl" centered>
+          <template>
+            <div v-if="this.novedad_selected != null" class="title-detail mb-4">
+              Detalle de la Novedad (
+              {{ this.novedad_selected.pro_point_sale }} -
+              {{ this.novedad_selected.fecha }})
+            </div>
+
+            <div class="ml-2 mt-2 mb-1 mr-0 ">
+              <datatable :columns="detalledatatable.columns" :data="this.detailnoveltiesDatatable"
+                :per-page="detalledatatable.perPage" :page="detalledatatable.page"
+                class="table table-hover table-borderless mt-4" id="detalle" style="box-shadow: none;">
+                <template scope="{ row, columns }">
+                  <tr :class="[row.selected ? 'selection-table' : '']" @click="selectRowDetail(row)">
+                    <template>
+                      <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row" class="">
+                      </datatable-cell>
+                    </template>
+                  </tr>
+                </template>
+              </datatable>
+            </div>
+            <div class="col-md-12 mt-2">
+              <div class="text-left ml-2 mr-4 text-novedad-descripcion">
+                <b>Acerca de esta novedad</b>
+              </div>
+              <b-form-group label-for="textarea" class="mr-4 label-textarea">
+                <b-form-textarea id="textarea" v-model="descripcion" class="ml-4 textarea-novedad" rows="5"
+                  :disabled="novedad_selected.status != 1 ? true : false"></b-form-textarea>
+              </b-form-group>
+            </div>
+          </template>
+
+          <template #modal-footer="{}" class="text-center">
+            <div class="col-12 text-center" v-if="novedad_selected.status == 1">
+              <b-overlay :show="loadingNoveltiesDetailModal" rounded opacity="0.6" spinner-variant="primary"
+                class="d-inline-block mr-4">
+                <button class="p-2 button-primary" :disabled="loadingNoveltiesDetailModal" @click="confirmar()">
+                  <span> Confirmar novedad </span>
+                </button>
+              </b-overlay>
+
+              <b-overlay :show="loadingNoveltiesDetailModal" rounded opacity="0.6" spinner-variant="primary"
+                class="d-inline-block ml-4">
+                <button class="button-danger" :disabled="loadingNoveltiesDetailModal" variant="outline-danger"
+                  @click="rechazar()">
+                  <span>Rechazar novedad</span>
+                </button>
+              </b-overlay>
+            </div>
+            <div></div>
+          </template>
+        </b-modal>
+
+        <b-modal id="modal-confirm" size="ls" centered @hidden="resetnovedades">
+          <template>
+            <div class="col-12 text-center mb-4">
+              <h1 style="font-size: 100px; color: #0c9e42">
+                <span class="icon icon-checkmark"></span>
+              </h1>
+              <b v-if="success.message != ''">{{ success.message }}</b>
+            </div>
+          </template>
+
+          <template #modal-footer="{}" class="text-center">
+            <div class="col-12 text-center">
+              <b-button pill class="text-center" size="lg" variant="success" @click="entendido()">
+                Entendido
+              </b-button>
+            </div>
+          </template>
+        </b-modal>
+        <!--/div-->
         <!-- .layout-content -->
       </div>
     </div>
@@ -598,10 +512,15 @@ export default {
 
     selectRowDetail(row) {
       // Seleccionar registro
-      this.toggleDetail(row).then(() => {});
+      this.toggleDetail(row).then(() => { });
     },
     getFilterDp_status(flag) {
-      this.status = flag;
+
+      // alert(this.status);
+      console.log(flag);
+
+      //this.status = flag;
+      //this.status = this.status;
       let dataNov = {
         status: this.status,
         pro_point_sale_id: this.pro_point_sale_id,
@@ -714,23 +633,28 @@ export default {
     background-size: 12%;
     width: 100%;
     height: 159px;
+
     h3 {
       font-weight: 600;
       color: #1c6776;
     }
   }
+
   .title-3 {
     font-size: 24px;
     font-weight: bold;
     color: #1c3a4e;
   }
+
   .cont-request-text {
     .cont-title {
       color: #1c3a4e;
+
       .title-1 {
         font-size: 40px;
         font-weight: bold;
       }
+
       .title-2 {
         font-weight: bold;
         font-size: 25px;
@@ -742,6 +666,7 @@ export default {
         }
       }
     }
+
     .form-request {
       /*.button1 {
         font-family: "Open Sans";
@@ -773,6 +698,7 @@ export default {
         text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
+
         &:hover {
           background: darken(#7a7c7e, 5);
         }
@@ -790,6 +716,7 @@ export default {
       }
     }
   }
+
   .p1 {
     font-family: "Open Sans";
     font-style: normal;
@@ -798,6 +725,7 @@ export default {
     line-height: 16px;
     color: #454545;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -807,6 +735,7 @@ export default {
     color: #979494;
     text-align: center !important;
   }
+
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -815,6 +744,7 @@ export default {
     line-height: 16px;
     color: #999797;
   }
+
   .center {
     display: flex;
     align-items: center;
@@ -829,12 +759,14 @@ export default {
     text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
+
     &:hover {
       background: darken(#99a6af, 5);
     }
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
 
@@ -851,6 +783,7 @@ export default {
     top: 100%;
     float: right;
   }
+
   .mycheck {
     width: 1.3em;
     height: 1.3em;
@@ -858,7 +791,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+   // -webkit-appearance: none;
   }
 
   .mycheck:checked {
@@ -905,15 +838,15 @@ export default {
     transition: 0.4s;
   }
 
-  input:checked + .slider {
+  input:checked+.slider {
     background-color: #779b49;
   }
 
-  input:focus + .slider {
+  input:focus+.slider {
     box-shadow: 0 0 1px #779b49;
   }
 
-  input:checked + .slider:before {
+  input:checked+.slider:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
@@ -949,6 +882,7 @@ export default {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -958,6 +892,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -977,6 +912,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -988,6 +924,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -1097,6 +1034,7 @@ export default {
     box-shadow: 0px 6px 24px rgb(110 116 134 / 12%);
     border-radius: 8px;
   }
+
   .card-left {
     /* Auto Layout */
     display: flex;
@@ -1264,17 +1202,7 @@ export default {
     overflow: hidden;
   }
 
-  .titulo-pagina {
-    /* Subtítulos */
-    font-family: Poppins;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 30px;
-    /* identical to box height */
-    /* Primary / 1 */
-    color: #1c3a4e;
-  }
+
 
   .card-left-titulo {
     /* Header Tablas */
@@ -1294,7 +1222,7 @@ export default {
     border-radius: 8px !important;
   }
 
-  thead > tr {
+  thead>tr {
     /*flex-direction: column;
       align-items: flex-start;*/
     padding: 0px;
@@ -1316,7 +1244,7 @@ export default {
     color: #000000;
   }
 
-  tbody > tr {
+  tbody>tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -1327,7 +1255,7 @@ export default {
     color: #454545;
   }
 
-  table > input {
+  table>input {
     border: 1px solid #aaaaaa;
     box-sizing: border-box;
     border-radius: 2px;
@@ -1340,13 +1268,13 @@ export default {
     border-radius: 8px;
   }
 
-  .custom-control-input:checked ~ .custom-control-label::before {
+  .custom-control-input:checked~.custom-control-label::before {
     color: #fff;
     border-color: #269887;
     background-color: #269887;
   }
 
-  .checkbox-blue:checked ~ .checkbox-blue::before {
+  .checkbox-blue:checked~.checkbox-blue::before {
     color: #fff;
     border-color: #269887;
     background-color: #269887;
@@ -1382,13 +1310,16 @@ export default {
     .col-auto {
       background-color: transparent;
     }
+
     ul {
       background-color: transparent;
     }
+
     .nav-item {
       background-color: transparent;
       border-bottom: 1px solid #e9ecee;
       width: 180px;
+
       a {
         color: black;
       }
@@ -1416,7 +1347,7 @@ export default {
     }
 
     .nav-pills .nav-link.active,
-    .nav-pills .show > .nav-link {
+    .nav-pills .show>.nav-link {
       color: black;
       background-color: white;
       /* Neutral / Black */
@@ -1446,7 +1377,7 @@ export default {
       align-items: center;
     }
 
-    .nav-link.active > .tab-title-content {
+    .nav-link.active>.tab-title-content {
       border-left: 4px solid #269887;
     }
 
@@ -1480,11 +1411,13 @@ export default {
     .card-header {
       background-color: none !important;
     }
+
     .card {
       background-color: none !important;
       border-color: none !important;
       border: 0px !important;
     }
+
     .card-header-novedad {
       /* Header Tablas */
       font-family: Open Sans;
@@ -1546,6 +1479,7 @@ export default {
       justify-content: center;
       vertical-align: center;
     }
+
     input {
       height: 40px;
       border: 0px;
@@ -1723,8 +1657,8 @@ export default {
   color: #1c3a4e;
 }
 
-#detalle {
-  /* table {
+/*#detalle {
+   table {
       //border-collapse: collapse;
       border-radius: 8px !important;
     }
@@ -1734,7 +1668,7 @@ export default {
         align-items: flex-start;
         padding: 0px;
         /* Alert / Info Bg */
-  /*  background: #EEF2FA;
+/*  background: #EEF2FA;
         flex: none;
         order: 0;
         align-self: stretch;
@@ -1742,24 +1676,24 @@ export default {
         margin: 0px 0px;
 
         /* Body Tablas - Párrafo mediano */
-  /*    font-family: Open Sans;
+/*    font-family: Open Sans;
         font-style: normal;
         font-weight: normal;
         font-size: 12px;
         line-height: 19px;
         /* Neutral / Black */
-  /*    color: #000000;
+/*    color: #000000;
     }
 
     tbody > tr{
       /* Body Tablas - Párrafo mediano */
-  /*  font-family: Open Sans;
+/*  font-family: Open Sans;
       font-style: normal;
       font-weight: normal;
       font-size: 14px;
       line-height: 19px;
       /* Neutral / Gray 1 */
-  /*     color: #454545;
+/*     color: #454545;
     }
 
     table > input {
@@ -1771,10 +1705,10 @@ export default {
 
     .selection-table{
       /* Neutral / Gray blue light */
-  /*     background: #F5F5F5;
+/*     background: #F5F5F5;
       border-radius: 8px;
-    }*/
-}
+    }
+}*/
 
 .icon-circle-check {
   color: #779b49;
@@ -1792,43 +1726,48 @@ export default {
   width: 1002px;
 }
 
+
 .filtros {
+
   display: flex;
-  width: 1002px;
+  width: 100%;
   height: 216px;
-  margin-left: 15px;
+
   margin-bottom: 24px;
 
   flex-direction: column;
 
   /* content/00 */
 
-  background: #ffffff;
+  background: #FFFFFF;
   /* Bottom */
+  //background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
+  background-image: url("../../assets/images/onboarding/add_information.svg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: 20%;
 
   box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
   border-radius: 12px;
 }
+
 .linea {
   padding: 15px 5px;
   margin-top: 10px;
   border-top: 1px solid #cfd8dc;
-  -o-border-image: linear-gradient(
-    to right,
-    rgba(66, 87, 119, 0) 5%,
-    #cfd8dc 5%,
-    #cfd8dc 95%,
-    rgba(66, 87, 119, 0) 95%
-  );
-  border-image: linear-gradient(
-    to right,
-    rgba(66, 87, 119, 0) 5%,
-    #cfd8dc 5%,
-    #cfd8dc 95%,
-    rgba(66, 87, 119, 0) 95%
-  );
+  -o-border-image: linear-gradient(to right,
+      rgba(66, 87, 119, 0) 5%,
+      #cfd8dc 5%,
+      #cfd8dc 95%,
+      rgba(66, 87, 119, 0) 95%);
+  border-image: linear-gradient(to right,
+      rgba(66, 87, 119, 0) 5%,
+      #cfd8dc 5%,
+      #cfd8dc 95%,
+      rgba(66, 87, 119, 0) 95%);
   border-image-slice: 1;
 }
+
 .data_picker {
   display: flex;
   flex-direction: row;
@@ -1852,6 +1791,7 @@ export default {
   margin-bottom: 16px !important;
   margin-top: 16px !important;
   float: right;
+
   button {
     position: absolute;
     right: inherit;
@@ -1880,9 +1820,11 @@ export default {
     align-items: center;
     justify-content: center;
   }
+
   .input-group {
     width: 50px !important;
   }
+
   .icon-search1 {
     color: #dadada;
   }
@@ -1893,6 +1835,7 @@ export default {
     justify-content: center;
     vertical-align: center;
   }
+
   input {
     height: 40px;
     border: 0px;
@@ -1910,81 +1853,161 @@ export default {
   }
 }
 
-.input-checkbox + label:before {
+.input-checkbox+label:before {
   content: "";
   display: inline-block;
 }
-  .buscar-empleado {
-    /* Auto layout */
 
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding: 8px 12px;
+.buscar-empleado {
+  /* Auto layout */
 
-    position: static;
-    width: 428px;
-    height: 44px;
-    left: calc(50% - 428px / 2);
-    top: calc(50% - 44px / 2);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 12px;
 
-    background: #ffffff;
-    /* content/03 */
+  position: static;
+  width: 428px;
+  height: 44px;
+  left: calc(50% - 428px / 2);
+  top: calc(50% - 44px / 2);
 
-    border: 1px solid #b0bec5;
-    border-radius: 8px;
+  background: #ffffff;
+  /* content/03 */
 
-    /* Inside auto layout */
+  border: 1px solid #b0bec5;
+  border-radius: 8px;
 
-    flex: none;
-    order: 0;
-    flex-grow: 1;
-    margin: 0px 0px;
-  }
-  .buscar-empleado .form-control {
-    border: 0px !important;
-    font-family: Ubuntu !important;
-    font-style: normal !important;
-    font-weight: normal !important;
-    font-size: 16px !important;
-    line-height: 28px !important;
-    width: 428px;
-  }
-  .leftImg1 {
-    //width: 16px;
-    //height: 16px;
-    vertical-align: middle;
-    // margin-top: 24px;
-    margin-left: 50px !important;
-  }
-  .rightImg1 {
-    position: relative;
-    right: -130px;
-    top: -8px;
-    border-radius: 16px;
-    height: 216px;
-  }
-  .card {
-    background-color: none !important;
-    border-color: none !important;
-    border: 0px !important;
-  
-  
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+  margin: 0px 0px;
+}
+
+.buscar-empleado .form-control {
+  border: 0px !important;
+  font-family: Ubuntu !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-size: 16px !important;
+  line-height: 28px !important;
+  width: 428px;
+}
+
+.leftImg1 {
+  //width: 16px;
+  //height: 16px;
+  vertical-align: middle;
+  // margin-top: 24px;
+  margin-left: 10px !important;
+}
+
+.rightImg1 {
+  position: relative;
+  right: -130px;
+  top: -8px;
+  border-radius: 16px;
+  height: 216px;
+}
+
+.card {
+  background-color: none !important;
+  border-color: none !important;
+  border: 0px !important;
+
+
+}
+
+input[type="checkbox"] {
+  display: none;
+
+
+}
+
+input[type="checkbox"]+label {
+
+  margin-left: 25px;
+
+}
+
+input[ type=checkbox]+label:before {
+  content: "";
+  display: inline-block;
+
+
+  width: 20px;
+  height: 20px;
+
+
+  border: 1px solid #7A7CFF;
+  box-sizing: border-box;
+  border-radius: 2px;
+  text-align: center;
+  vertical-align: text-top;
+  line-height: 15px;
+  margin: 3px 12px -3px 1px;
+  padding: 0px;
+  position: realtive;
+  left: 28px;
+
+}
+
+
+input[ type=checkbox]:checked+label:before {
+  content: "\02713";
+  //font-size:10px;
+  background: #5D5FEF;
+  border-radius: 2px;
+  color: #fff;
+
+}
+
+input[ type=checkbox]:focus+label:before {
+  box-shadow: 0px 0px 3px 1px #ccc;
+}
+
+input[ type=checkbox]:hover+label:before {
+  box-shadow: 0px 0px 4px #5D5FEF;
+}
+
+/* clears the 'X' from Internet Explorer */
+input[type=search]::-ms-clear {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+input[type=search]::-ms-reveal {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* clears the 'X' from Chrome */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
 }
 </style>
 <style>
 .custom-control-label {
-    /* position: relative; */
-    margin-bottom: 0;
-    vertical-align: top;
-    left: 0px !important;
+  /* position: relative; */
+  margin-bottom: 0;
+  vertical-align: top;
+  left: 0px !important;
 }
-  .leftImg1 {
-  
-    vertical-align: middle;
-    margin-left: 50px !important;
-  }
-  #checkbox-3:checked ~ .custom-control-label::before {
-		content: "\02713" !important ; 
-		}
+
+.leftImg1 {
+
+  vertical-align: middle;
+  margin-left: 10px !important;
+}
+
+#checkbox-3:checked~.custom-control-label::before {
+  content: "\02713" !important;
+}
 </style>

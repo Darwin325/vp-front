@@ -94,8 +94,8 @@ export default {
             type: novedad.type,
             description: data.description,
             core_employee_id: novedad.core_employees_id
-              ? novedad.core_employees_id
-              : novedad.core_employee_id,
+                ? novedad.core_employees_id
+                : novedad.core_employee_id,
             position_id: novedad.position_id,
             position_replacement_id: novedad.nuevoCargoId,
             status: novedad.status == undefined ? 1 : novedad.status,
@@ -106,8 +106,8 @@ export default {
             type: novedad.type,
             description: data.description,
             core_employee_id: novedad.core_employees_id
-              ? novedad.core_employees_id
-              : novedad.core_employee_id,
+                ? novedad.core_employees_id
+                : novedad.core_employee_id,
             position_id: novedad.position_id,
             position_replacement_id: novedad.nuevoCargoId,
             date: date,
@@ -125,14 +125,14 @@ export default {
       if (state.filterTipshift.query.length > 0) {
         return tipshift.filter(function(item) {
           let nombre = item.nombre
-            .toLowerCase()
-            .includes(state.filterTipshift.query.toLowerCase());
+              .toLowerCase()
+              .includes(state.filterTipshift.query.toLowerCase());
           let cargo = item.cargo
-            .toLowerCase()
-            .includes(state.filterTipshift.query.toLowerCase());
+              .toLowerCase()
+              .includes(state.filterTipshift.query.toLowerCase());
           let cc = item.cc
-            .toLowerCase()
-            .includes(state.filterTipshift.query.toLowerCase());
+              .toLowerCase()
+              .includes(state.filterTipshift.query.toLowerCase());
           if (nombre || cargo || cc) {
             return true;
           }
@@ -170,7 +170,8 @@ export default {
 
     setCharge: (state, data) => {
       state.novedades = state.novedades.map(function(novedad) {
-        if (novedad.id != data.charge.id) {
+
+        if (novedad.cc == data.novedad.cc) {
           novedad.nuevoCargoId = data.charge.id;
           novedad.nuevoCargoName = data.charge.name;
         }
@@ -362,7 +363,7 @@ export default {
         }
         if (response.error) {
           commit("setLoading", false);
-          return response.error;
+          return response;
         } else {
           commit("setLastDateTipshiftReport", response.lastDate);
           // data
@@ -373,7 +374,7 @@ export default {
           for (let i = 0; i < datosDefault.length; i++) {
             // formatear cadenas
             let nombre = datosDefault[i].core_employee.name,
-              cargo = datosDefault[i].core_employee.position.name;
+                cargo = datosDefault[i].core_employee.position.name;
 
             nombre = nombre.toString();
             cargo = cargo.toString();
@@ -389,9 +390,9 @@ export default {
             let colSelected = null;
             if (data.editar) {
               colaboradorSelected = datos.colaboradores.find(
-                (colaborador) =>
-                  colaborador.core_employee_id ==
-                  datosDefault[i].core_employees_id
+                  (colaborador) =>
+                      colaborador.core_employee_id ==
+                      datosDefault[i].core_employees_id
               );
               colSelected = colaboradorSelected;
               colaboradorSelected = colaboradorSelected != null ? true : false;
@@ -402,40 +403,40 @@ export default {
               nombre: nombre,
               cc: datosDefault[i].core_employee.cc,
               core_role_id:
-                datosDefault[i].core_employee.core_role.id == null
-                  ? null
-                  : datosDefault[i].core_employee.core_role.id,
+                  datosDefault[i].core_employee.core_role.id == null
+                      ? null
+                      : datosDefault[i].core_employee.core_role.id,
               cargo_id:
-                datosDefault[i].core_employee.position == null
-                  ? null
-                  : datosDefault[i].core_employee.position.id,
+                  datosDefault[i].core_employee.position == null
+                      ? null
+                      : datosDefault[i].core_employee.position.id,
               cargo:
-                datosDefault[i].core_employee.position == null
-                  ? "No se encontró el cargo"
-                  : cargo,
+                  datosDefault[i].core_employee.position == null
+                      ? "No se encontró el cargo"
+                      : cargo,
               tiene_novedad: datosDefault[i].tiene_novedad,
               is_direct: datosDefault[i].is_direct,
               pro_point_sale_id: response.pro_point_sale.id,
               pro_point_sale_name:
-                datosDefault[i].pro_points_sale != undefined
-                  ? datosDefault[i].pro_points_sale.name
-                  : response.pro_point_sale.name,
+                  datosDefault[i].pro_points_sale != undefined
+                      ? datosDefault[i].pro_points_sale.name
+                      : response.pro_point_sale.name,
               core_employee_id: datosDefault[i].core_employee.id,
               position_id: datosDefault[i].core_employee.position.id,
               selected: colaboradorSelected
-                ? colSelected.status == 1
-                  ? true
-                  : false
-                : false,
+                  ? colSelected.status == 1
+                      ? true
+                      : false
+                  : false,
               point: datosDefault[i].point,
               close_value: colaboradorSelected
-                ? colSelected.close_value
-                : datosDefault[i].close_value,
+                  ? colSelected.close_value
+                  : datosDefault[i].close_value,
               descanso: colaboradorSelected
-                ? colSelected.status == 2
-                  ? true
-                  : false
-                : false,
+                  ? colSelected.status == 2
+                      ? true
+                      : false
+                  : false,
             });
           }
           commit("setTipshift", datatable);
@@ -446,7 +447,7 @@ export default {
             for (let i = 0; i < datos.novedades.length; i++) {
               // formatear cadenas
               let nombre = datos.novedades[i].core_employee.name,
-                cargo = datos.novedades[i].core_employee.position.name;
+                  cargo = datos.novedades[i].core_employee.position.name;
               nombre = nombre.toString();
               cargo = cargo.toString();
               nombre = nombre.toLowerCase();
@@ -457,7 +458,8 @@ export default {
               core_employe.name = nombre;
               core_employe.position.name = cargo;
               core_employe.id_item = datos.novedades[i].id;
-              core_employe.core_employee_id = datos.novedades[i].core_employee.id;
+              core_employe.core_employee_id =
+                  datos.novedades[i].core_employee.id;
               core_employe.core_role = datos.novedades[i].core_role;
               core_employe.date = datos.novedades[i].date;
               core_employe.description = datos.novedades[i].description;
@@ -465,14 +467,14 @@ export default {
               core_employe.position_id = datos.novedades[i].position_id;
               core_employe.pro_close_point = datos.novedades[i].pro_close_point;
               core_employe.pro_close_point_sale_id =
-                datos.novedades[i].pro_close_point_sale_id;
+                  datos.novedades[i].pro_close_point_sale_id;
               core_employe.pro_point_sale_id =
-                datos.novedades[i].pro_point_sale_id;
+                  datos.novedades[i].pro_point_sale_id;
               core_employe.status = datos.novedades[i].status;
               core_employe.is_direct =
-                datos.novedades[i].pro_collaborators_point_sale.is_direct;
+                  datos.novedades[i].pro_collaborators_point_sale.is_direct;
               core_employe.close_value =
-                datos.novedades[i].pro_collaborators_point_sale.is_direct;
+                  datos.novedades[i].pro_collaborators_point_sale.is_direct;
               core_employe.type = datos.novedades[i].type;
 
               core_employe.nuevoCargoId = datos.novedades[i].position.id;
@@ -483,7 +485,7 @@ export default {
           }
           commit("setLoading", false);
         }
-        return true;
+        return response;
       } catch (error) {
         console.log(error);
       }
@@ -559,8 +561,8 @@ export default {
       } else {
         commit("setLoadingAutocomplete", false);
         commit(
-          "setAutocompleteNovedad",
-          response != null ? response.data.data : null
+            "setAutocompleteNovedad",
+            response != null ? response.data.data : null
         );
       }
       return true;

@@ -1,115 +1,120 @@
 <template>
   <div id="diagnostic" class="d-flex">
     <MainBarMenuV2/>
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
       <router-link to="/employee" class="mt-4 col-10 p-2 mx-auto d-flex align-items-center container back">
             <span class="icon-arrow-left2 mr-4"></span>
             <p class="mb-0 d-none d-lg-block">Conceptos Medicos</p>
       </router-link>
-      <div class="col-10 mx-auto my-5">
+      <div class="row mt-5">
+        <div class="col-10 mx-auto my-5">
           <h2 class="mt-4">Enfermedad de Origen {{completeDiagnostic.diagnosis.origin == 'occupational'? 'Laboral':'Común'}}</h2>
           <!-- informacion del trabajador -->
-            <WorkerInfo :dataUser="employeeInfo.data.employee" />
-            <div class="mt-5" v-if="loadingFD" id="loader"></div>
-            <div v-else>
-                <div class="d-flex align-items-center">
-                    <h2 class="m-0">{{completeDiagnostic.diagnosis.diagnosis}}</h2>
-                    <h3 class="status ml-3 p-2 font-weight-bold rounded-pill">{{status}}</h3>
+          <WorkerInfo :dataUser="employeeInfo.data.employee" />
+          <div class="mt-5" v-if="loadingFD" id="loader"></div>
+          <div v-else>
+            <div class="d-flex align-items-center">
+              <h2 class="m-0">{{completeDiagnostic.diagnosis.diagnosis}}</h2>
+              <h3 class="status ml-3 p-2 font-weight-bold rounded-pill">{{status}}</h3>
+            </div>
+            <p>Categoria: {{completeDiagnostic.diagnosis.category}}</p>
+            <div class="d-flex align-items-stretch">
+              <div v-for="(date,index) of dates" :key="index" class="col-3 p-0 mt-4">
+                <div class="rounded p-4 mx-2" :class="date.class">
+                  <p class="font-weight-bold" style="font-size:16px">{{date.title}}</p>
+                  <p class="m-0" style="font-size:14px;color:#000000">{{date.entity}}</p>
+                  <p style="font-size:14px;color:#454545;">{{date.date}}</p>
                 </div>
-                <p>Categoria: {{completeDiagnostic.diagnosis.category}}</p>
-                <div class="d-flex align-items-stretch">
-                    <div v-for="(date,index) of dates" :key="index" class="col-3 p-0 mt-4">
-                        <div class="rounded p-4 mx-2" :class="date.class">
-                            <p class="font-weight-bold" style="font-size:16px">{{date.title}}</p>
-                            <p class="m-0" style="font-size:14px;color:#000000">{{date.entity}}</p>
-                            <p style="font-size:14px;color:#454545;">{{date.date}}</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="risk p-4 mt-4">
-                    <p class="font-weight-bold" style="font-size:16px">Riesgo Asociado</p>
-                    <p class="m-0" style="font-size:14px;color:#000000">{{completeDiagnostic.diagnosis.risk_associated}}</p>
-                </div>
+              </div>
+            </div>
+            <div class="risk p-4 mt-4">
+              <p class="font-weight-bold" style="font-size:16px">Riesgo Asociado</p>
+              <p class="m-0" style="font-size:14px;color:#000000">{{completeDiagnostic.diagnosis.risk_associated}}</p>
+            </div>
             <div class="mt-5" v-if="loadingFD2" id="loader"></div>
             <div v-if="this.completeDiagnostic.first_qualification && !loadingFD2" class="mt-5">
-            <h2 class="mb-3">Trazabilidad del diagnostico </h2>
-            <b-tabs  v-model="tabIndex">
-                         <!-- Primer TAB -->
-                        <b-tab title="Calificación">
-                            <!-- Tabla de califiaciónes anteriores -->
+              <h2 class="mb-3">Trazabilidad del diagnostico </h2>
+              <b-tabs  v-model="tabIndex">
+                <!-- Primer TAB -->
+                <b-tab title="Calificación">
+                  <!-- Tabla de califiaciónes anteriores -->
 
-                            <div class="shadow table-diagnostics">
-                                <div class="p-3">
-                                    <b-table
-                                    :items="allCalifications.items"
-                                    :fields="allCalifications.fields"
-                                    >
-                                    </b-table>
-                                </div>
-                                <!-- <div
-                                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                                >
-                                    <Pagination
-                                    :data="gesHistory"
-                                    :limit="10"
-                                    @pagination-change-page="getHistoryGes"
-                                    ></Pagination>
-                                </div> -->
-                            </div>
-                        </b-tab>
-                        <b-tab title="APT" @click="getAPTs()" :disabled="!completeDiagnostic.apt">
-                            <!-- Tabla de APTs -->
-                            <div class="shadow table-diagnostics">
-                                <div class="p-3">
-                                    <b-table
-                                    :items="allAPTs.items"
-                                    :fields="allAPTs.fields"
-                                    >
-                                    <template #cell(file)="row">
-                                        <div v-if="row.item.file" class="d-flex justify-content-between">
-                                            <a :href="serverPath + '/' + row.item.file" class="d-flex align-items-center" target="_blank">
-                                                Ver archivo Adjunto 
-                                                <span class="icon-eye ml-3 icon" style="font-size:13px;color:#2E5AAC"></span>
-                                            </a>
-                                        </div>
-                                        <p v-else>---</p>
-                                    </template>
+                  <div class="shadow table-diagnostics">
+                    <div class="p-3">
+                      <b-table
+                          :items="allCalifications.items"
+                          :fields="allCalifications.fields"
+                      >
+                      </b-table>
+                    </div>
+                    <!-- <div
+                        class="col-12 cont-pagination my-5 d-flex justify-content-center"
+                    >
+                        <Pagination
+                        :data="gesHistory"
+                        :limit="10"
+                        @pagination-change-page="getHistoryGes"
+                        ></Pagination>
+                    </div> -->
+                  </div>
+                </b-tab>
+                <b-tab title="APT" @click="getAPTs()" :disabled="!completeDiagnostic.apt">
+                  <!-- Tabla de APTs -->
+                  <div class="shadow table-diagnostics">
+                    <div class="p-3">
+                      <b-table
+                          :items="allAPTs.items"
+                          :fields="allAPTs.fields"
+                      >
+                        <template #cell(file)="row">
+                          <div v-if="row.item.file" class="d-flex justify-content-between">
+                            <a :href="serverPath + '/' + row.item.file" class="d-flex align-items-center" target="_blank">
+                              Ver archivo Adjunto
+                              <span class="icon-eye ml-3 icon" style="font-size:13px;color:#2E5AAC"></span>
+                            </a>
+                          </div>
+                          <p v-else>---</p>
+                        </template>
 
-                                    </b-table>
-                                </div>
-                                <!-- <div
-                                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                                >
-                                    <Pagination
-                                    :data="gesHistory"
-                                    :limit="10"
-                                    @pagination-change-page="getHistoryGes"
-                                    ></Pagination>
-                                </div> -->
-                            </div>
-                        </b-tab>
-                        <b-tab title="PCL" @click="getPCLs()" :disabled="!completeDiagnostic.pcl">
-                            <!-- Tabla de PCLs -->
-                            <div class="shadow table-diagnostics">
-                                <div class="p-3">
-                                    <b-table
-                                    :items="allPCLs.items"
-                                    :fields="allPCLs.fields"
-                                    >
-                                    <template #cell(file)="row">
-                                        <div v-if="row.item.file" class="d-flex justify-content-between">
-                                            <a :href="serverPath + '/' + row.item.file" class="d-flex align-items-center" target="_blank">
-                                                Ver archivo Adjunto 
-                                                <span class="icon-eye ml-3 icon" style="font-size:13px;color:#2E5AAC"></span>
-                                            </a>
-                                        </div>
-                                        <p v-else>---</p>
-                                    </template>
-                                    <template #cell(compensation)="row">
+                      </b-table>
+                    </div>
+                    <!-- <div
+                        class="col-12 cont-pagination my-5 d-flex justify-content-center"
+                    >
+                        <Pagination
+                        :data="gesHistory"
+                        :limit="10"
+                        @pagination-change-page="getHistoryGes"
+                        ></Pagination>
+                    </div> -->
+                  </div>
+                </b-tab>
+                <b-tab title="PCL" @click="getPCLs()" :disabled="!completeDiagnostic.pcl">
+                  <!-- Tabla de PCLs -->
+                  <div class="shadow table-diagnostics">
+                    <div class="p-3">
+                      <b-table
+                          :items="allPCLs.items"
+                          :fields="allPCLs.fields"
+                      >
+                        <template #cell(file)="row">
+                          <div v-if="row.item.file" class="d-flex justify-content-between">
+                            <a :href="serverPath + '/' + row.item.file" class="d-flex align-items-center" target="_blank">
+                              Ver archivo Adjunto
+                              <span class="icon-eye ml-3 icon" style="font-size:13px;color:#2E5AAC"></span>
+                            </a>
+                          </div>
+                          <p v-else>---</p>
+                        </template>
+                        <template #cell(compensation)="row">
                                         <span
-                                        class="status"
-                                        :style="'background-color:' + row.item.compensation.color"
+                                            class="status"
+                                            :style="'background-color:' + row.item.compensation.color"
                                         >
                                         <img
                                             class="centerImg1 mr-1"
@@ -118,42 +123,42 @@
                                         />
                                         {{ row.item.compensation.text }}
                                         </span>
-                                    </template>
-                                    </b-table>
-                                </div>
-                                 <!-- <div
-                                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                                >
-                                    <Pagination
-                                    :data="gesHistory"
-                                    :limit="10"
-                                    @pagination-change-page="getHistoryGes"
-                                    ></Pagination>
-                                </div> -->
-                            </div> 
-                        </b-tab>
-                    </b-tabs>
+                        </template>
+                      </b-table>
+                    </div>
+                    <!-- <div
+                       class="col-12 cont-pagination my-5 d-flex justify-content-center"
+                   >
+                       <Pagination
+                       :data="gesHistory"
+                       :limit="10"
+                       @pagination-change-page="getHistoryGes"
+                       ></Pagination>
+                   </div> -->
+                  </div>
+                </b-tab>
+              </b-tabs>
             </div>
             <div v-if="completeDiagnostic.diagnosis.observations_diagnosis" class="my-5">
-                <h2>Observaciones del Diagnostico</h2>
-                <p>{{completeDiagnostic.diagnosis.observations_diagnosis}}</p>
+              <h2>Observaciones del Diagnostico</h2>
+              <p>{{completeDiagnostic.diagnosis.observations_diagnosis}}</p>
             </div>
             <div v-if="completeDiagnostic.diagnosis.observations_investigation" class="my-5">
-                <h2>Observaciones de la investigación</h2>
-                <p>{{completeDiagnostic.diagnosis.observations_investigation}}</p>
+              <h2>Observaciones de la investigación</h2>
+              <p>{{completeDiagnostic.diagnosis.observations_investigation}}</p>
             </div>
 
             <div class="table-diagnostics mt-5">
-                <h2>Incapacidades</h2>
-                <div class="p-3">
-                    <b-table
+              <h2>Incapacidades</h2>
+              <div class="p-3">
+                <b-table
                     :items="allDisabilities.items"
                     :fields="allDisabilities.fields"
-                    >
-                    <template #cell(certificate)="row">
+                >
+                  <template #cell(certificate)="row">
                                         <span
-                                        class="status"
-                                        :style="'background-color:' + row.item.certificate.color"
+                                            class="status"
+                                            :style="'background-color:' + row.item.certificate.color"
                                         >
                                         <img
                                             class="centerImg1 mr-1"
@@ -162,21 +167,23 @@
                                         />
                                         {{ row.item.certificate.text }}
                                         </span>
-                                    </template>
-                    </b-table>
-                </div>
-                    <!-- <div
-                    class="col-12 cont-pagination my-5 d-flex justify-content-center"
-                >
-                    <Pagination
-                    :data="gesHistory"
-                    :limit="10"
-                    @pagination-change-page="getHistoryGes"
-                    ></Pagination>
-                </div> -->
-            </div> 
+                  </template>
+                </b-table>
+              </div>
+              <!-- <div
+              class="col-12 cont-pagination my-5 d-flex justify-content-center"
+          >
+              <Pagination
+              :data="gesHistory"
+              :limit="10"
+              @pagination-change-page="getHistoryGes"
+              ></Pagination>
+          </div> -->
+            </div>
+          </div>
         </div>
       </div>
+
     </div>
    </div> 
 </template>

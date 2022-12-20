@@ -1,5 +1,5 @@
 <template>
-  <div id="pointsSales" class="col-12 p-0">
+  <div id="pointsSales" class="col-12 p-0 ml-4">
     <div class="row-center">
       <div>
         <!-- CREAR -->
@@ -11,59 +11,27 @@
             <h2 class="text-uppercase font-weight-bold">
               agregar Punto de Venta
             </h2>
-            <input
-              v-model="nameLN"
-              type="text"
-              class="form-control mt-5 input-vp2"
-              placeholder="Nombre del Punto de Venta"
-            />
-            <input
-              v-model="code"
-              type="number"
-              class="form-control mt-3 input-vp2"
-              placeholder="Código"
-            />
-            <b-form-select
-              class="mt-3"
-              v-model="selectedlb"
-              :options="optionslb"
-              @change="getZones"
-            ></b-form-select>
-            <b-form-select
-              v-if="optionsZ[1]"
-              class="mt-3"
-              v-model="selectedZ"
-              :options="optionsZ"
-            ></b-form-select>
-            <div
-              v-if="errorLineBusiness"
-              class="alert alert-info mt-3 mb-4"
-              role="alert"
-            >
+            <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2"
+              placeholder="Nombre del Punto de Venta" />
+            <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código" />
+            <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb" @change="getZones"></b-form-select>
+            <b-form-select v-if="optionsZ[1]" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+            <div v-if="errorLineBusiness" class="alert alert-info mt-3 mb-4" role="alert">
               {{ error.message }}
             </div>
 
             <div style="display: flex" class="mt-4">
-              <button
-                :disabled="
-                  code == '' ||
-                  nameLN == '' ||
-                  selectedlb.name == 'default' ||
-                  (optionsZ[1] ? selectedZ.id == null : false)
-                "
-                @click="nextStep1PS('next')"
-                type="button"
-                class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
-                style="border: none"
-              >
+              <button :disabled="
+                code == '' ||
+                nameLN == '' ||
+                selectedlb.name == 'default' ||
+                (optionsZ[1] ? selectedZ.id == null : false)
+              " @click="nextStep1PS('next')" type="button" class="button-primary enviar-mensaje mr-4 pt-1 pb-1"
+                style="border: none">
                 <span class="cta">Guardar Cambios</span>
               </button>
-              <button
-                type="button"
-                class="button-secundary ml-4"
-                style="margin: auto"
-                @click="$bvModal.hide('modal-create-ps')"
-              >
+              <button type="button" class="button-secundary ml-4" style="margin: auto"
+                @click="$bvModal.hide('modal-create-ps')">
                 <span class="cta">Cancelar</span>
               </button>
             </div>
@@ -74,11 +42,7 @@
 
         <b-modal id="modal-create2-ps" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning_.svg"
-              width="15%"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/warning_.svg" width="15%" />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de guardar este Punto de Venta?
             </h3>
@@ -89,28 +53,18 @@
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
             <p style="font-size: 16px">
-              <span class="font-weight-bold">Lineas de Negocio: </span
-              >{{ selectedlb.name }}
+              <span class="font-weight-bold">Lineas de Negocio: </span>{{ selectedlb.name }}
             </p>
             <p v-if="selectedZ.id" style="font-size: 16px">
               <span class="font-weight-bold">Zona: </span>{{ selectedZ.name }}
             </p>
 
             <div style="display: flex" class="pt-2">
-              <button
-                type="button"
-                class="button-secundary mr-4"
-                style="margin: auto"
-                @click="nextStep1PS('previous')"
-              >
+              <button type="button" class="button-secundary mr-4" style="margin: auto" @click="nextStep1PS('previous')">
                 <span class="cta" style="width: 100%">Seguir editando</span>
               </button>
-              <button
-                @click="nextStep1PS('save')"
-                type="button"
-                class="button-primary enviar-mensaje ml-4"
-                style="border: none"
-              >
+              <button @click="nextStep1PS('save')" type="button" class="button-primary enviar-mensaje ml-4"
+                style="border: none">
                 <span class="cta" style="width: 100%">Guardar cambios</span>
               </button>
             </div>
@@ -121,19 +75,11 @@
 
         <b-modal id="modal-create3-ps" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/checkbox-circle-line.svg"
-              width="20%"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/checkbox-circle-line.svg" width="20%" />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
-            <button
-              @click="$bvModal.hide('modal-create3-ps')"
-              type="button"
-              class="button-primary enviar-mensaje"
-              style="border: none"
-            >
+            <button @click="$bvModal.hide('modal-create3-ps')" type="button" class="button-primary enviar-mensaje"
+              style="border: none">
               <span class="cta" style="width: 100%">Entendido</span>
             </button>
           </div>
@@ -143,18 +89,11 @@
 
         <b-modal v-if="error.trace" id="modal-fail-ps" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/close.svg"
-              width="20%"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%" />
             <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
             <p class="pt-5">{{ error.trace.message[0] }}</p>
 
-            <button
-              class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="$bvModal.hide('modal-fail-ps')"
-            >
+            <button class="mt-2 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail-ps')">
               Entendido
             </button>
           </div>
@@ -162,17 +101,10 @@
 
         <b-modal id="modal-error" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/close.svg"
-              width="20%"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/close.svg" width="20%" />
             <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
             <p class="pt-5">{{ msgError }}</p>
-            <button
-              class="mt-2 mb-5 col-6 btn btn-danger"
-              @click="$bvModal.hide('modal-fail-bk')"
-            >
+            <button class="mt-2 mb-5 col-6 btn btn-danger" @click="$bvModal.hide('modal-fail-bk')">
               Entendido
             </button>
           </div>
@@ -187,62 +119,28 @@
             <h2 class="text-uppercase font-weight-bold">
               Editar Punto de Venta
             </h2>
-            <input
-              v-model="nameLN"
-              type="text"
-              class="form-control mt-5 input-vp2"
-              placeholder="Nombre del Punto de Venta"
-            />
-            <input
-              v-model="code"
-              type="number"
-              class="form-control mt-3 input-vp2"
-              placeholder="Código"
-            />
-            <b-form-select
-              class="mt-3"
-              v-model="selectedlb"
-              :options="optionslb"
-              @change="getZones"
-            ></b-form-select>
-            <b-form-select
-              v-if="optionsZ[1]"
-              class="mt-3"
-              v-model="selectedZ"
-              :options="optionsZ"
-            ></b-form-select>
-            <div
-              v-if="errorLineBusiness"
-              class="alert alert-info mt-3"
-              role="alert"
-            >
+            <input v-model="nameLN" type="text" class="form-control mt-5 input-vp2"
+              placeholder="Nombre del Punto de Venta" />
+            <input v-model="code" type="number" class="form-control mt-3 input-vp2" placeholder="Código" />
+            <b-form-select class="mt-3" v-model="selectedlb" :options="optionslb" @change="getZones"></b-form-select>
+            <b-form-select v-if="optionsZ[1]" class="mt-3" v-model="selectedZ" :options="optionsZ"></b-form-select>
+            <div v-if="errorLineBusiness" class="alert alert-info mt-3" role="alert">
               {{ error.message }}
             </div>
 
-            <div style="display: flex;" class="mt-4">
-              <button
-                :disabled="
+            <div style="display: flex" class="mt-4">
+              <button :disabled="
                 code == '' ||
                 nameLN == '' ||
                 selectedlb.name == 'default' ||
                 (optionsZ[1] ? selectedZ.id == null : false)
-              "
-                @click="nextStep2PS('next')"
-                type="button"
-                class="button-primary enviar-mensaje mr-4"
-                style="border: none"
-              >
+              " @click="nextStep2PS('next')" type="button" class="button-primary enviar-mensaje mr-4"
+                style="border: none">
                 <span class="cta">Guardar Cambios</span>
               </button>
-              <button
-                class="delete button-primary enviar-mensaje ml-4"
-                type="button"
-                @click="nextStep2PS('nextD')"
-              >
-                <img
-                  src="@/assets/images/icons/delete_trash_white.svg"
-                />
-                <span class="cta ml-2"> Borrar Punto de venta</span>                
+              <button class="delete button-primary enviar-mensaje ml-4" type="button" @click="nextStep2PS('nextD')">
+                <img src="@/assets/images/icons/delete_trash_white.svg" />
+                <span class="cta ml-2"> Borrar Punto de venta</span>
               </button>
             </div>
           </div>
@@ -252,11 +150,7 @@
 
         <b-modal id="modal-edit2-ps" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning_.svg"
-              width="15%"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/warning_.svg" width="15%" />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de modificar este Punto de Venta?
             </h3>
@@ -268,31 +162,21 @@
               <span class="font-weight-bold">Código: </span>{{ code }}
             </p>
             <p style="font-size: 16px">
-              <span class="font-weight-bold">Lineas de Negocio: </span
-              >{{ selectedlb.name }}
+              <span class="font-weight-bold">Lineas de Negocio: </span>{{ selectedlb.name }}
             </p>
             <p v-if="selectedZ.id" style="font-size: 16px">
               <span class="font-weight-bold">Zona: </span>{{ selectedZ.name }}
             </p>
 
             <div style="width: 100%; display: flex; margin-top: 32px">
-              <button
-                type="button"
-                class="button-secundary"
-                style="margin: auto"
-                @click="nextStep2PS('previous')"
-              >
+              <button type="button" class="button-secundary" style="margin: auto" @click="nextStep2PS('previous')">
                 <span class="cta" style="width: 100%">Seguir editando</span>
               </button>
 
-              <button
-                @click="nextStep2PS('edit')"
-                type="button"
-                class="button-primary enviar-mensaje"
-                style="border: none"
-              >
+              <button @click="nextStep2PS('edit')" type="button" class="button-primary enviar-mensaje"
+                style="border: none">
                 <span class="cta" style="width: 100%">Guardar cambios</span>
-              </button>              
+              </button>
             </div>
           </div>
         </b-modal>
@@ -301,23 +185,14 @@
 
         <b-modal id="modal-edit3-ps" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/checkbox-circle-line.svg"
-              width="20%"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/checkbox-circle-line.svg" width="20%" />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
 
-            <button
-              @click="$bvModal.hide('modal-edit3-ps')"
-              type="button"
-              class="button-primary enviar-mensaje"
-              style="border: none"
-            >
+            <button @click="$bvModal.hide('modal-edit3-ps')" type="button" class="button-primary enviar-mensaje"
+              style="border: none">
               <span class="cta" style="width: 100%">Entendido</span>
             </button>
-
           </div>
         </b-modal>
 
@@ -325,11 +200,7 @@
 
         <b-modal id="modal-delete-ps" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/warning_.svg"
-              width="15%"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/warning_.svg" width="15%" />
             <h3 class="pt-5 font-weight-bold">
               ¿Estás seguro de eliminar el punto de venta?
             </h3>
@@ -339,25 +210,13 @@
             <p class="pt-5">
               <span class="text-uppercase">{{ nameLN }}</span>
             </p>
-            <div style="display: flex;" class="mt-2">
-              <button
-                type="button"
-                class="button-secundary mr-4"
-                style="margin: auto"
-                @click="nextStep2PS('previous')"
-              >
-                <span class="cta" >No borrar</span>
+            <div style="display: flex" class="mt-2">
+              <button type="button" class="button-secundary mr-4" style="margin: auto" @click="nextStep2PS('previous')">
+                <span class="cta">No borrar</span>
               </button>
-              <button
-                class="delete button-primary enviar-mensaje ml-4"
-                type="button"
-                @click="nextStep2PS('delete')"
-              >
-                <img
-                  src="@/assets/images/icons/delete_trash_white.svg"
-                  alt=""
-                />
-                <span class="cta ml-2"> Borrar punto de venta</span>                
+              <button class="delete button-primary enviar-mensaje ml-4" type="button" @click="nextStep2PS('delete')">
+                <img src="@/assets/images/icons/delete_trash_white.svg" alt="" />
+                <span class="cta ml-2"> Borrar punto de venta</span>
               </button>
             </div>
           </div>
@@ -367,20 +226,12 @@
 
         <b-modal id="modal-delete2-ps" hide-footer centered>
           <div class="col-12 d-flex flex-column align-items-center">
-            <img
-              class="centerImg1"
-              src="@/assets/images/icons/checkbox-circle-line.svg"
-              width="20%"
-            />
+            <img class="centerImg1" src="@/assets/images/icons/checkbox-circle-line.svg" width="20%" />
             <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
             <p class="pt-5">{{ message.message }}</p>
 
-            <button
-              @click="$bvModal.hide('modal-delete2-ps')"
-              type="button"
-              class="button-primary enviar-mensaje"
-              style="border: none"
-            >
+            <button @click="$bvModal.hide('modal-delete2-ps')" type="button" class="button-primary enviar-mensaje"
+              style="border: none">
               <span class="cta" style="width: 100%">Entendido</span>
             </button>
           </div>
@@ -391,74 +242,44 @@
       <SelectSettings />
       <!-- Boton Crear Punto de venta -->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <button
-          @click="create"
-          type="button"
-          class="button-primary new-responsive"
-          style="border: none"
-        >
-          <span class="cta-small m-2" style="width: 100%"
-            >Agregar Punto de Venta +
-          </span>
-        </button>
+        <AddCategory text="Agregar Punto de Venta +" @nuevo="create"></AddCategory>
       </div>
-    </div>
+          </div>
+    
     <div class="row">
-      <div class="col-md-8 col-sm-12">
+   
+      <div class="col-md-8 col-sm-12 mt-4">
         <div class="mb-4 card-personalizada">
           <div class="card-header card-header-left">
             <h3 style="color:color: #263238;">Lista de Puntos de Venta</h3>
           </div>
-          <div class="col-12">
+          <div class="col-md-8 col-sm-12">
             <div class="buscar-empleado mt-4 mb-4">
               <div class="input-group-prepend">
                 <span class="icon icon-search1"></span>
               </div>
-              <input
-                type="search"
-                placeholder="Buscar Punto de Venta"
-                aria-label="Buscar Punto de Venta"
-                autocomplete="off"
-                class="form-control body_regular"
-                v-model="filter"
-                style="border: 0px"
-                @keydown="startTipyng()"
-                @keyup="finishTipyng()"
-              />
+              <input type="search" placeholder="Buscar Punto de Venta" aria-label="Buscar Punto de Venta"
+                autocomplete="off" class="form-control body_regular" v-model="filter" style="border: 0px"
+                @keydown="startTipyng()" @keyup="finishTipyng()" />
             </div>
           </div>
+      
           <div class="mt-5" v-if="loading" id="loader"></div>
           <div v-else class="col-12 ml-1 mt-2 mb-1 mr-2">
-            <datatable
-              :columns="datatable.columns"
-              :data="datatable.rows"
-              :filter="datatable.filter"
-              :per-page="datatable.perPage"
-              :page="datatable.page"
-              class="col-12 mt-5 table table-hover table-borderless"
-            >
+            <datatable :columns="datatable.columns" :data="datatable.rows" :filter="datatable.filter"
+              :per-page="datatable.perPage" :page="datatable.page"
+              class="col-12 mt-5 table table-hover table-borderless">
               <template slot-scope="{ row, columns }">
                 <tr @click="editPointsSales(row)">
                   <template>
-                    <datatable-cell
-                      v-for="(column, j) in columns"
-                      :key="j"
-                      :column="column"
-                      :row="row"
-                    >
+                    <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row">
                     </datatable-cell>
                   </template>
                 </tr>
               </template>
             </datatable>
-            <div
-              class="col-12 cont-pagination my-5 d-flex justify-content-center"
-            >
-              <Pagination
-                :data="pointsSales.data"
-                :limit="10"
-                @pagination-change-page="getFilterDp"
-              >
+            <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+              <Pagination :data="pointsSales.data" :limit="10" @pagination-change-page="getFilterDp">
                 <template #prev-nav>
                   <span>&lt;</span>
                 </template>
@@ -478,9 +299,10 @@
 import { mapActions, mapState } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
+import AddCategory from "@/components/core/button/add-category.vue";
 export default {
   name: "LineBusiness",
-  components: { Pagination, SelectSettings },
+  components: { Pagination, SelectSettings, AddCategory },
   data() {
     return {
       msgError: "",
@@ -852,6 +674,7 @@ export default {
     flex-grow: 1;
     margin: 16px 0px;
   }
+
   .buscar-empleado .form-control {
     border: 0px !important;
     font-family: Ubuntu !important;
@@ -889,6 +712,7 @@ export default {
     border-top-left-radius: 8px !important;
     border-top-right-radius: 8px !important;
   }
+
   .card-personalizada {
     display: flex;
     flex-direction: column;
@@ -905,43 +729,52 @@ export default {
     flex-grow: 0;
     //margin: 24px 0px;
   }
+
   select.custom-select {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
     border-radius: 10px;
   }
+
   .table-views {
     box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
     border-radius: 8px;
     padding: 0;
     margin: 30px 5px;
+
     .t-head {
       background-color: #f5f5f5;
       padding: 5px 15px;
       text-align: left;
     }
+
     input {
       padding: 10px 10px;
       font-size: 15px;
       height: 50px;
       border-radius: 10px;
     }
+
     thead tr {
       background-color: #eef2fa;
       border-radius: 10px;
       text-align: left;
     }
+
     .theading {
       padding: 15px 15px;
     }
+
     tbody tr {
       border-radius: 10px;
     }
+
     tbody tr td {
       padding: 15px 15px;
       cursor: pointer;
     }
+
     tbody tr:hover {
       background-color: #f5f5f5;
     }

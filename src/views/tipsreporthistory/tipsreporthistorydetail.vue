@@ -1,8 +1,12 @@
 <template>
   <div id="page-history-detail" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
       <div class="page-history-detail py-3">
         <div class="content-loader" v-if="loadingH">
           <!--div id="loader"></div-->
@@ -20,12 +24,9 @@
           <div class="row">
             <div class="col-md-12">
               <div style="display: flex">
-                <label class="mr-2 breadcrumb-link"
-                  ><a href="../../">Historial de reportes</a></label
-                >
+                <label class="mr-2 breadcrumb-link"><a href="../../">Historial de reportes</a></label>
                 <label class="breadcrumb-nolink">
-                  > Detalle de tu reporte</label
-                >
+                  > Detalle de tu reporte</label>
               </div>
             </div>
           </div>
@@ -41,75 +42,45 @@
                   </div>
                 </div>
 
-                <div
-                  class="reloj-letras pl-2 mt-2"
-                  style="display: flex; flex-direction: row"
-                >
+                <div class="reloj-letras pl-2 mt-2" style="display: flex; flex-direction: row">
                   <div>
                     <!--span class="icon icon-clock" ></span-->
-                    <img
-                      alt="Calendar"
-                      src="@/assets/images/icons/calendar.svg"
-                    />
+                    <img alt="Calendar" src="@/assets/images/icons/calendar.svg" />
                   </div>
                   <br />
                   <div class="ml-3" style="position: realtive; top: -1px">
-                    <span
-                      class="tbl_header"
-                      style="font-weight: bold;color:#color: #546E7A;"
-                      >Fecha de reporte</span
-                    ><br />
+                    <span class="tbl_header" style="font-weight: bold;color:#color: #546E7A;">Fecha de
+                      reporte</span><br />
                     <span class="label-regular" style="color: #546e7a">
-                      {{ this.$moment(this.fecha).format("LL") }}</span
-                    >
+                      {{ this.$moment(this.fecha).format("LL") }}</span>
                   </div>
                 </div>
 
-                <div
-                  class="box-pendiente pl-2 mt-2"
-                  style="display: flex; flex-direction: row"
-                  v-if="
-                    this.turno == null
-                      ? false
-                      : this.turno.status == 1
+                <div class="box-pendiente pl-2 mt-2" style="display: flex; flex-direction: row" v-if="
+                  this.turno == null
+                    ? false
+                    : this.turno.status == 1
                       ? true
                       : false
-                  "
-                >
+                ">
                   <div class="ml-3" style="position: realtive; top: -1px">
-                    <span
-                      class="tbl_header"
-                      style="font-weight: bold;color:#color: #546E7A;"
-                      >Estado de la novedad</span
-                    ><br />
-                    <img
-                      class="leftImg1"
-                      src="@/assets/images/icons/pendiente.svg"
-                    />
+                    <span class="tbl_header" style="font-weight: bold;color:#color: #546E7A;">Estado de la
+                      novedad</span><br />
+                    <img class="leftImg1" src="@/assets/images/icons/pendiente.svg" />
                   </div>
                 </div>
 
-                <div
-                  class="box-cerrado pl-2 mt-2"
-                  style="display: flex; flex-direction: row"
-                  v-if="
-                    this.turno == null
-                      ? false
-                      : this.turno.status == 2
+                <div class="box-cerrado pl-2 mt-2" style="display: flex; flex-direction: row" v-if="
+                  this.turno == null
+                    ? false
+                    : this.turno.status == 2
                       ? true
                       : false
-                  "
-                >
+                ">
                   <div class="ml-3" style="position: realtive; top: -1px">
-                    <span
-                      class="tbl_header"
-                      style="font-weight: bold;color:#color: #546E7A;"
-                      >Estado de la novedad</span
-                    ><br />
-                    <img
-                      class="leftImg1"
-                      src="@/assets/images/icons/cerrado.svg"
-                    />
+                    <span class="tbl_header" style="font-weight: bold;color:#color: #546E7A;">Estado de la
+                      novedad</span><br />
+                    <img class="leftImg1" src="@/assets/images/icons/cerrado.svg" />
                   </div>
                 </div>
               </div>
@@ -117,47 +88,35 @@
           </div>
           <div class="row">
             <div class="col-8">
-              <div
-                class="alert alert-dark alert-sm alert-info-custom"
-                role="alert"
-                v-if="this.msgDiasHabiles && this.getColaboradores.length > 0"
-              >
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert"
+                v-if="this.msgDiasHabiles && this.getColaboradores.length > 0">
                 <h5>
                   <span class="icon icon-info text-primary mr-2"></span>
                   {{
-                    this.msgDiasHabiles > 0
-                      ? "Recuerda que tienes máximo " +
+                      this.msgDiasHabiles > 0
+                        ? "Recuerda que tienes máximo " +
                         this.msgDiasHabiles +
                         " días hábiles para realizar la modificación de tu reporte."
-                      : "El tiempo para la modificación de tu reporte ha finalizado."
+                        : "El tiempo para la modificación de tu reporte ha finalizado."
                   }}
                 </h5>
               </div>
 
-              <div
-                class="alert alert-dark alert-sm alert-info-custom"
-                role="alert"
-                v-if="this.getColaboradores.length == 0"
-              >
+              <div class="alert alert-dark alert-sm alert-info-custom" role="alert"
+                v-if="this.getColaboradores.length == 0">
                 <h5>
                   <span class="icon icon-info text-primary mr-2"></span>
                   No se ha realizado ningún reporte de turnos para este día.
                 </h5>
               </div>
-              <div
-                class="card mb-4 card-personalizada"
-                v-if="this.getColaboradores.length > 0"
-              >
+              <div class="card mb-4 card-personalizada" v-if="this.getColaboradores.length > 0">
                 <div class="card-header text-left card-header-left">
                   <h3>Reporte de turnos</h3>
                 </div>
                 <div class="card-body">
                   <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatable.columns"
-                      :data="getColaboradores"
-                      class="table table-hover table-borderless rounded-circle"
-                    >
+                    <datatable :columns="datatable.columns" :data="getColaboradores"
+                      class="table table-hover table-borderless rounded-circle">
                     </datatable>
                   </div>
                 </div>
@@ -169,50 +128,30 @@
                 <ProfitsMonth />
               </div>
               <div class="col-12 mb-4" style="padding-left: 0px">
-                <button
-                  pill
-                  v-on:click="ver_historial"
-                  class="text-center samll-flat mt-2"
-                  variant="light"
-                  style="border: none; width: 100%"
-                >
-                  Ver historial de modificaciones<span
-                    class="icon icon-eye1 ml-2 mt-1"
-                  ></span>
+                <button pill v-on:click="ver_historial" class="text-center small-flat mt-2" variant="light"
+                  style="border: none; width: 100%">
+                  Ver historial de modificaciones<span class="icon icon-eye1 ml-2 mt-1"></span>
                 </button>
               </div>
             </div>
           </div>
 
-          <div
-            class="row"
-            v-if="this.getNovedades.length > 0 || this.getRotativos.length > 0"
-          >
+          <div class="row" v-if="this.getNovedades.length > 0 || this.getRotativos.length > 0">
             <div class="col-md-12">
               <h3>Novedades reportadas:</h3>
 
               <div class="content-toggle">
                 <div class="toggle-search">
-                  <button
-                    type="button"
-                    name="btn_Reemplazos"
-                    class="btn_optionlogin"
-                    @click="ActiveBtnReemplazos"
-                    :class="{ bn_active: activeBtn === 'Reemplazos' }"
-                  >
+                  <button type="button" name="btn_Reemplazos" class="btn_optionlogin" @click="ActiveBtnReemplazos"
+                    :class="{ bn_active: activeBtn === 'Reemplazos' }">
                     <span class="cta ml-3"> Reemplazos</span>
                     <div class="Novedades" v-if="getTotalNovedades > 0">
                       {{ getTotalNovedades }}
                     </div>
                   </button>
 
-                  <button
-                    type="button"
-                    name="btnRotativos"
-                    class="btn_optionlogin"
-                    @click="ActiveBtnRotativos"
-                    :class="{ bn_active: activeBtn === 'Rotativos' }"
-                  >
+                  <button type="button" name="btnRotativos" class="btn_optionlogin" @click="ActiveBtnRotativos"
+                    :class="{ bn_active: activeBtn === 'Rotativos' }">
                     <span class="cta"> Rotativos</span>
                     <div class="Novedades" v-if="getTotalRotativos > 0">
                       {{ getTotalRotativos }}
@@ -227,11 +166,8 @@
                   </div>
                   <div class="card-body ml-3">
                     <!--div class="table-responsive"-->
-                    <datatable
-                      :columns="datatableNovedad.columns"
-                      :data="getNovedades"
-                      class="table table-hover table-borderless"
-                    >
+                    <datatable :columns="datatableNovedad.columns" :data="getNovedades"
+                      class="table table-hover table-borderless">
                     </datatable>
                     <!--/div-->
                   </div>
@@ -240,16 +176,9 @@
                       <b>¿Tienes algo por contar acerca de esta novedad?</b>
                     </div>
                     <div class="baseline_box ml-4 mr-4" id="baseline_box1">
-                      <textarea
-                        id="textarea"
-                        v-model="descripcion"
-                        class="ml-4"
-                        width="900px"
-                        placeholder="Descripción de la novedad"
-                      ></textarea>
-                      <label
-                        for="textarea"
-                        >Descripción de la novedad
+                      <textarea id="textarea" v-model="descripcion" class="ml-4" width="900px"
+                        placeholder="Descripción de la novedad"></textarea>
+                      <label for="textarea">Descripción de la novedad
                       </label>
                     </div>
                   </div>
@@ -262,11 +191,8 @@
                   </div>
                   <div class="card-body ml-3" style="width: 100%">
                     <!--div class="table-responsive"-->
-                    <datatable
-                      :columns="datatableNovedad.columns"
-                      :data="getRotativos"
-                      class="table table-hover table-borderless"
-                    >
+                    <datatable :columns="datatableNovedad.columns" :data="getRotativos"
+                      class="table table-hover table-borderless">
                     </datatable>
                     <!--/div-->
                   </div>
@@ -275,16 +201,9 @@
                       <b>¿Tienes algo por contar acerca de esta novedad?</b>
                     </div>
                     <div class="baseline_box ml-4 mr-4" id="baseline_box1">
-                      <textarea
-                        id="textarea"
-                        v-model="descripcion"
-                        class="ml-4"
-                        width="900px"
-                        placeholder="Descripción de la novedad"
-                      ></textarea>
-                      <label
-                        for="textarea"
-                        >Descripción de la novedad
+                      <textarea id="textarea" v-model="descripcion" class="ml-4" width="900px"
+                        placeholder="Descripción de la novedad"></textarea>
+                      <label for="textarea">Descripción de la novedad
                       </label>
                     </div>
                   </div>
@@ -293,21 +212,13 @@
             </div>
           </div>
           <div class="col-md-12 mt-3 text-center">
-            <button
-              class="button-primary enviar-mensaje"
-              style="border: none"
-              v-on:click="editar_reporte"
-              size="lg"
+            <button class="button-primary enviar-mensaje" style="border: none" v-on:click="editar_reporte" size="lg"
               v-if="
                 user.core_role_code != 'jefe-zona' &&
                 user.core_role_code != 'nomina'
-              "
-            >
+              ">
               <span class="cta" style="width: 80%"> Editar reporte </span>
-              <span
-                class="icon icon-checkmark"
-                style="margin-left: 16px; width: 10%"
-              ></span>
+              <span class="icon icon-checkmark" style="margin-left: 16px; width: 10%"></span>
             </button>
           </div>
           <!-- .row -->
@@ -328,12 +239,8 @@
           <h3 v-if="historial.length == 0"><b>No tiene historial</b></h3>
         </div>
         <div class="col-12">
-          <datatable
-            :columns="datatableHistorial.columns"
-            :data="this.historial"
-            class="table table-hover table-borderless"
-            v-if="historial.length > 0"
-          >
+          <datatable :columns="datatableHistorial.columns" :data="this.historial"
+            class="table table-hover table-borderless" v-if="historial.length > 0">
           </datatable>
         </div>
       </template>
@@ -385,7 +292,7 @@ export default {
       serverPath: serverConfig.permisosURL,
       error: {
         flag: false,
-        class: "", //is-valid
+        class: "datatable", //is-valid
         message: "",
       },
       success: {
@@ -436,8 +343,8 @@ export default {
                 row.close_value == undefined
                   ? 0
                   : row.close_value == null
-                  ? 0
-                  : row.close_value;
+                    ? 0
+                    : row.close_value;
               val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return " $ " + val;
@@ -531,8 +438,8 @@ export default {
                 row.close_value == undefined
                   ? 0
                   : row.close_value == null
-                  ? 0
-                  : row.close_value;
+                    ? 0
+                    : row.close_value;
               val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return " $ " + val;
@@ -685,7 +592,7 @@ export default {
     seleccionarRow(row, selected) {
       row.selected = selected;
       this.actSelectRow(row)
-        .then(() => {})
+        .then(() => { })
         .catch((response) => {
           this.error.flag = true;
           this.error.class = "is-invalid";
@@ -710,13 +617,16 @@ export default {
     font-weight: bold;
     color: #1c3a4e;
   }
+
   .cont-request-text {
     .cont-title {
       color: #1c3a4e;
+
       .title-1 {
         font-size: 40px;
         font-weight: bold;
       }
+
       .title-2 {
         font-weight: bold;
         font-size: 25px;
@@ -728,6 +638,7 @@ export default {
         }
       }
     }
+
     .form-request {
       .button1 {
         font-family: "Open Sans";
@@ -742,6 +653,7 @@ export default {
         padding-right: 5%;
         outline: none;
         border: none;
+
         &:hover {
           background: darken(#cddce6, 5);
           border: none;
@@ -760,6 +672,7 @@ export default {
         text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
+
         &:hover {
           background: darken(#7a7c7e, 5);
         }
@@ -782,6 +695,7 @@ export default {
       }
     }
   }
+
   .p1 {
     font-family: "Open Sans";
     font-style: normal;
@@ -790,6 +704,7 @@ export default {
     line-height: 16px;
     color: #454545;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -799,6 +714,7 @@ export default {
     color: #979494;
     text-align: center !important;
   }
+
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -807,6 +723,7 @@ export default {
     line-height: 16px;
     color: #999797;
   }
+
   .center {
     display: flex;
     align-items: center;
@@ -821,12 +738,14 @@ export default {
     text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
+
     &:hover {
       background: darken(#99a6af, 5);
     }
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
 
@@ -848,6 +767,7 @@ export default {
     float: right;
     //clear: right;
   }
+
   .mycheck {
     /*vertical-align: middle;
     position: relative;
@@ -859,7 +779,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+    //-webkit-appearance: none;
     //outline: none;
     //cursor: pointer;
   }
@@ -908,15 +828,15 @@ export default {
     transition: 0.4s;
   }
 
-  input:checked + .slider {
+  input:checked+.slider {
     background-color: #779b49;
   }
 
-  input:focus + .slider {
+  input:focus+.slider {
     box-shadow: 0 0 1px #779b49;
   }
 
-  input:checked + .slider:before {
+  input:checked+.slider:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
@@ -970,6 +890,7 @@ export default {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -979,6 +900,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -998,6 +920,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -1009,6 +932,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -1156,6 +1080,7 @@ export default {
     order: 0;
     flex-grow: 0;
   }
+
   .card-left {
     /* Auto Layout */
     display: flex;
@@ -1232,17 +1157,6 @@ export default {
     overflow: hidden;
   }
 
-  .titulo-pagina {
-    /* Subtítulos */
-    font-family: Poppins;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 20px;
-    line-height: 30px;
-    /* identical to box height */
-    /* Primary / 1 */
-    color: #1c3a4e;
-  }
 
   .card-left-titulo {
     /* Header Tablas */
@@ -1260,7 +1174,7 @@ export default {
     border-radius: 8px !important;
   }
 
-  thead > tr {
+  thead>tr {
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
@@ -1282,7 +1196,7 @@ export default {
     color: #000000;
   }
 
-  tbody > tr {
+  tbody>tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -1293,7 +1207,7 @@ export default {
     color: #454545;
   }
 
-  table > input {
+  table>input {
     border: 1px solid #aaaaaa;
     box-sizing: border-box;
     border-radius: 2px;
@@ -1306,13 +1220,13 @@ export default {
     border-radius: 8px;
   }
 
-  .custom-control-input:checked ~ .custom-control-label::before {
+  .custom-control-input:checked~.custom-control-label::before {
     color: #fff;
     border-color: #269887;
     background-color: #269887;
   }
 
-  .checkbox-blue:checked ~ .checkbox-blue::before {
+  .checkbox-blue:checked~.checkbox-blue::before {
     color: #fff;
     border-color: #269887;
     background-color: #269887;
@@ -1348,13 +1262,16 @@ export default {
     .col-auto {
       background-color: transparent;
     }
+
     ul {
       background-color: transparent;
     }
+
     .nav-item {
       background-color: transparent;
       border-bottom: 1px solid #e9ecee;
       width: 180px;
+
       a {
         color: black;
       }
@@ -1382,7 +1299,7 @@ export default {
     }
 
     .nav-pills .nav-link.active,
-    .nav-pills .show > .nav-link {
+    .nav-pills .show>.nav-link {
       color: black;
       background-color: white;
       /* Neutral / Black */
@@ -1412,7 +1329,7 @@ export default {
       align-items: center;
     }
 
-    .nav-link.active > .tab-title-content {
+    .nav-link.active>.tab-title-content {
       border-left: 4px solid #269887;
     }
 
@@ -1525,6 +1442,7 @@ export default {
       justify-content: center;
       vertical-align: center;
     }
+
     input {
       height: 40px;
       border: 0px;
@@ -1617,6 +1535,7 @@ export default {
     border: 1px solid #0075ff;
     box-sizing: border-box;
     border-radius: 4px;
+
     span {
       width: 595px;
       height: 56px;
@@ -1647,6 +1566,7 @@ export default {
     border: 1px solid #e66401;
     border-radius: 4px;
   }
+
   .box-cerrado {
     padding: 0px;
     margin-left: 20px;
@@ -1820,6 +1740,7 @@ export default {
     flex-grow: 0;
     margin: 0px 8px;
   }
+
   .toggle-search {
     /* Auto layout */
 

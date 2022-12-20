@@ -18,7 +18,7 @@
               placeholder="Nombre de la Grupo de Cargos"
             />
 
-            <div style="display: flex;" class="mt-4">
+            <div style="display: flex" class="mt-4">
               <button
                 :disabled="nameLN === ''"
                 @click="nextStep1GC('next')"
@@ -34,7 +34,7 @@
                 style="margin: auto"
                 @click="$bvModal.hide('modal-create-gc')"
               >
-                <span class="cta" >Cancelar</span>
+                <span class="cta">Cancelar</span>
               </button>
             </div>
           </div>
@@ -56,7 +56,7 @@
               <b>Nombre:</b> <span class="text-uppercase">{{ nameLN }}</span>
             </p>
 
-            <div style="display: flex;" class="pt-2">
+            <div style="display: flex" class="pt-2">
               <button
                 type="button"
                 class="button-secundary mr-4"
@@ -134,7 +134,7 @@
               class="form-control mt-5 input-vp2"
               placeholder="Nombre del Grupo de Cargos"
             />
-            <div style="display: flex;" class="mt-4">
+            <div style="display: flex" class="mt-4">
               <button
                 :disabled="checkEdit"
                 @click="nextStep2LN('next')"
@@ -149,10 +149,8 @@
                 type="button"
                 @click="nextStep2LN('nextD')"
               >
-                <img
-                  src="@/assets/images/icons/delete_trash_white.svg"
-                />
-                <span class="cta ml-2"> Borrar Grupo</span>                
+                <img src="@/assets/images/icons/delete_trash_white.svg" />
+                <span class="cta ml-2"> Borrar Grupo</span>
               </button>
             </div>
           </div>
@@ -191,7 +189,7 @@
                 style="border: none"
               >
                 <span class="cta" style="width: 100%">Guardar cambios</span>
-              </button>              
+              </button>
             </div>
           </div>
         </b-modal>
@@ -216,14 +214,14 @@
               {{ nameLN }}
             </p>
 
-            <div style="display: flex;" class="mt-2">
+            <div style="display: flex" class="mt-2">
               <button
                 type="button"
                 class="button-secundary mr-4"
                 style="margin: auto"
                 @click="nextStep2LN('previous')"
               >
-                <span class="cta" >No borrar</span>
+                <span class="cta">No borrar</span>
               </button>
               <button
                 class="delete button-primary enviar-mensaje ml-4"
@@ -234,7 +232,7 @@
                   src="@/assets/images/icons/delete_trash_white.svg"
                   alt=""
                 />
-                <span class="cta ml-2"> Borrar Grupo</span>                
+                <span class="cta ml-2"> Borrar Grupo</span>
               </button>
             </div>
           </div>
@@ -245,16 +243,10 @@
       <SelectSettings />
       <!-- Boton Crear Grupo de Cargos-->
       <div class="col-lg-4 col-sm-12 mt-4">
-        <button
-          @click="create"
-          type="button"
-          class="button-primary new-responsive"
-          style="border: none"
-        >
-          <span class="cta-small m-2" style="width: 100%"
-            >Agregar Grupo de Cargos +
-          </span>
-        </button>
+        <AddCategory
+          text="Agregar Grupo de Cargos +"
+          @nuevo="create"
+        ></AddCategory>
       </div>
     </div>
     <div class="row">
@@ -331,12 +323,14 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import SelectSettings from "@/components/platformSettings/selectSettings.vue";
+import AddCategory from "@/components/core/button/add-category.vue";
 import Pagination from "laravel-vue-pagination";
 export default {
   name: "groupOfCahrges",
   components: {
     SelectSettings,
     Pagination,
+    AddCategory,
   },
   data() {
     return {
@@ -679,12 +673,12 @@ export default {
     border: none;
   }
   .input-vp2,
-  button {
+  /*button {
     padding: 10px 10px;
     font-size: 15px;
     height: 50px;
     border-radius: 10px;
-  }
+  }*/
   .btn-outline-success {
     border-radius: 20px;
     color: #269887;

@@ -1,42 +1,50 @@
 <template>
   <div id="page-tips-shift" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5">
       <div class="page-tips-shift py-3">
         <div class="content-loader" v-if="getLoading">
-        <div id="loader2"></div>
-        <div class="cssload-dots">
-          <div class="cssload-dot"></div>
-          <div class="cssload-dot"></div>
-          <div class="cssload-dot"></div>
-          <div class="cssload-dot"></div>
-          <div class="cssload-dot"></div>
+          <div id="loader2"></div>
+          <div class="cssload-dots">
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+            <div class="cssload-dot"></div>
+          </div>
         </div>
-      </div>
         <div class="container">
-          <p class="mb-4 ml-4" v-if="id==null">
-            <span class="titulo-pagina">Gestiona aquí tu reporte de turnos </span>
-            <br> <span class="subtitulo-pagina">{{ this.puntoVenta != null ? this.puntoVenta.name : this.nombreBodega | capitalize }}</span>
-           
+          <p class="mb-4" v-if="id == null">
+            <span class="titulo-pagina">Gestiona aquí tu reporte de turnos
+            </span>
+            <br />
+            <span class="subtitulo-pagina">{{
+                this.puntoVenta != null
+                  ? this.puntoVenta.name
+                  : this.nombreBodega | capitalize
+            }}</span>
           </p>
           <div class="titutlo-editar" v-if="id > 0">
             <div class="row">
-            <div class="col-md-12">
-              <div style="display:flex;">
-                <label class="mr-2 breadcrumb-link"><a href="../../../tipsreporthistory">Historial de reportes</a></label>
-                <label class="breadcrumb-nolink"> > 
-                Detalle de tu reporte</label>   
-
-
+              <div class="col-md-12">
+                <div style="display: flex">
+                  <label class="mr-2 breadcrumb-link"><a href="../../../tipsreporthistory">Historial de
+                      reportes</a></label>
+                  <label class="breadcrumb-nolink">
+                    > Detalle de tu reporte</label>
+                </div>
               </div>
             </div>
-          </div>    
             <p class="mb-4 ml-4">
-              <span class="titulo-pagina"
-                >
+              <span class="titulo-pagina">
                 <h1>
-                Editar Reporte  {{ this.puntoVenta != null ? this.puntoVenta.name : "" }}
+                  Editar Reporte
+                  {{ this.puntoVenta != null ? this.puntoVenta.name : "" }}
                 </h1>
               </span>
             </p>
@@ -45,7 +53,7 @@
             <div class="col-md-8">
               <div class="card mb-4 card-personalizada">
                 <div class="card-header card-header-left">
-                  <h3 style="color:color: #263238;" >Reporte de turnos</h3>
+                  <h3 style="color:color: #263238;">Reporte de turnos</h3>
                 </div>
                 <div class="card-body col-12">
                   <!-- Managger -->
@@ -54,51 +62,32 @@
                       <div class="input-group-prepend">
                         <span class="icon icon-search1"></span>
                       </div>
-                      <input
-                        type="search"
-                         placeholder="Buscar empleado" 
-                        aria-label="Buscar empleado" 
-                        autocomplete="off"
-                         class="form-control body_regular "
-                        v-model="searchTips"
-                        style="border:0px"
-                      />
+                      <input type="search" placeholder="Buscar empleado" aria-label="Buscar empleado" autocomplete="off"
+                        class="form-control body_regular" v-model="searchTips" style="border: 0px; outline: 0;
+    border: 0;
+    appearance: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    box-shadow: none;" />
                     </div>
                   </div>
                   <!-- Supervisor -->
-                  <div
-                    class="col-6"
-                    v-if="user.core_role_code == 'supervisor-bodegas'"
-                  >
-                    <b-form-select
-                      class="form-control mt-4 mb-4"
-                      v-model="bodegaSelected"
-                      :options="bodegas"
-                      value-field="id"
-                      text-field="name"
-                      @change="cargarBodega($event)"
-                    >
-                      <b-form-select-option :value="null" selected
-                        >Punto de venta</b-form-select-option
-                      >
+                  <div class="col-6" v-if="user.core_role_code == 'supervisor-bodegas'">
+                    <b-form-select class="form-control p-4 mt-4 mb-4" v-model="bodegaSelected" :options="bodegas"
+                      value-field="id" text-field="name" @change="cargarBodega($event)">
+                      <b-form-select-option :value="null" selected>Punto de venta</b-form-select-option>
                     </b-form-select>
+
+
                   </div>
                   <div class="ml-4 mt-2 mb-1 mr-1">
-                    <datatable
-                      :columns="datatableDP.columns"
-                      :data="this.filteredTipshift"
-                      class="table table-hover table-borderless "
-                    >
+                    <datatable :columns="datatableDP.columns" :data="this.filteredTipshift"
+                      class="table table-hover table-borderless">
                       <template scope="{ row, columns }">
                         <tr :class="[row.selected ? 'selection-table' : '']">
                           <template>
-                            <datatable-cell
-                              v-for="(column, j) in columns"
-                              :key="j"
-                              :column="column"
-                              :row="row"
-                              class="cell-border"
-                            ></datatable-cell>
+                            <datatable-cell v-for="(column, j) in columns" :key="j" :column="column" :row="row"
+                              class="cell-border"></datatable-cell>
                           </template>
                         </tr>
                       </template>
@@ -107,27 +96,21 @@
                 </div>
               </div>
               <div class="card card-personalizada mb-4">
-                <div class="row" style="flex-direction: row;width:100%;">
+                <div class="row" style="flex-direction: row; width: 100%">
                   <div class="col-xs-12 col-md-9 mb-3 mt-3 ml-1">
-                    <b-form-checkbox
-                      v-model="checkedNovedad"
-                      name="check-button"
-                      switch
-                      size="lg"
-                      class="checkbox-slide"
-                    >
-                        <span class="tbl_header" style="color: #546E7A;font-weight: 600;"> ¿Tienes alguna novedad de nómina por reportar?</span>
-                      </b-form-checkbox>
+                    <b-form-checkbox v-model="checkedNovedad" name="check-button" switch size="lg" class="ml-4">
+                      <span class="tbl_header" style="color: #546e7a; font-weight: 600">
+                        ¿Tienes alguna novedad de nómina por reportar?</span>
+                    </b-form-checkbox>
                   </div>
-                 <div class="col-xs-6 text-center mb-3 mt-3">
-                    <div
-                      class="text-novedad-info"
-                      v-b-popover.hover.topright="
-                        'Un reporte de novedad de nómina puede llegar a ser un reemplazo o un rotativo'
-                      "
-                    >
-                       <span class="cta-small" style="color:#B0BEC5;"> Ver información </span>
-                      <span class="icon icon-info ml-2 mt-1" style="color:#B0BEC5;"></span>
+                  <div class="col-xs-6 text-center mb-3 mt-3">
+                    <div class="text-novedad-info" v-b-popover.hover.topright="
+                      'Un reporte de novedad de nómina puede llegar a ser un reemplazo o un rotativo'
+                    ">
+                      <span class="cta-small" style="color: #b0bec5">
+                        Ver información
+                      </span>
+                      <span class="icon icon-info ml-2 mt-1" style="color: #b0bec5"></span>
                     </div>
                   </div>
                 </div>
@@ -136,129 +119,109 @@
             <div class="col-md-4">
               <div class="row">
                 <div class="col-12">
-                  <div
-                    class="reloj-letras pl-2 "
-                    style="display: flex; flex-direction: row"
-                  >
+                  <div class="reloj-letras pl-2  mb-4" style="display: flex; flex-direction: row">
                     <div>
-                      <img
-                        alt="Calendar"
-                        src="@/assets/images/icons/calendar.svg"
-                      />
+                      <img alt="Calendar" src="@/assets/images/icons/calendar.svg" />
                     </div>
                     <div class="ml-3" style="position: realtive; top: -1px">
-                      <span
-                        class="tbl_header"
-                        style="font-weight: bold;color:#color: #546E7A;"
-                        >Fecha de reporte</span
-                      ><br />
+                      <span class="tbl_header" style="font-weight: bold;color:#color: #546E7A;">Fecha de
+                        reporte</span><br />
                       <span class="label-regular" style="color: #546e7a">
-                        {{ (this.fecha)? this.$moment(this.fecha).format("LL") : this.$moment(this.lastDateTipshiftReport).format("LL") }}</span
-                      >
+                        {{
+                            this.fecha
+                              ? this.$moment(this.fecha).format("LL")
+                              : this.lastDateTipshiftReport
+                                ? this.$moment(this.lastDateTipshiftReport).format(
+                                  "LL"
+                                )
+                                : "Seleccione un punto de venta"
+                        }}</span>
                     </div>
                   </div>
                 </div>
               </div>
-              <div
-                class="card card-personalizada2"
-                v-if="user.core_role_code == 'manager'"
-              >
+              <div class="card card-personalizada2" v-if="user.core_role_code == 'manager'">
                 <div class="card-header">
                   <b class="card-header-text">Empleados seleccionados</b>
                 </div>
                 <div class="card-body text-center" style="width: 100%">
                   <h5 class="card-title" v-if="this.algunSeleccionado">
-                    <span class="ml-3 body_regular" style="color: #78909c"
-                      >Aún no has seleccionado ningún empleado.</span
-                    >
+                    <span class="ml-3 body_regular" style="color: #78909c">Aún no has seleccionado ningún
+                      empleado.</span>
                   </h5>
                   <div class="col-md-12" style="padding: 0; width: 300px">
                     <ul class="text-left list-group list-group-flush">
                       <div v-for="row in tipshift" :key="row.id">
                         <li v-if="row.selected" class="text-left">
                           <div class="badge">
-                            <div
-                              class="btn-group text-left ml-4"
-                              style="border-bottom: 1px solid #eceff1;width:340px;"
-                            >
-                              <span
-                                v-on:click="seleccionarRow(row, false)"
-                                class="mr-2"
-                                style="width: 30px"
-                              >
-                                <img
-                                  alt="Eliminar"
-                                  src="@/assets/images/icons/quitar.svg"
-                                />
-                                </span>
-                              <h6
-                                class="card-text-name"
-                                v-b-tooltip.hover
-                                v-bind:title="row.nombre"
-                              >
-                                {{ 'CC ' + row.cc + ' - ' + row.nombre | capitalize }}
+                            <div class="btn-group text-left ml-4" style="
+                                border-bottom: 1px solid #eceff1;
+                                width: 340px;
+                              ">
+                              <span v-on:click="seleccionarRow(row, false)" class="mr-2" style="width: 30px">
+                                <img alt="Eliminar" src="@/assets/images/icons/quitar.svg" />
+                              </span>
+                              <h6 class="card-text-name" v-b-tooltip.hover v-bind:title="row.nombre">
+                                {{
+                                    ("CC " + row.cc + " - " + row.nombre)
+                                    | capitalize
+                                }}
                               </h6>
-                              <h6
-                                class="card-text-cargo"
-                                v-b-tooltip.hover
-                                v-bind:title="row.cargo"
-                              >
+                              <h6 class="card-text-cargo" v-b-tooltip.hover v-bind:title="row.cargo">
                                 | {{ row.cargo | capitalize }}
                               </h6>
                             </div>
-                          </div>
-                        </li>
+                            </div>
+                          </li>
+                        
                       </div>
                     </ul>
                   </div>
                 </div>
               </div>
-              <!-- user Supervisor -->
-              <div
-                class="card card-personalizada"
-                v-if="user.core_role_code == 'supervisor-bodegas'"
-              >
-                <div class="card-header">
-                  <b class="card-header-text">Puntos de venta</b>
-                </div>
-                <div
-                  class="card-body"
-                  
-                >
-                  <div class="col-md-12" style="padding: 0">
-                    <ul class="text-left list-group list-group-flush">
-                      <div v-for="bodega in bodegas" :key="bodega.id">
-                        <li class="text-left">
-                          <div class="badge ancho-completo">
-                            <div class="btn-group ancho-completo">
-                              <h6
-                                class="card-text-name-bodega"
-                                v-b-tooltip.hover
-                                v-bind:title="bodega.name"
-                              >
-                                {{ bodega.name | capitalize }}
-                              </h6>
-                              <span
-                                class="chips-bodega-proceso"
-                                v-if="bodegaSelected == bodega.id"
-                              >
+                      <!-- user Supervisor -->
+                      <div
+                        class="card card-personalizada"
+                        v-if="user.core_role_code == 'supervisor-bodegas'"
+                    >
+                      <div class="card-header">
+                        <b class="card-header-text">Puntos de venta</b>
+                      </div>
+                      <div class="card-body">
+                        <div class="col-md-12" style="padding: 0">
+                          <ul class="text-left list-group list-group-flush">
+                            <div v-for="bodega in bodegas" :key="bodega.id">
+                              <li class="text-left">
+                                <div class="badge ancho-completo">
+                                  <div class="btn-group ancho-completo">
+                                    <h6
+                                        class="card-text-name-bodega"
+                                        v-b-tooltip.hover
+                                        v-bind:title="bodega.name"
+                                    >
+                                      {{ bodega.name | capitalize }}
+                                    </h6>
+                                    <span
+                                        class="chips-bodega-proceso"
+                                        v-if="bodegaSelected == bodega.id"
+                                    >
                                 <span
-                                  class="icon icon-spinner9 iconProceso mr-1"
+                                    class="icon icon-spinner9 iconProceso mr-1"
                                 ></span>
                                 <span class="ml-1 text-proceso">
                                   En proceso</span
                                 >
                               </span>
-                              <span
-                                class="chips-bodega-pendiente"
-                                v-else-if="
+                                    <span
+                                        class="chips-bodega-pendiente"
+                                        v-else-if="
                                   lastDateTipshiftReport != bodega.dateclose ||
                                   lastDateTipshiftReport == null ||
                                   bodega.dateclose == null
                                 "
-                              >
+                                    >
                                 <span
-                                  class="
+                                    class="
                                     icon icon-circle-clock
                                     iconPendiente
                                     mr-1
@@ -268,57 +231,47 @@
                                   Pendiente</span
                                 >
                               </span>
-                              <span
-                                class="chips-bodega-terminado"
-                                v-if="
+                                    <span
+                                        class="chips-bodega-terminado"
+                                        v-if="
                                   lastDateTipshiftReport == bodega.dateclose &&
                                   lastDateTipshiftReport != null &&
                                   bodega.dateclose != null
                                 "
-                              >
+                                    >
                                 <span
-                                  class="icon icon-lock iconTerminado mr-1"
+                                    class="icon icon-lock iconTerminado mr-1"
                                 ></span>
                                 <span class="ml-1 text-terminado">
                                   Terminado</span
                                 >
                               </span>
+                                  </div>
+                                </div>
+                              </li>
                             </div>
-                          </div>
-                        </li>
+                          </ul>
+                        </div>
                       </div>
-                    </ul>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
 
           <div class="row">
             <div class="col-md-12" v-if="checkedNovedad">
               <h3>Selecciona el tipo de novedad a reportar:</h3>
               <div class="content-toggle">
                 <div class="toggle-search">
-                  <button
-                    type="button"
-                    name="btn_Reemplazos"
-                    class="btn_optionlogin"
-                    @click="ActiveBtnReemplazos"
-                    :class="{ bn_active: activeBtn === 'Reemplazos' }"
-                  >
+                  <button type="button" name="btn_Reemplazos" class="btn_optionlogin" @click="ActiveBtnReemplazos"
+                    :class="{ bn_active: activeBtn === 'Reemplazos' }">
                     <span class="cta ml-3"> Reemplazos</span>
                     <div class="Novedades" v-if="getTotalNovedades > 0">
                       {{ getTotalNovedades }}
                     </div>
                   </button>
 
-                  <button
-                    type="button"
-                    name="btnRotativos"
-                    class="btn_optionlogin"
-                    @click="ActiveBtnRotativos"
-                    :class="{ bn_active: activeBtn === 'Rotativos' }"
-                  >
+                  <button type="button" name="btnRotativos" class="btn_optionlogin" @click="ActiveBtnRotativos"
+                    :class="{ bn_active: activeBtn === 'Rotativos' }">
                     <span class="cta"> Rotativos</span>
                     <div class="Novedades" v-if="getTotalRotativos > 0">
                       {{ getTotalRotativos }}
@@ -327,273 +280,162 @@
                 </div>
               </div>
               <b-card-text v-if="activeBtn == 'Reemplazos'">
-                <div
-                  class="card"
-                  v-bind:class="
-                    this.novedades.length > 0
-                      ? 'card-personalizada3'
-                      : 'card-personalizada3-enblanco'
-                  "
-                >
+                <div class="card" v-bind:class="
+                  this.novedades.length > 0
+                    ? 'card-personalizada3'
+                    : 'card-personalizada3-enblanco'
+                ">
                   <div class="card-header text-left card-header-novedad">
                     <b>¿Quién realizó el reemplazo?</b>
                   </div>
                   <div class="card-body ml-3">
                     <div class="row">
                       <div class="col-6 mt-3 mb-4">
-                        <vue-bootstrap-typeahead
-                          class="
+                        <vue-bootstrap-typeahead class="
                             typehead typehead-n-border typehead-relative
                             text-buscar
-                          "
-                          v-model="buscarNovedad"
-                          :data="listAutocompleteNovedad"
-                          :serializer="(item) => item.name"
-                          @hit="colaboradorSeleccionado = $event"
-                          placeholder="Aún no has buscado ningún empleado"
-                          style="width: 428px"
-                        >
+                          " v-model="buscarNovedad" :data="listAutocompleteNovedad" :serializer="(item) => item.name"
+                          @hit="colaboradorSeleccionado = $event" placeholder="Aún no has buscado ningún empleado"
+                          style="width: 428px;">
                           <!-- Append a button -->
                           <template slot="prepend">
                             <span class="icon icon-search1"></span>
                           </template>
                         </vue-bootstrap-typeahead>
                         <span v-if="loadingAutocomplete" role="status">
-                          <img
-                            class="spinner-logo mt-2"
-                            src="../../assets/images/login/master_isotipo_VP.svg"
-                            style="margin: auto; width: 20px; height: 20px"
-                            alt="logo"
-                          />
+                          <img class="spinner-logo mt-2" src="../../assets/images/login/master_isotipo_VP.svg"
+                            style="margin: auto; width: 20px; height: 20px" alt="logo" />
                           <span class="sr-only">Loading...</span>
                         </span>
                       </div>
                       <div class="col-12">
-                        <b-alert
-                          v-model="keyAlert"
-                          class="alert-custom-danger"
-                          variant="danger"
-                        >
+                        <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
                           <span class="icon-warning text-warning"></span>
                           Actualmente <b>{{ msgAlertColaborador }}</b>
                           tiene un turno registrado en el punto de venta de
                           <b>{{
-                            this.puntoVentaError != null
-                              ? this.puntoVentaError.punto_venta
-                              : ""
-                          }}</b
-                          >. Si crees que se requiere corrección, ponte en
+                              this.puntoVentaError != null
+                                ? this.puntoVentaError.punto_venta
+                                : ""
+                          }}</b>. Si crees que se requiere corrección, ponte en
                           contacto con el Manager encargado.
                         </b-alert>
                       </div>
                     </div>
-                    <div
-                      class="ml-4 mt-2 mb-1 mr-1"
-                      v-if="this.novedades.length > 0"
-                    >
-                      <datatable
-                        :columns="datatableNovedad.columns"
-                        :data="this.getNovedades"
-                        class="
-                          table table-hover table-borderless                         
-                        "
-                      >
+                    <div class="ml-4 mt-2 mb-1 mr-1" v-if="this.novedades.length > 0">
+                      <datatable :columns="datatableNovedad.columns" :data="this.getNovedades"
+                        class="table table-hover table-borderless">
                       </datatable>
                     </div>
                   </div>
-                  <div
-                    class="card-body"
-                    style="width: 100%"
-                    v-if="this.novedades.length > 0"
-                  >
+                  <div class="card-body" style="width: 100%" v-if="this.novedades.length > 0">
                     <div class="text-left ml-4 text-novedad-descripcion">
                       <b>¿Tienes algo por contar acerca de esta novedad?</b>
                     </div>
                     <div class="baseline_box ml-4 mr-4" id="baseline_box1">
-                      <textarea
-                        id="textarea"
-                        v-model="descripcion"
-                        class="ml-4"
-                        width="900px"
-                        placeholder="Descripción de la novedad"
-                        @click="changeborder1(true)"
-                        @blur="changeborder1(false)"
-                      ></textarea>
-                      <label
-                        for="textarea"
-                        >Descripción de la novedad
-                      </label>
+                      <textarea id="textarea" v-model="descripcion" class="ml-4 input-text" width="900px"
+                        placeholder="Descripción de la novedad" @click="changeborder1(true)"
+                        @blur="changeborder1(false)"></textarea>
+                      <label for="textarea" class="label-helper">Descripción de la novedad </label>
                     </div>
                   </div>
                 </div>
               </b-card-text>
               <b-card-text v-if="activeBtn == 'Rotativos'">
-                <div
-                  class="card"
-                  v-bind:class="
-                    this.novedades.length > 0
-                      ? 'card-personalizada3'
-                      : 'card-personalizada3-enblanco'
-                  "
-                >
+                <div class="card" v-bind:class="
+                  this.novedades.length > 0
+                    ? 'card-personalizada3'
+                    : 'card-personalizada3-enblanco'
+                ">
                   <div class="card-header text-left card-header-novedad">
                     <b>¿Quién realizó el turno rotativo?</b>
                   </div>
                   <div class="card-body ml-3">
                     <div class="row">
                       <div class="mt-3 mb-4 col-6">
-                        <vue-bootstrap-typeahead
-                          class="
+                        <vue-bootstrap-typeahead class="
                             typehead typehead-n-border typehead-relative
                             text-buscar
-                          "
-                          v-model="buscarNovedadRotativo"
-                          :data="listAutocompleteNovedad"
-                          :serializer="(item) => item.name"
-                          @hit="colaboradorSeleccionadoRotativo = $event"
-                          placeholder="Aún no has buscado ningún empleado"
-                          style="width: 428px"
-                        >
+                          " v-model="buscarNovedadRotativo" :data="listAutocompleteNovedad"
+                          :serializer="(item) => item.name" @hit="colaboradorSeleccionadoRotativo = $event"
+                          placeholder="Aún no has buscado ningún empleado" style="width: 428px">
                           <!-- Append a button -->
                           <template slot="prepend">
                             <span class="icon icon-search1"></span>
                           </template>
                         </vue-bootstrap-typeahead>
                         <span v-if="loadingAutocomplete" role="status">
-                          <img
-                            class="spinner-logo mt-2"
-                            src="../../assets/images/login/master_isotipo_VP.svg"
-                            style="margin: auto; width: 20px; height: 20px"
-                            alt="logo"
-                          />
+                          <img class="spinner-logo mt-2" src="../../assets/images/login/master_isotipo_VP.svg"
+                            style="margin: auto; width: 20px; height: 20px" alt="logo" />
                           <span class="sr-only">Loading...</span>
                         </span>
                       </div>
                       <div class="col-12">
-                        <b-alert
-                          v-model="keyAlert"
-                          class="alert-custom-danger"
-                          variant="danger"
-                        >
+                        <b-alert v-model="keyAlert" class="alert-custom-danger" variant="danger">
                           <span class="icon-warning text-warning"></span>
                           Actualmente <b>{{ msgAlertColaborador }}</b>
                           tiene un turno registrado en el punto de venta de
                           <b>{{
-                            this.puntoVentaError != null
-                              ? this.puntoVentaError.punto_venta
-                              : ""
-                          }}</b
-                          >. Si crees que se requiere corrección, ponte en
+                              this.puntoVentaError != null
+                                ? this.puntoVentaError.punto_venta
+                                : ""
+                          }}</b>. Si crees que se requiere corrección, ponte en
                           contacto con el Manager encargado.
                         </b-alert>
                       </div>
                     </div>
-                    <div
-                      class="ml-4 mt-2 mb-1 mr-1"
-                      v-if="this.novedades.length > 0"
-                    >
-                      <datatable
-                        :columns="datatableNovedad.columns"
-                        :data="this.getRotativos"
-                        class="
-                          table table-hover table-borderless
-                        "
-                      >
+                    <div class="ml-4 mt-2 mb-1 mr-1" v-if="this.novedades.length > 0">
+                      <datatable :columns="datatableNovedad.columns" :data="this.getRotativos"
+                        class="table table-hover table-borderless">
                       </datatable>
                     </div>
                   </div>
-                  <div
-                    class="card-body"
-                    style="width: 100%"
-                    v-if="this.novedades.length > 0"
-                  >
+                  <div class="card-body" style="width: 100%" v-if="this.novedades.length > 0">
                     <div class="text-left ml-4 text-novedad-descripcion">
                       <b>¿Tienes algo por contar acerca de esta novedad?</b>
                     </div>
                     <div class="baseline_box ml-4 mr-4" id="baseline_box1">
-                      <textarea
-                        id="textarea"
-                        v-model="descripcion"
-                        class="ml-4"
-                        width="900px"
-                        placeholder="Descripción de la novedad"
-                        @click="changeborder1(true)"
-                        @blur="changeborder1(false)"
-                      ></textarea>
-                      <label
-                        for="textarea"
-                        >Descripción de la novedad
-                      </label>
+                      <textarea id="textarea" v-model="descripcion" class="ml-4 input-text" width="900px"
+                        placeholder="Descripción de la novedad" @click="changeborder1(true)"
+                        @blur="changeborder1(false)"></textarea>
+                      <label for="textarea" class="label-helper">Descripción de la novedad </label>
                     </div>
+                        </div>
+                      </div>
+                    </b-card-text>
                   </div>
                 </div>
-              </b-card-text>
-            </div>
-          </div>
 
           <div class="row">
             <div class="col-md-12 mt-3" style="display: flex">
-              <button
-                :disabled="loadingConfirmar"
-                class="button-danger"
-                style="width: 200px; margin-right: 20px"
-                pill
-                v-on:click="descartar_reporte"
-                v-if="id > 0"
-              >
+              <button :disabled="loadingConfirmar" class="button-danger" style="width: 200px; margin-right: 20px" pill
+                v-on:click="descartar_reporte" v-if="id > 0">
                 <span class="cta" style="width: 80%"> Descartar cambios </span>
-                <span
-                  class="icon icon-cross"
-                  style="margin-left: 16px; width: 10%"
-                ></span>
+                <span class="icon icon-cross" style="margin-left: 16px; width: 10%"></span>
               </button>
-              <button
-                :disabled="loadingConfirmar"
-                class="button-primary button-confirmar"
-                style="border: none; alig-text: right"
-                pill
-                v-on:click="update_reporte"
-                v-if="id > 0"
-              >
+              <button :disabled="loadingConfirmar" class="button-primary button-confirmar"
+                style="border: none; alig-text: right" pill v-on:click="update_reporte" v-if="id > 0">
                 <span class="cta" style="width: 80%"> Guardar Cambios </span>
-                <span
-                  class="icon icon-checkmark"
-                  style="margin-left: 16px; width: 10%"
-                ></span>
+                <span class="icon icon-checkmark" style="margin-left: 16px; width: 10%"></span>
               </button>
 
-              <button
-                :disabled="loadingConfirmar"
-                class="button-primary button-confirmar"
-                style="border: none"
-                pill
-                v-on:click="confirmar_reporte"
-                v-if="id == null"
-              >
+              <button :disabled="loadingConfirmar" class="button-confirmar button-primary " style="border: none" pill
+                v-on:click="confirmar_reporte" v-if="id == null">
                 <span class="cta" style="width: 80%"> Confirmar reporte</span>
-                <span
-                  class="icon icon-checkmark"
-                  style="margin-left: 16px; width: 10%"
-                ></span>
+                <span class="icon icon-checkmark" style="margin-left: 16px; width: 10%"></span>
               </button>
             </div>
 
             <b-modal id="modal-scoped" centered hide-footer>
-              <div
-                style="
+              <div style="
                   position: realtive;
                   display: flex;
                   width: 100%;
                   padding-top: 20px;
                   padding-bottom: 20px;
                   margin-bottom: 15px;
-                "
-              >
-                <h1
-                  class="display-1"
-                  style="margin: auto; width: auto; margin-bottom: 15px"
-                >
-                
+                ">
+                <h1 class="display-1" style="margin: auto; width: auto; margin-bottom: 15px">
                   <span v-bind:class="modal_class"></span>
                 </h1>
               </div>
@@ -601,40 +443,23 @@
               <h3 class="mt-20 mb-12 title-card" style="color: #263238">
                 {{ modal_title }}
               </h3>
-              <p
-                class="table-value"
-                style="
+              <p class="table-value" style="
                   text-align: center;
                   color: #546e7a;
                   margin-top: 12px;
                   margin-bottom: 35px;
-                "
-              >
+                ">
                 {{ modal_msg }}
               </p>
               <div style="width: 100%">
-                <button
-                  v-if="!loadingOn"
-                  @click="$bvModal.hide('modal-scoped')"
-                  type="button"
-                  class="button-primary enviar-mensaje"
-                  style="border: none"
-                >
+                <button v-if="!loadingOn" @click="$bvModal.hide('modal-scoped')" type="button"
+                  class="button-primary enviar-mensaje" style="border: none">
                   <span class="cta" width="100%">Confirmar</span>
                 </button>
 
-                <button
-                  v-else-if="loadingOn"
-                  class="button-primary enviar-mensaje"
-                  style="border: none"
-                  role="status"
-                >
-                  <img
-                    class="spinner-logo"
-                    src="../../assets/images/login/master_isotipo_VP.svg"
-                    style="margin: auto; width: 20px; height: 20px"
-                    alt="logo"
-                  />
+                <button v-else-if="loadingOn" class="button-primary enviar-mensaje" style="border: none" role="status">
+                  <img class="spinner-logo" src="../../assets/images/login/master_isotipo_VP.svg"
+                    style="margin: auto; width: 20px; height: 20px" alt="logo" />
                   <span class="sr-only">Loading...</span>
                 </button>
               </div>
@@ -645,6 +470,7 @@
       </div>
     </div>
   </div>
+
   <!-- #page-request -->
 </template>
 
@@ -656,6 +482,7 @@ import SelectRow from "@/components/datatables/SelectRow.vue";
 import SelectAll from "@/components/datatables/SelectAll.vue";
 import EditField from "@/components/datatables/EditField.vue";
 import EditFieldDelete from "@/components/datatables/EditFieldDelete.vue";
+import InfoModal from "@/components/core/modal/info-modal.vue";
 //import moment from 'moment';
 
 import { mapActions, mapState, mapGetters } from "vuex";
@@ -666,6 +493,10 @@ export default {
   components: {
     MainBarMenuV2,
     HeadingUser,
+    InfoModal,
+    alertV2: () => import('@/components/common/toasters/AlertV2.vue'),
+    toasterInformative: () => import("@/components/common/toasters/Informative.vue"),
+    ModalConfirmation: () => import('../../components/common/modal/ModalConfirmation.vue')
   },
   data() {
     return {
@@ -682,6 +513,7 @@ export default {
         punto_venta: null,
         colaborador: null,
       },
+      tienePdvAsignado: true,
       // Autocomplete novedades
       buscarNovedad: "",
       buscarNovedadRotativo: "",
@@ -689,13 +521,17 @@ export default {
       colaboradorSeleccionadoRotativo: null,
       novedadColaboradores: [],
       timestamp: this.$moment().format("LL"),
-      
+
       runtime: null,
 
       validated: false,
       keyAlert: false,
       nombreBodega: "",
 
+      idModalInfo: "idInfoModal",
+      titleModalInfo: "¡Error!",
+      contentModalInfo: "¡No tienes un punto de venta asignado!",
+      statusClassModalInfo: "danger",
       // Mensajes alert
       msgAlertColaborador: "",
 
@@ -744,8 +580,8 @@ export default {
             align: "left",
             headerClass: "text-left",
             representedAs: function (row) {
-              return 'CC ' +  row.cc + ' - ' + row.nombre
-            }
+              return "CC " + row.cc + " - " + row.nombre;
+            },
           },
           {
             label: "Cargo",
@@ -763,8 +599,8 @@ export default {
                 row.close_value == undefined
                   ? 0
                   : row.close_value == null
-                  ? 0
-                  : row.close_value;
+                    ? 0
+                    : row.close_value;
               val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return " $ " + val;
@@ -848,8 +684,8 @@ export default {
                 row.close_value == undefined
                   ? 0
                   : row.close_value == null
-                  ? 0
-                  : row.close_value;
+                    ? 0
+                    : row.close_value;
               val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return " $ " + val;
@@ -919,8 +755,8 @@ export default {
                 row.close_value == undefined
                   ? 0
                   : row.close_value == null
-                  ? 0
-                  : row.close_value;
+                    ? 0
+                    : row.close_value;
               val = (val / 1).toFixed(2).replace(".", ",");
               val = val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
               return " $ " + val;
@@ -931,6 +767,13 @@ export default {
       },
 
       selected_rows: [],
+
+      showTurnReport: false,
+      showTurn: false,
+      emailTurnReport: 'Nomina@virtualpartner.com',
+      reasonToBlocked: '',
+      reasonDisable: '',
+      showTurnReportApproved: false
     };
   },
 
@@ -943,7 +786,7 @@ export default {
         newVal = newVal.trim();
         if (newVal.length > 0) {
           this.actGetNovedades(newVal)
-            .then(() => {})
+            .then(() => { })
             .catch((response) => {
               this.error.flag = true;
               this.error.class = "is-invalid";
@@ -962,7 +805,7 @@ export default {
         newVal = newVal.trim();
         if (newVal.length > 0) {
           this.actGetNovedades(newVal)
-            .then(() => {})
+            .then(() => { })
             .catch((response) => {
               this.error.flag = true;
               this.error.class = "is-invalid";
@@ -1031,8 +874,22 @@ export default {
         }
       }
     },
+
+    /**
+     * Consultar registros de solicitudes en proceso de aprobacion
+     */
+    showTurnReport() {
+      if (this.showTurnReport) {
+        this.getTurnReportLock()
+      }
+    }
   },
   beforeMount() {
+    /***
+     * Mira si el Manager esta bloqueado
+     */
+    this.IamIsLocked()
+
     if (this.user.core_role_code == "supervisor-bodegas") {
       this.actLoadBodegas();
       if (this.bodegaSelected != null) {
@@ -1064,7 +921,7 @@ export default {
       "loadingAutocomplete",
       "loadingConfirmar",
       "lastDateTipshiftReport",
-      "loadingOn"
+      "loadingOn",
     ]),
     ...mapGetters("modTipshiftReport", [
       "getAllSelected",
@@ -1077,6 +934,11 @@ export default {
       "getTotalNovedades",
       "getTotalRotativos",
       "getCharges",
+      'getErrorsToBlocked',
+      'getIsBlocked',
+      'getProcessing',
+      'getReportLock',
+      'getProcessingReportLock'
     ]),
 
     /*...mapMutations("modTipshiftReport",[
@@ -1098,17 +960,27 @@ export default {
       if (bvEvent) {
         if (bvEvent.componentId == "modal-scoped") {
           if (this.id == null) {
-            if (this.response.status == "success") {
+            if (!this.response.error) {
               this.$router.push({
                 path:
                   "/tipsreporthistory/" +
                   this.response.cierre.id +
                   "/" +
-                  this.response.cierre.date,
+                  this.response.cierre.date +
+                  "/" +
+                  this.response.cierre.pro_point_sale_id,
               });
             }
           } else {
-            this.$router.push({ path: "/tipsreporthistory" });
+            this.$router.push({
+              path:
+                "/tipsreporthistory/" +
+                this.response.cierre.id +
+                "/" +
+                this.response.cierre.date +
+                "/" +
+                this.response.cierre.pro_point_sale_id,
+            });
           }
         }
       }
@@ -1142,8 +1014,20 @@ export default {
       "actSetTipshift",
       "actSetNovedades",
       "actLoadBodegas",
+      'IamIsLocked',
+      'enableToTurnReport',
+      'getTurnReportLock'
     ]),
-
+    showDetailTurnReport ({ reason }) {
+      this.reasonDisable = reason
+      this.$bvModal.show('show-detail-turn-report')
+    },
+    sendEnableToTurnReport() {
+      this.enableToTurnReport({ reason: this.reasonToBlocked }).then(() => {
+          this.$bvModal.show('propinas-modal-success')
+          this.getTurnReportLock()
+      })
+    },
     limpiar() {
       this.actSetNullNovedades();
       this.actSetTableNovedades([]);
@@ -1193,11 +1077,15 @@ export default {
         date: fecha,
       };
       this.actGetTipshift(datos)
-        .then(() => {
+        .then((datos) => {
           // calcular cantidad de novedades
           this.checkedNovedad = this.novedades.length > 0 ? true : false;
           this.descripcion =
             this.novedades.length > 0 ? this.novedades[0].description : "";
+          if (datos.error) {
+            this.tienePdvAsignado = false;
+            this.$bvModal.show(this.idModalInfo);
+          }
         })
         .catch((response) => {
           this.error.flag = true;
@@ -1210,7 +1098,7 @@ export default {
     seleccionarRow(row, selected) {
       row.selected = selected;
       this.actSelectRow(row)
-        .then(() => {})
+        .then(() => { })
         .catch((response) => {
           this.error.flag = true;
           this.error.class = "is-invalid";
@@ -1423,24 +1311,28 @@ export default {
 
 <style lang="scss" scoped>
 //@import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-
-
-
+.form-control:disabled {
+  background-color: transparent !important;
+}
+.baseline_box {
+  width: 100%;
+}
 .page-tips-shift {
-
-
   .title-3 {
     font-size: 24px;
     font-weight: bold;
     color: #1c3a4e;
   }
+
   .cont-request-text {
     .cont-title {
       color: #1c3a4e;
+
       .title-1 {
         font-size: 40px;
         font-weight: bold;
       }
+
       .title-2 {
         font-weight: bold;
         font-size: 25px;
@@ -1452,6 +1344,7 @@ export default {
         }
       }
     }
+
     .form-request {
       .button1 {
         font-family: "Open Sans";
@@ -1465,11 +1358,11 @@ export default {
         padding-right: 5%;
         outline: none;
         border: none;
+
         &:hover {
           background: darken(#cddce6, 5);
           border: none;
         }
-        
       }
 
       .button2 {
@@ -1484,6 +1377,7 @@ export default {
         text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
+
         &:hover {
           background: darken(#7a7c7e, 5);
         }
@@ -1501,6 +1395,7 @@ export default {
       }
     }
   }
+
   .p1 {
     font-family: "Open Sans";
     font-style: normal;
@@ -1509,6 +1404,7 @@ export default {
     line-height: 16px;
     color: #454545;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -1518,6 +1414,7 @@ export default {
     color: #979494;
     text-align: center !important;
   }
+
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -1526,6 +1423,7 @@ export default {
     line-height: 16px;
     color: #999797;
   }
+
   .center {
     display: flex;
     align-items: center;
@@ -1540,12 +1438,14 @@ export default {
     text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
+
     &:hover {
       background: darken(#99a6af, 5);
     }
   }
-  .collapsed > .when-opened,
-  :not(.collapsed) > .when-closed {
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
     display: none;
   }
 
@@ -1562,6 +1462,7 @@ export default {
     top: 100%;
     float: right;
   }
+
   .mycheck {
     width: 1.3em;
     height: 1.3em;
@@ -1569,7 +1470,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+    //-webkit-appearance: none;
   }
 
   .mycheck:checked {
@@ -1615,6 +1516,7 @@ export default {
     -webkit-transition: 0.4s;
     transition: 0.4s;
   }
+
   /*
   input:checked + .slider {
     background-color: #779B49;
@@ -1687,6 +1589,7 @@ export default {
     0% {
       -webkit-transform: rotate(0deg);
     }
+
     100% {
       -webkit-transform: rotate(360deg);
     }
@@ -1696,6 +1599,7 @@ export default {
     0% {
       transform: rotate(0deg);
     }
+
     100% {
       transform: rotate(360deg);
     }
@@ -1715,6 +1619,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0px;
       opacity: 1;
@@ -1726,6 +1631,7 @@ export default {
       bottom: -100px;
       opacity: 0;
     }
+
     to {
       bottom: 0;
       opacity: 1;
@@ -1857,8 +1763,10 @@ export default {
     flex: none;
     order: 0;
     flex-grow: 0;
+
     //margin: 24px 0px;
   }
+
   .card-personalizada2 {
     /* employee list / full / master */
 
@@ -2100,10 +2008,11 @@ export default {
     flex-grow: 0;
     margin: 0px 16px;
   }
+
   .card-body {
     padding-top: 10px;
-    padding-left: 0px;
-    padding-bottom: 10px;
+    //padding-left: 0px;
+    //padding-bottom: 10px;
   }
 
   .card-text-cargo {
@@ -2136,48 +2045,6 @@ export default {
     overflow: hidden;
   }
 
-  .titulo-pagina {
-    font-family: "Ubuntu";
-    font-style: normal;
-    font-weight: 700;
-    font-size: 26px;
-    line-height: 36px;
-    /* identical to box height, or 138% */
-
-    display: flex;
-    align-items: center;
-    letter-spacing: -0.02em;
-
-    /* content/09 */
-
-    color: #263238;
-  }
-  .subtitulo-pagina {
-    /* Andino */
-
-    position: static;
-    width: 70px;
-    height: 24px;
-    left: 0px;
-    top: 44px;
-
-    /* h3 */
-
-    font-family: "Ubuntu";
-    font-style: normal;
-    font-weight: 500;
-    font-weight: bold;
-    font-size: 21px;
-    line-height: 24px;
-    /* identical to box height, or 114% */
-
-    /* content/06 */
-
-    color: #546e7a;
-  }
-  .subtitulo-pagina:first-letter {
-    text-transform: uppercase;
-  }
   .card-left-titulo {
     /* Header Tablas */
     font-family: Open Sans;
@@ -2198,7 +2065,7 @@ export default {
     //filter: drop-shadow(0px 0px 9px rgba(0, 0, 0, 0.14));
   }
 
-  thead > tr {
+  thead>tr {
     flex-direction: column;
     align-items: flex-start;
     padding: 0px;
@@ -2226,7 +2093,7 @@ export default {
     color: #546e7a !important;
   }
 
-  tbody > tr {
+  tbody>tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -2238,7 +2105,7 @@ export default {
     //color: #454545;
   }
 
-  table > input {
+  table>input {
     border: 1px solid #aaaaaa;
     box-sizing: border-box;
     border-radius: 2px;
@@ -2248,9 +2115,11 @@ export default {
   thead th {
     background-color: #eceff1;
   }
+
   thead th:first-child {
     border-radius: 8px 0 0 0px;
   }
+
   thead th:last-child {
     border-radius: 0 8px 0px 0;
   }
@@ -2258,19 +2127,20 @@ export default {
   /* remove border from th... */
   /* !important is only required in stack snippet, probably not in your production code */
 
-  .table > thead > tr > th {
+  .table>thead>tr>th {
     //border: none !important;
     border-right: #cfd8dc solid 1px;
   }
-  .table > tbody > tr > td {
+
+  .table>tbody>tr>td {
     //border: none !important;
     border-right: #cfd8dc solid 1px;
     border-spacing: 1 !important;
   }
 
   /* remove border from first tbody row... */
-  .table > tbody > tr:first-child > td,
-  .table > tbody > tr:first-child > th {
+  .table>tbody>tr:first-child>td,
+  .table>tbody>tr:first-child>th {
     border-top: none;
   }
 
@@ -2279,18 +2149,6 @@ export default {
     background: #f5f5f5;
     border-radius: 8px;
   }
-
-  /*.custom-control-input:checked ~ .custom-control-label::before {
-      color: #fff;
-      border-color: #269887;
-      background-color: #269887;
-  }
-
-  .checkbox-blue:checked ~ .checkbox-blue::before {
-      color: #fff;
-      border-color: #269887;
-      background-color: #269887;
-  }*/
 
   .btn {
     background: #269887;
@@ -2322,13 +2180,16 @@ export default {
     .col-auto {
       background-color: transparent;
     }
+
     ul {
       background-color: transparent;
     }
+
     .nav-item {
       background-color: transparent;
       border-bottom: 1px solid #e9ecee;
       width: 180px;
+
       a {
         color: black;
       }
@@ -2356,7 +2217,7 @@ export default {
     }
 
     .nav-pills .nav-link.active,
-    .nav-pills .show > .nav-link {
+    .nav-pills .show>.nav-link {
       color: black;
       background-color: white;
       /* Neutral / Black */
@@ -2386,7 +2247,7 @@ export default {
       align-items: center;
     }
 
-    .nav-link.active > .tab-title-content {
+    .nav-link.active>.tab-title-content {
       border-left: 4px solid #269887;
     }
 
@@ -2473,17 +2334,17 @@ export default {
     box-sizing: border-box;
     border-radius: 22px !important;
 
-  
-
     .input-group-prepend {
       width: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
+
     .input-group {
       width: 50px !important;
     }
+
     .icon-search1 {
       color: #dadada;
     }
@@ -2494,12 +2355,15 @@ export default {
       justify-content: center;
       vertical-align: center;
     }
+
     input {
       height: 40px;
       border: 0px;
       margin-left: -10px;
       margin-right: 15px;
       width: 300px;
+      outline: 0;
+
     }
 
     ::placeholder {
@@ -2732,6 +2596,7 @@ export default {
     flex-grow: 1;
     margin: 0px 0px;
   }
+
   .buscar-empleado .form-control {
     border: 0px !important;
     font-family: Ubuntu !important;
@@ -2740,14 +2605,6 @@ export default {
     font-size: 16px !important;
     line-height: 28px !important;
   }
-  /*.chekbox-novedad:checked ~ .custom-control-label::before {
-    content: "" ;
-    color: #fff;
-    margin-left:50px;
-    //border-color: red !important;
-    background-color: blue !important;
-  }*/
- 
 
   .button-confirmar {
     position: static;
@@ -2756,10 +2613,7 @@ export default {
     left: 10px;
     top: 32px;
     padding: 8px 8px 8px 16px;
-    /* CTA/03 */
 
-    background: #5d5fef;
-    border-radius: 8px;
   }
 
   .content-toggle {
@@ -2786,6 +2640,7 @@ export default {
     order: 2;
     flex-grow: 0;
     margin: 30px 0px;
+
     .toggle-search {
       /* Auto layout */
 
@@ -2858,10 +2713,357 @@ export default {
   }
 }
 
-input[type="checkbox"]:checked + label:before {
-  content: "" !important;
-  background: #5d5fef !important ;
-  margin-bottom: inherit;
+.text-buscar {
+  background: #ffffff;
+  /* Neutral / Gray 3 */
+  border: 1px solid #dddddd;
+  box-sizing: border-box;
+  border-radius: 8px;
+
+
+  .input-group-prepend {
+    width: 40px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 5px !important;
+
+  }
+
+  .input-group {
+    width: 50px !important;
+
+
+  }
+
+  .icon-search1 {
+    color: #dadada;
+  }
+
+  .icon-search1::before {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: center;
+  }
+}
+
+.reloj-letras {
+  padding: 0px;
+
+  position: static !important;
+
+  height: 48px;
+  left: calc(50% - 382px / 2) !important;
+  top: calc(50% - 48px / 2) !important;
+
+  /* highlight/info/background */
+
+  background: #e6f7ff;
+  /* highlight/info/medium */
+
+  border: 1px solid #0075ff;
+  box-sizing: border-box;
+  border-radius: 4px;
+}
+
+.contenedor-quitar {
+  width: 100%;
+}
+
+.ver-historial {
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
+
+.btn-descartar {
+  /* Primary / 3 */
+  background: white;
+  border-radius: 100px;
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #da1414;
+}
+
+.btn-descartar:hover {
+  /* Primary / 3 */
+  background: white;
+  border-radius: 100px;
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #da1414;
+}
+
+.alert-custom-danger {
+  /* Alert / Warning Bg */
+  background: #fff4ec;
+  border-radius: 8px;
+  /* Body Tablas - Párrafo mediano */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 19px;
+  /* Neutral / Black */
+  color: #000000;
+  border: 0px;
+}
+
+.buscar-empleado {
+  /* Auto layout */
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 12px;
+
+  position: static;
+  width: 428px;
+  height: 44px;
+  left: calc(50% - 428px / 2);
+  top: calc(50% - 44px / 2);
+
+  /* content/00 */
+
+  background: #ffffff;
+  /* content/03 */
+
+  border: 1px solid #b0bec5;
+  box-sizing: border-box;
+  border-radius: 22px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+  margin: 0px 0px;
+}
+
+.buscar-empleado .form-control {
+  border: 0px !important;
+  font-family: Ubuntu !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-size: 16px !important;
+  line-height: 28px !important;
+}
+
+.contenedor-quitar {
+  width: 100%;
+}
+
+.ver-historial {
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  /* Primary / 3 */
+  color: #269887;
+}
+
+.btn-descartar {
+  /* Primary / 3 */
+  background: white;
+  border-radius: 100px;
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #da1414;
+}
+
+.btn-descartar:hover {
+  /* Primary / 3 */
+  background: white;
+  border-radius: 100px;
+  /* Body Semibold */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 19px;
+  color: #da1414;
+}
+
+.alert-custom-danger {
+  /* Alert / Warning Bg */
+  background: #fff4ec;
+  border-radius: 8px;
+  /* Body Tablas - Párrafo mediano */
+  font-family: Open Sans;
+  font-style: normal;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 19px;
+  /* Neutral / Black */
+  color: #000000;
+  border: 0px;
+}
+
+.buscar-empleado {
+  /* Auto layout */
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 12px;
+
+  position: static;
+  width: 428px;
+  height: 44px;
+  left: calc(50% - 428px / 2);
+  top: calc(50% - 44px / 2);
+
+  /* content/00 */
+
+  background: #ffffff;
+  /* content/03 */
+
+  border: 1px solid #b0bec5;
+  box-sizing: border-box;
+  border-radius: 22px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 0;
+  flex-grow: 1;
+  margin: 0px 0px;
+}
+
+.buscar-empleado .form-control {
+  border: 0px !important;
+  font-family: Ubuntu !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-size: 16px !important;
+  line-height: 28px !important;
+}
+
+.button-confirmar {
+  position: static;
+  width: 221px;
+  height: 40px;
+  left: 10px;
+  top: 32px;
+  padding: 8px 8px 8px 16px;
+  /* CTA/03 */
+
+}
+
+.content-toggle {
+  /* _tab variants / horizontal */
+
+  /* Auto layout */
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+
+  border: none;
+  box-sizing: border-box;
+
+  position: static;
+  width: 376px;
+  height: 56px;
+  left: 28px;
+  top: 228px;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+  margin: 30px 0px;
+
+  .toggle-search {
+    /* Auto layout */
+
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 8px;
+
+    position: static;
+    left: 0%;
+    right: 0%;
+    top: 0%;
+    bottom: 0%;
+
+    /* CTA/00 */
+
+    background: #ececff;
+    /* CTA/01 */
+
+    border: 1px solid #c9caff;
+    box-sizing: border-box;
+    border-radius: 48px;
+
+    /* Inside auto layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 0px;
+  }
+}
+
+.Novedades {
+  /* Auto layout */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+
+  position: static;
+  width: 16px;
+  height: 16px;
+  left: 128px;
+  top: 12px;
+
+  /* highlight/info/medium */
+
+  background: #0075ff;
+  border-radius: 100px;
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 11px;
+  /* identical to box height */
+
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+
+  /* Inside auto layout */
+
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+  margin: 0px 8px;
 }
 
 .text-buscar {
@@ -2877,10 +3079,14 @@ input[type="checkbox"]:checked + label:before {
     align-items: center;
     justify-content: center;
     margin: 5px !important;
+
   }
+
   .input-group {
     width: 50px !important;
+
   }
+
   .icon-search1 {
     color: #dadada;
   }
@@ -2893,401 +3099,14 @@ input[type="checkbox"]:checked + label:before {
   }
 }
 
-.reloj-letras{
- padding: 0px;
-
-position: static !important;
-width: 382px;
-height: 48px;
-left: calc(50% - 382px/2) !important;
-top: calc(50% - 48px/2) !important;
-
-/* highlight/info/background */
-
-background: #E6F7FF;
-/* highlight/info/medium */
-
-border: 1px solid #0075FF;
-box-sizing: border-box;
-border-radius: 4px;
+.input-text:valid+.label-helper {
+  color: #78909C;
+  opacity: 1;
 }
 
-.contenedor-quitar{
-  width: 100%;
-}
-
-.ver-historial{
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  /* Primary / 3 */
-  color: #269887;
-}
-
-.btn-descartar{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
-
-.btn-descartar:hover{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
-
-.alert-custom-danger{
-/* Alert / Warning Bg */
-  background: #FFF4EC;
-  border-radius: 8px;
-  /* Body Tablas - Párrafo mediano */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 14px;
-  line-height: 19px;
-  /* Neutral / Black */
-  color: #000000;
-  border:0px;
-}
-  
-.buscar-empleado{
-  /* Auto layout */
-
-display: flex;
-flex-direction: row;
-align-items: center;
-padding: 8px 12px;
-
-position: static;
-width: 428px;
-height: 44px;
-left: calc(50% - 428px/2);
-top: calc(50% - 44px/2);
-
-/* content/00 */
-
-background: #FFFFFF;
-/* content/03 */
-
-border: 1px solid #B0BEC5;
-box-sizing: border-box;
-border-radius: 22px;
-
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-flex-grow: 1;
-margin: 0px 0px;
-}
-.buscar-empleado .form-control{
-border:0px !important;
-    font-family: Ubuntu !important;
-    font-style: normal  !important;
-    font-weight: normal   !important;
-    font-size: 16px !important;
-    line-height: 28px  !important;
-
-}
-.custom-control-input:checked ~ .custom-control-label::before {
-    content:"";
-    color: #fff;
-    //border-color: red !important;
-    background-color: blue !important;
- }  
- 
-.contenedor-quitar{
-  width: 100%;
-}
-
-.ver-historial{
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  /* Primary / 3 */
-  color: #269887;
-}
-
-.btn-descartar{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
-
-.btn-descartar:hover{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
-
-.alert-custom-danger{
-/* Alert / Warning Bg */
-  background: #FFF4EC;
-  border-radius: 8px;
-  /* Body Tablas - Párrafo mediano */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 14px;
-  line-height: 19px;
-  /* Neutral / Black */
-  color: #000000;
-  border:0px;
-}
-  
-.buscar-empleado{
-  /* Auto layout */
-
-display: flex;
-flex-direction: row;
-align-items: center;
-padding: 8px 12px;
-
-position: static;
-width: 428px;
-height: 44px;
-left: calc(50% - 428px/2);
-top: calc(50% - 44px/2);
-
-/* content/00 */
-
-background: #FFFFFF;
-/* content/03 */
-
-border: 1px solid #B0BEC5;
-box-sizing: border-box;
-border-radius: 22px;
-
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-flex-grow: 1;
-margin: 0px 0px;
-}
-.buscar-empleado .form-control{
-border:0px !important;
-    font-family: Ubuntu !important;
-    font-style: normal  !important;
-    font-weight: normal   !important;
-    font-size: 16px !important;
-    line-height: 28px  !important;
-
-}
-.custom-control-input:checked ~ .custom-control-label::before {
-    content:"";
-    color: #fff;
-    //border-color: red !important;
-    background-color: blue !important;
- }  
-
-.button-confirmar{
-position: static;
-width: 221px;
-height: 40px;
-left: 10px;
-top: 32px;
-padding: 8px 8px 8px 16px;
-/* CTA/03 */
-
-background: #5D5FEF;
-border-radius: 8px;
-
-}
-
-  .content-toggle{
-      /* _tab variants / horizontal */
-
-
-/* Auto layout */
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 0px;
-
-border:none;
-box-sizing: border-box;
-
-
-position: static;
-width: 376px;
-height: 56px;
-left: 28px;
-top: 228px;
-
-
-/* Inside auto layout */
-
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 30px 0px;
-.toggle-search{
-        /* Auto layout */
-
-display: flex;
-flex-direction: row;
-align-items: flex-start;
-padding: 8px;
-
-position: static;
-left: 0%;
-right: 0%;
-top: 0%;
-bottom: 0%;
-
-/* CTA/00 */
-
-background: #ECECFF;
-/* CTA/01 */
-
-border: 1px solid #C9CAFF;
-box-sizing: border-box;
-border-radius: 48px;
-
-/* Inside auto layout */
-
-flex: none;
-order: 0;
-flex-grow: 0;
-margin: 0px 0px;
-    }
-    }
-
-.Novedades{
-/* Auto layout */
-
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-padding: 2px;
-
-position: static;
-width: 16px;
-height: 16px;
-left: 128px;
-top: 12px;
-
-/* highlight/info/medium */
-
-background: #0075FF;
-border-radius: 100px;
-font-family: 'Ubuntu';
-font-style: normal;
-font-weight: 500;
-font-size: 10px;
-line-height: 11px;
-/* identical to box height */
-
-display: flex;
-align-items: center;
-text-align: center;
-color: #FFFFFF;
-
-/* Inside auto layout */
-
-flex: none;
-order: 2;
-flex-grow: 0;
-margin: 0px 8px;
-   
-
-}
-
-input[type=checkbox]:checked + label:before {
-     content: "" ;
-    background: #5D5FEF !important ;
-    margin-bottom: inherit;
-}
-
-
-.text-buscar{
-  background: #FFFFFF;
-  /* Neutral / Gray 3 */
-  border: 1px solid #DDDDDD;
-  box-sizing: border-box;
-  border-radius: 8px;
-
-  .input-group-prepend{
-    width: 40px !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin:5px !important;
-  }
-.input-group {
-  width:50px !important;
-}
-  .icon-search1{
-    color: #DADADA;        
-  }
-
-  .icon-search1::before{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    vertical-align: center;
-  }
- 
-  }
-
-  input{
-   &:focus, &:active {
-            outline: 0;
-            border:0;
-            appearance: none;
-            -moz-appearance: none;
-            -webkit-appearance: none;
-           box-shadow: none;
-          }
-}
-	
-</style>
-<style>
-.custom-control-input:checked ~ .custom-control-label::before {
-  content:"" !important;
-    color: #fff;
-    border-color: #007bff;
-    background-color: #007bff;
-}
-
-.checkbox-slide .custom-control-input + label {
-    position: absolute !important;
+.input-text:focus+.label-helper,
+.input-text:active+.label-helper {
+  color: #5D5FEF;
+  opacity: 1;
 }
 </style>

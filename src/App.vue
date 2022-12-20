@@ -1,46 +1,41 @@
 <template>
-  <div id="app">   
+  <div id="app">
     <router-view></router-view>
   </div>
 </template>
 
 <script>
-import {
-  mapActions,
-  mapGetters
-} from 'vuex'
+import { mapActions, mapGetters } from "vuex";
 
 export default {
-  name: 'Login',
-  async created () {
-    await this.validate_session()
-    this.valid_auth()
+  name: "Login",
+  async created() {
+    await this.validate_session();
+    this.valid_auth();
   },
   computed: {
-    ...mapGetters('modAuth',[
-      'get_error'
-    ]),
+    ...mapGetters("modAuth", ["get_error"])
   },
   methods: {
-    ...mapActions('modAuth',[
-      'validate_session'
-    ]),
-    valid_auth () {
+    ...mapActions("modAuth", ["validate_session"]),
+    valid_auth() {
       if (this.get_error) {
-        if (this.$route.name !== 'HomeLogin') {
-          return this.$router.push('/')
+        if (this.$route.name !== "HomeLogin") {
+          return this.$router.push("/");
         }
       }
-      this.valid_auth_is_valid()
+      this.valid_auth_is_valid();
     },
-    valid_auth_is_valid () {
-      if (JSON.parse(localStorage.getItem('is-valid')) === 'true') {
-        if (this.user.new_pass === 0){
-          if (this.user.core_role_id === 2) { return this.$router.push({ path: "/select-module" }) }
-           return this.$router.push({ path: "/on-boarding" })
+    valid_auth_is_valid() {
+      if (JSON.parse(localStorage.getItem("is-valid")) === "true") {
+        if (this.user.new_pass === 0) {
+          if (this.user.core_role_id === 2) {
+            return this.$router.push({ path: "/select-module" });
+          }
+          return this.$router.push({ path: "/on-boarding" });
         }
       }
     }
   }
-}
+};
 </script>
