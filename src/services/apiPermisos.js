@@ -2208,7 +2208,7 @@ uploadPhonesEmployees: async (data) => {
      getGESTableEmployees: async (data) => {
       let link = `?gesId=${data.id}`
       if(data.page){
-        link += `&page=${data.page}`
+        link += `&page=${data.page}`    
       }
       return await AxiosPermisos.get(uri.getEmployeeGES + link, true, 'v2');
     },
@@ -2268,8 +2268,13 @@ uploadPhonesEmployees: async (data) => {
     getSveDashPandA: async () => {
       return await AxiosPermisos.get(uri.getSveDashPandA, true, 'v2');
     },
-     getSveGesDash: async (id) => {
-      return await AxiosPermisos.get(uri.getSveGesDash + '/' + id, true, 'v2');
+     getSveGesDash: async ({ id, page }) => {
+      console.log(page,'page en operativo');
+      let link = "";
+      if(page){
+         link =`?page=${page}`    
+      }
+      return await AxiosPermisos.get(uri.getSveGesDash + '/' + id + link, true, 'v2');
     },
     getSvePercDash: async (data) => {
       return await AxiosPermisos.get(uri.getSvePercDash +'/' + data.ges_id +'?code_type_ges=' + data.code_type_ges, true, 'v2');

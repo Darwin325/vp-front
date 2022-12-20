@@ -41,7 +41,7 @@
               </b-col>
               <b-col md="6">
                 <div class="title-generic">
-                  <span class="cta">Áreas de Ges: {{ currentNameSve }}</span>
+                  <span class="cta">Áreas de Ges: {{ currentNameSve }} </span>
                 </div>
               </b-col>
             </b-row>
@@ -81,8 +81,8 @@
 
               <div class="row">
                 <div class="col-6">
-                  <div > <b-table :items="this.dataTableAdm.rows" :fields="this.dataTableAdm.fields" :busy="loadingarea" select-mode="single" selectable
-                           hover class="col-12 mt-2 table-views text-center">
+                  <div > <b-table :items="this.dataTableAdm.rows" :fields="this.dataTableAdm.fields" :busy="loadingarea" select-mode="single" 
+                            class="col-12 mt-2 table-views text-center">
                     <template #table-busy>
                       <div class="text-center my-2 mb-3">
                         <OverlayButton clase="overlay-md" :opacity="0.6"></OverlayButton>
@@ -96,12 +96,12 @@
                     </p>
                   </div>
                   <div v-else class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                    <Pagination :data="SveDash_id.data.administrative" :limit="5" @pagination-change-page="VerAreaGes(SVE)"></Pagination>
+                    <Pagination :data="SveDash_id.data.administrative" :limit="3" @pagination-change-page="VerAreaAdmGesPag"></Pagination>
                 </div>
                 </div>
                 <div class="col-6">
-                  <b-table :items="dataTableOper.rows" :fields="dataTableOper.fields" :busy="loadingarea" select-mode="single" selectable
-                           hover class="col-12 mt-2 table-views text-center">
+                  <b-table :items="dataTableOper.rows" :fields="dataTableOper.fields" :busy="loadingarea" select-mode="single" 
+                            class="col-12 mt-2 table-views text-center">
                     <template #table-busy>
                       <div class="text-center my-2 mb-3">
                         <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
@@ -110,11 +110,11 @@
                   </b-table>
                   <div v-if="!this.dataTableOper.rows[0] && !loadingarea">
                     <p class="my-2 cta-small">
-                      Sin datos para mostrar.
+                      Sin datos para mostrar. 
                     </p>
                   </div>
                   <div v-else class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                    <Pagination :data="SveDash_id.data.operative" :limit="5" @pagination-change-page="VerAreaGes(SVE)"></Pagination>
+                    <Pagination :data="SveDash_id.data.operative" :limit="3" @pagination-change-page="VerAreaOperGesPag"></Pagination>
                 </div>
                 </div>
               </div>
@@ -134,8 +134,8 @@
             <template>
               <div>
                 <!-- <b-table striped :items="items"></b-table> -->
-                <b-table :items="dataTablePandA.rows" :fields="dataTablePandA.fields" :busy="loadingOn" select-mode="single" selectable
-              hover class="col-12 mt-2 table-views text-center">
+                <b-table :items="dataTablePandA.rows" :fields="dataTablePandA.fields" :busy="loadingOn" select-mode="single" 
+               class="col-12 mt-2 table-views text-center">
               <template #table-busy>
               <div class="text-center my-2 mb-3">
               <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
@@ -206,7 +206,7 @@
                 <div class="bar-main-ges" v-if="this.suggestedMax >0 && !loadingcar" >
                     <BarChart :chart-data="barchart" :options="BarChartOptions" />
                 </div>
-                  <div v-if="loadingcar" >
+                  <div v-if="loading" >
                   <OverlayButton clase="overlay-md"  style="opacity:0.6"></OverlayButton>
                 </div>
                 <div v-if="this.suggestedMax==0 && !loadingcar" >
@@ -234,14 +234,14 @@
           </button>
           </div>
           <div style="width: 100%;display: flex;justify-content: end; top: 12px; position: relative;">
-           <router-link to="/tableSve&Risk" class="small-flat" style="font-weight:bold;">
+           <router-link to="/sve" class="small-flat" style="font-weight:bold;">
              Ver más
           </router-link>
           </div>
           
         </div>
-        <b-table :items="dataTable.rows" :fields="dataTable.fields" :busy="loading" select-mode="single" selectable
-          hover class="col-12 mt-2 table-views text-center">
+        <b-table :items="dataTable.rows" :fields="dataTable.fields" :busy="loading" select-mode="single" 
+           class="col-12 mt-2 table-views text-center">
            <template #cell(type)="row">
             <span class="status"
               :style="'color:' + row.item.type.textcolor + ';padding: 10px;border-radius: 8px;border: 1px solid ' + row.item.type.color">
@@ -256,6 +256,9 @@
             </div>
           </template>
         </b-table>
+        <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+          <Pagination :data="tableGES" :limit="15" @pagination-change-page="loadRowsPag"></Pagination>
+        </div>
         <div v-if="!this.dataTable.rows[0]  && !loading"  >
                     <p class="my-2 cta-small">
                       Sin datos para mostrar.
@@ -339,6 +342,12 @@
       tableRiskoper_List:[],
       verarea:false,
       suggestedMax:0,
+      area_id:'',
+      area_name:'',
+      SVEtemp:{
+        id:'',
+        name:''
+      },
     
 
 
@@ -484,6 +493,22 @@
       };
       this.loadRows(data);
     },
+    VerAreaOperGesPag(page = 1) {
+      let data = {
+        id: this.area_id,
+        page: page,
+      };
+      console.log(data,'data en pag');
+      this.VerAreaOperGes(data);
+    },
+    VerAreaAdmGesPag(page = 1) {
+      let data = {
+        id: this.area_id,
+        page: page,
+      };
+      console.log(data,'data en pag');
+      this.VerAreaAdmGes(data);
+    },
     changeTable(x) {
       this.page = 1;
       this.activeBtn = x;
@@ -502,15 +527,71 @@
       };
       this.loadRows(data);
     },
-    VerAreaGes({id, name}){
+    VerAreaOperGes(data){
+  
+      this.actGetSveGesDash(data).then(() => {
+     
+        this.dataTableOper.rows = []
+        this.SveDash_id.data.operative.data.forEach((x) => {
+                 
+          this.dataTableOper.rows.push({
+            tipo: x.core_area.name,
+            cantidad: x.count_employees,
+            
+
+          });
+        });
+       
+      })
+   
+  
+    },
+       VerAreaAdmGes(data){
+     
+            this.actGetSveGesDash(data).then(() => {
+      this.dataTableAdm.fields = [
+          {
+            key: "tipo",
+            label: "Administrativo",
+          },
+          {
+            key: "cantidad",
+            label: "Cantidad",
+          },
+         
+        ]
+        
+        this.dataTableAdm.rows = [];
+        console.log(this.SveDash_id.data,'la data');
+        this.SveDash_id.data.administrative.data.forEach((x) => {                 
+          this.dataTableAdm.rows.push({
+            tipo: x.core_area.name,
+            cantidad: x.count_employees,
+            
+
+          });
+        });
+        console.log(this.dataTableAdm,'areas');
+
+       
+      })
+   
+    },
+    VerAreaGes({id, name},page=1){
       // let data2 ={
       //   ges_id:id,
       //   code_type_ges:'administrative'
       // }
-    
+      this.area_id=id;
+      this.area_name=name;
+      this.SVEtemp.id=id;
+      this.SVEtemp.name=name;
+
+    console.log(this.area_id,'el id');
+  
       this.verarea=true;
       this.currentNameSve=name;
-      this.actGetSveGesDash(id).then(() => {
+      this.actGetSveGesDash({id,page}).then(() => {
       this.dataTableAdm.fields = [
           {
             key: "tipo",
@@ -584,12 +665,21 @@
       this.tableRiskoper_low=this.tableRiskoperative.low_risk.count;
       this.tableRiskoper_List=[this.tableRiskoper_high,this.tableRiskoper_medium,this.tableRiskoper_low]
     
-      this.barchart.datasets[0].data=this.tableRiskadm_List;
-      this.barchart.datasets[1].data=this.tableRiskoper_List;
+      this.barchart.datasets[1].data=this.tableRiskadm_List;
+      this.barchart.datasets[0].data=this.tableRiskoper_List;
   
       const listmaxvalue = this.barchart.datasets[0].data.concat(this.barchart.datasets[1].data);
       this.BarChartOptions.scales.yAxes[0].ticks.suggestedMax=Math.max(parseInt(listmaxvalue));
-      this.suggestedMax= Math.max(parseInt(listmaxvalue));
+     
+var max = listmaxvalue.reduce(function(a, b) {
+  return Math.max(a, b);
+}, -Infinity);
+      this.suggestedMax = max;
+    console.log(max, 'otro máximo');
+      console.log(listmaxvalue,'concatenado');
+      console.log(this.barchart.datasets[1].data,'valor ope');
+      console.log(this.barchart.datasets[0].data,'valor adm');
+      console.log(this.suggestedMax,'valor máximo');
   
     });
    

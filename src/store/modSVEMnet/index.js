@@ -122,10 +122,10 @@ actSveDashPandA: async ({
 
 actGetSveGesDash: async ({
   commit,
-},id) => {
+},{ id, page }) => {
   try {
     commit('setLoadingarea', true);
-    let response = await ApiPermisos.getSveGesDash(id);
+    let response = await ApiPermisos.getSveGesDash({ id, page });
     commit('setLoadingarea', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
