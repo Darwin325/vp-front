@@ -7,9 +7,9 @@
       </div>
     </div>
     <div class="layout-content container-fluid mt-5">
-      <div class="row">
+      <div class="row p-2 mx-auto" >
         <header-v2 :title="'Sistema de vigilancia epidemiológico'"/>
-        <div class="col-10 mx-auto mt-0">
+        <div class="col-12 mx-auto mt-0">
            <div class="col-12  mx-auto  mt-4">
             <div class="baseline_box" id="baseline_box1" >
               <b-form-select class="ml-1 mt-4 mb-1 SelectCategoria" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
@@ -18,7 +18,7 @@
             <Tables v-if="selectSve == 'GES' || selectSve == 'potencialRisk'" ref="tables" :risk="(selectSve == 'potencialRisk'?true:false)"/>
             <Diagnostics v-if="selectSve == 'diagnosticsRegister'" />
           </div>
-          <!-- <div class="col-10 mx-auto my-5">
+          <!-- <div class="col-12 mx-auto my-5">
               <b-form-select class="col-md-4 col-sm-12 mt-4 input-vp2" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>
               <Tables v-if="selectSve == 'GES' || selectSve == 'potencialRisk'" ref="tables" :risk="(selectSve == 'potencialRisk'?true:false)"/>
               <Diagnostics v-if="selectSve == 'diagnosticsRegister'" />
