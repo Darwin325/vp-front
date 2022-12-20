@@ -6,6 +6,7 @@ const path = {
     store: root.concat('/ges'),
     edit: root.concat('/ges'),
     forget: root.concat('/ges'),
-    employees: '/employees'
+    employees: '/employees',
+    employeesByLocation: root.concat('/employee/by-location')
 }
 export { path }
