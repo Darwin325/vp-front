@@ -309,14 +309,14 @@
 
         
         <div v-if="abrir">
-          <router-link to="/resumeAbs" class="menu-button color-azul"
+          <router-link to="/sveManagement" class="menu-button color-azul"
             v-if="user.core_role_id == 18 || user.core_role_id == 2">
             <img class="img-icon" src="@/assets/images/icons/document.svg">
             <p class="mb-0 ml-4 d-none d-lg-block">Informes</p>
           </router-link>
         </div>
         <div v-else tooltip="Informes" flow="right">
-          <router-link to="/resumeAbs" class="menu-button color-azul"
+          <router-link to="/sveManagement" class="menu-button color-azul"
             v-if="user.core_role_id == 18 || user.core_role_id == 2">
             <img class="icon mx-auto" src="@/assets/images/icons/document.svg">
           </router-link>

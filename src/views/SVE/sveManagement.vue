@@ -5,14 +5,36 @@
         <div class="container-fluid">
           <HeadingUser />
         </div>
-      </div>
-   
+      </div>   
       <div class="layout-content container-fluid mt-5">
         <!-- <OverlayGeneral v-if="loading"></OverlayGeneral> 
-       <b-row v-else class=""> -->
+        <b-row v-else class=""> -->
         <b-row  class="p-2 pl-4" >
-          <header-v2 :title="'Sistema de vigilancia epidemiológico'"/>
-          <b-col cols="12" class="p-2 mx-auto ">
+          <header-v2 :title="'Sistema de vigilancia epidemiológico'" v-if="user.core_role_id != 18" />
+          <div class="col-6 mt-5" v-else> <h2>Informes</h2></div>
+        
+          <b-col cols="12" class="p-2 mx-auto mt-5 ">
+            <div class="col-6 mt-5"  v-if="user.core_role_id == 18" >
+  <!-- <label class="typo__label">Simple select / dropdown</label> -->
+  <multiselect v-model="Selected_SveDash_Oha"  @input="Selected_user();" :options="SveDash_Oha.data" :multiple="true" :close-on-select="false" :clear-on-select="false" :preserve-search="true" placeholder="Pick some" label="name" track-by="name" :preselect-first="false">
+    <template slot="selection" slot-scope="{ values, isOpen }"><span class="multiselect__single" v-if="values.length && !isOpen">{{ values.length }} options selected</span></template>
+  </multiselect>
+  <pre class="language-json"><code>{{ Selected_SveDash_Oha  }}</code></pre>
+</div>
+            
+            
+            <!-- <Multiselect
+                  v-model="selectedlb4"
+                  selectLabel="Seleccionar"
+                  deselectLabel="Eliminar"
+                  placeholder="Asígnale una o varias Líneas de Negocio"
+                  label="name"
+                  track-by="item"
+                  :options="SveDash_Oha.data"
+                  :multiple="true"
+                  :taggable="true"
+                  @tag="addTag2"
+                ></Multiselect> -->
             <OverlayGeneral v-if="loadingOn"></OverlayGeneral> 
             <b-row v-else class="p-2 mx-auto mt-5 align-items-end">
               <b-col md="6" class="pt-4">
@@ -206,7 +228,7 @@
                 <div class="bar-main-ges" v-if="this.suggestedMax >0 && !loadingcar" >
                     <BarChart :chart-data="barchart" :options="BarChartOptions" />
                 </div>
-                  <div v-if="loading" >
+                  <div v-if="loadingcar" >
                   <OverlayButton clase="overlay-md"  style="opacity:0.6"></OverlayButton>
                 </div>
                 <div v-if="this.suggestedMax==0 && !loadingcar" >
@@ -218,7 +240,7 @@
 
                 
               </b-col>
-              <b-col md="7">
+              <b-col md="7" v-if="user.core_role_id != 18">
   
                 <template>
                 <div>
@@ -287,6 +309,7 @@
   import Pagination from "laravel-vue-pagination";
   import OverlayButton from "@/components/core/overlay/overlay-button.vue";
   import OverlayGeneral from "@/components/core/overlay/overlay-general.vue";
+  import Multiselect from "vue-multiselect";
 
   export default {
     name: 'Management',
@@ -298,6 +321,7 @@
       Pagination,
       OverlayButton,
       OverlayGeneral,
+      Multiselect,
       HeaderV2: () => import('@/components/common/header/HeaderV2.vue'),
       ProgressBar: () => import('@/components/progress/ProgressBar'),
     },
@@ -326,6 +350,9 @@
         fields: [],       
       },
 
+      Selected_SveDash_Oha: [],
+      data_users: [],
+      data_users_string: [],
       TotalratingGes:0,
       TotalratingGesOper:0,
       TotalratingGesAdm:0,
@@ -447,6 +474,7 @@
       }
     },
     computed: {
+      ...mapState("modCore", ["user", "userData"]),
     ...mapState("modSVE", [
       "loading",   
       "error",
@@ -468,6 +496,7 @@
       "SveDash_percent",
       "SveDash_char",
       "SveDashPandA",
+      "SveDash_Oha",
     ]),
     },
     beforeMount() {
@@ -479,13 +508,44 @@
       type: this.typeGes,
     };
     this.LoadInit();
-    this.loadRows(data);
+    if (this.user.core_role_id != 18) this.loadRows(data);
       
 
   },
     methods: {
+      ...mapActions("modCore", ["actUserLocalStorage"]),
     ...mapActions("modSVE", ["actGetGESTable", ]),
-    ...mapActions("modSVEMnet", ["actGetSveDash","actGetSveGesDash","actGetSveGesClDash","actGetSvePercDash","actGetSveDash_Char","actSveDashPandA"  ]),
+    ...mapActions("modSVEMnet", ["actGetSveDash","actGetSveGesDash","actGetSveGesClDash","actGetSvePercDash","actGetSveDash_Char","actSveDashPandA","actGetSveGesOha"  ]),
+    Selected_user(){
+
+      this.data_users = [];
+      this.Selected_SveDash_Oha.forEach((x) => {
+                 
+          this.data_users.push({
+            user_id: x.user_id,
+            site_id: x.location,      
+          });
+      });
+
+      // let data ={
+      //   user:{
+      //     user_id: this.Selected_SveDash_Oha[0].user_id,
+      //     site_id: this.Selected_SveDash_Oha[0].core_role_id,
+   
+      //   }
+        
+      //}
+      console.log(this.data_users,'lo sleccionado');
+      console.log(this.Selected_SveDash_Oha,'con todo');
+      let data = "";
+      for (let i = 0; i < this.data_users.length; i++) {
+              data +=  "users[" + i + "][user_id]=" + this.data_users[i].user_id + "&";
+              data +=   "users[" + i + "][site_id]=" + this.data_users[i].site_id + "&";
+            }
+      this.data_users_string=data;
+            console.log(data,'data en string');
+      this.LoadInit(data);
+    },
     loadRowsPag(page = 1) {
       let data = {
         type: this.typeGes,
@@ -527,9 +587,11 @@
       };
       this.loadRows(data);
     },
-    VerAreaOperGes(data){
-  
-      this.actGetSveGesDash(data).then(() => {
+    VerAreaOperGes(data2){
+      let data = this.data_users_string;
+      let id= data2.id;
+      let page= data2.page;
+      this.actGetSveGesDash({data,id,page}).then(() => {
      
         this.dataTableOper.rows = []
         this.SveDash_id.data.operative.data.forEach((x) => {
@@ -546,9 +608,11 @@
    
   
     },
-       VerAreaAdmGes(data){
-     
-            this.actGetSveGesDash(data).then(() => {
+       VerAreaAdmGes(data2){
+        let data = this.data_users_string;
+      let id= data2.id;
+      let page= data2.page;
+      this.actGetSveGesDash({data,id,page}).then(() => {
       this.dataTableAdm.fields = [
           {
             key: "tipo",
@@ -587,11 +651,11 @@
       this.SVEtemp.id=id;
       this.SVEtemp.name=name;
 
-    console.log(this.area_id,'el id');
   
       this.verarea=true;
       this.currentNameSve=name;
-      this.actGetSveGesDash({id,page}).then(() => {
+      let data = this.data_users_string;
+      this.actGetSveGesDash({data,id,page}).then(() => {
       this.dataTableAdm.fields = [
           {
             key: "tipo",
@@ -642,9 +706,10 @@
       })
    
     },
-    async LoadInit(){
-    this.actGetSveDash();
-    this.actGetSveGesClDash().then(() => {
+    async LoadInit(data){
+      if (this.user.core_role_id == 18) this.actGetSveGesOha();
+    this.actGetSveDash(data);
+    this.actGetSveGesClDash(data).then(() => {
       this.TotalratingGes=this.SveDash_cl.data.ges.administrative.count + this.SveDash_cl.data.ges.operative.count
       this.TotalratingGesOper=this.SveDash_cl.data.ges.operative.count*100/this.TotalratingGes
       this.TotalratingGesAdm=this.SveDash_cl.data.ges.administrative.count*100/this.TotalratingGes
@@ -653,7 +718,7 @@
 
     });
     this.barchart.datasets.data = []
-    this.actGetSveDash_Char().then(() => {
+    this.actGetSveDash_Char(data).then(() => {
       this.tableRiskadministrative= this.SveDash_char.data.ges.administrative;
       this.tableRiskadm_high=this.tableRiskadministrative.high_risk.count;
       this.tableRiskadm_medium=this.tableRiskadministrative.medium_risk.count;
@@ -682,18 +747,7 @@ var max = listmaxvalue.reduce(function(a, b) {
       console.log(this.suggestedMax,'valor máximo');
   
     });
-   
-      //this.actGetSveGesDash(id);
-      
-      // this.actGetSveDash_Char.data.ges.forEach((x) => {
-      //     this.barchart.datasets.data.push({
-      //       []
-
-      //     });
-        
-     // this.actSveDashPandA();
-     
-     this.actSveDashPandA().then(() => {
+      this.actSveDashPandA(data).then(() => {
       this.dataTablePandA.fields = [
           // {
           //   risk_level_worker_classification: "Nivel",
