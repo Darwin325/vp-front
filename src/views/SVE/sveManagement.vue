@@ -16,10 +16,10 @@
           <b-col cols="12" class="p-2 mx-auto mt-5 ">
             <div class="col-6 mt-5"  v-if="user.core_role_id == 18" >
   <!-- <label class="typo__label">Simple select / dropdown</label> -->
-  <multiselect v-model="Selected_SveDash_Oha"  @input="Selected_user();" :options="SveDash_Oha.data" :multiple="true" :close-on-select="false" :clear-on-select="false" :preserve-search="true" placeholder="Pick some" label="name" track-by="name" :preselect-first="false">
+  <multiselect v-model="Selected_SveDash_Oha"  @input="Selected_user();" :options="SveDash_Oha.data" :multiple="true" :close-on-select="false" :clear-on-select="false" :preserve-search="true" placeholder="Busca a cada OH Analyst por nombre " label="name" track-by="name" :preselect-first="false">
     <template slot="selection" slot-scope="{ values, isOpen }"><span class="multiselect__single" v-if="values.length && !isOpen">{{ values.length }} options selected</span></template>
   </multiselect>
-  <pre class="language-json"><code>{{ Selected_SveDash_Oha  }}</code></pre>
+  <!-- <pre class="language-json"><code>{{ Selected_SveDash_Oha  }}</code></pre> -->
 </div>
             
             
@@ -350,7 +350,7 @@
         fields: [],       
       },
 
-      Selected_SveDash_Oha: [],
+      Select_SveDash_Oha: [],
       data_users: [],
       data_users_string: [],
       TotalratingGes:0,
@@ -535,12 +535,12 @@
       //   }
         
       //}
-      console.log(this.data_users,'lo sleccionado');
-      console.log(this.Selected_SveDash_Oha,'con todo');
+      // console.log(this.data_users,'lo sleccionado');
+      // console.log(this.Selected_SveDash_Oha,'con todo');
       let data = "";
       for (let i = 0; i < this.data_users.length; i++) {
-              data +=  "users[" + i + "][user_id]=" + this.data_users[i].user_id + "&";
-              data +=   "users[" + i + "][site_id]=" + this.data_users[i].site_id + "&";
+              data +=  "users[" + i + "][id_users]=" + this.data_users[i].user_id + "&";
+              data +=   "users[" + i + "][id_location]=" + this.data_users[i].site_id + "&";
             }
       this.data_users_string=data;
             console.log(data,'data en string');
@@ -707,8 +707,17 @@
    
     },
     async LoadInit(data){
-      if (this.user.core_role_id == 18) this.actGetSveGesOha();
+      // if (this.user.core_role_id == 18){
+      //   this.actGetSveGesOha().then(() => {;
+      //     this.Select_SveDash_Oha=this.Selected_SveDash_Oha;
+      //   });
+      // } 
+      if (this.user.core_role_id == 18)this.actGetSveGesOha();
     this.actGetSveDash(data);
+    // this.barchart.datasets[0].data = [0,0,0];
+    // this.barchart.datasets[1].data = [0,0,0];
+    // this.barchart.datasets = [];
+    this.suggestedMax=0;
     this.actGetSveGesClDash(data).then(() => {
       this.TotalratingGes=this.SveDash_cl.data.ges.administrative.count + this.SveDash_cl.data.ges.operative.count
       this.TotalratingGesOper=this.SveDash_cl.data.ges.operative.count*100/this.TotalratingGes
@@ -717,7 +726,7 @@
       this.ratingGes.datasets[0].data=[this.TotalratingGesAdm,this.TotalratingGesOper]
 
     });
-    this.barchart.datasets.data = []
+    
     this.actGetSveDash_Char(data).then(() => {
       this.tableRiskadministrative= this.SveDash_char.data.ges.administrative;
       this.tableRiskadm_high=this.tableRiskadministrative.high_risk.count;
@@ -732,7 +741,8 @@
     
       this.barchart.datasets[1].data=this.tableRiskadm_List;
       this.barchart.datasets[0].data=this.tableRiskoper_List;
-  
+  console.log(this.barchart.datasets[0].data,'data 0');
+  console.log(this.barchart.datasets[1].data,'data 1');
       const listmaxvalue = this.barchart.datasets[0].data.concat(this.barchart.datasets[1].data);
       this.BarChartOptions.scales.yAxes[0].ticks.suggestedMax=Math.max(parseInt(listmaxvalue));
      
@@ -740,21 +750,16 @@ var max = listmaxvalue.reduce(function(a, b) {
   return Math.max(a, b);
 }, -Infinity);
       this.suggestedMax = max;
-    console.log(max, 'otro máximo');
-      console.log(listmaxvalue,'concatenado');
-      console.log(this.barchart.datasets[1].data,'valor ope');
-      console.log(this.barchart.datasets[0].data,'valor adm');
-      console.log(this.suggestedMax,'valor máximo');
+    // console.log(max, 'otro máximo');
+    //   console.log(listmaxvalue,'concatenado');
+    //   console.log(this.barchart.datasets[1].data,'valor ope');
+    //   console.log(this.barchart.datasets[0].data,'valor adm');
+    //   console.log(this.suggestedMax,'valor máximo');
   
     });
       this.actSveDashPandA(data).then(() => {
       this.dataTablePandA.fields = [
-          // {
-          //   risk_level_worker_classification: "Nivel",
-          //   Riesgo_alto: "Alto",
-          //   Riesgo_medio: "Medio",
-          //   Riesgo_bajo: "bajo",
-          // },
+         
           {
             key: "Nivel",
             label: "Nivel",
