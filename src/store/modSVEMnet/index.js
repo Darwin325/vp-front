@@ -15,6 +15,7 @@ export default {
         SveDash_cl:{},
         SveDash_percent:{},
         SveDash_char:{},
+        SveDash_Oha:{},
     },
 getters: {},
 mutations: {
@@ -55,18 +56,40 @@ mutations: {
     SetSveDash_Char:(state, SveDash_char) => {
         state.SveDash_char = SveDash_char   
     },
+    SetSveDash_Oha:(state, SveDash_Oha) => {
+        state.SveDash_Oha = SveDash_Oha   
+    },
 
 },
 actions: {   
 
     //Trae los Sve para el Dashboard 
 
+    actGetSveGesOha: async ({
+      commit,
+    },) => {
+      try {
+        commit('setLoading', true);
+        let response = await ApiPermisos.getSveGesOha();
+        commit('setLoading', false);
+        if (response.error) {
+            commit('setError', response.error.trace.message[0]);
+            return response.error;
+        }
+        else{
+          commit('SetSveDash_Oha', response);
+        }
+      } catch (error) {
+        let error2 = error.response
+        commit('setError', error2.data.message);
+      }
+      },
 actGetSveDash_Char: async ({
   commit
-}) => {
+},data) => {
   try {
     commit('setLoadingcar', true);
-    let response = await ApiPermisos.getSveDash_Char();
+    let response = await ApiPermisos.getSveDash_Char(data);
     commit('setLoadingcar', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
@@ -82,10 +105,10 @@ actGetSveDash_Char: async ({
   },
 actGetSveDash: async ({
   commit
-}) => {
+},data) => {
   try {
     commit('setLoading', true);
-    let response = await ApiPermisos.getSveDash();
+    let response = await ApiPermisos.getSveDash(data);
     commit('setLoading', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
@@ -102,10 +125,10 @@ actGetSveDash: async ({
   
 actSveDashPandA: async ({
   commit
-}) => {
+},data) => {
   try {
     commit('setLoading', true);
-    let response = await ApiPermisos.getSveDashPandA();
+    let response = await ApiPermisos.getSveDashPandA(data);
     commit('setLoading', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
@@ -122,10 +145,10 @@ actSveDashPandA: async ({
 
 actGetSveGesDash: async ({
   commit,
-},{ id, page }) => {
+},{data, id, page} ) => {
   try {
     commit('setLoadingarea', true);
-    let response = await ApiPermisos.getSveGesDash({ id, page });
+    let response = await ApiPermisos.getSveGesDash({data, id, page });
     commit('setLoadingarea', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
@@ -163,10 +186,10 @@ actGetSvePercDash: async ({
   
 actGetSveGesClDash: async ({
   commit,
-},) => {
+},data) => {
   try {
     commit('setLoadingcl', true);
-    let response = await ApiPermisos.getSveGesClDash();
+    let response = await ApiPermisos.getSveGesClDash(data);
     commit('setLoadingcl', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
@@ -180,6 +203,7 @@ actGetSveGesClDash: async ({
     commit('setError', error2.data.message);
   }
   },
+
 
 
 
