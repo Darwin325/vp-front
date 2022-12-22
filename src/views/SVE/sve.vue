@@ -54,6 +54,7 @@ export default {
     }
   },
   beforeMount(){
+    this.selectSve = this.$route.params.ges;
     if(this.newDiagnosticFromOtherComponent){
       this.selectSve = 'diagnosticsRegister'
     }

@@ -162,10 +162,19 @@ export default {
       notificationRol: [],
       unread: 0,
       fecha: new Date(),
+      Urlimage:"../../assets/images/login/avatar-small.svg",
     };
   },
   beforeMount() {
-    this.actGetNotifications().then(() => {
+    // if(typeof  UserrData != 'undefined') this.Urlimage="serverPath + '/' + userData.image";
+    
+//     try {
+//       if(userData != 'undefined' || userData !="") this.Urlimage="serverPath + '/' + userData.image";
+// } catch (err) {
+//   // 👇️ This runs
+//   console.log('Error2: ', err.message);
+// }
+     this.actGetNotifications().then(() => {
       this.unread = this.notifications.data.unread;
       for (let i = 0; i < this.notifications.data.notifications.length; i++) {
         let stringJsonTmp = this.notifications.data.notifications[i].data;

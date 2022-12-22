@@ -39,7 +39,7 @@
         <div class="d-flex w-100 justify-content-end float-right">
 
           <button v-if="!risk" @click="createNewGES()" class="button-primary">
-            <span>Agregar nuevo GES <img class=" pl-1 mb-2" src="@/assets/images/icons/add.svg"></span>
+            <span>Agregar nuevo GES <img class=" pl-1 mb-1" src="@/assets/images/icons/add.svg"></span>
           </button>
           <button class="button-secundary"
             style="margin-left: auto;margin-left: 20px; position: realtive;width: 121px;height: 40px; border-radius: 100px;"
@@ -376,7 +376,7 @@
             <!-- Se comenta funcion de data-->
 
             <div id="modal-history-ges">
-              <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes" :busy="loading"
+              <b-table :items="itemsHistoryGes" :fields="fieldsHistoryGes" :busy="loadinghis"
                 class="col-12 mt-5 table-views p-0">
                 <template #cell(Detalles)="row" @click="row.toggleDetails">
                   <template @click="row.toggleDetails">
@@ -893,6 +893,7 @@ export default {
       "loading",
       "loading2",
       "loading3",
+      "loadinghis",
       "error",
       "message",
       "newGES",
@@ -971,6 +972,7 @@ export default {
     limpiar() {
       this.sve = null;
       this.selected_C = null;
+      this.filter = null;
       this.change_T("");
       this.change_C("");
 
@@ -1553,7 +1555,7 @@ export default {
             case 'Riesgo bajo':
               status = {
                 textcolor: "#0C9E42",
-                icon: "warning_yellow.svg",
+                icon: "riesgobajo.svg",
                 text: x.characterization_code,
                 id: x.id,
               };
@@ -1731,7 +1733,7 @@ export default {
     // border-radius: 10px;
     background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
     background-repeat: no-repeat;
-    background-position: right bottom;
+    background-position: right center;
     background-size: 15%;
 
     h3 {

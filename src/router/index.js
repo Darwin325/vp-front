@@ -649,6 +649,11 @@ const routes = [
     name: 'sve',
     component: sve
   },
+   {
+    path: '/sve/:ges',
+    name: 'sveges',
+    component: sve,
+  },
   {
     path: '/sveManagement',
     name: 'sveManagement',
