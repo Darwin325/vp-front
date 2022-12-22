@@ -974,7 +974,7 @@ export default {
       this.selected_C = null;
       this.filter = null;
       this.change_T("");
-      this.change_C("");
+      this.change_C(null);
 
     },
     /**
@@ -1112,7 +1112,6 @@ export default {
     icon_Delete(id, name) {
       this.ges.id = id;
       this.gesInfo.name = name;
-      console.log('id ',id,'name ',name, 'ges ', this.ges.id);
      this.confirm('delete');
     },
     confirm(x) {
@@ -1136,7 +1135,6 @@ export default {
     },
     getGes_Ant(id) {
       this.tables = false;
-      console.log('i ',id);
       this.getGes(id);
     },
     async getGes(x) {
@@ -1612,8 +1610,6 @@ export default {
         employees = employees + "employees[" + i + "]=" + ids[i] + "&";
       }
       data.employees = employees
-      console.log(data, 'USUARIOS NUEVOS EN EL GES', data.ht_ges_id)
-
       this.mostrar_table_employee = true;
 
       this.actSaveEmployeeGES(data).then(() => {

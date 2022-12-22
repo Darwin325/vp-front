@@ -101,9 +101,9 @@
             </div>
           </div>
 
-          <div class="cont-txt" style="align-items: flex-end;">
+          <div class="cont-txt" style="    align-items: center; display: flex;">
             <object :data="serverPath + '/' + userData.image" style="border: 1px solid #3FFFFF;
-    border-radius: 16px; width:32px;height:32px; vertical-align: middle;" type="image/jpeg" @error="imageLoadError"
+    border-radius: 16px; width:32px;height:32px; vertical-align: middle;margin-left:5px;" type="image/jpeg" @error="imageLoadError"
               onerror="this.style.border='0';">
               <span class="cont-txt-img">
                 <img class="" src="../../assets/images/login/avatar-small.svg">
@@ -305,9 +305,9 @@ export default {
     border-style: solid;
     border-color: #00A4AC;
     border-radius: 50%;
-    position: relative;
+    position: absolute;
     z-index: 3;
-    margin-left: 15px;
+    margin-left: 5px;
     img{
       position: absolute;
       z-index: 1 ;
