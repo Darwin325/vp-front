@@ -6,6 +6,7 @@ export default {
         loading: false,
         loading2: false,
         loading3: false,
+        loadinghis: false,
         error:{},
         message:{},
         newGES:{},
@@ -29,6 +30,9 @@ export default {
         },
         setLoading3: (state, loading3) => {
           state.loading3 = loading3;
+        },
+        setLoadinghis: (state, loadinghis) => {
+          state.loadinghis = loadinghis;
         },
         setError:(state, error) => {
             state.error.message = error  
@@ -296,10 +300,9 @@ export default {
           commit
         }, { id, page }) => {
           try {
-            console.log(id,'delhistory');
-            commit('setLoading', true);
+            commit('setLoadinghis', true);
             let response = await ApiPermisos.getHistoryGES({ id, page });
-            commit('setLoading', false);
+            commit('setLoadinghis', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
                 return response.error;

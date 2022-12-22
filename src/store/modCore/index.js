@@ -69,7 +69,6 @@ export default {
         return response.error;
       }
       commit("setUser", response.data.user);
-      commit("setUser", response.data.user);
       localStorage.setItem("token", response.data.api_token);
       return true;
     },
@@ -172,7 +171,15 @@ export default {
     },
 
     actUserLocalStorage: async ({ commit }) => {
-      let response = JSON.parse(localStorage.getItem("userData"));
+      //let response = JSON.parse(localStorage.getItem("userData"));
+      let response = "";
+      try {
+        response = JSON.parse(localStorage.getItem("userData"));
+     
+     } catch (err) {
+    // 👇️ This runs
+    console.log('Error: ', err.message);
+  }
       commit("setUserData", response);
       return response;
     }

@@ -11,13 +11,13 @@
         <b-row v-else class=""> -->
         <b-row  class="p-2 pl-4" >
           <header-v2 :title="'Sistema de vigilancia epidemiológico'" v-if="user.core_role_id != 18" />
-          <div class="col-6 mt-5" v-else> <h2>Informes</h2></div>
+          <div class="col-6 mt-5" v-else> <h2 style="font-weight: bold;">Informes</h2></div>
         
-          <b-col cols="12" class="p-2 mx-auto mt-5 ">
+          <b-col cols="12" class="p-2 mx-auto ">
             <div class="col-6 mt-5"  v-if="user.core_role_id == 18" >
   <!-- <label class="typo__label">Simple select / dropdown</label> -->
   <multiselect v-model="Selected_SveDash_Oha"  @input="Selected_user();" :options="SveDash_Oha.data" :multiple="true" :close-on-select="false" :clear-on-select="false" :preserve-search="true" placeholder="Busca a cada OH Analyst por nombre " label="name" track-by="name" :preselect-first="false">
-    <template slot="selection" slot-scope="{ values, isOpen }"><span class="multiselect__single" v-if="values.length && !isOpen">{{ values.length }} options selected</span></template>
+    <template slot="selection" slot-scope="{ values, isOpen }"><span class="multiselect__single" v-if="values.length && !isOpen">{{ values.length }} opciones seleccionadas</span></template>
   </multiselect>
   <!-- <pre class="language-json"><code>{{ Selected_SveDash_Oha  }}</code></pre> -->
 </div>
@@ -218,7 +218,12 @@
                     </ul>
                   </div>
                 </div>
-                <div v-else >
+                <div v-if="!ratingGes.datasets[0].data[0] && !loadingcl" >
+                  <p class="col-12 text-center my-2 cta-small ">
+                      Sin datos para mostrar.
+                  </p>  
+                </div>
+                <div v-if="loadingcl" >
                   <OverlayButton clase="overlay-md"  style="opacity:0.6"></OverlayButton>
                 </div>
                 
@@ -256,7 +261,7 @@
           </button>
           </div>
           <div style="width: 100%;display: flex;justify-content: end; top: 12px; position: relative;">
-           <router-link to="/sve" class="small-flat" style="font-weight:bold;">
+           <router-link to="/sve/GES" class="small-flat" style="font-weight:bold;">
              Ver más
           </router-link>
           </div>
@@ -351,6 +356,7 @@
       },
 
       Select_SveDash_Oha: [],
+      Selected_SveDash_Oha: [],
       data_users: [],
       data_users_string: [],
       TotalratingGes:0,
@@ -712,6 +718,8 @@
       //     this.Select_SveDash_Oha=this.Selected_SveDash_Oha;
       //   });
       // } 
+      this.verarea=false;
+      this.currentNameSve="";
       if (this.user.core_role_id == 18)this.actGetSveGesOha();
     this.actGetSveDash(data);
     // this.barchart.datasets[0].data = [0,0,0];
@@ -850,7 +858,7 @@ var max = listmaxvalue.reduce(function(a, b) {
             case 'Riesgo bajo':
               status = {
                 textcolor: "#0C9E42",
-                icon: "warning_yellow.svg",
+                icon: "riesgobajo.svg",
                 text: x.characterization_code,
                 id: x.id,
               };
@@ -882,7 +890,7 @@ var max = listmaxvalue.reduce(function(a, b) {
 
             default:
               break;
-          }
+          }         
           this.dataTable.rows.push({
             name: x.name,
             people: x.total_employees,
