@@ -7,6 +7,7 @@ export default {
         loadingarea:false,
         loadingcl:false,
         loadingcar:false,
+        loadingFiltro:false,
         error:{},
         message:{},
         SveDash:{},
@@ -21,6 +22,9 @@ getters: {},
 mutations: {
     setLoading: (state, loadingOn) => {
         state.loadingOn = loadingOn;
+    },
+    setLoadingFiltro: (state, loadingFiltro) => {
+        state.loadingFiltro = loadingFiltro;
     },
     setLoadingarea: (state, loadingarea) => {
         state.loadingarea = loadingarea;
@@ -69,9 +73,9 @@ actions: {
       commit,
     },) => {
       try {
-        commit('setLoading', true);
+        commit('setLoadingFiltro', true);
         let response = await ApiPermisos.getSveGesOha();
-        commit('setLoading', false);
+        commit('setLoadingFiltro', false);
         if (response.error) {
             commit('setError', response.error.trace.message[0]);
             return response.error;
