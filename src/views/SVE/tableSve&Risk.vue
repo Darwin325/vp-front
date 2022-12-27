@@ -494,7 +494,12 @@
               <b-tabs v-model="tabIndex" content-class="mt-5 ">
                 <b-tab title="Identifica el GES">
                   <div class="mb-4">
-                    <ul v-if="this.error">
+                    <ul style=" margin: 0;padding: 0;" v-if="this.errorSVE && this.editGesValue && !loading2">
+                      <li v-for="error in erroredit" :key="error" style="color: red;">
+                        {{ error }}
+                      </li>
+                    </ul>
+                    <ul style=" margin: 0;padding: 0;" v-if="this.errorSVE && getErrors.length>0">
                       <li v-for="error in getErrors" :key="error" style="color: red;">
                         {{ error }}
                       </li>
@@ -549,9 +554,14 @@
                 </b-tab>
                 <b-tab :disabled="validGes === false" title="Agregar empleados">
                   <div>
-                    <ul v-if="this.error">
-                      <li v-for="(error, iError) in getErrors" :key="iError" style="color: red;">
-                        {{ iError }} {{ error }}
+                    <ul style=" margin: 0;padding: 0;" v-if="this.errorSVE && this.editGesValue && !loading2">
+                      <li v-for="error in erroredit" :key="error" style="color: red;">
+                        {{ error }}
+                      </li>
+                    </ul>
+                    <ul style=" margin: 0;padding: 0;" v-if="this.errorSVE  && !this.editGesValue">
+                      <li v-for="error in getErrors" :key="error" style="color: red;">
+                        {{ error }}
                       </li>
                     </ul>
 
@@ -614,7 +624,7 @@
                       <div class="row " id="table_add_employee_into ">
                         <div class="col-12">
 
-                          <b-table small hover :busy="getProcessingEmployees" :fields="fields" :items="items"
+                          <b-table small  sticky-header no-border-collapse responsive hover :busy="getProcessingEmployees" :fields="fields" :items="items" head-variant="light"
                             class="col-12 mt-2 table-views p-0">
                             <template #cell(Nombre)="row">
                               {{ row.item.Nombre.name }}<br />
@@ -860,21 +870,22 @@ export default {
         {
           key: 'cargo',
           label: 'Cargo',
-          sortable: true,
+          sortable: false,
         },
         {
           key: 'nombre',
           label: 'Nombre / C.C',
-          sortable: true,
+          sortable: false,
         },
         {
           key: 'area',
           label: 'Área',
-          sortable: true,
+          sortable: false,
         },
         {
           key: 'option',
           label: '',
+          sortable: false,
         }
       ],
       items: [],
@@ -883,7 +894,8 @@ export default {
       tabsGesEmployees: 0,
       tiposve: '',
       tiposve_F: '',
-      error: false,
+      //error: false,
+      errorSVE: false,
       employeesToRemove: [],
     };
 
@@ -895,6 +907,7 @@ export default {
       "loading3",
       "loadinghis",
       "error",
+      "erroredit",
       "message",
       "newGES",
       "tableGES",
@@ -982,7 +995,7 @@ export default {
      */
 
     async saveGes() {
-      this.error = true
+      this.errorSVE = true
 
       if (this.validGes) {
         await this.store({ name: this.nameGES, code_type_ges: this.selectedGES, sve_id: this.sve, employees: this.tempIdEmployees })
@@ -1093,7 +1106,7 @@ export default {
       // this.tableEmployees(this.ges.id);
       this.editGesValue = false;
       this.tables = true;
-      this.error = false;
+      this.errorSVE = false;
       this.employee = null;
       this.tempEmployees = []
       this.tempIdEmployees = []
@@ -1223,6 +1236,7 @@ export default {
     },
     editGes() {
       this.tabIndex=0;
+      this.errorSVE = false;
       this.actionButton = "Editar";
       this.editGesValue = true;
       this.titleModalGes = "Editar Ges";
@@ -1296,56 +1310,102 @@ export default {
     },
     async createEditGes() {
 
-
       this.tabIndex=0;
+      this.errorSVE = true;
       if (this.editGesValue) {
-
-        if (this.getEmployeesGES.data.length > 0) {
-          //Eliminar empleados en caso de haber quitado
-          if(this.employeesToRemove.length > 0){
-            let data = "";
-            for (let i = 0; i < this.employeesToRemove.length; i++) {
-              data = data + "employee[" + i + "]=" + this.employeesToRemove[i].id + "&";
-            }
-            await this.deleteEmployee(this.ges.id, data);
-          }
-        }
-
-        //Agregar empleados en caso haber agregado
-        if (this.uniqueUserTable.length > 0) {
-          await this.addEmployee(this.tempIdEmployees)
-        }
-
-        this.messageModal = `Los cambios de ${this.nameGES}  GES han sido guardados.`
-        this.$root.$emit("bv::hide::modal", "modal-create-ges");
-        this.tempIdEmployees = []
-
+        let employees = "";
+      for (var i = 0; i < this.uniqueUserTable.length; i++) {
+        employees = employees + "employees[" + i + "]=" + this.uniqueUserTable[i].id + "&";
       }
-      this.error = true
-      // if (this.validGes) {
-      //   await this.store({ name: this.nameGES, code_type_ges: this.selectedGES, sve_id: this.sve, employees: this.uniqueUserTable })
-      //   if (this.getIsSuccess) {
-      let data = {
+        let data = {
         name: this.nameGES,
         code_type_ges: this.selectedGES,
         id: this.ges.id ? this.ges.id : "",
-        sve_id: this.sve
+        sve_id: this.sve,
+        employees: '',
       };
+      
+      data.employees = employees
       this.actEditGES(data).then(async () => {
-        await this.getGes(data.id);
-      });
-      await this.loadRows(data);
-     // await this.backTables();
-      this.$root.$emit("bv::show::modal", "modal-success");
-      // else {
-      //   this.actEditGES(data).then(() => {
-      //     this.getGes(data.id);
-      //   });
-      // }
-      // }   
-      //     return
-      //   }
-      //   alert('¡Lo sentimos!, debes validar tu información')
+           // await this.getGes(data.id);
+      
+           
+           if(await this.erroredit.message ==""){
+         if (this.getEmployeesGES.data.length > 0) {
+         //Eliminar empleados en caso de haber quitado
+         if(this.employeesToRemove.length > 0){
+           let data = "";
+           for (let i = 0; i < this.employeesToRemove.length; i++) {
+             data = data + "employee[" + i + "]=" + this.employeesToRemove[i].id + "&";
+           }
+           await this.deleteEmployee(this.ges.id, data);
+         }
+         }
+         
+         //Agregar empleados en caso haber agregado
+         if (this.uniqueUserTable.length > 0) {
+         await this.addEmployee(this.tempIdEmployees)
+         }
+           let data = {
+                 name: this.nameGES,
+                 code_type_ges: this.selectedGES,
+                 id: this.ges.id ? this.ges.id : "",
+                 sve_id: this.sve
+             };
+         await this.getGes(data.id);
+         await this.loadRows(data);
+         this.messageModal = `Los cambios de ${this.nameGES}  GES han sido guardados.`
+         this.$root.$emit("bv::hide::modal", "modal-create-ges");
+         this.$root.$emit("bv::show::modal", "modal-success");
+         this.tempIdEmployees = []
+         
+         }
+      
+          }) .catch((response) => {
+        console.log('Error al editar ', response);
+        
+        });
+     
+         
+  
+
+
+
+      }  
+       
+
+     
+    //   }
+    //   // this.errorSVE = true
+    //   //  if (this.validGes) {
+    //   //    await this.store({ name: this.nameGES, code_type_ges: this.selectedGES, sve_id: this.sve, employees: this.tempIdEmployees })
+    //   //    alert('dentro de update mensaje',this.error.message ,this.getErrors);
+    //   //   }
+    //     //if (this.getIsSuccess) {
+    //       alert('dentro de update 4');
+    //   let data = {
+    //     name: this.nameGES,
+    //     code_type_ges: this.selectedGES,
+    //     id: this.ges.id ? this.ges.id : "",
+    //     sve_id: this.sve
+    //   };
+    //   this.actEditGES(data).then(async () => {
+    //    // await this.getGes(data.id);
+    //   });
+    // //  await this.loadRows(data);
+    //   this.$root.$emit("bv::show::modal", "modal-success");
+    //   alert();
+    //   //}
+    //   }
+    //   // else {
+    //   //   this.actEditGES(data).then(() => {
+    //   //     this.getGes(data.id);
+    //   //   });
+    //   // }
+    //   // }   
+    //   //     return
+    //   //   }
+    //   //   alert('¡Lo sentimos!, debes validar tu información')
     },
     async savePotencialRisk() {
       let questionsBack = await this.setDataPotencialRisk()

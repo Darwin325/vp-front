@@ -2166,7 +2166,12 @@ uploadPhonesEmployees: async (data) => {
     * Edita un GES
     */
      editGES: async (data) => {
-      return await AxiosPermisos.put(uri.getGES + '/' + data.id, true, data, 'v2');
+      let link = '?';
+      link += 'name=' + data.name;
+      link +=  '&code_type_ges=' + data.code_type_ges; 
+      link +=  '&sve_id=' + data.sve_id; 
+      link +=   '&' + data.employees;    
+      return await AxiosPermisos.put(uri.getGES + '/' + data.id + link, true, '', 'v2');
     },
 
     /**

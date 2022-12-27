@@ -73,7 +73,8 @@ export default {
 
 .dropdown-menu.show {
   background: #FFFFFF;
-  width: 112px;
+  //width: 112px;
+  width: auto;
   border: 1px solid #B0BEC5;
   border-radius: 8px;
   padding: 4px;

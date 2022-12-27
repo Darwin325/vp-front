@@ -1,5 +1,7 @@
 <template>
-  <div v-if="user.core_role_id < 11 && user.core_role_id > 0">
+  <!-- <div v-if="user.core_role_id < 11 && user.core_role_id > 0 && user.core_role_code != 'business-partner'"> -->
+  <!-- Se bloque el acceso del rol business a HT temporalmente hasta que se tenga listo el módulo para este rol -->
+    <div v-if="user.core_role_id < 11 && user.core_role_id > 0 && user.core_role_code" >
     <HeadingUserVP1 />
   </div>
   <div v-else class="row">

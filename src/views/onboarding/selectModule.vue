@@ -1,11 +1,12 @@
 <template>
   <div id="selectModule" class="d-flex">
-    <div class="header-top">
+       <!-- <div class="header-top">
       <div class="container-fluid">
         <HeadingUser />
       </div>
-    </div>
-    <div class="layout-content container-fluid mt-5">
+    </div> -->
+    <div class="layout-content container-fluid ">
+      <HeadingUser />   
       <div class="row mt-5">
         <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
           <div v-if="loadingOn" id="loader"></div>

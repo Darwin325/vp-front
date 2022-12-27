@@ -8,6 +8,7 @@ export default {
         loadingcl:false,
         loadingcar:false,
         loadingFiltro:false,
+        loadingPandA:false,
         error:{},
         message:{},
         SveDash:{},
@@ -31,6 +32,9 @@ mutations: {
     },
     setLoadingcl: (state, loadingcl) => {
         state.loadingcl = loadingcl;
+    },
+    setloadingPandA: (state, loadingPandA) => {
+        state.loadingPandA = loadingPandA;
     },
     setLoadingcar: (state, loadingcar) => {
         state.loadingcar = loadingcar;
@@ -131,9 +135,9 @@ actSveDashPandA: async ({
   commit
 },data) => {
   try {
-    commit('setLoading', true);
+    commit('setloadingPandA', true);
     let response = await ApiPermisos.getSveDashPandA(data);
-    commit('setLoading', false);
+    commit('setloadingPandA', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
         return response.error;

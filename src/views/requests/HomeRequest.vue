@@ -1,12 +1,13 @@
 <template>
   <div id="page-homerequest" class="d-flex">
     <MainBarMenu />
-    <div class="header-top">
+    <!-- <div class="header-top">
       <div class="container-fluid">
         <HeadingUser />
       </div>
-    </div>
-    <div class="layout-content container-fluid mt-5">
+    </div> -->
+    <div class="layout-content container-fluid ">
+      <HeadingUser />
       <div class="page-request py-3">
         <div>          
           <b-modal 
