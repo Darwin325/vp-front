@@ -8,6 +8,7 @@ export default {
         loading3: false,
         loadinghis: false,
         error:{},
+        erroredit:{},
         message:{},
         newGES:{},
         tableGES:{},
@@ -36,6 +37,9 @@ export default {
         },
         setError:(state, error) => {
             state.error.message = error  
+        },
+        setErrorEdit:(state, erroredit) => {
+            state.erroredit.message = erroredit  
         },
         setMessage:(state, message) => {
             state.error = {}
@@ -259,11 +263,15 @@ export default {
             commit('setLoading2', true);
             let response = await ApiPermisos.editGES(data);
             commit('setLoading2', false);
+            
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
+               // console.log( response.error.detail.name);
+               commit('setErrorEdit', response.error.detail.name);
                 return response.error;
             }
             else{
+              commit('setErrorEdit','');
               commit('setMessage', response);
             }
           } catch (error) {

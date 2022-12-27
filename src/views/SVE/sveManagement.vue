@@ -172,7 +172,7 @@
     
         <!-- <b-table striped :items="items"></b-table> -->
     
-        <b-table :items="dataTablePandA.rows" :fields="dataTablePandA.fields" :busy="loadingOn" select-mode="single" class="col-12 mt-2 table-views text-center">
+        <b-table :items="dataTablePandA.rows" :fields="dataTablePandA.fields" :busy="loadingPandA" select-mode="single" class="col-12 mt-2 table-views text-center">
     
             <template #table-busy>
     
@@ -536,6 +536,7 @@ export default {
             "loadingcl",
             "loadingcar",
             "loadingFiltro",
+            "loadingPandA",
             "error",
             "message",
             "SveDash",
