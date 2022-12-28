@@ -1,5 +1,5 @@
 <template>
-  <div id="OnboardingVP1" class="text-center" style="width: -webkit-fill-available;">
+  <div id="OnboardingVP1" class="" style="width: -webkit-fill-available;">
     <div class="layout-content container-fluid">
       <HeadingUserVP1 />
       <div class="row">
@@ -10,7 +10,7 @@
         </div>
         <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
           <div v-if="loadingOn" id="loader"></div>
-          <div v-else class="cont-carousel carousel_VP1">
+          <div v-else class="cont-carousel carousel_VP1 mt-5">
             <b-carousel id="carousel-1"  v-model="slide" :interval="5000" controls indicators background="#fffff"
               img-width="1024" img-height="580" style="text-shadow: #000000" @sliding-start="onSlideStart"
               @sliding-end="onSlideEnd">

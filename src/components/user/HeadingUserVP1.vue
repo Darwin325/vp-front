@@ -28,8 +28,8 @@
                     </p>
                   <p class="desc text-upercase mb-0">{{ user.position }}</p>
                 </template>
-                <b-dropdown-item>
-                  <router-link to="/profile" class="menu-button">         
+                <b-dropdown-item class="w-auto">
+                  <router-link to="/profile" class="menu-button w-auto">         
                     <p class="name text-capitalize mb-0">Configurar perfil</p>
                   </router-link>
                 </b-dropdown-item>
@@ -185,6 +185,7 @@ export default {
 
 <style lang="scss" scoped>
 .cont-heading {
+
   h1 {
     font-size: 18px;
 
@@ -209,6 +210,16 @@ export default {
         color: #454545;
         font-size: 10px;
       }
+      .dropdown {
+        .dropdown-menu.show {
+  background: #FFFFFF;
+  width: auto !important;
+  border: 1px solid #B0BEC5;
+  border-radius: 8px;
+  padding: 4px;
+}
+      }
+
     }
 
     .cont-symbol {
@@ -216,6 +227,9 @@ export default {
       padding: 0 10px;
       margin-left: 15px;
     }
+
+
+
   }
   .notification {
     position: relative;
@@ -282,4 +296,6 @@ export default {
   /* Neutral / White */
   color: #FFFFFF;
 }
+
+
 </style>

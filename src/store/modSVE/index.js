@@ -6,7 +6,9 @@ export default {
         loading: false,
         loading2: false,
         loading3: false,
+        loadinghis: false,
         error:{},
+        erroredit:{},
         message:{},
         newGES:{},
         tableGES:{},
@@ -30,8 +32,14 @@ export default {
         setLoading3: (state, loading3) => {
           state.loading3 = loading3;
         },
+        setLoadinghis: (state, loadinghis) => {
+          state.loadinghis = loadinghis;
+        },
         setError:(state, error) => {
             state.error.message = error  
+        },
+        setErrorEdit:(state, erroredit) => {
+            state.erroredit.message = erroredit  
         },
         setMessage:(state, message) => {
             state.error = {}
@@ -207,8 +215,6 @@ export default {
         }, {ges_id,employee}) => {
           try {
             commit('setLoading3', true);
-            console.log(ges_id,'id a eliminar df');
-            // console.log(id.employee_id,'id a eliminar df');
             let response = await ApiPermisos.deleteEmployeeGES({ges_id,employee});
             commit('setLoading3', false);
             if (response.error) {
@@ -255,11 +261,14 @@ export default {
             commit('setLoading2', true);
             let response = await ApiPermisos.editGES(data);
             commit('setLoading2', false);
+            
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
+                commit('setErrorEdit', response.error.detail.name);
                 return response.error;
             }
             else{
+              commit('setErrorEdit','');
               commit('setMessage', response);
             }
           } catch (error) {
@@ -296,10 +305,9 @@ export default {
           commit
         }, { id, page }) => {
           try {
-            console.log(id,'delhistory');
-            commit('setLoading', true);
+            commit('setLoadinghis', true);
             let response = await ApiPermisos.getHistoryGES({ id, page });
-            commit('setLoading', false);
+            commit('setLoadinghis', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
                 return response.error;
@@ -358,6 +366,20 @@ export default {
             commit('setError', error2.data.message);
           }
         },
+
+        // indexEmployee({ commit }, { id = 0, values = {} }) {
+        //   commit('SET_PROCESSING_EMPLOYEES')
+        //   commit('SET_EMPLOYEES')
+        //   const { data: { data, links, meta }, error } =   ApiPermisos.indexEmployeesGES(id, values).finally(() => commit('SET_PROCESSING_EMPLOYEES', false ))
+        //   if(error) { return alert(`/¡Lo sentimos!, ocurrio un error cargando los empleados. ${error.detail}`) }
+        //   commit('SET_EMPLOYEES', { data, links, meta })
+        // },
+
+
+
+     
+
+
     },
   }
   

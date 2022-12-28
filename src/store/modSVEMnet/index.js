@@ -7,6 +7,8 @@ export default {
         loadingarea:false,
         loadingcl:false,
         loadingcar:false,
+        loadingFiltro:false,
+        loadingPandA:false,
         error:{},
         message:{},
         SveDash:{},
@@ -22,11 +24,17 @@ mutations: {
     setLoading: (state, loadingOn) => {
         state.loadingOn = loadingOn;
     },
+    setLoadingFiltro: (state, loadingFiltro) => {
+        state.loadingFiltro = loadingFiltro;
+    },
     setLoadingarea: (state, loadingarea) => {
         state.loadingarea = loadingarea;
     },
     setLoadingcl: (state, loadingcl) => {
         state.loadingcl = loadingcl;
+    },
+    setloadingPandA: (state, loadingPandA) => {
+        state.loadingPandA = loadingPandA;
     },
     setLoadingcar: (state, loadingcar) => {
         state.loadingcar = loadingcar;
@@ -69,9 +77,9 @@ actions: {
       commit,
     },) => {
       try {
-        commit('setLoading', true);
+        commit('setLoadingFiltro', true);
         let response = await ApiPermisos.getSveGesOha();
-        commit('setLoading', false);
+        commit('setLoadingFiltro', false);
         if (response.error) {
             commit('setError', response.error.trace.message[0]);
             return response.error;
@@ -127,9 +135,9 @@ actSveDashPandA: async ({
   commit
 },data) => {
   try {
-    commit('setLoading', true);
+    commit('setloadingPandA', true);
     let response = await ApiPermisos.getSveDashPandA(data);
-    commit('setLoading', false);
+    commit('setloadingPandA', false);
     if (response.error) {
         commit('setError', response.error.trace.message[0]);
         return response.error;

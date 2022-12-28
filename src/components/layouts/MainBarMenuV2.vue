@@ -253,13 +253,13 @@
       <div v-if="user.core_role_id > 16 && user.core_role_id < 21 || user.core_role_code == 'business-partner'">
 
         <div v-if="abrir">
-          <router-link to="/sve" class="menu-button color-azul" v-if="user.core_role_id == 17">
+          <router-link :to="'/sve' + GES"  class="menu-button color-azul" v-if="user.core_role_id == 17">
             <img class="img-icon" src="@/assets/images/icons/notepad.svg">
             <p class="mb-0 ml-4 d-none d-lg-block">SVE</p>
           </router-link>
         </div>
         <div v-else tooltip="SVE" flow="right">
-          <router-link to="/sve" class="menu-button color-azul" v-if="user.core_role_id == 17">
+          <router-link :to="'/sve' + GES" class="menu-button color-azul" v-if="user.core_role_id == 17">
             <img class="icon mx-auto" src="@/assets/images/icons/notepad.svg">
           </router-link>
         </div>
@@ -309,7 +309,8 @@
 
         
         <div v-if="abrir">
-          <router-link to="/sveManagement" class="menu-button color-azul"
+          <!-- Se oculta de forma temporal para el rol 2
+            <router-link to="/sveManagement" class="menu-button color-azul"
             v-if="user.core_role_id == 18 || user.core_role_id == 2">
             <img class="img-icon" src="@/assets/images/icons/document.svg">
             <p class="mb-0 ml-4 d-none d-lg-block">Informes</p>
@@ -319,6 +320,17 @@
           <router-link to="/sveManagement" class="menu-button color-azul"
             v-if="user.core_role_id == 18 || user.core_role_id == 2">
             <img class="icon mx-auto" src="@/assets/images/icons/document.svg">
+          </router-link> -->
+          <router-link to="/sveManagement" class="menu-button color-azul"
+            v-if="user.core_role_id == 18" >
+            <img class="img-icon" src="@/assets/images/icons/document.svg">
+            <p class="mb-0 ml-4 d-none d-lg-block">Informes</p>
+          </router-link>
+        </div>
+        <div v-else tooltip="Informes" flow="right">
+          <router-link to="/sveManagement" class="menu-button color-azul"
+            v-if="user.core_role_id == 18" >
+            <img class="icon mx-auto" src="@/assets/images/icons/document.svg">
           </router-link>
         </div>
 
@@ -326,13 +338,13 @@
 
       
         <div v-if="abrir">
-          <router-link to="/uploadPhotos" class="menu-button color-azul" v-if="userData.responsible_upload_photos">
+          <router-link to="/uploadPhotos" class="menu-button color-azul" v-if="user.responsible_upload_photos">
             <img class="img-icon " style="margin-left:14px;" src="@/assets/images/icons/photo.svg">
             <p class="mb-0 ml-4 d-none d-lg-block">Carga de fotografías</p>
           </router-link>
         </div>
         <div v-else tooltip="Carga de fotografías" flow="right">
-          <router-link to="/uploadPhotos" class="menu-button color-azul" v-if="userData.responsible_upload_photos">
+          <router-link to="/uploadPhotos" class="menu-button color-azul" v-if="user.responsible_upload_photos">
             <img class="icon mx-auto" src="@/assets/images/icons/photo.svg">
           </router-link>
         </div>
@@ -345,13 +357,13 @@
         </div-->
 
         <div v-if="abrir">
-          <router-link to="/uploadPhones" class="menu-button color-azul" v-if="userData.responsible_upload_phones">
+          <router-link to="/uploadPhones" class="menu-button color-azul" v-if="user.responsible_upload_phones">
             <img class="img-icon" style="margin-left:18px;" src="@/assets/images/icons/phone.svg">
-            <p class="mb-0 ml-4 d-none d-lg-block">Teléfono de contacto</p>
+            <p class="mb-0 ml-4 d-none d-lg-block">Teléfono de contacto </p>
           </router-link>
         </div>
         <div v-else tooltip="Teléfono de contacto" flow="right">
-          <router-link to="/uploadPhones" class="menu-button color-azul" v-if="userData.responsible_upload_photos">
+          <router-link to="/uploadPhones" class="menu-button color-azul" v-if="user.responsible_upload_photos">
             <img class="icon mx-auto" src="@/assets/images/icons/phone.svg">
           </router-link>
         </div>
@@ -400,10 +412,12 @@ export default {
   data() {
     return {
       serverPath: serverConfig.permisosURL,
-      abrir: false
+      abrir: false,
+      GES:'',
     }
   },
   beforeMount() {
+    if (this.$route.params.ges == 'GES') this.GES = "/GES";
     if (localStorage.abrir) {
       this.abrir = localStorage.abrir;
     }

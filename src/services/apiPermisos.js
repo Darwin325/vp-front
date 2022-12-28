@@ -2143,7 +2143,7 @@ uploadPhonesEmployees: async (data) => {
     },
 
    //////+++++++++++ GES ++++++++++++++/////
-
+ 
    /**
     * 
     * Traer la lista de SVE
@@ -2166,7 +2166,12 @@ uploadPhonesEmployees: async (data) => {
     * Edita un GES
     */
      editGES: async (data) => {
-      return await AxiosPermisos.put(uri.getGES + '/' + data.id, true, data, 'v2');
+      let link = '?';
+      link += 'name=' + data.name;
+      link +=  '&code_type_ges=' + data.code_type_ges; 
+      link +=  '&sve_id=' + data.sve_id; 
+      link +=   '&' + data.employees;    
+      return await AxiosPermisos.put(uri.getGES + '/' + data.id + link, true, '', 'v2');
     },
 
     /**
@@ -2229,7 +2234,6 @@ uploadPhonesEmployees: async (data) => {
     */
 
      deleteEmployeeGES: async (data) => {
-      console.log(data);
       return await AxiosPermisos.delete(uri.deleteEmployeeGES +'/' + data.ges_id +'/employees?' + data.employee, true, 'v2');
     },
 
@@ -2292,9 +2296,6 @@ uploadPhonesEmployees: async (data) => {
       if(data){
         link +=`${data}`    
      }
-    console.log(link,'el link en id');
-    console.log(`${id}`, '' , `page=${page}&`, '', `${data}`, 'antes de axios');
-    console.log(AxiosPermisos.get(uri.getSveGesDash + '/' + id + link, true, 'v2'),'lo que regresa');
       return await AxiosPermisos.get(uri.getSveGesDash + '/' + id + link, true, 'v2');
     },
     getSvePercDash: async (data) => {

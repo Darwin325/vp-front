@@ -1,13 +1,13 @@
 <template>
   <div id="page-consulRequest" class="d-flex">
     <MainBarMenu />
-    <div class="header-top">
+<!-- <div class="header-top">
       <div class="container-fluid">
         <HeadingUser />
       </div>
-    </div>
-    <div class="layout-content container-fluid mt-5">
-      <!--HeadingUser /-->
+    </div> -->
+    <div class="layout-content container-fluid ">
+      <HeadingUser />
       <div class="page-consulRequest py-3">
         <div v-if="loading" id="loader"></div>
         <div class="container">
