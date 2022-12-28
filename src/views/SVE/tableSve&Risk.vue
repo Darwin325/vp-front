@@ -1250,7 +1250,6 @@ export default {
       this.tableEmployees(this.ges.id);
       this.items = [];
       this.tempEmployees = [];
-      this.tempEmployees = [];
       this.uniqueUserTable = [];
       //this.items=this.tableGesEmployeesLocal;
 
@@ -1330,43 +1329,71 @@ export default {
            // await this.getGes(data.id);
       
            
-           if(await this.erroredit.message ==""){
-         if (this.getEmployeesGES.data.length > 0) {
-         //Eliminar empleados en caso de haber quitado
-         if(this.employeesToRemove.length > 0){
+           if(await this.erroredit.message ==""){       
+       
+        
+       
+                  //Agregar empleados en caso haber agregado
+         console.log(this.employeesToRemove,'lo que se va a borrar');
+         console.log(this.tempIdEmployees,'lo que se va a agregar');
+         console.log(this.uniqueUserTable,'toda la tabla ');
+         console.log(this.getEmployeesGES.data,'data get lo que había');
+         let temporalsaveemploy=[];
+         let temporaldelemploy=[];
+
+         for (var i = 0; i < this.getEmployeesGES.data.length; i++) {
+          temporaldelemploy.push(this.getEmployeesGES.data[i].employee_id);
+    for (var k = 0; k < this.uniqueUserTable.length; k++) {
+        if (this.getEmployeesGES.data[i].employee_id == this.uniqueUserTable[k].id) {
+          temporaldelemploy.pop();
+        }
+    }
+}
+
+
+  //Eliminar empleados en caso de haber quitado
+  console.log(temporaldelemploy,'el comparado para borrar');
+if(temporaldelemploy.length > 0){
            let data = "";
-           for (let i = 0; i < this.employeesToRemove.length; i++) {
-             data = data + "employee[" + i + "]=" + this.employeesToRemove[i].id + "&";
+           for (let i = 0; i < temporaldelemploy.length; i++) {
+             data = data + "employee[" + i + "]=" + temporaldelemploy[i] + "&";
            }
            await this.deleteEmployee(this.ges.id, data);
          }
-         }
          
-         //Agregar empleados en caso haber agregado
-         if (this.uniqueUserTable.length > 0) {
-         await this.addEmployee(this.tempIdEmployees)
+
+         for (i = 0; i < this.uniqueUserTable.length; i++) {
+          temporalsaveemploy.push(this.uniqueUserTable[i].id);
+    for (k = 0; k <  this.getEmployeesGES.data.length; k++) {
+        if (this.uniqueUserTable[i].id == this.getEmployeesGES.data[k].employee_id) {
+          temporalsaveemploy.pop();
+        }
+    }
+}
+
+
+console.log(temporalsaveemploy,'el comparado para agregar ');
+         if (temporalsaveemploy.length > 0) {
+       //  await this.addEmployee(this.tempIdEmployees)
+         await this.addEmployee(temporalsaveemploy)
          }
-           let data = {
-                 name: this.nameGES,
-                 code_type_ges: this.selectedGES,
-                 id: this.ges.id ? this.ges.id : "",
-                 sve_id: this.sve
-             };
-         await this.getGes(data.id);
+          
+        
          await this.loadRows(data);
          this.messageModal = `Los cambios de ${this.nameGES}  GES han sido guardados.`
          this.$root.$emit("bv::hide::modal", "modal-create-ges");
          this.$root.$emit("bv::show::modal", "modal-success");
          this.tempIdEmployees = []
+         await this.getGes(data.id);
+        }
          
-         }
-      
+        
           }) .catch((response) => {
         console.log('Error al editar ', response);
         
         });
-     
-         
+            
+      
   
 
 

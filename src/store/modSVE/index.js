@@ -215,8 +215,6 @@ export default {
         }, {ges_id,employee}) => {
           try {
             commit('setLoading3', true);
-            console.log(ges_id,'id a eliminar df');
-            // console.log(id.employee_id,'id a eliminar df');
             let response = await ApiPermisos.deleteEmployeeGES({ges_id,employee});
             commit('setLoading3', false);
             if (response.error) {
@@ -266,8 +264,7 @@ export default {
             
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
-               // console.log( response.error.detail.name);
-               commit('setErrorEdit', response.error.detail.name);
+                commit('setErrorEdit', response.error.detail.name);
                 return response.error;
             }
             else{
@@ -369,6 +366,20 @@ export default {
             commit('setError', error2.data.message);
           }
         },
+
+        // indexEmployee({ commit }, { id = 0, values = {} }) {
+        //   commit('SET_PROCESSING_EMPLOYEES')
+        //   commit('SET_EMPLOYEES')
+        //   const { data: { data, links, meta }, error } =   ApiPermisos.indexEmployeesGES(id, values).finally(() => commit('SET_PROCESSING_EMPLOYEES', false ))
+        //   if(error) { return alert(`/¡Lo sentimos!, ocurrio un error cargando los empleados. ${error.detail}`) }
+        //   commit('SET_EMPLOYEES', { data, links, meta })
+        // },
+
+
+
+     
+
+
     },
   }
   
