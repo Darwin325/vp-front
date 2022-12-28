@@ -78,7 +78,8 @@ const actions = {
      * GES
      */
     async store({ commit }, values = { name: '', code_type_ges: '', sve_id: 0, employees: [] }) {
-         const isEmpty = (arr) => !Array.isArray(arr) || arr.length === 0;
+        console.log('estoy en el store');
+        const isEmpty = (arr) => !Array.isArray(arr) || arr.length === 0;
          if (isEmpty(values.employees)) { delete values.employees }
          commit('SET_PROCESSING')
          commit('SET_ERROR',[])
