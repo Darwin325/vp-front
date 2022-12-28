@@ -339,7 +339,7 @@
                       v-if="typeReport == 2"
                       class="td2 px-0 d-lg-flex flex-lg-wrap my-5"
                     >
-                      <div class="custom-control custom-checkbox col-lg-4">
+                      <div class="custom-control custom-checkbox col-lg-12">
                         <input
                           class="custom-control-input"
                           type="checkbox"
@@ -351,15 +351,15 @@
                         />
                         <label class="custom-control-label" for="Check4">
                           <p class="p2">
-                            Pendiente
                             <img
                               class="leftImg1"
                               src="@/assets/images/icons/circle-clock.svg"
                             />
+                            Pendiente
                           </p>
                         </label>
                       </div>
-                      <div class="custom-control custom-checkbox col-lg-4">
+                      <div class="custom-control custom-checkbox col-lg-12">
                         <input
                           class="custom-control-input"
                           type="checkbox"
@@ -370,16 +370,16 @@
                           for="stateDP"
                         />
                         <label class="custom-control-label" for="Check5">
-                          <p class="p2">
-                            Abierto
+                          <p class="p2">                            
                             <img
                               class="leftImg1"
                               src="@/assets/images/icons/circle-clock.svg"
                             />
+                            Abierto
                           </p>
                         </label>
                       </div>
-                      <div class="custom-control custom-checkbox col-lg-4">
+                      <div class="custom-control custom-checkbox col-lg-12">
                         <input
                           class="custom-control-input"
                           type="checkbox"
@@ -391,15 +391,15 @@
                         />
                         <label class="custom-control-label" for="Check6">
                           <p class="p2">
-                            Cerrando
                             <img
                               class="leftImg1"
                               src="@/assets/images/icons/eye.svg"
                             />
+                            Cerrando
                           </p>
                         </label>
                       </div>
-                      <div class="custom-control custom-checkbox col-lg-4">
+                      <div class="custom-control custom-checkbox col-lg-12">
                         <input
                           class="custom-control-input"
                           type="checkbox"
@@ -410,12 +410,12 @@
                           for="stateDP"
                         />
                         <label class="custom-control-label" for="Check7">
-                          <p class="p2">
-                            Cerrado
+                          <p class="p2">                            
                             <img
                               class="leftImg1"
                               src="@/assets/images/icons/circle-check.svg"
                             />
+                            Cerrado
                           </p>
                         </label>
                       </div>
@@ -436,11 +436,11 @@
                         />
                         <label class="custom-control-label" for="Check1">
                           <p class="p2">
-                            Cerrado
                             <img
                               class="leftImg1"
                               src="@/assets/images/icons/circle-check.svg"
                             />
+                            Cerrado
                           </p>
                         </label>
                       </div>
@@ -455,11 +455,12 @@
                         />
                         <label class="custom-control-label" for="Check2">
                           <p class="p2">
-                            Pendiente
+                            
                             <img
                               class="leftImg1"
                               src="@/assets/images/icons/circle-clock.svg"
                             />
+                            Pendiente
                           </p>
                         </label>
                       </div>
@@ -473,12 +474,12 @@
                           id="Check3"
                         />
                         <label class="custom-control-label" for="Check3">
-                          <p class="p2">
-                            En revisión
+                          <p class="p2">                            
                             <img
                               class="leftImg1"
                               src="@/assets/images/icons/eye.svg"
                             />
+                            En revisión
                           </p>
                         </label>
                       </div>
@@ -1678,6 +1679,7 @@ export default {
     width: 16px;
     height: 16px;
     vertical-align: middle;
+    margin-left:2px !important;
   }
   /* Center the loader */
   #loader {

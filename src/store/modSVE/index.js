@@ -264,7 +264,15 @@ export default {
             
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
-                commit('setErrorEdit', response.error.detail.name);
+                if (response.error.detail.name !== undefined && response.error.detail.employees !== undefined){
+                  commit('setErrorEdit', response.error.detail.name + ' ' + response.error.detail.employees );
+                }else if(response.error.detail.name !== undefined && response.error.detail.employees === undefined){
+                  commit('setErrorEdit', response.error.detail.name );
+                }
+                else if(response.error.detail.name === undefined && response.error.detail.employees !== undefined){
+                  commit('setErrorEdit',response.error.detail.employees );
+                }
+                
                 return response.error;
             }
             else{
