@@ -264,7 +264,7 @@ export default {
             
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
-                commit('setErrorEdit', response.error.detail.name);
+                commit('setErrorEdit', response.error.detail.name + ' ' + response.error.detail.employee);
                 return response.error;
             }
             else{

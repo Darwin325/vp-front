@@ -1334,10 +1334,10 @@ export default {
         
        
                   //Agregar empleados en caso haber agregado
-         console.log(this.employeesToRemove,'lo que se va a borrar');
-         console.log(this.tempIdEmployees,'lo que se va a agregar');
-         console.log(this.uniqueUserTable,'toda la tabla ');
-         console.log(this.getEmployeesGES.data,'data get lo que había');
+        //  console.log(this.employeesToRemove,'lo que se va a borrar');
+        //  console.log(this.tempIdEmployees,'lo que se va a agregar');
+        //  console.log(this.uniqueUserTable,'toda la tabla ');
+        //  console.log(this.getEmployeesGES.data,'data get lo que había');
          let temporalsaveemploy=[];
          let temporaldelemploy=[];
 
@@ -1352,17 +1352,15 @@ export default {
 
 
   //Eliminar empleados en caso de haber quitado
-  console.log(temporaldelemploy,'el comparado para borrar');
+  // console.log(temporaldelemploy,'el comparado para borrar');
 if(temporaldelemploy.length > 0){
            let data = "";
            for (let i = 0; i < temporaldelemploy.length; i++) {
              data = data + "employee[" + i + "]=" + temporaldelemploy[i] + "&";
            }
            await this.deleteEmployee(this.ges.id, data);
-         }
-         
-
-         for (i = 0; i < this.uniqueUserTable.length; i++) {
+         }      
+    for (i = 0; i < this.uniqueUserTable.length; i++) {
           temporalsaveemploy.push(this.uniqueUserTable[i].id);
     for (k = 0; k <  this.getEmployeesGES.data.length; k++) {
         if (this.uniqueUserTable[i].id == this.getEmployeesGES.data[k].employee_id) {
@@ -1370,9 +1368,7 @@ if(temporaldelemploy.length > 0){
         }
     }
 }
-
-
-console.log(temporalsaveemploy,'el comparado para agregar ');
+// console.log(temporalsaveemploy,'el comparado para agregar ');
          if (temporalsaveemploy.length > 0) {
        //  await this.addEmployee(this.tempIdEmployees)
          await this.addEmployee(temporalsaveemploy)
@@ -2117,7 +2113,7 @@ console.log(temporalsaveemploy,'el comparado para agregar ');
     //background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
     background-image: url("../../assets/images/platformSettings/ht_img_tablet.svg");
     background-repeat: no-repeat;
-    background-position: right bottom;
+    background-position: right top;
     background-size: 20%;
 
     box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
