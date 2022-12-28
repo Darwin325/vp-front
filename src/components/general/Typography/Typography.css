@@ -1,0 +1,14 @@
+p {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: var(--weight);
+  font-size: var(--size);
+  line-height: var(--line-height);
+  letter-spacing: var(--letter);
+  color: var(--color);
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

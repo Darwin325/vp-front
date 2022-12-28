@@ -1,73 +1,126 @@
 <!DOCTYPE html>
 <html lang="es">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <script>
+      (function(w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-5DX3ZNV");
+    </script>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico" />
     <title><%= htmlWebpackPlugin.options.title %></title>
     <script src="<%= VUE_APP_NPS_URL %>"></script>
     <script text="text/javascript">
-      function test(sharp){
+      function test(sharp) {
         var dom = window.location.hostname;
-        var env = '';
-        (dom.includes('dev') || dom.includes('localhost')) ? env = 'dev' : (dom.includes('stage') ? env = 'stage' : env = 'prod');
-        if("<%= VUE_APP_NPS_APP %>" !== "" && "<%= VUE_APP_NPS_URL %>" !== ""){
-          try{
-            showModalNpsPoll(sharp, Number("<%= VUE_APP_NPS_APP %>"), env, theme());
-          }catch(error){
+        var env = "";
+        dom.includes("dev") || dom.includes("localhost")
+          ? (env = "dev")
+          : dom.includes("stage")
+          ? (env = "stage")
+          : (env = "prod");
+        if (
+          "<%= VUE_APP_NPS_APP %>" !== "" &&
+          "<%= VUE_APP_NPS_URL %>" !== ""
+        ) {
+          try {
+            showModalNpsPoll(
+              sharp,
+              Number("<%= VUE_APP_NPS_APP %>"),
+              env,
+              theme()
+            );
+          } catch (error) {
             console.log(error);
           }
         }
       }
-    
-      function theme(){
-            const theme = {
-              content:{
-                style: {
-                  width: "35%"
-                },
-                classList:['py-5']
-              },
-              titleNps: {
-                style: {
-                  color: "#1B384C"
-                }
-              },
-              btnYes: {
-                style: {
-                  padding: "",
-                  backgroundColor: "",
-                  border: "1px solid #1B384C",
-                  fontFamily:"'Poppins', sans-serif",
-                  color:"white",
-                  margin: ""
-                },
-                classList:['btn-darkblue-1','py-2','px-4', 'col-12', 'col-md-auto', 'mt-3','mt-md-5','mx-2']
-              },
-              btnNo: {
-                style: {
-                  padding: "",
-                  backgroundColor: "transparent",
-                  border: "1px solid #1B384C",
-                  fontFamily:"'Poppins', sans-serif",
-                  color:"#1B384C",
-                  margin: ""
-                },
-                classList:['py-2','px-4','col-12', 'col-md-auto','mt-5','mx-2']
-              }
-            }
-            return theme;
+
+      function theme() {
+        const theme = {
+          content: {
+            style: {
+              width: "35%",
+            },
+            classList: ["py-5"],
+          },
+          titleNps: {
+            style: {
+              color: "#1B384C",
+            },
+          },
+          btnYes: {
+            style: {
+              padding: "",
+              backgroundColor: "",
+              border: "1px solid #1B384C",
+              fontFamily: "'Poppins', sans-serif",
+              color: "white",
+              margin: "",
+            },
+            classList: [
+              "btn-darkblue-1",
+              "py-2",
+              "px-4",
+              "col-12",
+              "col-md-auto",
+              "mt-3",
+              "mt-md-5",
+              "mx-2",
+            ],
+          },
+          btnNo: {
+            style: {
+              padding: "",
+              backgroundColor: "transparent",
+              border: "1px solid #1B384C",
+              fontFamily: "'Poppins', sans-serif",
+              color: "#1B384C",
+              margin: "",
+            },
+            classList: [
+              "py-2",
+              "px-4",
+              "col-12",
+              "col-md-auto",
+              "mt-5",
+              "mx-2",
+            ],
+          },
+        };
+        return theme;
       }
     </script>
   </head>
   <body>
-
     <noscript>
-      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+      <strong
+        >We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work
+        properly without JavaScript enabled. Please enable it to
+        continue.</strong
+      >
     </noscript>
     <div class="modal-nps-poll"></div>
     <div id="app"></div>
     <!-- built files will be auto injected -->
   </body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript
+    ><iframe
+      src="https://www.googletagmanager.com/ns.html?id=GTM-5DX3ZNV"
+      height="0"
+      width="0"
+      style="display:none;visibility:hidden"
+    ></iframe
+  ></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 </html>

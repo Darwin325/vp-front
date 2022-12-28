@@ -1,15 +1,15 @@
 <template> 
   <div>
     <div  class="btn-group"  v-if="row.status == 2">
-      <span class="span-icon-cerrado ml-4 pl-2 pr-2"><span class="icon icon-lock"> </span> Cerrado</span>
-                 
+      <!--span class="span-icon-cerrado ml-4 pl-2 pr-2"><span class="icon icon-lock"> </span> Cerrado</span-->
+      <img class="leftImg1 mr-3" src="@/assets/images/icons/cerrado.svg">
+                               
     </div>
     <div  class="btn-group"  v-else>
-      <span class="span-icon-pendiente ml-4 pl-2 pr-2"><span class="icon icon-circle-clock"> </span> Pendiente</span>
-    
+      <img class="leftImg1 mr-3" src="@/assets/images/icons/pendiente.svg">
+                     
+      <!--span class="span-icon-pendiente ml-4 pl-2 pr-2"><span class="icon icon-circle-clock"> </span> Pendiente</span-->
        
-           
-      
     </div>
   </div>
 </template>
@@ -69,4 +69,5 @@ export default {
     background: #EDF9F0;
     border-radius: 20px;
 }
+
 </style>

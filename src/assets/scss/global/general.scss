@@ -8,11 +8,11 @@ html {
 body {
     font-size: 1.6rem;
     font-family: "Poppins", sans-serif;
-    padding: 15px 0;
-    box-sizing: border-box;
+    padding: 0px 0;
+    /*box-sizing: border-box;*/
 
     @media (min-width: 768px) {
-        padding: 15px;
+        padding: 0px 0 0px 0;
     }
 }
 
@@ -23,7 +23,8 @@ button {
 }
 
 #app {
-    min-height: calc(100vh - 30px);
+   // min-height: calc(100vh - 30px);
+    min-height: calc(100vh - 0px);
 }
 
 a {

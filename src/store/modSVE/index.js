@@ -6,7 +6,9 @@ export default {
         loading: false,
         loading2: false,
         loading3: false,
+        loadinghis: false,
         error:{},
+        erroredit:{},
         message:{},
         newGES:{},
         tableGES:{},
@@ -30,8 +32,14 @@ export default {
         setLoading3: (state, loading3) => {
           state.loading3 = loading3;
         },
+        setLoadinghis: (state, loadinghis) => {
+          state.loadinghis = loadinghis;
+        },
         setError:(state, error) => {
             state.error.message = error  
+        },
+        setErrorEdit:(state, erroredit) => {
+            state.erroredit.message = erroredit  
         },
         setMessage:(state, message) => {
             state.error = {}
@@ -54,6 +62,9 @@ export default {
         },
         setSVElist:(state,sveList) => {
           state.sveList = sveList.sve_lists
+        },
+        setCaract:(state,svecaract) => {
+          state.svecaract = svecaract.caract_lists
         },
 
         //Potencial Risk
@@ -152,8 +163,7 @@ export default {
             commit('setError', error2.data.message);
           }
         },
-
-        
+                
         //Traer empleados ligados a un GES
 
         actGetGESTableEmployees: async ({
@@ -202,10 +212,10 @@ export default {
 
         actDeleteEmployeeGES: async ({
           commit
-        }, id) => {
+        }, {ges_id,employee}) => {
           try {
             commit('setLoading3', true);
-            let response = await ApiPermisos.deleteEmployeeGES(id);
+            let response = await ApiPermisos.deleteEmployeeGES({ges_id,employee});
             commit('setLoading3', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
@@ -251,11 +261,22 @@ export default {
             commit('setLoading2', true);
             let response = await ApiPermisos.editGES(data);
             commit('setLoading2', false);
+            
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
+                if (response.error.detail.name !== undefined && response.error.detail.employees !== undefined){
+                  commit('setErrorEdit', response.error.detail.name + ' ' + response.error.detail.employees );
+                }else if(response.error.detail.name !== undefined && response.error.detail.employees === undefined){
+                  commit('setErrorEdit', response.error.detail.name );
+                }
+                else if(response.error.detail.name === undefined && response.error.detail.employees !== undefined){
+                  commit('setErrorEdit',response.error.detail.employees );
+                }
+                
                 return response.error;
             }
             else{
+              commit('setErrorEdit','');
               commit('setMessage', response);
             }
           } catch (error) {
@@ -290,11 +311,11 @@ export default {
 
         actGetHistoryGES: async ({
           commit
-        }, id) => {
+        }, { id, page }) => {
           try {
-            commit('setLoading', true);
-            let response = await ApiPermisos.getHistoryGES(id);
-            commit('setLoading', false);
+            commit('setLoadinghis', true);
+            let response = await ApiPermisos.getHistoryGES({ id, page });
+            commit('setLoadinghis', false);
             if (response.error) {
                 commit('setError', response.error.trace.message[0]);
                 return response.error;
@@ -353,6 +374,20 @@ export default {
             commit('setError', error2.data.message);
           }
         },
+
+        // indexEmployee({ commit }, { id = 0, values = {} }) {
+        //   commit('SET_PROCESSING_EMPLOYEES')
+        //   commit('SET_EMPLOYEES')
+        //   const { data: { data, links, meta }, error } =   ApiPermisos.indexEmployeesGES(id, values).finally(() => commit('SET_PROCESSING_EMPLOYEES', false ))
+        //   if(error) { return alert(`/¡Lo sentimos!, ocurrio un error cargando los empleados. ${error.detail}`) }
+        //   commit('SET_EMPLOYEES', { data, links, meta })
+        // },
+
+
+
+     
+
+
     },
   }
   

@@ -1,8 +1,12 @@
 <template>
   <div id="page-homerequest" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid">
-
+    <!-- <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div> -->
+    <div class="layout-content container-fluid ">
       <HeadingUser />
       <div class="page-request py-3">
         <div>          
@@ -155,7 +159,7 @@
                                 <p class="p1">
                                   No <label class="switch">
                                   <input type="checkbox" v-model="ticket" :disabled="getterSetting.load">
-                                  <span class="slider round"></span>
+                                  <span class="slider_homeR round"></span>
                                 </label> Si
                                 </p>
                               </div>
@@ -188,6 +192,22 @@
                             </div>
                             <!-- fin -->
 
+                            <!-- fecha de la solicitud -->
+                            <div class="row">
+                              <div class="col-4">
+                                <p class="p1">Fecha Permiso:</p>
+                              </div>
+                              <div class="col-4">
+                                <p class="p1">Inicio</p>
+                              </div>
+                              <div v-show="!unDiaPermiso" class="col-4">
+                                <p class="p1">Fin</p>
+                              </div>
+                              <div v-show="unDiaPermiso && societyHour === true" class="col-4">
+                                <p class="p1">Hora inicio:</p>
+                              </div>
+                            </div>
+                            <!-- end -->
                             <div class="row">
                               <div class="col-4 ml-0 mb-md-2">
                                 <label>
@@ -251,24 +271,6 @@
                                        required>
                               </div>
                             </div>
-
-                            <!-- fecha de la solicitud -->
-                            <div class="row">
-                              <div class="col-4">
-                                <p class="p1">Fecha Permiso:</p>
-                              </div>
-                              <div class="col-4">
-                                <p class="p1">Inicio</p>
-                              </div>
-                              <div v-show="!unDiaPermiso" class="col-4">
-                                <p class="p1">Fin</p>
-                              </div>
-                              <div v-show="unDiaPermiso && societyHour === true" class="col-4">
-                                <p class="p1">Hora inicio:</p>
-                              </div>
-                            </div>
-                            <!-- end -->
-
 
                             <!-- Si existe el tiquete -->
                             <div v-if="this.ticket && getterSetting.load === false" class="row pt-4">
@@ -369,7 +371,7 @@
                           <b-button class="button1" block v-b-toggle.accordion-2 variant="info">
                             <img class="centerImg2" v-if="colaboradores.length>0 && approverSel.length == colaboradores.length" v-bind:src="require('@/assets/images/icons/circle-check.svg')">
                             <img class="centerImg2" v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')">
-                            Para quien solicitas el permiso:
+                            Para quién solicitas el permiso:
                             <span class="when-opened">
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                               </span>
@@ -1272,7 +1274,7 @@ export default {
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+   // -webkit-appearance: none;
     //outline: none;
     //cursor: pointer;
   }
@@ -1281,7 +1283,7 @@ export default {
     background-color: #1C3A4E;
   }
 
-    /* The switch - the box around the slider */
+    /* The switch - the box around the slider_homeR */
   .switch {
     position: relative;
     display: inline-block;
@@ -1296,9 +1298,9 @@ export default {
     height: 0;
   }
 
-  /* The slider */
-  .slider {
-    position: absolute;
+  /* The slider_homeR */
+  .slider_homeR {
+    position: absolute ;
     cursor: pointer;
     top: 0;
     left: 0;
@@ -1309,7 +1311,7 @@ export default {
     transition: .4s;
   }
 
-  .slider:before {
+  .slider_homeR:before {
     position: absolute;
     content: "";
     height: 12px;
@@ -1321,26 +1323,26 @@ export default {
     transition: .4s;
   }
 
-  input:checked + .slider {
+  input:checked + .slider_homeR {
     background-color: #779B49;
   }
 
-  input:focus + .slider {
+  input:focus + .slider_homeR {
     box-shadow: 0 0 1px #779B49;
   }
 
-  input:checked + .slider:before {
+  input:checked + .slider_homeR:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
   }
 
-  /* Rounded sliders */
-  .slider.round {
+  /* Rounded slider_homeRs */
+  .slider_homeR.round {
     border-radius: 34px;
   }
 
-  .slider.round:before {
+  .slider_homeR.round:before {
     border-radius: 50%;
   }
 

@@ -1,34 +1,39 @@
 <template>
   <div id="page-tipsfileUpload" class="d-flex">
     <!-- main bar -->
-      <MainBarMenuV2 />
+    <MainBarMenuV2 />
     <!-- end -->
-    <div class="layout-content container-fluid">
-      <!-- header -->
+    <div class="header-top">
+      <div class="container-fluid">
+        <!-- header -->
         <HeadingUser />
-      <!-- end -->
+        <!-- end -->
+      </div>
+    </div>
+    <div class="layout-content container-fluid mt-5" >
+
       <div class="page-tipsfileUpload py-3">
         <div class="container">
           <!-- header siesa -->
-            <p class="mb-4 ml-4">
-              <span class="titulo-pagina">
-                Carga de archivo siesa
-                Carga y consulta diariamente tus archivos de propinas SIESA
-              </span>
-            </p>
+          <h2 class="mb-4 ml-4"> <b>Carga de archivo AS400</b></h2>
+
+
+          <h3 class="mb-4 ml-4">
+
+            Carga y consulta diariamente tus archivos de propinas AS400
+          </h3>
+
           <div class="row">
             <!--<FileUpload />-->
-            <div class="col-md-6" >
-              <label
-                  @dragover.prevent
-                  @drop.prevent
-                  for="file_drop"
-                  class="col-md-12" >
+            <div class="col-md-6">
+              <label @dragover.prevent @drop.prevent for="file_drop" class="col-md-12">
 
                 <!-- carga de archivo -->
-                <div class="alert alert-success">
-                  <span class="icon icon-info" />
-                  <b style="color: #000000;"> Carga el archivo de propinas SIESA </b>
+                <div class="alert highlight-success">
+                  <img class="mr-2 mt-1" style="margin-left: 5px; position: relative; top: 1px !important;"
+                    src="@/assets/images/icons/icon-information-fill.svg" />
+                  <span class="body_regular " style="color: #000000;"> Carga el archivo de propinas <b>AS400</b> del día
+                    de ayer </span>
                 </div>
                 <!-- end -->
 
@@ -46,56 +51,52 @@
                   <!-- subida de file -->
                   <div class="col-12" v-else>
                     <!-- logica para subir el archivo -->
-                    <div>
-                        <!-- subir archivo -->
-                        <div v-if="file[0] == null">
+                    <div style="margin-top:32px;">
+                      <!-- subir archivo -->
+                      <div v-if="file[0] == null">
+                        <img class="mb-6 ml-4" src="@/assets/images/icons/inbox-unarchive-fill.svg" />
+                        <h1 style="font-size:100px;">
+
+
+                        </h1>
+                        <p>
+                          Arrastra aquí el archivo de reporte <b>AS400</b> o haz
+                          <label class=" table-value" style="color:#0C9E42;text-decoration: underline #0C9E42; ">clic
+                            aquí
+                            <input type="file" id="file_drop" @change="dragFile"
+                              accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                              style="display:none">
+                          </label>
+                          para buscarlo en tu dispositivo.
+                        </p>
+                      </div>
+                      <!-- end -->
+                      <div v-else>
+                        <!-- si existe un error -->
+                        <div v-if="getErrors.file">
                           <h1 style="font-size:100px;">
-                            <span class="icon icon-upload" />
+                            <span class="icon icon-cancel-circle" />
                           </h1>
                           <p>
-                            Arrastra aquí el archivo de reporte mensual de AS400 o haz
-                            <label class="btn btn-link">clic aquí
-                              <input
-                                  type="file"
-                                  id="file_drop"
-                                  @change="dragFile"
-                                  accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
-                                  style="display:none">
-                            </label>
-                            para buscarlo en tu dispositivo.
+                            {{ getErrors.file }}
+                            <b-button class="mt-3" variant="outline-danger" block @click.prevent="reset_file">
+                              Volver a intentar
+                            </b-button>
                           </p>
                         </div>
                         <!-- end -->
+                        <!-- todo esta ok -->
                         <div v-else>
-                          <!-- si existe un error -->
-                          <div v-if="getErrors.file">
-                            <h1 style="font-size:100px;">
-                              <span class="icon icon-cancel-circle" />
-                            </h1>
-                            <p>
-                              {{ getErrors.file }}
-                              <b-button
-                                  class="mt-3"
-                                  variant="outline-danger"
-                                  block
-                                  @click.prevent="reset_file">
-                                Volver a intentar
-                              </b-button>
-                            </p>
-                          </div>
-                          <!-- end -->
-                          <!-- todo esta ok -->
-                          <div v-else>
-                            <h1 style="font-size:100px; color:#0C9E42">
-                              <span class="icon icon-checkmark" />
-                            </h1>
-                            <p>
-                              ¡Genial! has cargado exitosamente el archivo {{ file[0].name }}
-                              Ahora puedes consultar los reportes de los Puntos de Venta que tienes asignados.
-                            </p>
-                          </div>
-                          <!-- end -->
+                          <h1 style="font-size:100px; color:#0C9E42">
+                            <span class="icon icon-checkmark" />
+                          </h1>
+                          <p>
+                            ¡Genial! has cargado exitosamente el archivo {{ file[0].name }}
+                            Ahora puedes consultar los reportes de los Puntos de Venta que tienes asignados.
+                          </p>
                         </div>
+                        <!-- end -->
+                      </div>
                     </div>
                     <!-- end -->
                     <!-- ok si el archivo se sube -->
@@ -133,7 +134,7 @@
               </label>
 
               <!-- alerta de mensaje de archivos pendientes -->
-                <!--<div class="alert alert-danger alert-panel mt-4">
+              <!--<div class="alert alert-danger alert-panel mt-4">
                   <p class="text-alert-danger">
                     <span class="icon icon-warning text-warning" />
                     ¡Recuerda!, todavía tienes archivos pendientes por cargar. Verifica en el listado de
@@ -144,31 +145,22 @@
             </div>
 
             <!-- daily report siesa -->
-              <div class="col-md-6">
-                <DailyReportSiesa />
-              </div>
+            <div class="col-md-6">
+              <DailyReportSiesa />
+            </div>
             <!-- end -->
           </div>
-        <!-- .row -->
+          <!-- .row -->
         </div>
 
         <!-- modal -->
-          <div>
-          <b-modal
-              :ref="modal_name"
-              hide-footer
-              centered
-              title="Atención al mensaje:"
-              no-close-on-backdrop
-              @hidden="hideModal(modal_name)">
+        <div>
+          <b-modal :ref="modal_name" hide-footer centered title="Atención al mensaje:" no-close-on-backdrop
+            @hidden="hideModal(modal_name)">
             <div class="d-block text-center">
               <h3>{{ getErrors.file }}</h3>
             </div>
-            <b-button
-                class="mt-3"
-                variant="outline-danger"
-                block
-                @click="hideModal(modal_name)">
+            <b-button class="mt-3" variant="outline-danger" block @click="hideModal(modal_name)">
               Cerrar
             </b-button>
           </b-modal>
@@ -177,7 +169,7 @@
 
       </div>
     </div>
-  </div>  
+  </div>
   <!-- #page-request -->
 </template>
 
@@ -190,9 +182,9 @@ import {
 export default {
   name: "TipsfileUpload",
   components: {
-    MainBarMenuV2: () => import ("@/components/layouts/MainBarMenuV2.vue"),
-    HeadingUser: () => import ("@/components/user/HeadingUser.vue"),
-    DailyReportSiesa: () => import ("@/components/dailyReportSiesa/DailyReportSiesa.vue")
+    MainBarMenuV2: () => import("@/components/layouts/MainBarMenuV2.vue"),
+    HeadingUser: () => import("@/components/user/HeadingUser.vue"),
+    DailyReportSiesa: () => import("@/components/dailyReportSiesa/DailyReportSiesa.vue")
   },
   data: () => ({
     file: [],
@@ -235,7 +227,7 @@ export default {
      
     };
   },*/
-  computed: {    
+  computed: {
     /*...mapState("modCore", ["user", "userData"]),
 
     ...mapState("modTipFileUpload", 
@@ -246,14 +238,14 @@ export default {
       ]
     ),
     */
-    ...mapGetters("modSiesaTips",[
+    ...mapGetters("modSiesaTips", [
       "getErrors"
     ]),
-    modal_name () {
+    modal_name() {
       return "modal-tips-file-upload"
     }
   },
-  methods:{
+  methods: {
     ...mapActions("modSiesaTips", [
       "uploadFile"
     ]),
@@ -266,7 +258,7 @@ export default {
       let msg = "";
       this.actSetMsg(msg);
     } */
-    reset_file () {
+    reset_file() {
       this.file = []
     },
     dragFile(e) {
@@ -274,7 +266,7 @@ export default {
       this.submitForm()
     },
     async submitForm() {
-     const self = this
+      const self = this
       const form = new FormData()
       form.append('file', self.file[0])
       self.processing = true
@@ -282,26 +274,26 @@ export default {
       self.processing = false
 
 
-        /*var formData = new FormData();
-        formData.append("file", this.File[0]);
-        
-        console.log('debuug', formData);
-        this.actSaveFileSiesa(formData).then((response) =>{
-          console.log('dev', formData, response);
-          if(this.getErrorMsj != ''){
-            this.msgModal = this.getErrorMsj;
-            // Limpiar contenido.
-            this.resetFile();            
-            // Mostrar ventana modal con el error.
-            this.$bvModal.show('modal-msg');
-          }
-          console.log('Respuesta',response, '::' + this.errorMsj, '::' + this.getErrorMsj);
-        }).catch((response) => {
-          console.log("respuesta error", response);
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message = "Error subiendo el archivo: "+response;
-        });*/
+      /*var formData = new FormData();
+      formData.append("file", this.File[0]);
+      
+      console.log('debuug', formData);
+      this.actSaveFileSiesa(formData).then((response) =>{
+        console.log('dev', formData, response);
+        if(this.getErrorMsj != ''){
+          this.msgModal = this.getErrorMsj;
+          // Limpiar contenido.
+          this.resetFile();            
+          // Mostrar ventana modal con el error.
+          this.$bvModal.show('modal-msg');
+        }
+        console.log('Respuesta',response, '::' + this.errorMsj, '::' + this.getErrorMsj);
+      }).catch((response) => {
+        console.log("respuesta error", response);
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "Error subiendo el archivo: "+response;
+      });*/
     }
 
     /* showModal(msj,flag) {
@@ -331,19 +323,44 @@ export default {
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+
 .page-tipsfileUpload {
+
+
+  .highlight-success {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 4px;
+    gap: 8px;
+
+    width: 444px;
+    height: 36px;
+
+    /* highlight/success ok/background */
+
+    background: #F6FFED;
+    /* highlight/success ok/medium */
+
+    border: 1px solid #0C9E42;
+    border-radius: 4px;
+  }
+
   .title-3 {
-        font-size: 24px;
-        font-weight: bold;
-        color: #1C3A4E;
-      }
-  .cont-request-text {    
+    font-size: 24px;
+    font-weight: bold;
+    color: #1C3A4E;
+  }
+
+  .cont-request-text {
     .cont-title {
       color: #1c3a4e;
+
       .title-1 {
         font-size: 40px;
         font-weight: bold;
       }
+
       .title-2 {
         font-weight: bold;
         font-size: 25px;
@@ -355,7 +372,8 @@ export default {
         }
       }
     }
-    .form-request {         
+
+    .form-request {
       .button1 {
         font-family: "Open Sans";
         background: #E9ECEE;
@@ -363,17 +381,18 @@ export default {
         font-weight: bold;
         height: 32px;
         font-size: 14px;
-        text-align: left !important;   
+        text-align: left !important;
         padding-left: 5%;
         padding-right: 5%;
         outline: none;
         border: none;
+
         &:hover {
           background: darken(#cddce6, 5);
           border: none;
         }
       }
-      
+
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -383,14 +402,15 @@ export default {
         height: 42px;
         width: 220px;
         font-size: 14px;
-        text-align: center !important;  
+        text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
+
         &:hover {
           background: darken(#7a7c7e, 5);
         }
 
-        .button3{          
+        .button3 {
           border-radius: 50px;
           font-family: "Open Sans";
           color: #1c3a4e;
@@ -403,6 +423,7 @@ export default {
       }
     }
   }
+
   .p1 {
     font-family: "Open Sans";
     font-style: normal;
@@ -411,6 +432,7 @@ export default {
     line-height: 16px;
     color: #454545;
   }
+
   .p2 {
     font-family: "Open Sans";
     font-style: normal;
@@ -418,8 +440,9 @@ export default {
     font-size: 10px;
     line-height: 15px;
     color: #979494;
-    text-align: center !important;  
-  } 
+    text-align: center !important;
+  }
+
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -428,27 +451,31 @@ export default {
     line-height: 16px;
     color: #999797;
   }
+
   .center {
     display: flex;
     align-items: center;
   }
+
   .button4 {
     background: #99A6AF;
     color: #ffffff;
     border-radius: 8px;
     height: 20px;
     font-size: 8px;
-    text-align: left !important;   
+    text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
+
     &:hover {
       background: darken(#99A6AF, 5);
     }
-  }   
-  .collapsed > .when-opened,
-      :not(.collapsed) > .when-closed {
-          display: none;
-      }
+  }
+
+  .collapsed>.when-opened,
+  :not(.collapsed)>.when-closed {
+    display: none;
+  }
 
   .centerImg2 {
     vertical-align: middle;
@@ -460,25 +487,25 @@ export default {
   .centerImg1 {
     width: 16px;
     height: 16px;
-    top: 100%; 
+    top: 100%;
     float: right;
   }
-  .mycheck 
-  { 
+
+  .mycheck {
     width: 1.3em;
     height: 1.3em;
-    
+
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-    -webkit-appearance: none;
+    //-webkit-appearance: none;
   }
 
   .mycheck:checked {
     background-color: #1C3A4E;
   }
 
-    /* The switch - the box around the slider */
+  /* The switch - the box around the slider */
   .switch {
     position: relative;
     display: inline-block;
@@ -518,15 +545,15 @@ export default {
     transition: .4s;
   }
 
-  input:checked + .slider {
+  input:checked+.slider {
     background-color: #779B49;
   }
 
-  input:focus + .slider {
+  input:focus+.slider {
     box-shadow: 0 0 1px #779B49;
   }
 
-  input:checked + .slider:before {
+  input:checked+.slider:before {
     -webkit-transform: translateX(26px);
     -ms-transform: translateX(26px);
     transform: translateX(26px);
@@ -564,8 +591,8 @@ export default {
     z-index: 1072;
     left: 50%;
     top: 50%;
-    z-index: 1;    
-    
+    z-index: 1;
+
     margin: -75px 0 0 -75px;
     border: 16px solid #f3f3f3;
     border-radius: 50%;
@@ -576,7 +603,7 @@ export default {
     animation: spin 2s linear infinite;
   }
 
-  .content-loader{
+  .content-loader {
     position: fixed;
     width: 100%;
     height: 100%;
@@ -587,13 +614,23 @@ export default {
 
 
   @-webkit-keyframes spin {
-    0% { -webkit-transform: rotate(0deg); }
-    100% { -webkit-transform: rotate(360deg); }
+    0% {
+      -webkit-transform: rotate(0deg);
+    }
+
+    100% {
+      -webkit-transform: rotate(360deg);
+    }
   }
 
   @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
   }
 
   /* Add animation to "page content" */
@@ -606,13 +643,27 @@ export default {
   }
 
   @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
-    to { bottom:0px; opacity:1 }
+    from {
+      bottom: -100px;
+      opacity: 0
+    }
+
+    to {
+      bottom: 0px;
+      opacity: 1
+    }
   }
 
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
-    to{ bottom:0; opacity:1 }
+  @keyframes animatebottom {
+    from {
+      bottom: -100px;
+      opacity: 0
+    }
+
+    to {
+      bottom: 0;
+      opacity: 1
+    }
   }
 
   #myDiv {
@@ -620,11 +671,11 @@ export default {
     text-align: center;
   }
 
-  .card-header{
+  .card-header {
     background-color: none !important;
   }
 
-  .chips{
+  .chips {
     /* Auto Layout */
     display: flex;
     flex-direction: row;
@@ -645,24 +696,24 @@ export default {
     margin: 0px 16px;
   }
 
-  .iconClose{
+  .iconClose {
     /* Alert/Error */
     color: #DA1414;
   }
 
-  .iconPendiente{
+  .iconPendiente {
     /* Alert/Error */
     color: #E06100;
   }
 
-  .iconProceso{
+  .iconProceso {
     /* Alert/Error */
     color: #2E5AAC;
     -webkit-animation: spin 2s linear infinite;
     animation: spin 2s linear infinite;
   }
 
-  .textClose{
+  .textClose {
     position: static;
     height: 16px;
     left: 22px;
@@ -680,12 +731,9 @@ export default {
     color: #DA1414;
   }
 
-  .card-header{
-    background: #EDF9F0;
-    border-bottom: none;
-  }
 
-  .card-header-left{
+
+  .card-header-left {
     /* Neutral / Gray blue light */
     background: #F5F5F5;
     /* Inside Auto Layout */
@@ -696,7 +744,7 @@ export default {
     border-bottom: none;
   }
 
-  .card-header-text{
+  .card-header-text {
     /* Header Tablas */
     font-family: Open Sans;
     font-style: normal;
@@ -707,19 +755,20 @@ export default {
     color: #0C9E42;
   }
 
+  /*
   .card-personalizada{
     flex-direction: column;
     background: #FFFFFF;
-    /* Neutral / Gray 3 */
+  
 
     border: 1px solid #DDDDDD;
     box-sizing: border-box;
-    /* leve */
+   
     box-shadow: 0px 6px 24px rgb(110 116 134 / 12%);
     border-radius: 8px;
 
-  }
-  .card-left{
+  }*/
+  .card-left {
     /* Auto Layout */
     display: flex;
     flex-direction: column;
@@ -735,7 +784,7 @@ export default {
     border-radius: 8px;
   }
 
-  .card-text-name{
+  .card-text-name {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -759,11 +808,11 @@ export default {
     overflow: hidden;
   }
 
-  .ancho-completo{
+  .ancho-completo {
     width: 100%
   }
 
-  .card-text-name-bodega{
+  .card-text-name-bodega {
     /* Body Tablas - Párrafo mediano */
     font-family: Poppins;
     font-style: normal;
@@ -788,7 +837,7 @@ export default {
     text-align: left;
   }
 
-  .text-proceso{
+  .text-proceso {
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
@@ -797,7 +846,7 @@ export default {
     color: #1C3A4E;
   }
 
-  .text-pendiente{
+  .text-pendiente {
     font-family: Poppins;
     font-style: normal;
     font-weight: normal;
@@ -806,7 +855,7 @@ export default {
     color: #1C3A4E;
   }
 
-  .chips-bodega-pendiente{
+  .chips-bodega-pendiente {
     /* Auto Layout */
     text-align: right;
     display: flex;
@@ -828,7 +877,7 @@ export default {
     margin: 0px 16px;
   }
 
-  .chips-bodega-proceso{
+  .chips-bodega-proceso {
     /* Auto Layout */
     text-align: right;
     display: flex;
@@ -850,13 +899,13 @@ export default {
     margin: 0px 16px;
   }
 
-  .card-body{
+  .card-body {
     padding-top: 10px;
     padding-left: 0px;
     padding-bottom: 10px;
   }
 
-  .card-text-cargo{
+  .card-text-cargo {
     /* Body Tablas - Párrafo mediano */
 
     font-family: Open Sans;
@@ -887,19 +936,9 @@ export default {
     overflow: hidden;
   }
 
-  .titulo-pagina{
-    /* Subtítulos */
-      font-family: Poppins;
-      font-style: normal;
-      font-weight: 500;
-      font-size: 20px;
-      line-height: 30px;
-      /* identical to box height */
-      /* Primary / 1 */
-      color: #1C3A4E;
-  }
 
-  .card-left-titulo{
+
+  .card-left-titulo {
     /* Header Tablas */
     font-family: Open Sans;
     font-style: normal;
@@ -915,29 +954,29 @@ export default {
     border-radius: 8px !important;
   }
 
-  thead > tr{
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 0px;
-      /* Alert / Info Bg */
-      background: #EEF2FA;
-      flex: none;
-      order: 0;
-      align-self: stretch;
-      flex-grow: 0;
-      margin: 0px 0px;
+  thead>tr {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    /* Alert / Info Bg */
+    background: #EEF2FA;
+    flex: none;
+    order: 0;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
 
-      /* Body Tablas - Párrafo mediano */
-      font-family: Open Sans;
-      font-style: normal;
-      font-weight: normal;
-      font-size: 14px;
-      line-height: 19px;
-      /* Neutral / Black */
-      color: #000000;
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 19px;
+    /* Neutral / Black */
+    color: #000000;
   }
 
-  tbody > tr{
+  tbody>tr {
     /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
@@ -948,29 +987,29 @@ export default {
     color: #454545;
   }
 
-  table > input {
+  table>input {
     border: 1px solid #AAAAAA;
     box-sizing: border-box;
     border-radius: 2px;
     background: #269887;
   }
 
-  .selection-table{
+  .selection-table {
     /* Neutral / Gray blue light */
     background: #F5F5F5;
     border-radius: 8px;
   }
 
-  .custom-control-input:checked ~ .custom-control-label::before {
-      color: #fff;
-      border-color: #269887;
-      background-color: #269887;
+  .custom-control-input:checked~.custom-control-label::before {
+    color: #fff;
+    border-color: #269887;
+    background-color: #269887;
   }
 
-  .checkbox-blue:checked ~ .checkbox-blue::before {
-      color: #fff;
-      border-color: #269887;
-      background-color: #269887;
+  .checkbox-blue:checked~.checkbox-blue::before {
+    color: #fff;
+    border-color: #269887;
+    background-color: #269887;
   }
 
   /*.btn{
@@ -983,7 +1022,7 @@ export default {
     border: transparent;
   }*/
 
-  .text-novedad-info{
+  .text-novedad-info {
     /* Body Semibold */
     font-family: Open Sans;
     font-style: normal;
@@ -999,29 +1038,32 @@ export default {
   }
 
   // Tabla de reemplazos, rotativos, editar puntaje
-  .tabs-novedades{
-    .col-auto{
+  .tabs-novedades {
+    .col-auto {
       background-color: transparent;
     }
+
     ul {
       background-color: transparent;
     }
-    .nav-item{
+
+    .nav-item {
       background-color: transparent;
       border-bottom: 1px solid #E9ECEE;
       width: 180px;
-      a{
-        color:black;
+
+      a {
+        color: black;
       }
     }
 
-    .nav-pills{
+    .nav-pills {
       margin-left: 0px;
-      padding-left:0px;
+      padding-left: 0px;
       margin-top: 10px;
     }
 
-    .nav-link{
+    .nav-link {
       height: 80px;
       margin-left: 0px;
       padding-left: 0px;
@@ -1036,14 +1078,15 @@ export default {
       letter-spacing: 0.02em;
     }
 
-    .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-        color: black;
-        background-color: white;
-        /* Neutral / Black */
-        color: #000000;
+    .nav-pills .nav-link.active,
+    .nav-pills .show>.nav-link {
+      color: black;
+      background-color: white;
+      /* Neutral / Black */
+      color: #000000;
     }
 
-    .page-tipsfileUpload .tabs .nav-link {        
+    .page-tipsfileUpload .tabs .nav-link {
       /* Botón */
       font-family: Poppins;
       font-style: normal;
@@ -1057,7 +1100,7 @@ export default {
       background-color: white;
     }
 
-    .tab-title-content{
+    .tab-title-content {
       height: 60px;
       padding-left: 5px;
       //border-left: 4px solid transparent;
@@ -1066,16 +1109,16 @@ export default {
       align-items: center;
     }
 
-    .nav-link.active > .tab-title-content{
+    .nav-link.active>.tab-title-content {
       border-left: 4px solid #269887;
     }
 
-    .tab-title-muted-ul{
+    .tab-title-muted-ul {
       margin: 0px;
       padding: 0px;
     }
 
-    .tab-title-muted{
+    .tab-title-muted {
       /* Body Semibold */
       font-family: Open Sans;
       font-style: normal;
@@ -1086,19 +1129,19 @@ export default {
       color: #269887;
     }
 
-    .tab-title-r{
+    .tab-title-r {
       color: #269887;
       //margin-top: 15px;
       vertical-align: middle;
     }
 
-    .tab-title-r-10{
+    .tab-title-r-10 {
       color: #269887;
       margin-top: 3px;
-      
+
     }
 
-    .card-header-novedad{
+    .card-header-novedad {
       /* Header Tablas */
       font-family: Open Sans;
       font-style: normal;
@@ -1110,7 +1153,7 @@ export default {
       background: #F5F5F5;
     }
 
-    .text-novedad-descripcion{
+    .text-novedad-descripcion {
       /* Header Tablas */
       font-family: Open Sans;
       font-style: normal;
@@ -1121,7 +1164,7 @@ export default {
       color: #454545;
     }
 
-    .text-novedad-buscar{
+    .text-novedad-buscar {
       /* Body Tablas - Párrafo mediano */
       font-family: Open Sans;
       font-style: normal;
@@ -1133,263 +1176,265 @@ export default {
       /* Neutral / Gray 1 */
       color: #454545;
     }
-}
+  }
 
-.text-buscar{
-  background: #FFFFFF;
-  /* Neutral / Gray 3 */
-  border: 1px solid #DDDDDD;
-  box-sizing: border-box;
-  border-radius: 8px;
+  .text-buscar {
+    background: #FFFFFF;
+    /* Neutral / Gray 3 */
+    border: 1px solid #DDDDDD;
+    box-sizing: border-box;
+    border-radius: 8px;
 
-  .input-group-prepend{
-    width: 40px;
+    .input-group-prepend {
+      width: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-search1 {
+      color: #DADADA;
+    }
+
+    .icon-search1::before {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: center;
+    }
+
+    input {
+      height: 40px;
+      border: 0px;
+      margin-left: -10px;
+    }
+
+    ::placeholder {
+      font-family: Open Sans;
+      font-style: normal;
+      font-weight: normal;
+      font-size: 14px;
+      color: #AAAAAA;
+    }
+  }
+
+  .label-textarea {
+    margin-top: 0px;
+  }
+
+  .label-textarea label {
+    width: 150px;
+    position: relative;
+    top: 20px;
+    left: 30px;
+    margin-top: 0px;
+    border-radius: 1px;
+    background: white;
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 20px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    /* Neutral / Gray 2 */
+    color: #AAAAAA;
+    text-align: left;
   }
 
-  .icon-search1{
-    color: #DADADA;        
+  .textarea-novedad {
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    color: #454545;
+
+    background: #FFFFFF;
+    border: 1px solid #AAAAAA;
+    box-sizing: border-box;
+    border-radius: 8px;
+    width: 98%;
+    height: 92px;
+    margin-top: 10px;
+    padding-top: 10px;
+    scroll-behavior: auto;
+
+    ::placeholder {
+      margin-top: 100px;
+    }
   }
 
-  .icon-search1::before{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    vertical-align: center;
-  }
-  input{
-    height: 40px;
-    border:0px;
-    margin-left: -10px;
+  .reloj-letras {
+    position: absolute;
+    top: 31%;
+    left: 7%;
+
+    /* Subtítulos */
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 30px;
+    /* Neutral / White */
+    color: #FFFFFF;
   }
 
-  ::placeholder{
+  .contenedor-quitar {
+    width: 100%;
+  }
+
+  .ver-historial {
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    /* Primary / 3 */
+    color: #269887;
+  }
+
+  .btn-descartar {
+    /* Primary / 3 */
+    background: white;
+    border-radius: 100px;
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    color: #DA1414;
+  }
+
+  .btn-descartar:hover {
+    /* Primary / 3 */
+    background: white;
+    border-radius: 100px;
+    /* Body Semibold */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 19px;
+    color: #DA1414;
+  }
+
+  .alert-custom-danger {
+    /* Alert / Warning Bg */
+    background: #FFF4EC;
+    border-radius: 8px;
+    /* Body Tablas - Párrafo mediano */
     font-family: Open Sans;
     font-style: normal;
     font-weight: normal;
     font-size: 14px;
+    line-height: 19px;
+    /* Neutral / Black */
+    color: #000000;
+    border: 0px;
+  }
+
+  .card-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+
+  }
+
+  .alert-panel {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 8px;
+
+    position: static;
+
+    /* Alert / Warning Bg */
+
+    background: #FFF4EC;
+    border-radius: 8px;
+
+    /* Inside Auto Layout */
+
+    flex: none;
+    order: 0;
+    flex-grow: 1;
+    margin: 0px 0px;
+  }
+
+  .text-alert-danger {
+    /* Body Tablas - Párrafo mediano */
+    font-family: Open Sans;
+    font-style: normal;
+    font-weight: normal;
+
+    /* Neutral / Black */
+    color: #000000;
+  }
+
+  .alert-cargado {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 4px;
+
+    position: static;
+    height: 30px;
+    width: 100px;
+    /* Alert / Succes bg */
+    background: #EDF9F0;
+    border-radius: 20px;
+  }
+
+  .alert-atraso {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 4px;
+
+    position: static;
+    height: 30px;
+    width: 180px;
+    /* Alert / Succes bg */
+    background: #EDF9F0;
+    border-radius: 20px;
+  }
+
+  .div-header {
+    /* Auto Layout */
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    position: static;
+    width: 100%;
+    height: 36px;
+    left: 12px;
+    top: 12px;
+    /* Neutral / Gray blue light */
+    background: #F5F5F5;
+    border-radius: 4px;
+    /* Inside Auto Layout */
+    margin: 0px 0px 15% 0px;
+  }
+
+  .div-content {
+    padding-left: 15%;
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
     color: #AAAAAA;
   }
-}
 
-.label-textarea{
-  margin-top:0px;
-}
-
-.label-textarea label{
-  width: 150px;
-  position: relative;
-  top: 20px; left: 30px;
-  margin-top: 0px;
-  border-radius: 1px;
-  background: white;
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 12px;
-  line-height: 20px;
-  display: flex;
-  align-items: center;
-  /* Neutral / Gray 2 */
-  color: #AAAAAA;
-  text-align: left;
-}
-
-.textarea-novedad{
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #454545;
-
-  background: #FFFFFF;
-  border: 1px solid #AAAAAA;
-  box-sizing: border-box;
-  border-radius: 8px;
-  width:98%;
-  height: 92px;
-  margin-top: 10px;
-  padding-top: 10px;
-  scroll-behavior: auto;
-
-  ::placeholder{
-    margin-top: 100px;
-  }
-}
-
-.reloj-letras{
-  position: absolute;
-  top: 31%;
-  left: 7%;
-
-  /* Subtítulos */
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 30px;
-  /* Neutral / White */
-  color: #FFFFFF;
-}
-
-.contenedor-quitar{
-  width: 100%;
-}
-
-.ver-historial{
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  /* Primary / 3 */
-  color: #269887;
-}
-
-.btn-descartar{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
-
-.btn-descartar:hover{
-  /* Primary / 3 */
-  background: white;
-  border-radius: 100px;
-  /* Body Semibold */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 19px;
-  color: #DA1414;
-}
-
-.alert-custom-danger{
-/* Alert / Warning Bg */
-  background: #FFF4EC;
-  border-radius: 8px;
-  /* Body Tablas - Párrafo mediano */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: normal;
-  font-size: 14px;
-  line-height: 19px;
-  /* Neutral / Black */
-  color: #000000;
-  border:0px;
-}
-
-.card-panel{
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 12px;
-
-}
-
-.alert-panel{
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 8px;
-
-  position: static;
-
-  /* Alert / Warning Bg */
-
-  background: #FFF4EC;
-  border-radius: 8px;
-
-  /* Inside Auto Layout */
-
-  flex: none;
-  order: 0;
-  flex-grow: 1;
-  margin: 0px 0px;
-}
-
-.text-alert-danger{
-  /* Body Tablas - Párrafo mediano */
-  font-family: Open Sans;
-  font-style: normal;
-  font-weight: normal;
-
-  /* Neutral / Black */
-  color: #000000;
-}
-
-.alert-cargado{
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 2px 4px;
-
-  position: static;
-  height: 30px;
-  width: 100px;
-  /* Alert / Succes bg */
-  background: #EDF9F0;
-  border-radius: 20px;
-}
-
-.alert-atraso{
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 2px 4px;
-
-  position: static;
-  height: 30px;
-  width: 180px;
-  /* Alert / Succes bg */
-  background: #EDF9F0;
-  border-radius: 20px;
-}
-
-.div-header{
-  /* Auto Layout */
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-
-  position: static;
-  width: 100%;
-  height: 36px;
-  left: 12px;
-  top: 12px;
-  /* Neutral / Gray blue light */
-  background: #F5F5F5;
-  border-radius: 4px;
-  /* Inside Auto Layout */
-  margin: 0px 0px 15% 0px;
-}
-
-.div-content{
-  padding-left: 15%;
-  font-family: Poppins;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-  display: flex;
-  color: #AAAAAA;
-}
-
-.cargando {   
+  .cargando {
     border: 3px solid #f3f3f3;
     border-radius: 50%;
     border-top: 3px solid #3498db;
@@ -1399,16 +1444,33 @@ export default {
     animation: spin 2s linear infinite;
   }
 
-  .drag-file{
+  .drag-file {
     text-align: center;
-    border: 1px dashed #0C9E42;
+    /* Auto layout */
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    gap: 20px;
+
+    width: 444px;
+    height: 260px;
+
+    /* content/00 */
+
     background: #FFFFFF;
-    width:100%; 
-    height:250px;
+    /* highlight/success ok/medium */
+
+    border: 1px dashed #0C9E42;
+    /* Bottom */
+
+    box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+    border-radius: 16px;
   }
-  
 
 
-  
+
+
 }
 </style>
