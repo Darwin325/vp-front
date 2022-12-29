@@ -1,50 +1,101 @@
 <template>
   <div id="detailAbsenteeism" class="d-flex">
     <MainBarMenuV2 />
-    <div class="layout-content container-fluid">
-      <HeadingUser />
+    <b-container class="container-fluid">
+        <b-row>
+            <!-- header -->
+            <b-col cols="12">
+                <heading-user />
+            </b-col>
+            <!-- end -->
 
-      <router-link to="/employee" class="mt-4 col-10 p-2 mx-auto d-flex align-items-center container back">
-          <span class="icon-arrow-left2 mr-4"></span>
-          <p class="mb-0 d-none d-lg-block">Conceptos Medicos</p>
-      </router-link>
+            <!-- navegacion -->
+            <b-col 
+                cols="12" 
+                class="mt-3" >
+                <b-breadcrumb 
+                    :items="breadcrumbItems" 
+                    class="breadcrumb-v2" />
+            </b-col>
+            <!-- end -->
 
-         <div class="mt-5" v-if="loading" id="loader"></div>
-         <div v-else class="col-10 mx-auto">
-           <!-- Tabla de información de trabajador -->
-           <WorkerInfo :dataUser="employeeInfo.data.employee" />
-           <!-- Botones y filtros de ausentismos -->
+            <template v-if="loading">
+                <!-- elemento de carga -->
+                <b-col cols="12" >
+                    <loader-version2 />
+                </b-col>
+                 <!-- end -->
+            </template>
 
-          <Absenteeism v-if="loadData" :dataUser="employeeInfo.data.employee" :userAbs="detailAbs.absenteeism" :totalAbsenteeism="detailAbs.summary" :filterButton="true" :HistoryButtonAbs="false" stadistics="detail" :time="detailAbs.time" :pagination="true"/>
+            <template v-else>
+                <div>
+                    <!-- titulo  -->
+                    <b-col cols="12" class="mt-3">
+                        <b-row class="d-flex align-items-center">
+                            <img 
+                                class="centerImg1 mr-2 ml-3" 
+                                src="@/assets/images/icons/ht_icon_clock.svg" 
+                                width="30px">
+                            <h3 class="m-0 title-h3">Historial</h3>
+                        </b-row>
+                    </b-col>
+                    <!-- end -->
 
-          <Stadistics v-if="loadData"  :totalAbsenteeism="detailAbs.summary"  :time="detailAbs.time" :justStadistics="false"/>
+                    <!-- informacion del usuario -->
+                    <b-col cols="12" class="mt-5">
+                        <worker-info-v2 :prop-user="employeeInfo.data.employee" />
+                    </b-col>
+                    <!-- end -->
+                    
+                    <template v-if="loadData">
+                        <div class="col-12">
+                            <!-- ausentismo -->
+                            <absenteeism 
+                                class="mt-5"
+                                :dataUser="employeeInfo.data.employee" 
+                                :userAbs="detailAbs.absenteeism" 
+                                :totalAbsenteeism="detailAbs.summary" 
+                                :filterButton="true" 
+                                :HistoryButtonAbs="false" 
+                                stadistics="detail"
+                                :time="detailAbs.time" 
+                                :pagination="true"/>
+                            <!-- end -->
 
-          <hr>
-         </div>
-    </div>
-  </div>
+                            <!-- estadisticas -->
+                            <stadistics
+                                class="mt-5"
+                                :totalAbsenteeism="detailAbs.summary" 
+                                :time="detailAbs.time" 
+                                :justStadistics="false" />
+                            <!-- end -->
+                        </div>
+                    </template>
+                    
+                </div>
+            </template>           
+        </b-row>
+    </b-container>
+   </div>
 </template>
 
 <script>
 import { mapState,mapActions } from "vuex";
 import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
-import WorkerInfo from "../../components/healthTracker/workerInfo.vue";
-import Absenteeism from "../../components/healthTracker/absenteeism.vue";
-import Stadistics from "../../components/healthTracker/stadistics.vue";
 
 export default {
     name: "detailAbsenteeism",
     components: {
         MainBarMenuV2,
         HeadingUser,
-        WorkerInfo,
-        Absenteeism,
-        Stadistics,
+        Absenteeism: () => import('../../components/healthTracker/absenteeism.vue'),
+        WorkerInfoV2: () => import('../../components/healthTracker/workerInfo/WorkerInfoV2.vue'),
+        Stadistics: () => import('../../components/healthTracker/stadistics.vue')
     },
   data() {
       return {
-          loadData: false
+        loadData: false
       }
   },
   computed: {
@@ -55,7 +106,19 @@ export default {
         "message",
         "employeeInfo",
         "detailAbs",
-      ]),
+    ]),
+    breadcrumbItems () {
+        return [
+            {
+                text: 'Conceptos Medicos',
+                href: '/employee'
+            },
+            {
+                text: 'Detalle de ausentismos',
+                href: '#'
+            }
+        ]
+    }
   },
   beforeMount() {
       let data = {
@@ -81,7 +144,7 @@ export default {
 <style lang="scss">
 #detailAbsenteeism{
     .back{
-    color: #269887;
+     color: #269887;
     }
     .custom-select{
         padding: 10px 10px;
@@ -110,10 +173,10 @@ export default {
         background-color: #27a391;
         box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
     }
-    .status{
+    /*.status{
         padding: 5px 15px;
         border-radius: 5px;
-    }
+    }*/
     .buttonColapse{
         background: rgba(38, 152, 135, 0.14);
         border: 2px solid #269887;
@@ -134,7 +197,7 @@ export default {
         border: none;
         color: #269887;
     }
-    .table-views{
+    /*.table-views{
         box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
         border-radius: 8px;
         border:#DDDDDD solid 1px;
@@ -164,15 +227,9 @@ export default {
         font-size: 15px;
         height: 50px;
         border-radius: 10px;
-    }
-    .theading{
-        padding: 10px 10px;
-        background-color: #EEF2FA;
-        text-align: left;
-    }
-    tbody tr td{
-        padding: 10px 10px;
-    }
+    }*/
+  
+    
 }
 .modal-content .modal-abs{
         font-family: Open Sans;
@@ -202,7 +259,7 @@ export default {
     .input-vp2, button{
         padding: 10px 10px;
         font-size: 15px;
-        height: 50px;
+        height: 40px;
         border-radius: 10px;
 
     }

@@ -201,6 +201,9 @@ const uri = {
   confirmNoveltie: '/propinas/novelty/status',
 
 
+  iAmIsLocked: '/propinas/manager/iam-blocked',
+  enableToTurnReport: '/propinas/manager/blocks/',
+  turnReportLock: '/propinas/manager/my-locks',
 
   //////////// PERFIL JEFE DE ZONA ///// ENTRENAMIENTO
 
@@ -252,10 +255,21 @@ const uri = {
   getGES:'/health-tracker/ges',
   getGESTable:'/health-tracker/ges',
   getEmployeeGES:'/health-tracker/ges/employees-by-ges',
-  saveEmployeeGES:'/health-tracker/ges/ges-employee',
-  deleteEmployeeGES:'/health-tracker/ges/employee-ges',
+  //saveEmployeeGES:'/health-tracker/ges/ges-employee',
+  saveEmployeeGES:'/health-tracker/ges',
+  //deleteEmployeeGES:'/health-tracker/ges/employee-ges',
+  deleteEmployeeGES:'/health-tracker/ges',
   getHistoryGES:'/health-tracker/ges/history',
+  ////////////////////// GESDASHBOARD ////////////////////////
+  getSveDash:'/health-tracker/ges/dashboard/sve',
+  getSveGesDash:'/health-tracker/ges/dashboard/sve',
+  getSveGesClDash:'/health-tracker/ges/dashboard/classification',
+  getSvePercDash:'/health-tracker/ges/percentage-by-sve',
+  getSveDash_Char:'/health-tracker/ges/dashboard/characterization',
+  getSveDashPandA:'/health-tracker/ges/dashboard/case-management-by-process-and-areas',
+  getSveGesOha:'/health-tracker/employees/oh-analyst',
 
+  
   ////////////////////// RIESGO POTENCIAL ////////////////////////
 
   getGesPotencialRisk:'/health-tracker/risk-potential/get-ges',
@@ -303,7 +317,6 @@ const uri = {
 
 
   getTipsEmployee: '/propinas/reportCollaborator/getTips',
-
 }
 
 
@@ -600,6 +613,21 @@ export default {
 
   saveRightPetition: async (data) => {
     return await AxiosPermisos.post(uri.saveRightPetitionUri, true, data);
+  },
+
+  async enableToTurnReport (id,data)
+  {
+    return await AxiosPermisos.patch(uri.enableToTurnReport.concat(id), true, data, 'v2');
+  },
+
+  async getTurnReportLock ()
+  {
+    return await AxiosPermisos.get(uri.turnReportLock, true, 'v2');
+  },
+
+  async getIamIsLocked ()
+  {
+    return await AxiosPermisos.get(uri.iAmIsLocked, true, 'v2');
   },
 
   getRightPetition: async (data) => {
@@ -944,8 +972,6 @@ export default {
     return await AxiosPermisos.post(uri.SetUpdateNovedadesUrl, true, data, 'v2');
   },
 
-
-
   /**
     * 
     * Obtener autocomplete novedades V 2.0
@@ -965,7 +991,6 @@ export default {
   getReportHistory: async (data) => {
     return await AxiosPermisos.get(uri.getReportHistory + '/' + data, true, 'v2');
   },
-
   /**
    * 
    * Obtner bodegas por supervisor
@@ -1109,7 +1134,7 @@ export default {
   getScenario: async (page) => {
     let params = '?'
     if (page.page) {
-      params += 'page=' + page.page + '&';
+      params += 'page=' + page.page + '&filter=' + page.filter + '&';
     }
     return await AxiosPermisos.get(uri.getScenario + params, true, 'v2');
   },
@@ -2125,10 +2150,8 @@ uploadPhonesEmployees: async (data) => {
       return await AxiosPermisos.get(uri.progressBarPhotos, true, 'v2');
     },
 
-
-    
    //////+++++++++++ GES ++++++++++++++/////
-
+ 
    /**
     * 
     * Traer la lista de SVE
@@ -2151,7 +2174,12 @@ uploadPhonesEmployees: async (data) => {
     * Edita un GES
     */
      editGES: async (data) => {
-      return await AxiosPermisos.put(uri.getGES + '/' + data.id, true, data, 'v2');
+      let link = '?';
+      link += 'name=' + data.name;
+      link +=  '&code_type_ges=' + data.code_type_ges; 
+      link +=  '&sve_id=' + data.sve_id; 
+      link +=   '&' + data.employees;    
+      return await AxiosPermisos.put(uri.getGES + '/' + data.id + link, true, '', 'v2');
     },
 
     /**
@@ -2169,11 +2197,18 @@ uploadPhonesEmployees: async (data) => {
 
      getGESTable: async (data) => {
       let link = '?'
-      if(data.type){
-        link += 'type=' + data.type  + '&'
+      link += 'type=' + data.type 
+      if(data.q !='' && data.q != null){
+        link +=  '&q=' + data.q 
+      }     
+      if(data.characterization !='' && data.characterization != null){
+        link +=   '&characterization=' + data.characterization 
+      }
+      if(data.type_sve !='' && data.type_sve != null){
+        link +=  '&type_sve=' + data.type_sve 
       }
       if(data.page){
-        link += 'page=' + data.page
+        link += `&page=${data.page}`
       }
       return await AxiosPermisos.get(uri.getGESTable + link, true, 'v2');
     },
@@ -2186,7 +2221,7 @@ uploadPhonesEmployees: async (data) => {
      getGESTableEmployees: async (data) => {
       let link = `?gesId=${data.id}`
       if(data.page){
-        link += `&page=${data.page}`
+        link += `&page=${data.page}`    
       }
       return await AxiosPermisos.get(uri.getEmployeeGES + link, true, 'v2');
     },
@@ -2197,16 +2232,17 @@ uploadPhonesEmployees: async (data) => {
     */
 
      saveEmployeeGES: async (data) => {
-      return await AxiosPermisos.post(uri.saveEmployeeGES, true, data, 'v2');
-    },
+      const data2="";
+       return await AxiosPermisos.post(uri.saveEmployeeGES +'/' + data.ht_ges_id +'/employees?' + data.employees, true,data2, 'v2');
+      },
 
     /**
     * 
     * Elimina empleados ligados a un GES 
     */
 
-     deleteEmployeeGES: async (id) => {
-      return await AxiosPermisos.delete(uri.deleteEmployeeGES +'/' + id, true, 'v2');
+     deleteEmployeeGES: async (data) => {
+      return await AxiosPermisos.delete(uri.deleteEmployeeGES +'/' + data.ges_id +'/employees?' + data.employee, true, 'v2');
     },
 
     /**
@@ -2223,8 +2259,59 @@ uploadPhonesEmployees: async (data) => {
     * Trae el Historial de modificaciónes de un GES 
     */
 
-     getHistoryGES: async (id) => {
-      return await AxiosPermisos.get(uri.getHistoryGES +'/' + id, true, 'v2');
+     getHistoryGES: async ({ id, page }) => {
+      return await AxiosPermisos.get(uri.getHistoryGES +'/' + id + '?page=' + page, true, 'v2');
+    },
+
+
+     /**
+    * 
+    * Trae sve para el dashboard
+    */
+     getSveDash: async (data) => {
+      let link = "?";
+      if(data){
+        link +=`${data}`    
+     }
+      return await AxiosPermisos.get(uri.getSveDash + link, true, 'v2');
+    },
+    getSveDash_Char: async (data) => {
+      let link = "?";
+      if(data){
+        link +=`${data}`   
+     }
+      return await AxiosPermisos.get(uri.getSveDash_Char + link, true, 'v2');
+    },
+    getSveGesClDash: async (data) => {
+      let link = "?";
+      if(data){
+        link +=`${data}`    
+     }
+      return await AxiosPermisos.get(uri.getSveGesClDash + link, true, 'v2');
+    },
+    getSveDashPandA: async (data) => {
+      let link = "?";
+      if(data){
+        link +=`${data}`    
+     }
+      return await AxiosPermisos.get(uri.getSveDashPandA + link, true, 'v2');
+    },
+     getSveGesDash: async ({data, id, page}) => {
+      let link = "?";
+      if(page){
+        link +=`page=${page}&`    
+     }
+      if(data){
+        link +=`${data}`    
+     }
+      return await AxiosPermisos.get(uri.getSveGesDash + '/' + id + link, true, 'v2');
+    },
+    getSvePercDash: async (data) => {
+     
+      return await AxiosPermisos.get(uri.getSvePercDash +'/' + data.ges_id +'?code_type_ges=' + data.code_type_ges, true, 'v2');
+    },
+    getSveGesOha: async () => {     
+      return await AxiosPermisos.get(uri.getSveGesOha, true, 'v2');
     },
 
      //////+++++++++++ POTENCIAL RISK ++++++++++++++/////
@@ -2457,7 +2544,32 @@ uploadPhonesEmployees: async (data) => {
 
      deletePCL: async (id) => {
       return await AxiosPermisos.delete(uri.editPCL  + '/' + id, true, 'v2');
+    },    
+
+    /**
+    * 
+    * Guarda un nuevo SVE
+    */
+    saveSVE: async (data) => {
+      return await AxiosPermisos.post(uri.saveSVE , true, data, 'v2');
     },
 
-}
+    /**
+    * 
+    * Traer SVEs paginados
+    */
 
+     getSVETable: async (data) => {
+      let link = '?'
+      if(data.type){
+        link += 'type=' + data.type  + '&'
+      }
+      if(data.page){
+        link += 'page=' + data.page
+      }
+      return await AxiosPermisos.get(uri.getSVETable + link, true, 'v2');
+    },
+
+    
+
+}

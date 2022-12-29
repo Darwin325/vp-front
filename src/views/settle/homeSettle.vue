@@ -1,9 +1,16 @@
 <template>
   <div id="page-Settle" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid div1">
-      <HeadingUser />
-      <div class="layout-content container-fluid">
+     <!-- <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div> -->
+ 
+      
+    <div class="layout-content container-fluid div1 ">
+      <HeadingUser />  
+      <div class="layout-content container-fluid mt-5">
         <div class="row">
           <div
             class="col-m-12 col-lg-4 charge-file"

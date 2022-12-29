@@ -1,0 +1,55 @@
+.bullet {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+  background: #ffffff;
+  border: 1px solid #eef2fa;
+  box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+  border-radius: 8px;
+  padding: 8px;
+  min-width: 40%;
+  p {
+    margin-bottom: 0;
+  }
+  .done {
+    color: #1719da;
+  }
+  hr {
+    position: absolute;
+    border-top: 0px;
+    height: 1px;
+    left: 13%;
+    right: 13%;
+    background: rgb(23, 25, 218);
+    background: linear-gradient(
+      90deg,
+      rgba(23, 25, 218, 1) 0%,
+      rgba(207, 216, 220, 1) var(--porcent)
+    );
+  }
+  & > div {
+    background: #ffffff;
+    z-index: 1;
+    padding: 0 10px;
+    text-align: center;
+  }
+  .active {
+    svg {
+      g {
+        opacity: 1;
+      }
+    }
+    path {
+      fill: white;
+    }
+    rect {
+      fill: #1719da;
+    }
+  }
+  .shadow {
+    box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+    border-radius: 50%;
+  }
+}
