@@ -1,8 +1,13 @@
 <template>
   <div id="selectModule" class="d-flex">
-    <div class="layout-content container-fluid">
-      <HeadingUser />
-      <div class="row">
+       <!-- <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div> -->
+    <div class="layout-content container-fluid ">
+      <HeadingUser />   
+      <div class="row mt-5">
         <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
           <div v-if="loadingOn" id="loader"></div>
           <div v-else class="cont-carousel">

@@ -1,0 +1,148 @@
+.form-datepicker {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px !important;
+
+  position: relative;
+  height: 44px !important;
+  left: 0px;
+  right: 0px;
+
+  border: 1px solid #b0bec5 !important;
+  box-sizing: border-box !important;
+  border-radius: 8px !important;
+  float: left;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.form-datepicker > button {
+  position: absolute;
+  right: inherit;
+}
+
+.form-datepicker button svg {
+  fill: #5d5fef;
+}
+
+.form-datepicker option {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 20px;
+  /* identical to box height, or 125% */
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 12px;
+  height: 32px;
+  /* content/00 */
+  background: #ffffff;
+  /* content/03 */
+  border: 1px solid #b0bec5;
+  box-sizing: border-box;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  margin-top: 16px;
+  float: right;
+}
+
+.form-datepicker ~ label {
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  color: #78909c;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 28px;
+  transition: 0.3s;
+  z-index: -1;
+}
+
+.form-datepicker label {
+  color: #78909c;
+  font-weight: 400 !important;
+  font-size: 16px !important;
+  line-height: 28px;
+  padding: 0 7px;
+}
+
+.active > label {
+  top: -8px;
+  left: 10px;
+  color: #78909c;
+  transition: 0.3s;
+  background: white;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  z-index: 1;
+  padding: 0 4px;
+}
+
+.form-datepicker.show {
+  border: 1px solid #5D5FEF !important;
+}
+
+.show + .label_datepicker {
+  color: #5D5FEF;
+  top: -8px;
+  left: 10px;
+  transition: 0.3s;
+  background: white;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  z-index: 1;
+  padding: 0 4px;
+}
+
+.message {
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3.5rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.error {
+  color: #da1414;
+}
+
+.infromation {
+  color: #004BD1;
+}
+
+.error::before {
+  content: url("../../../../assets/images/icons/icon-warning-hex.svg");
+  margin-right: 5px;
+  height: 16px;
+  width: 16px;
+}
+
+.infromation::before {
+  content: url("../../../../assets/images/icons/icon-information-circle.svg");
+  margin-right: 5px;
+  height: 16px;
+  width: 16px;
+}
+
+.form-datepicker .dropdown-menu.show {
+  width: auto;
+}

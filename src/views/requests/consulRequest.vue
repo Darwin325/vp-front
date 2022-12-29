@@ -1,9 +1,13 @@
 <template>
   <div id="page-consulRequest" class="d-flex">
     <MainBarMenu />
-    <div class="layout-content container-fluid">
+<!-- <div class="header-top">
+      <div class="container-fluid">
+        <HeadingUser />
+      </div>
+    </div> -->
+    <div class="layout-content container-fluid ">
       <HeadingUser />
-      <!--HeadingUser /-->
       <div class="page-consulRequest py-3">
         <div v-if="loading" id="loader"></div>
         <div class="container">
@@ -122,7 +126,7 @@
                                           readonly/>
                                     </div>
                                   </div>
-                                  <div class="row pt-4">
+                                  <div class="row pt-4">                 
                                     <div class="col-4">
                                       <p class="p1">Solicitud de tiquetes:</p>
                                     </div>
@@ -138,15 +142,11 @@
                                     </div>
                                     <div class="col-5" v-if="ticket">
                                       <p class="p1">
-                                        <input type="radio"
-                                               v-model="type"
-                                               value="Nacional"
-                                               :disabled="getterSetting.load" />
-                                        Nacional -
-                                        <input type="radio"
-                                               v-model="type"
-                                               value="Internacional"
-                                               :disabled="getterSetting.load" >
+                                        <input type="radio" id="destino" 
+                                          v-model="type" value="Nacional" />
+                                        Nacional   -
+                                        <input type="radio" id="destino" 
+                                          v-model="type" value="Internacional" />
                                         Internacional
                                       </p>
                                     </div>
@@ -535,7 +535,6 @@ export default {
       var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
       return Math.ceil(timeDiff / (1000 * 3600 * 24));      
     },
-
     /**
      * obtiene numero de tiquetes por dia configuraciones de fechas
      **/
