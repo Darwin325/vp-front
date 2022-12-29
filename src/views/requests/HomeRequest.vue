@@ -666,6 +666,11 @@ export default {
         }
       });
 
+
+
+
+    await this.actGetBusinessDate({ date: this.get_today, ticket_type: this.ticket })
+
     /*}).catch((response) => {
       this.error.flag = true;
       this.error.class = "is-invalid";
@@ -730,14 +735,16 @@ export default {
     list_of_message_to_toaster () {
       return {
         No: {
-          message: 'Recuerda que las solicitudes sin tiquetes deben ser solicitadas mínimo con ' + this.getterSetting.value +' días hábiles de ' +
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.getBusinessDate.business_date || '') +
+              '. Recuerda que las solicitudes sin tiquetes deben ser solicitadas mínimo con ' + this.getterSetting.value +' días hábiles de ' +
               'anterioridad a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
 
           message_warning: 'Estás solicitando un permiso sindical sin tiquetes con menos de '+ this.getterSetting.value +
               ' días hábiles de anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         Nacional: {
-          message: 'Recuerda que las solicitudes con tiquetes nacionales deben ser solicitadas mínimo con ' +
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.getBusinessDate.business_date || '') +
+              '. Recuerda que las solicitudes con tiquetes nacionales deben ser solicitadas mínimo con ' +
               this.getterSetting.national + ' días hábiles de anterioridad ' +
               'a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
           message_warning: 'Estás solicitando un permiso sindical con tiquetes nacionales con menos de ' +
@@ -745,7 +752,8 @@ export default {
               'anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         Internacional: {
-          message: 'Recuerda que las solicitudes ' +
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.getBusinessDate.business_date || '') +
+              '. Recuerda que las solicitudes ' +
               'con tiquetes internacionales deben ser solicitadas mínimo con ' + this.getterSetting.international +
               ' días hábiles de anterioridad a la fecha inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
           message_warning: 'Estás solicitando un permiso sindical con tiquetes internacionales con menos de '+ this.getterSetting.international +
@@ -805,8 +813,7 @@ export default {
       } else {
         await this.getSettingOrCustomize(this.type)
       }
-      if (this.fechaIni)
-        await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
     },
     async type () {
