@@ -668,6 +668,11 @@ export default {
         }
       });
 
+
+
+
+    await this.actGetBusinessDate({ date: this.get_today, ticket_type: this.ticket })
+
     /*}).catch((response) => {
       this.error.flag = true;
       this.error.class = "is-invalid";
@@ -732,25 +737,29 @@ export default {
     list_of_message_to_toaster () {
       return {
         No: {
-          message: 'Recuerda que las solicitudes sin tiquetes deben ser solicitadas con ' + this.getterSetting.value +' días de ' +
-              'anterioridad del permiso sindical, de no ser así no ' +
-              'podrás solicitar el permiso sindical.',
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.getBusinessDate.business_date || '') +
+              '. Recuerda que las solicitudes sin tiquetes deben ser solicitadas mínimo con ' + this.getterSetting.value +' días hábiles de ' +
+              'anterioridad a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
+
           message_warning: 'Estás solicitando un permiso sindical sin tiquetes con menos de '+ this.getterSetting.value +
-              ' días de anticipación, tu solicitud no podrá ser gestionada.'
+              ' días hábiles de anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         Nacional: {
-          message: 'Recuerda que las solicitudes con tiquetes Nacionales deben ser' +
-              ' solicitadas con '+ this.getterSetting.national + ' días de anterioridad del permiso sindical, de no ser' +
-              ' así no podrás solicitar el permiso sindical.',
-          message_warning: 'Estás solicitando un permiso sindical con tiquetes nacionales' +
-              ' con menos de '+ this.getterSetting.national +' días de anticipación, tu solicitud no podrá ser gestionada.'
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.getBusinessDate.business_date || '') +
+              '. Recuerda que las solicitudes con tiquetes nacionales deben ser solicitadas mínimo con ' +
+              this.getterSetting.national + ' días hábiles de anterioridad ' +
+              'a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
+          message_warning: 'Estás solicitando un permiso sindical con tiquetes nacionales con menos de ' +
+              this.getterSetting.national + ' días hábiles de ' +
+              'anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         Internacional: {
-          message: 'Recuerda que las solicitudes con tiquetes Internacionales deben ser solicitados con ' + this.getterSetting.international +
-              ' días de anterioridad y máximo 6 meses antes del permiso sindical, de no ser así no ' +
-              'podrás solicitar el permiso sindical.',
-          message_warning: 'Estás solicitando un permiso sindical con tiquetes Internacionales con menos de '+ this.getterSetting.international +' días ' +
-              'de anticipación, tu solicitud no podrá ser gestionada.'
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.getBusinessDate.business_date || '') +
+              '. Recuerda que las solicitudes ' +
+              'con tiquetes internacionales deben ser solicitadas mínimo con ' + this.getterSetting.international +
+              ' días hábiles de anterioridad a la fecha inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
+          message_warning: 'Estás solicitando un permiso sindical con tiquetes internacionales con menos de '+ this.getterSetting.international +
+              ' días hábiles de anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         warning: {
           message: 'Tu sindicato ha consumido la totalidad de los tiquetes acordados, si tienes alguna duda contacta a relaciones laborales.'
@@ -774,6 +783,10 @@ export default {
      **/
     ...mapGetters('modSettings', [
         'getterSetting'
+    ]),
+
+    ...mapGetters('modRequest', [
+      'getBusinessDate'
     ])
   }, 
   watch: {
@@ -781,10 +794,14 @@ export default {
      * validar cuando la fecha cambie
      ***/
     fechaIni () {
-    //  await this.valid_exist_ticket()
-      this.valid_tickets()
+    //   this.valid_tickets()
       this.fechaFin = null
     },
+
+    getBusinessDate() {
+      this.valid_tickets()
+    },
+
     fechaFin () {
       // await this.valid_exist_ticket()
       // this.valid_tickets()
@@ -798,9 +815,11 @@ export default {
       } else {
         await this.getSettingOrCustomize(this.type)
       }
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
     },
-    type () {
+    async type () {
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
     }
   },
@@ -817,7 +836,8 @@ export default {
       "actGetStates",
       "actGetCountries",
       "actCheckHoliday",
-      "actGetAllSitesBP"
+      "actGetAllSitesBP",
+      "actGetBusinessDate"
     ]),
     ...mapActions('modSettings', [
         'getSettingOrCustomize'
@@ -837,18 +857,20 @@ export default {
      * Validacion de los  tiquetes nacionales e internaciones y sino aplica
      ***/
     valid_tickets () {
+      if (!this.fechaIni) return this.valid_exist_ticket()
+
       if (this.get_diff_date > -1) {
         if (this.ticket && this.getterSetting.many_key) {
-          if (this.type === NATIONAL && this.get_diff_date <= this.getterSetting.national) {
+          if (this.type === NATIONAL && !this.getBusinessDate.is_business_date) {
             this.error_solicited_sindical = true
             return this.valid_exist_ticket()
           }
-          if (this.type === INTERNATIONAL && this.get_diff_date <= this.getterSetting.international) {
+          if (this.type === INTERNATIONAL && !this.getBusinessDate.is_business_date) {
             this.error_solicited_sindical = true
             return this.valid_exist_ticket()
           }
         }
-        if (this.get_diff_date < this.getterSetting.value) {
+        if (!this.getBusinessDate.is_business_date) {
           this.error_solicited_sindical = true
           return this.valid_exist_ticket()
         }
@@ -982,8 +1004,9 @@ export default {
       }
     },
 
-    unDiaPermisoF(){
-      //alert(this.unDiaPermiso);
+    async unDiaPermisoF(){
+
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.fechaFin = (this.unDiaPermiso === true) ? this.fechaIni : this.fechaFin;
     },
 
