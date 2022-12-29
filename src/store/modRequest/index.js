@@ -34,10 +34,16 @@ export default {
     holidays: [],
     allSites: [],
     historial: [],
+    businessDate: [],
   },
-  getters: {     
+  getters: {
+      getBusinessDate: state => state.businessDate
   },
   mutations: {
+    setBusinessDate(state, businessDate){
+        state.businessDate = businessDate
+    },
+
     setBPs: (state, BPs) => {
       state.bps = BPs;
     },
@@ -116,6 +122,16 @@ export default {
     },
   },
   actions: {
+
+    actGetBusinessDate: async ({ commit }, { date, ticket_type } ) => {
+        try {
+            let data = await ApiPermisos.GetBusinessDate({ date, ticket_type })
+            commit('setBusinessDate', data.data)
+        } catch (e) {
+            console.log('Hay un error al intentar consultar')
+        }
+    },
+
     /*
      *
      * REQUEST 
