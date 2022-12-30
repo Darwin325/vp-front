@@ -126,7 +126,9 @@ table td,
   font-weight: bold;
   font-size: 18px;
   line-height: 24px;
+
 }
+
 
 /* small CTA */
 .cta-small {
@@ -2556,4 +2558,14 @@ li.page-item.pagination-prev-nav>a {
 }
 .bs-popover-top > .arrow::before, .bs-popover-auto[x-placement^=top] > .arrow::before{
   border-top-color: #263238;
+}
+
+
+@media (max-width: 768px) {
+  .cta {
+    font-size: 1.125rem;
+  }
+  .cta-small {
+    font-size: 1rem;
+  }
 }
