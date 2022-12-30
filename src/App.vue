@@ -27,12 +27,12 @@ export default {
       this.valid_auth_is_valid();
     },
     valid_auth_is_valid() {
-      if (JSON.parse(localStorage.getItem("is-valid")) === "true") {
-        if (this.user.new_pass === 0) {
-          if (this.user.core_role_id === 2) {
-            return this.$router.push({ path: "/select-module" });
-          }
-          return this.$router.push({ path: "/on-boarding" });
+      const value = Boolean(localStorage.getItem('is-valid'))
+      if (value) {
+        const { core_role_code, new_pass } = this.user
+        if (new_pass === 0) {
+          if (core_role_code === 'business-partner') { return this.$router.push({ path: '/select-module' }) }
+          return this.$router.push({ path: '/on-boarding' })
         }
       }
     }
