@@ -33,15 +33,12 @@ import modAuth from "./Modules/auth/index";
 import modScenarios from "./modPlatformSettings/modScenario/index";
 import modShiftReport from "./Modules/propinas/shift-report/index"
 import htGes from "./Modules/health-tracker/ges/index"
-
-/** Módulos Legal*/
 import useLegalMutations from './Modules/legal/index'
-const {process} = useLegalMutations()
+const { process } = useLegalMutations()
 
 Vue.use(Vuex);
 
 export default new Vuex.Store({
- 
   modules: {
     modCore: modCore,
     modEditLetter: modEditLetter,
@@ -75,6 +72,6 @@ export default new Vuex.Store({
     modScenarios: modScenarios,
     modShiftReport,
     htGes,
-    process,
+    process
   },
 });
