@@ -151,6 +151,8 @@ export default {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
+  position: fixed;
+  overflow: scroll;
   .cont-frist-icon {
     font-size: 80px;
     color: #ffffff;
@@ -162,16 +164,13 @@ export default {
       justify-content: center;
       align-items: center;
       padding: 28px;
-
       position: absolute;
       width: 621px;
+      height: fit-content;
       left: calc(50% - 621px/2 + 0.5px);
       top: 20.56%;
       bottom: 20.56%;
-
       background: #ffffff;
-
-
       box-shadow: inset 0px -1px 0px #CFD8DC;
       border-radius: 24px;
 
@@ -341,4 +340,26 @@ border:0;
   opacity: 1;
 }
 }
+
+@media (max-width: 500px) {
+  .page-recovery .cont-form-recovery{
+    width: 98%;
+    left: 1%;
+    right: 1%;
+    margin: auto;
+    .recovery-form {
+    width: inherit;
+    }
+    .baseline_box  {
+width: 95%;
+input{
+width: 95%;
+font-size:1rem;
+
+}
+
+    }
+  } 
+}
+
 </style>
