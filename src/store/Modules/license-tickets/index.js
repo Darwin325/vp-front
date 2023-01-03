@@ -15,7 +15,6 @@ const state = () => ({
 
 const mutations = {
   SET_DATA(state, data = {}) {
-    console.log('set_data: ',data)
     state.ticket = data;
   }
 };
@@ -27,11 +26,6 @@ const actions = {
       ticket_type: INTERNATIONAL
     });
     const { data: response_no_ticket } = await getCount({ has_tickets: 0 });
-
-    console.log('National: ',response_national)
-    console.log('International: ',response_international)
-    console.log('No Tickets: ',response_no_ticket)
-
     let sum = 0;
     let message = "";
     if (response_national) {
@@ -129,7 +123,6 @@ const actions = {
                 permiso: " permisos sin tiquetes. ",
                 solicitud: " solicitudes"
               };
-        console.log(sp_not_tikect);
         message = message + count_tickets_nt + sp_not_tikect.permiso;
         const initial_message =
           "Tienes " +
