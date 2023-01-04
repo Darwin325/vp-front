@@ -11,7 +11,7 @@
       <div class="row mt-5 mt-md-5">
         <div class="col-12 col-md-8">
           <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
-          <small v-if="can('3')" class="text-dark">
+          <small v-if="canWithCode(PS_ROLES.APROBADOR)" class="text-dark">
             Filtrar información
           </small>
         </div>
@@ -52,12 +52,12 @@
         <!-- filtros -->
         <div
           class="row col-12 ml-4 mb-1"
-          v-if="can('3|4')"
+          v-if="canWithCode(PS_ROLES.APROBADOR, PS_ROLES.RELACIONES_LABORALES)"
         >
           <div
             class="row col-9"
             style="background-color: #E5E5E5; min-height: 60px"
-            v-if="can('3')"
+            v-if="canWithCode(PS_ROLES.APROBADOR)"
           >
             <div class="col-3 mt-4 mr-2">
               <b-form-select
@@ -106,7 +106,7 @@
           <div
             :class="
               `${
-                can('4') ? 'col ml-0' : 'col ml-5'
+                canWithCode(PS_ROLES.RELACIONES_LABORALES) ? 'col ml-0' : 'col ml-5'
               } d-flex justify-content-end align-items-end`
             "
           >
@@ -129,10 +129,20 @@
         <!-- end -->
         <!-- alert -->
         <div class="col-12">
-          <toaster-informative
-            :show="can('3')"
-            :message="message_of_request_state"
-          />
+          <b-skeleton-wrapper :loading="getterProcessing">
+            <template #loading>
+              <b-alert show variant="dark">
+                <b-skeleton width="95%"></b-skeleton>
+                <b-skeleton width="65%"></b-skeleton>
+                <b-skeleton width="80%"></b-skeleton>
+              </b-alert>
+            </template>
+            <toaster-informative
+                hide-circle-to-icon
+                :show="canWithCode(PS_ROLES.APROBADOR)"
+                :message="message_of_request_state"
+            />
+          </b-skeleton-wrapper>
         </div>
         <!-- end -->
       </div>
@@ -649,7 +659,7 @@
     </div>
     <!-- .layout-content -->
     <!-- Modal repoerte consolidado -->
-    <div v-if="can('2|3|4')">
+    <div v-if="canWithCode(PS_ROLES.APROBADOR,PS_ROLES.BP,PS_ROLES.RELACIONES_LABORALES)">
       <modal-consolidated-report ref="consolidatedReport" />
     </div>
     <!-- end -->
@@ -839,8 +849,7 @@ export default {
     },
     selected_ticket_state: null,
     selected_request_state: null,
-    message_of_request_state:
-      "Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que estan arriba.",
+    message_of_request_state: 'Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que estan arriba.',
     processing: false
   }),
   beforeMount() {
@@ -903,7 +912,8 @@ export default {
       'getterTicket'
     ]),
     ...mapGetters('modSettings', [
-      'getterAuthorizationsTime'
+      'getterAuthorizationsTime',
+      'getterProcessing'
     ]),
 
     countAllDemands() {
@@ -926,22 +936,20 @@ export default {
           value: 1,
           text: "Con tiquetes Nacionales",
           value_send: NATIONAL,
-          message: "Recuerda que las solicitudes de permisos sindicales con tiquetes nacionales deben ser gestionados mínimo con " + this.getterAuthorizationsTime +
-              " días hábiles de anterioridad de la fecha del permiso, de no ser así, serán aprobados automáticamente."
+          message: `Recuerda que las solicitudes de permisos sindicales con tiquetes nacionales deben ser gestionados mínimo con ${this.getterAuthorizationsTime} días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.`
+
         },
         {
           value: 2,
           text: "Con tiquetes Internacionales",
           value_send: INTERNATIONAL,
-          message: "Recuerda que las solicitudes de permisos sindicales con tiquetes internacionales deben ser gestionados mínimo con " + this.getterAuthorizationsTime +
-              " días hábiles de anterioridad de la fecha del permiso, de no ser así, serán aprobados automáticamente."
+          message: `Recuerda que las solicitudes de permisos sindicales con tiquetes internacionales deben ser gestionados mínimo con ${this.getterAuthorizationsTime} días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.`
         },
         {
           value: 3,
           text: "Sin tiquetes",
           value_send: "no_aplica",
-          message: "Recuerda que las solicitudes de permisos sindicales sin tiquetes deben ser gestionados mínimo con "  + this.getterAuthorizationsTime +
-              " días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente."
+          message: `Recuerda que las solicitudes de permisos sindicales sin tiquetes deben ser gestionados mínimo con ${this.getterAuthorizationsTime} días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente faltando 1 día hábil de la fecha del permiso solicitado.`
         }
       ]
     },
@@ -1015,9 +1023,7 @@ export default {
     change_select_request_state(event) {
       if (event != null) {
         if (this.list_request_status[event]) {
-          return (this.message_of_request_state = this.list_request_status[
-            event
-          ].message);
+          return (this.message_of_request_state = this.list_request_status[event].message);
         }
       }
       return this.message_of_request_state = 'Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que están arriba.'
@@ -1045,16 +1051,12 @@ export default {
       let query = {};
       if (this.selected_ticket_state != null) {
         if (this.list_ticket_status[this.selected_ticket_state]) {
-          query.tikect_status = this.list_ticket_status[
-            this.selected_ticket_state
-          ].value_send;
+          query.tikect_status = this.list_ticket_status[this.selected_ticket_state].value_send;
         }
       }
       if (this.selected_request_state != null) {
         if (this.list_request_status[this.selected_request_state]) {
-          query.tickets_type = this.list_request_status[
-            this.selected_request_state
-          ].value_send;
+          query.tickets_type = this.list_request_status[this.selected_request_state].value_send;
         }
       }
       this.get_database(this.reset_data(page), query);

@@ -241,14 +241,14 @@ display: flex;
 flex-direction: column;
 align-items: flex-start;
 padding: 28px;
-  max-width: 600px;
+max-width: 55%;
 width: 100%;
 position: absolute;
 left: 1.88%;
 right: 60%;
 top: 3.33%;
-bottom: 3.33%;
-
+//bottom: 3.33%;
+height: auto;
 
 /* content/00 */
 
@@ -277,10 +277,11 @@ margin-bottom: 30px;
     }
   
     .login-form {
+      //position: absolute;
       .form-group {
           .title {
       position: static;
-width: 565px;
+//width: 565px;
 height: 36px;
 left: 0px;
 top: 0px;
@@ -309,7 +310,7 @@ color: #425777;
     }
     .subtitle {
       position: static;
-width: 565px;
+//width: 565px;
 height: 28px;
 left: 0px;
 top: 30px;
@@ -397,33 +398,7 @@ flex-grow: 0;
 margin: 0px 0px;
     }
     }
-        
-
-      /*  input[type="number"],
-        input[type="password"] {
-        position: static;
-width: 375px;
-height: 44px;
-left: calc(50% - 375px/2);
-top: calc(50% - 52px/2);
-font-size: 16px;
-line-height: 28px;
-color: #78909C;
-
-background: #FFFFFF;
-border: 1px solid #B0BEC5;
-box-sizing: border-box;
-border-radius: 8px;
-
-          &:focus {
-            outline: 0;
-          }
-
-          &::placeholder {
-            color: #78909C;
-            //font-style: italic;
-          }
-        }*/
+   
       }
     }
 
@@ -434,14 +409,14 @@ border-radius: 8px;
 
 
 .baseline_box  {
-position: relative;
-margin-top: 16px;
-margin-bottom: 16px;
-background: #FFFFFF;
-border: 1px solid #ECEFF1;
-box-sizing: border-box;
-border-radius: 8px;
-width: 424px;
+  position: relative;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  background: #FFFFFF;
+  border: 1px solid #ECEFF1;
+  box-sizing: border-box;
+  border-radius: 8px;
+  width: 380px;
 /*& > .input-text:focus::before {
 border: 1px solid #5D5FEF;   } */
  
@@ -469,9 +444,9 @@ padding: 0px 4px;
 opacity: 0;
 }
 
-input[type="text"]{
+input{
 position: static;
-width: 412px;
+width: 95%;
 height: 28px;
 left: calc(50% - 412px/2);
 top: calc(50% - 28px/2);
@@ -515,6 +490,7 @@ border:0;
 
 .input.password {
   padding: 15px 35px 15px 15px;
+  width: 100%;
 }
 
 .input-icon {
@@ -593,12 +569,40 @@ input[ type=checkbox ]:focus + label:before
 input[ type=checkbox ]:hover + label:before
 {box-shadow: 0px 0px 4px #5D5FEF;}
 
-
+@media (min-width: 900px) {
+  max-width: 45%;
+}
  
-    @media (min-width: 768px) {
-     // min-height: 100%;
+    @media (max-width: 500px) {
+     
+      left: 1.88%;
+      right: 1.88%;
+      width: auto;
+      bottom: 3.33%;
+      max-width: 100%;
+      .login-form {
+        width: -webkit-fill-available;
+      .form-group {
+          .title {
+        font-size: 1.625rem;
+      }
+      .subtitle {
+        font-size: 1rem;
+      }}}
+.baseline_box  {
+width: 95%;
+input{
+width: 95%;
+font-size:1rem;
+
+}
+
     }
-  }
+ 
+}
+
+
+}
 }
 </style>
 <style scoped>

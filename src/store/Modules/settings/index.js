@@ -11,7 +11,8 @@ const state = () => ({
         international: null,
         many_key: false
     },
-    authorizationsTime: ''
+    authorizationsTime: '',
+    processing: false
 })
 
 const mutations = {
@@ -31,6 +32,9 @@ const mutations = {
     },
     SET_AUTHORIZATIONS_TIME ( state, value ) {
         state.authorizationsTime = value
+    },
+    SET_PROCESSING (state, value = true) {
+        state.processing = value
     }
 }
 const actions = {
@@ -64,17 +68,17 @@ const actions = {
     },
 
     async getAuthorizationsTime({ commit }, { value }) {
-        try {
-            let data = await getCustomizeValues({ value })
-            commit('SET_AUTHORIZATIONS_TIME', data.data)
-        }catch (e) {
-            console.error(e.message())
-        }
+        commit('SET_PROCESSING')
+        const { data } = await getCustomizeValues({ value }).finally(() => {
+            commit('SET_PROCESSING', false)
+        })
+        commit('SET_AUTHORIZATIONS_TIME', data)
     }
 }
 const getters = {
     getterSetting: (state) => { return state.setting },
-    getterAuthorizationsTime: state => state.authorizationsTime
+    getterAuthorizationsTime: state => state.authorizationsTime,
+    getterProcessing: state => state.processing
 }
 
 export default {

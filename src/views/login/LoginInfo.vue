@@ -20,6 +20,11 @@
             <label class="label-helper" for="iidentification">Cédula o correo electrónico</label>
      
       </div>
+
+   
+
+
+
       <div>
         <input 
         type="checkbox" 
@@ -41,7 +46,7 @@
     <!--div class="cont-img text-center mt-md-5">
       <img src="@/assets/images/login/computer.svg" width="30%" class="mt-0" alt="computer" />
     </div-->
-  </div>            
+  </div>   
 </template>
 
 <script>
@@ -137,10 +142,11 @@ display: flex;
 flex-direction: row;
 align-items: flex-start;
 padding-left: 26px;
+padding-right: 26px;
 padding-top:6px;
 
 position: static;
-width: 209px;
+width: auto;
 height: 40px;
 left: calc(50% - 153px/2 - 206px);
 top: calc(50% - 40px/2 + 220px);
@@ -224,13 +230,14 @@ input[ type=checkbox ]:hover + label:before
 
 .baseline_box_info  {
 position: relative;
-margin-top: 16px;
-margin-bottom: 16px;
+margin-top: 0px;
+margin-bottom: 74px;
 background: #FFFFFF;
 border: 1px solid #ECEFF1;
 box-sizing: border-box;
 border-radius: 8px;
-width: 424px;
+width: 380px;
+
   
 label{
   position:absolute;
@@ -255,9 +262,8 @@ opacity: 0;
 }
 
 input[type="text"]{
-  position: absolute;
 position: static;
-width: 412px;
+width: 95%;
 height: 28px;
 left: calc(50% - 412px/2);
 top: calc(50% - 28px/2);
@@ -300,5 +306,13 @@ border:0;
 
 }
 
-
+@media (max-width: 768px) {
+.baseline_box_info {
+width: 95%;
+input[type=text]{
+width: 95%;
+font-size:1rem;
+  }
+}
+}
 </style>
