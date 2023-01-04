@@ -1,9 +1,6 @@
-const {
-    mapState
-} = require('vuex')
-const {
-    HEALTH_TRACKER
-} = require('../../common/constants/roles')
+const { mapState } = require('vuex')
+const { HEALTH_TRACKER } = require('../../common/constants/roles')
+const { PS } = require( '../../common/constants/roles')
 
 module.exports = {
     computed: {
@@ -76,6 +73,12 @@ module.exports = {
             const { city } = site
             return site.name + ' - ' + city.name
         },
+        /**
+         * Roles de Permisos sindicales
+         */
+        PS_ROLES() {
+         return PS
+        },
         /***
          * Obtener el usuaruario logueqado
          **/
@@ -123,6 +126,12 @@ module.exports = {
         can(id_roles = '|') {
             const roles = id_roles.split('|')
             return roles.includes(this.user.core_role_id.toString())
+        },
+        /***
+         * Validar si el usuario logueado tiene el rol separados por |
+         ***/
+        canWithCode(...codes) {
+            return codes.includes(this.user.core_role_code)
         },
         /**
          * VALIDAR EL ROL CON EL NOMBRE QUE SE INGRESA

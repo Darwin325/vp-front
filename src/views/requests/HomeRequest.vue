@@ -180,12 +180,13 @@
                             <div class="row pt-2 pb-2 ml-1 mr-1" v-if="getterSetting.load === false">
 
                               <toaster-informative
-                                  :type="'warning'"
-                                  :hide-circle-to-icon="true"
+                                  type="warning"
+                                  hide-circle-to-icon
                                   :message="message_of_toaster"
                                   :show="error_solicited_sindical"
                               />
                               <toaster-informative
+                                  hide-circle-to-icon
                                   :message="message_of_toaster"
                                   :show="error_solicited_sindical === false"
                               />
@@ -556,6 +557,7 @@
       </div>
     </div>
   </div>
+
   <!-- #page-request -->
 </template>
 
@@ -737,34 +739,36 @@ export default {
     list_of_message_to_toaster () {
       return {
         No: {
-          message: 'Puedes solicitar permisos desde la fecha ' + (this.getBusinessDate.business_date || '') +
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.formatBusinessDate || '') +
               '. Recuerda que las solicitudes sin tiquetes deben ser solicitadas mínimo con ' + this.getterSetting.value +' días hábiles de ' +
               'anterioridad a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
-
           message_warning: 'Estás solicitando un permiso sindical sin tiquetes con menos de '+ this.getterSetting.value +
               ' días hábiles de anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         Nacional: {
-          message: 'Puedes solicitar permisos desde la fecha ' + (this.getBusinessDate.business_date || '') +
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.formatBusinessDate|| '') +
               '. Recuerda que las solicitudes con tiquetes nacionales deben ser solicitadas mínimo con ' +
               this.getterSetting.national + ' días hábiles de anterioridad ' +
               'a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
-          message_warning: 'Estás solicitando un permiso sindical con tiquetes nacionales con menos de ' +
-              this.getterSetting.national + ' días hábiles de ' +
-              'anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
+          message_warning: `Estás solicitando un permiso sindical con tiquetes nacionales con menos de ${this.getterSetting.national} días hábiles de anterioridad de la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada`
         },
         Internacional: {
-          message: 'Puedes solicitar permisos desde la fecha ' + (this.getBusinessDate.business_date || '') +
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.formatBusinessDate || '') +
               '. Recuerda que las solicitudes ' +
               'con tiquetes internacionales deben ser solicitadas mínimo con ' + this.getterSetting.international +
               ' días hábiles de anterioridad a la fecha inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
-          message_warning: 'Estás solicitando un permiso sindical con tiquetes internacionales con menos de '+ this.getterSetting.international +
-              ' días hábiles de anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
+          message_warning: `Estás solicitando un permiso sindical con tiquetes internacionales con menos de ${this.getterSetting.international} días hábiles de anterioridad de la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.`
         },
         warning: {
           message: 'Tu sindicato ha consumido la totalidad de los tiquetes acordados, si tienes alguna duda contacta a relaciones laborales.'
         }
       }
+    },
+    /**
+     * Fomateando fecha
+     */
+    formatBusinessDate() {
+      return this.$moment(this.getBusinessDate.business_date).format('DD-MMM-YYYY')
     },
     /*inputs: function(){
       //var cont=0;
@@ -821,7 +825,7 @@ export default {
     async type () {
       await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
-    }
+    },
   },
   methods:{
     ...mapActions("modRequest", [
@@ -852,6 +856,7 @@ export default {
       } else {
         this.validate_list_of_message_to_toaster(this.type)
       }
+      this.minDate = this.getBusinessDate.business_date
     },
     /****
      * Validacion de los  tiquetes nacionales e internaciones y sino aplica

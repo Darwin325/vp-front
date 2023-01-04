@@ -10,7 +10,7 @@
           v-if="containsLink"
           class="font-weight-bold"
           style="color: black; cursor: pointer;"
-          @click.prevent=" $router.push({ name: linkPath, params: { type: typePath } })">
+          @click.prevent="$router.push({ name: linkPath, params: { type: typePath } })">
         <u>Haz click acá para gestionar</u>
       </a>
     </small>
