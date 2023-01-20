@@ -94,10 +94,19 @@
                                 <v-select
                                     @input="setBp"
                                     :options="bpsNames"
-                                    v-model="bpName"
+                                    label="name_to_search"
                                     class="style-filter"
                                     required
-                                />
+                                    placeholder="Bucar por: Sharp Id, Cédula o Nombre"
+                                >
+                                  <template #option="{ name, sharp_id, cc }">
+                                    <h3 style="margin: 0">{{ name }}</h3>
+                                    <em>Sharp Id: {{ sharp_id }} - CC: {{ cc }}</em>
+                                  </template>
+                                  <template #no-options>
+                                    Lo sentimos, no hay opciones.
+                                  </template>
+                                </v-select>
                                 <!-- <select
                                   v-model="bp"
                                   required
@@ -403,11 +412,20 @@
                                   <!--span v-if="colaboradores[i] && colaboradores[i] != null"   -->
                                   <v-select
                                       class="style-filter"
-                                      label="name"
+                                      label="name_to_search"
                                       :options="workers.data"
                                       v-model="colaboradores[i]"
                                       @input="validateElement"
-                                  />
+                                      placeholder="Bucar por: Sharp Id, Cedula ó Nombre"
+                                  >
+                                    <template #option="{ name, sharp_id, cc }">
+                                      <h2 style="margin: 0">{{ name }}</h2>
+                                      <em>Sharp Id: {{ sharp_id }} - CC: {{ cc }}</em>
+                                    </template>
+                                    <template #no-options>
+                                      Lo sentimos, no hay opciones.
+                                    </template>
+                                  </v-select>
                                   <!--/span-->
                                 </div>
                                 <div class="col-2 pl-0 mt-2 pr-0 center d-flex justify-content-center">
@@ -417,18 +435,27 @@
                                 </div>
                                 <div class="col-2 pl-0 mt-2 pr-0 center d-flex justify-content-center">
                                   <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
-                                    {{colaboradores[i].city.name}}
+                                    {{ colaboradores[i].city }}
                                   </p>
                                 </div>
                                 <div class="col-4 pl-0 mt-2 pr-0 center">
                                     <span class="col-12" v-if="colaboradores[i] && colaboradores[i] != null">
                                       <v-select
                                           :options="workers.approvers"
-                                          label="name"
+                                          label="name_to_search"
                                           v-model="approverSel[i]"
                                           class="style-filter"
                                           required
-                                      />
+                                          placeholder="Bucar por: Sharp Id, Cedula ó Nombre"
+                                      >
+                                      <template #option="{ name, sharp_id, cc }">
+                                        <h2 style="margin: 0">{{ name }}</h2>
+                                        <em>Sharp Id: {{ sharp_id }} - CC: {{ cc }}</em>
+                                      </template>
+                                      <template #no-options>
+                                        Lo sentimos, no hay opciones.
+                                      </template>
+                                      </v-select>
                                       <!-- <span v-if="colaboradores[i] && colaboradores[i] != null">
                                         <v-select
                                         @input="setApprovers(i)"
@@ -572,7 +599,6 @@ import {
   INTERNATIONAL
 } from '../../common/constants/ticket-types'
 
-
 export default {
   name: "HomeRequest",
   components: {
@@ -657,7 +683,17 @@ export default {
           }); */
 
           this.actGetBP().then(() =>{
-            this.bps.data.forEach(x => this.bpsNames.push(x.name))
+             this.bps.data.forEach(bp => this.bpsNames.push({
+              id: bp.id,
+              name: bp.name,
+              sharp_id:	bp.sharp_id,
+              society_id:	bp.society_id,
+              site_id:	bp.site_id,
+              cc:	bp.cc,
+              site: bp.site,
+              society: bp.society,
+              name_to_search: `Nombre: ${bp.name} CC: ${bp.cc} SharpId: ${bp.sharp_id}`
+            }))
           });
           this.actGetSocieties();
           this.actGetCities();
@@ -768,7 +804,7 @@ export default {
      * Fomateando fecha
      */
     formatBusinessDate() {
-      return this.$moment(this.getBusinessDate.business_date).format('DD-MMM-YYYY')
+      return this.getBusinessDate.business_date ? this.$moment(this.getBusinessDate.business_date).format('DD-MMM-YYYY') : null
     },
     /*inputs: function(){
       //var cont=0;
@@ -1026,8 +1062,29 @@ export default {
             });
 
     },
-    setBp(){
-      this.bps.data.forEach(x => {
+
+
+    /** Asigna el BP
+     * @param id
+     * @param name
+     * @param sharp_id
+     * @param society_id
+     * @param site
+     * @param society
+     */
+    setBp({id, name, sharp_id, society_id, site, society }){
+      this.bp = {
+        id: id,
+        text: name,
+        sharp_id: sharp_id,
+        society_id: society_id,
+        city: site.city.name,
+        society: society.name
+      }
+
+      this.bpInfo()
+
+      /*this.bps.data.forEach(x => {
         if(x.name === this.bpName){
           this.bp = {
             id: x.id,
@@ -1037,11 +1094,11 @@ export default {
             society: x.society.name,
             society_id:x.society_id} 
         }
-      })
-      this.bpInfo()
+      })*/
+      // this.bpInfo()
     },
 
-    bpInfo(){
+    async bpInfo(){
       var data = [];
       this.colaboradores = [null];
       this.approverSel = [];
@@ -1052,8 +1109,18 @@ export default {
       data[1] = this.bp.society_id;
       data[2] = this.bp.id;
 
-      this.actGetWorkers(data).then(() =>{
-        this.workers.approvers.forEach(x => this.approversName.push(x.name))
+      await this.actGetWorkers(data).then(() =>{
+       /* this.workers.approvers.forEach(approver => this.approversName.push({
+              id: approver.id,
+              name: approver.name,
+              sharp_id:	approver.sharp_id,
+              society_id:	approver.society_id,
+              site_id:	approver.site_id,
+              cc:	approver.cc,
+              site: approver.site,
+              society: approver.society,
+              name_to_search: `Nombre: ${approver.name} CC: ${approver.cc} SharpId: ${approver.sharp_id}`
+        }))*/
       });
 
       this.society = {

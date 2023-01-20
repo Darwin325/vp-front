@@ -396,13 +396,15 @@ export default {
     return await AxiosPermisos.get(url, true)
   },
 
-  GetBP: async (data) => {
-    let DP = ''
+  GetBP: async (data = {}) => {
+    /*let DP = ''
     if (data) {
       DP = '&origin=dp'
-    }
-    let filter = '?param=core_role_id&key=2'
-    return await AxiosPermisos.get(uri.getBPUri + filter + DP, true);
+    }*/
+    let url = uri.getBPUri
+    if (Object.keys(data).length > 0) { url = url.concat(map_query(data)) }
+    // let filter = '?param=core_role_id&key=2'
+    return await AxiosPermisos.get(url, true);
   },
 
   GetRequest: async (data) => {
