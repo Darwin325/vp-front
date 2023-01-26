@@ -706,10 +706,10 @@ export default {
         }
       });
 
-
-
-
     await this.actGetBusinessDate({ date: this.get_today, ticket_type: this.ticket })
+
+    await this.actGetWorkers({ 0: 0, 1: 0, 2: 0 })
+
 
     /*}).catch((response) => {
       this.error.flag = true;
@@ -1099,29 +1099,16 @@ export default {
     },
 
     async bpInfo(){
-      var data = [];
+      // var data = [];
       this.colaboradores = [null];
       this.approverSel = [];
       this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
         this.societyHour = this.societiesHours.message;
       });
-      data[0] = this.user.labor_union_admin_id;
-      data[1] = this.bp.society_id;
-      data[2] = this.bp.id;
+      // data[0] = this.user.labor_union_admin_id;
+      // data[1] = this.bp.society_id;
+      // data[2] = this.bp.id;
 
-      await this.actGetWorkers(data).then(() =>{
-       /* this.workers.approvers.forEach(approver => this.approversName.push({
-              id: approver.id,
-              name: approver.name,
-              sharp_id:	approver.sharp_id,
-              society_id:	approver.society_id,
-              site_id:	approver.site_id,
-              cc:	approver.cc,
-              site: approver.site,
-              society: approver.society,
-              name_to_search: `Nombre: ${approver.name} CC: ${approver.cc} SharpId: ${approver.sharp_id}`
-        }))*/
-      });
 
       this.society = {
         name:this.bp.society,
