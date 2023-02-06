@@ -1,5 +1,6 @@
 import ApiPermisos from './../../services/apiPermisos'
 
+import { mapper } from './../../common/maps/map'
 
 export default {
   namespaced: true,
@@ -34,10 +35,16 @@ export default {
     holidays: [],
     allSites: [],
     historial: [],
+    businessDate: [],
   },
-  getters: {     
+  getters: {
+      getBusinessDate: state => state.businessDate
   },
   mutations: {
+    setBusinessDate(state, businessDate){
+        state.businessDate = businessDate
+    },
+
     setBPs: (state, BPs) => {
       state.bps = BPs;
     },
@@ -51,7 +58,29 @@ export default {
       state.requestsFree = requestsFree;
     },
     setWorkers: (state, workers) => {
-      state.workers = workers;
+        const employee = mapper(workers.data, 'city', 'id', 'cc', 'name', 'sharp_id', 'search')
+       /* workers.data.map(function (employee) {
+            return {
+                city: employee.city,
+                id: employee.id,
+                cc: employee.cc,
+                name: employee.name,
+                sharp_id: employee.sharp_id,
+                name_to_search: `Nombre: ${employee.name}  CC: ${employee.cc} SharpId: ${employee.sharp_id}`
+            }
+        })*/
+        const approvers = mapper(workers.approvers,
+            'id',
+            'name',
+            'sharp_id',
+            'society_id',
+            'site_id',
+            'cc',
+            'site',
+            'society',
+            'search')
+        state.workers.data = employee
+        state.workers.approvers = approvers
     },
     setLoading: (state, loading) => {
       state.loading = loading;
@@ -116,6 +145,16 @@ export default {
     },
   },
   actions: {
+
+    actGetBusinessDate: async ({ commit }, { date, ticket_type } ) => {
+        try {
+            let data = await ApiPermisos.GetBusinessDate({ date, ticket_type })
+            commit('setBusinessDate', data.data)
+        } catch (e) {
+            console.log('Hay un error al intentar consultar')
+        }
+    },
+
     /*
      *
      * REQUEST 

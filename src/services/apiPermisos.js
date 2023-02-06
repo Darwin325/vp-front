@@ -97,6 +97,8 @@ const uri = {
   proceDashboardControllerUri: '/proceDashboardController',
   proceHolidaysUri: '/holidaysVerify',
 
+  getBusinessDateUri: '/customizes/business-days/:date/:ticket_type',
+
   // Virtual Partner V 2.0
   getTipshiftReport: '/propinas/collaborator/index',
   getTipshiftReportBodega: '/propinas/supervisor/index',
@@ -388,13 +390,21 @@ export default {
     return await AxiosPermisos.post(uri.saveRequestUri, true, data);
   },
 
-  GetBP: async (data) => {
-    let DP = ''
+  GetBusinessDate: async ({ date, ticket_type }) => {
+    const params = ticket_type == '' ? `${date}` : `${date}/${ticket_type}`
+    let url = uri.getBusinessDateUri.replace(/:date\/:ticket_type/, params)
+    return await AxiosPermisos.get(url, true)
+  },
+
+  GetBP: async (data = {}) => {
+    /*let DP = ''
     if (data) {
       DP = '&origin=dp'
-    }
-    let filter = '?param=core_role_id&key=2'
-    return await AxiosPermisos.get(uri.getBPUri + filter + DP, true);
+    }*/
+    let url = uri.getBPUri
+    if (Object.keys(data).length > 0) { url = url.concat(map_query(data)) }
+    // let filter = '?param=core_role_id&key=2'
+    return await AxiosPermisos.get(url, true);
   },
 
   GetRequest: async (data) => {

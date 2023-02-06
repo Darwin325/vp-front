@@ -1,6 +1,6 @@
 import {
     getSetting,
-    getCustomize
+    getCustomize, getCustomizeValues
 } from '../../../services/settings/service'
 
 const state = () => ({
@@ -10,7 +10,9 @@ const state = () => ({
         national: null,
         international: null,
         many_key: false
-    }
+    },
+    authorizationsTime: '',
+    processing: false
 })
 
 const mutations = {
@@ -27,6 +29,12 @@ const mutations = {
             international,
             many_key
         }
+    },
+    SET_AUTHORIZATIONS_TIME ( state, value ) {
+        state.authorizationsTime = value
+    },
+    SET_PROCESSING (state, value = true) {
+        state.processing = value
     }
 }
 const actions = {
@@ -57,10 +65,20 @@ const actions = {
                 international: international_tickets_days
             })
         }
+    },
+
+    async getAuthorizationsTime({ commit }, { value }) {
+        commit('SET_PROCESSING')
+        const { data } = await getCustomizeValues({ value }).finally(() => {
+            commit('SET_PROCESSING', false)
+        })
+        commit('SET_AUTHORIZATIONS_TIME', data)
     }
 }
 const getters = {
-    getterSetting: (state) => { return state.setting }
+    getterSetting: (state) => { return state.setting },
+    getterAuthorizationsTime: state => state.authorizationsTime,
+    getterProcessing: state => state.processing
 }
 
 export default {

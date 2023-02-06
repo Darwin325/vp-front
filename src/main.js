@@ -73,7 +73,7 @@ Vue.component('loaderVersion2', LoaderV2)
 Vue.component('loaderDotsV2', LoaderDotsV2)
 
 // Mixis if using global
-import functions from "@/plugins/mixins/functions"
+import functions from '@/plugins/mixins/functions'
 Vue.mixin(functions)
 
 new Vue({

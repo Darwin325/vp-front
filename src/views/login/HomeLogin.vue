@@ -105,10 +105,11 @@ created () {
     -webkit-transition: all 1s ease-in-out;
     -o-transition: all 1s ease-in-out;
     transition: all 1s ease-in-out;
+   
   }
 
   .homelogin img {
-    position: absolute;
+    position: fixed;
     top: 0;
     width: 100%;
     height: auto;
@@ -129,6 +130,34 @@ created () {
   img.visible {
     opacity: 0;
     filter: alpha(opacity=0);
+  }
+}
+@media only screen and (max-width: 767px){
+  .homelogin {  
+    background: linear-gradient(45deg,rgb(255, 50, 112) 0%,rgb(46, 192, 202) 30%, rgb(255, 214, 48)60%,  rgb(249, 100, 25) 90%); 
+    width: 100%;
+    height: auto;
+    -moz-transition: none;
+    -webkit-transition: none;
+    -o-transition: none;
+    transition:none;
+
+    
+  }
+  .homelogin img {
+    position: absolute;
+    visibility:hidden ;
+    
+  }
+  .homelogin  img.visible {
+    visibility: hidden !important;
+    opacity: 1;
+    filter: alpha(opacity=100);
+  }
+  .homelogin  img.novisible {
+    visibility: hidden;
+    opacity: 1;
+    filter: alpha(opacity=100);
   }
 }
 </style>

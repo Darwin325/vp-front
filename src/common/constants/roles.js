@@ -1,5 +1,14 @@
 const APROBADOR = 'aprobador'
 const SOLICITANTE_SINDICAL = 'solicitante-sindical'
+/**
+ * Permisos sindicales
+ */
+const PS = Object.assign({
+    SOLICITANTE_SINDICAL: 'solicitante-sindical',
+    BP: 'business-partner',
+    APROBADOR: 'aprobador',
+    RELACIONES_LABORALES: 'relaciones-laborales',
+})
 
 /*
 * Roles de HT 
@@ -25,6 +34,7 @@ const HEALTH_TRACKER = Object.assign({
 
 export {
     HEALTH_TRACKER,
+    PS,
     APROBADOR,
     SOLICITANTE_SINDICAL
 }

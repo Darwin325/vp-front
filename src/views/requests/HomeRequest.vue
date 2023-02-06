@@ -94,10 +94,19 @@
                                 <v-select
                                     @input="setBp"
                                     :options="bpsNames"
-                                    v-model="bpName"
+                                    label="name_to_search"
                                     class="style-filter"
                                     required
-                                />
+                                    placeholder="Bucar por: Sharp Id, Cédula o Nombre"
+                                >
+                                  <template #option="{ name, sharp_id, cc }">
+                                    <h3 style="margin: 0">{{ name }}</h3>
+                                    <em>Sharp Id: {{ sharp_id }} - CC: {{ cc }}</em>
+                                  </template>
+                                  <template #no-options>
+                                    Lo sentimos, no hay opciones.
+                                  </template>
+                                </v-select>
                                 <!-- <select
                                   v-model="bp"
                                   required
@@ -180,12 +189,13 @@
                             <div class="row pt-2 pb-2 ml-1 mr-1" v-if="getterSetting.load === false">
 
                               <toaster-informative
-                                  :type="'warning'"
-                                  :hide-circle-to-icon="true"
+                                  type="warning"
+                                  hide-circle-to-icon
                                   :message="message_of_toaster"
                                   :show="error_solicited_sindical"
                               />
                               <toaster-informative
+                                  hide-circle-to-icon
                                   :message="message_of_toaster"
                                   :show="error_solicited_sindical === false"
                               />
@@ -402,11 +412,20 @@
                                   <!--span v-if="colaboradores[i] && colaboradores[i] != null"   -->
                                   <v-select
                                       class="style-filter"
-                                      label="name"
+                                      label="name_to_search"
                                       :options="workers.data"
                                       v-model="colaboradores[i]"
                                       @input="validateElement"
-                                  />
+                                      placeholder="Bucar por: Sharp Id, Cedula ó Nombre"
+                                  >
+                                    <template #option="{ name, sharp_id, cc }">
+                                      <h2 style="margin: 0">{{ name }}</h2>
+                                      <em>Sharp Id: {{ sharp_id }} - CC: {{ cc }}</em>
+                                    </template>
+                                    <template #no-options>
+                                      Lo sentimos, no hay opciones.
+                                    </template>
+                                  </v-select>
                                   <!--/span-->
                                 </div>
                                 <div class="col-2 pl-0 mt-2 pr-0 center d-flex justify-content-center">
@@ -416,18 +435,27 @@
                                 </div>
                                 <div class="col-2 pl-0 mt-2 pr-0 center d-flex justify-content-center">
                                   <p class="p2" v-if="colaboradores[i] && colaboradores[i] != null">
-                                    {{colaboradores[i].city.name}}
+                                    {{ colaboradores[i].city }}
                                   </p>
                                 </div>
                                 <div class="col-4 pl-0 mt-2 pr-0 center">
                                     <span class="col-12" v-if="colaboradores[i] && colaboradores[i] != null">
                                       <v-select
                                           :options="workers.approvers"
-                                          label="name"
+                                          label="name_to_search"
                                           v-model="approverSel[i]"
                                           class="style-filter"
                                           required
-                                      />
+                                          placeholder="Bucar por: Sharp Id, Cedula ó Nombre"
+                                      >
+                                      <template #option="{ name, sharp_id, cc }">
+                                        <h2 style="margin: 0">{{ name }}</h2>
+                                        <em>Sharp Id: {{ sharp_id }} - CC: {{ cc }}</em>
+                                      </template>
+                                      <template #no-options>
+                                        Lo sentimos, no hay opciones.
+                                      </template>
+                                      </v-select>
                                       <!-- <span v-if="colaboradores[i] && colaboradores[i] != null">
                                         <v-select
                                         @input="setApprovers(i)"
@@ -556,6 +584,7 @@
       </div>
     </div>
   </div>
+
   <!-- #page-request -->
 </template>
 
@@ -569,7 +598,6 @@ import {
   NATIONAL,
   INTERNATIONAL
 } from '../../common/constants/ticket-types'
-
 
 export default {
   name: "HomeRequest",
@@ -655,7 +683,17 @@ export default {
           }); */
 
           this.actGetBP().then(() =>{
-            this.bps.data.forEach(x => this.bpsNames.push(x.name))
+             this.bps.data.forEach(bp => this.bpsNames.push({
+              id: bp.id,
+              name: bp.name,
+              sharp_id:	bp.sharp_id,
+              society_id:	bp.society_id,
+              site_id:	bp.site_id,
+              cc:	bp.cc,
+              site: bp.site,
+              society: bp.society,
+              name_to_search: `Nombre: ${bp.name} CC: ${bp.cc} SharpId: ${bp.sharp_id}`
+            }))
           });
           this.actGetSocieties();
           this.actGetCities();
@@ -667,6 +705,11 @@ export default {
           this.$refs['my-modal-availability'].show();
         }
       });
+
+    await this.actGetBusinessDate({ date: this.get_today, ticket_type: this.ticket })
+
+    await this.actGetWorkers({ 0: 0, 1: 0, 2: 0 })
+
 
     /*}).catch((response) => {
       this.error.flag = true;
@@ -732,30 +775,36 @@ export default {
     list_of_message_to_toaster () {
       return {
         No: {
-          message: 'Recuerda que las solicitudes sin tiquetes deben ser solicitadas con ' + this.getterSetting.value +' días de ' +
-              'anterioridad del permiso sindical, de no ser así no ' +
-              'podrás solicitar el permiso sindical.',
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.formatBusinessDate || '') +
+              '. Recuerda que las solicitudes sin tiquetes deben ser solicitadas mínimo con ' + this.getterSetting.value +' días hábiles de ' +
+              'anterioridad a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
           message_warning: 'Estás solicitando un permiso sindical sin tiquetes con menos de '+ this.getterSetting.value +
-              ' días de anticipación, tu solicitud no podrá ser gestionada.'
+              ' días hábiles de anterioridad a la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.'
         },
         Nacional: {
-          message: 'Recuerda que las solicitudes con tiquetes Nacionales deben ser' +
-              ' solicitadas con '+ this.getterSetting.national + ' días de anterioridad del permiso sindical, de no ser' +
-              ' así no podrás solicitar el permiso sindical.',
-          message_warning: 'Estás solicitando un permiso sindical con tiquetes nacionales' +
-              ' con menos de '+ this.getterSetting.national +' días de anticipación, tu solicitud no podrá ser gestionada.'
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.formatBusinessDate|| '') +
+              '. Recuerda que las solicitudes con tiquetes nacionales deben ser solicitadas mínimo con ' +
+              this.getterSetting.national + ' días hábiles de anterioridad ' +
+              'a la fecha de inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
+          message_warning: `Estás solicitando un permiso sindical con tiquetes nacionales con menos de ${this.getterSetting.national} días hábiles de anterioridad de la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada`
         },
         Internacional: {
-          message: 'Recuerda que las solicitudes con tiquetes Internacionales deben ser solicitados con ' + this.getterSetting.international +
-              ' días de anterioridad y máximo 6 meses antes del permiso sindical, de no ser así no ' +
-              'podrás solicitar el permiso sindical.',
-          message_warning: 'Estás solicitando un permiso sindical con tiquetes Internacionales con menos de '+ this.getterSetting.international +' días ' +
-              'de anticipación, tu solicitud no podrá ser gestionada.'
+          message: 'Puedes solicitar permisos desde la fecha ' + (this.formatBusinessDate || '') +
+              '. Recuerda que las solicitudes ' +
+              'con tiquetes internacionales deben ser solicitadas mínimo con ' + this.getterSetting.international +
+              ' días hábiles de anterioridad a la fecha inicio del permiso sindical, de no ser así no podrás solicitar el permiso.',
+          message_warning: `Estás solicitando un permiso sindical con tiquetes internacionales con menos de ${this.getterSetting.international} días hábiles de anterioridad de la fecha de inicio del permiso sindical, tu solicitud no podrá ser gestionada.`
         },
         warning: {
           message: 'Tu sindicato ha consumido la totalidad de los tiquetes acordados, si tienes alguna duda contacta a relaciones laborales.'
         }
       }
+    },
+    /**
+     * Fomateando fecha
+     */
+    formatBusinessDate() {
+      return this.getBusinessDate.business_date ? this.$moment(this.getBusinessDate.business_date).format('DD-MMM-YYYY') : null
     },
     /*inputs: function(){
       //var cont=0;
@@ -774,6 +823,10 @@ export default {
      **/
     ...mapGetters('modSettings', [
         'getterSetting'
+    ]),
+
+    ...mapGetters('modRequest', [
+      'getBusinessDate'
     ])
   }, 
   watch: {
@@ -781,10 +834,14 @@ export default {
      * validar cuando la fecha cambie
      ***/
     fechaIni () {
-    //  await this.valid_exist_ticket()
-      this.valid_tickets()
+    //   this.valid_tickets()
       this.fechaFin = null
     },
+
+    getBusinessDate() {
+      this.valid_tickets()
+    },
+
     fechaFin () {
       // await this.valid_exist_ticket()
       // this.valid_tickets()
@@ -798,11 +855,13 @@ export default {
       } else {
         await this.getSettingOrCustomize(this.type)
       }
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
     },
-    type () {
+    async type () {
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
-    }
+    },
   },
   methods:{
     ...mapActions("modRequest", [
@@ -817,7 +876,8 @@ export default {
       "actGetStates",
       "actGetCountries",
       "actCheckHoliday",
-      "actGetAllSitesBP"
+      "actGetAllSitesBP",
+      "actGetBusinessDate"
     ]),
     ...mapActions('modSettings', [
         'getSettingOrCustomize'
@@ -832,23 +892,26 @@ export default {
       } else {
         this.validate_list_of_message_to_toaster(this.type)
       }
+      this.minDate = this.getBusinessDate.business_date
     },
     /****
      * Validacion de los  tiquetes nacionales e internaciones y sino aplica
      ***/
     valid_tickets () {
+      if (!this.fechaIni) return this.valid_exist_ticket()
+
       if (this.get_diff_date > -1) {
         if (this.ticket && this.getterSetting.many_key) {
-          if (this.type === NATIONAL && this.get_diff_date <= this.getterSetting.national) {
+          if (this.type === NATIONAL && !this.getBusinessDate.is_business_date) {
             this.error_solicited_sindical = true
             return this.valid_exist_ticket()
           }
-          if (this.type === INTERNATIONAL && this.get_diff_date <= this.getterSetting.international) {
+          if (this.type === INTERNATIONAL && !this.getBusinessDate.is_business_date) {
             this.error_solicited_sindical = true
             return this.valid_exist_ticket()
           }
         }
-        if (this.get_diff_date < this.getterSetting.value) {
+        if (!this.getBusinessDate.is_business_date) {
           this.error_solicited_sindical = true
           return this.valid_exist_ticket()
         }
@@ -982,8 +1045,9 @@ export default {
       }
     },
 
-    unDiaPermisoF(){
-      //alert(this.unDiaPermiso);
+    async unDiaPermisoF(){
+
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.fechaFin = (this.unDiaPermiso === true) ? this.fechaIni : this.fechaFin;
     },
 
@@ -998,8 +1062,29 @@ export default {
             });
 
     },
-    setBp(){
-      this.bps.data.forEach(x => {
+
+
+    /** Asigna el BP
+     * @param id
+     * @param name
+     * @param sharp_id
+     * @param society_id
+     * @param site
+     * @param society
+     */
+    setBp({id, name, sharp_id, society_id, site, society }){
+      this.bp = {
+        id: id,
+        text: name,
+        sharp_id: sharp_id,
+        society_id: society_id,
+        city: site.city.name,
+        society: society.name
+      }
+
+      this.bpInfo()
+
+      /*this.bps.data.forEach(x => {
         if(x.name === this.bpName){
           this.bp = {
             id: x.id,
@@ -1009,24 +1094,21 @@ export default {
             society: x.society.name,
             society_id:x.society_id} 
         }
-      })
-      this.bpInfo()
+      })*/
+      // this.bpInfo()
     },
 
-    bpInfo(){
-      var data = [];
+    async bpInfo(){
+      // var data = [];
       this.colaboradores = [null];
       this.approverSel = [];
       this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
         this.societyHour = this.societiesHours.message;
       });
-      data[0] = this.user.labor_union_admin_id;
-      data[1] = this.bp.society_id;
-      data[2] = this.bp.id;
+      // data[0] = this.user.labor_union_admin_id;
+      // data[1] = this.bp.society_id;
+      // data[2] = this.bp.id;
 
-      this.actGetWorkers(data).then(() =>{
-        this.workers.approvers.forEach(x => this.approversName.push(x.name))
-      });
 
       this.society = {
         name:this.bp.society,
