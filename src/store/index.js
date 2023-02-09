@@ -33,6 +33,7 @@ import modAuth from "./Modules/auth/index";
 import modScenarios from "./modPlatformSettings/modScenario/index";
 import modShiftReport from "./Modules/propinas/shift-report/index"
 import htGes from "./Modules/health-tracker/ges/index"
+import htGesV2 from "./Modules/health-tracker/ges/V2/index"
 import useLegalMutations from './Modules/legal/index'
 const { process } = useLegalMutations()
 
@@ -72,6 +73,7 @@ export default new Vuex.Store({
     modScenarios: modScenarios,
     modShiftReport,
     htGes,
+    htGesV2,
     process
   },
 });

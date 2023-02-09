@@ -104,59 +104,8 @@
             <OverlayButton clase="overlay-md"  style="opacity:0.6"></OverlayButton>
           </b-col>
           <b-col md="6">
-            <div class="box-area-ges">
-            <div v-if="!this.verarea" >
-              Selecciona un SVE en la lista de la izquierda
-              para ver sus áreas relacionadas                    
-            </div>
-            <div  v-else class="col-12">
-
-              <div class="row">
-                <div class="col-6">
-                  <div > <b-table :items="this.dataTableAdm.rows" :fields="this.dataTableAdm.fields" :busy="loadingarea" select-mode="single" 
-                            class="col-12 mt-2 table-views text-center">
-<template #table-busy>
-    <div class="text-center my-2 mb-3">
-    
-        <OverlayButton clase="overlay-md" :opacity="0.6"></OverlayButton>
-    
-    </div>
-</template>
-                  </b-table></div>
-                 
-                  <div v-if="!this.dataTableAdm.rows[0]  && !loadingarea"  >
-                    <p class="my-2 cta-small">
-                      Sin datos para mostrar.
-                    </p>
-                  </div>
-                  <div v-else class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                    <Pagination :data="SveDash_id.data.administrative" :limit="3" @pagination-change-page="VerAreaAdmGesPag"></Pagination>
-                </div>
-                </div>
-                <div class="col-6">
-                  <b-table :items="dataTableOper.rows" :fields="dataTableOper.fields" :busy="loadingarea" select-mode="single" 
-                            class="col-12 mt-2 table-views text-center">
-<template #table-busy>
-    <div class="text-center my-2 mb-3">
-    
-        <OverlayButton clase="overlay-md" opacity="0.6"></OverlayButton>
-    
-    </div>
-</template>
-                  </b-table>
-                  <div v-if="!this.dataTableOper.rows[0] && !loadingarea">
-                    <p class="my-2 cta-small">
-                      Sin datos para mostrar. 
-                    </p>
-                  </div>
-                  <div v-else class="col-12 cont-pagination my-5 d-flex justify-content-center">
-                    <Pagination :data="SveDash_id.data.operative" :limit="3" @pagination-change-page="VerAreaOperGesPag"></Pagination>
-                </div>
-                </div>
-              </div>
-            </div>
-            </div>
-            
+            <ht-details-area :show="!verarea"
+                             :sve-id="SVEtemp.id" />
           </b-col>
           <b-col cols="12">
             <div class="py-4">
@@ -369,6 +318,7 @@ export default {
         OverlayButton,
         OverlayGeneral,
         Multiselect,
+        htDetailsArea: () => import('@/components/healthTracker/Ges/V2/DetailsArea/HTDetailsArea.vue'),
         HeaderV2: () =>
             import ('@/components/common/header/HeaderV2.vue'),
         ProgressBar: () =>
@@ -422,7 +372,7 @@ export default {
             area_id: '',
             area_name: '',
             SVEtemp: {
-                id: '',
+                id: 0,
                 name: ''
             },
 
@@ -626,11 +576,11 @@ export default {
             };
             this.loadRows(data);
         },
-        VerAreaOperGes(data2) {
-            let data = this.data_users_string;
+        VerAreaOperGes() {
+            /*let data = this.data_users_string;
             let id = data2.id;
-            let page = data2.page;
-            this.actGetSveGesDash({ data, id, page }).then(() => {
+            let page = data2.page;*/
+            /*this.actGetSveGesDash({ data, id, page }).then(() => {
 
                 this.dataTableOper.rows = []
                 this.SveDash_id.data.operative.data.forEach((x) => {
@@ -643,15 +593,15 @@ export default {
                     });
                 });
 
-            })
+            })*/
 
 
         },
-        VerAreaAdmGes(data2) {
-            let data = this.data_users_string;
+        VerAreaAdmGes() {
+            /*let data = this.data_users_string;
             let id = data2.id;
-            let page = data2.page;
-            this.actGetSveGesDash({ data, id, page }).then(() => {
+            let page = data2.page;*/
+            /*this.actGetSveGesDash({ data, id, page }).then(() => {
                 this.dataTableAdm.fields = [{
                         key: "tipo",
                         label: "Administrativo",
@@ -674,10 +624,10 @@ export default {
                 });
 
 
-            })
+            })*/
 
         },
-        VerAreaGes({ id, name }, page = 1) {
+        VerAreaGes({ id, name }) {
             // let data2 ={
             //   ges_id:id,
             //   code_type_ges:'administrative'
@@ -690,8 +640,8 @@ export default {
 
             this.verarea = true;
             this.currentNameSve = name;
-            let data = this.data_users_string;
-            this.actGetSveGesDash({ data, id, page }).then(() => {
+            // let data = this.data_users_string;
+            /*this.actGetSveGesDash({ data, id, page }).then(() => {
                 this.dataTableAdm.fields = [{
                         key: "tipo",
                         label: "Administrativo",
@@ -735,7 +685,7 @@ export default {
                     });
                 });
 
-            })
+            })*/
 
         },
         async LoadInit(data) {
