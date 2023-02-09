@@ -38,17 +38,21 @@
           <!-- .cont-chart -->
         </div>
         <!-- .col -->
-        <div class="col-12 col-md-6">
-          <div class="cont-title d-flex align-items-center mb-4">
-            <span class="icon icon-check-calendar mr-3"></span>
-            <h3 class="mb-0">Disponibilidad de permisos</h3>
-          </div>
+        <div class="col-12 col-md-4">
+
           <!-- .cont-title -->
           <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-            <availability-permissions-chart
-              :chart-data="availabilityPermisionsChartdatacollection"
-              :options="availabilityPermisionChartOptions"
-            />
+            <div class="cont-title d-flex align-items-center mb-4">
+              <span class="icon icon-check-calendar mr-3"></span>
+              <h3 class="mb-0">Disponibilidad de permisos</h3>
+            </div>
+            <div class="dashboard-permissions">
+              <availability-permissions-chart
+                  :chart-data="availabilityPermisionsChartdatacollection"
+                  :options="availabilityPermisionChartOptions"
+              />
+            </div>
+
             <div class="cont-txt position-absolute text-center">
               <p class="title">Total permisos</p>
               <p class="number">{{this.available_licenses}}</p>
@@ -63,17 +67,20 @@
           <!-- .cont-doughnut-chart -->
         </div>
         <!-- .col -->
-        <div class="col-12 col-md-6 mt-4 mt-md-0">
-          <div class="cont-title d-flex align-items-center mb-4">
-            <span class="icon icon-airplane mr-3"></span>
-            <h3 class="mb-0">Disponibilidad de tiquetes</h3>
-          </div>
+        <div class="col-12 col-md-4 mt-4 mt-md-0">
           <!-- .cont-title -->
           <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-            <availability-permissions-chart
-              :chart-data="availabilityTicketsChartdatacollection"
-              :options="availabilityTicketsChartOptions"
-            />
+            <div class="cont-title d-flex align-items-center mb-4">
+              <span class="icon icon-airplane mr-3"></span>
+              <h3 class="mb-0">Disponibilidad de tiquetes</h3>
+            </div>
+            <div class="dashboard-permissions">
+              <availability-permissions-chart
+                  :chart-data="availabilityTicketsChartdatacollection"
+                  :options="availabilityTicketsChartOptions"
+              />
+            </div>
+
             <div class="cont-txt position-absolute text-center">
               <p class="title">Total de tiquetes</p>
               <p class="number">{{this.available_tickets}}</p>
@@ -120,9 +127,9 @@
         
         <div v-show="user.core_role_id != '1'" class="col-12 col-md-12 mt-5 mt-md-5">          
           <div class="cont-title d-flex align-items-center mb-0">
-            <h3>
+            <span>
               Selecciona el item del que quieres ver estadísticas
-            </h3>
+            </span>
           </div>
           <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
             <div class="row">
@@ -261,15 +268,25 @@ export default {
         maintainAspectRatio: false,
         cutoutPercentage: 80,
         legend: {
-          display: false,
-        },
+        //   display: false,
+          position:  'bottom',
+          labels: {
+            usePointStyle: true,
+            boxWidth: 12
+          }
+         },
       },
       availabilityTicketsChartOptions: {
         responsive: true,
         maintainAspectRatio: false,
         cutoutPercentage: 80,
         legend: {
-          display: false,
+        //   display: false,
+          position:  'bottom',
+          labels: {
+            usePointStyle: true,
+            boxWidth: 12
+          }
         },
       },
 
@@ -511,7 +528,7 @@ export default {
       this.availabilityPermisionsChartdatacollection = {
         datasets: [
           {
-            backgroundColor: ["#4F656E", "#8196AA"],
+            backgroundColor: ["#459BFF", "#1719DA"],
             data: [
               numPermisos, 
               this.dashboard.data[year].available_licenses - numPermisos
@@ -541,7 +558,7 @@ export default {
       this.availabilityTicketsChartdatacollection = {
         datasets: [
           {
-            backgroundColor: ["#4F656E", "#8196AA"],
+            backgroundColor: ["#459BFF", "#1719DA"],
             data: [
               numTickets, 
               this.dashboard.data[year].available_tickets - numTickets
@@ -668,16 +685,18 @@ export default {
 
 <style lang="scss">
 #page-dashboard {
+
   .cont-title {
+    margin-top: 5px;
     h3 {
       color: #1c3a4e;
       font-size: 12px;
       line-height: 18px;
-      line-height: 22px;
 
       @media (min-width: 768px) {
         font-size: 16px;
         line-height: 20px;
+        font-weight: 600;
       }
     }
 
@@ -690,7 +709,11 @@ export default {
       }
     }
   }
-
+.dashboard-permissions{
+  width: 300px;
+  margin: 0 auto;
+  position: relative;
+}
   .cont-chart {
     .chart-select {
       border: 0 none;
