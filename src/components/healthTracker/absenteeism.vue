@@ -1203,7 +1203,7 @@ export default {
           type:x.type_absence,
           emisor:x.transmitter,
           dx:x.diagnosis,
-          origin: 'Este dado aun no llega',
+          origin: 'Este dato aun no llega',
           view: `<span style="cursor: pointer;"><img class="centerImg1 mr-1" src="${require('@/assets/images/icons/eye-line.png')}" width="20px"/> </span>`,
           certificate: `<span class="d-inline-flex" style="background-color:${status.backgroundColor}; color:${status.color}"><img class="centerImg1 mr-1"  src="${require('@/assets/images/icons/' + status.icon)}" width="20px">${status.text}</span>`
         })
