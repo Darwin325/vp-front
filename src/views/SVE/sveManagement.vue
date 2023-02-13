@@ -534,6 +534,7 @@ export default {
                 data += "users[" + i + "][id_users]=" + this.data_users[i].user_id + "&";
                 data += "users[" + i + "][id_location]=" + this.data_users[i].site_id + "&";
             }
+            this.verarea = false
             this.data_users_string = data;
             this.LoadInit(data);
         },
@@ -737,7 +738,7 @@ export default {
 
                     {
                         key: "Nivel",
-                        label: "Nivel",
+                        label: "Nivel de riesgo",
                     },
                     {
                         key: "Alto",
