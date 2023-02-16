@@ -1065,10 +1065,22 @@ export default {
      **/
     mapHistoryAbs () {
       this.fieldsHistoryAbs = [
-        'Modificado por',
-        'Nombre trabajador',
-        'Tipo',
-        'Fecha y hora',
+        {
+          key:'employeeNameAndProfile',
+          label: 'Nombre/Perfil'
+        },
+        {
+          key:'type',
+          label: 'Tipo'
+        },
+        {
+          key:'characterization',
+          label: 'Caracterización'
+        },
+        {
+          key:'dataTime',
+          label: 'Fecha y Hora'
+        },
         {
           key:'details',
           label: ''
@@ -1077,11 +1089,11 @@ export default {
       this.itemsHistoryAbs = []
       this.historyAbs.data.forEach(x => {
         this.itemsHistoryAbs.push({
-          'Modificado por': x.modified_by,
-          'Tipo': (x.modification_type === 'new') ? 'Nuevo' : 'Edición',
-          'Nombre trabajador': x.employee_name,
-          'Fecha y hora': x.date,
-          details: x.ht_absenteeism_history
+           employeeNameAndProfile: `${x.employee_name}/${x.employee_profile}`,
+           type: (x.modification_type === 'new') ? 'Nuevo' : 'Edición',
+           characterization: 'Sin informacion',
+           dataTime: x.date,
+           details: x.ht_absenteeism_history
         })
       })
     },
