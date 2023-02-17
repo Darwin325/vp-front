@@ -3,37 +3,63 @@
     <div class="layout-content container-fluid">        
       <div class="row mt-3 mt-md-5">
         <div class="col-12 mb-3 mb-md-5">
-          <div class="cont-title d-flex align-items-center mb-4">
-            <span class="icon icon-wait-clock mr-3"></span>
-            <h3 class="mb-0">Uso de permisos y tiquetes en el tiempo</h3>
-          </div>
           <!-- .cont-title -->
-          <div class="shadow-1 cont-chart p-1 p-md-3">
-            <div class="w-100 d-flex justify-content-end">
-              <select 
-                v-model="yearSel"
-                class="chart-select"
-                @change="findDashboard">
-                  <option :value="this.year">Año {{this.year}}</option>
-                  <option :value="this.year-1">Año {{this.year-1}}</option>
-                  <option :value="this.year-2">Año {{this.year-2}}</option>
-              </select>
+          <div>
+            <div class="cont-title d-flex align-items-center mb-4">
+              <span class="icon icon-wait-clock mr-3"></span>
+              <h3 class="mb-0">Uso de permisos y tiquetes en el tiempo</h3>
             </div>
-            <div v-if="user.core_role_id != '1' && user.core_role_id != '6'" class="w-100 d-flex justify-content-end">
-              <select 
-                v-model="laborUnion"
-                class="chart-select"
-                @change="findDashboard">
-                  <option value="">--Filtrar Sindicato--</option>
-                  <option v-for="laborUnion in laborUnions.data" v-bind:key="laborUnion.id" v-bind:value="laborUnion.id">
-                    {{ laborUnion.name }}
-                  </option>
-              </select>
+            <div class="shadow-1 cont-chart">
+              <div>
+                <Filters/>
+              </div>
+              <div class="d-none">
+                <div class="w-100 d-flex justify-content-end">
+                  <select
+                      v-model="yearSel"
+                      class="chart-select"
+                      @change="findDashboard">
+                    <option :value="this.year">Año {{this.year}}</option>
+                    <option :value="this.year-1">Año {{this.year-1}}</option>
+                    <option :value="this.year-2">Año {{this.year-2}}</option>
+                  </select>
+                </div>
+                <div v-if="user.core_role_id != '1' && user.core_role_id != '6'" class="w-100 d-flex justify-content-end">
+                  <select
+                      v-model="laborUnion"
+                      class="chart-select"
+                      @change="findDashboard">
+                    <option value="">--Filtrar Sindicato--</option>
+                    <option v-for="laborUnion in laborUnions.data" v-bind:key="laborUnion.id" v-bind:value="laborUnion.id">
+                      {{ laborUnion.name }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row align-items-end">
+                <div class="col-md-6 border-column">
+                  <div class="title-chart-multi">
+                    Permisos aprobados
+                  </div>
+                  <bar-chart
+                      :chart-data="permissionsDataCollection"
+                      :options="permissionsChartOptions"
+                  >
+                  </bar-chart>
+                </div>
+                <div class="col-md-6">
+                  <div class="title-chart-multi">
+                    Tiquetes
+                  </div>
+                  <bar-chart
+                      :chart-data="ticketsLineChartdatacollection"
+                      :options="ticketLineChartOptions"
+                  >
+                  </bar-chart>
+                </div>
+              </div>
             </div>
-            <time-tickets-chart
-              :chart-data="ticketsLineChartdatacollection"
-              :options="ticketLineChartOptions"
-            />
           </div>
           <!-- .cont-chart -->
         </div>
@@ -201,6 +227,7 @@ import serverConfig from "./../../services/config";
 import TimeTicketsChart from "@/components/charts/TimeTicketsChart.js";
 import BarChart from "@/components/charts/BarChart.js";
 import AvailabilityPermissionsChart from "@/components/charts/AvailabilityPermissionsChart.js";
+import Filters from "@/components/Modules/PS/Dashboard/V2/Filters";
 
 export default {
   name: "DashboardPermisos",
@@ -208,6 +235,7 @@ export default {
     TimeTicketsChart,
     BarChart,
     AvailabilityPermissionsChart,
+    Filters,
   },
   data() {
     return {
@@ -227,10 +255,12 @@ export default {
       yearSel: "",
       yearSel2: "",
       halfLicenses: 0,
+      permissionsDataCollection: {},
       ticketsLineChartdatacollection: {},
       ticketLineChartOptions: {
         responsive: true,
         maintainAspectRatio: false,
+        type: 'horizontalBar',
         legend: {
           align: "center",
           labels: {
@@ -242,6 +272,37 @@ export default {
         scales: {
           xAxes: [
             {
+              stacked: true,
+              gridLines: {
+                display: false,
+              },
+            },
+          ],
+          yAxes: [
+            {
+              gridLines: {
+                display: false,
+              },
+            },
+          ],
+        },
+      },
+      permissionsChartOptions: {
+        responsive: true,
+        maintainAspectRatio: false,
+        type: 'horizontalBar',
+        legend: {
+          align: "center",
+          labels: {
+            boxWidth: 15,
+            fontSize: 15,
+            padding: 10,
+          },
+        },
+        scales: {
+          xAxes: [
+            {
+              stacked: true,
               gridLines: {
                 display: false,
               },
@@ -443,6 +504,22 @@ export default {
         ],
         datasets: [
           {
+            label: 'Nacionales',
+            backgroundColor: '#B039CE',
+            data: [20, 5, 10, 15, 10, 40, 39, 50, 0, 20, 2, 0],
+          },
+          {
+            label: 'Internacionales',
+            backgroundColor: '#29B0A0',
+            data: [30, 10, 12, 19, 10, 30, 39, 60, 0, 20, 4, 0]
+          },
+          {
+            label: 'Sin tiquetes ',
+            backgroundColor: '#382983',
+            data: [50, 15, 8, 29, 10, 10, 39, 80, 40, 20, 10, 0]
+          },
+
+          /*{
             label: "Tiquetes",
             backgroundColor: "#4F656E",
             borderColor: "#4F656E",
@@ -460,7 +537,7 @@ export default {
               this.dashboard.data[year].monthly_report[9].October.Tickets,
               this.dashboard.data[year].monthly_report[10].November.Tickets,
               this.dashboard.data[year].monthly_report[11].December.Tickets,
-              /*this.getRandomInt(),
+              /!*this.getRandomInt(),
               this.getRandomInt(),
               this.getRandomInt(),
               this.getRandomInt(),
@@ -469,7 +546,7 @@ export default {
               this.getRandomInt(),
               this.getRandomInt(),
               this.getRandomInt(),
-              this.getRandomInt(),*/              
+              this.getRandomInt(),*!/
             ],
           },
           {
@@ -498,9 +575,96 @@ export default {
               this.getRandomInt(),
               this.getRandomInt(),
               this.getRandomInt(),
-              this.getRandomInt(),*/
+              this.getRandomInt(),
             ],
+          },*/
+        ],
+      };
+      this.permissionsDataCollection = {
+        labels: [
+          "Enero",
+          "Febrero",
+          "Marzo",
+          "Abril",
+          "Mayo",
+          "Junio",
+          "Julio",
+          "Agosto",
+          "Septiembre",
+          "Octubre",
+          "Noviembre",
+          "Diciembre",
+        ],
+        datasets: [
+          {
+            label: 'Automáticos',
+            backgroundColor: '#459BFF',
+            data: [15, 5, 10, 19, 10, 40, 39, 80, 40, 20, 12, 5],
           },
+          {
+            label: 'Por aprobador',
+            backgroundColor: '#1719DA',
+            data: [30, 15, 5, 9, 10, 20, 19, 50, 20, 10, 10, 0]
+          },
+          /*{
+            label: "Tiquetes",
+            backgroundColor: "#4F656E",
+            borderColor: "#4F656E",
+            fill: true,
+            data: [
+              this.dashboard.data[year].monthly_report[0].January.Tickets,
+              this.dashboard.data[year].monthly_report[1].February.Tickets,
+              this.dashboard.data[year].monthly_report[2].March.Tickets,
+              this.dashboard.data[year].monthly_report[3].April.Tickets,
+              this.dashboard.data[year].monthly_report[4].May.Tickets,
+              this.dashboard.data[year].monthly_report[5].June.Tickets,
+              this.dashboard.data[year].monthly_report[6].July.Tickets,
+              this.dashboard.data[year].monthly_report[7].August.Tickets,
+              this.dashboard.data[year].monthly_report[8].September.Tickets,
+              this.dashboard.data[year].monthly_report[9].October.Tickets,
+              this.dashboard.data[year].monthly_report[10].November.Tickets,
+              this.dashboard.data[year].monthly_report[11].December.Tickets,
+              /!*this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),*!/
+            ],
+          },*/
+          /*{
+            label: "Permisos",
+            backgroundColor: "#8196AA",
+            borderColor: "#8196AA",
+            data: [
+              this.dashboard.data[year].monthly_report[0].January.Licenses,
+              this.dashboard.data[year].monthly_report[1].February.Licenses,
+              this.dashboard.data[year].monthly_report[2].March.Licenses,
+              this.dashboard.data[year].monthly_report[3].April.Licenses,
+              this.dashboard.data[year].monthly_report[4].May.Licenses,
+              this.dashboard.data[year].monthly_report[5].June.Licenses,
+              this.dashboard.data[year].monthly_report[6].July.Licenses,
+              this.dashboard.data[year].monthly_report[7].August.Licenses,
+              this.dashboard.data[year].monthly_report[8].September.Licenses,
+              this.dashboard.data[year].monthly_report[9].October.Licenses,
+              this.dashboard.data[year].monthly_report[10].November.Licenses,
+              this.dashboard.data[year].monthly_report[11].December.Licenses,
+              /!*this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),
+              this.getRandomInt(),*!/
+            ],
+          },*/
         ],
       };
     },
@@ -714,7 +878,18 @@ export default {
   margin: 0 auto;
   position: relative;
 }
+  .title-chart-multi{
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .border-column{
+    border-bottomt: 1px solid #e9e9e9;
+    @media (min-width: 768px) {
+      border-right: 1px solid #e9e9e9;
+    }
+  }
   .cont-chart {
+    padding: 20px 20px 30px 20px;
     .chart-select {
       border: 0 none;
       color: #303030;

@@ -67,9 +67,11 @@ export default {
 
 <style scoped>
 .main-filters{
-  box-shadow: 0px 0px 4px 2px rgb(0 0 0 / 15%);
-  border-radius: 5px;
+/*  box-shadow: 0px 0px 4px 2px rgb(0 0 0 / 15%);
+  border-radius: 5px;*/
   padding: 25px;
+  border-bottom: 1px solid #e9e9e9;
+  margin-bottom: 30px;
 }
 .title-primary{
   font-size: 24px;
