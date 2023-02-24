@@ -41,7 +41,7 @@
                                     <b-form-group cols="6" class="baseline_box">
                                         <label>Sexo</label>
                                         <b-form-input type="text" 
-                                            :value="propUser.gender" 
+                                            :value="validIsNull(propUser.gender)"
                                             class="form-control" 
                                             disabled 
                                             readonly />
@@ -63,7 +63,7 @@
                                     <b-form-group cols="6" class="baseline_box">
                                         <label>Edad</label>
                                         <b-form-input type="text" 
-                                            :value="propUser.age"
+                                            :value="validIsNull(propUser.age)"
                                             class="form-control" 
                                             disabled 
                                             readonly />
@@ -85,7 +85,7 @@
                                     <b-form-group cols="6" class="baseline_box">
                                         <label>Teléfono</label>
                                         <b-form-input type="text" 
-                                            :value="propUser.phone"
+                                            :value="validIsNull(propUser.phone)"
                                             class="form-control" 
                                             disabled 
                                             readonly />
@@ -133,7 +133,12 @@ export default {
     },
     data: () => ({
         serverPath: serverConfig.permisosURL,
-    })
+    }),
+   methods: {
+      validIsNull(value) {
+        return value ?? 'N/A'
+      }
+   }
 }
 </script>
 
