@@ -35,6 +35,8 @@ import modShiftReport from "./Modules/propinas/shift-report/index"
 import htGes from "./Modules/health-tracker/ges/index"
 import htGesV2 from "./Modules/health-tracker/ges/V2/index"
 import useLegalMutations from './Modules/legal/index'
+import modulePermisosSindicales from './Modules/permisos-sindicales/v2/statistics/labors-unios'
+
 const { process } = useLegalMutations()
 
 Vue.use(Vuex);
@@ -74,6 +76,7 @@ export default new Vuex.Store({
     modShiftReport,
     htGes,
     htGesV2,
-    process
+    process,
+    modulePermisosSindicales,
   },
 });

@@ -36,32 +36,56 @@
                   </select>
                 </div>
               </div>
-
-              <div class="row align-items-end">
-                <div class="col-md-6 border-column">
-                  <div class="title-chart-multi">
-                    Permisos aprobados
-                  </div>
-                  <bar-chart
-                      :chart-data="permissionsDataCollection"
-                      :options="permissionsChartOptions"
-                  >
-                  </bar-chart>
-                </div>
-                <div class="col-md-6">
-                  <div class="title-chart-multi">
-                    Tiquetes
-                  </div>
-                  <bar-chart
-                      :chart-data="ticketsLineChartdatacollection"
-                      :options="ticketLineChartOptions"
-                  >
-                  </bar-chart>
-                </div>
-              </div>
             </div>
           </div>
           <!-- .cont-chart -->
+        </div>
+        <div class="col-12 mb-3 mb-md-5">
+          <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative info-user">
+            <div class="">
+              <img class="logo-user"
+              src='../../assets/images/icons/icon-user.svg'
+              style="margin:auto;"  alt="logo" />
+            </div>
+            <div class="text-left">
+              <p>Andres Moya</p>
+              <p>Cc. 12345678</p>
+              <p>SharpID 123456</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 mb-3 mb-md-5">
+          <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative">
+            <div class="row align-items-end">
+              <h3>Andrés Moya pertenece a 3 sindicatos</h3>
+              <b-card class="col-12">
+                <b-tabs>
+                  <b-tab title="Tab 1" active><b-card-text>Tab contents 1</b-card-text></b-tab>
+                  <b-tab title="Tab 2"><b-card-text>Tab contents 2</b-card-text></b-tab>
+                </b-tabs>
+              </b-card>
+              <div class="col-md-6 border-column">
+                <div class="title-chart-multi">
+                  Permisos aprobados
+                </div>
+                <bar-chart
+                    :chart-data="permissionsDataCollection"
+                    :options="permissionsChartOptions"
+                >
+                </bar-chart>
+              </div>
+              <div class="col-md-6">
+                <div class="title-chart-multi">
+                  Tiquetes
+                </div>
+                <bar-chart
+                    :chart-data="ticketsLineChartdatacollection"
+                    :options="ticketLineChartOptions"
+                >
+                </bar-chart>
+              </div>
+            </div>
+          </div>
         </div>
         <!-- .col -->
         <div class="col-12 col-md-4">
@@ -873,17 +897,17 @@ export default {
       }
     }
   }
-.dashboard-permissions{
-  width: 300px;
-  margin: 0 auto;
-  position: relative;
-}
+  .dashboard-permissions{
+    width: 300px;
+    margin: 0 auto;
+    position: relative;
+  }
   .title-chart-multi{
     font-size: 19px;
     font-weight: 600;
   }
   .border-column{
-    border-bottomt: 1px solid #e9e9e9;
+    border-bottom: 1px solid #e9e9e9;
     @media (min-width: 768px) {
       border-right: 1px solid #e9e9e9;
     }
@@ -949,6 +973,18 @@ export default {
         font-size: 16px;
         line-height: 18px;
       }
+    }
+  }
+  .info-user {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    p {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 22px;
+      margin-bottom: 6px;
     }
   }
 }

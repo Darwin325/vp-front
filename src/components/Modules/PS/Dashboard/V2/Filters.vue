@@ -38,6 +38,9 @@
 </template>
 
 <script>
+
+import { mapActions } from "vuex"
+
 export default {
   name: "Filters",
   data(){
@@ -48,21 +51,48 @@ export default {
         { value: "", text: "sindicato 1" },
         { value: "sindicato 2", text: "sindicato 2" },
       ],
-        selected_A: null,
-        options_A: [
-          { value: null, text: "Selecciona Año", disabled: true },
-          { value: "", text: "2021" },
-          { value: "2022", text: "2022" },
-        ],
-        selected_T: null,
-        options_T: [
-          { value: null, text: "Selecciona", disabled: true },
-          { value: "", text: "Tiquete 1" },
-          { value: "Tiquete 2", text: "Tiquete 2" },
-        ],
+      selected_A: null,
+      options_A: [
+        { value: null, text: "Selecciona Año", disabled: true },
+        { value: "", text: "2021" },
+        { value: "2022", text: "2022" },
+      ],
+      selected_T: null,
+      options_T: [
+        { value: null, text: "Selecciona", disabled: true },
+        { value: "", text: "Tiquete 1" },
+        { value: "Tiquete 2", text: "Tiquete 2" },
+      ],
     }
-  }
+  },
+  methods: {
+    ...mapActions('modulePermisosSindicales', [
+      'getTest'
+
+    ])
+    // async loadSyndicates() {
+    //   try {
+    //     this.loading = true;
+    //     let response = await AxiosPermisos.get(
+    //       `/permisos-sindicales/statistics/unions`,
+    //       true,'v2'
+    //     );
+    //     if (response.result.length === 0) {
+    //       alert("No podemos traer los nombres de los sindicatos");
+    //       return;
+    //     }
+    //     // var change_data = [];
+    //     Object.keys(response.result).map((key) => {this.options_Syndicate.push({"value" : response.result[key].id, "text" : response.result[key].name}) });
+    //   } catch (error) {
+    //     alert("Hay un error, no se pudo consultar los permisos");
+    //   }
+    // },
+  },
+  created: function(){
+    this.getTest()
+  } 
 }
+
 </script>
 
 <style scoped>
