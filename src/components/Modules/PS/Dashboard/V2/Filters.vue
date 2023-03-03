@@ -9,7 +9,15 @@
             Sindicato
           </div>
             <div class="baseline_box mb-2" tabindex="0">
-              <b-form-select id="SelectSyndicate" class="ml-1 mt-2 mb-1 SelectCategoria" v-model="selected_Syndicate" :options="options_Syndicate" />
+              <b-form-select
+                  id="SelectSyndicate"
+                  class="ml-1 mt-2 mb-1 SelectCategoria"
+                  value-field="id"
+                  text-field="name"
+                  @change="testHelloWord"
+                  :disabled="processingLaborUnions"
+                  v-model="selected_Syndicate"
+                  :options="getLaborUnions" />
             </div>
         </div>
         <div class="col-md-3">
@@ -25,7 +33,14 @@
             Permisos con tiquetes
           </div>
             <div class="baseline_box mb-2" tabindex="0">
-              <b-form-select id="SelectSyndicate" class="ml-1 mt-2 mb-1 SelectCategoria" v-model="selected_T" :options="options_T" />
+              <b-form-select
+                  id="SelectSyndicate"
+                  class="ml-1 mt-2 mb-1 SelectCategoria"
+                  @change="testUser"
+                  text-field="name"
+                  :disabled="processing"
+                  v-model="selected_T"
+                  :options="getEmployees" />
             </div>
         </div>
         <div class="col-md-3">
@@ -38,38 +53,71 @@
 </template>
 
 <script>
-
-import { mapActions } from "vuex"
+import {
+    mapActions,
+    mapGetters
+} from "vuex"
 
 export default {
   name: "Filters",
-  data(){
-      return{
-      selected_Syndicate: null,
-          options_Syndicate: [
-        { value: null, text: "Selecciona sindicato", disabled: true },
-        { value: "", text: "sindicato 1" },
-        { value: "sindicato 2", text: "sindicato 2" },
-      ],
-      selected_A: null,
-      options_A: [
-        { value: null, text: "Selecciona Año", disabled: true },
-        { value: "", text: "2021" },
-        { value: "2022", text: "2022" },
-      ],
-      selected_T: null,
-      options_T: [
-        { value: null, text: "Selecciona", disabled: true },
-        { value: "", text: "Tiquete 1" },
-        { value: "Tiquete 2", text: "Tiquete 2" },
-      ],
-    }
+  data: () => ({
+    selected_Syndicate: null,
+    options_Syndicate: [
+      { value: null, text: "Selecciona sindicato", disabled: true },
+      { value: "", text: "sindicato 1" },
+      { value: "sindicato 2", text: "sindicato 2" },
+    ],
+    selected_A: null,
+    options_A: [
+      { value: null, text: "Selecciona Año", disabled: true },
+      { value: "", text: "2021" },
+      { value: "2022", text: "2022" },
+    ],
+    selected_T: {},
+    options_T: [
+      { value: null, text: "Selecciona", disabled: true },
+      { value: "", text: "Tiquete 1" },
+      { value: "Tiquete 2", text: "Tiquete 2" },
+    ],
+    errosx: [],
+    processingLaborUnions: true,
+    processing: true
+  }),
+  computed: {
+    ...mapGetters('permisosSindicalesStatisticsLaborsUnions', [
+        'getLaborUnions',
+        'getEmployees'
+    ])
+  },
+  async beforeMount() {
+    this.processingLaborUnions = true
+    this.selected_T = null
+    await this.getTest().catch(()=> {
+
+    }).finally(() => {
+      this.processingLaborUnions = false
+    })
   },
   methods: {
-    ...mapActions('modulePermisosSindicales', [
-      'getTest'
+    ...mapActions('permisosSindicalesStatisticsLaborsUnions', [
+      'getTest',
+        'getTestEmployee'
+    ]),
+    async testHelloWord(id) {
+      this.processing = true
+      await this.getTestEmployee(id).catch(() => {
 
-    ])
+      }).finally(() => {
+        this.processing = false
+      })
+    },
+    testUser({name, sharp_id, identification_number, count_of_unions, list_of_unions}) {
+      console.log(name)
+      console.log(sharp_id)
+      console.log(identification_number)
+      console.log(count_of_unions)
+      console.log(list_of_unions)
+    }
     // async loadSyndicates() {
     //   try {
     //     this.loading = true;

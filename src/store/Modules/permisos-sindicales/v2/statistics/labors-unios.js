@@ -1,31 +1,36 @@
 import {
   getLaborUnions,
+  getLaborUnionsEmployee
 } from '@/services/modules/permisos-sindicales/v2/statistics/service'
 
 const state = () => ({
-  laborUnions:[]
+  laborUnions:[],
+  employees: [],
 })
 
 const mutations = {
-  SET_LABOR_UNIONS (state, { administrative, operative }) {
-    state.ges.administrative = administrative
-    state.ges.operative = operative
+  SET_LABOR_UNIONS (state, laborUnions) {
+    state.laborUnions = laborUnions
+  },
+  SET_LABOR_UNIONS_EMPLOYEE (state, employee = []) {
+    state.employees = employee
   },
 }
 
 const actions = {
   async getTest({commit}) {
-    await getLaborUnions().then((response)=>{
-      console.log(response)
-    }).catch ((response)=> {
-      console.log(response)
-    })
+    const { result } = await getLaborUnions()
+    commit('SET_LABOR_UNIONS', result)
+  },
+  async getTestEmployee({commit}, id) {
+    const { result } = await getLaborUnionsEmployee(id)
+    commit('SET_LABOR_UNIONS_EMPLOYEE', result)
   },
 }
 
 const getters = {
-  getGESAdministrative: (state) => { return state.ges.administrative },
-  getGESOperative: (state) => { return state.ges.operative },
+  getLaborUnions: (state) => { return state.laborUnions },
+  getEmployees: (state) => { return state.employees },
 }
 
 export default {
