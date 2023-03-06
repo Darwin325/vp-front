@@ -18,8 +18,53 @@ Axios.interceptors.response.use(resp => {
     localStorage.setItem("vers", v);
     window.location.reload(); // For new version, simply reload on any get
   }
+  /*
+   only version 1 | errors
+   */
+  const { data: { error } } = resp
+
+  if(
+      error
+  ) {
+    const { trace: { message } } = error
+
+    if(
+        message[0] === 'Unauthenticated.'
+    ) {
+      return redirectIsUnauthenticated()
+    }
+  }
   return Promise.resolve(resp);
+}, error => {
+  /*
+   only version 2
+   */
+  const  { response: { status} } = error
+
+  const list = {
+    403: 'Lo sentimos no puedes realizar esta acción'
+    ,401: 'Lo sentimos tu sesión finalizo'
+  }
+
+  if (
+      list[status]
+  ) {
+    alert(list[status])
+    if (
+        status === 401
+    ) {
+      return redirectIsUnauthenticated()
+    }
+  }
+  return Promise.reject(error)
 });
+
+/*end session */
+function redirectIsUnauthenticated()
+{
+  localStorage.clear()
+  return window.location.replace('/')
+}
 
 //all services of Permisos , data
 export default {
