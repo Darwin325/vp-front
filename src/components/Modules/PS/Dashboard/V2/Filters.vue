@@ -32,7 +32,7 @@
         </div>
         <div class="col-md-3">
           <div class="title-filters">
-            Nombre trabajador {{ selected_T }}
+            Nombre trabajador
           </div>
             <div class="baseline_box mb-2" tabindex="0">
               <label>Nombre, Cedula o SharpID</label>
@@ -43,7 +43,7 @@
                   text-field="name"
                   :disabled="processing"
                   v-model="selected_T" >
-                  <option :value="null" disabled>-- Please select an option --</option>
+                  <option :value="null" disabled>-- Por favor seleccione una opción --</option>
                   <option v-for="(option,i) in getEmployees" :value="option" :key="i">
                     {{ option.name }}
                   </option>
@@ -125,7 +125,14 @@ export default {
         this.processing = false
       })
     },
-    async testUser(sharp_id) {
+    async testUser({ sharp_id, name, list_of_unions, identification_number, count_of_unions }) {
+      this.$emit('change:user-selected', {
+        sharp_id
+        ,name
+        ,list_of_unions
+        ,identification_number
+        ,count_of_unions
+      })
       let employees =  this.getEmployees;
       var result =employees.filter(obj=> obj.sharp_id == sharp_id);      
       this.userData = result[0]

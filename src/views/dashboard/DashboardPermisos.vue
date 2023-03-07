@@ -11,7 +11,7 @@
             </div>
             <div class="shadow-1 cont-chart">
               <div>
-                <Filters/>
+                <Filters @change:user-selected="changeSelectUser"/>
               </div>
               <div class="d-none">
                 <div class="w-100 d-flex justify-content-end">
@@ -40,53 +40,57 @@
           </div>
           <!-- .cont-chart -->
         </div>
-        <div class="col-12 mb-3 mb-md-5">
-          <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative info-user">
-            <div class="">
-              <img class="logo-user"
-              src='../../assets/images/icons/icon-user.svg'
-              style="margin:auto;"  alt="logo" />
-            </div>
-            <div class="text-left">
-              <p>Andres Moya</p>
-              <p>Cc. 12345678</p>
-              <p>SharpID 123456</p>
-            </div>
-          </div>
-        </div>
-        <div class="col-12 mb-3 mb-md-5">
-          <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative">
-            <div class="row align-items-end">
-              <h3>Andrés Moya pertenece a 3 sindicatos</h3>
-              <b-card class="col-12">
-                <b-tabs>
-                  <b-tab title="Tab 1" active><b-card-text>Tab contents 1</b-card-text></b-tab>
-                  <b-tab title="Tab 2"><b-card-text>Tab contents 2</b-card-text></b-tab>
-                </b-tabs>
-              </b-card>
-              <div class="col-md-6 border-column">
-                <div class="title-chart-multi">
-                  Permisos aprobados
-                </div>
-                <bar-chart
-                    :chart-data="permissionsDataCollection"
-                    :options="permissionsChartOptions"
-                >
-                </bar-chart>
+        <!-- card user selected -->
+        <template v-if="userSelected.is_show">
+          <div class="col-12 mb-3 mb-md-5">
+            <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative info-user">
+              <div class="">
+                <img class="logo-user"
+                     src='../../assets/images/icons/icon-user.svg'
+                     style="margin:auto;"  alt="logo" />
               </div>
-              <div class="col-md-6">
-                <div class="title-chart-multi">
-                  Tiquetes
-                </div>
-                <bar-chart
-                    :chart-data="ticketsLineChartdatacollection"
-                    :options="ticketLineChartOptions"
-                >
-                </bar-chart>
+              <div class="text-left">
+                <p>{{ userSelected.name  }}</p>
+                <p>Cc. {{  userSelected.identification_number  }}</p>
+                <p>SharpID  {{ userSelected.sharp_id }}</p>
               </div>
             </div>
           </div>
-        </div>
+          <div class="col-12 mb-3 mb-md-5">
+            <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative">
+              <div class="row align-items-end">
+                <h3>{{ userSelected.name  }} pertenece a {{ userSelected.count_of_unions }} sindicatos</h3>
+                <b-card class="col-12">
+                  <b-tabs v-for="(union, indexUnion) in userSelected.list_of_unions" :key="indexUnion">
+                    <b-tab :title="union.name" />
+                  </b-tabs>
+                </b-card>
+                <div class="col-md-6 border-column">
+                  <div class="title-chart-multi">
+                    Permisos aprobados
+                  </div>
+                  <bar-chart
+                      :chart-data="permissionsDataCollection"
+                      :options="permissionsChartOptions"
+                  >
+                  </bar-chart>
+                </div>
+                <div class="col-md-6">
+                  <div class="title-chart-multi">
+                    Tiquetes
+                  </div>
+                  <bar-chart
+                      :chart-data="ticketsLineChartdatacollection"
+                      :options="ticketLineChartOptions"
+                  >
+                  </bar-chart>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+        <!-- end -->
+
         <!-- .col -->
         <div class="col-12 col-md-4">
 
@@ -418,7 +422,15 @@ export default {
           maintainAspectRatio: false
         },
 
-      titleOption: 'Dashboard de Permisos Sindicales'
+      titleOption: 'Dashboard de Permisos Sindicales',
+      userSelected : {
+         is_show: false
+        ,sharp_id: null
+        ,name: null
+        ,list_of_unions: null
+        ,identification_number: null
+        ,count_of_unions: null
+      }
     };
   },
   beforeMount() {
@@ -476,7 +488,7 @@ export default {
       "sites",
       "societies",
       "dashboardBar"
-      ]),
+      ])
   },
   methods: {
     ...mapActions("modRequest", [
@@ -486,7 +498,15 @@ export default {
       "actGetSocieties",
       "actGetDashboardBar"
     ]),
-
+    changeSelectUser({ sharp_id, name, list_of_unions, identification_number, count_of_unions })
+    {
+      this.userSelected.is_show = true
+      this.userSelected.sharp_id = sharp_id
+      this.userSelected.name = name
+      this.userSelected.list_of_unions = list_of_unions
+      this.userSelected.identification_number = identification_number
+      this.userSelected.count_of_unions = count_of_unions
+    },
     findDashboard(){
       let data = [];
       data[0] = this.yearSel;
