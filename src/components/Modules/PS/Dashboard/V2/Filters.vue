@@ -9,6 +9,7 @@
             Sindicato
           </div>
             <div class="baseline_box mb-2" tabindex="0">
+              <label>Sindicato</label>
               <b-form-select
                   id="SelectSyndicate"
                   class="ml-1 mt-2 mb-1 SelectCategoria"
@@ -25,22 +26,28 @@
             Perido convencional
           </div>
             <div class="baseline_box mb-2" tabindex="0">
+              <label>Periodo Convencional</label>
               <b-form-select id="SelectSyndicate" class="ml-1 mt-2 mb-1 SelectCategoria" v-model="selected_A" :options="options_A" />
             </div>
         </div>
         <div class="col-md-3">
           <div class="title-filters">
-            Permisos con tiquetes
+            Nombre trabajador {{ selected_T }}
           </div>
             <div class="baseline_box mb-2" tabindex="0">
+              <label>Nombre, Cedula o SharpID</label>
               <b-form-select
                   id="SelectSyndicate"
                   class="ml-1 mt-2 mb-1 SelectCategoria"
                   @change="testUser"
                   text-field="name"
                   :disabled="processing"
-                  v-model="selected_T"
-                  :options="getEmployees" />
+                  v-model="selected_T" >
+                  <option :value="null" disabled>-- Please select an option --</option>
+                  <option v-for="(option,i) in getEmployees" :value="option" :key="i">
+                    {{ option.name }}
+                  </option>
+              </b-form-select>
             </div>
         </div>
         <div class="col-md-3">
@@ -81,42 +88,61 @@ export default {
     ],
     errosx: [],
     processingLaborUnions: true,
-    processing: true
+    processing: true,
+    userData: {name : "Name user", document_number:  "CCuser"}
   }),
   computed: {
     ...mapGetters('permisosSindicalesStatisticsLaborsUnions', [
         'getLaborUnions',
-        'getEmployees'
+        'getEmployees',
+        'getGraphicDataUnion'
     ])
   },
   async beforeMount() {
     this.processingLaborUnions = true
     this.selected_T = null
-    await this.getTest().catch(()=> {
-
-    }).finally(() => {
+    await this.getTest().catch(({response: { data : { errors, message }}}) => {
+        alert(message)
+        console.log(errors)
+        console.log(message)
+      }).finally(() => {
       this.processingLaborUnions = false
     })
   },
   methods: {
     ...mapActions('permisosSindicalesStatisticsLaborsUnions', [
       'getTest',
-        'getTestEmployee'
+      'getTestEmployee',
+      'getLaborGraphicData'
     ]),
     async testHelloWord(id) {
       this.processing = true
-      await this.getTestEmployee(id).catch(() => {
-
-      }).finally(() => {
+      await this.getTestEmployee(id).catch(({response: { data : { errors, message }}}) => {
+          alert(message)
+          console.log(errors)
+          console.log(message)
+        }).finally(() => {
         this.processing = false
       })
     },
-    testUser({name, sharp_id, identification_number, count_of_unions, list_of_unions}) {
-      console.log(name)
+    async testUser(sharp_id) {
+      let employees =  this.getEmployees;
+      var result =employees.filter(obj=> obj.sharp_id == sharp_id);      
+      this.userData = result[0]
+      //this.userData
+      // userData:{
+      //   name:"Andres Moyaaaa",
+      //   document_number: "1234567811",
+      //   sharp_id: "12345611"
+      // }
+      // this.state.userData.name = result[0].name;
+      console.log(result[0])
       console.log(sharp_id)
-      console.log(identification_number)
-      console.log(count_of_unions)
-      console.log(list_of_unions)
+      // console.log(name)
+      
+      // console.log(identification_number)
+      // console.log(count_of_unions)
+      // console.log(list_of_unions)
     }
     // async loadSyndicates() {
     //   try {
@@ -138,6 +164,8 @@ export default {
   },
   created: function(){
     this.getTest()
+    // this.getLaborGraphicData()
+    // console.log(this.getGraphicDataUnion)
   } 
 }
 
@@ -148,13 +176,14 @@ export default {
 /*  box-shadow: 0px 0px 4px 2px rgb(0 0 0 / 15%);
   border-radius: 5px;*/
   padding: 25px;
-  border-bottom: 1px solid #e9e9e9;
+  /* border-bottom: 1px solid #e9e9e9; */
   margin-bottom: 30px;
 }
 .title-primary{
   font-size: 24px;
   font-weight: 600;
 }
+
 .title-filters{
   border-bottom: 1px solid #CCC;
   color: #1C6776;
@@ -164,7 +193,16 @@ export default {
   margin-top: 20px;
   font-family: Ubuntu;
   font-size: 22px;
-  font-weight: 600;
+  font-weight: 500;
+}
+@media (min-width: 992px) {
+  .title-primary{
+    text-align: left;
+  }
+  .title-filters {
+    width: 100%;
+    text-align: left;
+  }
 }
 .baseline_box{
   margin-top: 0;
