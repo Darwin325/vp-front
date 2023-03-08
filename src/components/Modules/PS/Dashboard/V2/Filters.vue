@@ -1,179 +1,188 @@
 <template>
-    <div class="main-filters">
-        <div class="title-primary">
-          Filtros
+  <div class="main-filters">
+      <div class="title-primary">
+        Filtros
+      </div>
+    <div class="row">
+      <div class="col-md-3">
+        <div class="title-filters">
+          Sindicato
         </div>
-      <div class="row">
-        <div class="col-md-3">
-          <div class="title-filters">
-            Sindicato
+          <div class="baseline_box mb-2" tabindex="0">
+            <label>Sindicato</label>
+            <b-form-select
+                id="SelectSyndicate"
+                class="ml-1 mt-2 mb-1 SelectCategoria"
+                value-field="id"
+                text-field="name"
+                @change="testHelloWord"
+                :disabled="processingLaborUnions"
+                v-model="selected_Syndicate"
+                :options="getLaborUnions" />
           </div>
-            <div class="baseline_box mb-2" tabindex="0">
-              <label>Sindicato</label>
-              <b-form-select
-                  id="SelectSyndicate"
-                  class="ml-1 mt-2 mb-1 SelectCategoria"
-                  value-field="id"
-                  text-field="name"
-                  @change="testHelloWord"
-                  :disabled="processingLaborUnions"
-                  v-model="selected_Syndicate"
-                  :options="getLaborUnions" />
-            </div>
+      </div>
+      <div class="col-md-3">
+        <div class="title-filters">
+          Perido convencional
         </div>
-        <div class="col-md-3">
-          <div class="title-filters">
-            Perido convencional
+          <div class="baseline_box mb-2" tabindex="0">
+            <label>Periodo Convencional</label>
+            <b-form-select id="SelectSyndicate" class="ml-1 mt-2 mb-1 SelectCategoria" v-model="selected_A" :options="options_A" @change="dateRange" />
+            <b-form-datepicker id="example-datepicker" v-model="value" class="mb-2"></b-form-datepicker>
           </div>
-            <div class="baseline_box mb-2" tabindex="0">
-              <label>Periodo Convencional</label>
-              <b-form-select id="SelectSyndicate" class="ml-1 mt-2 mb-1 SelectCategoria" v-model="selected_A" :options="options_A" />
-            </div>
+      </div>
+      <div class="col-md-3">
+        <div class="title-filters">
+          Nombre trabajador
         </div>
-        <div class="col-md-3">
-          <div class="title-filters">
-            Nombre trabajador
+          <div class="baseline_box mb-2" tabindex="0">
+            <label>Nombre, Cedula o SharpID</label>
+            <b-form-select
+                id="SelectSyndicate"
+                class="ml-1 mt-2 mb-1 SelectCategoria"
+                @change="testUser"
+                text-field="name"
+                :disabled="processing"
+                v-model="selected_T" >
+                <option :value="null" disabled>-- Por favor seleccione una opción --</option>
+                <option v-for="(option,i) in getEmployees" :value="option" :key="i">
+                  {{ option.name }}
+                </option>
+            </b-form-select>
           </div>
-            <div class="baseline_box mb-2" tabindex="0">
-              <label>Nombre, Cedula o SharpID</label>
-              <b-form-select
-                  id="SelectSyndicate"
-                  class="ml-1 mt-2 mb-1 SelectCategoria"
-                  @change="testUser"
-                  text-field="name"
-                  :disabled="processing"
-                  v-model="selected_T" >
-                  <option :value="null" disabled>-- Por favor seleccione una opción --</option>
-                  <option v-for="(option,i) in getEmployees" :value="option" :key="i">
-                    {{ option.name }}
-                  </option>
-              </b-form-select>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <button class="button-danger">
-              Quitar todos los filtros
-            </button>
-        </div>
+      </div>
+      <div class="col-md-3">
+          <button class="button-danger">
+            Quitar todos los filtros
+          </button>
       </div>
     </div>
+  </div>
 </template>
 
 <script>
 import {
-    mapActions,
-    mapGetters
+  mapActions,
+  mapGetters
 } from "vuex"
 
 export default {
-  name: "Filters",
-  data: () => ({
-    selected_Syndicate: null,
-    options_Syndicate: [
-      { value: null, text: "Selecciona sindicato", disabled: true },
-      { value: "", text: "sindicato 1" },
-      { value: "sindicato 2", text: "sindicato 2" },
-    ],
-    selected_A: null,
-    options_A: [
-      { value: null, text: "Selecciona Año", disabled: true },
-      { value: "", text: "2021" },
-      { value: "2022", text: "2022" },
-    ],
-    selected_T: {},
-    options_T: [
-      { value: null, text: "Selecciona", disabled: true },
-      { value: "", text: "Tiquete 1" },
-      { value: "Tiquete 2", text: "Tiquete 2" },
-    ],
-    errosx: [],
-    processingLaborUnions: true,
-    processing: true,
-    userData: {name : "Name user", document_number:  "CCuser"}
-  }),
-  computed: {
-    ...mapGetters('permisosSindicalesStatisticsLaborsUnions', [
-        'getLaborUnions',
-        'getEmployees',
-        'getGraphicDataUnion'
-    ])
-  },
-  async beforeMount() {
-    this.processingLaborUnions = true
-    this.selected_T = null
-    await this.getTest().catch(({response: { data : { errors, message }}}) => {
+name: "Filters",
+data: () => ({
+  selected_Syndicate: null,
+  options_Syndicate: [
+    { value: null, text: "Selecciona sindicato", disabled: true },
+    { value: "", text: "sindicato 1" },
+    { value: "sindicato 2", text: "sindicato 2" },
+  ],
+  selected_A: null,
+  options_A: [
+    { value: null, text: "Selecciona Año", disabled: true },
+    { value: { dateInit: '2020-01', dateEnd: "2022-12" }, text: "2020 - 2022" },
+    { value: { dateInit: '2023-01', dateEnd: "2025-12" }, text: "2023 - 2025" },
+    { value: { dateInit: '2026-01', dateEnd: "2028-12" }, text: "2026 - 2028" },
+    { value: { dateInit: '2029-01', dateEnd: "2031-12" }, text: "2029 - 2031" }
+  ],
+  selected_T: {},
+  options_T: [
+    { value: null, text: "Selecciona", disabled: true },
+    { value: "", text: "Tiquete 1" },
+    { value: "Tiquete 2", text: "Tiquete 2" },
+  ],
+  errosx: [],
+  processingLaborUnions: true,
+  processing: true,
+  userData: {name : "Name user", document_number:  "CCuser"}
+}),
+computed: {
+  ...mapGetters('permisosSindicalesStatisticsLaborsUnions', [
+      'getLaborUnions',
+      'getEmployees',
+      'getGraphicDataUnion'
+  ])
+},
+async beforeMount() {
+  this.processingLaborUnions = true
+  this.selected_T = null
+  await this.getTest().catch(({response: { data : { errors, message }}}) => {
+      alert(message)
+      console.log(errors)
+      console.log(message)
+    }).finally(() => {
+    this.processingLaborUnions = false
+  })
+},
+methods: {
+  ...mapActions('permisosSindicalesStatisticsLaborsUnions', [
+    'getTest',
+    'getTestEmployee',
+    'getLaborGraphicData'
+  ]),
+  async testHelloWord(id) {
+    this.$emit('change:sindicate-id', {
+      id
+    })
+    this.processing = true
+    await this.getTestEmployee(id).catch(({response: { data : { errors, message }}}) => {
         alert(message)
         console.log(errors)
         console.log(message)
       }).finally(() => {
-      this.processingLaborUnions = false
+      this.processing = false
     })
   },
-  methods: {
-    ...mapActions('permisosSindicalesStatisticsLaborsUnions', [
-      'getTest',
-      'getTestEmployee',
-      'getLaborGraphicData'
-    ]),
-    async testHelloWord(id) {
-      this.processing = true
-      await this.getTestEmployee(id).catch(({response: { data : { errors, message }}}) => {
-          alert(message)
-          console.log(errors)
-          console.log(message)
-        }).finally(() => {
-        this.processing = false
-      })
-    },
-    async testUser({ sharp_id, name, list_of_unions, identification_number, count_of_unions }) {
-      this.$emit('change:user-selected', {
-        sharp_id
-        ,name
-        ,list_of_unions
-        ,identification_number
-        ,count_of_unions
-      })
-      let employees =  this.getEmployees;
-      var result =employees.filter(obj=> obj.sharp_id == sharp_id);      
-      this.userData = result[0]
-      //this.userData
-      // userData:{
-      //   name:"Andres Moyaaaa",
-      //   document_number: "1234567811",
-      //   sharp_id: "12345611"
-      // }
-      // this.state.userData.name = result[0].name;
-      console.log(result[0])
-      console.log(sharp_id)
-      // console.log(name)
-      
-      // console.log(identification_number)
-      // console.log(count_of_unions)
-      // console.log(list_of_unions)
-    }
-    // async loadSyndicates() {
-    //   try {
-    //     this.loading = true;
-    //     let response = await AxiosPermisos.get(
-    //       `/permisos-sindicales/statistics/unions`,
-    //       true,'v2'
-    //     );
-    //     if (response.result.length === 0) {
-    //       alert("No podemos traer los nombres de los sindicatos");
-    //       return;
-    //     }
-    //     // var change_data = [];
-    //     Object.keys(response.result).map((key) => {this.options_Syndicate.push({"value" : response.result[key].id, "text" : response.result[key].name}) });
-    //   } catch (error) {
-    //     alert("Hay un error, no se pudo consultar los permisos");
-    //   }
-    // },
+  async testUser({ sharp_id, name, list_of_unions, identification_number, count_of_unions }) {
+    this.$emit('change:user-selected', {
+      sharp_id
+      ,name
+      ,list_of_unions
+      ,identification_number
+      ,count_of_unions
+    })
+    // let employees =  this.getEmployees;
+    // var result =employees.filter(obj=> obj.sharp_id == sharp_id);      
+    // this.userData = result[0]
+    // //this.userData
+    // // userData:{
+    // //   name:"Andres Moyaaaa",
+    // //   document_number: "1234567811",
+    // //   sharp_id: "12345611"
+    // // }
+    // // this.state.userData.name = result[0].name;
+    // console.log(result[0])
+    // console.log(sharp_id)
+    // console.log(name)
+    
+    // console.log(identification_number)
+    // console.log(count_of_unions)
+    // console.log(list_of_unions)
   },
-  created: function(){
-    this.getTest()
-    // this.getLaborGraphicData()
-    // console.log(this.getGraphicDataUnion)
-  } 
+  async dateRange({dateInit, dateEnd}){
+    this.$emit('change:range-dates', {dateInit, dateEnd})
+  }
+  // async loadSyndicates() {
+  //   try {
+  //     this.loading = true;
+  //     let response = await AxiosPermisos.get(
+  //       `/permisos-sindicales/statistics/unions`,
+  //       true,'v2'
+  //     );
+  //     if (response.result.length === 0) {
+  //       alert("No podemos traer los nombres de los sindicatos");
+  //       return;
+  //     }
+  //     // var change_data = [];
+  //     Object.keys(response.result).map((key) => {this.options_Syndicate.push({"value" : response.result[key].id, "text" : response.result[key].name}) });
+  //   } catch (error) {
+  //     alert("Hay un error, no se pudo consultar los permisos");
+  //   }
+  // },
+},
+created: function(){
+  this.getTest()
+  // this.getLaborGraphicData()
+  // console.log(this.getGraphicDataUnion)
+} 
 }
 
 </script>
@@ -181,41 +190,41 @@ export default {
 <style scoped>
 .main-filters{
 /*  box-shadow: 0px 0px 4px 2px rgb(0 0 0 / 15%);
-  border-radius: 5px;*/
-  padding: 25px;
-  /* border-bottom: 1px solid #e9e9e9; */
-  margin-bottom: 30px;
+border-radius: 5px;*/
+padding: 25px;
+/* border-bottom: 1px solid #e9e9e9; */
+margin-bottom: 30px;
 }
 .title-primary{
-  font-size: 24px;
-  font-weight: 600;
+font-size: 24px;
+font-weight: 600;
 }
 
 .title-filters{
-  border-bottom: 1px solid #CCC;
-  color: #1C6776;
-  display: inline-block;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  margin-top: 20px;
-  font-family: Ubuntu;
-  font-size: 22px;
-  font-weight: 500;
+border-bottom: 1px solid #CCC;
+color: #1C6776;
+display: inline-block;
+padding-bottom: 10px;
+margin-bottom: 10px;
+margin-top: 20px;
+font-family: Ubuntu;
+font-size: 22px;
+font-weight: 500;
 }
 @media (min-width: 992px) {
-  .title-primary{
-    text-align: left;
-  }
-  .title-filters {
-    width: 100%;
-    text-align: left;
-  }
+.title-primary{
+  text-align: left;
+}
+.title-filters {
+  width: 100%;
+  text-align: left;
+}
 }
 .baseline_box{
-  margin-top: 0;
+margin-top: 0;
 }
 .button-danger{
-  border-radius: 20px;
-  padding: 4px 8px;
+border-radius: 20px;
+padding: 4px 8px;
 }
 </style>

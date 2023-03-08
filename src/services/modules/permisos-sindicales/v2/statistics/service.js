@@ -21,7 +21,7 @@ async function getLaborUnionGraphicData (dataGraphic) {
   return await AxiosPermisos.get(url, true, 'v2')
 }
 async function getUnionWorkerInformation (dataWorker) {
-  const url = paths.laborUnionWorkerInformation+"?labor_union="+dataWorker[0]+"&start_period="+dataWorker[1]+"&end_period="+dataWorker[2]+"&employee="+dataWorker[3]
+  const url = paths.laborUnionWorkerInformation.concat(map_query(dataWorker))
   return await AxiosPermisos.get(url, true, 'v2')
 }
 
