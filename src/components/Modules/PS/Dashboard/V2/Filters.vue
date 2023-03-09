@@ -26,9 +26,15 @@
           Perido convencional
         </div>
           <div class="baseline_box mb-2" tabindex="0">
-            <label>Periodo Convencional</label>
-            <b-form-select id="SelectSyndicate" class="ml-1 mt-2 mb-1 SelectCategoria" v-model="selected_A" :options="options_A" @change="dateRange" />
-            <b-form-datepicker id="example-datepicker" v-model="value" class="mb-2"></b-form-datepicker>
+            <label>Periodo Convencional</label>           
+            <vue-monthly-picker id="datepicker-init" :disabled="processing" v-model="dateInit" :monthLabels="locale" placeHolder="Fecha Inicial"  @input="dateRange" dateFormat="YYYY-MM"/>
+            <vue-monthly-picker id="datepicker-end" :disabled="processing"  v-model="dateEnd" :monthLabels="locale" placeHolder="Fecha final" @input="dateRange" dateFormat="YYYY-MM"/>
+            <!-- <div class="col-4 mb-md-5">
+              <b-form-datepicker id="datepicker-init" :disabled="processing" v-model="dateInit" :monthLabels="locale" placeHolder="Fecha Inicial"  @input="dateRange" dateFormat="YYYY-MM"></b-form-datepicker>
+            </div>
+            <div class="col-4 ml-0 mb-md-5">
+              <b-form-datepicker id="datepicker-end" :disabled="processing"  v-model="dateEnd" :monthLabels="locale" placeHolder="Fecha final" @input="dateRange" dateFormat="YYYY-MM"></b-form-datepicker>
+            </div> -->
           </div>
       </div>
       <div class="col-md-3">
@@ -76,13 +82,9 @@ data: () => ({
     { value: "sindicato 2", text: "sindicato 2" },
   ],
   selected_A: null,
-  options_A: [
-    { value: null, text: "Selecciona Año", disabled: true },
-    { value: { dateInit: '2020-01', dateEnd: "2022-12" }, text: "2020 - 2022" },
-    { value: { dateInit: '2023-01', dateEnd: "2025-12" }, text: "2023 - 2025" },
-    { value: { dateInit: '2026-01', dateEnd: "2028-12" }, text: "2026 - 2028" },
-    { value: { dateInit: '2029-01', dateEnd: "2031-12" }, text: "2029 - 2031" }
-  ],
+  locale: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  dateInit: '',
+  dateEnd: '',
   selected_T: {},
   options_T: [
     { value: null, text: "Selecciona", disabled: true },
@@ -157,8 +159,13 @@ methods: {
     // console.log(count_of_unions)
     // console.log(list_of_unions)
   },
-  async dateRange({dateInit, dateEnd}){
-    this.$emit('change:range-dates', {dateInit, dateEnd})
+  async dateRange(){
+    let dateInit = this.dateInit.format('YYYY-MM');
+    let dateEnd = this.dateEnd.format('YYYY-MM');
+    if(dateInit != '' && dateEnd != ''){
+      this.$emit('change:range-dates', {dateInit, dateEnd})
+    }
+    
   }
   // async loadSyndicates() {
   //   try {
@@ -222,6 +229,8 @@ font-weight: 500;
 }
 .baseline_box{
 margin-top: 0;
+display: grid;
+
 }
 .button-danger{
 border-radius: 20px;

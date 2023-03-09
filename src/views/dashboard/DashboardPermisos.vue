@@ -56,64 +56,71 @@
                 </div>
               </div>
             </div>
+          </template>
             <div class="col-12 mb-3 mb-md-5">
               <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative">
                 <div class="row align-items-end">
-                  <h3>{{ userSelected.name  }} pertenece a {{ userSelected.count_of_unions }} sindicatos</h3>
-                  <b-card class="col-12 tabs-labor-union border-0 p-0 pt-5 mb-5 pb-5 shadow-none">
-                    <b-tabs class="tabs-labor-union-content" v-for="(union, indexUnion) in userSelected.list_of_unions" :key="indexUnion">
-                      <b-tab class="tabs-labor-union-item" :title="union.name" @click="onTabChanged(union.id)">
-                      </b-tab>
-                    </b-tabs>
-                  </b-card>
-                  <div class="col-md-6 border-column">
-                    <div class="title-chart-multi">
-                      Permisos aprobados
+                  <template v-if="userSelected.is_show">
+                    <h3>{{ userSelected.name  }} pertenece a {{ userSelected.count_of_unions }} sindicatos</h3>                  
+                    <b-card class="col-12 tabs-labor-union border-0 p-0 pt-5 mb-5 pb-5 shadow-none">
+                      <b-tabs class="tabs-labor-union-content" v-for="(union, indexUnion) in userSelected.list_of_unions" :key="indexUnion">
+                        <b-tab class="tabs-labor-union-item" :title="union.name" @click="onTabChanged(union.id)">
+                        </b-tab>
+                      </b-tabs>
+                    </b-card>
+                  </template>
+                  <template v-if="dateRanges.is_show">                  
+                    <div class="col-md-6 border-column">
+                      <div class="title-chart-multi">
+                        Permisos aprobados
+                      </div>
+                      <bar-chart
+                          :chart-data="permissionsDataCollection"
+                          :options="permissionsChartOptions"
+                      >
+                      </bar-chart>
                     </div>
-                    <bar-chart
-                        :chart-data="permissionsDataCollection"
-                        :options="permissionsChartOptions"
-                    >
-                    </bar-chart>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="title-chart-multi">
-                      Tiquetes
+                    <div class="col-md-6">
+                      <div class="title-chart-multi">
+                        Tiquetes
+                      </div>
+                      <bar-chart
+                          :chart-data="ticketsLineChartdatacollection"
+                          :options="ticketLineChartOptions"
+                      >
+                      </bar-chart>
                     </div>
-                    <bar-chart
-                        :chart-data="ticketsLineChartdatacollection"
-                        :options="ticketLineChartOptions"
-                    >
-                    </bar-chart>
-                  </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+          
+          <!-- end -->
+          <template v-if="userSelected.is_show">
+            <div class="col-12 mb-3 mb-md-5">
+              <h3 class="text-left">Información general del trabajador</h3>
+              <div class="p-0 pt-5 pb-5 position-relative box-general">
+                <div class="shadow-1 p-4 px-5">
+                  <p>Permisos aprobados sin tiquetes</p>
+                  <p>{{ this.workInformation.approved_with_tickets }}</p>
+                </div>
+                <div class="shadow-1 p-4 px-5">
+                  <p>Permisos aprobados con tiquetes</p>
+                  <p> {{ this.workInformation.approved_without_tickets }}</p>
+                </div>
+                <div class="shadow-1 p-4 px-5">
+                  <p>Permisos no aprobados</p>
+                  <p>{{ this.workInformation.not_approved }}</p>
                 </div>
               </div>
             </div>
           </template>
-          <!-- end -->
-          <div class="col-12 mb-3 mb-md-5">
-            <h3 class="text-left">Información general del trabajador</h3>
-            <div class="p-0 pt-5 pb-5 position-relative box-general">
-              <div class="shadow-1 p-4 px-5">
-                <p>Permisos aprobados sin tiquetes</p>
-                <p>{{ this.workInformation.approved_with_tickets }}</p>
-              </div>
-              <div class="shadow-1 p-4 px-5">
-                <p>Permisos aprobados con tiquetes</p>
-                <p> {{ this.workInformation.approved_without_tickets }}</p>
-              </div>
-               <div class="shadow-1 p-4 px-5">
-                <p>Permisos no aprobados</p>
-                <p>{{ this.workInformation.not_approved }}</p>
-              </div>
-            </div>
-          </div>
   
           <!-- .col -->
-          <div class="col-12">
+          <div class="col-12 d-none">
             <h3 class="text-left pb-5">Información del Sindicato</h3>
           </div>
-          <div class="col-12 col-md-4">
+          <div class="col-12 col-md-4 d-none">
             <!-- .cont-title -->
             <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
               <div class="cont-title d-flex align-items-center mb-4">
@@ -141,7 +148,7 @@
             <!-- .cont-doughnut-chart -->
           </div>
           <!-- .col -->
-          <div class="col-12 col-md-4 mt-4 mt-md-0">
+          <div class="col-12 col-md-4 mt-4 mt-md-0 d-none">
             <!-- .cont-title -->
             <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
               <div class="cont-title d-flex align-items-center mb-4">
@@ -452,6 +459,7 @@
           ,count_of_unions: null
         },
         dateRanges:{
+          is_show:false,
           dateInit: "2020-01",
           dateEnd: "2022-12",
           totalYears: 3
@@ -541,7 +549,7 @@
       ]),    
       changeSyndicate({id}){
         this.syndicateId = id
-        this.onTabChanged(id)
+        // this.onTabChanged(id)
       },
       changeSelectUser({ sharp_id, name, list_of_unions, identification_number, count_of_unions })
       {
@@ -555,12 +563,11 @@
          this.workInformation.approved_with_tickets = this.getLaborWorkerInformation.approved_with_tickets;
          this.workInformation.approved_without_tickets =  this.getLaborWorkerInformation.approved_without_tickets;
          this.workInformation.not_approved = this.getLaborWorkerInformation.not_approved;       
-        });
-        this.onTabChanged(this.syndicateId)
-      console.log(this.getLaborWorkerInformation);
+        });        
         
       },
       changeRangeDates({dateInit, dateEnd}){
+        this.dateRanges.is_show = true
         this.dateRanges.dateInit = dateInit;
         this.dateRanges.dateEnd = dateEnd;
         this.onTabChanged(this.syndicateId)
@@ -589,187 +596,6 @@
         this.available_licenses = this.dashboard.data[year].available_licenses;
         this.available_tickets = this.dashboard.data[year].available_tickets;
         this.available_viatics = this.dashboard.data[year].available_viatics;
-        //alert(JSON.stringify(this.dashboard.data));
-        // this.ticketsLineChartdatacollection = {
-        //   labels: [
-        //     "Enero",
-        //     "Febrero",
-        //     "Marzo",
-        //     "Abril",
-        //     "Mayo",
-        //     "Junio",
-        //     "Julio",
-        //     "Agosto",
-        //     "Septiembre",
-        //     "Octubre",
-        //     "Noviembre",
-        //     "Diciembre",
-        //   ],
-        //   datasets: [
-        //     {
-        //       label: 'Nacionales',
-        //       backgroundColor: '#B039CE',
-        //       data: [20, 5, 10, 15, 10, 40, 39, 50, 0, 20, 2, 0],
-        //     },
-        //     {
-        //       label: 'Internacionales',
-        //       backgroundColor: '#29B0A0',
-        //       data: [30, 10, 12, 19, 10, 30, 39, 60, 0, 20, 4, 0]
-        //     },
-        //     {
-        //       label: 'Sin tiquetes ',
-        //       backgroundColor: '#382983',
-        //       data: [50, 15, 8, 29, 10, 10, 39, 80, 40, 20, 10, 0]
-        //     },
-  
-        //     /*{
-        //       label: "Tiquetes",
-        //       backgroundColor: "#4F656E",
-        //       borderColor: "#4F656E",
-        //       fill: true,
-        //       data: [
-        //         this.dashboard.data[year].monthly_report[0].January.Tickets,
-        //         this.dashboard.data[year].monthly_report[1].February.Tickets,
-        //         this.dashboard.data[year].monthly_report[2].March.Tickets,
-        //         this.dashboard.data[year].monthly_report[3].April.Tickets,
-        //         this.dashboard.data[year].monthly_report[4].May.Tickets,
-        //         this.dashboard.data[year].monthly_report[5].June.Tickets,
-        //         this.dashboard.data[year].monthly_report[6].July.Tickets,
-        //         this.dashboard.data[year].monthly_report[7].August.Tickets,
-        //         this.dashboard.data[year].monthly_report[8].September.Tickets,
-        //         this.dashboard.data[year].monthly_report[9].October.Tickets,
-        //         this.dashboard.data[year].monthly_report[10].November.Tickets,
-        //         this.dashboard.data[year].monthly_report[11].December.Tickets,
-        //         /!*this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),*!/
-        //       ],
-        //     },
-        //     {
-        //       label: "Permisos",
-        //       backgroundColor: "#8196AA",
-        //       borderColor: "#8196AA",
-        //       data: [
-        //         this.dashboard.data[year].monthly_report[0].January.Licenses,
-        //         this.dashboard.data[year].monthly_report[1].February.Licenses,
-        //         this.dashboard.data[year].monthly_report[2].March.Licenses,
-        //         this.dashboard.data[year].monthly_report[3].April.Licenses,
-        //         this.dashboard.data[year].monthly_report[4].May.Licenses,
-        //         this.dashboard.data[year].monthly_report[5].June.Licenses,
-        //         this.dashboard.data[year].monthly_report[6].July.Licenses,
-        //         this.dashboard.data[year].monthly_report[7].August.Licenses,
-        //         this.dashboard.data[year].monthly_report[8].September.Licenses,
-        //         this.dashboard.data[year].monthly_report[9].October.Licenses,
-        //         this.dashboard.data[year].monthly_report[10].November.Licenses,
-        //         this.dashboard.data[year].monthly_report[11].December.Licenses,
-        //         /*this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //       ],
-        //     },*/
-        //   ],
-        // };
-        // this.permissionsDataCollection = {
-        //   labels: [
-        //     "Enero",
-        //     "Febrero",
-        //     "Marzo",
-        //     "Abril",
-        //     "Mayo",
-        //     "Junio",
-        //     "Julio",
-        //     "Agosto",
-        //     "Septiembre",
-        //     "Octubre",
-        //     "Noviembre",
-        //     "Diciembre",
-        //   ],
-        //   datasets: [
-        //     {
-        //       label: 'Automáticos',
-        //       backgroundColor: '#459BFF',
-        //       data: [15, 5, 10, 19, 10, 40, 39, 80, 40, 20, 12, 5],
-        //     },
-        //     {
-        //       label: 'Por aprobador',
-        //       backgroundColor: '#1719DA',
-        //       data: [30, 15, 5, 9, 10, 20, 19, 50, 20, 10, 10, 0]
-        //     },
-        //     /*{
-        //       label: "Tiquetes",
-        //       backgroundColor: "#4F656E",
-        //       borderColor: "#4F656E",
-        //       fill: true,
-        //       data: [
-        //         this.dashboard.data[year].monthly_report[0].January.Tickets,
-        //         this.dashboard.data[year].monthly_report[1].February.Tickets,
-        //         this.dashboard.data[year].monthly_report[2].March.Tickets,
-        //         this.dashboard.data[year].monthly_report[3].April.Tickets,
-        //         this.dashboard.data[year].monthly_report[4].May.Tickets,
-        //         this.dashboard.data[year].monthly_report[5].June.Tickets,
-        //         this.dashboard.data[year].monthly_report[6].July.Tickets,
-        //         this.dashboard.data[year].monthly_report[7].August.Tickets,
-        //         this.dashboard.data[year].monthly_report[8].September.Tickets,
-        //         this.dashboard.data[year].monthly_report[9].October.Tickets,
-        //         this.dashboard.data[year].monthly_report[10].November.Tickets,
-        //         this.dashboard.data[year].monthly_report[11].December.Tickets,
-        //         /!*this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),*!/
-        //       ],
-        //     },*/
-        //     /*{
-        //       label: "Permisos",
-        //       backgroundColor: "#8196AA",
-        //       borderColor: "#8196AA",
-        //       data: [
-        //         this.dashboard.data[year].monthly_report[0].January.Licenses,
-        //         this.dashboard.data[year].monthly_report[1].February.Licenses,
-        //         this.dashboard.data[year].monthly_report[2].March.Licenses,
-        //         this.dashboard.data[year].monthly_report[3].April.Licenses,
-        //         this.dashboard.data[year].monthly_report[4].May.Licenses,
-        //         this.dashboard.data[year].monthly_report[5].June.Licenses,
-        //         this.dashboard.data[year].monthly_report[6].July.Licenses,
-        //         this.dashboard.data[year].monthly_report[7].August.Licenses,
-        //         this.dashboard.data[year].monthly_report[8].September.Licenses,
-        //         this.dashboard.data[year].monthly_report[9].October.Licenses,
-        //         this.dashboard.data[year].monthly_report[10].November.Licenses,
-        //         this.dashboard.data[year].monthly_report[11].December.Licenses,
-        //         /!*this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),*!/
-        //       ],
-        //     },*/
-        //   ],
-        // };
       },
       fillAvailabilityPermisionsChart(year) {
         //let numPermisos = 0;
@@ -881,25 +707,25 @@
         let labels = [];
         let data = [];
   
-        for(let anno in this.dashboardBar.data){
-          for(let i=0; i<this.dashboardBar.data[anno].length; i++){
-            let nameTmp = this.dashboardBar.data[anno][i].name.replace('SINDICALIZADOS','');          
-            let name = nameTmp.replace('Sindicato','');
-            labels.push(this.stringConvert(name));
-            if(e == 'Permisos'){
-              data.push(this.dashboardBar.data[anno][i].licenses_days);
-            }
-            if(e == 'TiquetesNacionales'){
-              data.push(this.dashboardBar.data[anno][i].national_tickets);
-            }
-            if(e == 'TiquetesInternacionales'){
-              data.push(this.dashboardBar.data[anno][i].international_tickets);
-            }
-            if(e == 'Viaticos'){
-              data.push(this.dashboardBar.data[anno][i].viatics);
-            }
-          }
-        }
+        // for(let anno in this.dashboardBar.data){
+        //   for(let i=0; i<this.dashboardBar.data[anno].length; i++){
+        //     let nameTmp = this.dashboardBar.data[anno][i].name.replace('SINDICALIZADOS','');          
+        //     let name = nameTmp.replace('Sindicato','');
+        //     labels.push(this.stringConvert(name));
+        //     if(e == 'Permisos'){
+        //       data.push(this.dashboardBar.data[anno][i].licenses_days);
+        //     }
+        //     if(e == 'TiquetesNacionales'){
+        //       data.push(this.dashboardBar.data[anno][i].national_tickets);
+        //     }
+        //     if(e == 'TiquetesInternacionales'){
+        //       data.push(this.dashboardBar.data[anno][i].international_tickets);
+        //     }
+        //     if(e == 'Viaticos'){
+        //       data.push(this.dashboardBar.data[anno][i].viatics);
+        //     }
+        //   }
+        // }
   
         this.chartData = {
         labels: labels,
@@ -946,201 +772,141 @@
         return Math.floor(Math.random() * (50 - 5 + 1)) + 5;
       },
       async onTabChanged(key){
-        var months =  [
-          "Enero",
-          "Febrero",
-          "Marzo",
-          "Abril",
-          "Mayo",
-          "Junio",
-          "Julio",
-          "Agosto",
-          "Septiembre",
-          "Octubre",
-          "Noviembre",
-          "Diciembre",
-        ];
-      //Get data Labor Graphic
-      var labels_months = [];
-      var data_months_automatic = [];
-      var data_months_not_automatic = [];
-      var national_tickets = [];
-      var not_tickets = [];    
-      var international_tickets = [];
-      this.getLaborGraphicData({"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd}).then(() =>{
-        let approved = this.getGraphicDataUnion.approved;
-        let tickets = this.getGraphicDataUnion.tickets;
-        let range = [...Array(this.dateRanges.totalYears).keys()].map(i => i + parseInt(this.dateRanges.dateInit.slice(0, 4)));
-        range.forEach(function(year){
-          months.forEach(function(month){
-            labels_months.push(month+"-"+year);
-          })
-        })    
-        if(approved.length > 0 ){
-          range.forEach(function(year){
-            months.forEach(function(month){
-              var result =approved.filter(obj=> obj.year == year &&  obj.month == month && obj.is_automatic_approval == 1); 
-              let total_aut = 0;
-              result.forEach(function(data){
-                total_aut = total_aut +data.count;
+
+      this.getLaborGraphicData({"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd}).then(() =>{       
+
+          const labelsMonthsApproved = makeLabel(this.getGraphicDataUnion.approved)
+          const uniqueApproved = labelsMonthsApproved.filter(onlyUnique)
+          const labelsMonthsTickets = makeLabel(this.getGraphicDataUnion.tickets)
+          const uniqueTickets = labelsMonthsTickets.filter(onlyUnique)
+          /*
+          end
+          */
+          /*
+          approbers
+          */
+          const automatics = getResultApproved(uniqueApproved, this.getGraphicDataUnion.approved, true)
+          const aprobbers = getResultApproved(uniqueApproved, this.getGraphicDataUnion.approved, false)
+          const aprobberValues = getValues(aprobbers)
+          const automaticsValues = getValues(automatics)
+          /*
+          end
+          */
+          /*
+          tickets
+          */
+          const tickerIsNotRequiredTypeNull = getResultTickets(
+              uniqueTickets
+              ,this.getGraphicDataUnion.tickets
+              ,false
+              ,null)
+          const tickerIsNotRequiredTypeNullValues = getValues(tickerIsNotRequiredTypeNull)
+          const tickerIsRequiredTypeNational = getResultTickets(
+              uniqueTickets
+              ,this.getGraphicDataUnion.tickets
+              , true
+              ,'Nacional')
+              const tickerIsRequiredTypeNationalValues = getValues(tickerIsRequiredTypeNational)
+                const tickerIsRequiredTypeInternacional = getResultTickets(
+              uniqueTickets
+              ,this.getGraphicDataUnion.tickets
+              , true
+              ,'Internacional')
+              const tickerIsRequiredTypeInternacionalValues = getValues(tickerIsRequiredTypeInternacional)
+          /*
+          end
+          */
+          function getResultTickets(months = []
+          ,array = []
+          ,conditionTicketRequested = true
+          ,conditionType = null) {
+              return months.map((value) => {
+                  return array.find(
+                      ({
+                          month
+                          ,year
+                          ,ticket_requested
+                          ,type}) =>
+                          month.concat(` ${year}`) == value
+                          && ticket_requested == conditionTicketRequested
+                          && type == conditionType
+                  )
               })
-              data_months_automatic.push(result.length == 0 ? 0 : total_aut);
-              var result_not =approved.filter(obj=> obj.year == year &&  obj.month == month && obj.is_automatic_approval == 0 ); 
-              let not_total_aut = 0;
-              result_not.forEach(function(data){
-                not_total_aut = not_total_aut +data.count;
+          }
+          function getResultApproved(months = []
+          ,array = []
+          ,condition = false
+          ) {
+              return months.map((value) => {
+                  return array.find(
+                      ({
+                          month
+                          ,year
+                          ,is_automatic_approval }) =>
+                          month.concat(` ${year}`) == value
+                          && is_automatic_approval == condition
+                  )
               })
-              data_months_not_automatic.push(result_not.length == 0 ? 0 : not_total_aut);
-            })          
-          })
-        }else{
-          data_months_automatic = data_months_not_automatic = [...Array(this.dateRanges.totalYears*12).keys()].map(i => i -i);
-        }
+          }
+          function getValues(array = [])
+          {
+                return array.map((value ) => value ? value.count : 0)
+          }
+          function makeLabel (array = [])
+          {
+              return array.map((item) => {
+                return item.month.concat(` ${item.year}`)
+              })
+          }
+          function onlyUnique(value, index, array) {
+            return array.indexOf(value) === index
+          }
+
         this.permissionsDataCollection = {
-          labels: labels_months,
+          labels: uniqueApproved,
           datasets: [
             {
               label: 'Automáticos',
               backgroundColor: '#459BFF',
-              data: data_months_automatic,
+              data: automaticsValues,
             },
             {
               label: 'Por aprobador',
               backgroundColor: '#1719DA',
-              data: data_months_not_automatic
+              data: aprobberValues
             },         
           ],
         };
-        if(tickets.length > 0 ){
-          range.forEach(function(year){
-            months.forEach(function(month){
-              var result =tickets.filter(obj=> obj.year == year &&  obj.month == month && obj.type == "Nacional"); 
-              let total_national = 0;
-              result.forEach(function(data){
-                total_national = total_national +data.count;
-              })
-              national_tickets.push(result.length == 0 ? 0 : total_national);
-              var result_not =tickets.filter(obj=> obj.year == year &&  obj.month == month && obj.type == null ); 
-              let total_not_tickets = 0;
-              result_not.forEach(function(data){
-                total_not_tickets = total_not_tickets +data.count;
-              })
-              not_tickets.push(result_not.length == 0 ? 0 : total_not_tickets);
-  
-              var result_international =tickets.filter(obj=> obj.year == year &&  obj.month == month && obj.type == null ); 
-              let total_international = 0;
-              result_international.forEach(function(data){
-                total_international = total_international +data.count;
-              })
-              international_tickets.push(result_international.length == 0 ? 0 : total_international);
-              
-            })          
-          })
-        }else{
-          national_tickets = not_tickets  = international_tickets = [...Array(this.dateRanges.totalYears*12).keys()].map(i => i -i);
-        }
+
         this.ticketsLineChartdatacollection = {
-          labels: labels_months,
+          labels: uniqueTickets,
           datasets: [
             {
               label: 'Nacionales',
               backgroundColor: '#B039CE',
-              data: national_tickets,
+              data: tickerIsRequiredTypeNationalValues,
             },
             {
               label: 'Internacionales',
               backgroundColor: '#29B0A0',
-              data: international_tickets
+              data: tickerIsRequiredTypeInternacionalValues
             },
             {
               label: 'Sin tiquetes',
               backgroundColor: '#382983',
-              data: not_tickets
+              data: tickerIsNotRequiredTypeNullValues
             },
           ],
-        };      
+        }; 
         }).catch((response) => {
           this.error.flag = true;
           this.error.class = "is-invalid";
           this.error.message = "No se pudo conectar al servicio: "+response;
         });
-      //End Get data Labor Graphic
-        
-        // this.permissionsDataCollection = {
-        //   labels: labels_months,
-        //   datasets: [
-        //     {
-        //       label: 'Automáticos',
-        //       backgroundColor: '#459BFF',
-        //       data: [key, 2, 3, 4, 10, 40, 39, 80, 40, 20, 12, 5],
-        //     },
-        //     {
-        //       label: 'Por aprobador',
-        //       backgroundColor: '#1719DA',
-        //       data: [30, 15, 5, 9, 10, 20, 19, 50, 20, 10, 10, 0]
-        //     },
-        //     /*{
-        //       label: "Tiquetes",
-        //       backgroundColor: "#4F656E",
-        //       borderColor: "#4F656E",
-        //       fill: true,
-        //       data: [
-        //         this.dashboard.data[year].monthly_report[0].January.Tickets,
-        //         this.dashboard.data[year].monthly_report[1].February.Tickets,
-        //         this.dashboard.data[year].monthly_report[2].March.Tickets,
-        //         this.dashboard.data[year].monthly_report[3].April.Tickets,
-        //         this.dashboard.data[year].monthly_report[4].May.Tickets,
-        //         this.dashboard.data[year].monthly_report[5].June.Tickets,
-        //         this.dashboard.data[year].monthly_report[6].July.Tickets,
-        //         this.dashboard.data[year].monthly_report[7].August.Tickets,
-        //         this.dashboard.data[year].monthly_report[8].September.Tickets,
-        //         this.dashboard.data[year].monthly_report[9].October.Tickets,
-        //         this.dashboard.data[year].monthly_report[10].November.Tickets,
-        //         this.dashboard.data[year].monthly_report[11].December.Tickets,
-        //         /!*this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),*!/
-        //       ],
-        //     },*/
-        //     /*{
-        //       label: "Permisos",
-        //       backgroundColor: "#8196AA",
-        //       borderColor: "#8196AA",
-        //       data: [
-        //         this.dashboard.data[year].monthly_report[0].January.Licenses,
-        //         this.dashboard.data[year].monthly_report[1].February.Licenses,
-        //         this.dashboard.data[year].monthly_report[2].March.Licenses,
-        //         this.dashboard.data[year].monthly_report[3].April.Licenses,
-        //         this.dashboard.data[year].monthly_report[4].May.Licenses,
-        //         this.dashboard.data[year].monthly_report[5].June.Licenses,
-        //         this.dashboard.data[year].monthly_report[6].July.Licenses,
-        //         this.dashboard.data[year].monthly_report[7].August.Licenses,
-        //         this.dashboard.data[year].monthly_report[8].September.Licenses,
-        //         this.dashboard.data[year].monthly_report[9].October.Licenses,
-        //         this.dashboard.data[year].monthly_report[10].November.Licenses,
-        //         this.dashboard.data[year].monthly_report[11].December.Licenses,
-        //         /!*this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),
-        //         this.getRandomInt(),*!/
-        //       ],
-        //     },*/
-        //   ],
-        // };
+
+      //End Get data Labor Graphic       
       }
+      
     },
   };
   </script>
