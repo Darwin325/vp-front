@@ -25,17 +25,16 @@
         <div class="title-filters">
           Perido convencional
         </div>
-          <div class="baseline_box mb-2" tabindex="0">
-            <label>Periodo Convencional</label>           
-            <vue-monthly-picker id="datepicker-init" :disabled="processing" v-model="dateInit" :monthLabels="locale" placeHolder="Fecha Inicial"  @input="dateRange" dateFormat="YYYY-MM"/>
-            <vue-monthly-picker id="datepicker-end" :disabled="processing"  v-model="dateEnd" :monthLabels="locale" placeHolder="Fecha final" @input="dateRange" dateFormat="YYYY-MM"/>
-            <!-- <div class="col-4 mb-md-5">
-              <b-form-datepicker id="datepicker-init" :disabled="processing" v-model="dateInit" :monthLabels="locale" placeHolder="Fecha Inicial"  @input="dateRange" dateFormat="YYYY-MM"></b-form-datepicker>
-            </div>
-            <div class="col-4 ml-0 mb-md-5">
-              <b-form-datepicker id="datepicker-end" :disabled="processing"  v-model="dateEnd" :monthLabels="locale" placeHolder="Fecha final" @input="dateRange" dateFormat="YYYY-MM"></b-form-datepicker>
-            </div> -->
+        <div class="d-flex select-datapicker">
+          <div class="baseline_box mb-2 m-0" tabindex="0">
+            <label>fecha inicial</label>
+            <vue-monthly-picker input-class="date-init" id="datepicker-init" :disabled="processing" v-model="dateInit" :monthLabels="locale" placeHolder="Fecha Inicial"  @input="dateRange" dateFormat="YYYY-MM"/>
           </div>
+          <div class="baseline_box mb-2 m-0" tabindex="0">
+            <label>fecha final</label>
+            <vue-monthly-picker id="datepicker-end" input-class="date-end" :disabled="processing"  v-model="dateEnd" :monthLabels="locale" placeHolder="Fecha final" @input="dateRange" dateFormat="YYYY-MM"/>
+          </div>
+        </div>
       </div>
       <div class="col-md-3">
         <div class="title-filters">
@@ -141,23 +140,6 @@ methods: {
       ,identification_number
       ,count_of_unions
     })
-    // let employees =  this.getEmployees;
-    // var result =employees.filter(obj=> obj.sharp_id == sharp_id);      
-    // this.userData = result[0]
-    // //this.userData
-    // // userData:{
-    // //   name:"Andres Moyaaaa",
-    // //   document_number: "1234567811",
-    // //   sharp_id: "12345611"
-    // // }
-    // // this.state.userData.name = result[0].name;
-    // console.log(result[0])
-    // console.log(sharp_id)
-    // console.log(name)
-    
-    // console.log(identification_number)
-    // console.log(count_of_unions)
-    // console.log(list_of_unions)
   },
   async dateRange(){
     let dateInit = this.dateInit.format('YYYY-MM');
@@ -167,23 +149,6 @@ methods: {
     }
     
   }
-  // async loadSyndicates() {
-  //   try {
-  //     this.loading = true;
-  //     let response = await AxiosPermisos.get(
-  //       `/permisos-sindicales/statistics/unions`,
-  //       true,'v2'
-  //     );
-  //     if (response.result.length === 0) {
-  //       alert("No podemos traer los nombres de los sindicatos");
-  //       return;
-  //     }
-  //     // var change_data = [];
-  //     Object.keys(response.result).map((key) => {this.options_Syndicate.push({"value" : response.result[key].id, "text" : response.result[key].name}) });
-  //   } catch (error) {
-  //     alert("Hay un error, no se pudo consultar los permisos");
-  //   }
-  // },
 },
 created: function(){
   this.getTest()
@@ -229,9 +194,30 @@ font-weight: 500;
 }
 .baseline_box{
 margin-top: 0;
-display: grid;
+}
+.select-datapicker {
+  display: flex;
+  column-gap: 10px;
+  
+}
+.select-datapicker .baseline_box  {
+  flex: 50%;
+  width: 50%;
+  height: 43px;
+}
+.select-datapicker .month-picker-wrapper {
+  min-width: 100%;
 
 }
+.vue-monthly-picker {
+  font-family: Ubuntu;
+  font-style: normal;
+  font-weight: 300 !important;
+  font-size: 16px;
+  margin-top: 8px;
+  padding-left: 10px;
+}
+
 .button-danger{
 border-radius: 20px;
 padding: 4px 8px;
