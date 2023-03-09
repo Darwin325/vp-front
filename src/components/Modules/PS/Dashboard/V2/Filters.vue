@@ -105,10 +105,10 @@ computed: {
 async beforeMount() {
   this.processingLaborUnions = true
   this.selected_T = null
-  await this.getTest().catch(({response: { data : { errors, message }}}) => {
+  await this.getTest().catch(({response: { data : { message }}}) => {
       alert(message)
-      console.log(errors)
-      console.log(message)
+      // console.log(errors)
+      // console.log(message)
     }).finally(() => {
     this.processingLaborUnions = false
   })
@@ -124,10 +124,10 @@ methods: {
       id
     })
     this.processing = true
-    await this.getTestEmployee(id).catch(({response: { data : { errors, message }}}) => {
+    await this.getTestEmployee(id).catch(({response: { data : { message }}}) => {
         alert(message)
-        console.log(errors)
-        console.log(message)
+        // console.log(errors)
+        // console.log(message)
       }).finally(() => {
       this.processing = false
     })
