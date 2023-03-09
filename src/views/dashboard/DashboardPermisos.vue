@@ -61,10 +61,11 @@
               <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative">
                 <div class="row align-items-end">
                   <template v-if="userSelected.is_show">
-                    <h3>{{ userSelected.name  }} pertenece a {{ userSelected.count_of_unions }} sindicatos</h3>                  
-                    <b-card class="col-12 tabs-labor-union border-0 p-0 pt-5 mb-5 pb-5 shadow-none">
+                    <h3>{{ userSelected.name  }} pertenece a {{ userSelected.count_of_unions }} sindicatos</h3> 
+                    <button class="button-descargar">Descargar informe</button>                 
+                    <b-card class="col-12 tabs-labor-union border-0 p-0 pt-5 mb-5 pb-5 shadow-none position-relative">
                       <b-tabs class="tabs-labor-union-content" v-for="(union, indexUnion) in userSelected.list_of_unions" :key="indexUnion">
-                        <b-tab class="tabs-labor-union-item" :title="union.name" @click="onTabChanged(union.id)">
+                        <b-tab class="tabs-labor-union-item" :title="union.name" @click="onTabChanged(union.id, userSelected.sharp_id)">
                         </b-tab>
                       </b-tabs>
                     </b-card>
@@ -562,15 +563,15 @@
         this.getWorkerInformation({"labor_union" : this.syndicateId, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd, "employee" : sharp_id}).then(()=> {
          this.workInformation.approved_with_tickets = this.getLaborWorkerInformation.approved_with_tickets;
          this.workInformation.approved_without_tickets =  this.getLaborWorkerInformation.approved_without_tickets;
-         this.workInformation.not_approved = this.getLaborWorkerInformation.not_approved;       
+         this.workInformation.not_approved = this.getLaborWorkerInformation.not_approved;                
         });        
-        
+        this.onTabChanged(this.syndicateId, sharp_id)      
       },
       changeRangeDates({dateInit, dateEnd}){
         this.dateRanges.is_show = true
         this.dateRanges.dateInit = dateInit;
         this.dateRanges.dateEnd = dateEnd;
-        this.onTabChanged(this.syndicateId)
+        this.onTabChanged(this.syndicateId,this.userSelected.sharp_id)
   
       },
       findDashboard(){
@@ -771,9 +772,10 @@
       getRandomInt() {
         return Math.floor(Math.random() * (50 - 5 + 1)) + 5;
       },
-      async onTabChanged(key){
-
-      this.getLaborGraphicData({"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd}).then(() =>{       
+      async onTabChanged(key, sharp_id){
+      let query = sharp_id == null ? {"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd} :{"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd, "employee" : sharp_id};
+      console.log(query)
+      this.getLaborGraphicData(query).then(() =>{       
 
           const labelsMonthsApproved = makeLabel(this.getGraphicDataUnion.approved)
           const uniqueApproved = labelsMonthsApproved.filter(onlyUnique)
@@ -1070,6 +1072,21 @@
       display: flex;
       flex-direction: row;
       gap: 20px;
+    }
+    .button-descargar {
+      position: absolute;
+      top: 15px;git stays 
+      right: 15px;
+      z-index: 9;
+      background: white;
+      border: none;
+      color: #5D5FEF;
+      font-family: Ubuntu;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 16px;
+      border: 1px solid #5D5FEF;
+      border-radius: 5px;
     }
     .info-user {
       display: flex;
