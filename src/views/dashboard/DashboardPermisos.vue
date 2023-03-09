@@ -109,11 +109,11 @@
               <div class="p-0 pt-5 pb-5 position-relative box-general">
                 <div class="shadow-1 p-4 px-5">
                   <p>Permisos aprobados sin tiquetes</p>
-                  <p>{{ this.workInformation.approved_with_tickets }}</p>
+                  <p> {{ this.workInformation.approved_without_tickets }}</p>
                 </div>
                 <div class="shadow-1 p-4 px-5">
                   <p>Permisos aprobados con tiquetes</p>
-                  <p> {{ this.workInformation.approved_without_tickets }}</p>
+                  <p>{{ this.workInformation.approved_with_tickets }}</p>
                 </div>
                 <div class="shadow-1 p-4 px-5">
                   <p>Permisos no aprobados</p>
