@@ -1233,18 +1233,6 @@ export default {
         (this.totalAbsenteeism.total - this.totalAbsenteeism.most_requested)
       ]
 
-      /* this.$nextTick(() => {
-           const tableSelected = document.getElementById('__BVID__123').classList
-       console.log(tableSelected)
-       console.log(tableSelected)
-       tableSelected.forEach(element => {
-           console.log(element)
-       });
-       tableSelected.add('col-12')
-
-               });*/
-
-
     },
     refreshData(page = 1){
       let data = {
