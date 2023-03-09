@@ -30,8 +30,7 @@ export default {
      */
     actGetLicenses: async ({
       commit
-      }, data) => {
-        console.log(data);
+      }, /*data*/) => {
         commit('setLoading', true); // Start loading
         let response = await ApiPermisos.GetLicenses();
         commit('setLoading', false); // End loading

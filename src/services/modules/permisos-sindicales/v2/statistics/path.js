@@ -5,6 +5,7 @@ const paths = {
   laborUnionsEmployees: root.concat('/unions/:union/employees'),
   laborUnionGraphicData: root.concat('/graphics-data'),
   laborUnionWorkerInformation: root.concat('/worker-information')
+  ,laborUnionDownloadReport: root.concat('/download-report')
 
 }
 

@@ -107,8 +107,6 @@ async beforeMount() {
   this.selected_T = null
   await this.getTest().catch(({response: { data : { message }}}) => {
       alert(message)
-      // console.log(errors)
-      // console.log(message)
     }).finally(() => {
     this.processingLaborUnions = false
   })
@@ -126,8 +124,6 @@ methods: {
     this.processing = true
     await this.getTestEmployee(id).catch(({response: { data : { message }}}) => {
         alert(message)
-        // console.log(errors)
-        // console.log(message)
       }).finally(() => {
       this.processing = false
     })
@@ -152,8 +148,6 @@ methods: {
 },
 created: function(){
   this.getTest()
-  // this.getLaborGraphicData()
-  // console.log(this.getGraphicDataUnion)
 } 
 }
 

@@ -15,9 +15,7 @@ async function getLaborUnionsEmployee (id = 0) {
   return await AxiosPermisos.get(url, true, 'v2')
 }
 async function getLaborUnionGraphicData (dataGraphic) {
-  console.log(dataGraphic)
   const url = paths.laborUnionGraphicData.concat(map_query(dataGraphic))
-  console.log(url)
   return await AxiosPermisos.get(url, true, 'v2')
 }
 async function getUnionWorkerInformation (dataWorker) {
@@ -25,10 +23,17 @@ async function getUnionWorkerInformation (dataWorker) {
   return await AxiosPermisos.get(url, true, 'v2')
 }
 
+async function getDownloadReportService (data = {}) {
+  const url = paths.laborUnionDownloadReport.concat(map_query(data))
+  return await AxiosPermisos.get(url, true, 'v2')
+}
+
+
 
 export {
   getLaborUnions,
   getLaborUnionsEmployee,
   getLaborUnionGraphicData,
   getUnionWorkerInformation
+  ,getDownloadReportService
 }

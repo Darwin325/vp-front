@@ -57,12 +57,18 @@
               </div>
             </div>
           </template>
-            <div class="col-12 mb-3 mb-md-5">
+            <div class="col-12 mb-3 mb-md-5" v-if="userSelected.is_show || dateRanges.is_show">
               <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative">
                 <div class="row align-items-end">
                   <template v-if="userSelected.is_show">
                     <h3>{{ userSelected.name  }} pertenece a {{ userSelected.count_of_unions }} sindicatos</h3> 
-                    <button class="button-descargar">Descargar informe</button>                 
+                    <button
+                        class="button-descargar"
+                        @click.prevent="downloadReportOfEmployee"
+                        :disabled="isProcessingDownload"
+                    >
+                      Descargar informe
+                    </button>
                     <b-card class="col-12 tabs-labor-union border-0 p-0 pt-5 mb-5 pb-5 shadow-none position-relative">
                       <b-tabs class="tabs-labor-union-content" v-for="(union, indexUnion) in userSelected.list_of_unions" :key="indexUnion">
                         <b-tab class="tabs-labor-union-item" :title="union.name" @click="onTabChanged(union.id, userSelected.sharp_id)">
@@ -283,6 +289,8 @@
   import BarChart from "@/components/charts/BarChart.js";
   import AvailabilityPermissionsChart from "@/components/charts/AvailabilityPermissionsChart.js";
   import Filters from "@/components/Modules/PS/Dashboard/V2/Filters";
+
+  import XLSX from 'xlsx'
   
   export default {
     name: "DashboardPermisos",
@@ -470,6 +478,7 @@
           approved_without_tickets: 0,
           not_approved: 0,
         }
+        ,isProcessingDownload: false
       };
     },
     beforeMount() {    
@@ -534,6 +543,7 @@
       ...mapGetters('permisosSindicalesStatisticsLaborsUnions', [
         'getGraphicDataUnion',
         'getLaborWorkerInformation'
+        ,'getLaborDownloadReport'
       ])      
     },
     methods: {
@@ -547,8 +557,56 @@
       ...mapActions("permisosSindicalesStatisticsLaborsUnions", [
         "getLaborGraphicData",
         "getWorkerInformation"
-      ]),    
-      changeSyndicate({id}){
+        ,'getDownloadReport'
+      ]),
+      async downloadReportOfEmployee ()
+      {
+        this.isProcessingDownload = true
+        await this.getDownloadReport({ labor_union: this.syndicateId
+          ,start_period: this.dateRanges.dateInit
+          ,employee: this.userSelected.sharp_id
+          ,end_period: this.dateRanges.dateEnd
+        }).finally(() => {
+          this.isProcessingDownload = false
+        })
+        const data = this.getLaborDownloadReport
+        if(
+            data.length
+        ) {
+          const fileName = this.userSelected.name.concat(`${this.dateRanges.dateInit} - ${this.dateRanges.dateEnd}`)
+          const sheet = XLSX.utils.json_to_sheet(data)
+          const book = XLSX.utils.book_new()
+
+          XLSX.utils.book_append_sheet(
+              book
+              ,sheet
+              ,`${this.dateRanges.dateInit} - ${this.dateRanges.dateEnd}`
+          )
+
+          /*
+            Personalizar los encabezados
+           */
+          const headings = [
+              ['Nombre'
+                ,'Identificación'
+                ,'Sharp Id'
+                ,'Sindicato'
+                ,'Días de permiso'
+                ,'Fecha inicio del permiso'
+                ,'Fecha final del permiso'
+                ,'Tipo de tiquete'
+                ,'Cantidad de tiquete'
+                ,'Periodo convencional'
+              ]
+          ]
+
+          XLSX.utils.sheet_add_aoa(sheet, headings)
+          XLSX.writeFile(book, `${fileName}.xlsx`)
+        } else {
+          alert('¡Lo sentimos no hay informacion!')
+        }
+      }
+     ,changeSyndicate({id}){
         this.syndicateId = id
         // this.onTabChanged(id)
       },
@@ -774,7 +832,6 @@
       },
       async onTabChanged(key, sharp_id){
       let query = sharp_id == null ? {"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd} :{"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd, "employee" : sharp_id};
-      console.log(query)
       this.getLaborGraphicData(query).then(() =>{       
 
           const labelsMonthsApproved = makeLabel(this.getGraphicDataUnion.approved)
@@ -1075,7 +1132,7 @@
     }
     .button-descargar {
       position: absolute;
-      top: 15px;git stays 
+      top: 15px;
       right: 15px;
       z-index: 9;
       background: white;

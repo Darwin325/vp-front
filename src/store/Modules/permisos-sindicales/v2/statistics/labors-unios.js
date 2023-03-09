@@ -3,15 +3,17 @@ import {
   getLaborUnionsEmployee,
   getLaborUnionGraphicData,
   getUnionWorkerInformation
+  ,getDownloadReportService
 } from '@/services/modules/permisos-sindicales/v2/statistics/service'
 
 const state = () => ({
   laborUnions:[],
   employees: [],
   laborGraphicsData: [],
-  laborWorkerInformation: [],
+  laborWorkerInformation: []
+  ,downloadReport: {
 
-  
+  }
 })
 
 const mutations = {
@@ -27,6 +29,9 @@ const mutations = {
   SET_LABOR_WORKER_INFORMATION (state, workerInformation = []) {
     state.laborWorkerInformation = workerInformation
   }
+  ,SET_LABOR_DOWNLOAD_REPORT (state, result ) {
+    state.downloadReport = result
+  }
 }
 
 const actions = {
@@ -39,23 +44,27 @@ const actions = {
     commit('SET_LABOR_UNIONS_EMPLOYEE', result)
   },
   async getLaborGraphicData({commit},dataGraphic) {
-    console.log(dataGraphic)
     const { result } = await getLaborUnionGraphicData(dataGraphic)
     commit('SET_LABOR_GRAPHICS_DATA', result)
   },
   async getWorkerInformation({commit},dataWorker) {
     const { result } = await getUnionWorkerInformation(dataWorker)
     commit('SET_LABOR_WORKER_INFORMATION', result)
-  }  
-  
+  }
+
+  ,async getDownloadReport({commit}, data = {}) {
+    const { result } = await getDownloadReportService(data)
+    commit('SET_LABOR_DOWNLOAD_REPORT', result)
+  }
 }
 
 const getters = {
   getLaborUnions: (state) => { return state.laborUnions },
   getEmployees: (state) => { return state.employees },
   getGraphicDataUnion: (state) => { return state.laborGraphicsData },
-  getLaborWorkerInformation: (state) => { return state.laborWorkerInformation},
-  
+  getLaborWorkerInformation: (state) => { return state.laborWorkerInformation}
+  ,getLaborDownloadReport: (state) => { return state.downloadReport}
+
 }
 
 export default {
