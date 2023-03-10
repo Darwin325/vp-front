@@ -11,7 +11,12 @@
               </div>
               <div class="shadow-1 cont-chart">
                 <div>
-                  <Filters @change:sindicate-id="changeSyndicate" @change:user-selected="changeSelectUser"  @change:range-dates="changeRangeDates"/>    
+                  <Filters
+                      :errors="errorOfFilters"
+                      @change:sindicate-id="changeSyndicate"
+                      @change:user-selected="changeSelectUser"
+                      @change:range-dates="changeRangeDates"
+                      @click:clear-filter="clearFilter"/>
                 </div>
                 <div class="d-none">
                   <div class="w-100 d-flex justify-content-end">
@@ -70,8 +75,13 @@
                       Descargar informe
                     </button>
                     <b-card class="col-12 tabs-labor-union border-0 p-0 pt-5 mb-5 pb-5 shadow-none position-relative">
-                      <b-tabs class="tabs-labor-union-content" v-for="(union, indexUnion) in userSelected.list_of_unions" :key="indexUnion">
-                        <b-tab class="tabs-labor-union-item" :title="union.name" @click="onTabChanged(union.id, userSelected.sharp_id)">
+                      <b-tabs class="tabs-labor-union-content"
+                              v-for="(union, indexUnion) in userSelected.list_of_unions"
+                              :key="indexUnion">
+                        <b-tab class="tabs-labor-union-item active-tab"
+                               :title="union.name"
+                               @class="syndicateId === union.id ? 'active-tab': ''"
+                               @click="onTabChanged(union.id, userSelected.sharp_id)">
                         </b-tab>
                       </b-tabs>
                     </b-card>
@@ -479,6 +489,10 @@
           not_approved: 0,
         }
         ,isProcessingDownload: false
+        ,errorOfFilters: {
+          show: false,
+          data: []
+        }
       };
     },
     beforeMount() {    
@@ -558,8 +572,16 @@
         "getLaborGraphicData",
         "getWorkerInformation"
         ,'getDownloadReport'
-      ]),
-      async downloadReportOfEmployee ()
+
+      ])
+      ,clearFilter ()
+      {
+        this.userSelected.is_show = false
+        this.dateRanges.is_show = false
+        this.errorOfFilters.show = false
+        this.errorOfFilters.data = []
+      }
+      ,async downloadReportOfEmployee ()
       {
         this.isProcessingDownload = true
         await this.getDownloadReport({ labor_union: this.syndicateId
@@ -832,7 +854,10 @@
       },
       async onTabChanged(key, sharp_id){
       let query = sharp_id == null ? {"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd} :{"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd, "employee" : sharp_id};
-      this.getLaborGraphicData(query).then(() =>{       
+      this.getLaborGraphicData(query).then(() =>{
+
+        this.errorOfFilters.show = false
+        this.errorOfFilters.data = []
 
           const labelsMonthsApproved = makeLabel(this.getGraphicDataUnion.approved)
           const uniqueApproved = labelsMonthsApproved.filter(onlyUnique)
@@ -957,11 +982,13 @@
             },
           ],
         }; 
-        }).catch((response) => {
-          this.error.flag = true;
-          this.error.class = "is-invalid";
-          this.error.message = "No se pudo conectar al servicio: "+response;
-        });
+        }).catch(({ response: { data : { message }} }) => {
+        this.errorOfFilters.show = true
+        this.errorOfFilters.data = message
+          // this.error.flag = true;
+          // this.error.class = "is-invalid";
+          // this.error.message = "No se pudo conectar al servicio: "+response;
+      })
 
       //End Get data Labor Graphic       
       }
@@ -970,8 +997,9 @@
   };
   </script>
 <style lang="scss">
+
   #page-dashboard {
-  
+
     .cont-title {
       margin-top: 5px;
       h3 {

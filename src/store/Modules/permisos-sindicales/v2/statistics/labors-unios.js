@@ -11,9 +11,7 @@ const state = () => ({
   employees: [],
   laborGraphicsData: [],
   laborWorkerInformation: []
-  ,downloadReport: {
-
-  }
+  ,downloadReport: []
 })
 
 const mutations = {
@@ -31,6 +29,12 @@ const mutations = {
   }
   ,SET_LABOR_DOWNLOAD_REPORT (state, result ) {
     state.downloadReport = result
+  }
+  ,SET_CLEAR_FILTERS (state)
+  {
+    state.employees = []
+    state.laborWorkerInformation = []
+    state.laborGraphicsData = []
   }
 }
 
@@ -55,6 +59,10 @@ const actions = {
   ,async getDownloadReport({commit}, data = {}) {
     const { result } = await getDownloadReportService(data)
     commit('SET_LABOR_DOWNLOAD_REPORT', result)
+  }
+  ,clearFilters ({commit})
+  {
+    commit('SET_CLEAR_FILTERS')
   }
 }
 

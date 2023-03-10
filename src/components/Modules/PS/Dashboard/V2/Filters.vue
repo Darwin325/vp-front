@@ -4,6 +4,17 @@
         Filtros
       </div>
     <div class="row">
+      <b-col cols="12">
+        <p v-if="errors.show" style="color: red">
+          <b>Por favor corrige los siguientes error(es):</b>
+        <ul>
+          <li v-for="(error, errorKey) in errors.data"
+              :key="errorKey">
+            {{ error }}
+          </li>
+        </ul>
+        </p>
+      </b-col>
       <div class="col-md-3">
         <div class="title-filters">
           Sindicato
@@ -28,11 +39,27 @@
         <div class="d-flex select-datapicker">
           <div class="baseline_box mb-2 m-0" tabindex="0">
             <label>fecha inicial</label>
-            <vue-monthly-picker input-class="date-init" id="datepicker-init" :disabled="processing" v-model="dateInit" :monthLabels="locale" placeHolder="Fecha Inicial"  @input="dateRange" dateFormat="YYYY-MM"/>
+            <vue-monthly-picker
+                input-class="date-init"
+                id="datepicker-init"
+                :disabled="processing"
+                v-model="dateInit"
+                :monthLabels="locale"
+                placeHolder="Fecha Inicial"
+                @input="dateRange"
+                dateFormat="YYYY-MM"/>
           </div>
           <div class="baseline_box mb-2 m-0" tabindex="0">
             <label>fecha final</label>
-            <vue-monthly-picker id="datepicker-end" input-class="date-end" :disabled="processing"  v-model="dateEnd" :monthLabels="locale" placeHolder="Fecha final" @input="dateRange" dateFormat="YYYY-MM"/>
+            <vue-monthly-picker
+                id="datepicker-end"
+                input-class="date-end"
+                :disabled="processing"
+                v-model="dateEnd"
+                :monthLabels="locale"
+                placeHolder="Fecha final"
+                @input="dateRange"
+                dateFormat="YYYY-MM"/>
           </div>
         </div>
       </div>
@@ -57,7 +84,9 @@
           </div>
       </div>
       <div class="col-md-3">
-          <button class="button-danger">
+          <button
+              @click.prevent="clearFilter"
+              class="button-danger">
             Quitar todos los filtros
           </button>
       </div>
@@ -72,7 +101,8 @@ import {
 } from "vuex"
 
 export default {
-name: "Filters",
+  props: ['errors']
+  ,name: "Filters",
 data: () => ({
   selected_Syndicate: null,
   options_Syndicate: [
@@ -116,8 +146,24 @@ methods: {
     'getTest',
     'getTestEmployee',
     'getLaborGraphicData'
+    ,'clearFilters'
   ]),
-  async testHelloWord(id) {
+  clearFilter ()
+  {
+    if (
+        this.selected_Syndicate !== null
+        || this.dateInit !== ''
+        || this.dateEnd !== ''
+    ) {
+      this.$emit('click:clear-filter')
+      this.clearFilters()
+      this.selected_Syndicate = null
+      this.dateInit = ''
+      this.dateEnd = ''
+      this.selected_T = null
+    }
+  }
+  ,async testHelloWord(id) {
     this.$emit('change:sindicate-id', {
       id
     })
@@ -127,6 +173,8 @@ methods: {
       }).finally(() => {
       this.processing = false
     })
+    this.dateInit = ''
+    this.dateEnd = ''
   },
   async testUser({ sharp_id, name, list_of_unions, identification_number, count_of_unions }) {
     this.$emit('change:user-selected', {
@@ -137,13 +185,21 @@ methods: {
       ,count_of_unions
     })
   },
-  async dateRange(){
-    let dateInit = this.dateInit.format('YYYY-MM');
-    let dateEnd = this.dateEnd.format('YYYY-MM');
-    if(dateInit != '' && dateEnd != ''){
-      this.$emit('change:range-dates', {dateInit, dateEnd})
+  async dateRange()
+  {
+    if(
+        this.selected_Syndicate !== null
+        && this.dateInit !== ''
+        && this.dateEnd !== ''
+    ){
+      let dateInit = this.dateInit.format('YYYY-MM')
+      let dateEnd = this.dateEnd.format('YYYY-MM')
+      this.$emit('change:range-dates', {
+        dateInit
+        ,dateEnd
+      })
     }
-    
+
   }
 },
 created: function(){
