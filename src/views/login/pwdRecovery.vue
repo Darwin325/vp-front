@@ -80,8 +80,8 @@
         <div v-if="!loadingOn">
           <button
             type="submit"
-            class="mt-1 btn btn-block btn-darkblue-1">
-            Continuar
+            class="m-0 mt-1  mb-2  btn-block btn btn_search">
+            <span class="cta" style="margin: auto; color: rgb(255, 255, 255);"> Continuar</span>
           </button>
         </div>
         <div v-else-if="loadingOn" class="spinner-border" role="status">
@@ -90,9 +90,10 @@
       </form>
       <router-link to="/">
         <button
+          style="background: red;"
           type="button"
-          class="mt-1 btn btn-block btn-white-1">
-          Cancelar
+          class="mt-1 m-0  btn btn-block  btn_search">
+          <span class="cta" style="margin: auto; color: rgb(255, 255, 255);">Cancelar</span>
         </button>
       </router-link>
       <div>
