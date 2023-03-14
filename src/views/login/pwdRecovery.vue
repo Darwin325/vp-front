@@ -3,8 +3,11 @@
     <div
       class="cont-form-recovery w-50 px-4 px-md-5 py-5 mt-1 mt-md-0 d-flex flex-column justify-content-center align-items-center"
     >
-      <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
+      <!-- <div class="cont-frist-icon mt-0 mb-0 d-none d-lg-block">
         <span class="icon-logovp"></span>
+      </div> -->
+      <div class="cont-frist-icon " align="center">
+        <img class="image" src="../../assets/images/login/master_isotipo_VP.svg" alt="logo" />
       </div>
       <p class="title text-center mb-1"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
       <p class="title2 text-center mb-2">Recuerda que debe tener al menos 8 y maximo 12 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
@@ -229,24 +232,23 @@ export default {
 .page-recovery {
   .cont-frist-icon {
     font-size: 80px;
-    color: #ffffff;
+    color: #000000;
   }
   .cont-form-recovery {
     background-color: #1c6776;
     border-radius: 25px;
 
     .title {
-      color: #ffffff;
+      color: #000000;
       font-size: 18px;
       line-height: 18px;
-
       @media (min-width: 576px) {
         font-size: 18px;
         line-height: 18px;
       }
     }
     .title2 {
-      color: #ffffff;
+      color: #000000;
       font-size: 12px;
       line-height: 14px;
 

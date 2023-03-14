@@ -146,7 +146,8 @@ export default {
 <style lang="scss">
 .page-recovery {
   width: 100%;
-  height: auto;
+  // height: auto;
+  height: 100%;
   background: url("../../assets/images/login/3_login.svg") ;
   background-repeat: no-repeat;
   background-size: cover;
@@ -175,7 +176,7 @@ export default {
       border-radius: 24px;
 
     .title {
-      color: #ffffff;
+      color: #000000;
       font-size: 18px;
       line-height: 18px;
 
@@ -185,7 +186,7 @@ export default {
       }
     }
     .title2 {
-      color: #ffffff;
+      color: #000000;
       font-size: 12px;
       line-height: 14px;
 
@@ -197,8 +198,11 @@ export default {
     .recovery-form {
       .form-group {
         label {
-          color: #fff;
+          color: #000;
           font-size: 12px;
+        }
+        input {
+          border: 1px solid #000 !important;
         }
 
         
@@ -288,7 +292,7 @@ label{
 
 font-family: Ubuntu;
 font-style: normal;
-font-weight: normal;
+font-weight: 300;
 font-size: 12px;
 line-height: 16px;
 color: #CFD8DC;
@@ -310,7 +314,7 @@ background: #ffffff;
 /* body regular */
 font-family: Ubuntu;
 font-style: normal;
-font-weight: normal;
+font-weight: 300;
 font-size: 16px;
 line-height: 28px;
 

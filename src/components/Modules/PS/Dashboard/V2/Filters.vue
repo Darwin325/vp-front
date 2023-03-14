@@ -111,7 +111,7 @@ data: () => ({
     { value: "sindicato 2", text: "sindicato 2" },
   ],
   selected_A: null,
-  locale: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  locale: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
   dateInit: '',
   dateEnd: '',
   selected_T: {},
