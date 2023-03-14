@@ -52,7 +52,7 @@
                 <div class="">
                   <img class="logo-user"
                        src='../../assets/images/icons/icon-user.svg'
-                       style="margin:auto;"  alt="logo" />
+                       style=" margin: auto"  alt="logo" />
                 </div>
                 <div class="text-left">
                   <p>{{ userSelected.name  }}</p>
@@ -64,7 +64,14 @@
           </template>
             <div class="col-12 mb-3 mb-md-5" v-if="userSelected.is_show || dateRanges.is_show">
               <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative">
-                <div class="row align-items-end">
+                <div class="row align-items-end no-padding">
+                  <button
+                      class="button-descargar"
+                      @click.prevent="downloadReportOfLaborUnion"
+                      :disabled="isProcessingDownloadlaborunion"
+                  >
+                    Descargar informe
+                  </button>
                   <template v-if="userSelected.is_show">
                     <h3>{{ userSelected.name  }} pertenece a {{ userSelected.count_of_unions }} sindicatos</h3> 
                     <button
@@ -74,17 +81,16 @@
                     >
                       Descargar informe
                     </button>
-                    <b-card class="col-12 tabs-labor-union border-0 p-0 pt-5 mb-5 pb-5 shadow-none position-relative">
-                      <b-tabs class="tabs-labor-union-content"
-                              v-for="(union, indexUnion) in userSelected.list_of_unions"
-                              :key="indexUnion">
-                        <b-tab class="tabs-labor-union-item active-tab"
-                               :title="union.name"
-                               @class="syndicateId === union.id ? 'active-tab': ''"
-                               @click="onTabChanged(union.id, userSelected.sharp_id)">
-                        </b-tab>
-                      </b-tabs>
-                    </b-card>
+                    <ul class="box-tabs col-12  mt-5 mb-5 shadow-none position-relative">
+                      <li v-for="(union, indexUnion) in userSelected.list_of_unions" :key="indexUnion" class="nav-item" @click="currentTab = indexUnion" :class="{active: currentTab === indexUnion}">
+                        <a href="#" data-toggle="tab"  @click="onTabChanged(union.id, userSelected.sharp_id)">
+                          {{union.name}}
+                        </a>
+                      </li>
+                    </ul>
+ 
+
+                   
                   </template>
                   <template v-if="dateRanges.is_show">                  
                     <div class="col-md-6 border-column">
@@ -203,7 +209,7 @@
               <div class="row">
                 <div class="col-12 col-md-6">
                   <div class="cont-txt text-center">
-                    <!--p class="title">Total población</p-->
+                    <!--<p class="title">Total población</p>-->
                     <p class="number">{{this.population}}</p>
                     <p class="title">Personas</p>              
                     <!-- .cont-desc -->
@@ -488,11 +494,13 @@
           approved_without_tickets: 0,
           not_approved: 0,
         }
+        ,isProcessingDownloadlaborunion: false
         ,isProcessingDownload: false
         ,errorOfFilters: {
           show: false,
           data: []
         }
+        ,tabTest: ''
       };
     },
     beforeMount() {    
@@ -581,9 +589,57 @@
         this.errorOfFilters.show = false
         this.errorOfFilters.data = []
       }
+      ,async downloadReportOfLaborUnion ()
+      {
+        this.isProcessingDownloadlaborunion = true
+        await this.getDownloadReport({ labor_union: this.syndicateId
+          ,start_period: this.dateRanges.dateInit
+          // ,employee: this.userSelected.sharp_id
+          ,end_period: this.dateRanges.dateEnd
+        }).finally(() => {
+          this.isProcessingDownloadlaborunion = false
+        })
+        const data = this.getLaborDownloadReport
+        if(
+            data.length
+        ) {
+          const fileName = "reporte".concat(`${this.dateRanges.dateInit} - ${this.dateRanges.dateEnd}`)
+          const sheet = XLSX.utils.json_to_sheet(data)
+          const book = XLSX.utils.book_new()
+
+          XLSX.utils.book_append_sheet(
+              book
+              ,sheet
+              ,`${this.dateRanges.dateInit} - ${this.dateRanges.dateEnd}`
+          )
+
+          /*
+            Personalizar los encabezados
+           */
+          const headings = [
+              ['Nombre'
+                ,'Identificación'
+                ,'Sharp Id'
+                ,'Sindicato'
+                ,'Días de permiso'
+                ,'Fecha inicio del permiso'
+                ,'Fecha final del permiso'
+                ,'Tipo de tiquete'
+                ,'Cantidad de tiquete'
+                ,'Periodo convencional'
+              ]
+          ]
+
+          XLSX.utils.sheet_add_aoa(sheet, headings)
+          XLSX.writeFile(book, `${fileName}.xlsx`)
+        } else {
+          alert('¡Lo sentimos no hay informacion!')
+        }
+      }
       ,async downloadReportOfEmployee ()
       {
         this.isProcessingDownload = true
+        
         await this.getDownloadReport({ labor_union: this.syndicateId
           ,start_period: this.dateRanges.dateInit
           ,employee: this.userSelected.sharp_id
@@ -853,6 +909,7 @@
         return Math.floor(Math.random() * (50 - 5 + 1)) + 5;
       },
       async onTabChanged(key, sharp_id){
+      // this.isProcessingDownload = true
       let query = sharp_id == null ? {"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd} :{"labor_union" : key, "start_period" : this.dateRanges.dateInit, "end_period" : this.dateRanges.dateEnd, "employee" : sharp_id};
       this.getLaborGraphicData(query).then(() =>{
 
@@ -1115,6 +1172,7 @@
       line-height: 22px;
       margin-bottom: 6px;
     }
+    .box-tabs,
     .tabs-labor-union .card-body {
       display: flex;
       flex-direction: row;
@@ -1124,6 +1182,11 @@
       border: 1px solid #C9CAFF;
       width: max-content;
     }
+    .nav-item.active a {
+      color: #ffffff !important;
+      background: #5D5FEF !important;
+    }
+    .nav-item a,
     .tabs-labor-union a,
     .tabs-labor-union-item {
       font-style: normal;
@@ -1140,15 +1203,15 @@
       width: max-content;
       cursor: pointer;
       border: none !important;
-      margin: 2px 0;
+      margin: 2px 0px;
       &:hover,
-      &.active-tab {
+      &.active {
         color: #ffffff !important;
         background: #5D5FEF !important;
       }
-      &.active-tab {
+      /* &.active {
         pointer-events: none;
-      }
+      } */
     }
     .tabs-labor-union .tab-content {
       display: none;
@@ -1185,6 +1248,14 @@
         line-height: 22px;
         margin-bottom: 6px;
       }
+    }
+    .vmp-input-append {
+      display: none;
+
+    }
+    .no-padding {
+      margin: 0 !important;
+
     }
   }
   </style>

@@ -83,7 +83,7 @@
             </b-form-select>
           </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-12">
           <button
               @click.prevent="clearFilter"
               class="button-danger">
