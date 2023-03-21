@@ -59,10 +59,9 @@
         <div style="margin-top:15%;">
        <h3 class=" mb-12 title-card" style="color: #263238;">{{this.msjModal}}</h3>
          </div>
-       
         <button 
                 type="button" 
-                class="button-primary btn_return" @click="hideModal">
+                class=" btn button-primary btn_return" @click="hideModal">
                 <span class="cta">Volver</span>
         </button>
       </b-modal>
@@ -265,12 +264,21 @@ margin: 30px 0px;
 }
   }
 }
-.btn_return{
-position: absolute;
-bottom: 16px;
-left: 25%;
-margin: auto;
-width: 189px;
+
+.modal-dialog .btn_return{
+// position: absolute;
+// bottom: 16px;
+// left: 25%;
+// margin: auto;
+// width: 189px;
+  position: relative ;
+  top: 0 ;
+  margin: 20px auto 0 !important;
+  left: initial ;
+  bottom: initial ;
+  display: block ;
+  padding: initial;
+  background: #5d5fef;
 }
 
 
