@@ -59,10 +59,9 @@
         <div style="margin-top:15%;">
        <h3 class=" mb-12 title-card" style="color: #263238;">{{this.msjModal}}</h3>
          </div>
-       
         <button 
                 type="button" 
-                class="button-primary btn_return" @click="hideModal">
+                class=" btn button-primary btn_return" @click="hideModal">
                 <span class="cta">Volver</span>
         </button>
       </b-modal>
@@ -146,7 +145,8 @@ export default {
 <style lang="scss">
 .page-recovery {
   width: 100%;
-  height: auto;
+  // height: auto;
+  height: 100%;
   background: url("../../assets/images/login/3_login.svg") ;
   background-repeat: no-repeat;
   background-size: cover;
@@ -175,7 +175,7 @@ export default {
       border-radius: 24px;
 
     .title {
-      color: #ffffff;
+      color: #000000;
       font-size: 18px;
       line-height: 18px;
 
@@ -185,7 +185,7 @@ export default {
       }
     }
     .title2 {
-      color: #ffffff;
+      color: #000000;
       font-size: 12px;
       line-height: 14px;
 
@@ -197,8 +197,11 @@ export default {
     .recovery-form {
       .form-group {
         label {
-          color: #fff;
+          color: #000;
           font-size: 12px;
+        }
+        input {
+          border: 1px solid #000 !important;
         }
 
         
@@ -261,12 +264,21 @@ margin: 30px 0px;
 }
   }
 }
-.btn_return{
-position: absolute;
-bottom: 16px;
-left: 25%;
-margin: auto;
-width: 189px;
+
+.modal-dialog .btn_return{
+// position: absolute;
+// bottom: 16px;
+// left: 25%;
+// margin: auto;
+// width: 189px;
+  position: relative ;
+  top: 0 ;
+  margin: 20px auto 0 !important;
+  left: initial ;
+  bottom: initial ;
+  display: block ;
+  padding: initial;
+  background: #5d5fef;
 }
 
 
@@ -288,7 +300,7 @@ label{
 
 font-family: Ubuntu;
 font-style: normal;
-font-weight: normal;
+font-weight: 300;
 font-size: 12px;
 line-height: 16px;
 color: #CFD8DC;
@@ -310,7 +322,7 @@ background: #ffffff;
 /* body regular */
 font-family: Ubuntu;
 font-style: normal;
-font-weight: normal;
+font-weight: 300;
 font-size: 16px;
 line-height: 28px;
 
