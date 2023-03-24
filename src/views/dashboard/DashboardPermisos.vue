@@ -140,16 +140,24 @@
           </template>
   
           <!-- .col -->
-          <div class="col-12 d-none">
+          <div class="col-12">
             <h3 class="text-left pb-5">Información del Sindicato</h3>
           </div>
-          <div class="col-12 col-md-4 d-none">
+          <div class="shadow-1 m-3 col-12 text-left p-4">
+            <p>Acuerdo convencional</p>
+            <div class=" d-flex box-info-sindicato">
+              <p>desde <span>28/mar/2020</span> hasta <span>24/Oct/2024</span></p>
+              <p>Total días de permisos <span>350</span></p><p>Total de tiquetes<span>50</span></p>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
             <!-- .cont-title -->
             <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
               <div class="cont-title d-flex align-items-center mb-4">
                 <span class="icon icon-check-calendar mr-3"></span>
-                <h3 class="mb-0">Disponibilidad de permisos</h3>
+                <h3 class="mb-0">Seguimiento de días de permisos></h3>
               </div>
+              <p class="m-0 col-12">Total días permitidos <span>350</span></p>
               <div class="dashboard-permissions">
                 <availability-permissions-chart
                     :chart-data="availabilityPermisionsChartdatacollection"
@@ -158,11 +166,11 @@
               </div>
   
               <div class="cont-txt position-absolute text-center">
-                <p class="title">Total permisos</p>
+                <p class="title">Días permitidos</p>
                 <p class="number">{{this.available_licenses}}</p>
                 <div class="cont-desc">
-                  <p>Convención</p>
-                  <p>{{this.yearSel}}</p>
+                  <p class="title">Días adicionales utilizados</p>
+                  <p class="number">200</p>
                 </div>
                 <!-- .cont-desc -->
               </div>
@@ -171,13 +179,14 @@
             <!-- .cont-doughnut-chart -->
           </div>
           <!-- .col -->
-          <div class="col-12 col-md-4 mt-4 mt-md-0 d-none">
+          <div class="col-12 col-md-4 mt-4 mt-md-0 ">
             <!-- .cont-title -->
             <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
               <div class="cont-title d-flex align-items-center mb-4">
                 <span class="icon icon-airplane mr-3"></span>
-                <h3 class="mb-0">Disponibilidad de tiquetes</h3>
+                <h3 class="mb-0">Seguimiento de tiquetes</h3>
               </div>
+              <p class="m-0 col-12">Total de tiquetes <span>50</span></p>
               <div class="dashboard-permissions">
                 <availability-permissions-chart
                     :chart-data="availabilityTicketsChartdatacollection"
@@ -186,11 +195,11 @@
               </div>
   
               <div class="cont-txt position-absolute text-center">
-                <p class="title">Total de tiquetes</p>
+                <p class="title">Tiquetes utilizados</p>
                 <p class="number">{{this.available_tickets}}</p>
                 <div class="cont-desc">
-                  <p>Convención</p>
-                  <p>{{this.yearSel}}</p>
+                  <p class="title">Tiquetes adicionales utilizados</p>
+                  <p class="number">200</p>
                 </div>
                 <!-- .cont-desc -->
               </div>
@@ -758,7 +767,7 @@
         this.availabilityPermisionsChartdatacollection = {
           datasets: [
             {
-              backgroundColor: ["#459BFF", "#1719DA"],
+              backgroundColor: ["#C33517", "#6AAFFF"],
               data: [
                 numPermisos, 
                 this.dashboard.data[year].available_licenses - numPermisos
@@ -766,7 +775,7 @@
             },
           ],
   
-          labels: ["Utilizados", "Disponibles"],
+          labels: ["Días permitidos", "Días disponibles", "Días adicionales utilizados"],
         };
       },
       fillAvailabilityTicketsChart(year) {
@@ -796,7 +805,7 @@
             },
           ],
   
-          labels: ["Utilizados", "Disponibles"],
+          labels: ["Tiquetes utilizados", "Tiquetes disponibles", "Tiquetes adicionales"],
         };
       },
       fillAvailabilityViaticsChart(year) {
@@ -1080,6 +1089,9 @@
         }
       }
     }
+    .box-info-sindicato {
+
+    }
     .dashboard-permissions{
       width: 300px;
       margin: 0 auto;
@@ -1112,23 +1124,22 @@
     .cont-doughnut-chart {
       .cont-txt {
         color: #303030;
-        width: 126px;
-        height: 120px;
-        top: calc(50% - 60px);
-        left: calc(50% - 63px);
-  
+        width: 100% !important;
+        height: 120px !important;
+        top: calc(50%) !important;
+        left: calc(50%) !important;
+        transform: translate(-50%, -50%) !important;
         .title {
-          font-size: 14px;
           margin-bottom: 0;
+          font: normal normal 300 14px/1 "Ubuntu";
+          color: #303030;
         }
         .number {
-          font-size: 40px;
-          line-height: 40px;
-          font-weight: bold;
           margin-bottom: 0;
           padding: 10px 0;
+          color: #303030;
+          font: normal normal bold 20px/1 "Ubuntu" !important;
         }
-  
         .cont-desc {
           font-size: 12px;
           p {
@@ -1160,6 +1171,23 @@
     }
     .baseline_box label {
       color: #78909C;
+    }
+    .b-form-datepicker {
+      background: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      height: 40px !important;
+      align-items: center;
+    }
+
+    .b-form-datepicker label {
+      position: relative;
+      left: initial;
+      top: 0;
+      padding: 0;
+      text-align: left;
+      line-height: 1;
+      min-height: auto;
     }
     .custom-select {
       background: url('../../assets/images/icons/arrow-select.svg') center right/22px no-repeat;

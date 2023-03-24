@@ -34,12 +34,29 @@
       </div>
       <div class="col-md-3">
         <div class="title-filters">
+          Sociedad
+        </div>
+        <div class="baseline_box mb-2" tabindex="0">
+          <label>Sociedad</label>
+          <b-form-select
+              id="SelectSyndicate"
+              class="ml-1 mt-2 mb-1 SelectCategoria"
+              value-field="id"
+              text-field="name"
+              @change="testHelloWord"
+              :disabled="processingLaborUnions"
+              v-model="selected_Syndicate"
+              :options="getLaborUnions" />
+        </div>
+       </div>
+      <div class="col-md-4">
+        <div class="title-filters">
           Perido convencional
         </div>
         <div class="d-flex select-datapicker">
           <div class="baseline_box mb-2 m-0" tabindex="0">
-            <label>fecha inicial</label>
-            <vue-monthly-picker
+            <!-- <label>fecha inicial</label> -->
+            <!-- <vue-monthly-picker
                 input-class="date-init"
                 id="datepicker-init"
                 :disabled="processing"
@@ -47,11 +64,21 @@
                 :monthLabels="locale"
                 placeHolder="Fecha Inicial"
                 @input="dateRange"
-                dateFormat="YYYY-MM"/>
+                dateFormat="YYYY-MM"/> -->
+                <div class="position-relative">
+                  <small class="text-input">Fecha inicial</small>
+                  <b-form-datepicker
+                          :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                          id="datepicker-init"
+                          :disabled="processing"
+                          v-model="dateInit"
+                          @input="dateRange"
+                  ></b-form-datepicker>
+                </div>
           </div>
           <div class="baseline_box mb-2 m-0" tabindex="0">
-            <label>fecha final</label>
-            <vue-monthly-picker
+            <!-- <label>fecha final</label> -->
+            <!-- <vue-monthly-picker
                 id="datepicker-end"
                 input-class="date-end"
                 :disabled="processing"
@@ -59,7 +86,28 @@
                 :monthLabels="locale"
                 placeHolder="Fecha final"
                 @input="dateRange"
-                dateFormat="YYYY-MM"/>
+                dateFormat="YYYY-MM-DD"/> -->
+                <div class="position-relative">
+                  <small class="text-input">Fecha final</small>
+                  <!-- <b-form-datepicker
+                          id="datepicker-end"
+                          input-class="date-end"
+                          :disabled="processing"
+                          :min="dateInit"
+                          v-model="dateEnd"
+                          placeHolder="Fecha final"
+                          @input="dateRange"
+                          class="mb-2"
+                          locale="es-CO"></b-form-datepicker> -->
+                  <b-form-datepicker
+                          :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                          id="datepicker-end"
+                          :min="dateInit"
+                          :disabled="processing"
+                          v-model="dateEnd"
+                          @input="dateRange"
+                  ></b-form-datepicker>                          
+                </div>
           </div>
         </div>
       </div>
@@ -187,16 +235,17 @@ methods: {
   },
   async dateRange()
   {
+    console.log(this.dateInit)
     if(
         this.selected_Syndicate !== null
         && this.dateInit !== ''
         && this.dateEnd !== ''
     ){
-      let dateInit = this.dateInit.format('YYYY-MM')
-      let dateEnd = this.dateEnd.format('YYYY-MM')
+      let dateInit = this.dateInit
+      let dateEnd = this.dateEnd
       this.$emit('change:range-dates', {
-        dateInit
-        ,dateEnd
+        dateInit,
+        dateEnd
       })
     }
 
@@ -233,6 +282,14 @@ font-family: Ubuntu;
 font-size: 22px;
 font-weight: 500;
 }
+.text-muted {
+  position: relative;
+  left: initial;
+  top: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+}
 @media (min-width: 992px) {
 .title-primary{
   text-align: left;
@@ -259,6 +316,8 @@ margin-top: 0;
   min-width: 100%;
 
 }
+
+
 .vue-monthly-picker {
   font-family: Ubuntu;
   font-style: normal;
@@ -266,6 +325,21 @@ margin-top: 0;
   font-size: 16px;
   margin-top: 8px;
   padding-left: 10px;
+}
+
+.text-input {
+  position: absolute;
+  left: 16px;
+  top: -6px;
+  font: normal normal 300 12px/1 "Ubuntu";
+  color: #78909C;
+  background: #ffffff;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  margin: 0px 4px;
+  padding: 0px 4px;
+  z-index: 9;
 }
 
 .button-danger{
