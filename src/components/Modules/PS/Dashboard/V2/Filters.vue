@@ -24,15 +24,22 @@
             <b-form-select
                 id="SelectSyndicate"
                 class="ml-1 mt-2 mb-1 SelectCategoria"
-                value-field="id"
-                text-field="name"
                 @change="testHelloWord"
                 :disabled="processingLaborUnions"
-                v-model="selected_Syndicate"
-                :options="getLaborUnions" />
+                v-model="selected_Syndicate" >
+              <option :value="null"
+                      disabled>
+                -- Por favor seleccione una opción --
+              </option>
+                <option v-for="(option, indexOption) in getLaborUnions"
+                        :value="option"
+                        :key="indexOption">
+                  {{ option.name }}
+                </option>
+            </b-form-select>
           </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-md-3" v-if="societyIsVisible">
         <div class="title-filters">
           Sociedad
         </div>
@@ -43,10 +50,10 @@
               class="ml-1 mt-2 mb-1 SelectCategoria"
               value-field="id"
               text-field="name"
-              @change="testHelloWord"
-              :disabled="processingLaborUnions"
-              v-model="selected_Syndicate"
-              :options="getLaborUnions" />
+              @change="changeSociety"
+              :disabled="processingSocieties"
+              v-model="selectedSociety"
+              :options="getLaborUnionSocieties" />
         </div>
        </div>
       <div class="col-md-4">
@@ -151,109 +158,159 @@ import {
 export default {
   props: ['errors']
   ,name: "Filters",
-data: () => ({
-  selected_Syndicate: null,
-  options_Syndicate: [
-    { value: null, text: "Selecciona sindicato", disabled: true },
-    { value: "", text: "sindicato 1" },
-    { value: "sindicato 2", text: "sindicato 2" },
-  ],
-  selected_A: null,
-  locale: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
-  dateInit: '',
-  dateEnd: '',
-  selected_T: {},
-  options_T: [
-    { value: null, text: "Selecciona", disabled: true },
-    { value: "", text: "Tiquete 1" },
-    { value: "Tiquete 2", text: "Tiquete 2" },
-  ],
-  errosx: [],
-  processingLaborUnions: true,
-  processing: true,
-  userData: {name : "Name user", document_number:  "CCuser"}
-}),
-computed: {
-  ...mapGetters('permisosSindicalesStatisticsLaborsUnions', [
-      'getLaborUnions',
-      'getEmployees',
-      'getGraphicDataUnion'
-  ])
-},
-async beforeMount() {
-  this.processingLaborUnions = true
-  this.selected_T = null
-  await this.getTest().catch(({response: { data : { message }}}) => {
-      alert(message)
-    }).finally(() => {
-    this.processingLaborUnions = false
-  })
-},
-methods: {
-  ...mapActions('permisosSindicalesStatisticsLaborsUnions', [
-    'getTest',
-    'getTestEmployee',
-    'getLaborGraphicData'
-    ,'clearFilters'
-  ]),
-  clearFilter ()
+  data: () => ({
+    selected_Syndicate: null,
+    options_Syndicate: [
+      { value: null, text: "Selecciona sindicato", disabled: true },
+      { value: "", text: "sindicato 1" },
+      { value: "sindicato 2", text: "sindicato 2" },
+    ],
+    selected_A: null,
+    locale: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+    dateInit: '2021-09-01',
+    dateEnd: '2022-08-31',
+    selected_T: {},
+    options_T: [
+      { value: null, text: "Selecciona", disabled: true },
+      { value: "", text: "Tiquete 1" },
+      { value: "Tiquete 2", text: "Tiquete 2" },
+    ],
+    errosx: [],
+    processingLaborUnions: true,
+    processing: true,
+    userData: {name : "Name user", document_number:  "CCuser"}
+    ,societyIsVisible: false
+    ,processingSocieties: true
+    ,selectedSociety: null
+  }),
+  computed: {
+    ...mapGetters('permisosSindicalesStatisticsLaborsUnions', [
+        'getLaborUnions',
+        'getEmployees',
+        'getGraphicDataUnion'
+        ,'getLaborUnionSocieties'
+    ])
+  },
+  async beforeMount() {
+    this.processingLaborUnions = true
+    this.selected_T = null
+    await this.getTest().catch(({response: { data : { message }}}) => {
+        alert(message)
+      }).finally(() => {
+      this.processingLaborUnions = false
+    })
+  },
+  watch:
   {
-    if (
-        this.selected_Syndicate !== null
-        || this.dateInit !== ''
-        || this.dateEnd !== ''
-    ) {
-      this.$emit('click:clear-filter')
-      this.clearFilters()
-      this.selected_Syndicate = null
+    async societyIsVisible()
+    {
+      if (this.societyIsVisible)
+      {
+        this.processingSocieties = true
+        await this.getLaborUnionsSocieties(this.selected_Syndicate.id)
+            .catch(({ response: { data : { message }} }) => {
+              alert(message)
+            })
+            .finally(() => {
+              this.processingSocieties = false
+            })
+        this.dateInit = ''
+        this.dateEnd = ''
+        this.selected_T = null
+      }
+    }
+  }
+  ,methods: {
+    ...mapActions('permisosSindicalesStatisticsLaborsUnions', [
+      'getTest',
+      'getTestEmployee',
+      'getLaborGraphicData'
+      ,'clearFilters'
+      ,'getLaborUnionsSocieties'
+    ])
+    ,async changeSociety (id)
+    {
+      this.processing = true
+      await this.getTestEmployee({ id: this.selected_Syndicate.id, data: { society:id }})
+          .catch(({ response: { data : { message }} }) => {
+            alert(message)
+          })
+          .finally(() => {
+            this.processing = false
+          })
       this.dateInit = ''
       this.dateEnd = ''
       this.selected_T = null
     }
-  }
-  ,async testHelloWord(id) {
-    this.$emit('change:sindicate-id', {
-      id
-    })
-    this.processing = true
-    await this.getTestEmployee(id).catch(({response: { data : { message }}}) => {
-        alert(message)
-      }).finally(() => {
-      this.processing = false
-    })
-    this.dateInit = ''
-    this.dateEnd = ''
-  },
-  async testUser({ sharp_id, name, list_of_unions, identification_number, count_of_unions }) {
-    this.$emit('change:user-selected', {
-      sharp_id
-      ,name
-      ,list_of_unions
-      ,identification_number
-      ,count_of_unions
-    })
-  },
-  async dateRange()
-  {
-    console.log(this.dateInit)
-    if(
-        this.selected_Syndicate !== null
-        && this.dateInit !== ''
-        && this.dateEnd !== ''
-    ){
-      let dateInit = this.dateInit
-      let dateEnd = this.dateEnd
-      this.$emit('change:range-dates', {
-        dateInit,
-        dateEnd
-      })
+    ,clearFilter ()
+    {
+      if (
+          this.selected_Syndicate !== null
+          || this.dateInit !== ''
+          || this.dateEnd !== ''
+      ) {
+        this.$emit('click:clear-filter')
+        this.clearFilters()
+        this.selected_Syndicate = null
+        this.dateInit = ''
+        this.dateEnd = ''
+        this.selected_T = null
+      }
     }
+    ,async testHelloWord({ id, conventional_agreement }) {
+      this.societyIsVisible = conventional_agreement
+      this.$emit('change:sindicate-id', { id })
 
+      if (
+          conventional_agreement === false
+      ) {
+        this.processing = true
+        await this.getTestEmployee({ id })
+            .catch(({response: { data : { message }}}) => {
+              alert(message)
+              console.clear()
+            })
+            .finally(() => {
+              this.processing = false
+            })
+      }
+      this.selectedSociety = null
+      this.dateInit = ''
+      this.dateEnd = ''
+      this.selected_T = null
+
+    },
+    async testUser({ sharp_id, name, list_of_unions, identification_number, count_of_unions }) {
+      this.$emit('change:user-selected', {
+        sharp_id
+        ,name
+        ,list_of_unions
+        ,identification_number
+        ,count_of_unions
+      })
+    },
+    async dateRange()
+    {
+      if(
+          this.selected_Syndicate !== null
+          && this.dateInit !== ''
+          && this.dateEnd !== ''
+      ){
+        const dateEnd = this.dateEnd
+        const dateInit = this.dateInit
+        const society = this.selectedSociety
+        this.$emit('change:range-dates', {
+          dateInit
+          ,dateEnd
+          ,society
+        })
+      }
+
+    }
+  },
+  created: function(){
+    this.getTest()
   }
-},
-created: function(){
-  this.getTest()
-} 
 }
 
 </script>

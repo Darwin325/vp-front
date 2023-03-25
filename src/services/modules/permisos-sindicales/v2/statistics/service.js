@@ -10,8 +10,8 @@ async function getLaborUnions () {
   return await AxiosPermisos.get(paths.laborUnions, true, 'v2')
 }
 
-async function getLaborUnionsEmployee (id = 0) {
-  const url = paths.laborUnions + '/' + id + '/employees'
+async function getLaborUnionsEmployee (id = 0, data = {}) {
+  const url = paths.laborUnions.concat(`/${id}/employees`.concat(map_query(data)))
   return await AxiosPermisos.get(url, true, 'v2')
 }
 async function getLaborUnionGraphicData (dataGraphic) {
@@ -28,7 +28,18 @@ async function getDownloadReportService (data = {}) {
   return await AxiosPermisos.get(url, true, 'v2')
 }
 
+async function getLaborUnionSocieties(id = 0) {
+  const url = paths.laborUnions.concat(`/${id}/societies`)
+  return await AxiosPermisos.get(url, true, 'v2')
+}
 
+async function getLaborUnionSocietyConventionalPeriodService(unionId = 0
+                                                      ,society =  0
+                                                      ,data = {}
+) {
+  const url = paths.laborUnions.concat(`/${unionId}/societies/${society}/information`.concat(map_query(data)))
+  return await AxiosPermisos.get(url, true, 'v2')
+}
 
 export {
   getLaborUnions,
@@ -36,4 +47,6 @@ export {
   getLaborUnionGraphicData,
   getUnionWorkerInformation
   ,getDownloadReportService
+    ,getLaborUnionSocieties
+    ,getLaborUnionSocietyConventionalPeriodService
 }
