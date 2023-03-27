@@ -75,6 +75,7 @@
                                :filterButton="false"
                                :HistoryButtonAbs="true"
                                stadistics="resume"
+                               @change:reload-data="mount"
                                :pagination="false"/>
                 </template>
                 <!-- end -->
@@ -153,12 +154,9 @@ export default {
     ]),
   },
   beforeMount() {
-    let data = {
-      search:''
-    }
+    let data = { search:'' }
     this.actGetEmployeesBySearch(data)
-    var checkEmployee = localStorage.getItem('employee')
-    if(checkEmployee){
+    if(localStorage.getItem('employee')){
       this.actGetEmployeeInfoLocal()
       this.employee = this.employeeInfo.data.employee
     }
@@ -175,7 +173,11 @@ export default {
       'actGetEmployeesBySearch',
       'actGetEmployeeInfoLocal'
     ]),
-    onScroll () {
+    async mount()
+    {
+        location.reload()
+    }
+    ,onScroll () {
       const element = this.$refs.cardScroll
       const elementTop = element.getBoundingClientRect().top
       const elementChangeStyle = element.getElementsByClassName('card-header')[0].style
