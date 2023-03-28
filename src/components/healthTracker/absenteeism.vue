@@ -192,180 +192,192 @@
       <b-modal id="modal-new-abs" hide-footer centered size='lg' no-close-on-backdrop>
         <div class="modal-abs">
           <h1>Registro de Ausentismo</h1>
-          <div v-if="loading2" class="col-12">
-            <div class="mt-5" v-if="loading2" id="loader2"></div>
-          </div>
-          <div v-else>
-            <div class=" table-responsive table-views">
-              <datatable
-                  :columns="datatableEmployeeModal.columns"
-                  :data="datatableEmployeeModal.rows"
-                  class="col-12"
-              >
-                <template slot-scope="{ row, columns }">
-                  <tr>
-                    <template>
-                      <datatable-cell v-for="(column, j) in columns"
-                                      :key="j"
-                                      :column="column"
-                                      :row="row">
-                      </datatable-cell>
-                    </template>
-                  </tr>
-                </template>
-              </datatable>
-            </div>
-            <b-tabs v-model="tabIndex" content-class="mt-5" align="center">
-              <b-tab title="Caracterización" active>
-                <div class="col-8 mx-auto d-flex flex-column">
-                  <!-- Buscar tipo de aucensia -->
-                    <p v-if="dataErrors.length">
-                      <b>Por favor, corrija el(los) siguiente(s) error(es):</b>
-                      <ul>
-                        <li v-for="NameError in dataErrors" v-bind:key="NameError">{{ NameError }}</li>
-                      </ul>
+          <template v-if="loading2">
+            <b-col cols="12">
+              <loader-version2 />
+            </b-col>
+          </template>
+
+          <template v-else>
+            <b-col>
+              <div class=" table-responsive table-views">
+                <datatable
+                    :columns="datatableEmployeeModal.columns"
+                    :data="datatableEmployeeModal.rows"
+                    class="col-12"
+                >
+                  <template slot-scope="{ row, columns }">
+                    <tr>
+                      <template>
+                        <datatable-cell v-for="(column, j) in columns"
+                                        :key="j"
+                                        :column="column"
+                                        :row="row">
+                        </datatable-cell>
+                      </template>
+                    </tr>
+                  </template>
+                </datatable>
+              </div>
+              <b-tabs v-model="tabIndex" content-class="mt-5" align="center">
+                <b-tab title="Caracterización" active>
+                  <div class="col-8 mx-auto d-flex flex-column">
+                    <!-- Buscar tipo de aucensia -->
+                    <p style="color:red; text-align: center;" v-if="dataErrors.length">
+                      <b style="color:red; text-align: center;">Por favor, corrija el(los) siguiente(s) error(es):</b>
+                    <ul>
+                      <li style="color:red; text-align: center;" v-for="NameError in dataErrors" v-bind:key="NameError">{{ NameError }}</li>
+                    </ul>
                     </p>
-                  <div class="mt-3"><span>Tipo de ausentismo</span></div>
-                  <v-select placeholder="Selecciona tipo de ausentismo" class="mt-4 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(),checkTypeOfAbs()">
-                    <template slot="no-options">
-                      Ningun resultado encontrado...
-                    </template>
-                  </v-select>
-                  <!-- Si es ausencia por incapacidad... clasificación del riesgo o peligro -->
-                  <div class="mt-3" v-if="typeAbsence.options && riskDanger">
-                    <span>Clasificación del riesgo o peligro</span>
-                  </div>
-                  <v-select v-if="typeAbsence.options  && riskDanger" placeholder="Selecciona clasificación del riesgo o peligro" class="mt-4 col-12 p-0" label="name" :options="riskClassification" v-model="riskClassificationSelected" @search="filterRiskClassification" @input="actGetGroupsDiagnostics(), disableFirstStep()">
-                    <template slot="no-options">
-                      Ningun resultado encontrado...
-                    </template>
-                  </v-select>
-                  <!-- Si es ausencia por incapacidad... grupo de diagnosticos -->
-                  <div class="mt-3" v-if="typeAbsence.options && diagnosticGroup">
-                    <span>Grupo de diagnóstico</span>
-                  </div>
-                  <v-select v-if="typeAbsence.options && diagnosticGroup" placeholder="Selecciona grupo de diagnóstico" class="mt-4 col-12 p-0" label="code_name" :options="groupsDiagnostics" v-model="groupDiagnostic" @search="filterGroupsDiagnostics" @input="filterDiagnosticsByGroup">
-                    <template slot="no-options">
-                      Ningun resultado encontrado...
-                    </template>
-                  </v-select>
-                  <!-- Diagnosticos filtrados por grupo -->
-                  <div class="mt-3" v-if="diagnosticGroup && groupDiagnostic.id && diagnosticGroup">
-                    <span>Diagnóstico</span>
-                  </div>
-                  <v-select v-if="diagnosticGroup && groupDiagnostic.id" placeholder="Selecciona el diagnóstico" class="mt-4 col-12 p-0" label="code_name" :options="diagnostics" v-model="diagnosticSelected" @search="filterGroupsDiagnostics" @input="disableFirstStep()">
-                    <template slot="no-options">
-                      Ningun resultado encontrado...
-                    </template>
-                  </v-select>
-                  <div class="mt-3" v-if="emitterAbsence"><span>Emisor de la ausencia</span></div>
-                  <b-form-select class="mt-4" v-model="selectedIssuer" :options="optionsIssuer"  v-if="emitterAbsence" @input="disableFirstStep()"></b-form-select>
+                    <div class="mt-3"><span>Tipo de ausentismo</span></div>
+                    <v-select placeholder="Selecciona tipo de ausentismo" class="mt-4 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(),checkTypeOfAbs()">
+                      <template slot="no-options">
+                        Ningun resultado encontrado...
+                      </template>
+                    </v-select>
+                    <!-- Si es ausencia por incapacidad... clasificación del riesgo o peligro -->
+                    <div class="mt-3" v-if="typeAbsence.options && riskDanger">
+                      <span>Clasificación del riesgo o peligro</span>
+                    </div>
+                    <v-select v-if="typeAbsence.options  && riskDanger" placeholder="Selecciona clasificación del riesgo o peligro" class="mt-4 col-12 p-0" label="name" :options="riskClassification" v-model="riskClassificationSelected" @search="filterRiskClassification" @input="actGetGroupsDiagnostics(), disableFirstStep()">
+                      <template slot="no-options">
+                        Ningun resultado encontrado...
+                      </template>
+                    </v-select>
+                    <!-- Si es ausencia por incapacidad... grupo de diagnosticos -->
+                    <div class="mt-3" v-if="typeAbsence.options && diagnosticGroup">
+                      <span>Grupo de diagnóstico</span>
+                    </div>
+                    <v-select v-if="typeAbsence.options && diagnosticGroup" placeholder="Selecciona grupo de diagnóstico" class="mt-4 col-12 p-0" label="code_name" :options="groupsDiagnostics" v-model="groupDiagnostic" @search="filterGroupsDiagnostics" @input="filterDiagnosticsByGroup">
+                      <template slot="no-options">
+                        Ningun resultado encontrado...
+                      </template>
+                    </v-select>
+                    <!-- Diagnosticos filtrados por grupo -->
+                    <div class="mt-3" v-if="diagnosticGroup && groupDiagnostic.id && diagnosticGroup">
+                      <span>Diagnóstico</span>
+                    </div>
+                    <v-select v-if="diagnosticGroup && groupDiagnostic.id" placeholder="Selecciona el diagnóstico" class="mt-4 col-12 p-0" label="code_name" :options="diagnostics" v-model="diagnosticSelected" @search="filterGroupsDiagnostics" @input="disableFirstStep()">
+                      <template slot="no-options">
+                        Ningun resultado encontrado...
+                      </template>
+                    </v-select>
+                    <div class="mt-3" v-if="emitterAbsence"><span>Emisor de la ausencia</span></div>
+                    <b-form-select class="mt-4" v-model="selectedIssuer" :options="optionsIssuer"  v-if="emitterAbsence" @input="disableFirstStep()"></b-form-select>
 
-                  <button :disabled="showNextStep"
-                          class="my-5 mx-auto px-4 col-3 btn btn-success" @click="tabIndex = 1">Siguiente</button>
+                    <button :disabled="showNextStep"
+                            class="my-5 mx-auto px-4 col-3 btn btn-success" @click="tabIndex = 1">Siguiente</button>
 
-                </div>
-              </b-tab>
-              <b-tab :disabled="showNextStep"
-                     title="Detalle">
-                <div class="col-8 mx-auto"><p class="mb-4" style="font-size:14px">Fecha inicial del ausentismo</p></div>
-                <div class="col-8 mx-auto d-flex flex-column detail">
-                  <!-- Selecciona fecha inicial -->
-                  <div class="position-relative">
-                    <small class="text-input">Fecha inicial</small>
-                    <b-form-datepicker
-                        :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                        v-model="reportFrom"
-                        class="mb-3"
-                        locale="es-CO"></b-form-datepicker>
                   </div>
-                  <!-- Selecciona fecha final -->
-                  <div class="col-8 p-0"><p class="mb-4" style="font-size:14px">Fecha final del ausentismo</p></div>
-                  <div class="position-relative">
-                    <small class="text-input">Fecha final</small>
-                    <b-form-datepicker
-                        :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                        :min="reportFrom"
-                        v-model="reportTo"
-                        class="mb-2"
-                        locale="es-CO"></b-form-datepicker>
-                  </div>
-                  <!-- Dias perdidos en el mes -->
-                  <div>
-                    <p style="font-size:14px" class="m-0 mt-3">Total de días perdidos</p>
-                    <input @keyup="getHours"
-                           class="mt-4"
-                           type="number"
-                           v-model="daysAbs"
-                           name=""
-                           min="1"
-                           :max="get_difference_register_absenteeism"
-                           placeholder="Días perdidos" autofocus>
-                  </div>
-                  <!-- Horas perdidas en el mes -->
-                  <div>
-                    <p style="font-size:14px" class="m-0 mt-3">Total de Horas de ausencia</p>
-                     <input class="mt-4"
-                            type="number"
-                            v-model="hoursAbs"
-                            name=""
-                            min="8"
-                            :max="get_difference_register_absenteeism_hours"
-                            placeholder="Horas de ausencia" autofocus>
-                   </div>
-                  <button :disabled="reportTo == '' || reportFrom == '' || daysAbs == '' || hoursAbs == ''
+                </b-tab>
+                <b-tab :disabled="showNextStep"
+                       title="Detalle">
+                  <div class="col-8 mx-auto"><p class="mb-4" style="font-size:14px">Fecha inicial del ausentismo</p></div>
+                  <div class="col-8 mx-auto d-flex flex-column detail">
+                    <!-- Selecciona fecha inicial -->
+                    <div class="position-relative">
+                      <small class="text-input">Fecha inicial</small>
+                      <b-form-datepicker
+                          :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                          v-model="reportFrom"
+                          class="mb-3"
+                          locale="es-CO"></b-form-datepicker>
+                    </div>
+                    <!-- Selecciona fecha final -->
+                    <div class="col-8 p-0"><p class="mb-4" style="font-size:14px">Fecha final del ausentismo</p></div>
+                    <div class="position-relative">
+                      <small class="text-input">Fecha final</small>
+                      <b-form-datepicker
+                          :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                          :min="reportFrom"
+                          v-model="reportTo"
+                          class="mb-2"
+                          locale="es-CO"></b-form-datepicker>
+                    </div>
+                    <!-- Dias perdidos en el mes -->
+                    <div>
+                      <p style="font-size:14px" class="m-0 mt-3">Total de días perdidos</p>
+                      <input @keyup="getHours"
+                             class="mt-4"
+                             type="number"
+                             v-model="daysAbs"
+                             name=""
+                             min="1"
+                             :max="get_difference_register_absenteeism"
+                             placeholder="Días perdidos" autofocus>
+                    </div>
+                    <!-- Horas perdidas en el mes -->
+                    <div>
+                      <p style="font-size:14px" class="m-0 mt-3">Total de Horas de ausencia</p>
+                      <input class="mt-4"
+                             type="number"
+                             v-model="hoursAbs"
+                             name=""
+                             min="8"
+                             :max="get_difference_register_absenteeism_hours"
+                             placeholder="Horas de ausencia" autofocus>
+                    </div>
+                    <button :disabled="reportTo == '' || reportFrom == '' || daysAbs == '' || hoursAbs == ''
                                                     || daysAbs > get_difference_register_absenteeism
                                                     || daysAbs < 1
                                                     || hoursAbs > get_difference_register_absenteeism_hours
                                                     || hoursAbs < 1"
-                          class="my-5 mx-auto px-4 col-3 btn btn-success" @click="tabIndex = 2">
-                    Siguiente
-                  </button>
+                            class="my-5 mx-auto px-4 col-3 btn btn-success" @click="tabIndex = 2">
+                      Siguiente
+                    </button>
 
-                </div>
-              </b-tab>
-              <b-tab title="Descripción" :disabled="reportTo == '' || reportFrom == '' || daysAbs == '' || hoursAbs == ''">
-                <div class="col-8 mx-auto d-flex flex-column detail">
-                  <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Descripción de la ausencia" rows="10" heigth="200px"></textarea>
-                  <p style="font-size:14px" class="m-0">Origen de la incapacidad</p>
-
-                  <b-form-select v-if="typeAbsence.options" class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select>
-                  <div class="box-input">
-                    <div>
-                      <p style="font-size:14px" class="m-0 mt-4">Origen de la incapacidad</p>
-                      <input class="mt-4 mb-3"
-                                type="text"
-                                v-model="inabilityOrigin"
-                                name=""
-                                placeholder="Escribe origen de la incapacidad">
-                    </div>
-                    <div>
-                      <p style="font-size:14px" class="m-0">Médico que emite la incapacidad</p>
-                      <input class="mt-4 mb-3"
-                                type="text"
-                                v-model="medicalDisability"
-                                name=""
-                                placeholder="Escribe el nombre del médico">
-                    </div>
-                    <div>
-                      <p style="font-size:14px" class="m-0">IPS que emite incapacidad</p>
-                      <input class="mt-4 mb-3"
-                                type="text"
-                                v-model="incapacityIps"
-                                name=""
-                                placeholder="Selecciona el estado del certificado del ausentismo">
-                    </div>
                   </div>
-                  <div v-if="selectedCertificate != null && selectedCertificate.id == 'pending'" class="box-input">
+                </b-tab>
+                <b-tab title="Descripción" :disabled="reportTo == '' || reportFrom == '' || daysAbs == '' || hoursAbs == ''">
+                  <p style="color:red; text-align: center;" v-if="dataErrorsRegister.length">
+                      <b style="color:red; text-align: center;">Por favor, corrija el(los) siguiente(s) error(es):</b>
+                    <ul>
+                      <li style="color:red; text-align: center;" v-for="NameError in dataErrorsRegister" v-bind:key="NameError">{{ NameError }}</li>
+                    </ul>
+                  </p>
+                  <div class="col-8 mx-auto d-flex flex-column detail">
+                    <p style="font-size:14px" class="m-0 mt-4">Descripción de la ausencia</p>
+                    <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Descripción de la ausencia" rows="10" heigth="200px" ></textarea>
+                    <p style="font-size:14px" class="m-0 mt-4">Estado del certificado del ausentismo</p>
+                    <b-form-select v-if="typeAbsence.options" class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select>
+                    <div class="box-input">
+                      <div>
+                        <p style="font-size:14px" class="m-0 mt-4">Origen de la incapacidad</p>
+                        <input class="mt-4 mb-3"
+                               type="text"
+                               v-model="inabilityOrigin"
+                               name=""
+                               placeholder="Escribe origen de la incapacidad">
+                      </div>
+                      <div>
+                        <p style="font-size:14px" class="m-0">Médico que emite la incapacidad</p>
+                        <input class="mt-4 mb-3"
+                               type="text"
+                               v-model="medicalDisability"
+                               name=""
+                               placeholder="Escribe el nombre del médico">
+                      </div>
+                      <div>
+                        <p style="font-size:14px" class="m-0">IPS que emite incapacidad</p>
+                        <input class="mt-4 mb-3"
+                               type="text"
+                               v-model="incapacityIps"
+                               name=""
+                               placeholder="Selecciona el estado del certificado del ausentismo">
+                      </div>
+                    </div>
+                    <div v-if="selectedCertificate != null && selectedCertificate.id == 'pending'" class="box-input">
+                    </div>
+                    <div v-if="selectedCertificate != null && selectedCertificate.id == 'received'" class="box-input">
+                      <p style="font-size:14px" class="m-0 mb-4">Por favor adjunta el certificado del ausentismo</p>
+                      <input type="file" class="form-control" v-on:change="onFileChange" >
+                    </div>
+                    <button class="my-5 mx-auto px-4 col-3 btn btn-success" @click="validateNewAbs()">Guardar</button>
                   </div>
-                  <div v-if="selectedCertificate != null && selectedCertificate.id == 'received'" class="box-input">
-                    <input type="file" />
-                  </div>
-                  <button class="my-5 mx-auto px-4 col-3 btn btn-success" @click="confirmNewAbs()">Guardar</button>
-                </div>
-              </b-tab>
-            </b-tabs>
-          </div>
+                </b-tab>
+              </b-tabs>
+            </b-col>
+          </template>
         </div>
       </b-modal>
 
@@ -398,6 +410,11 @@
                   :data="tableConfirm4.rows"
                   class="col-12 mt-2"
               />
+              <datatable
+                  :columns="tableConfirm5.columns"
+                  :data="tableConfirm5.rows"
+                  class="col-12 mt-2"
+              />
               <div v-if="selectedCertificate" class="d-flex justify-content-between  align-items-center pt-3 border-top">
                 <p style="font-size:14px">Estado del certificado del ausentismo</p>
                 <div v-if="selectedCertificate.id == 'received'" class="m-3">
@@ -418,8 +435,17 @@
               </div>
             </div>
             <div v-if="!editAbsForm">
-              <button class="regular mt-3" @click="$bvModal.hide('modal-confirm'), $bvModal.show('modal-new-abs')">Seguir Editando</button>
-              <button class="mt-2 mb-5 col-6 btn btn-success" @click="saveNewAbs()">Guardar</button>
+              <button class="regular mt-3"
+                      :disabled="processingSaveAbsenteeism"
+                      @click="$bvModal.hide('modal-confirm'), $bvModal.show('modal-new-abs')">
+                Seguir Editando
+              </button>
+              <button
+                  class="mt-2 mb-5 col-6 btn btn-success"
+                  :disabled="processingSaveAbsenteeism"
+                  @click="saveNewAbs()">
+                Guardar
+              </button>
             </div>
             <div v-else>
               <button class="regular mt-3" @click="$bvModal.hide('modal-confirm'), $bvModal.show('modal-edit-abs')">Seguir Editando</button>
@@ -434,7 +460,7 @@
         <div class="col-12 d-flex flex-column align-items-center">
           <img class="centerImg1" src="@/assets/images/icons/check_circle_green.svg" width="20%">
           <h3 class="pt-5 font-weight-bold">¡Proceso exitoso!</h3>
-          <p class="pt-5">{{message.message}}</p>
+          <p class="pt-5">{{ message.message }}</p>
           <button class="mt-5 mb-5 col-6 btn btn-success" @click="$bvModal.hide('modal-success'),refreshData()">Entendido</button>
         </div>
       </b-modal>
@@ -510,7 +536,8 @@
                   v-model="tableDescription"
                   readonly
                   disabled
-                  placeholder="Descripción de la ausencia">
+                  placeholder="Descripción de la ausencia"
+                  >
               </textarea>
               <!-- end -->
               <br>
@@ -629,81 +656,84 @@
                   <p class="col-6 font-weight-bold my-2 text-center">Tipo</p>
                   <p class="col-6 font-weight-bold my-2 text-center">Diagnostico CIE XI</p>
                 </div>
-                <div class="col-12 d-flex py-3">
-                  <div class="col-6 my-2 text-center">
-                    <!-- Buscar tipo de aucensia -->
-                    <v-select :placeholder="absenteeism.type_absenteeism_name" class="col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(),checkTypeOfAbs()">
-                      <template slot="no-options">
-                        Ningun resultado encontrado...
-                      </template>
-                    </v-select>
+
+                <form enctype="multipart/form-data">
+                  <div class="col-12 d-flex py-3">
+                    <div class="col-6 my-2 text-center">
+                      <!-- Buscar tipo de aucensia -->
+                      <v-select :placeholder="absenteeism.type_absenteeism_name" class="col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(),checkTypeOfAbs()">
+                        <template slot="no-options">
+                          Ningun resultado encontrado...
+                        </template>
+                      </v-select>
+                    </div>
+                    <div class="col-6 my-2 text-center">
+                      <!-- Diagnosticos filtrados por grupo -->
+                      <v-select v-if="typeAbsence.options" placeholder="Busca algún diagnostico..." class=" col-12 p-0" label="code_name" :options="diagnostics" v-model="diagnosticSelected" @search="filterDiagnostics">
+                        <template slot="no-options">
+                          Ningun resultado encontrado...
+                        </template>
+                      </v-select>
+                      <p v-else>No Aplica</p>
+                    </div>
                   </div>
-                  <div class="col-6 my-2 text-center">
-                    <!-- Diagnosticos filtrados por grupo -->
-                    <v-select v-if="typeAbsence.options" placeholder="Busca algún diagnostico..." class=" col-12 p-0" label="code_name" :options="diagnostics" v-model="diagnosticSelected" @search="filterDiagnostics">
-                      <template slot="no-options">
-                        Ningun resultado encontrado...
-                      </template>
-                    </v-select>
-                    <p v-else>No Aplica</p>
+                  <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
+                    <p class="col-12 font-weight-bold my-2 text-center">Clasificación del origen del peligro o riesgo </p>
                   </div>
-                </div>
-                <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
-                  <p class="col-12 font-weight-bold my-2 text-center">Clasificación del origen del peligro o riesgo </p>
-                </div>
-                <div class="col-12 d-flex py-3">
-                  <div class="col-12 my-2 text-center">
-                    <!-- Si es ausencia por incapacidad... clasificación del riesgo o peligro -->
-                    <v-select v-if="typeAbsence.options" placeholder="Busca alguna clasificación del riesgo o peligro..." class="mt-3 col-12 p-0" label="name" :options="riskClassification" v-model="riskClassificationSelected" @search="filterRiskClassification" @input="actGetGroupsDiagnostics()">
-                      <template slot="no-options">
-                        Ningun resultado encontrado...
-                      </template>
-                    </v-select>
-                    <p v-else>No Aplica</p>
+                  <div class="col-12 d-flex py-3">
+                    <div class="col-12 my-2 text-center">
+                      <!-- Si es ausencia por incapacidad... clasificación del riesgo o peligro -->
+                      <v-select v-if="typeAbsence.options" placeholder="Busca alguna clasificación del riesgo o peligro..." class="mt-3 col-12 p-0" label="name" :options="riskClassification" v-model="riskClassificationSelected" @search="filterRiskClassification" @input="actGetGroupsDiagnostics()">
+                        <template slot="no-options">
+                          Ningun resultado encontrado...
+                        </template>
+                      </v-select>
+                      <p v-else>No Aplica</p>
+                    </div>
                   </div>
-                </div>
-                <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
-                  <p class="col-3 font-weight-bold my-2 text-center">Fecha de Inicio</p>
-                  <p class="col-3 font-weight-bold my-2 text-center">Fecha Final</p>
-                  <p class="col-2 font-weight-bold my-2 text-center">Días perdidos</p>
-                  <p class="col-2 font-weight-bold my-2 text-center">Horas de ausencia</p>
-                  <p class="col-2 font-weight-bold my-2 text-center">Emisor</p>
-                </div>
-                <div class="col-12 d-flex py-3">
-                  <div class="col-12 font-weight-bold my-2 theading d-flex text-center">
-                    <b-form-datepicker
-                        :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                        v-model="reportFrom"
-                        class="mb-3 col-3"
-                        locale="es-CO"></b-form-datepicker>
-                    <!-- Selecciona fecha final -->
-                    <b-form-datepicker
-                        :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
-                        :min="reportFrom"
-                        v-model="reportTo"
-                        class="mb-2 col-3"
-                        locale="es-CO"></b-form-datepicker>
-                    <input class="mt-3 col-2" type="number" v-model="daysAbs" name="" id="" placeholder="Digite el numero de Dias de ausencia">
-                    <!-- Horas perdidas en el mes -->
-                    <input class="mt-3 col-2" type="number" v-model="hoursAbs" name="" id="" placeholder="Digite las horas de ausencia perdidos">
-                    <!-- emisor -->
-                    <b-form-select class="mt-3 col-2" v-model="selectedIssuer" :options="optionsIssuer"></b-form-select>
+                  <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
+                    <p class="col-3 font-weight-bold my-2 text-center">Fecha de Inicio</p>
+                    <p class="col-3 font-weight-bold my-2 text-center">Fecha Final</p>
+                    <p class="col-2 font-weight-bold my-2 text-center">Días perdidos</p>
+                    <p class="col-2 font-weight-bold my-2 text-center">Horas de ausencia</p>
+                    <p class="col-2 font-weight-bold my-2 text-center">Emisor</p>
                   </div>
-                </div>
-                <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
-                  <p class="col-12 font-weight-bold my-2 text-center">Descripción</p>
-                </div>
-                <div class="col-12 d-flex py-3">
-                  <div class="col-12 my-2 text-center">
-                    <!-- Descripción de la ausencia -->
-                    <textarea class="col-12" v-model="descriptionAbs" type="text" name="" id="" placeholder="Añade una descripción del ausentismo" rows="10" heigth="200px"></textarea>
-                    <b-form-select class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select>
+                  <div class="col-12 d-flex py-3">
+                    <div class="col-12 font-weight-bold my-2 theading d-flex text-center">
+                      <b-form-datepicker
+                          :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                          v-model="reportFrom"
+                          class="mb-3 col-3"
+                          locale="es-CO"></b-form-datepicker>
+                      <!-- Selecciona fecha final -->
+                      <b-form-datepicker
+                          :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
+                          :min="reportFrom"
+                          v-model="reportTo"
+                          class="mb-2 col-3"
+                          locale="es-CO"></b-form-datepicker>
+                      <input class="mt-3 col-2" type="number" v-model="daysAbs" name="" id="" placeholder="Digite el numero de Dias de ausencia">
+                      <!-- Horas perdidas en el mes -->
+                      <input class="mt-3 col-2" type="number" v-model="hoursAbs" name="" id="" placeholder="Digite las horas de ausencia perdidos">
+                      <!-- emisor -->
+                      <b-form-select class="mt-3 col-2" v-model="selectedIssuer" :options="optionsIssuer"></b-form-select>
+                    </div>
                   </div>
-                </div>
-                <div class="d-flex flex-column align-items-center">
-                  <button class="regular mt-3" @click="viewAbs(absenteeism.id)">Cancelar</button>
-                  <button class="mt-2 mb-5 col-4 btn btn-success" @click="confirmNewAbs()">Guardar Cambios</button>
-                </div>
+                  <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
+                    <p class="col-12 font-weight-bold my-2 text-center">Descripción</p>
+                  </div>
+                  <div class="col-12 d-flex py-3">
+                    <div class="col-12 my-2 text-center">
+                      <!-- Descripción de la ausencia -->
+                      <textarea class="col-12" v-model="descriptionAbs" type="text" name="" id="" placeholder="Añade una descripción del ausentismo" rows="10" heigth="200px"></textarea>
+                      <b-form-select class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-column align-items-center">
+                    <button class="regular mt-3" @click="viewAbs(absenteeism.id)">Cancelar</button>
+                    <button class="mt-2 mb-5 col-4 btn btn-success" @click="confirmNewAbs()">Guardar Cambios</button>
+                  </div>
+                </form>
               </div>
             </div>
           </b-col>
@@ -974,6 +1004,35 @@ export default {
         }],
         rows:[]
       },
+      tableConfirm5: {
+        columns:[
+          {
+            label: "Medico emisor",
+            field: "medico",
+            align: "left",
+            headerClass: "theading",
+            interpolate: true,
+            sortable: false
+          },
+          {
+            label: "IPS emisor",
+            field: "ips",
+            align: "left",
+            headerClass: "theading",
+            interpolate: true,
+            sortable: false
+          },
+          {
+            label: "Origen incapacidad",
+            field: "origen",
+            align: "left",
+            headerClass: "theading",
+            interpolate: true,
+            sortable: false
+          },
+        ],
+        rows:[]
+      },
       tableDescription: '',
       tabIndex:1,
       optionsIssuer:[{value:null,text:'Seleccione el emisor de la ausencia'}],
@@ -993,7 +1052,11 @@ export default {
       diagnosticGroup: null, //diagnostic_group,
       emitterAbsence: null,  //emitter_of_absence
       dataErrors: [],
-      showNextStep: true
+      showNextStep: true,
+      file:'',
+      processingSaveAbsenteeism: false
+      ,errosSaveAbsenteeism: [],
+      dataErrorsRegister: [],
     }
   },
   computed: {
@@ -1085,6 +1148,9 @@ export default {
               })
             })
           })
+    },
+    onFileChange(e){
+      this.file = e.target.files[0];
     },
     addTag (newTag) {
       const tag = {
@@ -1295,14 +1361,8 @@ export default {
       ]
 
     },
-    refreshData(page = 1){
-      let data = {
-        page:page,
-        id:this.dataUser.id
-      }
-      this.actGetEmployeeInfo(data).then(() => {
-        this.loadRows()
-      })
+    refreshData(){
+      this.$emit('change:reload-data')
     },
     getHours(){
       if (this.daysAbs < 1 || this.hoursAbs < 8) { return }
@@ -1404,19 +1464,53 @@ export default {
       this.diagnosticGroup = this.typeAbsence.options.diagnostic_group; // true or false
       this.emitterAbsence = this.typeAbsence.options.emitter_of_absence; // true or false
     },
-    confirmNewAbs(){
-      if(this.editAbsForm){
-        this.textConfirm = '¿Estás seguro de modificar este ausentismo de'
-      }else{
-        this.textConfirm = '¿Estás seguro de agregar este ausentismo a'
+    validateNewAbs(){
+      this.dataErrorsRegister = [];
+
+      console.log(this.descriptionAbs, this.selectedCertificate, this.inabilityOrigin, this.medicalDisability, this.incapacityIps);
+      console.log(this.dataErrorsRegister)
+
+      // if (this.descriptionAbs == '') {
+      //   this.dataErrorsRegister.push("Debe digitar un riesgo")
+      // }
+      if (this.selectedCertificate == null) {
+        this.dataErrorsRegister.push("Debe seleccionar un Estado del certificado del ausentismo")
       }
+      if (this.selectedCertificate != null && this.selectedCertificate.id == 'received') {
+        this.dataErrorsRegister.push("Debe adjuntar certificado del ausentismo")
+      }
+      if (this.file !== '') {
+        this.confirmNewAbs()
+      }
+      // if (this.inabilityOrigin == '') {
+      //   this.dataErrorsRegister.push("Debe digitar un origen de la incapacidad")
+      // }
+      // if (this.medicalDisability == '') {
+      //   this.dataErrorsRegister.push("Debe digitar un Médico que emite la incapacidad")
+      // }
+      // if (this.incapacityIps == '') {
+      //   this.dataErrorsRegister.push("Debe digitar un estado del certificado del ausentismo")
+      // }
+      if (!this.dataErrorsRegister.length) {
+        this.confirmNewAbs()
+      }
+    },
+    confirmNewAbs(){
+
+      this.textConfirm = this.editAbsForm ?
+          '¿Estás seguro de modificar este ausentismo de'
+          : '¿Estás seguro de agregar este ausentismo a'
+
       this.tableConfirm1.rows = []
       this.tableConfirm2.rows = []
       this.tableConfirm3.rows = []
       this.tableConfirm4.rows = []
+      this.tableConfirm5.rows = []
+      console.log("HOLA TABLA",this.selectedIssuer, this.selectedIssuer.name)
       this.tableConfirm1.rows.push({
         type:(this.typeAbsence === '' ? this.no_apply():this.typeAbsence.name),
-        cie:(this.diagnosticSelected === '' ? this.no_apply():this.diagnosticSelected.name)
+        cie:(this.diagnosticSelected === '' ? this.no_apply():this.diagnosticSelected.name),
+        issuer:this.optionsIssuer != null && this.selectedIssuer.name ? this.selectedIssuer.name : ''
       })
       this.tableConfirm2.rows.push({
         clasification:(this.riskClassificationSelected === '' ? this.no_apply():this.riskClassificationSelected.name)
@@ -1432,38 +1526,72 @@ export default {
       this.tableConfirm4.rows.push({
         description:this.descriptionAbs
       })
-      this.$root.$emit('bv::show::modal','modal-confirm')
-    },
-    saveNewAbs(){
-      let data = {
-        "core_employee_id": this.dataUser.id,
-        "days": this.daysAbs,
-        "description": this.descriptionAbs,
-        "diagnosis_cie_id": (this.diagnosticSelected == '' ? null : this.diagnosticSelected.id),
-        "end_date": this.reportTo,
-        "hours": this.hoursAbs,
-        "risk_classification_id": (this.riskClassificationSelected == '' ? null : this.riskClassificationSelected.id),
-        "start_date": this.reportFrom,
-        "status": (this.selectedCertificate !== null? this.selectedCertificate.id: 'not-apply'),
-        "transmitter": this.selectedIssuer.id,
-        "type_absence_id": this.typeAbsence.id,
-        "origin_of_disability": this.inabilityOrigin,
-        "physician_who_issues_disability": this.medicalDisability,
-        "ips_issuing_disability": this.incapacityIps
-      }
-      console.log("data send", data);
-      this.actSaveAbsenteeism(data).then(() => {
-
-
-        if(this.error.message){
-          this.$root.$emit('bv::hide::modal','modal-confirm')
-          this.$root.$emit('bv::show::modal','modal-fail')
-
-        }else{
-          this.$root.$emit('bv::hide::modal','modal-confirm')
-          this.$root.$emit('bv::show::modal','modal-success')
-        }
+      this.tableConfirm5.rows.push({
+        medico:this.medicalDisability,
+        ips:this.incapacityIps,
+        origen:this.inabilityOrigin,
       })
+     this.$root.$emit('bv::show::modal','modal-confirm')
+    }
+    ,async saveNewAbs() {
+      this.processingSaveAbsenteeism = true
+      let form = new FormData()
+      form.append('core_employee_id', this.dataUser.id)
+      form.append('days', this.daysAbs)
+      form.append('description', this.descriptionAbs)
+      form.append('end_date', this.reportTo)
+      form.append('hours', this.hoursAbs)
+      form.append('start_date', this.reportFrom)
+      form.append('status', (this.selectedCertificate !== null ? this.selectedCertificate.id : 'not-apply'))
+      form.append('transmitter', this.selectedIssuer.id)
+      form.append('type_absence_id', this.typeAbsence.id)
+      form.append('origin_of_disability', this.inabilityOrigin)
+      form.append('physician_who_issues_disability', this.medicalDisability)
+      form.append('ips_issuing_disability', this.incapacityIps)
+
+      if (
+          this.riskClassificationSelected !== ''
+      ) {
+        form.append('risk_classification_id', this.riskClassificationSelected.id)
+      }
+
+      if (
+          this.diagnosticSelected !== ''
+      ) {
+        form.append('diagnosis_cie_id', this.diagnosticSelected.id)
+      }
+
+      if (
+          this.file !== ''
+      )
+      {
+        form.append('file', this.file )
+      }
+
+      await this.actSaveAbsenteeism(form)
+          .then(() => {
+            this.errosSaveAbsenteeism = []
+            this.$root.$emit('bv::hide::modal','modal-confirm')
+            this.$root.$emit('bv::show::modal','modal-success')
+          })
+          .catch(({ response: { data : { message }} }) => {
+            this.errosSaveAbsenteeism = message
+          }).finally(() => {
+            this.processingSaveAbsenteeism = false
+          })
+
+      // this.actSaveAbsenteeism(data).then(() => {
+      //
+      //
+      //   if(this.error.message){
+      //     this.$root.$emit('bv::hide::modal','modal-confirm')
+      //     this.$root.$emit('bv::show::modal','modal-fail')
+      //
+      //   }else{
+      //     this.$root.$emit('bv::hide::modal','modal-confirm')
+      //     this.$root.$emit('bv::show::modal','modal-success')
+      //   }
+      // })
     },
     viewAbs(id){
       this.$root.$emit('bv::show::modal','modal-edit-abs')
@@ -1511,15 +1639,14 @@ export default {
         this.tableConfirm3.rows = []
         this.tableConfirm4.rows = []
 
-        const values = {
-          null: this.no_apply,
-          not_apply: this.no_apply
-        }
-
+        // const values = {
+        //   null: this.no_apply,
+        //   not_apply: this.no_apply
+        // }        
         this.tableConfirm1.rows.push({
           type:this.absenteeism.type_absenteeism_name,
           cie:(this.absenteeism.diagnostic_name == null? this.no_apply() :this.absenteeism.diagnostic_name),
-          issuer: values[this.absenteeism.transmitter] ? values[this.absenteeism.transmitter]() : this.absenteeism.transmitter
+          issuer: this.absenteeism.type_absenteeism_name,
         })
         this.tableConfirm2.rows.push({
           clasification:(this.absenteeism.risk_classification_name == null? this.no_apply() :this.absenteeism.risk_classification_name)
@@ -1531,6 +1658,10 @@ export default {
           description:this.absenteeism.description
         })
 
+        this.tableConfirm5.rows.push({
+          medico:this.absenteeism.physician_who_issues_disability,
+          ips:this.absenteeism.end_date,
+        })
 
 
         this.tableConfirm3.rows.push({
@@ -1611,13 +1742,13 @@ export default {
         "id": this.absenteeism.id
       }
       this.actActAbsenteeism(data).then(() => {
-        if(this.error.message){
-          this.$root.$emit('bv::hide::modal','modal-confirm')
-          this.$root.$emit('bv::show::modal','modal-fail')
-        }else{
-          this.$root.$emit('bv::hide::modal','modal-confirm')
-          this.$root.$emit('bv::show::modal','modal-success')
-        }
+        // if(this.error.message){
+        //   this.$root.$emit('bv::hide::modal','modal-confirm')
+        //   this.$root.$emit('bv::show::modal','modal-fail')
+        // }else{
+        //   this.$root.$emit('bv::hide::modal','modal-confirm')
+        //   this.$root.$emit('bv::show::modal','modal-success')
+        // }
       })
     },
     disableFirstStep() {
