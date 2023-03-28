@@ -184,9 +184,9 @@ export default {
       const elementClass = element.getElementsByClassName('card-header')[0].classList
       if (window.scrollY >= (elementTop))  {
         this.applyStyles(elementChangeStyle, {
-          position: 'fixed',
-          top: '0',
-          'z-index': 10
+          // position: 'fixed',
+          // top: '0',
+          // 'z-index': 10
         })
         elementClass.remove('col-12')
         elementClass.add('col-9')
@@ -262,29 +262,26 @@ export default {
     span {
       width: 383px;
       height: 36px;
-      /* body regular */
-      font-family: 'Ubuntu';
-      font-style: normal;
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 28px;
-      /* or 175% */
-      /* content/09 */
+      font: normal normal 400 16px/28px 'Ubuntu';
       color: #263238;
     }
   }
+  .card-body {
+    padding: 0;
+  }
   .card_scroll {
-    border: 0;
+    border: 0 !important;
     border-radius: 0;
+    box-shadow: none !important;
   }
   .card_scroll .card-header {
     padding: 0;
     margin-bottom: 0;
-    background-color: #FFFFFF;
+    background-color: transparent !important;
     border-bottom: 0;
     display: block;
     text-align: center;
-    border-radius: 48px;
+    // border-radius: 48px;
   }
   .toggle-tab {
     ul {
@@ -304,24 +301,20 @@ export default {
       order: 0;
       flex-grow: 0;
       margin: 0.5px 0.5px;
+      width: max-content;
     }
     li {
       padding: 3px 12px;
       a {
-        font-family: 'Ubuntu';
-        font-style: normal;
-        font-weight: bold;
-        font-size: 14px;
-        line-height: 22px;
+        font: normal normal 300 14px/22px 'Ubuntu';
         color: #000000;
+        transition: all 0.3s ease;
       }
       a:hover, a.active {
         bottom: 0%;
         border-radius: 100px;
         flex-grow: 0;
-        margin: 0px 1px;
-        padding: 5px 10px;
-        color: #FFFFFF;
+        color: #FFFFFF !important;
         background-color: #5D5FEF;
       }
     }

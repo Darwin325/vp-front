@@ -329,10 +329,16 @@
                   </div>
                 </b-tab>
                 <b-tab title="Descripción" :disabled="reportTo == '' || reportFrom == '' || daysAbs == '' || hoursAbs == ''">
+                  <p style="color:red; text-align: center;" v-if="dataErrorsRegister.length">
+                      <b style="color:red; text-align: center;">Por favor, corrija el(los) siguiente(s) error(es):</b>
+                    <ul>
+                      <li style="color:red; text-align: center;" v-for="NameError in dataErrorsRegister" v-bind:key="NameError">{{ NameError }}</li>
+                    </ul>
+                  </p>
                   <div class="col-8 mx-auto d-flex flex-column detail">
-                    <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Descripción de la ausencia" rows="10" heigth="200px"></textarea>
+                    <p style="font-size:14px" class="m-0 mt-4">Descripción de la ausencia</p>
+                    <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Descripción de la ausencia" rows="10" heigth="200px" ></textarea>
                     <p style="font-size:14px" class="m-0 mt-4">Estado del certificado del ausentismo</p>
-
                     <b-form-select v-if="typeAbsence.options" class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select>
                     <div class="box-input">
                       <div>
@@ -363,9 +369,10 @@
                     <div v-if="selectedCertificate != null && selectedCertificate.id == 'pending'" class="box-input">
                     </div>
                     <div v-if="selectedCertificate != null && selectedCertificate.id == 'received'" class="box-input">
+                      <p style="font-size:14px" class="m-0 mb-4">Por favor adjunta el certificado del ausentismo</p>
                       <input type="file" class="form-control" v-on:change="onFileChange" >
                     </div>
-                    <button class="my-5 mx-auto px-4 col-3 btn btn-success" @click="confirmNewAbs()">Guardar</button>
+                    <button class="my-5 mx-auto px-4 col-3 btn btn-success" @click="validateNewAbs()">Guardar</button>
                   </div>
                 </b-tab>
               </b-tabs>
@@ -401,6 +408,11 @@
               <datatable
                   :columns="tableConfirm4.columns"
                   :data="tableConfirm4.rows"
+                  class="col-12 mt-2"
+              />
+              <datatable
+                  :columns="tableConfirm5.columns"
+                  :data="tableConfirm5.rows"
                   class="col-12 mt-2"
               />
               <div v-if="selectedCertificate" class="d-flex justify-content-between  align-items-center pt-3 border-top">
@@ -524,7 +536,8 @@
                   v-model="tableDescription"
                   readonly
                   disabled
-                  placeholder="Descripción de la ausencia">
+                  placeholder="Descripción de la ausencia"
+                  >
               </textarea>
               <!-- end -->
               <br>
@@ -643,7 +656,7 @@
                   <p class="col-6 font-weight-bold my-2 text-center">Tipo</p>
                   <p class="col-6 font-weight-bold my-2 text-center">Diagnostico CIE XI</p>
                 </div>
-                
+
                 <form enctype="multipart/form-data">
                   <div class="col-12 d-flex py-3">
                     <div class="col-6 my-2 text-center">
@@ -991,6 +1004,35 @@ export default {
         }],
         rows:[]
       },
+      tableConfirm5: {
+        columns:[
+          {
+            label: "Medico emisor",
+            field: "medico",
+            align: "left",
+            headerClass: "theading",
+            interpolate: true,
+            sortable: false
+          },
+          {
+            label: "IPS emisor",
+            field: "ips",
+            align: "left",
+            headerClass: "theading",
+            interpolate: true,
+            sortable: false
+          },
+          {
+            label: "Origen incapacidad",
+            field: "origen",
+            align: "left",
+            headerClass: "theading",
+            interpolate: true,
+            sortable: false
+          },
+        ],
+        rows:[]
+      },
       tableDescription: '',
       tabIndex:1,
       optionsIssuer:[{value:null,text:'Seleccione el emisor de la ausencia'}],
@@ -1013,7 +1055,8 @@ export default {
       showNextStep: true,
       file:'',
       processingSaveAbsenteeism: false
-      ,errosSaveAbsenteeism: []
+      ,errosSaveAbsenteeism: [],
+      dataErrorsRegister: [],
     }
   },
   computed: {
@@ -1107,7 +1150,7 @@ export default {
           })
     },
     onFileChange(e){
-      this.file = e.target.files[0];            
+      this.file = e.target.files[0];
     },
     addTag (newTag) {
       const tag = {
@@ -1421,7 +1464,39 @@ export default {
       this.diagnosticGroup = this.typeAbsence.options.diagnostic_group; // true or false
       this.emitterAbsence = this.typeAbsence.options.emitter_of_absence; // true or false
     },
+    validateNewAbs(){
+      this.dataErrorsRegister = [];
+
+      console.log(this.descriptionAbs, this.selectedCertificate, this.inabilityOrigin, this.medicalDisability, this.incapacityIps);
+      console.log(this.dataErrorsRegister)
+
+      // if (this.descriptionAbs == '') {
+      //   this.dataErrorsRegister.push("Debe digitar un riesgo")
+      // }
+      if (this.selectedCertificate == null) {
+        this.dataErrorsRegister.push("Debe seleccionar un Estado del certificado del ausentismo")
+      }
+      if (this.selectedCertificate != null && this.selectedCertificate.id == 'received') {
+        this.dataErrorsRegister.push("Debe adjuntar certificado del ausentismo")
+      }
+      if (this.file !== '') {
+        this.confirmNewAbs()
+      }
+      // if (this.inabilityOrigin == '') {
+      //   this.dataErrorsRegister.push("Debe digitar un origen de la incapacidad")
+      // }
+      // if (this.medicalDisability == '') {
+      //   this.dataErrorsRegister.push("Debe digitar un Médico que emite la incapacidad")
+      // }
+      // if (this.incapacityIps == '') {
+      //   this.dataErrorsRegister.push("Debe digitar un estado del certificado del ausentismo")
+      // }
+      if (!this.dataErrorsRegister.length) {
+        this.confirmNewAbs()
+      }
+    },
     confirmNewAbs(){
+
       this.textConfirm = this.editAbsForm ?
           '¿Estás seguro de modificar este ausentismo de'
           : '¿Estás seguro de agregar este ausentismo a'
@@ -1430,9 +1505,12 @@ export default {
       this.tableConfirm2.rows = []
       this.tableConfirm3.rows = []
       this.tableConfirm4.rows = []
+      this.tableConfirm5.rows = []
+      console.log("HOLA TABLA",this.selectedIssuer, this.selectedIssuer.name)
       this.tableConfirm1.rows.push({
         type:(this.typeAbsence === '' ? this.no_apply():this.typeAbsence.name),
-        cie:(this.diagnosticSelected === '' ? this.no_apply():this.diagnosticSelected.name)
+        cie:(this.diagnosticSelected === '' ? this.no_apply():this.diagnosticSelected.name),
+        issuer:this.optionsIssuer != null && this.selectedIssuer.name ? this.selectedIssuer.name : ''
       })
       this.tableConfirm2.rows.push({
         clasification:(this.riskClassificationSelected === '' ? this.no_apply():this.riskClassificationSelected.name)
@@ -1447,6 +1525,11 @@ export default {
       })
       this.tableConfirm4.rows.push({
         description:this.descriptionAbs
+      })
+      this.tableConfirm5.rows.push({
+        medico:this.medicalDisability,
+        ips:this.incapacityIps,
+        origen:this.inabilityOrigin,
       })
      this.$root.$emit('bv::show::modal','modal-confirm')
     }
@@ -1556,15 +1639,14 @@ export default {
         this.tableConfirm3.rows = []
         this.tableConfirm4.rows = []
 
-        const values = {
-          null: this.no_apply,
-          not_apply: this.no_apply
-        }
-
+        // const values = {
+        //   null: this.no_apply,
+        //   not_apply: this.no_apply
+        // }        
         this.tableConfirm1.rows.push({
           type:this.absenteeism.type_absenteeism_name,
           cie:(this.absenteeism.diagnostic_name == null? this.no_apply() :this.absenteeism.diagnostic_name),
-          issuer: values[this.absenteeism.transmitter] ? values[this.absenteeism.transmitter]() : this.absenteeism.transmitter
+          issuer: this.absenteeism.type_absenteeism_name,
         })
         this.tableConfirm2.rows.push({
           clasification:(this.absenteeism.risk_classification_name == null? this.no_apply() :this.absenteeism.risk_classification_name)
@@ -1576,6 +1658,10 @@ export default {
           description:this.absenteeism.description
         })
 
+        this.tableConfirm5.rows.push({
+          medico:this.absenteeism.physician_who_issues_disability,
+          ips:this.absenteeism.end_date,
+        })
 
 
         this.tableConfirm3.rows.push({
