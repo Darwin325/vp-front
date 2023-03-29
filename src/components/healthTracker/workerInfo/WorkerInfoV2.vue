@@ -1,19 +1,19 @@
 <template>
-    <b-card no-body class="col-md-10 col-12 mt-1 overflow-hidden">
+    <b-card no-body class=" avatar-information-content col-md-10 col-12 overflow-hidden">
         <b-row>
             <!-- Imagen y pie de la misma -->
-            <b-col cols="12" md="4"> 
+            <b-col class="box-avatar-information item-one" > 
                 <b-row>
                     <b-col cols="12" class="parent-avatar mt-4 mb-4">
-                        <b-avatar v-if="propUser.image" :src="this.serverPath+'/'+ this.propUser.image" size="20rem" />
+                        <b-avatar class="avatar-imagen" v-if="propUser.image" :src="this.serverPath+'/'+ this.propUser.image" />
                         <b-avatar v-else :src="require('../../../assets/images/login/avatar.svg')" size="20rem" />
                     </b-col>
                     <b-col cols="12" class="child-avatar-information">
-                        <b-col class="d-flex">
-                            <img class="ml-4 " src="@/assets/images/icons/checkbox-circle-line.svg"/> 
+                        <b-col class="cargo-avatar">
+                            <img src="@/assets/images/icons/checkbox-circle-line.svg"/> 
                             <h4>Trabajador Activo</h4>  
                         </b-col>
-                        <b-col class="d-flex">
+                        <b-col class="d-flex justify-content-center p-0">
                             <a href=""> Desde {{ propUser.created_at | moment(getHumanDate) }} </a>  
                         </b-col>  
                     </b-col>
@@ -21,7 +21,7 @@
             </b-col>
             <!-- end -->
             <!-- Formulario para mostar la informacion -->
-            <b-col cols="12" md="8">
+            <b-col class="box-avatar-information item-two">
                 <b-card-body>
                     <b-card-text>
                         <b-form action="#">
@@ -143,6 +143,47 @@ export default {
 </script>
 
 <style lang="scss">
+.avatar-information-content {
+    max-width: 780px;
+    padding: 16px;
+}
+.avatar-information-content >.row {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin: 0;
+    @media (min-width: 992px) {
+        flex-direction: row;
+    }
+}
+.box-avatar-information {
+    width: 100%;
+    padding: 0;
+    @media (min-width: 992px) {
+    }
+    &.item-one {
+        max-width: 195px;
+        margin: 0 auto;
+    }
+}
+.avatar-imagen {
+    width: 10rem;
+    height: 10rem;
+    @media (min-width: 992px) {
+        width: 168px;
+        height: 168px;  
+    }
+}
+.cargo-avatar {
+    background: #F6FFED;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    padding: 4px 6px;
+    width: max-content;
+    margin: 0 auto;
+    gap: 8px;
+}
 .baseline_box{
     position: relative;
     margin-top: 8px;
@@ -166,7 +207,7 @@ export default {
         /* label regular */
         font-family: Ubuntu;
         font-style: normal;
-        font-weight: normal;
+        font-weight: 300;
         font-size: 12px;
         line-height: 16px;
         /* identical to box height, or 133% */
@@ -183,21 +224,20 @@ export default {
     }
     input{
         position: static;
-        width: 412px;
+        // width: 412px;
+        width: 100%;
         height: 28px;
         left: calc(50% - 412px/2);
         top: calc(50% - 28px/2);
         background: #ffffff;
-        /* body regular */
-        font-family: Ubuntu;
-        font-style: normal;
-        font-weight: normal;
-        font-size: 16px;
-        line-height: 20px;
+        font: normal normal 300 16px/20px "Ubuntu";
         /* content/03 */
         color: #000000;
         margin: 8px;
         border:0;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
         &:focus, &:active {
             outline: 0;
             border:0;
@@ -223,16 +263,8 @@ export default {
     height: 70%;
     align-items: center;
     text-align: center;
-    padding-top: 4;
-    padding-bottom: 4;
-
-    /* body regular */
-    font-family: 'Ubuntu';
-    font-style: normal;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 28px;
-
+    padding: 0;
+    font: normal normal 400 16px/28px 'Ubuntu';
     color: #263238;
 }
 
@@ -249,7 +281,8 @@ export default {
         flex-grow: 0;
     }
     h4 {
-        color: #00761A; 
+        color: #00761A;
+        margin: 0;
     }
     a {
         cursor: auto; 
