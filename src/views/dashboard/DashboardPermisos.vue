@@ -153,7 +153,7 @@
                 <strong>{{ getLaborUnionSocietyConventionalPeriod.days.total }}</strong>
               </p>
               <p>Total de tiquetes
-                <strong>{{ getLaborUnionSocietyConventionalPeriod.tickets.total }}</strong>
+                <strong>{{ getLaborUnionSocietyConventionalPeriod.total_ticket }}</strong>
               </p>
             </div>
           </div>
@@ -197,7 +197,11 @@
                   <span class="icon icon-airplane mr-3"></span>
                   <h3 class="mb-0">Seguimiento de tiquetes</h3>
                 </div>
-                <p class="m-0 col-12">Total de tiquetes nacionales<span>{{ getLaborUnionSocietyConventionalPeriod.tickets.total }}</span></p>
+                <p class="m-0 col-12">Total de tiquetes nacionales
+                  <span>
+                    {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.total }}
+                  </span>
+                </p>
                 <div class="dashboard-permissions">
                   <availability-permissions-chart
                       :chart-data="availabilityTicketsChartdatacollection"
@@ -208,11 +212,11 @@
                 <div class="cont-txt position-absolute text-center">
                   <p class="title">Tiquetes utilizados</p>
                   <p class="number">
-                    {{ getLaborUnionSocietyConventionalPeriod.tickets.available }}
+                    {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.available }}
                   </p>
                   <div class="cont-desc">
                     <p class="title">Tiquetes adicionales utilizados</p>
-                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.tickets.additional }}</p>
+                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.additional }}</p>
                   </div>
                   <!-- .cont-desc -->
                 </div>
@@ -223,7 +227,7 @@
                   <span class="icon icon-check-calendar mr-3 invisible"></span>
                   <h3 class="mb-0 invisible">Seguimiento de días de permisos</h3>
                 </div>
-                <p class="m-0 col-12">Total de tiquetes internacionales <span>{{ getLaborUnionSocietyConventionalPeriod.tickets.total }}</span></p>
+                <p class="m-0 col-12">Total de tiquetes internacionales <span>{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.total }}</span></p>
                 <div class="dashboard-permissions">
                   <availability-permissions-chart
                       :chart-data="availabilityTicketsInterChartdatacollection"
@@ -234,11 +238,11 @@
                 <div class="cont-txt position-absolute text-center">
                   <p class="title">Tiquetes utilizados</p>
                   <p class="number">
-                    {{ getLaborUnionSocietyConventionalPeriod.tickets.available }}
+                    {{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.available }}
                   </p>
                   <div class="cont-desc">
                     <p class="title">Tiquetes adicionales utilizados</p>
-                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.tickets.additional }}</p>
+                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.additional }}</p>
                   </div>
                 
                 </div>
@@ -573,9 +577,10 @@
         }
         ,tabTest: ''
         ,idOfSelectedSociety: null
-      };
+        ,conventionalAgreement: false
+      }
     },
-    beforeMount() {    
+    beforeMount() {
       //Get data Labor WorkerInformation
       
       //End Get data Labor WorkerInformation    
@@ -785,15 +790,47 @@
         });        
         this.onTabChanged(this.syndicateId, sharp_id)      
       },
-      changeRangeDates({ dateInit, dateEnd, society }){
+      changeRangeDates({ dateInit, dateEnd, society,laborUnion, conventionalAgreement }){
         this.dateRanges.is_show = true
         this.dateRanges.dateInit = dateInit;
         this.dateRanges.dateEnd = dateEnd;
         this.idOfSelectedSociety = society
+        this.conventionalAgreement = conventionalAgreement
         this.onTabChanged(this.syndicateId,this.userSelected.sharp_id)
-  
+
+        this.getUnionsInformation({
+          union: laborUnion
+          ,start_period:dateInit
+          ,end_period: dateEnd
+          ,conventionalAgreement
+          ,society
+        })
+
       },
-      findDashboard(){
+
+     async getUnionsInformation({ union = 0, start_period = '', end_period = '', conventionalAgreement = false, society = 0 })
+      {
+          await this.getLaborUnionsSocietyConventionalPeriod({
+            unionId: union
+            ,society: society
+            ,conventionalAgreement
+            ,data: {
+              start_period
+              ,end_period
+            }
+          }).then(() => {
+            this.fillAvailabilityPermisionsChart()
+            this.fillAvailabilityTicketsChart()
+            this.fillAvailabilityTicketsInterChart()
+            this.errorOfFilters.show = false
+            this.errorOfFilters.data = []
+          }).catch(({ response: { data : { message }} }) => {
+            console.clear()
+            this.errorOfFilters.show = true
+            this.errorOfFilters.data = message
+          })
+      }
+      ,findDashboard(){
         let data = [];
         data[0] = this.yearSel;
         data[1] = (this.laborUnion) ? this.laborUnion : 1; // Sindicado por defecto
@@ -818,7 +855,7 @@
         this.available_viatics = this.dashboard.data[year].available_viatics;
       },
       fillAvailabilityPermisionsChart() {  
-        console.log("entradno al dato")
+        // console.log("entradno al dato")
         this.availabilityPermisionsChartdatacollection = {
           datasets: [
             {
@@ -840,9 +877,9 @@
             {
               backgroundColor: ["#459BFF", "#1719DA"],
               data: [
-                 this.getLaborUnionSocietyConventionalPeriod.tickets_nationals.total
-                ,this.getLaborUnionSocietyConventionalPeriod.tickets_nationals.available
-                ,this.getLaborUnionSocietyConventionalPeriod.tickets_nationals.additional
+                 this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.total
+                ,this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.available
+                ,this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.additional
                 ],
             },
           ],
@@ -856,9 +893,9 @@
             {
               backgroundColor: ["#459BFF", "#1719DA"],
               data: [
-                 this.getLaborUnionSocietyConventionalPeriod.tickets_nationals.total
-                ,this.getLaborUnionSocietyConventionalPeriod.tickets_nationals.available
-                ,this.getLaborUnionSocietyConventionalPeriod.tickets_nationals.additional
+                 this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.total
+                ,this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.available
+                ,this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.additional
                 ],
             },
           ],
@@ -989,31 +1026,31 @@
               , "end_period" : this.dateRanges.dateEnd
               , "employee" : sharp_id
       }
-      if (
-          this.idOfSelectedSociety
-      ) {
-        query.society = this.idOfSelectedSociety
-        await this.getLaborUnionsSocietyConventionalPeriod({
-          unionId: this.syndicateId
-          ,society: this.idOfSelectedSociety
-          ,data: {
-            start_period: this.dateRanges.dateInit
-            ,end_period: this.dateRanges.dateEnd
-          }
-        }).then(() => {
-          this.fillAvailabilityPermisionsChart()
-          this.fillAvailabilityTicketsChart()
-          console.log("funciona data test")
-          this.fillAvailabilityTicketsInterChart()
-          this.errorOfFilters.show = false
-          this.errorOfFilters.data = []
-        }).catch(({ response: { data : { message }} }) => {
-          console.clear()
-          this.errorOfFilters.show = true
-          this.errorOfFilters.data = message
-        })
-      }
-
+      // if (
+      //     this.idOfSelectedSociety
+      // ) {
+      //   query.society = this.idOfSelectedSociety
+      //   await this.getLaborUnionsSocietyConventionalPeriod({
+      //     unionId: this.syndicateId
+      //     ,society: this.idOfSelectedSociety
+      //     ,data: {
+      //       start_period: this.dateRanges.dateInit
+      //       ,end_period: this.dateRanges.dateEnd
+      //     }
+      //   }).then(() => {
+      //     this.fillAvailabilityPermisionsChart()
+      //     this.fillAvailabilityTicketsChart()
+      //     console.log("funciona data test")
+      //     this.fillAvailabilityTicketsInterChart()
+      //     this.errorOfFilters.show = false
+      //     this.errorOfFilters.data = []
+      //   }).catch(({ response: { data : { message }} }) => {
+      //     console.clear()
+      //     this.errorOfFilters.show = true
+      //     this.errorOfFilters.data = message
+      //   })
+      // }
+      //
 
 
       this.getLaborGraphicData(query).then(() =>{

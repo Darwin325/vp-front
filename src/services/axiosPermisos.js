@@ -34,13 +34,6 @@ Axios.interceptors.response.use(resp => {
       return redirectIsUnauthenticated()
     }
 
-    if(
-        message[0].includes('file_put_contents')
-    ) {
-      alert('Lo sentimos tu sesión finalizo, por problemas de cache, comunicar al equipo de desarollo para dar pronta solución')
-      return redirectIsUnauthenticated()
-    }
-
   }
   return Promise.resolve(resp);
 }, error => {

@@ -34,10 +34,14 @@ async function getLaborUnionSocieties(id = 0) {
 }
 
 async function getLaborUnionSocietyConventionalPeriodService(unionId = 0
-                                                      ,society =  0
-                                                      ,data = {}
+                                                             ,society =  0
+                                                             ,conventionalAgreement = false
+                                                             ,data = {}
 ) {
-  const url = paths.laborUnions.concat(`/${unionId}/societies/${society}/information`.concat(map_query(data)))
+  const url = conventionalAgreement ?
+      paths.laborUnions.concat(`/${unionId}/societies/${society}/information`.concat(map_query(data)))
+      : paths.laborUnions.concat(`/${unionId}/information`.concat(map_query(data)))
+
   return await AxiosPermisos.get(url, true, 'v2')
 }
 
