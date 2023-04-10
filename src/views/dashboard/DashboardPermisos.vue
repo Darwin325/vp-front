@@ -152,8 +152,11 @@
               <p>Total días de permisos
                 <strong>{{ getLaborUnionSocietyConventionalPeriod.days.total }}</strong>
               </p>
-              <p>Total de tiquetes
-                <strong>{{ getLaborUnionSocietyConventionalPeriod.total_ticket }}</strong>
+              <p>Total de tiquetes nacionales
+                <strong>{{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.total }}</strong>
+              </p>
+              <p>Total de tiquetes internacionales
+                <strong>{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.total }}</strong>
               </p>
             </div>
           </div>
