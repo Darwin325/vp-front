@@ -296,13 +296,18 @@ export default {
           && this.dateInit !== ''
           && this.dateEnd !== ''
       ){
+        const { id, conventional_agreement } = this.selected_Syndicate
         const dateEnd = this.dateEnd
         const dateInit = this.dateInit
         const society = this.selectedSociety
+        const laborUnion = id
+        const conventionalAgreement =  conventional_agreement
         this.$emit('change:range-dates', {
           dateInit
           ,dateEnd
           ,society
+          ,laborUnion
+          ,conventionalAgreement
         })
       }
 

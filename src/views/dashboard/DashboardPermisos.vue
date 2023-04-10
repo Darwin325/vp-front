@@ -143,7 +143,7 @@
           <div class="col-12">
             <h3 class="text-left pb-5">Información del Sindicato</h3>
           </div>
-          <div class="shadow-1 m-3 col-12 text-left p-4">
+          <div class="shadow-1 mt-1 mb-5 mx-4 col-12 text-left p-4">
             <p>Acuerdo convencional</p>
             <div class=" d-flex box-info-sindicato">
               <p>Desde
@@ -153,7 +153,7 @@
                 <strong>{{ getLaborUnionSocietyConventionalPeriod.days.total }}</strong>
               </p>
               <p>Total de tiquetes
-                <strong>{{ getLaborUnionSocietyConventionalPeriod.tickets.total }}</strong>
+                <strong>{{ getLaborUnionSocietyConventionalPeriod.total_ticket }}</strong>
               </p>
             </div>
           </div>
@@ -188,36 +188,77 @@
             <!-- .cont-doughnut-chart -->
           </div>
           <!-- .col -->
-          <div class="col-12 col-md-4 mt-4 mt-md-0 ">
+          <div class="col-12 col-md-7 mt-4 mt-md-0 ">
             <!-- .cont-title -->
-            <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-              <div class="cont-title d-flex align-items-center mb-4">
-                <span class="icon icon-airplane mr-3"></span>
-                <h3 class="mb-0">Seguimiento de tiquetes</h3>
-              </div>
-              <p class="m-0 col-12">Total de tiquetes <span>{{ getLaborUnionSocietyConventionalPeriod.tickets.total }}</span></p>
-              <div class="dashboard-permissions">
-                <availability-permissions-chart
-                    :chart-data="availabilityTicketsChartdatacollection"
-                    :options="availabilityTicketsChartOptions"
-                />
-              </div>
-  
-              <div class="cont-txt position-absolute text-center">
-                <p class="title">Tiquetes utilizados</p>
-                <p class="number">
-                  {{ getLaborUnionSocietyConventionalPeriod.tickets.available }}
-                </p>
-                <div class="cont-desc">
-                  <p class="title">Tiquetes adicionales utilizados</p>
-                  <p class="number">{{ getLaborUnionSocietyConventionalPeriod.tickets.additional }}</p>
+            
+            <div class="shadow-1 d-flex">
+              <div class=" py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
+                <div class="cont-title d-flex align-items-center mb-4">
+                  <span class="icon icon-airplane mr-3"></span>
+                  <h3 class="mb-0">Seguimiento de tiquetes</h3>
                 </div>
-                <!-- .cont-desc -->
+                <p class="m-0 col-12">Total de tiquetes nacionales
+                  <span>
+                    {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.total }}
+                  </span>
+                </p>
+                <div class="dashboard-permissions">
+                  <availability-permissions-chart
+                      :chart-data="availabilityTicketsChartdatacollection"
+                      :options="availabilityTicketsChartOptions"
+                  />
+                </div>
+    
+                <div class="cont-txt position-absolute text-center">
+                  <p class="title">Tiquetes utilizados</p>
+                  <p class="number">
+                    {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.available }}
+                  </p>
+                  <div class="cont-desc">
+                    <p class="title">Tiquetes adicionales utilizados</p>
+                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.additional }}</p>
+                  </div>
+                  <!-- .cont-desc -->
+                </div>
+                <!-- .cont-txt -->
               </div>
-              <!-- .cont-txt -->
+              <div class=" py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
+                <div class="cont-title d-flex align-items-center mb-4">
+                  <span class="icon icon-check-calendar mr-3 invisible"></span>
+                  <h3 class="mb-0 invisible">Seguimiento de días de permisos</h3>
+                </div>
+                <p class="m-0 col-12">Total de tiquetes internacionales <span>{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.total }}</span></p>
+                <div class="dashboard-permissions">
+                  <availability-permissions-chart
+                      :chart-data="availabilityTicketsInterChartdatacollection"
+                      :options="availabilityTicketsInterChartOptions"
+                  />
+                </div>
+    
+                <div class="cont-txt position-absolute text-center">
+                  <p class="title">Tiquetes utilizados</p>
+                  <p class="number">
+                    {{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.available }}
+                  </p>
+                  <div class="cont-desc">
+                    <p class="title">Tiquetes adicionales utilizados</p>
+                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.additional }}</p>
+                  </div>
+                
+                </div>
+               
+            
+              </div>
+
             </div>
             <!-- .cont-doughnut-chart -->
-          </div>                     
+          </div>   
+          
+          <!-- <div class="col-12 col-md-4 mt-4 mt-md-0 "> -->
+            <!-- .cont-title -->
+            <!-- .cont-doughnut-chart -->
+          <!-- </div>   -->
+
           <!-- .col -->
           <div v-show="user.core_role_id == '1'" class="col-12 col-md-12 mt-5 mt-md-5">
             <div class="cont-title d-flex align-items-center mb-4">
@@ -422,6 +463,7 @@
         population: 127,
         availabilityPermisionsChartdatacollection: {},
         availabilityTicketsChartdatacollection: {},
+        availabilityTicketsInterChartdatacollection: {},
         availabilityViaticsChartdatacollection: {},
         availabilityPermisionChartOptions: {
           responsive: true,
@@ -437,6 +479,19 @@
            },
         },
         availabilityTicketsChartOptions: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutoutPercentage: 80,
+          legend: {
+          //   display: false,
+            position:  'bottom',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 12
+            }
+          },
+        },
+        availabilityTicketsInterChartOptions: {
           responsive: true,
           maintainAspectRatio: false,
           cutoutPercentage: 80,
@@ -522,9 +577,10 @@
         }
         ,tabTest: ''
         ,idOfSelectedSociety: null
-      };
+        ,conventionalAgreement: false
+      }
     },
-    beforeMount() {    
+    beforeMount() {
       //Get data Labor WorkerInformation
       
       //End Get data Labor WorkerInformation    
@@ -734,15 +790,47 @@
         });        
         this.onTabChanged(this.syndicateId, sharp_id)      
       },
-      changeRangeDates({ dateInit, dateEnd, society }){
+      changeRangeDates({ dateInit, dateEnd, society,laborUnion, conventionalAgreement }){
         this.dateRanges.is_show = true
         this.dateRanges.dateInit = dateInit;
         this.dateRanges.dateEnd = dateEnd;
         this.idOfSelectedSociety = society
+        this.conventionalAgreement = conventionalAgreement
         this.onTabChanged(this.syndicateId,this.userSelected.sharp_id)
-  
+
+        this.getUnionsInformation({
+          union: laborUnion
+          ,start_period:dateInit
+          ,end_period: dateEnd
+          ,conventionalAgreement
+          ,society
+        })
+
       },
-      findDashboard(){
+
+     async getUnionsInformation({ union = 0, start_period = '', end_period = '', conventionalAgreement = false, society = 0 })
+      {
+          await this.getLaborUnionsSocietyConventionalPeriod({
+            unionId: union
+            ,society: society
+            ,conventionalAgreement
+            ,data: {
+              start_period
+              ,end_period
+            }
+          }).then(() => {
+            this.fillAvailabilityPermisionsChart()
+            this.fillAvailabilityTicketsChart()
+            this.fillAvailabilityTicketsInterChart()
+            this.errorOfFilters.show = false
+            this.errorOfFilters.data = []
+          }).catch(({ response: { data : { message }} }) => {
+            console.clear()
+            this.errorOfFilters.show = true
+            this.errorOfFilters.data = message
+          })
+      }
+      ,findDashboard(){
         let data = [];
         data[0] = this.yearSel;
         data[1] = (this.laborUnion) ? this.laborUnion : 1; // Sindicado por defecto
@@ -766,27 +854,8 @@
         this.available_tickets = this.dashboard.data[year].available_tickets;
         this.available_viatics = this.dashboard.data[year].available_viatics;
       },
-      fillAvailabilityPermisionsChart() {
-        //let numPermisos = 0;
-        /*this.ticketsLineChartdatacollection.datasets[0].data.forEach(num => {
-          numPermisos += num;
-        });*/
-       /* let numPermisos =
-                this.dashboard.data[year].monthly_report[0].January.Licenses+
-                this.dashboard.data[year].monthly_report[1].February.Licenses+
-                this.dashboard.data[year].monthly_report[2].March.Licenses+
-                this.dashboard.data[year].monthly_report[3].April.Licenses+
-                this.dashboard.data[year].monthly_report[4].May.Licenses+
-                this.dashboard.data[year].monthly_report[5].June.Licenses+
-                this.dashboard.data[year].monthly_report[6].July.Licenses+
-                this.dashboard.data[year].monthly_report[7].August.Licenses+
-                this.dashboard.data[year].monthly_report[8].September.Licenses+
-                this.dashboard.data[year].monthly_report[9].October.Licenses+
-                this.dashboard.data[year].monthly_report[10].November.Licenses+
-                this.dashboard.data[year].monthly_report[11].December.Licenses;*/
-        
-        //alert(numPermisos);
-        
+      fillAvailabilityPermisionsChart() {  
+        // console.log("entradno al dato")
         this.availabilityPermisionsChartdatacollection = {
           datasets: [
             {
@@ -808,9 +877,25 @@
             {
               backgroundColor: ["#459BFF", "#1719DA"],
               data: [
-                 this.getLaborUnionSocietyConventionalPeriod.tickets.total
-                ,this.getLaborUnionSocietyConventionalPeriod.tickets.available
-                ,this.getLaborUnionSocietyConventionalPeriod.tickets.additional
+                 this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.total
+                ,this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.available
+                ,this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.additional
+                ],
+            },
+          ],
+  
+          labels: ["Tiquetes utilizados", "Tiquetes disponibles", "Tiquetes adicionales"],
+        };
+      },
+      fillAvailabilityTicketsInterChart() {
+        this.availabilityTicketsInterChartdatacollection = {
+          datasets: [
+            {
+              backgroundColor: ["#459BFF", "#1719DA"],
+              data: [
+                 this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.total
+                ,this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.available
+                ,this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.additional
                 ],
             },
           ],
@@ -941,29 +1026,31 @@
               , "end_period" : this.dateRanges.dateEnd
               , "employee" : sharp_id
       }
-      if (
-          this.idOfSelectedSociety
-      ) {
-        query.society = this.idOfSelectedSociety
-        await this.getLaborUnionsSocietyConventionalPeriod({
-          unionId: this.syndicateId
-          ,society: this.idOfSelectedSociety
-          ,data: {
-            start_period: this.dateRanges.dateInit
-            ,end_period: this.dateRanges.dateEnd
-          }
-        }).then(() => {
-          this.fillAvailabilityPermisionsChart()
-          this.fillAvailabilityTicketsChart()
-          this.errorOfFilters.show = false
-          this.errorOfFilters.data = []
-        }).catch(({ response: { data : { message }} }) => {
-          console.clear()
-          this.errorOfFilters.show = true
-          this.errorOfFilters.data = message
-        })
-      }
-
+      // if (
+      //     this.idOfSelectedSociety
+      // ) {
+      //   query.society = this.idOfSelectedSociety
+      //   await this.getLaborUnionsSocietyConventionalPeriod({
+      //     unionId: this.syndicateId
+      //     ,society: this.idOfSelectedSociety
+      //     ,data: {
+      //       start_period: this.dateRanges.dateInit
+      //       ,end_period: this.dateRanges.dateEnd
+      //     }
+      //   }).then(() => {
+      //     this.fillAvailabilityPermisionsChart()
+      //     this.fillAvailabilityTicketsChart()
+      //     console.log("funciona data test")
+      //     this.fillAvailabilityTicketsInterChart()
+      //     this.errorOfFilters.show = false
+      //     this.errorOfFilters.data = []
+      //   }).catch(({ response: { data : { message }} }) => {
+      //     console.clear()
+      //     this.errorOfFilters.show = true
+      //     this.errorOfFilters.data = message
+      //   })
+      // }
+      //
 
 
       this.getLaborGraphicData(query).then(() =>{
@@ -1201,6 +1288,25 @@
             margin-bottom: 0;
           }
         }
+      }
+      .cont-botton {
+        color: #303030;
+        width: 100% !important;
+        height: 120px !important;
+        bottom: 0 !important;
+        flex-direction: column;
+        .title {
+          margin-bottom: 0;
+          font: normal normal 300 16px/1 "Ubuntu";
+          color: #303030;
+        }
+        .number {
+          margin-bottom: 0;
+          padding: 10px 0;
+          color: #303030;
+          font: normal normal bold 20px/1 "Ubuntu" !important;
+        }
+
       }
     }
   

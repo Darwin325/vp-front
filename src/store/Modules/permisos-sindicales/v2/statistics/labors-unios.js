@@ -19,16 +19,24 @@ const state = () => ({
     conventional_agreement: 'No aplica'
     ,days: {
       additional: 0
-      ,available: 0,
-      total: 0,
-      used: 0
+      ,available: 0
+      ,total: 0
+      ,used: 0
     }
-    ,tickets: {
+    ,ticket_nationals: {
       additional: 0
-      ,available: 0,
-      total: 0,
-      used: 0
+      ,available: 0
+      ,total: 0
+      ,used: 0
     }
+    ,ticket_internationals: {
+      additional: 0
+      ,available: 0
+      ,total: 0
+      ,used: 0
+    }
+    ,total_ticket: 0
+    ,total_ticket_national_international_used: 0
   }
 
 })
@@ -57,29 +65,40 @@ const mutations = {
     state.laborUnionSocieties = []
     state.conventionalPeriod = {
       conventional_agreement: 'No aplica'
-      , days: {
+      ,days: {
         additional: 0
-        , available: 0
-        , total: 0
-        , used: 0
+        ,available: 0
+        ,total: 0
+        ,used: 0
       }
-      , tickets: {
+      ,ticket_nationals: {
         additional: 0
-        , available: 0
-        , total: 0
-        , used: 0
+        ,available: 0
+        ,total: 0
+        ,used: 0
       }
+      ,ticket_internationals: {
+        additional: 0
+        ,available: 0
+        ,total: 0
+        ,used: 0
+      }
+      ,total_ticket: 0
+      ,total_ticket_national_international_used: 0
     }
   }
   ,SET_LABOR_UNION_SOCIETIES(state, data = [])
   {
     state.laborUnionSocieties = data
   }
-  ,SET_LABOR_UNION_SOCIETY_CONVENTIONAL_PERIOD(state, { conventional_agreement, days, tickets })
+  ,SET_LABOR_UNION_SOCIETY_CONVENTIONAL_PERIOD(state, { conventional_agreement, days, ticket_internationals, ticket_nationals, total_ticket_national_international_used })
   {
     state.conventionalPeriod.conventional_agreement = conventional_agreement
     state.conventionalPeriod.days = days
-    state.conventionalPeriod.tickets = tickets
+    state.conventionalPeriod.ticket_internationals = ticket_internationals
+    state.conventionalPeriod.ticket_nationals = ticket_nationals
+    state.conventionalPeriod.total_ticket_national_international_used = total_ticket_national_international_used
+    state.conventionalPeriod.total_ticket = (ticket_nationals.total + ticket_internationals.total)
   }
 }
 
@@ -114,10 +133,24 @@ const actions = {
   ,async getLaborUnionsSocietyConventionalPeriod({commit}, {
     unionId = 0
     ,society =  0
+    ,conventionalAgreement = false
     ,data = {}
   }) {
-    const { result: { conventional_agreement, days, tickets } } = await getLaborUnionSocietyConventionalPeriodService(unionId, society, data)
-    commit('SET_LABOR_UNION_SOCIETY_CONVENTIONAL_PERIOD', { conventional_agreement, days, tickets })
+    const { result: {
+      conventional_agreement
+      ,days
+      ,ticket_nationals
+      ,ticket_internationals
+      ,total_ticket_national_international_used
+    } } = await getLaborUnionSocietyConventionalPeriodService(unionId, society, conventionalAgreement, data)
+
+    commit('SET_LABOR_UNION_SOCIETY_CONVENTIONAL_PERIOD', {
+      conventional_agreement
+      ,days
+      ,ticket_internationals
+      ,ticket_nationals
+      ,total_ticket_national_international_used
+    })
   }
   ,clearFilters ({commit})
   {
