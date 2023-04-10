@@ -34,7 +34,7 @@ resources:
     - repository: appsectemplates
       type: git
       name: DevSecOps/DevSecOps
-      endpoint: CrossOrg-DevSecOps
+#      endpoint: CrossOrg-DevSecOps
 
 pool:
   vmImage: 'ubuntu-latest'
