@@ -163,29 +163,31 @@
           <div class="col-12 col-md-4">
             <!-- .cont-title -->
             <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-              <div class="cont-title d-flex align-items-center mb-4">
-                <span class="icon icon-check-calendar mr-3"></span>
-                <h3 class="mb-0">Seguimiento de días de permisos</h3>
-              </div>
-              <p class="m-0 col-12">Total días permitidos <span>{{ getLaborUnionSocietyConventionalPeriod.days.total }}</span></p>
-              <div class="dashboard-permissions">
-                <availability-permissions-chart
-                    :chart-data="availabilityPermisionsChartdatacollection"
-                    :options="availabilityPermisionChartOptions"
-                />
-              </div>
-  
-              <div class="cont-txt position-absolute text-center">
-                <p class="title">Días permitidos</p>
-                <p class="number">
-                  {{ getLaborUnionSocietyConventionalPeriod.days.available }}
-                </p>
-                <div class="cont-desc">
-                  <p class="title">Días adicionales utilizados</p>
-                  <p class="number">{{ getLaborUnionSocietyConventionalPeriod.days.additional }}</p>
+              <div class="position-relative">
+                <div class="cont-title d-flex align-items-center mb-4">
+                  <span class="icon icon-check-calendar mr-3"></span>
+                  <h3 class="mb-0">Seguimiento de días de permisos</h3>
                 </div>
-                <!-- .cont-desc -->
+                <p class="m-0 col-12">Total días permitidos <span>{{ getLaborUnionSocietyConventionalPeriod.days.total }}</span></p>
+                <div class="dashboard-permissions">
+                  <availability-permissions-chart
+                      :chart-data="availabilityPermisionsChartdatacollection"
+                      :options="availabilityPermisionChartOptions"
+                  />
+                </div>
+                <div class="cont-txt position-absolute text-center">
+                  <p class="title">Días utilizados</p>
+                  <p class="number">
+                    {{ getLaborUnionSocietyConventionalPeriod.days.used }}
+                  </p>
+                  <div class="cont-desc">
+                    <p class="title">Días adicionales utilizados</p>
+                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.days.additional }}</p>
+                  </div>
+                  <!-- .cont-desc -->
+                </div>
               </div>
+              <div class="box-info-total p-5"><p class="text-card-grafic">Total de días de permisos utilizados:</p> <span  class="text-card-grafic-number">{{ getLaborUnionSocietyConventionalPeriod.days.used }}</span></div>
               <!-- .cont-txt -->
             </div>
             <!-- .cont-doughnut-chart -->
@@ -194,7 +196,7 @@
           <div class="col-12 col-md-7 mt-4 mt-md-0 ">
             <!-- .cont-title -->
             
-            <div class="shadow-1 d-flex">
+            <div class="shadow-1 d-flex conten-grafic-ticket">
               <div class=" py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
                 <div class="cont-title d-flex align-items-center mb-4">
                   <span class="icon icon-airplane mr-3"></span>
@@ -252,7 +254,7 @@
                
             
               </div>
-
+              <div class="box-info-total p-5 col-12"><p class="text-card-grafic">Total de tiquetes nacionales e internacionales utilizados:</p> <span  class="text-card-grafic-number"> {{ getLaborUnionSocietyConventionalPeriod.total_ticket_national_international_used }}</span></div>
             </div>
             <!-- .cont-doughnut-chart -->
           </div>   
@@ -1029,31 +1031,13 @@
               , "end_period" : this.dateRanges.dateEnd
               , "employee" : sharp_id
       }
-      // if (
-      //     this.idOfSelectedSociety
-      // ) {
-      //   query.society = this.idOfSelectedSociety
-      //   await this.getLaborUnionsSocietyConventionalPeriod({
-      //     unionId: this.syndicateId
-      //     ,society: this.idOfSelectedSociety
-      //     ,data: {
-      //       start_period: this.dateRanges.dateInit
-      //       ,end_period: this.dateRanges.dateEnd
-      //     }
-      //   }).then(() => {
-      //     this.fillAvailabilityPermisionsChart()
-      //     this.fillAvailabilityTicketsChart()
-      //     console.log("funciona data test")
-      //     this.fillAvailabilityTicketsInterChart()
-      //     this.errorOfFilters.show = false
-      //     this.errorOfFilters.data = []
-      //   }).catch(({ response: { data : { message }} }) => {
-      //     console.clear()
-      //     this.errorOfFilters.show = true
-      //     this.errorOfFilters.data = message
-      //   })
-      // }
-      //
+      if (
+          this.idOfSelectedSociety
+      ) {
+        query.society = this.idOfSelectedSociety
+      
+      }
+      
 
 
       this.getLaborGraphicData(query).then(() =>{
@@ -1265,6 +1249,23 @@
           outline: none;
         }
       }
+    }
+    .conten-grafic-ticket {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .box-info-total {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .text-card-grafic {
+      font: normal normal 700 14px/1 "Ubuntu";
+      color: #000000;
+    }
+    .text-card-grafic-number {
+      font: normal normal 700 40px/1 "Ubuntu";
+      color: #000000;
     }
   
     .cont-doughnut-chart {

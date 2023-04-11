@@ -38,7 +38,7 @@ async function getLaborUnionSocietyConventionalPeriodService(unionId = 0
                                                              ,conventionalAgreement = false
                                                              ,data = {}
 ) {
-  const url = conventionalAgreement ?
+  const url = conventionalAgreement && society > 0 && society ?
       paths.laborUnions.concat(`/${unionId}/societies/${society}/information`.concat(map_query(data)))
       : paths.laborUnions.concat(`/${unionId}/information`.concat(map_query(data)))
 
