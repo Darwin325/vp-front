@@ -215,7 +215,7 @@
                 <div class="cont-txt position-absolute text-center">
                   <p class="title">Tiquetes utilizados</p>
                   <p class="number">
-                    {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.available }}
+                    {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.used }}
                   </p>
                   <div class="cont-desc">
                     <p class="title">Tiquetes adicionales utilizados</p>
@@ -241,7 +241,7 @@
                 <div class="cont-txt position-absolute text-center">
                   <p class="title">Tiquetes utilizados</p>
                   <p class="number">
-                    {{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.available }}
+                    {{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.used }}
                   </p>
                   <div class="cont-desc">
                     <p class="title">Tiquetes adicionales utilizados</p>
