@@ -93,7 +93,7 @@ const mutations = {
   }
   ,SET_LABOR_UNION_SOCIETY_CONVENTIONAL_PERIOD(state, { conventional_agreement, days, ticket_internationals, ticket_nationals, total_ticket_national_international_used })
   {
-    state.conventionalPeriod.conventional_agreement = conventional_agreement
+    state.conventionalPeriod.conventional_agreement = conventional_agreement.replace('-', '  Hasta ')
     state.conventionalPeriod.days = days
     state.conventionalPeriod.ticket_internationals = ticket_internationals
     state.conventionalPeriod.ticket_nationals = ticket_nationals
