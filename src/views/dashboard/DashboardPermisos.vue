@@ -143,11 +143,11 @@
           <div class="col-12">
             <h3 class="text-left pb-5">Información del Sindicato</h3>
           </div>
-          <div class="shadow-1 mt-1 mb-5 mx-4 col-12 text-left p-4">
+          <div class="shadow-1 mt-1 mb-5 mx-4 col-11 text-left p-4">
             <p>Acuerdo convencional</p>
             <div class=" d-flex box-info-sindicato">
               <p>Desde
-                <span> {{ getLaborUnionSocietyConventionalPeriod.conventional_agreement }} </span>
+                <span>{{ getLaborUnionSocietyConventionalPeriod.conventional_agreement }} </span>
               </p>
               <p>Total días de permisos
                 <strong>{{ getLaborUnionSocietyConventionalPeriod.days.total }}</strong>
@@ -862,7 +862,7 @@
         this.availabilityPermisionsChartdatacollection = {
           datasets: [
             {
-              backgroundColor: ["#C33517", "#6AAFFF"],
+              backgroundColor: ["#459BFF", "#1719DA", "#C33517"],
               data: [
                   this.getLaborUnionSocietyConventionalPeriod.days.total
                   ,this.getLaborUnionSocietyConventionalPeriod.days.available
@@ -878,7 +878,7 @@
         this.availabilityTicketsChartdatacollection = {
           datasets: [
             {
-              backgroundColor: ["#459BFF", "#1719DA"],
+              backgroundColor: ["#459BFF", "#1719DA", "#C33517"],
               data: [
                  this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.total
                 ,this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.available
@@ -894,7 +894,7 @@
         this.availabilityTicketsInterChartdatacollection = {
           datasets: [
             {
-              backgroundColor: ["#459BFF", "#1719DA"],
+              backgroundColor: ["#459BFF", "#1719DA", "#C33517"],
               data: [
                  this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.total
                 ,this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.available
@@ -1241,6 +1241,7 @@
       width: 300px;
       margin: 0 auto;
       position: relative;
+      z-index: 9;
     }
     .title-chart-multi{
       font-size: 19px;
