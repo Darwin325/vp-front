@@ -1,4 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@300&display=swap");
+/* @import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&display=swap"); */
+/* @import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@500&display=swap"); */
 
 /* display */
 .display {
@@ -68,7 +70,7 @@ h3 {
   /* h3 */
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 300;
   font-size: 21px;
   line-height: 24px;
 }
@@ -89,7 +91,7 @@ h3 {
 .body_regular {
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: normal;
+  font-weight: 300;
   font-size: 16px;
   line-height: 28px;
 }
@@ -100,7 +102,7 @@ table header,
 .tbl_header {
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 300;
   font-size: 16px;
   line-height: 20px;
   /* identical to box height, or 133% */
@@ -112,7 +114,7 @@ table td,
 .table-value {
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: normal;
+  font-weight: 300;
   font-size: 16px;
   line-height: 20px;
 }
@@ -123,7 +125,7 @@ table td,
   /* CTA base */
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: bold;
+  font-weight: 300;
   font-size: 18px;
   line-height: 24px;
 
@@ -136,8 +138,8 @@ table td,
 
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: 500;
-  font-weight: bold;
+  font-weight: 300 !important;
+  /* font-weight: bold; */
   font-size: 16px;
   line-height: 20px;
   /* identical to box height, or 125% */
@@ -155,7 +157,7 @@ line-height: 16px;
 .label-regular {
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: normal;
+  font-weight: 300;
   font-size: 12px;
   line-height: 16px;
   /* identical to box height, or 133% */
@@ -221,7 +223,7 @@ input:checked+.toggle>.slider {
   padding: 4px;
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: normal;
+  font-weight: 300;
   font-size: 16px;
   line-height: 28px;
   color: #263238;
@@ -859,7 +861,7 @@ input:checked+.toggle>.slider {
   font-family: Ubuntu;
   /*margin-right: 0.1rem;*/
   /*margin-top: 0.1rem;*/
-  font-weight: 500;
+  font-weight: 300;
   font-size: 32px;
   text-transform: uppercase;
   color: blue;
@@ -1769,7 +1771,7 @@ input:checked+.toggle>.slider {
 
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: normal;
+  font-weight: 300;
   font-size: 12px;
   line-height: 16px;
   color: #2c424b;
@@ -1792,7 +1794,7 @@ input:checked+.toggle>.slider {
 
   font-family: Ubuntu;
   font-style: normal;
-  font-weight: normal;
+  font-weight: 300;
   font-size: 16px;
   line-height: 28px;
 
@@ -1860,7 +1862,7 @@ input:checked+.toggle>.slider {
 
   font-family: "Ubuntu";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 300;
   font-size: 15px;
   line-height: 20px;
   /* or 133% */
@@ -1888,7 +1890,7 @@ input:checked+.toggle>.slider {
 
   font-family: "Ubuntu";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 300;
   font-size: 15px;
   line-height: 20px;
   /* or 133% */
@@ -1904,7 +1906,7 @@ input:checked+.toggle>.slider {
   /* Body Tablas - Párrafo mediano */
   font-family: Open Sans;
   font-style: normal;
-  font-weight: normal;
+  font-weight: 300;
   font-size: 14px;
   line-height: 19px;
   border-bottom: 1px solid #eceff1;
@@ -2119,7 +2121,7 @@ input:checked+.toggle>.slider {
 
   font-family: "Ubuntu";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 300;
   font-size: 16px;
   line-height: 20px;
   /* identical to box height, or 125% */
@@ -2192,7 +2194,7 @@ input:checked+.toggle>.slider {
   margin-bottom: 16px !important;
   margin-top: 16px !important;
   float: left;
-  font-weight: 500;
+  font-weight: 300;
   font-size: 16px;
   line-height: 20px;
 }
@@ -2205,7 +2207,7 @@ input:checked+.toggle>.slider {
 .data_picker option {
   font-family: "Ubuntu";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 300;
   font-size: 16px;
   line-height: 20px;
   /* identical to box height, or 125% */
@@ -2231,7 +2233,7 @@ input:checked+.toggle>.slider {
 	
 		font-family: Ubuntu;
 		font-style: normal;
-		font-weight: normal;
+		font-weight: 300;
 		font-size: 16px;
 		line-height: 28px;
 		border:0;
@@ -2272,7 +2274,7 @@ input:checked+.toggle>.slider {
 .btn-create ul.dropdown-menu {
   font-family: "Ubuntu";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 300;
   font-size: 16px;
   line-height: 20px;
   position: absolute !important;
@@ -2470,7 +2472,7 @@ li.page-item.pagination-prev-nav>a {
 
   font-family: "Ubuntu";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 300;
   font-weight: bold;
   font-size: 21px;
   /*line-height: 24px;*/
