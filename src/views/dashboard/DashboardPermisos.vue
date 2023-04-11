@@ -866,14 +866,14 @@
             {
               backgroundColor: ["#459BFF", "#1719DA", "#C33517"],
               data: [
-                  this.getLaborUnionSocietyConventionalPeriod.days.total
+                  this.getLaborUnionSocietyConventionalPeriod.days.used
                   ,this.getLaborUnionSocietyConventionalPeriod.days.available
                   ,this.getLaborUnionSocietyConventionalPeriod.days.additional
                 ],
             },
           ],
   
-          labels: ["Días permitidos", "Días disponibles", "Días adicionales utilizados"],
+          labels: ["Días utilizados", "Días disponibles", "Días adicionales utilizados"],
         };
       },
       fillAvailabilityTicketsChart() {
@@ -882,7 +882,7 @@
             {
               backgroundColor: ["#459BFF", "#1719DA", "#C33517"],
               data: [
-                 this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.total
+                 this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.used
                 ,this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.available
                 ,this.getLaborUnionSocietyConventionalPeriod.ticket_nationals.additional
                 ],
@@ -898,7 +898,7 @@
             {
               backgroundColor: ["#459BFF", "#1719DA", "#C33517"],
               data: [
-                 this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.total
+                 this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.used
                 ,this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.available
                 ,this.getLaborUnionSocietyConventionalPeriod.ticket_internationals.additional
                 ],
