@@ -100,6 +100,33 @@ const mutations = {
     state.conventionalPeriod.total_ticket_national_international_used = total_ticket_national_international_used
     state.conventionalPeriod.total_ticket = (ticket_nationals.total + ticket_internationals.total)
   }
+  ,SET_CLEAR_GRAPHIC_DATA (state)
+  {
+    state.laborGraphicsData = []
+    state.conventionalPeriod = {
+      conventional_agreement: 'No aplica'
+      ,days: {
+        additional: 0
+        ,available: 0
+        ,total: 0
+        ,used: 0
+      }
+      ,ticket_nationals: {
+        additional: 0
+        ,available: 0
+        ,total: 0
+        ,used: 0
+      }
+      ,ticket_internationals: {
+        additional: 0
+        ,available: 0
+        ,total: 0
+        ,used: 0
+      }
+      ,total_ticket: 0
+      ,total_ticket_national_international_used: 0
+    }
+  }
 }
 
 const actions = {
@@ -119,17 +146,14 @@ const actions = {
     const { result } = await getUnionWorkerInformation(dataWorker)
     commit('SET_LABOR_WORKER_INFORMATION', result)
   }
-
   ,async getDownloadReport({commit}, data = {}) {
     const { result } = await getDownloadReportService(data)
     commit('SET_LABOR_DOWNLOAD_REPORT', result)
   }
-
   ,async getLaborUnionsSocieties({commit}, id = 0) {
     const { result } = await getLaborUnionSocieties(id)
     commit('SET_LABOR_UNION_SOCIETIES', result)
   }
-
   ,async getLaborUnionsSocietyConventionalPeriod({commit}, {
     unionId = 0
     ,society =  0
@@ -156,6 +180,10 @@ const actions = {
   {
     commit('SET_CLEAR_FILTERS')
   }
+  ,clearGraphicData({commit})
+  {
+    commit('SET_CLEAR_GRAPHIC_DATA')
+  }
 }
 
 const getters = {
@@ -166,7 +194,6 @@ const getters = {
   ,getLaborDownloadReport: (state) => { return state.downloadReport}
   ,getLaborUnionSocieties: (state) => { return state.laborUnionSocieties }
   ,getLaborUnionSocietyConventionalPeriod: (state) => { return state.conventionalPeriod }
-
 }
 
 export default {
