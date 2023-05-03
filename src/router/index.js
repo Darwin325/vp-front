@@ -176,6 +176,7 @@ import editAbsenteeism from '../views/OhAnalyst/editAbsenteeism.vue'
    import uploadPhotos from '../views/delegateUploadHT/uploadPhotos.vue'
    import uploadPhones from '../views/delegateUploadHT/uploadPhones.vue'
    import newPage from '../views/OhAnalyst/newPage.vue' // newpage carlos
+   import absenteeismIndex from '../views/modules/health-tracker/V2/absenteeism/information-management' // newpage carlos
 
       /**
  * Health Tracker - SVE
@@ -651,6 +652,11 @@ const routes = [
     path: '/newPage',// newpage carlos
     name: 'newPage',
     component: newPage
+  },
+    {
+    path: '/absenteeismIndex',
+    name: 'absenteeismIndex',
+    component: absenteeismIndex
   },
   /**
   * +++++++++++++++++++++ HEALTH TRACKER -- SVE ---- +++++++++++++++++++++++++++
