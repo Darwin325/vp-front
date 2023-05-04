@@ -1,368 +1,376 @@
 <template>
-  <div class="d-flex" id="page-dashboard">    
-      <div class="layout-content container-fluid">        
-        <div class="row mt-3 mt-md-5">
-          <div class="col-12 mb-3 mb-md-5">
-            <!-- .cont-title -->
-            <div>
-              <div class="cont-title d-flex align-items-center mb-4">
-                <span class="icon icon-wait-clock mr-3"></span>
-                <h3 class="mb-0">Uso de permisos y tiquetes en el tiempo</h3>
-              </div>
-              <div class="shadow-1 cont-chart">
-                <div>
-                  <Filters
-                      :errors="errorOfFilters"
-                      @change:sindicate-id="changeSyndicate"
-                      @change:user-selected="changeSelectUser"
-                      @change:range-dates="changeRangeDates"
-                      @click:clear-filter="clearFilter"/>
-                </div>
-                <div class="d-none">
-                  <div class="w-100 d-flex justify-content-end">
-                    <select
-                        v-model="yearSel"
-                        class="chart-select"
-                        @change="findDashboard">
-                      <option :value="this.year">Año {{this.year}}</option>
-                      <option :value="this.year-1">Año {{this.year-1}}</option>
-                      <option :value="this.year-2">Año {{this.year-2}}</option>
-                    </select>
-                  </div>
-                  <div v-if="user.core_role_id != '1' && user.core_role_id != '6'" class="w-100 d-flex justify-content-end">
-                    <select
-                        v-model="laborUnion"
-                        class="chart-select"
-                        @change="findDashboard">
-                      <option value="">--Filtrar Sindicato--</option>
-                      <option v-for="laborUnion in laborUnions.data" v-bind:key="laborUnion.id" v-bind:value="laborUnion.id">
-                        {{ laborUnion.name }}
-                      </option>
-                    </select>
-                  </div>
-                </div>
-              </div>
+  <div class="d-flex" id="page-dashboard">
+    <b-container fluid>
+      <b-row>
+        <b-col cols="12" class="cont-title d-flex align-items-center mb-5 break-padding">
+            <span class="icon icon-wait-clock mr-3"></span>
+            <h3 class="mb-0">Uso de permisos y tiquetes en el tiempo</h3>
+        </b-col>
+        <b-col class="shadow-1 cont-chart mb-4">
+          <Filters
+              :errors="errorOfFilters"
+              @change:sindicate-id="changeSyndicate"
+              @change:user-selected="changeSelectUser"
+              @change:range-dates="changeRangeDates"
+              @click:clear-filter="clearFilter"/>
+          <div class="d-none">
+            <div class="w-100 d-flex justify-content-end">
+              <select
+                  v-model="yearSel"
+                  class="chart-select"
+                  @change="findDashboard">
+                <option :value="this.year">Año {{this.year}}</option>
+                <option :value="this.year-1">Año {{this.year-1}}</option>
+                <option :value="this.year-2">Año {{this.year-2}}</option>
+              </select>
             </div>
-            <!-- .cont-chart -->
+            <div v-if="user.core_role_id != '1' && user.core_role_id != '6'" class="w-100 d-flex justify-content-end">
+              <select
+                  v-model="laborUnion"
+                  class="chart-select"
+                  @change="findDashboard">
+                <option value="">--Filtrar Sindicato--</option>
+                <option v-for="laborUnion in laborUnions.data" v-bind:key="laborUnion.id" v-bind:value="laborUnion.id">
+                  {{ laborUnion.name }}
+                </option>
+              </select>
+            </div>
           </div>
-          <!-- card user selected -->
-          <template v-if="userSelected.is_show">
-            <div class="col-12 mb-3 mb-md-5">
-              <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative info-user">
-                <div class="">
-                  <img class="logo-user"
-                       src='../../assets/images/icons/icon-user.svg'
-                       style=" margin: auto"  alt="logo" />
-                </div>
-                <div class="text-left">
-                  <p>{{ userSelected.name  }}</p>
-                  <p>Cc. {{  userSelected.identification_number  }}</p>
-                  <p>SharpID  {{ userSelected.sharp_id }}</p>
-                </div>
-              </div>
+        </b-col>
+      </b-row>
+
+      <!-- tarjeta del usuario -->
+      <template v-if="userSelected.is_show">
+        <b-row>
+          <b-col class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative info-user mb-4">
+            <div class="">
+              <img class="logo-user"
+                   src='../../assets/images/icons/icon-user.svg'
+                   style=" margin: auto"  alt="logo" />
             </div>
-          </template>
-            <div class="col-12 mb-3 mb-md-5" v-if="userSelected.is_show || dateRanges.is_show">
-              <div class="shadow-1 py-1 py-md-4 px-2 px-md-5 position-relative">
-                <div class="row align-items-end no-padding">
+            <div class="text-left">
+              <p>{{ userSelected.name }}</p>
+              <p>Cc. {{ userSelected.identification_number }}</p>
+              <p>SharpID {{ userSelected.sharp_id }}</p>
+            </div>
+          </b-col>
+        </b-row>
+      </template>
+      <!--end -->
+
+      <!-- graficas  dateRanges.is_show"-->
+      <template>
+        <b-row>
+          <b-col class="mb-4 break-padding shadow-1 py-1 px-2 position-relative">
+            <b-overlay :show="processingGraphic"
+                       spinner-variant="primary"
+                       spinner-type="grow"
+                       spinner-small
+                       rounded="sm">
+              <b-row class="align-items-end no-padding">
+                <button
+                    class="button-descargar"
+                    @click.prevent="downloadReportOfLaborUnion"
+                    :disabled="isProcessingDownloadlaborunion"
+                    v-if="dateRanges.is_show"
+                >
+                  Descargar informe
+                </button>
+                <template v-if="userSelected.is_show">
+                  <h3>{{ userSelected.name  }} pertenece a {{ userSelected.count_of_unions }} sindicatos</h3>
                   <button
                       class="button-descargar"
-                      @click.prevent="downloadReportOfLaborUnion"
-                      :disabled="isProcessingDownloadlaborunion"
+                      @click.prevent="downloadReportOfEmployee"
+                      :disabled="isProcessingDownload"
                   >
                     Descargar informe
                   </button>
-                  <template v-if="userSelected.is_show">
-                    <h3>{{ userSelected.name  }} pertenece a {{ userSelected.count_of_unions }} sindicatos</h3> 
-                    <button
-                        class="button-descargar"
-                        @click.prevent="downloadReportOfEmployee"
-                        :disabled="isProcessingDownload"
-                    >
-                      Descargar informe
-                    </button>
-                    <ul class="box-tabs col-12  mt-5 mb-5 shadow-none position-relative">
-                      <li v-for="(union, indexUnion) in userSelected.list_of_unions" :key="indexUnion" class="nav-item" @click="currentTab = indexUnion" :class="{active: currentTab === indexUnion}">
-                        <a href="#" data-toggle="tab"  @click="onTabChanged(union.id, userSelected.sharp_id)">
-                          {{union.name}}
-                        </a>
-                      </li>
-                    </ul>
- 
-
-                   
-                  </template>
-                  <template v-if="dateRanges.is_show">                  
-                    <div class="col-md-6 border-column">
-                      <div class="title-chart-multi">
-                        Permisos aprobados
-                      </div>
-                      <bar-chart
-                          :chart-data="permissionsDataCollection"
-                          :options="permissionsChartOptions"
-                      >
-                      </bar-chart>
-                    </div>
-                    <div class="col-md-6">
-                      <div class="title-chart-multi">
-                        Tiquetes
-                      </div>
-                      <bar-chart
-                          :chart-data="ticketsLineChartdatacollection"
-                          :options="ticketLineChartOptions"
-                      >
-                      </bar-chart>
-                    </div>
-                  </template>
-                </div>
-              </div>
-            </div>
-          
-          <!-- end -->
-          <template v-if="userSelected.is_show">
-            <div class="col-12 mb-3 mb-md-5">
-              <h3 class="text-left">Información general del trabajador</h3>
-              <div class="p-0 pt-5 pb-5 position-relative box-general">
-                <div class="shadow-1 p-4 px-5">
-                  <p>Permisos aprobados sin tiquetes</p>
-                  <p> {{ this.workInformation.approved_without_tickets }}</p>
-                </div>
-                <div class="shadow-1 p-4 px-5">
-                  <p>Permisos aprobados con tiquetes</p>
-                  <p>{{ this.workInformation.approved_with_tickets }}</p>
-                </div>
-                <div class="shadow-1 p-4 px-5">
-                  <p>Permisos no aprobados</p>
-                  <p>{{ this.workInformation.not_approved }}</p>
-                </div>
-              </div>
-            </div>
-          </template>
-  
-          <!-- .col -->
-          <div class="col-12">
-            <h3 class="text-left pb-5">Información del Sindicato</h3>
-          </div>
-          <div class="shadow-1 mt-1 mb-5 mx-4 col-11 text-left p-4">
-            <p>Acuerdo convencional</p>
-            <div class=" d-flex box-info-sindicato">
-              <p>Desde
-                <span>{{ getLaborUnionSocietyConventionalPeriod.conventional_agreement }} </span>
-              </p>
-              <p>Total días de permisos
-                <strong>{{ getLaborUnionSocietyConventionalPeriod.days.total }}</strong>
-              </p>
-              <p>Total de tiquetes nacionales
-                <strong>{{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.total }}</strong>
-              </p>
-              <p>Total de tiquetes internacionales
-                <strong>{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.total }}</strong>
-              </p>
-            </div>
-          </div>
-          <div class="col-12 col-md-4">
-            <!-- .cont-title -->
-            <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-              <div class="position-relative">
-                <div class="cont-title d-flex align-items-center mb-4">
-                  <span class="icon icon-check-calendar mr-3"></span>
-                  <h3 class="mb-0">Seguimiento de días de permisos</h3>
-                </div>
-                <p class="m-0 col-12">Total días permitidos <span>{{ getLaborUnionSocietyConventionalPeriod.days.total }}</span></p>
-                <div class="dashboard-permissions">
-                  <availability-permissions-chart
-                      :chart-data="availabilityPermisionsChartdatacollection"
-                      :options="availabilityPermisionChartOptions"
-                  />
-                </div>
-                <div class="cont-txt position-absolute text-center">
-                  <p class="title">Días utilizados</p>
-                  <p class="number">
-                    {{ getLaborUnionSocietyConventionalPeriod.days.used }}
-                  </p>
-                  <div class="cont-desc">
-                    <p class="title">Días adicionales utilizados</p>
-                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.days.additional }}</p>
+                  <ul class="box-tabs col-12  mt-5 mb-5 shadow-none position-relative">
+                    <li v-for="(union, indexUnion) in userSelected.list_of_unions" :key="indexUnion" class="nav-item" @click="currentTab = indexUnion" :class="{active: currentTab === indexUnion}">
+                      <a href="#" data-toggle="tab"  @click="onTabChanged(union.id, userSelected.sharp_id)">
+                        {{union.name}}
+                      </a>
+                    </li>
+                  </ul>
+                </template>
+                <b-col cols="12" sm="6" class="border-column">
+                  <div class="title-chart-multi mt-4 mb-4">
+                    Días de Permisos aprobados
                   </div>
-                  <!-- .cont-desc -->
-                </div>
-              </div>
-              <div class="box-info-total p-5"><p class="text-card-grafic">Total de días de permisos utilizados:</p> <span  class="text-card-grafic-number">{{ getLaborUnionSocietyConventionalPeriod.days.used }}</span></div>
-              <!-- .cont-txt -->
-            </div>
-            <!-- .cont-doughnut-chart -->
-          </div>
-          <!-- .col -->
-          <div class="col-12 col-md-7 mt-4 mt-md-0 ">
-            <!-- .cont-title -->
-            
-            <div class="shadow-1 d-flex conten-grafic-ticket">
-              <div class=" py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-                <div class="cont-title d-flex align-items-center mb-4">
-                  <span class="icon icon-airplane mr-3"></span>
-                  <h3 class="mb-0">Seguimiento de tiquetes</h3>
-                </div>
-                <p class="m-0 col-12">Total de tiquetes nacionales
-                  <span>
-                    {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.total }}
-                  </span>
+                  <bar-chart
+                      :chart-data="permissionsDataCollection"
+                      :options="permissionsChartOptions" />
+                </b-col>
+                <b-col cols="12" sm="6">
+                  <div class="title-chart-multi mt-4 mb-4">
+                    Tiquetes
+                  </div>
+                  <bar-chart
+                      :chart-data="ticketsLineChartdatacollection"
+                      :options="ticketLineChartOptions" />
+                </b-col>
+              </b-row>
+            </b-overlay>
+          </b-col>
+        </b-row>
+      </template>
+      <!--end -->
+
+      <!-- informacion del trabajador -->
+      <template v-if="userSelected.is_show">
+        <b-row>
+          <b-col cols="12" class="mb-3 break-padding">
+            <h3 class="text-left">Información general del trabajador</h3>
+          </b-col>
+
+          <b-col class="d-flex box-medium mb-4">
+            <b-col class="shadow-1 p-4 px-5">
+              <p>Permisos aprobados sin tiquetes</p>
+              <p> {{ this.workInformation.approved_without_tickets }}</p>
+            </b-col>
+            <b-col class="shadow-1 p-4 px-5">
+              <p>Permisos aprobados con tiquetes</p>
+              <p>{{ this.workInformation.approved_with_tickets }}</p>
+            </b-col>
+            <b-col class="shadow-1 p-4 px-5">
+              <p>Permisos no aprobados</p>
+              <p>{{ this.workInformation.not_approved }}</p>
+            </b-col>
+          </b-col>
+        </b-row>
+      </template>
+
+      <!-- end -->
+
+      <!-- informacion del sindicato -->
+      <b-row>
+        <b-col cols="12" class="break-padding">
+          <h3 class="text-left pb-3">Información del Sindicato</h3>
+        </b-col>
+        <b-col class="break-padding">
+            <div class="shadow-1 py-1 mt-1 mb-5 text-left p-4">
+              <p>Acuerdo convencional</p>
+              <div class=" d-flex box-info-sindicato">
+                <p>Desde
+                  <span>{{ getLaborUnionSocietyConventionalPeriod.conventional_agreement }} </span>
                 </p>
-                <div class="dashboard-permissions">
-                  <availability-permissions-chart
-                      :chart-data="availabilityTicketsChartdatacollection"
-                      :options="availabilityTicketsChartOptions"
-                  />
-                </div>
-    
-                <div class="cont-txt position-absolute text-center">
-                  <p class="title">Tiquetes utilizados</p>
-                  <p class="number">
-                    {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.used }}
-                  </p>
-                  <div class="cont-desc">
-                    <p class="title">Tiquetes adicionales utilizados</p>
-                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.additional }}</p>
-                  </div>
-                  <!-- .cont-desc -->
-                </div>
-                <!-- .cont-txt -->
+                <p>Total días de permisos
+                  <strong>{{ getLaborUnionSocietyConventionalPeriod.days.total }}</strong>
+                </p>
+                <p>Total de tiquetes nacionales
+                  <strong>{{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.total }}</strong>
+                </p>
+                <p>Total de tiquetes internacionales
+                  <strong>{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.total }}</strong>
+                </p>
               </div>
-              <div class=" py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-                <div class="cont-title d-flex align-items-center mb-4">
-                  <span class="icon icon-check-calendar mr-3 invisible"></span>
-                  <h3 class="mb-0 invisible">Seguimiento de días de permisos</h3>
-                </div>
-                <p class="m-0 col-12">Total de tiquetes internacionales <span>{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.total }}</span></p>
-                <div class="dashboard-permissions">
-                  <availability-permissions-chart
-                      :chart-data="availabilityTicketsInterChartdatacollection"
-                      :options="availabilityTicketsInterChartOptions"
-                  />
-                </div>
-    
-                <div class="cont-txt position-absolute text-center">
-                  <p class="title">Tiquetes utilizados</p>
-                  <p class="number">
-                    {{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.used }}
-                  </p>
-                  <div class="cont-desc">
-                    <p class="title">Tiquetes adicionales utilizados</p>
-                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.additional }}</p>
-                  </div>
-                
-                </div>
-               
-            
-              </div>
-              <div class="box-info-total p-5 col-12"><p class="text-card-grafic">Total de tiquetes nacionales e internacionales utilizados:</p> <span  class="text-card-grafic-number"> {{ getLaborUnionSocietyConventionalPeriod.total_ticket_national_international_used }}</span></div>
             </div>
-            <!-- .cont-doughnut-chart -->
-          </div>   
-          
-          <!-- <div class="col-12 col-md-4 mt-4 mt-md-0 "> -->
-            <!-- .cont-title -->
-            <!-- .cont-doughnut-chart -->
-          <!-- </div>   -->
+          </b-col>
+      </b-row>
 
-          <!-- .col -->
-          <div v-show="user.core_role_id == '1'" class="col-12 col-md-12 mt-5 mt-md-5">
-            <div class="cont-title d-flex align-items-center mb-4">
-              <span class="icon icon-check-calendar mr-3"></span>
-              <h3 class="mb-1">Población del Sindicado</h3>
-            </div>
-            <!-- .cont-title -->
-            <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-              <div class="row">
-                <div class="col-12 col-md-6">
-                  <div class="cont-txt text-center">
-                    <!--<p class="title">Total población</p>-->
-                    <p class="number">{{this.population}}</p>
-                    <p class="title">Personas</p>              
+      <b-row align-h="between" class="box-content-main-graph">
+        <b-col  class="pb-3 item-graph_one">
+            <b-row class="shadow-1 position-relative cont-doughnut-chart">
+              <b-col cols="12" class="cont-title d-flex align-items-center mb-4 pt-3">
+                <span class="icon icon-check-calendar mr-3"></span>
+                <h3 class="mb-0">Seguimiento de días de permisos</h3>
+              </b-col>
+              <b-col cols="12">
+                <div class="py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart col">
+                  <p class="m-0 col-12 mb-4 title-top">
+                    Total días permitidos
+                    <span>
+                      {{ getLaborUnionSocietyConventionalPeriod.days.total }}
+                    </span>
+                  </p>
+                  <div class="dashboard-permissions">
+                    <availability-permissions-chart
+                        :chart-data="availabilityPermisionsChartdatacollection"
+                        :options="availabilityPermisionChartOptions"
+                    />
+                  </div>
+                  <div class="cont-txt position-absolute text-center">
+                    <p class="title">Días utilizados</p>
+                    <p class="number">
+                      {{ getLaborUnionSocietyConventionalPeriod.days.used }}
+                    </p>
+                    <div class="cont-desc">
+                      <p class="title">Días adicionales utilizados</p>
+                      <p class="number">{{ getLaborUnionSocietyConventionalPeriod.days.additional }}</p>
+                    </div>
                     <!-- .cont-desc -->
                   </div>
                 </div>
-                <div class="col-12 col-md-6">
-                  <div class="d-flex align-items-center  cont-permisions">
-                    <p class="number mr-3 mr-md-4 mb-0">{{this.halfLicenses}}</p>
-                    <p
-                      class="txt mb-0"
-                    >Permisos solicitados con anticipación contabilizados como 1/2 permiso.</p>
-                  </div>
+                <div class="box-info-total p-5">
+                  <p class="text-card-grafic">Total de días de permisos utilizados:</p>
+                  <span class="text-card-grafic-number">
+                    {{ getLaborUnionSocietyConventionalPeriod.days.used }}
+                  </span>
                 </div>
-              </div>
-              <!-- .cont-txt -->
-            </div>
-            <!-- .cont-doughnut-chart -->
-          </div>
-          <div v-show="user.core_role_id != '1'" class="col-12 col-md-12 mt-5 mt-md-5">          
-            <div class="cont-title d-flex align-items-center mb-0">
-              <span>
-                Selecciona el item del que quieres ver estadísticas
-              </span>
-            </div>
-            <div class="shadow-1 py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-              <div class="row">
-                <div class="col-12 col-md-4">
-                  <div class="mt-2">
-                    <b-card
-                      header="Filtros"
-                      header-tag="header"
-                    >
-                      <p class="mt-3">Año:</p>
-                      <b-form-select 
-                        v-model="yearSel2"
-                        @change="findFilterBar($event)">
-                          <option :value="this.year">{{this.year}}</option>
-                          <option :value="this.year-1">{{this.year-1}}</option>
-                          <option :value="this.year-2">{{this.year-2}}</option>
-                      </b-form-select>
-                      <p class="mt-3">Item</p>
-                      <b-form-select 
-                        v-model="item"
-                        :options="opcionItem" 
-                        size="lg" 
-                        class="mt-0"
-                        @change="findItemBar($event)"
-                        >
-                        <!--option value="">--Total--</option-->
-                      </b-form-select>
-                      <p class="mt-3">Sociedad</p>
-                      <b-form-select 
-                        v-model="societySelect"  
-                        :options="opcionSocieties" 
-                        size="lg" 
-                        class="mt-0"
-                        @change="findFilterBar($event)"
-                        >
-                      </b-form-select>
-                      <p class="mt-3">Site</p>
-                      <b-form-select 
-                        v-model="sitesSelect" 
-                        :options="opcionSites" 
-                        size="lg" 
-                        class="mt-0"
-                        @change="findFilterBar($event)"
-                        >
-                      </b-form-select>
-                    </b-card>                  
-                  </div>
+              </b-col>
+            </b-row>
+          </b-col>
+        <b-col class="mb-4 item-graph_two">
+            <b-row class="shadow-1 d-flex conten-grafic-ticket">
+              <b-col cols="12" class="cont-title d-flex align-items-center mb-4 pt-3">
+                <span class="icon icon-airplane mr-3"></span>
+                <h3 class="mb-0">Seguimiento de tiquetes</h3>
+              </b-col>
+
+              <b-col cols="12">
+                <b-row class="col-12 box-content-ticket">
+                  <b-col class="py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart" >
+                    <p class="m-0 col-12 mb-4 title-top">Total de tiquetes nacionales
+                      <span>
+                          {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.total }}
+                        </span>
+                    </p>
+                    <div class="dashboard-permissions">
+                      <availability-permissions-chart
+                          :chart-data="availabilityTicketsChartdatacollection"
+                          :options="availabilityTicketsChartOptions"
+                      />
+                    </div>
+                    <div class="cont-txt position-absolute text-center">
+                      <p class="title">Tiquetes utilizados</p>
+                      <p class="number">
+                        {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.used }}
+                      </p>
+                      <div class="cont-desc">
+                        <p class="title">Tiquetes adicionales utilizados</p>
+                        <p class="number">{{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.additional }}</p>
+                      </div>
+                      <!-- .cont-desc -->
+                    </div>
+                  </b-col>
+                  <b-col class="py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
+                    <p class="m-0 col-12 mb-4 title-top">Total de tiquetes internacionales
+                      <span>{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.total }}</span>
+                    </p>
+                    <div class="dashboard-permissions">
+                      <availability-permissions-chart
+                          :chart-data="availabilityTicketsInterChartdatacollection"
+                          :options="availabilityTicketsInterChartOptions"
+                      />
+                    </div>
+                    <div class="cont-txt position-absolute text-center">
+                      <p class="title">Tiquetes utilizados</p>
+                      <p class="number">
+                        {{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.used }}
+                      </p>
+                      <div class="cont-desc">
+                        <p class="title">Tiquetes adicionales utilizados</p>
+                        <p class="number">{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.additional }}</p>
+                      </div>
+                    </div>
+                  </b-col>
+                </b-row>
+                <b-row>
+                  <b-col class="box-info-total p-5">
+                    <p class="text-card-grafic">
+                      Total de tiquetes nacionales e internacionales utilizados:
+                    </p>
+                    <span class="text-card-grafic-number">
+                      {{ getLaborUnionSocietyConventionalPeriod.total_ticket_national_international_used }}
+                    </span>
+                  </b-col>
+                </b-row>
+              </b-col>
+
+            </b-row>
+        </b-col>
+      </b-row>
+      <!-- end -->
+
+      <!-- graficas en tablas -->
+      <b-row>
+        <template v-if="canWithCode('solicitante-sindical')">
+          <b-col cols="12" class="cont-title d-flex align-items-center break-padding mb-4">
+            <span class="icon icon-check-calendar mr-2"></span>
+            <h3 class="mb-0">Población del Sindicado</h3>
+          </b-col>
+          <b-col class="shadow-1 cont-doughnut-chart">
+            <b-row class="m-2">
+              <b-col cols="2" sm="6" class="cont-permisions">
+                <div class="text-center">
+                  <p class="number">{{this.population}}</p>
+                  <p class="title">Personas</p>
                 </div>
-                <div class="col-12 col-md-8">
-                  <bar-chart
+              </b-col>
+              <b-col cols="2" sm="6" class="cont-permisions">
+                <p class="number mr-3 mr-md-4 mb-0">{{this.halfLicenses}}</p>
+                <p class="txt mb-0">
+                  Permisos solicitados con anticipación contabilizados como 1/2 permiso.
+                </p>
+              </b-col>
+            </b-row>
+
+          </b-col>
+        </template>
+        <template v-else>
+          <b-col cols="12" class="cont-title d-flex align-items-center break-padding mb-4">
+            <h3 class="mb-0">Selecciona el item del que quieres ver estadísticas</h3>
+          </b-col>
+          <b-col class="shadow-1 py-1 px-2 position-relative cont-doughnut-chart">
+            <b-row>
+              <b-col cols="12" sm="4">
+                <b-card
+                    class="mt-3"
+                    header="Filtros"
+                    header-tag="header"
+                >
+                  <p class="mt-3">Año:</p>
+                  <b-form-select
+                      v-model="yearSel2"
+                      @change="findFilterBar($event)">
+                    <option :value="this.year">{{this.year}}</option>
+                    <option :value="this.year-1">{{this.year-1}}</option>
+                    <option :value="this.year-2">{{this.year-2}}</option>
+                  </b-form-select>
+                  <p class="mt-3">Item</p>
+                  <b-form-select
+                      v-model="item"
+                      :options="opcionItem"
+                      size="lg"
+                      class="mt-0"
+                      @change="findItemBar($event)"
+                  >
+                    <!--option value="">--Total--</option-->
+                  </b-form-select>
+                  <p class="mt-3">Sociedad</p>
+                  <b-form-select
+                      v-model="societySelect"
+                      :options="opcionSocieties"
+                      size="lg"
+                      class="mt-0"
+                      @change="findFilterBar($event)"
+                  >
+                  </b-form-select>
+                  <p class="mt-3">Site</p>
+                  <b-form-select
+                      v-model="sitesSelect"
+                      :options="opcionSites"
+                      size="lg"
+                      class="mt-0"
+                      @change="findFilterBar($event)"
+                  >
+                  </b-form-select>
+                </b-card>
+              </b-col>
+              <b-col cols="12" sm="8">
+                <bar-chart
                     :chart-data="this.chartData"
-                    :options="this.options"
-                  ></bar-chart>
-                </div>
-              </div>
-            </div>
-          </div>        
-          <!-- .col -->
-        </div>
-      </div>
-    </div>
-        <!-- .row -->
-    <!-- #page-dashboard -->
-  </template>
+                    :options="this.options"/>
+              </b-col>
+            </b-row>
+          </b-col>
+        </template>
+      </b-row>
+      <!-- end -->
+
+    </b-container>
+  </div>
+</template>
   
   <script>
   import { mapActions, mapState,mapGetters } from "vuex";
@@ -583,6 +591,7 @@
         ,tabTest: ''
         ,idOfSelectedSociety: null
         ,conventionalAgreement: false
+        ,processingGraphic: false
       }
     },
     beforeMount() {
@@ -664,6 +673,7 @@
         "getWorkerInformation"
         ,'getDownloadReport'
         ,'getLaborUnionsSocietyConventionalPeriod'
+        ,'clearGraphicData'
       ])
       ,clearFilter ()
       {
@@ -1037,100 +1047,104 @@
         query.society = this.idOfSelectedSociety
       
       }
-      
 
-
-      this.getLaborGraphicData(query).then(() =>{
-
+      this.processingGraphic = true
+      await this.getLaborGraphicData(query).then(() =>{
         this.errorOfFilters.show = false
         this.errorOfFilters.data = []
+        }).catch(({ response: { data : { message }} }) => {
+        this.errorOfFilters.show = true
+        this.errorOfFilters.data = message
+        this.clearGraphicData()
+        console.clear()
+      }).finally(() => {
 
-          const labelsMonthsApproved = makeLabel(this.getGraphicDataUnion.approved)
-          const uniqueApproved = labelsMonthsApproved.filter(onlyUnique)
-          const labelsMonthsTickets = makeLabel(this.getGraphicDataUnion.tickets)
-          const uniqueTickets = labelsMonthsTickets.filter(onlyUnique)
-          /*
-          end
-          */
-          /*
-          approbers
-          */
-          const automatics = getResultApproved(uniqueApproved, this.getGraphicDataUnion.approved, true)
-          const aprobbers = getResultApproved(uniqueApproved, this.getGraphicDataUnion.approved, false)
-          const aprobberValues = getValues(aprobbers)
-          const automaticsValues = getValues(automatics)
-          /*
-          end
-          */
-          /*
-          tickets
-          */
-          const tickerIsNotRequiredTypeNull = getResultTickets(
-              uniqueTickets
-              ,this.getGraphicDataUnion.tickets
-              ,false
-              ,null)
-          const tickerIsNotRequiredTypeNullValues = getValues(tickerIsNotRequiredTypeNull)
-          const tickerIsRequiredTypeNational = getResultTickets(
-              uniqueTickets
-              ,this.getGraphicDataUnion.tickets
-              , true
-              ,'Nacional')
-              const tickerIsRequiredTypeNationalValues = getValues(tickerIsRequiredTypeNational)
-                const tickerIsRequiredTypeInternacional = getResultTickets(
-              uniqueTickets
-              ,this.getGraphicDataUnion.tickets
-              , true
-              ,'Internacional')
-              const tickerIsRequiredTypeInternacionalValues = getValues(tickerIsRequiredTypeInternacional)
-          /*
-          end
-          */
-          function getResultTickets(months = []
-          ,array = []
-          ,conditionTicketRequested = true
-          ,conditionType = null) {
-              return months.map((value) => {
-                  return array.find(
-                      ({
-                          month
-                          ,year
-                          ,ticket_requested
-                          ,type}) =>
-                          month.concat(` ${year}`) == value
-                          && ticket_requested == conditionTicketRequested
-                          && type == conditionType
-                  )
-              })
-          }
-          function getResultApproved(months = []
-          ,array = []
-          ,condition = false
-          ) {
-              return months.map((value) => {
-                  return array.find(
-                      ({
-                          month
-                          ,year
-                          ,is_automatic_approval }) =>
-                          month.concat(` ${year}`) == value
-                          && is_automatic_approval == condition
-                  )
-              })
-          }
-          function getValues(array = [])
-          {
-                return array.map((value ) => value ? value.count : 0)
-          }
-          function makeLabel (array = [])
-          {
-              return array.map((item) => {
-                return item.month.concat(` ${item.year}`)
-              })
-          }
-          function onlyUnique(value, index, array) {
-            return array.indexOf(value) === index
-          }
+        const labelsMonthsApproved = makeLabel(this.getGraphicDataUnion.approved)
+        const uniqueApproved = labelsMonthsApproved.filter(onlyUnique)
+        const labelsMonthsTickets = makeLabel(this.getGraphicDataUnion.tickets)
+        const uniqueTickets = labelsMonthsTickets.filter(onlyUnique)
+        /*
+        end
+        */
+        /*
+        approbers
+        */
+        const automatics = getResultApproved(uniqueApproved, this.getGraphicDataUnion.approved, true)
+        const aprobbers = getResultApproved(uniqueApproved, this.getGraphicDataUnion.approved, false)
+        const aprobberValues = getValues(aprobbers)
+        const automaticsValues = getValues(automatics)
+        /*
+        end
+        */
+        /*
+        tickets
+        */
+        const tickerIsNotRequiredTypeNull = getResultTickets(
+            uniqueTickets
+            ,this.getGraphicDataUnion.tickets
+            ,false
+            ,null)
+        const tickerIsNotRequiredTypeNullValues = getValues(tickerIsNotRequiredTypeNull)
+        const tickerIsRequiredTypeNational = getResultTickets(
+            uniqueTickets
+            ,this.getGraphicDataUnion.tickets
+            , true
+            ,'Nacional')
+        const tickerIsRequiredTypeNationalValues = getValues(tickerIsRequiredTypeNational)
+        const tickerIsRequiredTypeInternacional = getResultTickets(
+            uniqueTickets
+            ,this.getGraphicDataUnion.tickets
+            , true
+            ,'Internacional')
+        const tickerIsRequiredTypeInternacionalValues = getValues(tickerIsRequiredTypeInternacional)
+        /*
+        end
+        */
+        function getResultTickets(months = []
+            ,array = []
+            ,conditionTicketRequested = true
+            ,conditionType = null) {
+          return months.map((value) => {
+            return array.find(
+                ({
+                   month
+                   ,year
+                   ,ticket_requested
+                   ,type}) =>
+                    month.concat(` ${year}`) == value
+                    && ticket_requested == conditionTicketRequested
+                    && type == conditionType
+            )
+          })
+        }
+        function getResultApproved(months = []
+            ,array = []
+            ,condition = false
+        ) {
+          return months.map((value) => {
+            return array.find(
+                ({
+                   month
+                   ,year
+                   ,is_automatic_approval }) =>
+                    month.concat(` ${year}`) == value
+                    && is_automatic_approval == condition
+            )
+          })
+        }
+        function getValues(array = [])
+        {
+          return array.map((value ) => value ? value.count : 0)
+        }
+        function makeLabel (array = [])
+        {
+          return array.map((item) => {
+            return item.month.concat(` ${item.year}`)
+          })
+        }
+        function onlyUnique(value, index, array) {
+          return array.indexOf(value) === index
+        }
 
         this.permissionsDataCollection = {
           labels: uniqueApproved,
@@ -1139,11 +1153,17 @@
               label: 'Automáticos',
               backgroundColor: '#459BFF',
               data: automaticsValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
             {
               label: 'Por aprobador',
               backgroundColor: '#1719DA',
-              data: aprobberValues
+              data: aprobberValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
           ],
         };
@@ -1155,23 +1175,30 @@
               label: 'Nacionales',
               backgroundColor: '#B039CE',
               data: tickerIsRequiredTypeNationalValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
             {
               label: 'Internacionales',
               backgroundColor: '#29B0A0',
-              data: tickerIsRequiredTypeInternacionalValues
+              data: tickerIsRequiredTypeInternacionalValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
             {
               label: 'Sin tiquetes',
               backgroundColor: '#382983',
-              data: tickerIsNotRequiredTypeNullValues
+              data: tickerIsNotRequiredTypeNullValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
           ],
         };
-        }).catch(({ response: { data : { message }} }) => {
-        this.errorOfFilters.show = true
-        this.errorOfFilters.data = message
-        console.clear()
+
+        this.processingGraphic = false
       })
 
       //End Get data Labor Graphic
@@ -1183,7 +1210,16 @@
 <style lang="scss">
 
   #page-dashboard {
+  
+    .break-padding {
+      padding: 0
+    }
 
+    .box-medium {
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 0;
+    }
     .cont-title {
       margin-top: 5px;
       h3 {
@@ -1210,6 +1246,7 @@
     .box-info-sindicato {
       gap: 13px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .box-info-sindicato strong {
       font-weight: bold;
@@ -1221,8 +1258,32 @@
       align-items: center;
       gap: 10px;
     }
+    // .box-content-main-graph {
+    //   display: flex;
+    //   gap: 30px;
+    // }
+    .item-graph {
+      &_one,
+      &_two {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+      &_one {
+        @media (min-width: 768px) {
+          flex: 0 0 35%;
+          max-width: 35%;
+        }
+      }
+      &_two {
+        @media (min-width: 768px) {
+          flex: 0 0 64%;
+          max-width: 64%;
+        }
+      }
+    }
     .dashboard-permissions{
-      width: 300px;
+      max-width: 300px;
+      width: 100%;
       margin: 0 auto;
       position: relative;
       z-index: 9;
@@ -1259,6 +1320,15 @@
       flex-direction: column;
       justify-content: center;
     }
+    .box-content-ticket {
+      display: flex;
+      flex-direction: column;
+      margin: 0 auto;
+      padding: 0;
+      @media (min-width: 768px) {
+        flex-direction: row;
+      }
+    }
     .text-card-grafic {
       font: normal normal 700 14px/1 "Ubuntu";
       color: #000000;
@@ -1269,6 +1339,10 @@
     }
   
     .cont-doughnut-chart {
+      .title-top {
+        margin: 0 auto 1.5rem !important;
+        max-width: 190px;
+      }
       .cont-txt {
         color: #303030;
         width: 100% !important;
@@ -1276,6 +1350,7 @@
         top: calc(50%) !important;
         left: calc(50%) !important;
         transform: translate(-50%, -50%) !important;
+        max-width: 180px;
         .title {
           margin-bottom: 0;
           font: normal normal 300 14px/1 "Ubuntu";
@@ -1416,9 +1491,7 @@
       gap: 20px;
     }
     .button-descargar {
-      position: absolute;
-      top: 15px;
-      right: 15px;
+      position: relative;
       z-index: 9;
       background: white;
       border: none;
@@ -1429,6 +1502,13 @@
       font-size: 16px;
       border: 1px solid #5D5FEF;
       border-radius: 5px;
+      margin: 15px 15px 15px auto;
+      @media (min-width: 576px) {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        margin: 0;
+      }
     }
     .info-user {
       display: flex;
