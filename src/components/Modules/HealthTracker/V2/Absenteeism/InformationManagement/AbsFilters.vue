@@ -4,47 +4,43 @@
         Filtros
       </div>
     <div class="row">
-      <div class="col-md-4">
+      <div class="col-md-3">
         <div class="title-filters">
-          Perido convencional
+          Fecha
         </div>
-        <div class="d-flex select-datapicker">
-          <div class="baseline_box mb-2 m-0" tabindex="0">
-            <div class="position-relative">
-              <small class="text-input">Fecha inicial</small>
-              <b-form-datepicker></b-form-datepicker>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="baseline_box mb-2">
+              <input type="date" />
             </div>
           </div>
-          <div class="baseline_box mb-2 m-0" tabindex="0">
-            <div class="position-relative">
-              <small class="text-input">Fecha final</small>
-              <b-form-datepicker></b-form-datepicker>
+          <div class="col-md-6">
+            <div class="baseline_box mb-2">
+              <input type="date" />
             </div>
           </div>
         </div>
       </div>
       <div class="col-md-3">
         <div class="title-filters">
-          Sindicato
+          Area
         </div>
           <div class="baseline_box mb-2" tabindex="0">
-            <label>Sindicato</label>
             <b-form-select
                 id="SelectSyndicate"
                 class="ml-1 mt-2 mb-1 SelectCategoria">
               <option :value="null"
                       disabled>
-                -- Por favor seleccione una opción --
+                Selecciona un área
               </option>
             </b-form-select>
           </div>
       </div>
       <div class="col-md-3" >
         <div class="title-filters">
-          Sociedad
+          Empleaado
         </div>
         <div class="baseline_box mb-2" tabindex="0">
-          <label>Sociedad</label>
           <b-form-select
               id="SelectSyndicate"
               class="ml-1 mt-2 mb-1 SelectCategoria"
@@ -53,10 +49,9 @@
        </div>
       <div class="col-md-3">
         <div class="title-filters">
-          Nombre trabajador
+          Selecciona un área
         </div>
           <div class="baseline_box mb-2" tabindex="0">
-            <label>Nombre, Cedula o SharpID</label>
             <b-form-select
                 id="SelectSyndicate"
                 class="ml-1 mt-2 mb-1 SelectCategoria"
@@ -64,6 +59,19 @@
                 <option :value="null" disabled>-- Por favor seleccione una opción --</option>
             </b-form-select>
           </div>
+      </div>
+      <div class="col-md-3">
+        <div class="title-filters">
+          Diagnóstico
+        </div>
+        <div class="baseline_box mb-2" tabindex="0">
+          <b-form-select
+              id="SelectSyndicate"
+              class="ml-1 mt-2 mb-1 SelectCategoria"
+              text-field="name" >
+            <option :value="null" disabled>-- Por favor seleccione una opción --</option>
+          </b-form-select>
+        </div>
       </div>
       <div class="col-12">
           <button
@@ -102,6 +110,9 @@ font-weight: 600;
   font-family: Ubuntu;
   font-size: 22px;
   font-weight: 500;
+}
+.baseline_box input{
+  width: 95%;
 }
 .text-muted {
   position: relative;

@@ -2,7 +2,7 @@
   <div id="TableInfoAbs">
     <div class="content-table">
       <b-row>
-        <b-col cols="10" class="m-auto">
+        <b-col cols="12" class="m-auto">
           <table id="my-table" :items="items" :per-page="perPage">
             <tr>
                 <td>
@@ -17,7 +17,7 @@
             </tr>
             <tr>
               <td>
-                Nombre Apellido
+                Gonzalez Sánchez Flores
               </td>
               <td align="center">
                 5
@@ -28,7 +28,18 @@
             </tr>
             <tr>
               <td>
-                Nombre Apellido
+                Hernández Cruz Marcela
+              </td>
+              <td align="center">
+                5
+              </td>
+              <td align="center">
+                Origen
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Hernández Cruz Marcela
               </td>
               <td align="center">
                 5

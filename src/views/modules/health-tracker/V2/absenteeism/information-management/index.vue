@@ -22,13 +22,15 @@
                   <div class="content-total">
                     Total de ausentimos registrados: 80
                   </div>
-                  <div class="content-generic">
+                  <div class="content-generic pb-4">
                     Ausentismos por diagnóstico
                     <span>
                       Selecciona algún diagnóstico
                     </span>
                     <DiagnosticGraph />
-                    <TableInformationAbs />
+                    <div class="content-generic">
+                      <TableInformationAbs />
+                    </div>
                   </div>
                 </b-card-text>
               </b-tab>
@@ -96,6 +98,7 @@ h1{
   border-radius: 5px;
   display: inline-block;
   margin-top: 1rem;
+  padding: 5px;
 }
 .card-body {
   padding: 0;
