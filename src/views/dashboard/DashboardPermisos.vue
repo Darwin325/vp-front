@@ -94,7 +94,7 @@
                   </ul>
                 </template>
                 <b-col cols="12" sm="6" class="border-column">
-                  <div class="title-chart-multi">
+                  <div class="title-chart-multi mt-4 mb-4">
                     Días de Permisos aprobados
                   </div>
                   <bar-chart
@@ -102,7 +102,7 @@
                       :options="permissionsChartOptions" />
                 </b-col>
                 <b-col cols="12" sm="6">
-                  <div class="title-chart-multi">
+                  <div class="title-chart-multi mt-4 mb-4">
                     Tiquetes
                   </div>
                   <bar-chart
@@ -168,36 +168,38 @@
           </b-col>
       </b-row>
 
-      <b-row align-h="between">
-        <b-col cols="12" sm="4" class="pb-3">
+      <b-row align-h="between" class="box-content-main-graph">
+        <b-col  class="pb-3 item-graph_one">
             <b-row class="shadow-1 position-relative cont-doughnut-chart">
-              <b-col cols="12" class="cont-title d-flex align-items-center mb-4">
+              <b-col cols="12" class="cont-title d-flex align-items-center mb-4 pt-3">
                 <span class="icon icon-check-calendar mr-3"></span>
                 <h3 class="mb-0">Seguimiento de días de permisos</h3>
               </b-col>
               <b-col cols="12">
-                <p class="m-0 col-12">
-                  Total días permitidos
-                  <span>
-                    {{ getLaborUnionSocietyConventionalPeriod.days.total }}
-                  </span>
-                </p>
-                <div class="dashboard-permissions">
-                  <availability-permissions-chart
-                      :chart-data="availabilityPermisionsChartdatacollection"
-                      :options="availabilityPermisionChartOptions"
-                  />
-                </div>
-                <div class="cont-txt position-absolute text-center">
-                  <p class="title">Días utilizados</p>
-                  <p class="number">
-                    {{ getLaborUnionSocietyConventionalPeriod.days.used }}
+                <div class="py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart col">
+                  <p class="m-0 col-12 mb-4 title-top">
+                    Total días permitidos
+                    <span>
+                      {{ getLaborUnionSocietyConventionalPeriod.days.total }}
+                    </span>
                   </p>
-                  <div class="cont-desc">
-                    <p class="title">Días adicionales utilizados</p>
-                    <p class="number">{{ getLaborUnionSocietyConventionalPeriod.days.additional }}</p>
+                  <div class="dashboard-permissions">
+                    <availability-permissions-chart
+                        :chart-data="availabilityPermisionsChartdatacollection"
+                        :options="availabilityPermisionChartOptions"
+                    />
                   </div>
-                  <!-- .cont-desc -->
+                  <div class="cont-txt position-absolute text-center">
+                    <p class="title">Días utilizados</p>
+                    <p class="number">
+                      {{ getLaborUnionSocietyConventionalPeriod.days.used }}
+                    </p>
+                    <div class="cont-desc">
+                      <p class="title">Días adicionales utilizados</p>
+                      <p class="number">{{ getLaborUnionSocietyConventionalPeriod.days.additional }}</p>
+                    </div>
+                    <!-- .cont-desc -->
+                  </div>
                 </div>
                 <div class="box-info-total p-5">
                   <p class="text-card-grafic">Total de días de permisos utilizados:</p>
@@ -208,7 +210,7 @@
               </b-col>
             </b-row>
           </b-col>
-        <b-col cols="12" sm="7" class="mb-4">
+        <b-col class="mb-4 item-graph_two">
             <b-row class="shadow-1 d-flex conten-grafic-ticket">
               <b-col cols="12" class="cont-title d-flex align-items-center mb-4 pt-3">
                 <span class="icon icon-airplane mr-3"></span>
@@ -216,9 +218,9 @@
               </b-col>
 
               <b-col cols="12">
-                <b-row class="col-12">
+                <b-row class="col-12 box-content-ticket">
                   <b-col class="py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart" >
-                    <p class="m-0 col-12">Total de tiquetes nacionales
+                    <p class="m-0 col-12 mb-4 title-top">Total de tiquetes nacionales
                       <span>
                           {{ getLaborUnionSocietyConventionalPeriod.ticket_nationals.total }}
                         </span>
@@ -242,7 +244,7 @@
                     </div>
                   </b-col>
                   <b-col class="py-1 py-md-3 px-2 px-md-5 position-relative cont-doughnut-chart">
-                    <p class="m-0 col-12">Total de tiquetes internacionales
+                    <p class="m-0 col-12 mb-4 title-top">Total de tiquetes internacionales
                       <span>{{ getLaborUnionSocietyConventionalPeriod.ticket_internationals.total }}</span>
                     </p>
                     <div class="dashboard-permissions">
@@ -1151,11 +1153,17 @@
               label: 'Automáticos',
               backgroundColor: '#459BFF',
               data: automaticsValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
             {
               label: 'Por aprobador',
               backgroundColor: '#1719DA',
-              data: aprobberValues
+              data: aprobberValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
           ],
         };
@@ -1167,16 +1175,25 @@
               label: 'Nacionales',
               backgroundColor: '#B039CE',
               data: tickerIsRequiredTypeNationalValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
             {
               label: 'Internacionales',
               backgroundColor: '#29B0A0',
-              data: tickerIsRequiredTypeInternacionalValues
+              data: tickerIsRequiredTypeInternacionalValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
             {
               label: 'Sin tiquetes',
               backgroundColor: '#382983',
-              data: tickerIsNotRequiredTypeNullValues
+              data: tickerIsNotRequiredTypeNullValues,
+              barPercentage: 0.5,
+              categoryPercentage: 1,
+              maxBarThickness: 100,
             },
           ],
         };
@@ -1193,6 +1210,7 @@
 <style lang="scss">
 
   #page-dashboard {
+  
     .break-padding {
       padding: 0
     }
@@ -1240,8 +1258,32 @@
       align-items: center;
       gap: 10px;
     }
+    // .box-content-main-graph {
+    //   display: flex;
+    //   gap: 30px;
+    // }
+    .item-graph {
+      &_one,
+      &_two {
+        flex: 0 0 100%;
+        max-width: 100%;
+      }
+      &_one {
+        @media (min-width: 768px) {
+          flex: 0 0 35%;
+          max-width: 35%;
+        }
+      }
+      &_two {
+        @media (min-width: 768px) {
+          flex: 0 0 64%;
+          max-width: 64%;
+        }
+      }
+    }
     .dashboard-permissions{
-      width: 300px;
+      max-width: 300px;
+      width: 100%;
       margin: 0 auto;
       position: relative;
       z-index: 9;
@@ -1278,6 +1320,15 @@
       flex-direction: column;
       justify-content: center;
     }
+    .box-content-ticket {
+      display: flex;
+      flex-direction: column;
+      margin: 0 auto;
+      padding: 0;
+      @media (min-width: 768px) {
+        flex-direction: row;
+      }
+    }
     .text-card-grafic {
       font: normal normal 700 14px/1 "Ubuntu";
       color: #000000;
@@ -1288,6 +1339,10 @@
     }
   
     .cont-doughnut-chart {
+      .title-top {
+        margin: 0 auto 1.5rem !important;
+        max-width: 190px;
+      }
       .cont-txt {
         color: #303030;
         width: 100% !important;
@@ -1295,6 +1350,7 @@
         top: calc(50%) !important;
         left: calc(50%) !important;
         transform: translate(-50%, -50%) !important;
+        max-width: 180px;
         .title {
           margin-bottom: 0;
           font: normal normal 300 14px/1 "Ubuntu";
@@ -1435,9 +1491,7 @@
       gap: 20px;
     }
     .button-descargar {
-      position: absolute;
-      top: 15px;
-      right: 15px;
+      position: relative;
       z-index: 9;
       background: white;
       border: none;
@@ -1448,6 +1502,13 @@
       font-size: 16px;
       border: 1px solid #5D5FEF;
       border-radius: 5px;
+      margin: 15px 15px 15px auto;
+      @media (min-width: 576px) {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        margin: 0;
+      }
     }
     .info-user {
       display: flex;
