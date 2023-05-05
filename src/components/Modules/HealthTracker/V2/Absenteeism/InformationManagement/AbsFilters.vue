@@ -4,7 +4,7 @@
         Filtros
       </div>
     <div class="row">
-      <div class="col-md-3">
+      <div class="col-md-5">
         <div class="title-filters">
           Fecha
         </div>
@@ -38,7 +38,7 @@
       </div>
       <div class="col-md-3" >
         <div class="title-filters">
-          Empleaado
+          Empleado
         </div>
         <div class="baseline_box mb-2" tabindex="0">
           <b-form-select
@@ -49,7 +49,7 @@
        </div>
       <div class="col-md-3">
         <div class="title-filters">
-          Selecciona un área
+          Tipo de ausentismo
         </div>
           <div class="baseline_box mb-2" tabindex="0">
             <b-form-select

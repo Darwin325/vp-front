@@ -8,10 +8,16 @@
     </div>
     <div class="layout-content container-fluid mt-5">
       <div class="row mt-5">
-        <div class="col-12 col-md-10 mx-auto mt-5">
-          <h1>Gestión de la Información ausentismos</h1>
+        <div class="col-12 mt-5">
+          <h2 class="m-0">
+            <strong>
+              Gestión de la Información ausentismos
+            </strong>
+          </h2>
+          <h3 class="mt-1" style="color:#78909C;">📍Cerveceria Tocancipá </h3>
         </div>
-        <div class="col-12">
+
+        <div class="col-12 mt-5">
           <AbsFilters />
         </div>
         <div class="col-12">
@@ -76,7 +82,7 @@ export default {
     HeadingUser,
     AbsFilters,
     TableInformationAbs,
-    DiagnosticGraph
+    DiagnosticGraph,
   },
 }
 </script>
@@ -97,8 +103,8 @@ h1{
   box-shadow: 0px 0px 4px 2px rgba(0, 0, 0, 0.15);
   border-radius: 5px;
   display: inline-block;
-  margin-top: 1rem;
-  padding: 5px;
+  margin-top: 2.5rem;
+  padding: 10px 15px;
 }
 .card-body {
   padding: 0;
