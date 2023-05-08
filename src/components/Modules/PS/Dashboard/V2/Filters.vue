@@ -167,8 +167,8 @@ export default {
     ],
     selected_A: null,
     locale: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
-    dateInit: '2021-09-01',
-    dateEnd: '2022-08-31',
+    dateInit: '',
+    dateEnd: '',
     selected_T: {},
     options_T: [
       { value: null, text: "Selecciona", disabled: true },

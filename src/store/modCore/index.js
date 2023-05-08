@@ -74,10 +74,10 @@ export default {
     },
 
     //Trae la informacion del onboarding por rol
-    actGetOnboarding: async ({ commit }, rol) => {
+    actGetOnboarding: async ({ commit }) => {
       //console.log(data);
       commit("setLoadingOn", true); // Start loading
-      let response = await ApiPermisos.getOnboarding(rol);
+      let response = await ApiPermisos.getOnboarding();
       commit("setLoadingOn", false); // End loading
       if (response.error) {
         return response.error;

@@ -1,3 +1,4 @@
+
 <template>
   <div id="absenteeism">
     <div class="p-2">
@@ -149,13 +150,14 @@
 
       <!-- Tabla de ausentismos -->
       <div class="mt-4 p-0 table-responsive datatable">
+
         <datatable
             :columns="datatableAbs.columns"
             :data="datatableAbs.rows"
             class="col-12 carlos">
           <template scope="{ row, columns }">
             <tr
-                @click="viewAbs(row.id)"
+                @click="clickRow(dataUser.id, row.id)"
                 class="pointer">
               <datatable-cell
                   v-for="(column, j) in columns"
@@ -176,7 +178,8 @@
         </div>
       </div>
 
-      <div v-if="totalAbsenteeism && stadistics == 'resume'" class="d-flex align-items-center mt-5">
+
+      <div v-if="totalAbsenteeism && stadistics === 'resume'" class="d-flex align-items-center mt-5">
         <PieChart
             class="col-2"
             :data="chartData"
@@ -187,7 +190,6 @@
 
         <p v-else style="font-size: 14px">En el presente año, <b>{{dataUser.employee}}</b> No ha presentado ausentismos.</p>
       </div>
-
       <!-- Modal Nuevo ausentismos -->
       <b-modal id="modal-new-abs" hide-footer centered size='lg' no-close-on-backdrop>
         <div class="modal-abs">
@@ -343,11 +345,7 @@
                     <div class="box-input">
                       <div>
                         <p style="font-size:14px" class="m-0 mt-4">Origen de la incapacidad</p>
-                        <input class="mt-4 mb-3"
-                               type="text"
-                               v-model="inabilityOrigin"
-                               name=""
-                               placeholder="Escribe origen de la incapacidad">
+                         <b-form-select class="mt-4 mb-3" v-model="inabilityOrigin" :options="optionsOrigen"></b-form-select>
                       </div>
                       <div>
                         <p style="font-size:14px" class="m-0">Médico que emite la incapacidad</p>
@@ -523,6 +521,13 @@
               <datatable
                   :columns="tableConfirm3.columns"
                   :data="tableConfirm3.rows"
+                  class="col-12"
+              />
+              <!-- end -->
+              <br>
+              <datatable
+                  :columns="tableConfirm5.columns"
+                  :data="tableConfirm5.rows"
                   class="col-12"
               />
               <!-- end -->
@@ -720,6 +725,29 @@
                     </div>
                   </div>
                   <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
+                    <p class="col-12 font-weight-bold my-2 text-center">EMISOR</p>
+                  </div>
+                  <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
+                    <p class="col-3 font-weight-bold my-2 text-center">Origen de la incapacidad</p>
+                    <p class="col-3 font-weight-bold my-2 text-center">Médico que emite la incapacidad</p>
+                    <p class="col-2 font-weight-bold my-2 text-center">IPS que emite incapacidad</p>
+                  </div>
+                  <div class="col-12 d-flex py-3">
+                    <div class="col-12 font-weight-bold my-2 theading d-flex text-center">
+                      <b-form-select class="mt-4 mb-3" v-model="inabilityOrigin" :options="optionsOrigen"></b-form-select>
+                      <input class="mt-4 mb-3"
+                                type="text"
+                                v-model="medicalDisability"
+                                name=""
+                                placeholder="Escribe el nombre del médico">
+                      <input class="mt-4 mb-3"
+                                type="text"
+                                v-model="incapacityIps"
+                                name=""
+                                placeholder="Selecciona el estado del certificado del ausentismo">
+                    </div>
+                  </div>
+                  <div class="col-12 font-weight-bold my-2 theading d-flex py-3" style="background-color: #EEF2FA;">
                     <p class="col-12 font-weight-bold my-2 text-center">Descripción</p>
                   </div>
                   <div class="col-12 d-flex py-3">
@@ -781,23 +809,23 @@
                   <datatable
                       id="sub-b-table"
                       :columns="[
-                                            {
-                                                field:'columna',
-                                                label: 'Sección',
-                                                sortable: false
-                                            },
-                                            {
-                                                field:'valor_anterior',
-                                                label: 'Estado anterior',
-                                                sortable: false
-                                            },
-                                            {
-                                                field:'nuevo_valor',
-                                                label: 'Estado modificado',
-                                                align: 'center',
-                                                sortable: false
-                                            }
-                                        ]"
+                          {
+                              field:'columna',
+                              label: 'Sección',
+                              sortable: false
+                          },
+                          {
+                              field:'valor_anterior',
+                              label: 'Estado anterior',
+                              sortable: false
+                          },
+                          {
+                              field:'nuevo_valor',
+                              label: 'Estado modificado',
+                              align: 'center',
+                              sortable: false
+                          }
+                      ]"
                       :data="row.item.details"
                       class="col-12" >
                   </datatable>
@@ -904,6 +932,7 @@ export default {
       typeAbsence:'',
       diagnosticSelected:'',
       riskClassificationSelected:'',
+      carlos: "hola carlos andres",
       datatableEmployeeModal: {
         columns:[],
         rows:[]
@@ -919,7 +948,7 @@ export default {
           {
             label: "Tipo",
             field: "type",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -927,7 +956,7 @@ export default {
           {
             label: "Diagnostico CIE XI",
             field: "cie",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -935,7 +964,7 @@ export default {
           {
             label: "Emisor",
             field: "issuer",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -948,7 +977,7 @@ export default {
           {
             label: "Clasificación del origen del peligro / Riesgo que generó el ausentismo",
             field: "clasification",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -961,7 +990,7 @@ export default {
           {
             label: "Fecha de Inicio",
             field: "dateStart",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -969,7 +998,7 @@ export default {
           {
             label: "Fecha final",
             field: "dateEnds",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -977,7 +1006,7 @@ export default {
           {
             label: "Días perdidos",
             field: "days",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -985,7 +1014,7 @@ export default {
           {
             label: "Horas de ausencia",
             field: "hours",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -997,7 +1026,7 @@ export default {
         columns:[{
           label: "Descripción",
           field: "description",
-          align: "left",
+          align: "center",
           headerClass: "theading",
           interpolate: true,
           sortable: false
@@ -1009,7 +1038,7 @@ export default {
           {
             label: "Medico emisor",
             field: "medico",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -1017,7 +1046,7 @@ export default {
           {
             label: "IPS emisor",
             field: "ips",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -1025,7 +1054,7 @@ export default {
           {
             label: "Origen incapacidad",
             field: "origen",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             interpolate: true,
             sortable: false
@@ -1037,6 +1066,7 @@ export default {
       tabIndex:1,
       optionsIssuer:[{value:null,text:'Seleccione el emisor de la ausencia'}],
       optionsCertificate:[{value:null,text:'Estado del certificado de la Incapacidad'}],
+      optionsOrigen:[{value:null,text:'Seleccione el origen de la Incapacidad'}],
       reportFrom: '',
       reportTo: '',
       dateAbs:'',
@@ -1056,7 +1086,8 @@ export default {
       file:'',
       processingSaveAbsenteeism: false
       ,errosSaveAbsenteeism: [],
-      dataErrorsRegister: [],
+      dataErrorsRegister: []
+      ,stadisticsColors: []
     }
   },
   computed: {
@@ -1105,7 +1136,6 @@ export default {
       'actGetListsAbsenteeism',
       'actSaveAbsenteeism',
       'actGetAbsenteeism',
-      'actActAbsenteeism',
       'actGetHistoryOfAbsenteeism',
       'getHistoryAbs',
       'actFilterEmployeeDetail',
@@ -1217,14 +1247,45 @@ export default {
       this.historyAbs.data.forEach(x => {
         this.itemsHistoryAbs.push({
            employeeNameAndProfile: `${x.employee_name}/${x.employee_profile}`,
-           type: (x.modification_type === 'new') ? 'Nuevo' : 'Edición',
+           type: (x.modification_type === 'created') ? 'Nuevo' : 'Edición',
            characterization: 'Sin informacion',
            dataTime: x.date,
-           details: x.ht_absenteeism_history
+           details: x.modification_type === 'created' ?
+               this.transformNewValuesOfHistory(x.new_values)
+               : this.transformOldValuesOfHistory(x.old_values, x.new_values)
         })
       })
-    },
-    cleanData(){
+    }
+    ,transformOldValuesOfHistory (oldValues, newValue) {
+      return this.transformResponse(this.transformGetColumn(oldValues)
+          ,this.transformGetValue(oldValues)
+          ,this.transformGetValue(newValue)
+      )
+    }
+    ,transformNewValuesOfHistory (values) {
+      return this.transformResponse(this.transformGetColumn(values)
+          ,this.transformGetValue(values)
+      )
+    }
+    ,transformResponse (keys, oldValues, newValues = [] )
+    {
+      return keys.map((key, index) => {
+        return ({
+          columna: key
+          ,valor_anterior: oldValues[index]
+          ,nuevo_valor: newValues[index]??null
+        })
+      })
+    }
+    ,transformGetColumn (columns)
+    {
+      return Object.keys(columns).map(value => value)
+    }
+    ,transformGetValue (values)
+    {
+      return Object.values(values).map(value => value)
+    }
+    ,cleanData(){
       this.groupDiagnostic = ''
       this.typeAbsence = ''
       this.diagnosticSelected = ''
@@ -1235,7 +1296,7 @@ export default {
         /*{
             label: "ID",
             field: "id",
-            align: "left",
+            align: "center",
             headerClass: "theading",
         },*/
         {
@@ -1309,7 +1370,7 @@ export default {
       this.userAbs.data.forEach(x => {
         let status = {}
         switch (x.status){
-          case 'pending' :
+          case 'Pendiente' :
             status = {
               color:'#E66401',
               backgroundColor: '#FFFBE6',
@@ -1317,20 +1378,12 @@ export default {
               text: 'Pendiente'
             }
             break
-          case 'received':
+          case 'Recibido':
             status = {
               color:'#00761A',
               backgroundColor: '#F6FFED',
               icon: 'check.svg',
               text: 'Recibido'
-            }
-            break
-          case 'not-apply':
-            status = {
-              color:'#546E7A',
-              backgroundColor: '#F5F5F5',
-              icon: 'close_gray.svg',
-              text: this.no_apply()
             }
             break
         }
@@ -1342,7 +1395,7 @@ export default {
           type:x.type_absence,
           emisor:x.transmitter,
           dx:x.diagnosis,
-          origin: 'Este dato aun no llega',
+          origin: x.origin,
           view: `<span style="cursor: pointer;"><img class="centerImg1 mr-1" src="${require('@/assets/images/icons/eye-line.png')}" width="20px"/> </span>`,
           certificate: `<span class="d-inline-flex" style="background-color:${status.backgroundColor}; color:${status.color}"><img class="centerImg1 mr-1"  src="${require('@/assets/images/icons/' + status.icon)}" width="20px">${status.text}</span>`
         })
@@ -1375,25 +1428,25 @@ export default {
         {
           label: "Nombres y apellidos",
           field: "name",
-          align: "left",
+          align: "center",
           headerClass: "theading",
         },
         {
           label: "Área",
           field: "area",
-          align: "left",
+          align: "center",
           headerClass: "theading",
         },
         {
           label: "Cargo",
           field: "charge",
-          align: "left",
+          align: "center",
           headerClass: "theading",
         },
         {
           label: "Fecha de ingreso",
           field: "startDate",
-          align: "left",
+          align: "center",
           headerClass: "theading",
         },
 
@@ -1407,6 +1460,7 @@ export default {
       })
       this.optionsIssuer = [{value:null,text:'Seleccione el emisor de la ausencia'}]
       this.optionsCertificate = [{value:null,text:'Estado del certificado de la Incapacidad'}]
+      this.optionsOrigen = [{value:null,text:'Seleccione el origen de la Incapacidad'}]
       this.cleanData()
       this.actGetListsAbsenteeism().then(() => {
         this.listsAbsenteeism.transmitter.forEach(x => {
@@ -1417,6 +1471,12 @@ export default {
         });
         this.listsAbsenteeism.status_certificate.forEach(x => {
           this.optionsCertificate.push({
+            value:x,
+            text:x.name
+          })
+        });
+        this.listsAbsenteeism.origin.forEach(x => {
+          this.optionsOrigen.push({
             value:x,
             text:x.name
           })
@@ -1529,7 +1589,7 @@ export default {
       this.tableConfirm5.rows.push({
         medico:this.medicalDisability,
         ips:this.incapacityIps,
-        origen:this.inabilityOrigin,
+        origen:this.inabilityOrigin.name,
       })
      this.$root.$emit('bv::show::modal','modal-confirm')
     }
@@ -1545,7 +1605,7 @@ export default {
       form.append('status', (this.selectedCertificate !== null ? this.selectedCertificate.id : 'not-apply'))
       form.append('transmitter', this.selectedIssuer.id)
       form.append('type_absence_id', this.typeAbsence.id)
-      form.append('origin_of_disability', this.inabilityOrigin)
+      form.append('origin_of_disability', this.inabilityOrigin.id)
       form.append('physician_who_issues_disability', this.medicalDisability)
       form.append('ips_issuing_disability', this.incapacityIps)
 
@@ -1601,28 +1661,28 @@ export default {
           {
             label: "Nombres y apellidos",
             field: "name",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             sortable: false
           },
           {
             label: "Área",
             field: "area",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             sortable: false
           },
           {
             label: "Cargo",
             field: "charge",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             sortable: false
           },
           {
             label: "Fecha de ingreso",
             field: "startDate",
-            align: "left",
+            align: "center",
             headerClass: "theading",
             sortable: false
           },
@@ -1638,15 +1698,16 @@ export default {
         this.tableConfirm2.rows = []
         this.tableConfirm3.rows = []
         this.tableConfirm4.rows = []
+        this.tableConfirm5.rows = []
 
         // const values = {
         //   null: this.no_apply,
         //   not_apply: this.no_apply
-        // }        
+        // }
         this.tableConfirm1.rows.push({
           type:this.absenteeism.type_absenteeism_name,
           cie:(this.absenteeism.diagnostic_name == null? this.no_apply() :this.absenteeism.diagnostic_name),
-          issuer: this.absenteeism.type_absenteeism_name,
+          issuer: this.absenteeism.transmitter,
         })
         this.tableConfirm2.rows.push({
           clasification:(this.absenteeism.risk_classification_name == null? this.no_apply() :this.absenteeism.risk_classification_name)
@@ -1659,8 +1720,9 @@ export default {
         })
 
         this.tableConfirm5.rows.push({
-          medico:this.absenteeism.physician_who_issues_disability,
-          ips:this.absenteeism.end_date,
+          medico:this.absenteeism.doctor_name,
+          ips:this.absenteeism.ips,
+          origen:this.absenteeism.origin,
         })
 
 
@@ -1794,7 +1856,10 @@ export default {
       // if(this.hoursAbs > this.daysAbs* day){
       //   this.dataErrors.push("debe ingresar un maximo de "+ this.daysAbs * day);
       // }
-    }
+    },
+    clickRow(id, eid) {
+      this.$router.push({ name: "editAbsenteeism", params: { id: id, eid: eid } });
+    },
   }
 }
 </script>
@@ -1830,6 +1895,7 @@ export default {
     border-radius: 10px;
   }
   .popover-body{
+    max-width: 400px;
     .b-form-datepicker{
       padding: 3px;
       border: #d8d8d8 1px solid !important;
@@ -1995,6 +2061,25 @@ export default {
     padding: 10px 2px;
   }
 }
+.history-absenteeism {
+  label {
+    color: #78909C;
+  }
+  .title-form-history {
+    font: normal normal 700 16px/1 "Ubuntu";
+    color: #004BD1;
+  }
+  .btn-save {
+    width: max-content;
+    display: block;
+    padding: 12px;
+    text-transform: uppercase;
+  }
+  .box-btn {
+    margin-top: 50px;
+  }
+}
+
 .modal-abs, #modal-edit-abs, #modal-history-abs {
   #loader2 {
     margin: 20px auto;

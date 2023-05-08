@@ -110,7 +110,7 @@ export default {
     this.actUser();
   },
   beforeMount() {      
-    this.actGetOnboarding(this.user.core_role_id).then(() =>{
+    this.actGetOnboarding().then(() =>{
                    this.onboardingData = this.onboarding.data;
                 })
                 .catch((response) => {
