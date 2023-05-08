@@ -152,7 +152,7 @@ export default {
   },
   async beforeMount() {
     await this.getCount();
-    await this.actGetOnboarding(this.user.core_role_id)
+    await this.actGetOnboarding()
       .then(() => {
         this.onboardingData = this.onboarding.data;
       })
