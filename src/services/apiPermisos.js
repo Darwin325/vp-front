@@ -340,8 +340,8 @@ export default {
     return await AxiosPermisos.post(uri.identification_accessUri, false, data);
   },
 
-  getOnboarding: async (rol) => {
-    return await AxiosPermisos.get(uri.getOnboardingUri + "/" + rol, true);
+  getOnboarding: async () => {
+    return await AxiosPermisos.get(uri.getOnboardingUri, true);
   },
 
   getProfile: async (id) => {
@@ -1817,7 +1817,7 @@ export default {
   getTypesAbsenteeism: async (search) => {
     let params = '?'
     if (search) {
-      params += 'search=' + search + '&';
+      params += 'q=' + search + '&';
     }
     return await AxiosPermisos.get(uri.getTypesAbsenteeism + params, true, 'v2');
   },
@@ -1829,7 +1829,7 @@ export default {
   getGroupsDiagnostics: async (search) => {
     let params = '?'
     if (search) {
-      params += 'search=' + search + '&';
+      params += 'q=' + search + '&';
     }
     return await AxiosPermisos.get(uri.getGroupsDiagnostics + params, true, 'v2');
   },
@@ -1841,7 +1841,7 @@ export default {
   getDiagnostics: async (search) => {
     let params = '?'
     if (search.search) {
-      params += 'search=' + search.search + '&';
+      params += 'q=' + search.search + '&';
     }
     return await AxiosPermisos.get(uri.getDiagnostics + '/' + search.group + params, true, 'v2');
   },
@@ -1853,7 +1853,7 @@ export default {
   getRiskClassification: async (search) => {
     let params = '?'
     if (search) {
-      params += 'search=' + search + '&';
+      params += 'q=' + search + '&';
     }
     return await AxiosPermisos.get(uri.getRiskClassification + params, true, 'v2');
   },

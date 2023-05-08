@@ -26,13 +26,13 @@
 
           <p class=" col-12 title-form-history">Fecha y hora de registro </p>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
               <label>Fecha y hora de registro</label><input type="text"  :value="absenteeism.created" class="form-control form-control" placeholder="2/12/2026" id="__BVID__88"><!----><!----><!----></div>
             </fieldset>
           </div>
           <p class=" col-12 title-form-history mb-4 mt-5">Caracterización</p>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
                 <label>Tipo de ausentismo</label>
               <v-select placeholder="Selecciona tipo de ausentismo" class="mt-4 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(), checkTypeOfAbs()">
                 <template slot="no-options">
@@ -44,65 +44,66 @@
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
+              <label>Clasificación del riesgo o peligro</label></div>
               <v-select placeholder="Selecciona clasificación del riesgo o peligro" class="mt-4 col-12 p-0" label="name" :options="riskClassification" v-model="riskClassificationSelected" @search="filterRiskClassification" @input="actGetGroupsDiagnostics(), disableFirstStep()">
                 <template slot="no-options">
                   Ningun resultado encontrado...
                 </template>
               </v-select>
-              <label>Clasificación del riesgo o peligro</label></div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
+              <label>Grupo de diagnóstico</label></div>
               <v-select placeholder="Selecciona grupo de diagnóstico" class="mt-4 col-12 p-0" label="code_name" :options="groupsDiagnostics" v-model="groupDiagnostic" @search="filterGroupsDiagnostics" @input="filterDiagnosticsByGroup">
                 <template slot="no-options">
                   Ningun resultado encontrado...
                 </template>
               </v-select>
-              <label>Grupo de diagnóstico</label></div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
+              <label>Diagnóstico</label></div>
               <v-select placeholder="Selecciona el diagnóstico" class="mt-4 col-12 p-0" label="code_name" :options="diagnostics" v-model="diagnosticSelected" @search="filterGroupsDiagnostics">
                 <template slot="no-options">
                   Ningun resultado encontrado...
                 </template>
               </v-select>
-              <label>Diagnóstico</label></div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
-              <b-form-select class="mt-4" v-model="selectedIssuer" :options="optionsIssuer"></b-form-select>
+            <fieldset class="form-group " cols="6"><!----><div>
               <label>Emisor de la ausencia</label></div>
+              <b-form-select class="mt-4" v-model="selectedIssuer" :options="optionsIssuer"></b-form-select>
             </fieldset>
           </div>
           <p class=" col-12 title-form-history mb-4 mt-5">Detalle</p>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
+               <label>Fecha de inicio del ausentismo</label></div>
                <b-form-datepicker
                 :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
                 v-model="reportFrom"
                 class="mb-3"
                 locale="es-CO"></b-form-datepicker>
-              <label>Fecha de inicio del ausentismo</label></div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
+              <label>Fecha final del ausentismo</label></div>
               <b-form-datepicker
                             :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
                             :min="reportFrom"
                             v-model="reportTo"
                             class="mb-2"
                             locale="es-CO"></b-form-datepicker>
-              <label>Fecha final del ausentismo</label></div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
+              <label>Total de días perdidos</label></div>
               <input @keyup="getHours"
                                class="mt-4"
                                type="number"
@@ -111,11 +112,11 @@
                                min="1"
                                :max="get_difference_register_absenteeism"
                                placeholder="Días perdidos" autofocus>
-              <label>Total de días perdidos</label></div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
+              <label>Horas de ausencia</label></div>
               <input class="mt-4"
                                type="number"
                                v-model="hoursAbs"
@@ -123,50 +124,51 @@
                                min="8"
                                :max="get_difference_register_absenteeism_hours"
                                placeholder="Horas de ausencia" autofocus>
-              <label>Horas de ausencia</label></div>
             </fieldset>
           </div>
           <p class=" col-12 title-form-history mb-4 mt-5">Descripción</p>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
-              <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Descripción de la ausencia" rows="10" heigth="200px" ></textarea>
+            <fieldset class="form-group " cols="6"><!----><div>
               <label>Descripción de la ausencia </label></div>
+              <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Descripción de la ausencia" rows="10" heigth="200px" ></textarea>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
+              <label>Médico que emite la incapacidad</label></div>
               <input class="mt-4 mb-3"
                   type="text"
                   v-model="medicalDisability"
                   name=""
                   placeholder="Escribe el nombre del médico">
 
-              <label>Médico que emite la incapacidad</label></div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
-              <b-form-select class="mt-4 mb-3" v-model="inabilityOrigin" :options="optionsOrigen"></b-form-select>
+            <fieldset class="form-group " cols="6"><!----><div>
               <label>Origen de la incapacidad</label></div>
+              <b-form-select class="mt-4 mb-3" v-model="inabilityOrigin" :options="optionsOrigen"></b-form-select>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
+            <fieldset class="form-group " cols="6"><!----><div>
+               <label>IPS que emite la incapacidad </label></div>
                <input class="mt-4 mb-3"
                   type="text"
                   v-model="incapacityIps"
                   name=""
                   placeholder="Selecciona el estado del certificado del ausentismo">
-              <label>IPS que emite la incapacidad </label></div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group baseline_box" cols="6"><!----><div>
-              <b-form-select class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select>
+            <fieldset class="form-group " cols="6"><!----><div>
               <label>Estado del certificado del ausentismo</label></div>
+              <b-form-select class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select>
             </fieldset>
           </div>
-          <button class="mt-2 mb-5 col-6 btn btn-success" @click="SaveEditAbs()">Guardar Cambios</button>
+          <div class="mt-2 mb-5 col-12">
+            <button class=" btn btn-success" @click="SaveEditAbs()">Guardar Cambios</button>
+          </div>
         </div>
       </div>
       <!-- end Formulario de edicion -->
@@ -754,6 +756,32 @@ export default {
 
 
 #absenteeism{
+  input {
+    width: 100%;
+    border: 1px solid #ced4da;
+    border-radius: 10px;
+  }
+  .vs__selected-options input {
+    border: none; 
+  }
+  textarea {
+    width: 100%;
+    border: 1px solid #ced4da;
+    border-radius: 10px;
+    margin-top: 1.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .b-form-btn-label-control {
+    height: 50px;
+    align-items: center;
+    border-radius: 10px;
+  }
+  .btn-success {
+    margin-top: 60px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
 
   .cardEstadistics {
     border: 1.0263px solid #F5F5F5;
@@ -849,12 +877,12 @@ export default {
     padding: 5px 15px;
     text-align: left;
   }
-  input{
-    padding: 10px 10px;
-    font-size: 15px;
-    height: 50px;
-    border-radius: 10px;
-  }
+  // input{
+  //   padding: 10px 10px;
+  //   font-size: 15px;
+  //   height: 50px;
+  //   border-radius: 10px;
+  // }
   .theading{
     padding: 10px 10px;
     text-align: left;
