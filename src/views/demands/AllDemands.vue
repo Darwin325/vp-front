@@ -188,40 +188,7 @@
                     </td>
                     <!-- <td class="td1">Rango de tiempo</td> -->
                     <td class="td1">Estado</td>
-                    <td class="td1" rowspan="2">
-                      <table class="tabla1" width="220px">
-                        <!-- <tr>
-                          <td class="td3">{{countAllDemands}} registros.</td>
-                        </tr> -->
-                        <tr>
-                          <td v-if="typeReport == 2" class="td4">
-                            <a
-                              v-if="typeReport == 2"
-                              :href="serverPath + '/petitionRightsExport'"
-                              download
-                            >
-                              <img
-                                class="leftImg1"
-                                src="@/assets/images/icons/excel.svg"
-                              />
-                              <u> Reporte Consolidado DP</u>
-                            </a>
-                          </td>
-                          <td v-if="typeReport === 1" class="td4">
-                            <button
-                              class="btn-reporte"
-                              @click.prevent="$refs.consolidatedReport.show()"
-                            >
-                              <img
-                                class="leftImg1"
-                                src="@/assets/images/icons/excel.svg"
-                              />
-                              <u> Reporte Consolidado PS</u></button
-                            ><br />
-                          </td>
-                        </tr>
-                      </table>
-                    </td>
+
                   </tr>
                   <tr>
                     <td width="120px" class="px-0 my-5">
@@ -501,7 +468,40 @@
           </b-collapse>
         </b-card>
       </div>
-
+      <b-row class="my-4">
+        <b-col cols="12" >
+          <table class="ml-auto">
+            <tr>
+              <td v-if="typeReport == 2">
+                <a
+                    v-if="typeReport == 2"
+                    :href="serverPath + '/petitionRightsExport'"
+                    download
+                  class="btn-reporte"
+                >
+                  <img
+                      class="leftImg1"
+                      src="@/assets/images/icons/excel.svg"
+                  />
+                  <u> Reporte Consolidado DP</u>
+                </a>
+              </td>
+              <td v-if="typeReport === 1">
+                <button
+                    class="btn-reporte"
+                    @click.prevent="$refs.consolidatedReport.show()"
+                >
+                  <img
+                      class="leftImg1"
+                      src="@/assets/images/icons/excel.svg"
+                  />
+                  <u> Reporte Consolidado PS</u></button
+                ><br />
+              </td>
+            </tr>
+          </table>
+        </b-col>
+      </b-row>
       <!-- .row -->
       <div class="data-table row mt-5 mt-md-5" v-if="typeReport === 1">
         <div class="col-12">
@@ -1495,9 +1495,13 @@ export default {
 <style lang="scss">
 .btn-reporte{
   color:white;
-  background-color: transparent;
+  background: #1C3A4E;
   border: none;
-  padding: 2px 3px;
+  padding: 7px 12px 7px 7px;
+  border-radius: 8px;
+  :hover{
+    color:#FFFFFF;
+  }
 }
 .page-item.active .page-link {
     color: #fff !important;
