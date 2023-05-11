@@ -338,10 +338,20 @@
                               </div>
                             </div> -->
                             <div v-if="type === NATIONAL && getterSetting.load === false" class="row pt-0">
-                              <div class="col-4 mb-md-0">
-                                <p class="p1">Ciudad de la Actividad:</p>
+                              <div class="col-4 mb-md-0 mt-3">
+                                <p class="p1">Cuidad Destino:</p>
                               </div>
-                              <div class="col-8 mb-md-0">
+                              <div class="col-8 mb-md-0 mt-3">
+                                <v-select
+                                    class="style-filter"
+                                    label="name"
+                                    :options="cities.data"
+                                    v-model="ciudadDestino" />
+                              </div>
+                              <div class="col-4 mb-md-0 mt-3">
+                                <p class="p1">Cuidad Origen:</p>
+                              </div>
+                              <div class="col-8 mb-md-0 mt-3">
                                 <v-select
                                     class="style-filter"
                                     label="name"
@@ -351,7 +361,7 @@
                             </div>
                             <div v-if="type === INTERNATIONAL && getterSetting.load === false" class="row pt-4">
                               <div class="col-4 mb-md-0">
-                                <p class="p1">Pais Actividad:</p>
+                                <p class="p1">Pais Destino:</p>
                               </div>
                               <div class="col-8 mb-md-0">
                                 <v-select
@@ -360,17 +370,25 @@
                                     :options="countries.data"
                                     v-model="country" />
                               </div>
-                            </div>
-                            <div v-if="type === INTERNATIONAL && getterSetting.load === false" class="row pt-0 mt-4">
-                              <div class="col-4 mb-md-1">
-                                <p class="p1">Ciudad de la Actividad:</p>
+                              <div class="col-4 mb-md-1 mt-3">
+                                <p class="p1">Cuidad Destino:</p>
                               </div>
-                              <div class="col-8 mb-md-0">
+                              <div class="col-8 mb-md-0 mt-3">
                                 <input type="text"
-                                       v-model="ciudadActividad"
+                                       v-model="ciudadDestinointer"
                                        placeholder="Escribe la ciudad..."
                                        class="form-control"
                                        required>
+                              </div>
+                              <div class="col-4 mb-md-1 mt-3">
+                                <p class="p1">Cuidad Origen:</p>
+                              </div>
+                              <div class="col-8 mb-md-0 mt-3">
+                                <v-select
+                                    class="style-filter"
+                                    label="name"
+                                    :options="cities.data"
+                                    v-model="ciudadActividad" />
                               </div>
                             </div>
                             <!--/b-card-text-->
@@ -407,7 +425,7 @@
                                   <p class="p1">Aprobador</p>
                                 </div>
                               </div>
-                              <div class="row justify-content-around pl-0" v-for="(input, i) in this.colaboradores.length+1" :key="i">
+                              <div class="row justify-content-around pl-0">
                                 <div class="col-4 ml-0 mr-0 pl-0 pr-0 mt-2">
                                   <!--span v-if="colaboradores[i] && colaboradores[i] != null"   -->
                                   <v-select
@@ -569,6 +587,8 @@
                 :colaboradores = "colaboradores"
                 :infoAdicional = "infoAdicional"
                 :ciudadActividad = "ciudadActividad2"
+                :ciudadInter = "ciudadActividad3"
+                :countryDestino = "country.name"
                 :tiquetes= "ticket"
                 :horaIni= "startHour"
                 :horaFin= "endHour"
@@ -629,6 +649,10 @@ export default {
     fechaFin: '',
     motivoPermiso: '',
     ciudadActividad: '',
+    ciudadDestino: '',
+    ciudadDestinointer: '',
+    ciudadInter: '',
+    countryDestino: '',
     country: {//47
       code: 'ALB',
       id: 2,
@@ -742,7 +766,10 @@ export default {
     },
 
     ciudadActividad2: function() {      
-      return (this.type === NATIONAL) ? this.ciudadActividad.name : this.ciudadActividad+", "+this.country.name;
+      return (this.type === NATIONAL) ? this.ciudadActividad.name : this.ciudadActividad.name;
+    },
+    ciudadActividad3: function() {     
+      return (this.type === NATIONAL) ? this.ciudadDestino.name : this.ciudadDestinointer;
     },
 
     diffDate: function(){
@@ -993,7 +1020,8 @@ export default {
                   "destination_city_name" : this.ciudadActividad2,
                   "departureTime" : this.horaIda,
                   "returnTime" : this.horaRegreso,
-                  "viaticReminder" : this.viaticos
+                  "viaticReminder" : this.viaticos,
+                  "origin_city_id" : this.ciudadActividad.id
                 })
               }
             }
