@@ -425,7 +425,7 @@
                                   <p class="p1">Aprobador</p>
                                 </div>
                               </div>
-                              <div class="row justify-content-around pl-0">
+                              <div class="row justify-content-around pl-0" v-for="(input, i) in 1" :key="i">
                                 <div class="col-4 ml-0 mr-0 pl-0 pr-0 mt-2">
                                   <!--span v-if="colaboradores[i] && colaboradores[i] != null"   -->
                                   <v-select
