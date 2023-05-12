@@ -198,7 +198,6 @@ import editAbsenteeism from '../views/OhAnalyst/editAbsenteeism.vue'
    middleware
  */
 import auth from '@/middleware/auth'
-import guest from '@/middleware/guest'
 
 Vue.use(VueRouter)
 
@@ -219,9 +218,6 @@ const routes = [
     path: '/',
     name: 'HomeLogin',
     component: HomeLogin
-      ,meta: {
-          middleware: [guest]
-      }
   },
 
   {
@@ -249,9 +245,6 @@ const routes = [
     path: '/on-boarding',
     name: 'HomeOnboarding',
     component: HomeOnboarding
-      ,meta: {
-          middleware: [auth]
-      }
   },
   {
     path: '/select-module',
@@ -744,7 +737,7 @@ const routes = [
   ,{
       path: '*'
       ,redirect : {
-          name: 'HomeOnboarding'
+          name: 'HomeLogin'
       }
   }
 
