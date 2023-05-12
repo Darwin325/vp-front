@@ -35,7 +35,9 @@ export default {
         progressBarPhotos:{},
         progressBarPhones:{},
     },
-    getters: {},
+    getters: {
+        getEmployeesBySearch : (state) => { return state.employeesBySearch }
+    },
     mutations: {
         setLoading: (state, loading) => {
             state.loading = loading;

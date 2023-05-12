@@ -1,7 +1,9 @@
-const root = '/health-tracker'
+import {
+    basePath
+} from '../../common/path'
 
 const paths = {
-    htGesDashboardSVE: root.concat('/ges/dashboard/sve'),
+    htGesDashboardSVE: basePath.concat('/ges/dashboard/sve'),
 }
 
 export { paths }

@@ -9,7 +9,7 @@ import { mapActions, mapGetters } from "vuex";
 
 export default {
   name: "Login",
-  created() {
+  async created() {
     // await this.validate_session();
     this.valid_auth();
   },
