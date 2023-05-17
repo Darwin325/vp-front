@@ -194,7 +194,10 @@ import editAbsenteeism from '../views/OhAnalyst/editAbsenteeism.vue'
    import IndicatorsLegal from '../views/Legal/Indicators'
    import HelpLegal from '../views/Legal/Process/help'
 
-
+/*
+   middleware
+ */
+import auth from '@/middleware/auth'
 
 Vue.use(VueRouter)
 
@@ -657,6 +660,10 @@ const routes = [
     path: '/absenteeismIndex',
     name: 'absenteeismIndex',
     component: absenteeismIndex
+    ,meta: {
+         middleware: [auth]
+        ,roles: ['oh-specialist', 'oh-analyst']
+    }
   },
   /**
   * +++++++++++++++++++++ HEALTH TRACKER -- SVE ---- +++++++++++++++++++++++++++
@@ -727,6 +734,12 @@ const routes = [
     name: 'Legal_help',
     component: HelpLegal
   }
+  ,{
+      path: '*'
+      ,redirect : {
+          name: 'HomeLogin'
+      }
+  }
 
 
 ]
@@ -736,5 +749,31 @@ const router = new VueRouter({
   base: process.env.BASE_URL,
   routes
 })
+router.beforeEach((to, from, next) => {
+    if (
+        to.meta.middleware
+    ) {
+        const middleware = Array.isArray(to.meta.middleware) ? to.meta.middleware : [to.meta.middleware]
+        const context = { from, next ,router ,to }
+        const nextMiddleware = nextFactory(context, middleware, 1)
+        return middleware[0]({ ...context, next: nextMiddleware })
+    }
+    return next()
+})
+
+function nextFactory(context, middleware, index) {
+    const subsequentMiddleware = middleware[index]
+    if (
+        !subsequentMiddleware
+    ) {
+        return context.next
+    }
+    return (...parameters) => {
+        context.next(...parameters)
+        const nextMiddleware = nextFactory(context, middleware, index + 1)
+        subsequentMiddleware({ ...context, next: nextMiddleware })
+    }
+}
+
 
 export default router

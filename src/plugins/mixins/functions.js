@@ -69,9 +69,20 @@ module.exports = {
          * Obtener la ubicacion actual del usuario loqueado
          **/
         currentUserLocation() {
-            const { site } = JSON.parse(localStorage.getItem('userData'))
-            const { city } = site
-            return site.name + ' - ' + city.name
+            let value = null
+            if (
+                localStorage.getItem('userData')
+            ) {
+                const user = localStorage.getItem('userData')
+                const { site } = JSON.parse(user !== 'undefined' ?  user :  '{}')
+                if (
+                    site
+                ) {
+                    const { city } = site
+                    value = site.name + ' - ' + city.name
+                }
+            }
+            return value
         },
         /**
          * Roles de Permisos sindicales

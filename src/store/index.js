@@ -36,6 +36,8 @@ import htGes from "./Modules/health-tracker/ges/index"
 import htGesV2 from "./Modules/health-tracker/ges/V2/index"
 import useLegalMutations from './Modules/legal/index'
 import permisosSindicalesStatisticsLaborsUnions from './Modules/permisos-sindicales/v2/statistics/labors-unios'
+import healthTrackerAbsenteeismV2InformationManagement from './Modules/health-tracker/absenteeism/V2/information-management/index'
+import healthTrackerAbsenteeismV2InformationManagementGraphic from './Modules/health-tracker/absenteeism/V2/information-management/graphics/index'
 
 const { process } = useLegalMutations()
 
@@ -77,6 +79,8 @@ export default new Vuex.Store({
     htGes,
     htGesV2,
     process,
-    permisosSindicalesStatisticsLaborsUnions,
+    permisosSindicalesStatisticsLaborsUnions
+    ,healthTrackerAbsenteeismV2InformationManagement
+    ,healthTrackerAbsenteeismV2InformationManagementGraphic
   },
 });

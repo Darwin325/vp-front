@@ -1,12 +1,14 @@
-const root = '/health-tracker'
+import {
+ basePath
+} from '../common/path'
 
 const path = {
-    index: root.concat('/ges'),
-    get: root.concat('/ges'),
-    store: root.concat('/ges'),
-    edit: root.concat('/ges'),
-    forget: root.concat('/ges'),
+    index: basePath.concat('/ges'),
+    get: basePath.concat('/ges'),
+    store: basePath.concat('/ges'),
+    edit: basePath.concat('/ges'),
+    forget: basePath.concat('/ges'),
     employees: '/employees',
-    employeesByLocation: root.concat('/employee/by-location')
+    employeesByLocation: basePath.concat('/employee/by-location')
 }
 export { path }
