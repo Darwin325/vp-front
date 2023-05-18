@@ -4,7 +4,7 @@
         Filtros
       </div>
     <div class="row">
-      <div class="col-md-5">
+      <div class="col-lg-5 col-md-12">
         <div class="title-filters">
           Fecha
         </div>
@@ -35,11 +35,11 @@
           </div>
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-lg-3 col-md-6">
         <div class="title-filters">
           Area
         </div>
-          <div class="baseline_box mb-2" tabindex="0">
+          <div class="filters-multiselect mt-4" tabindex="0">
             <multiselect v-model="selectedOperations"
                          :options="getOperations"
                          :multiple="true"
@@ -63,11 +63,11 @@
           </div>
       </div>
       <template v-if="canWithCode('oh-specialist')">
-        <div class="col-md-3">
+        <div class="col-lg-3 col-md-6">
           <div class="title-filters">
             Site
           </div>
-          <div class="baseline_box mb-2" tabindex="0">
+          <div class="filters-multiselect mt-4" tabindex="0">
             <multiselect v-model="selectedSites"
                          :options="getSites"
                          :multiple="true"
@@ -91,11 +91,11 @@
           </div>
         </div>
       </template>
-      <div class="col-md-3" >
+      <div class="col-lg-3 col-md-6" >
         <div class="title-filters">
           Empleado
         </div>
-        <div class="baseline_box mb-2" tabindex="0">
+        <div class="filters-multiselect mt-4" tabindex="0">
           <multiselect v-model="selectedEmployees"
                        :options="getEmployeesBySearch"
                        :multiple="true"
@@ -119,11 +119,11 @@
           </b-form-invalid-feedback>
         </div>
        </div>
-      <div class="col-md-3">
+      <div class="col-lg-3 col-md-6">
         <div class="title-filters">
           Tipo de ausentismo
         </div>
-          <div class="baseline_box mb-2" tabindex="0">
+          <div class="filters-multiselect mt-4" tabindex="0">
             <multiselect v-model="selectedReasonNames"
                          :options="getReasonNames"
                          :multiple="true"
@@ -147,19 +147,6 @@
             </b-form-invalid-feedback>
           </div>
       </div>
-<!--      <div class="col-md-3">-->
-<!--        <div class="title-filters">-->
-<!--          Diagnóstico-->
-<!--        </div>-->
-<!--        <div class="baseline_box mb-2" tabindex="0">-->
-<!--          <b-form-select-->
-<!--              id="SelectSyndicate"-->
-<!--              class="ml-1 mt-2 mb-1 SelectCategoria"-->
-<!--              text-field="name" >-->
-<!--            <option :value="null" disabled>&#45;&#45; Por favor seleccione una opción &#45;&#45;</option>-->
-<!--          </b-form-select>-->
-<!--        </div>-->
-<!--      </div>-->
       <div class="col-12">
           <button
               @click.prevent="forgetFilters"
@@ -296,7 +283,7 @@
   }
 </script>
 
-<style scoped>
+<style lang="scss">
 .main-filters{
   box-shadow: 0px 0px 4px 2px rgb(0 0 0 / 15%);
   border-radius: 5px;
@@ -323,6 +310,20 @@ font-weight: 600;
 .baseline_box input{
   width: 95%;
 }
+.filters-multiselect{
+  .multiselect {
+    height: 44px;
+  }
+  .multiselect__tags{
+    background-color: transparent;
+  }
+  .multiselect__option--selected.multiselect__option--highlight{
+    background-color: #da1414;
+    &:after{
+      background-color: #da1414;
+    }
+  }
+}
 .text-muted {
   position: relative;
   left: initial;
@@ -340,8 +341,6 @@ font-weight: 600;
   text-align: left;
 }
 }
-
-
 
 .vue-monthly-picker {
   font-family: Ubuntu;
