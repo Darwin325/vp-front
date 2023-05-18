@@ -467,7 +467,6 @@
             </b-card-body>
           </b-collapse>
         </b-card>
-      </div>
       <b-row class="my-4">
         <b-col cols="12" >
           <table class="ml-auto">
@@ -502,6 +501,7 @@
           </table>
         </b-col>
       </b-row>
+      </div>
       <!-- .row -->
       <div class="data-table row mt-5 mt-md-5" v-if="typeReport === 1">
         <div class="col-12">

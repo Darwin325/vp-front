@@ -4,30 +4,36 @@
         <b-row align-v="center">
           <template v-if="existTotalAbsenteeism">
             <!-- Estadisticas -->
-            <b-col cols="12" sm="6">
+            <b-col cols="12" md="4" lg="6">
               <div class="chart-type">
                 <PieChart :chart-data="chartData" :chart-options="chartOptions" />
               </div>
             </b-col>
             <!-- end -->
             <!-- Tabla  -->
-            <b-col cols="12" sm="6">
+            <b-col cols="12" md="8" lg="6">
               <div v-for="(data, indexData) in totalAbsenteeism"
-                   :key="indexData"
-                   class="col-12 p-0" >
-                <div class="col-12 d-flex align-items-center my-2" >
-                  <h3 class="font-weight-bold m-0 mr-3">
-                    {{ Number.parseFloat(data.percentage).toFixed(2) }} %
-                  </h3>
-                  <div
-                      class="bullets m-0 mr-3"
-                      :style="`background-color:${stadisticsColors[indexData]}`">
+                   :key="indexData">
+                <div class="d-flex w-100 align-items-center my-2" >
+                  <div class="number-percentage">
+                    <h3 class="font-weight-bold m-0 mr-3">
+                      {{ Number.parseFloat(data.percentage).toFixed(2) }} %
+                    </h3>
                   </div>
-                  <p
-                      class="m-0 user-select-none pointer"
-                      @click.prevent="clickedAbsenteeism(data)">
-                    {{ data.name }}
-                  </p>
+                  <div class="con-bullets">
+                    <div
+                        class="bullets m-0 mr-3"
+                        :style="`background-color:${stadisticsColors[indexData]}`">
+                    </div>
+                  </div>
+                  <div class="title-grap">
+                    <p
+                        class="m-0 user-select-none pointer"
+                        @click.prevent="clickedAbsenteeism(data)">
+                      {{ data.name }}
+                    </p>
+                  </div>
+
                 </div>
               </div>
             </b-col>
@@ -119,11 +125,29 @@ export default {
   .chart-type{
     width: 70%;
     margin: 0 auto;
-    padding: 30px;
+    padding: 5px;
+  }
+  @media (min-width: 768px) {
+    .chart-type{
+      width: 70%;
+      margin: 0 auto;
+      padding: 30px;
+    }
   }
   .chartjs-render-monitor {
     width: 100% !important;
     height: 100% !important;
+  }
+  .number-percentage{
+    width: 9rem;
+    white-space: nowrap;
+  }
+  .con-bullets{
+    width: 4rem;
+  }
+  .title-grap{
+    min-width: 37rem;
+    width: 100%;
   }
   .bullets{
     height:15px;
