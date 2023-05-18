@@ -40,17 +40,23 @@
           Area
         </div>
           <div class="baseline_box mb-2" tabindex="0">
-            <b-form-select
-                id="input-operations"
-                class="ml-1 mt-2 mb-1 SelectCategoria"
-                multiple
-                text-field="name"
-                value-field="id"
-                :state="getErrors(errors, 'operation').state"
-                aria-describedby="input-operations-help input-operations-feedback"
-                :options="getOperations"
-                :disabled="processingOperations"
-                v-model="selectedOperations" />
+            <multiselect v-model="selectedOperations"
+                         :options="getOperations"
+                         :multiple="true"
+                         :close-on-select="false"
+                         :clear-on-select="false"
+                         :preserve-search="true"
+                         placeholder="Areas"
+                         label="name"
+                         track-by="name"
+                         :disabled="processingOperations"
+                         :preselect-first="false">
+              <template slot="selection" slot-scope="{ values, search, isOpen }">
+                <span class="multiselect__single" v-if="values.length" v-show="!isOpen">
+                  {{ values.length }} options selected
+                </span>
+              </template>
+            </multiselect>
             <b-form-invalid-feedback id="input-operations-feedback">
               {{ getErrors(errors, 'operation').message }}
             </b-form-invalid-feedback>
@@ -62,17 +68,23 @@
             Site
           </div>
           <div class="baseline_box mb-2" tabindex="0">
-            <b-form-select
-                id="input-sites"
-                class="ml-1 mt-2 mb-1 SelectCategoria"
-                multiple
-                text-field="name"
-                value-field="id"
-                :state="getErrors(errors, 'site').state"
-                aria-describedby="input-sites-help input-sites-feedback"
-                :options="getSites"
-                :disabled="processingSites"
-                v-model="selectedSites" />
+            <multiselect v-model="selectedSites"
+                         :options="getSites"
+                         :multiple="true"
+                         :close-on-select="false"
+                         :clear-on-select="false"
+                         :preserve-search="true"
+                         placeholder="Sites"
+                         label="name"
+                         track-by="name"
+                         :disabled="processingSites"
+                         :preselect-first="false">
+              <template slot="selection" slot-scope="{ values, search, isOpen }">
+                <span class="multiselect__single" v-if="values.length" v-show="!isOpen">
+                  {{ values.length }} options selected
+                </span>
+              </template>
+            </multiselect>
             <b-form-invalid-feedback id="input-sites-feedback">
               {{ getErrors(errors, 'site').message }}
             </b-form-invalid-feedback>
@@ -84,17 +96,23 @@
           Empleado
         </div>
         <div class="baseline_box mb-2" tabindex="0">
-          <b-form-select
-              id="input-employees"
-              class="ml-1 mt-2 mb-1 SelectCategoria"
-              multiple
-              :state="getErrors(errors, 'employee').state"
-              aria-describedby="input-employees-help input-employees-feedback"
-              text-field="name_cc_sharp_id"
-              value-field="id"
-              :options="getEmployeesBySearch"
-              :disabled="processingEmployees"
-              v-model="selectedEmployees"/>
+          <multiselect v-model="selectedEmployees"
+                       :options="getEmployeesBySearch"
+                       :multiple="true"
+                       :close-on-select="false"
+                       :clear-on-select="false"
+                       :preserve-search="true"
+                       placeholder="Empleados"
+                       label="name"
+                       track-by="name"
+                       :disabled="processingEmployees"
+                       :preselect-first="false">
+            <template slot="selection" slot-scope="{ values, search, isOpen }">
+                <span class="multiselect__single" v-if="values.length" v-show="!isOpen">
+                  {{ values.length }} options selected
+                </span>
+            </template>
+          </multiselect>
 
           <b-form-invalid-feedback id="input-employees-feedback">
             {{ getErrors(errors, 'employee').message }}
@@ -106,17 +124,24 @@
           Tipo de ausentismo
         </div>
           <div class="baseline_box mb-2" tabindex="0">
-            <b-form-select
-                id="input-reason-name"
-                class="ml-1 mt-2 mb-1 SelectCategoria"
-                multiple
-                text-field="name"
-                value-field="id"
-                :state="getErrors(errors, 'reason_name').state"
-                aria-describedby="input-reason-name-help input-reason-name-feedback"
-                :options="getReasonNames"
-                :disabled="processingReasonNames"
-                v-model="selectedReasonNames" />
+            <multiselect v-model="selectedReasonNames"
+                         :options="getReasonNames"
+                         :multiple="true"
+                         :close-on-select="false"
+                         :clear-on-select="false"
+                         :preserve-search="true"
+                         placeholder="Tipos de ausentismos"
+                         label="name"
+                         track-by="name"
+                         :disabled="processingReasonNames"
+                         :preselect-first="false">
+              <template slot="selection" slot-scope="{ values, search, isOpen }">
+                <span class="multiselect__single" v-if="values.length" v-show="!isOpen">
+                  {{ values.length }} options selected
+                </span>
+              </template>
+            </multiselect>
+
             <b-form-invalid-feedback id="input-employees-feedback">
               {{ getErrors(errors, 'reason_name').message }}
             </b-form-invalid-feedback>
@@ -156,6 +181,9 @@
     ,props: {
       errors: []
     }
+    ,components: {
+      Multiselect: () =>  import('vue-multiselect')
+    }
     ,data: () => ({
       processingOperations: true
       ,selectedOperations: []
@@ -183,16 +211,20 @@
     }
     ,watch: {
       selectedOperations () {
-          this.$emit('change:operations', this.selectedOperations)
+          const values = this.changeSelected(this.selectedOperations)
+          this.$emit('change:operations', values)
       }
       ,selectedSites () {
-          this.$emit('change:sites', this.selectedSites)
+        const values = this.changeSelected(this.selectedSites)
+        this.$emit('change:sites', values)
       }
       ,selectedReasonNames () {
-          this.$emit('change:reasonNames', this.selectedReasonNames)
+        const values = this.changeSelected(this.selectedReasonNames)
+         this.$emit('change:reasonNames', values)
       }
       ,selectedEmployees () {
-          this.$emit('change:employees', this.selectedEmployees)
+        const values = this.changeSelected(this.selectedEmployees)
+        this.$emit('change:employees', values)
       }
     }
     ,methods: {
@@ -204,6 +236,10 @@
       ,...mapActions('modOhAnalyst', [
           'actGetEmployeesBySearch'
       ])
+      ,changeSelected (values)
+      {
+        return values.map((value) => value.id)
+      }
       ,getErrors (errors = [], key = '' )
       {
         let result = false
