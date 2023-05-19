@@ -29,7 +29,7 @@
                   <div class="title-grap">
                     <p
                         class="m-0 user-select-none pointer"
-                        @click.prevent="clickedAbsenteeism(data)">
+                        @click.prevent="clickedAbsenteeism(data), clickedDiagnosticGroup(data)">
                       {{ data.name }}
                     </p>
                   </div>
@@ -112,7 +112,11 @@ export default {
     }
   }
   ,methods: {
-    clickedAbsenteeism ({ id })
+    clickedDiagnosticGroup ({ id })
+    {
+      this.$emit('clicked:diagnosticGroup', id)
+    }
+    ,clickedAbsenteeism ({ id })
     {
       this.$emit('clicked:absenteeism', id)
     }

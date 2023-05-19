@@ -49,8 +49,8 @@
                          placeholder="Areas"
                          label="name"
                          track-by="name"
-                         :disabled="processingOperations"
-                         :preselect-first="false">
+                         :preselect-first="false"
+                         :loading="processingOperations">
               <template slot="selection" slot-scope="{ values, search, isOpen }">
                 <span class="multiselect__single" v-if="values.length" v-show="!isOpen">
                   {{ values.length }} options selected
@@ -77,8 +77,8 @@
                          placeholder="Sites"
                          label="name"
                          track-by="name"
-                         :disabled="processingSites"
-                         :preselect-first="false">
+                         :preselect-first="false"
+                         :loading="processingSites">
               <template slot="selection" slot-scope="{ values, search, isOpen }">
                 <span class="multiselect__single" v-if="values.length" v-show="!isOpen">
                   {{ values.length }} options selected
@@ -103,10 +103,13 @@
                        :clear-on-select="false"
                        :preserve-search="true"
                        placeholder="Empleados"
-                       label="name"
+                       label="name_cc_sharp_id"
                        track-by="name"
-                       :disabled="processingEmployees"
-                       :preselect-first="false">
+                       :preselect-first="false"
+                       :searchable="true"
+                       :internal-search="false"
+                       @search-change="findEmployees"
+                       :loading="processingEmployees" >
             <template slot="selection" slot-scope="{ values, search, isOpen }">
                 <span class="multiselect__single" v-if="values.length" v-show="!isOpen">
                   {{ values.length }} options selected
@@ -133,7 +136,7 @@
                          placeholder="Tipos de ausentismos"
                          label="name"
                          track-by="name"
-                         :disabled="processingReasonNames"
+                         :loading="processingReasonNames"
                          :preselect-first="false">
               <template slot="selection" slot-scope="{ values, search, isOpen }">
                 <span class="multiselect__single" v-if="values.length" v-show="!isOpen">
@@ -178,7 +181,7 @@
       ,selectedSites: []
       ,processingReasonNames: true
       ,selectedReasonNames: []
-      ,processingEmployees: true
+      ,processingEmployees: false
       ,selectedEmployees: []
       ,startDate: null
       ,endDate: null
@@ -223,6 +226,15 @@
       ,...mapActions('modOhAnalyst', [
           'actGetEmployeesBySearch'
       ])
+      ,async findEmployees(query)
+      {
+        this.processingEmployees = true
+        await this.actGetEmployeesBySearch({
+          search: query
+        }).finally(() => {
+          this.processingEmployees = false
+        })
+      }
       ,changeSelected (values)
       {
         return values.map((value) => value.id)
@@ -245,7 +257,11 @@
         this.selectedSites = []
         this.selectedReasonNames = []
         this.selectedEmployees = []
-        this.changeStartDate()
+        if (
+            this.endDate && this.startDate
+        ) {
+          this.$emit('click:forgetFilter', { startDate:  this.startDate, endDate: this.endDate })
+        }
       }
       ,changeStartDate ()
       {
@@ -273,11 +289,6 @@
           this.processingReasonNames = false
         })
 
-        await this.actGetEmployeesBySearch({
-          search:''
-        }).finally(() => {
-          this.processingEmployees = false
-        })
       }
     }
   }
