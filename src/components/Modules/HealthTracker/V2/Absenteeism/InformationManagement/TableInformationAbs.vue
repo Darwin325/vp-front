@@ -3,62 +3,30 @@
     <div class="content-table">
       <b-row>
         <b-col cols="12" class="m-auto">
-          <table id="my-table" :items="items" :per-page="perPage">
-            <tr>
-                <td>
-                    Nombre
-                </td>
-              <td align="center">
-                  Días
-              </td>
-              <td align="center">
-                Origen
-              </td>
-            </tr>
-            <tr>
-              <td>
-                Gonzalez Sánchez Flores
-              </td>
-              <td align="center">
-                5
-              </td>
-              <td align="center">
-                Origen
-              </td>
-            </tr>
-            <tr>
-              <td>
-                Hernández Cruz Marcela
-              </td>
-              <td align="center">
-                5
-              </td>
-              <td align="center">
-                Origen
-              </td>
-            </tr>
-            <tr>
-              <td>
-                Hernández Cruz Marcela
-              </td>
-              <td align="center">
-                5
-              </td>
-              <td align="center">
-                Origen
-              </td>
-            </tr>
-          </table>
+          <b-table
+              show-empty
+              empty-text="No hay empleados"
+              :busy="processing"
+              hover
+              :fields="fields"
+              :items="items" >
+            <template #table-busy>
+              <div class="text-center my-2">
+                <b-spinner class="align-middle"></b-spinner>
+                <strong> Cargando...</strong>
+              </div>
+            </template>
+          </b-table>
         </b-col>
-        <b-col cols="10" class="m-auto">
-          <div class="overflow-auto my-4 ">
-            <b-pagination
-                v-model="currentPage"
-                :total-rows="rows"
-                :per-page="perPage"
-                aria-controls="my-table"
-            ></b-pagination>
-
+        <b-col
+            cols="10"
+            class="m-auto"
+            v-if="dataOfTable.data && !processing">
+          <div class="overflow-auto my-4">
+            <pagination
+                :data="dataOfTable"
+                :limit="10"
+                @pagination-change-page="changePage" />
           </div>
         </b-col>
       </b-row>
@@ -68,12 +36,41 @@
 
 <script>
 export default {
-  components: {},
-  data() {
-    return {
-      rows: 10,
-      perPage: 1,
-      currentPage: 5
+  props: {
+    dataOfTable: []
+    ,processing: Boolean
+  }
+  ,components: {
+    Pagination: () => import ('laravel-vue-pagination')
+  }
+  ,computed: {
+    fields () {
+      return [
+        {
+          key: 'name'
+          ,label: 'Nombre'
+          ,sortable: true
+        }
+        ,{
+          key: 'days'
+          ,label: 'Días'
+          ,sortable: true
+        }
+        ,{
+          key: 'origin'
+          ,label: 'Origen'
+          ,sortable: true
+        }
+      ]
+    }
+    ,items () {
+      return this.dataOfTable ?  this.dataOfTable.data : []
+    }
+  }
+  ,methods: {
+    changePage (page = 1)
+    {
+      this.$emit('change:page', page)
     }
   }
 }

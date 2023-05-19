@@ -1,26 +1,42 @@
 <template>
-  <div id="">
-      <div class="diagnostic-graph">
-        <ul class="content-diagnostic-graph">
-          <li class="list-diagnostic-graph" :style="`width:${diagPorcentage[index]}`" v-for="(item, index) in diagnosticDay" :key="item.id">
-            <div :style="`background-color:${stadisticsColors[index]};`">
-              <span>
-                  {{ item.mensaje }} {{ index }}
-              </span>
-            </div>
-          </li>
-        </ul>
-      </div>
-  </div>
+   <div class="diagnostic-graph">
+     <ul class="content-diagnostic-graph">
+       <li class="list-diagnostic-graph"
+           v-for="(diagnostic, indexDiagnostic) in diagnostics"
+           :key="indexDiagnostic"
+           :style="`width:${diagnostic.percentage}%`">
+         <div class="pointer" :style="`background-color:${colors[indexDiagnostic]};`"
+              @click.prevent="selectDiagnostic(diagnostic)" :id="`tooltip-target-${indexDiagnostic}`">
+          <span>
+              {{ diagnostic.code }}
+          </span>
+         </div>
+         <b-tooltip :target="`tooltip-target-${indexDiagnostic}`" triggers="hover">
+           <div class="text-code">
+             {{ diagnostic.code }}
+           </div>
+           <div class="text-name">
+             {{ diagnostic.name }}
+           </div>
+           <div class="text-percentage">
+             {{diagnostic.percentage}}%
+           </div>
+
+         </b-tooltip>
+       </li>
+     </ul>
+   </div>
 </template>
 
 <script>
 
 export default {
-
-  data (){
+  props: {
+    diagnostics: []
+  }
+  ,data (){
       return{
-        stadisticsColors:[
+       colors: [
           "#E63D78",
           "#000186",
           "#9681FF",
@@ -48,54 +64,18 @@ export default {
           "#0075FF",
           "#004BD1",
           "#59A5FF",
-        ],
-        diagPorcentage:[
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "20%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-            "10%",
-
-        ],
-        diagnosticDay:[
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-          { mensaje: 'Diag' },
-
+          "#E63D78",
+          "#000186",
+          "#9681FF"
         ],
       }
-  },
+  }
+  ,methods : {
+    selectDiagnostic ({ id })
+    {
+      this.$emit('clicked:diagnostic', id)
+    }
+  }
 }
 </script>
 
@@ -124,5 +104,17 @@ export default {
     }
 
   }
+}
+.text-code{
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.text-name{
+  font-weight: 500;
+}
+.text-percentage{
+  font-weight: 500;
+  font-size: 1.2rem;
 }
 </style>

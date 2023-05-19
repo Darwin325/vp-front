@@ -7,59 +7,86 @@
       </div>
     </div>
     <div class="layout-content container-fluid mt-5">
-      <div class="row mt-5">
-        <div class="col-12 mt-5">
-          <h2 class="m-0">
-            <strong>
-              Gestión de la Información ausentismos
-            </strong>
-          </h2>
-          <h3 class="mt-1" style="color:#78909C;">📍Cerveceria Tocancipá </h3>
-        </div>
 
-        <div class="col-12 mt-5">
-          <AbsFilters />
+      <header-v2 title="Gestión de la Información ausentismos" />
+      <div class="row">
+        <div class="col-12 mt-4">
+          <AbsFilters
+              @change:operations="changedOperations"
+              @change:sites="changedSites"
+              @change:reasonNames="changedReasonNames"
+              @change:date="changedDate"
+              @change:employees="changedEmployees"
+              @click:forgetFilter="clickForgetFilter"
+              :errors="errors"/>
         </div>
         <div class="col-12">
           <div>
-            <b-tabs content-class="mt-3">
-              <b-tab title="Diagnósticos" active>
+            <b-tabs
+                content-class="mt-3">
+              <b-tab active>
+                <template #title>
+                  <b-spinner v-if="processingTotalRecorded || processingDiagnosticGroup" type="grow" small /> Diagnósticos
+                </template>
                 <b-card-text>
                   <div class="content-total">
-                    Total de ausentimos registrados: 80
+                    Total de ausentimos registrados: {{ getTotalRecorded }}
                   </div>
                   <div class="content-generic pb-4">
                     Ausentismos por diagnóstico
                     <span>
                       Selecciona algún diagnóstico
                     </span>
-                    <DiagnosticGraph />
+                    <DiagnosticGraph
+                        :diagnostics="getDiagnosticGroups"
+                        @clicked:diagnostic="clickInDiagnostic"/>
                     <div class="content-generic">
-                      <TableInformationAbs />
+                      <TableInformationAbs
+                          :dataOfTable="getDiagnosticGroupEmployees"
+                          :processing="processingDiagnosticGroupsTable"
+                          @clicked:diagnosticGroup="changedPageDiagnosticGroupsTable"/>
                     </div>
                   </div>
                 </b-card-text>
               </b-tab>
-              <b-tab title="Tipo de ausentismos">
+              <b-tab >
+                <template #title>
+                  <b-spinner v-if="processingTypeAbsenteeism" type="grow" small /> Tipo de ausentismos
+                </template>
                 <b-card-text>
                 <div class="content-generic">
-                  <TypeAbsenteeism />
+                  <TypeAbsenteeism
+                      :totalAbsenteeism="getTypesAbsenteeism"
+                      :loading="processingTypeAbsenteeism"
+                      @clicked:absenteeism="clickInAbsenteeism"
+                  />
                 </div>
                 <div class="content-generic">
-                  <TableInformationAbs />
+                  <TableInformationAbs
+                      :dataOfTable="getTypesAbsenteeismEmployees"
+                      :processing="processingTypeAbsenteeismTable"
+                      @change:page="changedPageTypeAbsenteeismTable"/>
                 </div>
               </b-card-text>
               </b-tab>
-              <b-tab title="Emisor de ausencia">
+              <b-tab>
+                <template #title>
+                  <b-spinner v-if="processingTypeAbsenteeism" type="grow" small /> Emisor de ausencia
+                </template>
                 <b-card-text>
                   <div class="content-generic">
-                  <TypeAbsenteeism />
-                </div>
-                  <div class="content-generic">
-                    <TableInformationAbs />
-                  </div></b-card-text>
+                    <TypeAbsenteeism
+                        :totalAbsenteeism="getAbsenceSenders"
+                        :loading="processingAbsenceSender" />
+                  </div>
+                </b-card-text>
               </b-tab>
-              <b-tab title="Tiempo de ausencia"><b-card-text>Tab contents 10</b-card-text></b-tab>
+              <b-tab>
+                <template #title>
+                  <b-spinner v-if="false" type="grow" small /> Tiempo de ausencia
+                </template>
+                <b-card-text>Tab contents 10</b-card-text>
+              </b-tab>
             </b-tabs>
           </div>
         </div>
@@ -68,6 +95,12 @@
   </div>
 </template>
 <script>
+import {
+  mapActions
+  ,mapGetters
+} from 'vuex'
+
+
 import AbsFilters from "@/components/Modules/HealthTracker/V2/Absenteeism/InformationManagement/AbsFilters";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2";
 import HeadingUser from "@/components/user/HeadingUser";
@@ -80,10 +113,235 @@ export default {
     TypeAbsenteeism,
     MainBarMenuV2,
     HeadingUser,
-    AbsFilters,
-    TableInformationAbs,
-    DiagnosticGraph,
+    AbsFilters
+    ,TableInformationAbs
+    ,DiagnosticGraph
+    ,HeaderV2: () => import('@/components/common/header/HeaderV2.vue')
   },
+  data: () => ({
+    operations: []
+    ,sites: []
+    ,reasonNames: []
+    ,employees: []
+    ,date: {
+      start: null,
+      end: null
+    }
+    ,processingTypeAbsenteeism: false
+    ,reasonNamesTypeAbsenteeism: []
+    ,processingAbsenceSender: false
+    ,errors: []
+    ,processingTypeAbsenteeismTable: false
+    ,processingTotalRecorded: false
+    ,diagnosticGroupsSelected: []
+    ,processingDiagnosticGroupsTable: false
+    ,processingDiagnosticGroup: false
+  })
+  ,computed: {
+    ...mapGetters('healthTrackerAbsenteeismV2InformationManagementGraphic', [
+        'getTypesAbsenteeism'
+        ,'getAbsenceSenders'
+        ,'getTypesAbsenteeismEmployees'
+        ,'getTotalRecorded'
+        ,'getDiagnosticGroups'
+        ,'getDiagnosticGroupEmployees'
+    ])
+    ,listFilters () {
+      return [
+        {
+          name: 'sites'
+          , values: this.sites
+        }
+        ,{
+          name: 'operation'
+          , values: this.operations
+        }
+        ,{
+          name: 'reason_name'
+          , values: this.reasonNames
+        }
+        ,{
+          name: 'employee'
+          , values: this.employees
+        }
+        , {
+          name: 'diagnostic_group'
+          , values: this.diagnosticGroupsSelected
+        }
+      ]
+    }
+    ,parametersForFilters ()
+    {
+      let values = {
+        start_date: this.date.start
+        ,end_date: this.date.end
+      }
+      this.listFilters.filter((element) => {
+        if (element.values.length) { values[element.name] = element.values }
+      })
+      return values
+    }
+  }
+  ,watch: {
+    date : {
+      handler(){
+        this.getDateServer()
+      }
+      ,deep: true
+    }
+    ,sites: {
+      handler() {
+        if (
+            this.sites.length
+        ) {
+          this.getDateServer()
+        }
+      }
+      ,deep: true
+    }
+    ,operations:  {
+      handler() {
+        if (
+            this.operations.length
+        ) {
+          this.getDateServer()
+        }
+      }
+      ,deep: true
+    }
+    ,reasonNames: {
+      handler() {
+        if (
+            this.reasonNames.length
+        ) {
+          this.getDateServer()
+        }
+      }
+      ,deep: true
+    }
+    ,employees: {
+      handler() {
+        if (
+            this.employees.length
+        ) {
+          this.getDateServer()
+        }
+      }
+      ,deep: true
+    }
+  }
+  ,async beforeMount () {
+    this.processingTotalRecorded = true
+    await this.getAbsenteeismTotalRecordedStore().finally(() => {
+      this.processingTotalRecorded = false
+    })
+  }
+  ,methods: {
+    ...mapActions('healthTrackerAbsenteeismV2InformationManagementGraphic', [
+         'getTypeAbsenteeismStore'
+        ,'getAbsenceSenderStore'
+        ,'getEmployeesStore'
+        ,'getAbsenteeismTotalRecordedStore'
+        ,'getDiagnosticGroupsStore'
+    ])
+    ,async changedPageTypeAbsenteeismTable (page = 1)
+    {
+      let values = this.parametersForFilters
+      values.reason_name = this.reasonNamesTypeAbsenteeism
+      values.page = page
+      this.processingTypeAbsenteeismTable = true
+      await this.getEmployeesStore({ data: values, type: 'type-of-absenteeism' })
+          .finally(() => {
+            this.processingTypeAbsenteeismTable = false
+          })
+    }
+    ,async changedPageDiagnosticGroupsTable (page = 1)
+    {
+      let values = this.parametersForFilters
+      values.page = page
+      this.processingDiagnosticGroupsTable = true
+      await this.getEmployeesStore({ data: values, type: 'diagnostic-groups' })
+          .finally(() => {
+            this.processingDiagnosticGroupsTable = false
+          })
+    }
+    ,clickInDiagnostic (id)
+    {
+      this.diagnosticGroupsSelected = [id]
+      this.changedPageDiagnosticGroupsTable()
+    }
+    ,clickInAbsenteeism (id)
+    {
+      this.reasonNamesTypeAbsenteeism = [id]
+      this.changedPageTypeAbsenteeismTable()
+    }
+    ,async getDateServer ()
+    {
+      const values = this.parametersForFilters
+      this.errors = []
+
+      this.processingDiagnosticGroup = true
+      await this.getDiagnosticGroupsStore(values)
+          .catch(({ response: { data : { message }}}) => {
+            this.errors = message
+          }).finally(() => {
+            this.processingDiagnosticGroup = false
+          })
+
+      this.processingTypeAbsenteeism = true
+      await this.getTypeAbsenteeismStore(values)
+          .catch(({response: { data : { message }}}) => {
+             this.errors = message
+          })
+          .finally(() => {
+            this.processingTypeAbsenteeism = false
+          })
+
+      this.processingAbsenceSender = true
+      await this.getAbsenceSenderStore(values).finally(() => {
+        this.processingAbsenceSender = false
+      })
+    }
+    ,changedEmployees (values)
+    {
+      this.employees = values
+    }
+    ,changedOperations (values)
+    {
+      this.operations = values
+    }
+    ,changedSites (values)
+    {
+      this.sites = values
+    }
+    ,changedReasonNames (values)
+    {
+      this.reasonNames = values
+    }
+    // ,changedClearFilter({ startDate, endDate })
+    // {
+    //   this.changedDate({startDate, endDate})
+    //   this.changedOperations([])
+    //   this.changedSites([])
+    //   this.changedEmployees([])
+    //   this.changedReasonNames([])
+    //   this.getDateServer()
+    // }
+    ,changedDate ({ startDate, endDate })
+    {
+      this.date.start = startDate
+      this.date.end = endDate
+    }
+    ,clickForgetFilter ({ startDate, endDate }) {
+      this.changedDate({ startDate, endDate })
+      this.changedOperations([])
+      this.changedSites([])
+      this.changedEmployees([])
+      this.changedReasonNames([])
+      this.diagnosticGroupsSelected = []
+      this.getDateServer()
+    }
+  }
 }
 </script>
 <style lang="scss">
