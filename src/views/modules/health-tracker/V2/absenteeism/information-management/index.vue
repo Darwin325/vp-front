@@ -272,6 +272,7 @@ export default {
     }
     ,clickInAbsenteeism (id)
     {
+      this.diagnosticGroupsSelected = []
       this.reasonNamesTypeAbsenteeism = [id]
       this.changedPageTypeAbsenteeismTable()
     }
