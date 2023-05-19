@@ -6,11 +6,23 @@
            :key="indexDiagnostic"
            :style="`width:${diagnostic.percentage}%`">
          <div class="pointer" :style="`background-color:${colors[indexDiagnostic]};`"
-              @click.prevent="selectDiagnostic(diagnostic)">
+              @click.prevent="selectDiagnostic(diagnostic)" :id="`tooltip-target-${indexDiagnostic}`">
           <span>
               {{ diagnostic.code }}
           </span>
          </div>
+         <b-tooltip :target="`tooltip-target-${indexDiagnostic}`" triggers="hover">
+           <div class="text-code">
+             {{ diagnostic.code }}
+           </div>
+           <div class="text-name">
+             {{ diagnostic.name }}
+           </div>
+           <div class="text-percentage">
+             {{diagnostic.percentage}}%
+           </div>
+
+         </b-tooltip>
        </li>
      </ul>
    </div>
@@ -92,5 +104,17 @@ export default {
     }
 
   }
+}
+.text-code{
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.text-name{
+  font-weight: 500;
+}
+.text-percentage{
+  font-weight: 500;
+  font-size: 1.2rem;
 }
 </style>
