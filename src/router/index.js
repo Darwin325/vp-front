@@ -137,7 +137,7 @@ import Test from '../views/test.vue'
  */
 
   import Allsettings from '../views/platformsettings/allsettings.vue'
- 
+
   /**
  * tipsreporthistory
  */
@@ -149,11 +149,11 @@ import Test from '../views/test.vue'
 
    import Novelties from '../views/payRollNews/novelties.vue'
 
-  
+
    import reporttips from '../views/reporttips/reporttips.vue'
    import reporttipslinedeal from '../views/reporttips/reporttipslinedeal.vue'
    import reporttipsdaily from '../views/reporttips/reporttipsdaily.vue'
-   
+
    //import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
    import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
    import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
@@ -167,12 +167,16 @@ import Test from '../views/test.vue'
  * Health Tracker - Ausentismos
  */
    import uploadFiles from '../views/OhSpecialits/uploadFiles.vue'
-   import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
+import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
+import editAbsenteeism from '../views/OhAnalyst/editAbsenteeism.vue'
+
    import employee from '../views/OhAnalyst/employee.vue'
    import infoManagment from '../views/OhAnalyst/infoManagment.vue'
    import resumeAbs from '../views/OhAnalyst/resumeAbs.vue'
    import uploadPhotos from '../views/delegateUploadHT/uploadPhotos.vue'
    import uploadPhones from '../views/delegateUploadHT/uploadPhones.vue'
+   import newPage from '../views/OhAnalyst/newPage.vue' // newpage carlos
+   import absenteeismIndex from '../views/modules/health-tracker/V2/absenteeism/information-management' // newpage carlos
 
       /**
  * Health Tracker - SVE
@@ -189,8 +193,11 @@ import Test from '../views/test.vue'
    import HistoryProcessLegal from '../views/Legal/Process/history'
    import IndicatorsLegal from '../views/Legal/Indicators'
    import HelpLegal from '../views/Legal/Process/help'
-   
-   
+
+/*
+   middleware
+ */
+import auth from '@/middleware/auth'
 
 Vue.use(VueRouter)
 
@@ -232,7 +239,7 @@ const routes = [
   },
 
   /**
-   * On boarding 
+   * On boarding
    */
   {
     path: '/on-boarding',
@@ -389,12 +396,12 @@ const routes = [
   {
     path: '/listrp',
     name: 'listrp',
-    component: listRP    
+    component: listRP
   },
 
   /**
    * Forum
-   */  
+   */
   {
     path: '/forum/:id/:id_forum/:email',
     name: 'forum',
@@ -620,6 +627,11 @@ const routes = [
     component: detailAbsenteeism
   },
   {
+    path: '/editAbsenteeism/:id/:eid',
+    name: 'editAbsenteeism',
+    component: editAbsenteeism
+  },
+  {
     path: '/infoManagment',
     name: 'infoManagment',
     component: infoManagment
@@ -639,7 +651,20 @@ const routes = [
     name: 'uploadPhones',
     component: uploadPhones
   },
-
+  {
+    path: '/newPage',// newpage carlos
+    name: 'newPage',
+    component: newPage
+  },
+    {
+    path: '/absenteeismIndex',
+    name: 'absenteeismIndex',
+    component: absenteeismIndex
+    ,meta: {
+         middleware: [auth]
+        ,roles: ['oh-specialist', 'oh-analyst']
+    }
+  },
   /**
   * +++++++++++++++++++++ HEALTH TRACKER -- SVE ---- +++++++++++++++++++++++++++
   */
@@ -709,6 +734,12 @@ const routes = [
     name: 'Legal_help',
     component: HelpLegal
   }
+  ,{
+      path: '*'
+      ,redirect : {
+          name: 'HomeLogin'
+      }
+  }
 
 
 ]
@@ -718,5 +749,31 @@ const router = new VueRouter({
   base: process.env.BASE_URL,
   routes
 })
+router.beforeEach((to, from, next) => {
+    if (
+        to.meta.middleware
+    ) {
+        const middleware = Array.isArray(to.meta.middleware) ? to.meta.middleware : [to.meta.middleware]
+        const context = { from, next ,router ,to }
+        const nextMiddleware = nextFactory(context, middleware, 1)
+        return middleware[0]({ ...context, next: nextMiddleware })
+    }
+    return next()
+})
+
+function nextFactory(context, middleware, index) {
+    const subsequentMiddleware = middleware[index]
+    if (
+        !subsequentMiddleware
+    ) {
+        return context.next
+    }
+    return (...parameters) => {
+        context.next(...parameters)
+        const nextMiddleware = nextFactory(context, middleware, index + 1)
+        subsequentMiddleware({ ...context, next: nextMiddleware })
+    }
+}
+
 
 export default router

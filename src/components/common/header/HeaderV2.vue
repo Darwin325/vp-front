@@ -7,7 +7,7 @@
                 </strong>
             </h2>
         </div>
-        <h3 class="mt-1" style="color:color: #78909C;">📍{{ currentUserLocation }} </h3>
+        <h3 class="mt-1" style="color:#78909C;">📍{{ currentUserLocation }} </h3>
     </div>
 </template>
 

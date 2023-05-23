@@ -23,7 +23,13 @@
               cssClasses="chartLegal col-9"
               />
               <div class="col-3 border-left overflow-auto h-400px">
-                <Typography v-for="(v, index) in results.labels" :key="index" :text="index+' - '+v" variant="label" color="#455A64" class="overflow-ellipsis truncate" :title="v"/>
+                <Typography v-for="(v, index) in results.labels"
+                            :key="index"
+                            :text="chartData.barchart.labels[index]+' - '+v"
+                            variant="label"
+                            color="#455A64"
+                            class="overflow-ellipsis truncate"
+                            :title="v"/>
               </div>
             </div>
           </div>

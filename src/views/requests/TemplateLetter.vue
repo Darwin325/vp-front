@@ -44,7 +44,13 @@
                   <br>
                 </span>                
                 <br>
-                Ciudad de la actividad: <b class="p1">{{this.ciudadActividad}}</b>.
+                <span v-show="tiquetes">
+                Pais Destino: <b class="p1">{{this.countryDestino}}</b>.
+                </span>
+                <br>
+                Ciudad Destino: <b class="p1">{{this.ciudadInter}}</b>.
+                <br>
+                Ciudad Origen: <b class="p1">{{this.ciudadActividad}}</b>.
                 <br>
                 <br>
                 {{templateLetter.legal_context}}<br><br>
@@ -147,6 +153,12 @@ export default {
       type: Boolean
     },
     ciudadActividad: {
+      type: String
+    },
+    countryDestino: {
+      type: String
+    },
+    ciudadInter: {
       type: String
     },
     horaIni: {

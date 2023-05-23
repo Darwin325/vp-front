@@ -29,7 +29,10 @@
           <DashboardPermisos />
         </div>
         <div class="col-12 mb-3 mb-md-5 text-center" v-if="flagComponent == 2">
-          <DashboardDerechos />
+          <div style="width: 300px">
+            <DashboardDerechos />
+          </div>
+
         </div>
         <!-- .col -->
       </div>
@@ -105,7 +108,6 @@ export default {
     h3 {
       color: #1c3a4e;
       font-size: 12px;
-      line-height: 18px;
       line-height: 22px;
 
       @media (min-width: 768px) {

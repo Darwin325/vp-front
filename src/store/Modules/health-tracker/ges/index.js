@@ -66,9 +66,6 @@ const actions = {
         const { data: { data, links, meta }, error } = await indexEmployeesGES(id, values).finally(() => commit('SET_PROCESSING_EMPLOYEES', false ))
         if(error) { return alert(`/¡Lo sentimos!, ocurrio un error cargando los empleados. ${error.detail}`) }
         commit('SET_EMPLOYEES', { data, links, meta })
-
-        //console.log(data, error,"fdgdffg")
-
         // commit('SET_ERROR',[])
         // commit('SET_IS_SUCCESS')
     },
@@ -78,7 +75,6 @@ const actions = {
      * GES
      */
     async store({ commit }, values = { name: '', code_type_ges: '', sve_id: 0, employees: [] }) {
-        console.log('estoy en el store');
         const isEmpty = (arr) => !Array.isArray(arr) || arr.length === 0;
          if (isEmpty(values.employees)) { delete values.employees }
          commit('SET_PROCESSING')

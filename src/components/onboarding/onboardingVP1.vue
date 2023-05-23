@@ -112,7 +112,12 @@ export default {
     this.actUser()
   },
   async beforeMount() {
-    await this.getCount()
+    if (
+        this.canWithCode('aprobador')
+    ) {
+      await this.getCount()
+    }
+
     await this.actGetOnboarding(this.user.core_role_id).then(() => {
       this.onboardingData = this.onboarding.data;
     })
@@ -121,7 +126,7 @@ export default {
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: error: " + response;
       });
-    this.actUserLocalStorage()
+    await this.actUserLocalStorage()
     this.modalNPS();
   },
 

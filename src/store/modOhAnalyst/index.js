@@ -35,7 +35,9 @@ export default {
         progressBarPhotos:{},
         progressBarPhones:{},
     },
-    getters: {},
+    getters: {
+        getEmployeesBySearch : (state) => { return state.employeesBySearch }
+    },
     mutations: {
         setLoading: (state, loading) => {
             state.loading = loading;
@@ -310,13 +312,13 @@ export default {
     },
        //Guarda el Ausentismo  getAbsenteeism
 
-       actSaveAbsenteeism: async ({
-        commit
-      }, data) => {
-        try {
-          commit('setLoading', true);
+       async actSaveAbsenteeism ({ commit }, data) {
+          const response = await ApiPermisos.saveAbsenteeism(data)
+           commit('setMessage', response)
+        /*try {
+          // commit('setLoading', true);
           let response = await ApiPermisos.saveAbsenteeism(data);
-          commit('setLoading', false);
+          // commit('setLoading', false);
           if (response.error) {
               commit('setError', response.error.trace.message[0]);
               return response.error;
@@ -327,7 +329,7 @@ export default {
         } catch (error) {
           let error2 = error.response
           commit('setError', error2.data.message);
-        }
+        }*/
       },
 
       //Trae un Ausentismo por ID 
