@@ -44,8 +44,8 @@
                   <br>
                 </span>                
                 <br>
-                <span v-show="tiquetes">
-                Pais Destino: <b class="p1">{{this.countryDestino}}</b>.
+                <span v-if="this.optionCountry === 'Internacional'">
+                  Pais Destino: <b class="p1">{{ this.countryDestino }}</b>.
                 </span>
                 <br>
                 Ciudad Destino: <b class="p1">{{this.ciudadInter}}</b>.
@@ -168,6 +168,9 @@ export default {
       type: String
     },
     unDiaPermiso: {
+      type: String
+    },
+    optionCountry: {
       type: String
     },
   },
