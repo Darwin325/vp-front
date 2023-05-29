@@ -525,7 +525,7 @@
                         </b-collapse>
 
                       </b-card>
-                      <div class="row">
+                      <div class="row box-error">
                         <div class="col-6 pt-5" align="center">
                           <router-link to="/solicitudes">
                             <button class="btn btn-block btn-white-1">
@@ -541,7 +541,7 @@
                           </button>
                         </div>
                       </div>
-                      <div class="row">
+                      <div class="row box-error">
                         <div class="col-12 pt-5" align="center">
                           <small v-show="error.flag" class="alert-danger">
                             <b align="center">{{ error.message }}</b>
@@ -593,6 +593,7 @@
                 :horaIni= "startHour"
                 :horaFin= "endHour"
                 :unDiaPermiso = "unDiaPermiso"
+                :optionCountry = "type"
               >
               </TemplateLetter>
             </div>
@@ -1523,6 +1524,12 @@ export default {
   #myDiv {
     display: none;
     text-align: center;
+  }
+  .box-error {
+    max-width: 500px;
+    b {
+      word-break: break-word;
+    }
   }
 }
 </style>
