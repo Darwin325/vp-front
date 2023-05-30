@@ -251,42 +251,51 @@
       <!-- HEALTH TRACKER -->
 
       <div v-if="user.core_role_id > 16 && user.core_role_id < 21 || user.core_role_code == 'business-partner'">
+        <template>
+          <div>
+            <ul class="menu">
+              <div v-if="abrir">
+                <router-link :to="'/sve' + GES"  class="menu-button color-azul" v-if="user.core_role_id == 17">
+                  <img class="img-icon" src="@/assets/images/icons/notepad.svg">
+                  <p class="mb-0 ml-4 d-none d-lg-block">SVE</p>
+                </router-link>
+              </div>
+              <div v-else tooltip="SVE" flow="right">
+                <router-link :to="'/sve' + GES" class="menu-button color-azul" v-if="user.core_role_id == 17">
+                  <img class="icon mx-auto" src="@/assets/images/icons/notepad.svg">
+                </router-link>
+              </div>
 
-        <div v-if="abrir">
-          <router-link :to="'/sve' + GES"  class="menu-button color-azul" v-if="user.core_role_id == 17">
-            <img class="img-icon" src="@/assets/images/icons/notepad.svg">
-            <p class="mb-0 ml-4 d-none d-lg-block">SVE</p>
-          </router-link>
-        </div>
-        <div v-else tooltip="SVE" flow="right">
-          <router-link :to="'/sve' + GES" class="menu-button color-azul" v-if="user.core_role_id == 17">
-            <img class="icon mx-auto" src="@/assets/images/icons/notepad.svg">
-          </router-link>
-        </div>
-
-        <div v-if="abrir">
-          <router-link to="/employee" class="menu-button color-azul">
-            <img class="img-icon" src="@/assets/images/icons/medic-concepts.svg">
-            <p class="mb-0 ml-4 ">Conceptos médicos</p>
-          </router-link>
-        </div>
-        <div v-else tooltip="Conceptos médicos" flow="right">
-          <router-link to="/employee" class="menu-button color-azul">
-            <img class="icon mx-auto" src="@/assets/images/icons/medic-concepts.svg">
-          </router-link>
-        </div>
-
-        <div v-if="abrir">
-          <router-link to="/sveManagement" class="menu-button color-azul" v-if="user.core_role_id == 17">
-            <img class="img-icon" src="@/assets/images/icons/edit.svg">
-            <p class="mb-0 ml-4 d-none d-lg-block">Gestión de la Info.</p>
-          </router-link>
-        </div>
-        <div v-else tooltip="Gestión de la Info." flow="right">
-          <router-link to="/sveManagement" class="menu-button color-azul" v-if="user.core_role_id == 17">
-            <img class="icon mx-auto" src="@/assets/images/icons/edit.svg">
-          </router-link>
-        </div>
+              <div v-if="abrir">
+                <router-link to="/employee" class="menu-button color-azul">
+                  <img class="img-icon" src="@/assets/images/icons/medic-concepts.svg">
+                  <p class="mb-0 ml-4 ">Conceptos médicos</p>
+                </router-link>
+              </div>
+              <div v-else tooltip="Conceptos médicos" flow="right">
+                <router-link to="/employee" class="menu-button color-azul">
+                  <img class="icon mx-auto" src="@/assets/images/icons/medic-concepts.svg">
+                </router-link>
+              </div>
+              <div v-if="abrir"   :class="[{'active item-arrow': hasSubMenu}]"  @mouseover="showSubMenu = true" @mouseleave="showSubMenu = false" style="position: relative;">
+                <router-link to="/sveManagement" class="menu-button color-azul" v-if="user.core_role_id == 17"  @mouseover="showSubMenu = true" @mouseleave="showSubMenu = false">
+                  <img class="img-icon" src="@/assets/images/icons/edit.svg">
+                  <p class="mb-0 ml-4 d-none d-lg-block">Gestión de la Info.</p>
+                </router-link>
+                <ul class="sub-menu" :class="{'active': showSubMenu}">
+                  <li><router-link to="/absenteeismIndex" class="menu-button color-azul" v-if="user.core_role_id == 17">
+                    <p class="mb-0 ml-4 d-none d-lg-block">Ausentismos</p>
+                  </router-link></li>
+                </ul>
+              </div>
+              <div v-else tooltip="Gestión de la Info." flow="right">
+                <router-link to="/sveManagement" class="menu-button color-azul" v-if="user.core_role_id == 17">
+                  <img class="icon mx-auto" src="@/assets/images/icons/edit.svg">
+                </router-link>
+              </div>
+            </ul>
+          </div>
+        </template>
 
         <div v-if="user.core_role_id == 18">
       
@@ -414,6 +423,9 @@ export default {
       serverPath: serverConfig.permisosURL,
       abrir: false,
       GES:'',
+      isSubmenuVisible: false,
+      showSubMenu: false,
+      hasSubMenu: false
     }
   },
   beforeMount() {
@@ -447,13 +459,68 @@ export default {
       localStorage.abrir = this.abrir;
 
     },
-
-
+    showSubmenu() {
+      console.log("funciona el sub menu");
+      this.isSubmenuVisible = true;
+    },
+    hideSubmenu() {
+      console.log("funciona el sub menu 2");
+      this.isSubmenuVisible = false;
+    },
+    toggleSubMenu() {
+      this.hasSubMenu = !this.hasSubMenu;
+    }
   },
+  mounted() {
+    const subMenuElement = this.$el.querySelector('.sub-menu');
+    if (subMenuElement && subMenuElement.classList.contains('sub-menu')) {
+      this.hasSubMenu = true;
+    }
+  }
 };
 </script>
 
 <style lang="scss" scoped>
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu a {
+  display: inline-block;
+  position: relative;
+}
+
+.menu li a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: #000;
+}
+
+
+.menu a:hover .sub-menu {
+  display: block;
+}
+.submenu {
+  position: relative;
+}
+
+
+.submenu li {
+  padding: 0;
+}
+
+
+.submenu p {
+  color: black;
+}
+
+.submenu:hover ul {
+  display: block;
+}
+
 .my-tooltip {
   padding-left: 20px;
 }
@@ -664,23 +731,63 @@ export default {
       height: 1px;
       background-color: #384C69;
     }
+    .menu .sub-menu {
+      display: block;
+      position: relative;
+      top: 100%;
+      left: 0;
+      padding: 0;
+      margin: 5px;
+      overflow: hidden;
+      height: 0;
+      transition: all 0.4s ease;
+    }
+    .menu .sub-menu.active {
+      height: 70px;
+    }
+    .menu .sub-menu li {
+      padding: 10px;
+      margin: 5px;
+      background-color: #31425B;
+      border-radius: 5px;
+    }
 
+    .menu .sub-menu .menu-button {
+      width: 100% !important;
+      padding: 0 0 0 20px;
+      margin: 0;        
+    }
+    .item-arrow >.menu-button:after {
+      content:'';
+      display: block;
+      width: 10px;
+      height: 10px;
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      transform: rotate(45deg);
+      transition: all 0.4s ease;
+      border-radius: 3px;
+      border-bottom: 4px solid #ffffff;
+      border-right: 4px solid #ffffff;
+    }
+    .item-arrow >.menu-button:hover:after {
+      transform: rotate(225deg);
+      top: 17px;
+    }
     .menu-button {
-
+      position: relative;
       color: #ffffff;
       /*display: block;*/
       border-radius: 4px;
       margin-top: 8px;
 
       width: 246px !important;
-      left: calc(50% - 246px/2) !important;
+      // left: calc(50% - 246px/2) !important;
       height: 40px;
 
       display: flex;
       align-items: left !important;
-
-
-
       .icon {
         font-size: 24px;
         //margin-left: initial !important;

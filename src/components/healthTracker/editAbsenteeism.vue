@@ -1,3 +1,8 @@
+Edit ausentamos 24 de mayo 
+
+
+
+
 
 <template>
   <div id="absenteeism">
@@ -23,27 +28,27 @@
       <!-- Formulario de edicion -->
       <div class="history-absenteeism mt-5">
         <div class="history-grib row">
-
           <p class=" col-12 title-form-history">Fecha y hora de registro </p>
           <div class="col-12 col-md-6 my-2">
             <fieldset class="form-group " cols="6"><!----><div>
-              <label>Fecha y hora de registro</label><input type="text"  :value="absenteeism.created" class="form-control form-control" placeholder="2/12/2026" id="__BVID__88"><!----><!----><!----></div>
+              <label>Fecha y hora de registro</label>
+              <input type="text"  :value="absenteeism.created" class="form-control form-control mt-4" placeholder="2/12/2026" id="__BVID__88"><!----><!----><!----></div>
             </fieldset>
           </div>
           <p class=" col-12 title-form-history mb-4 mt-5">Caracterización</p>
           <div class="col-12 col-md-6 my-2">
             <fieldset class="form-group " cols="6"><!----><div>
                 <label>Tipo de ausentismo</label>
-              <v-select placeholder="Selecciona tipo de ausentismo" class="mt-4 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(), checkTypeOfAbs()">
+              <v-select :placeholder="absenteeism.type_absenteeism_name" class="mt-4 col-12 p-0" label="name" :options="typesAbsenteeism" v-model="typeAbsence" @search="filterTypesAbs" @input="actGetRiskClassification(),checkTypeOfAbs()">
                 <template slot="no-options">
                   Ningun resultado encontrado...
                 </template>
               </v-select>
-
+              <div class="error">Campo obligatorio*</div>
             </div>
             </fieldset>
           </div>
-          <div class="col-12 col-md-6 my-2">
+          <div class="col-12 col-md-6 my-2" >
             <fieldset class="form-group " cols="6"><!----><div>
               <label>Clasificación del riesgo o peligro</label></div>
               <v-select placeholder="Selecciona clasificación del riesgo o peligro" class="mt-4 col-12 p-0" label="name" :options="riskClassification" v-model="riskClassificationSelected" @search="filterRiskClassification" @input="actGetGroupsDiagnostics(), disableFirstStep()">
@@ -51,9 +56,10 @@
                   Ningun resultado encontrado...
                 </template>
               </v-select>
+              <div class="error">Campo obligatorio*</div>
             </fieldset>
           </div>
-          <div class="col-12 col-md-6 my-2">
+          <div class="col-12 col-md-6 my-2" >
             <fieldset class="form-group " cols="6"><!----><div>
               <label>Grupo de diagnóstico</label></div>
               <v-select placeholder="Selecciona grupo de diagnóstico" class="mt-4 col-12 p-0" label="code_name" :options="groupsDiagnostics" v-model="groupDiagnostic" @search="filterGroupsDiagnostics" @input="filterDiagnosticsByGroup">
@@ -61,22 +67,25 @@
                   Ningun resultado encontrado...
                 </template>
               </v-select>
+              <div class="error">Campo obligatorio*</div>
             </fieldset>
           </div>
-          <div class="col-12 col-md-6 my-2">
+          <div class="col-12 col-md-6 my-2" >
             <fieldset class="form-group " cols="6"><!----><div>
               <label>Diagnóstico</label></div>
-              <v-select placeholder="Selecciona el diagnóstico" class="mt-4 col-12 p-0" label="code_name" :options="diagnostics" v-model="diagnosticSelected" @search="filterGroupsDiagnostics">
+              <v-select placeholder="Selecciona el diagnóstico" class="mt-4 col-12 p-0" label="code_name" :options="diagnostics" v-model="diagnosticSelected" @search="filterGroupsDiagnostics" @input="disableFirstStep()">
                 <template slot="no-options">
                   Ningun resultado encontrado...
                 </template>
               </v-select>
+              <div class="error">Campo obligatorio*</div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
             <fieldset class="form-group " cols="6"><!----><div>
               <label>Emisor de la ausencia</label></div>
-              <b-form-select class="mt-4" v-model="selectedIssuer" :options="optionsIssuer"></b-form-select>
+              <b-form-select class="mt-4" v-model="selectedIssuer" :options="optionsIssuer" @input="disableFirstStep()"></b-form-select>
+              <div class="error">Campo obligatorio*</div>
             </fieldset>
           </div>
           <p class=" col-12 title-form-history mb-4 mt-5">Detalle</p>
@@ -86,7 +95,7 @@
                <b-form-datepicker
                 :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
                 v-model="reportFrom"
-                class="mb-3"
+                class="mb-3 mt-4"
                 locale="es-CO"></b-form-datepicker>
             </fieldset>
           </div>
@@ -97,7 +106,7 @@
                             :date-format-options="{ year: 'numeric', month: 'short', day: '2-digit', weekday: 'short' }"
                             :min="reportFrom"
                             v-model="reportTo"
-                            class="mb-2"
+                            class="mb-3 mt-4"
                             locale="es-CO"></b-form-datepicker>
             </fieldset>
           </div>
@@ -124,6 +133,7 @@
                                min="8"
                                :max="get_difference_register_absenteeism_hours"
                                placeholder="Horas de ausencia" autofocus>
+              <div class="error">Campo obligatorio*</div>
             </fieldset>
           </div>
           <p class=" col-12 title-form-history mb-4 mt-5">Descripción</p>
@@ -131,17 +141,18 @@
             <fieldset class="form-group " cols="6"><!----><div>
               <label>Descripción de la ausencia </label></div>
               <textarea v-model="descriptionAbs" type="text" name="" id="" placeholder="Descripción de la ausencia" rows="10" heigth="200px" ></textarea>
+              <div class="error">Campo obligatorio*</div>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group " cols="6"><!----><div>
-              <label>Médico que emite la incapacidad</label></div>
-              <input class="mt-4 mb-3"
-                  type="text"
-                  v-model="medicalDisability"
-                  name=""
-                  placeholder="Escribe el nombre del médico">
-
+            <fieldset class="form-group " cols="6"><!---->
+              <b-form>
+                <label for="feedback-user">Médico que emite la incapacidad</label>
+                <b-form-input class="mt-4 mb-3" :state="validateText(medicalDisability)" placeholder="Escribe el nombre del médico" v-model="medicalDisability"  id="feedback-user"></b-form-input>
+                <b-form-invalid-feedback :state="validateText(medicalDisability)" >
+                  Solo se puede agregar texto.
+                </b-form-invalid-feedback>
+              </b-form>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
@@ -151,23 +162,42 @@
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
-            <fieldset class="form-group " cols="6"><!----><div>
-               <label>IPS que emite la incapacidad </label></div>
-               <input class="mt-4 mb-3"
-                  type="text"
-                  v-model="incapacityIps"
-                  name=""
-                  placeholder="Selecciona el estado del certificado del ausentismo">
+            <fieldset class="form-group " cols="6">
+              <b-form>
+                <label for="feedback-user">Ips de la incapacidad</label>
+                <b-form-input class="mt-4 mb-3" :state="validateText(incapacityIps)" v-model="incapacityIps"  id="feedback-user"></b-form-input>
+                <b-form-invalid-feedback :state="validateText(incapacityIps)">
+                  Solo se puede agregar texto.
+                </b-form-invalid-feedback>
+              </b-form>
             </fieldset>
           </div>
           <div class="col-12 col-md-6 my-2">
             <fieldset class="form-group " cols="6"><!----><div>
               <label>Estado del certificado del ausentismo</label></div>
-              <b-form-select class="mt-3" v-model="selectedCertificate" :options="optionsCertificate"></b-form-select>
+              <b-form-select class="mt-4" v-model="selectedCertificate" :options="optionsCertificate" ></b-form-select>
+              <div class="error">Campo obligatorio*</div>
             </fieldset>
           </div>
+          <div class="col-12 col-md-6 my-2">
+            <div v-if="selectedCertificate != null && selectedCertificate.id == 'pending'" class="box-input">
+            </div>
+            <div v-if="selectedCertificate != null && selectedCertificate.id == 'received'" class="box-input">
+              <label class="m-0 mb-4">Por favor adjunta el certificado del ausentismo</label>
+              <input type="file" class="form-control mt-4" v-on:change="onFileChange" >
+            </div>
+          </div>
           <div class="mt-2 mb-5 col-12">
-            <button class=" btn btn-success" @click="SaveEditAbs()">Guardar Cambios</button>
+            <button
+                class=" btn btn-success"
+                :disabled="processing"
+                @click="SaveEditAbs">Guardar Cambios</button>
+          </div>
+          <div class="row box-error">
+            <div class="col-12 pt-5" align="center">
+
+
+            </div>
           </div>
         </div>
       </div>
@@ -197,7 +227,7 @@
 </template>
 
 <script>
-import { mapState,mapActions } from "vuex";
+import { mapState,mapActions, mapGetters } from "vuex";
 import Pagination from "laravel-vue-pagination";
 import PieChart from "@/components/charts/PieChart.js";
 import Multiselect from 'vue-multiselect'
@@ -399,7 +429,18 @@ export default {
       processingSaveAbsenteeism: false
       ,errosSaveAbsenteeism: [],
       dataErrorsRegister: []
-      ,stadisticsColors: []
+      ,stadisticsColors: [],
+      // error: {
+      //   flag: false,
+      //   class: "", //is-valid
+      //   message: "",
+      // },
+      success: {
+        flag: false,
+        class: "", //is-invalid
+        message: "",
+      }
+      ,processing: false
     }
   },
   computed: {
@@ -425,10 +466,17 @@ export default {
       "filters",
       "detailAbs",
     ]),
-    ...mapState("modCore", ["user"])
+    ...mapGetters('modOhAnalyst'
+        ,['getErrors','getMessage']
+    ),
+    validation() {
+      const textRegex = /^[a-zA-Z\s]+$/;
+      return textRegex.test(this.incapacityIps)
+    },
   },
   beforeMount() {
-    this.viewAbs(this.$route.params.eid)
+    this.viewAbs(this.$route.params.eid);
+    this.actGetTypesAbsenteeism();
   },
   watch: {
     reportTo() {
@@ -454,8 +502,16 @@ export default {
       'actGetDetailAbsenteeism',
       'actActAbsenteeism',
     ]),
+    validateText(text) {
+    const regex = /^[A-Za-z\s]+$/; // Expresión regular para permitir solo texto
+
+    return regex.test(text);
+  },
     refreshData(){
       this.$emit('change:reload-data')
+    },
+    onFileChange(e){
+      this.file = e.target.files[0];
     },
     getHours(){
       if (this.daysAbs < 1 || this.hoursAbs < 8) { return }
@@ -492,19 +548,21 @@ export default {
       this.disableFirstStep();
     },
     checkTypeOfAbs(){
-      if(!this.absenteeism.options){
+      console.log("funciona check")
+      console.log(this.typeAbsence.options)
+      if(!this.typeAbsence.options){
         this.diagnosticSelected = ''
         this.riskClassificationSelected = ''
       }
       this.showTitles = true
       this.riskDanger = this.typeAbsence.options.classification_of_risk_or_danger; // true or false
+      console.log(this.riskDanger)
       this.diagnosticGroup = this.typeAbsence.options.diagnostic_group; // true or false
       this.emitterAbsence = this.typeAbsence.options.emitter_of_absence; // true or false
     },
     viewAbs(id){
       this.editAbsForm = false
       this.actGetAbsenteeism(id).then(() => {
-        console.log(this.absenteeism)
         this.datatableEmployeeModal.columns = [
           {
             label: "Nombres y apellidos",
@@ -636,34 +694,76 @@ export default {
     no_apply () {
       return 'No Aplica'
     },
-    SaveEditAbs() {
+    async SaveEditAbs() {
       let data = {
         "start_date": this.reportFrom,
         "end_date": this.reportTo,
         "days": this.daysAbs,
         "hours": this.hoursAbs,
         "core_employee_id": this.dataUser.id,
-        "type_absence_id": this.typeAbsence.id != undefined ? this.typeAbsence.id : this.absenteeism.type_absence_id,
-        "diagnosis_cie_id": this.diagnosticSelected.id != undefined ?  (this.diagnosticSelected == '' ? null : this.diagnosticSelected.id) : this.absenteeism.group_diagnostic_id,
-        "risk_classification_id": (this.riskClassificationSelected == '' ? null : this.riskClassificationSelected.id),
+        "type_absence_id": this.typeAbsence.id ? this.typeAbsence.id : this.absenteeism.type_absence_id,
+        "diagnosis_cie_id": this.diagnosticSelected.id ? this.diagnosticSelected.id : this.absenteeism.diagnostic_id,
+        "risk_classification_id": this.riskClassificationSelected.id  ? this.riskClassificationSelected.id  : this.absenteeism.risk_classification_id,
         "transmitter": this.selectedIssuer.id,
         "description": this.descriptionAbs,
         "status": this.selectedCertificate.id,
         "id": this.absenteeism.id,
-        "origin_of_disability" : this.inabilityOrigin.id != undefined ? this.inabilityOrigin.id : this.getOriginDisability(),
+        "origin_of_disability" : this.inabilityOrigin.id ? this.inabilityOrigin.id :  this.absenteeism.transmitter_id,
         "physician_who_issues_disability":  this.medicalDisability,
-        "ips_issuing_disability": this.incapacityIps
+        "ips_issuing_disability": this.incapacityIps,
+        
       }
-      this.actActAbsenteeism(data).then(() => {
-        // if(this.error.message){
-        //   this.$root.$emit('bv::hide::modal','modal-confirm')
-        //   this.$root.$emit('bv::show::modal','modal-fail')
-        // }else{
+      if (
+          this.file !== ''
+      )
+      {
+        data.push('file', this.file )
+      }
+      this.processing = true
+      await this.actActAbsenteeism(data)
+        .then(() => {
+          if(this.error.message){
           this.$root.$emit('bv::hide::modal','modal-confirm')
-        //   this.$root.$emit('bv::show::modal','modal-success')
-        // }
-      })
-    }
+          this.$root.$emit('bv::show::modal','modal-fail')
+          }else{
+            this.$root.$emit('bv::hide::modal','modal-confirm')
+            this.$root.$emit('bv::show::modal','modal-success')
+          }
+        })
+        .catch(({ response }) => {
+          console.log(response)
+          this.errosSaveAbsenteeism = response
+          this.$root.$emit('bv::show::modal','modal-fail')
+          this.$bvModal.show('modal-fail')
+        }).finally(() => {
+          this.processing = false
+          console.log("funciona arriba")
+        })
+    },
+    disableFirstStep() {
+       this.dataErrors = [];
+      if (this.typeAbsence != null && this.typeAbsence.options) {
+        if (this.riskDanger && this.riskClassificationSelected == '') {
+          this.dataErrors.push("Debe seleccionar un riesgo")
+        }
+        if (this.diagnosticGroup && this.groupDiagnostic == '') {
+          this.dataErrors.push("Debe seleccionar un grupo diagnostico")
+        } else if (this.diagnosticSelected && this.diagnosticSelected == '') {
+          this.dataErrors.push("Debe seleccionar un Diagnóstico")
+        }
+        if (this.emitterAbsence && this.selectedIssuer == '' || this.selectedIssuer == null) {
+          this.dataErrors.push("Debe seleccionar un Emisor")
+        }
+        if (!this.dataErrors.length) {
+          this.showNextStep = false;
+        }else{
+          this.showNextStep = true;
+        }
+      }else{
+        this.showNextStep = true;
+      }
+      return true;
+    },
   }
 }
 </script>
@@ -756,10 +856,29 @@ export default {
 
 
 #absenteeism{
+  .error {
+    font-size: 11px;
+    margin-top: 2px;
+    opacity: 0;
+    display: flex;
+    transition: all 0.4s ease;
+  }
+  .error-active {
+    .error {
+      opacity: 1;
+
+    }
+    .custom-select,
+    .vs__dropdown-toggle,
+    input {
+      border: 1px solid red;
+    }
+  }
   input {
     width: 100%;
     border: 1px solid #ced4da;
     border-radius: 10px;
+    transition: all 0.4s ease;
   }
   .vs__selected-options input {
     border: none; 
@@ -770,6 +889,7 @@ export default {
     border-radius: 10px;
     margin-top: 1.5rem !important;
     margin-bottom: 1rem !important;
+    padding: 10px;
   }
   .b-form-btn-label-control {
     height: 50px;
@@ -852,44 +972,6 @@ export default {
     border-radius: 4px;
 
   }
-  .table-views{
-    box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-    border-radius: 8px;
-    border:#DDDDDD solid 1px;
-    padding: 0;
-    margin: 30px 5px;
-    font-size: 14px;
-    .theading{
-      width: 25%;
-    }
-  }
-  .tableAbs{
-    font-size: 14px;
-    tbody tr{
-      cursor: pointer;
-    }
-    tbody tr:hover{
-      background-color: #F5F5F5;
-    }
-  }
-  .t-head{
-    background-color: #F5F5F5;
-    padding: 5px 15px;
-    text-align: left;
-  }
-  // input{
-  //   padding: 10px 10px;
-  //   font-size: 15px;
-  //   height: 50px;
-  //   border-radius: 10px;
-  // }
-  .theading{
-    padding: 10px 10px;
-    text-align: left;
-  }
-  tbody tr td {
-    padding: 10px 2px;
-  }
 }
 .history-absenteeism {
   label {
@@ -908,197 +990,48 @@ export default {
   .box-btn {
     margin-top: 50px;
   }
-}
-
-.modal-abs, #modal-edit-abs, #modal-history-abs {
-  #loader2 {
-    margin: 20px auto;
-    z-index: 1;
-    width: 100px;
-    height: 100px;
-    border: 15px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 15px solid #8f8f8f;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
-  }
-}
-.modal-content .modal-abs{
-  font-family: Open Sans;
-  .status{
-    padding: 5px 15px;
-    border-radius: 20px;
-  }
-  h1{
-    letter-spacing: 0em;
-    text-align: left;
-    font: normal normal 500 21px/24px "Ubuntu";
-    width: 100%;
-    text-transform: initial;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 20px;
-    &:before {
-      content: '';
-      background: url("../../assets/images/icons/permisos-block.svg") center/contain no-repeat;
-      display: block;
-      position: relative;
-      width: 20px;
-      height: 20px;
-    }
-  }
-  select.custom-select, input{
+  .vs__selected-options {
     padding: 8px;
     font-size: 16px;
-    height: 44px;
+    min-height: 50px;
     border-radius: 8px;
     margin: 0;
-  }
-  .b-form-datepicker{
-    padding: 5px 5px;
-    font-size: 15px;
-    border-radius: 10px;
-    border: #AAAAAA 1px solid;
-  }
-  .charge{
-    border: 1px dashed #DDDDDD;
-    border-radius: 8px;
-  }
-  .modal-header{
-    border: none;
-  }
-  .input-vp2, button{
-    padding: 10px 10px;
-    font-size: 15px;
-    height: 50px;
-    border-radius: 10px;
-
-  }
-  textarea:focus,input:focus{
-    outline: none;
-  }
-  .btn-outline-success{
-    border-radius: 20px;
-    color: #7A7CFF;
-    border-color: #7A7CFF;
-  }
-  .btn-outline-success:hover, .btn-success{
-    color: white;
-    background-color: #7A7CFF;
-    border-color: #7A7CFF;
-  }
-  .btn-success:hover{
-    background-color: #27a391;
-  }
-  .regular{
-    background-color: white;
-    border: none;
-    color: #269887;
-  }
-  .delete{
-    background-color: white;
-    border: none;
-    color: #DA1414;
-  }
-  h3{
-    font-family: Open Sans;
-    font-style: normal;
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 30px;
-    text-align: center;
-  }
-  .detail{
-    select.custom-select, input, textarea{
-      padding: 10px 10px;
-      font-size: 15px;
-      height: 50px;
-      border-radius: 10px;
-      border: #AAAAAA 1px solid;
+    input  {
+      position: absolute;
+      top: 0;
       width: 100%;
-    }
-    textarea{
-      height: 150px;
-    }
-  }
-  .nav-tabs{
-    border: 1px solid #5D5FEF !important;
-    width: max-content;
-    margin: 0 auto;
-    padding: 2px;
-    border-radius: 50px;
-    a{
-      color: #B0BEC5 !important;
-      padding: 5px 15px;
+      height: 100%;
       margin: 0;
     }
-    a.active {
-      background: #5D5FEF;
-      border-radius: 50px;
-      border: 0;
-      color: #ffffff !important;
-      border-bottom: solid 3px;
-      border-color: #7A7CFF;
-    }
-    a:hover {
-      text-decoration: none;
-      border: none;
-    }
   }
-  .table-views{
-    height: fit-content;
-    border-radius: 8px;
-    padding: 0;
-    .t-head{
-      background-color: #F5F5F5;
-      padding: 5px 15px;
-      text-align: left;
-      font-size: 15px;
-    }
-    thead tr{
-      background-color: #EEF2FA;
-      border-radius: 10px;
-      text-align: left !important;
-    }
-    .theading{
-      padding: 15px 10px;
-    }
-    th.theading span{
-      font: normal normal normal 15px/1 "Ubuntu";
-      color: #546E7A;
-    }
-    tbody tr {
-      border-radius: 10px;
-    }
-    tbody tr td{
-      padding: 15px 10px;
-      font-size: 14px;
-    }
-    .buttonColapse, .buttonColapse:hover,.buttonColapse:active{
-      background-color: transparent;
-      border:none;
-      box-shadow:none;
-    }
+  .form-group {
+    position: relative;
   }
-  .formulario{
-    h3{
-      font-size: 16px;
-      color: #1C3A4E;
-      font-weight: 600;
-    }
-    .vc-container{
-      font-family: Poppins;
-      box-shadow: 0px 6px 24px rgba(110, 116, 134, 0.2);
-      border: none;
-      .vc-grid-cell{
-        margin: 5px;
-      }
-    }
+  label:not(.form-control){
+    /* label */
+    position:absolute;
+    z-index: 9;
+    left: 4px;
+    top: 8px;
+    font: normal normal 300 12px/1 "Ubuntu";
+    /* identical to box height, or 133% */
+    display: flex;
+    align-items: center;
+    /* content/02 */
+    color: #B0BEC5;
+    background: #ffffff;
+    /* Inside auto layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0px 4px;
+    padding: 0px 4px;
   }
   .vs__selected {
     word-break: break-word;
     margin: 0 !important;
+    height: 100%;
+    top: 0;
   }
   .vs__dropdown-toggle {
     border: 1px solid #B0BEC5;
@@ -1112,39 +1045,16 @@ export default {
       color: #78909C;
     }
   }
-  .vs__actions .vs__clear {
-    display: none;
-  }
-  .vs__selected-options {
-     padding: 8px;
-    font-size: 16px;
-    min-height: 44px;
-    border-radius: 8px;
-    margin: 0;
-    input  {
-      position: absolute;
-      top: 0;
-      width: 100%;
+  .box-input {
+    position: relative;
+    label:not(.form-control) {
+      top: -6px;
     }
   }
-  .detail .text-input {
-    position: absolute;
-    left: 16px;
-    top: -6px;
-    font: normal normal 300 12px/1 "Ubuntu";
-    color: #78909C;
-    background: #ffffff;
-    flex: none;
-    order: 0;
-    flex-grow: 0;
-    margin: 0px 4px;
-    padding: 0px 4px;
-    z-index: 9;
+  .custom-select {
+    background: #fff url("../../assets/images/icons/arrow-select.svg") right 0.75rem center/30px 30px no-repeat;
   }
 }
-#modal-edit-abs .modal-content .modal-abs{
-  input, .b-form-btn-label-control, .custom-select, .vs__dropdown-toggle{
-    border: none;
-  }
-}
+
 </style>
+
