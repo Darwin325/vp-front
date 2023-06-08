@@ -45,7 +45,14 @@
                       De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes.
                     </span>
                     <br>
-                    Ciudad de la actividad: <b class="p1">{{this.ciudadActividad}}</b>.
+                    <br>
+                    <span v-if="this.optionCountry === 'Internacional'">
+                      Pais Destino: <b class="p1">{{ this.countryDestino }}</b>.
+                    </span>
+                    <br>
+                    Ciudad Destino: <b class="p1">{{this.ciudadActividad}},{{this.departmentDestination}}</b>.
+                    <br>
+                    Ciudad Origen: <b class="p1">{{this.ciudadInter}}</b>.
                     <br>
                     <br>
                     {{template.data.legal_context}}<br><br>
@@ -139,7 +146,17 @@
                 <span v-show="tiquetes">
                   De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes para:
                 </span>
-                Ciudad de la actividad <b class="p1">{{this.ciudadActividad}}</b><br><br>
+                <br>
+                <br>
+                <span v-if="this.optionCountry === 'Internacional'">
+                Pais Destino: <b class="p1">{{ this.countryDestino }}</b>.
+                </span>
+                <br>
+                Ciudad Destino: <b class="p1">{{this.ciudadActividad}}, {{this.departmentDestination}}</b>.
+                <br>
+                Ciudad Origen: <b class="p1">{{this.ciudadInter}}</b>.
+                <br>
+                <br>
                 <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
@@ -297,6 +314,10 @@ export default {
       tiquetes: '',
       firmaBP: '',
       ciudadActividad: '',
+      departmentDestination: '',
+      ciudadInter: '',
+      countryDestino: '',
+      optionCountry: '',
       comentarios:'',
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
@@ -321,6 +342,10 @@ export default {
         this.laborUnion = this.request.data.license.labor_union;
         this.tiquetes = this.request.data.license.tickets;
         this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination_city_name;
+        this.departmentDestination = this.request.data.license.license_employees[0].ticket.destination_department.name;
+        this.ciudadInter = this.request.data.license.license_employees[0].ticket.origin_city.name;
+        this.countryDestino = this.request.data.license.license_employees[0].ticket.destination_country.name;
+        this.optionCountry = this.request.data.license.license_employees[0].ticket.type;
         this.solStatus = this.request.data.license.status;
         this.firmaBP = this.request.data.license.bp_signature;
         if (this.request.data.license.lic_comments !== null){
