@@ -359,6 +359,7 @@
                                     v-model="ciudadActividad" />
                               </div>
                             </div>
+                            {{this.ciudadActividad3}}
                             <div v-if="type === INTERNATIONAL && getterSetting.load === false" class="row pt-4">
                               <div class="col-4 mb-md-0">
                                 <p class="p1">Pais Destino:</p>
@@ -772,6 +773,7 @@ export default {
     ciudadActividad3: function() {     
       return (this.type === NATIONAL) ? this.ciudadDestino.name : this.ciudadDestinointer;
     },
+   
 
     diffDate: function(){
       let currentDay = new Date();
@@ -910,6 +912,7 @@ export default {
     ...mapActions('modSettings', [
         'getSettingOrCustomize'
     ]),
+    
 
     /****
      * Validacion que exista el tiquete
@@ -1017,12 +1020,11 @@ export default {
                   "type" : this.type,
                   "approver_id" : approverSel2[i].id,
                   "destination_country_id": (this.type === NATIONAL) ? '47' : this.country.id,
-                  "destination_department_id": (this.type === NATIONAL) ? this.ciudadActividad.department_id : '100',
-                  "destination_city_name" : this.ciudadActividad2,
+                  "destination_city_name" : (this.type === NATIONAL) ? this.ciudadDestino.name  : this.ciudadDestinointer,
                   "departureTime" : this.horaIda,
                   "returnTime" : this.horaRegreso,
                   "viaticReminder" : this.viaticos,
-                  "origin_city_id" : this.ciudadActividad.id
+                  "origin_city_id" : this.ciudadActividad.id,
                 })
               }
             }
@@ -1040,6 +1042,7 @@ export default {
                   };
             //alert(JSON.stringify(data));
             let response = await this.actSaveRequest(data);
+            console.log(this.ciudadDestino);
             if (response.message == true) {            
               this.showModal('La solicitud se envio con exito!',1);
             }     
