@@ -359,7 +359,6 @@
                                     v-model="ciudadActividad" />
                               </div>
                             </div>
-                            {{this.ciudadActividad3}}
                             <div v-if="type === INTERNATIONAL && getterSetting.load === false" class="row pt-4">
                               <div class="col-4 mb-md-0">
                                 <p class="p1">Pais Destino:</p>
