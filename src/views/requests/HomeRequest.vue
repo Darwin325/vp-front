@@ -9,42 +9,7 @@
     <div class="layout-content container-fluid ">
       <HeadingUser />
       <div class="page-request py-3">
-        <div>          
-          <b-modal 
-            ref="my-modal-availability" 
-            hide-footer 
-            centered 
-            title="Atención al mensaje:"
-            no-close-on-backdrop
-            @hidden="hideModalAvailability">            
-            <div v-if="dayBusiness === false" class="d-block text-center">
-              <h3><b>El día de hoy no te puedo ayudar creando una solicitud, por favor inténtalo el próximo día hábil.</b></h3>              
-            </div>
-            <b-button class="mt-3" variant="outline-danger"
-              block
-              @click="hideModalAvailability">
-                Aceptar
-            </b-button>
-          </b-modal>
 
-          <b-modal
-            ref="my-modal-society"
-            hide-footer
-            centered
-            title="Atención al mensaje:"
-            no-close-on-backdrop
-            @hidden="hideModalSociety">
-            <div class="d-block text-center">
-              <h3><b>No se puede crear mas solicitudes, ya superó el maximo permitido de la negociación para esta Sociedad.</b></h3>
-              <i>Por favor contacte al administrador de Virtual Partner</i>
-            </div>
-            <b-button class="mt-3" variant="outline-danger"
-              block 
-              @click="hideModalSociety">
-                Aceptar
-            </b-button>
-          </b-modal>
-        </div>
         <div class="container">
           <p class="title-3 mb-3 ml-3">NUEVA SOLICITUD: PERMISO SINDICAL</p>
           <div class="row">
@@ -54,17 +19,7 @@
               </template>
               <template v-else>
                 <div class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">
-                  <!-- toaster informativos -->
-                  <!-- <div class="col-11 pt-1 pb-1 ml-3" >
-                   <toaster-informative
-                        :type="'warning'"
-                        :hide-circle-to-icon="true"
-                        :message="'m'"
-                        :show="false"
-                    />
-                  </div> -->
-                  <!-- end -->
-                  <!-- .cont-title  style="width: 50rem"-->
+
                   <form
                       @submit="SendRequest"
                       onsubmit="return false"
@@ -73,9 +28,9 @@
                       <b-card no-body class="mb-1 ml-3" style="width: 500px">
                         <b-card-header header-tag="header" class="p-1" role="tab">
                           <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
-                            <img class="centerImg2" v-if="this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.ciudadActividad && this.horaIda && this.horaRegreso" v-bind:src="require('@/assets/images/icons/circle-check.svg')">
+                            <img class="centerImg2" v-if="validateGeneralData" v-bind:src="require('@/assets/images/icons/circle-check.svg')">
                             <img class="centerImg2" v-else v-bind:src="require('@/assets/images/icons/circle-clock.svg')">
-                            Datos generales para la Solicitud:
+                            Datos generales para la solicitud:
                             <span class="when-opened">
                                 <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
                               </span>
@@ -185,9 +140,14 @@
                             </div>
                             <!-- end -->
 
-                            <!-- alertas informativas -->
-                            <div class="row pt-2 pb-2 ml-1 mr-1" v-if="getterSetting.load === false">
+                            <!-- alerts -->
+                            <template v-if="processing_setting" class="pb-5">
+                              <b-skeleton animation="throb" width="100%" />
+                              <b-skeleton animation="throb" width="55%" />
+                              <b-skeleton animation="throb" width="70%" />
+                            </template>
 
+                            <template v-else>
                               <toaster-informative
                                   type="warning"
                                   hide-circle-to-icon
@@ -199,8 +159,16 @@
                                   :message="message_of_toaster"
                                   :show="error_solicited_sindical === false"
                               />
-                            </div>
-                            <!-- fin -->
+                            </template>
+
+
+                            <toaster-informative
+                                type="warning"
+                                hide-circle-to-icon
+                                :message="validRequestLimit.message"
+                                :show="validRequestLimit.show"
+                            />
+                            <!-- end -->
 
                             <!-- fecha de la solicitud -->
                             <div class="row">
@@ -337,60 +305,66 @@
                                 </small>
                               </div>
                             </div> -->
-                            <div v-if="type === NATIONAL && getterSetting.load === false" class="row pt-0">
-                              <div class="col-4 mb-md-0 mt-3">
-                                <p class="p1">Cuidad Destino:</p>
+
+                            <!-- only if exist ticket's -->
+                            <template v-if="ticket">
+                              <div v-if="type === NATIONAL && getterSetting.load === false" class="row pt-0">
+                                <div class="col-4 mb-md-0 mt-3">
+                                  <p class="p1">¿Cual es tu ciudad destino?</p>
+                                </div>
+                                <div class="col-8 mb-md-0 mt-3">
+                                  <v-select
+                                      class="style-filter"
+                                      label="name"
+                                      :options="cities.data"
+                                      v-model="ciudadDestino" />
+                                </div>
+                                <div class="col-4 mb-md-0 mt-3">
+                                  <p class="p1">¿Cual es tu ciudad origen?</p>
+                                </div>
+                                <div class="col-8 mb-md-0 mt-3">
+                                  <v-select
+                                      class="style-filter"
+                                      label="name"
+                                      :options="cities.data"
+                                      v-model="ciudadActividad" />
+                                </div>
                               </div>
-                              <div class="col-8 mb-md-0 mt-3">
-                                <v-select
-                                    class="style-filter"
-                                    label="name"
-                                    :options="cities.data"
-                                    v-model="ciudadDestino" />
+                              <div v-if="type === INTERNATIONAL && getterSetting.load === false" class="row pt-4">
+                                <div class="col-4 mb-md-0">
+                                  <p class="p1">Pais Destino:</p>
+                                </div>
+                                <div class="col-8 mb-md-0">
+                                  <v-select
+                                      class="style-filter"
+                                      label="name"
+                                      :options="countries.data"
+                                      v-model="country" />
+                                </div>
+                                <div class="col-4 mb-md-1 mt-3">
+                                  <p class="p1">Cuidad Destino:</p>
+                                </div>
+                                <div class="col-8 mb-md-0 mt-3">
+                                  <input type="text"
+                                         v-model="ciudadDestinointer"
+                                         placeholder="Escribe la ciudad..."
+                                         class="form-control"
+                                         required>
+                                </div>
+                                <div class="col-4 mb-md-1 mt-3">
+                                  <p class="p1">Cuidad Origen:</p>
+                                </div>
+                                <div class="col-8 mb-md-0 mt-3">
+                                  <v-select
+                                      class="style-filter"
+                                      label="name"
+                                      :options="cities.data"
+                                      v-model="ciudadActividad" />
+                                </div>
                               </div>
-                              <div class="col-4 mb-md-0 mt-3">
-                                <p class="p1">Cuidad Origen:</p>
-                              </div>
-                              <div class="col-8 mb-md-0 mt-3">
-                                <v-select
-                                    class="style-filter"
-                                    label="name"
-                                    :options="cities.data"
-                                    v-model="ciudadActividad" />
-                              </div>
-                            </div>
-                            <div v-if="type === INTERNATIONAL && getterSetting.load === false" class="row pt-4">
-                              <div class="col-4 mb-md-0">
-                                <p class="p1">Pais Destino:</p>
-                              </div>
-                              <div class="col-8 mb-md-0">
-                                <v-select
-                                    class="style-filter"
-                                    label="name"
-                                    :options="countries.data"
-                                    v-model="country" />
-                              </div>
-                              <div class="col-4 mb-md-1 mt-3">
-                                <p class="p1">Cuidad Destino:</p>
-                              </div>
-                              <div class="col-8 mb-md-0 mt-3">
-                                <input type="text"
-                                       v-model="ciudadDestinointer"
-                                       placeholder="Escribe la ciudad..."
-                                       class="form-control"
-                                       required>
-                              </div>
-                              <div class="col-4 mb-md-1 mt-3">
-                                <p class="p1">Cuidad Origen:</p>
-                              </div>
-                              <div class="col-8 mb-md-0 mt-3">
-                                <v-select
-                                    class="style-filter"
-                                    label="name"
-                                    :options="cities.data"
-                                    v-model="ciudadActividad" />
-                              </div>
-                            </div>
+                            </template>
+                            <!-- end -->
+
                             <!--/b-card-text-->
                           </b-card-body>
                         </b-collapse>
@@ -425,7 +399,7 @@
                                   <p class="p1">Aprobador</p>
                                 </div>
                               </div>
-                              <div class="row justify-content-around pl-0" v-for="(input, i) in 1" :key="i">
+                              <div class="row justify-content-around pl-0" v-for="(input, i) in (colaboradores.length + 1)" :key="i">
                                 <div class="col-4 ml-0 mr-0 pl-0 pr-0 mt-2">
                                   <!--span v-if="colaboradores[i] && colaboradores[i] != null"   -->
                                   <v-select
@@ -525,6 +499,7 @@
                         </b-collapse>
 
                       </b-card>
+
                       <div class="row box-error">
                         <div class="col-6 pt-5" align="center">
                           <router-link to="/solicitudes">
@@ -535,13 +510,32 @@
                           </router-link>
                         </div>
                         <div class="col-6 pt-5" align="center">
-                          <button type="submit" class="btn btn-block btn-darkblue-1" v-if="error_solicited_sindical === false">
+                          <button type="submit"
+                                  :disabled="!validateGeneralData"
+                                  class="btn btn-block btn-darkblue-1"
+                                  v-if="error_solicited_sindical === false">
                             <img class="logoImg" src="@/assets/images/icons/sendM.svg">
                             Enviar solicitud
                           </button>
                         </div>
                       </div>
-                      <div class="row box-error">
+                      <div class="row box-error mt-5">
+
+
+                        <p v-if="errors_of_servers.is_true">
+                          <b class="error_danger">Por favor corrige los siguientes error(s):</b>
+                          <ul>
+                            <li v-for="(error_of_server, key) in errors_of_servers.data"
+                              :key="key">
+                                 <span v-for="(error, key_error) in error_of_server"
+                                       :key="key_error">
+                                  *  {{ error }}
+                                </span>
+                            </li>
+                          </ul>
+                        </p>
+
+
                         <div class="col-12 pt-5" align="center">
                           <small v-show="error.flag" class="alert-danger">
                             <b align="center">{{ error.message }}</b>
@@ -555,13 +549,14 @@
                       </div>
                     </div>
                   </form>
+
                 </div>
               </template>
               <div>
-                <b-modal 
-                  ref="my-modal" 
-                  hide-footer 
-                  centered 
+                <b-modal
+                  ref="my-modal"
+                  hide-footer
+                  centered
                   title="Atención al mensaje:"
                   no-close-on-backdrop
                   @hidden="hideModal">
@@ -569,7 +564,7 @@
                     <h3>{{this.msjModal}}</h3>
                   </div>
                   <b-button class="mt-3" variant="outline-danger"
-                    block 
+                    block
                     @click="hideModal">
                       Cerrar
                   </b-button>
@@ -577,10 +572,10 @@
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6 ml-0 mr-0">
-              <TemplateLetter 
-                :bp = "bp.text"
+              <template-letter
+                :bp = "bp.text ? bp.text : ''"
                 :city = "bp.city"
-                :society = "bp.society" 
+                :society = "bp.society"
                 :fechaIni = "fechaIni"
                 :fechaFin = "fechaFin2"
                 :motivoPermiso= "motivoPermiso"
@@ -593,9 +588,7 @@
                 :horaIni= "startHour"
                 :horaFin= "endHour"
                 :unDiaPermiso = "unDiaPermiso"
-                :optionCountry = "type"
-              >
-              </TemplateLetter>
+                :optionCountry = "type" />
             </div>
           <!-- .col -->
           </div>
@@ -605,7 +598,6 @@
       </div>
     </div>
   </div>
-
   <!-- #page-request -->
 </template>
 
@@ -687,9 +679,18 @@ export default {
     site: '',
     message_of_toaster: '',
     error_solicited_sindical: false
+    , errors_of_servers: {
+        is_true: false
+        , data : []
+    }
+    , processing_setting: true
+    , processing_limit_request: true
   }),
   async beforeMount() {
-    await this.getSettingOrCustomize()
+
+    await this.getSettingOrCustomize().finally(() => {
+      this.processing_setting = false
+    })
     this.valid_exist_ticket()
     //this.actGetAvailability().then(() =>{
     await this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{
@@ -760,9 +761,25 @@ export default {
       "states",
       "societies",
       "allSites"
-      ]),
-
-    fechaFin2: function() {      
+      ])
+    ,validRequestLimit()
+    {
+      let message = ''
+      if (
+          this.getLimitValidation.can_only_be_managed < this.getLimitValidation.requested_amount
+      ) {
+        message = 'Le informamos que solo se podrán gestionar ('
+            + this.getLimitValidation.can_only_be_managed
+            + ') de sus ('
+            + this.getLimitValidation.requested_amount
+            + ') tiquetes aéreos debido al límite establecido en la convención colectiva vigente. Para aclarar cualquier duda, le recomendamos consultar con su Business Partner.'
+      }
+      return {
+        show: !this.processing_limit_request && this.getLimitValidation.available === false
+        , message: message
+      }
+    }
+    ,fechaFin2: function() {
       return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
     },
 
@@ -834,7 +851,7 @@ export default {
      */
     formatBusinessDate() {
       return this.getBusinessDate.business_date ? this.$moment(this.getBusinessDate.business_date).format('DD-MMM-YYYY') : null
-    },
+    }
     /*inputs: function(){
       //var cont=0;
       for(let i=0; i<this.colaboradores.length; i++){
@@ -850,12 +867,17 @@ export default {
     /**
      * Obteniendo las opciones de los tiquetes del Store
      **/
-    ...mapGetters('modSettings', [
+    , validateGeneralData ()
+    {
+      return !!(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.horaIda && this.horaRegreso)
+    }
+    , ...mapGetters('modSettings', [
         'getterSetting'
     ]),
 
     ...mapGetters('modRequest', [
       'getBusinessDate'
+        , 'getLimitValidation'
     ])
   }, 
   watch: {
@@ -879,13 +901,16 @@ export default {
      * esperar que el valor del tique cambie para mostrar el mensaje
      ***/
     async ticket() {
+      this.processing_setting = true
       if (!this.ticket) {
         await this.getSettingOrCustomize()
       } else {
         await this.getSettingOrCustomize(this.type)
       }
+
       await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.valid_tickets()
+      this.processing_setting = false
     },
     async type () {
       await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
@@ -907,6 +932,7 @@ export default {
       "actCheckHoliday",
       "actGetAllSitesBP",
       "actGetBusinessDate"
+      , 'actRequestLimitValidation'
     ]),
     ...mapActions('modSettings', [
         'getSettingOrCustomize'
@@ -977,7 +1003,7 @@ export default {
             return x !== null;
           });
 
-      if(this.unDiaPermiso == true){
+      if(this.unDiaPermiso){
         if(!this.startHour){
           this.showModal('Debe seleccionar una hora de inicio.',0);
           return false;
@@ -992,76 +1018,92 @@ export default {
         }
       }
 
-      this.fechaFin = (this.unDiaPermiso == true) ? this.fechaIni : this.fechaFin;
-      
-      if(this.fechaIni <= this.fechaFin){
-        if(this.fechaIni && this.fechaFin && this.colaboradores.length > 0 /*&& this.infoAdicional*/){
-          let data = null;
-          let information = [];
-          this.error.flag = false;
-          this.error.class = "";
+      this.fechaFin = this.unDiaPermiso ? this.fechaIni : this.fechaFin
 
-          // Elimina valores undefined del array
-          var approverSel2 = this.approverSel.filter(function(x) {
-            return x !== undefined;
-          });
-          //alert(JSON.stringify(approverSel2));
-          //Valida que todos los colaboradores tengan seleccionado un Aprobador
-          if(approverSel2.length >= this.colaboradores.length){
+      const horaini = (this.startHour) ? this.startHour.split(':') : null
+      const horafin = (this.endHour) ? this.endHour.split(':') : null
 
-            let horaini = (this.startHour) ? this.startHour.split(':') : null;
-            let horafin = (this.endHour) ? this.endHour.split(':') : null; 
+      let map = []
 
-            for(let i=0; i<this.colaboradores.length; i++){
-              if(information.findIndex(x => x.sharp_id === this.colaboradores[i].sharp_id) === -1){ //Valida que no hayan colaboradores repetidos                
-                information.push({
-                  "sharp_id" : this.colaboradores[i].sharp_id,
-                  "type" : this.type,
-                  "approver_id" : approverSel2[i].id,
-                  "destination_country_id": (this.type === NATIONAL) ? '47' : this.country.id,
-                  "destination_city_name" : (this.type === NATIONAL) ? this.ciudadDestino.name  : this.ciudadDestinointer,
-                  "departureTime" : this.horaIda,
-                  "returnTime" : this.horaRegreso,
-                  "viaticReminder" : this.viaticos,
-                  "origin_city_id" : this.ciudadActividad.id,
-                })
-              }
-            }
-            data = {
-                    'society_id': this.society.id,
-                    'businessPartner_id': this.bp.id,
-                    'startDate': this.fechaIni,
-                    'endDate': (this.unDiaPermiso) ? this.fechaIni : this.fechaFin, //Valida si es solo una fecha
-                    'startHour': (horaini) ? horaini[0]+':'+horaini[1] : null,
-                    'endHour': (horafin) ? horafin[0]+':'+horafin[1] : null,
-                    'reason': this.motivoPermiso,
-                    'additionalInfo': this.infoAdicional, // != null) ? this.infoAdicional : 'info',
-                    "tickets" : this.ticket,
-                    'information': information
-                  };
-            //alert(JSON.stringify(data));
-            let response = await this.actSaveRequest(data);
-            console.log(this.ciudadDestino);
-            if (response.message == true) {            
-              this.showModal('La solicitud se envio con exito!',1);
-            }     
-            else{
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "Los datos no se guardaron correctamente: "+JSON.stringify(response);        
-            }
-          }
-          else{
-            this.showModal('Debe seleccionar todos los aprobadores.',0);
-          }
-        }            
-        else{
-          this.showModal('Existen campos sin diligenciar (FECHAS, COLABORADORES',0);
+      this.colaboradores.forEach((item, index) => {
+        map.push({
+          sharp_id: item.sharp_id
+          , approver_id: this.approverSel[index].id
+        })
+      })
+
+      const information = [...new Set(map.map(item => item.sharp_id))].map(sharp_id => {
+        return {
+          sharp_id: sharp_id
+          , approver_id: map.find(value => value.sharp_id === sharp_id).approver_id
         }
-      }  
-      else{
-        this.showModal('La fecha Inicial no puede ser menor a la fecha Final.',0);
+      })
+
+      const data_ = {
+        businessPartner_id: this.bp.id
+        , society_id: this.society.id
+        , startDate: this.fechaIni
+        , endDate: this.unDiaPermiso ? this.fechaIni : this.fechaFin
+        , tickets : this.ticket
+        , reason: this.motivoPermiso
+        , departureTime : this.horaIda
+        , returnTime : this.horaRegreso
+        , startHour: (horaini) ? horaini[0]+':'+horaini[1] : null
+        , endHour: (horafin) ? horafin[0]+':'+horafin[1] : null
+        , additionalInfo: this.infoAdicional
+        , destination_city_name:  (this.type === NATIONAL) ? this.ciudadDestino.name  : this.ciudadDestinointer
+        , destination_country_id: (this.type === NATIONAL) ? '47' : this.country.id
+        , type: this.type
+        , origin_city_id: this.ciudadActividad.id
+        , information
       }
+
+      this.errors_of_servers.is_true = false
+
+
+      await this.actSaveRequest(data_).then((response) => {
+        const {
+          detail
+          , trace
+          , code
+          , message
+        } = response
+
+        /*
+         get errors
+        */
+
+        if (
+            trace
+        ) {
+          const { message } = trace
+
+            const errors = {
+              421: {'send_email': message }
+            }
+
+            if (
+                code[0] in errors
+            ) {
+              this.errors_of_servers.is_true = true
+              return this.errors_of_servers.data = errors[code[0]]
+            }
+        }
+
+        if (
+            detail
+        ) {
+          this.errors_of_servers.is_true = true
+          return this.errors_of_servers.data = detail
+        } else if (
+            message !== true
+        ) {
+          return this.showModal(message,1);
+        } else {
+          return this.showModal('La solicitud se envio con exito!',1);
+        }
+      })
+
     },
 
     validateElement(){
@@ -1078,8 +1120,26 @@ export default {
 
     async unDiaPermisoF(){
 
+      /*
+       limit of tiquest
+      */
+      if(
+          this.ticket && this.bp.id
+      ) {
+        this.processing_limit_request = true
+        await this.actRequestLimitValidation({
+          society_id: this.society.id
+          , startDate: this.fechaIni
+          , type: this.type
+        }).finally(() => {
+          this.processing_limit_request = false
+        })
+      }
+
       await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.fechaFin = (this.unDiaPermiso === true) ? this.fechaIni : this.fechaFin;
+
+
     },
 
     loadApprovers(data){
@@ -1109,7 +1169,7 @@ export default {
         text: name,
         sharp_id: sharp_id,
         society_id: society_id,
-        city: site.city.name,
+        city: site.city ? site.city.name : null,
         society: society.name
       }
 
@@ -1231,6 +1291,9 @@ export default {
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+.error_danger {
+  color: red;
+}
 .page-request {
   .title-3 {
         font-size: 24px;

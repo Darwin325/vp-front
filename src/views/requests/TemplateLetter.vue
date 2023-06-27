@@ -47,11 +47,13 @@
                 <span v-if="this.optionCountry === 'Internacional'">
                   Pais Destino: <b class="p1">{{ this.countryDestino }}</b>.
                 </span>
-                <br>
-                Ciudad Destino: <b class="p1">{{this.ciudadInter}}</b>.
-                <br>
-                Ciudad Origen: <b class="p1">{{this.ciudadActividad}}</b>.
-                <br>
+                <template v-if="tiquetes">
+                  <br>
+                  Ciudad Destino: <b class="p1">{{this.ciudadInter}}</b>.
+                  <br>
+                  Ciudad Origen: <b class="p1">{{this.ciudadActividad}}</b>.
+                  <br>
+                </template>
                 <br>
                 {{templateLetter.legal_context}}<br><br>
                 <b class="p1">{{infoAdicional}}</b><br><br>
@@ -126,7 +128,7 @@ import serverConfig from "./../../services/config";
 export default {
   props: {
     bp: {
-      type: Object,      
+      type: String,
     },
     city: {
       type: String
@@ -168,7 +170,7 @@ export default {
       type: String
     },
     unDiaPermiso: {
-      type: String
+      type: Boolean
     },
     optionCountry: {
       type: String
