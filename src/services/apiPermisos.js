@@ -10,8 +10,9 @@ const uri = {
   changeLetterUri: '/licTemplate',
   getTemplateUri: '/licTemplate/1',
   getBPUri: '/coreEmployeesFilter', // Trae todos los Business Partners
-  saveRequestUri: '/licLicense',
-  getLicensesUri: '/licLicense',
+  saveRequestUri: '/licLicense'
+  , limit_request_validation : '/lic-licenses/validate-tickets-available'
+  , getLicensesUri: '/licLicense',
   getRequestUri: '/licLicense',
   saveTktApprovalUri: '/licTickets/status',
   saveTktFileUri: '/licTickets/charge',
@@ -388,6 +389,10 @@ export default {
    */
   saveRequest: async (data) => {
     return await AxiosPermisos.post(uri.saveRequestUri, true, data);
+  },
+
+  limitRequestValidation: async (data) => {
+    return await AxiosPermisos.get(uri.limit_request_validation.concat(map_query(data)), true)
   },
 
   GetBusinessDate: async ({ date, ticket_type }) => {
