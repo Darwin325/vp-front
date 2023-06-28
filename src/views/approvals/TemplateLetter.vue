@@ -5,7 +5,6 @@
       <div class="page-letter-request py-0">
         <div class="row">
           <div class="col-12 text-right">
-            
           </div>
         </div>
         <div class="container" style="border:1px solid #cecece;">
@@ -154,7 +153,7 @@
                 <br>
                 Ciudad Destino: <b class="p1">{{this.ciudadActividad}}, {{this.departmentDestination}}</b>.
                 <br>
-                Ciudad Origen: <b class="p1">{{this.ciudadInter}}</b>.
+                Ciudad Origen: <b class="p1">{{this.ciudadInter ? ciudadInter : originCity}}</b>.
                 <br>
                 <br>
                 <table border="1" width="100%">
@@ -246,12 +245,12 @@
             </div>
             </b-tab>
             <template #tabs-end>
-              <li v-show="solStatus == 'closed'" role="presentation" class="nav-item align-self-center p4">
+              <li  v-if="validDownloadPDF" role="presentation" class="nav-item align-self-center p4">
                   Descargar PDFs:
                 <a :href="serverPath+'/licensePDF/'+id" target="_blank" style="text-decoration: underline;">
                   Permiso
                 </a> - 
-                <a :href="serverPath+'/approvalPDF/'+id+'/'+societySelected" target="_blank" style="text-decoration: underline;">
+                <a :href="serverPath+'/approvalPDF/'+id+'/'+societyId" target="_blank" style="text-decoration: underline;">
                   Respuesta
                 </a>
               </li>
@@ -325,8 +324,8 @@ export default {
       societySelected: '',
     };
   },
-  beforeMount() {
-    this.actGetRequest(this.$route.params.id).then(() =>{
+  async beforeMount() {
+    await this.actGetRequest(this.$route.params.id).then(() =>{
         this.flagStatus = this.validateState();
         this.fechaSol = this.request.data.license.created_at.substring(0,10);
         this.bp = this.request.data.license.bp_name;
@@ -361,24 +360,42 @@ export default {
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: "+response;
       });
-  
+    console.log(this.request.data)
   }, 
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request"]),
 
-    dateString: function(){
-      return new Date(this.date.getTime() - (this.date.getTimezoneOffset() * 60000 ))
-              .toISOString()
-              .split("T")[0];
-    },
+    dateString: function () {
+      return new Date(this.date.getTime() - (this.date.getTimezoneOffset() * 60000))
+          .toISOString()
+          .split("T")[0];
+    }
+    , validDownloadPDF() {
+      const values = ['closed', 'approved']
+      return this.request.data ? (values.includes(this.request.data.license.status) && this.societyId ) : false
+    }
+
+    , originCity ()
+    {
+      return this.request.data ?  this.request.data.license.license_employees[0].ticket.origin_city.name : null
+    }
+    , societyId ()
+    {
+      return this.request.data ? 'license_employees' in this.request.data.license ? this.getSocietyId(this.request.data.license.license_employees) :  0 : 0
+    }
   },
   methods: {
     ...mapActions("modRequest", [
     "actGetRequest",
-    ]),
+    ])
 
-    validateState(){
+    , getSocietyId (license_employees)
+    {
+     return ([...new Set(license_employees.map(item => item.core_employee.society_id))].shift()??0)
+    }
+
+    ,validateState(){
       let cont = 0;
       if(this.user.core_role_id != 3){
         this.request.data.license.license_employees.forEach(worker =>{
