@@ -70,6 +70,13 @@ export default {
           background_color: "#FACE80",
           border_color: "#ffffff"
         }
+        , warningYellow: {
+          icon: "warning",
+          icon_background_color: "#E56401",
+          icon_color: "warning",
+          background_color: "#FFFBE6",
+          border_color: "#ffc107"
+        },
       };
     }
   }

@@ -6,7 +6,13 @@ function map_query( query = {}) {
                 Array.isArray(value)
             ) {
                 for (const [index, val] of Object.entries(value)) {
-                    url += (`${key}[${index}]=${val}&`)
+                    if (Object.keys(val).length > 0) {
+                        for (const [key_, value_] of Object.entries(val)) {
+                            url += (`${key}[${index}][${key_}]=${value_}&`)
+                        }
+                    } else {
+                        url += (`${key}[${index}]=${val}&`)
+                    }
                 }
             } else {
                 url += (`${key}=${value}&`)
