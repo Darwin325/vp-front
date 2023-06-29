@@ -149,6 +149,12 @@
 
                             <template v-else>
                               <toaster-informative
+                                  type="warningYellow"
+                                  hide-circle-to-icon
+                                  :message="messageLimit"
+                                  :show="showRequestLimit"
+                              />
+                              <toaster-informative
                                   type="warning"
                                   hide-circle-to-icon
                                   :message="message_of_toaster"
@@ -162,12 +168,6 @@
                             </template>
 
 
-                            <toaster-informative
-                                type="warning"
-                                hide-circle-to-icon
-                                :message="validRequestLimit.message"
-                                :show="validRequestLimit.show"
-                            />
                             <!-- end -->
 
                             <!-- fecha de la solicitud -->
@@ -382,9 +382,16 @@
                               </span>
                           </b-button>
                         </b-card-header>
+
                         <b-collapse id="accordion-2" accordion="my-accordion" role="tabpanel">
                           <b-card-body class="px-5">
                             <b-card-text>
+                              <toaster-informative
+                                  type="warningYellow"
+                                  hide-circle-to-icon
+                                  :message="messageLimit"
+                                  :show="showLimitCollaborators"
+                              />
                               <div class="row text-center">
                                 <div class="col-4">
                                   <p class="p1">Colaborador</p>
@@ -438,6 +445,7 @@
                                           v-model="approverSel[i]"
                                           class="style-filter"
                                           required
+                                          @input="processingerror = true"
                                           placeholder="Bucar por: Sharp Id, Cedula ó Nombre"
                                       >
                                       <template #option="{ name, sharp_id, cc }">
@@ -520,20 +528,20 @@
                         </div>
                       </div>
                       <div class="row box-error mt-5">
-
-
-                        <p v-if="errors_of_servers.is_true">
-                          <b class="error_danger">Por favor corrige los siguientes error(s):</b>
+                        <div class="alert-error" v-if="errors_of_servers.is_true">
+                          <p>
+                            <b class="error_danger">Por favor corrige los siguientes error(s):</b>
                           <ul>
                             <li v-for="(error_of_server, key) in errors_of_servers.data"
-                              :key="key">
-                                 <span v-for="(error, key_error) in error_of_server"
-                                       :key="key_error">
-                                  *  {{ error }}
-                                </span>
+                                :key="key">
+                              <small v-for="(error, key_error) in error_of_server"
+                                     :key="key_error">
+                                *  {{ error }}
+                              </small>
                             </li>
                           </ul>
-                        </p>
+                          </p>
+                        </div>
 
 
                         <div class="col-12 pt-5" align="center">
@@ -554,47 +562,59 @@
               </template>
               <div>
                 <b-modal
-                  ref="my-modal"
-                  hide-footer
-                  centered
-                  title="Atención al mensaje:"
-                  no-close-on-backdrop
-                  @hidden="hideModal">
-                  <div class="d-block text-center">
-                    <h3>{{this.msjModal}}</h3>
+                    ref="my-modal"
+                    hide-footer
+                    centered
+                    no-close-on-backdrop
+                    @hidden="hideModal">
+                  <div class="modal-permiso">
+                    <div class="d-block text-center">
+                      <template v-if="validation_error">
+                        <h3>¡Su solicitud de permiso ha sido enviada exitosamente!</h3>
+                        <toaster-informative
+                            type="warningYellow"
+                            hide-circle-to-icon
+                            :message="msjModal"
+                            show
+                        />
+                      </template>
+                      <template v-else>
+                        <h3>{{this.msjModal}}</h3>
+                      </template>
+                    </div>
+                    <b-button variant="outline-danger"
+                              block
+                              @click="hideModal">
+                      Entendido
+                    </b-button>
                   </div>
-                  <b-button class="mt-3" variant="outline-danger"
-                    block
-                    @click="hideModal">
-                      Cerrar
-                  </b-button>
                 </b-modal>
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6 ml-0 mr-0">
               <template-letter
-                :bp = "bp.text ? bp.text : ''"
-                :city = "bp.city"
-                :society = "bp.society"
-                :fechaIni = "fechaIni"
-                :fechaFin = "fechaFin2"
-                :motivoPermiso= "motivoPermiso"
-                :colaboradores = "colaboradores"
-                :infoAdicional = "infoAdicional"
-                :ciudadActividad = "ciudadActividad2"
-                :ciudadInter = "ciudadActividad3"
-                :countryDestino = "country.name"
-                :tiquetes= "ticket"
-                :horaIni= "startHour"
-                :horaFin= "endHour"
-                :unDiaPermiso = "unDiaPermiso"
-                :optionCountry = "type" />
+                  :bp = "bp.text ? bp.text : ''"
+                  :city = "bp.city"
+                  :society = "bp.society"
+                  :fechaIni = "fechaIni"
+                  :fechaFin = "fechaFin2"
+                  :motivoPermiso= "motivoPermiso"
+                  :colaboradores = "colaboradores"
+                  :infoAdicional = "infoAdicional"
+                  :ciudadActividad = "ciudadActividad2"
+                  :ciudadInter = "ciudadActividad3"
+                  :countryDestino = "country.name"
+                  :tiquetes= "ticket"
+                  :horaIni= "startHour"
+                  :horaFin= "endHour"
+                  :unDiaPermiso = "unDiaPermiso"
+                  :optionCountry = "type" />
             </div>
-          <!-- .col -->
+            <!-- .col -->
           </div>
-        <!-- .row -->
+          <!-- .row -->
         </div>
-      <!-- .layout-content -->
+        <!-- .layout-content -->
       </div>
     </div>
   </div>
@@ -607,6 +627,7 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState, mapGetters } from "vuex";
 import serverConfig from "./../../services/config";
+import _ from "lodash";
 import {
   NATIONAL,
   INTERNATIONAL
@@ -632,6 +653,7 @@ export default {
       class: "", //is-invalid
       message: "",
     },
+    processingerror: false,
     startHour: null,
     endHour: null,
     bp: '',
@@ -680,11 +702,13 @@ export default {
     message_of_toaster: '',
     error_solicited_sindical: false
     , errors_of_servers: {
-        is_true: false
-        , data : []
+      is_true: false
+      , data : []
     }
     , processing_setting: true
     , processing_limit_request: true
+    , validation_error: false
+    , processing_limit_collaborators: false
   }),
   async beforeMount() {
 
@@ -694,43 +718,43 @@ export default {
     this.valid_exist_ticket()
     //this.actGetAvailability().then(() =>{
     await this.actCheckHoliday(this.formatDate(new Date())).then((response) =>{
-        // let date = new Date();
-        if(/*date.getDay() === 6 || date.getDay() === 0 ||*/ response.message === true){
-          this.dayBusiness=false;
-        }
-        
-        if(/*this.availability.licenses === true &&*/ this.dayBusiness === true){
+      // let date = new Date();
+      if(/*date.getDay() === 6 || date.getDay() === 0 ||*/ response.message === true){
+        this.dayBusiness=false;
+      }
 
-          this.availabilityTkts = this.availability.tickets;
+      if(/*this.availability.licenses === true &&*/ this.dayBusiness === true){
 
-          /* this.actGetSettings().then(() =>{
-            this.nationalDays = this.settings.data.national_tickets_days;
-            this.internationalDays = this.settings.data.international_tickets_days;
-          }); */
+        this.availabilityTkts = this.availability.tickets;
 
-          this.actGetBP().then(() =>{
-             this.bps.data.forEach(bp => this.bpsNames.push({
-              id: bp.id,
-              name: bp.name,
-              sharp_id:	bp.sharp_id,
-              society_id:	bp.society_id,
-              site_id:	bp.site_id,
-              cc:	bp.cc,
-              site: bp.site,
-              society: bp.society,
-              name_to_search: `Nombre: ${bp.name} CC: ${bp.cc} SharpId: ${bp.sharp_id}`
-            }))
-          });
-          this.actGetSocieties();
-          this.actGetCities();
-          this.actGetStates();
-          this.actGetCountries();
-        }
-        else{
-          this.flagPath = 1;
-          this.$refs['my-modal-availability'].show();
-        }
-      });
+        /* this.actGetSettings().then(() =>{
+          this.nationalDays = this.settings.data.national_tickets_days;
+          this.internationalDays = this.settings.data.international_tickets_days;
+        }); */
+
+        this.actGetBP().then(() =>{
+          this.bps.data.forEach(bp => this.bpsNames.push({
+            id: bp.id,
+            name: bp.name,
+            sharp_id:	bp.sharp_id,
+            society_id:	bp.society_id,
+            site_id:	bp.site_id,
+            cc:	bp.cc,
+            site: bp.site,
+            society: bp.society,
+            name_to_search: `Nombre: ${bp.name} CC: ${bp.cc} SharpId: ${bp.sharp_id}`
+          }))
+        });
+        this.actGetSocieties();
+        this.actGetCities();
+        this.actGetStates();
+        this.actGetCountries();
+      }
+      else{
+        this.flagPath = 1;
+        this.$refs['my-modal-availability'].show();
+      }
+    });
 
     await this.actGetBusinessDate({ date: this.get_today, ticket_type: this.ticket })
 
@@ -747,7 +771,7 @@ export default {
     //this.validate_list_of_message_to_toaster('warning')
     // this.set_message_of_toaster_warning(this.list_of_message_to_toaster['warning'].message)
   },
-  computed: {    
+  computed: {
     ...mapState("modCore", ["user", "userData"]),
     ...mapState("modRequest",[
       "bps",
@@ -761,41 +785,52 @@ export default {
       "states",
       "societies",
       "allSites"
-      ])
-    ,validRequestLimit()
+    ])
+    ,showRequestLimit()
+    {
+        return !this.processing_limit_request && this.getLimitValidation.available === false && this.canWithCode('solicitante-sindical')
+    }
+    ,showLimitCollaborators ()
+    {
+      return !this.processing_limit_collaborators && this.getLimitValidation.available === false && this.canWithCode('solicitante-sindical')
+    }
+    , messageLimit ()
     {
       let message = ''
       if (
           this.getLimitValidation.can_only_be_managed < this.getLimitValidation.requested_amount
       ) {
-        message = 'Le informamos que solo se podrán gestionar ('
-            + this.getLimitValidation.can_only_be_managed
-            + ') de sus ('
-            + this.getLimitValidation.requested_amount
-            + ') tiquetes aéreos debido al límite establecido en la convención colectiva vigente. Para aclarar cualquier duda, le recomendamos consultar con su Business Partner.'
+        message = '¡Atención! Actualmente no es posible gestionar sus tiquetes aéreos, ya que ha alcanzado el límite establecido en la convención colectiva vigente entre la empresa y la organización sindical. No obstante, aún puede solicitar el permiso correspondiente. Estamos a su disposición para cualquier consulta adicional.'
+
+        if (
+            this.getLimitValidation.can_only_be_managed > 0
+        ) {
+          message = 'Le informamos que solo se podrán gestionar ('
+              + this.getLimitValidation.can_only_be_managed
+              + ') de sus ('
+              + this.getLimitValidation.requested_amount
+              + ') tiquetes aéreos debido al límite establecido en la convención colectiva vigente. Para aclarar cualquier duda, le recomendamos consultar con su Business Partner.'
+        }
       }
-      return {
-        show: !this.processing_limit_request && this.getLimitValidation.available === false
-        , message: message
-      }
+      return message
     }
+
     ,fechaFin2: function() {
       return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
     },
 
-    ciudadActividad2: function() {      
+    ciudadActividad2: function() {
       return (this.type === NATIONAL) ? this.ciudadActividad.name : this.ciudadActividad.name;
     },
-    ciudadActividad3: function() {     
+    ciudadActividad3: function() {
       return (this.type === NATIONAL) ? this.ciudadDestino.name : this.ciudadDestinointer;
     },
-   
 
     diffDate: function(){
       let currentDay = new Date();
       let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
+      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());
+      return Math.ceil(timeDiff / (1000 * 3600 * 24));
     },
     /****
      * Re-escribiendo las constantes para usarlas en la vista
@@ -811,8 +846,8 @@ export default {
      ***/
     get_diff_date () {
       //if (this.unDiaPermiso) {
-        return this.get_date_difference(this.get_today,this.fechaIni)
-     // }
+      return this.get_date_difference(this.get_today,this.fechaIni)
+      // }
       //return this.get_date_difference(this.fechaIni, this.fechaFin)
     },
     /****
@@ -872,20 +907,20 @@ export default {
       return !!(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.horaIda && this.horaRegreso)
     }
     , ...mapGetters('modSettings', [
-        'getterSetting'
+      'getterSetting'
     ]),
 
     ...mapGetters('modRequest', [
       'getBusinessDate'
-        , 'getLimitValidation'
+      , 'getLimitValidation'
     ])
-  }, 
+  },
   watch: {
     /***
      * validar cuando la fecha cambie
      ***/
     fechaIni () {
-    //   this.valid_tickets()
+      //   this.valid_tickets()
       this.fechaFin = null
     },
 
@@ -897,6 +932,14 @@ export default {
       // await this.valid_exist_ticket()
       // this.valid_tickets()
     },
+
+    colaboradores: _.debounce(function () {
+      this.processingerror = false
+    }, 10000),
+    processingerror: function (value) {
+      if (!value) this.validateNumberOfTickets(this.colaboradores)
+    },
+
     /***
      * esperar que el valor del tique cambie para mostrar el mensaje
      ***/
@@ -906,6 +949,7 @@ export default {
         await this.getSettingOrCustomize()
       } else {
         await this.getSettingOrCustomize(this.type)
+        await this.validateNumberOfTickets()
       }
 
       await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
@@ -935,14 +979,14 @@ export default {
       , 'actRequestLimitValidation'
     ]),
     ...mapActions('modSettings', [
-        'getSettingOrCustomize'
+      'getSettingOrCustomize'
     ]),
-    
+
 
     /****
      * Validacion que exista el tiquete
      ***/
-     valid_exist_ticket () {
+    valid_exist_ticket () {
       if (!this.ticket) {
         this.validate_list_of_message_to_toaster('No')
       } else {
@@ -985,7 +1029,7 @@ export default {
         }
       }
       if (this.list_of_message_to_toaster[key]) {
-          return this.set_message_of_toaster(this.list_of_message_to_toaster[key].message)
+        return this.set_message_of_toaster(this.list_of_message_to_toaster[key].message)
       }
     },
     /***
@@ -1000,8 +1044,8 @@ export default {
       // Elimina null del listado de colaboradores.
       var colaboradoresTmp = this.colaboradores;
       this.colaboradores = colaboradoresTmp.filter(function(x) {
-            return x !== null;
-          });
+        return x !== null;
+      });
 
       if(this.unDiaPermiso){
         if(!this.startHour){
@@ -1036,6 +1080,7 @@ export default {
         return {
           sharp_id: sharp_id
           , approver_id: map.find(value => value.sharp_id === sharp_id).approver_id
+
         }
       })
 
@@ -1078,18 +1123,17 @@ export default {
         ) {
           const { message } = trace
 
-            const errors = {
-              421: {'send_email': message }
-            }
+          const errors = {
+            421: {'send_email': message }
+          }
 
-            if (
-                code[0] in errors
-            ) {
-              this.errors_of_servers.is_true = true
-              return this.errors_of_servers.data = errors[code[0]]
-            }
+          if (
+              code[0] in errors
+          ) {
+            this.errors_of_servers.is_true = true
+            return this.errors_of_servers.data = errors[code[0]]
+          }
         }
-
         if (
             detail
         ) {
@@ -1098,12 +1142,13 @@ export default {
         } else if (
             message !== true
         ) {
-          return this.showModal(message,1);
+          this.validation_error = true
+          return this.showModal(message,1)
         } else {
-          return this.showModal('La solicitud se envio con exito!',1);
+          this.validation_error = false
+          return this.showModal('¡Su solicitud de permiso ha sido enviada exitosamente!',1);
         }
       })
-
     },
 
     validateElement(){
@@ -1112,45 +1157,60 @@ export default {
         if(this.colaboradores[i] == null){
           //const index = this.colaboradores.indexOf(i);
           //if (index > -1) {
-            this.colaboradores.splice(i, 1);
+          this.colaboradores.splice(i, 1);
           //}
         }
       }
     },
-
-    async unDiaPermisoF(){
-
-      /*
-       limit of tiquest
-      */
+    async validateNumberOfTickets(value = []) {
       if(
-          this.ticket && this.bp.id
+          this.ticket && this.bp.id && this.canWithCode('solicitante-sindical') && this.fechaIni
       ) {
-        this.processing_limit_request = true
-        await this.actRequestLimitValidation({
+        const data = {
           society_id: this.society.id
           , startDate: this.fechaIni
           , type: this.type
-        }).finally(() => {
+        }
+
+        if (
+            value.length
+        ) {
+          let collaborators = []
+
+          this.colaboradores.forEach((item) => {
+            collaborators.push({ sharp_id: item.sharp_id })
+          })
+
+          const information = [...new Set(collaborators.map(item => item.sharp_id))].map(sharp_id => {
+            return {
+              sharp_id: sharp_id
+            }
+          })
+          data.information = information
+          this.processing_limit_collaborators = true
+        }
+        this.processing_limit_request = true
+        await this.actRequestLimitValidation(data).finally(() => {
           this.processing_limit_request = false
+          this.processing_limit_collaborators = false
         })
       }
-
+    },
+    async unDiaPermisoF(){
+      await this.validateNumberOfTickets()
       await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
       this.fechaFin = (this.unDiaPermiso === true) ? this.fechaIni : this.fechaFin;
-
-
     },
 
     loadApprovers(data){
-      //alert(JSON.stringify(data[data.length-1].sharp_id));      
+      //alert(JSON.stringify(data[data.length-1].sharp_id));
       this.actApproverSggsted(data[data.length-1].sharp_id).then(() =>{
         this.colaboradores[data.length-1]['approvers'] = this.approvers.data;
       }).catch((response) => {
-              this.error.flag = true;
-              this.error.class = "is-invalid";
-              this.error.message = "No se pudo conectar al servicio: "+response;
-            });
+        this.error.flag = true;
+        this.error.class = "is-invalid";
+        this.error.message = "No se pudo conectar al servicio: "+response;
+      });
 
     },
 
@@ -1183,7 +1243,7 @@ export default {
             sharp_id: x.sharp_id,
             city: x.site.city.name,
             society: x.society.name,
-            society_id:x.society_id} 
+            society_id:x.society_id}
         }
       })*/
       // this.bpInfo()
@@ -1213,23 +1273,23 @@ export default {
       this.approverSel = [];
 
       this.actGetAvailability(this.society.id).then(() =>{
-          if(this.availability.licenses === true){
-            //this.actGetAllSitesBP(this.bp.id);
-            this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
-                        this.societyHour = this.societiesHours.message;
-                      });
-            data[0] = this.user.labor_union_admin_id;
-            data[1] = this.society.id;
-            data[2] = this.bp.id;
+        if(this.availability.licenses === true){
+          //this.actGetAllSitesBP(this.bp.id);
+          this.actGetSocietiesInfo(this.bp.sharp_id).then(() =>{
+            this.societyHour = this.societiesHours.message;
+          });
+          data[0] = this.user.labor_union_admin_id;
+          data[1] = this.society.id;
+          data[2] = this.bp.id;
 
-            this.actGetWorkers(data);
+          this.actGetWorkers(data);
 
-            this.bp.society = this.society.name
-          }
-          else{
-            this.flagPath = 0;
-            this.$refs['my-modal-society'].show();
-          }
+          this.bp.society = this.society.name
+        }
+        else{
+          this.flagPath = 0;
+          this.$refs['my-modal-society'].show();
+        }
       });
 
     },
@@ -1257,35 +1317,35 @@ export default {
 
     formatDate(date) {
       var d = new Date(date),
-      month = '' + (d.getMonth() + 1),
-      day = '' + d.getDate(),
-      year = d.getFullYear();
+          month = '' + (d.getMonth() + 1),
+          day = '' + d.getDate(),
+          year = d.getFullYear();
 
-      if (month.length < 2) 
+      if (month.length < 2)
         month = '0' + month;
-      if (day.length < 2) 
+      if (day.length < 2)
         day = '0' + day;
       return [year, month, day].join('-');
     },
     showModal(msj,flag) {
-        this.msjModal = msj;
-        this.flagPath = flag;
-        this.$refs['my-modal'].show()
-      },
+      this.msjModal = msj;
+      this.flagPath = flag;
+      this.$refs['my-modal'].show()
+    },
     hideModal() {
-        this.$refs['my-modal'].hide()
-        if(this.flagPath === 1){
-          this.$router.push({ path: '/solicitudes' });
-        }
-     },
-     hideModalAvailability(){
-       this.$router.push({ path: '/solicitudes' });
-     },
-     hideModalSociety(){
-       this.society = [];
-       this.$refs['my-modal-society'].hide();
-     }
-  }  
+      this.$refs['my-modal'].hide()
+      if(this.flagPath === 1){
+        this.$router.push({ path: '/solicitudes' });
+      }
+    },
+    hideModalAvailability(){
+      this.$router.push({ path: '/solicitudes' });
+    },
+    hideModalSociety(){
+      this.society = [];
+      this.$refs['my-modal-society'].hide();
+    }
+  }
 };
 </script>
 
@@ -1296,11 +1356,11 @@ export default {
 }
 .page-request {
   .title-3 {
-        font-size: 24px;
-        font-weight: bold;
-        color: #1C3A4E;
-      }
-  .cont-request-text {    
+    font-size: 24px;
+    font-weight: bold;
+    color: #1C3A4E;
+  }
+  .cont-request-text {
     .cont-title {
       color: #1c3a4e;
       .title-1 {
@@ -1318,7 +1378,7 @@ export default {
         }
       }
     }
-    .form-request {         
+    .form-request {
       .button1 {
         font-family: "Open Sans";
         background: #E9ECEE;
@@ -1327,7 +1387,7 @@ export default {
         //border-radius: 50px;
         height: 32px;
         font-size: 14px;
-        text-align: left !important;   
+        text-align: left !important;
         padding-left: 5%;
         padding-right: 5%;
         outline: none;
@@ -1337,7 +1397,7 @@ export default {
           border: none;
         }
       }
-      
+
       .button2 {
         background: #8d9092;
         color: #ffffff;
@@ -1347,14 +1407,14 @@ export default {
         height: 42px;
         width: 220px;
         font-size: 14px;
-        text-align: center !important;  
+        text-align: center !important;
         padding-left: 2%;
         padding-right: 2%;
         &:hover {
           background: darken(#7a7c7e, 5);
         }
 
-        .button3{          
+        .button3{
           border-radius: 50px;
           font-family: "Open Sans";
           color: #1c3a4e;
@@ -1387,8 +1447,8 @@ export default {
     font-size: 10px;
     line-height: 15px;
     color: #979494;
-    text-align: center !important;  
-  } 
+    text-align: center !important;
+  }
   .p3 {
     font-family: "Open Sans";
     font-style: normal;
@@ -1408,17 +1468,17 @@ export default {
     border-radius: 8px;
     height: 20px;
     font-size: 8px;
-    text-align: left !important;   
+    text-align: left !important;
     padding-left: 5%;
     padding-right: 5%;
     &:hover {
       background: darken(#99A6AF, 5);
     }
-  }   
+  }
   .collapsed > .when-opened,
-      :not(.collapsed) > .when-closed {
-          display: none;
-      }
+  :not(.collapsed) > .when-closed {
+    display: none;
+  }
 
   .centerImg2 {
     vertical-align: middle;
@@ -1432,25 +1492,25 @@ export default {
     height: 16px;
     //position: absolute;
     //left: 50%;
-    top: 100%; 
+    top: 100%;
     //margin-left: -8px;
     //margin-top: 8px;
     float: right;
     //clear: right;
   }
-  .mycheck 
-  { 
+  .mycheck
+  {
     /*vertical-align: middle;
     position: relative;
     bottom: 1px;
     border-radius: 20%;*/
     width: 1.3em;
     height: 1.3em;
-    
+
     border-radius: 30%;
     vertical-align: middle;
     border: 1px solid #ddd;
-   // -webkit-appearance: none;
+    // -webkit-appearance: none;
     //outline: none;
     //cursor: pointer;
   }
@@ -1459,7 +1519,7 @@ export default {
     background-color: #1C3A4E;
   }
 
-    /* The switch - the box around the slider_homeR */
+  /* The switch - the box around the slider_homeR */
   .switch {
     position: relative;
     display: inline-block;
@@ -1577,12 +1637,12 @@ export default {
   }
 
   @-webkit-keyframes animatebottom {
-    from { bottom:-100px; opacity:0 } 
+    from { bottom:-100px; opacity:0 }
     to { bottom:0px; opacity:1 }
   }
 
-  @keyframes animatebottom { 
-    from{ bottom:-100px; opacity:0 } 
+  @keyframes animatebottom {
+    from{ bottom:-100px; opacity:0 }
     to{ bottom:0; opacity:1 }
   }
 
@@ -1592,9 +1652,59 @@ export default {
   }
   .box-error {
     max-width: 500px;
+    margin: 0 auto ;
     b {
       word-break: break-word;
     }
+  }
+  .alert-error {
+    background: #FFFBE6;
+    border-radius: 5px;
+    border: 1px solid #E56401;
+    width: 100%;
+    padding: 12px 4.4rem 12px;
+    position: relative;
+    &::before {
+      content: '';
+      display: block;
+      background: url("../../assets/images/icons/alert-icon.svg") center/contain no-repeat;
+      height: 24px;
+      width: 24px;
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+    }
+    ul,
+    p {
+      padding: 0;
+      margin: 0;
+    }
+  }
+}
+.modal-permiso {
+  position: relative;
+  &::before {
+    content: '';
+    display: block;
+    background: url("../../assets/images/icons/check-circle.svg") center/contain no-repeat;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  h3 {
+    font: normal normal normal 26px/36px "Ubuntu"!important;
+    color: #263238;
+  }
+  button {
+    background: #1C3A4E;
+    color: #ffffff;
+    border: none;
+    width: max-content;
+    margin: 30px auto 5px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font: normal normal 700 18px/1 "Ubuntu";
   }
 }
 </style>
