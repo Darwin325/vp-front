@@ -315,10 +315,14 @@ export default {
   computed: {
     ...mapState("modRequest", ["requestFree","modals","loading"]),
     pathToApprovalPDF() {
-      return this.serverPath+'/approvalPDF/'+this.$route.params.id+'/'+this.society
+      return this.serverPath+'/approvalPDF/'+this.paramId+'/'+this.society
     },
     pathLicensePDF() {
-      return this.serverPath+'/licensePDF/'+this.$route.params.id
+      return this.serverPath+'/licensePDF/'+this.paramId
+    }
+    , paramId ()
+    {
+      return Number.parseInt(this.$route.params.id) || undefined
     }
   },
   methods: {

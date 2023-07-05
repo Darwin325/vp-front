@@ -788,11 +788,11 @@ export default {
     ])
     ,showRequestLimit()
     {
-        return !this.processing_limit_request && this.getLimitValidation.available === false && this.canWithCode('solicitante-sindical')
+        return !this.processing_limit_request && this.getLimitValidation.available === false && this.canWithCode('solicitante-sindical') && this.ticket
     }
     ,showLimitCollaborators ()
     {
-      return !this.processing_limit_collaborators && this.getLimitValidation.available === false && this.canWithCode('solicitante-sindical')
+      return !this.processing_limit_collaborators && this.getLimitValidation.available === false && this.canWithCode('solicitante-sindical') && this.ticket
     }
     , messageLimit ()
     {
@@ -1102,14 +1102,12 @@ export default {
         , origin_city_id: this.ciudadActividad.id
         , information
       }
-
       this.errors_of_servers.is_true = false
-
-
       await this.actSaveRequest(data_).then((response) => {
         const {
           detail
           , trace
+          , status
           , code
           , message
         } = response
@@ -1117,14 +1115,14 @@ export default {
         /*
          get errors
         */
-
         if (
             trace
         ) {
           const { message } = trace
 
           const errors = {
-            421: {'send_email': message }
+            421: { 'send_email': message }
+            , 406: { 'no_labor_union': message }
           }
 
           if (
@@ -1133,7 +1131,15 @@ export default {
             this.errors_of_servers.is_true = true
             return this.errors_of_servers.data = errors[code[0]]
           }
+
+          if (
+              status in errors
+          ) {
+            this.errors_of_servers.is_true = true
+            return this.errors_of_servers.data = errors[status]
+          }
         }
+
         if (
             detail
         ) {
@@ -1181,14 +1187,14 @@ export default {
             collaborators.push({ sharp_id: item.sharp_id })
           })
 
-          const information = [...new Set(collaborators.map(item => item.sharp_id))].map(sharp_id => {
+          data.information = [...new Set(collaborators.map(item => item.sharp_id))].map(sharp_id => {
             return {
               sharp_id: sharp_id
             }
           })
-          data.information = information
           this.processing_limit_collaborators = true
         }
+
         this.processing_limit_request = true
         await this.actRequestLimitValidation(data).finally(() => {
           this.processing_limit_request = false
