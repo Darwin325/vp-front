@@ -9,43 +9,57 @@ export default {
   // mutations,
   // getters
   state: {
-    bps: [], //businessPartner
-    request: [], //Solicitudes
-    requestFree: [], //Solicitud de usuario sin credenciales
-    requestsFree: [], //Solicitudes usuario sin credenciales
-    workers: [],
-    errorMsj: '',
-    loading: false,
-    dashboard: [],
-    approvers: [],
-    laborUnions: [],
-    faq: [],
-    availability: [],
-    societiesHours: "",
-    absenteeism: [],
-    settings: [],
-    sites: [],
-    societies: [],
-    dashboardBar: [],
-    modals: [],
-    notifications: [],
-    cities: [],
-    states: [],
-    countries: [],
-    holidays: [],
-    allSites: [],
-    historial: [],
-    businessDate: [],
+      bps: [], //businessPartner
+      request: [], //Solicitudes
+      requestFree: [], //Solicitud de usuario sin credenciales
+      requestsFree: [], //Solicitudes usuario sin credenciales
+      workers: [],
+      errorMsj: '',
+      loading: false,
+      dashboard: [],
+      approvers: [],
+      laborUnions: [],
+      faq: [],
+      availability: [],
+      societiesHours: "",
+      absenteeism: [],
+      settings: [],
+      sites: [],
+      societies: [],
+      dashboardBar: [],
+      modals: [],
+      notifications: [],
+      cities: [],
+      states: [],
+      countries: [],
+      holidays: [],
+      allSites: [],
+      historial: [],
+      businessDate: []
+      , limit_validation: {
+          available: false
+          , can_only_be_managed: null
+          , requested_amount: 1
+      }
   },
   getters: {
       getBusinessDate: state => state.businessDate
+      , getLimitValidation: state => state.limit_validation
   },
   mutations: {
     setBusinessDate(state, businessDate){
         state.businessDate = businessDate
-    },
-
-    setBPs: (state, BPs) => {
+    }
+    , setLimitValidation (state, {
+        available
+          , can_only_be_managed
+          , requested_amount
+    }) {
+          state.limit_validation.available = available
+          state.limit_validation.can_only_be_managed = can_only_be_managed
+          state.limit_validation.requested_amount = requested_amount
+    }
+    ,setBPs: (state, BPs) => {
       state.bps = BPs;
     },
     setRequest: (state, request) => {
@@ -202,6 +216,19 @@ export default {
       else{
         return response;
       }
+    },
+
+    async actRequestLimitValidation({ commit }, data) {
+    const { result: {
+        available
+        , can_only_be_managed
+        , requested_amount
+    }} = await ApiPermisos.limitRequestValidation(data)
+        commit('setLimitValidation', {
+            available
+            , can_only_be_managed
+            , requested_amount
+        })
     },
 
     //Guarda comentarios de solicitud de permiso Sindical
