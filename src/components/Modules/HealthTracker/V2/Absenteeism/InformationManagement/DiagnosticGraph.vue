@@ -21,7 +21,6 @@
            <div class="text-percentage">
              {{diagnostic.percentage}}%
            </div>
-
          </b-tooltip>
        </li>
      </ul>

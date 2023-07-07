@@ -454,17 +454,13 @@ export default {
   methods: {
     ...mapActions("modCore", ["actUserLocalStorage"]),
     open_menu() {
-      this.abrir = !this.abrir;
-      console.log(this.abrir + " en open_menu");
-      localStorage.abrir = this.abrir;
-
+      this.abrir = !this.abrir
+      localStorage.abrir = this.abrir
     },
     showSubmenu() {
-      console.log("funciona el sub menu");
-      this.isSubmenuVisible = true;
+      this.isSubmenuVisible = true
     },
     hideSubmenu() {
-      console.log("funciona el sub menu 2");
       this.isSubmenuVisible = false;
     },
     toggleSubMenu() {
