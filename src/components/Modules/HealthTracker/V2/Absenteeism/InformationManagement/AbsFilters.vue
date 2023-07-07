@@ -15,7 +15,7 @@
                      v-model="startDate"
                      :max="endDate"
                      :class="`form-control ${errors.start_date ? 'is-invalid' : null}`"
-                     @input="changeStartDate"/>
+                     @input="processing_date = true"/>
               <div class="invalid-feedback">
                 {{  errors.start_date ? errors.start_date[0] : null }}
               </div>
@@ -27,7 +27,7 @@
                      v-model="endDate"
                      :min="startDate"
                      :class="`form-control ${errors.end_date ? 'is-invalid' : null}`"
-                     @input="changeStartDate"/>
+                     @input="processing_date = true"/>
               <div class="invalid-feedback">
                 {{  errors.end_date ? errors.end_date[0] : null }}
               </div>
@@ -41,6 +41,7 @@
         </div>
           <div class="filters-multiselect mt-4" tabindex="0">
             <multiselect v-model="selectedOperations"
+                         :disabled="is_disabled"
                          :options="getOperations"
                          :multiple="true"
                          :close-on-select="false"
@@ -69,6 +70,7 @@
           </div>
           <div class="filters-multiselect mt-4" tabindex="0">
             <multiselect v-model="selectedSites"
+                         :disabled="is_disabled"
                          :options="getSites"
                          :multiple="true"
                          :close-on-select="false"
@@ -97,6 +99,7 @@
         </div>
         <div class="filters-multiselect mt-4" tabindex="0">
           <multiselect v-model="selectedEmployees"
+                       :disabled="is_disabled"
                        :options="getEmployeesBySearch"
                        :multiple="true"
                        :close-on-select="false"
@@ -108,7 +111,7 @@
                        :preselect-first="false"
                        :searchable="true"
                        :internal-search="false"
-                       @search-change="findEmployees"
+                       @search-change="searchEmployee"
                        :loading="processingEmployees" >
             <template slot="selection" slot-scope="{ values, search, isOpen }">
                 <span class="multiselect__single" v-if="values.length" v-show="!isOpen">
@@ -128,6 +131,7 @@
         </div>
           <div class="filters-multiselect mt-4" tabindex="0">
             <multiselect v-model="selectedReasonNames"
+                         :disabled="is_disabled"
                          :options="getReasonNames"
                          :multiple="true"
                          :close-on-select="false"
@@ -152,6 +156,7 @@
       </div>
       <div class="col-12">
           <button
+              :disabled="!button_clear_filter_is_disabled "
               @click.prevent="forgetFilters"
               class="button-danger">
             Quitar todos los filtros
@@ -166,6 +171,8 @@
     mapActions
     ,mapGetters
   } from 'vuex'
+  import _ from 'lodash'
+
   export default {
     name: 'AbsFilter'
     ,props: {
@@ -185,12 +192,22 @@
       ,selectedEmployees: []
       ,startDate: null
       ,endDate: null
+      , query_search_employee: ''
+      , processing_query_search_employee: false
+      , processing_date: false
     })
     ,computed: {
-      ...mapGetters('modOhAnalyst', [
+      is_disabled () {
+        return (!this.endDate || !this.startDate)
+      }
+      , button_clear_filter_is_disabled () {
+        return !!(this.selectedOperations.length || this.selectedSites.length
+            || this.selectedReasonNames.length || this.selectedEmployees.length)
+      }
+      , ...mapGetters('modOhAnalyst', [
           'getEmployeesBySearch'
       ])
-      ,...mapGetters('healthTrackerAbsenteeismV2InformationManagement', [
+      , ...mapGetters('healthTrackerAbsenteeismV2InformationManagement', [
           'getOperations'
           ,'getSites'
           ,'getReasonNames'
@@ -199,22 +216,40 @@
     ,beforeMount () {
       this.run()
     }
-    ,watch: {
-      selectedOperations () {
+    , watch: {
+      selectedOperations: _.debounce(function () {
           const values = this.changeSelected(this.selectedOperations)
           this.$emit('change:operations', values)
-      }
-      ,selectedSites () {
+      }, 3000)
+      , selectedSites: _.debounce(function () {
         const values = this.changeSelected(this.selectedSites)
         this.$emit('change:sites', values)
-      }
-      ,selectedReasonNames () {
+      }, 3000)
+      , selectedReasonNames: _.debounce(function () {
         const values = this.changeSelected(this.selectedReasonNames)
-         this.$emit('change:reasonNames', values)
-      }
-      ,selectedEmployees () {
+        this.$emit('change:reasonNames', values)
+      }, 3000)
+      , selectedEmployees: _.debounce(function () {
         const values = this.changeSelected(this.selectedEmployees)
         this.$emit('change:employees', values)
+      }, 3000)
+      , query_search_employee: _.debounce(function () {
+        this.processing_query_search_employee = false
+      }, 3000)
+      , processing_query_search_employee (value) {
+        if (value) return
+        this.startLookingEmployee ()
+      }
+      , endDate: _.debounce(function () {
+        this.processing_date = false
+      }, 3000)
+      , startDate: _.debounce(function () {
+        this.processing_date = false
+      }, 3000)
+      , processing_date (value)
+      {
+        if (value) return
+        this.changeStartDate()
       }
     }
     ,methods: {
@@ -226,11 +261,16 @@
       ,...mapActions('modOhAnalyst', [
           'actGetEmployeesBySearch'
       ])
-      ,async findEmployees(query)
+      , searchEmployee (value)
+      {
+        this.query_search_employee = value
+        this.processing_query_search_employee = true
+      }
+      , async startLookingEmployee ()
       {
         this.processingEmployees = true
         await this.actGetEmployeesBySearch({
-          search: query
+          search: this.query_search_employee
         }).finally(() => {
           this.processingEmployees = false
         })
@@ -257,19 +297,12 @@
         this.selectedSites = []
         this.selectedReasonNames = []
         this.selectedEmployees = []
-        if (
-            this.endDate && this.startDate
-        ) {
-          this.$emit('click:forgetFilter', { startDate:  this.startDate, endDate: this.endDate })
-        }
+        this.$emit('click:forgetFilter', { startDate:  this.startDate, endDate: this.endDate })
       }
       ,changeStartDate ()
       {
-        if (
-            this.endDate && this.startDate
-        ) {
-          this.$emit('change:date', { startDate:  this.startDate, endDate: this.endDate })
-        }
+        if (!this.endDate || !this.startDate) return
+        this.$emit('change:date', { startDate:  this.startDate, endDate: this.endDate })
       }
       ,async run()
       {
@@ -288,6 +321,8 @@
         await this.getReasonNamesStore().finally(() => {
           this.processingReasonNames = false
         })
+
+        await this.startLookingEmployee()
 
       }
     }
