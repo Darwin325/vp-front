@@ -2,7 +2,6 @@
   <div id="Char-Type-Abs" >
       <div class="content-char-type" >
         <b-row align-v="center">
-          <template v-if="existTotalAbsenteeism">
             <!-- Estadisticas -->
             <b-col cols="12" md="4" lg="6">
               <div class="chart-type">
@@ -38,14 +37,6 @@
               </div>
             </b-col>
             <!-- end -->
-          </template>
-          <template v-else>
-            <b-col cols="12" sm="6">
-              <p>
-                No hay registro de información
-              </p>
-            </b-col>
-          </template>
         </b-row>
       </div>
   </div>
@@ -105,10 +96,6 @@ export default {
         responsive: true,
         maintainAspectRatio: false
       }
-    }
-    ,existTotalAbsenteeism ()
-    {
-      return this.totalAbsenteeism.length && !this.loading
     }
   }
   ,methods: {
