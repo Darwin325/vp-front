@@ -60,22 +60,16 @@
                       </div>
                     </template>
                     <template v-else-if="conditions.key">
-                      <b-col cols="12" class="text-center content-generic pb-4">
+                      <b-col cols="12" class="text-center pb-4">
                         {{ conditions.msj }}
                       </b-col>
                     </template>
                   </template>
                 </b-card-text>
               </b-tab>
-              <b-tab title="Tipo de ausentismos" :disabled="tab_is_disable">
+              <b-tab title="Tipo de ausentismos">
                 <b-card-text>
-                  <template v-if="processingTypeAbsenteeism">
-                    <b-col cols="12" class="text-center mt-5">
-                      Cargando...
-                    </b-col>
-                  </template>
-                  <template v-else>
-                    <div>
+                    <template v-if="isVisibleTypeAbsenteeism">
                       <div class="content-generic">
                         <TypeAbsenteeism
                             :totalAbsenteeism="getTypesAbsenteeism"
@@ -89,34 +83,37 @@
                             :processing="processingTypeAbsenteeismTable"
                             @change:page="changedPageTypeAbsenteeismTable"/>
                       </div>
-                    </div>
-                  </template>
+                    </template>
+                    <template v-else>
+                      <template v-if="conditionsNoExist(isVisibleTypeAbsenteeism, processingTypeAbsenteeism).key">
+                        <b-col cols="12" class="text-center mt-5">
+                          {{ conditionsNoExist(isVisibleTypeAbsenteeism, processingTypeAbsenteeism).msj }}
+                        </b-col>
+                      </template>
+                    </template>
               </b-card-text>
               </b-tab>
-              <b-tab title="Emisor de ausencia" :disabled="tab_is_disable">
+              <b-tab title="Emisor de ausencia">
                 <b-card-text>
-                  <template v-if="processingAbsenceSender">
-                    <b-col cols="12" class="text-center mt-5">
-                      Cargando...
-                    </b-col>
-                  </template>
-                  <template v-else>
+                  <template v-if="isVisibleAbsenceSenders">
                     <div class="content-generic">
                       <TypeAbsenteeism
                           :totalAbsenteeism="getAbsenceSenders"
                           :loading="processingAbsenceSender" />
                     </div>
                   </template>
+                  <template v-else>
+                    <template v-if="conditionsNoExist(isVisibleAbsenceSenders, processingAbsenceSender).key">
+                      <b-col cols="12" class="text-center mt-5">
+                        {{ conditionsNoExist(isVisibleAbsenceSenders, processingAbsenceSender).msj }}
+                      </b-col>
+                    </template>
+                  </template>
                 </b-card-text>
               </b-tab>
-              <b-tab title="Tiempo de ausencia" :disabled="tab_is_disable">
+              <b-tab title="Tiempo de ausencia">
                 <b-card-text>
-                  <template v-if="processing_lost_time">
-                    <b-col cols="12" class="text-center mt-5">
-                      Cargando...
-                    </b-col>
-                  </template>
-                  <template v-else>
+                  <template v-if="isVisibleLostTimeAbsenteeism">
                     <div class="content-generic">
                       <b-row class="justify-content-md-center">
                         <b-col cols="8">
@@ -128,6 +125,13 @@
                         </b-col>
                       </b-row>
                     </div>
+                  </template>
+                  <template v-else>
+                    <template v-if="conditionsNoExist(isVisibleLostTimeAbsenteeism, processing_lost_time).key">
+                      <b-col cols="12" class="text-center mt-5">
+                        {{ conditionsNoExist(isVisibleLostTimeAbsenteeism, processing_lost_time).msj }}
+                      </b-col>
+                    </template>
                   </template>
                 </b-card-text>
               </b-tab>
@@ -233,6 +237,15 @@ export default {
         ]
       }
     }
+    , isVisibleTypeAbsenteeism () {
+       return !!(this.getTypesAbsenteeism.length)
+    }
+    , isVisibleAbsenceSenders () {
+      return !!(this.getAbsenceSenders.length)
+    }
+    , isVisibleLostTimeAbsenteeism () {
+      return !!(this.getLostTimes.length)
+    }
     , is_visible_diagnostic_groups () {
       return !!(this.getDiagnosticGroups.length)
     }
@@ -240,11 +253,8 @@ export default {
       return !!(this.date.end && this.date.start)
     }
     , conditions () {
-      if (this.exists_date) return { key: this.exists_date, msj: 'No hay información para estas fechas seleccionadas' }
+      if(!this.is_visible_diagnostic_groups && this.exists_date) return { key: !this.is_visible_diagnostic_groups, msj: 'No hay información' }
       return { key: true, msj: 'Por favor seleccione las  fechas' }
-    }
-    , tab_is_disable () {
-       return (!this.is_visible_diagnostic_groups)
     }
     , ...mapGetters('healthTrackerAbsenteeismV2InformationManagementGraphic', [
         'getTypesAbsenteeism'
@@ -288,9 +298,6 @@ export default {
         if (element.values.length) { values[element.name] = element.values }
       })
       return values
-    }
-    , testing() {
-      return !!(this.processingTypeAbsenteeism || this.processingAbsenceSender || this.processingDiagnosticGroup)
     }
   }
   ,watch: {
@@ -359,6 +366,11 @@ export default {
     , getKeyLostTimes(key = 'month') {
       return this.getLostTimes.map((value) => value[key]??null)
     }
+    , conditionsNoExist (key, processing) {
+      if (!this.exists_date) return  { key: !this.exists_date, msj: 'Por favor seleccione las  fechas' }
+      if (processing) return  { key: processing, msj: 'Cargando...'}
+      if(!key && this.exists_date) return { key: !key, msj: 'No hay información' }
+    }
     , async changedPageTypeAbsenteeismTable (page = 1)
     {
       let values = this.parametersForFilters
@@ -413,10 +425,6 @@ export default {
             this.processingDiagnosticGroup = false
           })
 
-      /*
-        yes no exist element in diagnostic break
-       */
-      if (this.tab_is_disable) return
       /*
         get other queries
        */
