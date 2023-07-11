@@ -45,13 +45,45 @@
                     </span>
                     <br>
                     <br>
-                    <span v-if="this.optionCountry === 'Internacional'">
-                      Pais Destino: <b class="p1">{{ this.countryDestino }}</b>.
-                    </span>
-                    <br>
-                    Ciudad Destino: <b class="p1">{{this.ciudadActividad}},{{this.departmentDestination}}</b>.
-                    <br>
-                    Ciudad Origen: <b class="p1">{{this.ciudadInter}}</b>.
+                    <template v-if="isNational && !tiquetes">
+                      <br>
+                      Ciudad Destino:
+                        <b class="p1">
+                          {{ ciudadActividad }}.
+                        </b>
+                      <br>
+                    </template>
+                    <template v-if="tiquetes">
+                      <template v-if="isNational">
+                        <br>
+                        Ciudad Destino:
+                        <b class="p1">
+                          {{ ciudadActividad }}.
+                        </b>
+                        <br>
+                        Ciudad Origen:
+                        <b class="p1">
+                          {{ ciudadInter }}.
+                        </b>
+                      </template>
+                      <template v-if="isInternational">
+                        Pais Destino:
+                        <b class="p1">
+                          {{ countryDestino }}.
+                        </b>
+                        <br>
+                        Ciudad Destino:
+                        <b class="p1">
+                          {{ ciudadActividad }}.
+                        </b>
+                        <br>
+                        Ciudad Origen:
+                        <b class="p1">
+                          {{ ciudadInter}}.
+                        </b>
+                        <br>
+                      </template>
+                    </template>
                     <br>
                     <br>
                     {{template.data.legal_context}}<br><br>
@@ -147,15 +179,48 @@
                 </span>
                 <br>
                 <br>
-                <span v-if="this.optionCountry === 'Internacional'">
-                Pais Destino: <b class="p1">{{ this.countryDestino }}</b>.
-                </span>
-                <br>
-                Ciudad Destino: <b class="p1">{{this.ciudadActividad}}, {{this.departmentDestination}}</b>.
-                <br>
-                Ciudad Origen: <b class="p1">{{this.ciudadInter ? ciudadInter : originCity}}</b>.
-                <br>
-                <br>
+
+                <template v-if="isNational && !tiquetes"  >
+                  <br>
+                  Ciudad Destino:
+                  <b class="p1">
+                    {{ ciudadActividad }}.
+                  </b>
+                  <br>
+                </template>
+                <template v-if="tiquetes">
+                  <template v-if="isNational">
+                    <br>
+                    Ciudad Destino:
+                    <b class="p1">
+                      {{ ciudadActividad }}.
+                    </b>
+                    <br>
+                    Ciudad Origen:
+                    <b class="p1">
+                      {{ ciudadInter }}.
+                    </b>
+                  </template>
+                  <template v-if="isInternational">
+                    Pais Destino:
+                    <b class="p1">
+                      {{ countryDestino }}.
+                    </b>
+                    <br>
+                    Ciudad Destino:
+                    <b class="p1">
+                      {{ ciudadActividad }}.
+                    </b>
+                    <br>
+                    Ciudad Origen:
+                    <b class="p1">
+                      {{ ciudadInter}}.
+                    </b>
+                    <br>
+                  </template>
+                </template>
+                  <br>
+                  <br>
                 <table border="1" width="100%">
                   <thead>
                     <tr align="center" bgcolor="#c4c4c4">
@@ -267,6 +332,7 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
+import { NATIONAL, INTERNATIONAL } from "../../common/constants/ticket-types";
 
 export default {
   props: {
@@ -340,10 +406,6 @@ export default {
         this.bpCity = this.request.data.license.bp_city;
         this.laborUnion = this.request.data.license.labor_union;
         this.tiquetes = this.request.data.license.tickets;
-        this.ciudadActividad = this.request.data.license.license_employees[0].ticket.destination_city_name;
-        this.departmentDestination = this.request.data.license.license_employees[0].ticket.destination_department.name;
-        this.ciudadInter = this.request.data.license.license_employees[0].ticket.origin_city.name;
-        this.countryDestino = this.request.data.license.license_employees[0].ticket.destination_country.name;
         this.optionCountry = this.request.data.license.license_employees[0].ticket.type;
         this.solStatus = this.request.data.license.status;
         this.firmaBP = this.request.data.license.bp_signature;
@@ -354,19 +416,68 @@ export default {
         }
         this.loadInfoDates();
         this.findSocieties();
-          
+        //
+        // if (this.isNational) {
+        const { license_employees } = this.request.data.license
+        const { ticket } = license_employees[0]
+
+        let department_name = null
+        let country_name = null
+
+        const { destination_department, destination_country, destination_city_name, origin_city } = ticket
+
+        if (
+            destination_department
+        ) {
+           const  { destination_department: { name:department } } = ticket
+           department_name = department
+        }
+
+        if (
+            destination_country
+        ) {
+          const { destination_country: { name:country } } = ticket
+          country_name = country
+          this.countryDestino = country
+        }
+
+        if (
+            this.tiquetes
+        ) {
+          if (
+              origin_city
+          ) {
+            const  { origin_city: { name: city_name } } = ticket
+            this.ciudadInter = (city_name).toLocaleUpperCase()
+          }
+        }
+
+        this.ciudadActividad = (destination_city_name).toLocaleUpperCase()
+
+        if (
+            department_name !== 'INTERNACIONAL'
+        ) {
+          this.ciudadActividad = (destination_city_name).concat(`, ${department_name ? department_name.concat(', ' ) : ''} ${country_name??''}`).toLocaleUpperCase()
+        }
+
       }).catch((response) => {
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: "+response;
       });
-    console.log(this.request.data)
   }, 
   computed: {
     ...mapState("modCore", ["user"]),
-    ...mapState("modRequest", ["request"]),
+    ...mapState("modRequest", ["request"])
 
-    dateString: function () {
+    , isNational () {
+      return (this.optionCountry === NATIONAL)
+    }
+    , isInternational () {
+      return (this.optionCountry === INTERNATIONAL)
+    }
+
+    , dateString: function () {
       return new Date(this.date.getTime() - (this.date.getTimezoneOffset() * 60000))
           .toISOString()
           .split("T")[0];
@@ -378,7 +489,7 @@ export default {
 
     , originCity ()
     {
-      return this.request.data ?  this.request.data.license.license_employees[0].ticket.origin_city.name : null
+      return this.request.data ? this.request.data.license.license_employees[0].ticket.origin_city ? this.request.data.license.license_employees[0].ticket.origin_city.name : null : null
     }
     , societyId ()
     {
@@ -389,7 +500,6 @@ export default {
     ...mapActions("modRequest", [
     "actGetRequest",
     ])
-
     , getSocietyId (license_employees)
     {
      return ([...new Set(license_employees.map(item => item.core_employee.society_id))].shift()??0)

@@ -98,8 +98,15 @@ module.exports = {
         ),
     },
     methods: {
+        /*
+            coloca la primera letra en mayuscula
+         */
+         capitalizeFirstLetter(str) {
+             const value = str.toLowerCase()
+             return value.charAt(0).toUpperCase().concat(value.slice(1))
+        }
         // show modal of x name
-        showModal (name = '') {
+        , showModal (name = '') {
             this.$refs[name].show()
         },
         // hide modal of x name

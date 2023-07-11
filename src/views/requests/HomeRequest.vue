@@ -307,8 +307,8 @@
                             </div> -->
 
                             <!-- only if exist ticket's -->
-                            <template v-if="ticket">
-                              <div v-if="type === NATIONAL && getterSetting.load === false" class="row pt-0">
+                            <template>
+                              <div v-if="showIfIsNational" class="row pt-0">
                                 <div class="col-4 mb-md-0 mt-3">
                                   <p class="p1">¿Cual es tu ciudad destino?</p>
                                 </div>
@@ -319,20 +319,22 @@
                                       :options="cities.data"
                                       v-model="ciudadDestino" />
                                 </div>
-                                <div class="col-4 mb-md-0 mt-3">
-                                  <p class="p1">¿Cual es tu ciudad origen?</p>
-                                </div>
-                                <div class="col-8 mb-md-0 mt-3">
-                                  <v-select
-                                      class="style-filter"
-                                      label="name"
-                                      :options="cities.data"
-                                      v-model="ciudadActividad" />
-                                </div>
+                                <template v-if="ticket">
+                                  <div class="col-4 mb-md-0 mt-3">
+                                    <p class="p1">¿Cual es tu ciudad origen?</p>
+                                  </div>
+                                  <div class="col-8 mb-md-0 mt-3">
+                                    <v-select
+                                        class="style-filter"
+                                        label="name"
+                                        :options="cities.data"
+                                        v-model="ciudadActividad" />
+                                  </div>
+                                </template>
                               </div>
-                              <div v-if="type === INTERNATIONAL && getterSetting.load === false" class="row pt-4">
+                              <div v-if="showIfIsInternational" class="row pt-4">
                                 <div class="col-4 mb-md-0">
-                                  <p class="p1">Pais Destino:</p>
+                                  <p class="p1">¿Cual es tu país destino?</p>
                                 </div>
                                 <div class="col-8 mb-md-0">
                                   <v-select
@@ -342,7 +344,7 @@
                                       v-model="country" />
                                 </div>
                                 <div class="col-4 mb-md-1 mt-3">
-                                  <p class="p1">Cuidad Destino:</p>
+                                  <p class="p1">¿Cual es tu ciudad destino?</p>
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
                                   <input type="text"
@@ -352,7 +354,7 @@
                                          required>
                                 </div>
                                 <div class="col-4 mb-md-1 mt-3">
-                                  <p class="p1">Cuidad Origen:</p>
+                                  <p class="p1">¿Cual es tu ciudad origen?</p>
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
                                   <v-select
@@ -608,7 +610,9 @@
                   :horaIni= "startHour"
                   :horaFin= "endHour"
                   :unDiaPermiso = "unDiaPermiso"
-                  :optionCountry = "type" />
+                  :optionCountry = "type"
+                  :is-national="showIfIsNational"
+                  :is-international="showIfIsInternational"/>
             </div>
             <!-- .col -->
           </div>
@@ -814,7 +818,12 @@ export default {
       }
       return message
     }
-
+    , showIfIsNational () {
+      return !!(this.type === NATIONAL && !this.getterSetting.load)
+    }
+    , showIfIsInternational () {
+      return (this.type === INTERNATIONAL && !this.getterSetting.load && this.ticket)
+    }
     ,fechaFin2: function() {
       return (this.unDiaPermiso) ? this.fechaIni : this.fechaFin;
     },
@@ -945,6 +954,11 @@ export default {
      ***/
     async ticket() {
       this.processing_setting = true
+      this.country = {}
+      this.ciudadDestino = ''
+      this.ciudadActividad = ''
+      this.ciudadDestinointer = ''
+
       if (!this.ticket) {
         await this.getSettingOrCustomize()
       } else {
