@@ -38,22 +38,59 @@
                   </span>
                 </b>
                 <br>
+
                 <span v-show="tiquetes">
                   <br>
                   De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes.
                   <br>
                 </span>                
                 <br>
-                <span v-if="this.optionCountry === 'Internacional'">
-                  Pais Destino: <b class="p1">{{ this.countryDestino }}</b>.
-                </span>
-                <template v-if="tiquetes">
-                  <br>
-                  Ciudad Destino: <b class="p1">{{this.ciudadInter}}</b>.
-                  <br>
-                  Ciudad Origen: <b class="p1">{{this.ciudadActividad}}</b>.
-                  <br>
+
+                <template v-if="isNational && !tiquetes">
+                    <br>
+                    Ciudad Destino:
+                    <b class="p1">
+                      {{this.ciudadInter}}
+                    </b>.
+                    <br>
                 </template>
+
+                <template v-if="tiquetes">
+                    <template v-if="isNational">
+                      <br>
+                      Ciudad Destino:
+                      <b class="p1">
+                        {{ this.ciudadInter }}
+                      </b>.
+                      <br>
+                      <br>
+                      Ciudad Origen:
+                      <b class="p1">
+                        {{ this.ciudadActividad }}
+                      </b>.
+                      <br>
+                    </template>
+                  <template v-else>
+                     <span v-if="isInternational">
+                      Pais Destino:
+                      <b class="p1">
+                        {{ this.countryDestino }}
+                      </b>.
+                    </span>
+                    <br>
+                    Ciudad Destino:
+                    <b class="p1">
+                      {{ this.ciudadInter }}
+                    </b>.
+                    <br>
+                    Ciudad Origen:
+                    <b class="p1">
+                      {{ this.ciudadActividad }}
+                    </b>.
+                    <br>
+                  </template>
+                </template>
+
                 <br>
                 {{templateLetter.legal_context}}<br><br>
                 <b class="p1">{{infoAdicional}}</b><br><br>
@@ -174,7 +211,13 @@ export default {
     },
     optionCountry: {
       type: String
-    },
+    }
+    , isNational: {
+      type: Boolean
+    }
+    , isInternational: {
+      type: Boolean
+    }
   },
   name: "TemplateLetter",
   components: {  },
