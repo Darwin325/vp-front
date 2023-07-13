@@ -69,20 +69,8 @@ module.exports = {
          * Obtener la ubicacion actual del usuario loqueado
          **/
         currentUserLocation() {
-            let value = null
-            if (
-                localStorage.getItem('userData')
-            ) {
-                const user = localStorage.getItem('userData')
-                const { site } = JSON.parse(user !== 'undefined' ?  user :  '{}')
-                if (
-                    site
-                ) {
-                    const { city } = site
-                    value = site.name + ' - ' + city.name
-                }
-            }
-            return value
+            const { site } = this.getUserData
+            return site ? site.name + ' - ' + site.city.name||null : null
         },
         /**
          * Roles de Permisos sindicales
@@ -95,13 +83,44 @@ module.exports = {
          **/
         ...mapState('modCore',
             ['user']
-        ),
+        )
+        /*
+        obtener el usuario por modulo
+         */
+        , getUserData () {
+            return JSON.parse(localStorage.getItem('userData')||{})
+        }
     },
     methods: {
         /*
+            obtener atributo del usuario en session
+         */
+        getAttributeUserData (key) {
+            if (
+                this.getUserData
+            )
+            {
+                if (key in this.getUserData) return this.getUserData[key]
+            }
+            return null
+        }
+        /*
+        validar el modulo
+         */
+        , validModule (...modules) {
+            if (
+                this.getUserData
+            ) {
+                const { core_role } = this.getUserData
+                if (core_role) return modules.includes(core_role.module)
+            }
+
+            return false
+        }
+        /*
             coloca la primera letra en mayuscula
          */
-         capitalizeFirstLetter(str) {
+        , capitalizeFirstLetter(str) {
              const value = str.toLowerCase()
              return value.charAt(0).toUpperCase().concat(value.slice(1))
         }

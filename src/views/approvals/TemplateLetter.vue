@@ -12,24 +12,35 @@
             <b-tab title="Permiso">
               <div class="row">
                 <div class="col-12">
-                  <img align="center" width="475" height="100" 
+                  <b-skeleton-img v-if="processing" height="100px" />
+                  <img v-else align="center" width="475" height="100"
                     :src="serverPath+'/'+template.data.header_img"
-                    @error="imageLoadError"
-                  >
+                    @error="imageLoadError" alt=""/>
                 </div> 
               </div>              
               <div class="row">            
                 <div class="col-12">
                   <p class="p3"><br>
+                    <span v-if="processing">
+                      <b-skeleton />
+                    </span>
                     {{this.bpCity.name}}, <b class="p1">{{fechaSol}}</b><br>
                     Sres.<br>
+                    <span v-if="processing">
+                      <b-skeleton />
+                    </span>
                     {{this.bpSociety.name}}<br>                
-                    <b class="p1">{{bp}}</b><br>
+                    <b class="p1"> <span v-if="processing">
+                      <b-skeleton />
+                    </span> {{bp}}</b><br>
                     <i>Business Partner</i><br>
                     <br>
                     Ref: Permisos Sindicales<br>
                     <br>
                     Cordial saludo,<br>
+                    <span v-if="processing">
+                      <b-skeleton />
+                    </span>
                     <b class="p1">{{this.petitioner.name}}, {{this.petitioner.core_role.name}} de {{this.laborUnion}}</b>, me dirijo a 
                     ustedes para informarles entre los días<b class="p1"> {{fechaIni}} al {{fechaFin}}</b> con motivo de
                     <b class="p1"> {{motivoPermiso}} </b> solicitamos los permisos sindicales correspondientes para 
@@ -87,49 +98,63 @@
                     <br>
                     <br>
                     {{template.data.legal_context}}<br><br>
-                    <b class="p1">{{infoAdicional}}</b><br><br>
+                    <b class="p1">
+                      <span v-if="processing"> <b-skeleton /> </span>
+                      {{infoAdicional}}
+                    </b><br><br>
                     Agradezco la atención prestada y quedo atento a su pronta respuesta.<br> 
                     Cordialmente.
-
                   </p>
                 </div>
               </div>
               <div class="row">
                 <div class="col-6">
-                  <img align="center" style="width:100px;height:100px;"
+                  <b-skeleton-img v-if="processing" width="100px" height="100px" />
+                  <img v-else align="center" style="width:100px;height:100px;"
                     :src="serverPath+'/'+template.data.signature1"
-                    @error="imageLoadError"
-                  >
+                    @error="imageLoadError" alt="" />
                 </div>
                 <div class="col-6">
-                  <img align="center" style="width:100px;height:100px;"
+                  <b-skeleton-img v-if="processing" width="100px" height="100px" />
+                  <img v-else align="center" style="width:100px;height:100px;"
                     :src="serverPath+'/'+template.data.signature2"
-                    @error="imageLoadError"
-                  >
+                    @error="imageLoadError"  alt=""/>
                 </div>
               </div>
               <div class="row">
                 <div class="col-6">
+                  <span v-if="processing">
+                      <b-skeleton />
+                  </span>
                   <p class="p3">{{template.data.name1}}</p>
                 </div>
                 <div class="col-6">
+                  <span v-if="processing">
+                      <b-skeleton />
+                  </span>
                   <p class="p3">{{template.data.name2}}</p>
                 </div>
               </div>
               <div class="row">
                 <div class="col-6">
+                  <span v-if="processing">
+                      <b-skeleton />
+                  </span>
                   <p class="p3">{{template.data.position1}}</p>
                 </div>
                 <div class="col-6">
+                  <span v-if="processing">
+                      <b-skeleton />
+                  </span>
                   <p class="p3">{{template.data.position2}}</p>
                 </div>
               </div>
               <div class="row">
                 <div class="col-12">
-                  <img align="center" width="475" height="100" 
+                  <b-skeleton-img v-if="processing" height="100px"/>
+                  <img v-else align="center" width="475" height="100"
                   :src="serverPath+'/'+template.data.footer_img"
-                  @error="imageLoadError"
-                  >
+                  @error="imageLoadError" alt=""/>
                 </div>
               </div>
             </b-tab>
@@ -142,6 +167,7 @@
               </div>
               <div v-else class="row layout-content container-fluid d-flex">
                 <div class="col-12 text-center">
+                  <span v-if="processing"> <b-skeleton /> </span>
                   <span v-for="society in societiesLicense" :key="society.id">
                     <div class="form-check form-check-inline">
                       <p class="p3">
@@ -160,23 +186,25 @@
                   </span>
                 </div>
                 <div class="col-12">
-                  <img align="center" width="475" height="100" 
+                  <b-skeleton-img v-if="processing" width="100%" height="100px" />
+                  <img v-else align="center" width="475" height="100"
                   :src="serverPath+this.bpSociety.header_img" alt="">
                 </div>
                 <p class="p3"><br>
-                {{this.bpCity.name}}, {{dateString}} <br>
-                Señores {{this.laborUnion}} <br>
-                Sr. {{this.petitioner.name}}<br> 
-                Asunto: Respuesta a solicitud permiso sindical del {{fechaSol}} <br><br>
-                En atención a su solicitud de permiso sindical numero: {{id}}, la Empresa 
-                respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo 
-                la legislación vigente y la Jurisprudencia de la Corte Constitucional, y 
-                entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos 
-                bajo los principios de necesidad, proporcionalidad y razonabilidad, para el 
-                ejercicio de su actividad sindical, <b>se han aprobado tal y como se indica a continuación:</b><br><br>
-                <span v-show="tiquetes">
-                  De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes para:
-                </span>
+                  <span v-if="processing"> <b-skeleton /> </span>
+                  {{this.bpCity.name}}, {{dateString}} <br>
+                  Señores <span v-if="processing"> <b-skeleton /> </span> {{this.laborUnion}} <br>
+                  Sr. <span v-if="processing"> <b-skeleton /> </span> {{this.petitioner.name}}<br>
+                  Asunto: Respuesta a solicitud permiso sindical del {{fechaSol}} <br><br>
+                  En atención a su solicitud de permiso sindical numero: {{id}}, la Empresa
+                  respetuosa de los derechos de Asociación y Libertad Sindical, soportados bajo
+                  la legislación vigente y la Jurisprudencia de la Corte Constitucional, y
+                  entendiendo que la Organización Sindical ha evaluado la solicitud de los permisos
+                  bajo los principios de necesidad, proporcionalidad y razonabilidad, para el
+                  ejercicio de su actividad sindical, <b>se han aprobado tal y como se indica a continuación:</b><br><br>
+                  <span v-show="tiquetes">
+                    De acuerdo a la convención colectiva de trabajo también solicitamos viáticos y tiquetes para:
+                  </span>
                 <br>
                 <br>
 
@@ -221,18 +249,24 @@
                 </template>
                   <br>
                   <br>
-                <table border="1" width="100%">
-                  <thead>
+                <b-skeleton-table
+                    v-if="processing"
+                    :rows="1"
+                    :columns="5"
+                    :table-props="{ bordered: true, striped: true }" />
+
+                <table v-else border="1" width="100%">
+                    <thead>
                     <tr align="center" bgcolor="#c4c4c4">
                       <td><b class="p1">ID HCM</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Tiquetes</b></td><td><b class="p1">Firma aprobador</b></td>
                     </tr>
-                  </thead>
-                  <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
-                    <tr v-if="colaborador.approvalString && colaborador.core_employee.society.id == societySelected">    
+                    </thead>
+                    <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
+                    <tr v-if="colaborador.approvalString && colaborador.core_employee.society.id == societySelected">
                       <td>
                         {{colaborador.core_employee.hcm_id}}
                       </td>
-                      
+
                       <td>
                         {{colaborador.core_employee.name}}
                       </td>
@@ -244,25 +278,32 @@
                       </td>
                       <td>
                         <img align="center" style="width:50px;height:25px;"
-                          :src="serverPath+colaborador.approver.signature"
-                           @error="imageLoadError"
+                             :src="serverPath+colaborador.approver.signature"
+                             @error="imageLoadError" alt=""
                         >
-                      </td>                      
+                      </td>
                     </tr>
-                  </tbody>
-                </table>
-                <br><br><b>Por las razones descritas en cada caso, no se pueden otorgar los siguientes permisos:</b><br><br>
-                <table border="1" width="100%">
-                  <thead>
+                    </tbody>
+                  </table>
+
+                  <br><br><b>Por las razones descritas en cada caso, no se pueden otorgar los siguientes permisos:</b><br><br>
+
+                  <b-skeleton-table
+                      v-if="processing"
+                      :rows="1"
+                      :columns="5"
+                      :table-props="{ bordered: true, striped: true }" />
+                  <table v-else border="1" width="100%">
+                    <thead>
                     <tr align="center" bgcolor="#c4c4c4">
                       <td><b class="p1">ID HCM</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Motivo</b></td>
                     </tr>
-                  </thead>
-                  <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
-                    <tr v-if="colaborador.rejectedString && colaborador.core_employee.society.id == societySelected">                      
+                    </thead>
+                    <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
+                    <tr v-if="colaborador.rejectedString && colaborador.core_employee.society.id == societySelected">
                       <td>
                         {{colaborador.core_employee.hcm_id}}
-                      </td>                      
+                      </td>
                       <td>
                         {{colaborador.core_employee.name}}
                       </td>
@@ -275,37 +316,37 @@
                         </b>
                       </td>
                     </tr>
-                  </tbody>
-                </table>
-                <br><br><b>Comentarios:</b><br>{{comentarios}}
+                    </tbody>
+                  </table>
 
-                <br><br><b>Los permisos sindicales aprobados deben ser gestionados directamente por cada trabajador a través de                  
-                          la plataforma CARO agradecemos que como se ausentaran de la Empresa en la fecha correspondiente
-                          de manera previa deben enterarse con sus jefes inmediatos sobre el siguiente turno programado por la
-                          compañía en el cuál deberán laborar.</b><br><br>
-              </p>
+                  <br><br><b>Comentarios:</b><br> <span v-if="processing"> <b-skeleton /> </span> {{comentarios}}
+
+                  <br><br><b>Los permisos sindicales aprobados deben ser gestionados directamente por cada trabajador a través de
+                            la plataforma CARO agradecemos que como se ausentaran de la Empresa en la fecha correspondiente
+                            de manera previa deben enterarse con sus jefes inmediatos sobre el siguiente turno programado por la
+                            compañía en el cuál deberán laborar.</b><br><br>
+                </p>
               </div>
-              
               <div class="row mb-0">
                 <div class="col-6">
-                  <img align="center" style="width:250px;height:100px;"
+                  <b-skeleton-img v-if="processing" width="100px" height="100px" />
+                  <img v-else align="center" style="width:250px;height:100px;"
                   :src="serverPath+'/'+this.firmaBP"
-                  @error="imageLoadError"
-                  >
+                  @error="imageLoadError" alt="">
                 </div>
               </div>
               <div class="row mt-0">
                 <div class="col-6">
-                  <p class="p3">{{bp}}</p>
+                  <p class="p3"><span v-if="processing"> <b-skeleton /> </span> {{bp}}</p>
                   <p class="p3">Business Partner</p>
                 </div>                
               </div>
               <div class="row">
                 <div class="col-12">
-                  <img align="center" width="475" height="100" 
+                  <b-skeleton-img v-if="processing" width="100px" height="100px" />
+                  <img v-else align="center" width="475" height="100"
                   :src="serverPath+this.bpSociety.footer_img"
-                  @error="imageLoadError"
-                  >
+                  @error="imageLoadError" alt="">
                 </div>
             </div>
             </b-tab>
@@ -387,10 +428,12 @@ export default {
       monthNames: ["cero", "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"],
       societiesLicense: [],
-      societySelected: '',
+      societySelected: ''
+      , processing: true
     };
   },
   async beforeMount() {
+    this.processing = true
     await this.actGetRequest(this.$route.params.id).then(() =>{
         this.flagStatus = this.validateState();
         this.fechaSol = this.request.data.license.created_at.substring(0,10);
@@ -464,7 +507,7 @@ export default {
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: "+response;
-      });
+      }).finally(() => this.processing = false);
   }, 
   computed: {
     ...mapState("modCore", ["user"]),
