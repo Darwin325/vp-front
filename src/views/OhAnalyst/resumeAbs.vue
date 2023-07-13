@@ -194,7 +194,7 @@ export default {
         "summary",
         "tableReport"
       ]),
-    ...mapState("modCore", ["userData","user"]),
+    ...mapState("modCore", ["user"]),
   },
      methods: {
          ...mapActions("modOhAnalyst", [
@@ -292,7 +292,7 @@ export default {
             console.log('deseleccionado')
         },
          selectFilter(){
-             this.userSociety = this.userData.ht_macro_ent_name_id
+             this.userSociety = this.getUserData.ht_macro_ent_name_id
              switch (this.selectedGrafic) {
                  case 'society':
 

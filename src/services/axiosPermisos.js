@@ -40,21 +40,25 @@ Axios.interceptors.response.use(resp => {
   /*
    only version 2
    */
-  const  { response: { status} } = error
-
-  const list = {
-    403: 'Lo sentimos no puedes realizar esta acción'
-    ,401: 'Lo sentimos tu sesión finalizo'
-  }
+  const  { response } = error
 
   if (
-      list[status]
+      response
   ) {
-    alert(list[status])
+    const { status } = response
+    const list = {
+      403: 'Lo sentimos no puedes realizar esta acción'
+      ,401: 'Lo sentimos tu sesión finalizo'
+    }
     if (
-        status === 401
+        status in list
     ) {
-      return redirectIsUnauthenticated()
+      alert(list[status])
+      if (
+          status === 401
+      ) {
+        return redirectIsUnauthenticated()
+      }
     }
   }
   return Promise.reject(error)
