@@ -28,9 +28,15 @@ async function getDiagnosticGroupsService (data = {})
     return await localAxios.get(path.diagnosticGroups.concat(map_query(data)), true, 'v2')
 }
 
+async function getTimeOfAbsenceService (data= {}) {
+    return await localAxios.get(path.timeOfAbsences.concat(map_query(data)), true, 'v2')
+}
+
+
 export {
     getTypeAbsenteeismService
-    ,getAbsenceSenderService
-    ,getEmployeesService
-    ,getDiagnosticGroupsService
+    , getAbsenceSenderService
+    , getEmployeesService
+    , getDiagnosticGroupsService
+    , getTimeOfAbsenceService
 }
