@@ -157,9 +157,7 @@ export default {
     ]),
 
     closeSession(){
-      this.setUser('');
-      localStorage.setItem('token', '');
-      localStorage.removeItem('employee')
+      localStorage.clear()
       this.$router.push({ path: '/' });
     },
 

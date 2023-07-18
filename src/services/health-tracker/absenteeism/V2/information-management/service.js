@@ -23,6 +23,6 @@ async function getReasonNamesService (data= {}) {
 
 export {
     getOperationsService
-    ,getSitesService
-    ,getReasonNamesService
+    , getSitesService
+    , getReasonNamesService
 }

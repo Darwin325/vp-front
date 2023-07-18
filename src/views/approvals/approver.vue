@@ -8,243 +8,244 @@
     </div>
     <div class="layout-content container-fluid mt-5">
       <div class="page-approval py-0 mt-0 mb-0">
-        <div class="container">
+        <div class="container pt-5 mt-5">
           <p class="title-1 mb-0">
             SOLICITUD PERMISO SINDICAL - {{ this.$route.params.id }}
           </p>
           <div class="row">
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <div
-                class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-0"
-              >
-                <!-- .cont-title -->
-                <form
-                  action=""
-                  class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"
+            <template v-if="processing">
+              <b-col cols="12" class="text-center">
+                <div class="position-fixed" id="loader"/>
+              </b-col>
+            </template>
+            <template v-else>
+              <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+                <div
+                    class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-0"
                 >
-                  <div v-if="loading" id="loader"></div>
-                  <div v-if="loadingApproval" id="loader"></div>
-                  <div v-else role="tablist">
-                    <small v-show="tickets == 1">
-                      <b-alert show variant="info">
-                        Esta solicitud tiene tiquetes aereos por aprobar, por
-                        favor aprobar/rechazar.
-                      </b-alert>
-                    </small>
-                    <b-card
-                      no-body
-                      class="mb-1"
-                      style="width: 500px !important;"
-                    >
-                      <b-card-header header-tag="header" class="p-1" role="tab">
-                        <b-button
-                          class="button1 d-flex flex-row justify-content-center align-items-center"
-                          block
-                          v-b-toggle.accordion-1
-                          variant="info"
-                        >
-                          1. Aprobación de permiso por días
-                          <span class="when-opened ml-2">
-                            <img
-                              class="centerImg1"
-                              src="@/assets/images/icons/chevron-up.svg"
-                            />
-                          </span>
-                          <span class="when-closed ml-2">
-                            <img
-                              class="centerImg1"
-                              src="@/assets/images/icons/chevron-down.svg"
-                            />
-                          </span>
-                        </b-button>
-                      </b-card-header>
-                      <b-collapse
-                        id="accordion-1"
-                        visible
-                        accordion="my-accordion"
-                        role="tabpanel"
+                  <!-- .cont-title -->
+                  <form
+                      action=""
+                      class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"
+                  >
+                    <div role="tablist">
+                      <small v-show="tickets && licenseIsEdit">
+                        <b-alert show variant="info">
+                          Esta solicitud tiene tiquetes aereos por aprobar, por
+                          favor aprobar/rechazar.
+                        </b-alert>
+                      </small>
+
+                      <div v-if="stateLicense.value">
+                        <b-alert show variant="danger">
+                          {{ stateLicense.msj }}
+                        </b-alert>
+                      </div>
+
+                      <b-card
+                          no-body
+                          class="mb-1"
+                          style="width: 500px !important;"
                       >
-                        <b-card-body class="px-5">
-                          <div v-if="statusRequest === 'closed'">
-                            <b-alert show variant="danger">
-                              **Esta solicitud ya fue aprobada y no puede
-                              modificarse**
-                            </b-alert>
-                          </div>
-                          <div v-if="statusRequest != 'closed'">
-                            <p class="p2">
-                              Selecciona los días que apruebas para cada
-                              trabajador. Marca bajo su nombre si el primer día
-                              de permiso el colaborador está en turno nocturno,
-                              nos ayuda a conocer las horas de ausentismo.
-                            </p>
-                            <div class="row">
-                              <div class="col-12 text-right">
-                                <p class="p2">{{ this.stringMonths }}</p>
+                        <b-card-header header-tag="header" class="p-1" role="tab">
+                          <b-button
+                              class="button1 d-flex flex-row justify-content-center align-items-center"
+                              block
+                              v-b-toggle.accordion-1
+                              variant="info"
+                          >
+                            1. Aprobación de permiso por días
+                            <span class="when-opened ml-2">
+                            <img
+                                class="centerImg1"
+                                src="@/assets/images/icons/chevron-up.svg"
+                            />
+                          </span>
+                            <span class="when-closed ml-2">
+                            <img
+                                class="centerImg1"
+                                src="@/assets/images/icons/chevron-down.svg"
+                            />
+                          </span>
+                          </b-button>
+                        </b-card-header>
+                        <b-collapse
+                            id="accordion-1"
+                            visible
+                            accordion="my-accordion"
+                            role="tabpanel"
+                        >
+                          <b-card-body v-if="licenseIsEdit" class="px-5">
+                            <div>
+                              <p class="p2">
+                                Selecciona los días que apruebas para cada
+                                trabajador. Marca bajo su nombre si el primer día
+                                de permiso el colaborador está en turno nocturno,
+                                nos ayuda a conocer las horas de ausentismo.
+                              </p>
+                              <div class="row">
+                                <div class="col-12 text-right">
+                                  <p class="p2">{{ this.stringMonths }}</p>
+                                </div>
                               </div>
-                            </div>
-                            <div style="overflow-x:auto;" align="center">
-                              <table border="0" style="white-space:nowrap;">
-                                <tr>
-                                  <td align="center">
-                                    <p class="p2"><b>Colaboradores</b></p>
-                                  </td>
-                                  <td align="center"></td>
-                                  <td
-                                    align="center"
-                                    v-for="day in this.nameDaysLicense"
-                                    v-bind:key="day.day"
+                              <div style="overflow-x:auto;" align="center">
+                                <table border="0" style="white-space:nowrap;">
+                                  <tr>
+                                    <td align="center">
+                                      <p class="p2"><b>Colaboradores</b></p>
+                                    </td>
+                                    <td align="center"></td>
+                                    <td
+                                        align="center"
+                                        v-for="day in this.nameDaysLicense"
+                                        v-bind:key="day.day"
+                                    >
+                                      {{ day.day }}
+                                    </td>
+                                  </tr>
+                                  <tr
+                                      v-for="worker in this.employees"
+                                      v-bind:key="worker.core_employee.sharp_id"
                                   >
-                                    {{ day.day }}
-                                  </td>
-                                </tr>
-                                <tr
-                                  v-for="worker in this.employees"
-                                  v-bind:key="worker.core_employee.sharp_id"
-                                >
-                                  <td>
-                                    <b>{{ worker.core_employee.name }}</b
-                                    ><br />
-                                    <label v-if="tickets == 1">
-                                      <input
-                                        class="mycheck"
-                                        type="checkbox"
-                                        v-model="tiquetes[worker.sharp_id]"
-                                      />
-                                      Aprueba tiquetes aereos </label
-                                    ><br />
-                                    <label>
-                                      <input
-                                        class="mycheck"
-                                        type="checkbox"
-                                        v-model="turnos[worker.sharp_id]"
-                                      />
-                                      Turno nocturno
-                                    </label>
-                                  </td>
-                                  <td>
-                                    <button
-                                      type="button"
-                                      class="button3"
-                                      v-on:click="
+                                    <td>
+                                      <b>{{ worker.core_employee.name }}</b
+                                      ><br />
+                                      <label v-if="tickets == 1">
+                                        <input
+                                            class="mycheck"
+                                            type="checkbox"
+                                            v-model="tiquetes[worker.sharp_id]"
+                                        />
+                                        Aprueba tiquetes aereos </label
+                                      ><br />
+                                      <label>
+                                        <input
+                                            class="mycheck"
+                                            type="checkbox"
+                                            v-model="turnos[worker.sharp_id]"
+                                        />
+                                        Turno nocturno
+                                      </label>
+                                    </td>
+                                    <td>
+                                      <button
+                                          type="button"
+                                          class="button3"
+                                          v-on:click="
                                         handleClickAll(
                                           worker.core_employee.sharp_id
                                         )
                                       "
-                                      :disabled="isDisabled"
+                                          :disabled="isDisabled"
+                                      >
+                                        <p class="p1">
+                                          Aprobar todos
+                                        </p>
+                                      </button>
+                                    </td>
+                                    <td
+                                        align="center"
+                                        v-for="day in worker.days"
+                                        v-bind:key="day.day"
                                     >
-                                      <p class="p1">
-                                        Aprobar todos
-                                      </p>
-                                    </button>
-                                  </td>
-                                  <td
-                                    align="center"
-                                    v-for="day in worker.days"
-                                    v-bind:key="day.day"
-                                  >
-                                    <div id="ck-button">
-                                      <label>
-                                        <input
-                                          type="checkbox"
-                                          :id="
+                                      <div id="ck-button">
+                                        <label>
+                                          <input
+                                              type="checkbox"
+                                              :id="
                                             worker.core_employee.sharp_id +
                                               '/' +
                                               day.day
                                           "
-                                          v-model="
+                                              v-model="
                                             selectedPersons[
                                               worker.core_employee.sharp_id +
                                                 '/' +
                                                 day.day
                                             ]
                                           "
-                                          :value="day.day"
-                                          v-on:change="
+                                              :value="day.day"
+                                              v-on:change="
                                             handlePerson(
                                               worker.core_employee.sharp_id,
                                               day.day,
                                               $event
                                             )
                                           "
-                                          number
-                                          hidden
-                                        />
-                                        <span>
+                                              number
+                                              hidden
+                                          />
+                                          <span>
                                           {{ day.day.substring(8, 10) }}
                                         </span>
-                                      </label>
-                                    </div>
-                                  </td>
-                                </tr>
-                              </table>
+                                        </label>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                </table>
 
-                              <div align="center mt-3">
-                                <button
-                                  type="button"
-                                  class="btn btn-link"
-                                  style="text-decoration: underline; font-size: 14px;"
-                                  v-on:click="updateState"
-                                >
-                                  Consolidar fechas
-                                </button>
-                              </div>
-                              <div class="row mt-3">
-                                <div class="col-12 text-center">
-                                  <small v-show="diffDate < 3">
-                                    <b-alert show variant="danger">
-                                      ATENCIÓN: Esta solicitud se creó con menos
-                                      de 3 días de anticipación.
-                                    </b-alert>
-                                  </small>
+                                <div align="center mt-3">
+                                  <button
+                                      type="button"
+                                      class="btn btn-link"
+                                      style="text-decoration: underline; font-size: 14px;"
+                                      v-on:click="updateState"
+                                  >
+                                    Consolidar fechas
+                                  </button>
+                                </div>
+                                <div class="row mt-3">
+                                  <div class="col-12 text-center">
+                                    <small v-show="diffDate < 3">
+                                      <b-alert show variant="danger">
+                                        ATENCIÓN: Esta solicitud se creó con menos
+                                        de 3 días de anticipación.
+                                      </b-alert>
+                                    </small>
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
-                        </b-card-body>
-                      </b-collapse>
+                          </b-card-body>
+                        </b-collapse>
 
-                      <b-card-header header-tag="header" class="p-1" role="tab">
-                        <b-button
-                          class="button1 d-flex flex-row justify-content-center align-items-center"
-                          block
-                          v-b-toggle.accordion-2
-                          variant="info"
+                        <b-card-header header-tag="header" class="p-1" role="tab">
+                          <b-button
+                              class="button1 d-flex flex-row justify-content-center align-items-center"
+                              block
+                              v-b-toggle.accordion-2
+                              variant="info"
+                          >
+                            2. Justificación
+                            <span class="when-opened ml-2">
+                            <img
+                                class="centerImg1"
+                                src="@/assets/images/icons/chevron-up.svg"
+                                alt=""
+                            />
+                          </span>
+                            <span class="when-closed ml-2">
+                            <img
+                                class="centerImg1"
+                                src="@/assets/images/icons/chevron-down.svg"
+                                alt=""
+                            />
+                          </span>
+                          </b-button>
+                        </b-card-header>
+                        <b-collapse
+                            id="accordion-2"
+                            visible
+                            accordion="my-accordion"
+                            role="tabpanel"
                         >
-                          2. Justificación
-                          <span class="when-opened ml-2">
-                            <img
-                              class="centerImg1"
-                              src="@/assets/images/icons/chevron-up.svg"
-                            />
-                          </span>
-                          <span class="when-closed ml-2">
-                            <img
-                              class="centerImg1"
-                              src="@/assets/images/icons/chevron-down.svg"
-                            />
-                          </span>
-                        </b-button>
-                      </b-card-header>
-                      <b-collapse
-                        id="accordion-2"
-                        visible
-                        accordion="my-accordion"
-                        role="tabpanel"
-                      >
-                        <b-card-body class="px-5">
-                          <div v-if="statusRequest === 'closed'">
-                            <b-alert show variant="danger">
-                              **Esta solicitud ya fue aprobada y no puede
-                              modificarse**
-                            </b-alert>
-                          </div>
-                          <div v-if="statusRequest != 'closed'">
-                            <p class="p2">
-                              Digita la razón de rechazo para cada colaborador
-                            </p>
-                            <table border="1" width="100%">
-                              <thead>
+                          <b-card-body v-if="licenseIsEdit" class="px-5">
+                            <div>
+                              <p class="p2">
+                                Digita la razón de rechazo para cada colaborador
+                              </p>
+                              <table border="1" width="100%">
+                                <thead>
                                 <tr>
                                   <td align="center">
                                     <p class="p2"><b>Colaborador</b></p>
@@ -256,12 +257,12 @@
                                     <p class="p2"><b>Razón</b></p>
                                   </td>
                                 </tr>
-                              </thead>
-                              <tbody
-                                v-for="worker in this.employees"
-                                v-bind:key="worker.core_employee.sharp_id"
-                                border="1"
-                              >
+                                </thead>
+                                <tbody
+                                    v-for="worker in this.employees"
+                                    v-bind:key="worker.core_employee.sharp_id"
+                                    border="1"
+                                >
                                 <tr v-if="worker.rejectedString">
                                   <td>
                                     {{ worker.core_employee.name }}
@@ -271,182 +272,179 @@
                                   </td>
                                   <td>
                                     <input
-                                      type="text"
-                                      v-model="
+                                        type="text"
+                                        v-model="
                                         reason[worker.core_employee.sharp_id]
                                       "
-                                      class="form-control"
-                                      maxlength="40"
-                                      value="sss"
-                                      required
+                                        class="form-control"
+                                        maxlength="40"
+                                        value="sss"
+                                        required
                                     />
                                   </td>
                                 </tr>
-                              </tbody>
-                            </table>
-                          </div>
-                        </b-card-body>
-                      </b-collapse>
-
-                      <b-card-header header-tag="header" class="p-1" role="tab">
-                        <b-button
-                          class="button1 d-flex flex-row justify-content-center align-items-center"
-                          block
-                          v-b-toggle.accordion-3
-                          variant="info"
-                        >
-                          3. Comentarios
-                          <span class="when-opened ml-2">
-                            <img
-                              class="centerImg1"
-                              src="@/assets/images/icons/chevron-up.svg"
-                            />
-                          </span>
-                          <span class="when-closed ml-2">
-                            <img
-                              class="centerImg1"
-                              src="@/assets/images/icons/chevron-down.svg"
-                            />
-                          </span>
-                        </b-button>
-                      </b-card-header>
-                      <div v-if="statusRequest === 'closed'">
-                        <b-alert show variant="danger">
-                          **Esta solicitud ya fue aprobada y no puede
-                          modificarse**
-                        </b-alert>
-                      </div>
-                      <div v-if="statusRequest != 'closed'">
-                        <b-collapse
-                          id="accordion-3"
-                          accordion="my-accordion"
-                          role="tabpanel"
-                        >
-                          <b-card-body class="px-5">
-                            <b-card-text>
-                              <div class="row">
-                                <div class="col-12 mb-md-5">
-                                  <textarea
-                                    class="form-control"
-                                    v-model="comments"
-                                    placeholder="Ingresar comentario..."
-                                    ref="input"
-                                    rows="5"
-                                    required
-                                  >
-                                  </textarea>
-                                </div>
-                              </div>
-                              <!-- <div class="row" align="right">
-                                    <div class="col-12 mb-md-5">                                    
-                                      <button 
-                                          type="button"
-                                          class="button4"
-                                          v-on:click="updateComment()">
-                                        Guardar
-                                      </button>
-                                    </div>
-                                  </div> -->
-                              <!-- <div class="content scrollable">
-                                    <div 
-                                      v-for="comment in this.comments.slice().reverse()" 
-                                      :key="comment.id">
-                                      <div class="row">                                      
-                                        <div class="col-9 mb-md-0">
-                                          <p class="td5"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
-                                        </div>
-                                        <div class="col-3 mb-md-0" align="right">
-                                          <p class="p1">{{comment.created_at.substring(0,10)}}</p>
-                                          <p class="p1">{{formatDateShow(comment.created_at)}}</p>
-                                        </div>
-                                      </div>
-                                      <div class="row">
-                                        <div class="col-12 mb-md-0"  align="left">
-                                          <p class="td5">{{comment.text}}</p>
-                                          <img src="@/assets/images/icons/bar.svg">
-                                        </div>
-                                      </div>                                    
-                                    </div>                                  
-                                  </div> -->
-                            </b-card-text>
+                                </tbody>
+                              </table>
+                            </div>
                           </b-card-body>
                         </b-collapse>
-                      </div>
-                    </b-card>
-                    <div class="row">
-                      <div class="col-12 pt-5" align="center">
-                        <small v-show="error.flag" class="alert-danger">
-                          <b align="center">{{ error.message }}</b>
-                        </small>
-                        <small v-show="success.flag" class="alert-heading">
-                          <b-alert show variant="success">
-                            <strong>{{ success.message }}</strong>
-                          </b-alert>
-                        </small>
-                      </div>
-                    </div>
-                    <div class="row">
-                      <div class="col-6 pt-0" align="center">
-                        <router-link to="/solicitudes">
-                          <button class="btn btn-block btn-white-1">
-                            Volver
-                          </button>
-                        </router-link>
-                      </div>
-                      <div
-                        v-show="statusRequest != 'closed'"
-                        class="col-6 pt-0"
-                        align="center"
-                      >
-                        <div v-if="!loadingApproval">
-                          <button
-                            type="button"
-                            class="btn btn-block btn-darkblue-1"
-                            v-on:click="approvalDates"
+
+                        <b-card-header header-tag="header" class="p-1" role="tab">
+                          <b-button
+                              class="button1 d-flex flex-row justify-content-center align-items-center"
+                              block
+                              v-b-toggle.accordion-3
+                              variant="info"
                           >
-                            Guardar fechas
-                          </button>
+                            3. Comentarios
+                            <span class="when-opened ml-2">
+                            <img
+                                class="centerImg1"
+                                src="@/assets/images/icons/chevron-up.svg"
+                                alt=""
+                            />
+                          </span>
+                            <span class="when-closed ml-2">
+                            <img
+                                class="centerImg1"
+                                src="@/assets/images/icons/chevron-down.svg"
+                                alt=""
+                            />
+                          </span>
+                          </b-button>
+                        </b-card-header>
+                        <b-collapse
+                              id="accordion-3"
+                              accordion="my-accordion"
+                              role="tabpanel"
+                          >
+                            <b-card-body v-if="licenseIsEdit" class="px-5">
+                              <b-card-text>
+                                <div class="row">
+                                  <div class="col-12 mb-md-5">
+                                  <textarea
+                                      class="form-control"
+                                      v-model="comments"
+                                      placeholder="Ingresar comentario..."
+                                      ref="input"
+                                      rows="5"
+                                      required
+                                  >
+                                  </textarea>
+                                  </div>
+                                </div>
+                                <!-- <div class="row" align="right">
+                                      <div class="col-12 mb-md-5">
+                                        <button
+                                            type="button"
+                                            class="button4"
+                                            v-on:click="updateComment()">
+                                          Guardar
+                                        </button>
+                                      </div>
+                                    </div> -->
+                                <!-- <div class="content scrollable">
+                                      <div
+                                        v-for="comment in this.comments.slice().reverse()"
+                                        :key="comment.id">
+                                        <div class="row">
+                                          <div class="col-9 mb-md-0">
+                                            <p class="td5"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
+                                          </div>
+                                          <div class="col-3 mb-md-0" align="right">
+                                            <p class="p1">{{comment.created_at.substring(0,10)}}</p>
+                                            <p class="p1">{{formatDateShow(comment.created_at)}}</p>
+                                          </div>
+                                        </div>
+                                        <div class="row">
+                                          <div class="col-12 mb-md-0"  align="left">
+                                            <p class="td5">{{comment.text}}</p>
+                                            <img src="@/assets/images/icons/bar.svg">
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div> -->
+                              </b-card-text>
+                            </b-card-body>
+                          </b-collapse>
+                      </b-card>
+                      <div class="row">
+                        <div class="col-12 pt-5" align="center">
+                          <small v-show="error.flag" class="alert-danger">
+                            <b align="center">{{ error.message }}</b>
+                          </small>
+                          <small v-show="success.flag" class="alert-heading">
+                            <b-alert show variant="success">
+                              <strong>{{ success.message }}</strong>
+                            </b-alert>
+                          </small>
+                        </div>
+                      </div>
+                      <div class="row">
+                        <div class="col-6 pt-0" align="center">
+                          <router-link to="/solicitudes">
+                            <button class="btn btn-block btn-white-1">
+                              Volver
+                            </button>
+                          </router-link>
                         </div>
                         <div
-                          class="spinner-border"
-                          role="status"
-                          align="center"
-                          v-else-if="loadingApproval"
+                            v-show="licenseIsEdit"
+                            class="col-6 pt-0"
+                            align="center"
                         >
-                          <span class="sr-only">Loading...</span>
+                          <div v-if="!loadingApproval">
+                            <button
+                                type="button"
+                                class="btn btn-block btn-darkblue-1"
+                                v-on:click="approvalDates"
+                            >
+                              Guardar fechas
+                            </button>
+                          </div>
+                          <div
+                              class="spinner-border"
+                              role="status"
+                              align="center"
+                              v-else-if="loadingApproval"
+                          >
+                            <span class="sr-only">Loading...</span>
+                          </div>
                         </div>
                       </div>
+                      <!--/div-->
                     </div>
-                    <!--/div-->
-                  </div>
-                </form>
-              </div>
-              <div>
-                <b-modal
-                  ref="my-modal"
-                  hide-footer
-                  centered
-                  title="Atención al mensaje:"
-                  no-close-on-backdrop
-                  @hidden="hideModal"
-                >
-                  <div class="d-block text-center">
-                    <h3>{{ this.msjModal }}</h3>
-                  </div>
-                  <b-button
-                    class="mt-3"
-                    variant="outline-danger"
-                    block
-                    @click="hideModal"
+                  </form>
+                </div>
+                <div>
+                  <b-modal
+                      ref="my-modal"
+                      hide-footer
+                      centered
+                      title="Atención al mensaje:"
+                      no-close-on-backdrop
+                      @hidden="hideModal"
                   >
-                    Cerrar
-                  </b-button>
-                </b-modal>
+                    <div class="d-block text-center">
+                      <h3>{{ this.msjModal }}</h3>
+                    </div>
+                    <b-button
+                        class="mt-3"
+                        variant="outline-danger"
+                        block
+                        @click="hideModal"
+                    >
+                      Cerrar
+                    </b-button>
+                  </b-modal>
+                </div>
               </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <TemplateLetter :key="keyComponent" :id="this.$route.params.id" />
-            </div>
+              <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+                <TemplateLetter
+                    :key="keyComponent"
+                    :id="this.$route.params.id" />
+              </div>
+            </template>
             <!-- .col -->
           </div>
           <!-- .row -->
@@ -535,9 +533,11 @@ export default {
           end: null
         }
       ]
+      , processing: true
     };
   },
   beforeMount() {
+    this.processing = true
     this.actGetRequest(this.$route.params.id)
       .then(() => {
         //this.date = new Date(this.request.data.license.startDate.replace(/-/g, ',')); // Fecha inicial para aprobar
@@ -624,7 +624,7 @@ export default {
         this.error.flag = true;
         this.error.class = "is-invalid";
         this.error.message = "No se pudo conectar al servicio: " + response;
-      });
+      }).finally(() => this.processing = false);
   },
   computed: {
     ...mapState("modCore", ["user"]),
@@ -636,6 +636,22 @@ export default {
       let startDate = new Date(this.request.data.license.startDate);
       var timeDiff = Math.abs(startDate.getTime() - createAt.getTime());
       return Math.ceil(timeDiff / (1000 * 3600 * 24));
+    }
+    , licenseIsEdit () {
+      const states = {
+        cancelled: false
+        , closed: false
+      }
+      if (this.statusRequest in states) return states[this.statusRequest]
+      return true
+    }
+    , stateLicense () {
+      const values = {
+        cancelled: '**Esta solicitud fue cancelada y no puede modificarse**'
+        , closed: '**Esta solicitud ya fue aprobada y no puede modificarse**'
+      }
+      if (this.statusRequest in values) return { value: true, msj: values[this.statusRequest] }
+      return { value: false, msj: this.statusRequest }
     }
   },
   methods: {
@@ -724,7 +740,7 @@ export default {
       //this.keyComponent += 1; // Actualiza TemplateLetter
     },
 
-    approvalDates() {
+    async approvalDates() {
       this.turns = [];
       this.reasons = [];
       this.ticketsApprobals = [];
@@ -810,7 +826,7 @@ export default {
       };
 
       //alert(JSON.stringify(data));
-      this.actSaveApproval(data)
+      await this.actSaveApproval(data)
         .then(() => {
           this.keyComponent += 1;
           this.showModal(

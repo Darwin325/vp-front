@@ -167,7 +167,6 @@ export default {
   },
   computed: {
     ...mapState("modCore", ["user", "onboarding", "loadingOn"]),
-    ...mapState("modCore", ["userData"]),
     ...mapGetters("modLicenseTickets", ["getterTicket"]),
   },
   methods: {

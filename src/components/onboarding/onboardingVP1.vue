@@ -44,7 +44,7 @@
             </b-carousel>
           </div>
         </div>
-        <ComingSoon v-if="userData.core_role.module == 'health_tracker'" class="col-10 mx-auto" />
+        <coming-soon v-if="validModule('health_tracker')" class="col-10 mx-auto" />
         <!-- .col -->
       </div>
       <!-- .row -->
@@ -118,7 +118,7 @@ export default {
       await this.getCount()
     }
 
-    await this.actGetOnboarding(this.user.core_role_id).then(() => {
+    await this.actGetOnboarding().then(() => {
       this.onboardingData = this.onboarding.data;
     })
       .catch((response) => {
@@ -136,7 +136,6 @@ export default {
       "onboarding",
       "loadingOn"
     ]),
-    ...mapState("modCore", ["userData"]),
     ...mapGetters('modLicenseTickets', [
       'getterTicket'
     ])
