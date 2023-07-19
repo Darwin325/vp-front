@@ -552,7 +552,7 @@ export default {
      */
     , allowDownloadWithOneApproval ()
     {
-      const values = [ 'approved' , 'closed' ]
+      const values = [ 'approved' , 'closed', 'rejected' ]
       return this.request.data ? !!(this.request.data.license.license_employees.find(({ days }) => days.find(({ status }) => values.includes(status)))) : false
     }
   },
