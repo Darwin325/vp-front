@@ -41,7 +41,7 @@
         </router-link>
       </div>
       
-      <router-link to="/dashboard" class="menu-button">
+      <router-link v-if="canWithCode('relaciones-laborales', 'business-partner')" to="/dashboard" class="menu-button">
         <span class="icon icon-dashboard"></span>
         <p class="mb-0 d-none d-lg-block">Estadísticas</p>
       </router-link>
