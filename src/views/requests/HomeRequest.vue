@@ -191,6 +191,7 @@
                                 <label>
                                   <p class="p2">
                                     <input id="p-dia"
+                                           :disabled="processing_setting"
                                            class="mycheck"
                                            type="checkbox"
                                            v-model="unDiaPermiso"
@@ -202,6 +203,7 @@
                               </div>
                               <div class="col-4 mb-md-5">
                                 <b-form-datepicker
+                                    :disabled="processing_setting"
                                     :min="minDate"
                                     v-model="fechaIni"
                                     class="mb-2"
@@ -214,6 +216,7 @@
                               </div>
                               <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
                                 <b-form-datepicker
+                                    :disabled="processing_setting"
                                     :min="fechaIni"
                                     v-model="fechaFin"
                                     class="mb-2"
@@ -243,6 +246,7 @@
                               </div>
                               <div class="col-8">
                                 <input type="text"
+                                       :disabled="processing_setting"
                                        v-model="motivoPermiso"
                                        placeholder="Escribe el motivo..."
                                        class="form-control"
@@ -268,6 +272,7 @@
                               </div>
                               <div class="col-4 mb-md-5">
                                 <input type="text"
+                                       :disabled="processing_setting"
                                        v-model="horaIda"
                                        placeholder="00:00am - 00:00am"
                                        class="form-control"
@@ -275,6 +280,7 @@
                               </div>
                               <div class="col-4 mb-md-5">
                                 <input type="text"
+                                       :disabled="processing_setting"
                                        v-model="horaRegreso"
                                        placeholder="00:00pm - 00:00pm"
                                        class="form-control"
@@ -314,10 +320,11 @@
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
                                   <v-select
-                                      class="style-filter"
-                                      label="name"
-                                      :options="cities.data"
-                                      v-model="ciudadDestino" />
+                                    :disabled="processing_setting"
+                                    class="style-filter"
+                                    label="name"
+                                    :options="cities.data"
+                                    v-model="ciudadDestino" />
                                 </div>
                                 <template v-if="ticket">
                                   <div class="col-4 mb-md-0 mt-3">
@@ -325,10 +332,11 @@
                                   </div>
                                   <div class="col-8 mb-md-0 mt-3">
                                     <v-select
-                                        class="style-filter"
-                                        label="name"
-                                        :options="cities.data"
-                                        v-model="ciudadActividad" />
+                                      :disabled="processing_setting"
+                                      class="style-filter"
+                                      label="name"
+                                      :options="cities.data"
+                                      v-model="ciudadActividad" />
                                   </div>
                                 </template>
                               </div>
@@ -338,6 +346,7 @@
                                 </div>
                                 <div class="col-8 mb-md-0">
                                   <v-select
+                                      :disabled="processing_setting"
                                       class="style-filter"
                                       label="name"
                                       :options="countries.data"
@@ -347,7 +356,9 @@
                                   <p class="p1">¿Cual es tu ciudad destino?</p>
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
-                                  <input type="text"
+                                  <input  
+                                         :disabled="processing_setting"
+                                         type="text"
                                          v-model="ciudadDestinointer"
                                          placeholder="Escribe la ciudad..."
                                          class="form-control"
@@ -358,6 +369,7 @@
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
                                   <v-select
+                                      :disabled="processing_setting" 
                                       class="style-filter"
                                       label="name"
                                       :options="cities.data"
@@ -521,7 +533,7 @@
                         </div>
                         <div class="col-6 pt-5" align="center">
                           <button type="submit"
-                                  :disabled="!validateGeneralData"
+                                  :disabled="!validaionSendRequest"
                                   class="btn btn-block btn-darkblue-1"
                                   v-if="error_solicited_sindical === false">
                             <img class="logoImg" src="@/assets/images/icons/sendM.svg">
@@ -544,7 +556,6 @@
                           </ul>
                           </p>
                         </div>
-
 
                         <div class="col-12 pt-5" align="center">
                           <small v-show="error.flag" class="alert-danger">
@@ -790,6 +801,9 @@ export default {
       "societies",
       "allSites"
     ])
+    , validaionSendRequest () {
+      return !!(this.validateGeneralData && this.approverSel.length == this.colaboradores.length)
+    }
     ,showRequestLimit()
     {
         return !this.processing_limit_request && this.getLimitValidation.available === false && this.canWithCode('solicitante-sindical') && this.ticket
@@ -913,7 +927,10 @@ export default {
      **/
     , validateGeneralData ()
     {
-      return !!(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.horaIda && this.horaRegreso)
+      const valid_initial = !!(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.horaIda && this.horaRegreso && this.ciudadDestino)
+      const valid_national = !!(valid_initial && this.ciudadActividad3 && this.ciudadActividad2)
+      const valid_international = !!(valid_national && this.country.name)
+      return this.ticket ? (this.type === NATIONAL ? (valid_national) : (valid_international) ) : valid_initial
     }
     , ...mapGetters('modSettings', [
       'getterSetting'
@@ -971,7 +988,8 @@ export default {
       this.processing_setting = false
     },
     async type () {
-      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
+      this.processing_setting = true
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type }).finally(() => this.processing_setting = false)
       this.valid_tickets()
     },
   },
@@ -1313,15 +1331,6 @@ export default {
       });
 
     },
-
-    // setApprovers(i){
-    //   console.log(this.approversSelect)
-    //   this.workers.approvers.forEach(x => {
-    //     if(x.name === this.approversSelect[i].name){
-    //       this.approverSel[i] = x.id
-    //     }
-    //   })
-    // },
 
     validateSel(){
       this.colaboradores.forEach((worker,i) => {
