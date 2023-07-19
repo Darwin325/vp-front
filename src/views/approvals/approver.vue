@@ -29,7 +29,7 @@
                       class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"
                   >
                     <div role="tablist">
-                      <small v-show="tickets && licenseIsEdit">
+                      <small v-show="tickets && licenseIsEdit && ticketsCanBeApproved">
                         <b-alert show variant="info">
                           Esta solicitud tiene tiquetes aereos por aprobar, por
                           favor aprobar/rechazar.
@@ -110,7 +110,7 @@
                                     <td>
                                       <b>{{ worker.core_employee.name }}</b
                                       ><br />
-                                      <label v-if="tickets == 1">
+                                      <label v-if="tickets && ticketsCanBeApproved">
                                         <input
                                             class="mycheck"
                                             type="checkbox"
@@ -534,6 +534,7 @@ export default {
         }
       ]
       , processing: true
+      ,
     };
   },
   beforeMount() {
@@ -636,6 +637,9 @@ export default {
       let startDate = new Date(this.request.data.license.startDate);
       var timeDiff = Math.abs(startDate.getTime() - createAt.getTime());
       return Math.ceil(timeDiff / (1000 * 3600 * 24));
+    }
+    , ticketsCanBeApproved () {
+      return (this.request.data) ? !!(this.request.data.license.license_employees.find(( { ticket, approver_id } ) => ticket.status === 'pending' && approver_id === this.user.id)) : false
     }
     , licenseIsEdit () {
       const states = {
@@ -748,7 +752,6 @@ export default {
       // Controla que se hayan ingresado todas las razones de rechazo
       let validation = 0;
       this.approvals.forEach(worker => {
-        //alert(worker.status);
         if (worker.status == "rejected") {
           //alert(this.reason[worker.sharp_id]);
           if (
@@ -778,18 +781,23 @@ export default {
           reason: this.reason[motivo]
         });
 
-        if (this.tiquetes[motivo] == true) {
-          this.ticketsApprobals.push({
-            sharp_id: motivo,
-            status: "approved"
-          });
-        } else {
-          this.ticketsApprobals.push({
-            sharp_id: motivo,
-            status: "rejected"
-          });
+        if (
+            this.ticketsCanBeApproved
+        ) {
+          if (this.tiquetes[motivo] == true) {
+            this.ticketsApprobals.push({
+              sharp_id: motivo,
+              status: "approved"
+            });
+          } else {
+            this.ticketsApprobals.push({
+              sharp_id: motivo,
+              status: "rejected"
+            });
+          }
         }
       }
+
       /*this.employees.forEach(worker => {
         if(this.reason[worker.sharp_id]){
           this.reasons.push({
@@ -825,7 +833,6 @@ export default {
         ticketsApprobals: this.ticketsApprobals
       };
 
-      //alert(JSON.stringify(data));
       await this.actSaveApproval(data)
         .then(() => {
           this.keyComponent += 1;
