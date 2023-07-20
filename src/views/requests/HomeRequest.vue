@@ -767,7 +767,8 @@ export default {
       }
       else{
         this.flagPath = 1;
-        this.$refs['my-modal-availability'].show();
+        this.$router.push({ name: 'errorPage', params:  { code: 401 } })
+        // this.$refs['my-modal-availability'].show();
       }
     });
 

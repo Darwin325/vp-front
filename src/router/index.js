@@ -734,7 +734,16 @@ const routes = [
     name: 'Legal_help',
     component: HelpLegal
   }
-  ,{
+  , {
+      path: '/error-:code'
+        , name: 'errorPage'
+        , component: () => import('@/views/modules/common/errors/index.vue')
+        ,meta: {
+            middleware: [auth]
+            , roles: ['*']
+        }
+  }
+  , {
       path: '*'
       ,redirect : {
           name: 'HomeLogin'
