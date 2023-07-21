@@ -9,7 +9,7 @@ export default {
     loadingOn: "",
     profile: "",
     errorMsj: "",
-    userData: "",
+    userData: JSON.parse(localStorage.getItem("userData") || "{}"),
     businessPartner: "",
     moduleSelect: ""
   },

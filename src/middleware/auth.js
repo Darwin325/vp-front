@@ -3,7 +3,7 @@ export default function auth({ to, next, router}) {
     sino tiene session manda al login
    */
 
-    if ( !localStorage.getItem('user') ) return router.push({ name: 'HomeLogin' })
+    if (!localStorage.getItem('user')) return router.push({ name: 'HomeLogin' })
 
     /*
     valida los roles

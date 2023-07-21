@@ -13,12 +13,12 @@ export default defineComponent ({
          characters () {
             return 'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890-=+<>,./?[{()}]!@#$%^&*~'.split('')
         }
-        ,statusCodes () {
+        , statusCodes () {
              return {
-                 400: 'Solicitud incorrecta'
-                 , 401: 'No autorizado'
-                 , 403: 'Prohibido'
-                 , 404: 'No encontrado'
+                 400: 'Bad Request'
+                 , 401: 'Unauthorized'
+                 , 403: 'Forbidden'
+                 , 404: 'Not Found'
              }
         }
     }
@@ -35,7 +35,8 @@ export default defineComponent ({
             return str.substr(0, index) + chr + str.substr(index + 1)
         }
         , goHome () {
-            this.$router.push({ name: 'HomeOnboarding' })
+            if (this.canWithCode('business-partner')) return this.$router.push({ name: 'SelectModule' })
+            return this.$router.push({ name: 'HomeOnboarding' })
         }
         , loadScramble () {
             const message = this.statusCodes[this.code] || 'Lo siento no funciona'

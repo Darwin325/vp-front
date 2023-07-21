@@ -69,7 +69,7 @@ module.exports = {
          * Obtener la ubicacion actual del usuario loqueado
          **/
         currentUserLocation() {
-            const { site } = this.getUserData
+            const { site } = this.userData
             return site ? site.name + ' - ' + site.city.name||null : null
         },
         /**
@@ -81,46 +81,33 @@ module.exports = {
         /***
          * Obtener el usuaruario logueqado
          **/
-        ...mapState('modCore',
-            ['user']
+        ...mapState('modCore', [
+            'user'
+            , 'userData'
+            ]
         )
         /*
-        obtener el usuario por modulo
+            validad n cantidad de modulos que sean pasados
          */
-        , getUserData () {
-            return JSON.parse(localStorage.getItem('userData')||{})
+        , validModule () {
+            return (...modules) => {
+                return this.userData ? modules.includes(this.userData.core_role.module) : false
+            }
+        }
+        /*
+           obtener atributo del usuario en session
+         */
+        , getAttributeUserData () {
+            return (key) => {
+                return this.userData ? this.userData[key] : false
+            }
         }
     },
     methods: {
         /*
-            obtener atributo del usuario en session
-         */
-        getAttributeUserData (key) {
-            if (
-                this.getUserData
-            )
-            {
-                if (key in this.getUserData) return this.getUserData[key]
-            }
-            return null
-        }
-        /*
-        validar el modulo
-         */
-        , validModule (...modules) {
-            if (
-                this.getUserData
-            ) {
-                const { core_role } = this.getUserData
-                if (core_role) return modules.includes(core_role.module)
-            }
-
-            return false
-        }
-        /*
             coloca la primera letra en mayuscula
          */
-        , capitalizeFirstLetter(str) {
+        capitalizeFirstLetter(str) {
              const value = str.toLowerCase()
              return value.charAt(0).toUpperCase().concat(value.slice(1))
         }
@@ -152,9 +139,7 @@ module.exports = {
                 11: 'Noviembre',
                 12: 'Diciembre'
             }
-            if (values[key]) {
-                return values[key]
-            }
+            if (values[key]) return values[key]
             return '¡Lo sentemos!, mala información'
         },
         /***
@@ -174,8 +159,7 @@ module.exports = {
          * VALIDAR EL ROL CON EL NOMBRE QUE SE INGRESA
          **/
         is_role(code = '') {
-            const { core_role_code } = this.user
-            return code === core_role_code
+            return (this.user.core_role_code) ? code === this.user.core_role_code : false
         },
         /***
          * obtener la diferencia de fecha
@@ -249,8 +233,7 @@ module.exports = {
          * Valida si exite en la lista de roles que recibe
          ***/
         roleCan(...roles) {
-            const { core_role_id } = this.user
-            return roles.includes(core_role_id)
+            return (this.user.core_role_id) ? roles.includes(this.user.core_role_id) : false
         },
         /**
          * Cortar string 

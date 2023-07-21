@@ -44,7 +44,7 @@
             </b-carousel>
           </div>
         </div>
-        <coming-soon v-if="validModule('health_tracker')" class="col-10 mx-auto" />
+        <coming-soon v-if="validModule('health-tracker')" class="col-10 mx-auto" />
         <!-- .col -->
       </div>
       <!-- .row -->

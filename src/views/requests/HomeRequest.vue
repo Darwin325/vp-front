@@ -191,7 +191,7 @@
                                 <label>
                                   <p class="p2">
                                     <input id="p-dia"
-                                           :disabled="processing_setting"
+                                           :disabled="!isEdit"
                                            class="mycheck"
                                            type="checkbox"
                                            v-model="unDiaPermiso"
@@ -203,7 +203,7 @@
                               </div>
                               <div class="col-4 mb-md-5">
                                 <b-form-datepicker
-                                    :disabled="processing_setting"
+                                    :disabled="!isEdit"
                                     :min="minDate"
                                     v-model="fechaIni"
                                     class="mb-2"
@@ -216,7 +216,7 @@
                               </div>
                               <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
                                 <b-form-datepicker
-                                    :disabled="processing_setting"
+                                    :disabled="!isEdit"
                                     :min="fechaIni"
                                     v-model="fechaFin"
                                     class="mb-2"
@@ -246,7 +246,7 @@
                               </div>
                               <div class="col-8">
                                 <input type="text"
-                                       :disabled="processing_setting"
+                                       :disabled="!isEdit"
                                        v-model="motivoPermiso"
                                        placeholder="Escribe el motivo..."
                                        class="form-control"
@@ -272,7 +272,7 @@
                               </div>
                               <div class="col-4 mb-md-5">
                                 <input type="text"
-                                       :disabled="processing_setting"
+                                       :disabled="!isEdit"
                                        v-model="horaIda"
                                        placeholder="00:00am - 00:00am"
                                        class="form-control"
@@ -280,7 +280,7 @@
                               </div>
                               <div class="col-4 mb-md-5">
                                 <input type="text"
-                                       :disabled="processing_setting"
+                                       :disabled="!isEdit"
                                        v-model="horaRegreso"
                                        placeholder="00:00pm - 00:00pm"
                                        class="form-control"
@@ -320,7 +320,7 @@
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
                                   <v-select
-                                    :disabled="processing_setting"
+                                    :disabled="!isEdit"
                                     class="style-filter"
                                     label="name"
                                     :options="cities.data"
@@ -332,7 +332,7 @@
                                   </div>
                                   <div class="col-8 mb-md-0 mt-3">
                                     <v-select
-                                      :disabled="processing_setting"
+                                      :disabled="!isEdit"
                                       class="style-filter"
                                       label="name"
                                       :options="cities.data"
@@ -346,7 +346,7 @@
                                 </div>
                                 <div class="col-8 mb-md-0">
                                   <v-select
-                                      :disabled="processing_setting"
+                                      :disabled="!isEdit"
                                       class="style-filter"
                                       label="name"
                                       :options="countries.data"
@@ -357,7 +357,7 @@
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
                                   <input  
-                                         :disabled="processing_setting"
+                                         :disabled="!isEdit"
                                          type="text"
                                          v-model="ciudadDestinointer"
                                          placeholder="Escribe la ciudad..."
@@ -369,7 +369,7 @@
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
                                   <v-select
-                                      :disabled="processing_setting" 
+                                      :disabled="!isEdit"
                                       class="style-filter"
                                       label="name"
                                       :options="cities.data"
@@ -802,6 +802,9 @@ export default {
       "societies",
       "allSites"
     ])
+    , isEdit () {
+      return !!(this.formatBusinessDate && !this.processing_setting)
+    }
     , validaionSendRequest () {
       return !!(this.validateGeneralData && this.approverSel.length == this.colaboradores.length)
     }

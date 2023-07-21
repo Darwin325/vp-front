@@ -177,8 +177,7 @@ export default {
     ],
     errosx: [],
     processingLaborUnions: true,
-    processing: true,
-    userData: {name : "Name user", document_number:  "CCuser"}
+    processing: true
     ,societyIsVisible: false
     ,processingSocieties: true
     ,selectedSociety: null
