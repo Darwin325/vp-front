@@ -22,32 +22,37 @@
             </div>
             <!-- end -->
 
-            <vueper-slides autoplay :pause-on-hover="pauseOnHover" :slide-content-outside="contentPosition"
-              class="no-shadow" :visible-slides="1.5" :gap="1" :slide-ratio="1 / 4" :dragging-distance="170">
-              <vueper-slide v-for="(data, index) in onboardingData" :key="data.id"
-                :style="'background-color: ' + ['#FF5252', '#42B983'][i % 2]">
-                <template #content>
-                  <img :src="serverPath + '/' + data.image" alt="user print" class="mb-0 mb-md-0 img_carousel" />
-                  <div class="row">
-                    <div class="col-xs-12 col-lg-12 col-xl-12 text-center"></div>
-                    <div class="mt-0 text-left" style="
+            <vueper-slides autoplay
+                           :pause-on-hover="false"
+                           :slide-content-outside="false"
+                           class="no-shadow"
+                           :visible-slides="1.5"
+                           :gap="1"
+                           :slide-ratio="1 / 4"
+                           :dragging-distance="170">
+                  <vueper-slide v-for="(data, index) in onboardingData" :key="data.id"
+                                :style="'background-color: ' + ['#ffffff', '#ffffff'][index % 2]">
+                    <template #content>
+                      <img :src="serverPath + '/' + data.image" alt="user print" class="mb-0 mb-md-0 img_carousel" />
+                      <div class="row">
+                        <div class="col-xs-12 col-lg-12 col-xl-12 text-center"></div>
+                        <div class="mt-0 text-left" style="
                                 width: 428px;
                                 heigh: 84px;
                                 position: absolute;
                                 top: 20px;
                                 left: 60px;
                               ">
-                      <h3 style="color: #F96419; margin-top: 20px">
-                        {{ data.title }}
-                      </h3>
-                      <p class="body_regular" style="color: #37474F">
-                        {{ data.text }}
-                      </p>
-                      <!-- <div v-if="
-                        index + 1 == onboardingData.length &&
-                        user.core_role_id != 6
-                      " class="mt-3 mt-md-5 mb-3" align="left">
-                        <router-link to="/solicitudes" class="button-primary" style="
+                          <h3 style="color: #F96419; margin-top: 20px">
+                            {{ data.title }}
+                          </h3>
+                          <p class="body_regular" style="color: #37474F">
+                            {{ data.text }}
+                          </p>
+                          <div v-if="index + 1 === onboardingData.length && user.core_role_id === 6"
+                               class="mt-3 mt-md-5 mb-3"
+                               align="left">
+                            <router-link to="/settle" class="button-primary" style="
                                     position: static;
                                     width: 89px;
                                     height: 32px;
@@ -55,12 +60,10 @@
                                     top: 140px;
                                     padding:4px 10px;
                                   "><span class="cta-small" style="width: 100%">Empezar</span></router-link>
-                      </div> -->
-                      <div v-if="
-                        index + 1 == onboardingData.length &&
-                        user.core_role_id == 6
-                      " class="mt-3 mt-md-5 mb-3" align="left">
-                        <router-link to="/settle" class="button-primary" style="
+                          </div>
+                          <div v-else-if="data.link != null && onboardingData.length > 0" class="mt-3 mt-md-5 mb-3"
+                               align="left" style="bottom: 40px;position:fixed">
+                            <router-link :to="{ path: data.link }" class="button-primary" style="
                                     position: static;
                                     width: 89px;
                                     height: 32px;
@@ -68,26 +71,16 @@
                                     top: 140px;
                                     padding:4px 10px;
                                   "><span class="cta-small" style="width: 100%">Empezar</span></router-link>
+                          </div>
+                        </div>
                       </div>
-                      <div v-else-if="data.link != null && onboardingData.length > 0" class="mt-3 mt-md-5 mb-3"
-                        align="left" style="bottom: 40px;position:fixed">
-                        <router-link :to="{ path: data.link }" class="button-primary" style="
-                                    position: static;
-                                    width: 89px;
-                                    height: 32px;
-                                    left: 0px;
-                                    top: 140px;
-                                    padding:4px 10px;
-                                  "><span class="cta-small" style="width: 100%">Empezar</span></router-link>
-                      </div>
-                    </div>
-                  </div>
-                </template>
-              </vueper-slide>
+                    </template>
+                  </vueper-slide>
             </vueper-slides>
+
           </div>
         </div>
-        <!-- <ComingSoon v-if="userData.core_role.module == 'health_tracker'" class="col-10 mx-auto" /> -->
+         <ComingSoon v-if="validModule('health-tracker')" class="col-10 mx-auto" />
         <!-- .col -->
       </div>
       <!-- .row -->
@@ -151,7 +144,11 @@ export default {
     this.actUser();
   },
   async beforeMount() {
-    await this.getCount();
+    if (
+        this.canWithCode('aprobador')
+    ) {
+      await this.getCount()
+    }
     await this.actGetOnboarding()
       .then(() => {
         this.onboardingData = this.onboarding.data;
@@ -162,8 +159,8 @@ export default {
         this.error.message =
           "No se pudo conectar al servicio: error: " + response;
       });
-    this.actUserLocalStorage();
-    this.modalNPS();
+    await this.actUserLocalStorage();
+    await this.modalNPS();
   },
   computed: {
     ...mapState("modCore", ["user", "onboarding", "loadingOn"]),

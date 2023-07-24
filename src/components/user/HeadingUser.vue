@@ -104,7 +104,7 @@
           </div>
 
           <div class="cont-txt" style="    align-items: center; display: flex;">
-            <object :data="serverPath + '/' + getUserData.image" style="border: 1px solid #3FFFFF;
+            <object :data="serverPath + '/' + getAttributeUserData('image')" style="border: 1px solid #3FFFFF;
     border-radius: 16px; width:32px;height:32px; vertical-align: middle;margin-left:5px;" type="image/jpeg" @error="imageLoadError"
               onerror="this.style.border='0';">
               <span class="cont-txt-img">
@@ -223,7 +223,7 @@ export default {
     ...mapState("modCore", ["user", "profile", "loadingOn"]),
     capitalize: function () {
       return this.user.created_at.substring(0, 10);
-    },
+    }
   },
   methods: {
     ...mapMutations("modCore", ["setUser"]),

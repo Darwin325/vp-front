@@ -13,11 +13,11 @@ const callback = {
 };
 
 Axios.interceptors.response.use(resp => {
-  let v = resp.headers["vers"] || "default";
+  /*let v = resp.headers["vers"] || "default";
   if (v !== localStorage.getItem("vers") && resp.config.method == "get") {
     localStorage.setItem("vers", v);
-    window.location.reload(); // For new version, simply reload on any get
-  }
+    return window.location.reload(); // For new version, simply reload on any get
+  }*/
   /*
    only version 1 | errors
    */
@@ -46,14 +46,17 @@ Axios.interceptors.response.use(resp => {
       response
   ) {
     const { status } = response
+
     const list = {
       403: 'Lo sentimos no puedes realizar esta acción'
-      ,401: 'Lo sentimos tu sesión finalizo'
+      , 401: 'Lo sentimos tu sesión finalizo'
     }
+
     if (
         status in list
     ) {
-      alert(list[status])
+      window.location.replace('/error-'.concat(status))
+
       if (
           status === 401
       ) {
