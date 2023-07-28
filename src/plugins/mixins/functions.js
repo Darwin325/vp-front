@@ -91,7 +91,7 @@ module.exports = {
          */
         , validModule () {
             return (...modules) => {
-                return this.userData ? modules.includes(this.userData.core_role.module) : false
+                return this.userData ? modules.includes(this.userData.core_role ? this.userData.core_role.module :  null) : false
             }
         }
         /*
