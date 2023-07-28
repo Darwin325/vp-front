@@ -1,0 +1,54 @@
+#table-diagnostic-log {
+  .table-views {
+    border-radius: 8px;
+    padding: 0;
+    box-shadow: 1px 6px 9px 0 rgba(0, 0, 0, 0.28);
+    -webkit-box-shadow: 1px 6px 9px 0 rgba(0, 0, 0, 0.28);
+    table {
+      //border-collapse: separate !important;
+      //border-spacing: 10px 0;
+      //font-size: 20px;
+      //padding: 100px;
+      //border-radius: 8px;
+      //border-bottom: 80px black;
+      //box-shadow: 0 6px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    th, td {
+      font-family: "Ubuntu", sans-serif;
+      font-size: 16px;
+      line-height: 28px;
+      //border-radius: 7px;
+      text-align: left;
+      //padding: 10px;
+    }
+
+    thead {
+      th {
+        width: 400px;
+        font-size: 16px;
+        color: black;
+        line-height: 28px;
+        background-color: rgba(238, 242, 250, 1);
+      }
+    }
+    tbody {
+      tr {
+        td {
+
+          border: 3px solid rgba(0, 0, 0, 0.25);
+          //background-color: red;
+          //border-radius: 10px;
+          //font-size: 16px;
+          color: rgba(69, 90, 100, 1);
+        }
+      }
+    }
+    .deleteWorker {
+      cursor: pointer;
+    }
+    .deleteWorker:hover {
+      box-shadow: rgba(0, 0, 0, 0.185) 1px 1px 3px;
+    }
+  }
+}

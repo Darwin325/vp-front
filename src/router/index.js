@@ -194,11 +194,20 @@ import editAbsenteeism from '../views/OhAnalyst/editAbsenteeism.vue'
    import IndicatorsLegal from '../views/Legal/Indicators'
    import HelpLegal from '../views/Legal/Process/help'
 
+
+/*
+    Modules
+ */
+    /*
+        health tracker
+     */
+    import healthTrackerSVEDiagnosticsRegister from '../router/modules/health-tracker/v2/sve/diagnostics-register/diagnostics-register-routes'
 /*
    middleware
  */
 import auth from '@/middleware/auth'
 import guest from '@/middleware/guest'
+
 
 Vue.use(VueRouter)
 
@@ -733,13 +742,27 @@ const routes = [
     path: '/sve',
     name: 'sve',
     component: sve
+    , meta: {
+        middleware: [auth]
+        ,roles: [
+            'oh-specialist'
+            , 'oh-analyst'
+         ]
+    }
   },
    {
     path: '/sve/:ges',
     name: 'sveges',
-    component: sve,
-  },
-  {
+    component: sve
+   , meta: {
+       middleware: [auth]
+       ,roles: [
+           'oh-specialist'
+           , 'oh-analyst'
+       ]
+   }
+  }
+  , {
     path: '/sveManagement',
     name: 'sveManagement',
     component: sveManagement,
@@ -814,10 +837,12 @@ const routes = [
 
 ]
 
+const allRoutes = routes.concat(healthTrackerSVEDiagnosticsRegister)
+
 const router = new VueRouter({
   mode: 'history',
   base: process.env.BASE_URL,
-  routes
+  routes: allRoutes
 })
 router.beforeEach((to, from, next) => {
     if (

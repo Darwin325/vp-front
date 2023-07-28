@@ -12,20 +12,18 @@
                 <header-v2 :title="'Sistema de vigilancia epidemiológico'" />    
                 <div class="col-12 mx-auto mt-0">    
                     <div class="col-12  mx-auto  mt-4">    
-                        <div class="baseline_box" id="baseline_box1">    
-                            <b-form-select class="ml-1 mt-4 mb-1 SelectCategoria" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>    
-                            <label class="label-helper" for="SelectCategoria">Categoria</label>    
-                        </div>    
-                        <Tables v-if="selectSve == 'GES' || selectSve == 'potencialRisk'" ref="tables" :risk="(selectSve == 'potencialRisk'?true:false)" />    
-                        <Diagnostics v-if="selectSve == 'diagnosticsRegister'" />    
+                        <div class="baseline_box" id="baseline_box1">
+                            <b-form-select class="ml-1 mt-4 mb-1 select-category"
+                                           v-model="selected"
+                                           :options="items"/>
+                            <label class="label-helper"
+                                   for="select-category">
+                              Categoria
+                            </label>
+                        </div>
+                        <component :is="selectedComponent"
+                                   v-bind="currentProperties"/>
                     </div>
-    
-                  <!-- <div class="col-12 mx-auto my-5">    
-                  <b-form-select class="col-md-4 col-sm-12 mt-4 input-vp2" v-model="selectSve" :options="optionsSve" @change="changeSVE"></b-form-select>    
-                  <Tables v-if="selectSve == 'GES' || selectSve == 'potencialRisk'" ref="tables" :risk="(selectSve == 'potencialRisk'?true:false)"/>    
-                  <Diagnostics v-if="selectSve == 'diagnosticsRegister'" />    
-                  </div> -->
-    
                 </div>    
             </div>    
         </div>   
@@ -37,54 +35,62 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import Tables from "./tableSve&Risk.vue"
 import Diagnostics from "./formDiagnostics.vue"
 import { mapState } from 'vuex'
+
 export default {
-    components: {
-        MainBarMenuV2,
-        HeadingUser,
-        Tables,
-        Diagnostics,
-        HeaderV2: () =>
-            import ('../../components/common/header/HeaderV2.vue')
-    },
-    data() {
-        return {
-            selectSve: null,
-            optionsSve: [
-                { value: null, text: 'Seleccione la tarea' },
-                // {value:'diagnosticsRegister',text:'Registro de diagósticos'}, Se comenta hasta que se desarrole
-                { value: 'GES', text: 'GES' },
-                // {value:'potencialRisk',text:'Riesgo Potencial'}Se comenta hasta que se desarrole
-            ],
-            //opciones temporal hasta que se desarrollen los demás módulos en SVE
-            items: [
-                { value: "SGE", text: "SGE" },
-            ],
-        }
-    },
-    beforeMount() {
-        this.selectSve = this.$route.params.ges;
-        if (this.newDiagnosticFromOtherComponent) {
-            this.selectSve = 'diagnosticsRegister'
-        }
-    },
-    computed: {
+  components: {
+    MainBarMenuV2
+    , HeadingUser
+    , Tables
+    , Diagnostics
+    , HeaderV2: () => import ('../../components/common/header/HeaderV2.vue')
+  }
+  , data: () => ({
+        selected: null
+    })
+  , computed: {
         ...mapState("modDiagnostics", [
             "newDiagnosticFromOtherComponent"
-        ]),
-    },
-    methods: {
-        changeSVE() {
-            if (this.selectSve == 'diagnosticsRegister') {
-                return
-            } else {
-                // let data = {
-                // type: 'operative',
-                //};
-                // console.log('salado1');
-                //  this.$refs.tables.loadRows(data)
+        ])
+      , items () {
+          return [
+            {
+              value: null
+              , text: 'Seleccione la tarea'
+              , disabled: true
             }
-        },
-
+            , {
+              value: 'GES'
+              , text: 'GES'
+            }
+            // , {
+            //   value: 'potencial-risk'
+            //   , text: 'Riesgo Potencial'
+            // }
+            , {
+              value: 'diagnostics-register'
+              , text: 'Registro de diagósticos'
+            }
+          ]
+      }
+      , selectedComponent () {
+          const values = {
+            'GES': Tables
+            // , 'potencial-risk': Tables
+            , 'diagnostics-register': Diagnostics
+          }
+          return (this.selected in values) ? values[this.selected] : null
+      }
+      , currentProperties () {
+          const values = {
+            'GES': {
+              risk: false
+            }
+            // , 'potencial-risk': {
+            //   risk: true
+            // }
+          }
+          return (this.selected in values) ? values[this.selected] : null
+      }
     }
 }
 </script>
@@ -109,7 +115,7 @@ export default {
         }
     }
     .layout-content {
-        .SelectCategoria {
+        .select-category {
             border: none !important;
             position: static;
             width: 98% !important;
@@ -139,12 +145,12 @@ export default {
                 box-shadow: none !important;
             }
         }
-        .SelectCategoria:valid+.label-helper {
+        .select-category:valid+.label-helper {
             color: #78909C;
             opacity: 1;
         }
-        .SelectCategoria:focus+.label-helper,
-        .SelectCategoria:active+.label-helper {
+        .select-category:focus+.label-helper,
+        .select-category:active+.label-helper {
             color: #5D5FEF;
             opacity: 1;
         }

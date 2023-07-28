@@ -19,7 +19,6 @@
               </template>
               <template v-else>
                 <div class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">
-
                   <form
                       @submit="SendRequest"
                       onsubmit="return false"
@@ -931,10 +930,10 @@ export default {
      **/
     , validateGeneralData ()
     {
-      const valid_initial = !!(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.horaIda && this.horaRegreso && this.ciudadDestino)
-      const valid_national = !!(valid_initial && this.ciudadActividad3 && this.ciudadActividad2)
-      const valid_international = !!(valid_national && this.country.name)
-      return this.ticket ? (this.type === NATIONAL ? (valid_national) : (valid_international) ) : valid_initial
+      const valid_initial = !!(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.horaIda && this.horaRegreso)
+      const valid_national = !!(valid_initial && this.ciudadDestino && this.ciudadActividad3 && this.ciudadActividad2)
+      const valid_international = !!(valid_initial && this.country.name && this.ciudadDestinointer && this.ciudadActividad)
+      return this.ticket ? (this.type === NATIONAL ? (valid_national) : (valid_international) ) : (valid_initial && this.ciudadDestino)
     }
     , ...mapGetters('modSettings', [
       'getterSetting'
