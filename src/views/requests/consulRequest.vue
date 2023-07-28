@@ -453,7 +453,6 @@ export default {
       statusTkts: false,
       img1: 'circle-clock.svg',
       img2: 'circle-clock.svg',
-      colaboradores: [],
       comments: [],
       comentario: "",
       ticket: false,
@@ -473,8 +472,8 @@ export default {
           end: null 
         }
       ],
-      listApproveTkt: [],
-      listFilesTkt: [],
+      // listApproveTkt: [],
+      // listFilesTkt: [],
       campos: [ 
         { key: 'Colaboradores', class: 'text-left'  },
         { key: 'Origen', class: 'text-center'       },
@@ -498,23 +497,36 @@ export default {
     }); */
     this.processing = true
     await this.actGetRequest(this.$route.params.id).then(() =>{
-      this.loadRows();
+      // this.loadRows();
        this.horaIda = this.request.data.license.license_employees[0].ticket.departureTime;
        this.horaRegreso = this.request.data.license.license_employees[0].ticket.returnTime;
-       this.colaboradores= this.request.data.license.license_employees;
        this.comments= this.request.data.license.lic_comments;
        this.statusTkts = this.request.data.license.tickets;
        this.fechaIni = this.request.data.license.startDate;
-       this.loadInfoDates();
+       // this.loadInfoDates();
     }).catch((response) => {
       this.error.flag = true;
       this.error.class = "is-invalid";
       this.error.message = "No se pudo conectar al servicio: "+response;
     }).finally(() => this.processing = false)
-  },
-  computed: {
+  }
+  ,  computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request","loading","settings"])
+    , listFilesTkt () {
+      return this.colaboradores.map(({ ticket } ) => ticket.image || null)
+    }
+    , listApproveTkt () {
+      const states = {
+        approved: 'Aprobado'
+        , pending: 'Pendiente'
+        , not_applicable: 'No aplica'
+      }
+      return this.colaboradores.map(({ ticket } ) => (ticket.status in states) ? states[ticket.status] : 'Rechazado')
+    }
+    , colaboradores () {
+      return this.request.data.license.license_employees ? this.loadInfoDates(this.request.data.license.license_employees) :  []
+    }
     , validaStateLicenseDays () {
       let cont = 0;
       this.request.data.license.license_employees.forEach(worker =>{
@@ -766,53 +778,40 @@ export default {
         }
       }
     },
-    loadRows(){
-      this.filas = [];
-      for(let i=0; i<this.request.data.license.license_employees.length; i++){        
-        this.filas.push({
-          "id": i, 
-          "Colaboradores": this.request.data.license.license_employees[i].core_employee.name,
-          "Origen": this.request.data.license.license_employees[i].ticket.origin_city.name,
-          "Tiquetes": this.request.data.license.license_employees[i].ticket_id,          
-          "estado": this.request.data.license.license_employees[i].ticket.status,
-          "archivo": this.request.data.license.license_employees[i].ticket.image
-        });
-        this.listApproveTkt[i] = (this.request.data.license.license_employees[i].ticket.status == "approved") ? 'Aprobado' : (this.request.data.license.license_employees[i].ticket.status == "pending") ? 'Pendiente' : 'Rechazado';
-        this.listFilesTkt[i] = (this.request.data.license.license_employees[i].ticket.image) ? this.request.data.license.license_employees[i].ticket.image : null;
-      }
-    },
-    loadInfoDates(){
+
+    loadInfoDates(colaboradores){
       let monthsA = [];
       let monthsR = [];
-      for(let i=0; i<this.colaboradores.length; i++){
+      for(let i=0; i<colaboradores.length; i++){
         monthsA = [];
         monthsR = [];
-        this.colaboradores[i]['approvalString'] = "";
-        this.colaboradores[i]['rejectedString'] = "";        
-        for(let j=0; j<this.colaboradores[i].days.length; j++){          
-          if(this.colaboradores[i].days[j].status == 'approved'){            
-            this.colaboradores[i]['approvalString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';            
-            monthsA.push(this.monthNames[parseInt(this.colaboradores[i].days[j].day.substring(5,7))]);
+        colaboradores[i]['approvalString'] = "";
+        colaboradores[i]['rejectedString'] = "";
+        for(let j=0; j<colaboradores[i].days.length; j++){
+          if(colaboradores[i].days[j].status === 'approved'){
+            colaboradores[i]['approvalString'] += colaboradores[i].days[j].day.substring(8,10)+ ', ';
+            monthsA.push(this.monthNames[parseInt(colaboradores[i].days[j].day.substring(5,7))]);
           }
-          if(this.colaboradores[i].days[j].status == 'rejected'){            
-            this.colaboradores[i]['rejectedString'] += this.colaboradores[i].days[j].day.substring(8,10)+ ', ';            
-            monthsR.push(this.monthNames[parseInt(this.colaboradores[i].days[j].day.substring(5,7))]);
+          if(colaboradores[i].days[j].status === 'rejected'){
+            colaboradores[i]['rejectedString'] += colaboradores[i].days[j].day.substring(8,10)+ ', ';
+            monthsR.push(this.monthNames[parseInt(colaboradores[i].days[j].day.substring(5,7))]);
           }
         }
-        // Generamos los meses para imprimir 1 sola vez        
-        if(this.colaboradores[i]['approvalString']){
+        // Generamos los meses para imprimir 1 sola vez
+        if(colaboradores[i]['approvalString']){
           let months1 = this.uniq(monthsA);
           months1.forEach(element => {
-            this.colaboradores[i]['approvalString'] += " "+element;
-          });          
+            colaboradores[i]['approvalString'] += " "+element;
+          });
         }
-        if(this.colaboradores[i]['rejectedString']){
+        if(colaboradores[i]['rejectedString']){
           let months2 = this.uniq(monthsR);
           months2.forEach(element => {
-            this.colaboradores[i]['rejectedString'] += " "+element;
-          });          
+            colaboradores[i]['rejectedString'] += " "+element;
+          });
         }
       }
+      return colaboradores
     },
     uniq(a) {
       var seen = {};

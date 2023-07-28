@@ -24,7 +24,7 @@
                     <span v-if="processing">
                       <b-skeleton />
                     </span>
-                    {{this.bpCity.name}}, <b class="p1">{{fechaSol}}</b><br>
+                    {{ cityName }}, <b class="p1">{{fechaSol}}</b><br>
                     Sres.<br>
                     <span v-if="processing">
                       <b-skeleton />
@@ -192,7 +192,7 @@
                 </div>
                 <p class="p3"><br>
                   <span v-if="processing"> <b-skeleton /> </span>
-                  {{this.bpCity.name}}, {{dateString}} <br>
+                  {{ cityName }}, {{dateString}} <br>
                   Señores <span v-if="processing"> <b-skeleton /> </span> {{this.laborUnion}} <br>
                   Sr. <span v-if="processing"> <b-skeleton /> </span> {{this.petitioner.name}}<br>
                   Asunto: Respuesta a solicitud permiso sindical del {{fechaSol}} <br><br>
@@ -418,7 +418,6 @@ export default {
       },
       solStatus: '',
       laborUnion: "",
-      bpCity: "",      
       bpSociety: [],
       fechaSol: '',
       fechaIni: '',
@@ -455,7 +454,6 @@ export default {
         this.template.data = (this.request.data.license.template) ? this.request.data.license.template : [];
         this.petitioner = this.request.data.license.petitioner;
         this.bpSociety = this.request.data.license.petitioner_society;
-        this.bpCity = this.request.data.license.bp_city;
         this.laborUnion = this.request.data.license.labor_union;
         this.tiquetes = this.request.data.license.tickets;
         this.optionCountry = this.request.data.license.license_employees[0].ticket.type;
@@ -521,7 +519,9 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request"])
-
+    , cityName () {
+      return this.request.data.license.bp_city ? this.request.data.license.bp_city.name : null
+    }
     , isNational () {
       return (this.optionCountry === NATIONAL)
     }
