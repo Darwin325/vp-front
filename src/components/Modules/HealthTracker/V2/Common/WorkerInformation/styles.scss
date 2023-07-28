@@ -1,0 +1,96 @@
+.avatar {
+  height: 70%;
+  align-items: center;
+  text-align: center;
+  padding: 0;
+  font: normal normal 400 16px/28px 'Ubuntu';
+  color: #263238;
+}
+
+.avatar-information {
+  width: 82%;
+  img {
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0);
+
+    /* Inside auto layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+  }
+  h4 {
+    color: #00761A;
+    margin: 0;
+  }
+  a {
+    cursor: auto;
+    color: black;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 28px;
+  }
+}
+
+.charge {
+  background: #F6FFED;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  padding: 4px 6px;
+  width: max-content;
+  margin: 0 auto;
+  gap: 8px;
+}
+
+
+.information-input {
+  position: relative;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #B0BEC5;
+  box-sizing: border-box;
+  border-radius: 8px;
+  label {
+    position: absolute;
+    left: 6px;
+    top: -10px;
+    line-height: 1;
+    font-weight: bold;
+    padding: 4px 6px;
+    background: white;
+
+    font-family: Ubuntu, serif;
+    font-style: normal;
+    font-size: 14px;
+    align-items: center;
+    color: #B0BEC5;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    margin: 0 4px;
+  }
+  input{
+    position: static;
+    width: 99%;
+    height: 28px;
+    left: calc(50% - 412px/2);
+    top: calc(50% - 28px/2);
+    background: #ffffff00 !important;
+    font: normal normal 300 16px/20px "Ubuntu";
+    color: #000000;
+    margin: 8px;
+    border: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    &:focus, &:active {
+      outline: 0;
+      border:0;
+      appearance: none;
+      -moz-appearance: none;
+      -webkit-appearance: none;
+      box-shadow: none;
+    }
+  }
+}

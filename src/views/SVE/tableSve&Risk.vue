@@ -1,6 +1,6 @@
 <template>
     <div id="tablesSve6Risk" class="mt-5 col-xs-12">
-    
+
     
     
     
