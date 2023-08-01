@@ -2,12 +2,12 @@
   <div id="app" class="homelogin">
     <img
       id="imagen_1"
-      class="visible"
+      class="visible blur"
       src="../../assets/images/login/1_login.svg"
     />
     <img
       id="imagen_2"
-      class="novisible"
+      class="novisible blur"
       src="../../assets/images/login/2_login.svg"
     />
     <div class="page-login py-5">
@@ -110,9 +110,9 @@ created () {
 
   .homelogin img {
     position: fixed;
-    top: 0;
-    width: 100%;
-    height: auto;
+    /*top: 0;*/
+    /*width: 100%;*/
+    /*height: auto;*/
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
@@ -121,6 +121,9 @@ created () {
     -webkit-transition: all 1s ease-in-out;
     -o-transition: all 1s ease-in-out;
     transition: all 1s ease-in-out;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100%;
   }
 
   img.novisible {
