@@ -100,30 +100,31 @@ created () {
 @media only screen and (min-width: 767px) {
   .homelogin {
     width: 100%;
-    height: auto;
-    -moz-transition: all 1s ease-in-out;
-    -webkit-transition: all 1s ease-in-out;
-    -o-transition: all 1s ease-in-out;
-    transition: all 1s ease-in-out;
-   
+    min-height:  max-content;
+    -moz-transition: all 3s ease-in-out;
+    -webkit-transition: all 3s ease-in-out;
+    -o-transition: all 3s ease-in-out;
+    transition: all 3s ease-in-out;
   }
 
   .homelogin img {
     position: fixed;
+    /*background-attachment: fixed;*/
     /*top: 0;*/
-    /*width: 100%;*/
-    /*height: auto;*/
+    width: 100%;
+    /*height: 100%;*/
     -webkit-background-size: cover;
     -moz-background-size: cover;
     -o-background-size: cover;
     background-size: cover;
-    -moz-transition: all 1s ease-in-out;
-    -webkit-transition: all 1s ease-in-out;
-    -o-transition: all 1s ease-in-out;
-    transition: all 1s ease-in-out;
-    background-position: center;
+    -moz-transition: all 3s ease-in-out;
+    -webkit-transition: all 3s ease-in-out;
+    -o-transition: all 3s ease-in-out;
+    transition: all 3s ease-in-out;
+    /*background-position: center;*/
     background-repeat: no-repeat;
-    height: 100%;
+    /*height: 100%;*/
+    min-height:  max-content;
   }
 
   img.novisible {
