@@ -214,8 +214,7 @@ persist() {
       else{
         const { new_pass } = this.user
         if (new_pass === 1) return this.$router.push({ name: 'PwdRecovery' })
-        if (this.canWithCode('business-partner')) return this.$router.push({ name: 'SelectModule' })
-        return this.$router.push({ name: 'HomeOnboarding' })
+        return window.location.reload()
       }
     }
   },
