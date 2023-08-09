@@ -1,5 +1,5 @@
 <template>
-  <div id="login" class="homelogin login-one">
+  <div id="login" class="homelogin">
     <div class="page-login py-5">
       <div class="container">
         <div class="row">
@@ -26,7 +26,7 @@ export default {
     LoginValidate,
   }
   , data: () => ({
-    background_image: ''
+    background_image: false
   })
   , created () {
     setInterval(() => {
@@ -35,13 +35,14 @@ export default {
           app
       ) {
         if (
-            this.background_image === 'login-one'
+            this.background_image
         ) {
-          this.background_image = 'login-two'
-          return app.classList.replace('login-one', 'login-two')
+          this.background_image = false
+          return app.classList.add('login-two')
         }
-        this.background_image = 'login-one'
-        return app.classList.replace('login-two', 'login-one')
+
+        this.background_image = true
+        return app.classList.remove('login-two')
       }
     }, 10000)
   }
@@ -50,16 +51,16 @@ export default {
 </script>
 
 <style scoped>
-.login-one {
-  background-image: url('../../assets/images/login/1_login.svg');
-}
-.login-two {
-  background-image: url('../../assets/images/login/2_login.svg');
-}
+
 @media only screen and (min-width: 767px) {
+  .login-two {
+    background-image: url('../../assets/images/login/2_login.svg') !important;
+  }
+
   .homelogin {
     width: 100%;
     min-height:  max-content;
+    background-image: url('../../assets/images/login/1_login.svg');
     background-repeat: no-repeat;
     -webkit-background-size: cover;
     -moz-background-size: cover;
@@ -104,8 +105,6 @@ export default {
     -webkit-transition: none;
     -o-transition: none;
     transition:none;
-
-    
   }
   .homelogin img {
     position: absolute;
