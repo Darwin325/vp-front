@@ -1,6 +1,7 @@
 const { mapState } = require('vuex')
 const { HEALTH_TRACKER } = require('../../common/constants/roles')
 const { PS } = require( '../../common/constants/roles')
+const backend_path = process.env.VUE_APP_URL_API
 
 module.exports = {
     computed: {
@@ -102,10 +103,29 @@ module.exports = {
                 return this.userData ? this.userData[key] : false
             }
         }
+        , backendPath () {
+            return backend_path||'null';
+        }
+        /*
+           retorna las columnas de un array
+         */
+        , arrayColumn () {
+            return (array, column) => {
+                return array.map(item => item[column])
+            }
+        }
+        /*
+         lo conviente en objectos simples
+         */
+        , arrayFlat () {
+            return (array) => {
+                return array.flat()
+            }
+        }
     },
     methods: {
         /*
-            coloca la primera letra en mayuscula
+            coloca la primera letra en mayúscula
          */
         capitalizeFirstLetter(str) {
              const value = str.toLowerCase()

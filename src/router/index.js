@@ -1,11 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 
-/**
- * ExamplesCss
- */
- import ExamplesCss from '../views/ExamplesCss/ExamplesCss.vue'
-
 
 /**
  * Login
@@ -209,6 +204,7 @@ import auth from '@/middleware/auth'
 import guest from '@/middleware/guest'
 
 
+import xx from '../components/Modules/PermisosSindicales/License/Letters/Letter.vue'
 Vue.use(VueRouter)
 
 const routes = [
@@ -216,9 +212,9 @@ const routes = [
    * ExamplesCss
    */
   {
-    path: '/ExamplesCss',
+    path: '/ExamplesCss/:id',
     name: 'ExamplesCss',
-    component: ExamplesCss
+    component: xx
   },
 
   /**

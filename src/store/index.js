@@ -39,6 +39,7 @@ import permisosSindicalesStatisticsLaborsUnions from './Modules/permisos-sindica
 import healthTrackerAbsenteeismV2InformationManagement from './Modules/health-tracker/absenteeism/V2/information-management/index'
 import healthTrackerAbsenteeismV2InformationManagementGraphic from './Modules/health-tracker/absenteeism/V2/information-management/graphics/index'
 import healthTrackerCommonSelectorRisks from './Modules/health-tracker/v2/common/selectors/risks/risks-store'
+import permisosSindicalesV2License from './Modules/permisos-sindicales/v2/licenses/licenses-store'
 
 const { process } = useLegalMutations()
 
@@ -84,5 +85,6 @@ export default new Vuex.Store({
     ,healthTrackerAbsenteeismV2InformationManagement
     ,healthTrackerAbsenteeismV2InformationManagementGraphic
     , healthTrackerCommonSelectorRisks
+    , permisosSindicalesV2License
   },
 });
