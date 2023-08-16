@@ -402,11 +402,8 @@
                   </b-modal-->
                 </div>
               </div>
-              <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-                <TemplateLetter
-                    :key="keyComponent"
-                    :id = "this.$route.params.id"
-                />
+              <div class="col-12 col-md-6 col-lg-6 col-xl-6 pt-3">
+                <letter-template />
               </div>
               <!-- .col -->
             </div>
@@ -420,7 +417,7 @@
 </template>
 
 <script>
-import TemplateLetter from "../approvals/TemplateLetter.vue";
+// import TemplateLetter from "../approvals/TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import {mapActions, mapGetters, mapState} from "vuex";
@@ -430,9 +427,10 @@ export default {
   name: "ConsulRequest",
   components: {
     MainBarMenu,
-    TemplateLetter,
+    // TemplateLetter,
     HeadingUser,
     toasterInformative: () => import("@/components/common/toasters/Informative.vue")
+    , letterTemplate: () => import('@/components/Modules/PermisosSindicales/License/Letters/Letter.vue')
   },
   data() {
     return {   

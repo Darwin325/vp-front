@@ -10,6 +10,7 @@
 
 .header-right {
   text-align: right;
+  word-wrap: break-word;
 }
 
 .header-img-right {
@@ -33,4 +34,13 @@
 
 .bold {
   font-weight: bold !important;
+}
+
+.ul-disc {
+  list-style: disc;
+}
+
+.signature-business-partner {
+  width: 150px;
+  height: fit-content !important;
 }
