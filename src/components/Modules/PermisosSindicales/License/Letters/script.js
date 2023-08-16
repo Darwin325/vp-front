@@ -1,10 +1,17 @@
 import { defineComponent } from 'vue'
+import { mapActions, mapGetters } from 'vuex'
+import approval from '../Letters/Approval/Approval.vue'
+import license from '../Letters/License/License.vue'
+
 export default defineComponent ({
     name: 'letter'
     , components: {
-        // approval: () => import('../Letters/Approval/Approval.vue')
-         license: () => import('../Letters/License/License.vue')
+        approval
+        , license
     }
+    , data: () => ({
+         can_be_downloaded_approval: false
+    })
     , computed: {
         downloadLicense () {
             return this.backendPath.concat(`/v2/licenses/${this.id}/download-in-pdf`)
@@ -13,18 +20,22 @@ export default defineComponent ({
             return this.backendPath.concat(`/v2/licenses/${this.id}/download-approval-in-pdf`)
         }
         , id () {
-            return Number( this.$route.params.id || 0)
+            return Number(this.$route.params.id || 0)
         }
-        , htmlObject () {
-            return (path) => {
-                return `<object data="${path}"
-                                type="application/pdf"
-                                class="object" >
-                             <embed src="${path}"
-                                    type="application/pdf"
-                                    class="object"/> 
-                        </object>`
-            }
+        , show () {
+            return this.getProcessingLicense === false
         }
+        , ...mapGetters('permisosSindicalesV2License' ,[
+            'getProcessingLicense'
+        ])
+    }
+    , async beforeMount () {
+        await this.getLicenseAction({ id: this.id })
+        this.can_be_downloaded_approval = this.$refs.approval.canBeDownloaded
+    }
+    , methods: {
+        ...mapActions('permisosSindicalesV2License', [
+            'getLicenseAction'
+        ])
     }
 })

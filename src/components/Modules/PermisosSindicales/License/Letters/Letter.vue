@@ -1,16 +1,15 @@
 <template>
-  <b-col cols="12" sm="6">
-    <b-overlay :show="false" rounded="sm">
+  <b-col cols="12" style="border:1px solid #cecece;">
+    <b-overlay :show="getProcessingLicense" rounded="sm">
       <b-tabs>
         <!-- permiso -->
         <b-tab title="Permiso">
-          <license :id="id"/>
+          <license v-if="show"/>
         </b-tab>
 
         <!-- respuesta -->
         <b-tab title="Respuesta" active>
-<!--          <approval :id="id"/>-->
-          <div v-html="htmlObject(downloadApproval)" />
+          <approval ref="approval" v-if="show"/>
         </b-tab>
 
         <!-- options -->
@@ -22,7 +21,8 @@
               Permiso
             </a>
           </li>
-          <li class="nav-item align-self-center pl-1">
+          <li class="nav-item align-self-center pl-1"
+              v-if="can_be_downloaded_approval">
             <a :href="downloadApproval"
                target="_blank">
               - Respuesta

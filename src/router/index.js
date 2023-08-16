@@ -204,19 +204,9 @@ import auth from '@/middleware/auth'
 import guest from '@/middleware/guest'
 
 
-import xx from '../components/Modules/PermisosSindicales/License/Letters/Letter.vue'
 Vue.use(VueRouter)
 
 const routes = [
-   /**
-   * ExamplesCss
-   */
-  {
-    path: '/ExamplesCss/:id',
-    name: 'ExamplesCss',
-    component: xx
-  },
-
   /**
    * Login
    */

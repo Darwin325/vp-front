@@ -439,10 +439,8 @@
                   </b-modal>
                 </div>
               </div>
-              <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-                <TemplateLetter
-                    :key="keyComponent"
-                    :id="this.$route.params.id" />
+              <div class="col-12 col-md-6 col-lg-6 col-xl-6 pt-5">
+                <letter-template />
               </div>
             </template>
             <!-- .col -->
@@ -457,7 +455,7 @@
 </template>
 
 <script>
-import TemplateLetter from "./TemplateLetter.vue";
+// import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
@@ -467,8 +465,9 @@ export default {
   name: "Approval",
   components: {
     MainBarMenu,
-    HeadingUser,
-    TemplateLetter
+    HeadingUser
+    // TemplateLetter
+    , letterTemplate: () => import('@/components/Modules/PermisosSindicales/License/Letters/Letter.vue')
   },
   data() {
     return {
