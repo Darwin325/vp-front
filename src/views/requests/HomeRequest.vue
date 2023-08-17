@@ -603,26 +603,9 @@
                 </b-modal>
               </div>
             </div>
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6 ml-0 mr-0">
-              <template-letter
-                  :bp = "bp.text ? bp.text : ''"
-                  :city = "bp.city"
-                  :society = "bp.society"
-                  :fechaIni = "fechaIni"
-                  :fechaFin = "fechaFin2"
-                  :motivoPermiso= "motivoPermiso"
-                  :colaboradores = "colaboradores"
-                  :infoAdicional = "infoAdicional"
-                  :ciudadActividad = "ciudadActividad2"
-                  :ciudadInter = "ciudadActividad3"
-                  :countryDestino = "country.name"
-                  :tiquetes= "ticket"
-                  :horaIni= "startHour"
-                  :horaFin= "endHour"
-                  :unDiaPermiso = "unDiaPermiso"
-                  :optionCountry = "type"
-                  :is-national="showIfIsNational"
-                  :is-international="showIfIsInternational"/>
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 ml-0 mr-0" style="border:1px solid #cecece;">
+              <license-template :is-edit="true"
+                                :object-edit="licenseTemplateObjectEdit"/>
             </div>
             <!-- .col -->
           </div>
@@ -636,7 +619,6 @@
 </template>
 
 <script>
-import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState, mapGetters } from "vuex";
@@ -651,9 +633,9 @@ export default {
   name: "HomeRequest",
   components: {
     MainBarMenu,
-    TemplateLetter,
     HeadingUser,
     toasterInformative: () => import("@/components/common/toasters/Informative.vue")
+    , licenseTemplate: () => import('../../components/Modules/PermisosSindicales/License/Letters/License/License.vue')
   },
   data: () => ({
     serverPath: serverConfig.permisosURL,
@@ -801,6 +783,21 @@ export default {
       "societies",
       "allSites"
     ])
+    , licenseTemplateObjectEdit () {
+       return {
+         destination_city_name: (this.type === NATIONAL) ? (this.ciudadDestino.name ? this.ciudadDestino.name.split(',')[0] : '') : this.ciudadDestinointer
+         , business_partner_society: this.bp.society || null
+         , business_partner_name: this.bp.text || null
+         , motive: this.motivoPermiso || null
+         , additional_information: this.infoAdicional || null
+         , collaborators: this.colaboradores || null
+         , tickets: this.ticket
+         , ticket_type: this.type || ''
+         , start_date: this.fechaIni || ''
+         , end_date: this.unDiaPermiso ? this.fechaIni : this.fechaFin
+         , origin_city_name:  this.ciudadActividad.name || ''
+       }
+    }
     , isEdit () {
       return !!(this.formatBusinessDate && !this.processing_setting)
     }
@@ -1115,7 +1112,6 @@ export default {
         return {
           sharp_id: sharp_id
           , approver_id: map.find(value => value.sharp_id === sharp_id).approver_id
-
         }
       })
 

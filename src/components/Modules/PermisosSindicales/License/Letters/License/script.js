@@ -4,6 +4,20 @@ import _ from 'lodash'
 
 export default defineComponent ({
     name: 'license'
+    , props: {
+        isEdit: {
+            type: Boolean
+            , required: false
+            , default: false
+        }
+        , objectEdit: {
+            type: Object
+            , required: false
+            , default: () => ({
+                collaborators: Array
+            })
+        }
+    }
     , computed: {
         headerImg () {
             return this.backendPath.concat(`/${this.petitioner.template_img}`)
@@ -60,8 +74,56 @@ export default defineComponent ({
                 , cc: this.getFirstCoreEmployee.core_employee ? this.getFirstCoreEmployee.core_employee.cc : '<Colaborador identification>'
             }
         }
+        , getCountCollaborators () {
+            return this.isEdit ? this.isEditParams.count_collaborators : this.licenseEmployeeCount
+        }
         , ...mapGetters('permisosSindicalesV2License' , [
             'getLicenseGetter'
+        ])
+        /**
+         * Si es editable
+         */
+        , isEditParams () {
+            return {
+                header_img: this.user.template_header_img ? this.backendPath.concat(`/${this.user.template_header_img}`) : '#'
+                , destination_city_name: this.objectEdit.destination_city_name ? this.mapperText(this.objectEdit.destination_city_name): null
+                , business_partner_society: this.objectEdit.business_partner_society || null
+                , business_partner_name: this.objectEdit.business_partner_name ? this.capitalizeText(this.objectEdit.business_partner_name) : null
+                , business_partner_role: 'Business Partner'
+                , labor_union: this.user.labor_union_admin_name
+                , petitioner_name: this.user.name
+                , motive: this.objectEdit.motive ? `${this.objectEdit.motive.toLowerCase().trim()}.` : null
+                , additional_information: this.objectEdit.additional_information || null
+                , count_collaborators: this.objectEdit.collaborators.length || 0
+                , tickets: this.objectEdit.tickets || false
+                , ticket_type: this.objectEdit.ticket_type || ''
+                , start_date: this.objectEdit.start_date || ''
+                , end_date: this.objectEdit.end_date || ''
+                , origin_city_name: this.objectEdit.origin_city_name ? this.mapperText(this.objectEdit.origin_city_name.split(',')[0]): ''
+                , collaborators: this.objectEdit.collaborators || []
+            }
+        }
+        , isEditGetFistCollaborator () {
+            return _.head(this.objectEdit.collaborators) || { }
+        }
+        , isEditDates () {
+            if (
+                this.isEditParams.start_date && this.isEditParams.end_date
+            ) {
+                const start_date = new Date(this.isEditParams.start_date)
+                const end_date = new Date(this.isEditParams.end_date)
+                let response = []
+                while(end_date.getTime() >= start_date.getTime()) {
+                    start_date.setDate(start_date.getDate() + 1);
+                    response.push(start_date.getFullYear() + '-' + (start_date.getMonth() + 1) + '-' + start_date.getDate())
+                }
+                return response
+            }
+            return []
+
+        }
+        , ...mapGetters('modEditLetter' , [
+            'getTemplateGetter'
         ])
     }
 })

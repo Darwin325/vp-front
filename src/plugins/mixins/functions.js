@@ -24,11 +24,17 @@ module.exports = {
         // get current mont
         get_mont () {
             return (new Date().getMonth()+1)
-        },
+        }
+        /*
+            Obtener la fecha sin transformacion
+         */
+        , getDate () {
+            return new Date()
+        }
         /***
          * mostrar pop ups una sola vez al dia
          ***/
-        show_pop_ups () {
+        , show_pop_ups () {
             this.valid_pop_ups()
             const storage = JSON.parse(localStorage.getItem('pop_ups_' + this.user.id))
             return storage.show
@@ -295,7 +301,24 @@ module.exports = {
             return array.map((palabra) => { 
                 return palabra[0].toUpperCase().concat(palabra.slice(1).toLowerCase())
             }).join(' ')
-        },
+        }
+
+        /*
+         * Convierta a mayuscula las primeras letras del text
+         */
+        , capitalizeText (text = 'string para formatear') {
+            if (
+                typeof text == 'string'
+            ) {
+                text = text.toLowerCase()
+                const array = text.split(' ')
+                array.forEach((value, index) => {
+                    array[index] = array[index].charAt(0).toUpperCase() + array[index].slice(1)
+                })
+                return array.join(' ')
+            }
+            return '¡No es una cadena de texto!'
+        }
 
         /**
          * Mapea el texto a la cantidad necesaria
@@ -304,7 +327,7 @@ module.exports = {
          * @param initial
          * @returns {string}
          */
-        mapSizeText(text = 'text', length = 2, initial = 0) {
+        , mapSizeText(text = 'text', length = 2, initial = 0) {
             return text ? text.slice(initial,length) : null
         }
         , getFileSize (size = 0) {

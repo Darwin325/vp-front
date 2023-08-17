@@ -12,7 +12,7 @@ export default defineComponent ({
             return this.backendPath.concat('/modules/common/img/logo.png')
         }
         , headerCaption() {
-            return this.backendPath || ''
+            return window.location.host || ''
         }
         , backgroundImagePath () {
             return {

@@ -3,70 +3,110 @@
     <b-row>
       <b-col cols="12">
         <b-img fluid
-               :src="headerImg"
+               :src="isEdit ? isEditParams.header_img : headerImg"
                class="header-img"
                alt="header"/>
       </b-col>
 
       <b-col cols="12"
              class="body pb-5">
-        <p> {{ destinationCityName }}, {{ createdAt | moment('D [de] MMMM [del] YYYY') }}</p>
+        <p> {{ isEdit ? isEditParams.destination_city_name : destinationCityName }},
+          <span v-if="isEdit"> {{ getDate | moment('D [de] MMMM [del] YYYY') }} </span>
+          <span v-else> {{ createdAt | moment('D [de] MMMM [del] YYYY') }} </span>
+        </p>
         <p>Sres.</p>
-        <p class="text-bold"><em>{{ businessPartner.society }}</em></p>
-        <p>{{ businessPartner.name }}</p>
-        <p> {{ businessPartner.role }}</p>
+        <p class="text-bold"><em>{{ isEdit ? isEditParams.business_partner_society : businessPartner.society }}</em></p>
+        <p>{{ isEdit ? isEditParams.business_partner_name : businessPartner.name }}</p>
+        <p> {{ isEdit ? isEditParams.business_partner_role : businessPartner.role }}</p>
 
         <p class="pt-4">Ref: Solicitud Permisos Sindicales</p>
 
         <p class="pt-4">Cordial saludo,</p>
         <p>
-          Me dirijo a ustedes en calidad de solicitante sindical del {{ laborUnionName }}, {{ petitioner.name }},
+          Me dirijo a ustedes en calidad de solicitante sindical del {{ isEdit ? isEditParams.labor_union : laborUnionName }}, {{ isEdit ? isEditParams.petitioner_name : petitioner.name }},
           con el fin de informar sobre el ejercicio de nuestros permisos
           sindicales, conforme a lo estipulado en la convención colectiva de trabajo.
         </p>
+        {{ isEditParams.origin_city_name}}
 
-        <p class="pt-4">
+        <div class="pt-4">
           En esta ocasión haremos uso de nuestros permisos sindicales
-          {{ licenseEmployeeCount > 1 ? 'en las siguientes fechas de días' : 'en los siguiente días'}}
-          <span v-for="({ day }, days_index) in getFirstCoreEmployee.days"
-                :key="days_index"
-                class="text-bold">
-            {{ day | moment('DD') }}{{ ((getFirstCoreEmployee.days.length - 1) > days_index) ? ',' : null }}
-          </span>
-          <span class="text-bold">
-            /{{ getDay | moment('MMMM[/]YYYY') }} {{ tickets ? 'con':'sin' }} tiquetes
-            {{ tickets ? `${getFistsTicket.type.toLowerCase()}es desde` : null }}
-            {{ tickets ? (getFistsTicket.origin_city_id ? `${getFistsTicket.origin_city.name} hacia` : null) : null }}
-            {{ tickets ? mapperText(getFistsTicket.destination_city_name) : `en ${mapperText(getFistsTicket.destination_city_name)}` }}
-            {{ tickets ? (getFistsTicket.destination_department_id ? mapperText(getFistsTicket.destination_department.name): null) : null }}
-          </span>
+          {{ getCountCollaborators > 1 ? 'en las siguientes fechas de días' : 'en los siguiente días' }}
+          <div v-if="isEdit">
+            <span v-for="(value, value_index) in isEditDates"
+                  :key="value_index"
+                  class="text-bold">
+              {{ value.split('-')[2] }}{{ ((isEditDates.length - 1) > value_index) ? ',' : null }}
+            </span>
+            <span class="text-bold">
+              /{{ isEditParams.end_date | moment('MMMM[/]YYYY') }} {{ isEditParams.tickets ? 'con':'sin' }} tiquetes
+              {{ isEditParams.tickets ? `${isEditParams.ticket_type.toLowerCase()}es desde` : null }}
+              {{ isEditParams.tickets ? `${isEditParams.origin_city_name} hacia`  : null }}
+              {{ isEditParams.tickets ? isEditParams.destination_city_name : `en ${isEditParams.destination_city_name || ''}` }}
+            </span>
+          </div>
+          <div v-else>
+            <span v-for="({ day }, days_index) in getFirstCoreEmployee.days"
+                  :key="days_index"
+                  class="text-bold">
+              {{ day | moment('DD') }}{{ ((getFirstCoreEmployee.days.length - 1) > days_index) ? ',' : null }}
+            </span>
+            <span class="text-bold">
+              /{{ getDay | moment('MMMM[/]YYYY') }} {{ tickets ? 'con':'sin' }} tiquetes
+              {{ tickets ? `${getFistsTicket.type.toLowerCase()}es desde` : null }}
+              {{ tickets ? (getFistsTicket.origin_city_id ? `${getFistsTicket.origin_city.name} hacia` : null) : null }}
+              {{ tickets ? mapperText(getFistsTicket.destination_city_name) : `en ${mapperText(getFistsTicket.destination_city_name)}` }}
+              {{ tickets ? (getFistsTicket.destination_department_id ? mapperText(getFistsTicket.destination_department.name): null) : null }}
+            </span>
+          </div>
           con motivo de
-          {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null }}
-          <span :class="licenseEmployeeCount > 1 ? 'text-bold' : null">
-            {{ licenseEmployeeCount > 1 ? 'para los siguientes colaboradores:' : 'para el colaborador' }}
+          {{ isEdit ? isEditParams.motive : (getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null) }}
+          <span :class="getCountCollaborators > 1 ? 'text-bold' : null">
+            {{ getCountCollaborators > 1 ? 'para los siguientes colaboradores:' : 'para el colaborador' }}
           </span>
-          <template v-if="licenseEmployeeCount > 1">
-            <ul style="list-style: disc;" class="pt-4">
-              <li v-for="({ core_employee }, employee_index) in licenseEmployee"
-                  :key="employee_index">
+          <div v-if="isEdit">
+            <template v-if="getCountCollaborators > 1">
+              <ul style="list-style: disc;" class="pt-4">
+                <li v-for="({ name, sharp_id, cc}, collaborator_index) in isEditParams.collaborators"
+                    :key="collaborator_index">
+                    <span class="text-bold">
+                      Colaborador {{ capitalizeText(name) }}
+                      identificado con sharp id {{ sharp_id }}
+                      y número de cédula {{ `${cc}.` }}
+                    </span>
+                </li>
+              </ul>
+            </template>
+            <template v-else>
+              <span class="text-bold"> {{ capitalizeText(isEditGetFistCollaborator.name || '') }}</span>
+              con sharp id <span class="text-bold"> {{ isEditGetFistCollaborator.sharp_id }}</span>
+              y número de cédula <span class="text-bold"> {{ `${isEditGetFistCollaborator.cc || ''}.`}}</span>
+            </template>
+          </div>
+          <div v-else>
+            <template v-if="getCountCollaborators > 1">
+              <ul style="list-style: disc;" class="pt-4">
+                <li v-for="({ core_employee }, employee_index) in licenseEmployee"
+                    :key="employee_index">
                     <span class="text-bold">
                       Colaborador {{ core_employee.name }}
                       identificado con sharp id {{ core_employee.sharp_id }}
                       y número de cédula {{ `${core_employee.cc}.` }}
                     </span>
-              </li>
-            </ul>
-          </template>
-          <template v-else>
-            <span class="text-bold"> {{ getFirstCollaborator.name }}</span>
-            con sharp id <span class="text-bold"> {{ getFirstCollaborator.sharp_id }}</span>
-            y número de cédula <span class="text-bold"> {{ `${getFirstCollaborator.cc}.`}}</span>
-          </template>
-        </p>
+                </li>
+              </ul>
+            </template>
+            <template v-else>
+              <span class="text-bold"> {{ getFirstCollaborator.name }}</span>
+              con sharp id <span class="text-bold"> {{ getFirstCollaborator.sharp_id }}</span>
+              y número de cédula <span class="text-bold"> {{ `${getFirstCollaborator.cc}.`}}</span>
+            </template>
+          </div>
+        </div>
 
-        <p class="pt-4" v-if="additionalInformation">
+        <p class="pt-4" v-if="isEdit ? isEditParams.additional_information : additionalInformation">
           Información adicional importante para el permiso
-          {{ `${additionalInformation}.` }}
+          {{ `${isEdit ? isEditParams.additional_information : additionalInformation}.` }}
         </p>
 
         <p class="pt4">
