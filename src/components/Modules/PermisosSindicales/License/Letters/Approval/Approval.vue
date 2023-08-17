@@ -70,7 +70,7 @@
                   {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                 </span>
                       de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                      {{ tickets ? `y tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
+                      {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
                       {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
                       {{ tickets ? 'hasta' : 'a' }}
                       {{ mapperText(license_employee.ticket.destination_city_name) }} {{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
@@ -106,7 +106,7 @@
                   {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                 </span>
                       de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                      {{ tickets ? `y tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
+                      {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
                       {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
                       {{ tickets ? 'hasta' : 'a' }}
                       {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
@@ -139,7 +139,7 @@
                   {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                 </span>
                       de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                      {{ tickets ? `y tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
+                      {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
                       {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
                       {{ tickets ? 'hasta' : 'a' }}
                       {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
@@ -172,7 +172,7 @@
                       {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                     </span>
                      de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                     {{ tickets ? `y tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
+                     {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
                      {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
                      {{ tickets ? 'hasta' : 'a' }}
                      {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
@@ -203,7 +203,7 @@
                         {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                       </span>
                        de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                       {{ tickets ? `y tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
+                       {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
                        {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
                        {{ tickets ? 'hasta' : 'a' }}
                        {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
