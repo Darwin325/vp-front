@@ -1,12 +1,8 @@
 import { defineComponent } from 'vue'
 import { mapGetters } from 'vuex'
-import _ from 'lodash'
 
 export default defineComponent ({
     name: 'approval'
-    , data: () => ({
-        // processing: true
-    })
     , computed: {
         headerImgRight() {
             return this.backendPath.concat('/modules/common/img/logo.png')
@@ -26,8 +22,8 @@ export default defineComponent ({
             return this.getLicenseGetter.license_employees || {}
         }
         , destinationCityName () {
-            const fist = _.head(this.licenseEmployee)
-            return fist ? fist.ticket.destination_city_name : null
+            const { site } =  this.getLicenseGetter.petitioner || {}
+            return site ? (site.city ? this.capitalizeText(site.city.name) :'<Petitioner city>') : '<Petitioner city>'
         }
         , createdAt () {
             return this.getLicenseGetter.created_at || this.get_today

@@ -10,24 +10,23 @@
 
       <b-col cols="12"
              class="body pb-5">
-        <p> {{ isEdit ? isEditParams.destination_city_name : destinationCityName }},
+        <p> {{ isEdit ? capitalizeText(isEditParams.current_city) : capitalizeText(petitioner.city) }},
           <span v-if="isEdit"> {{ getDate | moment('D [de] MMMM [del] YYYY') }} </span>
           <span v-else> {{ createdAt | moment('D [de] MMMM [del] YYYY') }} </span>
         </p>
         <p>Sres.</p>
         <p class="text-bold"><em>{{ isEdit ? isEditParams.business_partner_society : businessPartner.society }}</em></p>
-        <p>{{ isEdit ? isEditParams.business_partner_name : businessPartner.name }}</p>
+        <p>{{ isEdit ? capitalizeText(isEditParams.business_partner_name) : capitalizeText(businessPartner.name) }}</p>
         <p> {{ isEdit ? isEditParams.business_partner_role : businessPartner.role }}</p>
 
         <p class="pt-4">Ref: Solicitud Permisos Sindicales</p>
 
         <p class="pt-4">Cordial saludo,</p>
         <p>
-          Me dirijo a ustedes en calidad de solicitante sindical del {{ isEdit ? isEditParams.labor_union : laborUnionName }}, {{ isEdit ? isEditParams.petitioner_name : petitioner.name }},
+          Me dirijo a ustedes en calidad de solicitante sindical del {{ isEdit ? isEditParams.labor_union : laborUnionName }}, {{ isEdit ? capitalizeText(isEditParams.petitioner_name) : capitalizeText(petitioner.name) }},
           con el fin de informar sobre el ejercicio de nuestros permisos
           sindicales, conforme a lo estipulado en la convención colectiva de trabajo.
         </p>
-        {{ isEditParams.origin_city_name}}
 
         <div class="pt-4">
           En esta ocasión haremos uso de nuestros permisos sindicales
@@ -120,10 +119,42 @@
           Agradezco su atención y pronta respuesta.
         </p>
 
-        <p class="pt-5 pb-5">
+        <p class="pt-5">
           Cordialmente.
         </p>
+
+        <table width="100%" class="pb-5">
+          <tr>
+            <td align="center">
+              <img width="150"
+                   height="50"
+                   align="center"
+                   :src="isEdit ? isEditParams.template_signature_one : templateLicense.signature_one"
+                   alt="signature-presidente">
+              <hr width="150">
+              <p>
+                {{ isEdit ? capitalizeText(isEditParams.template_name_one) : capitalizeText(templateLicense.name_one) }}
+                <br>
+                {{isEdit ? isEditParams.template_position_one : templateLicense.position_one }}
+              </p>
+            </td>
+            <td align="center">
+              <img width="150"
+                   height="50"
+                   align="center"
+                   :src="isEdit ? isEditParams.template_signature_two : templateLicense.signature_two"
+                   alt="signature-secretario">
+              <hr width="150">
+              <p>
+                {{ isEdit ? capitalizeText(isEditParams.template_name_two) : capitalizeText(templateLicense.name_two) }}
+                <br>
+                {{ isEdit ? isEditParams.template_position_two : templateLicense.position_two }}
+              </p>
+            </td>
+          </tr>
+        </table>
       </b-col>
+
 
       <b-col cols="12"
              class="footer">

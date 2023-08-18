@@ -6,7 +6,7 @@
 }
 
 .body {
-  padding-top: 60px;
+  padding-top: 20px;
   font-size: 16px;
   font-family: 'Roboto', serif;
   line-height: 14px;
@@ -34,4 +34,12 @@
 .footer-email {
   color: red !important;
   text-decoration: underline;
+}
+
+.firmas {
+  width: 50%;
+  height: fit-content;
+  //width: 400px;
+  //height: 400px;
+  object-fit: cover;
 }

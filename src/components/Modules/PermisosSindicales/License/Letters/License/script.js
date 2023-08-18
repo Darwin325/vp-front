@@ -23,27 +23,26 @@ export default defineComponent ({
             return this.backendPath.concat(`/${this.petitioner.template_img}`)
         }
         , petitioner () {
+            const { name, core_role, template, site } = this.getLicenseGetter.petitioner || { }
             return {
-                 name: this.getLicenseGetter.petitioner ? this.getLicenseGetter.petitioner.name : '<Petitioner name>'
-                , role_name: this.getLicenseGetter.petitioner ? this.getLicenseGetter.petitioner.core_role.name : '<Petitioner role>'
-                , template_img: this.getLicenseGetter.petitioner ? this.getLicenseGetter.petitioner.template.header_img : '#'
+                 name: name || '<Petitioner name>'
+                , role_name: core_role ? core_role.name : '<Petitioner role>'
+                , template_img: template ? template.header_img : '#'
+                , city: site ? (site.city ? this.capitalizeText(site.city.name) :'<Petitioner city>') : '<Petitioner city>'
             }
         }
         , licenseEmployee () {
             return this.getLicenseGetter.license_employees || {}
         }
-        , destinationCityName () {
-            const fist = _.head(this.licenseEmployee)
-            return fist ? fist.ticket.destination_city_name : null
-        }
         , createdAt () {
             return this.getLicenseGetter.created_at || this.get_today
         }
         , businessPartner () {
+            const { name, society, core_role} = this.getLicenseGetter.bp || {  }
             return {
-                name: this.getLicenseGetter.bp ? this.getLicenseGetter.bp.name : '<BP name>'
-                , society: this.getLicenseGetter.bp ? this.getLicenseGetter.bp.society.name :  '<BP society>'
-                , role: this.getLicenseGetter.bp ? this.getLicenseGetter.bp.core_role.name : '<BP role>'
+                name: name || '<BP name>'
+                , society: society ? society.name :  '<BP society>'
+                , role: core_role ? core_role.name : '<BP role>'
             }
         }
         , laborUnionName () {
@@ -68,14 +67,26 @@ export default defineComponent ({
             return this.getLicenseGetter.additionalInfo ? this.getLicenseGetter.additionalInfo.toLowerCase().trim() : false
         }
         , getFirstCollaborator () {
+            const { name, sharp_id, cc } = this.getFirstCoreEmployee.core_employee || {  }
             return {
-                name: this.getFirstCoreEmployee.core_employee ? this.getFirstCoreEmployee.core_employee.name : '<Colaborador name>'
-                , sharp_id: this.getFirstCoreEmployee.core_employee ? this.getFirstCoreEmployee.core_employee.sharp_id : '<Colaborador sharp id>'
-                , cc: this.getFirstCoreEmployee.core_employee ? this.getFirstCoreEmployee.core_employee.cc : '<Colaborador identification>'
+                name: name || '<Colaborador name>'
+                , sharp_id: sharp_id || '<Colaborador sharp id>'
+                , cc: cc || '<Colaborador identification>'
             }
         }
         , getCountCollaborators () {
             return this.isEdit ? this.isEditParams.count_collaborators : this.licenseEmployeeCount
+        }
+        , templateLicense () {
+            const { template } = this.getLicenseGetter.petitioner || { }
+            return {
+                signature_one: template ? this.backendPath.concat(`/${template.signature1}`) : '#'
+                , name_one: template ? template.name1 : '<Name presidente>'
+                , position_one: template ? template.position1 : 'Presidente'
+                , signature_two: template ? this.backendPath.concat(`/${template.signature2}`) : '#'
+                , name_two: template ? template.name2 : '<Name secretario>'
+                , position_two: template ? template.position2 : 'Secretario'
+            }
         }
         , ...mapGetters('permisosSindicalesV2License' , [
             'getLicenseGetter'
@@ -86,7 +97,14 @@ export default defineComponent ({
         , isEditParams () {
             return {
                 header_img: this.user.template_header_img ? this.backendPath.concat(`/${this.user.template_header_img}`) : '#'
-                , destination_city_name: this.objectEdit.destination_city_name ? this.mapperText(this.objectEdit.destination_city_name): null
+                , current_city: this.user.city_name || null
+                , template_name_one: this.user.template_name_one || '<Name presidente>'
+                , template_position_one: this.user.template_position_one || 'Presidente'
+                , template_signature_one: this.user.template_signature_one ? this.backendPath.concat(`/${this.user.template_signature_one}`) : '#'
+                , template_name_two: this.user.template_name_two || '<Name secretario>'
+                , template_position_two: this.user.template_position_two || 'Secretario'
+                , template_signature_two: this.user.template_signature_two ? this.backendPath.concat(`/${this.user.template_signature_two}`) : '#'
+                , destination_city_name: this.objectEdit.destination_city_name || null
                 , business_partner_society: this.objectEdit.business_partner_society || null
                 , business_partner_name: this.objectEdit.business_partner_name ? this.capitalizeText(this.objectEdit.business_partner_name) : null
                 , business_partner_role: 'Business Partner'
@@ -99,7 +117,7 @@ export default defineComponent ({
                 , ticket_type: this.objectEdit.ticket_type || ''
                 , start_date: this.objectEdit.start_date || ''
                 , end_date: this.objectEdit.end_date || ''
-                , origin_city_name: this.objectEdit.origin_city_name ? this.mapperText(this.objectEdit.origin_city_name.split(',')[0]): ''
+                , origin_city_name: this.objectEdit.origin_city_name || ''
                 , collaborators: this.objectEdit.collaborators || []
             }
         }

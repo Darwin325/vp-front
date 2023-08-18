@@ -19,7 +19,7 @@
               </b-col>
             </template>
             <template v-else>
-              <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+              <div class="col-12 col-md-6 col-lg-6 col-xl-6" :key="keyComponent">
                 <div
                     class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-0"
                 >
@@ -97,8 +97,8 @@
                                     <td align="center"></td>
                                     <td
                                         align="center"
-                                        v-for="day in this.nameDaysLicense"
-                                        v-bind:key="day.day"
+                                        v-for="(day, key_name_day) in this.nameDaysLicense"
+                                        :key="key_name_day"
                                     >
                                       {{ day.day }}
                                     </td>
@@ -145,8 +145,8 @@
                                     </td>
                                     <td
                                         align="center"
-                                        v-for="day in worker.days"
-                                        v-bind:key="day.day"
+                                        v-for="(day, key_day) in worker.days"
+                                        :key="key_day"
                                     >
                                       <div id="ck-button">
                                         <label>
@@ -259,23 +259,21 @@
                                 </tr>
                                 </thead>
                                 <tbody
-                                    v-for="worker in this.employees"
-                                    v-bind:key="worker.core_employee.sharp_id"
+                                    v-for="({ rejectedString, core_employee }, key_employee) in employees"
+                                    :key="key_employee"
                                     border="1"
                                 >
-                                <tr v-if="worker.rejectedString">
+                                <tr v-if="rejectedString">
                                   <td>
-                                    {{ worker.core_employee.name }}
+                                    {{ core_employee.name }}
                                   </td>
                                   <td>
-                                    {{ worker.rejectedString }}
+                                    {{ rejectedString }}
                                   </td>
                                   <td>
                                     <input
                                         type="text"
-                                        v-model="
-                                        reason[worker.core_employee.sharp_id]
-                                      "
+                                        v-model="reason[core_employee.sharp_id]"
                                         class="form-control"
                                         maxlength="40"
                                         value="sss"
@@ -440,7 +438,7 @@
                 </div>
               </div>
               <div class="col-12 col-md-6 col-lg-6 col-xl-6 pt-5">
-                <letter-template />
+                <letter-template :key="key_letter"/>
               </div>
             </template>
             <!-- .col -->
@@ -533,7 +531,7 @@ export default {
         }
       ]
       , processing: true
-      ,
+      , key_letter: 0
     };
   },
   beforeMount() {
@@ -676,7 +674,6 @@ export default {
           ) {
             this.employees[i]["approvalString"] +=
               this.approvals[j].date.substring(8, 10) + ", ";
-            //alert("Aprobado "+this.approvals[j].date);
             monthsA.push(
               this.monthNames[parseInt(this.approvals[j].date.substring(5, 7))]
             );
@@ -834,7 +831,7 @@ export default {
 
       await this.actSaveApproval(data)
         .then(() => {
-          this.keyComponent += 1;
+          this.key_letter += 1;
           this.showModal(
             "Las fechas quedaron actualizadas en el sistema, por favor revisar la carta",
             0
