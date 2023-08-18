@@ -785,7 +785,7 @@ export default {
     ])
     , licenseTemplateObjectEdit () {
        return {
-         destination_city_name: (this.type === NATIONAL) ? (this.ciudadDestino.name ? this.ciudadDestino.name.split(',')[0] : '') : this.ciudadDestinointer
+         destination_city_name: (this.type === NATIONAL) ? (this.ciudadDestino.name ? `${this.capitalizeText(this.ciudadDestino.name.split(',')[0])} - ${this.capitalizeText(this.ciudadDestino.name.split(',')[1])}` : '') : this.ciudadDestinointer
          , business_partner_society: this.bp.society || null
          , business_partner_name: this.bp.text || null
          , motive: this.motivoPermiso || null
@@ -795,7 +795,7 @@ export default {
          , ticket_type: this.type || ''
          , start_date: this.fechaIni || ''
          , end_date: this.unDiaPermiso ? this.fechaIni : this.fechaFin
-         , origin_city_name:  this.ciudadActividad.name || ''
+         , origin_city_name: this.ciudadActividad.name ? `${this.capitalizeText(this.ciudadActividad.name.split(',')[0])} - ${this.capitalizeText(this.ciudadActividad.name.split(',')[1])}` : null
        }
     }
     , isEdit () {

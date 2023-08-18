@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div v-if="canSee">
+    <div v-if="canBeDownloaded">
       <b-container :style="backgroundImagePath">
         <b-row align-h="end"
                class="pt-1 header">
@@ -29,7 +29,7 @@
               <em>{{ laborUnionName }}</em>
             </p>
             <p>
-              {{ petitionerName }}
+              {{ capitalizeText(petitionerName) }}
             </p>
             <p class="bold">
               {{ petitionerRole }}
@@ -71,11 +71,12 @@
                 </span>
                       de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
                       {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                      {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
+                      {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
+                      {{ license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' }}
                       {{ tickets ? 'hasta' : 'a' }}
-                      {{ mapperText(license_employee.ticket.destination_city_name) }} {{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
+                      {{ mapperText(license_employee.ticket.destination_city_name) }} {{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                       para el colaborador
-                      {{ license_employee.core_employee.name }}
+                      {{ capitalizeText(license_employee.core_employee.name) }}
                       identificado con sharp id
                       {{ license_employee.core_employee.sharp_id }}
                       y número de cédula
@@ -107,11 +108,12 @@
                 </span>
                       de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
                       {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                      {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
+                      {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
+                      {{ license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' }}
                       {{ tickets ? 'hasta' : 'a' }}
-                      {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
+                      {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                       para el colaborador
-                      {{ license_employee.core_employee.name }}
+                      {{ capitalizeText(license_employee.core_employee.name) }}
                       identificado con sharp id
                       {{ license_employee.core_employee.sharp_id }}
                       y número de cédula
@@ -140,7 +142,8 @@
                 </span>
                       de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
                       {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                      {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
+                      {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
+                      {{ license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' }}
                       {{ tickets ? 'hasta' : 'a' }}
                       {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                       para el colaborador
@@ -173,11 +176,12 @@
                     </span>
                      de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
                      {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                     {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
+                     {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
+                     {{ license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' }}
                      {{ tickets ? 'hasta' : 'a' }}
-                     {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
+                     {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                      para el colaborador
-                     {{ license_employee.core_employee.name }}
+                     {{ capitalizeText(license_employee.core_employee.name) }}
                      identificado con sharp id
                      {{ license_employee.core_employee.sharp_id }}
                      y número de cédula
@@ -204,11 +208,12 @@
                       </span>
                        de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
                        {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                       {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
+                       {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
+                       {{ license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' }}
                        {{ tickets ? 'hasta' : 'a' }}
-                       {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
+                       {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                        para el colaborador
-                       {{ license_employee.core_employee.name }}
+                       {{ capitalizeText(license_employee.core_employee.name) }}
                        identificado con sharp id
                        {{ license_employee.core_employee.sharp_id }}
                        y número de cédula
@@ -240,13 +245,14 @@
                       de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
                       {{ `y rechazo de los tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es`}}
                       desde
-                      {{ license_employee.ticket.origin_city_id ? license_employee.ticket.origin_city.name : null }}
+                      {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
+                      {{ license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' }}
                       hasta
-                      {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
+                      {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                     </strong>
                     para el colaborador
                     <strong>
-                      {{ license_employee.core_employee.name }}
+                      {{ capitalizeText(license_employee.core_employee.name) }}
                       identificado con sharp id
                       {{ license_employee.core_employee.sharp_id }}
                       y número de cédula
@@ -284,7 +290,7 @@
                      alt="signature-business-partner"/>
             </div>
 
-            <p class="pt-4"> {{ businessPartner.name }} </p>
+            <p class="pt-4"> {{ capitalizeText(businessPartner.name) }} </p>
             <p> {{ businessPartner.role }} </p>
             <p> {{ businessPartner.society }} </p>
           </b-col>

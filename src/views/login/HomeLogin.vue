@@ -25,27 +25,27 @@ export default {
     LoginInfo,
     LoginValidate,
   }
-  // , data: () => ({
-  //   background_image: false
-  // })
-  // , created () {
-  //   setInterval(() => {
-  //     const app = document.getElementById('login')
-  //     if (
-  //         app
-  //     ) {
-  //       if (
-  //           this.background_image
-  //       ) {
-  //         this.background_image = false
-  //         return app.classList.add('login-two')
-  //       }
-  //
-  //       this.background_image = true
-  //       return app.classList.remove('login-two')
-  //     }
-  //   }, 10000)
-  // }
+  , data: () => ({
+    background_image: false
+  })
+  , created () {
+    setInterval(() => {
+      const app = document.getElementById('login')
+      if (
+          app
+      ) {
+        if (
+            this.background_image
+        ) {
+          this.background_image = false
+          return app.classList.add('login-two')
+        }
+
+        this.background_image = true
+        return app.classList.remove('login-two')
+      }
+    }, 10000)
+  }
 }
   
 </script>

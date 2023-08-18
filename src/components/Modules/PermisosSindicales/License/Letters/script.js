@@ -31,7 +31,7 @@ export default defineComponent ({
     }
     , async beforeMount () {
         await this.getLicenseAction({ id: this.id })
-        this.can_be_downloaded_approval = this.$refs.approval.canBeDownloaded
+        this.can_be_downloaded_approval = this.$refs.approval ? this.$refs.approval.canBeDownloaded : false
     }
     , methods: {
         ...mapActions('permisosSindicalesV2License', [
