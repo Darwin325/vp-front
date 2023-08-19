@@ -184,7 +184,7 @@
                                   </tr>
                                 </table>
 
-                                <div align="center mt-3">
+                                <div align="center mt-3" v-if="isEditLicenseForDay">
                                   <button
                                       type="button"
                                       class="btn btn-link"
@@ -316,7 +316,7 @@
                               accordion="my-accordion"
                               role="tabpanel"
                           >
-                            <b-card-body v-if="licenseIsEdit" class="px-5">
+                            <b-card-body v-if="isEditLicenseForDay" class="px-5">
                               <b-card-text>
                                 <div class="row">
                                   <div class="col-12 mb-md-5">
@@ -391,7 +391,7 @@
                             class="col-6 pt-0"
                             align="center"
                         >
-                          <div v-if="!loadingApproval">
+                          <div v-if="isEditLicenseForDay">
                             <button
                                 type="button"
                                 class="btn btn-block btn-darkblue-1"
@@ -438,7 +438,9 @@
                 </div>
               </div>
               <div class="col-12 col-md-6 col-lg-6 col-xl-6 pt-5">
-                <letter-template :key="key_letter"/>
+                <letter-template :key="key_letter"
+                                 :is-edit-approval="isEditLicenseForDay"
+                                 :object-edit-approval="objectEditLetter"/>
               </div>
             </template>
             <!-- .col -->
@@ -453,7 +455,6 @@
 </template>
 
 <script>
-// import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
@@ -464,7 +465,6 @@ export default {
   components: {
     MainBarMenu,
     HeadingUser
-    // TemplateLetter
     , letterTemplate: () => import('@/components/Modules/PermisosSindicales/License/Letters/Letter.vue')
   },
   data() {
@@ -532,6 +532,7 @@ export default {
       ]
       , processing: true
       , key_letter: 0
+      , objectEditLetter: []
     };
   },
   beforeMount() {
@@ -654,6 +655,16 @@ export default {
       if (this.statusRequest in values) return { value: true, msj: values[this.statusRequest] }
       return { value: false, msj: this.statusRequest }
     }
+    , isEditLicenseForDay () {
+      if (
+          this.employees.length
+      ) {
+        const permit = ['pending']
+        const result = this.arrayColumn(this.arrayFlat(this.arrayColumn(this.employees, 'days'), 'status'),'status')
+        return (!!result.filter(item => permit.indexOf(item) !== -1).length)
+      }
+      return false
+    }
   },
   methods: {
     ...mapActions("modApproval", ["actSaveApproval"]),
@@ -707,6 +718,16 @@ export default {
           this.employees[i]["rejectedString"] += ".";
         }
       }
+      this.objectEditLetter = this.employees.map(({ approvalString, sharp_id, rejectedString, core_employee }) => {
+         return {
+           sharp_id
+           , name: core_employee.name
+           , cc: core_employee.cc
+           , days_approval: approvalString || null
+           , days_rejected: rejectedString || null
+         }
+      })
+
       this.keyComponent += 1; // Actualiza TemplateLetter
     },
 
