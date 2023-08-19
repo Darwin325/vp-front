@@ -9,7 +9,10 @@
 
         <!-- respuesta -->
         <b-tab title="Respuesta" active>
-          <approval ref="approval" v-if="show"/>
+          <approval ref="approval"
+                    v-if="show"
+                    :is-edit="isEditApproval"
+                    :object-edit="objectEditApproval"/>
         </b-tab>
 
         <!-- options -->

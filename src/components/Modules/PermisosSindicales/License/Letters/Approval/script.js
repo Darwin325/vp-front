@@ -1,8 +1,21 @@
 import { defineComponent } from 'vue'
 import { mapGetters } from 'vuex'
+import _ from 'lodash'
 
 export default defineComponent ({
     name: 'approval'
+    , props: {
+        isEdit: {
+            type: Boolean
+            , required: false
+            , default: false
+        }
+        , objectEdit: {
+            type: Array
+            , required: false
+            , default: () => ([])
+        }
+    }
     , computed: {
         headerImgRight() {
             return this.backendPath.concat('/modules/common/img/logo.png')
@@ -83,11 +96,9 @@ export default defineComponent ({
         , canBeDownloaded () {
             const states = this.flatten(this.licenseArrayColumn('license_employees', 'days'), 'status')
             const permit = ['approved', 'rejected', 'closed']
-            return !!(states.filter((item) => permit.indexOf(item) !== -1)).length
+            return !!(states.filter((item) => permit.indexOf(item) !== -1)).length || this.canWithCode('probador')
         }
-        , canSee () {
-            return !!this.canBeDownloaded
-        }
+
         , businessPartner () {
            return  {
                name: this.getLicenseGetter.bp ? this.getLicenseGetter.bp.name : '< Business Partner >'
@@ -96,8 +107,27 @@ export default defineComponent ({
                , signature: this.getLicenseGetter.bp ? this.backendPath.concat(this.getLicenseGetter.bp.signature) : '#'
            }
         }
+        , getFirstCoreEmployee () {
+            return _.head(this.licenseEmployee) || {}
+        }
+        , getDay () {
+            return this.getFirstCoreEmployee.days ? this.getFirstCoreEmployee.days.at(-1).day : this.get_today
+        }
         , ...mapGetters('permisosSindicalesV2License' , [
             'getLicenseGetter'
         ])
+        /**
+         * SI es editable
+         */
+        , isEditInclude () {
+            return (array = []) => {
+                return array.some(value => value !== null)
+            }
+        }
+        , isEditFilterDays () {
+            return (days = '') => {
+                return this.objectEdit.filter((item) => item[days] !== null)
+            }
+        }
     }
 })

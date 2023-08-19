@@ -5,6 +5,18 @@ import license from '../Letters/License/License.vue'
 
 export default defineComponent ({
     name: 'letter'
+    , props: {
+        isEditApproval: {
+            type: Boolean
+            , required: false
+            , default: false
+        }
+        , objectEditApproval: {
+            type: Array
+            , required: false
+            , default: () => ([])
+        }
+    }
     , components: {
         approval
         , license
