@@ -96,7 +96,7 @@ export default defineComponent ({
         , canBeDownloaded () {
             const states = this.flatten(this.licenseArrayColumn('license_employees', 'days'), 'status')
             const permit = ['approved', 'rejected', 'closed']
-            return !!(states.filter((item) => permit.indexOf(item) !== -1)).length || this.canWithCode('probador')
+            return !!(states.filter((item) => permit.indexOf(item) !== -1)).length || this.canWithCode('aprobador')
         }
 
         , businessPartner () {
