@@ -106,7 +106,7 @@ export default defineComponent ({
                 , template_signature_two: this.user.template_signature_two ? this.backendPath.concat(`/${this.user.template_signature_two}`) : '#'
                 , destination_city_name: this.objectEdit.destination_city_name || null
                 , business_partner_society: this.objectEdit.business_partner_society || null
-                , business_partner_name: this.objectEdit.business_partner_name ? this.capitalizeText(this.objectEdit.business_partner_name) : null
+                , business_partner_name: this.objectEdit.business_partner_name || ''
                 , business_partner_role: 'Business Partner'
                 , labor_union: this.user.labor_union_admin_name
                 , petitioner_name: this.user.name
