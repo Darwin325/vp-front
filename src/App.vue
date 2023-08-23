@@ -31,7 +31,7 @@ export default {
       if (value) {
         const { new_pass } = this.user
         if (new_pass === 0) {
-          if (this.canWithCode('business-partner')) return this.$router.push({ path: '/select-module' })
+          if (this.canWithCode('business-partner')) return this.$router.push({ path: '/solicitudes' })
           return this.$router.push({ path: '/on-boarding' })
         }
       }

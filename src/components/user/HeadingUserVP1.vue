@@ -3,7 +3,7 @@
     <div class="col-12">
       <div class="cont-heading d-flex justify-content-between align-items-center col-12 float-right">
         <div class="col-md-4">
-          <ChangeVersion v-if="user.core_role_id == 2"/>
+<!--          <ChangeVersion v-if="user.core_role_id == 2"/>-->
           <h1 class="text-uppercase mb-0">{{title}}</h1>
         </div>
         <div class="col-md-3">
@@ -113,12 +113,12 @@
 <script>
 import { mapState, mapMutations, mapActions } from "vuex";
 import serverConfig from "./../../services/config";
-import ChangeVersion from './ChangeVersion.vue'
+// import ChangeVersion from './ChangeVersion.vue'
 export default {
   serverPath: serverConfig.permisosURL,
   name: "HeadingUserVP1",
   components: {
-    ChangeVersion
+    // ChangeVersion
   },
   props: {
     title: {

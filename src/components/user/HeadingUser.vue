@@ -15,7 +15,7 @@
             float-right
           ">
           <div class="">
-            <ChangeVersion v-if="user.core_role_id == 2" />
+<!--            <ChangeVersion v-if="user.core_role_id == 2" />-->
             <!--h1 class="text-uppercase mb-0">{{title}}</h1-->
             <!-- Este contenido debe ser dinámico -->
           </div>
@@ -142,15 +142,14 @@
 <script>
 import { mapState, mapMutations, mapActions } from "vuex";
 import serverConfig from "@/services/config";
-import ChangeVersion from "./ChangeVersion.vue";
+// import ChangeVersion from "./ChangeVersion.vue";
 import HeadingUserVP1 from "./HeadingUserVP1.vue";
 export default {
   serverPath: serverConfig.permisosURL,
   name: "HeadingUser",
   components: {
-    ChangeVersion,
-    HeadingUserVP1,
-
+    // ChangeVersion,
+    HeadingUserVP1
   },
   props: {
     title: {

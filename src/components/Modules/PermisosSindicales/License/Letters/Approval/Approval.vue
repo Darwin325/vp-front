@@ -57,7 +57,7 @@
                   <p class="pb-4">
                     Nos complace
                     <span class="bold">
-                    aprobar los siguientes días de permiso {{ tickets ? 'y tiquetes' :  ''}}:
+                    aprobar los siguientes días de permiso {{ tickets ? 'con tiquetes' :  ''}}:
                      </span>
                   </p>
                   <ul class="ul-disc">
@@ -92,7 +92,7 @@
                   <p class="pb-4">
                     También comunicamos el
                     <span class="bold">
-                    rechazo de los siguientes días de permiso {{ tickets ? 'y tiquetes' :  ''}}:
+                    rechazo de los siguientes días de permiso {{ tickets ? 'con tiquetes' :  ''}}:
                      </span>
                   </p>
                   <ul class="ul-disc">
@@ -128,7 +128,7 @@
                   <p class="pb-4">
                     Nos complace
                     <span class="bold">
-                     aprobar los siguientes días de permiso {{ tickets ? 'y tiquetes' :  ''}}:
+                     aprobar los siguientes días de permiso {{ tickets ? 'con tiquetes' :  ''}}:
                   </span>
                   </p>
                   <ul class="ul-disc">
@@ -165,7 +165,7 @@
                   <p class="pb-4">
                     También comunicamos el
                     <span class="bold">
-                    rechazo de los siguientes días de permiso {{ tickets ? 'y tiquetes' :  ''}}:
+                    rechazo de los siguientes días de permiso {{ tickets ? 'con tiquetes' :  ''}}:
                      </span>
                   </p>
                   <ul class="ul-disc">

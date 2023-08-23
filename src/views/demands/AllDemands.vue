@@ -11,7 +11,7 @@
       <div class="row mt-5 mt-md-5">
         <div class="col-12 col-md-8">
           <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
-          <small v-if="canWithCode(PS_ROLES.APROBADOR)" class="text-dark">
+          <small v-if="canWithCode(PS_ROLES.APROBADOR, PS_ROLES.BP)" class="text-dark">
             Filtrar información
           </small>
         </div>
@@ -127,6 +127,84 @@
           </div>
         </div>
         <!-- end -->
+
+        <!-- filters business partners -->
+        <div class="row col-12 ml-4 mb-1"
+             v-if="canWithCode(PS_ROLES.BP)">
+          <div class="row col-9 pt-3 pb-4 justify-content-between"
+               style="background-color: #E5E5E5; min-height: 60px">
+            <div class="col-9">
+              <div class="row">
+                <div class="col-3 mt-2">
+                  <b-form-select v-model="business_partners_selected_ticket_state"
+                                 :options="list_ticket_status"
+                                 size="lg"/>
+                </div>
+                <div class="col-3 mt-2">
+                  <b-form-select v-model="business_partners_selected_request_state"
+                                 :options="list_request_status"
+                                 size="lg"/>
+                </div>
+                <div class="col-5 mt-2">
+                  <b-form-input v-model="business_partners_collaborator"
+                                :options="list_request_status"
+                                placeholder="Escribe nombre o cédula del colaborador"
+                                size="lg"/>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-3">
+                  <b-form-datepicker id="business-partners-start-date-datepicker"
+                                     v-model="business_partners_star_date"
+                                     :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
+                                     type="text"
+                                     placeholder="Inicio"
+                                     autocomplete="off" />
+                </div>
+                <div class="col-3">
+                  <b-form-datepicker id="business-partners-end-date-datepicker"
+                                     v-model="business_partners_end_date"
+                                     :min="business_partners_star_date"
+                                     :disabled="!(business_partners_star_date)"
+                                     :readonly="!(business_partners_star_date)"
+                                     :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
+                                     type="text"
+                                     placeholder="Fin"
+                                     autocomplete="off" />
+                </div>
+              </div>
+            </div>
+            <div class="col mt-2">
+              <b-button :disabled="business_partners_disable_button_to_filter"
+                        pill
+                        style="background-color: #1C3A4E; color: #FFFFFF"
+                        size="lg"
+                        @click.prevent="businessPartnerApplyFilters">
+                Aplicar filtros
+                <span class="icon icon-checkmark mr-1" />
+              </b-button>
+              <b-button :disabled="business_partners_disable_button_to_filter"
+                        variant="link"
+                        style="color: #DA1414;"
+                        size="lg"
+                        @click.prevent="businessPartnerResetFilters">
+                Borrar filtros
+                <span class="icon icon-bin mr-1" />
+              </b-button>
+            </div>
+          </div>
+          <!-- descargar reporte -->
+          <div class="col ml-5' d-flex justify-content-end align-items-end">
+            <button class="btn-reporte"
+                    @click.prevent="$refs.consolidatedReport.show()">
+              <img class="leftImg1"
+                   src="@/assets/images/icons/excel.svg"/>
+              <u> Reporte Consolidado PS</u>
+            </button>
+          </div>
+        </div>
+        <!-- end -->
+
         <!-- alert -->
         <div class="col-12">
           <b-skeleton-wrapper :loading="getterProcessing">
@@ -147,6 +225,8 @@
         <!-- end -->
       </div>
       <!-- end -->
+
+     <br />
 
       <div v-if="userRolView">
         <b-card no-body class="mb-1" style="background: #E9ECEE">
@@ -851,6 +931,11 @@ export default {
     selected_request_state: null,
     message_of_request_state: 'Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que estan arriba.',
     processing: false
+    , business_partners_selected_ticket_state: null
+    , business_partners_selected_request_state: null
+    , business_partners_collaborator: null
+    , business_partners_star_date: null
+    , business_partners_end_date: null
   }),
   beforeMount() {
     this.userPermissions();
@@ -921,11 +1006,11 @@ export default {
     },
     countAllDemandsDP() {
       return this.datatableDP.rows.length;
-    },
+    }
     /***
      * Lista de estados de solicitudes
      ***/
-    list_request_status() {
+    , list_request_status() {
       return [
         {
           value: null,
@@ -984,6 +1069,13 @@ export default {
         (!this.selected_ticket_state && !this.selected_request_state)
       );
     }
+    , business_partners_disable_button_to_filter () {
+     return this.processing || !!(!this.business_partners_selected_ticket_state &&
+               !this.business_partners_selected_request_state &&
+               !this.business_partners_collaborator &&
+               !this.business_partners_star_date &&
+               !this.business_partners_end_date)
+    }
   },
   watch: {
     async selected_request_state () {
@@ -995,7 +1087,6 @@ export default {
       } else {
         await this.getAuthorizationsTime({ value: AUTHORIZATIONS_WITHOUT_TICKETS })
       }
-
       this.change_select_request_state(this.selected_request_state)
     }
   },
@@ -1017,10 +1108,57 @@ export default {
     ...mapActions("modLicenseTickets", ["getCount"]),
     ...mapMutations("modCore", ["setUser"]),
 
+    /**
+     * Resetea los filtros
+     */
+    businessPartnerResetFilters () {
+      this.business_partners_selected_ticket_state = null
+      this.business_partners_selected_request_state = null
+      this.business_partners_collaborator =  null
+      this.business_partners_star_date = null
+      this.business_partners_end_date = null
+      this.get_database(this.reset_data())
+    }
+
+    /**
+     *
+     * Aplica los filtros
+     */
+    , businessPartnerApplyFilters (page = 1) {
+      page = page.type ? 1 : page
+      const query = {}
+
+      if (this.business_partners_selected_ticket_state) {
+        if (this.list_ticket_status[this.business_partners_selected_ticket_state]) {
+          query.by_business_partners_ticket_state = this.list_ticket_status[this.business_partners_selected_ticket_state].value_send;
+        }
+      }
+
+      if (this.business_partners_selected_request_state) {
+        if (this.list_request_status[this.business_partners_selected_request_state]) {
+          query.by_business_partners_ticket_type = this.list_request_status[this.business_partners_selected_request_state].value_send;
+        }
+      }
+
+      if (this.business_partners_collaborator) {
+        query.by_business_partners_collaborator = this.business_partners_collaborator
+      }
+
+      if (this.business_partners_star_date) {
+        query.by_business_partners_start_date = this.business_partners_star_date
+      }
+
+      if (this.business_partners_end_date) {
+        query.by_business_partners_end_date = this.business_partners_end_date
+      }
+
+      this.get_database(this.reset_data(page), query)
+    }
+
     /***
      * Mensaje que se muestra en la alerta dependiendo del tiquete
      * **/
-    change_select_request_state(event) {
+    , change_select_request_state(event) {
       if (event != null) {
         if (this.list_request_status[event]) {
           return (this.message_of_request_state = this.list_request_status[event].message);
@@ -1097,14 +1235,14 @@ export default {
         this.user.core_role_id === 4 ||
         this.user.core_role_id === 8 ||
         this.user.core_role_id === 9 ||
-        this.user.core_role_id === 10 ||
-        this.user.core_role_id === 2
+        this.user.core_role_id === 10
+        // this.user.core_role_id === 2
       ) {
         this.userRolView = true;
         if (
           this.user.core_role_id === 4 ||
-          this.user.core_role_id === 10 ||
-          this.user.core_role_id === 2
+          this.user.core_role_id === 10
+          // this.user.core_role_id === 2
         ) {
           this.userRolView2 = true;
         }
@@ -1142,6 +1280,7 @@ export default {
     },
 
     getFilterAdv(page){
+      if (this.canWithCode(this.PS_ROLES.BP)) return this.businessPartnerApplyFilters(page)
       this.apply_filters(page)
       /*let data = [];
       data = {
