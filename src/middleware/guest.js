@@ -6,7 +6,7 @@ export default function guest({ next, router}) {
         localStorage.getItem('user') && localStorage.getItem('user').includes('id')
     ) {
         const { core_role_code } = JSON.parse(localStorage.getItem('user'))
-        if (core_role_code === 'business-partner') return router.push({ name: 'SelectModule' })
+        if (core_role_code === 'business-partner') return router.push({ name: 'AllDemands' })
         return router.push({ name: 'HomeOnboarding' })
     }
 
