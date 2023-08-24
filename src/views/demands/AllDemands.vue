@@ -158,7 +158,7 @@
                                      v-model="business_partners_star_date"
                                      :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
                                      type="text"
-                                     placeholder="Inicio"
+                                     placeholder="Fecha de Inicio del permiso"
                                      autocomplete="off" />
                 </div>
                 <div class="col-3">
@@ -169,7 +169,7 @@
                                      :readonly="!(business_partners_star_date)"
                                      :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
                                      type="text"
-                                     placeholder="Fin"
+                                     placeholder="Fecha fin del permiso"
                                      autocomplete="off" />
                 </div>
               </div>
