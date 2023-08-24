@@ -3,11 +3,7 @@ export default function auth({ to, next, router}) {
     sino tiene session manda al login
    */
 
-    if (
-        !localStorage.getItem('user')
-    ) {
-        return router.push({ name: 'HomeLogin' })
-    }
+    if (!localStorage.getItem('user') || !localStorage.getItem('user').includes('id')) return router.push({ name: 'HomeLogin' })
 
     /*
     valida los roles
@@ -16,11 +12,11 @@ export default function auth({ to, next, router}) {
         to.meta.roles
     ) {
         const { core_role_code } = JSON.parse(localStorage.getItem('user'))
-        if (
-            to.meta.roles.includes(core_role_code)
-        ) {
-            return next()
-        }
+        if (to.meta.roles.includes('*') || to.meta.roles.includes(core_role_code)) return next()
     }
+
+    /*
+        lo devuelve si no cumple
+     */
     return router.back()
 }

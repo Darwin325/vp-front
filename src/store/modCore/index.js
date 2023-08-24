@@ -4,12 +4,12 @@ export default {
   namespaced: true,
   state: {
     //user: null,
-    user: JSON.parse(localStorage.getItem("user") || "{}"),
+    user: JSON.parse((localStorage.getItem('user') && localStorage.getItem('user').includes('id')) ? localStorage.getItem('user') :  '{}'),
     onboarding: "",
     loadingOn: "",
     profile: "",
     errorMsj: "",
-    userData: "",
+    userData: JSON.parse((localStorage.getItem('userData') && localStorage.getItem('userData').includes('id')) ? localStorage.getItem('userData') : '{}'),
     businessPartner: "",
     moduleSelect: ""
   },

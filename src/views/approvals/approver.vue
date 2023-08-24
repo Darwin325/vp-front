@@ -19,7 +19,7 @@
               </b-col>
             </template>
             <template v-else>
-              <div class="col-12 col-md-6 col-lg-6 col-xl-6">
+              <div class="col-12 col-md-6 col-lg-6 col-xl-6" :key="keyComponent">
                 <div
                     class="cont-approval-text d-flex flex-column justify-content-around mt-0 mt-md-0"
                 >
@@ -29,7 +29,7 @@
                       class="form-approval mt-5 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center"
                   >
                     <div role="tablist">
-                      <small v-show="tickets && licenseIsEdit">
+                      <small v-show="tickets && licenseIsEdit && ticketsCanBeApproved">
                         <b-alert show variant="info">
                           Esta solicitud tiene tiquetes aereos por aprobar, por
                           favor aprobar/rechazar.
@@ -97,8 +97,8 @@
                                     <td align="center"></td>
                                     <td
                                         align="center"
-                                        v-for="day in this.nameDaysLicense"
-                                        v-bind:key="day.day"
+                                        v-for="(day, key_name_day) in this.nameDaysLicense"
+                                        :key="key_name_day"
                                     >
                                       {{ day.day }}
                                     </td>
@@ -110,7 +110,7 @@
                                     <td>
                                       <b>{{ worker.core_employee.name }}</b
                                       ><br />
-                                      <label v-if="tickets == 1">
+                                      <label v-if="tickets && ticketsCanBeApproved">
                                         <input
                                             class="mycheck"
                                             type="checkbox"
@@ -145,8 +145,8 @@
                                     </td>
                                     <td
                                         align="center"
-                                        v-for="day in worker.days"
-                                        v-bind:key="day.day"
+                                        v-for="(day, key_day) in worker.days"
+                                        :key="key_day"
                                     >
                                       <div id="ck-button">
                                         <label>
@@ -184,7 +184,7 @@
                                   </tr>
                                 </table>
 
-                                <div align="center mt-3">
+                                <div align="center mt-3" v-if="isEditLicenseForDay">
                                   <button
                                       type="button"
                                       class="btn btn-link"
@@ -259,23 +259,21 @@
                                 </tr>
                                 </thead>
                                 <tbody
-                                    v-for="worker in this.employees"
-                                    v-bind:key="worker.core_employee.sharp_id"
+                                    v-for="({ rejectedString, core_employee }, key_employee) in employees"
+                                    :key="key_employee"
                                     border="1"
                                 >
-                                <tr v-if="worker.rejectedString">
+                                <tr v-if="rejectedString">
                                   <td>
-                                    {{ worker.core_employee.name }}
+                                    {{ core_employee.name }}
                                   </td>
                                   <td>
-                                    {{ worker.rejectedString }}
+                                    {{ rejectedString }}
                                   </td>
                                   <td>
                                     <input
                                         type="text"
-                                        v-model="
-                                        reason[worker.core_employee.sharp_id]
-                                      "
+                                        v-model="reason[core_employee.sharp_id]"
                                         class="form-control"
                                         maxlength="40"
                                         value="sss"
@@ -318,7 +316,7 @@
                               accordion="my-accordion"
                               role="tabpanel"
                           >
-                            <b-card-body v-if="licenseIsEdit" class="px-5">
+                            <b-card-body v-if="isEditLicenseForDay" class="px-5">
                               <b-card-text>
                                 <div class="row">
                                   <div class="col-12 mb-md-5">
@@ -393,7 +391,7 @@
                             class="col-6 pt-0"
                             align="center"
                         >
-                          <div v-if="!loadingApproval">
+                          <div v-if="isEditLicenseForDay">
                             <button
                                 type="button"
                                 class="btn btn-block btn-darkblue-1"
@@ -439,10 +437,10 @@
                   </b-modal>
                 </div>
               </div>
-              <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-                <TemplateLetter
-                    :key="keyComponent"
-                    :id="this.$route.params.id" />
+              <div class="col-12 col-md-6 col-lg-6 col-xl-6 pt-5">
+                <letter-template :key="key_letter"
+                                 :is-edit-approval="isEditLicenseForDay"
+                                 :object-edit-approval="objectEditLetter"/>
               </div>
             </template>
             <!-- .col -->
@@ -457,7 +455,6 @@
 </template>
 
 <script>
-import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
@@ -467,8 +464,8 @@ export default {
   name: "Approval",
   components: {
     MainBarMenu,
-    HeadingUser,
-    TemplateLetter
+    HeadingUser
+    , letterTemplate: () => import('@/components/Modules/PermisosSindicales/License/Letters/Letter.vue')
   },
   data() {
     return {
@@ -534,6 +531,8 @@ export default {
         }
       ]
       , processing: true
+      , key_letter: 0
+      , objectEditLetter: []
     };
   },
   beforeMount() {
@@ -637,6 +636,9 @@ export default {
       var timeDiff = Math.abs(startDate.getTime() - createAt.getTime());
       return Math.ceil(timeDiff / (1000 * 3600 * 24));
     }
+    , ticketsCanBeApproved () {
+      return (this.request.data) ? !!(this.request.data.license.license_employees.find(( { ticket, approver_id } ) => ticket.status === 'pending' && approver_id === this.user.id)) : false
+    }
     , licenseIsEdit () {
       const states = {
         cancelled: false
@@ -652,6 +654,16 @@ export default {
       }
       if (this.statusRequest in values) return { value: true, msj: values[this.statusRequest] }
       return { value: false, msj: this.statusRequest }
+    }
+    , isEditLicenseForDay () {
+      if (
+          this.employees.length
+      ) {
+        const permit = ['pending']
+        const result = this.arrayColumn(this.arrayFlat(this.arrayColumn(this.employees, 'days'), 'status'),'status')
+        return (!!result.filter(item => permit.indexOf(item) !== -1).length)
+      }
+      return false
     }
   },
   methods: {
@@ -673,7 +685,6 @@ export default {
           ) {
             this.employees[i]["approvalString"] +=
               this.approvals[j].date.substring(8, 10) + ", ";
-            //alert("Aprobado "+this.approvals[j].date);
             monthsA.push(
               this.monthNames[parseInt(this.approvals[j].date.substring(5, 7))]
             );
@@ -707,6 +718,16 @@ export default {
           this.employees[i]["rejectedString"] += ".";
         }
       }
+      this.objectEditLetter = this.employees.map(({ approvalString, sharp_id, rejectedString, core_employee }) => {
+         return {
+           sharp_id
+           , name: core_employee.name
+           , cc: core_employee.cc
+           , days_approval: approvalString || null
+           , days_rejected: rejectedString || null
+         }
+      })
+
       this.keyComponent += 1; // Actualiza TemplateLetter
     },
 
@@ -748,7 +769,6 @@ export default {
       // Controla que se hayan ingresado todas las razones de rechazo
       let validation = 0;
       this.approvals.forEach(worker => {
-        //alert(worker.status);
         if (worker.status == "rejected") {
           //alert(this.reason[worker.sharp_id]);
           if (
@@ -778,18 +798,23 @@ export default {
           reason: this.reason[motivo]
         });
 
-        if (this.tiquetes[motivo] == true) {
-          this.ticketsApprobals.push({
-            sharp_id: motivo,
-            status: "approved"
-          });
-        } else {
-          this.ticketsApprobals.push({
-            sharp_id: motivo,
-            status: "rejected"
-          });
+        if (
+            this.ticketsCanBeApproved
+        ) {
+          if (this.tiquetes[motivo] == true) {
+            this.ticketsApprobals.push({
+              sharp_id: motivo,
+              status: "approved"
+            });
+          } else {
+            this.ticketsApprobals.push({
+              sharp_id: motivo,
+              status: "rejected"
+            });
+          }
         }
       }
+
       /*this.employees.forEach(worker => {
         if(this.reason[worker.sharp_id]){
           this.reasons.push({
@@ -825,10 +850,9 @@ export default {
         ticketsApprobals: this.ticketsApprobals
       };
 
-      //alert(JSON.stringify(data));
       await this.actSaveApproval(data)
         .then(() => {
-          this.keyComponent += 1;
+          this.key_letter += 1;
           this.showModal(
             "Las fechas quedaron actualizadas en el sistema, por favor revisar la carta",
             0

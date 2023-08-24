@@ -3,7 +3,7 @@
 */
 
 :root {
-    --main-primary-color: #7A7CFF;
+    --main-primary-color: rgba(93, 95, 239, 1);
     --main-outline-primary-color: #ECECFF;
     --main-success-color: #00761A;
     --main-outline-success-color: #F6FFED;
@@ -389,7 +389,7 @@
       display: inline;
       margin: 10px auto 2rem auto;
       width: auto;
-      height: 50px;
+      height: 70px;
       max-width: 220px;
       &.hidden {
         display: none;
@@ -461,4 +461,73 @@
         border: 1px solid var(--main-primary-color);
         background-color: transparent !important;
     }
+}
+
+
+/**
+    tabs buttons health tracker
+ */
+
+.button-type-tabs {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 4px;
+    gap: 4px;
+    width: fit-content;
+    background: #FFFFFF;
+    //margin-bottom: 24px;
+    /* CTA/01 */
+    border: 1px solid #C9CAFF;
+    border-radius: 48px;
+    font-size: 16px;
+
+     .active {
+        width: 100%;
+        border: 0 !important;
+        background-color: var(--main-primary-color) !important;
+        border-radius: 50px;
+        color: #FFFFFF !important;
+        padding: 8px 16px !important;
+    }
+
+    .inactive {
+        width: 100%;
+        padding: 8px 16px !important;
+        border: 0 !important;
+        border-radius: 50px !important;
+        background: transparent;
+        color: rgba(84, 110, 122, 1);
+        &:hover {
+            background: #c9caff;
+            border: 0 !important;
+            border-radius: 50px !important;
+            color: black;
+        }
+    }
+}
+
+#select_of_health_tracker {
+    .vs__dropdown-toggle{
+        font-size: 15px;
+        height: 50px;
+        input{
+            margin-top: 0;
+            font-size: 16px;
+            color: rgba(120, 144, 156, 1);
+        }
+        border-radius: 10px;
+        flex-grow: 0;
+        padding: 5px 10px;
+    }
+    .vs__actions {
+        svg {
+            fill: rgba(120, 144, 156, 1);
+        }
+    }
+}
+
+
+.blur {
+    filter: blur(2px);
 }

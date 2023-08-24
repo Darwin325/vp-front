@@ -19,7 +19,6 @@
               </template>
               <template v-else>
                 <div class="cont-request-text d-flex flex-column justify-content-around mt-0 mt-md-1">
-
                   <form
                       @submit="SendRequest"
                       onsubmit="return false"
@@ -191,6 +190,7 @@
                                 <label>
                                   <p class="p2">
                                     <input id="p-dia"
+                                           :disabled="!isEdit"
                                            class="mycheck"
                                            type="checkbox"
                                            v-model="unDiaPermiso"
@@ -202,6 +202,7 @@
                               </div>
                               <div class="col-4 mb-md-5">
                                 <b-form-datepicker
+                                    :disabled="!isEdit"
                                     :min="minDate"
                                     v-model="fechaIni"
                                     class="mb-2"
@@ -214,6 +215,7 @@
                               </div>
                               <div v-show="!unDiaPermiso" class="col-4 ml-0 mb-md-5">
                                 <b-form-datepicker
+                                    :disabled="!isEdit"
                                     :min="fechaIni"
                                     v-model="fechaFin"
                                     class="mb-2"
@@ -243,6 +245,7 @@
                               </div>
                               <div class="col-8">
                                 <input type="text"
+                                       :disabled="!isEdit"
                                        v-model="motivoPermiso"
                                        placeholder="Escribe el motivo..."
                                        class="form-control"
@@ -268,6 +271,7 @@
                               </div>
                               <div class="col-4 mb-md-5">
                                 <input type="text"
+                                       :disabled="!isEdit"
                                        v-model="horaIda"
                                        placeholder="00:00am - 00:00am"
                                        class="form-control"
@@ -275,6 +279,7 @@
                               </div>
                               <div class="col-4 mb-md-5">
                                 <input type="text"
+                                       :disabled="!isEdit"
                                        v-model="horaRegreso"
                                        placeholder="00:00pm - 00:00pm"
                                        class="form-control"
@@ -314,10 +319,11 @@
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
                                   <v-select
-                                      class="style-filter"
-                                      label="name"
-                                      :options="cities.data"
-                                      v-model="ciudadDestino" />
+                                    :disabled="!isEdit"
+                                    class="style-filter"
+                                    label="name"
+                                    :options="cities.data"
+                                    v-model="ciudadDestino" />
                                 </div>
                                 <template v-if="ticket">
                                   <div class="col-4 mb-md-0 mt-3">
@@ -325,10 +331,11 @@
                                   </div>
                                   <div class="col-8 mb-md-0 mt-3">
                                     <v-select
-                                        class="style-filter"
-                                        label="name"
-                                        :options="cities.data"
-                                        v-model="ciudadActividad" />
+                                      :disabled="!isEdit"
+                                      class="style-filter"
+                                      label="name"
+                                      :options="cities.data"
+                                      v-model="ciudadActividad" />
                                   </div>
                                 </template>
                               </div>
@@ -338,6 +345,7 @@
                                 </div>
                                 <div class="col-8 mb-md-0">
                                   <v-select
+                                      :disabled="!isEdit"
                                       class="style-filter"
                                       label="name"
                                       :options="countries.data"
@@ -347,7 +355,9 @@
                                   <p class="p1">¿Cual es tu ciudad destino?</p>
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
-                                  <input type="text"
+                                  <input  
+                                         :disabled="!isEdit"
+                                         type="text"
                                          v-model="ciudadDestinointer"
                                          placeholder="Escribe la ciudad..."
                                          class="form-control"
@@ -358,6 +368,7 @@
                                 </div>
                                 <div class="col-8 mb-md-0 mt-3">
                                   <v-select
+                                      :disabled="!isEdit"
                                       class="style-filter"
                                       label="name"
                                       :options="cities.data"
@@ -521,7 +532,7 @@
                         </div>
                         <div class="col-6 pt-5" align="center">
                           <button type="submit"
-                                  :disabled="!validateGeneralData"
+                                  :disabled="!validaionSendRequest"
                                   class="btn btn-block btn-darkblue-1"
                                   v-if="error_solicited_sindical === false">
                             <img class="logoImg" src="@/assets/images/icons/sendM.svg">
@@ -544,7 +555,6 @@
                           </ul>
                           </p>
                         </div>
-
 
                         <div class="col-12 pt-5" align="center">
                           <small v-show="error.flag" class="alert-danger">
@@ -593,26 +603,9 @@
                 </b-modal>
               </div>
             </div>
-            <div class="col-12 col-md-6 col-lg-6 col-xl-6 ml-0 mr-0">
-              <template-letter
-                  :bp = "bp.text ? bp.text : ''"
-                  :city = "bp.city"
-                  :society = "bp.society"
-                  :fechaIni = "fechaIni"
-                  :fechaFin = "fechaFin2"
-                  :motivoPermiso= "motivoPermiso"
-                  :colaboradores = "colaboradores"
-                  :infoAdicional = "infoAdicional"
-                  :ciudadActividad = "ciudadActividad2"
-                  :ciudadInter = "ciudadActividad3"
-                  :countryDestino = "country.name"
-                  :tiquetes= "ticket"
-                  :horaIni= "startHour"
-                  :horaFin= "endHour"
-                  :unDiaPermiso = "unDiaPermiso"
-                  :optionCountry = "type"
-                  :is-national="showIfIsNational"
-                  :is-international="showIfIsInternational"/>
+            <div class="col-12 col-md-6 col-lg-6 col-xl-6 ml-0 mr-0" style="border:1px solid #cecece;">
+              <license-template :is-edit="true"
+                                :object-edit="licenseTemplateObjectEdit"/>
             </div>
             <!-- .col -->
           </div>
@@ -626,7 +619,6 @@
 </template>
 
 <script>
-import TemplateLetter from "./TemplateLetter.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import { mapActions, mapState, mapGetters } from "vuex";
@@ -641,9 +633,9 @@ export default {
   name: "HomeRequest",
   components: {
     MainBarMenu,
-    TemplateLetter,
     HeadingUser,
     toasterInformative: () => import("@/components/common/toasters/Informative.vue")
+    , licenseTemplate: () => import('../../components/Modules/PermisosSindicales/License/Letters/License/License.vue')
   },
   data: () => ({
     serverPath: serverConfig.permisosURL,
@@ -756,7 +748,8 @@ export default {
       }
       else{
         this.flagPath = 1;
-        this.$refs['my-modal-availability'].show();
+        this.$router.push({ name: 'errorPage', params:  { code: 401 } })
+        // this.$refs['my-modal-availability'].show();
       }
     });
 
@@ -790,6 +783,27 @@ export default {
       "societies",
       "allSites"
     ])
+    , licenseTemplateObjectEdit () {
+       return {
+         destination_city_name: (this.type === NATIONAL) ? (this.ciudadDestino.name ? `${this.capitalizeText(this.ciudadDestino.name.split(',')[0])} - ${this.capitalizeText(this.ciudadDestino.name.split(',')[1])}` : '') : this.ciudadDestinointer
+         , business_partner_society: this.bp.society || null
+         , business_partner_name: this.bp.text || null
+         , motive: this.motivoPermiso || null
+         , additional_information: this.infoAdicional || null
+         , collaborators: this.colaboradores || null
+         , tickets: this.ticket
+         , ticket_type: this.type || ''
+         , start_date: this.fechaIni || ''
+         , end_date: this.unDiaPermiso ? this.fechaIni : this.fechaFin
+         , origin_city_name: this.ciudadActividad.name ? `${this.capitalizeText(this.ciudadActividad.name.split(',')[0])} - ${this.capitalizeText(this.ciudadActividad.name.split(',')[1])}` : null
+       }
+    }
+    , isEdit () {
+      return !!(this.formatBusinessDate && !this.processing_setting)
+    }
+    , validaionSendRequest () {
+      return !!(this.validateGeneralData && this.approverSel.length == this.colaboradores.length)
+    }
     ,showRequestLimit()
     {
         return !this.processing_limit_request && this.getLimitValidation.available === false && this.canWithCode('solicitante-sindical') && this.ticket
@@ -913,7 +927,10 @@ export default {
      **/
     , validateGeneralData ()
     {
-      return !!(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.horaIda && this.horaRegreso)
+      const valid_initial = !!(this.bp && this.fechaIni && this.fechaFin && this.motivoPermiso && this.horaIda && this.horaRegreso)
+      const valid_national = !!(valid_initial && this.ciudadDestino && this.ciudadActividad3 && this.ciudadActividad2)
+      const valid_international = !!(valid_initial && this.country.name && this.ciudadDestinointer && this.ciudadActividad)
+      return this.ticket ? (this.type === NATIONAL ? (valid_national) : (valid_international) ) : (valid_initial && this.ciudadDestino)
     }
     , ...mapGetters('modSettings', [
       'getterSetting'
@@ -971,7 +988,8 @@ export default {
       this.processing_setting = false
     },
     async type () {
-      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type })
+      this.processing_setting = true
+      await this.actGetBusinessDate({ date: this.fechaIni, ticket_type: !this.ticket || this.type }).finally(() => this.processing_setting = false)
       this.valid_tickets()
     },
   },
@@ -1094,7 +1112,6 @@ export default {
         return {
           sharp_id: sharp_id
           , approver_id: map.find(value => value.sharp_id === sharp_id).approver_id
-
         }
       })
 
@@ -1313,15 +1330,6 @@ export default {
       });
 
     },
-
-    // setApprovers(i){
-    //   console.log(this.approversSelect)
-    //   this.workers.approvers.forEach(x => {
-    //     if(x.name === this.approversSelect[i].name){
-    //       this.approverSel[i] = x.id
-    //     }
-    //   })
-    // },
 
     validateSel(){
       this.colaboradores.forEach((worker,i) => {

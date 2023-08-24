@@ -1,0 +1,53 @@
+import { defineComponent } from 'vue'
+import { mapActions, mapGetters } from 'vuex'
+import approval from '../Letters/Approval/Approval.vue'
+import license from '../Letters/License/License.vue'
+
+export default defineComponent ({
+    name: 'letter'
+    , props: {
+        isEditApproval: {
+            type: Boolean
+            , required: false
+            , default: false
+        }
+        , objectEditApproval: {
+            type: Array
+            , required: false
+            , default: () => ([])
+        }
+    }
+    , components: {
+        approval
+        , license
+    }
+    , data: () => ({
+         can_be_downloaded_approval: false
+    })
+    , computed: {
+        downloadLicense () {
+            return this.backendPath.concat(`/v2/licenses/${this.id}/download-in-pdf`)
+        }
+        , downloadApproval () {
+            return this.backendPath.concat(`/v2/licenses/${this.id}/download-approval-in-pdf`)
+        }
+        , id () {
+            return Number(this.$route.params.id || 0)
+        }
+        , show () {
+            return this.getProcessingLicense === false
+        }
+        , ...mapGetters('permisosSindicalesV2License' ,[
+            'getProcessingLicense'
+        ])
+    }
+    , async beforeMount () {
+        await this.getLicenseAction({ id: this.id })
+        this.can_be_downloaded_approval = this.$refs.approval ? this.$refs.approval.canBeDownloaded : false
+    }
+    , methods: {
+        ...mapActions('permisosSindicalesV2License', [
+            'getLicenseAction'
+        ])
+    }
+})

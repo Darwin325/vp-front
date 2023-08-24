@@ -1,0 +1,22 @@
+#worker_data {
+  .vs__dropdown-toggle{
+    font-size: 15px;
+    height: 50px;
+    input{
+      margin-top: 0;
+      font-size: 16px;
+      color: rgba(120, 144, 156, 1);
+    }
+    border-radius: 100px;
+    flex-grow: 0;
+    padding: 5px 10px;
+  }
+  .vs__actions {
+    svg {
+      fill: var(--main-primary-color);
+    }
+  }
+  //.vs__open-indicator {
+  //  display: none;
+  //}
+}

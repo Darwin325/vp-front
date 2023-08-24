@@ -37,6 +37,10 @@ export default {
     },
     getters: {
         getEmployeesBySearch : (state) => { return state.employeesBySearch }
+        , getEmployeeInfo : (state) => { return state.employeeInfo }
+        , getGroupsDiagnostics: (state) => { return state.groupsDiagnostics }
+        , getDiagnostics: (state) => { return state.diagnostics }
+
     },
     mutations: {
         setLoading: (state, loading) => {

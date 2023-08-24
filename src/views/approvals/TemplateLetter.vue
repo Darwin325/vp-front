@@ -24,7 +24,7 @@
                     <span v-if="processing">
                       <b-skeleton />
                     </span>
-                    {{this.bpCity.name}}, <b class="p1">{{fechaSol}}</b><br>
+                    {{ cityName }}, <b class="p1">{{fechaSol}}</b><br>
                     Sres.<br>
                     <span v-if="processing">
                       <b-skeleton />
@@ -192,7 +192,7 @@
                 </div>
                 <p class="p3"><br>
                   <span v-if="processing"> <b-skeleton /> </span>
-                  {{this.bpCity.name}}, {{dateString}} <br>
+                  {{ cityName }}, {{dateString}} <br>
                   Señores <span v-if="processing"> <b-skeleton /> </span> {{this.laborUnion}} <br>
                   Sr. <span v-if="processing"> <b-skeleton /> </span> {{this.petitioner.name}}<br>
                   Asunto: Respuesta a solicitud permiso sindical del {{fechaSol}} <br><br>
@@ -258,7 +258,7 @@
                 <table v-else border="1" width="100%">
                     <thead>
                     <tr align="center" bgcolor="#c4c4c4">
-                      <td><b class="p1">ID HCM</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Tiquetes</b></td><td><b class="p1">Firma aprobador</b></td>
+                      <td><b class="p1">ID HCM</b></td><td><b class="p1">Colaborador</b></td><td><b class="p1">Días de permiso</b></td><td><b class="p1">Tiquete</b></td><td><b class="p1">Firma aprobador</b></td>
                     </tr>
                     </thead>
                     <tbody v-for="colaborador in colaboradores" :key="colaborador.core_employee.sharp_id" align="center">
@@ -274,7 +274,7 @@
                         {{colaborador.approvalString}}
                       </td>
                       <td>
-                        {{((colaborador.ticket.status == 'approved') ? 'Aprobado' : (colaborador.ticket.status == 'rejected') ? 'Rechazado' : 'Pendiente')}}
+                        {{ getTicketType(colaborador.ticket.status) }}
                       </td>
                       <td>
                         <img align="center" style="width:50px;height:25px;"
@@ -351,14 +351,23 @@
             </div>
             </b-tab>
             <template #tabs-end>
-              <li  v-if="validDownloadPDF" role="presentation" class="nav-item align-self-center p4">
-                  Descargar PDFs:
-                <a :href="serverPath+'/licensePDF/'+id" target="_blank" style="text-decoration: underline;">
+              <li v-if="validDownloadPDF"
+                  role="presentation"
+                  class="nav-item align-self-center p4">
+                  Descargar PDF's:
+                <a :href="serverPath+'/licensePDF/'+id" target="_blank"
+                   style="text-decoration: underline;">
                   Permiso
-                </a> - 
-                <a :href="serverPath+'/approvalPDF/'+id+'/'+societyId" target="_blank" style="text-decoration: underline;">
-                  Respuesta
                 </a>
+                <template v-if="allowDownloadWithOneApproval">
+                  -
+                  <a
+                      :href="serverPath+'/approvalPDF/'+id+'/'+societyId"
+                      target="_blank"
+                      style="text-decoration: underline;">
+                    Respuesta
+                  </a>
+                </template>
               </li>
             </template>
           </b-tabs>
@@ -409,7 +418,6 @@ export default {
       },
       solStatus: '',
       laborUnion: "",
-      bpCity: "",      
       bpSociety: [],
       fechaSol: '',
       fechaIni: '',
@@ -446,7 +454,6 @@ export default {
         this.template.data = (this.request.data.license.template) ? this.request.data.license.template : [];
         this.petitioner = this.request.data.license.petitioner;
         this.bpSociety = this.request.data.license.petitioner_society;
-        this.bpCity = this.request.data.license.bp_city;
         this.laborUnion = this.request.data.license.labor_union;
         this.tiquetes = this.request.data.license.tickets;
         this.optionCountry = this.request.data.license.license_employees[0].ticket.type;
@@ -512,7 +519,9 @@ export default {
   computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request"])
-
+    , cityName () {
+      return this.request.data.license.bp_city ? this.request.data.license.bp_city.name : null
+    }
     , isNational () {
       return (this.optionCountry === NATIONAL)
     }
@@ -526,7 +535,7 @@ export default {
           .split("T")[0];
     }
     , validDownloadPDF() {
-      const values = ['closed', 'approved']
+      const values = ['closed', 'approved', 'pending']
       return this.request.data ? (values.includes(this.request.data.license.status) && this.societyId ) : false
     }
 
@@ -538,11 +547,29 @@ export default {
     {
       return this.request.data ? 'license_employees' in this.request.data.license ? this.getSocietyId(this.request.data.license.license_employees) :  0 : 0
     }
+    /*
+    Permite descargar la carta con una respuesta de un aprobador (No depende de otras)
+     */
+    , allowDownloadWithOneApproval ()
+    {
+      const values = [ 'approved' , 'closed', 'rejected' ]
+      return this.request.data ? !!(this.request.data.license.license_employees.find(({ days }) => days.find(({ status }) => values.includes(status)))) : false
+    }
   },
   methods: {
     ...mapActions("modRequest", [
     "actGetRequest",
     ])
+    , getTicketType (value) {
+      const values = {
+        approved: 'Aprobado'
+        , closed: 'Cerrado'
+        , rejected: 'Rechazado'
+        , pending: 'Pendiente'
+      }
+      if (value in values) return values[value]
+      return 'No aplica'
+    }
     , getSocietyId (license_employees)
     {
      return ([...new Set(license_employees.map(item => item.core_employee.society_id))].shift()??0)
