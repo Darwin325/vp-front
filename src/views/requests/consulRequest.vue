@@ -364,6 +364,9 @@
                       </div>
                     </div>
                   </form>
+                  <!-- Management by Business Partner-->
+                  <component class="component-management"
+                             :is="loadComponentIsBusinessPartner"/>
                 </div>
                 <div>
                   <b-modal
@@ -423,6 +426,8 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import {mapActions, mapGetters, mapState} from "vuex";
 import serverConfig from "./../../services/config";
 
+import Management from '@/components/Modules/PermisosSindicales/License/Management/Management.vue'
+
 export default {
   name: "ConsulRequest",
   components: {
@@ -431,6 +436,7 @@ export default {
     HeadingUser,
     toasterInformative: () => import("@/components/common/toasters/Informative.vue")
     , letterTemplate: () => import('@/components/Modules/PermisosSindicales/License/Letters/Letter.vue')
+    , Management
   },
   data() {
     return {   
@@ -511,6 +517,12 @@ export default {
   ,  computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request","loading","settings"])
+    /**
+     * Cargar el componente si el usuarios es business parter (seguimiento)
+     */
+    , loadComponentIsBusinessPartner () {
+      return (this.canWithCode('business-partner')) ? Management : null
+    }
     , listFilesTkt () {
       return this.colaboradores.map(({ ticket } ) => ticket.image || null)
     }
@@ -914,6 +926,11 @@ export default {
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
+.component-management {
+  border: 1px solid rgba(28, 58, 78, 1);
+  padding: 20px;
+}
+
 .page-consulRequest {
   .title-1 {
         font-size: 24px;
