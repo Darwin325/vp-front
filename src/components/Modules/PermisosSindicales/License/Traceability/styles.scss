@@ -1,0 +1,28 @@
+.title {
+  color: rgba(28, 58, 78, 1);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.sub-title {
+  color: rgba(28, 58, 78, 1);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.box {
+  background-color: rgba(235, 235, 235, 1);
+  max-width: 393px;
+  height: auto;
+  border: 1px solid rgba(28, 58, 78, 1);
+  padding: 8px 0 0 15px;
+}
+
+.box-body {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.box-body-bold {
+  font-weight: bold;
+}
