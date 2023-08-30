@@ -365,8 +365,12 @@
                     </div>
                   </form>
                   <!-- Management by Business Partner-->
-                  <component class="component-management"
-                             :is="loadComponentIsBusinessPartner"/>
+                  <template v-if="canWithCode('business-partner')">
+                    <traceability :createdAt="getLicense.created_at"
+                                  :name="getLicense.petitioner.name"/>
+                    <br>
+                    <management class="component-management"/>
+                  </template>
                 </div>
                 <div>
                   <b-modal
@@ -426,7 +430,6 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import {mapActions, mapGetters, mapState} from "vuex";
 import serverConfig from "./../../services/config";
 
-import Management from '@/components/Modules/PermisosSindicales/License/Management/Management.vue'
 
 export default {
   name: "ConsulRequest",
@@ -436,7 +439,8 @@ export default {
     HeadingUser,
     toasterInformative: () => import("@/components/common/toasters/Informative.vue")
     , letterTemplate: () => import('@/components/Modules/PermisosSindicales/License/Letters/Letter.vue')
-    , Management
+    , Management: () => import('@/components/Modules/PermisosSindicales/License/Management/Management.vue')
+    , Traceability: () => import('@/components/Modules/PermisosSindicales/License/Traceability/Traceability.vue')
   },
   data() {
     return {   
@@ -517,12 +521,6 @@ export default {
   ,  computed: {
     ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request","loading","settings"])
-    /**
-     * Cargar el componente si el usuarios es business parter (seguimiento)
-     */
-    , loadComponentIsBusinessPartner () {
-      return (this.canWithCode('business-partner')) ? Management : null
-    }
     , listFilesTkt () {
       return this.colaboradores.map(({ ticket } ) => ticket.image || null)
     }
