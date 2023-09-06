@@ -69,11 +69,6 @@
                           {{ days_approval.slice(0, -1) }}
                       </span>
                         {{ getDay | moment('[/]YYYY') }}
-                        {{ tickets ? `con tiquetes aéreos ${getFirstCoreEmployee.ticket.type.toLowerCase()}es desde` : null }}
-                        {{ getFirstCoreEmployee.ticket.origin_city ? mapperText(getFirstCoreEmployee.ticket.origin_city.name) : null }}
-                        {{ getFirstCoreEmployee.ticket.origin_city ? getFirstCoreEmployee.ticket.origin_city.department_ ? `- ${mapperText(getFirstCoreEmployee.ticket.origin_city.department_.name)}` : '' : '' }}
-                        {{ tickets ? 'hasta' : 'a' }}
-                        {{ mapperText(getFirstCoreEmployee.ticket.destination_city_name) }}{{ getFirstCoreEmployee.ticket.destination_department_id ?  `- ${mapperText(getFirstCoreEmployee.ticket.destination_department.name)}` : null}}
                         para el colaborador
                         {{ capitalizeText(name) }}
                         identificado con sharp id
@@ -104,11 +99,6 @@
                           {{ days_rejected.slice(0, -1) }}
                       </span>
                         {{ getDay | moment('[/]YYYY') }}
-                        {{ tickets ? `con tiquetes aéreos ${getFirstCoreEmployee.ticket.type.toLowerCase()}es desde` : null }}
-                        {{ getFirstCoreEmployee.ticket.origin_city ? mapperText(getFirstCoreEmployee.ticket.origin_city.name) : null }}
-                        {{ getFirstCoreEmployee.ticket.origin_city ? getFirstCoreEmployee.ticket.origin_city.department_ ? `- ${mapperText(getFirstCoreEmployee.ticket.origin_city.department_.name)}` : '' : '' }}
-                        {{ tickets ? 'hasta' : 'a' }}
-                        {{ mapperText(getFirstCoreEmployee.ticket.destination_city_name) }}{{ getFirstCoreEmployee.ticket.destination_department_id ?  `- ${mapperText(getFirstCoreEmployee.ticket.destination_department.name)}` : null}}
                         para el colaborador
                         {{ capitalizeText(name) }}
                         identificado con sharp id
@@ -142,11 +132,6 @@
                   {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                 </span>
                         de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                        {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                        {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
-                        {{ license_employee.ticket.origin_city ? license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' : '' }}
-                        {{ tickets ? 'hasta' : 'a' }}
-                        {{ mapperText(license_employee.ticket.destination_city_name) }} {{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                         para el colaborador
                         {{ capitalizeText(license_employee.core_employee.name) }}
                         identificado con sharp id
@@ -179,11 +164,6 @@
                   {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                 </span>
                         de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                        {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                        {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
-                        {{ license_employee.ticket.origin_city ? license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' : '' }}
-                        {{ tickets ? 'hasta' : 'a' }}
-                        {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                         para el colaborador
                         {{ capitalizeText(license_employee.core_employee.name) }}
                         identificado con sharp id
@@ -213,11 +193,6 @@
                   {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                 </span>
                         de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                        {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                        {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
-                        {{ license_employee.ticket.origin_city ? license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' : '' }}
-                        {{ tickets ? 'hasta' : 'a' }}
-                        {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `, ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                         para el colaborador
                         {{ license_employee.core_employee.name }}
                         identificado con sharp id
@@ -234,7 +209,55 @@
             </template>
             <template v-else>
               <div v-if="isEdit">
-                real tiem
+                <!-- aprobados -->
+                <div v-if="isEditInclude(arrayColumn(objectEdit, 'days_approval'))">
+                  <p class="pb-4">
+                    Nos complace
+                    <span class="bold"> aprobar los días </span>
+                    <span v-for="({ days_approval, name, sharp_id, cc }, license_employee_index) in isEditFilterDays('days_approval')"
+                          :key="license_employee_index">
+                       <span class="bold">
+                         {{ days_approval.slice(0, -1) }}
+                         {{ getDay | moment('[/]YYYY') }}
+                       </span>
+                      para el colaborador
+                      <span class="bold">
+                        {{ capitalizeText(name) }}
+                        identificado con sharp id
+                        {{ sharp_id }}
+                        y número de cédula
+                        {{ cc }}
+                        con motivo de
+                        {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null }}
+                      </span>
+                    </span>
+                  </p>
+                </div>
+
+                <!-- rechazados -->
+                <div v-if="isEditInclude(arrayColumn(objectEdit, 'days_rejected'))">
+                  <p class="pb-4">
+                    Comunicamos
+                    <span class="bold"> rechazar los días </span>
+                    <span v-for="({ days_rejected, sharp_id, name, cc }, license_employee_index) in isEditFilterDays('days_rejected')"
+                          :key="license_employee_index">
+                      <span class="bold">
+                        {{ days_rejected.slice(0, -1) }}
+                        {{ getDay | moment('[/]YYYY') }}
+                      </span>
+                       para el colaborador
+                      <span class="bold">
+                         {{ capitalizeText(name) }}
+                        identificado con sharp id
+                        {{ sharp_id }}
+                        y número de cédula
+                        {{ cc }}
+                        con motivo de
+                        {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null }}
+                      </span>
+                    </span>
+                  </p>
+                </div>
               </div>
               <div v-else>
                 <!-- aprobados -->
@@ -252,12 +275,7 @@
                       {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                     </span>
                      de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                     {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                     {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
-                     {{ license_employee.ticket.origin_city ? license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' : '' }}
-                     {{ tickets ? 'hasta' : 'a' }}
-                     {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
-                     para el colaborador
+                      para el colaborador
                      {{ capitalizeText(license_employee.core_employee.name) }}
                      identificado con sharp id
                      {{ license_employee.core_employee.sharp_id }}
@@ -284,11 +302,6 @@
                         {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
                       </span>
                        de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
-                       {{ tickets ? `con tiquetes aéreos ${license_employee.ticket.type.toLowerCase()}es desde` : null }}
-                       {{ license_employee.ticket.origin_city ? mapperText(license_employee.ticket.origin_city.name) : null }}
-                       {{ license_employee.ticket.origin_city ? license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' : ''}}
-                       {{ tickets ? 'hasta' : 'a' }}
-                       {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
                        para el colaborador
                        {{ capitalizeText(license_employee.core_employee.name) }}
                        identificado con sharp id
@@ -312,6 +325,34 @@
                   convención colectiva de trabajo:
                 </p>
                 <ul class="ul-disc">
+                <template v-if="isEdit">
+                  <!-- aprobados -->
+                    <li v-for="({ days_approval, name, sharp_id, cc }, license_employee_index) in isEditFilterDays('days_approval')"
+                        :key="license_employee_index">
+                      <strong>
+                        Aprobar los días
+                        <span class="bold">
+                        {{ days_approval.slice(0, -1) }}
+                    </span>
+                        {{ getDay | moment('[/]YYYY') }}
+                        {{ `y rechazo de los tiquetes aéreos ${getFirstCoreEmployee.ticket.type.toLowerCase()}es desde` }}
+                        {{ getFirstCoreEmployee.ticket.origin_city ? mapperText(getFirstCoreEmployee.ticket.origin_city.name) : null }}
+                        {{ getFirstCoreEmployee.ticket.origin_city ? getFirstCoreEmployee.ticket.origin_city.department_ ? `- ${mapperText(getFirstCoreEmployee.ticket.origin_city.department_.name)}` : '' : '' }}
+                        {{ tickets ? 'hasta' : 'a' }}
+                        {{ mapperText(getFirstCoreEmployee.ticket.destination_city_name) }}{{ getFirstCoreEmployee.ticket.destination_department_id ?  `- ${mapperText(getFirstCoreEmployee.ticket.destination_department.name)}` : null}}
+                        para el colaborador
+                        {{ capitalizeText(name) }}
+                        identificado con sharp id
+                        {{ sharp_id }}
+                        y número de cédula
+                        {{ cc }}
+                        con motivo de
+                        {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null }}
+                      </strong>
+                    </li>
+                </template>
+
+                <template v-else>
                   <li v-for="(license_employee, license_employee_index) in licenseEmployeeMapDays(licenseEmployeeFilterDays('approved'), 'approved')"
                       :key="license_employee_index">
                     <strong>Aprobar los días
@@ -340,6 +381,8 @@
                       {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.`: null }}
                     </strong>
                   </li>
+                </template>
+
                 </ul>
                 <p class="pt-4 pb-4">
                   Sin embargo, nos permitimos notificarle que en virtud de lo pactado en la
