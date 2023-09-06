@@ -549,7 +549,7 @@ const routes = [
 
     {
       path: '/tipshiftReport/:id/:fecha/:pdv',
-      name: 'tipshiftReport',
+      name: 'tipshiftReportWithParameters',
       component: tipshiftReport
     },
   /**
