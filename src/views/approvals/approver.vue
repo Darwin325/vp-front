@@ -393,6 +393,7 @@
                         >
                           <div v-if="isEditLicenseForDay">
                             <button
+                                :disabled="processing_save_dates"
                                 type="button"
                                 class="btn btn-block btn-darkblue-1"
                                 v-on:click="approvalDates"
@@ -533,6 +534,7 @@ export default {
       , processing: true
       , key_letter: 0
       , objectEditLetter: []
+      , processing_save_dates: false
     };
   },
   beforeMount() {
@@ -665,12 +667,23 @@ export default {
       }
       return false
     }
-  },
-  methods: {
+  }
+  , methods: {
     ...mapActions("modApproval", ["actSaveApproval"]),
-    ...mapActions("modRequest", ["actGetRequest", "actSaveComments"]),
-
-    updateState() {
+    ...mapActions("modRequest", ["actGetRequest", "actSaveComments"])
+    , makeObjectEditLetter () {
+      this.objectEditLetter = this.employees.map(({ approvalString, sharp_id, rejectedString, core_employee }) => {
+        return {
+          sharp_id
+          , name: core_employee.name
+          , cc: core_employee.cc
+          , days_approval: approvalString || null
+          , days_rejected: rejectedString || null
+          , reason: this.reason[sharp_id]
+        }
+      })
+    }
+    , updateState() {
       let monthsA = [];
       let monthsR = [];
       for (let i = 0; i < this.employees.length; i++) {
@@ -718,15 +731,7 @@ export default {
           this.employees[i]["rejectedString"] += ".";
         }
       }
-      this.objectEditLetter = this.employees.map(({ approvalString, sharp_id, rejectedString, core_employee }) => {
-         return {
-           sharp_id
-           , name: core_employee.name
-           , cc: core_employee.cc
-           , days_approval: approvalString || null
-           , days_rejected: rejectedString || null
-         }
-      })
+      this.makeObjectEditLetter()
 
       this.keyComponent += 1; // Actualiza TemplateLetter
     },
@@ -850,6 +855,7 @@ export default {
         ticketsApprobals: this.ticketsApprobals
       };
 
+      this.processing_save_dates = true
       await this.actSaveApproval(data)
         .then(() => {
           this.key_letter += 1;
@@ -862,7 +868,7 @@ export default {
           this.error.flag = true;
           this.error.class = "is-invalid";
           this.error.message = "No se pudo conectar al servicio: " + response;
-        });
+        }).finally(() => this.processing_save_dates = false);
     },
 
     updateComment() {

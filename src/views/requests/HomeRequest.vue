@@ -314,6 +314,19 @@
                             <!-- only if exist ticket's -->
                             <template>
                               <div v-if="showIfIsNational" class="row pt-0">
+                                <template v-if="ticket">
+                                  <div class="col-4 mb-md-0 mt-3">
+                                    <p class="p1">¿Cual es tu ciudad origen?</p>
+                                  </div>
+                                  <div class="col-8 mb-md-0 mt-3">
+                                    <v-select
+                                        :disabled="!isEdit"
+                                        class="style-filter"
+                                        label="name"
+                                        :options="cities.data"
+                                        v-model="ciudadActividad" />
+                                  </div>
+                                </template>
                                 <div class="col-4 mb-md-0 mt-3">
                                   <p class="p1">¿Cual es tu ciudad destino?</p>
                                 </div>
@@ -325,21 +338,19 @@
                                     :options="cities.data"
                                     v-model="ciudadDestino" />
                                 </div>
-                                <template v-if="ticket">
-                                  <div class="col-4 mb-md-0 mt-3">
-                                    <p class="p1">¿Cual es tu ciudad origen?</p>
-                                  </div>
-                                  <div class="col-8 mb-md-0 mt-3">
-                                    <v-select
+                              </div>
+                              <div v-if="showIfIsInternational" class="row pt-4">
+                                <div class="col-4 mb-md-1 mt-3">
+                                  <p class="p1">¿Cual es tu ciudad origen?</p>
+                                </div>
+                                <div class="col-8 mb-md-0 mt-3">
+                                  <v-select
                                       :disabled="!isEdit"
                                       class="style-filter"
                                       label="name"
                                       :options="cities.data"
                                       v-model="ciudadActividad" />
-                                  </div>
-                                </template>
-                              </div>
-                              <div v-if="showIfIsInternational" class="row pt-4">
+                                </div>
                                 <div class="col-4 mb-md-0">
                                   <p class="p1">¿Cual es tu país destino?</p>
                                 </div>
@@ -362,17 +373,6 @@
                                          placeholder="Escribe la ciudad..."
                                          class="form-control"
                                          required>
-                                </div>
-                                <div class="col-4 mb-md-1 mt-3">
-                                  <p class="p1">¿Cual es tu ciudad origen?</p>
-                                </div>
-                                <div class="col-8 mb-md-0 mt-3">
-                                  <v-select
-                                      :disabled="!isEdit"
-                                      class="style-filter"
-                                      label="name"
-                                      :options="cities.data"
-                                      v-model="ciudadActividad" />
                                 </div>
                               </div>
                             </template>
