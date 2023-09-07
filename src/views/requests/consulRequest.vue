@@ -366,9 +366,21 @@
                   </form>
                   <!-- Management by Business Partner-->
                   <template v-if="canWithCode('business-partner')">
-                    <traceability :createdAt="getLicense.created_at"
-                                  :name="getLicense.petitioner.name"/>
+                    <b-row>
+                      <b-col cols="8">
+                        <traceability :createdAt="getLicense.created_at"
+                                      :name="getLicense.petitioner.name"/>
+                      </b-col>
+                      <b-col cols="4" class="text-center align-self-end">
+                        <b-button size="lg"
+                                  class="retraction-btn">
+                          Iniciar Retractación
+                        </b-button>
+                      </b-col>
+                    </b-row>
+
                     <br>
+                    <p class="sub-title">Información completa de gestión del permiso</p>
                     <management class="component-management"/>
                   </template>
                 </div>
@@ -926,7 +938,18 @@ export default {
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
 .component-management {
   border: 1px solid rgba(28, 58, 78, 1);
-  padding: 20px;
+  padding: 10px;
+  border-radius: 8px;
+}
+.sub-title {
+  color: rgba(28, 58, 78, 1);
+  font-weight: 600;
+  font-size: 16px;
+}
+.retraction-btn {
+  color: #FFFFFF !important;
+  border-radius: 20px !important;
+  background: #1C6776 !important;
 }
 
 .page-consulRequest {

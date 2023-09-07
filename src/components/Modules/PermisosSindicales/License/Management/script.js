@@ -26,16 +26,21 @@ export default defineComponent ({
         , fields () {
             return [
                 {
+                    key: 'selected'
+                    , label: ''
+                    , sortable: false
+                }
+                , {
                     key: 'collaborator_name'
                     , label: 'Colaborador'
                     , sortable: false
-                },
-                {
+                }
+                , {
                     key: 'management'
                     , label: 'Gestión del permiso'
                     , sortable: false
-                },
-                {
+                }
+                , {
                     key: 'updated_at'
                     , label: 'Fecha y hora'
                     , sortable: false
@@ -71,8 +76,8 @@ export default defineComponent ({
         , changePage(page = 1) {
             this.getTraceabilityAction({ id: this.id, data: { page }})
         }
-        , cellManagement () {
-
+        , onRowSelected (items) {
+            this.$emit('selected:collaborator', items)
         }
     }
 })
