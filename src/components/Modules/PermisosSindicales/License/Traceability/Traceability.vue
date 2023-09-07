@@ -15,8 +15,6 @@
         <span class="box-body-bold">Solicitante:</span> {{ capitalizeText(name) }}
       </p>
     </div>
-
-
   </div>
 </template>
 

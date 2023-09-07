@@ -1,9 +1,19 @@
 <template>
   <b-col cols="12">
     <b-overlay :show="processingTraceabilityGetter" rounded="sm">
-      <b-table responsive small :items="traceabilityGetter.data" :fields="fields" caption-top stacked="sm">
-        <template #table-caption>
-          <span class="pl-4 table-caption">Gestión del permiso</span>
+      <b-table responsive
+               small
+               :items="traceabilityGetter.data"
+               :fields="fields"
+               hover
+               selectable
+               select-mode="multi"
+               @row-selected="onRowSelected"
+               caption-top stacked="sm">
+
+        <template #cell(selected)="{ rowSelected }">
+          <img :src="require(`@/assets/modules/permisos-sindicales/icons/tables/${rowSelected ? 'checkbox-selected': 'checkbox'}.svg`)"
+               :alt="rowSelected ? 'checkbox-selected': 'checkbox'">
         </template>
 
         <template #cell(management)="row">
