@@ -1,11 +1,6 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 
-/**
- * ExamplesCss
- */
- import ExamplesCss from '../views/ExamplesCss/ExamplesCss.vue'
-
 
 /**
  * Login
@@ -194,23 +189,24 @@ import editAbsenteeism from '../views/OhAnalyst/editAbsenteeism.vue'
    import IndicatorsLegal from '../views/Legal/Indicators'
    import HelpLegal from '../views/Legal/Process/help'
 
+
+/*
+    Modules
+ */
+    /*
+        health tracker
+     */
+    import healthTrackerSVEDiagnosticsRegister from '../router/modules/health-tracker/v2/sve/diagnostics-register/diagnostics-register-routes'
 /*
    middleware
  */
 import auth from '@/middleware/auth'
+import guest from '@/middleware/guest'
+
 
 Vue.use(VueRouter)
 
 const routes = [
-   /**
-   * ExamplesCss
-   */
-  {
-    path: '/ExamplesCss',
-    name: 'ExamplesCss',
-    component: ExamplesCss
-  },
-
   /**
    * Login
    */
@@ -218,6 +214,9 @@ const routes = [
     path: '/',
     name: 'HomeLogin',
     component: HomeLogin
+    , meta: {
+        middleware: [guest]
+    }
   },
 
   {
@@ -245,11 +244,19 @@ const routes = [
     path: '/on-boarding',
     name: 'HomeOnboarding',
     component: HomeOnboarding
+    , meta: {
+        middleware: [auth]
+          , roles: ['*']
+    }
   },
   {
     path: '/select-module',
     name: 'SelectModule',
     component: SelectModule
+    , meta: {
+        middleware: [auth]
+        , roles: ['business-partner']
+    }
   },
   /**
   * Requests
@@ -258,11 +265,22 @@ const routes = [
     path: '/homerequest',
     name: 'HomeRequest',
     component: HomeRequest
+    , meta: {
+        middleware: [auth]
+        , roles: ['solicitante-sindical']
+    }
   },
   {
     path: '/consulrequest/:id',
     name: 'ConsulRequest',
     component: ConsulRequest
+    , meta: {
+        middleware: [auth]
+          , roles: [
+              'solicitante-sindical'
+              , 'business-partner'
+          ]
+    }
   },
   /**
    * Demands
@@ -270,7 +288,17 @@ const routes = [
   {
     path: '/solicitudes/:type?',
     name: 'AllDemands',
-    component: AllDemands,
+    component: AllDemands
+    , meta: {
+        middleware: [auth]
+        , roles: [
+            'solicitante-sindical'
+            , 'relaciones-laborales'
+            , 'business-partner'
+            , 'aprobador'
+            , 'gestor-impuestos'
+        ]
+    }
   },
   /**
    * Dashboard
@@ -279,6 +307,13 @@ const routes = [
     path: '/dashboard',
     name: 'Dashboard',
     component: Dashboard
+    , meta: {
+      middleware: [auth]
+      , roles: [
+          'relaciones-laborales'
+          , 'business-partner'
+      ]
+    }
   },
   {
     path: '/dashboardPermisos',
@@ -298,6 +333,10 @@ const routes = [
     path: '/editletter',
     name: 'EditLetter',
     component: EditLetter
+    , meta: {
+        middleware: [auth]
+        , roles: ['solicitante-sindical']
+      }
   },
   {
     path: '/templateletter',
@@ -317,6 +356,13 @@ const routes = [
     path: '/approverSol/:id',
     name: 'Approver',
     component: Approver
+    , meta: {
+        middleware: [auth]
+        , roles: [
+            'aprobador'
+            , 'business-partner'
+       ]
+    }
   },
 
   /**
@@ -363,6 +409,12 @@ const routes = [
     path: '/settle',
     name: 'settle',
     component: Settle
+    , meta: {
+      middleware: [auth]
+      , roles: [
+          'radicacion'
+      ]
+    }
   },
 
   /**
@@ -497,7 +549,7 @@ const routes = [
 
     {
       path: '/tipshiftReport/:id/:fecha/:pdv',
-      name: 'tipshiftReport',
+      name: 'tipshiftReportWithParameters',
       component: tipshiftReport
     },
   /**
@@ -662,7 +714,10 @@ const routes = [
     component: absenteeismIndex
     ,meta: {
          middleware: [auth]
-        ,roles: ['oh-specialist', 'oh-analyst']
+        ,roles: [
+            'oh-specialist'
+                , 'oh-analyst'
+            ]
     }
   },
   /**
@@ -673,13 +728,27 @@ const routes = [
     path: '/sve',
     name: 'sve',
     component: sve
+    , meta: {
+        middleware: [auth]
+        ,roles: [
+            'oh-specialist'
+            , 'oh-analyst'
+         ]
+    }
   },
    {
     path: '/sve/:ges',
     name: 'sveges',
-    component: sve,
-  },
-  {
+    component: sve
+   , meta: {
+       middleware: [auth]
+       ,roles: [
+           'oh-specialist'
+           , 'oh-analyst'
+       ]
+   }
+  }
+  , {
     path: '/sveManagement',
     name: 'sveManagement',
     component: sveManagement,
@@ -734,20 +803,32 @@ const routes = [
     name: 'Legal_help',
     component: HelpLegal
   }
-  ,{
+  , {
+      path: '/error-:code'
+        , name: 'errorPage'
+        , component: () => import('@/views/modules/common/errors/index.vue')
+        ,meta: {
+            middleware: [auth]
+            , roles: ['*']
+        }
+  }
+  , {
       path: '*'
-      ,redirect : {
-          name: 'HomeLogin'
+      , redirect : {
+          name: 'errorPage'
+          , params: { code: 404 }
       }
   }
 
 
 ]
 
+const allRoutes = routes.concat(healthTrackerSVEDiagnosticsRegister)
+
 const router = new VueRouter({
   mode: 'history',
   base: process.env.BASE_URL,
-  routes
+  routes: allRoutes
 })
 router.beforeEach((to, from, next) => {
     if (

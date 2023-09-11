@@ -66,7 +66,7 @@
             </b-carousel>
           </div>
         </div>
-        <ComingSoon v-if="userData.core_role.module == 'health_tracker'"/>
+        <ComingSoon v-if="validModule('health-tracker')"/>
         <!-- .col -->
       </div>
       <!-- .row -->
@@ -125,7 +125,6 @@ export default {
       "user",
       "onboarding",
       "loadingOn",
-      "userData",
     ]),
   },
 

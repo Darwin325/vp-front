@@ -12,7 +12,7 @@ export default {
     errorMsj: '',
     loading: '',
   },
-  getters: {},
+  getters: { getTemplateGetter: (state) => state.template.data || {} },
   mutations: {
     setTemplate: (state, template) => {
       state.template = template;

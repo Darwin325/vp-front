@@ -1,6 +1,7 @@
 const { mapState } = require('vuex')
 const { HEALTH_TRACKER } = require('../../common/constants/roles')
 const { PS } = require( '../../common/constants/roles')
+const backend_path = process.env.VUE_APP_URL_API
 
 module.exports = {
     computed: {
@@ -23,11 +24,17 @@ module.exports = {
         // get current mont
         get_mont () {
             return (new Date().getMonth()+1)
-        },
+        }
+        /*
+            Obtener la fecha sin transformacion
+         */
+        , getDate () {
+            return new Date()
+        }
         /***
          * mostrar pop ups una sola vez al dia
          ***/
-        show_pop_ups () {
+        , show_pop_ups () {
             this.valid_pop_ups()
             const storage = JSON.parse(localStorage.getItem('pop_ups_' + this.user.id))
             return storage.show
@@ -69,7 +76,7 @@ module.exports = {
          * Obtener la ubicacion actual del usuario loqueado
          **/
         currentUserLocation() {
-            const { site } = this.getUserData
+            const { site } = this.userData
             return site ? site.name + ' - ' + site.city.name||null : null
         },
         /**
@@ -81,46 +88,52 @@ module.exports = {
         /***
          * Obtener el usuaruario logueqado
          **/
-        ...mapState('modCore',
-            ['user']
+        ...mapState('modCore', [
+            'user'
+            , 'userData'
+            ]
         )
         /*
-        obtener el usuario por modulo
+            validad n cantidad de modulos que sean pasados
          */
-        , getUserData () {
-            return JSON.parse(localStorage.getItem('userData')||{})
+        , validModule () {
+            return (...modules) => {
+                return this.userData ? modules.includes(this.userData.core_role ? this.userData.core_role.module :  null) : false
+            }
+        }
+        /*
+           obtener atributo del usuario en session
+         */
+        , getAttributeUserData () {
+            return (key) => {
+                return this.userData ? this.userData[key] : false
+            }
+        }
+        , backendPath () {
+            return backend_path||'null';
+        }
+        /*
+           retorna las columnas de un array
+         */
+        , arrayColumn () {
+            return (array, column) => {
+                return array.map(item => item[column])
+            }
+        }
+        /*
+         lo conviente en objectos simples
+         */
+        , arrayFlat () {
+            return (array) => {
+                return array.flat()
+            }
         }
     },
     methods: {
         /*
-            obtener atributo del usuario en session
+            coloca la primera letra en mayúscula
          */
-        getAttributeUserData (key) {
-            if (
-                this.getUserData
-            )
-            {
-                if (key in this.getUserData) return this.getUserData[key]
-            }
-            return null
-        }
-        /*
-        validar el modulo
-         */
-        , validModule (...modules) {
-            if (
-                this.getUserData
-            ) {
-                const { core_role } = this.getUserData
-                if (core_role) return modules.includes(core_role.module)
-            }
-
-            return false
-        }
-        /*
-            coloca la primera letra en mayuscula
-         */
-        , capitalizeFirstLetter(str) {
+        capitalizeFirstLetter(str) {
              const value = str.toLowerCase()
              return value.charAt(0).toUpperCase().concat(value.slice(1))
         }
@@ -152,9 +165,7 @@ module.exports = {
                 11: 'Noviembre',
                 12: 'Diciembre'
             }
-            if (values[key]) {
-                return values[key]
-            }
+            if (values[key]) return values[key]
             return '¡Lo sentemos!, mala información'
         },
         /***
@@ -174,8 +185,7 @@ module.exports = {
          * VALIDAR EL ROL CON EL NOMBRE QUE SE INGRESA
          **/
         is_role(code = '') {
-            const { core_role_code } = this.user
-            return code === core_role_code
+            return (this.user.core_role_code) ? code === this.user.core_role_code : false
         },
         /***
          * obtener la diferencia de fecha
@@ -249,8 +259,7 @@ module.exports = {
          * Valida si exite en la lista de roles que recibe
          ***/
         roleCan(...roles) {
-            const { core_role_id } = this.user
-            return roles.includes(core_role_id)
+            return (this.user.core_role_id) ? roles.includes(this.user.core_role_id) : false
         },
         /**
          * Cortar string 
@@ -292,7 +301,24 @@ module.exports = {
             return array.map((palabra) => { 
                 return palabra[0].toUpperCase().concat(palabra.slice(1).toLowerCase())
             }).join(' ')
-        },
+        }
+
+        /*
+         * Convierta a mayuscula las primeras letras del text
+         */
+        , capitalizeText (text = 'string para formatear') {
+            if (
+                typeof text == 'string'
+            ) {
+                text = text.toLowerCase()
+                const array = text.split(' ')
+                array.forEach((value, index) => {
+                    array[index] = array[index].charAt(0).toUpperCase() + array[index].slice(1)
+                })
+                return array.join(' ')
+            }
+            return '¡No es una cadena de texto!'
+        }
 
         /**
          * Mapea el texto a la cantidad necesaria
@@ -301,8 +327,14 @@ module.exports = {
          * @param initial
          * @returns {string}
          */
-        mapSizeText(text = 'text', length = 2, initial = 0) {
+        , mapSizeText(text = 'text', length = 2, initial = 0) {
             return text ? text.slice(initial,length) : null
+        }
+        , getFileSize (size = 0) {
+            const units = ['bytes', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB', 'ZiB', 'YiB']
+            let l = 0, n = parseInt(size, 10) || 0
+            while (n >= 1024 && ++l) { n = n/1024 }
+            return (n.toFixed(n < 10 && l > 0 ? 1 : 0) + ' ' + units[l])
         }
     }
 }

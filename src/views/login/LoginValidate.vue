@@ -212,19 +212,9 @@ persist() {
         this.error.message = "Los datos ingresados no son correctos";
       } 
       else{
-        if(this.user.new_pass === 1){
-          this.$router.push({ path: "/pwdrecovery" });
-        }
-        if(this.user.new_pass === 0){
-          if(this.user.core_role_id === 2){
-            this.$router.push({ path: "/select-module" }); 
-          }else{
-            this.$router.push({ path: "/on-boarding" });
-          }
-        }
-        /*if(this.user.new_pass === 0 && this.user.on_boarding == false){
-          this.$router.push({ path: "/solicitudes" });
-        }*/
+        const { new_pass } = this.user
+        if (new_pass === 1) return this.$router.push({ name: 'PwdRecovery' })
+        return window.location.reload()
       }
     }
   },

@@ -29,9 +29,9 @@ export default {
     valid_auth_is_valid() {
       const value = Boolean(localStorage.getItem('is-valid'))
       if (value) {
-        const { core_role_code, new_pass } = this.user
+        const { new_pass } = this.user
         if (new_pass === 0) {
-          if (core_role_code === 'business-partner') { return this.$router.push({ path: '/select-module' }) }
+          if (this.canWithCode('business-partner')) return this.$router.push({ path: '/solicitudes' })
           return this.$router.push({ path: '/on-boarding' })
         }
       }
