@@ -190,16 +190,13 @@ import editAbsenteeism from '../views/OhAnalyst/editAbsenteeism.vue'
    import HelpLegal from '../views/Legal/Process/help'
 
 
-/*
-    Modules
- */
-    /*
-        health tracker
-     */
-    import healthTrackerSVEDiagnosticsRegister from '../router/modules/health-tracker/v2/sve/diagnostics-register/diagnostics-register-routes'
-/*
-   middleware
- */
+// Modules
+    // Health Tracker
+import healthTrackerSVEDiagnosticsRegister from '../router/modules/health-tracker/v2/sve/diagnostics-register/diagnostics-register-routes'
+    // Auth - SSO
+import { sso } from '@/router/modules/auth/sso'
+
+// Middlewares
 import auth from '@/middleware/auth'
 import guest from '@/middleware/guest'
 
@@ -823,7 +820,7 @@ const routes = [
 
 ]
 
-const allRoutes = routes.concat(healthTrackerSVEDiagnosticsRegister)
+const allRoutes = routes.concat(healthTrackerSVEDiagnosticsRegister, sso)
 
 const router = new VueRouter({
   mode: 'history',
