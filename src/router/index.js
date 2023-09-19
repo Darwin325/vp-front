@@ -709,7 +709,7 @@ const routes = [
     component: newPage
   },
     {
-    path: '/absenteeismIndex',
+    path: '/absenteeism-index',
     name: 'absenteeismIndex',
     component: absenteeismIndex
     ,meta: {

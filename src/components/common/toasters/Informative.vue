@@ -76,7 +76,14 @@ export default {
           icon_color: "warning",
           background_color: "#FFFBE6",
           border_color: "#ffc107"
-        },
+        }
+        , green: {
+          icon: 'circle-check'
+          , icon_background_color: '#0C9E42'
+          , icon_color: 'success'
+          , background_color: '#F6FFED'
+          , border_color: '#0C9E42'
+        }
       };
     }
   }

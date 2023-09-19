@@ -4,15 +4,10 @@ import { mapActions, mapGetters } from 'vuex'
 export default defineComponent ({
     name: 'Management'
     , props: {
-        isEditApproval: {
+         beginRetraction: {
             type: Boolean
             , required: false
             , default: false
-        }
-        , objectEditApproval: {
-            type: Array
-            , required: false
-            , default: () => ([])
         }
     }
     , components: {
@@ -61,6 +56,7 @@ export default defineComponent ({
                     approved: is_automatic_approval ? 'Aprobación automatica' : `Aprobado por ${modified_employee_name} (${modified_employee_profile})`
                     , pending: 'Pendiente'
                     , rejected: `Rechazado por ${modified_employee_name} (${modified_employee_profile})`
+                    , retraction: 'Retractación del permiso'
                 }
                 return list[status] ? list[status] : '<Sin Estado>'
             }
@@ -69,12 +65,17 @@ export default defineComponent ({
     , async beforeMount () {
         await this.getTraceabilityAction({ id: this.id })
     }
+    , watch: {
+        beginRetraction () {
+            if(this.beginRetraction === false) this.$refs.tableManagement.clearSelected()
+        }
+    }
     , methods: {
         ...mapActions('permisosSindicalesV2License', [
             'getTraceabilityAction'
         ])
-        , changePage(page = 1) {
-            this.getTraceabilityAction({ id: this.id, data: { page }})
+        , async changePage(page = 1) {
+            await this.getTraceabilityAction({ id: this.id, data: { page }})
         }
         , onRowSelected (items) {
             this.$emit('selected:collaborator', items)

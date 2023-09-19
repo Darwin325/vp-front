@@ -17,7 +17,7 @@
 
         <!-- options -->
         <template #tabs-end>
-          <li class="nav-item align-self-center">Descargar PDF's:</li>
+          <li class="nav-item align-self-center pl-2">Descargar PDF's:</li>
           <li class="nav-item align-self-center pl-3">
             <a :href="downloadLicense"
                target="_blank">

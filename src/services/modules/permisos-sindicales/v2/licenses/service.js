@@ -11,7 +11,18 @@ async function getTraceability (id = 0, data = {}) {
   return await AxiosPermisos.get(paths.licenses_by_business_partner.concat(`/${id}/traceability`).concat(map_query(data)), true, 'v2')
 }
 
+// Retraction
+const postRetractionService = async (id = 0, data = {}) => {
+    await AxiosPermisos.post(
+        paths.licenses_by_business_partner.concat(`/${id}/retraction`)
+        , true
+        , data
+        , 'v2'
+    )
+}
+
 export {
    getLicense
     , getTraceability
+    , postRetractionService
 }

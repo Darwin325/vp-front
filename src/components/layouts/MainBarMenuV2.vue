@@ -283,7 +283,7 @@
                   <p class="mb-0 ml-4 d-none d-lg-block">Gestión de la Info.</p>
                 </router-link>
                 <ul class="sub-menu" :class="{'active': showSubMenu}">
-                  <li><router-link to="/absenteeismIndex" class="menu-button color-azul" v-if="user.core_role_id == 17">
+                  <li><router-link to="/absenteeism-index" class="menu-button color-azul" v-if="user.core_role_id == 17">
                     <p class="mb-0 ml-4 d-none d-lg-block">Ausentismos</p>
                   </router-link></li>
                 </ul>
