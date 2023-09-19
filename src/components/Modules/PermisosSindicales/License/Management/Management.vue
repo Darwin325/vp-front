@@ -7,11 +7,13 @@
                :fields="fields"
                hover
                selectable
-               select-mode="multi"
                @row-selected="onRowSelected"
-               caption-top stacked="sm">
+               caption-top
+               ref="tableManagement"
+               stacked="sm">
 
-        <template #cell(selected)="{ rowSelected }">
+        <template v-if="beginRetraction"
+                  #cell(selected)="{ rowSelected }" >
           <img :src="require(`@/assets/modules/permisos-sindicales/icons/tables/${rowSelected ? 'checkbox-selected': 'checkbox'}.svg`)"
                :alt="rowSelected ? 'checkbox-selected': 'checkbox'">
         </template>

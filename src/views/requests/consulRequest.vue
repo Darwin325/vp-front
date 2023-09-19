@@ -15,9 +15,9 @@
           </b-col>
         </template>
         <template v-else>
-          <div class="container">
-            <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
-            <p class="title-2 mb-0">Estado:   <b>{{licenseState}}</b></p>
+          <div class="container-fluid">
+            <p class="title-1 mb-0 ml-4">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
+            <p class="title-2 mb-0 ml-4">Estado:   <b>{{licenseState}}</b></p>
             <div class="row">
               <div class="col-12 col-md-6 col-lg-6 col-xl-6">
                 <div class="cont-consulRequest-text d-flex flex-column justify-content-around mt-0 mt-md-1">
@@ -25,8 +25,8 @@
                   <form
                       action=""
                       class="form-consulRequest mt-2 mb-5 mb-md-5 d-flex flex-column flex-md-row align-items-center">
-                    <div role="tablist">
-                      <b-card no-body class="mb-1 ml-3" style="width: 500px">
+                    <div role="tablist" class="col-12">
+                      <b-card no-body class="mb-1" style="width: 100%">
                         <b-card-header header-tag="header" class="p-1" role="tab">
                           <b-button class="button1" block v-b-toggle.accordion-1 variant="info">
                             Datos de aprobación
@@ -170,16 +170,6 @@
                                         :message="message_of_toaster"
                                         :show="error_solicited === false && ticket" />
                                     <!-- end -->
-                                    <!--<b-alert show variant="danger">
-                                      ATENCIÓN: Estás solicitando un tiquete nacional con menos
-                                      de {{this.nationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
-                                    </b-alert> -->
-                                    <!--<small v-show="diffDate > 0 && diffDate <= this.internationalDays && ticket == true && type == 'Internacional'">
-                                      <b-alert show variant="danger">
-                                        ATENCIÓN: Estás solicitando un tiquete Internacional con menos
-                                        de {{this.internationalDays}} días de anticipación, esto puede impactar la aprobación de tu solicitud.
-                                      </b-alert>
-                                    </small> -->
                                   </div>
                                 </div>
                                 <!-- end -->
@@ -366,63 +356,130 @@
                   </form>
                   <!-- Management by Business Partner-->
                   <template v-if="canWithCode('business-partner')">
-                    <b-row>
-                      <b-col cols="8">
-                        <traceability :createdAt="getLicense.created_at"
-                                      :name="getLicense.petitioner.name"/>
-                      </b-col>
-                      <b-col cols="4" class="text-center align-self-end">
-                        <b-button size="lg"
-                                  class="retraction-btn">
-                          Iniciar Retractación
-                        </b-button>
-                      </b-col>
-                    </b-row>
+                    <!-- en caso de que exista errores del lado del servidor -->
+                    <b-alert variant="danger"
+                             dismissible
+                             fade
+                             :show="Object.keys(errorsRetraction).length > 0">
+                      <b-row>
+                        <b-col>
+                          <b>Por favor, corrija el(los) siguiente(s) error(es):</b>
+                          <ul>
+                            <li v-for="(error, idxErrorsRetraction) in errorsRetraction"
+                                :key="idxErrorsRetraction">
+                              {{ error.join(', ') }}
+                            </li>
+                          </ul>
+                        </b-col>
+                      </b-row>
+                    </b-alert>
 
-                    <br>
-                    <p class="sub-title">Información completa de gestión del permiso</p>
-                    <management class="component-management"/>
-                  </template>
-                </div>
-                <div>
-                  <b-modal
-                      ref="my-modal"
-                      hide-footer
-                      centered
-                      title="Atención al mensaje:"
-                      no-close-on-backdrop
-                      @hidden="hideModal">
-                    <div class="d-block text-center">
-                      <h3>{{this.msjModal}}</h3>
+                    <!-- mensaje si todo sale bien -->
+                    <toaster-informative
+                        type="green"
+                        hide-circle-to-icon
+                        message="Se ha realizado correctamente la retractación. ya puedes descargar la respectiva carta."
+                        :show="showMessageRetract"/>
+
+                    <div id="management-retraction" class="ml-4">
+                      <b-tabs v-model="index_tabs_retraction">
+                        <b-tab title="Trazabilidad" active>
+                          <b-row class="pt-4">
+                            <b-col cols="8">
+                              <traceability :createdAt="getLicense.created_at"
+                                            :name="getLicense.petitioner.name"
+                                            title="Trazabilidad del permiso sindical"
+                                            subTitle="Solicitud"/>
+                            </b-col>
+                            <b-col cols="4" class="text-center align-self-end">
+                              <b-button-group>
+                                <b-button variant="outline-info"
+                                          class="retraction-btn-cancel mr-2"
+                                          v-if="begin_retraction"
+                                          @click.prevent="cancelRetraction">
+                                  Cancelar
+                                </b-button>
+                                <b-button size="lg"
+                                          class="retraction-btn"
+                                          :class="begin_retraction ? 'ml-2' : null "
+                                          @click.prevent="retraction">
+                                  {{ textBtnRetraction }}
+                                </b-button>
+                              </b-button-group>
+                            </b-col>
+                          </b-row>
+                          <br>
+                          <p class="sub-title">Información completa de gestión del permiso</p>
+                          <toaster-informative
+                              hide-circle-to-icon
+                              message="Selecciona la(s) persona(s) a la(s) cual(es) quieres hacerle retractación del permiso."
+                              :show="begin_retraction" />
+                          <management class="component-management"
+                                      :beginRetraction="begin_retraction"
+                                      @selected:collaborator="selectedCollaborator"/>
+                        </b-tab>
+                        <b-tab v-if="continue_retraction"
+                               title="Retractación">
+                          <b-row class="pt-4">
+                            <b-col cols="8">
+                              <traceability :createdAt="getLicense.created_at"
+                                            :name="getLicense.petitioner.name"
+                                            title="Retractación  del permiso sindical"
+                                            subTitle="Información de solicitud" />
+                            </b-col>
+                            <b-col cols="12" class="pt-4">
+                              <traceability :collaborators="retraction_selected_collaborator"
+                                            subTitle="Información respuesta del permiso"
+                                            @change:canRetract="changeCanRetract"
+                                            @change:daysRetraction="changeDaysRetraction"/>
+                            </b-col>
+                            <b-col cols="12" class="pt-4 text-right">
+                                <b-button variant="outline-info"
+                                          class="retraction-btn"
+                                          size="lg"
+                                          :disabled="getProcessingRetraction"
+                                          v-if="begin_retraction && canSendRetract"
+                                          @click.prevent="showModalOfRetract">
+                                  Confirmar Retractación
+                                </b-button>
+                            </b-col>
+                          </b-row>
+                        </b-tab>
+                      </b-tabs>
                     </div>
-                    <b-button class="mt-3" variant="outline-danger"
-                              block
-                              @click="hideModal">
-                      Cerrar
-                    </b-button>
-                  </b-modal>
-                  <!--b-modal
-                    ref="my-modal-validate"
-                    centered
-                    title="Atención al mensaje:"
-                    no-close-on-backdrop
-                    @hidden="hideModal">
-                    <div class="d-block text-center">
-                      <h3>{{this.msjModal}}</h3>
+
+                    <!-- modal de retractacion -->
+                    <b-modal ref="my-modal-validate"
+                             centered
+                             hide-backdrop
+                             no-close-on-backdrop
+                             footer-class="d-flex justify-content-center">
+                      <div class="d-block text-center">
+                      <img :src="require('@/assets/modules/permisos-sindicales/icons/modal/alert.svg')"
+                           alt="modal-alert"/>
+                      <p>
+                        <strong>
+                          ¿Estás seguro de continuar de continuar con retractación del permiso?
+                        </strong>
+                      </p>
                     </div>
-                    <template #modal-footer="{ updateState, cancel }">
-                      <b-button size="lg" variant="success" @click="">
-                        OK
-                      </b-button>
-                      <b-button size="lg" variant="danger" @click="cancel()">
-                        Cancel
-                      </b-button>
+                      <template #modal-footer="{ cancel }">
+                      <button class="button-success" @click.prevent="confirmRetraction">
+                        Sí, estoy seguro
+                      </button>
+                      <a href="#"
+                         style="color: black"
+                         class="ml-3"
+                         @click="cancel">
+                        volver
+                      </a>
                     </template>
-                  </b-modal-->
+                    </b-modal>
+                  </template>
                 </div>
               </div>
               <div class="col-12 col-md-6 col-lg-6 col-xl-6 pt-3">
-                <letter-template />
+                <letter-template class="pt-2"/>
               </div>
               <!-- .col -->
             </div>
@@ -441,7 +498,6 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import {mapActions, mapGetters, mapState} from "vuex";
 import serverConfig from "./../../services/config";
-
 
 export default {
   name: "ConsulRequest",
@@ -508,6 +564,14 @@ export default {
       message_of_toaster: '',
       error_solicited: false
       , processing: true
+      , begin_retraction: false
+      , retraction_selected_collaborator: []
+      , continue_retraction: false
+      , index_tabs_retraction: 1
+      , canSendRetract: false
+      , daysOfRetract: {}
+      , showMessageRetract: false
+      , errorsRetraction: {}
     };
   },
   async beforeMount() {
@@ -531,7 +595,16 @@ export default {
     }).finally(() => this.processing = false)
   }
   ,  computed: {
-    ...mapState("modCore", ["user"]),
+    ...mapGetters('permisosSindicalesV2License', [
+        'getProcessingRetraction'
+    ])
+    , id () {
+      return Number(this.$route.params.id || 0)
+    }
+    , textBtnRetraction () {
+      return this.begin_retraction ? 'Continuar Retractación' : 'Iniciar Retractación'
+    }
+    , ...mapState("modCore", ["user"]),
     ...mapState("modRequest", ["request","loading","settings"])
     , listFilesTkt () {
       return this.colaboradores.map(({ ticket } ) => ticket.image || null)
@@ -554,8 +627,7 @@ export default {
       })
       return cont
     }
-    , conditionCancelLicense ()
-    {
+    , conditionCancelLicense () {
       return !!(this.canWithCode('solicitante-sindical') && this.licenseIfPending)
     }
     , licenseIfPending () {
@@ -588,13 +660,6 @@ export default {
     ...mapGetters('modSettings', [
       'getterSetting'
     ]),
-
-    diffDate: function(){
-      let currentDay = new Date();
-      let fechaInitial = (this.fechaIni) ? new Date(this.fechaIni) : currentDay;
-      var timeDiff = Math.abs(fechaInitial.getTime() - currentDay.getTime());      
-      return Math.ceil(timeDiff / (1000 * 3600 * 24));      
-    },
     /**
      * obtiene numero de tiquetes por dia configuraciones de fechas
      **/
@@ -687,11 +752,60 @@ export default {
     ]),
     ...mapActions('modSettings', [
       'getSettingOrCustomize'
-    ]),
+    ])
+    , ...mapActions('permisosSindicalesV2License', [
+      'postRetractionAction'
+      , 'getTraceabilityAction'
+      , 'getLicenseAction'
+    ])
+    , async confirmRetraction () {
+      this.$refs['my-modal-validate'].hide()
+      await this.postRetractionAction( {
+        id: this.id
+        , data: this.daysOfRetract
+      }).then(() => {
+        this.showMessageRetract = true
+        this.begin_retraction = false
+        this.retraction_selected_collaborator = []
+        this.continue_retraction = false
+        this.index_tabs_retraction = 1
+        this.getTraceabilityAction({ id: this.id })
+        this.getLicenseAction({ id: this.id })
+        this.actGetRequest(this.id)
+      }).catch(({ response: { data : { message }} }) =>  this.errorsRetraction = message)
+    }
+    , showModalOfRetract () {
+      this.$refs['my-modal-validate'].show()
+    }
+    , changeDaysRetraction ({ days, can }) {
+      this.canSendRetract = can
+      this.daysOfRetract = days
+    }
+    , changeCanRetract ({ can }) {
+      this.canSendRetract = can
+    }
+    , cancelRetraction () {
+      this.begin_retraction = false
+      this.continue_retraction = false
+      this.index_tabs_retraction = 1
+    }
+    , selectedCollaborator (items) {
+      this.retraction_selected_collaborator = items
+    }
+    , continueRetraction () {
+      this.continue_retraction = true
+      this.index_tabs_retraction = 2
+    }
+    , retraction () {
+      if (this.begin_retraction) {
+         if (this.retraction_selected_collaborator.length) this.continueRetraction()
+      }
+      this.begin_retraction = true
+    }
     /***
      * valida la diferencia de los tiquetes
      **/
-    valid_tickets () {
+    , valid_tickets () {
       if (this.getterSetting.many_key) {
         if (this.list_of_ticket_type[this.type]) {
           if (this.get_date_ticket_national_and_international[this.type]) {
@@ -936,20 +1050,66 @@ export default {
 
 <style lang="scss">
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans&display=swap');
-.component-management {
-  border: 1px solid rgba(28, 58, 78, 1);
-  padding: 10px;
-  border-radius: 8px;
+.button-success {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background: #269887;
+  border: 1px solid #269887;
+  color: #ffffff;
+  border-radius: 27px;
+  box-shadow: none;
 }
-.sub-title {
-  color: rgba(28, 58, 78, 1);
-  font-weight: 600;
-  font-size: 16px;
+.button-success:hover {
+  background: #269887de;
 }
-.retraction-btn {
-  color: #FFFFFF !important;
-  border-radius: 20px !important;
-  background: #1C6776 !important;
+#management-retraction {
+  .tabs .nav-link:hover {
+    border-bottom: 1px solid transparent !important;
+  }
+
+  .tabs .nav-link.active {
+    background: #1C6776 !important;
+    border-radius: 20px;
+    color: #fff !important;
+    border-bottom: none !important;
+  }
+
+  .tabs .nav-link {
+    line-height: 1.2;
+  }
+
+  .tabs .nav-tabs {
+    border: 1px solid #c9caff !important;
+    border-radius: 48px;
+    padding: 3px;
+    display: inline-flex;
+    font-weight: bold;
+  }
+
+  .component-management {
+    border: 1px solid rgba(28, 58, 78, 1);
+    padding: 10px;
+    border-radius: 8px;
+  }
+  .sub-title {
+    color: rgba(28, 58, 78, 1);
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .retraction-btn {
+    color: #FFFFFF !important;
+    border-radius: 20px !important;
+    background: #1C6776 !important;
+  }
+
+  .retraction-btn-cancel {
+    color: #1C3A4E !important;
+    border-radius: 20px !important;
+    background: #FFFFFF !important;
+    border-color: #1C3A4E !important;
+  }
+
 }
 
 .page-consulRequest {
@@ -996,7 +1156,7 @@ export default {
         }
       }     
       .button1 {
-        font-family: "Open Sans";
+        font-family: "Open Sans", serif;
         background: #E9ECEE;
         color: #1C3A4E;
         font-weight: bold;
