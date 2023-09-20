@@ -1,11 +1,11 @@
 .header {
-  border-bottom: 3px solid #000000
+  border-bottom: 3px solid #000000;
+  padding-bottom: 3px;
 }
 
 .header-img-left {
   width: 80px;
   height: fit-content;
-  padding-bottom: 15px;
 }
 
 .header-right {
@@ -16,6 +16,12 @@
 .header-img-right {
   width: 110px;
   text-align: right;
+  padding-top: 30px;
+}
+
+.header-img-left {
+  width: 120px;
+  text-align: left;
   padding-top: 30px;
 }
 
