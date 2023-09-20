@@ -16,8 +16,14 @@ export default defineComponent ({
             , default: () => ([])
         }
     }
+    , data: () => ({
+        showImgLeft: true
+    })
     , computed: {
-        headerImgRight() {
+         headerImgLeft () {
+             return this.backendPath.concat(`/modules/permisos-sindicales/letters/societies/${this.businessPartner.society}_.png`)
+         }
+        ,headerImgRight() {
             return this.backendPath.concat('/modules/common/img/logo.png')
         }
         , headerCaption() {
@@ -93,6 +99,14 @@ export default defineComponent ({
                 })
             }
         }
+        , countDaysType () {
+             return (array, key = 'rejected') => {
+                 return array.reduce((count, valor) => {
+                     if (valor === key) return count + 1
+                     return count
+                 }, 0)
+             }
+        }
         , canBeDownloaded () {
             const states = this.flatten(this.licenseArrayColumn('license_employees', 'days'), 'status')
             const permit = ['approved', 'rejected', 'closed']
@@ -128,6 +142,11 @@ export default defineComponent ({
             return (days = '') => {
                 return this.objectEdit.filter((item) => item[days] !== null)
             }
+        }
+    }
+    , methods: {
+        handleImgErrorLeft () {
+            this.showImgLeft = false
         }
     }
 })
