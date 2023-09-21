@@ -1,7 +1,8 @@
 import { defineComponent } from 'vue'
 import { mapActions, mapGetters } from 'vuex'
-import approval from '../Letters/Approval/Approval.vue'
-import license from '../Letters/License/License.vue'
+import approval from './Approval/Approval.vue'
+import license from './License/License.vue'
+import retraction from './Retraction/Retraction.vue'
 
 export default defineComponent ({
     name: 'letter'
@@ -16,20 +17,32 @@ export default defineComponent ({
             , required: false
             , default: () => ([])
         }
+        , isEditRetraction: {
+            type: Boolean
+            , required: false
+            , default: false
+        }
+        , objectEditRetraction: {
+            type: Object
+            , required: false
+            , default: () => ({})
+        }
     }
     , components: {
         approval
         , license
+        , retraction
     }
     , data: () => ({
          can_be_downloaded_approval: false
+        , can_be_downloaded_retraction: false
     })
     , computed: {
         downloadLicense () {
             return this.backendPath.concat(`/v2/licenses/${this.id}/download-in-pdf`)
         }
-        , downloadApproval () {
-            return this.backendPath.concat(`/v2/licenses/${this.id}/download-approval-in-pdf`)
+        , downloadResponse () {
+            return (type = 'approval') => this.backendPath.concat(`/v2/licenses/${this.id}/download-${type}-in-pdf`)
         }
         , id () {
             return Number(this.$route.params.id || 0)
@@ -49,5 +62,8 @@ export default defineComponent ({
         ...mapActions('permisosSindicalesV2License', [
             'getLicenseAction'
         ])
+        , changedCanBeDownload ( { value } ) {
+            this.can_be_downloaded_retraction = value
+        }
     }
 })
