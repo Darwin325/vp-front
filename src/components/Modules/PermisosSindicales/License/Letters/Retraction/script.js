@@ -16,8 +16,14 @@ export default defineComponent ({
             , default: () => {}
         }
     }
+    , data: () => ({
+        showImgLeft: true
+    })
     , computed: {
-        headerImgRight() {
+        headerImgLeft () {
+            return this.backendPath.concat(`/modules/permisos-sindicales/letters/societies/${this.businessPartner.society}_.png`)
+        }
+        , headerImgRight() {
             return this.backendPath.concat('/modules/common/img/logo.png')
         }
         , headerCaption() {
@@ -104,5 +110,8 @@ export default defineComponent ({
         canBeDownloaded () {
             this.$emit('change:canBeDownloaded', { value: this.canBeDownloaded })
         }
+    }
+    , methods: {
+        handleImgErrorLeft () { this.showImgLeft = false }
     }
 })

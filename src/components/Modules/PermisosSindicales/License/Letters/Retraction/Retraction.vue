@@ -2,8 +2,17 @@
   <div>
     <div v-if="canBeDownloaded">
       <b-container :style="backgroundImagePath">
-        <b-row align-h="end"
+        <b-row :align-h="showImgLeft ? 'between' : 'end'"
                class="pt-1 header">
+
+          <b-col cols="4" v-if="showImgLeft">
+            <b-img fluid
+                   :src="headerImgLeft"
+                   @error="handleImgErrorLeft"
+                   class="header-img-left"
+                   alt="header-img-left"/>
+          </b-col>
+
           <b-col cols="4"
                  class="header-right"
                  align-self="end">
