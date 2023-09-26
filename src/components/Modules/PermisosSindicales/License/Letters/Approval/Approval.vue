@@ -2,8 +2,16 @@
   <div>
     <div v-if="canBeDownloaded">
       <b-container :style="backgroundImagePath">
-        <b-row align-h="end"
+
+        <b-row :align-h="showImgLeft ? 'between' : 'end'"
                class="pt-1 header">
+          <b-col cols="4" v-if="showImgLeft">
+            <b-img fluid
+                   :src="headerImgLeft"
+                   @error="handleImgErrorLeft"
+                   class="header-img-left"
+                   alt="header-img-left"/>
+          </b-col>
           <b-col cols="4"
                  class="header-right"
                  align-self="end">
@@ -314,7 +322,6 @@
                   </p>
                 </div>
               </div>
-
             </template>
 
             <!-- valida si trae tiquetes y si fue rechazado de forma automatica -->
@@ -383,11 +390,19 @@
                   </li>
                 </template>
 
+
                 </ul>
                 <p class="pt-4 pb-4">
                   Sin embargo, nos permitimos notificarle que en virtud de lo pactado en la
                   convención colectiva vigente la organización sindical ha llegado al limite de tiquetes aéreos,
                   por tal razón no es posible gestionar los tiquetes solicitados.
+                </p>
+
+                <p class="pt-2 pb-4"
+                   v-if="include(flatten(licenseArrayColumn('license_employees', 'ticket'), 'status'), 'rejected')">
+                  Teniendo en cuenta que
+                  {{ countDaysType(flatten(licenseArrayColumn('license_employees', 'ticket'), 'status')) > 1 ? 'los tiquetes aéreos fueron rechazados,' : 'el tiquete aéreo fue rechazado,' }}
+                  <strong> no es posible otorgar viáticos.</strong>
                 </p>
               </div>
             </template>
