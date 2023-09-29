@@ -5,10 +5,10 @@ import VueRouter from 'vue-router'
 /**
  * Login
  */
-import HomeLogin from '../views/login/HomeLogin.vue'
-import PwdRecovery from '../views/login/pwdRecovery.vue'
-import PwdChange from '../views/login/pwdChange.vue'
-import EmailRecovery from '../views/login/emailRecovery.vue'
+// import HomeLogin from '../views/login/HomeLogin.vue'
+// import PwdRecovery from '../views/login/pwdRecovery.vue'
+// import PwdChange from '../views/login/pwdChange.vue'
+// import EmailRecovery from '../views/login/emailRecovery.vue'
 
 /**
  * On boarding
@@ -198,41 +198,57 @@ import { sso } from '@/router/modules/auth/sso'
 
 // Middlewares
 import auth from '@/middleware/auth'
-import guest from '@/middleware/guest'
+// import guest from '@/middleware/guest'
 
 
 Vue.use(VueRouter)
 
 const routes = [
+    // Home
+    {
+        path: '/'
+        , name: 'HomeLogin'
+        , redirect : {
+            name: 'auth.sso'
+        }
+    },
   /**
    * Login
    */
-  {
-    path: '/',
-    name: 'HomeLogin',
-    component: HomeLogin
-    , meta: {
-        middleware: [guest]
-    }
-  },
+  // {
+  //   path: '/',
+  //   name: 'HomeLogin',
+  //   component: HomeLogin
+  //   , meta: {
+  //       middleware: [guest]
+  //   }
+  // },
 
-  {
-    path: '/pwdrecovery',
-    name: 'PwdRecovery',
-    component: PwdRecovery
-  },
+  // {
+  //   path: '/pwdrecovery',
+  //   name: 'PwdRecovery',
+  //   component: PwdRecovery
+  //   , meta: {
+  //       middleware: [auth]
+  //       , roles: ['*']
+  //   }
+  // },
+  //
+  // {
+  //   path: '/pwdchange',
+  //   name: 'PwdChange',
+  //   component: PwdChange
+  //   , meta: {
+  //       middleware: [auth]
+  //       , roles: ['*']
+  //   }
+  // },
 
-  {
-    path: '/pwdchange',
-    name: 'PwdChange',
-    component: PwdChange
-  },
-
-  {
-    path: '/emailrecovery',
-    name: 'EmailRecovery',
-    component: EmailRecovery
-  },
+  // {
+  //   path: '/emailrecovery',
+  //   name: 'EmailRecovery',
+  //   component: EmailRecovery
+  // },
 
   /**
    * On boarding
@@ -388,6 +404,10 @@ const routes = [
     path: '/help',
     name: 'help',
     component: Help
+    , meta: {
+        middleware: [auth]
+        , roles: ['*']
+    }
   },
 
   /**
@@ -397,6 +417,10 @@ const routes = [
     path: '/profile',
     name: 'profile',
     component: Profile
+    , meta: {
+        middleware: [auth]
+        , roles: ['*']
+    }
   },
 
   /**

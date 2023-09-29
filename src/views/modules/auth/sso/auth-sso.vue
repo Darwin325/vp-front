@@ -1,10 +1,11 @@
 <script>
   import { set, get, clear } from '@/common/helps/local-storage'
   import { map_query } from '@/core/functions/map-path-query'
-  import Axios from '@/services/axiosPermisos'
+  import {  mapActions, mapGetters } from 'vuex'
   export default {
     computed: {
       clientIdSSO: () => process.env.VUE_APP_SSO_CLIENT_ID || ''
+      , ...mapGetters('modAuth', ['getErrorSSO', 'getProcessingSSO'])
     }
     , created () {
       let is_alternative = false
@@ -26,7 +27,8 @@
       this.validSession()
     }
     , methods: {
-      login () {
+      ...mapActions('modAuth', ['authWithSSOAction'])
+      , login () {
         const state = this.randomSTR()
         set('token_sso', state)
         const params = {
@@ -36,16 +38,15 @@
           , scope: 'openid'
           , state
         }
-        window.location = (process.env.VUE_APP_SSO_URL || '').concat('/oauth/authorize', map_query(params))
+        const SSOPath = process.env.VUE_APP_SSO_URL || ''
+        window.location = (SSOPath.concat('/oauth/authorize', map_query(params)))
       }
       , validSession () {
         const code = this.$route.query.code || null
         const state = this.$route.query.state
         if (code && state === get('token_sso')) {
-          const params = { code }
-          Axios.post('/auth-sso', false, params, 'v2').catch(({ response: { data: { message }} }) => {
-            console.log(message)
-          })
+           const params = { code }
+           this.authWithSSOAction({ params })
         } else {
           clear()
         }
@@ -74,16 +75,21 @@
                 Para abrir o gestionar solicitudes inicia sesión
               </p>
 
-              <b-card-text>
-
+              <b-card-text class="text-center">
               </b-card-text>
 
               <button class="cta login-btn"
+                      :disabled="getProcessingSSO"
                       @click.prevent="login">
-                Iniciar sesión
+                  <b-spinner v-if="getProcessingSSO"/>
+                  <span v-else>Iniciar sesión</span>
               </button>
+              <p v-if="getErrorSSO.exist">
+                <small class="alert-danger">
+                  {{ getErrorSSO.msg }}
+                </small>
+              </p>
             </b-container>
-
           </b-card>
         </b-col>
       </b-row>
