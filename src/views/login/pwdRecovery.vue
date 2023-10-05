@@ -10,7 +10,7 @@
         <img class="image" src="../../assets/images/login/master_isotipo_VP.svg" alt="logo" />
       </div>
       <p class="title text-center mb-1"><b>CREA UNA NUEVA CONTRASEÑA</b></p>
-      <p class="title2 text-center mb-2">Recuerda que debe tener al menos 8 y maximo 12 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
+      <p class="title2 text-center mb-2">Recuerda que debe tener al menos 10 y maximo 15 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % ... )</p>
       <form @submit="validatePwd" onsubmit="return false" class="recovery-form">
         <div class="form-group mb-3 text-left">
           <label for="inputCedula">Nueva contraseña</label>
@@ -168,8 +168,8 @@ export default {
     async validatePwd() {
       this.error.flag = false;
 
-      if(this.pwd == this.pwd2){
-        if(this.checkPassword(this.pwd) == true){
+      if(this.pwd === this.pwd2){
+        if(this.checkPassword(this.pwd)){
           
           let data = {
             'new_password': this.pwd,
@@ -205,13 +205,8 @@ export default {
     },
 
     checkPassword(inputtxt){
-      var passw=  /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,12}$/;
-      if(inputtxt.match(passw)){       
-        return true;
-      }
-      else{      
-        return false;
-      }
+      var passw= /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,15}$/;
+      return !!inputtxt.match(passw);
     },
 
     showModal(msj,flag) {

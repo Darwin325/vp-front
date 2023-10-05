@@ -114,6 +114,7 @@
 import { mapState, mapMutations, mapActions } from "vuex";
 import serverConfig from "./../../services/config";
 // import ChangeVersion from './ChangeVersion.vue'
+import { clear } from '@/common/helps/local-storage'
 export default {
   serverPath: serverConfig.permisosURL,
   name: "HeadingUserVP1",
@@ -157,7 +158,7 @@ export default {
     ]),
 
     closeSession(){
-      localStorage.clear()
+      clear()
       this.$router.push({ path: '/' });
     },
 

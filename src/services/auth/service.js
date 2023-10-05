@@ -4,11 +4,8 @@ import {
   path
 } from './path'
 
-
-async function validate () {
-  return await AxiosPermisos.get(path.validate, true)
-}
+const AuthWithSSOService = async ({ params = {} }) => await AxiosPermisos.post(path.sso, false, params, 'v2')
 
 export {
-  validate
+  AuthWithSSOService
 }
