@@ -144,6 +144,7 @@ import { mapState, mapMutations, mapActions } from "vuex";
 import serverConfig from "@/services/config";
 // import ChangeVersion from "./ChangeVersion.vue";
 import HeadingUserVP1 from "./HeadingUserVP1.vue";
+import { clear } from '@/common/helps/local-storage'
 export default {
   serverPath: serverConfig.permisosURL,
   name: "HeadingUser",
@@ -232,7 +233,7 @@ export default {
       // this.setUser("");
       // localStorage.setItem("token", "");
       // localStorage.removeItem("employee");
-      localStorage.clear()
+      clear()
       this.$router.push({ path: "/" });
     },
 

@@ -129,80 +129,83 @@
         <!-- end -->
 
         <!-- filters business partners -->
-        <div class="row col-12 ml-4 mb-1"
-             v-if="canWithCode(PS_ROLES.BP)">
-          <div class="row col-9 pt-3 pb-4 justify-content-between"
-               style="background-color: #E5E5E5; min-height: 60px">
-            <div class="col-9">
-              <div class="row">
-                <div class="col-3 mt-2">
-                  <b-form-select v-model="business_partners_selected_ticket_state"
-                                 :options="list_ticket_status"
-                                 size="lg"/>
-                </div>
-                <div class="col-3 mt-2">
-                  <b-form-select v-model="business_partners_selected_request_state"
-                                 :options="list_request_status"
-                                 size="lg"/>
-                </div>
-                <div class="col-5 mt-2">
-                  <b-form-input v-model="business_partners_collaborator"
-                                :options="list_request_status"
-                                placeholder="Escribe nombre o cédula del colaborador"
-                                size="lg"/>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-3">
-                  <b-form-datepicker id="business-partners-start-date-datepicker"
-                                     v-model="business_partners_star_date"
-                                     :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
-                                     type="text"
-                                     placeholder="Inicio"
-                                     autocomplete="off" />
-                </div>
-                <div class="col-3">
-                  <b-form-datepicker id="business-partners-end-date-datepicker"
-                                     v-model="business_partners_end_date"
-                                     :min="business_partners_star_date"
-                                     :disabled="!(business_partners_star_date)"
-                                     :readonly="!(business_partners_star_date)"
-                                     :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
-                                     type="text"
-                                     placeholder="Fin"
-                                     autocomplete="off" />
-                </div>
-              </div>
-            </div>
-            <div class="col mt-2">
-              <b-button :disabled="business_partners_disable_button_to_filter"
-                        pill
-                        style="background-color: #1C3A4E; color: #FFFFFF"
-                        size="lg"
-                        @click.prevent="businessPartnerApplyFilters">
-                Aplicar filtros
-                <span class="icon icon-checkmark mr-1" />
-              </b-button>
-              <b-button :disabled="business_partners_disable_button_to_filter"
-                        variant="link"
-                        style="color: #DA1414;"
-                        size="lg"
-                        @click.prevent="businessPartnerResetFilters">
-                Borrar filtros
-                <span class="icon icon-bin mr-1" />
-              </b-button>
-            </div>
-          </div>
-          <!-- descargar reporte -->
-          <div class="col ml-5' d-flex justify-content-end align-items-end">
+        <template v-if="canWithCode(PS_ROLES.BP)">
+          <!-- filtros -->
+          <b-col cols="12" lg="9">
+            <b-row class="filters-bp ml-0">
+              <b-col cols="12" lg="9">
+                <b-row>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-select v-model="business_partners_selected_ticket_state"
+                                   :options="list_ticket_status"
+                                   size="lg"/>
+                  </b-col>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-select v-model="business_partners_selected_request_state"
+                                   :options="list_request_status"
+                                   size="lg"/>
+                  </b-col>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-input v-model="business_partners_collaborator"
+                                  :options="list_request_status"
+                                  placeholder="Escribe nombre o cédula del colaborador"
+                                  size="lg"/>
+                  </b-col>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-datepicker id="business-partners-start-date-datepicker"
+                                       v-model="business_partners_star_date"
+                                       :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
+                                       type="text"
+                                       placeholder="Fecha de Inicio del permiso"
+                                       autocomplete="off"
+                                       size="lg"/>
+                  </b-col>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-datepicker id="business-partners-end-date-datepicker"
+                                       v-model="business_partners_end_date"
+                                       :min="business_partners_star_date"
+                                       :disabled="!(business_partners_star_date)"
+                                       :readonly="!(business_partners_star_date)"
+                                       :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
+                                       type="text"
+                                       placeholder="Fecha fin del permiso"
+                                       autocomplete="off"
+                                       size="lg"/>
+                  </b-col>
+                </b-row>
+              </b-col>
+              <b-col cols="12" lg="3" class="pt-4 pt-lg-0">
+                <b-button :disabled="business_partners_disable_button_to_filter"
+                          pill
+                          style="background-color: #1C3A4E; color: #FFFFFF"
+                          size="lg"
+                          @click.prevent="businessPartnerApplyFilters">
+                  Aplicar filtros
+                  <span class="icon icon-checkmark mr-1" />
+                </b-button>
+                <b-button :disabled="business_partners_disable_button_to_filter"
+                          variant="link"
+                          style="color: #DA1414;"
+                          size="lg"
+                          @click.prevent="businessPartnerResetFilters">
+                  Borrar filtros
+                  <span class="icon icon-bin mr-1" />
+                </b-button>
+              </b-col>
+            </b-row>
+          </b-col>
+
+          <!-- reporte -->
+          <b-col cols="12" lg="3" class="d-flex flex-column align-items-start align-items-lg-end pt-lg-4 pt-2">
             <button class="btn-reporte"
                     @click.prevent="$refs.consolidatedReport.show()">
               <img class="leftImg1"
-                   src="@/assets/images/icons/excel.svg"/>
+                   src="@/assets/images/icons/excel.svg"
+                   alt="download-report"/>
               <u> Reporte Consolidado PS</u>
             </button>
-          </div>
-        </div>
+          </b-col>
+        </template>
         <!-- end -->
 
         <!-- alert -->
@@ -1632,6 +1635,16 @@ export default {
 </script>
 
 <style lang="scss">
+/*
+  filtros del businness partners
+*/
+.filters-bp {
+  background-color: #E5E5E5;
+  min-height: 100%;
+  padding-bottom: 25px;
+  padding-top: 20px;
+}
+
 .btn-reporte{
   color:white;
   background: #1C3A4E;

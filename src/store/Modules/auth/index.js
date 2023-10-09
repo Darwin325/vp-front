@@ -1,35 +1,48 @@
 import {
-    validate
+    AuthWithSSOService
 } from '../../../services/auth/service'
+import { set, forget } from '@/common/helps/local-storage'
 
 const state = () => ({
-    error: false
+    processingSSO: false
+    , errorSSO: {
+        exist: false
+        , msg: ''
+    }
 })
 
 const mutations = {
     SET_ERROR (state, value = false) {
         state.error = value
     }
+    , SET_PROCESSING_SSO (state, { value = true }) {
+        state.processingSSO = value
+    }
+    , SET_ERRORS_SSO (state, { error = false, msg = '' }) {
+        state.errorSSO.exist = error
+        state.errorSSO.msg = msg
+    }
 }
 const actions = {
-    async validate_session ({ commit }) {
-        const { success, error } = await validate()
-        if (error) {
-            commit('SET_ERROR', true)
-            return localStorage.setItem('is-valid', 'false')
-        }
-        if (success === false) {
-            commit('SET_ERROR', true)
-            return localStorage.setItem('is-valid', 'false')
-        }
-        return localStorage.setItem('is-valid', 'true')
+    async authWithSSOAction ({ commit }, { params = {}}) {
+        commit('SET_PROCESSING_SSO', { value: true })
+        commit('SET_ERRORS_SSO', { error: false });
+        await AuthWithSSOService({ params })
+            .then(({ result: { user, api_token} }) => {
+                set('user', JSON.stringify(user))
+                set('token', api_token)
+                forget('token_sso')
+                window.location = '/'
+            })
+            .catch(({ response: { data: { message }} }) => {
+                commit('SET_ERRORS_SSO', { error: true, msg: message });
+            }).finally(() => commit('SET_PROCESSING_SSO', { value: false }))
     }
 }
 
 const getters = {
-    get_error: (state) => {
-        return state.error
-    },
+    getErrorSSO: (state) => state.errorSSO
+    , getProcessingSSO: (state) => state.processingSSO
 }
 
 export default {

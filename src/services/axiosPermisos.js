@@ -1,4 +1,4 @@
-import Axios from "axios";
+import axios from "axios";
 
 import config from "./config";
 
@@ -12,7 +12,7 @@ const callback = {
     }*/
 };
 
-Axios.interceptors.response.use(resp => {
+axios.interceptors.response.use(resp => {
   /*let v = resp.headers["vers"] || "default";
   if (v !== localStorage.getItem("vers") && resp.config.method == "get") {
     localStorage.setItem("vers", v);
@@ -78,14 +78,14 @@ function redirectIsUnauthenticated()
 export default {
   get: (uri, token, version = "v1", data = null) => {
     version = typeof version === "object" ? "v1" : version;
-    const request = Axios.get(
+    const request = axios.get(
       config.permisosApi + version + uri,
       {...config.axiosConf(token), ...(data && {params: data})}
     );
     return request.then(callback.success).catch(callback.errorConn);
   },
   post: (uri, token, data, version = "v1", response_type = "") => {
-    const request = Axios.post(
+    const request = axios.post(
       config.permisosApi + version + uri,
       data,
       config.axiosConf(token, response_type)
@@ -93,7 +93,7 @@ export default {
     return request.then(callback.success).catch(callback.errorConn);
   },
   put: (uri, token, data, version = "v1") => {
-    const request = Axios.put(
+    const request = axios.put(
       config.permisosApi + version + uri,
       data,
       config.axiosConf(token)
@@ -101,7 +101,7 @@ export default {
     return request.then(callback.success).catch(callback.errorConn);
   },
   patch: (uri, token, data, version = "v1") => {
-    const request = Axios.patch(
+    const request = axios.patch(
       config.permisosApi + version + uri,
       data,
       config.axiosConf(token)
@@ -109,7 +109,7 @@ export default {
     return request.then(callback.success).catch(callback.errorConn);
   },
   delete: (uri, token, version = "v1") => {
-    const request = Axios.delete(
+    const request = axios.delete(
       config.permisosApi + version + uri,
       config.axiosConf(token)
     );
