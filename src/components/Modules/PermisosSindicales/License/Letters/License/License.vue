@@ -123,7 +123,7 @@
           Cordialmente.
         </p>
 
-        <table width="100%" class="pb-5">
+        <table class="pb-3">
           <tr>
             <td align="center">
               <img width="150"
@@ -153,17 +153,6 @@
             </td>
           </tr>
         </table>
-      </b-col>
-
-
-      <b-col cols="12"
-             class="footer">
-        <p class="pt-2">
-          NOTIFICACIÓN: Cra 47b N° 26-100 Barrio San Isidro, bloque 32 apartamento 4ª BARRANQUILLA -
-        </p>
-        <p>
-          ATLÁNTICO, TEL: 3133019949-3154684281, CORREO ELECTRÓNICO: <span class="footer-email">sinaltraemsicol@gmail.com</span>
-        </p>
       </b-col>
     </b-row>
   </b-container>
