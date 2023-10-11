@@ -20,26 +20,8 @@
   font-weight: bold !important;
 }
 
-.footer {
-  //position: fixed;
-  bottom: 0;
-  justify-content: center;
-  padding-bottom: 4ch;
-  font-size: 10px;
-  line-height: 1px;
-  text-align: center;
-  border-top: 3px solid rgba(187, 187, 187, 0.13);
+table {
+  z-index: 2;
+  width: 95%;
 }
 
-.footer-email {
-  color: red !important;
-  text-decoration: underline;
-}
-
-.firmas {
-  width: 50%;
-  height: fit-content;
-  //width: 400px;
-  //height: 400px;
-  object-fit: cover;
-}
