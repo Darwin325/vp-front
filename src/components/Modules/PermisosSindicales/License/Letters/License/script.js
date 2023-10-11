@@ -28,6 +28,7 @@ export default defineComponent ({
                  name: name || '<Petitioner name>'
                 , role_name: core_role ? core_role.name : '<Petitioner role>'
                 , template_img: template ? template.header_img : '#'
+                , footer_img: template ? template.footer_img: '#'
                 , city: site ? (site.city ? this.capitalizeText(site.city.name) :'<Petitioner city>') : '<Petitioner city>'
             }
         }
