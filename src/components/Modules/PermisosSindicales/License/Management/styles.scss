@@ -31,3 +31,31 @@
 .pagination-center {
   justify-content: center;
 }
+
+.table-simple {
+  box-shadow: none !important;
+  thead {
+    border: transparent !important;
+    tr {
+      border: none !important;
+      th {
+        border: none !important;
+        background-color: transparent !important;
+      }
+    }
+    tr:hover {
+      background-color: transparent !important;
+    }
+  }
+  tbody {
+    tr {
+      border: none !important;
+      td {
+        border: none !important;
+      }
+    }
+    tr:hover {
+      background-color: transparent !important;
+    }
+  }
+}
