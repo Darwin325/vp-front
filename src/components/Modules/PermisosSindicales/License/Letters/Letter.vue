@@ -17,7 +17,7 @@
 
         <b-tab title="Retractación"
                :active="isEditRetraction"
-                v-if="canWithCode('business-partner')">
+                v-if="canWithCode('business-partner', 'solicitante-sindical')">
           <retraction :is-edit="isEditRetraction"
                       :object-edit="objectEditRetraction"
                       @change:canBeDownloaded="changedCanBeDownload"/>
