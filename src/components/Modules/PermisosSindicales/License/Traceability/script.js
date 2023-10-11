@@ -55,10 +55,9 @@ export default defineComponent ({
         }
         , getDaysApproved () {
             return ({ days }) => {
-                const dayToJSON = JSON.parse(days)
-                const filter = (array = Array, status = 'approved') => array.filter(({state}) => state === status)
+                const filter = (array = Array, state = 'approved') => array.filter(({ status }) => status === state)
                 const orderById = (array = Array) => array.sort((a, b) => a.id - b.id)
-                return orderById(filter(dayToJSON));
+                return orderById(filter(days));
             }
         }
         , getLastDay () {

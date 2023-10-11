@@ -26,13 +26,18 @@ export default defineComponent ({
                     , sortable: false
                 }
                 , {
-                    key: 'collaborator_name'
+                    key: 'core_employee.name'
                     , label: 'Colaborador'
                     , sortable: false
                 }
                 , {
                     key: 'management'
                     , label: 'Gestión del permiso'
+                    , sortable: false
+                }
+                , {
+                    key: 'show_details'
+                    , label: ''
                     , sortable: false
                 }
                 , {
@@ -51,14 +56,26 @@ export default defineComponent ({
             }
         }
         , formatStateManagement () {
-            return ({ status, modified_employee_name, modified_employee_profile, is_automatic_approval }) => {
+            return ({ status, user }) => {
+                const name = user ? user.name : null
+                const role = name && user.core_role ? user.core_role.name : null
                 const list = {
-                    approved: is_automatic_approval ? 'Aprobación automatica' : `Aprobado por ${modified_employee_name} (${modified_employee_profile})`
+                    approved: user ? `Aprobado por ${name} (${role})` : 'Aprobación automatica'
                     , pending: 'Pendiente'
-                    , rejected: `Rechazado por ${modified_employee_name} (${modified_employee_profile})`
+                    , rejected: `Rechazado por ${name} (${role})`
                     , retraction: 'Retractación del permiso'
                 }
                 return list[status] ? list[status] : '<Sin Estado>'
+            }
+        }
+        , separateAudits () {
+            return ({ audits, is_automatic_approval, status, updated_at }) => {
+                const [first, ...others] = audits
+                const responseUpdateAt = (status === 'approved' && is_automatic_approval) ? updated_at : first.updated_at
+                return {
+                    first: is_automatic_approval ? { status, updated_at: responseUpdateAt  } : first
+                    , others
+                }
             }
         }
     }
