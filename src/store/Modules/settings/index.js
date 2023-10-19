@@ -1,6 +1,7 @@
 import {
-    getSetting,
-    getCustomize, getCustomizeValues
+    getSetting
+    , getCustomize
+    , getCustomizeValues
 } from '../../../services/settings/service'
 
 const state = () => ({
@@ -68,17 +69,16 @@ const actions = {
     },
 
     async getAuthorizationsTime({ commit }, { value }) {
+        commit('SET_AUTHORIZATIONS_TIME', '')
         commit('SET_PROCESSING')
-        const { data } = await getCustomizeValues({ value }).finally(() => {
-            commit('SET_PROCESSING', false)
-        })
+        const { data } = await getCustomizeValues({ value }).finally(() => commit('SET_PROCESSING', false))
         commit('SET_AUTHORIZATIONS_TIME', data)
     }
 }
 const getters = {
-    getterSetting: (state) => { return state.setting },
-    getterAuthorizationsTime: state => state.authorizationsTime,
-    getterProcessing: state => state.processing
+    getterSetting: (state) => state.setting
+    , getterAuthorizationsTime: state => state.authorizationsTime
+    , getterProcessing: state => state.processing
 }
 
 export default {
