@@ -112,7 +112,21 @@ export default defineComponent ({
             const permit = ['approved', 'rejected', 'closed']
             return !!(states.filter((item) => permit.indexOf(item) !== -1)).length || this.canWithCode('aprobador')
         }
-
+        , getResponseTicketEventToCreate () {
+            const tickets = this.licenseArrayColumn('license_employees', 'ticket')
+            let result = false
+            tickets.forEach(({ audits }) => {
+                const response = audits.length > 0 ? audits[audits.length - 1] : false
+                result = (response && ((response['event'] ?? null) === 'created' && (response['state'] ?? null) === 'rejected'))
+            })
+            return result
+        }
+        , getLastRegisterToAudit () {
+             return (array) => {
+                 const response = array.length > 0 ? array[array.length - 1] : false
+                 return (response && ((response['event'] ?? null) === 'created' && (response['state'] ?? null) === 'rejected')) ? '(limite pactado en la convención colectiva de trabajo)' : ''
+             }
+        }
         , businessPartner () {
            return  {
                name: this.getLicenseGetter.bp ? this.getLicenseGetter.bp.name : '< Business Partner >'

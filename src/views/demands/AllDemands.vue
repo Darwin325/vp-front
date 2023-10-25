@@ -780,6 +780,7 @@ import {
   , AUTHORIZATIONS_INTERNATIONAL_TICKETS
   , AUTHORIZATIONS_WITHOUT_TICKETS
 } from '@/common/constants/ticket-types'
+import { values } from '@/common/permisos-sindicales/labor-union/term-settings'
 
 export default {
   name: "AllDemands",
@@ -1047,7 +1048,6 @@ export default {
             , text: name
           })
       })
-
       return result
     }
 
@@ -1061,91 +1061,64 @@ export default {
      * Lista de estados de solicitudes
      ***/
     , list_request_status() {
+      // ## generales
       const default_ = [
         {
           value: null,
-          text: "Permisos",
+          text: 'Permisos',
           disabled: true
         },
         {
           value: 1,
-          text: "Con tiquetes Nacionales",
+          text: 'Con tiquetes Nacionales',
           value_send: NATIONAL,
-          message: `Recuerda que las solicitudes de permisos sindicales con tiquetes nacionales deben ser gestionados mínimo con ${this.getSettingGetter.value} días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.`
+          message: 'Recuerda que las solicitudes de permisos sindicales con tiquetes nacionales deben ser gestionados mínimo con :value días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.'
 
         },
         {
           value: 2,
-          text: "Con tiquetes Internacionales",
+          text: 'Con tiquetes Internacionales',
           value_send: INTERNATIONAL,
-          message: `Recuerda que las solicitudes de permisos sindicales con tiquetes internacionales deben ser gestionados mínimo con ${this.getSettingGetter.value} días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.`
+          message: 'Recuerda que las solicitudes de permisos sindicales con tiquetes internacionales deben ser gestionados mínimo con :value días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.'
         },
         {
           value: 3,
-          text: "Sin tiquetes",
+          text: 'Sin tiquetes',
           value_send: "no_aplica",
-          message: `Recuerda que las solicitudes de permisos sindicales sin tiquetes deben ser gestionados mínimo con ${this.getSettingGetter.value} días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente faltando 1 día hábil de la fecha del permiso solicitado.`
+          message: 'Recuerda que las solicitudes de permisos sindicales sin tiquetes deben ser gestionados mínimo con :value días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente faltando 1 día hábil de la fecha del permiso solicitado.'
         }
       ]
-
-      // ## lista de sindicatos personalizados
-      const values = {
-        'utibac': this.mapUtibac(default_)
-      }
-
       if (this.selected_labor_union) {
         // ## selecciona el select por medio del id y luego toma el valor del texto
         const component = document.getElementById("input-select-labor-union")
         const nameSelect = (component.options[component.selectedIndex].text).toLowerCase()
-        if (values[nameSelect]) return values[nameSelect]
+        // ## en caso de que tenga que incluya un acuerdo personalizado
+        if (values[nameSelect]) {
+          const getFunction = values[nameSelect]
+          if (typeof getFunction === 'function') return getFunction(default_)
+        }
       }
-
       return default_
     }
-    // # aapear si es Utibac
-    , mapUtibac () {
-      // # actualmente no son permitidos por este sindicato
-      const noPermit = [
-        NATIONAL
-        , INTERNATIONAL
-      ]
-      return (array) => {
-        return array.map(item => {
-          if (noPermit.includes(item.value_send)) {
-            return {
-              ...item
-              , message: 'Actualmente no se permiten'
-            }
-          }
-          if (item.value_send === 'no_aplica') {
-            return {
-              ...item
-              , message: `Recuerda que para el sindicato Utibac solo se gestionan los permisos sin tiquetes y tienes ${this.getSettingGetter.value} días gestionar los permisos, sino se aprobaran automaticamente`
-            }
-          }
-          return item
-        })
-      }
-    },
     /***
      * Lista de estados de tiquetes
      ***/
-    list_ticket_status() {
+    , list_ticket_status() {
       return [
         {
           value: null,
-          text: "Solicitudes",
+          text: 'Solicitudes',
           disabled: true
         },
         {
           value: 1,
-          value_send: "managed",
-          text: "Gestionadas"
+          value_send: 'managed',
+          text: 'Gestionadas'
         },
         {
           value: 2,
-          value_send: "not_managed",
-          text: this.is_role(APROBADOR) ? "Pendiente" : "Sin gestionar"
+          value_send: 'not_managed',
+          text: this.is_role(APROBADOR) ? 'Pendiente' : 'Sin gestionar'
         }
       ];
     },
@@ -1276,7 +1249,7 @@ export default {
           , key: this.getValueSendToChangeRequestState
         })
         if (this.list_request_status[event]) {
-          return (this.message_of_request_state = this.list_request_status[event].message)
+          return (this.message_of_request_state = (this.list_request_status[event].message).replace(':value', this.getSettingGetter.value))
         }
       }
       return this.message_of_request_state = 'Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que están arriba.'

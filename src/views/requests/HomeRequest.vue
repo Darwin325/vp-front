@@ -108,7 +108,7 @@
                               </div-->
                             </div>
                             <!-- Solicitud de tiquete -->
-                            <div class="row pt-4">
+                            <div class="row pt-4" v-if="canRequestTickets">
                               <div class="col-4">
                                 <p class="p1">Solicitud de tiquetes:</p>
                               </div>
@@ -628,6 +628,7 @@ import {
   NATIONAL,
   INTERNATIONAL
 } from '../../common/constants/ticket-types'
+import { values } from '@/common/permisos-sindicales/labor-union/term-settings'
 
 export default {
   name: "HomeRequest",
@@ -705,8 +706,20 @@ export default {
     , processing_limit_request: true
     , validation_error: false
     , processing_limit_collaborators: false
+    , canRequestTickets: true
   }),
   async beforeMount() {
+
+    // ## validacion si puede solicicar el tiquete dependiendo del sindicato
+    if (this.canWithCode('solicitante-sindical')) {
+      const laborUnion = this.user.labor_union_admin_name || ''
+      const laborUnionLowerCase = 'ticket-'.concat(laborUnion.toLowerCase())
+      if (values[laborUnionLowerCase]) {
+        const response = values[laborUnionLowerCase]
+         if (Array.isArray(response)) this.canRequestTickets = !response.includes('sin tiquetes')
+      }
+    }
+
 
     await this.getSettingOrCustomize().finally(() => {
       this.processing_setting = false
