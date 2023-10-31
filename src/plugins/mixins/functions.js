@@ -128,6 +128,20 @@ module.exports = {
                 return array.flat()
             }
         }
+        // #rol del usuario en session
+        , gerRoleOfCurrentUser () {
+            return this.user && this.user.core_role_name ? this.user.core_role_name : ''
+        }
+        // ## devuelve el codigo del rol del usuario en session en caaso de existir
+        , getCodeRoleCurrentUser () {
+            return this.user && this.user.core_role_code ? this.user.core_role_code : ''
+        }
+        // # aplica saltos de linea para cada \n que encuentre
+        , formattedTextLineBreak() {
+            return (text = '') => {
+                return text.replace(/\\n/g, '<br>')
+            }
+        }
     },
     methods: {
         // Genera Str random
@@ -343,6 +357,16 @@ module.exports = {
             let l = 0, n = parseInt(size, 10) || 0
             while (n >= 1024 && ++l) { n = n/1024 }
             return (n.toFixed(n < 10 && l > 0 ? 1 : 0) + ' ' + units[l])
+        }
+        // ## VALIDA QUE DOS ELEMENTOS SEAN DIFERENTES EN AL MENOS UNA CLAVE - VALOR DE LOS OBJETOS
+        // ## INDISTITAMENTE DEL ORDER
+        , validObjects(objectOne = {}, objectTwo = {}) {
+            const keysOne = Object.keys(objectOne)
+            const keysTwo = Object.keys(objectTwo)
+            return (
+                keysOne.some(clave => !objectTwo[clave] || objectTwo[clave] !== objectOne[clave]) ||
+                keysTwo.some(clave => !objectOne[clave] || objectOne[clave] !== objectTwo[clave])
+            )
         }
     }
 }

@@ -1,5 +1,5 @@
 <template>
-    <div class="col-12 p-2 mx-auto mt-5">
+    <div class="col-12 p-2 mx-auto mt-2">
         <div class="col-6 p-0 d-flex align-items-center mt-5">
             <h2 class="m-0"> 
                 <strong> 
