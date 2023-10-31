@@ -10,7 +10,6 @@
     <p class="sub-title" v-if="showSubTitle"> {{ subTitle }} </p>
 
     <template v-if="showCollaborators">
-
       <!-- Contenido a paginar -->
       <div v-for="(item, index) in paginatedItems" :key="index" class="mb-3 my-item-retraction">
 
@@ -19,7 +18,7 @@
           <b-col>
             <b-row class="pb-4">
               <b-col class="box">
-                <strong>Colaborador</strong>: {{ item.collaborator_name }}
+                <strong>Colaborador</strong>: {{ getModifiedEmployeeName(item) }}
                 <br>
                 <strong>Gestión del permiso</strong>: {{ formatStateManagement(item) }}
                 <br>

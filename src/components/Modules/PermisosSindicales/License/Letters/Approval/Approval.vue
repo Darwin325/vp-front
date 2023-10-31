@@ -30,20 +30,19 @@
             <p>
               {{ destinationCityName }}, {{ createdAt | moment('D [de] MMMM [del] YYYY') }}
             </p>
-            <p class="pt-5">
+            <p class="pt-4">
               Señores
-            </p>
-            <p class="bold text-uppercase">
-              <em>{{ laborUnionName }}</em>
-            </p>
-            <p>
+              <br>
+                <em class="bold text-uppercase">{{ laborUnionName }}</em>
+              <br>
               {{ capitalizeText(petitionerName) }}
-            </p>
-            <p class="bold">
-              {{ petitionerRole }}
+              <br>
+              <span class="bold">
+                {{ petitionerRole }}
+              </span>
             </p>
 
-            <p class="pt-5">
+            <p class="pt-4">
               Ref: Respuesta permiso sindical número {{ licenseId }}
             </p>
 

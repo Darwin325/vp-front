@@ -34,9 +34,7 @@
             <p class="pt-5">
               Señores
               <br>
-              <span class="bold text-uppercase">
-                 <em>{{ laborUnionName }}</em>
-              </span>
+              <em class="bold text-uppercase">{{ laborUnionName }}</em>
               <br>
               {{ capitalizeText(petitioner.name) }}
               <br>
