@@ -44,8 +44,23 @@ export default defineComponent ({
             const { site } =  this.getLicenseGetter.petitioner || {}
             return site ? (site.city ? this.capitalizeText(site.city.name) :'<Petitioner city>') : '<Petitioner city>'
         }
+        // ## FECHA EN QUE SE MODIFICA LA CARTA
         , createdAt () {
-            return this.getLicenseGetter.created_at || this.get_today
+            return this.isEdit ? this.get_today : this.getLastDateToRetraction
+        }
+        , getLastDateToRetraction () {
+            let maxId = 0;
+            let result = null
+            this.licenseEmployee.forEach(({ audits } ) => {
+                audits.forEach(( audit ) => {
+                    let auditId = audit.id;
+                    if (auditId > maxId) {
+                        maxId = auditId
+                        result = audit.created_at
+                    }
+                })
+            })
+            return result;
         }
         , laborUnionName () {
             return this.getLicenseGetter.labor_union ? this.getLicenseGetter.labor_union.name : null

@@ -44,14 +44,25 @@ export default defineComponent ({
         , showSubTitle () { return !!this.subTitle.length }
         , showCollaborators () { return !!this.collaborators.length }
         , formatStateManagement () {
-            return ({ status, modified_employee_name, modified_employee_profile, is_automatic_approval }) => {
+            return ({ status, core_employee =  {}, is_automatic_approval }) => {
+                const employee = {
+                    name: core_employee.name || ''
+                    , role: core_employee.core_role ? core_employee.core_role.name : ''
+                }
                 const list = {
-                    approved: is_automatic_approval ? 'Aprobación automatica' : `Aprobado por ${modified_employee_name} (${modified_employee_profile})`
+                    approved: is_automatic_approval ? 'Aprobación automatica' : `Aprobado por ${employee.name} (${employee.role})`
                     , pending: 'Pendiente'
-                    , rejected: `Rechazado por ${modified_employee_name} (${modified_employee_profile})`
+                    , rejected: `Rechazado por ${employee.name} (${employee.role})`
+                    , retraction: 'Retracción'
                 }
                 return list[status] ? list[status] : '<Sin Estado>'
             }
+        }
+        // ## NOMBRE DEL EMPLEADO QUE HACE LA MODIFICACION
+        , getModifiedEmployeeName () {
+             return ({ core_employee =  {} }) => {
+                 return core_employee.name || ''
+             }
         }
         , getDaysApproved () {
             return ({ days }) => {

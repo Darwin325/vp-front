@@ -459,7 +459,7 @@
                            alt="modal-alert"/>
                       <p>
                         <strong>
-                          ¿Estás seguro de continuar de continuar con retractación del permiso?
+                          ¿Estás seguro de continuar con retractación del permiso?
                         </strong>
                       </p>
                     </div>
