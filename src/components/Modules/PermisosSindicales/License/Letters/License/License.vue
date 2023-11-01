@@ -14,10 +14,14 @@
           <span v-if="isEdit"> {{ getDate | moment('D [de] MMMM [del] YYYY') }} </span>
           <span v-else> {{ createdAt | moment('D [de] MMMM [del] YYYY') }} </span>
         </p>
-        <p>Sres.</p>
-        <p class="text-bold"><em>{{ isEdit ? isEditParams.business_partner_society : businessPartner.society }}</em></p>
-        <p>{{ isEdit ? capitalizeText(isEditParams.business_partner_name) : capitalizeText(businessPartner.name) }}</p>
-        <p> {{ isEdit ? isEditParams.business_partner_role : businessPartner.role }}</p>
+        <p>Sres.
+          <br>
+          <em class="text-bold">{{ isEdit ? isEditParams.business_partner_society : businessPartner.society }}</em>
+          <br>
+          {{ isEdit ? capitalizeText(isEditParams.business_partner_name) : capitalizeText(businessPartner.name) }}
+          <br>
+          {{ isEdit ? isEditParams.business_partner_role : businessPartner.role }}
+        </p>
 
         <p class="pt-4">Ref: Solicitud Permisos Sindicales</p>
 

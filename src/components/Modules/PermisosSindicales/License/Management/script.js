@@ -70,10 +70,11 @@ export default defineComponent ({
         }
         , separateAudits () {
             return ({ audits, is_automatic_approval, status, updated_at }) => {
-                const [first, ...others] = audits
-                const responseUpdateAt = (status === 'approved' && is_automatic_approval) ? updated_at : first.updated_at
+                const [first_, ...others] = audits
+                const responseUpdateAt = (status === 'approved' && is_automatic_approval) ? updated_at : (first_ ? first_.updated_at : updated_at)
+                const response = { status, updated_at: responseUpdateAt }
                 return {
-                    first: is_automatic_approval ? { status, updated_at: responseUpdateAt  } : first
+                    first: is_automatic_approval ? response : first_ || response
                     , others
                 }
             }

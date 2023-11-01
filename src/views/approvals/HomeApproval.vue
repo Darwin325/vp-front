@@ -9,7 +9,7 @@
     <div class="layout-content container-fluid mt-5">
       <div class="page-approval py-3">
         <div class="container">
-          <p class="title-1 mb-0">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
+          <p class="title-1 mb-0 mt-5 pt-5">SOLICITUD PERMISO SINDICAL - {{this.$route.params.id}}</p>
           
           <div class="row">
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
@@ -269,10 +269,7 @@
               </div>
             </div>
             <div class="col-12 col-md-6 col-lg-6 col-xl-6">
-              <TemplateLetter 
-                :key="keyComponent"
-                :id = "this.$route.params.id"
-              />
+              <letter-template />
             </div>
           <!-- .col -->
           </div>
@@ -286,7 +283,7 @@
 </template>
 
 <script>
-import TemplateLetter from "./TemplateLetter.vue";
+// import TemplateLetter from "./TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
@@ -297,7 +294,7 @@ export default {
   components: {
     MainBarMenu,
     HeadingUser,
-    TemplateLetter,
+    letterTemplate: () => import('@/components/Modules/PermisosSindicales/License/Letters/Letter.vue')
   },
   data() {
     return {
