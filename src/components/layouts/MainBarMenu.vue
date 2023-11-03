@@ -35,10 +35,18 @@
         </router-link>
       </div>
       <div v-else>
-        <router-link to="/solicitudes" class="menu-button">
-          <span class="icon icon-table"></span>
-          <p class="mb-0 d-none d-lg-block">Solicitudes</p>
-        </router-link>
+        <template v-if="canWithCode('gestor-impuestos')">
+          <router-link to="/requests-gestor-impuestos" class="menu-button">
+            <span class="icon icon-table"></span>
+            <p class="mb-0 d-none d-lg-block">Solicitudes</p>
+          </router-link>
+        </template>
+        <template v-else>
+          <router-link to="/solicitudes" class="menu-button">
+            <span class="icon icon-table"></span>
+            <p class="mb-0 d-none d-lg-block">Solicitudes</p>
+          </router-link>
+        </template>
       </div>
       
       <router-link v-if="canWithCode('relaciones-laborales', 'business-partner')" to="/dashboard" class="menu-button">
