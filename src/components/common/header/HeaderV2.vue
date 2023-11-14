@@ -7,7 +7,14 @@
                 </strong>
             </h2>
         </div>
-        <h3 class="mt-3" style="color:#78909C;">📍{{ currentUserLocation }} </h3>
+        <p class="pt-4 pb-2" v-if="subTitle">
+          {{ subTitle }}
+        </p>
+        <h3 class="mt-3"
+            style="color:#78909C;"
+            v-if="showLocation">
+          📍{{ currentUserLocation }}
+        </h3>
     </div>
 </template>
 
@@ -16,6 +23,16 @@
         name: 'HeaderV2',
         props: {
             title: String
+            , subTitle: {
+              type: String
+              , required: false
+              , default: () => null
+          }
+          , showLocation: {
+              type: Boolean
+            , required: false
+            , default: () => true
+          }
         }
     }
 </script>

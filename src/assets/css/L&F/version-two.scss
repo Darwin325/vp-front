@@ -12,7 +12,7 @@
     --main-light-color: #546E7A;
     --main-outline-light-color: #F5F5F5;
     --main-danger-color: #DA1414;
-    
+    --main-primary-color-permisos-sindicales: rgba(28, 103, 118, 1);
 }
 
 .principal-color-v2 {
@@ -42,11 +42,9 @@
 }
 
 .button-v2 {
-    padding: 12px;
     border: none;
     color: white;
     align-items: center;
-    transition: 0.5s;
     border-radius: 4px;
     padding: 6px 12px;
     font-weight: 500;
@@ -57,6 +55,17 @@
     transition: 0.3s;
     &.primary {
         background-color: var(--main-primary-color);
+    }
+
+    &.primary-permisos-sindicales {
+        background-color: var(--main-primary-color-permisos-sindicales);
+        &.disable {
+            background-color: rgba(236, 239, 241, 1);
+        }
+    }
+
+    &.disable {
+        color: rgba(176, 190, 197, 1);
     }
 
     &.danger {
@@ -403,6 +412,62 @@
    
 }
 
+// ## PERMISOS SINDICALES
+.uploader-permisos-sindicales {
+    display: block;
+    clear: both;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 600px;
+    overflow: hidden;
+
+    label {
+        clear: both;
+        width: 100%;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        background: #fff;
+        border-radius: 15px;
+        border: 2px #B0B0B0 dashed;
+        transition: all .2s ease;
+        user-select: none;
+
+        &:hover {
+            border-color: var(--main-primary-color-permisos-sindicales);
+            #photos-btn {
+                opacity: 1
+            }
+        }
+        &.hover {
+            border: 3px solid var(--main-primary-color-permisos-sindicales);
+            box-shadow: inset 0 0 0 6px #eee;
+            #photos-btn {
+                opacity: 1
+            }
+        }
+    }
+
+    #file {
+        display: inline;
+        margin: 10px auto 2rem auto;
+        width: 100%;
+        height: 70px;
+        max-width: 220px;
+        &.hidden {
+            display: none;
+        }
+    }
+
+    #start {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    input[type="file"] {
+        display: none;
+    }
+}
+
 .input-v2-by-search {
     height: 44px;
     left: 0px;
@@ -530,4 +595,9 @@
 
 .blur {
     filter: blur(2px);
+}
+
+.avoid-overflow {
+    max-width: 100%;
+    overflow: hidden;
 }

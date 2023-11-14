@@ -1,7 +1,7 @@
 <template>
   <b-alert
       :show="show"
-      class="d-flex justify-content-start align-items-start"
+      class="d-flex justify-content-start align-items-start text-break"
       :style="`background-color: ${selected_option.background_color}; border-color: ${selected_option.border_color}`">
     <i :class="`${selected_is_circle} icon-${selected_option.icon} text-${selected_option.icon_color} mr-2`"
        :style="`${hideCircleToIcon ? null : `background-color: ${selected_option.icon_background_color};`}`"/>

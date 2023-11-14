@@ -8,6 +8,16 @@
     }
     , props : {
       headerTitle: String
+      , headerSubTitle: {
+          type: String
+          , required: false
+          , default: () => null
+      }
+      , showLocation: {
+        type: Boolean
+        , required: false
+        , default: () => true
+      }
     }
   }
 </script>
@@ -23,7 +33,10 @@
         </b-col>
 
         <b-col cols="12">
-          <title-component :title="headerTitle" />
+          <title-component :title="headerTitle"
+                           :subTitle="headerSubTitle"
+                           :showLocation="showLocation"/>
+
           <b-container fluid>
             <slot name="container">
             </slot>
