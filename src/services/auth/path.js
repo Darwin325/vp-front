@@ -1,4 +1,4 @@
 const path = {
-    validate: '/validate-session'
+    sso: '/auth-sso'
 }
 export { path }

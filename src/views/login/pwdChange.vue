@@ -9,7 +9,7 @@
         -->
         <div>
           <label class="body_regular" style="color: #263238;margin-bottom: 24px">
-          📌 Recuerda que debe tener al menos 8 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % )</label>
+          📌 Recuerda que debe tener al menos 10 caracteres, una mayúscula, un número y un caracter especial ( ! . @ # $ % )</label>
                  </div> <form @submit="validatePwd" onsubmit="return false" class="recovery-form">
             <div>
 
@@ -244,21 +244,16 @@ export default {
     },
 
     checkPassword(inputtxt){
-      var passw=  /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,12}$/;
-      if(inputtxt.match(passw)){       
-        return true;
-      }
-      else{      
-        return false;
-      }
+      var passw= /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{10,15}$/;
+      return !!inputtxt.match(passw)
     },
 
     async validatePwd() {
       this.error.flag = false;
 
       if(this.pwdCurrent.length > 0){
-        if(this.pwd == this.pwd2){
-          if(this.checkPassword(this.pwd) == true){
+        if(this.pwd === this.pwd2){
+          if(this.checkPassword(this.pwd)){
 
             let data = {
               'current_password': this.pwdCurrent,

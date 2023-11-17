@@ -131,7 +131,7 @@
                       <p class="title-3 text-left">
                         <a :href="pathToApprovalPDF" target="_blank">
                           <img class="logoImg" src="@/assets/images/icons/eye.svg">
-                          Ver
+                          Ver dos
                         </a>|                        
                         <img class="logoImg" width="15" height="15" src="@/assets/images/icons/mail.svg">
                         <input
@@ -315,14 +315,13 @@ export default {
   computed: {
     ...mapState("modRequest", ["requestFree","modals","loading"]),
     pathToApprovalPDF() {
-      return this.serverPath+'/approvalPDF/'+this.paramId+'/'+this.society
+     return this.paramId && this.society ? `${this.serverPath}/approvalPDF/${this.paramId}/${this.society}` : '#'
     },
     pathLicensePDF() {
-      return this.serverPath+'/licensePDF/'+this.paramId
+      return `${this.serverPath}/licensePDF/${this.paramId}`
     }
-    , paramId ()
-    {
-      return Number.parseInt(this.$route.params.id) || undefined
+    , paramId () {
+      return parseInt(this.$route.params?.id || 0)
     }
   },
   methods: {

@@ -2,8 +2,16 @@
   <div>
     <div v-if="canBeDownloaded">
       <b-container :style="backgroundImagePath">
-        <b-row align-h="end"
+
+        <b-row :align-h="showImgLeft ? 'between' : 'end'"
                class="pt-1 header">
+          <b-col cols="4" v-if="showImgLeft">
+            <b-img fluid
+                   :src="headerImgLeft"
+                   @error="handleImgErrorLeft"
+                   class="header-img-left"
+                   alt="header-img-left"/>
+          </b-col>
           <b-col cols="4"
                  class="header-right"
                  align-self="end">
@@ -22,20 +30,19 @@
             <p>
               {{ destinationCityName }}, {{ createdAt | moment('D [de] MMMM [del] YYYY') }}
             </p>
-            <p class="pt-5">
+            <p class="pt-4">
               Señores
-            </p>
-            <p class="bold text-uppercase">
-              <em>{{ laborUnionName }}</em>
-            </p>
-            <p>
+              <br>
+                <em class="bold text-uppercase">{{ laborUnionName }}</em>
+              <br>
               {{ capitalizeText(petitionerName) }}
-            </p>
-            <p class="bold">
-              {{ petitionerRole }}
+              <br>
+              <span class="bold">
+                {{ petitionerRole }}
+              </span>
             </p>
 
-            <p class="pt-5">
+            <p class="pt-4">
               Ref: Respuesta permiso sindical número {{ licenseId }}
             </p>
 
@@ -161,8 +168,8 @@
                               :set="date_of_license_employe = days.day"
                               :key="days_index"
                               class="bold">
-                  {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
-                </span>
+                          {{ days.day | moment('DD') }}{{ ((license_employee.days.length - 1) > days_index) ? ',' : null }}
+                        </span>
                         de {{ date_of_license_employe | moment('MMMM[/]YYYY') }}
                         para el colaborador
                         {{ capitalizeText(license_employee.core_employee.name) }}
@@ -171,7 +178,7 @@
                         y número de cédula
                         {{ license_employee.core_employee.cc }}
                         con motivo de
-                        {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null }}
+                        {{ license_employee.reason ? `${license_employee.reason.toLowerCase().trim()}.` : null }}
                       </strong>
                     </li>
                   </ul>
@@ -309,20 +316,20 @@
                        y número de cédula
                        {{ license_employee.core_employee.cc }}
                        con motivo de
-                       {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null }}
+                       {{ license_employee.reason ? `${license_employee.reason.toLowerCase().trim()}.` : null }}
                   </span>
                   </p>
                 </div>
               </div>
-
             </template>
 
             <!-- valida si trae tiquetes y si fue rechazado de forma automatica -->
-            <template v-if="tickets && include(flatten(flatten(licenseArrayColumn('license_employees', 'ticket'), 'audits'), 'state'), 'rejected')">
+
+            <template v-if="tickets && include(flatten(licenseArrayColumn('license_employees', 'ticket'), 'status'), 'rejected')">
               <div>
                 <p class="bold pt-4 pb-4">
-                  Se comunica el rechazo de los  tiquetes por haber alcanzado el limite pactado en la
-                  convención colectiva de trabajo:
+                  Se comunica el rechazo de los  tiquetes<span v-if="getResponseTicketEventToCreate"> por haber alcanzado el limite pactado en la
+                  convención colectiva de trabajo</span>:
                 </p>
                 <ul class="ul-disc">
                 <template v-if="isEdit">
@@ -369,6 +376,7 @@
                       {{ license_employee.ticket.origin_city ? license_employee.ticket.origin_city.department_ ? `- ${mapperText(license_employee.ticket.origin_city.department_.name)}` : '' : '' }}
                       hasta
                       {{ mapperText(license_employee.ticket.destination_city_name) }}{{ license_employee.ticket.destination_department_id ?  `- ${mapperText(license_employee.ticket.destination_department.name)}` : null}}
+                      {{ getLastRegisterToAudit(license_employee.ticket.audits) }}
                     </strong>
                     para el colaborador
                     <strong>
@@ -382,12 +390,18 @@
                     </strong>
                   </li>
                 </template>
-
                 </ul>
-                <p class="pt-4 pb-4">
+                <p class="pt-4 pb-4" v-if="getResponseTicketEventToCreate">
                   Sin embargo, nos permitimos notificarle que en virtud de lo pactado en la
                   convención colectiva vigente la organización sindical ha llegado al limite de tiquetes aéreos,
                   por tal razón no es posible gestionar los tiquetes solicitados.
+                </p>
+
+                <p class="pt-2 pb-4"
+                   v-if="include(flatten(licenseArrayColumn('license_employees', 'ticket'), 'status'), 'rejected')">
+                  Teniendo en cuenta que
+                  {{ countDaysType(flatten(licenseArrayColumn('license_employees', 'ticket'), 'status')) > 1 ? 'los tiquetes aéreos fueron rechazados,' : 'el tiquete aéreo fue rechazado,' }}
+                  <strong> no es posible otorgar viáticos.</strong>
                 </p>
               </div>
             </template>
@@ -412,9 +426,13 @@
                      alt="signature-business-partner"/>
             </div>
 
-            <p class="pt-4"> {{ capitalizeText(businessPartner.name) }} </p>
-            <p> {{ businessPartner.role }} </p>
-            <p> {{ businessPartner.society }} </p>
+            <p class="pt-4">
+              {{ capitalizeText(businessPartner.name) }}
+              <br>
+              {{ businessPartner.role }}
+              <br>
+              {{ businessPartner.society }}
+            </p>
           </b-col>
         </b-row>
       </b-container>

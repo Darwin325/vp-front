@@ -130,10 +130,18 @@ module.exports = {
         }
     },
     methods: {
-        /*
-            coloca la primera letra en mayúscula
-         */
-        capitalizeFirstLetter(str) {
+        // Genera Str random
+         randomSTR: (long = 40) => {
+             const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+             let result = ''
+             for (let i = 0; i < long; i++) {
+                 const index = Math.floor(Math.random() * characters.length)
+                 result += characters.charAt(index)
+             }
+             return result
+        }
+        // coloca la primera letra en mayúscula
+        , capitalizeFirstLetter(str) {
              const value = str.toLowerCase()
              return value.charAt(0).toUpperCase().concat(value.slice(1))
         }

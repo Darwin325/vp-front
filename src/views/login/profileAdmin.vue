@@ -58,15 +58,15 @@
                       >
                       <span class="cta" > Perfil</span>
                       </button>
-                      <button
-                        type="button"
-                        name="btn_changepass"
-                        class="btn_optionprofile"
-                        @click="ActiveBtnPassword" 
-                        :class="{ bn_active: activeBtn === 'password' }"
-                      >
-                        <span class="cta" > Contraseña</span>
-                      </button>
+<!--                      <button-->
+<!--                        type="button"-->
+<!--                        name="btn_changepass"-->
+<!--                        class="btn_optionprofile"-->
+<!--                        @click="ActiveBtnPassword" -->
+<!--                        :class="{ bn_active: activeBtn === 'password' }"-->
+<!--                      >-->
+<!--                        <span class="cta" > Contraseña</span>-->
+<!--                      </button>-->
         </div>
       </div>
 
@@ -237,9 +237,9 @@
                
               </div>
               </div>
-              <div v-if="activeBtn === 'password'">
-                <PwdChange></PwdChange>
-              </div>
+<!--              <div v-if="activeBtn === 'password'">-->
+<!--                <PwdChange></PwdChange>-->
+<!--              </div>-->
            
             </div>
             <!--b-modal id="modal-1" class="mymodal" centered   title="Enviar mensaje"-->

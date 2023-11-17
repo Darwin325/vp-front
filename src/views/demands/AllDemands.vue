@@ -59,7 +59,7 @@
             style="background-color: #E5E5E5; min-height: 60px"
             v-if="canWithCode(PS_ROLES.APROBADOR)"
           >
-            <div class="col-3 mt-4 mr-2">
+            <div class="col-2 mt-4 mr-2">
               <b-form-select
                 v-model="selected_ticket_state"
                 :options="list_ticket_status"
@@ -72,6 +72,14 @@
                 :options="list_request_status"
                 @change="change_select_request_state"
                 size="lg"
+              />
+            </div>
+            <div class="col-3 mt-4 mr-5">
+              <b-form-select id="input-select-labor-union"
+                  v-model="selected_labor_union"
+                  :options="mapperOfMyLaborUnionGetter"
+                  @change="change_select_request_labor_union"
+                  size="lg"
               />
             </div>
             <div class="mt-4">
@@ -129,85 +137,96 @@
         <!-- end -->
 
         <!-- filters business partners -->
-        <div class="row col-12 ml-4 mb-1"
-             v-if="canWithCode(PS_ROLES.BP)">
-          <div class="row col-9 pt-3 pb-4 justify-content-between"
-               style="background-color: #E5E5E5; min-height: 60px">
-            <div class="col-9">
-              <div class="row">
-                <div class="col-3 mt-2">
-                  <b-form-select v-model="business_partners_selected_ticket_state"
-                                 :options="list_ticket_status"
-                                 size="lg"/>
-                </div>
-                <div class="col-3 mt-2">
-                  <b-form-select v-model="business_partners_selected_request_state"
-                                 :options="list_request_status"
-                                 size="lg"/>
-                </div>
-                <div class="col-5 mt-2">
-                  <b-form-input v-model="business_partners_collaborator"
-                                :options="list_request_status"
-                                placeholder="Escribe nombre o cédula del colaborador"
-                                size="lg"/>
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-3">
-                  <b-form-datepicker id="business-partners-start-date-datepicker"
-                                     v-model="business_partners_star_date"
-                                     :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
-                                     type="text"
-                                     placeholder="Inicio"
-                                     autocomplete="off" />
-                </div>
-                <div class="col-3">
-                  <b-form-datepicker id="business-partners-end-date-datepicker"
-                                     v-model="business_partners_end_date"
-                                     :min="business_partners_star_date"
-                                     :disabled="!(business_partners_star_date)"
-                                     :readonly="!(business_partners_star_date)"
-                                     :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
-                                     type="text"
-                                     placeholder="Fin"
-                                     autocomplete="off" />
-                </div>
-              </div>
-            </div>
-            <div class="col mt-2">
-              <b-button :disabled="business_partners_disable_button_to_filter"
-                        pill
-                        style="background-color: #1C3A4E; color: #FFFFFF"
-                        size="lg"
-                        @click.prevent="businessPartnerApplyFilters">
-                Aplicar filtros
-                <span class="icon icon-checkmark mr-1" />
-              </b-button>
-              <b-button :disabled="business_partners_disable_button_to_filter"
-                        variant="link"
-                        style="color: #DA1414;"
-                        size="lg"
-                        @click.prevent="businessPartnerResetFilters">
-                Borrar filtros
-                <span class="icon icon-bin mr-1" />
-              </b-button>
-            </div>
-          </div>
-          <!-- descargar reporte -->
-          <div class="col ml-5' d-flex justify-content-end align-items-end">
+        <template v-if="canWithCode(PS_ROLES.BP)">
+          <!-- filtros -->
+          <b-col cols="12" lg="9">
+            <b-row class="filters-bp ml-0">
+              <b-col cols="12" lg="9">
+                <b-row>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-select v-model="business_partners_selected_ticket_state"
+                                   :options="list_ticket_status"
+                                   size="lg"/>
+                  </b-col>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-select v-model="business_partners_selected_request_state"
+                                   :options="list_request_status"
+                                   size="lg"/>
+                  </b-col>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-input v-model="business_partners_collaborator"
+                                  :options="list_request_status"
+                                  placeholder="Escribe nombre o cédula del colaborador"
+                                  size="lg"/>
+                  </b-col>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-datepicker id="business-partners-start-date-datepicker"
+                                       v-model="business_partners_star_date"
+                                       :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
+                                       type="text"
+                                       placeholder="Fecha de Inicio del permiso"
+                                       autocomplete="off"
+                                       size="lg"/>
+                  </b-col>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-datepicker id="business-partners-end-date-datepicker"
+                                       v-model="business_partners_end_date"
+                                       :min="business_partners_star_date"
+                                       :disabled="!(business_partners_star_date)"
+                                       :readonly="!(business_partners_star_date)"
+                                       :date-format-options="{ year: 'numeric', month: '2-digit', day: '2-digit' }"
+                                       type="text"
+                                       placeholder="Fecha fin del permiso"
+                                       autocomplete="off"
+                                       size="lg"/>
+                  </b-col>
+                  <b-col cols="12" lg="4" class="mt-2">
+                    <b-form-select id="input-select-labor-union"
+                                   v-model="selected_labor_union"
+                                   :options="mapperOfMyLaborUnionGetter"
+                                   @change="change_select_request_labor_union"
+                                   size="lg"
+                    />
+                  </b-col>
+                </b-row>
+              </b-col>
+              <b-col cols="12" lg="3" class="pt-4 pt-lg-0">
+                <b-button :disabled="business_partners_disable_button_to_filter"
+                          pill
+                          style="background-color: #1C3A4E; color: #FFFFFF"
+                          size="lg"
+                          @click.prevent="businessPartnerApplyFilters">
+                  Aplicar filtros
+                  <span class="icon icon-checkmark mr-1" />
+                </b-button>
+                <b-button :disabled="business_partners_disable_button_to_filter"
+                          variant="link"
+                          style="color: #DA1414;"
+                          size="lg"
+                          @click.prevent="businessPartnerResetFilters">
+                  Borrar filtros
+                  <span class="icon icon-bin mr-1" />
+                </b-button>
+              </b-col>
+            </b-row>
+          </b-col>
+
+          <!-- reporte -->
+          <b-col cols="12" lg="3" class="d-flex flex-column align-items-start align-items-lg-end pt-lg-4 pt-2">
             <button class="btn-reporte"
                     @click.prevent="$refs.consolidatedReport.show()">
               <img class="leftImg1"
-                   src="@/assets/images/icons/excel.svg"/>
+                   src="@/assets/images/icons/excel.svg"
+                   alt="download-report"/>
               <u> Reporte Consolidado PS</u>
             </button>
-          </div>
-        </div>
+          </b-col>
+        </template>
         <!-- end -->
 
         <!-- alert -->
         <div class="col-12">
-          <b-skeleton-wrapper :loading="getterProcessing">
+          <b-skeleton-wrapper :loading="getSettingGetter.processing">
             <template #loading>
               <b-alert show variant="dark">
                 <b-skeleton width="95%"></b-skeleton>
@@ -756,8 +775,12 @@ import Pagination from "laravel-vue-pagination";
 import { APROBADOR } from "../../common/constants/roles";
 import {
   NATIONAL,
-  INTERNATIONAL, AUTHORIZATIONS_NATIONAL_TICKETS, AUTHORIZATIONS_INTERNATIONAL_TICKETS, AUTHORIZATIONS_WITHOUT_TICKETS
+  INTERNATIONAL
+  , AUTHORIZATIONS_NATIONAL_TICKETS
+  , AUTHORIZATIONS_INTERNATIONAL_TICKETS
+  , AUTHORIZATIONS_WITHOUT_TICKETS
 } from '@/common/constants/ticket-types'
+import { values } from '@/common/permisos-sindicales/labor-union/term-settings'
 
 export default {
   name: "AllDemands",
@@ -936,8 +959,14 @@ export default {
     , business_partners_collaborator: null
     , business_partners_star_date: null
     , business_partners_end_date: null
+    , selected_labor_union: null
   }),
   beforeMount() {
+
+    if (this.canWithCode(this.PS_ROLES.APROBADOR,this.PS_ROLES.BP,this.PS_ROLES.RELACIONES_LABORALES)) {
+      this.getMyLaborUnionAction()
+    }
+
     this.userPermissions();
     if (this.$route.params.type === "pending") {
       if (this.getterTicket.show) {
@@ -964,7 +993,7 @@ export default {
       last_page: this.datatable.last_page,
       page: this.datatable.page
     };
-    //alert(JSON.stringify(data));
+
     this.actGetfilterAdv({ data })
       .then(() => {
         this.loadRows();
@@ -1000,8 +1029,29 @@ export default {
       'getterAuthorizationsTime',
       'getterProcessing'
     ]),
+    ...mapGetters('permisosSindicalesV2LaborUnion', [
+        'getMyLaborUnionGetter'
+        , 'getSettingGetter'
+    ])
+    //# mapea los datos para ser usados por el select
+    , mapperOfMyLaborUnionGetter () {
+      let result = [
+        {
+          value: null
+          , text: 'Sindicatos'
+          , disabled: true
+        }
+      ]
+      this.getMyLaborUnionGetter.map(({id, name}) => {
+          result.push({
+            value: id
+            , text: name
+          })
+      })
+      return result
+    }
 
-    countAllDemands() {
+    , countAllDemands() {
       return this.datatable.rows.length;
     },
     countAllDemandsDP() {
@@ -1011,52 +1061,64 @@ export default {
      * Lista de estados de solicitudes
      ***/
     , list_request_status() {
-      return [
+      // ## generales
+      const default_ = [
         {
           value: null,
-          text: "Permisos",
+          text: 'Permisos',
           disabled: true
         },
         {
           value: 1,
-          text: "Con tiquetes Nacionales",
+          text: 'Con tiquetes Nacionales',
           value_send: NATIONAL,
-          message: `Recuerda que las solicitudes de permisos sindicales con tiquetes nacionales deben ser gestionados mínimo con ${this.getterAuthorizationsTime} días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.`
+          message: 'Recuerda que las solicitudes de permisos sindicales con tiquetes nacionales deben ser gestionados mínimo con :value días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.'
 
         },
         {
           value: 2,
-          text: "Con tiquetes Internacionales",
+          text: 'Con tiquetes Internacionales',
           value_send: INTERNATIONAL,
-          message: `Recuerda que las solicitudes de permisos sindicales con tiquetes internacionales deben ser gestionados mínimo con ${this.getterAuthorizationsTime} días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.`
+          message: 'Recuerda que las solicitudes de permisos sindicales con tiquetes internacionales deben ser gestionados mínimo con :value días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente.'
         },
         {
           value: 3,
-          text: "Sin tiquetes",
+          text: 'Sin tiquetes',
           value_send: "no_aplica",
-          message: `Recuerda que las solicitudes de permisos sindicales sin tiquetes deben ser gestionados mínimo con ${this.getterAuthorizationsTime} días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente faltando 1 día hábil de la fecha del permiso solicitado.`
+          message: 'Recuerda que las solicitudes de permisos sindicales sin tiquetes deben ser gestionados mínimo con :value días hábiles de anterioridad de la fecha de inicio del permiso, de no ser así, serán aprobados automáticamente faltando 1 día hábil de la fecha del permiso solicitado.'
         }
       ]
-    },
+      if (this.selected_labor_union) {
+        // ## selecciona el select por medio del id y luego toma el valor del texto
+        const component = document.getElementById("input-select-labor-union")
+        const nameSelect = (component.options[component.selectedIndex].text).toLowerCase()
+        // ## en caso de que tenga que incluya un acuerdo personalizado
+        if (values[nameSelect]) {
+          const getFunction = values[nameSelect]
+          if (typeof getFunction === 'function') return getFunction(default_)
+        }
+      }
+      return default_
+    }
     /***
      * Lista de estados de tiquetes
      ***/
-    list_ticket_status() {
+    , list_ticket_status() {
       return [
         {
           value: null,
-          text: "Solicitudes",
+          text: 'Solicitudes',
           disabled: true
         },
         {
           value: 1,
-          value_send: "managed",
-          text: "Gestionadas"
+          value_send: 'managed',
+          text: 'Gestionadas'
         },
         {
           value: 2,
-          value_send: "not_managed",
-          text: this.is_role(APROBADOR) ? "Pendiente" : "Sin gestionar"
+          value_send: 'not_managed',
+          text: this.is_role(APROBADOR) ? 'Pendiente' : 'Sin gestionar'
         }
       ];
     },
@@ -1066,7 +1128,7 @@ export default {
     disable_button_to_filter() {
       return (
         this.processing ||
-        (!this.selected_ticket_state && !this.selected_request_state)
+        (!this.selected_ticket_state && !this.selected_request_state && !this.selected_labor_union)
       );
     }
     , business_partners_disable_button_to_filter () {
@@ -1074,21 +1136,32 @@ export default {
                !this.business_partners_selected_request_state &&
                !this.business_partners_collaborator &&
                !this.business_partners_star_date &&
-               !this.business_partners_end_date)
+               !this.business_partners_end_date &&
+               !this.selected_labor_union)
+    }
+   // #Valores que se enviar por defecto cuando se seleccione un estado o no
+    , getValueSendToChangeRequestState () {
+      const values = {
+        1: AUTHORIZATIONS_NATIONAL_TICKETS
+        , 2: AUTHORIZATIONS_INTERNATIONAL_TICKETS
+        , 3: AUTHORIZATIONS_WITHOUT_TICKETS
+      }
+      return values[this.selected_request_state] || AUTHORIZATIONS_WITHOUT_TICKETS
     }
   },
   watch: {
-    async selected_request_state () {
-      this.SET_AUTHORIZATIONS_TIME('')
-      if (this.selected_request_state === 1 ) {
-        await this.getAuthorizationsTime({ value: AUTHORIZATIONS_NATIONAL_TICKETS })
-      } else if(this.selected_request_state === 2) {
-        await this.getAuthorizationsTime({ value: AUTHORIZATIONS_INTERNATIONAL_TICKETS })
-      } else {
-        await this.getAuthorizationsTime({ value: AUTHORIZATIONS_WITHOUT_TICKETS })
-      }
-      this.change_select_request_state(this.selected_request_state)
-    }
+  //   async selected_request_state () {
+  //     console.log(this.selected_labor_union || 0)
+  //     console.log(`cambio el selected_request_state  => ${this.getValueSendToChangeRequestState}`)
+  //     /*if (this.selected_request_state === 1 ) {
+  //       await this.getAuthorizationsTime({ value: AUTHORIZATIONS_NATIONAL_TICKETS })
+  //     } else if(this.selected_request_state === 2) {
+  //       await this.getAuthorizationsTime({ value: AUTHORIZATIONS_INTERNATIONAL_TICKETS })
+  //     } else {
+  //       await this.getAuthorizationsTime({ value: AUTHORIZATIONS_WITHOUT_TICKETS })
+  //     }
+  //     this.change_select_request_state(this.selected_request_state)*/
+  //   }
   },
   methods: {
     ...mapActions("modDemands", ["actGetfilterAdv", "actDownloadFile"]),
@@ -1102,21 +1175,28 @@ export default {
     ...mapActions('modSettings', [
       'getAuthorizationsTime'
     ]),
-    ...mapMutations('modSettings', [
-      'SET_AUTHORIZATIONS_TIME'
-    ]),
     ...mapActions("modLicenseTickets", ["getCount"]),
     ...mapMutations("modCore", ["setUser"]),
+    ...mapActions('permisosSindicalesV2LaborUnion', [
+      'getMyLaborUnionAction'
+        , 'getSettingAction'
+    ])
+
+    // ## se dispara cuando se cambia el sindicato
+    , change_select_request_labor_union () {
+      this.change_select_request_state(this.selected_request_state)
+    }
 
     /**
      * Resetea los filtros
      */
-    businessPartnerResetFilters () {
+    , businessPartnerResetFilters () {
       this.business_partners_selected_ticket_state = null
       this.business_partners_selected_request_state = null
       this.business_partners_collaborator =  null
       this.business_partners_star_date = null
       this.business_partners_end_date = null
+      this.selected_labor_union = null
       this.get_database(this.reset_data())
     }
 
@@ -1152,16 +1232,24 @@ export default {
         query.by_business_partners_end_date = this.business_partners_end_date
       }
 
+      if (this.selected_labor_union) {
+        query.labor_union = this.selected_labor_union
+      }
+
       this.get_database(this.reset_data(page), query)
     }
 
     /***
      * Mensaje que se muestra en la alerta dependiendo del tiquete
      * **/
-    , change_select_request_state(event) {
+    , async change_select_request_state(event) {
       if (event != null) {
+        await this.getSettingAction({
+          id: this.selected_labor_union || 0
+          , key: this.getValueSendToChangeRequestState
+        })
         if (this.list_request_status[event]) {
-          return (this.message_of_request_state = this.list_request_status[event].message);
+          return (this.message_of_request_state = (this.list_request_status[event].message).replace(':value', this.getSettingGetter.value))
         }
       }
       return this.message_of_request_state = 'Puedes organizar las solicitudes de permisos sindicales aplicando los filtros que están arriba.'
@@ -1172,11 +1260,14 @@ export default {
      **/
     reset_filters() {
       if (
-        this.selected_ticket_state != null ||
-        this.selected_request_state != null
+          this.selected_ticket_state != null ||
+          this.selected_request_state != null ||
+          this.selected_labor_union != null
       ) {
-        this.selected_ticket_state = null;
-        this.selected_request_state = null;
+        this.selected_ticket_state = null
+        this.selected_request_state = null
+        this.selected_labor_union = null
+        this.change_select_request_state(null)
         this.get_database(this.reset_data());
       }
     },
@@ -1189,13 +1280,16 @@ export default {
       let query = {};
       if (this.selected_ticket_state != null) {
         if (this.list_ticket_status[this.selected_ticket_state]) {
-          query.tikect_status = this.list_ticket_status[this.selected_ticket_state].value_send;
+          query.tikect_status = this.list_ticket_status[this.selected_ticket_state].value_send
         }
       }
       if (this.selected_request_state != null) {
         if (this.list_request_status[this.selected_request_state]) {
-          query.tickets_type = this.list_request_status[this.selected_request_state].value_send;
+          query.tickets_type = this.list_request_status[this.selected_request_state].value_send
         }
+      }
+      if (this.selected_labor_union) {
+        query.labor_union = this.selected_labor_union
       }
       this.get_database(this.reset_data(page), query);
     },
@@ -1632,6 +1726,16 @@ export default {
 </script>
 
 <style lang="scss">
+/*
+  filtros del businness partners
+*/
+.filters-bp {
+  background-color: #E5E5E5;
+  min-height: 100%;
+  padding-bottom: 25px;
+  padding-top: 20px;
+}
+
 .btn-reporte{
   color:white;
   background: #1C3A4E;

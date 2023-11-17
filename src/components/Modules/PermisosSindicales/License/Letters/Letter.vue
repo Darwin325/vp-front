@@ -15,9 +15,17 @@
                     :object-edit="objectEditApproval"/>
         </b-tab>
 
+        <b-tab title="Retractación"
+               :active="isEditRetraction"
+                v-if="canWithCode('business-partner', 'solicitante-sindical')">
+          <retraction :is-edit="isEditRetraction"
+                      :object-edit="objectEditRetraction"
+                      @change:canBeDownloaded="changedCanBeDownload"/>
+        </b-tab>
+
         <!-- options -->
         <template #tabs-end>
-          <li class="nav-item align-self-center">Descargar PDF's:</li>
+          <li class="nav-item align-self-center pl-2">Descargar PDF's:</li>
           <li class="nav-item align-self-center pl-3">
             <a :href="downloadLicense"
                target="_blank">
@@ -26,9 +34,16 @@
           </li>
           <li class="nav-item align-self-center pl-1"
               v-if="can_be_downloaded_approval">
-            <a :href="downloadApproval"
+            <a :href="downloadResponse()"
                target="_blank">
               - Respuesta
+            </a>
+          </li>
+          <li class="nav-item align-self-center pl-1"
+              v-if="can_be_downloaded_retraction">
+            <a :href="downloadResponse('retraction')"
+               target="_blank">
+              - Retractación
             </a>
           </li>
         </template>

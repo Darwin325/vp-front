@@ -16,8 +16,14 @@ export default defineComponent ({
             , default: () => ([])
         }
     }
+    , data: () => ({
+        showImgLeft: true
+    })
     , computed: {
-        headerImgRight() {
+         headerImgLeft () {
+             return this.backendPath.concat(`/modules/permisos-sindicales/letters/societies/${this.businessPartner.society}_.png`)
+         }
+        ,headerImgRight() {
             return this.backendPath.concat('/modules/common/img/logo.png')
         }
         , headerCaption() {
@@ -93,12 +99,34 @@ export default defineComponent ({
                 })
             }
         }
+        , countDaysType () {
+             return (array, key = 'rejected') => {
+                 return array.reduce((count, valor) => {
+                     if (valor === key) return count + 1
+                     return count
+                 }, 0)
+             }
+        }
         , canBeDownloaded () {
             const states = this.flatten(this.licenseArrayColumn('license_employees', 'days'), 'status')
             const permit = ['approved', 'rejected', 'closed']
             return !!(states.filter((item) => permit.indexOf(item) !== -1)).length || this.canWithCode('aprobador')
         }
-
+        , getResponseTicketEventToCreate () {
+            const tickets = this.licenseArrayColumn('license_employees', 'ticket')
+            let result = false
+            tickets.forEach(({ audits }) => {
+                const response = audits.length > 0 ? audits[audits.length - 1] : false
+                result = (response && ((response['event'] ?? null) === 'created' && (response['state'] ?? null) === 'rejected'))
+            })
+            return result
+        }
+        , getLastRegisterToAudit () {
+             return (array) => {
+                 const response = array.length > 0 ? array[array.length - 1] : false
+                 return (response && ((response['event'] ?? null) === 'created' && (response['state'] ?? null) === 'rejected')) ? '(limite pactado en la convención colectiva de trabajo)' : ''
+             }
+        }
         , businessPartner () {
            return  {
                name: this.getLicenseGetter.bp ? this.getLicenseGetter.bp.name : '< Business Partner >'
@@ -128,6 +156,11 @@ export default defineComponent ({
             return (days = '') => {
                 return this.objectEdit.filter((item) => item[days] !== null)
             }
+        }
+    }
+    , methods: {
+        handleImgErrorLeft () {
+            this.showImgLeft = false
         }
     }
 })
