@@ -1,7 +1,9 @@
 # Build stage
 FROM node:16.18.0-alpine AS build-stage
 WORKDIR /app
-COPY package.json yarn.lock ./
+# SE COMENTO PORQUE PRESENTA ERROR EN EL yarn.lock AL COMPILAR 
+# COPY package.json yarn.lock ./
+COPY package.json ./
 RUN yarn install
 COPY . .
 RUN yarn build
