@@ -1,9 +1,9 @@
-import { module } from './../path'
-const base =  module.concat('/licenses')
+import { base } from './../path'
+const baseGestion =  base.concat('/licenses')
 const paths = {
-  licenses: base
-  , license: base.concat('/:id')
-  , licenseManagement: base.concat('/:id/ticket-management/:management')
+  licenses: baseGestion
+  , license: baseGestion.concat('/:id')
+  , licenseManagement: baseGestion.concat('/:id/ticket-management/:management')
 }
 
 export { paths }
