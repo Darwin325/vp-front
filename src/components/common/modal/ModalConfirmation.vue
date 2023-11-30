@@ -23,7 +23,8 @@
                     <div 
                         :class="includeButtonCancel ? 'd-flex col-12 col-sm-8 justify-content-between m-3' : 'm-3' ">
                         <button 
-                            class="button-v2 primary" 
+                            class="button-v2" 
+                            :class="validModule('permisos-sindicales') ? 'primary-permisos-sindicales': 'primary'"
                             :disabled="disableAcceptedButton"
                             @click.prevent="$emit('click:accepted')">
                             <slot name="buttonText">
@@ -57,3 +58,9 @@ export default {
     }
 }
 </script>
+
+<style lang="scss">
+    .primary-permisos-sindicales {
+        background-color: #0E333A;
+    }
+</style>

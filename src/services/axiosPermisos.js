@@ -74,6 +74,15 @@ function redirectIsUnauthenticated()
   return window.location.replace('/')
 }
 
+const postSendFile = (uri, token, data, version = 'v1') => {
+  const request = axios.post(
+    config.permisosApi.concat(version, uri)
+    , data
+    , config.axiosConfigSendFile(token)
+  )
+  return request.then(callback.success).catch(callback.errorConn)
+}
+
 //all services of Permisos , data
 export default {
   get: (uri, token, version = "v1", data = null) => {
@@ -115,4 +124,5 @@ export default {
     );
     return request.then(callback.success).catch(callback.errorConn);
   }
+  , postSendFile
 };

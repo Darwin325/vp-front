@@ -92,9 +92,11 @@ export default {
 </script>
 
 <template>
-  <layout-component headerTitle="SOLICITUDES - GESTIÓN DE TIQUETES">
+  <layout-component headerTitle="SOLICITUDES - GESTIÓN DE TIQUETES"
+                    headerSubTitle="Información general de permisos con tiquetes"
+                    :showLocation="false">
     <template #container>
-      <b-row class="mt-5" >
+      <b-row class="mt-3" >
         <b-col cols="12">
           <table-filter-component @update:selects="changeFilters"/>
         </b-col>

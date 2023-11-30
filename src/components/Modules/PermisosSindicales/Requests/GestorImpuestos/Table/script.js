@@ -26,8 +26,8 @@ export default defineComponent ({
         }
     }
     , methods: {
-        show (item) {
-            alert(item)
+        show ({ id }) {
+            window.location.assign(`/requests-gestor-impuestos/${id}`)
         }
         , translateState (state) {
             return translateToSpanishToGestorImpuestos({ state })

@@ -142,6 +142,20 @@ module.exports = {
                 return text.replace(/\\n/g, '<br>')
             }
         }
+        //## SEPARAR VALORES DESPUES DEL PARAMETRO QUE SE LE ENVIE
+        , separateValues () {
+            return (values, separeTo = 3) => [...String(values)].reduce((value, count, iteration) => value += (iteration && !(iteration % separeTo)) ? "." + count : count, "")
+        }
+        //## CONVIENTE TODO A MONEDA LOCAL 
+        , parseToMoney () {
+            return (value) => new Intl.NumberFormat('es-CO'
+            , {
+                currency: 'COP'
+                , minimumFractionDigits: 0
+            }).format(
+                value
+            )
+        }
     },
     methods: {
         // Genera Str random
