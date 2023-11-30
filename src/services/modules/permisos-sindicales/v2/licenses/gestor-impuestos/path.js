@@ -1,4 +1,4 @@
-import { module } from '../path'
+import { module } from './../path'
 const base =  module.concat('/licenses')
 const paths = {
   licenses: base

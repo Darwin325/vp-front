@@ -6,5 +6,5 @@ const paths = {
 
 export {
   paths
-    , module
+  , module
 }
