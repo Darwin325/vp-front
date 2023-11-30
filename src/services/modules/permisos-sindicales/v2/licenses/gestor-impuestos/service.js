@@ -9,8 +9,11 @@ const getLicense = (id) => AxiosPermisos.get(paths.license.replace(':id', id), t
 
 const getLicenseManagementService = (id, management) => AxiosPermisos.get(paths.licenseManagement.replace(':id', id).replace(':management', management), true, 'v2')
 
+const putLicenseManagementService = (id, management, data) => AxiosPermisos.postSendFile(paths.licenseManagement.replace(':id', id).replace(':management', management), true, data, 'v2')
+
 export {
    getLicenses
     , getLicense
     , getLicenseManagementService
+    , putLicenseManagementService
 }

@@ -82,9 +82,10 @@ export default defineComponent ({
             const { id, management: mId } = this.$route.params
             return this.backendPath.concat(`/permisos-sindicales/v2/reports/download/licenses/${id}/tickets/${mId}/letter`)
         }
-    }
-    , mounted() {
-        console.log(this.$route.params)
-        console.log(this.downloadPDF)
+        // ## OPTIENE LA FECHA EN QUE SE MODIFICA O SE MODIFICO, DEPENDE DEL EVENTO
+        , getDate () {
+            return this.$moment(this.management.management_date).format('D [de] MMMM [del] YYYY')
+        }
+
     }
 })

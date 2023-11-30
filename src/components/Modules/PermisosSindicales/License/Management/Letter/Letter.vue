@@ -12,7 +12,7 @@
                                          rounded="0"
                                          alt="eye" />
           </template>
-          <template v-if="!processing">
+          <template v-if="processing == false">
             <b-container fluid class="avoid-overflow body-color">
               <b-col cols="12">
                 <b-img fluid
@@ -22,7 +22,7 @@
                        alt="header"/>
               </b-col>
               <p class="pt-5">
-                {{ capitalizeText(petitioner.city) }}, {{ get_today | moment('D [de] MMMM [del] YYYY') }}
+                {{ capitalizeText(petitioner.city) }}, {{ getDate }}
               </p>
               <p>
                 Sres.
@@ -40,7 +40,7 @@
               <p class="mt-4">
                 Cordial saludo,
                 <br>
-                Yo / Señor, {{ capitalizeText(template.name_one) }} {{ template.position_one.toLowerCase() }},  "{{ petitioner.labor_union }}"
+                Yo/Señor, {{ capitalizeText(template.name_one) }} {{ template.position_one.toLowerCase() }},  "{{ petitioner.labor_union }}"
                 me dirijo a ustede para informar la gestión de tiquetes del siguiente colaborador:
                 {{ capitalizeText(collaborator.name) }}, CC {{ collaborator.cc }}, SHARP ID {{ collaborator.sharp_id }}, Salida: {{ collaborator.origin.city_name }}, Destino:
                 {{ collaborator.destination.city_name }}.
