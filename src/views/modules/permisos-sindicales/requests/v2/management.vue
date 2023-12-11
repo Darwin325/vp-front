@@ -9,6 +9,7 @@ import {
 import {
   APPROVED
   , PENDING
+    , REJECTED
 } from '@/common/permisos-sindicales/requests/states'
 
 export default {
@@ -73,7 +74,7 @@ export default {
     }
     /// ## VALIDA SI ES EDITABLE
     , validIsEdit () {
-      const states = [ APPROVED, PENDING ]
+      const states = [ APPROVED, PENDING, REJECTED ]
       return states.includes(this.letter.management?.state)
     }
     // ## DISABLE A LAS OPCIONES 
@@ -112,6 +113,7 @@ export default {
     }
   }
   , mounted () {
+    // ## OBTIENE LA LISTA DE AEROLIENAS Y EL DETALLE DEL PERMISO
     Promise.all([ airlineService(), getLicenseManagementService(this.licenseId, this.managementId) ])
         .then((responses) => {
           const [one, two] = responses
@@ -171,7 +173,6 @@ export default {
     }
   }
 }
-
 </script>
 
 <template>
