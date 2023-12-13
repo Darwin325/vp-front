@@ -94,7 +94,7 @@ export default {
     } 
     // ## VALIDA SI SE PUEDE ENVIAR EL FORMULARIO 
     , iCanSendForm () {
-      return (this.formSend.processing == false && this.validIsEdit)
+      return (this.formSend.processing === false && this.validIsEdit && this.iCanSeeFile)
     }
   }
   , watch: {
@@ -170,6 +170,11 @@ export default {
     , reloadPage () {
       this.$bvModal.hide('success')
       location.reload()
+    }
+    // ## PERMITE SUBIR EL ARCHIVO NUEVAMENTE
+    ,  changeFile () {
+      this.formSend.pdf = null
+      if (this.letter.management) this.letter.management.file_name = null
     }
   }
 }
@@ -252,7 +257,13 @@ export default {
                                   </div>
                               </div>
                               <div class="content-file-text-small">
-                                  <span>{{ getFileSize(fileDetails.size) }}</span>
+                                  <span>{{ getFileSize(fileDetails.size) }}
+                                  <img id="file"
+                                       src="@/assets/modules/permisos-sindicales/icons/uploader/remove.svg"
+                                       class="remove-file"
+                                       alt="vector"
+                                       @click.prevent="changeFile">
+                                  </span>
                               </div>
                           </div>
                       </template>
@@ -447,5 +458,8 @@ export default {
   color: #78909C;
   font-size: 12px;
 }
-
+.remove-file {
+  vertical-align: initial;
+  cursor: pointer;
+}
 </style>
