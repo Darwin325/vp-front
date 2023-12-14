@@ -176,6 +176,10 @@ export default {
       this.formSend.pdf = null
       if (this.letter.management) this.letter.management.file_name = null
     }
+    // ## DESCARGAR PDF
+    , downloadPDF () {
+      window.open(this.backendPath.concat(`/download/management/${this.letter.management?.file_id}`), '_blank')
+    }
   }
 }
 </script>
@@ -247,8 +251,10 @@ export default {
                             <div class="content-icon">
                               <span class="content-file-icon"></span>  
                             </div>
-                              <div class="content-file-text">
-                                {{ fileDetails.name }} 
+                              <div class="content-file-text pointer" @click.prevent="downloadPDF">
+                                <ins>
+                                  {{ fileDetails.name }}
+                                </ins>
                                   <div class="text-green" v-if="fileDetails.is_load">
                                     archivo cargado
                                     <span class="text-gray">
