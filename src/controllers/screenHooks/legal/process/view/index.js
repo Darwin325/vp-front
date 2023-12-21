@@ -225,7 +225,7 @@ export default defineComponent({
 
         const link = document.createElement('a');
         link.href = url;
-        link.setAttribute('download', `reporte_procesos.xlsx`); //or any other extension
+        link.setAttribute('download', `reporte_procesos.xls`); //or any other extension
         document.body.appendChild(link);
         link.click();
       })
