@@ -13,9 +13,6 @@ import ActionsLegal from "@/components/datatables/ActionsLegal.vue";
 
 // services
 import processSevices from "@/services/legal/service.js";
-import {
-  map_query
-} from "@/core/functions/map-path-query"
 
 const { Input, Select, Date, File } = useInputs();
 
@@ -223,17 +220,16 @@ export default defineComponent({
         ...(this.valuesFilter.demandante && {plaintiff: this.valuesFilter.demandante}),
         ...(this.valuesFilter.defendants && {defendants: this.valuesFilter.defendants.id}),
       }
-      window.open(`${this.backendPath}/ml-labor-processes-export${map_query(data)}`, '_blank')
+      //window.open(`${this.backendPath}/ml-labor-processes-export${map_query(data)}`, '_blank')
 
-      // processSevices.getExportProcess(data).then((response)=>{
-      //   const url = window.URL.createObjectURL(new Blob([response]));
-      //
-      //   const link = document.createElement('a');
-      //   link.href = url;
-      //   link.setAttribute('download', `reporte_procesos.xls`); //or any other extension
-      //   document.body.appendChild(link);
-      //   link.click();
-      // })
+      processSevices.getExportProcess(data).then((response)=>{
+        const url = window.URL.createObjectURL(new Blob([response]));
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `reporte_procesos.xlsx`); //or any other extension
+        document.body.appendChild(link);
+        link.click();
+      })
     },
     importData(e) {
       const formData = new FormData();
