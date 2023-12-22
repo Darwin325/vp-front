@@ -13,21 +13,39 @@ pr:
 
 variables:
   # ACR Setup
-  dockerRegistryServiceConnection: "ACR-MazPeopleSquad"
-  containerRegistry: "crtechpeople.azurecr.io"
-  dockerfilePath: "**/Dockerfile"
+  - name: vmImageName
+    value: 'ubuntu-latest'
+  - name: dockerRegistryServiceConnection  
+    value: "ACR-MazPeopleSquad"
+  - name: containerRegistry  
+    value: "crtechpeople.azurecr.io"
+  - name: dockerfilePath  
+    value: "**/Dockerfile"
   # AKS Setup
-  azureSubscriptionEndpoint: Azure Resouce Manager MAZ People Squad
-  azureResourceGroup: TECH_PEOPLE-RG-MAZ-Non-Prod
-  kubernetesCluster: aks-tech-people
+  - name: azureSubscriptionEndpoint  
+    value: Azure Resouce Manager MAZ People Squad
+  - name: azureResourceGroup  
+    value: TECH_PEOPLE-RG-MAZ-Non-Prod
+  - name: kubernetesCluster  
+    value:  aks-tech-people
   # SonarCloud
-  sonarCloudServiceConnection: SonarcloudServer
-  sonarCloudProjectKey: MAZ_co-virtual-partner-front
-  sonarCloudProjectName: MAZ_co-virtual-partner-front
+  - name: sonarCloudServiceConnection  
+    value:  SonarcloudServer
+  - name: sonarCloudProjectKey  
+    value: MAZ_co-virtual-partner-front
+  - name: sonarCloudProjectName  
+    value: MAZ_co-virtual-partner-front
   # App Configuration
-  appName: virtual-partner-front
-  appEnv: ""
-  tag: "$(Build.BuildId)"
+  - name: appName  
+    value: "virtual-partner-front"
+  - name: appEnv  
+    value: ""
+  - name: tag  
+    value:  "$(Build.BuildId)"
+  #variables for Apiiro Scan 
+  - group: "apiiro-scans"
+  - name: REPO_URL  
+    value: $(System.CollectionUri)$(System.TeamProject)/_git/$(Build.Repository.Name)
 
 resources:
   repositories:
@@ -119,6 +137,10 @@ stages:
                 SCExclusion: public/js/jquery.validate.js,public/js/popper.js
             - template: pipeline_templates/secure_code_scan.yml@appsectemplates
               parameters:
+                # SonarCloud
+                scanSonarCloud: true
+                sonarCloudGate: false
+                SCServiceConnection: 'SonarcloudServer'
                 # GitLeaks
                 scanGitleaks: true
                 ScanFolder: './$(Build.Repository.Name)'
@@ -130,7 +152,8 @@ stages:
                 SKFailOnIssues: false
                 SkOrganization: "9134a366-363d-4605-866c-42e698f2f7f1"
                 SkAdditionalArgs: "--all-projects --detection-depth=2 -d"
-                scanCheckmarx: true
+                #Checkmarx scan disabled - decomission on December, 2023
+                scanCheckmarx: false
                 CxServiceConnection: "CheckmarxServer"
                 CxPreset: "ASA_SDLC_Ready"
                 CxEnableSyncScan: false
@@ -140,7 +163,44 @@ stages:
                 CxThresholdLow: 40
                 CxTeamName: CxServer\AB-InBev\MAZ\PeopleSquad
 
-
+          - task: CmdLine@2
+            displayName: Apiiro API Build Scan 
+            continueOnError: true
+            inputs:
+              script: |
+                return_string=$(curl --location 'https://app.apiiro.com/rest-api/v1.0/buildScan/builds' \
+                --header 'Content-Type: application/json' \
+                --header 'Authorization: Bearer $(APIIRO_API_TOKEN)' \
+                --data '
+                {
+                "commitSha": "$(Build.SourceVersion)",
+                "repositoryUrl": "$(REPO_URL)",
+                "buildId": "$(Build.BuildNumber)"
+                }')
+      
+                echo "Build ID was $return_string"
+      
+                # Set the scanId as an Azure DevOps Pipeline Variable
+                echo "##vso[task.setvariable variable=return_string]$return_string"
+      
+          - task: CmdLine@2
+            displayName: Apiiro API Results Scan
+            continueOnError: false
+            inputs:
+              script: |
+                response=$(curl -s --retry 15 --retry-max-time 900 --retry-delay 45 --location 'https://app.apiiro.com/rest-api/v1/buildScan/$(return_string)/results' \
+                --header 'Authorization: Bearer $(APIIRO_API_TOKEN)' \
+                --header 'Content-Type: application/json')
+      
+                # Print the API response summary and scan results
+                echo "API Response Summary:"
+                echo "$response" | jq -r '.summary'
+                echo "---------------------"
+      
+                if [[ $(echo "$response" | grep -q '{"buildPassed":false') ]]; then
+                  echo "Pipeline failed due to Apiiro scan."
+                  exit 1
+                fi
 
           - task: Docker@2
             condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
