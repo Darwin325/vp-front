@@ -44,8 +44,8 @@ export default defineComponent ({
             const { site } =  this.getLicenseGetter.petitioner || {}
             return site ? (site.city ? this.capitalizeText(site.city.name) :'<Petitioner city>') : '<Petitioner city>'
         }
-        , createdAt () {
-            return this.getLicenseGetter.created_at || this.get_today
+        , filingDay () {
+            return this.getLicenseGetter.statusDate || this.get_today
         }
         , laborUnionName () {
             return this.getLicenseGetter.labor_union ? this.getLicenseGetter.labor_union.name : null
@@ -156,6 +156,10 @@ export default defineComponent ({
             return (days = '') => {
                 return this.objectEdit.filter((item) => item[days] !== null)
             }
+        }
+        , comments () {
+            const result = this.getLicenseGetter.lic_comments.map(comment => comment.text)
+            return result.join(' ')
         }
     }
     , methods: {

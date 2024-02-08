@@ -274,9 +274,9 @@
                                     <input
                                         type="text"
                                         v-model="reason[core_employee.sharp_id]"
+                                        @input="makeObjectEditLetter()"
                                         class="form-control"
                                         maxlength="40"
-                                        value="sss"
                                         required
                                     />
                                   </td>
@@ -440,7 +440,7 @@
               </div>
               <div class="col-12 col-md-6 col-lg-6 col-xl-6 pt-5">
                 <letter-template :key="key_letter"
-                                 :is-edit-approval="isEditLicenseForDay"
+                                 :is-edit-approval="isEditLicenseForDay||letter_is_edit"
                                  :object-edit-approval="objectEditLetter"/>
               </div>
             </template>
@@ -535,7 +535,11 @@ export default {
       , key_letter: 0
       , objectEditLetter: []
       , processing_save_dates: false
+      , letter_is_edit: false
     };
+  },
+  watch: {
+    comments () { this.makeObjectEditLetter() }
   },
   beforeMount() {
     this.processing = true
@@ -680,8 +684,10 @@ export default {
           , days_approval: approvalString || null
           , days_rejected: rejectedString || null
           , reason: this.reason[sharp_id]
+          , comments: this.comments
         }
       })
+      this.letter_is_edit = true
     }
     , updateState() {
       let monthsA = [];
