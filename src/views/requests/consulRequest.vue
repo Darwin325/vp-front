@@ -480,7 +480,7 @@
               </div>
               <div class="col-12 col-md-6 col-lg-6 col-xl-6 pt-3">
                 <letter-template class="pt-2"
-                                 :is-edit-retraction="continue_retraction"
+                                 :is-edit-retraction="continue_retraction || show_letter_by_is_retraction"
                                  :object-edit-retraction="daysOfRetract"/>
               </div>
               <!-- .col -->
@@ -600,6 +600,9 @@ export default {
     ...mapGetters('permisosSindicalesV2License', [
         'getProcessingRetraction'
     ])
+    , show_letter_by_is_retraction () {
+      return !!this.colaboradores.find(({ status }) => status === 'retraction')
+    }
     , id () {
       return Number(this.$route.params.id || 0)
     }

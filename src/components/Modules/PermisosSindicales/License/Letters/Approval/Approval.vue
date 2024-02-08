@@ -28,7 +28,7 @@
         <b-row class="pt-5 body">
           <b-col cols="12">
             <p>
-              {{ destinationCityName }}, {{ createdAt | moment('D [de] MMMM [del] YYYY') }}
+              {{ destinationCityName }}, {{ filingDay | moment('D [de] MMMM [del] YYYY') }}
             </p>
             <p class="pt-4">
               Señores
@@ -98,7 +98,7 @@
                      </span>
                   </p>
                   <ul class="ul-disc">
-                    <li v-for="({ days_rejected, sharp_id, name, cc }, license_employee_index) in isEditFilterDays('days_rejected')"
+                    <li v-for="({ days_rejected, sharp_id, name, cc, reason }, license_employee_index) in isEditFilterDays('days_rejected')"
                         :key="license_employee_index">
                       <strong>
                         Los días
@@ -113,7 +113,7 @@
                         y número de cédula
                         {{ cc }}
                         con motivo de
-                        {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null }}
+                        {{ reason.toLowerCase().trim() }}
                       </strong>
                     </li>
                   </ul>
@@ -178,7 +178,7 @@
                         y número de cédula
                         {{ license_employee.core_employee.cc }}
                         con motivo de
-                        {{ license_employee.reason ? `${license_employee.reason.toLowerCase().trim()}.` : null }}
+                        {{ license_employee.reason.toLowerCase().trim() }}
                       </strong>
                     </li>
                   </ul>
@@ -207,7 +207,6 @@
                         y número de cédula
                         {{ license_employee.core_employee.cc }}
                         con motivo de
-                        {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null }}
                       </strong>
                     </li>
                   </ul>
@@ -246,7 +245,7 @@
                   <p class="pb-4">
                     Comunicamos
                     <span class="bold"> rechazar los días </span>
-                    <span v-for="({ days_rejected, sharp_id, name, cc }, license_employee_index) in isEditFilterDays('days_rejected')"
+                    <span v-for="({ days_rejected, sharp_id, name, cc, reason }, license_employee_index) in isEditFilterDays('days_rejected')"
                           :key="license_employee_index">
                       <span class="bold">
                         {{ days_rejected.slice(0, -1) }}
@@ -259,8 +258,7 @@
                         {{ sharp_id }}
                         y número de cédula
                         {{ cc }}
-                        con motivo de
-                        {{ getLicenseGetter.reason ? `${getLicenseGetter.reason.toLowerCase().trim()}.` : null }}
+                        con motivo de {{ reason.toLowerCase().trim() }}
                       </span>
                     </span>
                   </p>
@@ -316,7 +314,8 @@
                        y número de cédula
                        {{ license_employee.core_employee.cc }}
                        con motivo de
-                       {{ license_employee.reason ? `${license_employee.reason.toLowerCase().trim()}.` : null }}
+                      otro
+<!--                       {{ license_employee.reason ? `${license_employee.reason.toLowerCase().trim()}.` : null }}-->
                   </span>
                   </p>
                 </div>
@@ -324,7 +323,6 @@
             </template>
 
             <!-- valida si trae tiquetes y si fue rechazado de forma automatica -->
-
             <template v-if="tickets && include(flatten(licenseArrayColumn('license_employees', 'ticket'), 'status'), 'rejected')">
               <div>
                 <p class="bold pt-4 pb-4">
@@ -396,16 +394,12 @@
                   convención colectiva vigente la organización sindical ha llegado al limite de tiquetes aéreos,
                   por tal razón no es posible gestionar los tiquetes solicitados.
                 </p>
-
-                <p class="pt-2 pb-4"
-                   v-if="include(flatten(licenseArrayColumn('license_employees', 'ticket'), 'status'), 'rejected')">
-                  Teniendo en cuenta que
-                  {{ countDaysType(flatten(licenseArrayColumn('license_employees', 'ticket'), 'status')) > 1 ? 'los tiquetes aéreos fueron rechazados,' : 'el tiquete aéreo fue rechazado,' }}
-                  <strong> no es posible otorgar viáticos.</strong>
-                </p>
               </div>
             </template>
-
+            <p>
+              <span class="bold"> Comentarios generales </span>
+              {{ isEdit ? arrayColumn(objectEdit, 'comments').join(' ').toLowerCase() : comments }}
+            </p>
             <p>
               {{ licenseEmployeeCount > 1 ? 'Asimismo, les' : 'Les' }} agradecemos que, antes de su ausencia en la Empresa en la fecha
               correspondiente , informen previamente a sus jefes inmediatos sobre el siguiente turno
