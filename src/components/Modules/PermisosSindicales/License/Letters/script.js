@@ -26,6 +26,11 @@ export default defineComponent ({
             type: Object
             , required: false
             , default: () => ({})
+        },
+        dataAvailableTickets: {
+            type: Object
+            , required: false
+            , default: () => ({})
         }
     }
     , components: {
@@ -55,7 +60,7 @@ export default defineComponent ({
         ])
     }
     , async beforeMount () {
-        await this.getLicenseAction({ id: this.id })
+        await this.getLicenseAction({ id: this.id, dataAvailableTickets: this.dataAvailableTickets })
         this.can_be_downloaded_approval = this.$refs.approval ? this.$refs.approval.canBeDownloaded : false
     }
     , methods: {
