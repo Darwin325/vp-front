@@ -441,7 +441,8 @@
               <div class="col-12 col-md-6 col-lg-6 col-xl-6 pt-5">
                 <letter-template :key="key_letter"
                                  :is-edit-approval="isEditLicenseForDay||letter_is_edit"
-                                 :object-edit-approval="objectEditLetter"/>
+                                 :object-edit-approval="objectEditLetter"
+                                 :dataAvailableTickets="dataAvailableTickets"/>
               </div>
             </template>
             <!-- .col -->
@@ -535,7 +536,8 @@ export default {
       , key_letter: 0
       , objectEditLetter: []
       , processing_save_dates: false
-      , letter_is_edit: false
+      , letter_is_edit: false,
+      dataAvailableTickets: null,
     };
   },
   watch: {
@@ -545,6 +547,10 @@ export default {
     this.processing = true
     this.actGetRequest(this.$route.params.id)
       .then(() => {
+        this.dataAvailableTickets = {
+          society_id: this.request.data.license.petitioner_society.id,
+          startDate: this.request.data.license.startDate,
+        }
         //this.date = new Date(this.request.data.license.startDate.replace(/-/g, ',')); // Fecha inicial para aprobar
         this.datesOpen[0].start = this.request.data.license.startDate.replace(
           /-/g,

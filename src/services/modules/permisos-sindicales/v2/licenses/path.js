@@ -1,8 +1,10 @@
-
-const module = '/permisos-sindicales'
+const base = '/permisos-sindicales'
 const paths = {
   show: '/licenses'
-  , licenses_by_business_partner: module.concat('/licenses-by-business-partner')
+  , licenses_by_business_partner: base.concat('/licenses-by-business-partner')
 }
 
-export { paths }
+export {
+  paths
+  , base
+}

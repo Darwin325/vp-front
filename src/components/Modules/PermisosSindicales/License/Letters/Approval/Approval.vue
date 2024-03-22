@@ -325,8 +325,8 @@
             <!-- valida si trae tiquetes y si fue rechazado de forma automatica -->
             <template v-if="tickets && include(flatten(licenseArrayColumn('license_employees', 'ticket'), 'status'), 'rejected')">
               <div>
-                <p class="bold pt-4 pb-4">
-                  Se comunica el rechazo de los  tiquetes<span v-if="getResponseTicketEventToCreate"> por haber alcanzado el limite pactado en la
+                <p class="bold pt-4 pb-4" v-if="!getIsAvailableTickets">
+                  Se comunica el rechazo de los  tiquetes<span> por haber alcanzado el limite pactado en la
                   convención colectiva de trabajo</span>:
                 </p>
                 <ul class="ul-disc">
@@ -389,7 +389,7 @@
                   </li>
                 </template>
                 </ul>
-                <p class="pt-4 pb-4" v-if="getResponseTicketEventToCreate">
+                <p class="pt-4 pb-4" v-if="!getIsAvailableTickets">
                   Sin embargo, nos permitimos notificarle que en virtud de lo pactado en la
                   convención colectiva vigente la organización sindical ha llegado al limite de tiquetes aéreos,
                   por tal razón no es posible gestionar los tiquetes solicitados.

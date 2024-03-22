@@ -142,7 +142,7 @@ export default defineComponent ({
             return this.getFirstCoreEmployee.days ? this.getFirstCoreEmployee.days.at(-1).day : this.get_today
         }
         , ...mapGetters('permisosSindicalesV2License' , [
-            'getLicenseGetter'
+            'getLicenseGetter', 'getIsAvailableTickets'
         ])
         /**
          * SI es editable
@@ -166,5 +166,5 @@ export default defineComponent ({
         handleImgErrorLeft () {
             this.showImgLeft = false
         }
-    }
+    },
 })
