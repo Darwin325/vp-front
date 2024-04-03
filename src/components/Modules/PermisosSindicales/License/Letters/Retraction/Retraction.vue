@@ -50,7 +50,7 @@
             <p class="pt-5">Respetados señores:</p>
 
             <p class="pt-4">
-              Por medio de la presente comunicación nos permitimos informarles que la Compañía no
+              Por medio de la presente comunicación nos permitimos informarles que A la Compañía no
               le resultó posible modificar la programación de turnos del personal, razón por la cual no es
               posible conceder el permiso sindical solicitado con las siguientes especificaciones:
             </p>
