@@ -4,7 +4,7 @@
       <b-tabs>
         <!-- permiso -->
         <b-tab title="Permiso">
-          <license v-if="show"/>
+          <license v-if="show" />
         </b-tab>
 
         <!-- respuesta -->
