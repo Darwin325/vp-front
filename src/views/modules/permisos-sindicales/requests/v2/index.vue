@@ -50,7 +50,7 @@ export default {
             , key: 'destination'
           }
           , {
-            label: 'Estado gestión tiquete'
+            label: 'Estado gestión compra de tiquetes'
             , key: 'state_ticket'
           }
           , {

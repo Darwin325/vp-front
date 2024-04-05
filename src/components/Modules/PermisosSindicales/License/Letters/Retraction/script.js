@@ -45,7 +45,7 @@ export default defineComponent ({
         }
         // ## FECHA EN QUE SE MODIFICA LA CARTA
         , createdAt () {
-            return this.isEdit ? this.get_today : this.getLastDateToRetraction
+            return this.getLastDateToRetraction ? this.getLastDateToRetraction : this.get_today
         }
         , getLastDateToRetraction () {
             let maxId = 0;
