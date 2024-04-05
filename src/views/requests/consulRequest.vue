@@ -572,7 +572,10 @@
                             @selected:collaborator="selectedCollaborator"
                           />
                         </b-tab>
-                        <b-tab v-if="continue_retraction" title="Retractación">
+                        <b-tab
+                          :disabled="retraction_selected_collaborator.length === 0"
+                          title="Retractación"
+                        >
                           <b-row class="pt-4">
                             <b-col cols="8">
                               <traceability
@@ -1039,11 +1042,14 @@ export default {
       this.index_tabs_retraction = 2;
     },
     retraction() {
-      if (this.begin_retraction) {
-        if (this.retraction_selected_collaborator.length)
-          this.continueRetraction();
+      if (
+        this.begin_retraction &&
+        this.retraction_selected_collaborator.length > 0
+      ) {
+        this.continueRetraction();
+      } else {
+        this.begin_retraction = true;
       }
-      this.begin_retraction = true;
     },
     /***
      * valida la diferencia de los tiquetes
