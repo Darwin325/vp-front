@@ -45,7 +45,7 @@ export default defineComponent ({
             return site ? (site.city ? this.capitalizeText(site.city.name) :'<Petitioner city>') : '<Petitioner city>'
         }
         , filingDay () {
-            return this.getLicenseGetter.statusDate || this.get_today
+            return this.getLicenseGetter.created_at
         }
         , laborUnionName () {
             return this.getLicenseGetter.labor_union ? this.getLicenseGetter.labor_union.name : null
