@@ -36,7 +36,7 @@ export default defineComponent ({
             return this.getLicenseGetter.license_employees || {}
         }
         , createdAt () {
-            return this.getLicenseGetter.created_at || this.get_today
+            return this.getLicenseGetter.created_at || ''
         }
         , businessPartner () {
             const { name, society, core_role} = this.getLicenseGetter.bp || {  }

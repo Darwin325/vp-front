@@ -57,6 +57,7 @@ const actions = {
         commit('SET_PROCESSING_LICENSE', true)
         try {
             const { result } = await getLicense(id);
+
             const dataSend = {
                 ...dataAvailableTickets,
                 type: result?.license_employees[0]?.ticket?.type,
