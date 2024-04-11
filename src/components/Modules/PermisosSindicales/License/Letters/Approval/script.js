@@ -1,5 +1,5 @@
 import { defineComponent } from "vue";
-import { mapGetters } from "vuex";
+import { mapGetters, mapActions } from "vuex";
 import _ from "lodash";
 import TableCollaborator from "../../TableCollaborator/TableCollaborator";
 import moment from "moment";
@@ -56,8 +56,14 @@ export default defineComponent({
         : "<Petitioner city>";
     },
     filingDay() {
-        console.log("getLicenseGetter", this.getLicenseGetter)
-      return this.getLicenseGetter.created_at;
+      const me = this;
+      let date = this.get_today
+      console.log(me.traceabilityGetter)
+      const record = me.traceabilityGetter?.data[0]?.audits?.find((audit) => audit.status === "approved")
+
+      if (record) date = record?.updated_at;
+
+      return date;
     },
     laborUnionName() {
       return this.getLicenseGetter.labor_union
@@ -188,6 +194,7 @@ export default defineComponent({
     },
     ...mapGetters("permisosSindicalesV2License", [
       "getLicenseGetter",
+      "traceabilityGetter",
       "getIsAvailableTickets",
     ]),
     /**
@@ -390,6 +397,9 @@ export default defineComponent({
     },
   },
   methods: {
+    ...mapActions('permisosSindicalesV2License', [
+      'getTraceabilityAction'
+    ]),
     handleImgErrorLeft() {
       this.showImgLeft = false;
     },
@@ -430,4 +440,7 @@ export default defineComponent({
   components: {
     TableCollaborator,
   },
+  // async beforeMount () {
+  //   await this.getTraceabilityAction({ id: this.licenseId })
+  // }
 });
