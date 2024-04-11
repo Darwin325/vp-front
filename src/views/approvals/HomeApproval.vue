@@ -458,7 +458,8 @@ export default {
   },
   beforeMount() {
     this.processing = true
-    this.actGetRequest(this.$route.params.id)
+    const license_id = this.$route.params.id;
+    this.actGetRequest(license_id)
       .then(() => {
         this.dataAvailableTickets = {
           society_id: this.request.data.license.petitioner_society.id,
@@ -476,6 +477,7 @@ export default {
         this.type = this.request.data.license.license_employees[0].ticket.type;
         this.comments = this.request.data.license.lic_comments;
         this.fechaIni = this.request.data.license.startDate;
+        // this.getTraceabilityAction({ id: license_id })
       })
       .catch((response) => {
         this.error.flag = true;
@@ -506,6 +508,9 @@ export default {
       "actGetRequest",
       "actSaveComments",
       "actGetSettings",
+    ]),
+    ...mapActions("permisosSindicalesV2License", [
+      "getTraceabilityAction",
     ]),
 
     loadRows() {
