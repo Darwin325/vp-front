@@ -667,7 +667,7 @@ export default {
           this.comments = "";
         }
         this.statusRequest = this.request.data.license.status;
-        this.getTraceabilityAction({ id: license_id })
+        // this.getTraceabilityAction({ id: license_id })
         //this.keyComponent += 1;
       })
       .catch((response) => {
