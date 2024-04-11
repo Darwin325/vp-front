@@ -477,7 +477,7 @@ export default {
         this.type = this.request.data.license.license_employees[0].ticket.type;
         this.comments = this.request.data.license.lic_comments;
         this.fechaIni = this.request.data.license.startDate;
-        // this.getTraceabilityAction({ id: license_id })
+        this.getTraceabilityAction({ id: license_id })
       })
       .catch((response) => {
         this.error.flag = true;

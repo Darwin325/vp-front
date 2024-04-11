@@ -80,9 +80,9 @@ export default defineComponent ({
             }
         }
     }
-    , async beforeMount () {
-        await this.getTraceabilityAction({ id: this.id })
-    }
+    // , async beforeMount () {
+    //     await this.getTraceabilityAction({ id: this.id })
+    // }
     , watch: {
         beginRetraction () {
             if(this.beginRetraction === false) this.$refs.tableManagement.clearSelected()
