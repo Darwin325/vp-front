@@ -1,10 +1,10 @@
 <script>
-  import { get, clear } from '@/common/helps/local-storage'
-  // import { map_query } from '@/core/functions/map-path-query'
+  import { set, get, clear } from '@/common/helps/local-storage'
+  import { map_query } from '@/core/functions/map-path-query'
   import {  mapActions, mapGetters } from 'vuex'
   export default {
     computed: {
-      clientIdSSO: () => process.env.VUE_APP_SSO_CLIENT_ID || '93d0c335-796a-49c8-8fbf-99cbae4bc2bd'
+      clientIdSSO: () => process.env.VUE_APP_SSO_CLIENT_ID || ''
       , ...mapGetters('modAuth', ['getErrorSSO', 'getProcessingSSO'])
     }
     , created () {
@@ -29,18 +29,17 @@
     , methods: {
       ...mapActions('modAuth', ['authWithSSOAction'])
       , login () {
-        // const state = this.randomSTR()
-        // set('token_sso', state)
-        // const params = {
-        //   client_id: this.clientIdSSO
-        //   , response_type: 'code'
-        //   , redirect_uri: window.location.origin.concat('/auth/callback')
-        //   , scope: 'openid'
-        //   , state
-        // }
-        // const SSOPath = process.env.VUE_APP_SSO_URL || 'https://auth-dev.somosmaz.com'
-        // window.location = (SSOPath.concat('/oauth/authorize', map_query(params)))
-         this.authWithSSOAction({ params: {code: "Barcelona10"} })
+        const state = this.randomSTR()
+        set('token_sso', state)
+        const params = {
+          client_id: this.clientIdSSO
+          , response_type: 'code'
+          , redirect_uri: window.location.origin.concat('/auth/callback')
+          , scope: 'openid'
+          , state
+        }
+        const SSOPath = process.env.VUE_APP_SSO_URL || ''
+        window.location = (SSOPath.concat('/oauth/authorize', map_query(params)))
       }
       , validSession () {
         const code = this.$route.query.code || null
