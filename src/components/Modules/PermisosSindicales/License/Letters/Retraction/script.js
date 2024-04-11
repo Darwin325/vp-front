@@ -61,18 +61,26 @@ export default defineComponent({
         : this.get_today;
     },
     getLastDateToRetraction() {
-      let maxId = 0;
-      let result = null;
-      this.licenseEmployee.forEach(({ audits }) => {
-        audits.forEach((audit) => {
-          let auditId = audit.id;
-          if (auditId > maxId) {
-            maxId = auditId;
-            result = audit.created_at;
-          }
-        });
-      });
-      return result;
+      const me = this;
+      let date = null
+      console.log(me.traceabilityGetter)
+      const record = me.traceabilityGetter?.data[0]?.audits?.find((audit) => audit.status === "retraction")
+
+      if (record) date = record?.updated_at;
+
+      return date;
+      // let maxId = 0;
+      // let result = null;
+      // this.licenseEmployee.forEach(({ audits }) => {
+      //   audits.forEach((audit) => {
+      //     let auditId = audit.id;
+      //     if (auditId > maxId) {
+      //       maxId = auditId;
+      //       result = audit.created_at;
+      //     }
+      //   });
+      // });
+      // return result;
     },
     laborUnionName() {
       return this.getLicenseGetter.labor_union
@@ -162,7 +170,7 @@ export default defineComponent({
           : "#",
       };
     },
-    ...mapGetters("permisosSindicalesV2License", ["getLicenseGetter"]),
+    ...mapGetters("permisosSindicalesV2License", ["getLicenseGetter", "traceabilityGetter"]),
     fields() {
       return [
         {
