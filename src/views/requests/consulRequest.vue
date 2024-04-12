@@ -802,7 +802,7 @@ export default {
         this.comments = this.request.data.license.lic_comments;
         this.statusTkts = this.request.data.license.tickets;
         this.fechaIni = this.request.data.license.startDate;
-        this.getTraceabilityAction({ id: license_id })
+        this.getTraceabilityAction({ id: license_id });
         // this.loadInfoDates();
       })
       .catch((response) => {
