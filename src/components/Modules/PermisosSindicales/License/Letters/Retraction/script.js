@@ -63,7 +63,7 @@ export default defineComponent({
     getLastDateToRetraction() {
       const me = this;
       let date = null
-      console.log(me.traceabilityGetter)
+
       const record = me.traceabilityGetter?.data[0]?.audits?.find((audit) => audit.status === "retraction")
 
       if (record) date = record?.updated_at;
