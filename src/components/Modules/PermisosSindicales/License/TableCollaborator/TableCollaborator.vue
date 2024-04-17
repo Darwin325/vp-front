@@ -101,4 +101,8 @@ export default {
 .table-collaborators table tbody tr td {
   border-bottom: none !important;
 }
+
+.table-collaborators table tbody tr td:nth-child(4) {
+  width: 200px !important;
+}
 </style>

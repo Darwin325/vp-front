@@ -58,7 +58,7 @@ export default defineComponent({
     filingDay() {
       const me = this;
       let date = this.get_today
-      console.log(me.traceabilityGetter)
+
       const record = me.traceabilityGetter?.data[0]?.audits?.find((audit) => audit.status === "approved")
 
       if (record) date = record?.updated_at;
@@ -381,8 +381,8 @@ export default defineComponent({
         });
       } else {
         const data = me.licenseEmployeeMapDays(
-          me.licenseEmployeeFilterDays("days_rejected"),
-          "days_rejected"
+          me.licenseEmployeeFilterDays("rejected"),
+          "rejected"
         );
 
         data?.forEach((item) => {
