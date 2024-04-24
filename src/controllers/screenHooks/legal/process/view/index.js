@@ -38,12 +38,24 @@ export default defineComponent({
         courts: null,
         demandante: null,
         defendants: null,
+        city: null,
+        risk: null,
+        authority: null,
+        lawyer: null,
+        laborUnion: null,
+        object: null,
       },
       pagina: 1,
       options: {
         status: [],
         defendants: [],
         courts: [],
+        cities: [],
+        risks: [],
+        lawyers: [],
+        laborUnions: [],
+        authorities: [],
+        objects: [],
       },
       pagination: {},
       datatable: {
@@ -138,7 +150,13 @@ export default defineComponent({
         nro_radicado: null,
         juzgado: null,
         demandante: null,
-        demandado: null,
+        defendants: null,
+        city: null,
+        risk: null,
+        authority: null,
+        lawyer: null,
+        laborUnion: null,
+        object: null,
       };
       if (this.isFilter) {
         processSevices.getListProcess().then((response) => {
@@ -172,6 +190,12 @@ export default defineComponent({
         ...(this.valuesFilter.courts && {courts: this.valuesFilter.courts.id}),
         ...(this.valuesFilter.demandante && {plaintiff: this.valuesFilter.demandante}),
         ...(this.valuesFilter.defendants && {defendants: this.valuesFilter.defendants.id}),
+        ...(this.valuesFilter.city && {city: this.valuesFilter.city.id}),
+        ...(this.valuesFilter.risk && {risk: this.valuesFilter.risk.id}),
+        ...(this.valuesFilter.authority && {authority: this.valuesFilter.authority.id}),
+        ...(this.valuesFilter.lawyer && {lawyer: this.valuesFilter.lawyer.id}),
+        ...(this.valuesFilter.laborUnion && {laborUnion: this.valuesFilter.laborUnion.id}),
+        ...(this.valuesFilter.object && {object: this.valuesFilter.object.id}),
       };
       processSevices.getListProcess(searchValue).then((response) => {
         this.isFilter = true
@@ -219,6 +243,12 @@ export default defineComponent({
         ...(this.valuesFilter.courts && {courts: this.valuesFilter.courts.id}),
         ...(this.valuesFilter.demandante && {plaintiff: this.valuesFilter.demandante}),
         ...(this.valuesFilter.defendants && {defendants: this.valuesFilter.defendants.id}),
+        ...(this.valuesFilter.city && {city: this.valuesFilter.city.id}),
+        ...(this.valuesFilter.risk && {risk: this.valuesFilter.risk.id}),
+        ...(this.valuesFilter.authority && {authority: this.valuesFilter.authority.id}),
+        ...(this.valuesFilter.lawyer && {lawyer: this.valuesFilter.lawyer.id}),
+        ...(this.valuesFilter.laborUnion && {laborUnion: this.valuesFilter.laborUnion.id}),
+        ...(this.valuesFilter.object && {object: this.valuesFilter.object.id}),
       }
       //window.open(`${this.backendPath}/ml-labor-processes-export${map_query(data)}`, '_blank')
 

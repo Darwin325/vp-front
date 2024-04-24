@@ -20,6 +20,38 @@ export default defineComponent({
     BarChart,
     Select,
   },
+  data() {
+    return {
+      results: {
+        labels: [],
+        dfv: [],
+        enc: [],
+        fvb: []
+      },
+      valueFilters: {
+        city_id: null,
+        defendants: null,
+        result: null,
+      },
+      options: {
+        cities: [],
+        result: [],
+        defendants: [],
+      },
+      areas:[],
+      cities:[],
+      status: [],
+      courts: [],
+      unions: [],
+      chartData: {barchart: null},
+      chartOptions: {
+        barchart: {
+          responsive: true,
+          maintainAspectRatio: false,
+        },
+      },
+    };
+  },
   methods: {
     redirect() {
       alert("Redirigiendo");
@@ -106,38 +138,6 @@ export default defineComponent({
         }
       })
     }
-  },
-  data() {
-    return {
-      results: {
-        labels: [],
-        dfv: [],
-        enc: [],
-        fvb: []
-      },
-      valueFilters: {
-        city_id: null,
-        defendants: null,
-        result: null,
-      },
-      options: {
-        cities: [],
-        result: [],
-        defendants: [],
-      },
-      areas:[],
-      cities:[],
-      status: [],
-      courts: [],
-      unions: [],
-      chartData: {barchart: null},
-      chartOptions: {
-        barchart: {
-          responsive: true,
-          maintainAspectRatio: false,
-        },
-      },
-    };
   },
   mounted() {
     this.initData();
