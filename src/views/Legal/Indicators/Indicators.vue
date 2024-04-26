@@ -4,9 +4,129 @@
     <div class="layout-content container-fluid px-0 bg-indicators">
       <HeadingUser class="bg-white" />
       <div class="px-4">
-        <div class="col-12 mx-0 my-3 d-flex align-items-center">
+        <div class="col-12">
           <Typography text="Indicadores" variant="h1" class="pt-4" />
-          <Select
+        </div>
+        <div class="my-5 col-12 p-0">
+          <div :class="['d-flex align-content-center justify-content-between']">
+            <div class="d-flex">
+              <Button variant="danger" small pill label="Limpiar filtros" />
+              <Button
+                variant="primary"
+                small
+                pill
+                label="Aplicar filtros"
+                class="ml-2"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="filters p-4 position-relative bg__white">
+          <div class="row col-12 mx-0 px-0">
+            <div class="col-md-3">
+              <Typography
+                text="Fecha"
+                variant="CTA"
+                color="#5d5fef"
+                class="border-filters-title"
+              />
+              <div class="pt-2 space-y-4">
+                <Select
+                  label="Ciudad"
+                  name="city_id"
+                  :options="options.cities"
+                  :value="valueFilters.city_id"
+                  v-model="valueFilters.city_id"
+                />
+              </div>
+            </div>
+            <div class="col-md-3 ml-8">
+              <Typography
+                text="Estado"
+                variant="CTA"
+                color="#5d5fef"
+                class="border-filters-title"
+              />
+              <div class="pt-2 space-y-4">
+                <Select
+                  label="Estado"
+                  name="status"
+                  :options="options.status"
+                  :value="valueFilters.status"
+                  v-model="valueFilters.status"
+                />
+              </div>
+            </div>
+            <div class="col-md-6 ml-8">
+              <Typography
+                text="General"
+                variant="CTA"
+                color="#5d5fef"
+                class="border-filters-title"
+              />
+              <div class="pt-2">
+                <div class="row">
+                  <div class="col-md-6 space-y-4">
+                    <Input
+                      label="Demandante"
+                      name="demandante"
+                      :value="valueFilters.demandante"
+                      @input="
+                        (event) =>
+                          (valueFilters.demandante = event.target.value)
+                      "
+                    />
+                    <Select
+                      label="Demandado"
+                      name="defendants"
+                      :options="options.defendants"
+                      :value="valueFilters.defendants"
+                      v-model="valueFilters.defendants"
+                    />
+                    <Select
+                      label="Juzgado"
+                      name="courts"
+                      :options="options.courts"
+                      :value="valueFilters.courts"
+                      v-model="valueFilters.courts"
+                    />
+                    <Select
+                      label="Sindicato"
+                      name="laborUnion"
+                      :options="options.laborUnions"
+                      :value="valueFilters.laborUnion"
+                      v-model="valueFilters.laborUnion"
+                    />
+                  </div>
+                  <div class="col-md-6 space-y-4">
+                    <Select
+                      label="Abogado"
+                      name="lawyer"
+                      :options="options.lawyers"
+                      :value="valueFilters.lawyer"
+                      v-model="valueFilters.lawyer"
+                    />
+
+                    <Select
+                      label="Area"
+                      name="area"
+                      :options="options.areas"
+                      :value="valueFilters.area"
+                      v-model="valueFilters.area"
+                    />
+                    <Select
+                      label="Objeto"
+                      name="object"
+                      :options="options.objects"
+                      :value="valueFilters.object"
+                      v-model="valueFilters.object"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- <Select
             label="Ciudad"
             name="cities"
             :options="options.cities"
@@ -35,7 +155,7 @@
             col="2"
             @input="getIndicators"
             class="ml-4"
-          />
+          /> -->
         </div>
         <div class="d-flex justify-content-between px-0 mx-0">
           <div class="card_indicator shadow-lg col-7">
@@ -217,6 +337,10 @@ export default useIndicator;
 </script>
 
 <style scope>
+.bg__white {
+  background: #ffffff !important;
+  margin-bottom: 30px !important;
+}
 .bg-indicators {
   /* background: #ECEFF1; */
   background: white;
@@ -272,5 +396,14 @@ export default useIndicator;
 }
 .h-400px {
   height: 400px;
+}
+.filters {
+  box-shadow: 0px 3px 4px rgba(0, 0, 0, 0.14);
+  border-radius: 12px;
+}
+.space-y-4 {
+  & > div:not(:first-child) {
+    margin-top: 1rem;
+  }
 }
 </style>

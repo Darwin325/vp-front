@@ -9,8 +9,9 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import Typography from "@/components/general/Typography";
 import BarChart from "@/components/charts/BarChart.js";
 import useInputs from "@/components/general/Inputs";
+import Button from "@/components/general/Button";
 
-const { Select } = useInputs();
+const { Select, Input } = useInputs();
 
 export default defineComponent({
   components: {
@@ -19,6 +20,8 @@ export default defineComponent({
     Typography,
     BarChart,
     Select,
+    Input,
+    Button,
   },
   data() {
     return {
@@ -32,11 +35,26 @@ export default defineComponent({
         city_id: null,
         defendants: null,
         result: null,
+        status: null,
+        courts: null,
+        demandante: null,
+        risk: null,
+        area: null,
+        lawyer: null,
+        laborUnion: null,
+        object: null,
       },
       options: {
         cities: [],
         result: [],
         defendants: [],
+        status: [],
+        courts: [],
+        risks: [],
+        lawyers: [],
+        laborUnions: [],
+        areas: [],
+        objects: [],
       },
       areas:[],
       cities:[],
