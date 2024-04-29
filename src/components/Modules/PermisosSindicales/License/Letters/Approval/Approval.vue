@@ -136,7 +136,7 @@
               <strong> Comentarios adicionales </strong>
               {{
                 isEdit
-                  ? arrayColumn(objectEdit, "comments").join(" ")?.toLowerCase()
+                  ? commentsEdit
                   : comments
               }}
             </p>
