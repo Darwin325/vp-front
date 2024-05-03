@@ -195,6 +195,8 @@ import editAbsenteeism from '../views/OhAnalyst/editAbsenteeism.vue'
 import healthTrackerSVEDiagnosticsRegister from '../router/modules/health-tracker/v2/sve/diagnostics-register/diagnostics-register-routes'
     // Auth - SSO
 import { sso } from '@/router/modules/auth/sso'
+    // ## routas de la version 2 de gestor de tiquetes
+import { permisosSindicalesRequestV2Routes } from '@/router/modules/permisos-sindicales/requests/v2/requests'
 
 // Middlewares
 import auth from '@/middleware/auth'
@@ -844,7 +846,7 @@ const routes = [
 
 ]
 
-const allRoutes = routes.concat(healthTrackerSVEDiagnosticsRegister, sso)
+const allRoutes = routes.concat(healthTrackerSVEDiagnosticsRegister, sso, permisosSindicalesRequestV2Routes)
 
 const router = new VueRouter({
   mode: 'history',

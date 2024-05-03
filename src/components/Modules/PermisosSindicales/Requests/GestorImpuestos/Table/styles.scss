@@ -1,0 +1,50 @@
+.center {
+  display: grid;
+  place-items: center;
+}
+
+// ## TABLA
+table {
+  border-collapse: separate !important;
+  border-radius: 41px !important;
+  box-shadow: 0 0 0 0 !important;
+  thead {
+    height: 53px;
+    min-height: 53px;
+    max-height: 53px;
+    tr {
+      line-height: 42px !important;
+    }
+  }
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+.column-state {
+  border-radius: 8px;
+  padding: 6px 5px 6px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.column-state img {
+  display: inline-block;
+  margin-right: 5px;
+}
+
+// ## ESTADOS PERMITIDOS
+.rejected {
+  color: red;
+  background-color: rgba(255,0,0,0.09);
+}
+.approved {
+  color: #00761A;
+  background-color: rgba(0, 118, 26, 0.09);
+}
+.pending {
+  color: #E56401;
+  background-color: rgba(229, 100, 1, 0.09);
+}
+

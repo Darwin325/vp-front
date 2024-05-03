@@ -4,7 +4,7 @@
       <b-tabs>
         <!-- permiso -->
         <b-tab title="Permiso">
-          <license v-if="show"/>
+          <license v-if="show" />
         </b-tab>
 
         <!-- respuesta -->
@@ -17,7 +17,7 @@
 
         <b-tab title="Retractación"
                :active="isEditRetraction"
-                v-if="canWithCode('business-partner', 'solicitante-sindical')">
+                v-if="canWithCode('business-partner', 'solicitante-sindical', 'aprobador') && isEditRetraction">
           <retraction :is-edit="isEditRetraction"
                       :object-edit="objectEditRetraction"
                       @change:canBeDownloaded="changedCanBeDownload"/>

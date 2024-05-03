@@ -220,9 +220,10 @@ export default defineComponent({
         ...(this.valuesFilter.demandante && {plaintiff: this.valuesFilter.demandante}),
         ...(this.valuesFilter.defendants && {defendants: this.valuesFilter.defendants.id}),
       }
+      //window.open(`${this.backendPath}/ml-labor-processes-export${map_query(data)}`, '_blank')
+
       processSevices.getExportProcess(data).then((response)=>{
         const url = window.URL.createObjectURL(new Blob([response]));
-
         const link = document.createElement('a');
         link.href = url;
         link.setAttribute('download', `reporte_procesos.xlsx`); //or any other extension

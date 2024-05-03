@@ -8,38 +8,44 @@
             :contains-link="true" :link-path="'/solicitudes'" :message="getterTicket.message" />
 
         </div>
+        <b-col cols="12" class="ml-5 mt-5">
+          <p class="text-hi">
+              Hola! {{ gerRoleOfCurrentUser.toLowerCase() }}
+          </p>
+        </b-col>
         <div class="col-xs-12 col-md-8 col-lg-8 mx-auto">
           <div v-if="loadingOn" id="loader"></div>
           <div v-else class="cont-carousel carousel_VP1 mt-5">
-            <b-carousel id="carousel-1"  v-model="slide" :interval="5000" controls indicators background="#fffff"
-              img-width="1024" img-height="580" style="text-shadow: #000000" @sliding-start="onSlideStart"
-              @sliding-end="onSlideEnd">
-              <b-carousel-slide img-blank v-for="(data, index) in onboardingData" :key="data.id">
-                <div class="row">
-                  <div class="col-xs-12 col-lg-6 col-xl-6 text-center">
-                    <img width="250" height="300" :src="serverPath + '/' + data.image" alt="user print"
-                      class="mb-0 mb-md-0" />
-                  </div>
-                  <div class="col-xs-12 col-lg-6 col-xl-6">
-                    <h2 class="mb-5">{{ data.title }}</h2>
-                    <p class="p2" style="">{{ data.text }}</p>
-
-                    <div v-if="data.link == null">
-                      <div v-if="index + 1 == onboardingData.length && user.core_role_id != 6" class="mt-3 mt-md-5 mb-3"
-                        align="right">
-                        <router-link to="/solicitudes" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
+            <b-carousel id="my-carousel"
+                        :interval="4000"
+                        img-width="1024"
+                        img-height="580"
+                        background="#FFFFFF"
+                        style="text-shadow: #000000"
+                        @sliding-start="onSlideStart"
+                        @sliding-end="onSlideEnd"
+                        fade>
+              <b-carousel-slide v-for="({ image, title, text, link }, index) in onboardingData"
+                                :key="index">
+                  <template v-slot:img>
+                      <img :src="`${serverPath}/${image}`"
+                           :alt="'image'.concat(index)"
+                           width="450"
+                           height="400"
+                           class="img-left" />
+                  </template>
+                  <template v-slot:default>
+                      <div class="text-right">
+                        <h3 class="carousel-title" v-html="formattedTextLineBreak(title)" />
+                        <p class="carousel-description">{{ text }}</p>
+                        <template v-if="link">
+                          <router-link :to="{ path: link }"
+                                       class="carousel-btn mt-3">
+                            Empezar
+                          </router-link>
+                        </template>
                       </div>
-                      <div v-if="index + 1 == onboardingData.length && user.core_role_id == 6" class="mt-3 mt-md-5 mb-3"
-                        align="right">
-                        <router-link to="/settle" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
-                      </div>
-                    </div>
-
-                    <div v-if="data.link != null" class="mt-3 mt-md-5 mb-3" align="right">
-                      <router-link :to="{ path: data.link }" class="btn-darkblue-1 px-5 py-2">Empezar</router-link>
-                    </div>
-                  </div>
-                </div>
+                  </template>
               </b-carousel-slide>
             </b-carousel>
           </div>
@@ -65,7 +71,6 @@
       </div>
     </b-modal>
   </div>
-
 
 </template>
 
@@ -181,8 +186,58 @@ export default {
 <style lang="scss" scoped>
   /** Carousel */
   #OnboardingVP1 {
- 
-  
+    .carousel-btn {
+      float: left;
+      width: auto;
+      height: auto;
+      top: 480px;
+      left: 751px;
+      padding: 6px 43px 6px 43px;
+      border-radius: 25px;
+      color: #FFFFFF;
+      background-color: #1C3A4E;
+      border-color: transparent;
+      white-space: nowrap; /* Evita el corte de palabras */
+      overflow: hidden; /* Oculta cualquier texto que se desborde del botón */
+      text-overflow: ellipsis;
+    }
+    .carousel-description {
+      font-family: 'Open Sans',serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 27px;
+      letter-spacing: 0;
+      text-align: justify;
+    }
+
+    .carousel-title {
+      font-family: 'Poppins', serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 60px;
+      letter-spacing: 0;
+      text-align: justify;
+    }
+
+    .img-left {
+      float: left;
+      max-width: 50%;
+      margin-right: 20px;
+    }
+    .text-right {
+      color: #454545;
+    }
+
+    .text-hi {
+      color: #1C3A4E;
+      font-family: 'Poppins', serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 48px;
+      letter-spacing: 0;
+      text-align: left;
+    }
+
     .p2 {
       font-family: "Open Sans";
       font-style: normal;
@@ -271,6 +326,11 @@ export default {
       @media (min-width: 1200px) {
         padding-top: calc(50% - 300px);
       }*/
+      .carousel-caption {
+        position: initial;
+        right: 3%;
+        bottom: auto;
+      }
   
       .carousel-control-next-icon ,
       .carousel-control-prev-icon,

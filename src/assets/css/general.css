@@ -1841,9 +1841,9 @@ input:checked+.toggle>.slider {
 }
 
 .table {
-  border-collapse: collapse !important;
-  border-radius: 8px !important;
-  box-shadow: 0px 0px 4px 2px rgb(0 0 0 / 14%);
+  border-collapse: collapse;
+  border-radius: 8px;
+  box-shadow: 0 0 4px 2px rgb(0 0 0 / 14%);
 }
 
 .table thead>tr {
