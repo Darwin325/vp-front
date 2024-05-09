@@ -395,6 +395,11 @@ export default defineComponent({
 
       return records;
     },
+    commentsEdit() {
+      const me = this;
+      const comments = me.arrayColumn(me.objectEdit, "comments");
+      return comments.length > 0 ? comments[0].toLowerCase() : ''
+    }
   },
   methods: {
     ...mapActions('permisosSindicalesV2License', [
