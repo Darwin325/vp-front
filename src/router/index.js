@@ -1,6 +1,5 @@
-import Vue from 'vue'
-import VueRouter from 'vue-router'
-
+import Vue from "vue";
+import VueRouter from "vue-router";
 
 /**
  * Login
@@ -14,76 +13,76 @@ import VueRouter from 'vue-router'
  * On boarding
  */
 
-import HomeOnboarding from '../views/onboarding/HomeOnboarding.vue'
-import SelectModule from '../views/onboarding/selectModule.vue'
+import HomeOnboarding from "../views/onboarding/HomeOnboarding.vue";
+import SelectModule from "../views/onboarding/selectModule.vue";
 
 /**
  * Request
  */
-import HomeRequest from '../views/requests/HomeRequest.vue'
-import ConsulRequest from '../views/requests/consulRequest.vue'
+import HomeRequest from "../views/requests/HomeRequest.vue";
+import ConsulRequest from "../views/requests/consulRequest.vue";
 
 /**
  * Demands
  */
-import AllDemands from '../views/demands/AllDemands.vue'
+import AllDemands from "../views/demands/AllDemands.vue";
 
 /**
  * Dashboard
  */
-import Dashboard from '../views/dashboard/Dashboard.vue'
-import DashboardPermisos from '../views/dashboard/DashboardPermisos.vue'
-import DashboardDerechos from '../views/dashboard/DashboardDerechos.vue'
+import Dashboard from "../views/dashboard/Dashboard.vue";
+import DashboardPermisos from "../views/dashboard/DashboardPermisos.vue";
+import DashboardDerechos from "../views/dashboard/DashboardDerechos.vue";
 
 /**
  * Letter
  */
-import EditLetter from '../views/editLetter/homeLetter.vue'
-import TemplateLetter from '../views/editLetter/TemplateLetter.vue'
+import EditLetter from "../views/editLetter/homeLetter.vue";
+import TemplateLetter from "../views/editLetter/TemplateLetter.vue";
 
 /**
  * Approval
  */
-import Approval from '../views/approvals/HomeApproval.vue'
-import Approver from '../views/approvals/approver.vue'
+import Approval from "../views/approvals/HomeApproval.vue";
+import Approver from "../views/approvals/approver.vue";
 
 /**
  * Free User
  */
-import FreeUser from '../views/freeUser/freeUser.vue'
-import InfoRequest from '../views/freeUser/infoRequest.vue'
-import Absenteeism from '../views/freeUser/absenteeism.vue'
+import FreeUser from "../views/freeUser/freeUser.vue";
+import InfoRequest from "../views/freeUser/infoRequest.vue";
+import Absenteeism from "../views/freeUser/absenteeism.vue";
 
 /**
  * Help
  */
-import Help from '../views/help/homeHelp.vue'
+import Help from "../views/help/homeHelp.vue";
 
 /**
  * Profile Admin
  */
-import Profile from '../views/login/profileAdmin.vue'
+import Profile from "../views/login/profileAdmin.vue";
 
 /**
  * Settle
  */
-import Settle from '../views/settle/homeSettle.vue'
+import Settle from "../views/settle/homeSettle.vue";
 
 /**
  * Right Petition
  */
-import Reception from '../views/responsibles/reception.vue'
-import RequestInfo from '../views/responsibles/requestInfo.vue'
-import Response from '../views/responsibles/response.vue'
-import Close from '../views/responsibles/close.vue'
-import RightPetition from '../views/responsibles/rightPetition.vue'
-import listRP from '../views/responsibles/listRP.vue'
+import Reception from "../views/responsibles/reception.vue";
+import RequestInfo from "../views/responsibles/requestInfo.vue";
+import Response from "../views/responsibles/response.vue";
+import Close from "../views/responsibles/close.vue";
+import RightPetition from "../views/responsibles/rightPetition.vue";
+import listRP from "../views/responsibles/listRP.vue";
 
 /**
  * Forum
  */
-import Forum from '../views/forum/forum.vue'
-import Informer from '../views/forum/informer.vue'
+import Forum from "../views/forum/forum.vue";
+import Informer from "../views/forum/informer.vue";
 
 /**
  *
@@ -97,123 +96,117 @@ import Informer from '../views/forum/informer.vue'
 /**
  * HOME
  */
-import HomeProcesses from '../views/processes/homeProcesses.vue'
-import Process from '../views/processes/process.vue'
-import ProcessDetail from '../views/processes/processDetail.vue'
-import ProcessDashboard from '../views/processes/processDashboard.vue'
-import AllProcess from '../views/processes/allProcess.vue'
+import HomeProcesses from "../views/processes/homeProcesses.vue";
+import Process from "../views/processes/process.vue";
+import ProcessDetail from "../views/processes/processDetail.vue";
+import ProcessDashboard from "../views/processes/processDashboard.vue";
+import AllProcess from "../views/processes/allProcess.vue";
 
 /**
  * test
  */
-import Test from '../views/test.vue'
+import Test from "../views/test.vue";
 
 /**
  * tipshiftReport
  */
- import tipshiftReport from '../views/tipshiftReport/tipshiftReport.vue'
-
+import tipshiftReport from "../views/tipshiftReport/tipshiftReport.vue";
 
 /**
  * tipsemployee
  */
- import tipsemployee from '../views/tipsemployee/tipsemployee.vue'
+import tipsemployee from "../views/tipsemployee/tipsemployee.vue";
 
-
-
- /**
+/**
  * tipsreporthistory
  */
-  import tipsreporthistory from '../views/tipsreporthistory/tipsreporthistory.vue'
-  import tipsreporthistorydetail from '../views/tipsreporthistory/tipsreporthistorydetail.vue'
+import tipsreporthistory from "../views/tipsreporthistory/tipsreporthistory.vue";
+import tipsreporthistorydetail from "../views/tipsreporthistory/tipsreporthistorydetail.vue";
 
- /**
+/**
  * Platform Settings
  */
 
-  import Allsettings from '../views/platformsettings/allsettings.vue'
+import Allsettings from "../views/platformsettings/allsettings.vue";
 
-  /**
+/**
  * tipsreporthistory
  */
-   import tipspointsale from '../views/tipspointsale/tipspointsale.vue'
+import tipspointsale from "../views/tipspointsale/tipspointsale.vue";
 
-   /**
+/**
  * Novedades de Nomina
  */
 
-   import Novelties from '../views/payRollNews/novelties.vue'
+import Novelties from "../views/payRollNews/novelties.vue";
 
+import reporttips from "../views/reporttips/reporttips.vue";
+import reporttipslinedeal from "../views/reporttips/reporttipslinedeal.vue";
+import reporttipsdaily from "../views/reporttips/reporttipsdaily.vue";
 
-   import reporttips from '../views/reporttips/reporttips.vue'
-   import reporttipslinedeal from '../views/reporttips/reporttipslinedeal.vue'
-   import reporttipsdaily from '../views/reporttips/reporttipsdaily.vue'
+//import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
+import reporttipsbodegasbbcdetail from "../views/reporttips/reporttipsbodegasbbcdetail.vue";
+import reporttipsfriteartoisdetail from "../views/reporttips/reporttipsfriteartoisdetail.vue";
+import reporttipsvistacoronadetail from "../views/reporttips/reporttipsvistacoronadetail.vue";
+import tipspayrollnews from "../views/novelties/tipspayrollnews.vue";
+import tipsfileUpload from "../views/tipsfileUpload/tipsfileUpload.vue";
+import generalSiesaReport from "../views/generalsiesareport/GeneralSiesaReport.vue";
+import enableShiftReports from "../views/enableShiftReports/enableShiftReports.vue";
 
-   //import reporttipsbodegasbbc from '../views/reporttips/reporttipsbodegasbbc.vue'
-   import reporttipsbodegasbbcdetail from '../views/reporttips/reporttipsbodegasbbcdetail.vue'
-   import reporttipsfriteartoisdetail from '../views/reporttips/reporttipsfriteartoisdetail.vue'
-   import reporttipsvistacoronadetail from '../views/reporttips/reporttipsvistacoronadetail.vue'
-   import tipspayrollnews from '../views/novelties/tipspayrollnews.vue'
-   import tipsfileUpload from '../views/tipsfileUpload/tipsfileUpload.vue'
-   import generalSiesaReport from '../views/generalsiesareport/GeneralSiesaReport.vue'
-   import enableShiftReports from '../views/enableShiftReports/enableShiftReports.vue'
-
-      /**
+/**
  * Health Tracker - Ausentismos
  */
-   import uploadFiles from '../views/OhSpecialits/uploadFiles.vue'
-import detailAbsenteeism from '../views/OhAnalyst/detailAbsenteeism.vue'
-import editAbsenteeism from '../views/OhAnalyst/editAbsenteeism.vue'
+import uploadFiles from "../views/OhSpecialits/uploadFiles.vue";
+import detailAbsenteeism from "../views/OhAnalyst/detailAbsenteeism.vue";
+import editAbsenteeism from "../views/OhAnalyst/editAbsenteeism.vue";
 
-   import employee from '../views/OhAnalyst/employee.vue'
-   import infoManagment from '../views/OhAnalyst/infoManagment.vue'
-   import resumeAbs from '../views/OhAnalyst/resumeAbs.vue'
-   import uploadPhotos from '../views/delegateUploadHT/uploadPhotos.vue'
-   import uploadPhones from '../views/delegateUploadHT/uploadPhones.vue'
-   import newPage from '../views/OhAnalyst/newPage.vue' // newpage carlos
-   import absenteeismIndex from '../views/modules/health-tracker/V2/absenteeism/information-management' // newpage carlos
+import employee from "../views/OhAnalyst/employee.vue";
+import infoManagment from "../views/OhAnalyst/infoManagment.vue";
+import resumeAbs from "../views/OhAnalyst/resumeAbs.vue";
+import uploadPhotos from "../views/delegateUploadHT/uploadPhotos.vue";
+import uploadPhones from "../views/delegateUploadHT/uploadPhones.vue";
+import newPage from "../views/OhAnalyst/newPage.vue"; // newpage carlos
+import absenteeismIndex from "../views/modules/health-tracker/V2/absenteeism/information-management"; // newpage carlos
 
-      /**
+/**
  * Health Tracker - SVE
  */
-   import sve from '../views/SVE/sve.vue'
-   import Diagnostic from '../views/SVE/diagnostic.vue'
-   import sveManagement from '../views/SVE/sveManagement.vue'
-   /* Legal App */
-   import DashboardLegal from '../views/Legal/Dashboard'
-   import ProcessLegal from '../views/Legal/Process/view'
-   import CreateProcessLegal from '../views/Legal/Process/create'
-   import EditProcessLegal from '../views/Legal/Process/edit'
-   import EvaluateProcessLegal from '../views/Legal/Process/evaluate'
-   import HistoryProcessLegal from '../views/Legal/Process/history'
-   import IndicatorsLegal from '../views/Legal/Indicators'
-   import HelpLegal from '../views/Legal/Process/help'
-
+import sve from "../views/SVE/sve.vue";
+import Diagnostic from "../views/SVE/diagnostic.vue";
+import sveManagement from "../views/SVE/sveManagement.vue";
+/* Legal App */
+import DashboardLegal from "../views/Legal/Dashboard";
+import ProcessLegal from "../views/Legal/Process/view";
+import CreateProcessLegal from "../views/Legal/Process/create";
+import EditProcessLegal from "../views/Legal/Process/edit";
+import EvaluateProcessLegal from "../views/Legal/Process/evaluate";
+import HistoryProcessLegal from "../views/Legal/Process/history";
+import IndicatorsLegal from "../views/Legal/Indicators";
+import HelpLegal from "../views/Legal/Process/help";
 
 // Modules
-    // Health Tracker
-import healthTrackerSVEDiagnosticsRegister from '../router/modules/health-tracker/v2/sve/diagnostics-register/diagnostics-register-routes'
-    // Auth - SSO
-import { sso } from '@/router/modules/auth/sso'
-    // ## routas de la version 2 de gestor de tiquetes
-import { permisosSindicalesRequestV2Routes } from '@/router/modules/permisos-sindicales/requests/v2/requests'
+// Health Tracker
+import healthTrackerSVEDiagnosticsRegister from "../router/modules/health-tracker/v2/sve/diagnostics-register/diagnostics-register-routes";
+// Auth - SSO
+import { sso } from "@/router/modules/auth/sso";
+// ## routas de la version 2 de gestor de tiquetes
+import { permisosSindicalesRequestV2Routes } from "@/router/modules/permisos-sindicales/requests/v2/requests";
 
 // Middlewares
-import auth from '@/middleware/auth'
+import auth from "@/middleware/auth";
 // import guest from '@/middleware/guest'
 
-
-Vue.use(VueRouter)
+Vue.use(VueRouter);
 
 const routes = [
-    // Home
-    {
-        path: '/'
-        , name: 'HomeLogin'
-        , redirect : {
-            name: 'auth.sso'
-        }
+  // Home
+  {
+    path: "/",
+    name: "HomeLogin",
+    redirect: {
+      name: "auth.sso",
     },
+  },
   /**
    * Login
    */
@@ -256,237 +249,226 @@ const routes = [
    * On boarding
    */
   {
-    path: '/on-boarding',
-    name: 'HomeOnboarding',
-    component: HomeOnboarding
-    , meta: {
-        middleware: [auth]
-          , roles: ['*']
-    }
+    path: "/on-boarding",
+    name: "HomeOnboarding",
+    component: HomeOnboarding,
+    meta: {
+      middleware: [auth],
+      roles: ["*"],
+    },
   },
   {
-    path: '/select-module',
-    name: 'SelectModule',
-    component: SelectModule
-    , meta: {
-        middleware: [auth]
-        , roles: ['business-partner']
-    }
+    path: "/select-module",
+    name: "SelectModule",
+    component: SelectModule,
+    meta: {
+      middleware: [auth],
+      roles: ["business-partner"],
+    },
   },
   /**
-  * Requests
-  */
+   * Requests
+   */
   {
-    path: '/homerequest',
-    name: 'HomeRequest',
-    component: HomeRequest
-    , meta: {
-        middleware: [auth]
-        , roles: ['solicitante-sindical']
-    }
+    path: "/homerequest",
+    name: "HomeRequest",
+    component: HomeRequest,
+    meta: {
+      middleware: [auth],
+      roles: ["solicitante-sindical"],
+    },
   },
   {
-    path: '/consulrequest/:id',
-    name: 'ConsulRequest',
-    component: ConsulRequest
-    , meta: {
-        middleware: [auth]
-          , roles: [
-              'solicitante-sindical'
-              , 'business-partner'
-          ]
-    }
+    path: "/consulrequest/:id",
+    name: "ConsulRequest",
+    component: ConsulRequest,
+    meta: {
+      middleware: [auth],
+      roles: ["solicitante-sindical", "business-partner"],
+    },
   },
   /**
    * Demands
    */
   {
-    path: '/solicitudes/:type?',
-    name: 'AllDemands',
-    component: AllDemands
-    , meta: {
-        middleware: [auth]
-        , roles: [
-            'solicitante-sindical'
-            , 'relaciones-laborales'
-            , 'business-partner'
-            , 'aprobador'
-            , 'gestor-impuestos'
-        ]
-    }
+    path: "/solicitudes/:type?",
+    name: "AllDemands",
+    component: AllDemands,
+    meta: {
+      middleware: [auth],
+      roles: [
+        "solicitante-sindical",
+        "relaciones-laborales",
+        "business-partner",
+        "aprobador",
+        "gestor-impuestos",
+      ],
+    },
   },
   /**
    * Dashboard
    */
   {
-    path: '/dashboard',
-    name: 'Dashboard',
-    component: Dashboard
-    , meta: {
-      middleware: [auth]
-      , roles: [
-          'relaciones-laborales'
-          , 'business-partner'
-      ]
-    }
+    path: "/dashboard",
+    name: "Dashboard",
+    component: Dashboard,
+    meta: {
+      middleware: [auth],
+      roles: ["relaciones-laborales", "business-partner"],
+    },
   },
   {
-    path: '/dashboardPermisos',
-    name: 'dashboardPermisos',
-    component: DashboardPermisos
+    path: "/dashboardPermisos",
+    name: "dashboardPermisos",
+    component: DashboardPermisos,
   },
   {
-    path: '/dashboardDerechos',
-    name: 'DashboardDerechos',
-    component: DashboardDerechos
+    path: "/dashboardDerechos",
+    name: "DashboardDerechos",
+    component: DashboardDerechos,
   },
 
   /**
    * Letter
    */
   {
-    path: '/editletter',
-    name: 'EditLetter',
-    component: EditLetter
-    , meta: {
-        middleware: [auth]
-        , roles: ['solicitante-sindical']
-      }
+    path: "/editletter",
+    name: "EditLetter",
+    component: EditLetter,
+    meta: {
+      middleware: [auth],
+      roles: ["solicitante-sindical"],
+    },
   },
   {
-    path: '/templateletter',
-    name: 'TemplateLetter',
-    component: TemplateLetter
+    path: "/templateletter",
+    name: "TemplateLetter",
+    component: TemplateLetter,
   },
 
   /**
    * Approval
    */
   {
-    path: '/approverTks/:id',
-    name: 'Approval',
-    component: Approval
+    path: "/approverTks/:id",
+    name: "Approval",
+    component: Approval,
   },
   {
-    path: '/approverSol/:id',
-    name: 'Approver',
-    component: Approver
-    , meta: {
-        middleware: [auth]
-        , roles: [
-            'aprobador'
-            , 'business-partner'
-       ]
-    }
+    path: "/approverSol/:id",
+    name: "Approver",
+    component: Approver,
+    meta: {
+      middleware: [auth],
+      roles: ["aprobador", "business-partner"],
+    },
   },
 
   /**
    * Free User
    */
   {
-    path: '/freeuser/:cc',
-    name: 'FreeUser',
-    component: FreeUser
+    path: "/freeuser/:cc",
+    name: "FreeUser",
+    component: FreeUser,
   },
   {
-    path: '/inforequest/:id/:cc/:idUser',
-    name: 'InfoRequest',
-    component: InfoRequest
+    path: "/inforequest/:id/:cc/:idUser",
+    name: "InfoRequest",
+    component: InfoRequest,
   },
   {
-    path: '/absenteeism/:id/:cc',
-    name: 'absenteeism',
-    component: Absenteeism
+    path: "/absenteeism/:id/:cc",
+    name: "absenteeism",
+    component: Absenteeism,
   },
 
   /**
-  * Help
-  */
+   * Help
+   */
   {
-    path: '/help',
-    name: 'help',
-    component: Help
-    , meta: {
-        middleware: [auth]
-        , roles: ['*']
-    }
+    path: "/help",
+    name: "help",
+    component: Help,
+    meta: {
+      middleware: [auth],
+      roles: ["*"],
+    },
   },
 
   /**
    * Profile Admin
    */
   {
-    path: '/profile',
-    name: 'profile',
-    component: Profile
-    , meta: {
-        middleware: [auth]
-        , roles: ['*']
-    }
+    path: "/profile",
+    name: "profile",
+    component: Profile,
+    meta: {
+      middleware: [auth],
+      roles: ["*"],
+    },
   },
 
   /**
    * Settle
    */
   {
-    path: '/settle',
-    name: 'settle',
-    component: Settle
-    , meta: {
-      middleware: [auth]
-      , roles: [
-          'radicacion'
-      ]
-    }
+    path: "/settle",
+    name: "settle",
+    component: Settle,
+    meta: {
+      middleware: [auth],
+      roles: ["radicacion"],
+    },
   },
 
   /**
    * Right Petition
    */
   {
-    path: '/rightpetition/:id',
-    name: 'rightpetition',
-    component: RightPetition
+    path: "/rightpetition/:id",
+    name: "rightpetition",
+    component: RightPetition,
   },
   {
-    path: '/reception',
-    name: 'reception',
-    component: Reception
+    path: "/reception",
+    name: "reception",
+    component: Reception,
   },
   {
-    path: '/requestInfo',
-    name: 'requestInfo',
-    component: RequestInfo
+    path: "/requestInfo",
+    name: "requestInfo",
+    component: RequestInfo,
   },
   {
-    path: '/response',
-    name: 'response',
-    component: Response
+    path: "/response",
+    name: "response",
+    component: Response,
   },
   {
-    path: '/close',
-    name: 'close',
-    component: Close
+    path: "/close",
+    name: "close",
+    component: Close,
   },
   {
-    path: '/listrp',
-    name: 'listrp',
-    component: listRP
+    path: "/listrp",
+    name: "listrp",
+    component: listRP,
   },
 
   /**
    * Forum
    */
   {
-    path: '/forum/:id/:id_forum/:email',
-    name: 'forum',
-    component: Forum
+    path: "/forum/:id/:id_forum/:email",
+    name: "forum",
+    component: Forum,
   },
 
   {
-    path: '/informer/:email',
-    name: 'informer',
-    component: Informer
+    path: "/informer/:email",
+    name: "informer",
+    component: Informer,
   },
 
   /**
@@ -499,29 +481,29 @@ const routes = [
    *
    */
   {
-    path: '/homeProcesses',
-    name: 'homeProcesses',
-    component: HomeProcesses
+    path: "/homeProcesses",
+    name: "homeProcesses",
+    component: HomeProcesses,
   },
   {
-    path: '/process/:report/:id',
-    name: 'process',
-    component: Process
+    path: "/process/:report/:id",
+    name: "process",
+    component: Process,
   },
   {
-    path: '/processDetail/:id',
-    name: 'processDetail',
-    component: ProcessDetail
+    path: "/processDetail/:id",
+    name: "processDetail",
+    component: ProcessDetail,
   },
   {
-    path: '/processDashboard',
-    name: 'ProcessDashboard',
-    component: ProcessDashboard
+    path: "/processDashboard",
+    name: "ProcessDashboard",
+    component: ProcessDashboard,
   },
   {
-    path: '/allProcess',
-    name: 'allProcess',
-    component: AllProcess
+    path: "/allProcess",
+    name: "allProcess",
+    component: AllProcess,
   },
   /**
    *
@@ -532,7 +514,7 @@ const routes = [
    *
    *
    */
-/*  {
+  /*  {
     path: '/homeProcesses',
     name: 'homeProcesses',
     component: HomeProcesses
@@ -557,327 +539,317 @@ const routes = [
    * Test
    */
   {
-    path: '/test',
-    name: 'Test',
-    component: Test
+    path: "/test",
+    name: "Test",
+    component: Test,
   },
-   /**
-  * ShiftReport
-  */
-    {
-      path: '/tipshiftReport',
-      name: 'tipshiftReport',
-      component: tipshiftReport
-    },
+  /**
+   * ShiftReport
+   */
+  {
+    path: "/tipshiftReport",
+    name: "tipshiftReport",
+    component: tipshiftReport,
+  },
 
-    {
-      path: '/tipshiftReport/:id/:fecha/:pdv',
-      name: 'tipshiftReportWithParameters',
-      component: tipshiftReport
-    },
+  {
+    path: "/tipshiftReport/:id/:fecha/:pdv",
+    name: "tipshiftReportWithParameters",
+    component: tipshiftReport,
+  },
   /**
-  * ShiftReport
-  */
-     {
-      path: '/tipsreporthistory',
-      name: 'tipsreporthistory',
-      component: tipsreporthistory
-    },
+   * ShiftReport
+   */
+  {
+    path: "/tipsreporthistory",
+    name: "tipsreporthistory",
+    component: tipsreporthistory,
+  },
   /**
-  * ShiftReport - Item
-  */
-   {
-    path: '/tipsreporthistory/:id/:fecha/:pdv',
-    name: 'tipsreporthistory_item',
-    component: tipsreporthistorydetail
+   * ShiftReport - Item
+   */
+  {
+    path: "/tipsreporthistory/:id/:fecha/:pdv",
+    name: "tipsreporthistory_item",
+    component: tipsreporthistorydetail,
   },
   /** TipsEmployee
-  */
-     {
-      path: '/tipsemployee',
-      name: 'tipsemployee',
-      component: tipsemployee
-    },
+   */
+  {
+    path: "/tipsemployee",
+    name: "tipsemployee",
+    component: tipsemployee,
+  },
   /**
   /**
   * Platform Setting
   */
-   {
-    path: '/allsettings',
-    name: 'allsettings',
-    component: Allsettings
+  {
+    path: "/allsettings",
+    name: "allsettings",
+    component: Allsettings,
   },
 
   {
-    path: '/pointsale',
-    name: 'pointsale',
-    component: tipspointsale
+    path: "/pointsale",
+    name: "pointsale",
+    component: tipspointsale,
   },
   /**
-  * Novedades de Nomina
-  */
-   {
-    path: '/novelties',
-    name: 'novelties',
-    component: Novelties
+   * Novedades de Nomina
+   */
+  {
+    path: "/novelties",
+    name: "novelties",
+    component: Novelties,
   },
   {
-    path: '/reporttips',
-    name: 'reporttips',
-    component: reporttips
+    path: "/reporttips",
+    name: "reporttips",
+    component: reporttips,
   },
   {
-    path: '/reporttipsdaily/:id/:linedeal',
-    name: 'reporttipsdaily',
-    component: reporttipsdaily
+    path: "/reporttipsdaily/:id/:linedeal",
+    name: "reporttipsdaily",
+    component: reporttipsdaily,
   },
   {
-    path: '/reporttipslinedeal/:id/:zona?',
-    name: 'reporttipslinedeal',
-    component: reporttipslinedeal
+    path: "/reporttipslinedeal/:id/:zona?",
+    name: "reporttipslinedeal",
+    component: reporttipslinedeal,
   },
   {
-    path: '/reporttipsbodegasbbcdetail',
-    name: 'reporttipsbodegasbbcdetail',
-    component: reporttipsbodegasbbcdetail
+    path: "/reporttipsbodegasbbcdetail",
+    name: "reporttipsbodegasbbcdetail",
+    component: reporttipsbodegasbbcdetail,
   },
   {
-    path: '/reporttipsfriteartoisdetail',
-    name: 'reporttipsfriteartoisdetail',
-    component: reporttipsfriteartoisdetail
+    path: "/reporttipsfriteartoisdetail",
+    name: "reporttipsfriteartoisdetail",
+    component: reporttipsfriteartoisdetail,
   },
   {
-    path: '/reporttipsvistacoronadetail',
-    name: 'reporttipsvistacoronadetail',
-    component: reporttipsvistacoronadetail
+    path: "/reporttipsvistacoronadetail",
+    name: "reporttipsvistacoronadetail",
+    component: reporttipsvistacoronadetail,
   },
 
   {
-    path: '/tipspayrollnews',
-    name: 'tipspayrollnews',
-    component: tipspayrollnews
+    path: "/tipspayrollnews",
+    name: "tipspayrollnews",
+    component: tipspayrollnews,
   },
 
   {
-    path: '/tipsfileUpload',
-    name: 'tipsfileUpload',
-    component: tipsfileUpload
+    path: "/tipsfileUpload",
+    name: "tipsfileUpload",
+    component: tipsfileUpload,
   },
 
   {
-    path: '/generalsiesareport',
-    name: 'generalsiesareport',
-    component: generalSiesaReport
+    path: "/generalsiesareport",
+    name: "generalsiesareport",
+    component: generalSiesaReport,
   },
 
   {
-    path: '/habilitar-reportes-de-turno',
-    name: 'enableShiftReports',
-    component: enableShiftReports
+    path: "/habilitar-reportes-de-turno",
+    name: "enableShiftReports",
+    component: enableShiftReports,
   },
-
-
-
-
-
 
   /**
-  * +++++++++++++++++++++ HEALTH TRACKER -- VP2 ---- +++++++++++++++++++++++++++
-  */
-
-   {
-    path: '/uploadFiles',
-    name: 'uploadFiles',
-    component: uploadFiles
-  },
+   * +++++++++++++++++++++ HEALTH TRACKER -- VP2 ---- +++++++++++++++++++++++++++
+   */
 
   {
-    path: '/employee',
-    name: 'employee',
-    component: employee
+    path: "/uploadFiles",
+    name: "uploadFiles",
+    component: uploadFiles,
+  },
+
+  {
+    path: "/employee",
+    name: "employee",
+    component: employee,
   },
   {
-    path: '/detailAbsenteeism/:id',
-    name: 'detailAbsenteeism',
-    component: detailAbsenteeism
+    path: "/detailAbsenteeism/:id",
+    name: "detailAbsenteeism",
+    component: detailAbsenteeism,
   },
   {
-    path: '/editAbsenteeism/:id/:eid',
-    name: 'editAbsenteeism',
-    component: editAbsenteeism
+    path: "/editAbsenteeism/:id/:eid",
+    name: "editAbsenteeism",
+    component: editAbsenteeism,
   },
   {
-    path: '/infoManagment',
-    name: 'infoManagment',
-    component: infoManagment
+    path: "/infoManagment",
+    name: "infoManagment",
+    component: infoManagment,
   },
   {
-    path: '/resumeAbs',
-    name: 'resumeAbs',
-    component: resumeAbs
+    path: "/resumeAbs",
+    name: "resumeAbs",
+    component: resumeAbs,
   },
   {
-    path: '/uploadPhotos',
-    name: 'uploadPhotos',
-    component: uploadPhotos
+    path: "/uploadPhotos",
+    name: "uploadPhotos",
+    component: uploadPhotos,
   },
   {
-    path: '/uploadPhones',
-    name: 'uploadPhones',
-    component: uploadPhones
+    path: "/uploadPhones",
+    name: "uploadPhones",
+    component: uploadPhones,
   },
   {
-    path: '/newPage',// newpage carlos
-    name: 'newPage',
-    component: newPage
+    path: "/newPage", // newpage carlos
+    name: "newPage",
+    component: newPage,
   },
-    {
-    path: '/absenteeism-index',
-    name: 'absenteeismIndex',
-    component: absenteeismIndex
-    ,meta: {
-         middleware: [auth]
-        ,roles: [
-            'oh-specialist'
-                , 'oh-analyst'
-            ]
-    }
+  {
+    path: "/absenteeism-index",
+    name: "absenteeismIndex",
+    component: absenteeismIndex,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
   },
   /**
-  * +++++++++++++++++++++ HEALTH TRACKER -- SVE ---- +++++++++++++++++++++++++++
-  */
+   * +++++++++++++++++++++ HEALTH TRACKER -- SVE ---- +++++++++++++++++++++++++++
+   */
 
-   {
-    path: '/sve',
-    name: 'sve',
-    component: sve
-    , meta: {
-        middleware: [auth]
-        ,roles: [
-            'oh-specialist'
-            , 'oh-analyst'
-         ]
-    }
+  {
+    path: "/sve",
+    name: "sve",
+    component: sve,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
   },
-   {
-    path: '/sve/:ges',
-    name: 'sveges',
-    component: sve
-   , meta: {
-       middleware: [auth]
-       ,roles: [
-           'oh-specialist'
-           , 'oh-analyst'
-       ]
-   }
-  }
-  , {
-    path: '/sveManagement',
-    name: 'sveManagement',
+  {
+    path: "/sve/:ges",
+    name: "sveges",
+    component: sve,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/sveManagement",
+    name: "sveManagement",
     component: sveManagement,
-},
+  },
 
   /**
-  * +++++++++++++++++++++ HEALTH TRACKER -- DIAGNOSTICS ---- +++++++++++++++++++++++++++
-  */
+   * +++++++++++++++++++++ HEALTH TRACKER -- DIAGNOSTICS ---- +++++++++++++++++++++++++++
+   */
   {
-    path: '/diagnostic/:id',
-    name: 'Diagnostic',
-    component: Diagnostic
+    path: "/diagnostic/:id",
+    name: "Diagnostic",
+    component: Diagnostic,
   },
   /********************* LEGAL APP ****************************************/
   {
-    path: '/legal',
-    name: 'Legal App',
-    component: DashboardLegal
+    path: "/legal",
+    name: "Legal App",
+    component: DashboardLegal,
   },
   {
-    path: '/legal/process',
-    name: 'Legal_process',
-    component: ProcessLegal
+    path: "/legal/process",
+    name: "Legal_process",
+    component: ProcessLegal,
   },
   {
-    path: '/legal/process/create',
-    name: 'Legal_process_create',
-    component: CreateProcessLegal
+    path: "/legal/process/create",
+    name: "Legal_process_create",
+    component: CreateProcessLegal,
   },
   {
-    path: '/legal/process/:id',
-    name: 'Legal_process_edit',
-    component: EditProcessLegal
+    path: "/legal/process/:id",
+    name: "Legal_process_edit",
+    component: EditProcessLegal,
   },
   {
-    path: '/legal/process/evaluate/:id',
-    name: 'Legal_process_evaluate',
-    component: EvaluateProcessLegal
+    path: "/legal/process/evaluate/:id",
+    name: "Legal_process_evaluate",
+    component: EvaluateProcessLegal,
   },
   {
-    path: '/legal/process/history/:id',
-    name: 'Legal_process_history',
-    component: HistoryProcessLegal
+    path: "/legal/process/history/:id",
+    name: "Legal_process_history",
+    component: HistoryProcessLegal,
   },
   {
-    path: '/legal/indicators',
-    name: 'Legal_indicators',
-    component: IndicatorsLegal
+    path: "/legal/indicators",
+    name: "Legal_indicators",
+    component: IndicatorsLegal,
   },
   {
-    path: '/legal/help',
-    name: 'Legal_help',
-    component: HelpLegal
-  }
-  , {
-      path: '/error-:code'
-        , name: 'errorPage'
-        , component: () => import('@/views/modules/common/errors/index.vue')
-        ,meta: {
-            middleware: [auth]
-            , roles: ['*']
-        }
-  }
-  , {
-      path: '*'
-      , redirect : {
-          name: 'errorPage'
-          , params: { code: 404 }
-      }
-  }
+    path: "/legal/help",
+    name: "Legal_help",
+    component: HelpLegal,
+  },
+  {
+    path: "/terminos-y-condiciones",
+    name: "terminsandcondition",
+    component: () => import("@/views/terminsandcondition/TerminsAndCondition"),
+  },
+  {
+    path: "/error-:code",
+    name: "errorPage",
+    component: () => import("@/views/modules/common/errors/index.vue"),
+    meta: {
+      middleware: [auth],
+      roles: ["*"],
+    },
+  },
+  {
+    path: "*",
+    redirect: {
+      name: "errorPage",
+      params: { code: 404 },
+    },
+  },
+];
 
-
-]
-
-const allRoutes = routes.concat(healthTrackerSVEDiagnosticsRegister, sso, permisosSindicalesRequestV2Routes)
+const allRoutes = routes.concat(
+  healthTrackerSVEDiagnosticsRegister,
+  sso,
+  permisosSindicalesRequestV2Routes
+);
 
 const router = new VueRouter({
-  mode: 'history',
+  mode: "history",
   base: process.env.BASE_URL,
-  routes: allRoutes
-})
+  routes: allRoutes,
+});
 router.beforeEach((to, from, next) => {
-    if (
-        to.meta.middleware
-    ) {
-        const middleware = Array.isArray(to.meta.middleware) ? to.meta.middleware : [to.meta.middleware]
-        const context = { from, next ,router ,to }
-        const nextMiddleware = nextFactory(context, middleware, 1)
-        return middleware[0]({ ...context, next: nextMiddleware })
-    }
-    return next()
-})
+  if (to.meta.middleware) {
+    const middleware = Array.isArray(to.meta.middleware)
+      ? to.meta.middleware
+      : [to.meta.middleware];
+    const context = { from, next, router, to };
+    const nextMiddleware = nextFactory(context, middleware, 1);
+    return middleware[0]({ ...context, next: nextMiddleware });
+  }
+  return next();
+});
 
 function nextFactory(context, middleware, index) {
-    const subsequentMiddleware = middleware[index]
-    if (
-        !subsequentMiddleware
-    ) {
-        return context.next
-    }
-    return (...parameters) => {
-        context.next(...parameters)
-        const nextMiddleware = nextFactory(context, middleware, index + 1)
-        subsequentMiddleware({ ...context, next: nextMiddleware })
-    }
+  const subsequentMiddleware = middleware[index];
+  if (!subsequentMiddleware) {
+    return context.next;
+  }
+  return (...parameters) => {
+    context.next(...parameters);
+    const nextMiddleware = nextFactory(context, middleware, index + 1);
+    subsequentMiddleware({ ...context, next: nextMiddleware });
+  };
 }
 
-
-export default router
+export default router;

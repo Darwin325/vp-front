@@ -18,12 +18,7 @@ const sso = [
     meta: {
       middleware: [guest],
     },
-  },
-  {
-    path: "/auth/terminos-y-condiciones",
-    name: "auth.sso.terminsandcondition",
-    component: () => import('@/views/terminsandcondition/TerminsAndCondition')
-  },
+  }
 ];
 
 export { sso };

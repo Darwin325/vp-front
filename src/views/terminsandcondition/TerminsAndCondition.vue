@@ -76,7 +76,7 @@
           Responsables del Tratamiento.
         </p>
         <div class="mb-4 content-checkbox">
-          <b-form-checkbox class="custom-checkbox-termins" size="lg"><p>AUTORIZO EL TRATAMIENTO DE DATOS PERSONALES</p></b-form-checkbox>
+          <b-form-checkbox v-model="formData.data_treatment" class="custom-checkbox-termins" size="lg"><p>AUTORIZO EL TRATAMIENTO DE DATOS PERSONALES</p></b-form-checkbox>
         </div>
         <p>
           Al marcar esta segunda casilla de autorización, confirmo que doy
@@ -94,17 +94,72 @@
           las preguntas o campos en los formularios que versen sobre estos datos
           sensibles.
         </p>
-        <div class="mb-4 content-checkbox">
-          <b-form-checkbox class="custom-checkbox-termins" size="lg"><p>AUTORIZO EL TRATAMIENTO DE DATOS SENSIBLES</p></b-form-checkbox>
+        <div class="mb-5 content-checkbox">
+          <b-form-checkbox v-model="formData.privacy_policy" class="custom-checkbox-termins" size="lg"><p>AUTORIZO EL TRATAMIENTO DE DATOS SENSIBLES</p></b-form-checkbox>
         </div>
+        <button class="btn-accept" :disabled="!isDisabled || isLoading" @click.prevent="submit">
+          <b-spinner v-if="isLoading" />
+          <span v-else>Enviar</span>
+        </button>
+        <b-alert
+          :show="isError"
+          variant="danger"
+          class="mt-4 pb-0"
+        >
+          <p>Error en el servidor. Intente nuevamente</p>
+        </b-alert>
       </section>
     </div>
   </div>
 </template>
 
 <script>
+import { mapState } from "vuex";
+import ApiPermisos from "@/services/apiPermisos";
+import { clear, get } from '@/common/helps/local-storage';
+
 export default {
   name: "terminsandcondition",
+  data() {
+    return {
+      formData: {
+        privacy_policy: false,
+        data_treatment: false
+      },
+      isLoading: false,
+      isError: false
+    }
+  },
+  computed: {
+    ...mapState("modCore", ["user"]),
+    isDisabled() {
+      return this.formData.privacy_policy && this.formData.data_treatment
+    }
+  },
+  methods: {
+    async submit() {
+      const me = this;
+      me.isError = false;
+      me.isLoading = true;
+
+      try {
+        const response = await ApiPermisos.updatedTerminsAndConditons(me.user.id, me.formData);
+        if (!response.error) {
+          clear();
+          me.$router.push({ path: "/auth" });
+        }
+      } catch {
+        me.isError = true;
+      } finally {
+        me.isLoading = false;
+      }
+    }
+  },
+  mounted() {
+    const me = this;
+    if (!get('user')) me.$router.push({ path: "/auth" });
+    if (me.user.privacy_policy) me.$router.push({ path: "/" });
+  }
 };
 </script>
 
@@ -176,5 +231,14 @@ export default {
   width: 2rem !important;
   height: 2rem !important;
   background-size: 50% 50% !important;
+}
+.btn-accept {
+  background-color: #5D5FEF;
+  color: #ffffff;
+  font-size: 18px;
+  border-radius: 20px;
+  width: 100px;
+  height: 40px;
+  border: none;
 }
 </style>
