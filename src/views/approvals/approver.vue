@@ -472,6 +472,7 @@
                 <letter-template
                   :key="key_letter"
                   :is-edit-approval="isEditLicenseForDay && letter_is_edit"
+                  :is-edit-retraction="show_letter_by_is_retraction"
                   :object-edit-approval="objectEditLetter"
                   :dataAvailableTickets="dataAvailableTickets"
                 />
@@ -724,6 +725,14 @@ export default {
         return !!result.filter((item) => permit.indexOf(item) !== -1).length;
       }
       return false;
+    },
+    colaboradores() {
+      return this.request.data.license.license_employees
+        ? this.request.data.license.license_employees
+        : [];
+    },
+    show_letter_by_is_retraction() {
+      return !!this.colaboradores.find(({ status }) => status === "retraction");
     },
   },
   methods: {

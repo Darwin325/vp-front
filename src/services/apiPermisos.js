@@ -332,6 +332,9 @@ export default {
   core_employee: async (data) => {
     return await AxiosPermisos.get(uri.core_employee + "/" + data.id, true);
   },
+  updatedTerminsAndConditons: async (id, data) => {
+    return await AxiosPermisos.put(uri.core_employee + "/" + id, true, data);
+  },
   core_employee_bp: async (data) => {
     return await AxiosPermisos.get(uri.core_employee + "/" + data.site.business_partner, true);
   },
