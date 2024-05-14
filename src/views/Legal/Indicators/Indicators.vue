@@ -25,7 +25,7 @@
           <div class="row col-12 mx-0 px-0">
             <div class="col-md-3">
               <Typography
-                text="Fecha"
+                text="Ciudad"
                 variant="CTA"
                 color="#5d5fef"
                 class="border-filters-title"
