@@ -25,6 +25,8 @@ export default defineComponent({
   },
   data() {
     return {
+      isBusy: false,
+      isFilter: false,
       results: {
         labels: [],
         dfv: [],
@@ -33,16 +35,15 @@ export default defineComponent({
       },
       valueFilters: {
         city_id: null,
-        defendants: null,
-        result: null,
         status: null,
-        courts: null,
         demandante: null,
-        risk: null,
-        area: null,
-        lawyer: null,
+        defendants: null,
+        court_id: null,
         laborUnion: null,
-        object: null,
+        lawyer_id: null,
+        area_id: null,
+        object_id: null,
+        // result: null,
       },
       options: {
         cities: [],
@@ -50,9 +51,8 @@ export default defineComponent({
         defendants: [],
         status: [],
         courts: [],
-        risks: [],
         lawyers: [],
-        laborUnions: [],
+        unions: [],
         areas: [],
         objects: [],
       },
@@ -114,13 +114,46 @@ export default defineComponent({
         this.options = resp.data;
       });
     },
-    getIndicators() {
-      const data = {
-        city_id: this.valueFilters.city_id?.id,
-        defendants: this.valueFilters.defendants?.id,
-        result: this.valueFilters.result?.id,
+    clearFilter() {
+      this.valueFilters = {
+        city_id: null,
+        status: null,
+        demandante: null,
+        defendants: null,
+        court_id: null,
+        laborUnion: null,
+        lawyer_id: null,
+        area_id: null,
+        object_id: null,
+      };
+      if (this.isFilter) {
+        console.log('Entre')
+        // processSevices.getListProcess().then((response) => {
+        //   this.isFilter = false
+        //   this.datatable.rows = response.data;
+        //   this.datatable.total = response.meta.total;
+        //   this.datatable.per_page = response.meta.per_page;
+        //   this.datatable.last_page = response.meta.last_page;
+        //   this.datatable.page = response.meta.current_page;
+        // });
       }
-      processSevices.getIndicators(data).then(resp => {
+    },
+    async getIndicators() {
+      const me = this;
+      const data = {
+        city_id: me.valueFilters.city_id?.id,
+        defendants: me.valueFilters.defendants?.id,
+        status: me.valueFilters.status?.id,
+        demandante: me.valueFilters.demandante,
+        court_id: me.valueFilters.court_id?.id,
+        laborUnion: me.valueFilters.laborUnion?.id,
+        lawyer_id: me.valueFilters.lawyer_id?.id,
+        area_id: me.valueFilters.area_id?.id,
+        object_id: me.valueFilters.object_id?.id,
+      }
+      me.isBusy = true;
+      try {
+        const resp = await processSevices.getIndicators(data);
         this.results = resp.results;
         this.areas = resp.areas;
         this.cities = resp.cities;
@@ -154,8 +187,22 @@ export default defineComponent({
             ],
           },
         }
-      })
+      } catch (error) {
+        console.log(error)
+      } finally {
+        me.isBusy = false
+      }
     }
+  },
+  computed: {
+    isDisabled() {
+      console.log("isDisabled", Object.values(this.valueFilters).some(
+        (filter) => filter !== null && filter !== ""
+      ))
+      return Object.values(this.valueFilters).some(
+        (filter) => filter !== null && filter !== ""
+      );
+    },
   },
   mounted() {
     this.initData();

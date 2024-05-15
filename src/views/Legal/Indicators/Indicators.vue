@@ -10,14 +10,18 @@
         <div class="my-5 col-12 p-0">
           <div :class="['d-flex align-content-center justify-content-between']">
             <div class="d-flex">
-              <Button variant="danger" small pill label="Limpiar filtros" />
+              <Button variant="danger" v-show="isDisabled" small pill label="Limpiar filtros" @click.prevent="clearFilter" :disabled="isBusy" />
               <Button
                 variant="primary"
                 small
                 pill
-                label="Aplicar filtros"
                 class="ml-2"
-              />
+                @click.prevent="getIndicators"
+                :disabled="isBusy"
+                v-show="isDisabled"
+              >
+                <span class="mr-2">Aplicar filtros</span><b-spinner v-if="isBusy" />
+              </Button>
             </div>
           </div>
         </div>
@@ -87,13 +91,13 @@
                       label="Juzgado"
                       name="courts"
                       :options="options.courts"
-                      :value="valueFilters.courts"
-                      v-model="valueFilters.courts"
+                      :value="valueFilters.court_id"
+                      v-model="valueFilters.court_id"
                     />
                     <Select
                       label="Sindicato"
                       name="laborUnion"
-                      :options="options.laborUnions"
+                      :options="options.unions"
                       :value="valueFilters.laborUnion"
                       v-model="valueFilters.laborUnion"
                     />
@@ -103,23 +107,23 @@
                       label="Abogado"
                       name="lawyer"
                       :options="options.lawyers"
-                      :value="valueFilters.lawyer"
-                      v-model="valueFilters.lawyer"
+                      :value="valueFilters.lawyer_id"
+                      v-model="valueFilters.lawyer_id"
                     />
 
                     <Select
                       label="Area"
                       name="area"
                       :options="options.areas"
-                      :value="valueFilters.area"
-                      v-model="valueFilters.area"
+                      :value="valueFilters.area_id"
+                      v-model="valueFilters.area_id"
                     />
                     <Select
                       label="Objeto"
                       name="object"
                       :options="options.objects"
-                      :value="valueFilters.object"
-                      v-model="valueFilters.object"
+                      :value="valueFilters.object_id"
+                      v-model="valueFilters.object_id"
                     />
                   </div>
                 </div>
@@ -166,15 +170,15 @@
             />
             <div class="d-flex">
               <BarChart
-                :chart-data="chartData.barchart"
-                :options="chartOptions.barchart"
+                :chart-data="chartData?.barchart"
+                :options="chartOptions?.barchart"
                 cssClasses="chartLegal col-9"
               />
               <div class="col-3 border-left overflow-auto h-400px">
                 <Typography
                   v-for="(v, index) in results.labels"
                   :key="index"
-                  :text="chartData.barchart.labels[index] + ' - ' + v"
+                  :text="chartData?.barchart.labels[index] + ' - ' + v"
                   variant="label"
                   color="#455A64"
                   class="overflow-ellipsis truncate"

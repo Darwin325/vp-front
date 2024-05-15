@@ -138,7 +138,7 @@
                       <Select
                         label="Riesgo"
                         name="risk"
-                        :options="options.risks"
+                        :options="options.risk_level"
                         :value="valuesFilter.risk"
                         v-model="valuesFilter.risk"
                       />
@@ -198,7 +198,7 @@
                           <Select
                             label="Sindicato"
                             name="laborUnion"
-                            :options="options.laborUnions"
+                            :options="options.unions"
                             :value="valuesFilter.laborUnion"
                             v-model="valuesFilter.laborUnion"
                           />
