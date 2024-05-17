@@ -8,10 +8,8 @@ import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import Typography from "@/components/general/Typography";
 import BarChart from "@/components/charts/BarChart.js";
-import PieChart from "@/components/charts/PieChart.js";
 import useInputs from "@/components/general/Inputs";
 import Button from "@/components/general/Button";
-
 const { Select, Input } = useInputs();
 
 export default defineComponent({
@@ -20,20 +18,18 @@ export default defineComponent({
     HeadingUser,
     Typography,
     BarChart,
-    PieChart,
     Select,
     Input,
     Button,
   },
   data() {
     return {
-      isBusy: false,
-      isFilter: false,
+      isBusy: true,
       results: {
         labels: [],
         dfv: [],
         enc: [],
-        fvb: []
+        fvb: [],
       },
       valueFilters: {
         city_id: null,
@@ -58,28 +54,20 @@ export default defineComponent({
         areas: [],
         objects: [],
       },
-      areas:[],
-      cities:[],
+      areas: [],
+      cities: [],
       status: [],
       courts: [],
       unions: [],
-      chartData: {barchart: null},
+      chartData: { barchart: {
+        labels: [],
+        datasets: [],
+      } },
       chartOptions: {
         barchart: {
           responsive: true,
           maintainAspectRatio: false,
         },
-      },
-      stadisticsColors: ["#0075FF", "#FF9900", "#8DEAFF"],
-      chartLabels: ["Reconocimiento...", "Solidaridad", "Reintegro"],
-      chartData2: {
-        labels: ['VueJs', 'EmberJs', 'ReactJs', 'AngularJs'],
-        datasets: [
-          {
-            backgroundColor: ['#41B883', '#E46651', '#00D8FF', '#DD1B16'],
-            data: [40, 20, 80, 10]
-          }
-        ]
       },
     };
   },
@@ -88,47 +76,21 @@ export default defineComponent({
       alert("Redirigiendo");
     },
     initData() {
-      processSevices.getIndicators({}).then(resp => {
-        this.results = resp.results;
-        this.areas = resp.areas;
-        this.cities = resp.cities;
-        this.courts = resp.courts;
-        this.status = resp.status;
-        this.unions = resp.unions;
-        this.chartData = {
-          barchart: {
-            labels: Object.keys(resp.results.labels).map((v) =>
-              parseInt(v) + 1 < 10 ? "0" + (parseInt(v) + 1) : parseInt(v) + 1
-            ),
-            datasets: [
-              {
-                label: "A favor",
-                data: resp.results.fvb,
-                backgroundColor: "#2EBFCA",
-                stack: "Stack 0",
-              },
-              {
-                label: "En Contra",
-                data: resp.results.dfv,
-                backgroundColor: "#DA1414",
-                stack: "Stack 0",
-              },
-              {
-                label: "En Curso",
-                data: resp.results.enc,
-                backgroundColor: "#FFB200",
-                stack: "Stack 0",
-              },
-            ],
-          },
-        }
-      })
+      const me = this;
+      me.isBusy = true;
+      processSevices.getIndicators({}).then((resp) => {
+        me.fillData(resp);
+      }).finally(() => {
+        me.isBusy = false;
+      });
       processSevices.getOptions().then((resp) => {
         this.options = resp.data;
       });
     },
     clearFilter() {
-      this.valueFilters = {
+      const me = this;
+      me.isBusy = true;
+      me.valueFilters = {
         city_id: null,
         status: null,
         demandante: null,
@@ -139,17 +101,11 @@ export default defineComponent({
         area_id: null,
         object_id: null,
       };
-      if (this.isFilter) {
-        console.log('Entre')
-        // processSevices.getListProcess().then((response) => {
-        //   this.isFilter = false
-        //   this.datatable.rows = response.data;
-        //   this.datatable.total = response.meta.total;
-        //   this.datatable.per_page = response.meta.per_page;
-        //   this.datatable.last_page = response.meta.last_page;
-        //   this.datatable.page = response.meta.current_page;
-        // });
-      }
+      processSevices.getIndicators({}).then((resp) => {
+        me.fillData(resp);
+      }).finally(() => {
+        me.isBusy = false;
+      });
     },
     async getIndicators() {
       const me = this;
@@ -159,52 +115,59 @@ export default defineComponent({
         status: me.valueFilters.status?.id,
         demandante: me.valueFilters.demandante,
         court_id: me.valueFilters.court_id?.id,
-        laborUnion: me.valueFilters.laborUnion?.id,
+        'unions[0]': me.valueFilters.laborUnion?.id,
         lawyer_id: me.valueFilters.lawyer_id?.id,
         area_id: me.valueFilters.area_id?.id,
         object_id: me.valueFilters.object_id?.id,
-      }
+      };
       me.isBusy = true;
       try {
         const resp = await processSevices.getIndicators(data);
-        this.results = resp.results;
-        this.areas = resp.areas;
-        this.cities = resp.cities;
-        this.courts = resp.courts;
-        this.status = resp.status;
-        this.unions = resp.unions;
-        this.chartData = {
-          barchart: {
-            labels: Object.keys(resp.results.labels).map((v) =>
-              parseInt(v) + 1 < 10 ? "0" + (parseInt(v) + 1) : parseInt(v) + 1
-            ),
-            datasets: [
-              {
-                label: "A favor",
-                data: resp.results.fvb,
-                backgroundColor: "#2EBFCA",
-                stack: "Stack 0",
-              },
-              {
-                label: "En Contra",
-                data: resp.results.dfv,
-                backgroundColor: "#DA1414",
-                stack: "Stack 0",
-              },
-              {
-                label: "En Curso",
-                data: resp.results.enc,
-                backgroundColor: "#FFB200",
-                stack: "Stack 0",
-              },
-            ],
-          },
-        }
+        me.fillData(resp);
       } catch (error) {
-        console.log(error)
+        console.log(error);
       } finally {
-        me.isBusy = false
+        me.isBusy = false;
       }
+    },
+    fillData(resp) {
+      const me = this;
+      me.results = resp.results;
+      me.areas = resp.areas;
+      me.cities = resp.cities;
+      me.courts = resp.courts;
+      me.status = resp.status;
+      me.unions = resp.unions;
+      me.cities.sort((a, b) => {
+        if (a.value < b.value) {
+          return 1;
+        }
+        if (a.value > b.value) {
+          return -1;
+        }
+        return 0;
+      });
+      me.chartData.barchart.labels = Object.keys(resp.results.labels).map((v) =>  parseInt(v) + 1 < 10 ? "0" + (parseInt(v) + 1) : parseInt(v) + 1)
+      me.chartData.barchart.datasets = [
+        {
+          label: "A favor",
+          data: resp.results.fvb,
+          backgroundColor: "#2EBFCA",
+          stack: "Stack 0",
+        },
+        {
+          label: "En Contra",
+          data: resp.results.dfv,
+          backgroundColor: "#DA1414",
+          stack: "Stack 0",
+        },
+        {
+          label: "En Curso",
+          data: resp.results.enc,
+          backgroundColor: "#FFB200",
+          stack: "Stack 0",
+        },
+      ]
     }
   },
   computed: {

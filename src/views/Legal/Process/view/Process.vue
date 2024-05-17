@@ -43,17 +43,21 @@
                 pill
                 label="Limpiar filtros"
                 v-show="isDisabled"
-                @click="clearFilter"
+                @click.prevent="clearFilter"
+                :disabled="isBusy"
               />
               <Button
                 variant="primary"
                 small
                 pill
-                label="Aplicar filtros"
                 class="ml-2"
                 v-show="isDisabled"
-                @click="onSubmitFilter"
-              />
+                @click.prevent="onSubmitFilter"
+                :disabled="isBusy"
+              >
+                <span class="mr-2">Aplicar filtros</span
+                ><b-spinner v-if="isBusy" />
+              </Button>
             </div>
             <div class="d-flex align-content-center">
               <Button
@@ -115,8 +119,8 @@
                         label="Ciudad"
                         name="city"
                         :options="options.cities"
-                        :value="valuesFilter.cities"
-                        v-model="valuesFilter.city"
+                        :value="valuesFilter.city_id"
+                        v-model="valuesFilter.city_id"
                       />
                     </div>
                   </div>
@@ -139,8 +143,8 @@
                         label="Riesgo"
                         name="risk"
                         :options="options.risk_level"
-                        :value="valuesFilter.risk"
-                        v-model="valuesFilter.risk"
+                        :value="valuesFilter.risk_type_id"
+                        v-model="valuesFilter.risk_type_id"
                       />
                     </div>
                   </div>
@@ -183,8 +187,8 @@
                             label="Juzgado"
                             name="courts"
                             :options="options.courts"
-                            :value="valuesFilter.courts"
-                            v-model="valuesFilter.courts"
+                            :value="valuesFilter.court_id"
+                            v-model="valuesFilter.court_id"
                           />
                         </div>
                         <div class="col-md-6 space-y-4">
@@ -192,8 +196,8 @@
                             label="Abogado"
                             name="lawyer"
                             :options="options.lawyers"
-                            :value="valuesFilter.lawyer"
-                            v-model="valuesFilter.lawyer"
+                            :value="valuesFilter.lawyer_id"
+                            v-model="valuesFilter.lawyer_id"
                           />
                           <Select
                             label="Sindicato"
@@ -206,15 +210,15 @@
                             label="Autoridad"
                             name="authority"
                             :options="options.authorities"
-                            :value="valuesFilter.authority"
-                            v-model="valuesFilter.authority"
+                            :value="valuesFilter.plaintiff_name"
+                            v-model="valuesFilter.plaintiff_name"
                           />
                           <Select
                             label="Objeto"
                             name="object"
                             :options="options.objects"
-                            :value="valuesFilter.object"
-                            v-model="valuesFilter.object"
+                            :value="valuesFilter.object_id"
+                            v-model="valuesFilter.object_id"
                           />
                         </div>
                       </div>
