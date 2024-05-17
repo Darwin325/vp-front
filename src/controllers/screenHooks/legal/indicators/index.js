@@ -8,6 +8,7 @@ import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import Typography from "@/components/general/Typography";
 import BarChart from "@/components/charts/BarChart.js";
+import PieChart from "@/components/charts/PieChart.js";
 import useInputs from "@/components/general/Inputs";
 import Button from "@/components/general/Button";
 
@@ -19,6 +20,7 @@ export default defineComponent({
     HeadingUser,
     Typography,
     BarChart,
+    PieChart,
     Select,
     Input,
     Button,
@@ -67,6 +69,17 @@ export default defineComponent({
           responsive: true,
           maintainAspectRatio: false,
         },
+      },
+      stadisticsColors: ["#0075FF", "#FF9900", "#8DEAFF"],
+      chartLabels: ["Reconocimiento...", "Solidaridad", "Reintegro"],
+      chartData2: {
+        labels: ['VueJs', 'EmberJs', 'ReactJs', 'AngularJs'],
+        datasets: [
+          {
+            backgroundColor: ['#41B883', '#E46651', '#00D8FF', '#DD1B16'],
+            data: [40, 20, 80, 10]
+          }
+        ]
       },
     };
   },
@@ -196,9 +209,6 @@ export default defineComponent({
   },
   computed: {
     isDisabled() {
-      console.log("isDisabled", Object.values(this.valueFilters).some(
-        (filter) => filter !== null && filter !== ""
-      ))
       return Object.values(this.valueFilters).some(
         (filter) => filter !== null && filter !== ""
       );

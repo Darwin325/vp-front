@@ -1,9 +1,11 @@
 
-import { Pie } from "vue-chartjs";
+import { Pie, mixins } from "vue-chartjs";
+const { reactiveProp } = mixins
 
 export default {
     extends: Pie,
-    props: ['data','labels','color'],
+    mixins: [reactiveProp],
+    props: ['chartData','labels','color'],
     mounted() {
         this.renderChart(
             {
@@ -12,7 +14,7 @@ export default {
               datasets: [
                   {
                   backgroundColor: this.color,
-                  data: this.data
+                  data: this.chartData
                   }
               ]
           },
