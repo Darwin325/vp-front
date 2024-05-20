@@ -235,6 +235,7 @@
         <!-- Table component -->
         <div>
           <div class="mt-2 mb-1">
+            <h3 class="mb-4">Registros encontrados: <strong>{{ datatable.total }}</strong></h3>
             <datatable
               :columns="datatable.columns"
               :data="datatable.rows"

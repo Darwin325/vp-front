@@ -61,7 +61,7 @@ export default defineComponent({
       pagination: {},
       datatable: {
         filter: "",
-        total: 10,
+        total: 0,
         per_page: 10,
         page: 1,
         last_page: 1,
@@ -179,6 +179,7 @@ export default defineComponent({
         this.datatable.last_page = response.meta.last_page;
         this.datatable.page = response.meta.current_page;
       });
+
       processSevices.getOptions().then((response) => {
         this.options = {
           status: response.data?.status,
