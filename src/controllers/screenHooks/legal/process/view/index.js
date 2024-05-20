@@ -36,7 +36,7 @@ export default defineComponent({
         end_date: "",
         city_id: null,
         status: null,
-        risk_type_id: null,
+        risk: null,
         file_number: null,
         demandante: null,
         defendants: null,
@@ -134,6 +134,7 @@ export default defineComponent({
         ],
         rows: [],
       },
+      plaintiffs: [],
     };
   },
   methods: {
@@ -149,7 +150,7 @@ export default defineComponent({
         end_date: "",
         city_id: null,
         status: null,
-        risk_type_id: null,
+        risk: null,
         file_number: null,
         demandante: null,
         defendants: null,
@@ -190,7 +191,9 @@ export default defineComponent({
           authorities: [],
           objects: response.data?.objects,
         };
-      })
+      });
+
+      this.loadPlainiffs();
     },
     onSubmitFilter() {
       const me = this;
@@ -200,12 +203,12 @@ export default defineComponent({
         ...(me.valuesFilter.end_date && {end_date: me.valuesFilter.end_date}),
         ...(me.valuesFilter.status && {status: me.valuesFilter.status.id}),
         ...(me.valuesFilter.city_id && {city_id: me.valuesFilter.city_id.id}),
-        ...(me.valuesFilter.risk_type_id && {risk_type_id: me.valuesFilter.risk_type_id.id}),
+        ...(me.valuesFilter.risk && {risk: me.valuesFilter.risk.id}),
         ...(me.valuesFilter.file_number && {file_number: me.valuesFilter.file_number}),
         ...(me.valuesFilter.demandante && {plaintiff: me.valuesFilter.demandante}),
         ...(me.valuesFilter.defendants && {defendants: me.valuesFilter.defendants.id}),
         ...(me.valuesFilter.court_id && {court_id: me.valuesFilter.court_id.id}),
-        ...(me.valuesFilter.lawyer_id && {lawyer_id: me.valuesFilter.lawyer.id}),
+        ...(me.valuesFilter.lawyer_id && {lawyer_id: me.valuesFilter.lawyer_id.id}),
         ...(me.valuesFilter.plaintiff_name && {plaintiff_name: me.valuesFilter.plaintiff_name.id}),
         ...(me.valuesFilter.object_id && {object_id: me.valuesFilter.object_id.id}),
         'unions[0]': me.valuesFilter.laborUnion?.id,
@@ -299,6 +302,21 @@ export default defineComponent({
         noCloseButton: true
       })
     },
+    async loadPlainiffs() {
+      const me = this;
+      try {
+        const { data } = await processSevices.getPlaintiffs();
+        console.log('getPlaintiffs', data)
+        me.plaintiffs = data?.plaintiffs.map((item) => {
+          return {
+            id: item?.plaintiff_name,
+            name: item?.plaintiff_name,
+          }
+        });
+      } catch (error) {
+        console.log(error)
+      }
+    }
   },
   mounted() {
     this.initData();

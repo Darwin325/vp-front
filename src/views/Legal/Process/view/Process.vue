@@ -143,8 +143,8 @@
                         label="Riesgo"
                         name="risk"
                         :options="options.risk_level"
-                        :value="valuesFilter.risk_type_id"
-                        v-model="valuesFilter.risk_type_id"
+                        :value="valuesFilter.risk"
+                        v-model="valuesFilter.risk"
                       />
                     </div>
                   </div>
@@ -209,7 +209,7 @@
                           <Select
                             label="Autoridad"
                             name="authority"
-                            :options="options.authorities"
+                            :options="plaintiffs"
                             :value="valuesFilter.plaintiff_name"
                             v-model="valuesFilter.plaintiff_name"
                           />
