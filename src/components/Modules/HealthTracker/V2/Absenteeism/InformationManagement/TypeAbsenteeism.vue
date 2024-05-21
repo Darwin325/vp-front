@@ -5,7 +5,7 @@
             <!-- Estadisticas -->
             <b-col cols="12" md="4" lg="6">
               <div class="chart-type">
-                <PieChart :chart-data="chartData" :chart-options="chartOptions" />
+                <PieChart :chartData="chartData" :chart-options="chartOptions" />
               </div>
             </b-col>
             <!-- end -->

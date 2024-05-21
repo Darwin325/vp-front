@@ -6,5 +6,6 @@ const path = {
     evaluation: `${base}/evaluations`,
     modifications: `${base}/modifications`,
     indicators: `${base}/indicators`,
+    plaintiffs : `${base}/plaintiffs`,
 }
 export { path }

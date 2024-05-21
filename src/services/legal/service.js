@@ -57,6 +57,9 @@ async function sendImport(data) {
   return await AxiosPermisos.post(path.list+`/import`, true, data, "v2");
 }
 
+async function getPlaintiffs() {
+  return await AxiosPermisos.get(path.plaintiffs, true, "v2");
+}
 export default {
   getProcess,
   getOptions,
@@ -72,4 +75,5 @@ export default {
   getIndicators,
   sendImport,
   getHelpProcess,
+  getPlaintiffs,
 };
