@@ -182,7 +182,7 @@
       <div v-if="totalAbsenteeism && stadistics === 'resume'" class="d-flex align-items-center mt-5">
         <PieChart
             class="col-2"
-            :data="chartData"
+            :chartData="chartData"
             :labels="chartLabels"
             :color="stadisticsColors"
         />

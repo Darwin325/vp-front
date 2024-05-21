@@ -30,25 +30,38 @@ export default defineComponent({
   data() {
     return {
       isFilter: false,
+      isBusy: false,
       valuesFilter: {
         start_date: "",
         end_date: "",
+        city_id: null,
         status: null,
+        risk: null,
         file_number: null,
-        courts: null,
         demandante: null,
         defendants: null,
+        court_id: null,
+        lawyer_id: null,
+        laborUnion: null,
+        plaintiff_name: null,
+        object_id: null,
       },
       pagina: 1,
       options: {
         status: [],
         defendants: [],
         courts: [],
+        cities: [],
+        risk_level: [],
+        lawyers: [],
+        unions: [],
+        authorities: [],
+        objects: [],
       },
       pagination: {},
       datatable: {
         filter: "",
-        total: 10,
+        total: 0,
         per_page: 10,
         page: 1,
         last_page: 1,
@@ -121,6 +134,7 @@ export default defineComponent({
         ],
         rows: [],
       },
+      plaintiffs: [],
     };
   },
   methods: {
@@ -134,11 +148,17 @@ export default defineComponent({
       this.valuesFilter = {
         start_date: "",
         end_date: "",
-        state: null,
-        nro_radicado: null,
-        juzgado: null,
+        city_id: null,
+        status: null,
+        risk: null,
+        file_number: null,
         demandante: null,
-        demandado: null,
+        defendants: null,
+        court_id: null,
+        lawyer_id: null,
+        laborUnion: null,
+        plaintiff_name: null,
+        object_id: null,
       };
       if (this.isFilter) {
         processSevices.getListProcess().then((response) => {
@@ -159,19 +179,40 @@ export default defineComponent({
         this.datatable.last_page = response.meta.last_page;
         this.datatable.page = response.meta.current_page;
       });
+
       processSevices.getOptions().then((response) => {
-        this.options = response.data;
-      })
+        this.options = {
+          status: response.data?.status,
+          defendants: response.data?.defendants,
+          courts: response.data?.courts,
+          cities: response.data?.cities,
+          risk_level: response.data?.risk_level,
+          lawyers: response.data?.lawyers,
+          unions: response.data?.unions,
+          authorities: [],
+          objects: response.data?.objects,
+        };
+      });
+
+      this.loadPlainiffs();
     },
     onSubmitFilter() {
+      const me = this;
+      me.isBusy = true;
       const searchValue = {
-        ...(this.valuesFilter.start_date && {start_date: this.valuesFilter.start_date }),
-        ...(this.valuesFilter.end_date && {end_date: this.valuesFilter.end_date}),
-        ...(this.valuesFilter.status && {status: this.valuesFilter.status.id}),
-        ...(this.valuesFilter.file_number && {file_number: this.valuesFilter.file_number}),
-        ...(this.valuesFilter.courts && {courts: this.valuesFilter.courts.id}),
-        ...(this.valuesFilter.demandante && {plaintiff: this.valuesFilter.demandante}),
-        ...(this.valuesFilter.defendants && {defendants: this.valuesFilter.defendants.id}),
+        ...(me.valuesFilter.start_date && {start_date: me.valuesFilter.start_date }),
+        ...(me.valuesFilter.end_date && {end_date: me.valuesFilter.end_date}),
+        ...(me.valuesFilter.status && {status: me.valuesFilter.status.id}),
+        ...(me.valuesFilter.city_id && {city_id: me.valuesFilter.city_id.id}),
+        ...(me.valuesFilter.risk && {risk: me.valuesFilter.risk.id}),
+        ...(me.valuesFilter.file_number && {file_number: me.valuesFilter.file_number}),
+        ...(me.valuesFilter.demandante && {plaintiff: me.valuesFilter.demandante}),
+        ...(me.valuesFilter.defendants && {defendants: me.valuesFilter.defendants.id}),
+        ...(me.valuesFilter.court_id && {court_id: me.valuesFilter.court_id.id}),
+        ...(me.valuesFilter.lawyer_id && {lawyer_id: me.valuesFilter.lawyer_id.id}),
+        ...(me.valuesFilter.plaintiff_name && {plaintiff_name: me.valuesFilter.plaintiff_name.id}),
+        ...(me.valuesFilter.object_id && {object_id: me.valuesFilter.object_id.id}),
+        'unions[0]': me.valuesFilter.laborUnion?.id,
       };
       processSevices.getListProcess(searchValue).then((response) => {
         this.isFilter = true
@@ -180,6 +221,8 @@ export default defineComponent({
         this.datatable.per_page = response.meta.per_page;
         this.datatable.last_page = response.meta.last_page;
         this.datatable.page = response.meta.current_page;
+      }).finally(() => {
+        me.isBusy = false;
       });
     },
     closeModal(id) {
@@ -219,6 +262,12 @@ export default defineComponent({
         ...(this.valuesFilter.courts && {courts: this.valuesFilter.courts.id}),
         ...(this.valuesFilter.demandante && {plaintiff: this.valuesFilter.demandante}),
         ...(this.valuesFilter.defendants && {defendants: this.valuesFilter.defendants.id}),
+        ...(this.valuesFilter.city && {city: this.valuesFilter.city.id}),
+        ...(this.valuesFilter.risk && {risk: this.valuesFilter.risk.id}),
+        ...(this.valuesFilter.authority && {authority: this.valuesFilter.authority.id}),
+        ...(this.valuesFilter.lawyer && {lawyer: this.valuesFilter.lawyer.id}),
+        ...(this.valuesFilter.laborUnion && {laborUnion: this.valuesFilter.laborUnion.id}),
+        ...(this.valuesFilter.object && {object: this.valuesFilter.object.id}),
       }
       //window.open(`${this.backendPath}/ml-labor-processes-export${map_query(data)}`, '_blank')
 
@@ -254,6 +303,21 @@ export default defineComponent({
         noCloseButton: true
       })
     },
+    async loadPlainiffs() {
+      const me = this;
+      try {
+        const { data } = await processSevices.getPlaintiffs();
+        console.log('getPlaintiffs', data)
+        me.plaintiffs = data?.plaintiffs.map((item) => {
+          return {
+            id: item?.plaintiff_name,
+            name: item?.plaintiff_name,
+          }
+        });
+      } catch (error) {
+        console.log(error)
+      }
+    }
   },
   mounted() {
     this.initData();

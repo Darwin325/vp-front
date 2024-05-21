@@ -1,27 +1,28 @@
-
-import { Pie } from "vue-chartjs";
+import { Pie, mixins } from "vue-chartjs";
+const { reactiveProp } = mixins;
 
 export default {
-    extends: Pie,
-    props: ['data','labels','color'],
-    mounted() {
-        this.renderChart(
-            {
-            hoverBorderWidth: 10,
-            labels: this.labels,
-              datasets: [
-                  {
-                  backgroundColor: this.color,
-                  data: this.data
-                  }
-              ]
-          },
+  extends: Pie,
+  mixins: [reactiveProp],
+  props: ["chartData", "labels", "color"],
+  mounted() {
+    this.renderChart(
+      {
+        hoverBorderWidth: 10,
+        labels: this.labels,
+        datasets: [
           {
-            hoverBorderWidth: 150,
-            legend: {
-                display: false
-            }
+            backgroundColor: this.color,
+            data: this.chartData,
           },
-        )
-    }
+        ],
+      },
+      {
+        hoverBorderWidth: 150,
+        legend: {
+          display: false,
+        },
+      }
+    );
+  },
 };
