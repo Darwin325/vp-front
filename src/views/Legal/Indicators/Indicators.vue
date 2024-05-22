@@ -83,10 +83,10 @@
                     <Input
                       label="Demandante"
                       name="demandante"
-                      :value="valueFilters.demandante"
+                      :value="valueFilters.plaintiff_name"
                       @input="
                         (event) =>
-                          (valueFilters.demandante = event.target.value)
+                          (valueFilters.plaintiff_name = event.target.value)
                       "
                     />
                     <Select
