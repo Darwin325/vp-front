@@ -34,7 +34,7 @@ export default defineComponent({
       valueFilters: {
         city_id: null,
         status: null,
-        demandante: null,
+        plaintiff_name: null,
         defendants: null,
         court_id: null,
         laborUnion: null,
@@ -93,7 +93,7 @@ export default defineComponent({
       me.valueFilters = {
         city_id: null,
         status: null,
-        demandante: null,
+        plaintiff_name: null,
         defendants: null,
         court_id: null,
         laborUnion: null,
@@ -113,7 +113,7 @@ export default defineComponent({
         city_id: me.valueFilters.city_id?.id,
         defendants: me.valueFilters.defendants?.id,
         status: me.valueFilters.status?.id,
-        demandante: me.valueFilters.demandante,
+        plaintiff_name: me.valueFilters.plaintiff_name,
         court_id: me.valueFilters.court_id?.id,
         'unions[0]': me.valueFilters.laborUnion?.id,
         lawyer_id: me.valueFilters.lawyer_id?.id,
