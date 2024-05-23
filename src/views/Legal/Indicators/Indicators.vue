@@ -34,7 +34,7 @@
             </div>
           </div>
         </div>
-        <div class="filters p-4 position-relative bg__white box-shadow">
+        <div class="filters p-4 position-relative box-shadow">
           <div class="row col-12 mx-0 px-0">
             <div class="col-md-3">
               <Typography
