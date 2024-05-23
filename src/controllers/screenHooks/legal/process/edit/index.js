@@ -45,6 +45,9 @@ const stepTwoProcessFormSchema = yup.object().shape({
   prescription: object.required("Campo requerido"),
   lawyer: object.required("Campo requerido"),
   court: object.required("Campo requerido"),
+  amount: number
+    .typeError("age must be a number")
+    .min(0, "Solo numeros positivos"),
 });
 
 const stepOneProcessFormSchema = yup.object().shape({
@@ -116,7 +119,8 @@ export default defineComponent({
         type: null,
         dateNotification: '',
         worker: null,
-        cc: null
+        cc: null,
+        amount: null,
       },
       options: {
         control_type: [],
@@ -214,7 +218,8 @@ export default defineComponent({
                 evidence: this.formData.controlEvidence,
                 periodicity: this.formData.periodicity?.id,
                 evaluation: this.formData.evaluation?.id
-            }
+            },
+            amount: this.formData.amount
         };
           processSevices.updateProcess(this.$route.params.id,formData).then((response) => {
             if (!response.error) this.$bvModal.show("modal-message");
@@ -282,6 +287,7 @@ export default defineComponent({
           this.formData.dateNotification = response.data.notification_date
           this.formData.worker = response.data.plaintiff_type
           this.formData.cc = response.data.plaintiff_document
+          this.formData.amount = response.data.amount
         })
       });
     },
