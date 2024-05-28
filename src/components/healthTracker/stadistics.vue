@@ -54,7 +54,7 @@
 
         <!-- Estadisticas -->
         <b-col cols="6" sm="5">
-            <PieChart :chart-data="chartData" />
+            <PieChart :chartData="chartData" />
         </b-col>
         <!-- end -->
 

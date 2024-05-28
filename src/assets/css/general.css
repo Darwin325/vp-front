@@ -2562,6 +2562,13 @@ li.page-item.pagination-prev-nav>a {
   border-top-color: #263238;
 }
 
+.toast {
+  font-size: 1.5rem !important;
+}
+
+.toast-header button {
+  font-size: 2rem !important;
+}
 
 @media (max-width: 768px) {
   .cta {

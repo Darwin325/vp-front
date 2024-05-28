@@ -47,7 +47,10 @@ const stepThreeProcessFormSchema = yup.object().shape({
 });
 
 const stepTwoProcessFormSchema = yup.object().shape({
-  radicado: string.required("Campo requerido"),
+  radicado: string
+    .required("Campo requerido")
+    .min(6, "El radicado tiene que tener al menos 7 digitos")
+    .max(22, "El radicado no puede superar los 23 digitos"),
   dateNotification: string,
   juzgado: object.required("Campo requerido"),
   causa: string.required("Campo requerido"),
@@ -62,14 +65,14 @@ const stepTwoProcessFormSchema = yup.object().shape({
 });
 
 const stepOneProcessFormSchema = yup.object().shape({
-  demandante: string.required("Campo requerido").matches(/[a-zA-Z ]{2,254}/, 'Solo se permite texto'),
+  demandante: string
+    .required("Campo requerido")
+    .matches(/[a-zA-Z ]{2,254}/, "Solo se permite texto"),
   cc: string,
   city: object.required("Campo requerido"),
   fuero: array,
   sindicato: array,
-  age: number
-    .min(0, "Solo numero positivos")
-    .integer("Solo numeros enteros"),
+  age: number.min(0, "Solo numero positivos").integer("Solo numeros enteros"),
   worker: object,
 });
 
@@ -129,7 +132,7 @@ export default defineComponent({
         fuero: null,
         prescription: null,
         causa: null,
-        provition:null,
+        provition: null,
         object: null,
         status: null,
       },
@@ -143,16 +146,17 @@ export default defineComponent({
         defendants: [],
         prescription: [],
         areas: [],
-        lawyers: [], 
+        lawyers: [],
         courts: [],
         court_places: [],
         cities: [],
         charters: [],
         unions: [],
-        evidence:[],
+        evidence: [],
         guardianship_action: [],
         status: [],
       },
+      isBusy: false,
     };
   },
   methods: {
@@ -196,6 +200,7 @@ export default defineComponent({
       }
     },
     submitData() {
+      const me = this;
       stepThreeProcessFormSchema
         .validate(this.formData)
         .then(() => {
@@ -204,13 +209,23 @@ export default defineComponent({
             plaintiff_name: this.formData.demandante,
             plaintiff_document: this.formData.cc,
             plaintiff_age: this.formData.age,
-            charters: this.formData.fuero && this.formData.fuero.length > 0 ? this.formData.fuero.map(v => {return v.id}) : null,
-            unions: this.formData.sindicato && this.formData.sindicato.length > 0 ?  this.formData.sindicato.map(v => {return v.id}) : null,
+            charters:
+              this.formData.fuero && this.formData.fuero.length > 0
+                ? this.formData.fuero.map((v) => {
+                    return v.id;
+                  })
+                : null,
+            unions:
+              this.formData.sindicato && this.formData.sindicato.length > 0
+                ? this.formData.sindicato.map((v) => {
+                    return v.id;
+                  })
+                : null,
             city_id: this.formData.city.id,
-        
+
             notification_date: this.formData.dateNotification,
             file_number: this.formData.radicado,
-        
+
             process_type_id: this.formData.type.id,
             object_id: this.formData.object.id,
             causes: this.formData.causa,
@@ -218,24 +233,46 @@ export default defineComponent({
             court_id: this.formData.juzgado.id,
             guardianship_action: this.formData.tutela.id,
             complain: this.formData.querella.id,
-        
-            defendants: this.formData.demandados.map(v => {return v.id}),
+
+            defendants: this.formData.demandados.map((v) => {
+              return v.id;
+            }),
             evidence: this.formData.tests.id,
             area_id: this.formData.area.id,
             prescription: this.formData.prescription.id,
             provision: this.formData.provition.id,
-        
+
             status: this.formData.status.id,
-            lawyer_id: this.formData.layer.id
-        }
-          processSevices.createProcess(formData).then((response) => {
-            if(!response.error) {
-              this.$bvModal.show("modal-message");
-              this.idCreate = response.data.id;
-            } else {
-              Object.values(response.error.detail).forEach(v => this.makeToast(v))
-            }
-          });
+            lawyer_id: this.formData.layer.id,
+          };
+          me.isBusy = true;
+          processSevices
+            .createProcess(formData)
+            .then((response) => {
+              if (!response.error) {
+                this.$bvModal.show("modal-message");
+                this.idCreate = response.data.id;
+              } else {
+                console.log(response);
+                Object.values(response.error.detail).forEach((v) =>
+                  this.makeToast(v)
+                );
+              }
+            })
+            .catch((err) => {
+              const {
+                response: { data },
+              } = err;
+              if (data?.error_code == 422) {
+                const errors = Object.values(data?.message);
+                errors.forEach((v) => this.makeToast(v));
+              } else {
+                this.makeToast('Error al crear el proceso, intente nuevamente');
+              }
+            })
+            .finally(() => {
+              me.isBusy = false;
+            });
         })
         .catch((err) => {
           this.computedErrors = err;
@@ -269,34 +306,44 @@ export default defineComponent({
       processSevices.getOptions().then((response) => {
         this.options = response.data;
         this.saveCourts = response.data.courts;
-        this.formData.layer = {id: this.user.id, name: this.user.name}
+        this.formData.layer = { id: this.user.id, name: this.user.name };
       });
     },
     filterCourt() {
-      if(this.formData.court_places?.id){
-        this.options.courts = this.saveCourts.filter(v => v.city === this.formData.court_places?.id)
+      //Filtrar juzgados en minuscula y sin acentos
+      if (this.formData.court_places?.id) {
+        this.options.courts = this.saveCourts.filter(
+          (v) =>
+            v.city
+              ?.toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "") ===
+            this.formData.court_places?.id
+              ?.toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+        );
       } else {
-        this.options.courts = this.saveCourts
+        this.options.courts = this.saveCourts;
       }
     },
     makeToast(msg) {
-      this.toastCount++
       this.$bvToast.toast(msg, {
-        title: 'Datos no guardados',
+        title: "Datos no guardados",
         autoHideDelay: 7000,
         appendToast: true,
         variant: "danger",
         solid: true,
-        noCloseButton: true
-      })
+        // noCloseButton: true,
+      });
     },
     goEvaluate() {
       this.$router.push(`/legal/process/evaluate/${this.idCreate}`);
-    }
+    },
   },
   mounted() {
     this.initData();
-    this.makeToast()
+    this.makeToast();
   },
   computed: {
     computedErrors: {
@@ -316,13 +363,13 @@ export default defineComponent({
         }
       },
     },
-    ...mapState("modCore", ["user"]),  
+    ...mapState("modCore", ["user"]),
   },
   watch: {
     court_places: {
       handler() {
         // this will be run immediately on component creation.
       },
-    }
-  }
+    },
+  },
 });
