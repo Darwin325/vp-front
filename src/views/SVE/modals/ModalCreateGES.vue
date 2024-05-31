@@ -4,7 +4,7 @@
     style="width: min-content"
     hide-footer
     centered
-    @hidden="employeesToRemove = []"
+    @hidden="resetModal"
   >
     <b-overlay :show="loading" rounded="sm">
       <template #overlay>
@@ -27,9 +27,15 @@
           <h3 class="pt-2 mb-2 font-weight-bold">{{ titleModalGes }}</h3>
 
           <p v-if="!editGesValue" class="mb-5">
-            Asígnale un tipo de GES y un nuevo nombre
+            Asignale un tipo de GES, SVE y un nombre
           </p>
-          <div style="display: flex; justify-content: center">
+          <div
+            style="
+              display: flex;
+              justify-content: center;
+              flex-direction: column;
+            "
+          >
             <b-tabs v-model="tabIndex" content-class="mt-5 ">
               <b-tab title="Identifica el GES">
                 <div class="mb-4">
@@ -62,53 +68,15 @@
                       />
                     </div>
                   </div>
-                  <div class="row align-content-center justify-content-center">
-                    <div
-                      class="d-flex justify-content-center"
-                      style="justify-content: center; width: 45%"
-                      v-if="!editGesValue"
-                    >
-                      <button
-                        :disabled="getProcessing || validGes === false"
-                        class="button-primary"
-                        style="margin: 0; padding: 8px 16px"
-                        @click="saveGes()"
-                      >
-                        <span>Guardar GES</span>
-                      </button>
-                    </div>
-                  </div>
                 </div>
               </b-tab>
               <b-tab :disabled="validGes === false" title="Agregar empleados">
                 <div>
-                  <!-- <ul
-                    style="margin: 0; padding: 0"
-                    v-if="this.errorSVE && this.editGesValue && !loading2"
-                  >
-                    <li
-                      v-for="error in erroredit"
-                      :key="error"
-                      style="color: red"
-                    >
-                      {{ error }}
-                    </li>
-                  </ul>
-                  <ul
-                    style="margin: 0; padding: 0"
-                    v-if="this.errorSVE && !this.editGesValue"
-                  >
-                    <li
-                      v-for="error in getErrors"
-                      :key="error"
-                      style="color: red"
-                    >
-                      {{ error }}
-                    </li>
-                  </ul> -->
-
+                  <UploadFile />
+                </div>
+                <div>
                   <v-select
-                    class="mt-3 col-12 p-0"
+                    class=""
                     placeholder=" Buscar empleado por nombre o cédula"
                     label="name_cc_sharp_id"
                     :options="employeesBySearch"
@@ -131,11 +99,10 @@
                     <div
                       v-for="(temp, tKey) in tempEmployees"
                       :key="tKey"
-                      class="p-2 d-flex align-items-start"
-                      style="border: 1px solid #b0bec5; border-radius: 22px"
+                      class="card_add_employee"
                     >
                       <div class="row" style="margin-left: 0px; width: 100%">
-                        <div style="width: 75%">
+                        <div style="width: 70%">
                           <span
                             class="table-value"
                             style="font-size: 14px; color: #546e7a"
@@ -151,37 +118,22 @@
                         </div>
                         <div
                           style="
-                            width: 25%;
+                            width: 30%;
                             align-items: center;
                             display: flex;
                             justify-content: end;
                           "
                         >
-                          <button
-                            class="addEmployee"
-                            @click="addIdEmployee(temp)"
-                          >
-                            <span
-                              class="table-value"
-                              style="font-size: 14px; color: #00761a"
-                            >
-                              + Agregar
-                            </span>
+                          <button @click.prevent="addIdEmployee(temp)">
+                            + Agregar
                           </button>
                         </div>
                       </div>
                     </div>
                   </div>
-                  <b-alert
-                    v-model="alert.show"
-                    :variant="alert.color"
-                    dismissible
-                    >{{ alert.text }}</b-alert
-                  >
                 </div>
-
                 <div
-                  class="mb-4 card-personalizada row"
+                  class="mb-5 card-personalizada row"
                   v-if="mostrar_table_employee"
                   id="table_add_employee"
                   style="right: 28px; width: 123%"
@@ -205,7 +157,6 @@
                           sticky-header
                           no-border-collapse
                           responsive
-                          hover
                           :busy="getProcessingEmployees"
                           :fields="fields"
                           :items="items"
@@ -227,13 +178,13 @@
                             </div>
                           </template>
                           <template #cell(option)="row">
-                            <span style="cursor: pointer" class="p-1">
+                            <span style="cursor: pointer" class="p-2">
                               <img
                                 class="centerImg1 mr-1 resaltar icondelete"
                                 :src="
                                   require('@/assets/images/icons/delete-bin-2-line.svg')
                                 "
-                                @click="forgetTempEmployee(row.item)"
+                                @click.prevent="forgetTempEmployee(row.item)"
                               />
                             </span>
                           </template>
@@ -242,36 +193,31 @@
                     </div>
                   </div>
                 </div>
-                <div class="row mt-4">
-                  <div class="col-md-auto ml-auto">
-                    <button
-                      v-if="this.actionButton != 'Editar'"
-                      :disabled="getProcessing || validGes === false"
-                      class="button-primary"
-                      @click.prevent="saveGes()"
-                    >
-                      <span>Confirmar</span>
-                    </button>
-                    <button
-                      v-else
-                      :disabled="getProcessing || validGes === false"
-                      class="button-primary"
-                      @click.prevent="createEditGes()"
-                    >
-                      <span>Confirmar</span>
-                    </button>
-                  </div>
-                  <div class="col-md-auto mr-auto">
-                    <button
-                      class="button-secundary"
-                      @click.prevent="$bvModal.hide('modal-create-ges')"
-                    >
-                      <span>Cancelar</span>
-                    </button>
-                  </div>
-                </div>
               </b-tab>
             </b-tabs>
+            <AlertComponent />
+            <div class="row align-content-center justify-content-center">
+              <div
+                class="d-flex justify-content-center"
+                style="justify-content: center; width: 45%"
+                v-if="!editGesValue"
+              >
+                <button
+                  :disabled="getProcessing || validGes === false"
+                  class="button_primary"
+                  @click.prevent="saveGes()"
+                >
+                  <span>Guardar GES</span>
+                  <b-spinner v-if="getProcessing" />
+                </button>
+              </div>
+              <button
+                class="button-secundary"
+                @click.prevent="$bvModal.hide('modal-create-ges')"
+              >
+                <span>Cancelar</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -283,19 +229,19 @@
 import useInputs from "@/components/general/Inputs";
 const { Input, Select, Date } = useInputs();
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
-import { mapState, mapActions } from "vuex";
+import { mapState, mapActions, mapGetters } from "vuex";
+import AlertComponent from "../components/AlertComponent.vue";
+import UploadFile from "../components/UploadFile.vue";
 export default {
   components: {
     OverlayButton,
     Input,
     Select,
     Date,
+    AlertComponent,
+    UploadFile,
   },
   props: {
-    employeesToRemove: {
-      type: Array,
-      default: () => [],
-    },
     loading: {
       type: Boolean,
       default: false,
@@ -312,50 +258,91 @@ export default {
       type: Array,
       default: () => [],
     },
-    getProcessing: {
-      type: Boolean,
-      default: () => false,
-    },
-    validGes: {
-      type: Boolean,
-      default: () => false,
-    },
-    tabIndex:{
-      type: Number,
-      default: () => 0
-    },
-    actionButton:{
+    actionButton: {
       type: String,
-      default: () => ""
-    }
+      default: () => "",
+    },
   },
   data() {
     return {
+      tabIndex: 0,
       optionsGES: [
         { id: "administrative", name: "GES Administrativo" },
         { id: "operative", name: "GES Operativo" },
       ],
+      fields: [
+        {
+          key: "cargo",
+          label: "Cargo",
+          sortable: false,
+        },
+        {
+          key: "nombre",
+          label: "Nombre / C.C",
+          sortable: false,
+        },
+        {
+          key: "area",
+          label: "Área",
+          sortable: false,
+        },
+        {
+          key: "option",
+          label: "",
+          sortable: false,
+        },
+      ],
+      tempEmployees: [],
+      tempIdEmployees: [],
+      items: [],
+      uniqueUserTable: [],
       formData: {
         selectedGES: null,
         sve: null,
         nameGES: "",
       },
-      employee: {},
-      tempEmployees: [],
-      items: [],
+      employee: null,
       alert: {},
       mostrar_table_employee: false,
     };
   },
   computed: {
-    ...mapState("modOhAnalyst", ["employeeInfo", "employeesBySearch"]),
+    ...mapState("modOhAnalyst", ["employeesBySearch"]),
+    ...mapGetters("htGes", [
+      "getProcessingEmployees",
+      "getIsSuccess",
+      "getProcessing",
+    ]),
+    validGes() {
+      const me = this;
+      return !!(
+        me.formData.selectedGES &&
+        me.formData.sve &&
+        me.formData.nameGES
+      );
+    },
   },
   methods: {
     ...mapActions("modOhAnalyst", [
       "actGetEmployeeInfo",
       "actGetEmployeesBySearch",
     ]),
-    saveGes() {},
+    ...mapActions("htGes", ["store"]),
+    async saveGes() {
+      const me = this;
+      await me.store({
+        name: me.formData?.nameGES,
+        code_type_ges: me.formData?.selectedGES?.id,
+        sve_id: me.formData?.sve?.id,
+        employees: me.tempIdEmployees,
+      });
+      if (me.getIsSuccess) {
+        me.$bvModal.hide("modal-create-ges");
+        me.messageModal = `Se ha agregado correctamente ${me.nameGES} GES`;
+        me.$bvModal.show("modal-success");
+        me.$emit("updateTable", me.formData.selectedGES.id);
+      }
+    },
     filterEmployees(search, loading) {
       loading(true);
       let data = {
@@ -365,179 +352,107 @@ export default {
         loading(false);
       });
     },
-    /**
-     * Agregar empleados temporales
-     */
-     addTempEmployee() {
-      this.tempEmployees = [];
-      this.tempEmployees.push(this.employee);
+    addTempEmployee() {
+      const me = this;
+      me.tempEmployees = [];
+      me.tempEmployees.push(me.employee);
     },
     addIdEmployee(employee) {
-      this.tempEmployees = [];
-      this.tempIdEmployees.push(employee.id);
-      this.tempIdEmployees = this.filterUnique(this.tempIdEmployees);
-      this.uniqueUserTable.push(employee);
-      this.uniqueUserTable = this.filterUnique(this.uniqueUserTable);
-      this.items = [];
-      this.uniqueUserTable.forEach((element) =>
-        this.items.push({
+      const me = this;
+      me.tempEmployees = [];
+      me.employee = null;
+      me.tempIdEmployees.push(employee.id);
+      me.tempIdEmployees = me.filterUnique(me.tempIdEmployees);
+      me.uniqueUserTable.push(employee);
+      me.uniqueUserTable = me.filterUnique(me.uniqueUserTable);
+      me.items = [];
+      me.uniqueUserTable.forEach((element) =>
+        me.items.push({
           cargo: element.position_name,
           nombre: element.name,
           area: element.area_name,
           id: element.id,
         })
       );
-      this.mostrar_table_employee = true;
+      me.mostrar_table_employee = true;
+    },
+    filterUnique(model) {
+      return model.filter(function (value, index, self) {
+        return self.indexOf(value) === index;
+      });
+    },
+    forgetTempEmployee(employee) {
+      const me = this;
+      me.employeesToRemove.push(employee);
+      me.tempIdEmployees = me.tempIdEmployees.filter(
+        (item) => item !== employee.id
+      );
+      me.uniqueUserTable = me.uniqueUserTable.filter(
+        (item) => item.id !== employee.id
+      );
+      me.items.length = 0;
+      if (me.uniqueUserTable.length == 0) {
+        me.items = [];
+        me.mostrar_table_employee = false;
+      } else {
+        me.uniqueUserTable.forEach((element) =>
+          me.items.push({
+            cargo: element.position_name,
+            nombre: element.name,
+            area: element.area_name,
+            id: element.id,
+          })
+        );
+      }
+    },
+    resetModal() {
+      const me = this;
+      me.tabIndex = 0;
+      me.tempEmployees = [];
+      me.tempIdEmployees = [];
+      me.uniqueUserTable = [];
+      me.items = [];
+      me.mostrar_table_employee = false;
+      me.errorSVE = false;
+      me.employee = null;
+      me.formData = {
+        selectedGES: null,
+        sve: null,
+        nameGES: "",
+      };
     },
   },
 };
 </script>
 <style lang="scss">
-.modal-content .modalsTables {
-  .vs__dropdown-toggle {
-    font-size: 15px;
-    height: 50px;
-    padding-left: 10px;
-    border-radius: 22px;
-    input {
-      margin-top: 0px;
-      font-family: "Ubuntu";
-      font-style: normal;
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 28px;
-      /* identical to box height, or 175% */
-      display: flex;
-      align-items: center;
-      /* content/09 */
-      color: #263238;
-    }
-  }
-  #loader2 {
-    margin: 20px auto;
-    z-index: 1;
-    width: 100px;
-    height: 100px;
-    border: 15px solid #f3f3f3;
-    border-radius: 50%;
-    border-top: 15px solid #8f8f8f;
-    -webkit-animation: spin 2s linear infinite;
-    animation: spin 2s linear infinite;
-  }
-  .nav {
-    display: inline-flex;
-  }
-  .nav.nav-tabs {
-    border: 1px solid #c9caff !important;
-    border-radius: 100px;
-    padding: 4px;
-  }
-  .nav-link.active {
-    border: 0 !important;
-    background-color: #5d5fef !important;
-    border-radius: 50px;
-    color: #ffffff !important;
-  }
-  .nav-link:hover {
-    background: #c9caff;
-    border: 0 !important;
-    border-radius: 50px !important;
-    color: black;
-  }
-  .nav-tabs {
-    a {
-      color: black;
-      padding: 8px 16px;
-      border: 0 !important;
-      border-radius: 50px !important;
-    }
-  }
-  select.custom-select {
-    padding: 10px 10px;
-    font-size: 15px;
-    height: 50px; //border-radius: 10px;
-  }
-  .input-vp2, 
-  .input-vp2 {
-    padding: 10px 10px;
-    font-size: 15px;
-    height: 50px; //border-radius: 10px;
-    border: solid 1px gray;
-  }
-  .alert-dismissible .close {
-    height: auto;
-    padding: 5px;
-    border: 0;
-  }
-  .addEmployee {
-    //border-radius: 10px;
-    background: none;
-    border: none;
-    font-size: 14px !important;
-    transition: 0.2s;
-    height: auto; //padding: 8px 10px;
-    margin-left: 10px;
-  }
-  .addEmployee span:hover {
-    //box-shadow: rgba(0, 0, 0, 0.185) 1px 1px 3px;
-    font-weight: bold;
-  }
-  .vs__clear {
-    padding: 5px;
-    border: none;
-    height: auto;
-  }
-  button.btn-primary {
-    background-color: #5d5fef;
-    border-color: #5d5fef;
-    padding: 5px 10px;
-    height: auto;
-    border-radius: 8px;
-  }
-  button.btn-primary-outline {
-    background-color: #ffffff;
-    border-color: #5d5fef;
-    padding: 5px 10px;
-    height: auto;
-    border-radius: 8px;
-  }
-  .table-views {
-    border-radius: 8px;
-    padding: 0;
-    thead {
-      background-color: #eef2fa; //border-radius: 10px;
-      border: none;
-      th {
-        font-size: 14px;
-        border: none;
-      }
-    }
-    .theading {
-      padding: 15px 15px;
-    }
-    td {
-      font-size: 12px;
-    }
-    .deleteWorker {
-      cursor: pointer;
-    }
-    .deleteWorker:hover {
-      box-shadow: rgba(0, 0, 0, 0.185) 1px 1px 3px;
-    }
-  }
-  .delete {
-    padding: 5px;
-    background-color: white;
-    border: 1px solid white;
-    color: #da1414;
-    font-size: 13px;
-    border-radius: 15px;
-  }
-  .delete:hover {
-    background-color: white;
-    border: 1px solid #da1414;
-    color: #da1414;
-    transition: 0.5;
-  }
+.button_primary {
+  display: flex;
+  align-items: center;
+  background-color: #5d5fef;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 18px;
+  gap: 10px;
+  border: none;
+  color: white;
+  padding: 15px;
+}
+.card_add_employee {
+  display: flex;
+  align-items: center;
+  border: 1px solid #eceff1;
+  border-radius: 8px;
+  padding: 8px;
+}
+.card_add_employee button {
+  border: none;
+  background: #f6ffed;
+  border-radius: 8px;
+  color: #00761a;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  height: 40px;
+  align-items: center;
 }
 </style>

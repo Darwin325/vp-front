@@ -10,7 +10,7 @@
     <div class="layout-content container-fluid mt-5">
       <div class="row p-2 mx-auto">
         <header-v2 :title="'Sistema de vigilancia epidemiológico'" />
-        <div class="row w-100 mt-5">
+        <div class="row w-100 mt-4">
           <div class="col-md-3">
             <Select
               label="Categoría"
@@ -64,6 +64,14 @@ export default {
   }),
   computed: {
     ...mapState("modDiagnostics", ["newDiagnosticFromOtherComponent"]),
+    // currentProperties () {
+    //   const values = {
+    //     'GES': {
+    //       risk: false
+    //     }
+    //   }
+    //   return (this.selected in values) ? values[this.selected] : null
+    // }
   },
 };
 </script>
