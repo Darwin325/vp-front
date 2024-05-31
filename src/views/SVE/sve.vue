@@ -25,7 +25,7 @@
           <div class="col-md-12">
             <Tables v-if="selected?.id === 'GES'" />
             <Diagnostics v-if="selected?.id === 'diagnostics-register'" />
-          </div>          
+          </div>
         </div>
       </div>
     </div>
@@ -50,7 +50,10 @@ export default {
     HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
   },
   data: () => ({
-    selected: null,
+    selected: {
+      id: "GES",
+      name: "GES",
+    },
     items: [
       {
         id: "GES",

@@ -13,11 +13,7 @@ async function storeGES (data = {}) {
 }
 
 async function uploadEmployees (data) {
-  return await AxiosPermisos.post(`${path.uploadEmployees}/${1}`, true, data ,'v2', {
-    headers: {
-      'X-CSRF-TOKEN': '{{ csrf_token() }}'  // Incluir el token CSRF
-    }
-  })
+  return await AxiosPermisos.postSendFile(`${path.uploadEmployees}`, true, data ,'v2')
 }
 
 async function indexEmployeesGES (id = 0, data = {}) {

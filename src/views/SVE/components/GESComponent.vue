@@ -293,13 +293,13 @@ export default {
       tabsGesEmployees: 0,
       fields: [
         {
-          key: "charge",
-          label: "Cargo",
+          key: "name",
+          label: "Nombre / C.C",
           sortable: true,
         },
         {
-          key: "name",
-          label: "Nombre / C.C",
+          key: "charge",
+          label: "Cargo",
           sortable: true,
         },
         {

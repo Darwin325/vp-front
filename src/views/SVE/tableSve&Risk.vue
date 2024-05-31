@@ -74,6 +74,7 @@
         :loading="loading"
         @getGes_Ant="getGes_Ant"
         @icon_Delete="icon_Delete"
+        @onRowSelected="onRowSelected"
       />
     </div>
 

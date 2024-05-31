@@ -71,15 +71,37 @@
                 </div>
               </b-tab>
               <b-tab :disabled="validGes === false" title="Agregar empleados">
-                <div>
-                  <UploadFile />
+                <div class="mb-5" v-if="usersNotExist.length > 0">
+                  <b-alert dismissible variant="danger" show @dismissed="usersNotExist = []">
+                    <p>Usuarios que no se encuentran registrados:</p>
+                    <ul class="pl-1">
+                      <li v-for="(error, index) in usersNotExist" :key="index">
+                        <strong style="font-weight: bold !important">{{ error?.cc }} - {{ error?.name }}</strong>
+                      </li>
+                    </ul>
+                  </b-alert>
+                </div>
+                <div class="mb-5" v-if="notBelongUsers.length > 0">
+                  <b-alert dismissible variant="danger" show @dismissed="notBelongUsers = []">
+                    <p>
+                      Usuarios que no se estan dentro de la misma ubicación:
+                    </p>
+                    <ul class="pl-1">
+                      <li v-for="(error, index) in notBelongUsers" :key="index">
+                        <strong style="font-weight: bold !important">{{ error?.cc }} - {{ error?.name }}</strong>
+                      </li>
+                    </ul>
+                  </b-alert>
                 </div>
                 <div>
+                  <UploadFile @dataExcel="dataExcel" />
+                </div>
+                <div class="mb-5">
                   <v-select
                     class=""
                     placeholder=" Buscar empleado por nombre o cédula"
                     label="name_cc_sharp_id"
-                    :options="employeesBySearch"
+                    :options="employeesSearch"
                     v-model="employee"
                     @search="filterEmployees"
                     @input="addTempEmployee()"
@@ -88,53 +110,10 @@
                       No se encontró ningún trabajador
                     </template>
                   </v-select>
-                  <div v-if="tempEmployees == '' && !this.items[0]">
-                    <span
-                      class="label-regular mt-2"
-                      style="color: #546e7a; justify-content: center"
-                      >Aún no has buscado ningún empleado</span
-                    >
-                  </div>
-                  <div class="col-12 p-0 my-5 mx-auto">
-                    <div
-                      v-for="(temp, tKey) in tempEmployees"
-                      :key="tKey"
-                      class="card_add_employee"
-                    >
-                      <div class="row" style="margin-left: 0px; width: 100%">
-                        <div style="width: 70%">
-                          <span
-                            class="table-value"
-                            style="font-size: 14px; color: #546e7a"
-                            >{{ temp.name }}</span
-                          >
-                          <br />
-                          <p class="label-bold" style="color: #546e7a">
-                            <img
-                              class="centerImg1 mr-1"
-                              src="@/assets/images/icons/icon_user.svg"
-                            />{{ temp.cc }}
-                          </p>
-                        </div>
-                        <div
-                          style="
-                            width: 30%;
-                            align-items: center;
-                            display: flex;
-                            justify-content: end;
-                          "
-                        >
-                          <button @click.prevent="addIdEmployee(temp)">
-                            + Agregar
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
                 <div
                   class="mb-5 card-personalizada row"
-                  v-if="mostrar_table_employee"
+                  v-if="items.length > 0"
                   id="table_add_employee"
                   style="right: 28px; width: 123%"
                 >
@@ -163,12 +142,6 @@
                           head-variant="light"
                           class="col-12 mt-2 table-views p-0"
                         >
-                          <template #cell(Nombre)="row">
-                            {{ row.item.Nombre.name }}<br />
-
-                            <b>c.c. {{ row.item.Nombre.cc }}</b>
-                          </template>
-
                           <template #table-busy>
                             <div class="text-center my-2 mb-3">
                               <OverlayButton
@@ -178,15 +151,18 @@
                             </div>
                           </template>
                           <template #cell(option)="row">
-                            <span style="cursor: pointer" class="p-2">
+                            <button
+                              class="p-2 button_delete_item"
+                              :disabled="getProcessing"
+                              @click.prevent="forgetTempEmployee(row.item.id)"
+                            >
                               <img
                                 class="centerImg1 mr-1 resaltar icondelete"
                                 :src="
                                   require('@/assets/images/icons/delete-bin-2-line.svg')
                                 "
-                                @click.prevent="forgetTempEmployee(row.item)"
                               />
-                            </span>
+                            </button>
                           </template>
                         </b-table>
                       </div>
@@ -197,14 +173,10 @@
             </b-tabs>
             <AlertComponent />
             <div class="row align-content-center justify-content-center">
-              <div
-                class="d-flex justify-content-center"
-                style="justify-content: center; width: 45%"
-                v-if="!editGesValue"
-              >
+              <div v-if="!editGesValue">
                 <button
                   :disabled="getProcessing || validGes === false"
-                  class="button_primary"
+                  class="button_primary mr-4"
                   @click.prevent="saveGes()"
                 >
                   <span>Guardar GES</span>
@@ -213,10 +185,22 @@
               </div>
               <button
                 class="button-secundary"
+                :disabled="getProcessing"
                 @click.prevent="$bvModal.hide('modal-create-ges')"
               >
                 <span>Cancelar</span>
               </button>
+            </div>
+            <div class="mt-4" v-if="errors.length > 0">
+              <b-alert
+                dismissible
+                v-for="(error, index) in errors"
+                :key="index"
+                show
+                variant="danger"
+              >
+                {{ error }}
+              </b-alert>
             </div>
           </div>
         </div>
@@ -266,19 +250,25 @@ export default {
   data() {
     return {
       tabIndex: 0,
+      employee: null,
+      formData: {
+        selectedGES: null,
+        sve: null,
+        nameGES: "",
+      },
       optionsGES: [
         { id: "administrative", name: "GES Administrativo" },
         { id: "operative", name: "GES Operativo" },
       ],
       fields: [
         {
-          key: "cargo",
-          label: "Cargo",
+          key: "nombre",
+          label: "Nombre / C.C",
           sortable: false,
         },
         {
-          key: "nombre",
-          label: "Nombre / C.C",
+          key: "cargo",
+          label: "Cargo",
           sortable: false,
         },
         {
@@ -292,19 +282,19 @@ export default {
           sortable: false,
         },
       ],
-      tempEmployees: [],
-      tempIdEmployees: [],
       items: [],
-      uniqueUserTable: [],
-      formData: {
-        selectedGES: null,
-        sve: null,
-        nameGES: "",
-      },
-      employee: null,
-      alert: {},
-      mostrar_table_employee: false,
+      employeesSearch: [],
+      employeesIds: [],
+      errors: [],
+      notBelongUsers: [],
+      usersNotExist: [],
     };
+  },
+  watch: {
+    employeesBySearch() {
+      const me = this;
+      me.filterEmployeesSearch();
+    },
   },
   computed: {
     ...mapState("modOhAnalyst", ["employeesBySearch"]),
@@ -312,6 +302,7 @@ export default {
       "getProcessingEmployees",
       "getIsSuccess",
       "getProcessing",
+      "getErrors",
     ]),
     validGes() {
       const me = this;
@@ -330,12 +321,36 @@ export default {
     ...mapActions("htGes", ["store"]),
     async saveGes() {
       const me = this;
+      me.errors = [];
+      me.notBelongUsers = [];
+      me.usersNotExist = [];
       await me.store({
         name: me.formData?.nameGES,
         code_type_ges: me.formData?.selectedGES?.id,
         sve_id: me.formData?.sve?.id,
-        employees: me.tempIdEmployees,
+        employees: me.employeesIds,
       });
+
+      if (me.getErrors) {
+        if (me.getErrors?.response) {
+          if (me.getErrors?.response?.data) {
+            const { data } = me.getErrors?.response;
+            if (data?.message) {
+              if (data?.message?.employees)
+                me.errors.push(data?.message?.employees[0]);
+            }
+          }
+        } else {
+          me.$bvToast.toast("Error en el servidor, vuelve a intentarlo", {
+            title: "Error al crear GES",
+            autoHideDelay: 3000,
+            appendToast: true,
+            variant: "danger",
+            solid: true,
+          });
+        }
+      }
+
       if (me.getIsSuccess) {
         me.$bvModal.hide("modal-create-ges");
         me.messageModal = `Se ha agregado correctamente ${me.nameGES} GES`;
@@ -354,72 +369,63 @@ export default {
     },
     addTempEmployee() {
       const me = this;
-      me.tempEmployees = [];
-      me.tempEmployees.push(me.employee);
-    },
-    addIdEmployee(employee) {
-      const me = this;
-      me.tempEmployees = [];
+      me.items.push({
+        cargo: me.employee.position_name,
+        nombre: `${me.employee.name} - ${me.employee.cc}`,
+        area: me.employee.area_name,
+        id: me.employee.id,
+      });
       me.employee = null;
-      me.tempIdEmployees.push(employee.id);
-      me.tempIdEmployees = me.filterUnique(me.tempIdEmployees);
-      me.uniqueUserTable.push(employee);
-      me.uniqueUserTable = me.filterUnique(me.uniqueUserTable);
-      me.items = [];
-      me.uniqueUserTable.forEach((element) =>
-        me.items.push({
-          cargo: element.position_name,
-          nombre: element.name,
-          area: element.area_name,
-          id: element.id,
-        })
-      );
-      me.mostrar_table_employee = true;
+      me.filterEmployeesSearch();
     },
-    filterUnique(model) {
-      return model.filter(function (value, index, self) {
-        return self.indexOf(value) === index;
+    filterEmployeesSearch() {
+      const me = this;
+      me.employeesSearch = [];
+      me.employeesIds = [];
+      me.employeesSearch = me.employeesBySearch.filter((x) => {
+        return !me.items.some((y) => y.id === x.id);
+      });
+
+      me.employeesIds = me.items.map((x) => {
+        return x.id;
       });
     },
-    forgetTempEmployee(employee) {
+    forgetTempEmployee(id) {
       const me = this;
-      me.employeesToRemove.push(employee);
-      me.tempIdEmployees = me.tempIdEmployees.filter(
-        (item) => item !== employee.id
-      );
-      me.uniqueUserTable = me.uniqueUserTable.filter(
-        (item) => item.id !== employee.id
-      );
-      me.items.length = 0;
-      if (me.uniqueUserTable.length == 0) {
-        me.items = [];
-        me.mostrar_table_employee = false;
-      } else {
-        me.uniqueUserTable.forEach((element) =>
-          me.items.push({
-            cargo: element.position_name,
-            nombre: element.name,
-            area: element.area_name,
-            id: element.id,
-          })
-        );
-      }
+      const index = me.items.findIndex((x) => x.id === id);
+      me.items.splice(index, 1);
+      me.filterEmployeesSearch();
     },
     resetModal() {
       const me = this;
       me.tabIndex = 0;
-      me.tempEmployees = [];
-      me.tempIdEmployees = [];
-      me.uniqueUserTable = [];
+      me.employeesSearch = [];
+      me.employeesIds = [];
       me.items = [];
-      me.mostrar_table_employee = false;
-      me.errorSVE = false;
       me.employee = null;
       me.formData = {
         selectedGES: null,
         sve: null,
         nameGES: "",
       };
+    },
+    dataExcel(data) {
+      const me = this;
+      me.items = [];
+      me.notBelongUsers = [];
+      me.usersNotExist = [];
+      data?.users.forEach((el) => {
+        me.items.push({
+          cargo: el?.position?.name,
+          nombre: `${el?.name} - ${el?.cc}`,
+          area: el?.area_name,
+          id: el?.id,
+        });
+      });
+
+      me.usersNotExist = data?.usersNotExist;
+      me.notBelongUsers = data?.notBelongUsers;
+      me.filterEmployeesSearch();
     },
   },
 };
@@ -454,5 +460,9 @@ export default {
   display: flex;
   height: 40px;
   align-items: center;
+}
+.button_delete_item {
+  border: none;
+  background-color: white;
 }
 </style>

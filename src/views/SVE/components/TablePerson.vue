@@ -52,7 +52,7 @@
           <img
             class="centerImg1 mr-1"
             :src="require('@/assets/images/icons/ht_icon_eye.svg')"
-            @click.prevent="onRowSelected(row - selected)"
+            @click.prevent="() => $emit('onRowSelected',(row - selected))"
           />
         </span>
       </template>
@@ -101,7 +101,6 @@ export default {
     ...mapState("modSVE", ["tableGES"]),
   },
   methods: {
-    onRowSelected() {},
     loadRowsPag() {},
   },
 };

@@ -50,7 +50,6 @@ export default {
       const me = this;
       const file = document.querySelector("#employee");
       me.file = file.files[0];
-      console.log(me.file);
       me.fileName = file.files[0].name;
       me.validateFile();
     },
@@ -58,7 +57,6 @@ export default {
       const me = this;
       event.preventDefault();
       me.file = event.dataTransfer.files[0];
-      console.log(me.file);
       me.fileName = me.file.name;
       me.validateFile();
     },
@@ -90,8 +88,8 @@ export default {
       try {
         const formData = new FormData();
         formData.append("file", me.file);
-        const res = await uploadEmployees(formData);
-        console.log(res);
+        const { data } = await uploadEmployees(formData);
+        me.$emit('dataExcel', data);
       } catch (error) {
         console.log(error);
       } finally {
