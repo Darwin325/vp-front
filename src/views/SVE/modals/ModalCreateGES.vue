@@ -73,7 +73,7 @@
               <b-tab :disabled="validGes === false" title="Agregar empleados">
                 <div class="mb-5" v-if="usersNotExist.length > 0">
                   <b-alert dismissible variant="danger" show @dismissed="usersNotExist = []">
-                    <p>Usuarios que no se encuentran registrados:</p>
+                    <p>Empleados que no estan registrados.</p>
                     <ul class="pl-1">
                       <li v-for="(error, index) in usersNotExist" :key="index">
                         <strong style="font-weight: bold !important">{{ error?.cc }} - {{ error?.name }}</strong>
@@ -84,7 +84,7 @@
                 <div class="mb-5" v-if="notBelongUsers.length > 0">
                   <b-alert dismissible variant="danger" show @dismissed="notBelongUsers = []">
                     <p>
-                      Usuarios que no se estan dentro de la misma ubicación:
+                      Empleados que no estan dentro de la misma ubicación.
                     </p>
                     <ul class="pl-1">
                       <li v-for="(error, index) in notBelongUsers" :key="index">

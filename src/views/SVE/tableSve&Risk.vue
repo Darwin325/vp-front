@@ -387,14 +387,13 @@ export default {
       await this.actDeleteEmployeeGES({ ges_id, employee });
     },
     changeTable(x) {
-      this.activeBtn = x;
-      if (x == "adm") {
-        this.typeGes = "administrative";
-        this.valor_filtro();
-      } else {
-        this.typeGes = "operative";
-        this.valor_filtro();
-      }
+      const me = this;
+      me.activeBtn = x;
+      me.typeGes = x == "adm" ? "administrative" : "operative";
+      let data = {
+        type: me.typeGes,
+      };
+      me.loadRows(data);
     },
     async loadRows(data) {
       this.actGetGESTable(data).then(() => {
