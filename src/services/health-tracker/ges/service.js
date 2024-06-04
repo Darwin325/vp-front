@@ -12,6 +12,10 @@ async function storeGES (data = {}) {
   return await AxiosPermisos.post(path.store, true, data ,'v2')
 }
 
+async function uploadEmployees (data) {
+  return await AxiosPermisos.postSendFile(`${path.uploadEmployees}`, true, data ,'v2')
+}
+
 async function indexEmployeesGES (id = 0, data = {}) {
   const url = path.get.concat(`/${id}${path.employees.concat(map_query(data))}`)
   return await AxiosPermisos.get(url, true, 'v2')
@@ -32,5 +36,6 @@ async function searchEmployeeByLocation (data) {
 export {
   storeGES,
   indexEmployeesGES,
-  searchEmployeeByLocation
+  searchEmployeeByLocation,
+  uploadEmployees
 }
