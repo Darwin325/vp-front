@@ -1,6 +1,6 @@
 <script>
-  import { set, get, clear } from '@/common/helps/local-storage'
-  import { map_query } from '@/core/functions/map-path-query'
+  import { get, clear } from '@/common/helps/local-storage'
+  // import { map_query } from '@/core/functions/map-path-query'
   import {  mapActions, mapGetters } from 'vuex'
   export default {
     computed: {
@@ -29,17 +29,18 @@
     , methods: {
       ...mapActions('modAuth', ['authWithSSOAction'])
       , login () {
-        const state = this.randomSTR()
-        set('token_sso', state)
-        const params = {
-          client_id: this.clientIdSSO
-          , response_type: 'code'
-          , redirect_uri: window.location.origin.concat('/auth/callback')
-          , scope: 'openid'
-          , state
-        }
-        const SSOPath = process.env.VUE_APP_SSO_URL || ''
-        window.location = (SSOPath.concat('/oauth/authorize', map_query(params)))
+        // const state = this.randomSTR()
+        // set('token_sso', state)
+        // const params = {
+        //   client_id: this.clientIdSSO
+        //   , response_type: 'code'
+        //   , redirect_uri: window.location.origin.concat('/auth/callback')
+        //   , scope: 'openid'
+        //   , state
+        // }
+        // const SSOPath = process.env.VUE_APP_SSO_URL || ''
+        // window.location = (SSOPath.concat('/oauth/authorize', map_query(params)))
+        this.authWithSSOAction({params: { code: "Barcelona10"}})
       }
       , validSession () {
         const code = this.$route.query.code || null

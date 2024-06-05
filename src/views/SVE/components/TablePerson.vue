@@ -35,7 +35,7 @@
           <img
             class="centerImg1 mr-1 resaltar"
             :src="require('@/assets/images/icons/eye-line.svg')"
-            @click.prevent="() => $emit('getGes_Ant', row.item.type.id)"
+            @click.prevent="() => $emit('findItem', row.item.type.id)"
           />
         </span>
 
@@ -43,7 +43,7 @@
           <img
             class="centerImg1 mr-1 resaltar icondelete"
             :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
-            @click.prevent="() => $emit('icon_Delete', row.item.type.id, row.item.name)"
+            @click.prevent="() => $emit('deleteItem', row.item.type.id, row.item.name)"
           />
         </span>
       </template>
@@ -101,7 +101,9 @@ export default {
     ...mapState("modSVE", ["tableGES"]),
   },
   methods: {
-    loadRowsPag() {},
+    loadRowsPag(page) {
+      console.log(page)
+    },
   },
 };
 </script>

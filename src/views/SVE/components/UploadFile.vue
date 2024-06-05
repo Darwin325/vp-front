@@ -134,7 +134,7 @@ export default {
   border: none;
   color: white;
   padding: 6px 12px;
-  width: 220px;
+  width: 230px;
   justify-content: center;
 }
 </style>

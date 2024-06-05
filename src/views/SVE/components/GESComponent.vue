@@ -359,7 +359,7 @@ export default {
     },
     paginateEmployeeGES(page = 1) {
       const me = this;
-      me.indexEmployee({ id: me.ges.id, values: { page } });
+      me.indexEmployee({ id: me.gesInfo.id, values: { page } });
     },
   },
 };

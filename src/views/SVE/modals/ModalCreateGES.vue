@@ -26,9 +26,7 @@
         >
           <h3 class="pt-2 mb-2 font-weight-bold">{{ titleModalGes }}</h3>
 
-          <p v-if="!editGesValue" class="mb-5">
-            Asignale un tipo de GES, SVE y un nombre
-          </p>
+          <p class="mb-5">Asignale un tipo de GES, SVE y un nombre</p>
           <div
             style="
               display: flex;
@@ -72,23 +70,35 @@
               </b-tab>
               <b-tab :disabled="validGes === false" title="Agregar empleados">
                 <div class="mb-5" v-if="usersNotExist.length > 0">
-                  <b-alert dismissible variant="danger" show @dismissed="usersNotExist = []">
+                  <b-alert
+                    dismissible
+                    variant="danger"
+                    show
+                    @dismissed="usersNotExist = []"
+                  >
                     <p>Empleados que no estan registrados.</p>
                     <ul class="pl-1">
                       <li v-for="(error, index) in usersNotExist" :key="index">
-                        <strong style="font-weight: bold !important">{{ error?.cc }} - {{ error?.name }}</strong>
+                        <strong style="font-weight: bold !important"
+                          >{{ error?.cc }} - {{ error?.name }}</strong
+                        >
                       </li>
                     </ul>
                   </b-alert>
                 </div>
                 <div class="mb-5" v-if="notBelongUsers.length > 0">
-                  <b-alert dismissible variant="danger" show @dismissed="notBelongUsers = []">
-                    <p>
-                      Empleados que no estan dentro de la misma ubicación.
-                    </p>
+                  <b-alert
+                    dismissible
+                    variant="danger"
+                    show
+                    @dismissed="notBelongUsers = []"
+                  >
+                    <p>Empleados que no estan dentro de la misma ubicación.</p>
                     <ul class="pl-1">
                       <li v-for="(error, index) in notBelongUsers" :key="index">
-                        <strong style="font-weight: bold !important">{{ error?.cc }} - {{ error?.name }}</strong>
+                        <strong style="font-weight: bold !important"
+                          >{{ error?.cc }} - {{ error?.name }}</strong
+                        >
                       </li>
                     </ul>
                   </b-alert>
@@ -118,15 +128,18 @@
                   style="right: 28px; width: 123%"
                 >
                   <div class="card-header card-header-left">
-                    <span
+                    <h1
                       class="label-bold"
                       style="
                         line-height: inherit;
                         font-size: 16px;
                         color: #263238;
+                        margin-bottom: 0px;
                       "
-                      >Personas relacionadas con el GES:</span
                     >
+                      Personas relacionadas con el GES
+                      <b-badge class="ml-2">Total: {{ total }}</b-badge>
+                    </h1>
                   </div>
                   <div class="card-body col-12">
                     <div class="row" id="table_add_employee_into ">
@@ -136,7 +149,7 @@
                           sticky-header
                           no-border-collapse
                           responsive
-                          :busy="getProcessingEmployees"
+                          :busy="loading3"
                           :fields="fields"
                           :items="items"
                           head-variant="light"
@@ -166,6 +179,15 @@
                           </template>
                         </b-table>
                       </div>
+                      <div
+                        class="col-12 cont-pagination my-5 d-flex justify-content-center"
+                      >
+                        <Pagination
+                          :data="tablesPages"
+                          :limit="10"
+                          @pagination-change-page="loadRowsPag"
+                        ></Pagination>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -173,7 +195,7 @@
             </b-tabs>
             <AlertComponent />
             <div class="row align-content-center justify-content-center">
-              <div v-if="!editGesValue">
+              <div>
                 <button
                   :disabled="getProcessing || validGes === false"
                   class="button_primary mr-4"
@@ -216,6 +238,8 @@ import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import { mapState, mapActions, mapGetters } from "vuex";
 import AlertComponent from "../components/AlertComponent.vue";
 import UploadFile from "../components/UploadFile.vue";
+import Pagination from "laravel-vue-pagination";
+
 export default {
   components: {
     OverlayButton,
@@ -224,6 +248,7 @@ export default {
     Date,
     AlertComponent,
     UploadFile,
+    Pagination,
   },
   props: {
     loading: {
@@ -234,17 +259,13 @@ export default {
       type: String,
       default: () => "",
     },
-    editGesValue: {
-      type: Boolean,
-      default: () => false,
-    },
     optionsSVE: {
       type: Array,
       default: () => [],
     },
-    actionButton: {
-      type: String,
-      default: () => "",
+    record: {
+      type: Object,
+      default: null,
     },
   },
   data() {
@@ -288,6 +309,9 @@ export default {
       errors: [],
       notBelongUsers: [],
       usersNotExist: [],
+      total: 0,
+      page: 0,
+      tablesPages: {}
     };
   },
   watch: {
@@ -295,9 +319,17 @@ export default {
       const me = this;
       me.filterEmployeesSearch();
     },
+    record() {
+      const me = this;
+      if (me.record) {
+        me.formData = me.record;
+        me.loadEmployeesById();
+      }
+    },
   },
   computed: {
     ...mapState("modOhAnalyst", ["employeesBySearch"]),
+    ...mapState("modSVE", ["loading3", "tableGESemployees"]),
     ...mapGetters("htGes", [
       "getProcessingEmployees",
       "getIsSuccess",
@@ -319,6 +351,7 @@ export default {
       "actGetEmployeesBySearch",
     ]),
     ...mapActions("htGes", ["store"]),
+    ...mapActions("modSVE", ["actGetGESTableEmployees", "actEditGES"]),
     async saveGes() {
       const me = this;
       me.errors = [];
@@ -426,6 +459,32 @@ export default {
       me.usersNotExist = data?.usersNotExist;
       me.notBelongUsers = data?.notBelongUsers;
       me.filterEmployeesSearch();
+    },
+    loadEmployeesById() {
+      const me = this;
+      let data = {
+        id: me.record.id,
+        page: me.page,
+      };
+      me.actGetGESTableEmployees(data).then(() => {
+        console.log(me.tableGESemployees);
+        me.tableGESemployees.data.forEach((x) => {
+          me.items.push({
+            cargo: x.charge,
+            nombre: `${x.name} - ${x.cc}`,
+            area: x.area,
+            id: x.id,
+          });
+        });
+        me.total = me.tableGESemployees.total;
+        me.tablesPages = me.tableGESemployees;
+      });
+    },
+    loadRowsPag(page = 1) {
+      console.log(page);
+      const me = this;
+      me.page = page;
+      me.loadEmployeesById();
     },
   },
 };
