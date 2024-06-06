@@ -104,7 +104,7 @@
                   </b-alert>
                 </div>
                 <div>
-                  <UploadFile @dataExcel="dataExcel" />
+                  <UploadFile @uploadFile="uploadFile" />
                 </div>
                 <div class="mb-5">
                   <v-select
@@ -123,7 +123,6 @@
                 </div>
                 <div
                   class="mb-5 card-personalizada row"
-                  v-if="items.length > 0"
                   id="table_add_employee"
                   style="right: 28px; width: 123%"
                 >
@@ -149,18 +148,15 @@
                           sticky-header
                           no-border-collapse
                           responsive
-                          :busy="loading3"
+                          :busy="getProcessingEmployees"
                           :fields="fields"
                           :items="items"
                           head-variant="light"
-                          class="col-12 mt-2 table-views p-0"
+                          class="col-12 mt-2 table-views"
                         >
                           <template #table-busy>
                             <div class="text-center my-2 mb-3">
-                              <OverlayButton
-                                clase="overlay-md"
-                                opacity="0.6"
-                              ></OverlayButton>
+                              <OverlayButton></OverlayButton>
                             </div>
                           </template>
                           <template #cell(option)="row">
@@ -197,11 +193,11 @@
             <div class="row align-content-center justify-content-center">
               <div>
                 <button
-                  :disabled="getProcessing || validGes === false"
+                  :disabled="getProcessing || validGes === false || getProcessingEmployees"
                   class="button_primary mr-4"
                   @click.prevent="saveGes()"
                 >
-                  <span>Guardar GES</span>
+                  <span>{{  record?.id ? "Editar" : "Guardar" }} GES</span>
                   <b-spinner v-if="getProcessing" />
                 </button>
               </div>
@@ -276,6 +272,7 @@ export default {
         selectedGES: null,
         sve: null,
         nameGES: "",
+        file: null,
       },
       optionsGES: [
         { id: "administrative", name: "GES Administrativo" },
@@ -329,12 +326,12 @@ export default {
   },
   computed: {
     ...mapState("modOhAnalyst", ["employeesBySearch"]),
-    ...mapState("modSVE", ["loading3", "tableGESemployees"]),
     ...mapGetters("htGes", [
       "getProcessingEmployees",
       "getIsSuccess",
       "getProcessing",
       "getErrors",
+      "getEmployeesGES"
     ]),
     validGes() {
       const me = this;
@@ -350,19 +347,33 @@ export default {
       "actGetEmployeeInfo",
       "actGetEmployeesBySearch",
     ]),
-    ...mapActions("htGes", ["store"]),
+    ...mapActions("htGes", ["store", "indexEmployee", "editGes"]),
     ...mapActions("modSVE", ["actGetGESTableEmployees", "actEditGES"]),
     async saveGes() {
       const me = this;
       me.errors = [];
       me.notBelongUsers = [];
       me.usersNotExist = [];
-      await me.store({
-        name: me.formData?.nameGES,
-        code_type_ges: me.formData?.selectedGES?.id,
-        sve_id: me.formData?.sve?.id,
-        employees: me.employeesIds,
-      });
+      const formData = new FormData();
+      formData.append("file", me.formData.file);
+      formData.append("name", me.formData?.nameGES);
+      formData.append("code_type_ges", me.formData?.selectedGES?.id);
+      formData.append("sve_id", me.formData?.sve?.id);
+      formData.append("employees", me.employeesIds);
+
+      // {
+      //   name: me.formData?.nameGES,
+      //   code_type_ges: me.formData?.selectedGES?.id,
+      //   sve_id: me.formData?.sve?.id,
+      //   employees: me.employeesIds,
+      // }
+
+      if (me.record?.id) {
+        formData.append("id", me.record.id);
+        await me.editGes({formData, id: me.record.id});
+      } else {
+        await me.store(formData);
+      }
 
       if (me.getErrors) {
         if (me.getErrors?.response) {
@@ -386,7 +397,7 @@ export default {
 
       if (me.getIsSuccess) {
         me.$bvModal.hide("modal-create-ges");
-        me.messageModal = `Se ha agregado correctamente ${me.nameGES} GES`;
+        me.messageModal = `Se ha ${me.record.id ? "actualizado" : "creado"} correctamente ${me.formData.nameGES} GES`;
         me.$bvModal.show("modal-success");
         me.$emit("updateTable", me.formData.selectedGES.id);
       }
@@ -409,6 +420,7 @@ export default {
         id: me.employee.id,
       });
       me.employee = null;
+      me.total = me.items.length;
       me.filterEmployeesSearch();
     },
     filterEmployeesSearch() {
@@ -442,23 +454,9 @@ export default {
         nameGES: "",
       };
     },
-    dataExcel(data) {
+    uploadFile(file) {
       const me = this;
-      me.items = [];
-      me.notBelongUsers = [];
-      me.usersNotExist = [];
-      data?.users.forEach((el) => {
-        me.items.push({
-          cargo: el?.position?.name,
-          nombre: `${el?.name} - ${el?.cc}`,
-          area: el?.area_name,
-          id: el?.id,
-        });
-      });
-
-      me.usersNotExist = data?.usersNotExist;
-      me.notBelongUsers = data?.notBelongUsers;
-      me.filterEmployeesSearch();
+      me.formData.file = file;
     },
     loadEmployeesById() {
       const me = this;
@@ -466,9 +464,8 @@ export default {
         id: me.record.id,
         page: me.page,
       };
-      me.actGetGESTableEmployees(data).then(() => {
-        console.log(me.tableGESemployees);
-        me.tableGESemployees.data.forEach((x) => {
+      me.indexEmployee(data).then(() => {
+        me.getEmployeesGES.data.forEach((x) => {
           me.items.push({
             cargo: x.charge,
             nombre: `${x.name} - ${x.cc}`,
@@ -476,12 +473,11 @@ export default {
             id: x.id,
           });
         });
-        me.total = me.tableGESemployees.total;
-        me.tablesPages = me.tableGESemployees;
+        me.total = me.getEmployeesGES.meta.total;
+        me.tablesPages = me.getEmployeesGES;
       });
     },
     loadRowsPag(page = 1) {
-      console.log(page);
       const me = this;
       me.page = page;
       me.loadEmployeesById();

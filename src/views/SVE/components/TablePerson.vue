@@ -39,11 +39,10 @@
           />
         </span>
 
-        <span style="cursor: pointer" class="p-1">
+        <span style="cursor: pointer" class="p-1" @click.prevent="() => $emit('deleteItem', row.item.type.id, row.item.name)">
           <img
             class="centerImg1 mr-1 resaltar icondelete"
             :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
-            @click.prevent="() => $emit('deleteItem', row.item.type.id, row.item.name)"
           />
         </span>
       </template>

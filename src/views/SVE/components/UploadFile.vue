@@ -1,47 +1,53 @@
 <template>
   <div>
-    <div  class="d-flex justify-content-center align-items-center mb-5"  v-if="isBusy">
-      <b-spinner variant="success" style="width: 3rem; height: 3rem;" />
-      <span class="ml-3">Subiendo archivo {{ fileName }}</span>
-    </div>
-    <div v-else>
-      <form
-        id="file-upload-form"
-        class="uploader"
-        @dragover.prevent
-        @drop="handleDrop"
-      >
-        <input
-          id="employee"
-          type="file"
-          @change="filesSelected"
-          accept=".xlsx"
+    <div v-if="file" class="card-file-upload">
+      <div class="card-file-upload-text">
+        <span>{{ fileName }}</span>
+        <p>Archivo cargado</p>
+      </div>
+      <button>
+        <img
+          class=""
+          :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
+          @click.prevent="removeFile"
         />
-        <label for="employee" id="file-drag" class="pointer upload-employee">
-          <div>
-            <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
-          </div>
-          <p v-if="fileName === ''">
-            Arrastra aquí el archivo xlsx lista de empleados
-          </p>
-          <p v-else>{{ fileName }}</p>
-          <button id="employee-btn" @click.prevent="openFileExplorer">
-            Subir archivo
-          </button>
-        </label>
-      </form>
+      </button>
     </div>
+    <form
+      v-else
+      id="file-upload-form"
+      class="uploader"
+      @dragover.prevent
+      @drop="handleDrop"
+    >
+      <input
+        id="employee"
+        type="file"
+        @change="filesSelected"
+        accept=".xlsx"
+      />
+      <label for="employee" id="file-drag" class="pointer upload-employee">
+        <div>
+          <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
+        </div>
+        <p v-if="fileName === ''">
+          Arrastra aquí el archivo xlsx lista de empleados
+        </p>
+        <p v-else>{{ fileName }}</p>
+        <button id="employee-btn" @click.prevent="openFileExplorer">
+          Cargar archivo
+        </button>
+      </label>
+    </form>
   </div>
 </template>
 
 <script>
-import { uploadEmployees } from "@/services/health-tracker/ges/service";
 export default {
   data() {
     return {
       fileName: "",
       file: null,
-      isBusy: false,
     };
   },
   methods: {
@@ -80,24 +86,14 @@ export default {
         });
         return false;
       }
-      me.uploadFile();
+      me.$emit("uploadFile", me.file);
     },
-    async uploadFile() {
+    removeFile() {
       const me = this;
-      me.isBusy = true;
-      try {
-        const formData = new FormData();
-        formData.append("file", me.file);
-        const { data } = await uploadEmployees(formData);
-        me.$emit('dataExcel', data);
-      } catch (error) {
-        console.log(error);
-      } finally {
-        me.isBusy = false;
-        me.fileName = "";
-        me.file = null;
-      }
-    },
+      me.fileName = "";
+      me.file = null;
+      me.$emit("uploadFile", me.file);
+    }
   },
 };
 </script>
@@ -133,8 +129,34 @@ export default {
   font-size: 16px;
   border: none;
   color: white;
-  padding: 6px 12px;
+  padding: 6px 0px;
   width: 230px;
   justify-content: center;
+}
+.card-file-upload {
+  display: flex;
+  justify-content: space-between;
+  height: 60px;
+  padding: 12px 8px 12px 8px;
+  border-radius: 4px;
+  border: 1px solid #ECEFF1;
+  background-color: white;
+  margin-bottom: 30px;
+}
+.card-file-upload .card-file-upload-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  font-size: 12px;
+  color: #263238;
+}
+.card-file-upload .card-file-upload-text p {
+  font-size: 12px;
+  color: #0C9E42;
+}
+.card-file-upload button {
+  border: none;
+  background-color: transparent;
+  padding: 0;
 }
 </style>

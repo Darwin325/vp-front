@@ -1,5 +1,6 @@
 import {
   storeGES,
+  editGES,
   indexEmployeesGES,
 } from "@/services/health-tracker/ges/service";
 
@@ -101,7 +102,27 @@ const actions = {
     } finally {
       commit("SET_PROCESSING", false);
     }
-    //  if(error) { return commit('SET_ERROR', error.detail) }
+  },
+
+  async editGes(
+    { commit },
+    values,
+  ) {
+    const isEmpty = (arr) => !Array.isArray(arr) || arr.length === 0;
+    if (isEmpty(values.employees)) {
+      delete values.employees;
+    }
+    commit("SET_PROCESSING");
+    commit("SET_ERROR", null);
+    commit("SET_IS_SUCCESS", false);
+    try {
+      await editGES(values?.id, values?.formData);
+      commit("SET_IS_SUCCESS");
+    } catch (error) {
+        commit("SET_ERROR", error);
+    } finally {
+      commit("SET_PROCESSING", false);
+    }
   },
 };
 
