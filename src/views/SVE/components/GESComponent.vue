@@ -33,9 +33,9 @@
             </div>
             <div style="position: absolute; width: 90%">
               <button
-                v-if="!risk"
                 @click.prevent="() => $emit('editGes')"
                 class="button-secundary"
+                :disabled="loading"
                 style="
                   width: 126px;
                   height: 32px;
@@ -359,7 +359,7 @@ export default {
     },
     paginateEmployeeGES(page = 1) {
       const me = this;
-      me.indexEmployee({ id: me.ges.id, values: { page } });
+      me.indexEmployee({ id: me.gesInfo.id, values: { page } });
     },
   },
 };

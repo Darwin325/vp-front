@@ -9,7 +9,11 @@ import {
 } from '@/core/functions/map-path-query'
 
 async function storeGES (data = {}) {
-  return await AxiosPermisos.post(path.store, true, data ,'v2')
+  return await AxiosPermisos.postSendFile(path.store, true, data ,'v2')
+}
+
+async function editGES (id, data = {}) {
+  return await AxiosPermisos.postSendFile(`${path.edit}/${id}`, true, data ,'v2')
 }
 
 async function uploadEmployees (data) {
@@ -35,6 +39,7 @@ async function searchEmployeeByLocation (data) {
 
 export {
   storeGES,
+  editGES,
   indexEmployeesGES,
   searchEmployeeByLocation,
   uploadEmployees
