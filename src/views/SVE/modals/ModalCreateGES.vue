@@ -5,6 +5,9 @@
     hide-footer
     centered
     @hidden="resetModal"
+    :noCloseOnBackdrop="getProcessing"
+    :noCloseOnEsc="getProcessing"
+    :hideHeaderClose="getProcessing"
   >
     <b-overlay :show="loading" rounded="sm">
       <template #overlay>
@@ -106,7 +109,7 @@
                 <div>
                   <UploadFile @uploadFile="uploadFile" />
                 </div>
-                <div class="mb-5">
+                <div class="mb-5 mt-4">
                   <v-select
                     class=""
                     placeholder=" Buscar empleado por nombre o cédula"
@@ -115,6 +118,7 @@
                     v-model="employee"
                     @search="filterEmployees"
                     @input="addTempEmployee()"
+                    :disabled="getProcessingEmployees"
                   >
                     <template slot="no-options">
                       No se encontró ningún trabajador
@@ -189,15 +193,19 @@
                 </div>
               </b-tab>
             </b-tabs>
-            <AlertComponent />
+            <AlertComponent :record="record" />
             <div class="row align-content-center justify-content-center">
               <div>
                 <button
-                  :disabled="getProcessing || validGes === false || getProcessingEmployees"
+                  :disabled="
+                    getProcessing ||
+                    validGes === false ||
+                    getProcessingEmployees
+                  "
                   class="button_primary mr-4"
                   @click.prevent="saveGes()"
                 >
-                  <span>{{  record?.id ? "Editar" : "Guardar" }} GES</span>
+                  <span>{{ record?.id ? "Editar" : "Guardar" }} GES</span>
                   <b-spinner v-if="getProcessing" />
                 </button>
               </div>
@@ -308,7 +316,7 @@ export default {
       usersNotExist: [],
       total: 0,
       page: 0,
-      tablesPages: {}
+      tablesPages: {},
     };
   },
   watch: {
@@ -331,7 +339,8 @@ export default {
       "getIsSuccess",
       "getProcessing",
       "getErrors",
-      "getEmployeesGES"
+      "getEmployeesGES",
+      "getUsersNotAdded",
     ]),
     validGes() {
       const me = this;
@@ -355,22 +364,15 @@ export default {
       me.notBelongUsers = [];
       me.usersNotExist = [];
       const formData = new FormData();
-      formData.append("file", me.formData.file);
+      if (me.formData.file) formData.append("file", me.formData.file);
       formData.append("name", me.formData?.nameGES);
       formData.append("code_type_ges", me.formData?.selectedGES?.id);
       formData.append("sve_id", me.formData?.sve?.id);
       formData.append("employees", me.employeesIds);
 
-      // {
-      //   name: me.formData?.nameGES,
-      //   code_type_ges: me.formData?.selectedGES?.id,
-      //   sve_id: me.formData?.sve?.id,
-      //   employees: me.employeesIds,
-      // }
-
       if (me.record?.id) {
         formData.append("id", me.record.id);
-        await me.editGes({formData, id: me.record.id});
+        await me.editGes({ formData, id: me.record.id });
       } else {
         await me.store(formData);
       }
@@ -397,9 +399,23 @@ export default {
 
       if (me.getIsSuccess) {
         me.$bvModal.hide("modal-create-ges");
-        me.messageModal = `Se ha ${me.record.id ? "actualizado" : "creado"} correctamente ${me.formData.nameGES} GES`;
+        let messageModal = `Se ha ${
+          me.record?.id ? "actualizado" : "creado"
+        } correctamente el GES ${me.formData.nameGES}`;
+
+        if (me.getUsersNotAdded) {
+          const total =
+            me.employeesIds.length +
+            (me.getUsersNotAdded?.totalUsersInFile -
+              me.getUsersNotAdded?.totalUsersNotAdded);
+          messageModal = `Se ha ${
+            me.record?.id ? "actualizado" : "creado"
+          } correctamente el GES ${
+            me.formData.nameGES
+          } y se agregaron ${total} Empleados`;
+        }
         me.$bvModal.show("modal-success");
-        me.$emit("updateTable", me.formData.selectedGES.id);
+        me.$emit("updateTable", me.formData.selectedGES.id, messageModal);
       }
     },
     filterEmployees(search, loading) {
@@ -430,7 +446,6 @@ export default {
       me.employeesSearch = me.employeesBySearch.filter((x) => {
         return !me.items.some((y) => y.id === x.id);
       });
-
       me.employeesIds = me.items.map((x) => {
         return x.id;
       });
@@ -447,7 +462,13 @@ export default {
       me.employeesSearch = [];
       me.employeesIds = [];
       me.items = [];
+      me.errors = [];
+      me.notBelongUsers = [];
+      me.usersNotExist = [];
       me.employee = null;
+      me.total = 0;
+      me.page = 0;
+      me.tablesPages = {};
       me.formData = {
         selectedGES: null,
         sve: null,
@@ -470,7 +491,7 @@ export default {
             cargo: x.charge,
             nombre: `${x.name} - ${x.cc}`,
             area: x.area,
-            id: x.id,
+            id: x.employee_id,
           });
         });
         me.total = me.getEmployeesGES.meta.total;

@@ -33,9 +33,9 @@
             </div>
             <div style="position: absolute; width: 90%">
               <button
-                v-if="!risk"
                 @click.prevent="() => $emit('editGes')"
                 class="button-secundary"
+                :disabled="loading"
                 style="
                   width: 126px;
                   height: 32px;

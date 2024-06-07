@@ -26,18 +26,18 @@
                 />
                 <Select
                   label="Caracterización del GES"
-                  name="caracterizacition_ges"
+                  name="characterization"
                   :options="options_C"
-                  :value="valuesFilter.caracterizacition_ges"
-                  v-model="valuesFilter.caracterizacition_ges"
+                  :value="valuesFilter.characterization"
+                  v-model="valuesFilter.characterization"
                 />
                 <div class="">
                   <Input
                     label="Nombre del GES"
-                    name="name_ges"
-                    :value="valuesFilter.name_ges"
+                    name="q"
+                    :value="valuesFilter.q"
                     @input="
-                      (event) => (valuesFilter.name_ges = event.target.value)
+                      (event) => (valuesFilter.q = event.target.value)
                     "
                   />
                 </div>
@@ -54,11 +54,11 @@
                 <div class="">
                   <Input
                     label="Nombre empleado o cédula"
-                    name="names_cedula"
-                    :value="valuesFilter.names_cedula"
+                    name="employee"
+                    :value="valuesFilter.employee"
                     @input="
                       (event) =>
-                        (valuesFilter.names_cedula = event.target.value)
+                        (valuesFilter.employee = event.target.value)
                     "
                   />
                 </div>
@@ -88,21 +88,26 @@
                 />
               </div>
             </div>
-            <div class="col-md-12 mb-5">
+            <div class="col-md-12 mb-5" v-if="isDisabled">
               <div class="d-flex justify-content-end">
                 <Button
                   variant="primary"
                   small
                   pill
                   class="mr-2"
+                  :disabled="loading"
+                  @click.prevent="submitFilter"
                 >
                   <span class="mr-2">Aplicar filtros</span>
+                  <b-spinner v-if="loading" />
                 </Button>
                 <Button
                   variant="danger"
                   small
                   pill
                   label="Limpiar filtros"
+                  @click.prevent="clearFilter"
+                  :disabled="loading || !isDisabled"
                 />
               </div>
             </div>
@@ -131,14 +136,18 @@ export default {
       type: Array,
       default: () => [],
     },
+    loading: {
+      type: Boolean,
+      default: false,
+    }
   },
   data() {
     return {
       valuesFilter: {
         type_sve: null,
-        caracterizacition_ges: null,
-        name_ges: null,
-        names_cedula: null,
+        characterization: null,
+        q: null,
+        employee: null,
         start_date: "",
         end_date: "",
       },
@@ -150,6 +159,40 @@ export default {
       ],
     };
   },
+  computed: {
+    isDisabled() {
+      const me = this;
+      return Object.values(me.valuesFilter).some(
+        (filter) => filter !== null && filter !== ""
+      );
+    },
+  },
+  methods: {
+    clearFilter() {
+      const me = this;
+      me.valuesFilter = {
+        type_sve: null,
+        characterization: null,
+        q: null,
+        employee: null,
+        start_date: "",
+        end_date: "",
+      }
+      me.$emit("submitFilter", null);
+    },
+    submitFilter() {
+      const me = this;
+      const searchValue = {
+        ...(me.valuesFilter.start_date && {start_date: me.valuesFilter.start_date }),
+        ...(me.valuesFilter.end_date && {end_date: me.valuesFilter.end_date }),
+        ...(me.valuesFilter.employee && {employee: me.valuesFilter.employee }),
+        ...(me.valuesFilter.q && {q: me.valuesFilter.q }),
+        ...(me.valuesFilter.type_sve && {type_sve: me.valuesFilter.type_sve.id }),
+        ...(me.valuesFilter.characterization && {characterization: me.valuesFilter.characterization.id }),
+      }
+      me.$emit("submitFilter", searchValue);
+    },
+  }
 };
 </script>
 

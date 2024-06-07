@@ -27,6 +27,7 @@ const state = () => ({
   processing: false,
   errors: null,
   isSuccess: false,
+  usersNotAdded: null
 });
 
 const mutations = {
@@ -55,6 +56,9 @@ const mutations = {
   SET_IS_SUCCESS(state, value = true) {
     state.isSuccess = value;
   },
+  SET_USERS_NOT_ADDED(state, usersNotAdded) {
+    state.usersNotAdded = usersNotAdded;
+  }
 };
 
 const actions = {
@@ -76,8 +80,6 @@ const actions = {
       );
     }
     commit("SET_EMPLOYEES", { data, links, meta });
-    // commit('SET_ERROR',[])
-    // commit('SET_IS_SUCCESS')
   },
 
   /**
@@ -95,7 +97,9 @@ const actions = {
     commit("SET_ERROR", null);
     commit("SET_IS_SUCCESS", false);
     try {
-      await storeGES(values);
+      const { data } = await storeGES(values);
+      if (data?.usersNotAdded?.length === 0) data.usersNotAdded = null;
+      commit("SET_USERS_NOT_ADDED", data?.usersNotAdded);
       commit("SET_IS_SUCCESS");
     } catch (error) {
         commit("SET_ERROR", error);
@@ -116,10 +120,13 @@ const actions = {
     commit("SET_ERROR", null);
     commit("SET_IS_SUCCESS", false);
     try {
-      await editGES(values?.id, values?.formData);
+      const { data } =await editGES(values?.id, values?.formData);
+      if (data?.usersNotAdded?.length === 0) data.usersNotAdded = null;
+
+      commit("SET_USERS_NOT_ADDED", data?.usersNotAdded);
       commit("SET_IS_SUCCESS");
     } catch (error) {
-        commit("SET_ERROR", error);
+      commit("SET_ERROR", error);
     } finally {
       commit("SET_PROCESSING", false);
     }
@@ -149,6 +156,7 @@ const getters = {
   getIsSuccess: (state) => {
     return state.isSuccess;
   },
+  getUsersNotAdded: (state) => state.usersNotAdded
 };
 
 export default {

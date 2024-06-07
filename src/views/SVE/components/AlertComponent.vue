@@ -4,15 +4,25 @@
       <div>
         <img src="@/assets/images/icons/information-line.svg" />
       </div>
-      <b
-        >Recuerda que puedes guardar el GES sin empleados o agregar los
-        empleados antes de dar clic en Guardar GES
+      <b>
+        {{
+          record
+            ? "Recuerda que puedes editar el GES en la sección de Identificación y en la sección de Agregar Empleados."
+            : "Recuerda que puedes guardar el GES sin empleados o agregar los empleados antes de dar clic en Guardar GES"
+        }}
       </b>
     </div>
   </b-alert>
 </template>
 <script>
-export default {};
+export default {
+  props: {
+    record: {
+      type: Object,
+      default: null,
+    },
+  },
+};
 </script>
 <style lang="scss">
 .alert-info {

@@ -39,6 +39,7 @@
         </button>
       </label>
     </form>
+    <a class="download-template" :href="`${host}/v2/health-tracker/ges-user-template`" target="_blank">Descargar plantilla</a>
   </div>
 </template>
 
@@ -48,6 +49,7 @@ export default {
     return {
       fileName: "",
       file: null,
+      host: process.env.VUE_APP_URL_API,
     };
   },
   methods: {
@@ -105,7 +107,6 @@ export default {
   gap: 10px !important;
   align-items: center !important;
   padding: 8px !important;
-  margin-bottom: 30px;
   border-radius: 8px;
   position: relative;
   z-index: 999;
@@ -141,7 +142,7 @@ export default {
   border-radius: 4px;
   border: 1px solid #ECEFF1;
   background-color: white;
-  margin-bottom: 30px;
+  margin-bottom: 5px;
 }
 .card-file-upload .card-file-upload-text {
   display: flex;
@@ -158,5 +159,11 @@ export default {
   border: none;
   background-color: transparent;
   padding: 0;
+}
+.download-template {
+  font-size: 14px;
+  color: #0C9E42;
+  text-decoration: underline;
+  cursor: pointer;
 }
 </style>
