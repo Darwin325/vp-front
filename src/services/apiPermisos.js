@@ -268,7 +268,7 @@ const uri = {
   getSvePercDash:'/health-tracker/ges/percentage-by-sve',
   getSveDash_Char:'/health-tracker/ges/dashboard/characterization',
   getSveDashPandA:'/health-tracker/ges/dashboard/case-management-by-process-and-areas',
-  getSveGesOha:'/health-tracker/employees/oh-analyst',
+  getSveGesOha:'/locations',
 
   
   ////////////////////// RIESGO POTENCIAL ////////////////////////
@@ -2265,32 +2265,16 @@ uploadPhonesEmployees: async (data) => {
     * Trae sve para el dashboard
     */
      getSveDash: async (data) => {
-      let link = "?";
-      if(data){
-        link +=`${data}`    
-     }
-      return await AxiosPermisos.get(uri.getSveDash + link, true, 'v2');
+      return await AxiosPermisos.get(uri.getSveDash, true, 'v2', data);
     },
     getSveDash_Char: async (data) => {
-      let link = "?";
-      if(data){
-        link +=`${data}`   
-     }
-      return await AxiosPermisos.get(uri.getSveDash_Char + link, true, 'v2');
+      return await AxiosPermisos.get(uri.getSveDash_Char, true, 'v2', data);
     },
     getSveGesClDash: async (data) => {
-      let link = "?";
-      if(data){
-        link +=`${data}`    
-     }
-      return await AxiosPermisos.get(uri.getSveGesClDash + link, true, 'v2');
+      return await AxiosPermisos.get(uri.getSveGesClDash, true, 'v2', data);
     },
     getSveDashPandA: async (data) => {
-      let link = "?";
-      if(data){
-        link +=`${data}`    
-     }
-      return await AxiosPermisos.get(uri.getSveDashPandA + link, true, 'v2');
+      return await AxiosPermisos.get(uri.getSveDashPandA, true, 'v2', data);
     },
      getSveGesDash: async ({data, id, page}) => {
       let link = "?";
