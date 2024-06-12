@@ -357,19 +357,19 @@ export default {
       "actDeleteGES",
       "actGetSVElist",
     ]),
-    ...mapActions("htGes", ["indexEmployee"]),
+    ...mapActions("htGes", ["indexEmployee", "updateStateEmployee"]),
     findItem(id) {
       const me = this;
       me.isTable = false;
       me.getGes(id);
     },
     async getGes(x) {
-      if (!this.risk) {
-        this.actGetGES(x).then(async () => {
-          this.gesInfo = this.ges;
-          await this.indexEmployee({ id: this.gesInfo.id });
-        });
-      }
+      const me = this;
+      me.updateStateEmployee();
+      me.actGetGES(x).then(async () => {
+        me.gesInfo = me.ges;
+        await me.indexEmployee({ id: me.gesInfo.id });
+      });
     },
     listSVE() {
       this.actGetSVElist().then(() => {

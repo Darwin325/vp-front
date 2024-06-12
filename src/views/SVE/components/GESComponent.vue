@@ -159,36 +159,59 @@
 
       <b-tabs content-class="mt-5">
         <b-tab title="Información de personas" v-model="tabsGesEmployees">
-          <div v-if="!risk">
-            <template>
-              <b-table
-                :fields="fields"
-                :busy="getProcessingEmployees"
-                :items="getEmployeesGES.data"
-                class="col-12 mt-5 table-views p-0"
-              >
-                <template #cell(name)="row">
-                  {{ row.item.name }}<br />
-
-                  <b>c.c. {{ row.item.cc }}</b>
-                </template>
-                <template #table-busy>
-                  <div class="text-center my-2 mb-3">
-                    <OverlayButton clase="overlay-md"></OverlayButton>
-                  </div>
-                </template>
-              </b-table>
-              <div
-                class="col-12 cont-pagination my-5 d-flex justify-content-center"
-              >
-                <Pagination
-                  :data="getEmployeesGES"
-                  :limit="10"
-                  @pagination-change-page="paginateEmployeeGES"
+          <div v-if="gesInfo.ipts > 0" class="d-flex justify-content-start">
+            <button
+              class="button-primary"
+              :disabled="isDisabled"
+              @click.prevent="saveSelected"
+            >
+              <span
+                >Guardar selección
+                <img
+                  class="pl-1 mb-1"
+                  src="@/assets/images/icons/save-white.svg"
+                />
+              </span>
+            </button>
+          </div>
+          <div>
+            <b-table
+              :fields="fields"
+              :busy="getProcessingEmployees"
+              :items="getEmployeesGES.data"
+              selectable
+              @row-selected="onRowSelected"
+              ref="selectableTable"
+              class="col-12 mt-5 table-views p-0 table-view-employees"
+            >
+              <template #cell(name)="row">
+                {{ row.item.name }}<br />
+                <b>c.c. {{ row.item.cc }}</b>
+              </template>
+              <template #table-busy>
+                <div class="text-center my-2 mb-3">
+                  <OverlayButton clase="overlay-md"></OverlayButton>
+                </div>
+              </template>
+              <template #cell(selected)="row">
+                <div
+                  class="d-flex justify-content-center align-items-center"
+                  style="height: 30px"
                 >
-                </Pagination>
-              </div>
-            </template>
+                  <input type="checkbox" :checked="row.item.isSelected" />
+                </div>
+              </template>
+            </b-table>
+            <div
+              class="col-12 cont-pagination my-5 d-flex justify-content-center"
+            >
+              <Pagination
+                :data="getEmployeesGES"
+                :limit="10"
+                @pagination-change-page="paginateEmployeeGES"
+              >
+              </Pagination>
+            </div>
           </div>
         </b-tab>
         <b-tab
@@ -252,26 +275,27 @@
             <div
               class="col-12 cont-pagination my-5 d-flex justify-content-center"
             >
-            <!-- @pagination-change-page="getHistoryGes" -->
-              <Pagination
-                :data="gesHistory"
-              ></Pagination>
+              <!-- @pagination-change-page="getHistoryGes" -->
+              <Pagination :data="gesHistory"></Pagination>
             </div>
           </div>
         </b-tab>
       </b-tabs>
     </div>
+    <ModalSavePersonIPTRequired v-if="!isDisabled" :selected="selected" />
   </div>
 </template>
 
 <script>
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
+import ModalSavePersonIPTRequired from "../modals/ModalSavePersonIPTRequired.vue";
 import { mapGetters, mapActions, mapState } from "vuex";
 export default {
   components: {
     OverlayButton,
-    Pagination
+    Pagination,
+    ModalSavePersonIPTRequired,
   },
   props: {
     gesInfo: {
@@ -292,6 +316,10 @@ export default {
       newCalification: false,
       tabsGesEmployees: 0,
       fields: [
+        {
+          key: "selected",
+          label: "",
+        },
         {
           key: "name",
           label: "Nombre / C.C",
@@ -319,14 +347,21 @@ export default {
       ],
       itemsHistoryGes: [],
       fieldsHistoryGes: ["Id", "Tipo", "Fecha", "Detalles"],
+      selected: [],
+      page: 1,
     };
   },
   computed: {
     ...mapGetters("htGes", ["getProcessingEmployees", "getEmployeesGES"]),
-    ...mapState("modSVE", [
-      "gesHistory",
-      "loadinghis"
-    ]),
+    ...mapState("modSVE", ["gesHistory", "loadinghis"]),
+    isDisabled() {
+      const me = this;
+      if (me.selected.length === me.gesInfo.ipts) {
+        return false;
+      } else {
+        return true;
+      }
+    },
   },
   watch: {
     tabsGesEmployees() {
@@ -335,13 +370,14 @@ export default {
         me.getHistoryGes(1);
       }
     },
+    "getEmployeesGES.data"() {
+      const me = this;
+      if (me.selected.length > 0) me.loadSelected(me.getEmployeesGES.data);
+    },
   },
   methods: {
-    ...mapActions("modSVE", [
-      "actGetHistoryGES",
-      "ges"
-    ]),
-    ...mapActions("htGes", ["indexEmployee"]),
+    ...mapActions("modSVE", ["actGetHistoryGES", "ges"]),
+    ...mapActions("htGes", ["indexEmployee", "updateSelectedEmployees"]),
     getHistoryGes(page = 1) {
       const me = this;
       me.itemsHistoryGes = [];
@@ -359,10 +395,71 @@ export default {
     },
     paginateEmployeeGES(page = 1) {
       const me = this;
+      me.page = page;
       me.indexEmployee({ id: me.gesInfo.id, values: { page } });
+    },
+    onRowSelected(items) {
+      const me = this;
+      if (!me.getProcessingEmployees) {
+        // if (me.selected.length < me.gesInfo.ipts && me.gesInfo.ipts > 0) {
+        me.getEmployeesGES.data.forEach((x) => {
+          x.isSelected = items.some((y) => y.id === x.id);
+        });
+        // } else {
+        //   me.getEmployeesGES.data.forEach((x) => {
+        //     if (
+        //       me.selected.some((y) => y.id === x.id) &&
+        //       !items.some((y) => y.id === x.id)
+        //     ) {
+        //       x.isSelected = false;
+        //     }
+        //   });
+        // }
+  
+        // if (me.gesInfo.ipts > 0 && items.length > me.gesInfo.ipts) {
+        //   me.getEmployeesGES.data.forEach((x, index) => {
+        //     if (!x.isSelected) me.$refs.selectableTable.unselectRow(index);
+        //   });
+        // }
+        me.updateSelectedEmployees(me.getEmployeesGES.data);
+        me.loadSelected(me.getEmployeesGES.data);
+      }
+    },
+    loadSelected(items) {
+      const me = this;
+      if (!me.getProcessingEmployees) {
+        const record = me.selected.find((y) => y.page === me.page);
+        console.log(record)
+        if (record) {
+          record.data = items.filter((x) => x.isSelected);
+        } else {
+          me.selected.push({
+            page: me.page,
+            data: items.filter((x) => x.isSelected),
+          });
+        }
+        console.log(me.selected);
+      }
+    },
+    saveSelected() {
+      const me = this;
+      me.$bvModal.show("modal-save-person-ipt-required");
+      console.log("selected", me.selected);
     },
   },
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="css">
+.table-view-employees thead tr th:first-child {
+  width: 40px !important;
+}
+
+.table-view-employees tbody tr td:first-child {
+  width: 40px !important;
+}
+
+/* .table-view-employees tr td {
+  background-color: transparent !important;
+} */
+</style>
