@@ -157,10 +157,16 @@
                           :items="items"
                           head-variant="light"
                           class="col-12 mt-2 table-views"
+                          show-empty
                         >
                           <template #table-busy>
                             <div class="text-center my-2 mb-3">
                               <OverlayButton></OverlayButton>
+                            </div>
+                          </template>
+                          <template #empty>
+                            <div class="text-center my-2">
+                              <h2>Sin datos para mostrar</h2>
                             </div>
                           </template>
                           <template #cell(option)="row">
