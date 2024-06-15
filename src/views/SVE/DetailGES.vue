@@ -40,7 +40,7 @@
 
               <b-tabs content-class="mt-5" v-model="tabIndex">
                 <b-tab title="Información de personas">
-                  <table-info-person :ges="ges" />
+                  <table-info-person :ges="ges" @savePersonIpt="savePersonIpt" />
                 </b-tab>
                 <b-tab title="Historial de modificaciones">
                   <div v-if="isVisibledHistory">
@@ -51,7 +51,7 @@
                   title="Personas seleccionadas para IPT"
                   v-if="ges.ipts > 0"
                 >
-                  <table-person-selected-ipt :selected="[]" />
+                  <table-person-selected-ipt v-if="tabIndex === 2 ? true : false" />
                 </b-tab>
               </b-tabs>
             </div>
@@ -59,6 +59,8 @@
         </div>
       </div>
     </div>
+    <!-- 3 MODAL PROCESO EXITOSO  -->
+    <modal-success :messageModal="messageModal" :getUsersNotAdded="{}" />
   </div>
 </template>
 
@@ -71,6 +73,7 @@ import TablePersonSelectedIpt from "./components/TablePersonSelectedIpt.vue";
 import InfoGes from "./components/detailGes/InfoGes.vue";
 import TableInfoPerson from "./components/detailGes/TableInfoPerson.vue";
 import TableHistory from "./components/detailGes/TableHistory.vue";
+import ModalSuccess from "./modals/ModalSuccess";
 
 export default {
   components: {
@@ -82,11 +85,13 @@ export default {
     InfoGes,
     TableInfoPerson,
     TableHistory,
+    ModalSuccess,
   },
   data() {
     return {
       tabIndex: 0,
       id: this.$route.params.id,
+      messageModal: "Recuerda por favor diligenciar el formulario de IPT por cada uno de los trabajadores",
     };
   },
   computed: {
@@ -111,6 +116,10 @@ export default {
     updateGES() {
       const me = this;
       me.getGes(me.id);
+    },
+    savePersonIpt() {
+      const me = this;
+      me.tabIndex = 2;
     },
   },
   mounted() {

@@ -32,6 +32,14 @@ async function searchEmployeeByLocation (data) {
   }
   return await AxiosPermisos.get(path.employeesByLocation + params, true, 'v2');
 }
+
+async function saveEmployeesIpt (data) {
+  return await AxiosPermisos.post(path.saveEmployeesIpt, true, data ,'v2')
+}
+
+async function getEmployeesIpt (id, data) {
+  return await AxiosPermisos.get(`${path.getEmployeesIpt}/${id}/employees`, true, 'v2', data);
+}
 //
 // async function forgetManagerBlock (id = '')  {
 //   return await AxiosPermisos.delete(`${path.forgetBlock}${id}`, true, 'v2')
@@ -42,5 +50,7 @@ export {
   editGES,
   indexEmployeesGES,
   searchEmployeeByLocation,
-  uploadEmployees
+  uploadEmployees,
+  saveEmployeesIpt,
+  getEmployeesIpt
 }

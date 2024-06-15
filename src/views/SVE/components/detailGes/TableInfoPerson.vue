@@ -59,6 +59,7 @@
     <ModalSavePersonIPTRequired
       :selected="itemsSelected().selecteds"
       v-if="!isDisabled"
+      @savePersonIpt="() => $emit('savePersonIpt')"
     />
   </div>
 </template>

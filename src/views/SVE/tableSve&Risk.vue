@@ -181,22 +181,22 @@ export default {
         await me.indexEmployee({ id: me.gesInfo.id });
       });
     },
-    editGes() {
+    editGes(item) {
       const me = this;
       me.titleModalGes = "Editar GES";
       me.record = {
-        id: me.ges.id,
-        nameGES: me.ges.name,
+        id: item.id,
+        nameGES: item.name,
         selectedGES: {
-          id: me.ges.type,
+          id: item.type_ges,
           name:
-            me.ges.type === "administrative"
+            item.type_ges === "administrative"
               ? "GES Administrativo"
               : "GES Operativo",
         },
         sve: {
-          id: me.ges.sve_id,
-          name: me.ges.sve,
+          id: item.sve_id,
+          name: item.sve,
         },
       };
       me.$bvModal.show("modal-create-ges");
@@ -353,7 +353,10 @@ export default {
               break;
           }
           me.dataTable.rows.push({
+            id: x.id,
             name: x.name,
+            sve_id: x.sve_id,
+            type_ges: x.type,
             people: x.total_employees,
             diseases: x.total_diseases,
             type: status,

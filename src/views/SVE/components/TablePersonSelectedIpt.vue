@@ -1,30 +1,53 @@
 <template>
   <div>
     <b-table
-      :items="selected"
+      :items="records"
       :fields="fields"
+      :busy="isBusy"
       class="table-person-selected-ipt"
+      show-empty
     >
+      <template #empty>
+        <div class="text-center my-2">
+          <h2>Sin datos para mostrar</h2>
+        </div>
+      </template>
+      <template #table-busy>
+        <div class="text-center my-2 mb-3">
+          <overlay-button></overlay-button>
+        </div>
+      </template>
       <template #cell(name)="row">
         {{ row.item.name }}<br />
         <b>c.c. {{ row.item.cc }}</b>
       </template>
       <template #cell(action)="row">
-        <button class="button-primary w-100" @click.prevent="formIPT(row.item)">
+        <span v-if="row.item.made_at">{{ row.item.made_at }}</span>
+        <button v-else class="button-primary w-100" @click.prevent="formIPT(row.item)">
           <span>Diligenciar IPT </span>
         </button>
       </template>
     </b-table>
+    <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+      <Pagination
+        v-if="!isBusy"
+        :data="tablePerson"
+        :limit="15"
+        @pagination-change-page="loadRowsPag"
+      ></Pagination>
+    </div>
   </div>
 </template>
 
 <script>
+import { getEmployeesIpt } from "@/services/health-tracker/ges/service";
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+import Pagination from "laravel-vue-pagination";
+
 export default {
-  props: {
-    selected: {
-      type: Array,
-      default: () => [],
-    },
+  components: {
+    OverlayButton,
+    Pagination,
   },
   data() {
     return {
@@ -54,12 +77,71 @@ export default {
           label: "Registro de IPT",
         },
       ],
+      id: this.$route.params.id,
+      isBusy: false,
+      tablePerson: {},
+      records: [],
+      page: 1,
     };
   },
   methods: {
     formIPT(item) {
-      console.log(item);
+      const me = this;
+      me.$router.push({ name: "formIPT", params: { id: item.employee_id, ges_id: item.ges_id } });
     },
+    async getEmployeesIpt() {
+      const me = this;
+      const params = {
+        page: me.page
+      }
+      try {
+        me.isBusy = true;
+        me.records = [];
+        me.tablePerson = [];
+        const { data } = await getEmployeesIpt(me.id, params);
+        me.tablePerson = data;
+        // me.tablePerson = {
+        //   links: data.links,
+        //   data: data.data,
+        //   meta: {
+        //     current_page: data.current_page,
+        //     from: data.from,
+        //     last_page: data.last_page,
+        //     path: data.path,
+        //     per_page: data.per_page,
+        //     to: data.to,
+        //     total: data.total,
+        //   }
+        // };
+        data?.data?.forEach((x) => {
+          me.records.push({
+            charge: x?.employee?.position?.name,
+            name: x?.employee?.name,
+            cc: x?.employee?.cc,
+            area: x?.employee?.core_area?.name,
+            health_condition: "N/A",
+            categorization: "N/A",
+            made_at: x?.made_at,
+            employee_id: x?.core_employee_id,
+            id: x?.id,
+            ges_id: x?.ges_id
+          })
+        });
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.isBusy = false;
+      }
+    },
+    loadRowsPag(page) {
+      const me = this;
+      me.page = page;
+      me.getEmployeesIpt();
+    }
+  },
+  mounted() {
+    const me = this;
+    me.getEmployeesIpt();
   },
 };
 </script>

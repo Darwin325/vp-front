@@ -50,7 +50,7 @@
 
         <button
           class="button-table-employee"
-          @click.prevent="() => $emit('editGes', row.item.type.id)"
+          @click.prevent="() => $emit('editGes', row.item)"
         >
           <span class="icon-pencil centerImg1 resaltar"> </span>
         </button>

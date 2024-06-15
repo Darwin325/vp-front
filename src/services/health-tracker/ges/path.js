@@ -10,6 +10,7 @@ const path = {
     forget: basePath.concat('/ges'),
     employees: '/employees',
     employeesByLocation: basePath.concat('/employee/by-location'),
-    uploadEmployees: basePath.concat('/ges/upload-ges-file'),
+    saveEmployeesIpt: basePath.concat('/ipt'),
+    getEmployeesIpt: basePath.concat('/ipt/ges'),
 }
 export { path }

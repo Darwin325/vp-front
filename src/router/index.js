@@ -756,7 +756,7 @@ const routes = [
   },
 
   {
-    path: "/formulario-ipt/:id",
+    path: "/formulario-ipt/:id/:ges_id",
     name: "formIPT",
     component: () => import("@/views/SVE/FormIPT.vue"),
     meta: {
