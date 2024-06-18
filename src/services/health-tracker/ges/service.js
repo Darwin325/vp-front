@@ -40,6 +40,14 @@ async function saveEmployeesIpt (data) {
 async function getEmployeesIpt (id, data) {
   return await AxiosPermisos.get(`${path.getEmployeesIpt}/${id}/employees`, true, 'v2', data);
 }
+
+async function getQuestionsIpt () {
+  return await AxiosPermisos.get(path.getQuestion, true, 'v2')
+}
+
+async function saveQuestion (id, data) {
+  return await AxiosPermisos.postSendFile(`${path.saveQuestion}/${id}`, true, data, 'v2')
+}
 //
 // async function forgetManagerBlock (id = '')  {
 //   return await AxiosPermisos.delete(`${path.forgetBlock}${id}`, true, 'v2')
@@ -52,5 +60,7 @@ export {
   searchEmployeeByLocation,
   uploadEmployees,
   saveEmployeesIpt,
-  getEmployeesIpt
+  getEmployeesIpt,
+  getQuestionsIpt,
+  saveQuestion
 }

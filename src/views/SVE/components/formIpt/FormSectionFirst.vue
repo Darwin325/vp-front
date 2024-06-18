@@ -10,25 +10,28 @@
       <b-col cols="12" class="mb-5">
         <Input
           label="Nombre del inspector"
-          name="name"
-          :value="formData.name"
-          @input="(event) => (formData.name = event.target.value)"
+          name="inspection_by"
+          :value="formData.inspection_by"
+          :required="true"
+          @input="(event) => (formData.inspection_by = event.target.value)"
         />
       </b-col>
       <b-col cols="12" class="mb-5">
         <Input
           label="Lista de herramientas utilizadas para la tarea"
-          name="list_tools"
-          :value="formData.list_tools"
-          @input="(event) => (formData.list_tools = event.target.value)"
+          name="tool_list"
+          :value="formData.tool_list"
+          :required="true"
+          @input="(event) => (formData.tool_list = event.target.value)"
         />
       </b-col>
       <b-col cols="12" class="mb-5">
         <Input
           label="Lista de materiales utilizados para la tarea"
-          name="list_materials"
-          :value="formData.list_materials"
-          @input="(event) => (formData.list_materials = event.target.value)"
+          name="material_list"
+          :value="formData.material_list"
+          :required="true"
+          @input="(event) => (formData.material_list = event.target.value)"
         />
       </b-col>
     </b-row>
@@ -45,11 +48,20 @@ export default {
   data() {
     return {
       formData: {
-        name: "",
-        list_tools: "",
-        list_materials: "",
+        inspection_by: "",
+        tool_list: "",
+        material_list: "",
       },
     };
+  },
+  watch: {
+    formData: {
+      handler() {
+        const me = this;
+        me.$emit("changeFirstForm", me.formData);
+      },
+      deep: true,
+    },
   },
 };
 </script>

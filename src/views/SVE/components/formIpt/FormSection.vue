@@ -1,46 +1,70 @@
 <template>
-  <div class="card-form-section mt-5">
-    <b-alert show variant="warning" class="alert-warning-form-ipt">
-      <div class="d-flex align-items-center">
-        <div class="mr-3">
-          <img
-            src="@/assets/images/icons/warning-blue.svg"
-            alt=""
-            width="28px"
-            height="28px"
+  <div>
+    <h1 class="title-form-ipt">{{ categoryName }}</h1>
+    <template v-if="subQuetions.length > 0">
+      <div v-for="subquestion in subQuetions" :key="subquestion.subcategory_id">
+        <h1 class="subtitle-form-ipt">{{ subquestion?.subcategory }}</h1>
+        <div v-for="question in subquestion.questions" :key="question.id">
+          <div class="mt-4">
+            <p class="ask-form-ipt">
+              {{ question.number }}. {{ question.question }}
+              <strong>*</strong>
+            </p>
+            <input-check-box
+              :options="options"
+              :id="question.id"
+              @answerQuestion="
+                (value) =>
+                  $emit('answerQuestion', { ...value, categoryId: categoryId })
+              "
+            />
+          </div>
+        </div>
+      </div>
+    </template>
+    <template v-else>
+      <div v-for="question in questions" :key="question.id">
+        <div class="mt-4">
+          <p class="ask-form-ipt">
+            {{ question.number }}. {{ question.question }}
+            <strong>*</strong>
+          </p>
+          <input-check-box
+            :options="options"
+            :id="question.id"
+            @answerQuestion="
+              (value) =>
+                $emit('answerQuestion', { ...value, categoryId: categoryId })
+            "
           />
         </div>
-        <p
-          style="
-            font-size: 16px;
-            color: #263238;
-            margin-bottom: 0;
-            font-weight: 400;
-          "
-        >
-          Selecciona <strong>Si</strong> o <strong>NO</strong> para responder la
-          siguientes preguntas, de ser posible ten en cuenta la verificación de
-          documentos.
-        </p>
       </div>
-    </b-alert>
-    <hr class="hr-form-ipt" />
-    <div>
-      <h1 class="title-form-ipt">Aspecto a evaluar</h1>
-      <div class="mt-4">
-        <p class="ask-form-ipt">
-          1. Existe programa de seguridad y salud en el trabajo en la empresa
-          <strong>*</strong>
-        </p>
-        <input-check-box :options="options" />
-      </div>
-    </div>
+    </template>
   </div>
 </template>
 
 <script>
 import InputCheckBox from "./InputCheckBox.vue";
+
 export default {
+  props: {
+    questions: {
+      type: Array,
+      default: () => [],
+    },
+    subQuetions: {
+      type: Array,
+      default: () => [],
+    },
+    categoryId: {
+      type: Number,
+      default: 0,
+    },
+    categoryName: {
+      type: String,
+      default: "",
+    },
+  },
   components: {
     InputCheckBox,
   },
@@ -81,7 +105,17 @@ export default {
   font-weight: 700 !important;
   line-height: 28px !important;
   text-align: left !important;
-  color: #5D5FEF !important;
+  color: #5d5fef !important;
+  text-transform: none !important;
+}
+
+.subtitle-form-ipt {
+  font-family: Ubuntu !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 28px !important;
+  text-align: left !important;
+  color: #5d5fef !important;
   text-transform: none !important;
 }
 
@@ -118,6 +152,11 @@ export default {
   height: 20px;
 }
 
+.custom-radio .custom-control-input {
+  width: 2rem !important;
+  height: 2rem !important;
+}
+
 .custom-radio
   .custom-control-input:disabled:checked
   ~ .custom-control-label::before {
@@ -135,16 +174,21 @@ export default {
   align-items: center !important;
 }
 
-.was-validated .custom-control-input:valid ~ .custom-control-label, .custom-control-input.is-valid ~ .custom-control-label {
-  color: #5D5FEF !important;
+.was-validated .custom-control-input:valid ~ .custom-control-label,
+.custom-control-input.is-valid ~ .custom-control-label {
+  color: #5d5fef !important;
 }
 
-.was-validated .custom-control-input:valid:checked ~ .custom-control-label::before, .custom-control-input.is-valid:checked ~ .custom-control-label::before {
-  border-color: #5D5FEF;
-  background-color: #5D5FEF;
+.was-validated
+  .custom-control-input:valid:checked
+  ~ .custom-control-label::before,
+.custom-control-input.is-valid:checked ~ .custom-control-label::before {
+  border-color: #5d5fef;
+  background-color: #5d5fef;
 }
 
-.was-validated .custom-control-input:valid ~ .custom-control-label::before, .custom-control-input.is-valid ~ .custom-control-label::before {
-    border-color: #5D5FEF;
+.was-validated .custom-control-input:valid ~ .custom-control-label::before,
+.custom-control-input.is-valid ~ .custom-control-label::before {
+  border-color: #5d5fef;
 }
 </style>

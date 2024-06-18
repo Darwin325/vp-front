@@ -12,5 +12,7 @@ const path = {
     employeesByLocation: basePath.concat('/employee/by-location'),
     saveEmployeesIpt: basePath.concat('/ipt'),
     getEmployeesIpt: basePath.concat('/ipt/ges'),
+    getQuestion: basePath.concat('/ipt/questions'),
+    saveQuestion: basePath.concat('/ipt'),
 }
 export { path }

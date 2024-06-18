@@ -36,10 +36,10 @@
               <ProfileEmployee :employee="employee" :loading="loading" />
             </div>
             <div class="mb-5">
-              <FormSectionFirst />
+              <FormSectionFirst @changeFirstForm="changeFirstForm" />
             </div>
             <div class="mb-5">
-              <TabsComponent />
+              <TabsComponent @saveQuestion="saveQuestion" :isQuestionsFirst="isQuestionsFirst" :isBusy="isBusy" />
             </div>
           </div>
         </div>
@@ -49,13 +49,13 @@
 </template>
 
 <script>
+import { saveQuestion } from "@/services/health-tracker/ges/service";
 import ApiPermisos from "@/services/apiPermisos";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import ProfileEmployee from "./components/formIpt/ProfileEmployee.vue";
 import FormSectionFirst from "./components/formIpt/FormSectionFirst.vue";
 import TabsComponent from "./components/formIpt/TabsComponent.vue";
-
 export default {
   components: {
     HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
@@ -71,7 +71,22 @@ export default {
       ges_id: this.$route.params.ges_id,
       employee: {},
       loading: true,
+      isBusy: false,
+      formData: {
+        inspection_by: "",
+        tool_list: "",
+        material_list: "",
+        observation: "",
+        work_analysis_file: null,
+        answers: [],
+      },
     };
+  },
+  computed: {
+    isQuestionsFirst() {
+      const me = this;
+      return me.formData.inspection_by !== "" && me.formData.tool_list !== "" && me.formData.material_list !== "";
+    }
   },
   methods: {
     async loadProfileEmployee() {
@@ -84,6 +99,38 @@ export default {
         console.log(error);
       } finally {
         me.loading = false;
+      }
+    },
+    changeFirstForm(data) {
+      const me = this;
+      me.formData = { ...me.formData, ...data };
+    },
+    async saveQuestion(data) {
+      const me = this;
+      me.isBusy = true;
+      me.formData = { ...me.formData, ...data };
+      console.log(me.formData)
+      const formData = new FormData();
+      formData.append("inspection_by", me.formData.inspection_by);
+      formData.append("tool_list", me.formData.tool_list);
+      formData.append("material_list", me.formData.material_list);
+      formData.append("observation", me.formData.observation);
+      formData.append("work_analysis_file", me.formData.work_analysis_file);
+      formData.append("answers", me.formData.answers);
+      try {
+        const res = await saveQuestion(me.id, formData);
+        console.log(res)
+      } catch (error) {
+        console.log(error);
+        me.$bvToast.toast("Error en el servidor, vuelve a intentarlo", {
+          title: "Error al guardar Formulario",
+          autoHideDelay: 3000,
+          appendToast: true,
+          variant: "danger",
+          solid: true,
+        });
+      } finally {
+        me.isBusy = false;
       }
     },
   },

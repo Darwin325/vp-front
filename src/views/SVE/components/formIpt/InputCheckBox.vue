@@ -1,13 +1,14 @@
 <template>
-  <div>
+  <div class="radio-ipt">
     <b-form-radio-group
+      :id="`checkbox-ipt-${id}`"
       v-model="value"
       :options="options"
       :state="state"
-      name="radio-validation"
+      :name="`checkbox-ipt-${id}`"
       @change="inputChange(value)"
     >
-      <b-form-invalid-feedback :state="state"
+      <b-form-invalid-feedback class="text-left" :state="state"
         >Campo requerido</b-form-invalid-feedback
       >
       <!-- <b-form-valid-feedback :state="state">Thank you</b-form-valid-feedback> -->
@@ -23,6 +24,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    id: {
+      type: Number,
+      default: 0,
+    },
   },
   data() {
     return {
@@ -36,10 +41,18 @@ export default {
   },
   methods: {
     inputChange(value) {
-      console.log("enrter", value);
+      const me = this;
+      me.$emit("answerQuestion", { value, id: me.id });
     },
   },
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss">
+.radio-ipt {
+  display: flex;
+  justify-content: flex-start;
+  align-items: start;
+  flex-direction: column;
+}
+</style>

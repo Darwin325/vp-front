@@ -1,36 +1,312 @@
 <template>
   <div>
-    <b-tabs v-model="tabIndex" class="tabs-section-form-ipt">
-      <b-tab title="Aspecto a evaluar">
-        <FormSection />
-      </b-tab>
-      <b-tab title="Aspecto a evaluar del ambiente">Tab contents 2</b-tab>
-      <b-tab title="Carga física del trabajo">Tab contents 3</b-tab>
-    </b-tabs>
+    <b-overlay :show="loading" rounded="sm">
+      <template #overlay>
+        <OverlayButton clase="overlay-md"> </OverlayButton>
+      </template>
+      <b-tabs v-model="tabIndex" class="tabs-section-form-ipt">
+        <div class="card-form-section mt-5">
+          <b-alert show variant="warning" class="alert-warning-form-ipt">
+            <div class="d-flex align-items-center">
+              <div class="mr-3">
+                <img
+                  src="@/assets/images/icons/warning-blue.svg"
+                  alt=""
+                  width="28px"
+                  height="28px"
+                />
+              </div>
+              <p
+                style="
+                  font-size: 16px;
+                  color: #263238;
+                  margin-bottom: 0;
+                  font-weight: 400;
+                "
+              >
+                Selecciona <strong>Si</strong> o <strong>NO</strong> para
+                responder la siguientes preguntas, de ser posible ten en cuenta
+                la verificación de documentos.
+              </p>
+            </div>
+          </b-alert>
+          <hr class="hr-form-ipt" />
+          <b-tab v-for="question in questions" :key="question.category_id">
+            <template #title>
+              <div class="d-flex align-items-center">
+                {{ question?.category }}
+                <b-spinner
+                  type="grow"
+                  small
+                  variant="danger"
+                  class="ml-2"
+                  v-if="validateAnswer(question.answers)"
+                />
+                <span class="ml-2" v-else>&nbsp;</span>
+              </div>
+            </template>
+            <FormSection
+              :questions="question?.questions"
+              :subQuetions="question?.subQuetions"
+              :categoryId="question?.category_id"
+              :categoryName="question?.category"
+              @answerQuestion="answerQuestion"
+              @previous="previous"
+              @next="next"
+            />
+          </b-tab>
+          <template v-if="isDisabled && !loading">
+            <hr class="hr-form-ipt" />
+            <b-row class="mt-5">
+              <b-col cols="12" class="mb-5">
+                <Textarea
+                  label="Observaciones adicionales"
+                  name="observation"
+                  :rows="'3'"
+                  :value="formData.observation"
+                  @input="
+                    (event) => (formData.observation = event.target.value)
+                  "
+                />
+              </b-col>
+              <b-col cols="12" class="mb-4 d-flex">
+                <UploadFileIPT @uploadFileIPT="uploadFileIPT" />
+              </b-col>
+            </b-row>
+          </template>
+          <div class="mt-5 d-flex justify-content-between">
+            <button
+              class="button_primary"
+              :disabled="tabIndex <= 0 || isBusy"
+              @click.prevent="previous"
+            >
+              Anterior
+            </button>
+            <button
+              class="button_primary"
+              @click.prevent="saveQuestion"
+              :disabled="isBusy"
+              v-if="isSave && isDisabled && isQuestionsFirst"
+            >
+              Guardar
+              <b-spinner v-if="isBusy" />
+            </button>
+            <button
+              class="button_primary"
+              @click.prevent="next"
+              v-else
+              :disabled="isDisabled"
+            >
+              Siguiente
+            </button>
+          </div>
+        </div>
+      </b-tabs>
+    </b-overlay>
   </div>
 </template>
 
 <script>
+import { getQuestionsIpt } from "@/services/health-tracker/ges/service";
 import FormSection from "./FormSection.vue";
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+import UploadFileIPT from "./UploadFileIPT.vue";
+import useInputs from "@/components/general/Inputs";
+
+const { Textarea } = useInputs();
 export default {
-  components: {
-    FormSection,
+  props: {
+    isQuestionsFirst: {
+      type: Boolean,
+      default: false,
+    },
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
+      loading: false,
+      questions: [],
       tabIndex: 0,
+      count: 1,
+      formData: {
+        observation: "",
+        work_analysis_file: null,
+      },
     };
+  },
+  components: {
+    FormSection,
+    OverlayButton,
+    UploadFileIPT,
+    Textarea,
+  },
+  computed: {
+    isDisabled() {
+      const me = this;
+      return me.tabIndex === me.questions.length - 1 ? true : false;
+    },
+    isSave() {
+      const me = this;
+      return me.answers.every((x) => x.answers != null);
+    },
+    answers() {
+      const me = this;
+      let answers = [];
+      me.questions.forEach((x) => {
+        x.answers.forEach((y) => {
+          answers.push(y);
+        });
+      });
+      return answers;
+    },
+  },
+  methods: {
+    validateAnswer(answers) {
+      let isValid = true;
+      isValid = answers.some((x) => x.answers == null);
+      return isValid;
+    },
+    async loadQuestions() {
+      const me = this;
+      const questions = [];
+      me.loading = true;
+      me.count = 1;
+      me.questions = [];
+      try {
+        const { data } = await getQuestionsIpt();
+        data?.forEach((x) => {
+          const record = questions.find(
+            (y) => y?.category_id === x?.category_id
+          );
+          if (record) {
+            record.questions.push({
+              id: x?.id,
+              question: x?.question,
+              subcategory: x?.subcategory?.name,
+              subcategory_id: x?.subcategory_id,
+              number: me.count++,
+            });
+            record.answers.push({
+              question_id: x?.id,
+              answers: null,
+            });
+          } else {
+            questions.push({
+              category_id: x?.category_id,
+              category: x?.category?.name,
+              subQuetions: [],
+              questions: [
+                {
+                  id: x?.id,
+                  question: x?.question,
+                  subcategory: x?.subcategory?.name,
+                  subcategory_id: x?.subcategory_id,
+                  number: me.count++,
+                },
+              ],
+              answers: [
+                {
+                  question_id: x?.id,
+                  answers: null,
+                },
+              ],
+            });
+          }
+        });
+        questions.forEach((x) => {
+          x.questions.forEach((y) => {
+            if (y.subcategory_id) {
+              const record = x.subQuetions.find(
+                (z) => z.subcategory_id === y.subcategory_id
+              );
+
+              if (record) {
+                record.questions.push({
+                  id: y?.id,
+                  question: y?.question,
+                  number: y?.number,
+                });
+              } else {
+                x.subQuetions.push({
+                  subcategory_id: y.subcategory_id,
+                  subcategory: y.subcategory,
+                  questions: [
+                    {
+                      id: y?.id,
+                      question: y?.question,
+                      number: y?.number,
+                    },
+                  ],
+                });
+              }
+            }
+          });
+        });
+        me.questions = questions;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.loading = false;
+      }
+    },
+    answerQuestion(value) {
+      const me = this;
+      me.questions.forEach((x) => {
+        if (x.category_id === value.categoryId) {
+          x.answers.forEach((y) => {
+            if (y.question_id === value.id) {
+              y.answers = value.value;
+            }
+          });
+        }
+      });
+    },
+    previous() {
+      const me = this;
+      me.tabIndex = me.tabIndex - 1;
+    },
+    next() {
+      const me = this;
+      me.tabIndex = me.tabIndex + 1;
+    },
+    saveQuestion() {
+      const me = this;
+      me.$emit("saveQuestion", {
+        answers: me.answers,
+        ...me.formData,
+      });
+    },
+    uploadFileIPT(file) {
+      const me = this;
+      me.formData.work_analysis_file = file;
+    },
+  },
+  mounted() {
+    const me = this;
+    me.loadQuestions();
   },
 };
 </script>
 
 <style lang="scss">
+.tabs-section-form-ipt div:first-child {
+  text-align: center;
+}
 .tabs-section-form-ipt .nav-tabs {
   background: white !important;
   padding: 4px !important;
   border-radius: 30px !important;
   align-items: center !important;
   border: 1px solid #c9caff !important;
+  display: inline-flex !important;
+  // width: 100% !important;
+}
+
+.tabs-section-form-ipt .nav-tabs li {
+  width: 100% !important;
 }
 
 .tabs-section-form-ipt .nav-tabs .nav-item a {
@@ -49,5 +325,18 @@ export default {
   padding: 8px 16px 8px 16px !important;
   border-radius: 30px !important;
   border-bottom: 0 !important;
+}
+
+.button_primary {
+  display: flex;
+  align-items: center;
+  background-color: #5d5fef;
+  height: 40px;
+  border-radius: 8px;
+  font-size: 18px;
+  gap: 10px;
+  border: none;
+  color: white;
+  padding: 15px;
 }
 </style>
