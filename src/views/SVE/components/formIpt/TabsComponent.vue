@@ -50,6 +50,8 @@
               :subQuetions="question?.subQuetions"
               :categoryId="question?.category_id"
               :categoryName="question?.category"
+              :isBusy="isBusy"
+              :isDetail="isDetail"
               @answerQuestion="answerQuestion"
               @previous="previous"
               @next="next"
@@ -63,6 +65,7 @@
                   label="Observaciones adicionales"
                   name="observation"
                   :rows="'3'"
+                  :disabled="isBusy || isDetail"
                   :value="formData.observation"
                   @input="
                     (event) => (formData.observation = event.target.value)
@@ -70,7 +73,12 @@
                 />
               </b-col>
               <b-col cols="12" class="mb-4 d-flex">
-                <UploadFileIPT @uploadFileIPT="uploadFileIPT" />
+                <UploadFileIPT
+                  @uploadFileIPT="uploadFileIPT"
+                  :work_analysis_file="formData.work_analysis_file"
+                  :isBusy="isBusy"
+                  :isDetail="isDetail"
+                />
               </b-col>
             </b-row>
           </template>
@@ -107,7 +115,7 @@
 </template>
 
 <script>
-import { getQuestionsIpt } from "@/services/health-tracker/ges/service";
+import { getQuestionsIpt, getAnswersIpt } from "@/services/health-tracker/ges/service";
 import FormSection from "./FormSection.vue";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import UploadFileIPT from "./UploadFileIPT.vue";
@@ -124,8 +132,13 @@ export default {
       type: Boolean,
       default: false,
     },
+    isDetail: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
+    const me = this;
     return {
       loading: false,
       questions: [],
@@ -135,6 +148,8 @@ export default {
         observation: "",
         work_analysis_file: null,
       },
+      id: me.$route.params.id,
+      gesId: me.$route.params.ges_id,
     };
   },
   components: {
@@ -176,7 +191,7 @@ export default {
       me.count = 1;
       me.questions = [];
       try {
-        const { data } = await getQuestionsIpt();
+        const { data } = await getQuestionsIpt(me.gesId);
         data?.forEach((x) => {
           const record = questions.find(
             (y) => y?.category_id === x?.category_id
@@ -283,10 +298,23 @@ export default {
       const me = this;
       me.formData.work_analysis_file = file;
     },
+    async getAnswersIpt() {
+      const me = this;
+      me.isBusy = true;
+      try {
+        const { data } = await getAnswersIpt(me.id);
+        console.log(data)
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.isBusy = false;
+      }
+    },
   },
-  mounted() {
+  async mounted() {
     const me = this;
-    me.loadQuestions();
+    await me.loadQuestions();
+    if(me.isDetail) me.getAnswersIpt();
   },
 };
 </script>

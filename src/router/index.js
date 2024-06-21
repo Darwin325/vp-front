@@ -756,8 +756,17 @@ const routes = [
   },
 
   {
-    path: "/formulario-ipt/:id/:ges_id",
+    path: "/formulario-ipt/:id/:employee_id/:ges_id",
     name: "formIPT",
+    component: () => import("@/views/SVE/FormIPT.vue"),
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/detalle-formulario-ipt/:id/:employee_id/:ges_id/:is_detail",
+    name: "detailFormIPT",
     component: () => import("@/views/SVE/FormIPT.vue"),
     meta: {
       middleware: [auth],

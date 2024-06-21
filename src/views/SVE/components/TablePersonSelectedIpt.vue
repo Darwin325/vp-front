@@ -22,8 +22,23 @@
         <b>c.c. {{ row.item.cc }}</b>
       </template>
       <template #cell(action)="row">
-        <span v-if="row.item.made_at">{{ row.item.made_at }}</span>
-        <button v-else class="button-primary w-100" @click.prevent="formIPT(row.item)">
+        <div v-if="row.item.made_at" class="d-flex align-items-center">
+          <span>{{ row.item.made_at }}</span>
+          <button
+            class="button-table-employee"
+            @click.prevent="findItem(row.item)"
+          >
+            <img
+              class="centerImg1 resaltar"
+              :src="require('@/assets/images/icons/eye-line.svg')"
+            />
+          </button>
+        </div>
+        <button
+          v-else
+          class="button-primary w-100"
+          @click.prevent="formIPT(row.item)"
+        >
           <span>Diligenciar IPT </span>
         </button>
       </template>
@@ -87,13 +102,32 @@ export default {
   methods: {
     formIPT(item) {
       const me = this;
-      me.$router.push({ name: "formIPT", params: { id: item.employee_id, ges_id: item.ges_id } });
+      me.$router.push({
+        name: "formIPT",
+        params: {
+          id: item.id,
+          employee_id: item.employee_id,
+          ges_id: item.ges_id,
+        },
+      });
+    },
+    findItem(item) {
+      const me = this;
+      me.$router.push({
+        name: "detailFormIPT",
+        params: {
+          id: item.id,
+          employee_id: item.employee_id,
+          ges_id: item.ges_id,
+          is_detail: true,
+        },
+      });
     },
     async getEmployeesIpt() {
       const me = this;
       const params = {
-        page: me.page
-      }
+        page: me.page,
+      };
       try {
         me.isBusy = true;
         me.records = [];
@@ -124,8 +158,8 @@ export default {
             made_at: x?.made_at,
             employee_id: x?.core_employee_id,
             id: x?.id,
-            ges_id: x?.ges_id
-          })
+            ges_id: x?.ges_id,
+          });
         });
       } catch (error) {
         console.log(error);
@@ -137,7 +171,7 @@ export default {
       const me = this;
       me.page = page;
       me.getEmployeesIpt();
-    }
+    },
   },
   mounted() {
     const me = this;

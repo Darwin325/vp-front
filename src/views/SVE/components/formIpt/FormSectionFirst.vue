@@ -3,7 +3,7 @@
     <b-row>
       <b-col cols="12" class="mb-4">
         <p class="">
-          <img src="@/assets/images/icons/icon-form.svg" alt="">
+          <img src="@/assets/images/icons/icon-form.svg" alt="" />
           Por favor diligencia los siguientes datos:
         </p>
       </b-col>
@@ -13,6 +13,7 @@
           name="inspection_by"
           :value="formData.inspection_by"
           :required="true"
+          :disabled="isBusy || isDetail"
           @input="(event) => (formData.inspection_by = event.target.value)"
         />
       </b-col>
@@ -22,6 +23,7 @@
           name="tool_list"
           :value="formData.tool_list"
           :required="true"
+          :disabled="isBusy || isDetail"
           @input="(event) => (formData.tool_list = event.target.value)"
         />
       </b-col>
@@ -31,6 +33,7 @@
           name="material_list"
           :value="formData.material_list"
           :required="true"
+          :disabled="isBusy || isDetail"
           @input="(event) => (formData.material_list = event.target.value)"
         />
       </b-col>
@@ -42,6 +45,16 @@
 import useInputs from "@/components/general/Inputs";
 const { Input } = useInputs();
 export default {
+  props: {
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+    isDetail: {
+      type: Boolean,
+      default: false,
+    },
+  },
   components: {
     Input,
   },

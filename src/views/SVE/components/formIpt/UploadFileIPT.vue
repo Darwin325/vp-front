@@ -1,15 +1,15 @@
 <template>
   <div>
-    <div v-if="isVisibleIPT" class="card-file-upload-ipt">
+    <div v-if="isDetail">Link de descarga</div>
+    <div v-else-if="isVisibleIPT && !isDetail" class="card-file-upload-ipt">
       <div class="card-file-upload-ipt-text">
         <span>{{ nameFileIPT }}</span>
         <p>Archivo cargado</p>
       </div>
-      <button>
+      <button @click.prevent="removeFileIPT" :disabled="isBusy">
         <img
           class=""
           :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
-          @click.prevent="removeFileIPT"
         />
       </button>
     </div>
@@ -26,13 +26,15 @@
           @change="filesSelectedIPT"
           accept=".xlsx, .pdf"
         />
-        <label for="work_analysis_file" id="file-drag" class="pointer upload-ipt">
+        <label
+          for="work_analysis_file"
+          id="file-drag"
+          class="pointer upload-ipt"
+        >
           <div>
             <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
           </div>
-          <p>
-            Arrastra aquí el archivo análisis de trabajo.
-          </p>
+          <p>Arrastra aquí el archivo análisis de trabajo.</p>
           <button id="ipt-btn" @click.prevent="openFileExplorerIPT">
             Cargar archivo
           </button>
@@ -44,12 +46,19 @@
 
 <script>
 export default {
+  props: ["work_analysis_file", "isBusy", "isDetail"],
   data() {
     return {
       nameFileIPT: null,
       fileIPT: null,
-      isVisibleIPT: false
+      isVisibleIPT: false,
     };
+  },
+  watch: {
+    work_analysis_file() {
+      const me = this;
+      me.loadFile();
+    },
   },
   methods: {
     filesSelectedIPT(event) {
@@ -74,7 +83,7 @@ export default {
       const me = this;
       if (
         me.fileIPT.type !==
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" &&
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" &&
         me.fileIPT.type !== "application/pdf"
       ) {
         me.nameFileIPT = null;
@@ -98,7 +107,19 @@ export default {
       me.fileIPT = null;
       me.isVisibleIPT = false;
       me.$emit("uploadFileIPT", me.file);
-    }
+    },
+    loadFile() {
+      const me = this;
+      if (me.work_analysis_file) {
+        me.fileIPT = me.work_analysis_file;
+        me.nameFileIPT = me.work_analysis_file.name;
+        me.isVisibleIPT = me.work_analysis_file ? true : false;
+      }
+    },
+  },
+  mounted() {
+    const me = this;
+    me.loadFile();
   },
 };
 </script>
@@ -144,7 +165,7 @@ export default {
   width: 350px;
   padding: 12px 8px 12px 8px;
   border-radius: 4px;
-  border: 1px solid #ECEFF1;
+  border: 1px solid #eceff1;
   background-color: white;
   margin-bottom: 5px;
 }
@@ -157,7 +178,7 @@ export default {
 }
 .card-file-upload-ipt .card-file-upload-ipt-text p {
   font-size: 12px;
-  color: #0C9E42;
+  color: #0c9e42;
 }
 .card-file-upload-ipt button {
   border: none;
@@ -166,7 +187,7 @@ export default {
 }
 .download-template {
   font-size: 14px;
-  color: #0C9E42;
+  color: #0c9e42;
   text-decoration: underline;
   cursor: pointer;
 }

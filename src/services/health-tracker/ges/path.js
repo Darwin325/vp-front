@@ -14,5 +14,7 @@ const path = {
     getEmployeesIpt: basePath.concat('/ipt/ges'),
     getQuestion: basePath.concat('/ipt/questions'),
     saveQuestion: basePath.concat('/ipt'),
+    getAnswers: basePath.concat('/ipt'),
+    dowloanFileIpt: basePath.concat('/ipt'),
 }
 export { path }

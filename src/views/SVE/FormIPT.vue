@@ -24,7 +24,7 @@
                     () =>
                       $router.push({
                         name: 'detailSve',
-                        params: { id: ges_id },
+                        params: { id: gesId },
                       })
                   "
                 >
@@ -36,26 +36,46 @@
               <ProfileEmployee :employee="employee" :loading="loading" />
             </div>
             <div class="mb-5">
-              <FormSectionFirst @changeFirstForm="changeFirstForm" />
+              <FormSectionFirst
+                @changeFirstForm="changeFirstForm"
+                :isBusy="isBusy"
+                :isDetail="isDetail"
+              />
             </div>
             <div class="mb-5">
-              <TabsComponent @saveQuestion="saveQuestion" :isQuestionsFirst="isQuestionsFirst" :isBusy="isBusy" />
+              <TabsComponent
+                @saveQuestion="saveQuestion"
+                :isQuestionsFirst="isQuestionsFirst"
+                :isBusy="isBusy"
+                :isDetail="isDetail"
+              />
             </div>
           </div>
         </div>
       </div>
     </div>
+    <!-- 3 MODAL PROCESO EXITOSO  -->
+    <modal-success :messageModal="messageModal" />
+
+    <!-- 4 MODAL PROCESO FALLIDO -->
+    <modal-error :error="error" />
   </div>
 </template>
 
 <script>
-import { saveQuestion } from "@/services/health-tracker/ges/service";
+import {
+  saveQuestion,
+  dowloanFileIpt,
+} from "@/services/health-tracker/ges/service";
 import ApiPermisos from "@/services/apiPermisos";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import ProfileEmployee from "./components/formIpt/ProfileEmployee.vue";
 import FormSectionFirst from "./components/formIpt/FormSectionFirst.vue";
 import TabsComponent from "./components/formIpt/TabsComponent.vue";
+import ModalSuccess from "./modals/ModalSuccess.vue";
+import ModalError from "./modals/ModalError.vue";
+
 export default {
   components: {
     HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
@@ -64,11 +84,16 @@ export default {
     ProfileEmployee,
     FormSectionFirst,
     TabsComponent,
+    ModalSuccess,
+    ModalError,
   },
   data() {
+    const me = this;
     return {
-      id: this.$route.params.id,
-      ges_id: this.$route.params.ges_id,
+      id: me.$route.params.id,
+      employeeId: me.$route.params.employee_id,
+      gesId: me.$route.params.ges_id,
+      isDetail: me.$route.params.is_detail ? true : false,
       employee: {},
       loading: true,
       isBusy: false,
@@ -80,20 +105,28 @@ export default {
         work_analysis_file: null,
         answers: [],
       },
+      messageModal: "IPT guardado exitosamente",
+      error: {
+        message: "",
+      },
     };
   },
   computed: {
     isQuestionsFirst() {
       const me = this;
-      return me.formData.inspection_by !== "" && me.formData.tool_list !== "" && me.formData.material_list !== "";
-    }
+      return (
+        me.formData.inspection_by !== "" &&
+        me.formData.tool_list !== "" &&
+        me.formData.material_list !== ""
+      );
+    },
   },
   methods: {
     async loadProfileEmployee() {
       const me = this;
       me.loading = true;
       try {
-        const { data } = await ApiPermisos.getEmployeeInfo(me.id);
+        const { data } = await ApiPermisos.getEmployeeInfo(me.employeeId);
         me.employee = data?.employee;
       } catch (error) {
         console.log(error);
@@ -109,26 +142,35 @@ export default {
       const me = this;
       me.isBusy = true;
       me.formData = { ...me.formData, ...data };
-      console.log(me.formData)
+
       const formData = new FormData();
-      formData.append("inspection_by", me.formData.inspection_by);
-      formData.append("tool_list", me.formData.tool_list);
-      formData.append("material_list", me.formData.material_list);
-      formData.append("observation", me.formData.observation);
       formData.append("work_analysis_file", me.formData.work_analysis_file);
-      formData.append("answers", me.formData.answers);
+
+      const sendData = {
+        inspection_by: me.formData.inspection_by,
+        tool_list: me.formData.tool_list,
+        material_list: me.formData.material_list,
+        observation: me.formData.inspection_by,
+        answers: me.formData.answers,
+      };
+
+      if (me.formData.observation !== "")
+        sendData.observation = me.formData.observation;
       try {
-        const res = await saveQuestion(me.id, formData);
-        console.log(res)
+        await saveQuestion(me.id, sendData);
+
+        if (me.formData.work_analysis_file)
+          await dowloanFileIpt(me.id, formData);
+        me.$bvModal.show("modal-success");
+        setTimeout(() => {
+          me.$router.push({
+            name: "detailSve",
+            params: { id: me.gesId },
+          });
+        }, 5000);
       } catch (error) {
-        console.log(error);
-        me.$bvToast.toast("Error en el servidor, vuelve a intentarlo", {
-          title: "Error al guardar Formulario",
-          autoHideDelay: 3000,
-          appendToast: true,
-          variant: "danger",
-          solid: true,
-        });
+        me.error.message = "Error al guardar Formulario";
+        me.$bvModal.show("modal-fail");
       } finally {
         me.isBusy = false;
       }
@@ -156,6 +198,6 @@ export default {
   border-radius: 8px;
   padding: 16px;
   // box-shadow: 0 0rem 0.5rem rgba(0, 0, 0, 0.175);
-  border: 1px solid #CFD8DC;
+  border: 1px solid #cfd8dc;
 }
 </style>

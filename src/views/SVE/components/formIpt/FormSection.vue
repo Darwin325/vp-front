@@ -13,6 +13,7 @@
             <input-check-box
               :options="options"
               :id="question.id"
+              :isBusy="isBusy"
               @answerQuestion="
                 (value) =>
                   $emit('answerQuestion', { ...value, categoryId: categoryId })
@@ -32,6 +33,8 @@
           <input-check-box
             :options="options"
             :id="question.id"
+            :isBusy="isBusy"
+            :isDetail="isDetail"
             @answerQuestion="
               (value) =>
                 $emit('answerQuestion', { ...value, categoryId: categoryId })
@@ -63,6 +66,14 @@ export default {
     categoryName: {
       type: String,
       default: "",
+    },
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+    isDetail: {
+      type: Boolean,
+      default: false,
     },
   },
   components: {

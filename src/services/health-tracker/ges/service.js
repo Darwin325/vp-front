@@ -41,12 +41,20 @@ async function getEmployeesIpt (id, data) {
   return await AxiosPermisos.get(`${path.getEmployeesIpt}/${id}/employees`, true, 'v2', data);
 }
 
-async function getQuestionsIpt () {
-  return await AxiosPermisos.get(path.getQuestion, true, 'v2')
+async function getQuestionsIpt (idGes) {
+  return await AxiosPermisos.get(`${path.getQuestion}/${idGes}`, true, 'v2')
+}
+
+async function getAnswersIpt (id) {
+  return await AxiosPermisos.get(`${path.getAnswers}/${id}`, true, 'v2')
 }
 
 async function saveQuestion (id, data) {
-  return await AxiosPermisos.postSendFile(`${path.saveQuestion}/${id}`, true, data, 'v2')
+  return await AxiosPermisos.post(`${path.saveQuestion}/${id}`, true, data, 'v2')
+}
+
+async function dowloanFileIpt (id, data) {
+  return await AxiosPermisos.postSendFile(`${path.dowloanFileIpt}/${id}/upload-file`, true, data, 'v2')
 }
 //
 // async function forgetManagerBlock (id = '')  {
@@ -62,5 +70,7 @@ export {
   saveEmployeesIpt,
   getEmployeesIpt,
   getQuestionsIpt,
-  saveQuestion
+  saveQuestion,
+  dowloanFileIpt,
+  getAnswersIpt
 }

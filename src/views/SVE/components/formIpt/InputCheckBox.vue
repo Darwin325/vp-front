@@ -7,11 +7,11 @@
       :state="state"
       :name="`checkbox-ipt-${id}`"
       @change="inputChange(value)"
+      :disabled="isBusy || isDetail"
     >
       <b-form-invalid-feedback class="text-left" :state="state"
         >Campo requerido</b-form-invalid-feedback
       >
-      <!-- <b-form-valid-feedback :state="state">Thank you</b-form-valid-feedback> -->
     </b-form-radio-group>
     <hr class="hr-form-ipt2" />
   </div>
@@ -27,6 +27,14 @@ export default {
     id: {
       type: Number,
       default: 0,
+    },
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+    isDetail: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {
