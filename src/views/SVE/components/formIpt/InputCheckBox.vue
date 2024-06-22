@@ -36,6 +36,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    answer: {
+      type: String,
+      default: null,
+    },
   },
   data() {
     return {
@@ -52,6 +56,10 @@ export default {
       const me = this;
       me.$emit("answerQuestion", { value, id: me.id });
     },
+  },
+ mounted() {
+    const me = this;
+    if (me.answer) me.value = me.answer;
   },
 };
 </script>

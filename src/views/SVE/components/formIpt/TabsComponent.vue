@@ -40,7 +40,7 @@
                   small
                   variant="danger"
                   class="ml-2"
-                  v-if="validateAnswer(question.answers)"
+                  v-if="validateAnswer(question.answers) && !isDetail"
                 />
                 <span class="ml-2" v-else>&nbsp;</span>
               </div>
@@ -48,6 +48,7 @@
             <FormSection
               :questions="question?.questions"
               :subQuetions="question?.subQuetions"
+              :answers="question?.answers"
               :categoryId="question?.category_id"
               :categoryName="question?.category"
               :isBusy="isBusy"
@@ -78,6 +79,7 @@
                   :work_analysis_file="formData.work_analysis_file"
                   :isBusy="isBusy"
                   :isDetail="isDetail"
+                  :dowlandLink="dowlandLink"
                 />
               </b-col>
             </b-row>
@@ -94,7 +96,7 @@
               class="button_primary"
               @click.prevent="saveQuestion"
               :disabled="isBusy"
-              v-if="isSave && isDisabled && isQuestionsFirst"
+              v-if="!isDetail && isSave && isDisabled && isQuestionsFirst"
             >
               Guardar
               <b-spinner v-if="isBusy" />
@@ -115,7 +117,10 @@
 </template>
 
 <script>
-import { getQuestionsIpt, getAnswersIpt } from "@/services/health-tracker/ges/service";
+import {
+  getQuestionsIpt,
+  getAnswersIpt,
+} from "@/services/health-tracker/ges/service";
 import FormSection from "./FormSection.vue";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import UploadFileIPT from "./UploadFileIPT.vue";
@@ -142,6 +147,7 @@ export default {
     return {
       loading: false,
       questions: [],
+      questions2: [],
       tabIndex: 0,
       count: 1,
       formData: {
@@ -150,6 +156,8 @@ export default {
       },
       id: me.$route.params.id,
       gesId: me.$route.params.ges_id,
+      answerResults: null,
+      dowlandLink: null,
     };
   },
   components: {
@@ -260,11 +268,15 @@ export default {
             }
           });
         });
-        me.questions = questions;
+        if (me.isDetail) {
+          me.questions2 = questions;
+        } else {
+          me.questions = questions;
+        }
       } catch (error) {
         console.log(error);
       } finally {
-        me.loading = false;
+        me.loading = me.isDetail ? true : false;
       }
     },
     answerQuestion(value) {
@@ -300,21 +312,60 @@ export default {
     },
     async getAnswersIpt() {
       const me = this;
-      me.isBusy = true;
+      const answersResult = [];
+      me.answerResults = null;
+      me.loading = true;
       try {
         const { data } = await getAnswersIpt(me.id);
-        console.log(data)
+        me.formData.observation = data.observation;
+        me.answerResults = data;
+        me.dowlandLink = data.work_analysis_file;
+        me.$emit("getAnswersIpt", me.answerResults);
+        data?.questions?.forEach((x) => {
+          answersResult.push({
+            question_id: x?.answer?.question_id,
+            answer: x?.answer?.answer,
+          });
+        });
+        me.answers.forEach((x) => {
+          answersResult.forEach((y) => {
+            if (x.question_id === y.question_id) {
+              x.answers = y.answer;
+            }
+          });
+        });
+        me.questions2.forEach((x) => {
+          if (x.questions.length > 0) {
+            x.questions.forEach((y) => {
+              const record = answersResult.find((z) => z.question_id === y.id);
+
+              y.answer = record?.answer;
+            });
+          }
+          if (x.subQuetions.length > 0) {
+            x.subQuetions.forEach((y) => {
+              y.questions.forEach((z) => {
+                const record = answersResult.find(
+                  (s) => s.question_id === z.id
+                );
+
+                z.answer = record?.answer;
+              });
+            });
+          }
+        });
+        me.questions = me.questions2;
       } catch (error) {
         console.log(error);
       } finally {
-        me.isBusy = false;
+        me.loading = false;
       }
     },
   },
   async mounted() {
     const me = this;
     await me.loadQuestions();
-    if(me.isDetail) me.getAnswersIpt();
+    if (me.isDetail) me.getAnswersIpt();
   },
 };
 </script>

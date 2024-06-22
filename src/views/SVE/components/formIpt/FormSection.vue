@@ -14,6 +14,8 @@
               :options="options"
               :id="question.id"
               :isBusy="isBusy"
+              :isDetail="isDetail"
+              :answer="question.answer"
               @answerQuestion="
                 (value) =>
                   $emit('answerQuestion', { ...value, categoryId: categoryId })
@@ -35,6 +37,7 @@
             :id="question.id"
             :isBusy="isBusy"
             :isDetail="isDetail"
+            :answer="question.answer"
             @answerQuestion="
               (value) =>
                 $emit('answerQuestion', { ...value, categoryId: categoryId })
@@ -59,6 +62,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    answers: {
+      type: Array,
+      default: () => [],
+    },
     categoryId: {
       type: Number,
       default: 0,
@@ -78,6 +85,12 @@ export default {
   },
   components: {
     InputCheckBox,
+  },
+  watch: {
+    answers() {
+      const me = this;
+      console.log(me.answers);
+    },
   },
   data() {
     return {

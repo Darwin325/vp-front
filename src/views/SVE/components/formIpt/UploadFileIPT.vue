@@ -1,6 +1,8 @@
 <template>
   <div>
-    <div v-if="isDetail">Link de descarga</div>
+    <div v-if="isDetail">
+      <a :href="dowlandLink" target="_blank" v-if="dowlandLink" class="download-template">Descargar documento</a>
+    </div>
     <div v-else-if="isVisibleIPT && !isDetail" class="card-file-upload-ipt">
       <div class="card-file-upload-ipt-text">
         <span>{{ nameFileIPT }}</span>
@@ -46,7 +48,7 @@
 
 <script>
 export default {
-  props: ["work_analysis_file", "isBusy", "isDetail"],
+  props: ["work_analysis_file", "isBusy", "isDetail", "dowlandLink"],
   data() {
     return {
       nameFileIPT: null,

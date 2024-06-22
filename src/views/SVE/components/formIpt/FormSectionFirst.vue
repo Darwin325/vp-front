@@ -54,6 +54,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    answerResults: {
+      type: Object,
+      default: null,
+    },
   },
   components: {
     Input,
@@ -72,6 +76,13 @@ export default {
       handler() {
         const me = this;
         me.$emit("changeFirstForm", me.formData);
+      },
+      deep: true,
+    },
+    answerResults: {
+      handler() {
+        const me = this;
+        if (me.answerResults) me.formData = { ...me.formData, ...me.answerResults };
       },
       deep: true,
     },

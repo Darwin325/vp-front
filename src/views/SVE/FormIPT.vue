@@ -40,11 +40,13 @@
                 @changeFirstForm="changeFirstForm"
                 :isBusy="isBusy"
                 :isDetail="isDetail"
+                :answerResults="answerResults"
               />
             </div>
             <div class="mb-5">
               <TabsComponent
                 @saveQuestion="saveQuestion"
+                @getAnswersIpt="getAnswersIpt"
                 :isQuestionsFirst="isQuestionsFirst"
                 :isBusy="isBusy"
                 :isDetail="isDetail"
@@ -109,6 +111,7 @@ export default {
       error: {
         message: "",
       },
+      answerResults: null,
     };
   },
   computed: {
@@ -174,6 +177,14 @@ export default {
       } finally {
         me.isBusy = false;
       }
+    },
+    getAnswersIpt(values) {
+      const me = this;
+      me.answerResults = {
+        inspection_by: values.inspection_by,
+        tool_list: values.tool_list,
+        material_list: values.material_list,
+      };
     },
   },
   mounted() {
