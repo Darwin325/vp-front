@@ -34,13 +34,15 @@
             />
           </button>
         </div>
-        <button
-          v-else
-          class="button-primary w-100"
-          @click.prevent="formIPT(row.item)"
-        >
-          <span>Diligenciar IPT </span>
-        </button>
+        <div v-else>
+          <button
+            v-if="ges.type !== 'administrative'"
+            class="button-primary w-100"
+            @click.prevent="formIPT(row.item)"
+          >
+            <span>Diligenciar IPT </span>
+          </button>
+        </div>
       </template>
     </b-table>
     <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
@@ -58,7 +60,7 @@
 import { getEmployeesIpt } from "@/services/health-tracker/ges/service";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
-
+import { mapState } from "vuex";
 export default {
   components: {
     OverlayButton,
@@ -98,6 +100,9 @@ export default {
       records: [],
       page: 1,
     };
+  },
+  computed: {
+    ...mapState("modSVE", ["ges"]),
   },
   methods: {
     formIPT(item) {
