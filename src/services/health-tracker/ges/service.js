@@ -32,6 +32,30 @@ async function searchEmployeeByLocation (data) {
   }
   return await AxiosPermisos.get(path.employeesByLocation + params, true, 'v2');
 }
+
+async function saveEmployeesIpt (data) {
+  return await AxiosPermisos.post(path.saveEmployeesIpt, true, data ,'v2')
+}
+
+async function getEmployeesIpt (id, data) {
+  return await AxiosPermisos.get(`${path.getEmployeesIpt}/${id}/employees`, true, 'v2', data);
+}
+
+async function getQuestionsIpt (idGes) {
+  return await AxiosPermisos.get(`${path.getQuestion}/${idGes}`, true, 'v2')
+}
+
+async function getAnswersIpt (id) {
+  return await AxiosPermisos.get(`${path.getAnswers}/${id}`, true, 'v2')
+}
+
+async function saveQuestion (id, data) {
+  return await AxiosPermisos.post(`${path.saveQuestion}/${id}`, true, data, 'v2')
+}
+
+async function dowloanFileIpt (id, data) {
+  return await AxiosPermisos.postSendFile(`${path.dowloanFileIpt}/${id}/upload-file`, true, data, 'v2')
+}
 //
 // async function forgetManagerBlock (id = '')  {
 //   return await AxiosPermisos.delete(`${path.forgetBlock}${id}`, true, 'v2')
@@ -42,5 +66,11 @@ export {
   editGES,
   indexEmployeesGES,
   searchEmployeeByLocation,
-  uploadEmployees
+  uploadEmployees,
+  saveEmployeesIpt,
+  getEmployeesIpt,
+  getQuestionsIpt,
+  saveQuestion,
+  dowloanFileIpt,
+  getAnswersIpt
 }

@@ -6,7 +6,7 @@
         <div class="w-100 align-items-center d-flex">
           <button
             class="mt-0 mr-3 p-0 d-flex align-items-center back"
-            @click="changeTable('opt')"
+            @click.prevent="changeTable('opt')"
             :class="{
               ges_active: activeBtn === 'opt',
               ges_inactive: activeBtn === 'adm',
@@ -72,22 +72,12 @@
       <TablePerson
         :dataTable="dataTable"
         :loading="loading"
-        @findItem="findItem"
         @deleteItem="deleteItem"
         @onRowSelected="onRowSelected"
         @loadRowsPag="loadRowsPag"
+        @editGes="editGes"
       />
     </div>
-
-    <!-- GES INDIVIDUAL -->
-    <GESComponent
-      v-if="!isTable"
-      :gesInfo="gesInfo"
-      :loading="loading"
-      :risk="risk"
-      @backTables="backTables"
-      @editGes="editGes"
-    />
 
     <!-- 3 MODAL CREACIÓN y EDICION GES-->
     <ModalCreateGES
@@ -99,213 +89,38 @@
     />
 
     <!-- 4 MODAL Confirmación-->
-    <b-modal
-      id="modal-confirm"
-      hide-footer
-      centered
-      :noCloseOnBackdrop="loading2"
-      :noCloseOnEsc="loading2"
-      :hideHeaderClose="loading2"
-    >
-      <div class="col-12 d-flex flex-column align-items-center modalsTables">
-        <img
-          class="centerImg1"
-          src="@/assets/images/icons/alert-line.svg"
-          width="20%"
-        />
-        <h3 class="pt-3 font-weight-bold mb-4">
-          {{ confirmation.text }}
-        </h3>
-        <b-alert show variant="warning" class="alert-warning-message">
-          <div class="d-flex">
-            <div class="mr-3">
-              <img
-                src="@/assets/images/icons/alert-line.svg"
-                alt=""
-                width="28px"
-                height="28px"
-              />
-            </div>
-            <p style="font-size: 14px; color: #263238; margin-bottom: 0">
-              Al confirmar no podrás recuperar los cambios.
-            </p>
-          </div>
-        </b-alert>
-
-        <div
-          class="w-100 mt-4 d-flex align-content-center justify-content-center"
-        >
-          <button
-            class="button_danger_modal mr-5"
-            @click.prevent="deleteGes()"
-            :disabled="loading2"
-          >
-            <span class="cta">Borrar GES</span>
-            <b-spinner v-if="loading2" />
-          </button>
-          <button
-            class="button-secundary"
-            @click="$bvModal.hide('modal-confirm')"
-            :disabled="loading2"
-            style="margin: 0; padding: 8px 16px; border-radius: 8px"
-          >
-            <span class="cta">No borrar</span>
-          </button>
-        </div>
-      </div>
-    </b-modal>
+    <modal-confirm :loading="loading2" @deleteItem="deleteGes" :confirmation="confirmation" />
 
     <!-- 3 MODAL PROCESO EXITOSO  -->
-    <b-modal id="modal-success" hide-footer centered>
-      <div class="col-12 d-flex flex-column align-items-center">
-        <img
-          class="centerImg1"
-          src="@/assets/images/icons/checkbox-circle-line.svg"
-        />
-        <h2 class="pt-5 font-weight-bold">¡Proceso exitoso!</h2>
-        <label
-          class="pb-2 table-value"
-          style="
-            color: #455a64;
-            margin-bottom: 16px;
-            text-align: center;
-            margin-top: 10px;
-          "
-          >{{ this.messageModal }}</label
-        >
-        <div v-if="getUsersNotAdded?.notBelongUsers.length > 0" class="w-100">
-          <b-alert show variant="warning" class="alert-warning-message mb-5">
-            <p style="font-size: 16px; color: #263238">
-              Empleados que no estan dentro de la misma ubicación ({{
-                getUsersNotAdded?.notBelongUsers.length
-              }}):
-            </p>
-            <div class="d-flex">
-              <div class="mr-3">
-                <img
-                  src="@/assets/images/icons/alert-line.svg"
-                  alt=""
-                  width="28px"
-                  height="28px"
-                />
-              </div>
-              <ul>
-                <li
-                  style="font-size: 16px; color: #263238"
-                  v-for="(user, index) in getUsersNotAdded?.notBelongUsers"
-                  :key="index"
-                >
-                  CC. {{ user?.cc }} - {{ user?.name }}
-                </li>
-              </ul>
-            </div>
-          </b-alert>
-        </div>
-        <div v-if="getUsersNotAdded?.usersNotExist.length > 0" class="w-100">
-          <b-alert show variant="warning" class="alert-warning-message mb-5">
-            <p style="font-size: 16px; color: #263238">
-              Empleados que no estan registrados ({{
-                getUsersNotAdded?.usersNotExist.length
-              }}):
-            </p>
-            <div class="d-flex">
-              <div class="mr-3">
-                <img
-                  src="@/assets/images/icons/alert-line.svg"
-                  alt=""
-                  width="28px"
-                  height="28px"
-                />
-              </div>
-              <ul>
-                <li
-                  style="font-size: 16px; color: #263238"
-                  v-for="(user, index) in getUsersNotAdded?.usersNotExist"
-                  :key="index"
-                >
-                  CC. {{ user?.cc }} - {{ user?.name }}
-                </li>
-              </ul>
-            </div>
-          </b-alert>
-        </div>
-        <div
-          v-if="getUsersNotAdded?.usersWithGesInSVE.length > 0"
-          class="w-100"
-        >
-          <b-alert show variant="warning" class="alert-warning-message mb-5">
-            <p style="font-size: 16px; color: #263238">
-              Empleados ya asociados a un GES ({{
-                getUsersNotAdded?.usersWithGesInSVE.length
-              }}):
-            </p>
-            <div class="d-flex">
-              <div class="mr-3">
-                <img
-                  src="@/assets/images/icons/alert-line.svg"
-                  alt=""
-                  width="28px"
-                  height="28px"
-                />
-              </div>
-              <ul>
-                <li
-                  style="font-size: 16px; color: #263238"
-                  v-for="(user, index) in getUsersNotAdded?.usersWithGesInSVE"
-                  :key="index"
-                >
-                  CC. {{ user?.cc }} - {{ user?.name }}
-                </li>
-              </ul>
-            </div>
-          </b-alert>
-        </div>
-        <OkayModal @click="$bvModal.hide('modal-success')">
-          Entendido
-        </OkayModal>
-      </div>
-    </b-modal>
+    <modal-success :messageModal="messageModal" :getUsersNotAdded="getUsersNotAdded" />
 
     <!-- 4 MODAL PROCESO FALLIDO -->
-    <b-modal v-if="error.message" id="modal-fail" hide-footer centered>
-      <div class="col-12 d-flex flex-column align-items-center modalsTables">
-        <img
-          class="centerImg1"
-          src="@/assets/images/icons/close.svg"
-          width="20%"
-        />
-        <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-        <p class="pt-5">{{ error.message }}</p>
-        <button
-          class="mt-5 mb-5 col-6 btn btn-danger"
-          @click="$bvModal.hide('modal-fail')"
-        >
-          Entendido
-        </button>
-      </div>
-    </b-modal>
+    <modal-error :error="error" />
   </div>
 </template>
 
 <script>
-import OkayModal from "@/components/core/button/okay-modal.vue";
 import Button from "@/components/general/Button";
 import { mapActions, mapGetters, mapState } from "vuex";
 import FilterComponent from "./components/FilterComponent.vue";
-import GESComponent from "./components/GESComponent.vue";
+import ModalConfirm from "./modals/ModalConfirm.vue";
 import TablePerson from "./components/TablePerson.vue";
 import ModalCreateGES from "./modals/ModalCreateGES.vue";
+import ModalSuccess from "./modals/ModalSuccess";
+import ModalError from "./modals/ModalError";
+
 export default {
   props: {
     risk: Boolean,
   },
   components: {
-    OkayModal,
     Button,
     ModalCreateGES,
-    GESComponent,
+    ModalConfirm,
     FilterComponent,
     TablePerson,
+    ModalSuccess,
+    ModalError
   },
   data() {
     return {
@@ -357,19 +172,34 @@ export default {
       "actDeleteGES",
       "actGetSVElist",
     ]),
-    ...mapActions("htGes", ["indexEmployee"]),
-    findItem(id) {
-      const me = this;
-      me.isTable = false;
-      me.getGes(id);
-    },
+    ...mapActions("htGes", ["indexEmployee", "updateStateEmployee"]),
     async getGes(x) {
-      if (!this.risk) {
-        this.actGetGES(x).then(async () => {
-          this.gesInfo = this.ges;
-          await this.indexEmployee({ id: this.gesInfo.id });
-        });
-      }
+      const me = this;
+      me.updateStateEmployee();
+      me.actGetGES(x).then(async () => {
+        me.gesInfo = me.ges;
+        await me.indexEmployee({ id: me.gesInfo.id });
+      });
+    },
+    editGes(item) {
+      const me = this;
+      me.titleModalGes = "Editar GES";
+      me.record = {
+        id: item.id,
+        nameGES: item.name,
+        selectedGES: {
+          id: item.type_ges,
+          name:
+            item.type_ges === "administrative"
+              ? "GES Administrativo"
+              : "GES Operativo",
+        },
+        sve: {
+          id: item.sve_id,
+          name: item.sve,
+        },
+      };
+      me.$bvModal.show("modal-create-ges");
     },
     listSVE() {
       this.actGetSVElist().then(() => {
@@ -384,26 +214,6 @@ export default {
     onRowSelected(items) {
       this.isTable = false;
       this.getGes(items[0].type.id);
-    },
-    async editGes() {
-      const me = this;
-      me.titleModalGes = "Editar GES";
-      me.record = {
-        id: me.ges.id,
-        nameGES: me.ges.name,
-        selectedGES: {
-          id: me.ges.type,
-          name:
-            me.ges.type === "administrative"
-              ? "GES Administrativo"
-              : "GES Operativo",
-        },
-        sve: {
-          id: me.ges.sve_id,
-          name: me.ges.sve,
-        },
-      };
-      me.$bvModal.show("modal-create-ges");
     },
     deleteGes() {
       const me = this;
@@ -543,7 +353,10 @@ export default {
               break;
           }
           me.dataTable.rows.push({
+            id: x.id,
             name: x.name,
+            sve_id: x.sve_id,
+            type_ges: x.type,
             people: x.total_employees,
             diseases: x.total_diseases,
             type: status,
@@ -618,47 +431,9 @@ export default {
 <style lang="scss">
 #tablesSve6Risk {
   margin-bottom: 30px !important;
-  .regular {
-    border: none !important;
-  }
   .back {
     background-color: white;
     border: none;
-  }
-  .infoGES {
-    background: #ffffff;
-    border: 1px solid #cfd8dc;
-    border-radius: 8px;
-  }
-  .numbersGES {
-    justify-content: space-between;
-    p {
-      font-size: 12px;
-    }
-  }
-  .navButtons {
-    color: black;
-    padding: 5px 15px;
-    background-color: white;
-    border: none;
-  }
-  .navButtonSelect {
-    background: rgba(38, 152, 135, 0.06);
-    border-radius: 4px;
-    border: 0;
-    border-bottom: solid 3px;
-    border-color: #269887;
-  }
-  .filter {
-    border: solid rgb(207, 207, 207) 1px; // border-radius: 10px;
-    background-image: url("../../assets/images/icons/vector-seacrh-filter.svg");
-    background-repeat: no-repeat;
-    background-position: right center;
-    background-size: 15%;
-    h3 {
-      font-weight: 600;
-      color: #1c6776;
-    }
   }
   .textButtonColapse {
     border: none;

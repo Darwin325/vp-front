@@ -58,6 +58,9 @@ const mutations = {
   },
   SET_USERS_NOT_ADDED(state, usersNotAdded) {
     state.usersNotAdded = usersNotAdded;
+  },
+  SET_EMPLOYEES_SELECT(state, employees) {
+    state.employees.data = employees;
   }
 };
 
@@ -67,7 +70,7 @@ const actions = {
    */
   async indexEmployee({ commit }, { id = 0, values = {} }) {
     commit("SET_PROCESSING_EMPLOYEES");
-    commit("SET_EMPLOYEES");
+    commit("SET_EMPLOYEES", { data: [], links: {}, meta: {} });
     const {
       data: { data, links, meta },
       error,
@@ -79,9 +82,23 @@ const actions = {
         `/¡Lo sentimos!, ocurrio un error cargando los empleados. ${error.detail}`
       );
     }
-    commit("SET_EMPLOYEES", { data, links, meta });
+    
+    const newData = data.map((employee) => {
+      return {
+        ...employee,
+        isSelected: false,
+      };
+    });
+    commit("SET_EMPLOYEES", { data: newData, links, meta });
   },
 
+  updateSelectedEmployees({ commit }, employees) {
+    commit("SET_EMPLOYEES_SELECT", employees);
+  },
+
+  updateStateEmployee({ commit }) {
+    commit("SET_EMPLOYEES", { data: [], links: {}, meta: {} });
+  },
   /**
    * GES
    */
