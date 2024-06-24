@@ -1,7 +1,7 @@
 <template>
     <div :class="['p-0', col ? 'col-' + col : 'col-12']">
         <input :type="type" placeholder=" " :disabled="disabled" v-on="$listeners" :id="'abi-' + name" :name="name"
-            :class="[errors && !!errors[name] && 'has-error']" :value="value">
+            :class="[errors && !!errors[name] && 'has-error']" :value="value" :readonly="readonly">
         <label>{{ label }}<span v-if="required" class="text-danger">*</span></label>
         <span class="focus-border">
             <i></i>

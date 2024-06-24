@@ -745,6 +745,35 @@ const routes = [
     component: sveManagement,
   },
 
+  {
+    path: "/detalle-ges/:id",
+    name: "detailSve",
+    component: () => import("@/views/SVE/DetailGES.vue"),
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+
+  {
+    path: "/formulario-ipt/:id/:employee_id/:ges_id",
+    name: "formIPT",
+    component: () => import("@/views/SVE/FormIPT.vue"),
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/detalle-formulario-ipt/:id/:employee_id/:ges_id/:is_detail",
+    name: "detailFormIPT",
+    component: () => import("@/views/SVE/FormIPT.vue"),
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+
   /**
    * +++++++++++++++++++++ HEALTH TRACKER -- DIAGNOSTICS ---- +++++++++++++++++++++++++++
    */

@@ -37,26 +37,36 @@
       </template>
       <!-- VerRegistro -->
       <template #cell(view)="row">
-        <span style="cursor: pointer" class="p-1">
+        <div class="d-flex justify-content-center">
+          <button
+          class="button-table-employee"
+          @click.prevent="findItem(row.item.type.id)"
+        >
           <img
-            class="centerImg1 mr-1 resaltar"
+            class="centerImg1 resaltar"
             :src="require('@/assets/images/icons/eye-line.svg')"
-            @click.prevent="() => $emit('findItem', row.item.type.id)"
           />
-        </span>
+        </button>
 
-        <span
-          style="cursor: pointer"
-          class="p-1"
+        <button
+          class="button-table-employee"
+          @click.prevent="() => $emit('editGes', row.item)"
+        >
+          <span class="icon-pencil centerImg1 resaltar"> </span>
+        </button>
+
+        <button
+          class="button-table-employee"
           @click.prevent="
             () => $emit('deleteItem', row.item.type.id, row.item.name)
           "
         >
           <img
-            class="centerImg1 mr-1 resaltar icondelete"
+            class="centerImg1 resaltar icondelete"
             :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
           />
-        </span>
+        </button>
+        </div>
       </template>
       <template #cell(view3)>
         <span style="cursor: pointer">
@@ -88,8 +98,8 @@
 <script>
 import Pagination from "laravel-vue-pagination";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
-
 import { mapState } from "vuex";
+
 export default {
   components: {
     Pagination,
@@ -117,8 +127,20 @@ export default {
       const me = this;
       me.$emit("loadRowsPag", page);
     },
+    findItem(id) {
+      const me = this;
+      me.$router.push({ name: "detailSve", params: { id: id } });
+    },
   },
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss">
+.button-table-employee {
+  border: none;
+  background-color: white;
+}
+.icon-pencil {
+  // color: #ddaf19;
+}
+</style>

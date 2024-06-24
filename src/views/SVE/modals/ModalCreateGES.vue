@@ -157,17 +157,23 @@
                           :items="items"
                           head-variant="light"
                           class="col-12 mt-2 table-views"
+                          show-empty
                         >
                           <template #table-busy>
                             <div class="text-center my-2 mb-3">
                               <OverlayButton></OverlayButton>
                             </div>
                           </template>
+                          <template #empty>
+                            <div class="text-center my-2">
+                              <h2>Sin datos para mostrar</h2>
+                            </div>
+                          </template>
                           <template #cell(option)="row">
                             <button
                               class="p-2 button_delete_item"
                               :disabled="getProcessing"
-                              @click.prevent="forgetTempEmployee(row.item.id)"
+                              @click.prevent="removeEmployee(row.item)"
                             >
                               <img
                                 class="centerImg1 mr-1 resaltar icondelete"
@@ -180,13 +186,119 @@
                         </b-table>
                       </div>
                       <div
-                        class="col-12 cont-pagination my-5 d-flex justify-content-center"
+                        class="col-12 cont-pagination my-0 d-flex justify-content-center"
                       >
                         <Pagination
                           :data="tablesPages"
                           :limit="10"
                           @pagination-change-page="loadRowsPag"
                         ></Pagination>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="mb-5 card-personalizada row"
+                  id="table_add_employee"
+                  style="right: 28px; width: 123%"
+                  v-if="employees_to_remove?.length > 0"
+                >
+                  <div class="card-header card-header-left">
+                    <h1
+                      class="label-bold"
+                      style="
+                        line-height: inherit;
+                        font-size: 16px;
+                        color: #263238;
+                        margin-bottom: 0px;
+                      "
+                    >
+                      Personas a eliminar del GES
+                      <b-badge class="ml-2"
+                        >Total: {{ employees_to_remove?.length }}</b-badge
+                      >
+                    </h1>
+                  </div>
+                  <div class="card-body col-12">
+                    <div class="row" id="table_add_employee_into ">
+                      <div class="col-12">
+                        <b-table
+                          small
+                          sticky-header
+                          no-border-collapse
+                          responsive
+                          :fields="fields"
+                          :items="employees_to_remove"
+                          head-variant="light"
+                          class="col-12 mt-2 table-views"
+                          show-empty
+                        >
+                          <template #empty>
+                            <div class="text-center my-2">
+                              <h2>Sin datos para mostrar</h2>
+                            </div>
+                          </template>
+                        </b-table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="mb-5 card-personalizada row"
+                  id="table_add_employee"
+                  style="right: 28px; width: 123%"
+                  v-if="employeeNews?.length > 0"
+                >
+                  <div class="card-header card-header-left">
+                    <h1
+                      class="label-bold"
+                      style="
+                        line-height: inherit;
+                        font-size: 16px;
+                        color: #263238;
+                        margin-bottom: 0px;
+                      "
+                    >
+                      Personas para agregar al GES
+                      <b-badge class="ml-2"
+                        >Total: {{ employeeNews?.length }}</b-badge
+                      >
+                    </h1>
+                  </div>
+                  <div class="card-body col-12">
+                    <div class="row" id="table_add_employee_into ">
+                      <div class="col-12">
+                        <b-table
+                          small
+                          sticky-header
+                          no-border-collapse
+                          responsive
+                          :fields="fields"
+                          :items="employeeNews"
+                          head-variant="light"
+                          class="col-12 mt-2 table-views"
+                          show-empty
+                        >
+                          <template #empty>
+                            <div class="text-center my-2">
+                              <h2>Sin datos para mostrar</h2>
+                            </div>
+                          </template>
+                          <template #cell(option)="row">
+                            <button
+                              class="p-2 button_delete_item"
+                              :disabled="getProcessing"
+                              @click.prevent="removeNewEmployee(row.item)"
+                            >
+                              <img
+                                class="centerImg1 mr-1 resaltar icondelete"
+                                :src="
+                                  require('@/assets/images/icons/delete-bin-2-line.svg')
+                                "
+                              />
+                            </button>
+                          </template>
+                        </b-table>
                       </div>
                     </div>
                   </div>
@@ -314,6 +426,8 @@ export default {
       errors: [],
       notBelongUsers: [],
       usersNotExist: [],
+      employees_to_remove: [],
+      employeeNews: [],
       total: 0,
       page: 0,
       tablesPages: {},
@@ -363,17 +477,32 @@ export default {
       me.errors = [];
       me.notBelongUsers = [];
       me.usersNotExist = [];
+
       const formData = new FormData();
       if (me.formData.file) formData.append("file", me.formData.file);
       formData.append("name", me.formData?.nameGES);
       formData.append("code_type_ges", me.formData?.selectedGES?.id);
       formData.append("sve_id", me.formData?.sve?.id);
-      formData.append("employees", me.employeesIds);
 
       if (me.record?.id) {
+        const employees_to_remove = [];
+        if (me.employeeNews.length > 0) {
+          me.employeeNews.forEach((x) => {
+            me.employeesIds.push(x.id);
+          });
+        }
+        if (me.employees_to_remove.length > 0) {
+          me.employees_to_remove.forEach((x) => {
+            employees_to_remove.push(x.id);
+          });
+          formData.append("employees_to_remove", employees_to_remove);
+        }
+        formData.append("employees", me.employeesIds);
         formData.append("id", me.record.id);
+
         await me.editGes({ formData, id: me.record.id });
       } else {
+        formData.append("employees", me.employeesIds);
         await me.store(formData);
       }
 
@@ -419,41 +548,88 @@ export default {
       }
     },
     filterEmployees(search, loading) {
+      const me = this;
       loading(true);
       let data = {
         search: search,
       };
-      this.actGetEmployeesBySearch(data).then(() => {
+      me.actGetEmployeesBySearch(data).then(() => {
         loading(false);
       });
     },
     addTempEmployee() {
       const me = this;
-      me.items.push({
-        cargo: me.employee.position_name,
-        nombre: `${me.employee.name} - ${me.employee.cc}`,
-        area: me.employee.area_name,
-        id: me.employee.id,
-      });
+      if (me.record?.id) {
+        me.employeeNews.push({
+          cargo: me.employee.position_name,
+          nombre: `${me.employee.name} - ${me.employee.cc}`,
+          area: me.employee.area_name,
+          id: me.employee.id,
+          isSave: me.employee.isSave,
+        });
+        if (me.employees_to_remove.length > 0) {
+          const record = me.employees_to_remove.find(
+            (x) => x.id === me.employee.id
+          );
+          if (record) {
+            me.employees_to_remove.splice(
+              me.employees_to_remove.indexOf(record),
+              1
+            );
+          }
+        }
+      } else {
+        me.items.push({
+          cargo: me.employee.position_name,
+          nombre: `${me.employee.name} - ${me.employee.cc}`,
+          area: me.employee.area_name,
+          id: me.employee.id,
+          isSave: me.employee.isSave,
+        });
+        me.total = me.items.length;
+      }
+
       me.employee = null;
-      me.total = me.items.length;
       me.filterEmployeesSearch();
     },
     filterEmployeesSearch() {
       const me = this;
       me.employeesSearch = [];
       me.employeesIds = [];
-      me.employeesSearch = me.employeesBySearch.filter((x) => {
-        return !me.items.some((y) => y.id === x.id);
+      me.employeesSearch = [];
+      me.employeesBySearch.forEach((x) => {
+        if (
+          !me.items.some((y) => y.id === x.id) &&
+          !me.employeeNews.some((z) => z.id === x.id)
+        ) {
+          me.employeesSearch.push({
+            ...x,
+            isSave: me.getEmployeesGES.data.some((z) => z.employee_id === x.id),
+          });
+        }
       });
-      me.employeesIds = me.items.map((x) => {
-        return x.id;
-      });
+      if (!me.record?.id) {
+        me.employeesIds = me.items.map((x) => {
+          return x.id;
+        });
+      }
     },
-    forgetTempEmployee(id) {
+    removeEmployee(item) {
       const me = this;
-      const index = me.items.findIndex((x) => x.id === id);
+
+      const index = me.items.findIndex((x) => x.id === item?.id);
       me.items.splice(index, 1);
+      if (item?.isSave) me.employees_to_remove.push(item);
+
+      me.filterEmployeesSearch();
+    },
+    removeNewEmployee(item) {
+      const me = this;
+      if (me.record?.id) {
+        const index = me.employeeNews.findIndex((x) => x.id === item?.id);
+        me.employeeNews.splice(index, 1);
+        me.items.push(item);
+      }
       me.filterEmployeesSearch();
     },
     resetModal() {
@@ -474,6 +650,8 @@ export default {
         sve: null,
         nameGES: "",
       };
+      me.employees_to_remove = [];
+      me.employeeNews = [];
     },
     uploadFile(file) {
       const me = this;
@@ -492,6 +670,7 @@ export default {
             nombre: `${x.name} - ${x.cc}`,
             area: x.area,
             id: x.employee_id,
+            isSave: true,
           });
         });
         me.total = me.getEmployeesGES.meta.total;
@@ -540,5 +719,8 @@ export default {
 .button_delete_item {
   border: none;
   background-color: white;
+}
+.card-personalizada {
+  box-shadow: 0 0 0 0 transparent !important;
 }
 </style>
