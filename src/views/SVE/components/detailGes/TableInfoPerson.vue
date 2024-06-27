@@ -1,23 +1,29 @@
 <template>
   <div>
-    <div v-if="ges.ipts > 0" class="d-flex justify-content-start">
-      <button
-        class="button-primary"
-        :disabled="isDisabled"
-        @click.prevent="saveSelected"
-      >
-        <span
-          >Guardar selección
-          <img class="pl-1 mb-1" src="@/assets/images/icons/save-white.svg" />
-        </span>
-      </button>
+    <div v-if="ges.ipts > 0 && !isIpt && !loading && !getProcessingEmployees && !isLoadingEmployeeIpt" class="">
+      <p>
+        Selecciona las <strong>({{ ges.ipts }})</strong> personas para las IPT
+        requeridas por GES.
+      </p>
+      <div class="d-flex justify-content-start">
+        <button
+          class="button-primary"
+          :disabled="isDisabled"
+          @click.prevent="saveSelected"
+        >
+          <span
+            >Guardar selección
+            <img class="pl-1 mb-1" src="@/assets/images/icons/save-white.svg" />
+          </span>
+        </button>
+      </div>
     </div>
     <div>
       <b-table
         :fields="fields"
-        :busy="getProcessingEmployees"
+        :busy="getProcessingEmployees || isLoadingEmployeeIpt"
         :items="getEmployeesGES.data"
-        selectable
+        :selectable="ges.ipts > 0 && !isIpt"
         @row-selected="onRowSelected"
         ref="selectableTable"
         class="col-12 mt-5 p-0 table-view-employees"
@@ -33,19 +39,19 @@
             <OverlayButton clase="overlay-md"></OverlayButton>
           </div>
         </template>
-        <template #cell(selected)="row" v-if="ges.ipts > 0">
+        <!-- <template #cell(selected)="row" v-if="ges.ipts > 0">
           <div
             class="d-flex justify-content-center align-items-center"
             style="height: 30px"
           >
             <input type="checkbox" :checked="row.item.isSelected" disabled />
           </div>
-        </template>
+        </template> -->
         <template #empty>
-        <div class="text-center my-2">
-          <h2>Sin datos para mostrar</h2>
-        </div>
-      </template>
+          <div class="text-center my-2">
+            <h2>Sin datos para mostrar</h2>
+          </div>
+        </template>
       </b-table>
       <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
         <Pagination
@@ -65,7 +71,7 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters, mapActions,mapState } from "vuex";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
 import ModalSavePersonIPTRequired from "../../modals/ModalSavePersonIPTRequired.vue";
@@ -75,6 +81,14 @@ export default {
     ges: {
       type: Object,
       default: () => {},
+    },
+    isLoadingEmployeeIpt: {
+      type: Boolean,
+      default: false,
+    },
+    isIpt: {
+      type: Boolean,
+      default: false,
     }
   },
   components: {
@@ -137,6 +151,7 @@ export default {
   },
   computed: {
     ...mapGetters("htGes", ["getProcessingEmployees", "getEmployeesGES"]),
+    ...mapState("modSVE", ["loading"]),
     isDisabled() {
       const me = this;
       if (me.itemsSelected().total === me.ges.ipts) {
@@ -266,11 +281,13 @@ export default {
   border-radius: 0px !important;
 }
 
-.table-view-employees  thead th {
+.table-view-employees thead th {
   border-bottom: none !important;
 }
 
-.table-view-employees .table-warning, .table-warning > th, .table-warning > td {
+.table-view-employees .table-warning,
+.table-warning > th,
+.table-warning > td {
   background-color: #e3e4fc !important;
   border: none !important;
 }
