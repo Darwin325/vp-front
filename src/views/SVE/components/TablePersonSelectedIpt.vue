@@ -36,7 +36,6 @@
         </div>
         <div v-else>
           <button
-            v-if="ges.type !== 'administrative'"
             class="button-primary w-100"
             @click.prevent="formIPT(row.item)"
           >
@@ -159,7 +158,7 @@ export default {
             cc: x?.employee?.cc,
             area: x?.employee?.core_area?.name,
             health_condition: "N/A",
-            categorization: "N/A",
+            categorization: x?.categorization ? x?.categorization : "N/A",
             made_at: x?.made_at,
             employee_id: x?.core_employee_id,
             id: x?.id,

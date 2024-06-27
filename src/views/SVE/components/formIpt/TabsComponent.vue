@@ -83,6 +83,36 @@
                 />
               </b-col>
             </b-row>
+            <hr class="hr-form-ipt" />
+            <b-row
+              class="mt-5"
+              v-if="!isDetail && !isSave || !isQuestionsFirst"
+            >
+              <b-col cols="12">
+                <b-alert show variant="danger" class="alert-danger-form-ipt">
+                  <div class="d-flex align-items-center">
+                    <div class="mr-3">
+                      <img
+                        src="@/assets/images/icons/icon-danger.svg"
+                        alt=""
+                        width="28px"
+                        height="28px"
+                      />
+                    </div>
+                    <p
+                      style="
+                        font-size: 16px;
+                        color: #ac0000;
+                        margin-bottom: 0;
+                        font-weight: 400;
+                      "
+                    >
+                      Para guardar la IPT es necesario llenar todos los campos.
+                    </p>
+                  </div>
+                </b-alert>
+              </b-col>
+            </b-row>
           </template>
           <div class="mt-5 d-flex justify-content-between">
             <button
@@ -339,7 +369,7 @@ export default {
             x.questions.forEach((y) => {
               const record = answersResult.find((z) => z.question_id === y.id);
 
-              y.answer = record?.answer;
+              y.answer = record?.answer === 1 ? "1" : "0";
             });
           }
           if (x.subQuetions.length > 0) {
@@ -349,7 +379,7 @@ export default {
                   (s) => s.question_id === z.id
                 );
 
-                z.answer = record?.answer;
+                z.answer = record?.answer === 1 ? "1" : "0";
               });
             });
           }
@@ -417,5 +447,12 @@ export default {
   border: none;
   color: white;
   padding: 15px;
+}
+
+.alert-danger-form-ipt {
+  border: 1px solid #ac0000 !important;
+  border-radius: 4px !important;
+  background-color: #ffdfdf !important;
+  margin-bottom: 40px;
 }
 </style>

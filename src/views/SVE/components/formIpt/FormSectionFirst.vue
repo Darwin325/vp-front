@@ -13,7 +13,7 @@
           name="inspection_by"
           :value="formData.inspection_by"
           :required="true"
-          :disabled="isBusy || isDetail"
+          :readonly="isBusy || isDetail"
           @input="(event) => (formData.inspection_by = event.target.value)"
         />
       </b-col>
@@ -23,7 +23,7 @@
           name="tool_list"
           :value="formData.tool_list"
           :required="true"
-          :disabled="isBusy || isDetail"
+          :readonly="isBusy || isDetail"
           @input="(event) => (formData.tool_list = event.target.value)"
         />
       </b-col>
@@ -33,7 +33,7 @@
           name="material_list"
           :value="formData.material_list"
           :required="true"
-          :disabled="isBusy || isDetail"
+          :readonly="isBusy || isDetail"
           @input="(event) => (formData.material_list = event.target.value)"
         />
       </b-col>
