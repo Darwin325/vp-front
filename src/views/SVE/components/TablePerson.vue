@@ -4,9 +4,6 @@
       :items="dataTable.rows"
       :fields="dataTable.fields"
       :busy="loading"
-      select-mode="single"
-      selectable
-      hover
       class="col-12 mt-2 table-views"
       show-empty
     >
@@ -16,31 +13,37 @@
         </div>
       </template>
       <template #cell(type)="row">
-        <span
-          class="status"
-          :style="
-            'color:' +
-            row.item.type.textcolor +
-            ';padding: 10px;border-radius: 8px;border: 1px solid ' +
-            row.item.type.color
-          "
-        >
-          <img
-            v-if="row.item.type.icon"
-            class="centerImg1 mr-1"
-            :src="require('@/assets/images/icons/' + row.item.type.icon)"
-            width="20px"
-          />
+       <div class="">
+          <span
+            class="status"
+            v-if="row.item?.characterization_code !== '' && row.item?.characterization_code !== null"
+            :style="
+              'color:' +
+              row.item?.type?.textcolor"
+          >
+            <img
+              v-if="row.item?.type?.icon"
+              class="centerImg1 mr-1"
+              :src="require('@/assets/images/icons/' + row.item?.type?.icon)"
+              width="20px"
+            />
 
-          {{ row.item.type.text }}
-        </span>
+            {{ row.item?.type?.text }}
+          </span>
+          <button @click.prevent="riskPotential(row?.item)" class="btn_risk_potential" v-else-if="row.item?.sve === 'Respiratorio' || row.item?.sve === 'Desordenes Musculo Esqueléticos'">
+            Realizar riesgo potencial
+          </button>
+          <span v-else>
+            N/A
+          </span>
+       </div>
       </template>
       <!-- VerRegistro -->
       <template #cell(view)="row">
         <div class="d-flex justify-content-center">
           <button
           class="button-table-employee"
-          @click.prevent="findItem(row.item.type.id)"
+          @click.prevent="findItem(row.item.id)"
         >
           <img
             class="centerImg1 resaltar"
@@ -58,7 +61,7 @@
         <button
           class="button-table-employee"
           @click.prevent="
-            () => $emit('deleteItem', row.item.type.id, row.item.name)
+            () => $emit('deleteItem', row.item.id, row.item.name)
           "
         >
           <img
@@ -131,6 +134,10 @@ export default {
       const me = this;
       me.$router.push({ name: "detailSve", params: { id: id } });
     },
+    riskPotential(item) {
+      const me = this;
+      me.$router.push({ name: "formRisk", params: { id: item?.id } });
+    }
   },
 };
 </script>
@@ -142,5 +149,13 @@ export default {
 }
 .icon-pencil {
   // color: #ddaf19;
+}
+.btn_risk_potential {
+  background-color: white;
+  border: 1px solid #5D5FEF;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 16px;
+  color: #5D5FEF;
 }
 </style>

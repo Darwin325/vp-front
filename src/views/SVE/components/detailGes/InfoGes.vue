@@ -9,7 +9,7 @@
         ><label class="body_bold ml-2 mr-2" style="color: #5d5fef"> / </label>
         <label class="body_bold">{{ ges.name }}</label>
       </div>
-      <div class="d-flex">
+      <div class="d-flex" v-if="isVisible">
         <button
           @click.prevent="editGes"
           class="button-secundary mr-5"
@@ -190,6 +190,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    isVisible: {
+      type: Boolean,
+      default: true,
+    }
   },
   data() {
     return {

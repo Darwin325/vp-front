@@ -56,10 +56,14 @@ async function saveQuestion (id, data) {
 async function dowloanFileIpt (id, data) {
   return await AxiosPermisos.postSendFile(`${path.dowloanFileIpt}/${id}/upload-file`, true, data, 'v2')
 }
-//
-// async function forgetManagerBlock (id = '')  {
-//   return await AxiosPermisos.delete(`${path.forgetBlock}${id}`, true, 'v2')
-// }
+
+async function getQuestionRisk (idGes) {
+  return await AxiosPermisos.get(`${path.getQuestionRisk}/${idGes}/questions`, true, 'v2')
+}
+
+async function saveQuestionRisk (id, data) {
+  return await AxiosPermisos.post(`${path.saveQuestionRisk}/${id}`, true, data, 'v2')
+}
 
 export {
   storeGES,
@@ -72,5 +76,7 @@ export {
   getQuestionsIpt,
   saveQuestion,
   dowloanFileIpt,
-  getAnswersIpt
+  getAnswersIpt,
+  getQuestionRisk,
+  saveQuestionRisk
 }
