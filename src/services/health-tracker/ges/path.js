@@ -16,5 +16,7 @@ const path = {
     saveQuestion: basePath.concat('/ipt'),
     getAnswers: basePath.concat('/ipt'),
     dowloanFileIpt: basePath.concat('/ipt'),
+    getQuestionRisk: basePath.concat('/potential-risk'),
+    saveQuestionRisk: basePath.concat('/potential-risk'),
 }
 export { path }
