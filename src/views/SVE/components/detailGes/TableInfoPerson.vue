@@ -23,7 +23,7 @@
         :fields="fields"
         :busy="getProcessingEmployees || isLoadingEmployeeIpt"
         :items="getEmployeesGES.data"
-        :selectable="ges.ipts > 0 && !isIpt"
+        selectable
         @row-selected="onRowSelected"
         ref="selectableTable"
         class="col-12 mt-5 p-0 table-view-employees"
@@ -168,9 +168,10 @@ export default {
       "updateStateEmployee",
     ]),
     onRowSelected(items) {
+      console.log(items)
       const me = this;
       if (!me.getProcessingEmployees) {
-        if (me.ges.ipts == 0) {
+        if (me.ges.ipts == 0 || me.isIpt) {
           me.getEmployeesGES.data.forEach((x, index) => {
             if (!x.isSelected) me.$refs.selectableTable.unselectRow(index);
           });
