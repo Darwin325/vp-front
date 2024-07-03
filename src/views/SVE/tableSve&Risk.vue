@@ -66,7 +66,11 @@
       </div>
 
       <!--Filtros-->
-      <FilterComponent :optionsSVE="optionsSVE" @submitFilter="submitFilter" :loading="loading" />
+      <FilterComponent
+        :optionsSVE="optionsSVE"
+        @submitFilter="submitFilter"
+        :loading="loading"
+      />
 
       <!-- Table Person -->
       <TablePerson
@@ -89,10 +93,17 @@
     />
 
     <!-- 4 MODAL Confirmación-->
-    <modal-confirm :loading="loading2" @deleteItem="deleteGes" :confirmation="confirmation" />
+    <modal-confirm
+      :loading="loading2"
+      @deleteItem="deleteGes"
+      :confirmation="confirmation"
+    />
 
     <!-- 3 MODAL PROCESO EXITOSO  -->
-    <modal-success :messageModal="messageModal" :getUsersNotAdded="getUsersNotAdded" />
+    <modal-success
+      :messageModal="messageModal"
+      :getUsersNotAdded="getUsersNotAdded"
+    />
 
     <!-- 4 MODAL PROCESO FALLIDO -->
     <modal-error :error="error" />
@@ -120,7 +131,7 @@ export default {
     FilterComponent,
     TablePerson,
     ModalSuccess,
-    ModalError
+    ModalError,
   },
   data() {
     return {
@@ -141,6 +152,33 @@ export default {
       messageModal: "",
       confirmation: {},
       record: null,
+      statusCharacterization: {
+        empty: {
+          color: "#5D5FEF",
+          textcolor: "#5D5FEF",
+          text: "Realizar riesgo potencial",
+        },
+        "Riesgo bajo": {
+          textcolor: "#0C9E42",
+          icon: "riesgobajo.svg",
+          text: "Riesgo Bajo",
+        },
+        "Riesgo medio": {
+          textcolor: "#FF9900",
+          icon: "warning_orange.svg",
+          text: "Riesgo medio",
+        },
+        "Riesgo alto": {
+          textcolor: "#DA1414",
+          icon: "alarm-warning-line.svg",
+          text: "Riesgo alto",
+        },
+        "Por definir en IPT": {
+          color: "#FEFFC8",
+          icon: "warning_red.svg",
+          text: "Por Definir en IPT",
+        },
+      },
     };
   },
   computed: {
@@ -298,60 +336,6 @@ export default {
 
         me.dataTable.rows = [];
         me.tableGES.data.forEach((x) => {
-          let status = {};
-          switch (x.characterization_code) {
-            case null:
-              status = {
-                color: "#5D5FEF",
-                textcolor: "#5D5FEF",
-                text: "Realizar riesgo potencial",
-                id: x.id,
-              };
-              break;
-            case "":
-              status = {
-                color: "#5D5FEF",
-                textcolor: "#5D5FEF",
-                text: "Realizar riesgo potencial",
-                id: x.id,
-              };
-              break;
-            case "Riesgo bajo":
-              status = {
-                textcolor: "#0C9E42",
-                icon: "riesgobajo.svg",
-                text: x.characterization_code,
-                id: x.id,
-              };
-              break;
-            case "Riesgo medio":
-              status = {
-                textcolor: "#FF9900",
-                icon: "warning_orange.svg",
-                text: x.characterization_code,
-                id: x.id,
-              };
-              break;
-            case "Riesgo alto":
-              status = {
-                textcolor: "#DA1414",
-                icon: "alarm-warning-line.svg",
-                text: x.characterization_code,
-                id: x.id,
-              };
-              break;
-            case "Por Definir en IPT":
-              status = {
-                color: "#FEFFC8",
-                icon: "warning_red.svg",
-                text: x.characterization_code,
-                id: x.id,
-              };
-              break;
-
-            default:
-              break;
-          }
           me.dataTable.rows.push({
             id: x.id,
             name: x.name,
@@ -359,8 +343,12 @@ export default {
             type_ges: x.type,
             people: x.total_employees,
             diseases: x.total_diseases,
-            type: status,
+            type:
+              x.characterization_code == "" || x.characterization_code == null
+                ? ""
+                : me.statusCharacterization[x.characterization_code],
             sve: x.sve,
+            characterization_code: x.characterization_code,
             created_at: me.$moment(x.created_at).format("DD-MM-YYYY"),
           });
         });
@@ -417,13 +405,26 @@ export default {
       let data = {
         type: me.typeGes,
         page: 1,
-      }
+      };
 
       if (me.isFilter(values)) {
-        data = { ...data, ...values,};
+        data = { ...data, ...values };
       }
       me.loadRows(data);
-    }
+    },
+    iconCharacterization(code) {
+      let status = null;
+
+      if (code === null || code === "") {
+        status = {
+          color: "#5D5FEF",
+          textcolor: "#5D5FEF",
+          text: "Realizar riesgo potencial",
+        };
+      }
+
+      return status;
+    },
   },
 };
 </script>

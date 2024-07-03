@@ -52,7 +52,7 @@
                     <table-history />
                   </div>
                 </b-tab>
-                <b-tab title="Personas seleccionadas para IPT" v-if="isIpt">
+                <b-tab title="Personas seleccionadas para IPT">
                   <table-person-selected-ipt
                     v-if="tabIndex === 2 ? true : false"
                   />

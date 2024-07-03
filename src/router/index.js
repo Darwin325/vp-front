@@ -754,7 +754,6 @@ const routes = [
       roles: ["oh-specialist", "oh-analyst"],
     },
   },
-
   {
     path: "/formulario-ipt/:id/:employee_id/:ges_id",
     name: "formIPT",
@@ -768,6 +767,15 @@ const routes = [
     path: "/detalle-formulario-ipt/:id/:employee_id/:ges_id/:is_detail",
     name: "detailFormIPT",
     component: () => import("@/views/SVE/FormIPT.vue"),
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/formulario-riesgo-potencial/:id",
+    name: "formRisk",
+    component: () => import("@/views/SVE/FormRisk.vue"),
     meta: {
       middleware: [auth],
       roles: ["oh-specialist", "oh-analyst"],
