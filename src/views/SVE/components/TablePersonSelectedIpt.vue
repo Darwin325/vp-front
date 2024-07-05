@@ -94,6 +94,8 @@ export default {
         },
       ],
       id: this.$route.params.id,
+      type: this.$route.params.type,
+      category: this.$route.params.category,
       isBusy: false,
       tablePerson: {},
       records: [],
@@ -112,6 +114,8 @@ export default {
           id: item.id,
           employee_id: item.employee_id,
           ges_id: item.ges_id,
+          category: me.category,
+          type: me.type,
         },
       });
     },

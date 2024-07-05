@@ -18,6 +18,7 @@
               :options="items"
               :value="selected"
               v-model="selected"
+              @onSelect="onSelect"
             />
           </div>
         </div>
@@ -49,32 +50,45 @@ export default {
     Diagnostics,
     HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
   },
-  data: () => ({
-    selected: {
-      id: "GES",
-      name: "GES",
-    },
-    items: [
-      {
-        id: "GES",
-        name: "GES",
-      },
-      {
-        id: "diagnostics-register",
-        name: "Registro de diagósticos",
-      },
-    ],
-  }),
+  data() {
+    return {
+      selected: null,
+      items: [
+        {
+          id: "GES",
+          name: "GES",
+        },
+        {
+          id: "diagnostics-register",
+          name: "Registro de diagósticos",
+        },
+      ],
+      category: this.$route.params.category,
+    };
+  },
   computed: {
     ...mapState("modDiagnostics", ["newDiagnosticFromOtherComponent"]),
-    // currentProperties () {
-    //   const values = {
-    //     'GES': {
-    //       risk: false
-    //     }
-    //   }
-    //   return (this.selected in values) ? values[this.selected] : null
-    // }
+  },
+  methods: {
+    onSelect() {
+      const me = this;
+      if (me.selected) {
+        me.$router.push({
+          name: "sve",
+          params: {
+            category:
+              me.selected?.id === "GES" ? "ges" : "diagnostics-register",
+            type: me.selected?.id === "GES" ? "operative" : "null",
+          },
+        });
+      }
+    },
+  },
+  mounted() {
+    const me = this;
+    if (me.category) {
+      me.selected = me.category === "ges" ? me.items[0] : me.items[1];
+    }
   },
 };
 </script>

@@ -14,9 +14,10 @@
       </template>
       <template #cell(type)="row">
        <div class="">
+        <div class="d-flex align-items-center"  v-if="row.item?.characterization_code !== '' && row.item?.characterization_code !== null">
           <span
             class="status"
-            v-if="row.item?.characterization_code !== '' && row.item?.characterization_code !== null"
+           
             :style="
               'color:' +
               row.item?.type?.textcolor"
@@ -30,6 +31,15 @@
 
             {{ row.item?.type?.text }}
           </span>
+          <div v-if="row.item?.sve === 'Respiratorio' || row.item?.sve === 'Desordenes Musculo Esqueléticos'">
+            <button
+              class="button-table-employee"
+              @click.prevent="riskPotentialEdit(row?.item)"
+            >
+              <span class="icon-pencil centerImg1 resaltar"> </span>
+            </button>
+          </div>
+        </div>
           <button @click.prevent="riskPotential(row?.item)" class="btn_risk_potential" v-else-if="row.item?.sve === 'Respiratorio' || row.item?.sve === 'Desordenes Musculo Esqueléticos'">
             Realizar riesgo potencial
           </button>
@@ -122,6 +132,12 @@ export default {
       },
     },
   },
+  data() {
+    return {
+      type: this.$route.params.type,
+      category: this.$route.params.category,
+    }
+  },
   computed: {
     ...mapState("modSVE", ["tableGES"]),
   },
@@ -132,12 +148,16 @@ export default {
     },
     findItem(id) {
       const me = this;
-      me.$router.push({ name: "detailSve", params: { id: id } });
+      me.$router.push({ name: "detailSve", params: { id: id, category: me.category, type: me.type, ipt: '0' } });
     },
     riskPotential(item) {
       const me = this;
-      me.$router.push({ name: "formRisk", params: { id: item?.id } });
-    }
+      me.$router.push({ name: "formRisk", params: { id: item?.id, category: me.category, type: me.type } });
+    },
+    riskPotentialEdit(item) {
+      const me = this;
+      me.$router.push({ name: "editFormRisk", params: { id: item?.id, category: me.category, type: me.type, is_edit: true } });
+    },
   },
 };
 </script>

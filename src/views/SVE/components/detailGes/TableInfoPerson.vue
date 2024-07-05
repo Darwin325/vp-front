@@ -168,7 +168,6 @@ export default {
       "updateStateEmployee",
     ]),
     onRowSelected(items) {
-      console.log(items)
       const me = this;
       if (!me.getProcessingEmployees) {
         if (me.ges.ipts == 0 || me.isIpt) {

@@ -28,7 +28,6 @@
         </div>
         <div class="d-flex w-100 justify-content-end float-right">
           <button
-            v-if="!risk"
             @click.prevent="createNewGES()"
             class="button-primary"
             :disabled="loading"
@@ -179,6 +178,8 @@ export default {
           text: "Por Definir en IPT",
         },
       },
+      type: this.$route.params.type,
+      category: this.$route.params.category,
     };
   },
   computed: {
@@ -195,7 +196,8 @@ export default {
   },
   beforeMount() {
     const me = this;
-    me.typeGes = "operative";
+    me.typeGes = me.type;
+    me.activeBtn = me.type == "operative" ? "opt" : "adm";
     let data = {
       type: me.typeGes,
     };
@@ -282,6 +284,13 @@ export default {
       const me = this;
       me.activeBtn = x;
       me.typeGes = x == "adm" ? "administrative" : "operative";
+      me.$router.push({
+        name: "sve",
+        params: {
+          category: me.category,
+          type: me.typeGes,
+        },
+      });
       let data = {
         type: me.typeGes,
       };
@@ -371,6 +380,7 @@ export default {
     updateTable(type, message) {
       const me = this;
       me.typeGes = type;
+      me.activeBtn = type == "operative" ? "opt" : "adm";
       me.messageModal = message;
       me.backTables();
     },
