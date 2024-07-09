@@ -19,13 +19,25 @@
               :value="selected"
               v-model="selected"
               @onSelect="onSelect"
+              @onRemove="onRemove"
             />
           </div>
         </div>
         <div class="row w-100 mt-5">
           <div class="col-md-12">
             <Tables v-if="selected?.id === 'GES'" />
-            <Diagnostics v-if="selected?.id === 'diagnostics-register'" />
+            <Diagnostics v-else-if="selected?.id === 'diagnostics-register'" />
+            <div v-else class="d-flex flex-column">
+              <h5 class="text-center text-black" style="font-size: 18px; font-weight: 700;">Aún no has seleccionado una categoría</h5>
+              <div class="d-flex justify-content-center">
+                <img
+                  class="centerImg1"
+                  src="@/assets/modules/health-tracker/img/pill.svg"
+                  width="30%"
+                  alt="logo"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -83,12 +95,34 @@ export default {
         });
       }
     },
+    onRemove() {
+      const me = this;
+      me.$router.push({
+        name: "sve",
+        params: { category: "null", type: "null" },
+      });
+    },
+    loadCategory() {
+      const me = this;
+      if (me.category) {
+        me.selected =
+          me.category === "ges"
+            ? me.items[0]
+            : me.category === "diagnostics-register"
+            ? me.items[1]
+            : null;
+      }
+    },
+  },
+  beforeRouteUpdate(to, from, next) {
+    const me = this;
+    me.category = to.params.category;
+    me.loadCategory();
+    next();
   },
   mounted() {
     const me = this;
-    if (me.category) {
-      me.selected = me.category === "ges" ? me.items[0] : me.items[1];
-    }
+    me.loadCategory();
   },
 };
 </script>

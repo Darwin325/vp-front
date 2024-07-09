@@ -75,6 +75,9 @@ export default defineComponent({
     onSelect(selectedOption) {
       this.$emit("onSelect", selectedOption);
     },
+    onRemove(selectedOption) {
+      this.$emit("onRemove", selectedOption);
+    },
   },
   computed: {
     selected: {

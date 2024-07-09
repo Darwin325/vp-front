@@ -6,36 +6,6 @@
       :busy="loadingHistory"
       class="table-history-risk"
     >
-      <!-- <template #cell(Detalles)="row" @click="row.toggleDetails">
-        <template @click="row.toggleDetails">
-          <a
-            v-if="row.item.details[0]"
-            size="sm"
-            @click="row.toggleDetails"
-            class="mr-2"
-            style="cursor: pointer; color: #5d5fef; vertical-align: middle"
-          >
-            <img
-              v-if="row.detailsShowing"
-              class="centerImg1"
-              src="@/assets/images/icons/arrow-drop-up-line.svg"
-              width="20px"
-            />
-
-            <img
-              v-else
-              class="centerImg1 resaltar"
-              src="@/assets/images/icons/eye-line.svg"
-              width="20px"
-            />
-
-            {{ row.detailsShowing ? "Ocultar" : "Ver" }}
-            Detalles
-          </a>
-
-          <p v-else>---</p>
-        </template>
-      </template> -->
       <template #table-busy>
         <div class="text-center my-2 mb-3">
           <OverlayButton clase="overlay-md"></OverlayButton>
@@ -46,7 +16,7 @@
       </template>
     </b-table>
     <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
-      <Pagination  
+      <Pagination
         :data="tableHistory"
         :limit="10"
         @pagination-change-page="paginateHistory"
@@ -58,9 +28,7 @@
 <script>
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
-import {
-  historyRisk,
-} from "@/services/health-tracker/ges/service";
+import { historyRisk } from "@/services/health-tracker/ges/service";
 export default {
   components: {
     OverlayButton,
@@ -70,7 +38,13 @@ export default {
     return {
       id: this.$route.params.id,
       records: [],
-      fields: ["Id", "Tipo", "Fecha", "Detalles"],
+      fields: [
+        { key: "modification_type", label: "Tipo" },
+        { key: "date", label: "Fecha" },
+        { key: "columna", label: "Modificación" },
+        { key: "valor_anterior", label: "Valor Anterior" },
+        { key: "valor_nuevo", label: "Valor Nuevo" },
+      ],
       loadingHistory: false,
       page: 1,
       tableHistory: {},
@@ -83,7 +57,16 @@ export default {
       try {
         const { data } = await historyRisk(me.id, { page: me.page });
         me.tablePerson = data;
-       console.log(data)
+        data.data.forEach((x) => {
+          me.records.push({
+            id: x.id,
+            modification_type: x.modification_type,
+            date: x.date,
+            columna: x.history[0].columna,
+            valor_anterior: x.history[0].valor_anterior,
+            valor_nuevo: x.history[0].valor_nuevo,
+          });
+        });
       } catch (error) {
         console.log(error);
       } finally {
@@ -94,7 +77,7 @@ export default {
       const me = this;
       me.page = page;
       me.loadHistory();
-    }
+    },
   },
   mounted() {
     const me = this;

@@ -255,13 +255,13 @@
           <div>
             <ul class="menu">
               <div v-if="abrir">
-                <router-link :to="'/sve/ges/operative'"  class="menu-button color-azul" v-if="user.core_role_id == 17">
+                <router-link :to="'/sve/null/null'"  class="menu-button color-azul" v-if="user.core_role_id == 17">
                   <img class="img-icon" src="@/assets/images/icons/notepad.svg">
                   <p class="mb-0 ml-4 d-none d-lg-block">SVE</p>
                 </router-link>
               </div>
               <div v-else tooltip="SVE" flow="right">
-                <router-link :to="'/sve/ges/operative'" class="menu-button color-azul" v-if="user.core_role_id == 17">
+                <router-link :to="'/sve/null/null'" class="menu-button color-azul" v-if="user.core_role_id == 17">
                   <img class="icon mx-auto" src="@/assets/images/icons/notepad.svg">
                 </router-link>
               </div>
