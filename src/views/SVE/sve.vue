@@ -18,13 +18,26 @@
               :options="items"
               :value="selected"
               v-model="selected"
+              @onSelect="onSelect"
+              @onRemove="onRemove"
             />
           </div>
         </div>
         <div class="row w-100 mt-5">
           <div class="col-md-12">
-            <Tables v-if="selected?.id === 'GES'" />
-            <Diagnostics v-if="selected?.id === 'diagnostics-register'" />
+            <Tables v-if="selected?.id === 'GES'" :category="category" :type="type" />
+            <Diagnostics v-else-if="selected?.id === 'diagnostics-register'" />
+            <div v-else class="d-flex flex-column">
+              <h5 class="text-center text-black" style="font-size: 18px; font-weight: 700;">Aún no has seleccionado una categoría</h5>
+              <div class="d-flex justify-content-center">
+                <img
+                  class="centerImg1"
+                  src="@/assets/modules/health-tracker/img/pill.svg"
+                  width="30%"
+                  alt="logo"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -49,32 +62,69 @@ export default {
     Diagnostics,
     HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
   },
-  data: () => ({
-    selected: {
-      id: "GES",
-      name: "GES",
-    },
-    items: [
-      {
-        id: "GES",
-        name: "GES",
-      },
-      {
-        id: "diagnostics-register",
-        name: "Registro de diagósticos",
-      },
-    ],
-  }),
+  data() {
+    return {
+      selected: null,
+      items: [
+        {
+          id: "GES",
+          name: "GES",
+        },
+        {
+          id: "diagnostics-register",
+          name: "Registro de diagósticos",
+        },
+      ],
+      category: this.$route.params.category,
+      type: this.$route.params.type,
+    };
+  },
   computed: {
     ...mapState("modDiagnostics", ["newDiagnosticFromOtherComponent"]),
-    // currentProperties () {
-    //   const values = {
-    //     'GES': {
-    //       risk: false
-    //     }
-    //   }
-    //   return (this.selected in values) ? values[this.selected] : null
-    // }
+  },
+  methods: {
+    onSelect() {
+      const me = this;
+      if (me.selected) {
+        me.$router.push({
+          name: "sve",
+          params: {
+            category:
+              me.selected?.id === "GES" ? "ges" : "diagnostics-register",
+            type: me.selected?.id === "GES" ? "operative" : "null",
+          },
+        });
+      }
+    },
+    onRemove() {
+      const me = this;
+      me.$router.push({
+        name: "sve",
+        params: { category: "null", type: "null" },
+      });
+    },
+    loadCategory() {
+      const me = this;
+      if (me.category) {
+        me.selected =
+          me.category === "ges"
+            ? me.items[0]
+            : me.category === "diagnostics-register"
+            ? me.items[1]
+            : null;
+      }
+    },
+  },
+  beforeRouteUpdate(to, from, next) {
+    const me = this;
+    me.category = to.params.category;
+    me.type = to.params.type;
+    me.loadCategory();
+    next();
+  },
+  mounted() {
+    const me = this;
+    me.loadCategory();
   },
 };
 </script>

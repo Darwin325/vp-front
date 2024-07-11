@@ -13,33 +13,42 @@
         />
       </button>
     </div>
-    <form
-      v-else
-      id="file-upload-form"
-      class="uploader"
-      @dragover.prevent
-      @drop="handleDrop"
-    >
-      <input
-        id="employee"
-        type="file"
-        @change="filesSelected"
-        accept=".xlsx"
-      />
-      <label for="employee" id="file-drag" class="pointer upload-employee">
-        <div>
-          <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
-        </div>
-        <p v-if="fileName === ''">
-          Arrastra aquí el archivo xlsx lista de empleados
-        </p>
-        <p v-else>{{ fileName }}</p>
-        <button id="employee-btn" @click.prevent="openFileExplorer">
-          Cargar archivo
-        </button>
-      </label>
-    </form>
-    <a class="download-template" :href="`${host}/v2/health-tracker/ges-user-template`" target="_blank">Descargar plantilla</a>
+    <div v-else>
+      <a
+        class="download-template"
+        :href="`${host}/v2/health-tracker/ges-user-template`"
+        target="_blank"
+        >
+          <img src="@/assets/images/icons/download-cloud.svg" alt="">
+          <span>Descarga la plantilla para subir archivo de empleados</span>
+        </a
+      >
+      <form
+        id="file-upload-form"
+        class="uploader"
+        @dragover.prevent
+        @drop="handleDrop"
+      >
+        <input
+          id="employee"
+          type="file"
+          @change="filesSelected"
+          accept=".xlsx"
+        />
+        <label for="employee" id="file-drag" class="pointer upload-employee">
+          <div>
+            <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
+          </div>
+          <p v-if="fileName === ''">
+            Sube aquí el archivo de empleados para carga masiva.
+          </p>
+          <p v-else>{{ fileName }}</p>
+          <button id="employee-btn" @click.prevent="openFileExplorer">
+            Cargar archivo
+          </button>
+        </label>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -95,7 +104,7 @@ export default {
       me.fileName = "";
       me.file = null;
       me.$emit("uploadFile", me.file);
-    }
+    },
   },
 };
 </script>
@@ -110,6 +119,7 @@ export default {
   border-radius: 8px;
   position: relative;
   z-index: 999;
+  margin-bottom: 25px !important;
 }
 .upload-employee p {
   font-size: 12px !important;
@@ -140,7 +150,7 @@ export default {
   height: 60px;
   padding: 12px 8px 12px 8px;
   border-radius: 4px;
-  border: 1px solid #ECEFF1;
+  border: 1px solid #eceff1;
   background-color: white;
   margin-bottom: 5px;
 }
@@ -153,7 +163,7 @@ export default {
 }
 .card-file-upload .card-file-upload-text p {
   font-size: 12px;
-  color: #0C9E42;
+  color: #1719dacf;
 }
 .card-file-upload button {
   border: none;
@@ -161,9 +171,16 @@ export default {
   padding: 0;
 }
 .download-template {
+  display: flex;
+  width: 100%;
   font-size: 14px;
-  color: #0C9E42;
+  color: #1719dacf;
   text-decoration: underline;
   cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.download-template img {
+  margin-right: 5px;
 }
 </style>

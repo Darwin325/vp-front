@@ -1,7 +1,7 @@
 <template>
   <b-modal
     id="modal-create-ges"
-    style="width: min-content"
+    style="width: min-content; padding: 10px"
     hide-footer
     centered
     @hidden="resetModal"
@@ -16,30 +16,38 @@
       <div
         class="row"
         style="
-          width: min-content;
+          /* width: min-content;
           margin-left: auto;
-          margin-right: auto;
+          margin-right: auto; */
           position: relative;
           z-index: 1;
         "
       >
         <div
-          class="col-12 d-flex flex-column align-items-center modalsTables"
+          class="col-12 d-flex flex-column align-items-center modalsTables p-0"
           style="display: flex; justify-content: center"
         >
-          <h3 class="pt-2 mb-2 font-weight-bold">{{ titleModalGes }}</h3>
+          <h3 class="pt-2 mb-4 font-weight-bold">{{ titleModalGes }}</h3>
 
-          <p class="mb-5">Asignale un tipo de GES, SVE y un nombre</p>
+          <p class="mb-5" v-if="!record">
+            Asignale un tipo de GES, SVE y un nombre
+          </p>
+          <AlertComponent v-if="!record" />
           <div
             style="
               display: flex;
               justify-content: center;
               flex-direction: column;
+              width: 100%;
             "
           >
-            <b-tabs v-model="tabIndex" content-class="mt-5 ">
+            <b-tabs
+              v-model="tabIndex"
+              class="tabs-create-ges text-center"
+              content-class="mt-5"
+            >
               <b-tab title="Identifica el GES">
-                <div class="mb-4">
+                <div class="mb-4 text-left">
                   <div class="pt-2">
                     <Select
                       label="Tipo de GES"
@@ -59,7 +67,7 @@
                     />
                     <div class="">
                       <Input
-                        label="Nombre GES"
+                        label="Nombre del GES"
                         class="mb-5"
                         name="nameGES"
                         :value="formData.nameGES"
@@ -109,7 +117,7 @@
                 <div>
                   <UploadFile @uploadFile="uploadFile" />
                 </div>
-                <div class="mb-5 mt-4">
+                <div class="mb-5">
                   <v-select
                     class=""
                     placeholder=" Buscar empleado por nombre o cédula"
@@ -118,7 +126,7 @@
                     v-model="employee"
                     @search="filterEmployees"
                     @input="addTempEmployee()"
-                    :disabled="getProcessingEmployees"
+                    :disabled="getProcessingEmployees || getProcessing"
                   >
                     <template slot="no-options">
                       No se encontró ningún trabajador
@@ -126,9 +134,9 @@
                   </v-select>
                 </div>
                 <div
-                  class="mb-5 card-personalizada row"
+                  class="mb-5 card-personalizada"
                   id="table_add_employee"
-                  style="right: 28px; width: 123%"
+                  style="width: 100%"
                 >
                   <div class="card-header card-header-left">
                     <h1
@@ -144,9 +152,9 @@
                       <b-badge class="ml-2">Total: {{ total }}</b-badge>
                     </h1>
                   </div>
-                  <div class="card-body col-12">
-                    <div class="row" id="table_add_employee_into ">
-                      <div class="col-12">
+                  <div class="card-body w-100">
+                    <div id="table_add_employee_into ">
+                      <div class="">
                         <b-table
                           small
                           sticky-header
@@ -198,9 +206,9 @@
                   </div>
                 </div>
                 <div
-                  class="mb-5 card-personalizada row"
+                  class="mb-5 card-personalizada"
                   id="table_add_employee"
-                  style="right: 28px; width: 123%"
+                  style="width: 100%"
                   v-if="employees_to_remove?.length > 0"
                 >
                   <div class="card-header card-header-left">
@@ -219,9 +227,9 @@
                       >
                     </h1>
                   </div>
-                  <div class="card-body col-12">
+                  <div class="card-body w-100">
                     <div class="row" id="table_add_employee_into ">
-                      <div class="col-12">
+                      <div class="">
                         <b-table
                           small
                           sticky-header
@@ -244,9 +252,9 @@
                   </div>
                 </div>
                 <div
-                  class="mb-5 card-personalizada row"
+                  class="mb-5 card-personalizada"
                   id="table_add_employee"
-                  style="right: 28px; width: 123%"
+                  style="width: 100%"
                   v-if="employeeNews?.length > 0"
                 >
                   <div class="card-header card-header-left">
@@ -265,9 +273,9 @@
                       >
                     </h1>
                   </div>
-                  <div class="card-body col-12">
+                  <div class="card-body">
                     <div class="row" id="table_add_employee_into ">
-                      <div class="col-12">
+                      <div class="">
                         <b-table
                           small
                           sticky-header
@@ -305,7 +313,6 @@
                 </div>
               </b-tab>
             </b-tabs>
-            <AlertComponent :record="record" />
             <div class="row align-content-center justify-content-center">
               <div>
                 <button
@@ -317,7 +324,9 @@
                   class="button_primary mr-4"
                   @click.prevent="saveGes()"
                 >
-                  <span>{{ record?.id ? "Editar" : "Guardar" }} GES</span>
+                  <span>{{
+                    record?.id ? "Guardar cambios" : "Guardar GES"
+                  }}</span>
                   <b-spinner v-if="getProcessing" />
                 </button>
               </div>
@@ -528,9 +537,11 @@ export default {
 
       if (me.getIsSuccess) {
         me.$bvModal.hide("modal-create-ges");
-        let messageModal = `Se ha ${
-          me.record?.id ? "actualizado" : "creado"
-        } correctamente el GES ${me.formData.nameGES}`;
+        let messageModal = `Se ha creado correctamente el GES ${me.formData.nameGES}`;
+
+        if (me.record?.id) {
+          messageModal = "Los cambios han sido guardados.";
+        }
 
         if (me.getUsersNotAdded) {
           const total =
@@ -722,5 +733,10 @@ export default {
 }
 .card-personalizada {
   box-shadow: 0 0 0 0 transparent !important;
+}
+
+#modal-create-ges___BV_modal_body_ {
+  padding: 20px !important;
+  padding-top: 0px !important;
 }
 </style>

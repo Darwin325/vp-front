@@ -20,13 +20,7 @@
                     background-color: transparent;
                     font-size: 16px;
                   "
-                  @click.prevent="
-                    () =>
-                      $router.push({
-                        name: 'detailSve',
-                        params: { id: gesId },
-                      })
-                  "
+                  @click.prevent="backGes"
                 >
                   Volver al GES
                 </button></label
@@ -95,6 +89,8 @@ export default {
       id: me.$route.params.id,
       employeeId: me.$route.params.employee_id,
       gesId: me.$route.params.ges_id,
+      type: this.$route.params.type,
+      category: this.$route.params.category,
       isDetail: me.$route.params.is_detail ? true : false,
       employee: {},
       loading: true,
@@ -166,10 +162,7 @@ export default {
           await dowloanFileIpt(me.id, formData);
         me.$bvModal.show("modal-success");
         setTimeout(() => {
-          me.$router.push({
-            name: "detailSve",
-            params: { id: me.gesId },
-          });
+          me.backGes();
         }, 5000);
       } catch (error) {
         me.error.message = "Error al guardar Formulario";
@@ -186,6 +179,10 @@ export default {
         material_list: values.material_list,
       };
     },
+    backGes() {
+      const me = this;
+      me.$router.push({ name: "detailSve", params: { id: me.gesId, category: me.category, type: me.type, ipt: '2' } });
+    }
   },
   mounted() {
     const me = this;

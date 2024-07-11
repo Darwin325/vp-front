@@ -20,7 +20,7 @@
                     background-color: transparent;
                     font-size: 16px;
                   "
-                  @click.prevent="() => $router.push('/sve')"
+                  @click.prevent="backGes"
                 >
                   Todos los Ges
                 </button></label
@@ -46,7 +46,7 @@
                 "
                 class="mb-5"
               >
-                Identificación de riesgo potencial tipo SVE {{ ges?.name }}
+                Identificación de riesgo potencial tipo SVE {{ ges?.sve }}
               </h1>
               <b-overlay :show="loadingQuestion" rounded="sm">
                 <template #overlay>
@@ -95,7 +95,7 @@
                       <TableInfoPersonRisk />
                     </b-tab>
                     <b-tab title="Historial de modificaciones">
-                      historial
+                      <TableHistory v-if="tabIndex === 2" />
                     </b-tab>
                   </div>
                 </b-tabs>
@@ -118,6 +118,8 @@
 import {
   getQuestionRisk,
   saveQuestionRisk,
+  answersRisk,
+  editQuestionRisk,
 } from "@/services/health-tracker/ges/service";
 import { mapGetters, mapActions, mapState } from "vuex";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
@@ -130,6 +132,7 @@ import ModalSuccess from "./modals/ModalSuccess.vue";
 import ModalError from "./modals/ModalError.vue";
 import TableInfoPerson from "./components/detailGes/TableInfoPerson.vue";
 import TableInfoPersonRisk from "./components/risk/TableInfoPersonRisk";
+import TableHistory from "./components/risk/TableHistory.vue";
 const { Textarea } = useInputs();
 export default {
   components: {
@@ -144,11 +147,16 @@ export default {
     ModalError,
     TableInfoPerson,
     TableInfoPersonRisk,
+    TableHistory,
   },
   data() {
     return {
       id: this.$route.params.id,
+      type: this.$route.params.type,
+      category: this.$route.params.category,
+      isEdit: this.$route.params.is_edit ? true : false,
       questions: [],
+      questions2: [],
       loadingQuestion: true,
       isBusy: false,
       count: 1,
@@ -193,6 +201,7 @@ export default {
       let questions = [];
       me.loadingQuestion = true;
       me.questions = [];
+      me.questions2 = [];
       me.count = 1;
       try {
         const { data } = await getQuestionRisk(me.id);
@@ -208,11 +217,16 @@ export default {
             },
           });
         });
-        me.questions = questions;
+
+        if (me.isEdit) {
+          me.questions2 = questions;
+        } else {
+          me.questions = questions;
+        }
       } catch (error) {
         console.log(error);
       } finally {
-        me.loadingQuestion = false;
+        me.loadingQuestion = me.isEdit ? true : false;
       }
     },
     async saveQuestion() {
@@ -222,20 +236,42 @@ export default {
 
       if (me.formData.observations)
         formData.observations = me.formData.observations;
+
+      const option = me.isEdit ? editQuestionRisk : saveQuestionRisk;
       try {
-        await saveQuestionRisk(me.id, {
+        await option(me.id, {
           ...formData,
           answers: me.answers,
         });
         me.$bvModal.show("modal-success");
         setTimeout(() => {
-          me.$router.push("/sve");
+          me.backGes();
         }, 5000);
       } catch (error) {
         me.error.message = "Error al guardar Formulario";
         me.$bvModal.show("modal-fail");
       } finally {
         me.isBusy = false;
+      }
+    },
+    async loadAnswers() {
+      const me = this;
+      me.loadingQuestion = true;
+      try {
+        const { data } = await answersRisk(me.id);
+        me.questions2.forEach((x) => {
+          const record = data.find((y) => y.id == x.id);
+          if (record) {
+            const result = record?.answer?.answer == 1 ? "1" : "0";
+            x.answer = result;
+            x.answers.answer = result;
+          }
+        });
+        me.questions = me.questions2;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.loadingQuestion = false;
       }
     },
     answerQuestion(value) {
@@ -246,11 +282,22 @@ export default {
         }
       });
     },
+    backGes() {
+      const me = this;
+      me.$router.push({
+        name: "sve",
+        params: {
+          category: me.category,
+          type: me.type,
+        },
+      });
+    }
   },
-  mounted() {
+  async mounted() {
     const me = this;
     me.getGes(me.id);
-    me.loadQuestions();
+    await me.loadQuestions();
+    if (me.isEdit) me.loadAnswers();
   },
 };
 </script>
