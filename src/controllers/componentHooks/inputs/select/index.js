@@ -72,6 +72,12 @@ export default defineComponent({
       this.options.push(tag);
       this.value.push(tag);
     },
+    onSelect(selectedOption) {
+      this.$emit("onSelect", selectedOption);
+    },
+    onRemove(selectedOption) {
+      this.$emit("onRemove", selectedOption);
+    },
   },
   computed: {
     selected: {

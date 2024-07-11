@@ -1,8 +1,11 @@
 <template>
   <div>
-    <div v-if="ges.ipts > 0 && !isIpt && !loading && !getProcessingEmployees && !isLoadingEmployeeIpt" class="">
+    <div
+      v-if="numberIpt > 0 && !isIpt && !loading && !getProcessingEmployees"
+      class=""
+    >
       <p>
-        Selecciona las <strong>({{ ges.ipts }})</strong> personas para las IPT
+        Selecciona <strong>({{ numberIpt }})</strong> persona(s) para las IPT
         requeridas por GES.
       </p>
       <div class="d-flex justify-content-start">
@@ -21,7 +24,7 @@
     <div>
       <b-table
         :fields="fields"
-        :busy="getProcessingEmployees || isLoadingEmployeeIpt"
+        :busy="getProcessingEmployees"
         :items="getEmployeesGES.data"
         selectable
         @row-selected="onRowSelected"
@@ -39,7 +42,7 @@
             <OverlayButton clase="overlay-md"></OverlayButton>
           </div>
         </template>
-        <!-- <template #cell(selected)="row" v-if="ges.ipts > 0">
+        <!-- <template #cell(selected)="row" v-if="numberIpt > 0">
           <div
             class="d-flex justify-content-center align-items-center"
             style="height: 30px"
@@ -71,7 +74,7 @@
 </template>
 
 <script>
-import { mapGetters, mapActions,mapState } from "vuex";
+import { mapGetters, mapActions, mapState } from "vuex";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 import Pagination from "laravel-vue-pagination";
 import ModalSavePersonIPTRequired from "../../modals/ModalSavePersonIPTRequired.vue";
@@ -82,14 +85,14 @@ export default {
       type: Object,
       default: () => {},
     },
-    isLoadingEmployeeIpt: {
-      type: Boolean,
-      default: false,
-    },
     isIpt: {
       type: Boolean,
       default: false,
-    }
+    },
+    numberIpt: {
+      type: Number,
+      default: 0,
+    },
   },
   components: {
     OverlayButton,
@@ -154,11 +157,12 @@ export default {
     ...mapState("modSVE", ["loading"]),
     isDisabled() {
       const me = this;
-      if (me.itemsSelected().total === me.ges.ipts) {
-        return false;
-      } else {
-        return true;
-      }
+      return me.selected.length > 0 ? false : true;
+      // if (me.itemsSelected().total === me.numberIpt) {
+      //   return false;
+      // } else {
+      //   return true;
+      // }
     },
   },
   methods: {
@@ -168,15 +172,14 @@ export default {
       "updateStateEmployee",
     ]),
     onRowSelected(items) {
-      console.log(items)
       const me = this;
       if (!me.getProcessingEmployees) {
-        if (me.ges.ipts == 0 || me.isIpt) {
+        if (me.numberIpt == 0 || me.isIpt) {
           me.getEmployeesGES.data.forEach((x, index) => {
             if (!x.isSelected) me.$refs.selectableTable.unselectRow(index);
           });
         } else {
-          if (me.ges.ipts > 0 && me.itemsSelected().total < me.ges.ipts) {
+          if (me.numberIpt > 0 && me.itemsSelected().total < me.numberIpt) {
             me.getEmployeesGES.data.forEach((x) => {
               x.isSelected = items.some((y) => y.id === x.id);
             });
@@ -193,7 +196,7 @@ export default {
             });
           }
 
-          if (me.ges.ipts > 0 && items.length > me.ges.ipts) {
+          if (me.numberIpt > 0 && items.length > me.numberIpt) {
             me.getEmployeesGES.data.forEach((x, index) => {
               if (!x.isSelected) me.$refs.selectableTable.unselectRow(index);
             });

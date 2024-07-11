@@ -722,7 +722,7 @@ const routes = [
    */
 
   {
-    path: "/sve",
+    path: "/sve/:category/:type",
     name: "sve",
     component: sve,
     meta: {
@@ -746,7 +746,7 @@ const routes = [
   },
 
   {
-    path: "/detalle-ges/:id",
+    path: "/detalle-ges/:id/:category/:type/:ipt",
     name: "detailSve",
     component: () => import("@/views/SVE/DetailGES.vue"),
     meta: {
@@ -755,7 +755,7 @@ const routes = [
     },
   },
   {
-    path: "/formulario-ipt/:id/:employee_id/:ges_id",
+    path: "/formulario-ipt/:id/:employee_id/:ges_id/:category/:type",
     name: "formIPT",
     component: () => import("@/views/SVE/FormIPT.vue"),
     meta: {
@@ -773,8 +773,17 @@ const routes = [
     },
   },
   {
-    path: "/formulario-riesgo-potencial/:id",
+    path: "/formulario-riesgo-potencial/:id/:category/:type",
     name: "formRisk",
+    component: () => import("@/views/SVE/FormRisk.vue"),
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/actualizar-formulario-riesgo-potencial/:id/:category/:type/:is_edit",
+    name: "editFormRisk",
     component: () => import("@/views/SVE/FormRisk.vue"),
     meta: {
       middleware: [auth],

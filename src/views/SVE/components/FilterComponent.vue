@@ -156,6 +156,7 @@ export default {
         { id: "Riesgo bajo", name: "Riesgo bajo" },
         { id: "Riesgo medio", name: "Riesgo medio" },
         { id: "Riesgo alto", name: "Riesgo alto" },
+        { id: "Por definir en IPT", name: "Por definir en IPT" },
       ],
     };
   },

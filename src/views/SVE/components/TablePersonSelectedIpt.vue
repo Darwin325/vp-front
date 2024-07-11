@@ -94,6 +94,8 @@ export default {
         },
       ],
       id: this.$route.params.id,
+      type: this.$route.params.type,
+      category: this.$route.params.category,
       isBusy: false,
       tablePerson: {},
       records: [],
@@ -112,6 +114,8 @@ export default {
           id: item.id,
           employee_id: item.employee_id,
           ges_id: item.ges_id,
+          category: me.category,
+          type: me.type,
         },
       });
     },
@@ -163,6 +167,7 @@ export default {
             employee_id: x?.core_employee_id,
             id: x?.id,
             ges_id: x?.ges_id,
+            _rowVariant: x?.is_active ? "warning" : ""
           });
         });
       } catch (error) {
@@ -188,5 +193,12 @@ export default {
 .table-person-selected-ipt {
   box-shadow: 0 0 4px 2px transparent !important;
   border-radius: 0 !important;
+}
+
+.table-person-selected-ipt .table-warning,
+.table-warning > th,
+.table-warning > td {
+  background-color: #e3e4fc !important;
+  border: none !important;
 }
 </style>

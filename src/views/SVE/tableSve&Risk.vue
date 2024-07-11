@@ -28,7 +28,6 @@
         </div>
         <div class="d-flex w-100 justify-content-end float-right">
           <button
-            v-if="!risk"
             @click.prevent="createNewGES()"
             class="button-primary"
             :disabled="loading"
@@ -76,11 +75,13 @@
       <TablePerson
         :dataTable="dataTable"
         :loading="loading"
+        :category="category"
+        :type="type"
         @deleteItem="deleteItem"
         @onRowSelected="onRowSelected"
         @loadRowsPag="loadRowsPag"
         @editGes="editGes"
-      />
+        />
     </div>
 
     <!-- 3 MODAL CREACIÓN y EDICION GES-->
@@ -123,6 +124,14 @@ import ModalError from "./modals/ModalError";
 export default {
   props: {
     risk: Boolean,
+    category: {
+      type: String,
+      default: null,
+    },
+    type: {
+      type: String,
+      default: null,
+    }
   },
   components: {
     Button,
@@ -195,7 +204,8 @@ export default {
   },
   beforeMount() {
     const me = this;
-    me.typeGes = "operative";
+    me.typeGes = me.type;
+    me.activeBtn = me.type == "operative" ? "opt" : "adm";
     let data = {
       type: me.typeGes,
     };
@@ -282,6 +292,13 @@ export default {
       const me = this;
       me.activeBtn = x;
       me.typeGes = x == "adm" ? "administrative" : "operative";
+      me.$router.push({
+        name: "sve",
+        params: {
+          category: me.category,
+          type: me.typeGes,
+        },
+      });
       let data = {
         type: me.typeGes,
       };
@@ -365,12 +382,20 @@ export default {
       let data = {
         type: me.typeGes,
       };
+      me.$router.push({
+        name: "sve",
+        params: {
+          category: me.category,
+          type: me.typeGes,
+        },
+      });
       me.loadRows(data);
       me.isTable = true;
     },
     updateTable(type, message) {
       const me = this;
       me.typeGes = type;
+      me.activeBtn = type == "operative" ? "opt" : "adm";
       me.messageModal = message;
       me.backTables();
     },
