@@ -75,11 +75,13 @@
       <TablePerson
         :dataTable="dataTable"
         :loading="loading"
+        :category="category"
+        :type="type"
         @deleteItem="deleteItem"
         @onRowSelected="onRowSelected"
         @loadRowsPag="loadRowsPag"
         @editGes="editGes"
-      />
+        />
     </div>
 
     <!-- 3 MODAL CREACIÓN y EDICION GES-->
@@ -122,6 +124,14 @@ import ModalError from "./modals/ModalError";
 export default {
   props: {
     risk: Boolean,
+    category: {
+      type: String,
+      default: null,
+    },
+    type: {
+      type: String,
+      default: null,
+    }
   },
   components: {
     Button,
@@ -178,8 +188,6 @@ export default {
           text: "Por Definir en IPT",
         },
       },
-      type: this.$route.params.type,
-      category: this.$route.params.category,
     };
   },
   computed: {
@@ -374,6 +382,13 @@ export default {
       let data = {
         type: me.typeGes,
       };
+      me.$router.push({
+        name: "sve",
+        params: {
+          category: me.category,
+          type: me.typeGes,
+        },
+      });
       me.loadRows(data);
       me.isTable = true;
     },

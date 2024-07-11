@@ -38,13 +38,18 @@
                 />
               </b-overlay>
 
-              <b-tabs content-class="mt-5" v-model="tabIndex" @input="changeTab">
+              <b-tabs
+                content-class="mt-5"
+                v-model="tabIndex"
+                @input="changeTab"
+              >
                 <b-tab title="Información de personas">
                   <table-info-person
                     :ges="ges"
+                    :numberIpt="numberIpt"
                     @savePersonIpt="savePersonIpt"
-                    :isLoadingEmployeeIpt="isLoadingEmployeeIpt"
                     :isIpt="isIpt"
+                    v-if="tabIndex === 0 ? true : false"
                   />
                 </b-tab>
                 <b-tab title="Historial de modificaciones">
@@ -78,7 +83,6 @@ import InfoGes from "./components/detailGes/InfoGes.vue";
 import TableInfoPerson from "./components/detailGes/TableInfoPerson.vue";
 import TableHistory from "./components/detailGes/TableHistory.vue";
 import ModalSuccess from "./modals/ModalSuccess";
-import { getEmployeesIpt } from "@/services/health-tracker/ges/service";
 
 export default {
   components: {
@@ -102,7 +106,7 @@ export default {
       messageModal:
         "Recuerda por favor diligenciar el formulario de IPT por cada uno de los trabajadores",
       isIpt: false,
-      isLoadingEmployeeIpt: false,
+      numberIpt: 0,
     };
   },
   computed: {
@@ -114,11 +118,11 @@ export default {
     },
   },
   watch: {
-    '$route.params.ipt': {
+    "$route.params.ipt": {
       immediate: true,
       handler(newVal) {
         this.tabIndex = parseInt(newVal, 10) || 0;
-      }
+      },
     },
   },
   methods: {
@@ -127,24 +131,20 @@ export default {
     async getGes(id) {
       const me = this;
       me.updateStateEmployee();
+      me.numberIpt = 0;
+      me.isIpt = true;
       me.actGetGES(id).then(async () => {
-        await me.indexEmployee({ id: me.ges.id });
-        if (me.ges.ipts > 0) me.getEmployeesIpt();
+        me.loadEmployee();
       });
     },
-    async getEmployeesIpt() {
+    async loadEmployee() {
       const me = this;
-      me.isLoadingEmployeeIpt = true;
-      const params = {
-        page: me.page,
-      };
       try {
-        const { data } = await getEmployeesIpt(me.id, params);
-        me.isIpt = data?.data?.length > 0 ? true : false;
+        await me.indexEmployee({ id: me.ges.id });
+        me.isIpt = me.ges?.made_ipts === me.ges?.ipts ? true : false;
+        me.numberIpt = me.ges?.ipts - me.ges?.made_ipts;
       } catch (error) {
         console.log(error);
-      } finally {
-        me.isLoadingEmployeeIpt = false;
       }
     },
     updateGES() {
@@ -167,13 +167,23 @@ export default {
     },
     changeTab() {
       const me = this;
-      console.log('entre')
-      const tabIndex = me.tabIndex === 0 ? '0' : me.tabIndex === 1 ? '1' : '2';
+      const tabIndex = me.tabIndex === 0 ? "0" : me.tabIndex === 1 ? "1" : "2";
       me.$router.push({
         name: "detailSve",
-        params: { id: me.id, category: me.category, type: me.type, ipt: tabIndex },
+        params: {
+          id: me.id,
+          category: me.category,
+          type: me.type,
+          ipt: tabIndex,
+        },
       });
-    }
+    },
+  },
+  beforeRouteUpdate(to, from, next) {
+    const me = this;
+    me.ipt = to.params.ipt;
+    if (me.ipt === "0") me.getGes(me.id);
+    next();
   },
   mounted() {
     const me = this;

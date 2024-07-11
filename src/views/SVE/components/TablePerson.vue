@@ -155,12 +155,17 @@ export default {
         return false;
       },
     },
+    category: {
+      type: String,
+      default: null,
+    },
+    type: {
+      type: String,
+      default: null,
+    }
   },
   data() {
-    return {
-      type: this.$route.params.type,
-      category: this.$route.params.category,
-    };
+    return {};
   },
   computed: {
     ...mapState("modSVE", ["tableGES"]),

@@ -126,7 +126,7 @@
                     v-model="employee"
                     @search="filterEmployees"
                     @input="addTempEmployee()"
-                    :disabled="getProcessingEmployees"
+                    :disabled="getProcessingEmployees || getProcessing"
                   >
                     <template slot="no-options">
                       No se encontró ningún trabajador

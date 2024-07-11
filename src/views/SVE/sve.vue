@@ -25,7 +25,7 @@
         </div>
         <div class="row w-100 mt-5">
           <div class="col-md-12">
-            <Tables v-if="selected?.id === 'GES'" />
+            <Tables v-if="selected?.id === 'GES'" :category="category" :type="type" />
             <Diagnostics v-else-if="selected?.id === 'diagnostics-register'" />
             <div v-else class="d-flex flex-column">
               <h5 class="text-center text-black" style="font-size: 18px; font-weight: 700;">Aún no has seleccionado una categoría</h5>
@@ -76,6 +76,7 @@ export default {
         },
       ],
       category: this.$route.params.category,
+      type: this.$route.params.type,
     };
   },
   computed: {
@@ -117,6 +118,7 @@ export default {
   beforeRouteUpdate(to, from, next) {
     const me = this;
     me.category = to.params.category;
+    me.type = to.params.type;
     me.loadCategory();
     next();
   },
