@@ -152,7 +152,7 @@ export default {
   border-radius: 4px;
   border: 1px solid #eceff1;
   background-color: white;
-  margin-bottom: 5px;
+  margin-bottom: 25px;
 }
 .card-file-upload .card-file-upload-text {
   display: flex;
