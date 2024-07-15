@@ -1944,7 +1944,7 @@ export default {
    */
 
   saveFileEmployeeHT: async (data) => {
-    return await AxiosPermisos.post(uri.saveFileEmployeeHT, true, data, 'v2');
+    return await AxiosPermisos.postSendFile(uri.saveFileEmployeeHT, true, data, 'v2');
   },
 
   /**

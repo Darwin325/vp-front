@@ -14,7 +14,7 @@
                     <div class="d-flex align-items-center mb-4">
                         <img class="mr-3"  src="@/assets/images/icons/list_alt.svg" width="20px"> <h3 class="m-0">Base de datos maestros</h3>
                     </div>
-                    <p>Archivo plano que contiene toda la base de datos de los empleados pertenecientes a la compañía y sus diferentes razones sociales</p>
+                    <p>Archivo plano que contiene toda la base de datos de los empleados pertenecientes a la compañía y sus diferentes razones sociales <strong>Solo se permiten archivos .csv</strong></p>
                 </div>
                 <div class="col-sm-12 col-md-6 mt-sm-3">
                     <div class="file-upload-img col-12">
@@ -22,7 +22,7 @@
                         type="file"
                         id="fileDocuEmployees"
                         @change="fileSelected('employees')"
-                        accept=".xlsx"
+                        accept=".csv"
                         required
                         />
                         <span>
