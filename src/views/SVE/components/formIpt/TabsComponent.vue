@@ -86,7 +86,7 @@
             <hr class="hr-form-ipt" />
             <b-row
               class="mt-5"
-              v-if="!isDetail && !isSave || !isQuestionsFirst"
+              v-if="(!isDetail && !isSave) || !isQuestionsFirst"
             >
               <b-col cols="12">
                 <b-alert show variant="danger" class="alert-danger-form-ipt">
@@ -203,14 +203,14 @@ export default {
     },
     isSave() {
       const me = this;
-      return me.answers.every((x) => x.answers != null);
+      return me.answers.every((x) => x.isStatus && x.answers != null);
     },
     answers() {
       const me = this;
       let answers = [];
       me.questions.forEach((x) => {
         x.answers.forEach((y) => {
-          answers.push(y);
+          if (y.isStatus) answers.push(y);
         });
       });
       return answers;
@@ -219,15 +219,16 @@ export default {
   methods: {
     validateAnswer(answers) {
       let isValid = true;
-      isValid = answers.some((x) => x.answers == null);
+      isValid = answers.some((x) => x.isStatus && x.answers == null);
       return isValid;
     },
     async loadQuestions() {
       const me = this;
       const questions = [];
+      me.questions = [];
+      me.questions2 = [];
       me.loading = true;
       me.count = 1;
-      me.questions = [];
       try {
         const { data } = await getQuestionsIpt(me.gesId);
         data?.forEach((x) => {
@@ -240,11 +241,15 @@ export default {
               question: x?.question,
               subcategory: x?.subcategory?.name,
               subcategory_id: x?.subcategory_id,
+              question_dependencies: x?.question_dependencies,
               number: me.count++,
+              is_answer: x?.is_affirmative,
+              isStatus: true,
             });
             record.answers.push({
               question_id: x?.id,
               answers: null,
+              isStatus: true,
             });
           } else {
             questions.push({
@@ -257,13 +262,17 @@ export default {
                   question: x?.question,
                   subcategory: x?.subcategory?.name,
                   subcategory_id: x?.subcategory_id,
+                  question_dependencies: x?.question_dependencies,
                   number: me.count++,
+                  is_answer: x?.is_affirmative,
+                  isStatus: true,
                 },
               ],
               answers: [
                 {
                   question_id: x?.id,
                   answers: null,
+                  isStatus: true,
                 },
               ],
             });
@@ -281,6 +290,9 @@ export default {
                   id: y?.id,
                   question: y?.question,
                   number: y?.number,
+                  question_dependencies: y?.question_dependencies,
+                  is_answer: y.is_answer,
+                  isStatus: true,
                 });
               } else {
                 x.subQuetions.push({
@@ -291,6 +303,9 @@ export default {
                       id: y?.id,
                       question: y?.question,
                       number: y?.number,
+                      question_dependencies: y?.question_dependencies,
+                      is_answer: y.is_answer,
+                      isStatus: true,
                     },
                   ],
                 });
@@ -298,6 +313,7 @@ export default {
             }
           });
         });
+
         if (me.isDetail) {
           me.questions2 = questions;
         } else {
@@ -309,13 +325,59 @@ export default {
         me.loading = me.isDetail ? true : false;
       }
     },
-    answerQuestion(value) {
+    answerQuestion(item) {
       const me = this;
+      const {
+        id,
+        categoryId,
+        is_answer,
+        question_dependencies,
+        value,
+        subcategory_id,
+      } = item;
+      if (is_answer !== undefined) {
+        const questionsByCategory = me.questions.find(
+          (x) => x?.category_id === categoryId
+        );
+        if (questionsByCategory) {
+          let changeStatus = true;
+          if (is_answer) {
+            changeStatus = value === "0" ? false : true;
+          } else if (!is_answer) {
+            changeStatus = value === "1" ? false : true;
+          }
+
+          if (questionsByCategory?.subQuetions?.length > 0) {
+            const record = questionsByCategory?.subQuetions?.find(
+              (x) => x?.subcategory_id === subcategory_id
+            );
+            if (record) {
+              record?.questions?.forEach((x) => {
+                if (question_dependencies?.includes(x?.id)) {
+                  x.isStatus = changeStatus;
+                }
+              });
+            }
+          } else {
+            questionsByCategory?.questions?.forEach((x) => {
+              if (question_dependencies?.includes(x?.id)) {
+                x.isStatus = changeStatus;
+              }
+            });
+          }
+
+          questionsByCategory?.answers?.forEach((x) => {
+            if (question_dependencies?.includes(x?.question_id)) {
+              x.isStatus = changeStatus;
+            }
+          });
+        }
+      }
       me.questions.forEach((x) => {
-        if (x.category_id === value.categoryId) {
+        if (x.category_id === categoryId) {
           x.answers.forEach((y) => {
-            if (y.question_id === value.id) {
-              y.answers = value.value;
+            if (y.question_id === id) {
+              y.answers = value;
             }
           });
         }
@@ -370,6 +432,7 @@ export default {
               const record = answersResult.find((z) => z.question_id === y.id);
 
               y.answer = record?.answer === 1 ? "1" : "0";
+              y.isStatus = record ? true : false;
             });
           }
           if (x.subQuetions.length > 0) {
@@ -380,6 +443,7 @@ export default {
                 );
 
                 z.answer = record?.answer === 1 ? "1" : "0";
+                z.isStatus = record ? true : false;
               });
             });
           }
