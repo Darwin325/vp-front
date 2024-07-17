@@ -5,9 +5,10 @@
       <div v-for="subquestion in subQuetions" :key="subquestion.subcategory_id">
         <h1 class="subtitle-form-ipt">{{ subquestion?.subcategory }}</h1>
         <div v-for="question in subquestion.questions" :key="question.id">
-          <div class="mt-4">
+          <div class="mt-4" v-if="question.isStatus">
             <p class="ask-form-ipt">
-              {{ question.number }}. {{ question.question }}
+              <!-- {{ question.number }}.  -->
+              {{ question.question }}
               <strong>*</strong>
             </p>
             <input-check-box
@@ -18,7 +19,13 @@
               :answer="question.answer"
               @answerQuestion="
                 (value) =>
-                  $emit('answerQuestion', { ...value, categoryId: categoryId })
+                  $emit('answerQuestion', {
+                    ...value,
+                    categoryId: categoryId,
+                    question_dependencies: question?.question_dependencies,
+                    is_answer: question?.is_answer,
+                    subcategory_id: subquestion?.subcategory_id,
+                  })
               "
             />
           </div>
@@ -27,9 +34,10 @@
     </template>
     <template v-else>
       <div v-for="question in questions" :key="question.id">
-        <div class="mt-4">
+        <div class="mt-4" v-if="question.isStatus">
           <p class="ask-form-ipt">
-            {{ question.number }}. {{ question.question }}
+            <!-- {{ question.number }}. -->
+            {{ question.question }}
             <strong>*</strong>
           </p>
           <input-check-box
@@ -40,7 +48,13 @@
             :answer="question.answer"
             @answerQuestion="
               (value) =>
-                $emit('answerQuestion', { ...value, categoryId: categoryId })
+                $emit('answerQuestion', {
+                  ...value,
+                  categoryId: categoryId,
+                  question_dependencies: question?.question_dependencies,
+                  is_answer: question?.is_answer,
+                  subcategory_id: null,
+                })
             "
           />
         </div>

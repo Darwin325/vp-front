@@ -201,4 +201,8 @@ export default {
   background-color: #e3e4fc !important;
   border: none !important;
 }
+.button-table-employee {
+  border: none !important;
+  background-color: transparent !important;
+}
 </style>
