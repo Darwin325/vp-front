@@ -1,0 +1,128 @@
+<template>
+  <div>
+    <b-row class="mb-5">
+      <b-col cols="12">
+        <b-card class="card-diagnostic">
+          <template #header>
+            <strong class="mb-0"> Caracterización</strong>
+          </template>
+          <b-row class="w-50">
+            <b-col cols="12" class="mb-4">
+              <Select
+                label="Grupo de Diagnóstico"
+                name="group_diagnostic"
+                :options="optionsGroup"
+                :value="formData.group_diagnostic"
+                v-model="formData.group_diagnostic"
+              />
+            </b-col>
+            <b-col cols="12" class="mb-4">
+              <Select
+                label="Diagnóstico"
+                name="diagnostic"
+                :options="optionsDiagnostic"
+                :value="formData.diagnostic"
+                v-model="formData.diagnostic"
+              />
+            </b-col>
+            <b-col cols="12" class="mb-4">
+              <Select
+                label="Tipo de SVE"
+                name="type_sve"
+                :options="optionsTypeSVE"
+                :value="formData.type_sve"
+                v-model="formData.type_sve"
+              />
+            </b-col>
+            <b-col cols="12" class="mb-4">
+              <Select
+                label="Lateralidad"
+                name="lateralidad"
+                :options="optionsLateralidad"
+                :value="formData.lateralidad"
+                v-model="formData.lateralidad"
+              />
+            </b-col>
+          </b-row>
+        </b-card>
+      </b-col>
+    </b-row>
+  </div>
+</template>
+
+<script>
+import { mapState, mapActions } from "vuex";
+import useInputs from "@/components/general/Inputs";
+const { Select } = useInputs();
+export default {
+  components: {
+    Select,
+  },
+  data() {
+    return {
+      optionsGroup: [],
+      optionsDiagnostic: [],
+      optionsTypeSVE: [],
+      optionsLateralidad: [
+        {
+          id: "1",
+          name: "Derecho",
+        },
+        {
+          id: "2",
+          name: "Izquierdo",
+        },
+        {
+          id: "3",
+          name: "Bilateral ",
+        },
+      ],
+      formData: {
+        group_diagnostic: null,
+        diagnostic: null,
+        type_sve: null,
+        lateralidad: null,
+      },
+    };
+  },
+  watch: {
+    formData: {
+      handler() {
+        this.$emit("changeForm", this.formData);
+      },
+      deep: true,
+    },
+  },
+  computed: {
+    ...mapState("modSVE", [
+      "sveList",
+    ]),
+  },
+  methods: {
+    ...mapActions("modSVE", [
+      "actGetSVElist",
+    ]),
+    listSVE() {
+      const me = this;
+      me.actGetSVElist().then(() => {
+        me.sveList.map((x) => {
+          me.optionsTypeSVE.push({
+            id: x.id,
+            name: x.name,
+          });
+        });
+      });
+    },
+  },
+  mounted() {
+    const me = this;
+    me.listSVE();
+  }
+};
+</script>
+
+<style lang="css">
+.card-diagnostic .card-header {
+  background: #F5F5F5 !important;
+}
+</style>
