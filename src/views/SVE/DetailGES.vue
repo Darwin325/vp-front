@@ -38,31 +38,39 @@
                 />
               </b-overlay>
 
-              <b-tabs
-                content-class="mt-5"
-                v-model="tabIndex"
-                @input="changeTab"
-              >
-                <b-tab title="Información de personas">
-                  <table-info-person
-                    :ges="ges"
-                    :numberIpt="numberIpt"
-                    @savePersonIpt="savePersonIpt"
-                    :isIpt="isIpt"
-                    v-if="tabIndex === 0 ? true : false"
-                  />
-                </b-tab>
-                <b-tab title="Historial de modificaciones">
-                  <div v-if="isVisibledHistory">
-                    <table-history />
-                  </div>
-                </b-tab>
-                <b-tab title="Personas seleccionadas para IPT">
-                  <table-person-selected-ipt
-                    v-if="tabIndex === 2 ? true : false"
-                  />
-                </b-tab>
-              </b-tabs>
+              <b-overlay :show="loading" rounded="sm">
+                <template #overlay>
+                  <OverlayButton clase="overlay-md"> </OverlayButton>
+                </template>
+                <b-tabs
+                  content-class="mt-5"
+                  v-model="tabIndex"
+                  @input="changeTab"
+                >
+                  <b-tab title="Información de personas">
+                    <table-info-person
+                      :ges="ges"
+                      :numberIpt="numberIpt"
+                      @savePersonIpt="savePersonIpt"
+                      :isIpt="isIpt"
+                      v-if="tabIndex === 0 ? true : false"
+                    />
+                  </b-tab>
+                  <b-tab title="Historial de modificaciones">
+                    <div v-if="isVisibledHistory">
+                      <table-history />
+                    </div>
+                  </b-tab>
+                  <b-tab
+                    title="Personas seleccionadas para IPT"
+                    :disabled="isVisibled"
+                  >
+                    <table-person-selected-ipt
+                      v-if="tabIndex === 2 ? true : false"
+                    />
+                  </b-tab>
+                </b-tabs>
+              </b-overlay>
             </div>
           </div>
         </div>
@@ -107,6 +115,7 @@ export default {
         "Recuerda por favor diligenciar el formulario de IPT por cada uno de los trabajadores",
       isIpt: false,
       numberIpt: 0,
+      isVisibled: false,
     };
   },
   computed: {
@@ -134,6 +143,7 @@ export default {
       me.numberIpt = 0;
       me.isIpt = true;
       me.actGetGES(id).then(async () => {
+        me.isVisibled = me.ges?.ipts > 0 ? false : true;
         me.loadEmployee();
       });
     },
