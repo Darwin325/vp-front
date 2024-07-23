@@ -38,7 +38,7 @@
           <strong>PCLs</strong>
         </b-col>
         <b-col cols="auto">
-          <button class="button-primary">
+          <button class="button-primary" @click.prevent="createPCL">
             <span
               >Agregar nuevo PCL
               <img class="pl-1 mb-1" src="@/assets/images/icons/add.svg"
@@ -70,7 +70,7 @@
 </template>
 
 <script>
-import TableListPcl from './components/pcl/TableListPcl.vue';
+import TableListPcl from "./components/pcl/TableListPcl.vue";
 
 export default {
   name: "diagnosticsForm",
@@ -87,7 +87,7 @@ export default {
       import(
         "@/components/Modules/HealthTracker/V2/DiagnosticLog/DataTable/DataTable.vue"
       ),
-      TableListPcl,
+    TableListPcl,
   },
   data: () => ({
     id_selected_employee: 0,
@@ -100,6 +100,13 @@ export default {
   methods: {
     changedEmployee({ id }) {
       this.id_selected_employee = id;
+    },
+    createPCL() {
+      const me = this;
+      me.$router.push({
+        name: "addNewPCL",
+        params: { employee_id: me.id_selected_employee },
+      });
     },
   },
 };

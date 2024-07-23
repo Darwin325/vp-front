@@ -2,12 +2,15 @@
   <div>
     <b-row class="mb-5">
       <b-col cols="12">
-        <b-card style="background: transparent !important;" class="card-diagnostic">
+        <b-card
+          style="background: transparent !important"
+          class="card-diagnostic"
+        >
           <template #header>
             <strong class="mb-0">Detalle de la calificación</strong>
           </template>
-          <b-row class="w-50">
-            <b-col cols="12" class="mb-4">
+          <b-row>
+            <b-col cols="6" class="">
               <Select
                 label="Tipo de siniestro"
                 name="type_loss"
@@ -16,7 +19,15 @@
                 v-model="formData.type_loss"
               />
             </b-col>
-            <b-col cols="12" class="mb-4">
+            <b-col cols="6" class="">
+              <UploadFile
+                title="Adjunta el archivo de mejoria médica máxima"
+                @uploadFile="uploadFile"
+              />
+            </b-col>
+          </b-row>
+          <b-row>
+            <b-col cols="6" class="mb-4">
               <Select
                 label="Origen"
                 name="origin"
@@ -25,7 +36,8 @@
                 v-model="formData.origin"
               />
             </b-col>
-            <b-col cols="12" class="mb-4">
+            <b-col cols="6" />
+            <b-col cols="6" class="mb-4">
               <Date
                 name="dateQualification"
                 label="Fecha calificación"
@@ -33,7 +45,8 @@
                 :value="formData.dateQualification"
               />
             </b-col>
-            <b-col cols="12" class="mb-4">
+            <b-col cols="6" />
+            <b-col cols="6" class="mb-4">
               <Date
                 name="dateStructure"
                 label="Fecha estructuración"
@@ -41,7 +54,8 @@
                 :value="formData.dateStructure"
               />
             </b-col>
-            <b-col cols="12" class="mb-4">
+            <b-col cols="6" />
+            <b-col cols="6" class="mb-4">
               <Select
                 label="Ente Responsable"
                 name="responsible"
@@ -50,7 +64,8 @@
                 v-model="formData.responsible"
               />
             </b-col>
-            <b-col cols="12" class="mb-4">
+            <b-col cols="6" />
+            <b-col cols="6" class="mb-4">
               <Select
                 label="Mejoria médicina máxima"
                 name="medicine"
@@ -59,7 +74,8 @@
                 v-model="formData.medicine"
               />
             </b-col>
-            <b-col cols="12" class="mb-4">
+            <b-col cols="6" />
+            <b-col cols="6" class="mb-4">
               <Select
                 label="Estado"
                 name="status"
@@ -68,7 +84,8 @@
                 v-model="formData.status"
               />
             </b-col>
-            <b-col cols="12" class="mb-4">
+            <b-col cols="6" />
+            <b-col cols="6" class="mb-4">
               <Textarea
                 label="Observaciones de la calificación"
                 name="observationQualification"
@@ -88,57 +105,59 @@
 </template>
 
 <script>
-import useInputs from "@/components/general/Inputs";
 const { Select, Date, Textarea } = useInputs();
+import useInputs from "@/components/general/Inputs";
+import UploadFile from "./UploadFile";
 export default {
   components: {
     Select,
     Date,
     Textarea,
+    UploadFile,
   },
   data() {
     return {
       optionsTypeLoss: [
         {
           id: "1",
-          name: "Enfermedad"
+          name: "Enfermedad",
         },
         {
           id: "2",
-          name: "Accidente"
-        }
+          name: "Accidente",
+        },
       ],
       optionsOrigin: [
         {
           id: "1",
-          name: "Común"
+          name: "Común",
         },
         {
           id: "2",
-          name: "Laboral"
-        }
+          name: "Laboral",
+        },
       ],
       optionsResponsible: [
         {
           id: "1",
-          name: "EPS"
+          name: "EPS",
         },
         {
           id: "2",
-          name: "ARL"
+          name: "ARL",
         },
         {
           id: "3",
-          name: "Junta regional de calificación de invalidez"
+          name: "Junta regional de calificación de invalidez",
         },
         {
           id: "4",
-          name: "Junta nacional de calificación de invalidez"
+          name: "Junta nacional de calificación de invalidez",
         },
         {
           id: "5",
-          name: "Fondo de pensiones"
-        }
+          name: "Fondo de pensiones",
+        },
       ],
       optionsMedicine: [
         {
@@ -173,6 +192,7 @@ export default {
         medicine: null,
         status: null,
         observationQualification: null,
+        file: null,
       },
     };
   },
@@ -184,11 +204,17 @@ export default {
       deep: true,
     },
   },
+  methods: {
+    uploadFile(file) {
+      const me = this;
+      me.formData.file = file;
+    },
+  },
 };
 </script>
 
 <style lang="css">
 .card-diagnostic .card-header {
-  background: #F5F5F5 !important;
+  background: #f5f5f5 !important;
 }
 </style>
