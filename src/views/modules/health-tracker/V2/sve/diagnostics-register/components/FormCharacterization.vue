@@ -14,6 +14,7 @@
                 :options="optionsGroup"
                 :value="formData.group_diagnostic"
                 v-model="formData.group_diagnostic"
+                @onSelect="onSelect"
               />
             </b-col>
             <b-col cols="12" class="mb-4">
@@ -54,6 +55,10 @@
 import { mapState, mapActions } from "vuex";
 import useInputs from "@/components/general/Inputs";
 const { Select } = useInputs();
+import {
+  getGroupDiagnostics,
+  getDiagnosticsById,
+} from "@/services/health-tracker/diagnostic/service";
 export default {
   components: {
     Select,
@@ -113,9 +118,33 @@ export default {
         });
       });
     },
+    onSelect(value) {
+      const me = this;
+      me.optionsDiagnostic = [];
+      me.loadDiagnosticsById(value?.id);
+    },
+    async loadDiagnosticsGroup() {
+      const me = this;
+      try {
+        const { data } = await getGroupDiagnostics();
+        me.optionsGroup = data;
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async loadDiagnosticsById(id) {
+      const me = this;
+      try {
+        const { data } = await getDiagnosticsById(id);
+        me.optionsDiagnostic = data;
+      } catch (error) {
+        console.log(error);
+      }
+    },
   },
   mounted() {
     const me = this;
+    me.loadDiagnosticsGroup();
     me.listSVE();
   }
 };
