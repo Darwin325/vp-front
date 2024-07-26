@@ -1,5 +1,4 @@
 import Vue from 'vue'
-
 // Moment
 import moment from 'moment';
 import VueMoment from 'vue-moment';

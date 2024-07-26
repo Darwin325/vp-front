@@ -13,6 +13,11 @@ export default defineComponent({
             required: false,
             default: false,
         },
+        readonly:{
+            type: Boolean,
+            required: false,
+            default: false,
+        },
         name:{
             type: String,
             required: true,
