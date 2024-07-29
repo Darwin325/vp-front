@@ -49,8 +49,8 @@ const stepThreeProcessFormSchema = yup.object().shape({
 const stepTwoProcessFormSchema = yup.object().shape({
   radicado: string
     .required("Campo requerido")
-    .min(6, "El radicado tiene que tener al menos 7 digitos")
-    .max(22, "El radicado no puede superar los 23 digitos"),
+    .min(7, "El radicado tiene que tener al menos 7 digitos")
+    .max(23, "El radicado no puede superar los 23 digitos"),
   dateNotification: string,
   juzgado: object.required("Campo requerido"),
   causa: string.required("Campo requerido"),
