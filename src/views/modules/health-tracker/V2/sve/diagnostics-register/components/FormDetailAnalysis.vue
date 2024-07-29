@@ -55,7 +55,7 @@
               <Select
                 label="Solicitantes"
                 name="applicants"
-                :options="optionsApplicants"
+                :options="entities"
                 :value="formData.applicants"
                 v-model="formData.applicants"
               />
@@ -78,30 +78,14 @@ export default {
     Date,
     UploadFile,
   },
+  props: {
+    entities: {
+      type: Array,
+      default: () => [],
+    }
+  },
   data() {
     return {
-      optionsApplicants: [
-        {
-          id: "1",
-          name: "EPS",
-        },
-        {
-          id: "2",
-          name: "ARL",
-        },
-        {
-          id: "3",
-          name: "Junta regional de calificación de invalidez",
-        },
-        {
-          id: "4",
-          name: "Junta nacional de calificación de invalidez",
-        },
-        {
-          id: "5",
-          name: "Fondo de pensiones",
-        },
-      ],
       formData: {
         applicants: null,
         dateRealization: "",

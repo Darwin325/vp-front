@@ -59,7 +59,7 @@
               <Select
                 label="Ente Responsable"
                 name="responsible"
-                :options="optionsResponsible"
+                :options="entities"
                 :value="formData.responsible"
                 v-model="formData.responsible"
               />
@@ -108,6 +108,7 @@
 const { Select, Date, Textarea } = useInputs();
 import useInputs from "@/components/general/Inputs";
 import UploadFile from "./UploadFile";
+import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
 export default {
   components: {
     Select,
@@ -115,18 +116,15 @@ export default {
     Textarea,
     UploadFile,
   },
+  props: {
+    entities: {
+      type: Array,
+      default: () => [],
+    }
+  },
   data() {
     return {
-      optionsTypeLoss: [
-        {
-          id: "1",
-          name: "Enfermedad",
-        },
-        {
-          id: "2",
-          name: "Accidente",
-        },
-      ],
+      optionsTypeLoss: [],
       optionsOrigin: [
         {
           id: "1",
@@ -135,28 +133,6 @@ export default {
         {
           id: "2",
           name: "Laboral",
-        },
-      ],
-      optionsResponsible: [
-        {
-          id: "1",
-          name: "EPS",
-        },
-        {
-          id: "2",
-          name: "ARL",
-        },
-        {
-          id: "3",
-          name: "Junta regional de calificación de invalidez",
-        },
-        {
-          id: "4",
-          name: "Junta nacional de calificación de invalidez",
-        },
-        {
-          id: "5",
-          name: "Fondo de pensiones",
         },
       ],
       optionsMedicine: [
@@ -169,20 +145,7 @@ export default {
           name: "No",
         },
       ],
-      optionsStatus: [
-        {
-          id: "1",
-          name: "Calificada / En firme",
-        },
-        {
-          id: "2",
-          name: "Controversia",
-        },
-        {
-          id: "3",
-          name: "En estudio",
-        },
-      ],
+      optionsStatus: [],
       formData: {
         type_loss: null,
         origin: null,
@@ -209,6 +172,41 @@ export default {
       const me = this;
       me.formData.file = file;
     },
+    async loadLoss() {
+      const me = this;
+      me.optionsTypeLoss = [];
+      try {
+        const { data } = await getInfoSelect("claim");
+        data?.forEach((x) => {
+          me.optionsTypeLoss.push({
+            id: x.id,
+            name: x.info,
+          });
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async loadStatus() {
+      const me = this;
+      me.optionsStatus = [];
+      try {
+        const { data } = await getInfoSelect("classification_status");
+        data?.forEach((x) => {
+          me.optionsStatus.push({
+            id: x.id,
+            name: x.info,
+          });
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    },
+  },
+  mounted() {
+    const me = this;
+    me.loadLoss();
+    me.loadStatus();
   },
 };
 </script>

@@ -125,9 +125,15 @@ export default {
     },
     async loadDiagnosticsGroup() {
       const me = this;
+      me.optionsGroup = [];
       try {
         const { data } = await getGroupDiagnostics();
-        me.optionsGroup = data;
+        data?.forEach((x) => {
+          me.optionsGroup.push({
+            id: x.id,
+            name: x.code_name,
+          });
+        });
       } catch (error) {
         console.log(error);
       }
@@ -136,7 +142,12 @@ export default {
       const me = this;
       try {
         const { data } = await getDiagnosticsById(id);
-        me.optionsDiagnostic = data;
+        data?.forEach((x) => {
+          me.optionsDiagnostic.push({
+            id: x.id,
+            name: x.code_name,
+          });
+        })
       } catch (error) {
         console.log(error);
       }

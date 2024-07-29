@@ -11,8 +11,13 @@ async function getDiagnosticsById (id) {
   return await AxiosPermisos.get(`${path.getDiagnosticsById}/${id}`, true, 'v2')
 }
 
+async function getInfoSelect (code) {
+  return await AxiosPermisos.get(`${path.getInfoSelect}`, true, 'v2', { code })
+}
+
 
 export {
   getGroupDiagnostics,
   getDiagnosticsById,
+  getInfoSelect,
 }

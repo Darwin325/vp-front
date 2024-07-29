@@ -22,9 +22,9 @@
 
       <!-- opciones -->
       <FormCharacterization @changeForm="changeForm" />
-      <FormDetailQualification @changeForm="changeForm" />
+      <FormDetailQualification @changeForm="changeForm" :entities="entities" />
       <FormDetailInvestigation @changeForm="changeForm" />
-      <FormDetailAnalysis @changeForm="changeForm" />
+      <FormDetailAnalysis @changeForm="changeForm" :entities="entities" />
 
       <div class="mt-5 d-flex justify-content-end mb-5">
         <button
@@ -45,6 +45,7 @@ import FormCharacterization from "./components/FormCharacterization.vue";
 import FormDetailQualification from "./components/FormDetailQualification.vue";
 import FormDetailInvestigation from "./components/FormDetailInvestigation.vue";
 import FormDetailAnalysis from "./components/FormDetailAnalysis.vue";
+import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
 
 export default {
   name: "create",
@@ -83,6 +84,7 @@ export default {
       dateDocument: "",
     },
     isBusy: false,
+    entities: [],
   }),
   computed: {
     employeeId() {
@@ -99,10 +101,27 @@ export default {
       console.log(me.formData);
     },
     saveDiagnostic() {},
+    async loadEntities() {
+      const me = this;
+      me.entities = [];
+      try {
+        const { data } = await getInfoSelect("responsible_entity");
+        data?.forEach((x) => {
+          me.entities.push({
+            id: x.id,
+            name: x.info,
+          });
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    },
   },
   beforeMount() {
-    if (this.employeeId < 1)
-      return this.$router.push({ name: "errorPage", params: { code: 400 } });
+    const me = this;
+    me.loadEntities();
+    if (me.employeeId < 1)
+      return me.$router.push({ name: "errorPage", params: { code: 400 } });
   },
 };
 </script>
