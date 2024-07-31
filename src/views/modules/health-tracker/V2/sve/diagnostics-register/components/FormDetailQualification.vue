@@ -13,10 +13,10 @@
             <b-col cols="6" class="">
               <Select
                 label="Tipo de siniestro"
-                name="type_loss"
+                name="claim_type"
                 :options="optionsTypeLoss"
-                :value="formData.type_loss"
-                v-model="formData.type_loss"
+                :value="formData.claim_type"
+                v-model="formData.claim_type"
               />
             </b-col>
             <b-col cols="6" class="">
@@ -28,72 +28,62 @@
           </b-row>
           <b-row>
             <b-col cols="6" class="mb-4">
-              <Select
-                label="Origen"
-                name="origin"
-                :options="optionsOrigin"
-                :value="formData.origin"
-                v-model="formData.origin"
-              />
-            </b-col>
-            <b-col cols="6" />
-            <b-col cols="6" class="mb-4">
               <Date
-                name="dateQualification"
+                name="classification_date"
                 label="Fecha calificación"
-                v-model="formData.dateQualification"
-                :value="formData.dateQualification"
+                v-model="formData.classification_date"
+                :value="formData.classification_date"
               />
             </b-col>
             <b-col cols="6" />
             <b-col cols="6" class="mb-4">
               <Date
-                name="dateStructure"
+                name="structuring_date"
                 label="Fecha estructuración"
-                v-model="formData.dateStructure"
-                :value="formData.dateStructure"
+                v-model="formData.structuring_date"
+                :value="formData.structuring_date"
               />
             </b-col>
             <b-col cols="6" />
             <b-col cols="6" class="mb-4">
               <Select
                 label="Ente Responsable"
-                name="responsible"
+                name="responsible_entity"
                 :options="entities"
-                :value="formData.responsible"
-                v-model="formData.responsible"
+                :value="formData.responsible_entity"
+                v-model="formData.responsible_entity"
               />
             </b-col>
             <b-col cols="6" />
             <b-col cols="6" class="mb-4">
               <Select
                 label="Mejoria médicina máxima"
-                name="medicine"
+                name="medical_improvement"
                 :options="optionsMedicine"
-                :value="formData.medicine"
-                v-model="formData.medicine"
+                :value="formData.medical_improvement"
+                v-model="formData.medical_improvement"
               />
             </b-col>
             <b-col cols="6" />
             <b-col cols="6" class="mb-4">
               <Select
                 label="Estado"
-                name="status"
+                name="classification_status"
                 :options="optionsStatus"
-                :value="formData.status"
-                v-model="formData.status"
+                :value="formData.classification_status"
+                v-model="formData.classification_status"
               />
             </b-col>
             <b-col cols="6" />
             <b-col cols="6" class="mb-4">
               <Textarea
                 label="Observaciones de la calificación"
-                name="observationQualification"
+                name="classification_observations"
                 :rows="'3'"
-                :value="formData.observationQualification"
+                :value="formData.classification_observations"
                 @input="
                   (event) =>
-                    (formData.observationQualification = event.target.value)
+                    (formData.classification_observations = event.target.value)
                 "
               />
             </b-col>
@@ -125,16 +115,6 @@ export default {
   data() {
     return {
       optionsTypeLoss: [],
-      optionsOrigin: [
-        {
-          id: "1",
-          name: "Común",
-        },
-        {
-          id: "2",
-          name: "Laboral",
-        },
-      ],
       optionsMedicine: [
         {
           id: "1",
@@ -147,15 +127,14 @@ export default {
       ],
       optionsStatus: [],
       formData: {
-        type_loss: null,
-        origin: null,
-        dateQualification: "",
-        dateStructure: "",
-        responsible: null,
-        medicine: null,
-        status: null,
-        observationQualification: null,
-        file: null,
+        claim_type: null,
+        classification_date: "",
+        structuring_date: "",
+        responsible_entity: null,
+        medical_improvement: null,
+        classification_status: null,
+        classification_observations: null,
+        medical_improvement_file: null,
       },
     };
   },
@@ -170,7 +149,7 @@ export default {
   methods: {
     uploadFile(file) {
       const me = this;
-      me.formData.file = file;
+      me.formData.medical_improvement_file = file;
     },
     async loadLoss() {
       const me = this;

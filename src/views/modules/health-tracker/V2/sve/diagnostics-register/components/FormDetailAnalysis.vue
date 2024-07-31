@@ -11,10 +11,10 @@
           <b-row class="">
             <b-col cols="6" class="mb-4">
               <Date
-                name="dateRealization"
+                name="start_date"
                 label="Fecha de realización"
-                v-model="formData.dateRealization"
-                :value="formData.dateRealization"
+                v-model="formData.start_date"
+                :value="formData.start_date"
               />
             </b-col>
             <b-col cols="6" class="">
@@ -25,10 +25,10 @@
             </b-col>
             <b-col cols="6" class="mb-4">
               <Date
-                name="dateSolicitud"
+                name="request_date"
                 label="Fecha de solicitud"
-                v-model="formData.dateSolicitud"
-                :value="formData.dateSolicitud"
+                v-model="formData.request_date"
+                :value="formData.request_date"
               />
             </b-col>
             <b-col cols="6" class="">
@@ -39,10 +39,10 @@
             </b-col>
             <b-col cols="6" class="mb-4">
               <Date
-                name="dateDocument"
+                name="delivery_date"
                 label="Fecha de entrega de documentos de APT"
-                v-model="formData.dateDocument"
-                :value="formData.dateDocument"
+                v-model="formData.delivery_date"
+                :value="formData.delivery_date"
               />
             </b-col>
             <b-col cols="6" class="">
@@ -54,10 +54,10 @@
             <b-col cols="6" class="mb-4">
               <Select
                 label="Solicitantes"
-                name="applicants"
+                name="applicant"
                 :options="entities"
-                :value="formData.applicants"
-                v-model="formData.applicants"
+                :value="formData.applicant"
+                v-model="formData.applicant"
               />
             </b-col>
           </b-row>
@@ -87,13 +87,13 @@ export default {
   data() {
     return {
       formData: {
-        applicants: null,
-        dateRealization: "",
-        dateSolicitud: "",
-        dateDocument: "",
-        file1: null,
-        file2: null,
-        file3: null,
+        applicant: null,
+        start_date: "",
+        request_date: "",
+        delivery_date: "",
+        work_analysis_file: null,
+        apt_documentation_file: null,
+        apt_request_file: null,
       },
     };
   },
@@ -108,15 +108,15 @@ export default {
   methods: {
     uploadFile1(file) {
       const me = this;
-      me.formData.file1 = file;
+      me.formData.work_analysis_file = file;
     },
     uploadFile2(file) {
       const me = this;
-      me.formData.file2 = file;
+      me.formData.apt_request_file = file;
     },
     uploadFile3(file) {
       const me = this;
-      me.formData.file3 = file;
+      me.formData.apt_documentation_file = file;
     },
   },
 };

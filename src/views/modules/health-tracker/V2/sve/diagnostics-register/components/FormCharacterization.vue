@@ -13,6 +13,7 @@
                 name="group_diagnostic"
                 :options="optionsGroup"
                 :value="formData.group_diagnostic"
+                :required="true"
                 v-model="formData.group_diagnostic"
                 @onSelect="onSelect"
               />
@@ -21,6 +22,7 @@
               <Select
                 label="Diagnóstico"
                 name="diagnostic"
+                :required="true"
                 :options="optionsDiagnostic"
                 :value="formData.diagnostic"
                 v-model="formData.diagnostic"
@@ -29,19 +31,21 @@
             <b-col cols="12" class="mb-4">
               <Select
                 label="Tipo de SVE"
-                name="type_sve"
+                name="risk"
                 :options="optionsTypeSVE"
-                :value="formData.type_sve"
-                v-model="formData.type_sve"
+                :value="formData.risk"
+                :required="true"
+                v-model="formData.risk"
               />
             </b-col>
             <b-col cols="12" class="mb-4">
               <Select
                 label="Lateralidad"
-                name="lateralidad"
+                name="laterality"
                 :options="optionsLateralidad"
-                :value="formData.lateralidad"
-                v-model="formData.lateralidad"
+                :value="formData.laterality"
+                :required="true"
+                v-model="formData.laterality"
               />
             </b-col>
           </b-row>
@@ -70,23 +74,23 @@ export default {
       optionsTypeSVE: [],
       optionsLateralidad: [
         {
-          id: "1",
+          id: "right",
           name: "Derecho",
         },
         {
-          id: "2",
+          id: "left",
           name: "Izquierdo",
         },
         {
-          id: "3",
-          name: "Bilateral ",
+          id: "bilateral",
+          name: "Bilateral",
         },
       ],
       formData: {
         group_diagnostic: null,
         diagnostic: null,
-        type_sve: null,
-        lateralidad: null,
+        risk: null,
+        laterality: null,
       },
     };
   },

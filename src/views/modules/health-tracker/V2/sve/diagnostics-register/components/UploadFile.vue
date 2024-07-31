@@ -115,13 +115,14 @@ export default {
   padding: 8px !important;
   border-radius: 8px;
   position: relative;
-  z-index: 999;
+  z-index: 8;
 }
 .upload-file-diag p {
   font-size: 12px !important;
   margin-bottom: 0 !important;
   text-align: left !important;
   color: #263238 !important;
+  width: 300px !important;
 }
 .upload-file-diag img {
   width: 32px !important;

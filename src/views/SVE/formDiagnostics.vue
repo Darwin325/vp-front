@@ -99,7 +99,15 @@ export default {
   },
   methods: {
     changedEmployee({ id }) {
-      this.id_selected_employee = id;
+      const me = this;
+      me.id_selected_employee = id;
+      me.$router.push({
+        name: "sve",
+        params: {
+          category: "diagnostics-register",
+          type: id ? id : null,
+        },
+      });
     },
     createPCL() {
       const me = this;

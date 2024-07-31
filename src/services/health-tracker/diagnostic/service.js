@@ -15,9 +15,14 @@ async function getInfoSelect (code) {
   return await AxiosPermisos.get(`${path.getInfoSelect}`, true, 'v2', { code })
 }
 
+async function saveDiagnostic (data) {
+  return await AxiosPermisos.postSendFile(`${path.saveDiagnostic}`, true, data, 'v2')
+}
+
 
 export {
   getGroupDiagnostics,
   getDiagnosticsById,
   getInfoSelect,
+  saveDiagnostic,
 }
