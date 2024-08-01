@@ -41,7 +41,7 @@
 import FormPCL from "./components/FormPCL.vue";
 
 export default {
-  name: "create",
+  name: "createPCL",
   components: {
     layout: () => import("@/layouts/modules/health-tracker/v2/app.vue"),
     WorkerInformation: () =>

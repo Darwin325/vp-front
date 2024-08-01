@@ -2,9 +2,9 @@
   <b-row id="table-diagnostic-log">
     <b-col cols="12">
       <b-table
-        :items="columns"
+        :items="diagnostics"
         :fields="fields"
-        :busy="processing"
+        :busy="isLoaging"
         class="col-12 mt-2 table-views"
         show-empty
       >
@@ -14,6 +14,16 @@
           </div>
         </template>
         <template #cell(options)="row">
+          <button
+            class="button-table-employee"
+            :id="`tooltip-button-qualification-${row.item.id}`"
+            @click.prevent="qualification(row.item)"
+          >
+            <img
+              class="centerImg1 resaltar"
+              :src="require('@/assets/images/icons/eye-line.svg')"
+            />
+          </button>
           <button
             class="button-table-employee"
             :id="`tooltip-button-ver-${row.item.id}`"
@@ -43,6 +53,14 @@
               :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
             />
           </button>
+
+          <b-tooltip
+            :target="`tooltip-button-qualification-${row.item.id}`"
+            placement="top"
+            custom-class="custom-tooltip-ht"
+          >
+            Calficaciones
+          </b-tooltip>
 
           <b-tooltip
             :target="`tooltip-button-ver-${row.item.id}`"

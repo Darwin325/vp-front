@@ -17,6 +17,7 @@
                 :options="optionsTypeLoss"
                 :value="formData.claim_type"
                 v-model="formData.claim_type"
+                :required="true"
               />
             </b-col>
             <b-col cols="6" class="">
@@ -33,6 +34,7 @@
                 label="Fecha calificación"
                 v-model="formData.classification_date"
                 :value="formData.classification_date"
+                :required="true"
               />
             </b-col>
             <b-col cols="6" />
@@ -42,6 +44,7 @@
                 label="Fecha estructuración"
                 v-model="formData.structuring_date"
                 :value="formData.structuring_date"
+                :required="true"
               />
             </b-col>
             <b-col cols="6" />
@@ -52,6 +55,7 @@
                 :options="entities"
                 :value="formData.responsible_entity"
                 v-model="formData.responsible_entity"
+                :required="true"
               />
             </b-col>
             <b-col cols="6" />
@@ -62,6 +66,7 @@
                 :options="optionsMedicine"
                 :value="formData.medical_improvement"
                 v-model="formData.medical_improvement"
+                :required="true"
               />
             </b-col>
             <b-col cols="6" />
@@ -72,6 +77,7 @@
                 :options="optionsStatus"
                 :value="formData.classification_status"
                 v-model="formData.classification_status"
+                :required="true"
               />
             </b-col>
             <b-col cols="6" />
@@ -81,6 +87,7 @@
                 name="classification_observations"
                 :rows="'3'"
                 :value="formData.classification_observations"
+                :required="true"
                 @input="
                   (event) =>
                     (formData.classification_observations = event.target.value)
@@ -110,7 +117,7 @@ export default {
     entities: {
       type: Array,
       default: () => [],
-    }
+    },
   },
   data() {
     return {

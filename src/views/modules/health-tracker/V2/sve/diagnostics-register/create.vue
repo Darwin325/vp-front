@@ -1,82 +1,84 @@
 <template>
-  <layout headerTitle="Sistema de vigilancia epidemiológico">
-    <template #container>
-      <b-row class="pt-4 pb-5">
-        <b-col cols="12">
-          <img
-            alt="group"
-            :src="require('@/assets/modules/health-tracker/icon/group.svg')"
-          />
-          <strong class="pl-2"
-            >Nuevo diagnóstico - Detalle de la enfermedad</strong
-          >
-        </b-col>
-      </b-row>
+  <div>
+    <layout headerTitle="Sistema de vigilancia epidemiológico">
+      <template #container>
+        <b-row class="pt-4 pb-5">
+          <b-col cols="12">
+            <img
+              alt="group"
+              :src="require('@/assets/modules/health-tracker/icon/group.svg')"
+            />
+            <strong class="pl-2"
+              >Nuevo diagnóstico - Detalle de la enfermedad</strong
+            >
+          </b-col>
+        </b-row>
 
-      <b-row class="mb-5">
-        <b-col cols="12">
-          <strong>Datos del trabajador</strong>
-          <worker-information :id="employeeId" />
-        </b-col>
-      </b-row>
+        <b-row class="mb-5">
+          <b-col cols="12">
+            <strong>Datos del trabajador</strong>
+            <worker-information :id="employeeId" />
+          </b-col>
+        </b-row>
 
-      <!-- opciones -->
-      <FormCharacterization @changeForm="changeForm" />
-      <FormDetailQualification @changeForm="changeForm" :entities="entities" />
-      <FormDetailInvestigation
-        @changeForm="changeForm"
-        v-if="isDetailInvestigation"
-      />
-      <FormDetailAnalysis @changeForm="changeForm" :entities="entities" />
+        <!-- opciones -->
+        <FormCharacterization @changeForm="changeForm" />
+        <FormDetailAnalysis @changeForm="changeForm" :entities="entities" />
 
-      <hr class="hr-form-ipt" />
-      <b-row class="mt-5" v-if="isValidation">
-        <b-col cols="12">
-          <b-alert show variant="danger" class="alert-danger-form-ipt">
-            <div class="d-flex align-items-center">
-              <div class="mr-3">
-                <img
-                  src="@/assets/images/icons/icon-danger.svg"
-                  alt=""
-                  width="28px"
-                  height="28px"
-                />
+        <hr class="hr-form-ipt" />
+        <b-row class="mt-5" v-if="isValidation">
+          <b-col cols="12">
+            <b-alert show variant="danger" class="alert-danger-form-ipt">
+              <div class="d-flex align-items-center">
+                <div class="mr-3">
+                  <img
+                    src="@/assets/images/icons/icon-danger.svg"
+                    alt=""
+                    width="28px"
+                    height="28px"
+                  />
+                </div>
+                <p
+                  style="
+                    font-size: 16px;
+                    color: #ac0000;
+                    margin-bottom: 0;
+                    font-weight: 400;
+                  "
+                >
+                  Para guardar un diagnóstico es necesario llenar los campos y
+                  documentos requeridos *.
+                </p>
               </div>
-              <p
-                style="
-                  font-size: 16px;
-                  color: #ac0000;
-                  margin-bottom: 0;
-                  font-weight: 400;
-                "
-              >
-                Para guardar un diagnóstico es necesario llenar los campos y
-                documentos requeridos *.
-              </p>
-            </div>
-          </b-alert>
-        </b-col>
-      </b-row>
+            </b-alert>
+          </b-col>
+        </b-row>
 
-      <div class="mt-5 d-flex justify-content-end mb-5">
-        <button
-          class="button_primary"
-          @click.prevent="saveDiagnostic"
-          :disabled="isValidation || isBusy"
-        >
-          Registrar diagnóstico
-          <b-spinner v-if="isBusy" />
-        </button>
-      </div>
-    </template>
-  </layout>
+        <div class="mt-5 d-flex justify-content-end mb-5">
+          <button
+            class="button_primary"
+            @click.prevent="saveDiagnostic"
+            :disabled="isValidation || isBusy"
+          >
+            Registrar diagnóstico
+            <b-spinner v-if="isBusy" />
+          </button>
+        </div>
+      </template>
+    </layout>
+    <!-- 3 MODAL PROCESO EXITOSO  -->
+    <modal-success :messageModal="messageModal" />
+
+    <!-- 4 MODAL PROCESO FALLIDO -->
+    <modal-error :error="error" />
+  </div>
 </template>
 
 <script>
 import FormCharacterization from "./components/FormCharacterization.vue";
-import FormDetailQualification from "./components/FormDetailQualification.vue";
-import FormDetailInvestigation from "./components/FormDetailInvestigation.vue";
 import FormDetailAnalysis from "./components/FormDetailAnalysis.vue";
+import ModalSuccess from "@/views/SVE/modals/ModalSuccess.vue";
+import ModalError from "@/views/SVE/modals/ModalError.vue";
 import {
   getInfoSelect,
   saveDiagnostic,
@@ -91,9 +93,9 @@ export default {
         "@/components/Modules/HealthTracker/V2/Common/WorkerInformation/WorkerInformation.vue"
       ),
     FormCharacterization,
-    FormDetailQualification,
-    FormDetailInvestigation,
     FormDetailAnalysis,
+    ModalSuccess,
+    ModalError,
   },
   data: () => ({
     is_active_class: 0,
@@ -102,21 +104,6 @@ export default {
       diagnostic: null,
       risk: null,
       laterality: null,
-      claim_type: null,
-      classification_date: "",
-      structuring_date: "",
-      responsible_entity: null,
-      medical_improvement: null,
-      classification_status: null,
-      classification_observations: null,
-      medical_improvement_file: null,
-      is_it_investigated: null,
-      eps_notification: null,
-      observation: null,
-      investigation_file: null,
-      furel_file: null,
-      ministry_notification_file: null,
-      eps_notification_file: null,
       applicant: null,
       start_date: "",
       request_date: "",
@@ -127,7 +114,10 @@ export default {
     },
     isBusy: false,
     entities: [],
-    isDetailInvestigation: false,
+    messageModal: "Diagnóstico guardado exitosamente",
+    error: {
+      message: "",
+    },
   }),
   computed: {
     employeeId() {
@@ -136,17 +126,6 @@ export default {
     isValidation() {
       const me = this;
       let isValidation = true;
-      if (me.formData.is_it_investigated === "1") {
-        isValidation =
-          me.formData.investigation_file == null ||
-          me.formData.furel_file == null ||
-          me.formData.ministry_notification_file == null
-            ? true
-            : false;
-      }
-      if (me.formData.eps_notification === "1") {
-        isValidation = me.formData.eps_notification_file == null ? true : false;
-      }
 
       isValidation =
         me.formData.diagnostic?.id &&
@@ -165,8 +144,6 @@ export default {
         ...me.formData,
         ...formData,
       };
-      me.isDetailInvestigation =
-        me.formData.claim_type?.id === 1 || me.formData.claim_type?.id === 3;
     },
     async saveDiagnostic() {
       const me = this;
@@ -174,18 +151,25 @@ export default {
       const formData = me.parseData();
       try {
         await saveDiagnostic(formData);
-        me.$router.push({
-          name: "sve",
-          params: {
-            category: "diagnostics-register",
-            type: me.employeeId,
-          },
-        });
+        me.$bvModal.show("modal-success");
+        setTimeout(() => {
+          me.back();
+        }, 5000);
       } catch (error) {
         console.log(error);
       } finally {
         me.isBusy = false;
       }
+    },
+    back() {
+      const me = this;
+      me.$router.push({
+        name: "sve",
+        params: {
+          category: "diagnostics-register",
+          type: me.employeeId,
+        },
+      });
     },
     parseData() {
       const me = this;
@@ -194,63 +178,6 @@ export default {
       formData.append("diagnostic", me.formData.diagnostic?.id || null);
       formData.append("risk", me.formData.risk?.id || null);
       formData.append("laterality", me.formData.laterality?.id || null);
-      me.formData.claim_type !== null &&
-        formData.append("claim_type", me.formData.claim_type?.id || null);
-      me.formData.classification_date !== "" &&
-        formData.append("classification_date", me.formData.classification_date);
-      me.formData.structuring_date !== "" &&
-        formData.append("structuring_date", me.formData.structuring_date);
-      me.formData.responsible_entity !== null &&
-        formData.append(
-          "responsible_entity",
-          me.formData.responsible_entity?.id || null
-        );
-      me.formData.medical_improvement !== null &&
-        formData.append(
-          "medical_improvement",
-          me.formData.medical_improvement?.id || null
-        );
-      me.formData.classification_status !== null &&
-        formData.append(
-          "classification_status",
-          me.formData.classification_status?.id || null
-        );
-      me.formData.classification_observations !== null &&
-        formData.append(
-          "classification_observations",
-          me.formData.classification_observations
-        );
-      me.formData.medical_improvement_file !== null &&
-        formData.append(
-          "medical_improvement_file",
-          me.formData.medical_improvement_file
-        );
-      me.formData.is_it_investigated !== null &&
-        formData.append(
-          "is_it_investigated",
-          me.formData.is_it_investigated?.id || null
-        );
-      me.formData.eps_notification !== null &&
-        formData.append(
-          "eps_notification",
-          me.formData.eps_notification?.id || null
-        );
-      me.formData.observation !== null &&
-        formData.append("observation", me.formData.observation);
-      me.formData.investigation_file !== null &&
-        formData.append("investigation_file", me.formData.investigation_file);
-      me.formData.furel_file !== null &&
-        formData.append("furel_file", me.formData.furel_file);
-      me.formData.ministry_notification_file !== null &&
-        formData.append(
-          "ministry_notification_file",
-          me.formData.ministry_notification_file
-        );
-      me.formData.eps_notification_file !== null &&
-        formData.append(
-          "eps_notification_file",
-          me.formData.eps_notification_file
-        );
       me.formData.applicant !== null &&
         formData.append("applicant", me.formData.applicant?.id || null);
       me.formData.start_date !== "" &&
@@ -259,12 +186,13 @@ export default {
         formData.append("request_date", me.formData.request_date);
       me.formData.delivery_date !== "" &&
         formData.append("delivery_date", me.formData.delivery_date);
-        me.formData.work_analysis_file !== null &&
+      me.formData.work_analysis_file !== null &&
         formData.append("work_analysis_file", me.formData.work_analysis_file);
-      me.formData.apt_documentation_file !== null && formData.append(
-        "apt_documentation_file",
-        me.formData.apt_documentation_file
-      );
+      me.formData.apt_documentation_file !== null &&
+        formData.append(
+          "apt_documentation_file",
+          me.formData.apt_documentation_file
+        );
       me.formData.apt_request_file !== null &&
         formData.append("apt_request_file", me.formData.apt_request_file);
 

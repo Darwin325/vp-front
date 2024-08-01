@@ -30,30 +30,32 @@
         </b-col>
       </b-row>
 
-      <data-table class="mt-3" :id="id_selected_employee" />
+      <data-table class="mt-3" :id="id_selected_employee" :diagnostics="diagnostics" :isLoaging="isLoaging" />
 
       <!-- PCL -->
-      <b-row class="mt-5 mb-5">
-        <b-col cols="auto" class="mr-auto">
-          <strong>PCLs</strong>
-        </b-col>
-        <b-col cols="auto">
-          <button class="button-primary" @click.prevent="createPCL">
-            <span
-              >Agregar nuevo PCL
-              <img class="pl-1 mb-1" src="@/assets/images/icons/add.svg"
-            /></span>
-          </button>
-        </b-col>
-      </b-row>
-      <b-row class="mt-5 mb-5">
-        <b-col cols="12" class="mb-4">
-          <strong>Perdida de Capacidad Laboral</strong>
-        </b-col>
-        <b-col cols="12">
-          <TableListPcl />
-        </b-col>
-      </b-row>
+      <div v-if="diagnostics.length > 0">
+        <b-row class="mt-5 mb-5">
+          <b-col cols="auto" class="mr-auto">
+            <strong>PCLs</strong>
+          </b-col>
+          <b-col cols="auto">
+            <button class="button-primary" @click.prevent="createPCL">
+              <span
+                >Agregar nuevo PCL
+                <img class="pl-1 mb-1" src="@/assets/images/icons/add.svg"
+              /></span>
+            </button>
+          </b-col>
+        </b-row>
+        <b-row class="mt-5 mb-5">
+          <b-col cols="12" class="mb-4">
+            <strong>Perdida de Capacidad Laboral</strong>
+          </b-col>
+          <b-col cols="12">
+            <TableListPcl />
+          </b-col>
+        </b-row>
+      </div>
     </template>
 
     <template v-else>
@@ -70,6 +72,9 @@
 </template>
 
 <script>
+import {
+  getDiagnostics,
+} from "@/services/health-tracker/diagnostic/service";
 import TableListPcl from "./components/pcl/TableListPcl.vue";
 
 export default {
@@ -91,6 +96,8 @@ export default {
   },
   data: () => ({
     id_selected_employee: 0,
+    diagnostics: [],
+    isLoaging: false,
   }),
   computed: {
     showInformation() {
@@ -108,6 +115,7 @@ export default {
           type: id ? id : null,
         },
       });
+      me.loadDiagnostics();
     },
     createPCL() {
       const me = this;
@@ -116,6 +124,19 @@ export default {
         params: { employee_id: me.id_selected_employee },
       });
     },
+    async loadDiagnostics() {
+      const me = this;
+      me.isLoaging = true;
+      me.diagnostics = [];
+      try {
+        const { data } = await getDiagnostics(me.id_selected_employee);
+        me.diagnostics = data?.data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.isLoaging = false;
+      }
+    } 
   },
 };
 </script>

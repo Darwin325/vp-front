@@ -5,13 +5,13 @@ export default defineComponent({
   name: "DataTable",
   props: {
     id: Number,
+    diagnostics: Array,
+    isLoaging: Boolean,
   },
   components: {
     OverlayButton,
   },
-  data: () => ({
-    processing: false,
-  }),
+  data: () => ({}),
   computed: {
     fields() {
       return [
@@ -25,11 +25,11 @@ export default defineComponent({
         },
         {
           label: "Calificaciones",
-          key: "rating",
+          key: "qualifications_count",
         },
         {
           label: "Última calificación",
-          key: "last_rating",
+          key: "last_qualification_date",
         },
         {
           label: "APT",
@@ -45,7 +45,7 @@ export default defineComponent({
         },
       ];
     },
-    columns() {
+   /*  columns() {
       return [
         {
           id: 1,
@@ -75,7 +75,7 @@ export default defineComponent({
           pcl: "No",
         },
       ];
-    },
+    }, */
   },
   watch: {
     id() {
@@ -101,6 +101,13 @@ export default defineComponent({
     },
     deleteItem() {
       console.log("delete");
+    },
+    qualification(item) {
+      const me = this;
+      me.$router.push({
+        name: "listQualification",
+        params: { employee_id: me.id, diagnostic_id: item?.id },
+      });
     },
     changePage(page = 1) {
       if (page < 1) return;
