@@ -24,6 +24,59 @@
       <template #cell(medical_improvement)="data">
         {{ data.item?.medical_improvement ? "Si" : "No" }}
       </template>
+      <template #cell(options)="row">
+        <button
+          class="button-table-employee"
+          :id="`tooltip-button-ver-${row.item?.id}`"
+          @click.prevent="findItem(row.item?.id)"
+        >
+          <img
+            class="centerImg1 resaltar"
+            :src="require('@/assets/images/icons/eye-line.svg')"
+          />
+        </button>
+
+        <button
+          class="button-table-employee"
+          @click.prevent="editItem(row.item?.id)"
+          :id="`tooltip-button-edit-${row.item?.id}`"
+        >
+          <span class="icon-pencil centerImg1 resaltar"> </span>
+        </button>
+
+        <button
+          class="button-table-employee"
+          :id="`tooltip-button-delete-${row.item.id}`"
+          @click.prevent="deleteItem(row.item.id)"
+        >
+          <img
+            class="centerImg1 resaltar icondelete"
+            :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
+          />
+        </button>
+
+        <b-tooltip
+          :target="`tooltip-button-ver-${row.item.id}`"
+          placement="top"
+          custom-class="custom-tooltip-ht"
+        >
+          Ver Calificación
+        </b-tooltip>
+        <b-tooltip
+          :target="`tooltip-button-edit-${row.item.id}`"
+          placement="top"
+          custom-class="custom-tooltip-ht"
+        >
+          Editar Calificación
+        </b-tooltip>
+        <b-tooltip
+          :target="`tooltip-button-delete-${row.item.id}`"
+          placement="top"
+          custom-class="custom-tooltip-ht"
+        >
+          Eliminar Calificación
+        </b-tooltip>
+      </template>
       <template #table-busy>
         <div class="text-center my-2 mb-3">
           <overlay-button></overlay-button>
@@ -44,7 +97,7 @@ export default {
   },
   props: {
     califications: Array,
-    isLoading: Boolean
+    isLoading: Boolean,
   },
   data() {
     return {
@@ -73,11 +126,47 @@ export default {
           label: "Estado",
           key: "status",
         },
+        {
+          label: "",
+          key: "options",
+        },
       ],
     };
   },
-  computed: {},
-  methods: {},
+  computed: {
+    employeeId() {
+      return parseInt(this.$route.params.employee_id || "0");
+    },
+  },
+  methods: {
+    findItem(id) {
+      const me = this;
+
+      me.$router.push({
+        name: "detailQualification",
+        params: {
+          employee_id: me.employeeId,
+          qualitication_id: id,
+          is_edit: false,
+        },
+      });
+    },
+    editItem(id) {
+      const me = this;
+
+      me.$router.push({
+        name: "editQualification",
+        params: {
+          employee_id: me.employeeId,
+          qualitication_id: id,
+          is_edit: true,
+        },
+      });
+    },
+    deleteItem() {
+      console.log("delete");
+    },
+  },
 };
 </script>
 

@@ -9,92 +9,104 @@
           <template #header>
             <strong class="mb-0">Detalle de la calificación</strong>
           </template>
-          <b-row>
-            <b-col cols="6" class="">
-              <Select
-                label="Tipo de siniestro"
-                name="claim_type"
-                :options="optionsTypeLoss"
-                :value="formData.claim_type"
-                v-model="formData.claim_type"
-                :required="true"
-              />
-            </b-col>
-            <b-col cols="6" class="">
-              <UploadFile
-                title="Adjunta el archivo de mejoria médica máxima"
-                @uploadFile="uploadFile"
-              />
-            </b-col>
-          </b-row>
-          <b-row>
-            <b-col cols="6" class="mb-4">
-              <Date
-                name="qualification_date"
-                label="Fecha calificación"
-                v-model="formData.qualification_date"
-                :value="formData.qualification_date"
-                :required="true"
-              />
-            </b-col>
-            <b-col cols="6" />
-            <b-col cols="6" class="mb-4">
-              <Date
-                name="structuring_date"
-                label="Fecha estructuración"
-                v-model="formData.structuring_date"
-                :value="formData.structuring_date"
-                :required="true"
-              />
-            </b-col>
-            <b-col cols="6" />
-            <b-col cols="6" class="mb-4">
-              <Select
-                label="Ente Responsable"
-                name="responsible_entity"
-                :options="entities"
-                :value="formData.responsible_entity"
-                v-model="formData.responsible_entity"
-                :required="true"
-              />
-            </b-col>
-            <b-col cols="6" />
-            <b-col cols="6" class="mb-4">
-              <Select
-                label="Mejoria médicina máxima"
-                name="medical_improvement"
-                :options="optionsMedicine"
-                :value="formData.medical_improvement"
-                v-model="formData.medical_improvement"
-                :required="true"
-              />
-            </b-col>
-            <b-col cols="6" />
-            <b-col cols="6" class="mb-4">
-              <Select
-                label="Estado"
-                name="qualification_status"
-                :options="optionsStatus"
-                :value="formData.qualification_status"
-                v-model="formData.qualification_status"
-                :required="true"
-              />
-            </b-col>
-            <b-col cols="6" />
-            <b-col cols="6" class="mb-4">
-              <Textarea
-                label="Observaciones de la calificación"
-                name="qualification_observations"
-                :rows="'3'"
-                :value="formData.qualification_observations"
-                :required="true"
-                @input="
-                  (event) =>
-                    (formData.qualification_observations = event.target.value)
-                "
-              />
-            </b-col>
-          </b-row>
+          <b-overlay :show="loading" rounded="sm">
+            <template #overlay>
+              <OverlayButton clase="overlay-md"> </OverlayButton>
+            </template>
+            <b-row>
+              <b-col cols="6" class="">
+                <Select
+                  label="Tipo de siniestro"
+                  name="claim_type"
+                  v-model="formData.claim_type"
+                  :options="optionsTypeLoss"
+                  :value="formData.claim_type"
+                  :required="true"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" class="">
+                <UploadFile
+                  title="Adjunta el archivo de mejoria médica máxima"
+                  @uploadFile="uploadFile"
+                />
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col cols="6" class="mb-4">
+                <Date
+                  name="qualification_date"
+                  label="Fecha calificación"
+                  v-model="formData.qualification_date"
+                  :value="formData.qualification_date"
+                  :required="true"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" />
+              <b-col cols="6" class="mb-4">
+                <Date
+                  name="structuring_date"
+                  label="Fecha estructuración"
+                  v-model="formData.structuring_date"
+                  :value="formData.structuring_date"
+                  :required="true"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" />
+              <b-col cols="6" class="mb-4">
+                <Select
+                  label="Ente Responsable"
+                  name="responsible_entity"
+                  v-model="formData.responsible_entity"
+                  :options="entities"
+                  :value="formData.responsible_entity"
+                  :required="true"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" />
+              <b-col cols="6" class="mb-4">
+                <Select
+                  label="Mejoria médicina máxima"
+                  name="medical_improvement"
+                  v-model="formData.medical_improvement"
+                  :options="optionsMedicine"
+                  :value="formData.medical_improvement"
+                  :required="true"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" />
+              <b-col cols="6" class="mb-4">
+                <Select
+                  label="Estado"
+                  name="qualification_status"
+                  v-model="formData.qualification_status"
+                  :options="optionsStatus"
+                  :value="formData.qualification_status"
+                  :required="true"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" />
+              <b-col cols="6" class="mb-4">
+                <Textarea
+                  label="Observaciones de la calificación"
+                  name="qualification_observations"
+                  :rows="'3'"
+                  :value="formData.qualification_observations"
+                  :required="true"
+                  :disabled="isEdit || isBusy"
+                  @input="
+                    (event) =>
+                      (formData.qualification_observations = event.target.value)
+                  "
+                />
+              </b-col>
+            </b-row>
+          </b-overlay>
         </b-card>
       </b-col>
     </b-row>
@@ -105,6 +117,8 @@
 const { Select, Date, Textarea } = useInputs();
 import useInputs from "@/components/general/Inputs";
 import UploadFile from "./UploadFile";
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+
 import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
 export default {
   components: {
@@ -112,11 +126,28 @@ export default {
     Date,
     Textarea,
     UploadFile,
+    OverlayButton,
   },
   props: {
     entities: {
       type: Array,
       default: () => [],
+    },
+    isEdit: {
+      type: Boolean,
+      default: false,
+    },
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+    loading: {
+      type: Boolean,
+      default: false,
+    },
+    record: {
+      type: Object,
+      default: null,
     },
   },
   data() {
@@ -152,6 +183,10 @@ export default {
       },
       deep: true,
     },
+    record() {
+      const me = this;
+      if (me.record) me.fillData();
+    }
   },
   methods: {
     uploadFile(file) {
@@ -188,6 +223,22 @@ export default {
         console.log(error);
       }
     },
+    fillData() {
+      const me = this;
+      me.formData.claim_type = {
+        id: me.record?.claim_type_related?.id,
+        name: me.record?.claim_type_related?.info,
+      }
+      me.formData.qualification_date = me.record?.qualification_date;
+      me.formData.structuring_date = me.record?.structuring_date;
+      me.formData.qualification_observations = me.record?.qualification_observations;
+      me.formData.responsible_entity = {
+        id: me.record?.responsible_entity_related?.id,
+        name: me.record?.responsible_entity_related?.info,
+      }
+      const medical = me.record?.medical_improvement ? "1" : "2";
+      me.formData.medical_improvement = me.optionsMedicine.find(x => x.id == medical);
+    }
   },
   mounted() {
     const me = this;

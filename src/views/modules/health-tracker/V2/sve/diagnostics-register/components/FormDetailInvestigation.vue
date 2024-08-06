@@ -9,71 +9,81 @@
           <template #header>
             <strong class="mb-0">Detalle de la investigación</strong>
           </template>
-          <b-row>
-            <b-col cols="6" class="mb-4">
-              <Select
-                label="¿Enfermedad Investigada?"
-                name="is_it_investigated"
-                :options="optionsSick"
-                :value="formData.is_it_investigated"
-                v-model="formData.is_it_investigated"
-                @onSelect="onSelectInvestigated"
-              />
-            </b-col>
-            <b-col cols="6" class="mb-4">
-              <UploadFile
-                title="Adjunta aquí el archivo de la investigación *"
-                @uploadFile="uploadFile1"
-                v-if="isInvestigated"
-              />
-            </b-col>
-            <b-col cols="6" class="mb-4">
-              <Select
-                label="Notificación a la EPS"
-                name="eps_notification  "
-                :options="optionsNotification"
-                :value="formData.eps_notification"
-                v-model="formData.eps_notification"
-                @onSelect="onSelectNotification"
-                v-if="isInvestigated"
-              />
-            </b-col>
-            <b-col cols="6" class="mb-4">
-              <UploadFile
-                title="Adjunta aquí el archivo formato unico de enfermedad laboral (FUREL) *"
-                @uploadFile="uploadFile2"
-                v-if="isInvestigated"
-              />
-            </b-col>
-            <b-col cols="6" class="mb-4">
-              <Textarea
-                label="Observaciones de la investigación"
-                name="observation"
-                :rows="'3'"
-                :value="formData.observation"
-                @input="(event) => (formData.observation = event.target.value)"
-                v-if="isInvestigated"
-              />
-            </b-col>
-            <b-col cols="6">
-              <b-row>
-                <b-col cols="12" class="mb-4">
-                  <UploadFile
-                    title="Adjunta aquí el archivo notificación al ministerio *"
-                    @uploadFile="uploadFile3"
-                    v-if="isInvestigated"
-                  />
-                </b-col>
-                <b-col cols="12" class="">
-                  <UploadFile
-                    title="Adjunta el archivo notificación a la EPS *"
-                    @uploadFile="uploadFile4"
-                    v-if="isNotification"
-                  />
-                </b-col>
-              </b-row>
-            </b-col>
-          </b-row>
+          <b-overlay :show="loading" rounded="sm">
+            <template #overlay>
+              <OverlayButton clase="overlay-md"> </OverlayButton>
+            </template>
+            <b-row>
+              <b-col cols="6" class="mb-4">
+                <Select
+                  label="¿Enfermedad Investigada?"
+                  name="is_it_investigated"
+                  v-model="formData.is_it_investigated"
+                  @onSelect="onSelectInvestigated"
+                  :options="optionsSick"
+                  :value="formData.is_it_investigated"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" class="mb-4">
+                <UploadFile
+                  title="Adjunta aquí el archivo de la investigación *"
+                  @uploadFile="uploadFile1"
+                  v-if="isInvestigated"
+                />
+              </b-col>
+              <b-col cols="6" class="mb-4">
+                <Select
+                  label="Notificación a la EPS"
+                  name="eps_notification  "
+                  v-model="formData.eps_notification"
+                  @onSelect="onSelectNotification"
+                  v-if="isInvestigated"
+                  :options="optionsNotification"
+                  :value="formData.eps_notification"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" class="mb-4">
+                <UploadFile
+                  title="Adjunta aquí el archivo formato unico de enfermedad laboral (FUREL) *"
+                  @uploadFile="uploadFile2"
+                  v-if="isInvestigated"
+                />
+              </b-col>
+              <b-col cols="6" class="mb-4">
+                <Textarea
+                  label="Observaciones de la investigación"
+                  name="observation"
+                  :rows="'3'"
+                  :value="formData.observation"
+                  :disabled="isEdit || isBusy"
+                  @input="
+                    (event) => (formData.observation = event.target.value)
+                  "
+                  v-if="isInvestigated"
+                />
+              </b-col>
+              <b-col cols="6">
+                <b-row>
+                  <b-col cols="12" class="mb-4">
+                    <UploadFile
+                      title="Adjunta aquí el archivo notificación al ministerio *"
+                      @uploadFile="uploadFile3"
+                      v-if="isInvestigated"
+                    />
+                  </b-col>
+                  <b-col cols="12" class="">
+                    <UploadFile
+                      title="Adjunta el archivo notificación a la EPS *"
+                      @uploadFile="uploadFile4"
+                      v-if="isNotification"
+                    />
+                  </b-col>
+                </b-row>
+              </b-col>
+            </b-row>
+          </b-overlay>
         </b-card>
       </b-col>
     </b-row>
@@ -83,12 +93,33 @@
 <script>
 import UploadFile from "./UploadFile";
 import useInputs from "@/components/general/Inputs";
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+
 const { Select, Textarea } = useInputs();
 export default {
   components: {
     Select,
     Textarea,
     UploadFile,
+    OverlayButton,
+  },
+  props: {
+    isEdit: {
+      type: Boolean,
+      default: false,
+    },
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+    loading: {
+      type: Boolean,
+      default: false,
+    },
+    record: {
+      type: Object,
+      default: null,
+    },
   },
   data() {
     return {
@@ -153,7 +184,7 @@ export default {
     onSelectNotification(value) {
       const me = this;
       me.isNotification = value?.id === "1";
-      if(me.isNotification) me.formData.eps_notification_file = null;
+      if (me.isNotification) me.formData.eps_notification_file = null;
     },
     onSelectInvestigated(value) {
       const me = this;

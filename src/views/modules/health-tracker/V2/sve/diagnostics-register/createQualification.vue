@@ -23,7 +23,7 @@
               alt="group"
               :src="require('@/assets/modules/health-tracker/icon/group.svg')"
             />
-            <strong class="pl-2">Nueva Calificación</strong>
+            <strong class="pl-2">{{ nameForm }} Calificación</strong>
           </b-col>
         </b-row>
 
@@ -38,14 +38,22 @@
         <FormDetailQualification
           @changeForm="changeForm"
           :entities="entities"
+          :loading="loading"
+          :isEdit="isEdit"
+          :isBusy="isBusy"
+          :record="record"
         />
         <FormDetailInvestigation
           @changeForm="changeForm"
+          :loading="loading"
+          :isEdit="isEdit"
+          :isBusy="isBusy"
+          :record="record"
           v-if="isDetailInvestigation"
         />
 
         <hr class="hr-form-ipt" />
-        <b-row class="mt-5" v-if="isValidation">
+        <b-row class="mt-5" v-if="isValidation && !loading">
           <b-col cols="12">
             <b-alert show variant="danger" class="alert-danger-form-ipt">
               <div class="d-flex align-items-center">
@@ -73,7 +81,10 @@
           </b-col>
         </b-row>
 
-        <div class="mt-5 d-flex justify-content-end mb-5">
+        <div
+          class="mt-5 d-flex justify-content-end mb-5"
+          v-if="!loading && !isEdit"
+        >
           <button
             class="button_primary"
             @click.prevent="saveQualification"
@@ -100,6 +111,7 @@ import ModalError from "@/views/SVE/modals/ModalError.vue";
 import {
   getInfoSelect,
   saveQualification,
+  detailQualification,
 } from "@/services/health-tracker/diagnostic/service";
 export default {
   name: "createQualification",
@@ -140,6 +152,9 @@ export default {
         ministry_notification_file: null,
         eps_notification_file: null,
       },
+      isEdit: false,
+      loading: false,
+      record: null,
     };
   },
   computed: {
@@ -148,6 +163,9 @@ export default {
     },
     diagnosticId() {
       return parseInt(this.$route.params.diagnostic_id || "0");
+    },
+    qualificationId() {
+      return parseInt(this.$route.params.qualitication_id || "0");
     },
     isValidation() {
       const me = this;
@@ -177,6 +195,16 @@ export default {
           : true;
 
       return isValidation;
+    },
+    nameForm() {
+      const me = this;
+      let text = "Nuevo";
+      if (me.diagnosticId > 0 && !me.isEdit) {
+        text = "Editar";
+      } else if (me.diagnosticId > 0 && me.isEdit) {
+        text = "Detalle";
+      }
+      return text;
     },
   },
   methods: {
@@ -210,6 +238,7 @@ export default {
     async loadEntities() {
       const me = this;
       me.entities = [];
+      me.loading = true;
       try {
         const { data } = await getInfoSelect("responsible_entity");
         data?.forEach((x) => {
@@ -220,6 +249,8 @@ export default {
         });
       } catch (error) {
         console.log(error);
+      } finally {
+        me.loading = me.qualificationId > 0 ? true : false;
       }
     },
     parseData() {
@@ -296,11 +327,27 @@ export default {
         },
       });
     },
+    async loadQualification() {
+      const me = this;
+      me.record = null;
+      me.loading = true;
+      try {
+        const { result } = await detailQualification(me.qualificationId);
+        console.log(result);
+        me.record = result;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.loading = false;
+      }
+    },
   },
-  beforeMount() {
+  async mounted() {
     const me = this;
-    me.loadEntities();
-
+    const params = me.$route.params.is_edit || null;
+    me.isEdit = params ? false : true;
+    await me.loadEntities();
+    if (me.qualificationId > 0) me.loadQualification();
     if (me.employeeId < 1)
       return me.$router.push({ name: "errorPage", params: { code: 400 } });
   },

@@ -70,7 +70,7 @@ const healthTrackerSVEDiagnosticsRegister = [
     },
   },
   {
-    path: "/sve/diagnostics/calificacion/detalle-calificacion/:employee_id/:diagnostic_id/:is_edit",
+    path: "/sve/diagnostics/calificacion/detalle-calificacion/:employee_id/:qualitication_id/:is_edit",
     name: "detailQualification",
     component: createQualification,
     meta: {
@@ -79,7 +79,7 @@ const healthTrackerSVEDiagnosticsRegister = [
     },
   },
   {
-    path: "/sve/diagnostics/calificacion/editar-calificacion/:employee_id/:diagnostic_id/:is_edit",
+    path: "/sve/diagnostics/calificacion/editar-calificacion/:employee_id/:qualitication_id/:is_edit",
     name: "editQualification",
     component: createQualification,
     meta: {

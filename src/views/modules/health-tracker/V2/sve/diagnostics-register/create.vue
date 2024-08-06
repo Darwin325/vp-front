@@ -45,8 +45,8 @@
         />
         <FormDetailAnalysis
           @changeForm="changeForm"
-          :loading="loading"
           :entities="entities"
+          :loading="loading"
           :isEdit="isEdit"
           :isBusy="isBusy"
           :record="record"
