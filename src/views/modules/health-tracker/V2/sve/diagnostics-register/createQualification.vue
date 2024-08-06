@@ -44,6 +44,35 @@
           v-if="isDetailInvestigation"
         />
 
+        <hr class="hr-form-ipt" />
+        <b-row class="mt-5" v-if="isValidation">
+          <b-col cols="12">
+            <b-alert show variant="danger" class="alert-danger-form-ipt">
+              <div class="d-flex align-items-center">
+                <div class="mr-3">
+                  <img
+                    src="@/assets/images/icons/icon-danger.svg"
+                    alt=""
+                    width="28px"
+                    height="28px"
+                  />
+                </div>
+                <p
+                  style="
+                    font-size: 16px;
+                    color: #ac0000;
+                    margin-bottom: 0;
+                    font-weight: 400;
+                  "
+                >
+                  Para guardar un diagnóstico es necesario llenar los campos y
+                  documentos requeridos *.
+                </p>
+              </div>
+            </b-alert>
+          </b-col>
+        </b-row>
+
         <div class="mt-5 d-flex justify-content-end mb-5">
           <button
             class="button_primary"
@@ -96,12 +125,12 @@ export default {
       entities: [],
       formData: {
         claim_type: null,
-        classification_date: "",
+        qualification_date: "",
         structuring_date: "",
         responsible_entity: null,
         medical_improvement: null,
-        classification_status: null,
-        classification_observations: null,
+        qualification_status: null,
+        qualification_observations: null,
         medical_improvement_file: null,
         is_it_investigated: null,
         eps_notification: null,
@@ -139,11 +168,11 @@ export default {
         me.formData.claim_type?.id &&
         me.formData.responsible_entity?.id &&
         me.formData.medical_improvement?.id &&
-        me.formData.classification_status?.id &&
-        me.formData.classification_date !== "" &&
+        me.formData.qualification_status?.id &&
+        me.formData.qualification_date !== "" &&
         me.formData.structuring_date !== "" &&
-        me.formData.classification_observations !== null &&
-        me.formData.classification_observations !== ""
+        me.formData.qualification_observations !== null &&
+        me.formData.qualification_observations !== ""
           ? false
           : true;
 
@@ -199,8 +228,8 @@ export default {
       formData.append("diagnostic_id", me.diagnosticId);
       me.formData.claim_type !== null &&
         formData.append("claim_type", me.formData.claim_type?.id || null);
-      me.formData.classification_date !== "" &&
-        formData.append("classification_date", me.formData.classification_date);
+      me.formData.qualification_date !== "" &&
+        formData.append("qualification_date", me.formData.qualification_date);
       me.formData.structuring_date !== "" &&
         formData.append("structuring_date", me.formData.structuring_date);
       me.formData.responsible_entity !== null &&
@@ -211,17 +240,17 @@ export default {
       me.formData.medical_improvement !== null &&
         formData.append(
           "medical_improvement",
-          me.formData.medical_improvement?.id || null
+          me.formData.medical_improvement?.id == "1" ? "1" : "0"
         );
-      me.formData.classification_status !== null &&
+      me.formData.qualification_status !== null &&
         formData.append(
-          "classification_status",
-          me.formData.classification_status?.id || null
+          "qualification_status",
+          me.formData.qualification_status?.id || null
         );
-      me.formData.classification_observations !== null &&
+      me.formData.qualification_observations !== null &&
         formData.append(
-          "classification_observations",
-          me.formData.classification_observations
+          "qualification_observations",
+          me.formData.qualification_observations
         );
       me.formData.medical_improvement_file !== null &&
         formData.append(
@@ -231,12 +260,12 @@ export default {
       me.formData.is_it_investigated !== null &&
         formData.append(
           "is_it_investigated",
-          me.formData.is_it_investigated?.id || null
+          me.formData.is_it_investigated?.id == "1" ? "1" : "0"
         );
       me.formData.eps_notification !== null &&
         formData.append(
           "eps_notification",
-          me.formData.eps_notification?.id || null
+          me.formData.eps_notification?.id == "1" ? "1" : "0"
         );
       me.formData.observation !== null &&
         formData.append("observation", me.formData.observation);
@@ -278,6 +307,16 @@ export default {
 };
 </script>
 <style lang="scss">
+.alert-danger-form-ipt {
+  border: 1px solid #ac0000 !important;
+  border-radius: 4px !important;
+  background-color: #ffdfdf !important;
+  margin-bottom: 40px;
+}
+.hr-form-ipt {
+  border-bottom: 1px solid #c9caff !important;
+  margin: 16px 0 !important;
+}
 .breadcrumb-link {
   color: #5d5fef;
   font-family: "Ubuntu";

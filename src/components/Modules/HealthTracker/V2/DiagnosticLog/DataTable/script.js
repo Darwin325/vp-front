@@ -93,11 +93,19 @@ export default defineComponent({
         this.processing = false;
       }, 3000);
     },
-    findItem() {
-      console.log("find");
+    findItem(id) {
+      const me = this;
+      me.$router.push({
+        name: "detailDiagnostic",
+        params: { employee_id: me.id, diagnostic_id: id, is_edit: false },
+      });
     },
-    editItem() {
-      console.log("edi");
+    editItem(id) {
+      const me = this;
+      me.$router.push({
+        name: "editDiagnostic",
+        params: { employee_id: me.id, diagnostic_id: id, is_edit: true },
+      });
     },
     deleteItem() {
       console.log("delete");

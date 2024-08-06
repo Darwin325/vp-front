@@ -30,10 +30,10 @@
           <b-row>
             <b-col cols="6" class="mb-4">
               <Date
-                name="classification_date"
+                name="qualification_date"
                 label="Fecha calificación"
-                v-model="formData.classification_date"
-                :value="formData.classification_date"
+                v-model="formData.qualification_date"
+                :value="formData.qualification_date"
                 :required="true"
               />
             </b-col>
@@ -73,10 +73,10 @@
             <b-col cols="6" class="mb-4">
               <Select
                 label="Estado"
-                name="classification_status"
+                name="qualification_status"
                 :options="optionsStatus"
-                :value="formData.classification_status"
-                v-model="formData.classification_status"
+                :value="formData.qualification_status"
+                v-model="formData.qualification_status"
                 :required="true"
               />
             </b-col>
@@ -84,13 +84,13 @@
             <b-col cols="6" class="mb-4">
               <Textarea
                 label="Observaciones de la calificación"
-                name="classification_observations"
+                name="qualification_observations"
                 :rows="'3'"
-                :value="formData.classification_observations"
+                :value="formData.qualification_observations"
                 :required="true"
                 @input="
                   (event) =>
-                    (formData.classification_observations = event.target.value)
+                    (formData.qualification_observations = event.target.value)
                 "
               />
             </b-col>
@@ -135,12 +135,12 @@ export default {
       optionsStatus: [],
       formData: {
         claim_type: null,
-        classification_date: "",
+        qualification_date: "",
         structuring_date: "",
         responsible_entity: null,
         medical_improvement: null,
-        classification_status: null,
-        classification_observations: null,
+        qualification_status: null,
+        qualification_observations: null,
         medical_improvement_file: null,
       },
     };

@@ -26,8 +26,8 @@
           </button>
           <button
             class="button-table-employee"
-            :id="`tooltip-button-ver-${row.item.id}`"
-            @click.prevent="findItem(row.item)"
+            :id="`tooltip-button-ver-${row.item?.id}`"
+            @click.prevent="findItem(row.item?.id)"
           >
             <img
               class="centerImg1 resaltar"
@@ -37,8 +37,8 @@
 
           <button
             class="button-table-employee"
-            @click.prevent="editItem(row.item)"
-            :id="`tooltip-button-edit-${row.item.id}`"
+            @click.prevent="editItem(row.item?.id)"
+            :id="`tooltip-button-edit-${row.item?.id}`"
           >
             <span class="icon-pencil centerImg1 resaltar"> </span>
           </button>

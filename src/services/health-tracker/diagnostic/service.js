@@ -28,8 +28,24 @@ async function saveDiagnostic (data) {
   return await AxiosPermisos.postSendFile(`${path.saveDiagnostic}`, true, data, 'v2')
 }
 
+async function editDiagnostic (data, id) {
+  return await AxiosPermisos.postSendFile(`${path.editDiagnostic}/${id}`, true, data, 'v2')
+}
+
+async function detailDiagnostic (id) {
+  return await AxiosPermisos.get(`${path.detailDiagnostic}/${id}/show`, true, 'v2')
+}
+
 async function saveQualification (data) {
   return await AxiosPermisos.postSendFile(`${path.saveQualification}`, true, data, 'v2')
+}
+
+async function editQualification (data, id) {
+  return await AxiosPermisos.postSendFile(`${path.editQualification}/${id}`, true, data, 'v2')
+}
+
+async function detailQualification (id) {
+  return await AxiosPermisos.get(`${path.detailQualification}/${id}`, true, 'v2')
 }
 
 
@@ -41,4 +57,8 @@ export {
   getCalifications,
   saveDiagnostic,
   saveQualification,
+  editDiagnostic,
+  editQualification,
+  detailDiagnostic,
+  detailQualification,
 }

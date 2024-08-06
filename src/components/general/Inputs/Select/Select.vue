@@ -18,6 +18,7 @@
       :options="options"
       :multiple="multiple"
       :taggable="multiple"
+      :disabled="disabled"
       @tag="addTag"
       v-on="$listeners"
       @select="onSelect"

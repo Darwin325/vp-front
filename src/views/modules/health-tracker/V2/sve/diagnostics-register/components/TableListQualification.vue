@@ -13,9 +13,16 @@
         </div>
       </template>
       <template #cell(claim_type_related)="data">
-        <div>
-          {{ data.item?.claim_type_related.info }}
-        </div>
+        {{ data.item?.claim_type_related?.info }}
+      </template>
+      <template #cell(responsible)="data">
+        {{ data.item?.responsible_entity_related?.info }}
+      </template>
+      <template #cell(status)="data">
+        {{ data.item?.qualification_status_related?.info }}
+      </template>
+      <template #cell(medical_improvement)="data">
+        {{ data.item?.medical_improvement ? "Si" : "No" }}
       </template>
       <template #table-busy>
         <div class="text-center my-2 mb-3">
@@ -43,12 +50,28 @@ export default {
     return {
       fields: [
         {
-          label: "Tipo de Siniestro",
+          label: "Siniestro",
           key: "claim_type_related",
         },
         {
-          label: "Última calificación",
-          key: "lastCalification",
+          label: "Fecha de Calificación",
+          key: "qualification_date",
+        },
+        {
+          label: "Fecha de Estructuración",
+          key: "structuring_date",
+        },
+        {
+          label: "Ente responsable",
+          key: "responsible",
+        },
+        {
+          label: "Mejoría méedica máxima",
+          key: "medical_improvement",
+        },
+        {
+          label: "Estado",
+          key: "status",
         },
       ],
     };

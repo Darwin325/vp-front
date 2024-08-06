@@ -18,7 +18,7 @@
             @click.prevent="
               $router.push({
                 name: 'sveDiagnosticsRegisterCreate',
-                params: { employee_id: id_selected_employee },
+                params: { employee_id: id_selected_employee, is_edit: true },
               })
             "
           >

@@ -16,8 +16,26 @@ const module = "/sve/diagnostics-register";
 
 const healthTrackerSVEDiagnosticsRegister = [
   {
-    path: module.concat("employee/:employee_id/create"),
+    path: module.concat("employee/:employee_id/create/:is_edit"),
     name: "sveDiagnosticsRegisterCreate",
+    component: create,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/sve/diagnostics/detalle-diagnostico/:employee_id/:diagnostic_id/:is_edit",
+    name: "detailDiagnostic",
+    component: create,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/sve/diagnostics/editar-diagnostico/:employee_id/:diagnostic_id/:is_edit",
+    name: "editDiagnostic",
     component: create,
     meta: {
       middleware: [auth],
@@ -45,6 +63,24 @@ const healthTrackerSVEDiagnosticsRegister = [
   {
     path: "/sve/diagnostics/nueva-calificacion/:employee_id/:diagnostic_id",
     name: "createQualification",
+    component: createQualification,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/sve/diagnostics/calificacion/detalle-calificacion/:employee_id/:diagnostic_id/:is_edit",
+    name: "detailQualification",
+    component: createQualification,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/sve/diagnostics/calificacion/editar-calificacion/:employee_id/:diagnostic_id/:is_edit",
+    name: "editQualification",
     component: createQualification,
     meta: {
       middleware: [auth],

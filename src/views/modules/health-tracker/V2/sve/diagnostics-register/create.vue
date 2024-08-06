@@ -3,13 +3,28 @@
     <layout headerTitle="Sistema de vigilancia epidemiológico">
       <template #container>
         <b-row class="pt-4 pb-5">
+          <div style="display: flex; left: 15px; margin-bottom: 10px">
+            <label class="mr-2 breadcrumb-link"
+              ><button
+                class="mt-0 p-0 pb-1 d-flex align-items-center breadcrumb-link back"
+                style="
+                  border: none;
+                  background-color: transparent;
+                  font-size: 16px;
+                "
+                @click.prevent="back"
+              >
+                Volver atrás
+              </button></label
+            >
+          </div>
           <b-col cols="12">
             <img
               alt="group"
               :src="require('@/assets/modules/health-tracker/icon/group.svg')"
             />
             <strong class="pl-2"
-              >Nuevo diagnóstico - Detalle de la enfermedad</strong
+              >{{ nameForm }} diagnóstico - Detalle de la enfermedad</strong
             >
           </b-col>
         </b-row>
@@ -20,13 +35,25 @@
             <worker-information :id="employeeId" />
           </b-col>
         </b-row>
-
         <!-- opciones -->
-        <FormCharacterization @changeForm="changeForm" />
-        <FormDetailAnalysis @changeForm="changeForm" :entities="entities" />
+        <FormCharacterization
+          @changeForm="changeForm"
+          :loading="loading"
+          :isEdit="isEdit"
+          :isBusy="isBusy"
+          :record="record"
+        />
+        <FormDetailAnalysis
+          @changeForm="changeForm"
+          :loading="loading"
+          :entities="entities"
+          :isEdit="isEdit"
+          :isBusy="isBusy"
+          :record="record"
+        />
 
         <hr class="hr-form-ipt" />
-        <b-row class="mt-5" v-if="isValidation">
+        <b-row class="mt-5" v-if="isValidation && !loading">
           <b-col cols="12">
             <b-alert show variant="danger" class="alert-danger-form-ipt">
               <div class="d-flex align-items-center">
@@ -54,7 +81,10 @@
           </b-col>
         </b-row>
 
-        <div class="mt-5 d-flex justify-content-end mb-5">
+        <div
+          class="mt-5 d-flex justify-content-end mb-5"
+          v-if="!loading && !isEdit"
+        >
           <button
             class="button_primary"
             @click.prevent="saveDiagnostic"
@@ -82,6 +112,7 @@ import ModalError from "@/views/SVE/modals/ModalError.vue";
 import {
   getInfoSelect,
   saveDiagnostic,
+  detailDiagnostic,
 } from "@/services/health-tracker/diagnostic/service";
 
 export default {
@@ -118,10 +149,16 @@ export default {
     error: {
       message: "",
     },
+    isEdit: false,
+    loading: false,
+    record: null,
   }),
   computed: {
     employeeId() {
       return parseInt(this.$route.params.employee_id || "0");
+    },
+    diagnosticId() {
+      return parseInt(this.$route.params.diagnostic_id || "0");
     },
     isValidation() {
       const me = this;
@@ -135,6 +172,16 @@ export default {
           : true;
 
       return isValidation;
+    },
+    nameForm() {
+      const me = this;
+      let text = "Nuevo";
+      if (me.diagnosticId > 0 && !me.isEdit) {
+        text = "Editar";
+      } else if (me.diagnosticId > 0 && me.isEdit) {
+        text = "Detalle";
+      }
+      return text;
     },
   },
   methods: {
@@ -201,6 +248,7 @@ export default {
     async loadEntities() {
       const me = this;
       me.entities = [];
+      me.loading = true;
       try {
         const { data } = await getInfoSelect("responsible_entity");
         data?.forEach((x) => {
@@ -211,12 +259,31 @@ export default {
         });
       } catch (error) {
         console.log(error);
+      } finally {
+        me.loading = me.diagnosticId > 0 ? true : false;
+      }
+    },
+    async loadDiagnostic() {
+      const me = this;
+      me.record = null;
+      me.loading = true;
+      try {
+        const { data } = await detailDiagnostic(me.diagnosticId);
+        console.log(data);
+        me.record = data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.loading = false;
       }
     },
   },
-  beforeMount() {
+  async mounted() {
     const me = this;
-    me.loadEntities();
+    const params = me.$route.params.is_edit || null;
+    me.isEdit = params ? false : true;
+    await me.loadEntities();
+    if (me.diagnosticId > 0) me.loadDiagnostic();
     if (me.employeeId < 1)
       return me.$router.push({ name: "errorPage", params: { code: 400 } });
   },
@@ -233,5 +300,14 @@ export default {
 .hr-form-ipt {
   border-bottom: 1px solid #c9caff !important;
   margin: 16px 0 !important;
+}
+.breadcrumb-link {
+  color: #5d5fef;
+  font-family: "Ubuntu";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  margin-top: 0.125em;
 }
 </style>
