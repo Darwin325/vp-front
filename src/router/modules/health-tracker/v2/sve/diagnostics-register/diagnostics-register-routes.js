@@ -12,7 +12,7 @@ import listQualification from "@/views/modules/health-tracker/V2/sve/diagnostics
 import createQualification from "@/views/modules/health-tracker/V2/sve/diagnostics-register/createQualification.vue";
 
 
-const module = "/sve/diagnostics-register";
+const module = "/sve/diagnostics-register/";
 
 const healthTrackerSVEDiagnosticsRegister = [
   {
@@ -43,15 +43,6 @@ const healthTrackerSVEDiagnosticsRegister = [
     },
   },
   {
-    path: "/sve/diagnostics/agregar-nuevo-pcl/:employee_id",
-    name: "addNewPCL",
-    component: createPCL,
-    meta: {
-      middleware: [auth],
-      roles: ["oh-specialist", "oh-analyst"],
-    },
-  },
-  {
     path: "/sve/diagnostics/calificaciones/:employee_id/:diagnostic_id",
     name: "listQualification",
     component: listQualification,
@@ -61,7 +52,7 @@ const healthTrackerSVEDiagnosticsRegister = [
     },
   },
   {
-    path: "/sve/diagnostics/nueva-calificacion/:employee_id/:diagnostic_id",
+    path: "/sve/diagnostics/nueva-calificacion/:employee_id/:diagnostic_id/:is_edit",
     name: "createQualification",
     component: createQualification,
     meta: {
@@ -70,7 +61,7 @@ const healthTrackerSVEDiagnosticsRegister = [
     },
   },
   {
-    path: "/sve/diagnostics/calificacion/detalle-calificacion/:employee_id/:qualitication_id/:is_edit",
+    path: "/sve/diagnostics/calificacion/detalle-calificacion/:employee_id/:diagnostic_id/:qualitication_id/:is_edit",
     name: "detailQualification",
     component: createQualification,
     meta: {
@@ -79,9 +70,36 @@ const healthTrackerSVEDiagnosticsRegister = [
     },
   },
   {
-    path: "/sve/diagnostics/calificacion/editar-calificacion/:employee_id/:qualitication_id/:is_edit",
+    path: "/sve/diagnostics/calificacion/editar-calificacion/:employee_id/:diagnostic_id/:qualitication_id/:is_edit",
     name: "editQualification",
     component: createQualification,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/sve/diagnostics/pcl/nuevo-pcl/:employee_id/:is_edit",
+    name: "addPCL",
+    component: createPCL,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/sve/diagnostics/pcl/editar-pcl/:employee_id/:pcl_id/:is_edit",
+    name: "editPCL",
+    component: createPCL,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  {
+    path: "/sve/diagnostics/pcl/detalle-pcl/:employee_id/:pcl_id/:is_edit",
+    name: "detailPCL",
+    component: createPCL,
     meta: {
       middleware: [auth],
       roles: ["oh-specialist", "oh-analyst"],

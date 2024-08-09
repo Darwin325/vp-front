@@ -19,7 +19,7 @@
                   :options="optionsGroup"
                   :value="formData.group_diagnostic"
                   :required="true"
-                  :disabled="isEdit || isBusy"
+                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
                   @onSelect="onSelect"
                 />
               </b-col>
@@ -31,7 +31,7 @@
                   :required="true"
                   :options="optionsDiagnostic"
                   :value="formData.diagnostic"
-                  :disabled="isEdit || isBusy"
+                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
                 />
               </b-col>
               <b-col cols="12" class="mb-4">
@@ -42,7 +42,7 @@
                   :options="optionsTypeSVE"
                   :value="formData.risk"
                   :required="true"
-                  :disabled="isEdit || isBusy"
+                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
                 />
               </b-col>
               <b-col cols="12" class="mb-4">
@@ -53,7 +53,7 @@
                   :options="optionsLateralidad"
                   :value="formData.laterality"
                   :required="true"
-                  :disabled="isEdit || isBusy"
+                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
                 />
               </b-col>
             </b-row>
@@ -155,6 +155,7 @@ export default {
     },
     onSelect(value) {
       const me = this;
+      me.formData.diagnostic = null;
       me.optionsDiagnostic = [];
       me.loadDiagnosticsById(value?.id);
     },
@@ -193,13 +194,13 @@ export default {
         (x) => x.id === me.record.laterality
       );
       me.formData.risk = me.sveList.find((x) => x.id === me.record.risk_id);
-      // await me.loadDiagnosticsById(me.record.diagnostic_id);
-      // me.formData.diagnostic = me.optionsDiagnostic.find(
-      //   (x) => x.id === me.record.diagnostic_id
-      // );
-      // me.formData.group_diagnostic = me.optionsGroup.find(
-      //   (x) => x.id === me.record.group_diagnostic_id
-      // );
+      await me.loadDiagnosticsById(me.record?.diagnostic?.type_list_id);
+      me.formData.group_diagnostic = me.optionsGroup.find(
+        (x) => x.id === me.record?.diagnostic?.type_list_id
+      );
+      me.formData.diagnostic = me.optionsDiagnostic.find(
+        (x) => x.id === me.record?.diagnostic_id
+      );
     },
   },
   mounted() {

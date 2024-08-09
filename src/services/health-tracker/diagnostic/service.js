@@ -36,6 +36,10 @@ async function detailDiagnostic (id) {
   return await AxiosPermisos.get(`${path.detailDiagnostic}/${id}/show`, true, 'v2')
 }
 
+async function deleteDiagnostic (id) {
+  return await AxiosPermisos.delete(`${path.detailDiagnostic}/${id}`, true, 'v2')
+}
+
 async function saveQualification (data) {
   return await AxiosPermisos.postSendFile(`${path.saveQualification}`, true, data, 'v2')
 }
@@ -48,6 +52,29 @@ async function detailQualification (id) {
   return await AxiosPermisos.get(`${path.detailQualification}/${id}`, true, 'v2')
 }
 
+async function deleteQualification (id) {
+  return await AxiosPermisos.delete(`${path.detailQualification}/${id}`, true, 'v2')
+}
+
+async function getPCLs(id) {
+  return await AxiosPermisos.get(`${path.getPCLs}/${id}`, true, 'v2')
+}
+
+async function savePCL (data) {
+  return await AxiosPermisos.postSendFile(`${path.savePCL}`, true, data, 'v2')
+}
+
+async function editPCL (data, id) {
+  return await AxiosPermisos.postSendFile(`${path.editPCL}/${id}`, true, data, 'v2')
+}
+
+async function detailPCL (id) {
+  return await AxiosPermisos.get(`${path.detailPCL}/${id}/detail`, true, 'v2')
+}
+
+async function deletePCL (id) {
+  return await AxiosPermisos.delete(`${path.detailPCL}/${id}`, true, 'v2')
+}
 
 export {
   getDiagnostics,
@@ -60,5 +87,12 @@ export {
   editDiagnostic,
   editQualification,
   detailDiagnostic,
+  deleteDiagnostic,
   detailQualification,
+  deleteQualification,
+  getPCLs,
+  savePCL,
+  editPCL,
+  detailPCL,
+  deletePCL,
 }

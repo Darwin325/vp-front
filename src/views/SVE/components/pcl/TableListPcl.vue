@@ -1,9 +1,9 @@
 <template>
   <div>
     <b-table
-      :items="columns"
+      :items="pcls"
       :fields="fields"
-      :busy="loading"
+      :busy="isLoaging"
       class="col-12 mt-2 table-views"
       show-empty
     >
@@ -12,15 +12,72 @@
           <h2>No hay PCLs registrados</h2>
         </div>
       </template>
-      <template #cell(fileSolicitude)>
-        <div class="text-file">
-          Ver archivo adjunto 
-        </div>
+      <template #cell(percentage)="data">
+        {{ `${data?.item?.percentage}%` }}
       </template>
-      <template #cell(filePcl)>
-        <div class="text-file">
-          Ver archivo adjunto 
+      <template #cell(compensation)="data">
+        {{ textCompensation(data?.item?.compensation) }}
+      </template>
+      <template #cell(filePcl)="data">
+        <div class="" v-if="data?.item?.file">
+          <a :href="data?.item?.file?.path" target="_blank" class="text-file"
+            >Ver archivo adjunto
+          </a>
         </div>
+        <div v-else>N/A</div>
+      </template>
+      <template #cell(options)="row">
+        <button
+          class="button-table-employee"
+          :id="`tooltip-button-ver-${row.item?.id}`"
+          @click.prevent="findItem(row.item?.id)"
+        >
+          <img
+            class="centerImg1 resaltar"
+            :src="require('@/assets/images/icons/eye-line.svg')"
+          />
+        </button>
+
+        <button
+          class="button-table-employee"
+          @click.prevent="editItem(row.item?.id)"
+          :id="`tooltip-button-edit-${row.item?.id}`"
+        >
+          <span class="icon-pencil centerImg1 resaltar"> </span>
+        </button>
+
+        <button
+          class="button-table-employee"
+          :id="`tooltip-button-delete-${row.item.id}`"
+          @click.prevent="deleteItem(row.item.id)"
+        >
+          <img
+            class="centerImg1 resaltar icondelete"
+            :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
+          />
+        </button>
+
+        <b-tooltip
+          :target="`tooltip-button-ver-${row.item.id}`"
+          placement="top"
+          custom-class="custom-tooltip-ht"
+        >
+          Ver PCL
+        </b-tooltip>
+        <b-tooltip
+          :target="`tooltip-button-edit-${row.item.id}`"
+          placement="top"
+          custom-class="custom-tooltip-ht"
+        >
+          Editar PCL
+        </b-tooltip>
+        <b-tooltip
+          :target="`tooltip-button-delete-${row.item.id}`"
+          placement="top"
+          custom-class="custom-tooltip-ht"
+        >
+          Eliminar PCL
+        </b-tooltip>
       </template>
       <template #table-busy>
         <div class="text-center my-2 mb-3">
@@ -40,38 +97,91 @@ export default {
     Pagination,
     OverlayButton,
   },
-  props: {},
+  props: {
+    pcls: {
+      type: Array,
+      default: () => [],
+    },
+    isLoaging: {
+      type: Boolean,
+      default: false,
+    },
+    employeeId: {
+      type: Number,
+      default: 0,
+    }
+  },
   data() {
     return {
       fields: [
         {
-          label: "Ente responsable",
-          key: "responsable",
-        },
-        {
-          label: "Archivo de solicitud",
-          key: "fileSolicitude",
+          label: "Diagnóstico",
+          key: "diagnostic",
         },
         {
           label: "Archivo PCL",
           key: "filePcl",
         },
         {
-          label: "Última calificación",
-          key: "lastCalification",
+          label: "Fecha del documento PCL",
+          key: "pcl_document_date",
+        },
+        {
+          label: "Porcentaje PCL",
+          key: "percentage",
+        },
+        {
+          label: "Compensación",
+          key: "compensation",
+        },
+        {
+          label: "Fecha compensación",
+          key: "compensation_date",
+        },
+        {
+          label: "",
+          key: "options",
+        }
+      ],
+      optionsCompensation: [
+        {
+          id: "with_compensation",
+          name: "Con compensación",
+        },
+        {
+          id: "without_compensation",
+          name: "Sin compensación",
+        },
+        {
+          id: "no_applicable_compensation",
+          name: "No aplica",
         },
       ],
-      columns: [{
-        responsable: "Junta de acción regional",
-        fileSolicitude: "",
-        filePcl: "",
-        lastCalification: "15/01/2024",
-      }],
-      loading: false,
     };
   },
-  computed: {},
-  methods: {},
+  methods: {
+    textCompensation(compensation) {
+      return this.optionsCompensation.find((x) => x.id == compensation)?.name;
+    },
+    findItem(id) {
+      const me = this;
+      me.$router.push({
+        name: "detailPCL",
+        params: { employee_id: me.employeeId, pcl_id: id, is_edit: false },
+      });
+    },
+    editItem(id) {
+      const me = this;
+      me.$router.push({
+        name: "editPCL",
+        params: { employee_id: me.employeeId, pcl_id: id, is_edit: true },
+      });
+    },
+    deleteItem(id) {
+      const me = this;
+      me.$emit("deleteItem", id);
+    },
+  },
 };
 </script>
 
@@ -82,7 +192,7 @@ export default {
   font-size: 14px !important;
 }
 .text-file {
-  color: #1719DA80;
+  color: #1719da80;
   font-size: 16px;
   cursor: pointer;
 }

@@ -14,7 +14,7 @@
               <OverlayButton clase="overlay-md"> </OverlayButton>
             </template>
             <b-row>
-              <b-col cols="6" class="">
+              <b-col cols="6" class="mb-4">
                 <Select
                   label="Tipo de siniestro"
                   name="claim_type"
@@ -29,6 +29,10 @@
                 <UploadFile
                   title="Adjunta el archivo de mejoria médica máxima"
                   @uploadFile="uploadFile"
+                  :isBusy="isBusy"
+                  :isEdit="isEdit"
+                  :document="file1"
+                  :id="'file-diag-1'"
                 />
               </b-col>
             </b-row>
@@ -174,6 +178,7 @@ export default {
         qualification_observations: null,
         medical_improvement_file: null,
       },
+      file1: null,
     };
   },
   watch: {
@@ -236,8 +241,13 @@ export default {
         id: me.record?.responsible_entity_related?.id,
         name: me.record?.responsible_entity_related?.info,
       }
+      me.formData.qualification_status = {
+        id: me.record?.qualification_status_related?.id,
+        name: me.record?.qualification_status_related?.info,
+      }
       const medical = me.record?.medical_improvement ? "1" : "2";
       me.formData.medical_improvement = me.optionsMedicine.find(x => x.id == medical);
+      me.file1 = me.record?.file?.medical_improvement_file ? me.record?.file?.medical_improvement_file : null;
     }
   },
   mounted() {

@@ -49,11 +49,12 @@
           :isEdit="isEdit"
           :isBusy="isBusy"
           :record="record"
+          :isDetailInvestigation="isDetailInvestigation"
           v-if="isDetailInvestigation"
         />
 
         <hr class="hr-form-ipt" />
-        <b-row class="mt-5" v-if="isValidation && !loading">
+        <b-row class="mt-5" v-if="isValidation && !loading && !isEdit">
           <b-col cols="12">
             <b-alert show variant="danger" class="alert-danger-form-ipt">
               <div class="d-flex align-items-center">
@@ -112,6 +113,7 @@ import {
   getInfoSelect,
   saveQualification,
   detailQualification,
+  editQualification,
 } from "@/services/health-tracker/diagnostic/service";
 export default {
   name: "createQualification",
@@ -144,9 +146,9 @@ export default {
         qualification_status: null,
         qualification_observations: null,
         medical_improvement_file: null,
-        is_it_investigated: null,
+        disease_investigated: null,
         eps_notification: null,
-        observation: null,
+        research_observations: null,
         investigation_file: null,
         furel_file: null,
         ministry_notification_file: null,
@@ -170,17 +172,6 @@ export default {
     isValidation() {
       const me = this;
       let isValidation = true;
-      if (me.formData.is_it_investigated === "1") {
-        isValidation =
-          me.formData.investigation_file == null ||
-          me.formData.furel_file == null ||
-          me.formData.ministry_notification_file == null
-            ? true
-            : false;
-      }
-      if (me.formData.eps_notification === "1") {
-        isValidation = me.formData.eps_notification_file == null ? true : false;
-      }
 
       isValidation =
         me.formData.claim_type?.id &&
@@ -194,14 +185,35 @@ export default {
           ? false
           : true;
 
+      if (
+        me.record == null &&
+        me.formData.disease_investigated &&
+        me.formData.disease_investigated?.id === "1"
+      ) {
+        isValidation =
+          me.formData.investigation_file == null ||
+          me.formData.furel_file == null ||
+          me.formData.ministry_notification_file == null
+            ? true
+            : false;
+      }
+
+      if (
+        me.record == null &&
+        me.formData.eps_notification &&
+        me.formData.eps_notification?.id === "1"
+      ) {
+        isValidation = me.formData.eps_notification_file == null ? true : false;
+      }
+
       return isValidation;
     },
     nameForm() {
       const me = this;
-      let text = "Nuevo";
-      if (me.diagnosticId > 0 && !me.isEdit) {
+      let text = "Nueva";
+      if (me.qualificationId > 0 && !me.isEdit) {
         text = "Editar";
-      } else if (me.diagnosticId > 0 && me.isEdit) {
+      } else if (me.qualificationId > 0 && me.isEdit) {
         text = "Detalle";
       }
       return text;
@@ -213,7 +225,7 @@ export default {
       me.isBusy = true;
       const formData = me.parseData();
       try {
-        await saveQualification(formData);
+        me.record ? await editQualification(formData, me.qualificationId) : await saveQualification(formData) ;
         me.$bvModal.show("modal-success");
         setTimeout(() => {
           me.back();
@@ -234,6 +246,15 @@ export default {
       };
       me.isDetailInvestigation =
         me.formData.claim_type?.id === 1 || me.formData.claim_type?.id === 3;
+      
+      if (!me.isDetailInvestigation) {
+        me.formData.eps_notification = null;
+        me.formData.research_observations = null;
+        me.formData.investigation_file = null;
+        me.formData.furel_file = null;
+        me.formData.ministry_notification_file = null;
+        me.formData.eps_notification_file = null;
+      }
     },
     async loadEntities() {
       const me = this;
@@ -283,36 +304,42 @@ export default {
           "qualification_observations",
           me.formData.qualification_observations
         );
-      me.formData.medical_improvement_file !== null &&
+      me.formData.disease_investigated !== null &&
         formData.append(
-          "medical_improvement_file",
-          me.formData.medical_improvement_file
-        );
-      me.formData.is_it_investigated !== null &&
-        formData.append(
-          "is_it_investigated",
-          me.formData.is_it_investigated?.id == "1" ? "1" : "0"
+          "disease_investigated",
+          me.formData.disease_investigated?.id == "1" ? "1" : "0"
         );
       me.formData.eps_notification !== null &&
         formData.append(
           "eps_notification",
           me.formData.eps_notification?.id == "1" ? "1" : "0"
         );
-      me.formData.observation !== null &&
-        formData.append("observation", me.formData.observation);
+      me.formData.research_observations !== null &&
+        formData.append(
+          "research_observations",
+          me.formData.research_observations
+        );
       me.formData.investigation_file !== null &&
-        formData.append("investigation_file", me.formData.investigation_file);
+        formData.append(
+          "files[investigation_file]",
+          me.formData.investigation_file
+        );
       me.formData.furel_file !== null &&
-        formData.append("furel_file", me.formData.furel_file);
+        formData.append("files[furel_file]", me.formData.furel_file);
       me.formData.ministry_notification_file !== null &&
         formData.append(
-          "ministry_notification_file",
+          "files[ministry_notification_file]",
           me.formData.ministry_notification_file
         );
       me.formData.eps_notification_file !== null &&
         formData.append(
-          "eps_notification_file",
+          "files[eps_notification_file]",
           me.formData.eps_notification_file
+        );
+      me.formData.medical_improvement_file !== null &&
+        formData.append(
+          "files[medical_improvement_file]",
+          me.formData.medical_improvement_file
         );
 
       return formData;
@@ -333,7 +360,6 @@ export default {
       me.loading = true;
       try {
         const { result } = await detailQualification(me.qualificationId);
-        console.log(result);
         me.record = result;
       } catch (error) {
         console.log(error);
@@ -345,11 +371,11 @@ export default {
   async mounted() {
     const me = this;
     const params = me.$route.params.is_edit || null;
-    me.isEdit = params ? false : true;
+    me.isEdit = params && params !== 'false' ? false : true;
     await me.loadEntities();
     if (me.qualificationId > 0) me.loadQualification();
-    if (me.employeeId < 1)
-      return me.$router.push({ name: "errorPage", params: { code: 400 } });
+    // if (me.employeeId < 1)
+    //   return me.$router.push({ name: "errorPage", params: { code: 400 } });
   },
 };
 </script>

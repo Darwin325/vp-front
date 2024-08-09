@@ -137,15 +137,18 @@ export default {
     employeeId() {
       return parseInt(this.$route.params.employee_id || "0");
     },
+    diagnosticId() {
+      return parseInt(this.$route.params.diagnostic_id || "0");
+    },
   },
   methods: {
     findItem(id) {
       const me = this;
-
       me.$router.push({
         name: "detailQualification",
         params: {
           employee_id: me.employeeId,
+          diagnostic_id: me.diagnosticId,
           qualitication_id: id,
           is_edit: false,
         },
@@ -158,13 +161,15 @@ export default {
         name: "editQualification",
         params: {
           employee_id: me.employeeId,
+          diagnostic_id: me.diagnosticId,
           qualitication_id: id,
           is_edit: true,
         },
       });
     },
-    deleteItem() {
-      console.log("delete");
+    deleteItem(id) {
+      const me = this;
+      me.$emit("deleteItem", id);
     },
   },
 };

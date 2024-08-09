@@ -7,69 +7,84 @@
           class="card-diagnostic"
         >
           <template #header>
-            <strong class="mb-0">Detalle de la pérdida de capacidad laboral</strong>
+            <strong class="mb-0"
+              >Detalle de la pérdida de capacidad laboral</strong
+            >
           </template>
-          <b-row>
-            <b-col cols="6" class="">
-              <Select
-                label="Diagnósticos"
-                name="type_loss"
-                :options="[]"
-                :value="formData.type_loss"
-                v-model="formData.type_loss"
-              />
-            </b-col>
-            <b-col cols="6" class="">
-              <UploadFile
-                title="Adjunta aquí el archivo soporte de perdida de capacidad laboral (PCL)"
-                @uploadFile="uploadFile"
-              />
-            </b-col>
-          </b-row>
-          <b-row>
-            <b-col cols="6" class="mb-4">
-              <Input
-                    label="Porcentaje PCL"
-                    name="percentagePCL"
-                    :type="'number'"
-                    :value="formData.percentagePCL"
-                    @input="
-                      (event) =>
-                        (formData.percentagePCL = event.target.value)
-                    "
-                  />
-            </b-col>
-            <b-col cols="6" />
-            <b-col cols="6" class="mb-4">
-              <Date
-                name="dateQualification"
-                label="Fecha del documento de la PCL"
-                v-model="formData.dateQualification"
-                :value="formData.dateQualification"
-              />
-            </b-col>
-            <b-col cols="6" />
-            <b-col cols="6" class="mb-4">
-              <Select
-                label="Compensación"
-                name="responsible"
-                :options="[]"
-                :value="formData.responsible"
-                v-model="formData.responsible"
-              />
-            </b-col>
-            <b-col cols="6" />
-            <b-col cols="6" class="mb-4">
-              <Select
-                label="Ente responsable de la compensación"
-                name="medicine"
-                :options="optionsResponsible"
-                :value="formData.medicine"
-                v-model="formData.medicine"
-              />
-            </b-col>
-            <b-col cols="6" />
-          </b-row>
+          <b-overlay :show="loading" rounded="sm">
+            <template #overlay>
+              <OverlayButton clase="overlay-md"> </OverlayButton>
+            </template>
+            <b-row>
+              <b-col cols="6" class="mb-4">
+                <Select
+                  label="Diagnósticos"
+                  name="diagnostic_ids"
+                  :options="diagnostics"
+                  :value="formData.diagnostic_ids"
+                  v-model="formData.diagnostic_ids"
+                  :multiple="true"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" class="">
+                <UploadFile
+                  title="Adjunta aquí el archivo soporte de perdida de capacidad laboral (PCL)"
+                  @uploadFile="uploadFile"
+                  :isBusy="isBusy"
+                  :isEdit="isEdit"
+                  :document="file1"
+                  :id="'file-pcl-1'"
+                />
+              </b-col>
+            </b-row>
+            <b-row>
+              <b-col cols="6" class="mb-4">
+                <Input
+                  label="Porcentaje PCL"
+                  name="percentage"
+                  :type="'number'"
+                  :value="formData.percentage"
+                  :disabled="isEdit || isBusy"
+                  @input="
+                    (event) => (formData.percentage = event.target.value)
+                  "
+                />
+              </b-col>
+              <b-col cols="6" />
+              <b-col cols="6" class="mb-4">
+                <Date
+                  name="pcl_document_date"
+                  label="Fecha del documento de la PCL"
+                  v-model="formData.pcl_document_date"
+                  :value="formData.pcl_document_date"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" />
+              <b-col cols="6" class="mb-4">
+                <Select
+                  label="Compensación"
+                  name="compensation"
+                  :options="optionsCompensation"
+                  :value="formData.compensation"
+                  v-model="formData.compensation"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" />
+              <b-col cols="6" class="mb-4">
+                <Date
+                  name="compensation_date"
+                  label="Fecha compensación"
+                  v-model="formData.compensation_date"
+                  :value="formData.compensation_date"
+                  :disabled="isEdit || isBusy"
+                />
+              </b-col>
+              <b-col cols="6" />
+            </b-row>
+          </b-overlay>
         </b-card>
       </b-col>
     </b-row>
@@ -80,50 +95,64 @@
 const { Select, Date, Textarea, Input } = useInputs();
 import useInputs from "@/components/general/Inputs";
 import UploadFile from "./UploadFile";
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+
 export default {
   components: {
     Select,
     Date,
     Textarea,
     UploadFile,
-    Input
+    Input,
+    OverlayButton,
+  },
+  props: {
+    diagnostics: {
+      type: Array,
+      default: () => [],
+    },
+    isEdit: {
+      type: Boolean,
+      default: false,
+    },
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+    loading: {
+      type: Boolean,
+      default: false,
+    },
+    record: {
+      type: Object,
+      default: null,
+    },
   },
   data() {
     return {
-      optionsResponsible: [
+      optionsCompensation: [
         {
-          id: "1",
-          name: "EPS",
+          id: "with_compensation",
+          name: "Con compensación",
         },
         {
-          id: "2",
-          name: "ARL",
+          id: "without_compensation",
+          name: "Sin compensación",
         },
         {
-          id: "3",
-          name: "Junta regional de calificación de invalidez",
-        },
-        {
-          id: "4",
-          name: "Junta nacional de calificación de invalidez",
-        },
-        {
-          id: "5",
-          name: "Fondo de pensiones",
+          id: "no_applicable_compensation",
+          name: "No aplica",
         },
       ],
       formData: {
-        type_loss: null,
-        origin: null,
-        dateQualification: "",
-        dateStructure: "",
-        responsible: null,
-        medicine: null,
-        status: null,
-        observationQualification: null,
+        diagnostic_ids: null,
+        pcl_document_date: "",
+        compensation: null,
+        compensation_date: "",
         file: null,
-        percentagePCL: "",
+        percentage: "",
       },
+      file1: null,
     };
   },
   watch: {
@@ -133,12 +162,24 @@ export default {
       },
       deep: true,
     },
+    record() {
+      const me = this;
+      if (me.record) me.fillData();
+    }
   },
   methods: {
     uploadFile(file) {
       const me = this;
       me.formData.file = file;
     },
+    fillData() {
+      const me = this;
+      me.formData.compensation_date = me.record?.compensation_date;
+      me.formData.compensation = me.optionsCompensation.find(x => x.id == me.record?.compensation);
+      me.formData.percentage = me.record?.percentage;
+      me.formData.pcl_document_date = me.record?.pcl_document_date;
+      me.file1 = me.record?.file ? me.record?.file : null;
+    }
   },
 };
 </script>

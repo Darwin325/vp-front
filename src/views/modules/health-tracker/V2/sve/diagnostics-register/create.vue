@@ -113,6 +113,7 @@ import {
   getInfoSelect,
   saveDiagnostic,
   detailDiagnostic,
+  editDiagnostic,
 } from "@/services/health-tracker/diagnostic/service";
 
 export default {
@@ -197,7 +198,7 @@ export default {
       me.isBusy = true;
       const formData = me.parseData();
       try {
-        await saveDiagnostic(formData);
+        me.record ? await editDiagnostic(formData, me.diagnosticId) : await saveDiagnostic(formData);
         me.$bvModal.show("modal-success");
         setTimeout(() => {
           me.back();
@@ -233,15 +234,22 @@ export default {
         formData.append("request_date", me.formData.request_date);
       me.formData.delivery_date !== "" &&
         formData.append("delivery_date", me.formData.delivery_date);
+
       me.formData.work_analysis_file !== null &&
-        formData.append("work_analysis_file", me.formData.work_analysis_file);
+        formData.append(
+          "files[work_analysis_file]",
+          me.formData.work_analysis_file
+        );
       me.formData.apt_documentation_file !== null &&
         formData.append(
-          "apt_documentation_file",
+          "files[apt_documentation_file]",
           me.formData.apt_documentation_file
         );
       me.formData.apt_request_file !== null &&
-        formData.append("apt_request_file", me.formData.apt_request_file);
+        formData.append(
+          "files[apt_request_file]",
+          me.formData.apt_request_file
+        );
 
       return formData;
     },
@@ -281,11 +289,11 @@ export default {
   async mounted() {
     const me = this;
     const params = me.$route.params.is_edit || null;
-    me.isEdit = params ? false : true;
+    me.isEdit = params && params !== "false" ? false : true;
     await me.loadEntities();
     if (me.diagnosticId > 0) me.loadDiagnostic();
-    if (me.employeeId < 1)
-      return me.$router.push({ name: "errorPage", params: { code: 400 } });
+    // if (me.employeeId < 1)
+    //   return me.$router.push({ name: "errorPage", params: { code: 400 } });
   },
 };
 </script>

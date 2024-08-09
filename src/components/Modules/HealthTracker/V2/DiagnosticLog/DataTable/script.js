@@ -107,8 +107,9 @@ export default defineComponent({
         params: { employee_id: me.id, diagnostic_id: id, is_edit: true },
       });
     },
-    deleteItem() {
-      console.log("delete");
+    deleteItem(id) {
+      const me = this;
+      me.$emit("deleteItem", id);
     },
     qualification(item) {
       const me = this;

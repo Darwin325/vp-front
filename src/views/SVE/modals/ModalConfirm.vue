@@ -40,7 +40,7 @@
           @click.prevent="() => $emit('deleteItem')"
           :disabled="loading"
         >
-          <span class="cta">Borrar GES</span>
+          <span class="cta">Borrar</span>
           <b-spinner v-if="loading" />
         </button>
         <button

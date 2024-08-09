@@ -1,44 +1,57 @@
 <template>
   <div>
-    <div v-if="file" class="card-file-upload">
-      <div class="card-file-upload-text">
-        <span>{{ fileName }}</span>
-        <p>Archivo cargado</p>
-      </div>
-      <button>
-        <img
-          class=""
-          :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
-          @click.prevent="removeFile"
-        />
-      </button>
-    </div>
-    <div v-else>
-      <form
-        id="file-upload-form"
-        class="uploader"
-        @dragover.prevent
-        @drop="handleDrop"
+    <div v-if="document !== null">
+      <a :href="document?.path" target="_blank" class="download-template"
+        >Descargar documento {{ titleDocumento }} -
+        {{ document?.original_name }}</a
       >
-        <input
-          id="file-diag"
-          type="file"
-          @change="filesSelected"
-          accept=".xlsx"
-        />
-        <label for="file-diag" id="file-drag" class="pointer upload-file-diag">
-          <div>
-            <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
-          </div>
-          <p v-if="fileName === ''">
-            {{ title }}
-          </p>
-          <p v-else>{{ fileName }}</p>
-          <button id="file-diag-btn" @click.prevent="openFileExplorer">
-            Cargar archivo
-          </button>
-        </label>
-      </form>
+    </div>
+    <div v-if="!isEdit">
+      <div v-if="file" class="card-file-upload-diagnostic">
+        <div class="card-file-upload-diagnostic-text">
+          <span>{{ fileName }}</span>
+          <p>Archivo cargado</p>
+        </div>
+        <button>
+          <img
+            class=""
+            :src="require('@/assets/images/icons/delete-bin-2-line.svg')"
+            @click.prevent="removeFile"
+            :disabled="isBusy"
+          />
+        </button>
+      </div>
+      <div v-else>
+        <form
+          id="file-upload-form"
+          class="uploader"
+          @dragover.prevent
+          @drop="handleDrop"
+        >
+          <input
+            :id="id"
+            type="file"
+            @change="filesSelected"
+            accept=".xlsx, .pdf"
+          />
+          <label
+            for="file-diag"
+            id="file-drag"
+            class="pointer upload-file-diag"
+          >
+            <div>
+              <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
+            </div>
+            <p v-if="fileName === ''">
+              {{ title }}
+            </p>
+            <p v-else>{{ fileName }}</p>
+            <button id="file-diag-btn" @click.prevent="openFileExplorer">
+              Cargar archivo
+            </button>
+          </label>
+        </form>
+      </div>
     </div>
   </div>
 </template>
@@ -49,7 +62,27 @@ export default {
     title: {
       type: String,
       default: "",
-    }
+    },
+    titleDocumento: {
+      type: String,
+      default: "",
+    },
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+    isEdit: {
+      type: Boolean,
+      default: false,
+    },
+    document: {
+      type: Object,
+      default: null,
+    },
+    id: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -62,7 +95,7 @@ export default {
     filesSelected(event) {
       event.preventDefault();
       const me = this;
-      const file = document.querySelector("#file-diag");
+      const file = document.querySelector(`#${me.id}`);
       me.file = file.files[0];
       me.fileName = file.files[0].name;
       me.validateFile();
@@ -75,17 +108,18 @@ export default {
       me.validateFile();
     },
     openFileExplorer() {
-      document.querySelector("#file-diag").click();
+      document.querySelector(`#${this.id}`).click();
     },
     validateFile() {
       const me = this;
       if (
         me.file.type !==
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" &&
+        me.file.type !== "application/pdf"
       ) {
         me.fileName = "";
         me.file = null;
-        this.$bvToast.toast("El archivo debe ser .xlsx", {
+        this.$bvToast.toast("El archivo debe ser .xlsx o .pdf", {
           title: "Error al subir el archivo",
           autoHideDelay: 3000,
           appendToast: true,
@@ -141,7 +175,7 @@ export default {
   width: 230px;
   justify-content: center;
 }
-.card-file-upload {
+.card-file-upload-diagnostic {
   display: flex;
   justify-content: space-between;
   height: 60px;
@@ -150,18 +184,18 @@ export default {
   border: 1px solid #eceff1;
   background-color: white;
 }
-.card-file-upload .card-file-upload-text {
+.card-file-upload-diagnostic .card-file-upload-diagnostic-text {
   display: flex;
   flex-direction: column;
   justify-content: start;
   font-size: 12px;
   color: #263238;
 }
-.card-file-upload .card-file-upload-text p {
+.card-file-upload-diagnostic .card-file-upload-diagnostic-text p {
   font-size: 12px;
   color: #1719dacf;
 }
-.card-file-upload button {
+.card-file-upload-diagnostic button {
   border: none;
   background-color: transparent;
   padding: 0;

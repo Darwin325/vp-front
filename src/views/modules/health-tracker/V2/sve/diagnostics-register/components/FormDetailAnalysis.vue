@@ -22,10 +22,14 @@
                   :disabled="isEdit || isBusy"
                 />
               </b-col>
-              <b-col cols="6" class="">
+              <b-col cols="6" class="mb-4">
                 <UploadFile
                   title="Adjunta aquí el archivo análisis del puesto de trabajo"
                   @uploadFile="uploadFile1"
+                  :isBusy="isBusy"
+                  :isEdit="isEdit"
+                  :document="file1"
+                  :id="'file-diag-1'"
                 />
               </b-col>
               <b-col cols="6" class="mb-4">
@@ -37,10 +41,14 @@
                   :disabled="isEdit || isBusy"
                 />
               </b-col>
-              <b-col cols="6" class="">
+              <b-col cols="6" class="mb-4">
                 <UploadFile
                   title="Adjunta aquí el archivo de solicitud de APT"
                   @uploadFile="uploadFile2"
+                  :isBusy="isBusy"
+                  :isEdit="isEdit"
+                  :document="file2"
+                  :id="'file-diag-2'"
                 />
               </b-col>
               <b-col cols="6" class="mb-4">
@@ -52,10 +60,14 @@
                   :disabled="isEdit || isBusy"
                 />
               </b-col>
-              <b-col cols="6" class="">
+              <b-col cols="6" class="mb-4">
                 <UploadFile
                   title="Adjunta aquí el archivo de documentación de APT"
                   @uploadFile="uploadFile3"
+                  :isBusy="isBusy"
+                  :isEdit="isEdit"
+                  :document="file3"
+                  :id="'file-diag-3'"
                 />
               </b-col>
               <b-col cols="6" class="mb-4">
@@ -122,6 +134,9 @@ export default {
         apt_documentation_file: null,
         apt_request_file: null,
       },
+      file1: null,
+      file2: null,
+      file3: null,
     };
   },
   watch: {
@@ -163,7 +178,10 @@ export default {
           name: me.record?.applicant_related?.info,
         }
       }
-      console.log(me.formData)
+
+      me.file1 = me.record?.files?.work_analysis_file ? me.record?.files?.work_analysis_file : null;
+      me.file2 = me.record?.files?.apt_request_file ? me.record?.files?.apt_request_file : null;
+      me.file3 = me.record?.files?.apt_documentation_file ? me.record?.files?.apt_documentation_file : null;
     }
   },
 };

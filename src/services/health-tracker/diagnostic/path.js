@@ -14,5 +14,9 @@ import {
   saveQualification: basePath.concat('/qualification-detail'),
   detailQualification: basePath.concat('/qualification-detail'),
   editQualification: basePath.concat('/qualification-detail'),
+  getPCLs: basePath.concat('/pcl'),
+  savePCL: basePath.concat('/pcl'),
+  editPCL: basePath.concat('/pcl'),
+  detailPCL: basePath.concat('/pcl'),
  }
  export { path }
