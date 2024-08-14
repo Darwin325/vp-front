@@ -56,7 +56,7 @@
               normas atinentes, una vez evaluada su solicitud en cumplimiento de
               los principios de necesidad, proporcionalidad y razonabilidad para
               el ejercicio de la actividad sindical
-              <strong v-if="getIsAvailableTickets"
+              <strong v-if="isAvailableTickets"
                 >nos complace aprobar los siguientes días de permiso con sus
                 correspondientes tiquetes:</strong
               >

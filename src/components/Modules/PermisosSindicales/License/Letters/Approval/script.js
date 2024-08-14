@@ -399,6 +399,10 @@ export default defineComponent({
       const me = this;
       const comments = me.arrayColumn(me.objectEdit, "comments");
       return comments.length > 0 ? comments[0].toLowerCase() : ''
+    },
+    isAvailableTickets() {
+      const me = this;
+      return me.tickets > 0 ? true : false;
     }
   },
   methods: {
