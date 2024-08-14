@@ -157,7 +157,6 @@ export default {
         },
       });
       me.loadDiagnostics();
-      me.loadPcls();
     },
     createPCL() {
       const me = this;
@@ -173,6 +172,7 @@ export default {
       try {
         const { data } = await getDiagnostics(me.id_selected_employee);
         me.diagnostics = data?.data;
+        if (me.diagnostics.length > 0) me.loadPcls();
       } catch (error) {
         console.log(error);
       } finally {
@@ -185,6 +185,18 @@ export default {
       me.pcls = [];
       try {
         const { data } = await getPCLs(me.id_selected_employee);
+        data?.forEach((x) => {
+          x.diagnostics2 = [];
+          x.diagnostics_ids?.forEach((y) => {
+            const record = me.diagnostics.find((z) => z.id == y);
+            if (record) {
+              x.diagnostics2.push({
+                id: record.id,
+                name: record.code_name,
+              });
+            }
+          })
+        });
         me.pcls = data;
       } catch (error) {
         console.log(error);

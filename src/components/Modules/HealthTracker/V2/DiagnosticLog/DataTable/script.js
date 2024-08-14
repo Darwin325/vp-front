@@ -17,11 +17,7 @@ export default defineComponent({
       return [
         {
           label: "Diagnóstico",
-          key: "diagnostic",
-        },
-        {
-          label: "Tipo de enfermedad",
-          key: "type",
+          key: "code_name",
         },
         {
           label: "Calificaciones",
@@ -45,37 +41,6 @@ export default defineComponent({
         },
       ];
     },
-   /*  columns() {
-      return [
-        {
-          id: 1,
-          diagnostic: "Infecciones localizadas debida a salmonella",
-          type: "Común",
-          rating: "3",
-          last_rating: "2024-01-01",
-          apt: "Si",
-          pcl: "No",
-        },
-        {
-          id: 2,
-          diagnostic: "Infecciones localizadas debida a salmonella",
-          type: "Común",
-          rating: "3",
-          last_rating: "2024-01-01",
-          apt: "Si",
-          pcl: "No",
-        },
-        {
-          id: 3,
-          diagnostic: "Infecciones localizadas debida a salmonella",
-          type: "Común",
-          rating: "3",
-          last_rating: "2024-01-01",
-          apt: "Si",
-          pcl: "No",
-        },
-      ];
-    }, */
   },
   watch: {
     id() {

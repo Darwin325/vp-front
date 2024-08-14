@@ -73,7 +73,10 @@
           </b-col>
         </b-row>
 
-        <div class="mt-5 d-flex justify-content-end mb-5" v-if="!loading && !isEdit">
+        <div
+          class="mt-5 d-flex justify-content-end mb-5"
+          v-if="!loading && !isEdit"
+        >
           <button
             class="button_primary"
             @click.prevent="saveDiagnostic"
@@ -145,12 +148,16 @@ export default {
     isValidation() {
       const me = this;
       let isValidation = true;
-
+      const isCompensationDate =
+        me.formData?.compensation?.id == "with_compensation" &&
+        me.formData.compensation_date == ""
+          ? true
+          : false;
       isValidation =
         me.formData.diagnostic_ids?.length > 0 &&
         me.formData.compensation?.id &&
         me.formData.pcl_document_date !== "" &&
-        me.formData.compensation_date !== "" &&
+        !isCompensationDate &&
         me.formData.percentage !== ""
           ? false
           : true;
@@ -175,16 +182,13 @@ export default {
         ...me.formData,
         ...formData,
       };
-      console.log(me.formData);
     },
     async saveDiagnostic() {
       const me = this;
       me.isBusy = true;
       const formData = me.parseData();
       try {
-        me.record
-          ? await editPCL(formData, me.diagnosticId)
-          : await savePCL(formData);
+        me.record ? await editPCL(formData, me.pclId) : await savePCL(formData);
         me.$bvModal.show("modal-success");
         setTimeout(() => {
           me.back();
@@ -201,7 +205,6 @@ export default {
       me.loading = true;
       try {
         const { data } = await detailPCL(me.pclId);
-        console.log(data);
         me.record = data;
       } catch (error) {
         console.log(error);
@@ -217,7 +220,7 @@ export default {
         data?.data.forEach((x) => {
           me.diagnostics.push({
             id: x.id,
-            name: x.diagnostic,
+            name: x.code_name,
           });
         });
       } catch (error) {
@@ -255,11 +258,11 @@ export default {
       });
     },
   },
-  mounted() {
+  async mounted() {
     const me = this;
-    me.loadDiagnostics();
+    await me.loadDiagnostics();
     const params = me.$route.params.is_edit || null;
-    me.isEdit = params && params !== 'false' ? false : true;
+    me.isEdit = params && params !== "false" ? false : true;
     if (me.pclId > 0) me.loadPcl();
     // if (this.employeeId < 1)
     //   return this.$router.push({ name: "errorPage", params: { code: 400 } });

@@ -119,7 +119,7 @@ export default {
           key: "responsible",
         },
         {
-          label: "Mejoría méedica máxima",
+          label: "Mejoría médica máxima",
           key: "medical_improvement",
         },
         {

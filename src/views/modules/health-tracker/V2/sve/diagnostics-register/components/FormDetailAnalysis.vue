@@ -24,8 +24,9 @@
               </b-col>
               <b-col cols="6" class="mb-4">
                 <UploadFile
-                  title="Adjunta aquí el archivo análisis del puesto de trabajo"
                   @uploadFile="uploadFile1"
+                  title="Adjunta aquí el archivo análisis del puesto de trabajo"
+                  titleDocumento="Análisis del puesto de trabajo"
                   :isBusy="isBusy"
                   :isEdit="isEdit"
                   :document="file1"
@@ -43,8 +44,9 @@
               </b-col>
               <b-col cols="6" class="mb-4">
                 <UploadFile
-                  title="Adjunta aquí el archivo de solicitud de APT"
                   @uploadFile="uploadFile2"
+                  title="Adjunta aquí el archivo de solicitud de APT"
+                  titleDocumento="Solicitud de APT"
                   :isBusy="isBusy"
                   :isEdit="isEdit"
                   :document="file2"
@@ -62,8 +64,9 @@
               </b-col>
               <b-col cols="6" class="mb-4">
                 <UploadFile
-                  title="Adjunta aquí el archivo de documentación de APT"
                   @uploadFile="uploadFile3"
+                  title="Adjunta aquí el archivo de documentación de APT"
+                  titleDocumento="Documentación de APT"
                   :isBusy="isBusy"
                   :isEdit="isEdit"
                   :document="file3"

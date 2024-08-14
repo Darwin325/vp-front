@@ -20,9 +20,10 @@
                 <Select
                   label="Diagnósticos"
                   name="diagnostic_ids"
+                  v-model="formData.diagnostic_ids"
+                  :required="true"
                   :options="diagnostics"
                   :value="formData.diagnostic_ids"
-                  v-model="formData.diagnostic_ids"
                   :multiple="true"
                   :disabled="isEdit || isBusy"
                 />
@@ -31,6 +32,7 @@
                 <UploadFile
                   title="Adjunta aquí el archivo soporte de perdida de capacidad laboral (PCL)"
                   @uploadFile="uploadFile"
+                  titleDocumento="PCL"
                   :isBusy="isBusy"
                   :isEdit="isEdit"
                   :document="file1"
@@ -43,6 +45,7 @@
                 <Input
                   label="Porcentaje PCL"
                   name="percentage"
+                  :required="true"
                   :type="'number'"
                   :value="formData.percentage"
                   :disabled="isEdit || isBusy"
@@ -57,6 +60,7 @@
                   name="pcl_document_date"
                   label="Fecha del documento de la PCL"
                   v-model="formData.pcl_document_date"
+                  :required="true"
                   :value="formData.pcl_document_date"
                   :disabled="isEdit || isBusy"
                 />
@@ -66,20 +70,23 @@
                 <Select
                   label="Compensación"
                   name="compensation"
+                  v-model="formData.compensation"
                   :options="optionsCompensation"
                   :value="formData.compensation"
-                  v-model="formData.compensation"
                   :disabled="isEdit || isBusy"
+                  :required="true"
+                  @onSelect="onSelectCompensation"
                 />
               </b-col>
               <b-col cols="6" />
-              <b-col cols="6" class="mb-4">
+              <b-col cols="6" class="mb-4" v-if="isVisible">
                 <Date
                   name="compensation_date"
                   label="Fecha compensación"
                   v-model="formData.compensation_date"
                   :value="formData.compensation_date"
                   :disabled="isEdit || isBusy"
+                  :required="isVisible"
                 />
               </b-col>
               <b-col cols="6" />
@@ -145,14 +152,15 @@ export default {
         },
       ],
       formData: {
-        diagnostic_ids: null,
+        diagnostic_ids: [],
         pcl_document_date: "",
         compensation: null,
-        compensation_date: "",
+        compensation_date: "", //Solo si tiene compensacion
         file: null,
         percentage: "",
       },
       file1: null,
+      isVisible: false,
     };
   },
   watch: {
@@ -179,6 +187,20 @@ export default {
       me.formData.percentage = me.record?.percentage;
       me.formData.pcl_document_date = me.record?.pcl_document_date;
       me.file1 = me.record?.file ? me.record?.file : null;
+      me.record?.diagnostics_ids?.forEach(element => {
+        const option = me.diagnostics.find(x => x?.id == element);
+        if (option) {
+          me.formData.diagnostic_ids.push({
+            id: option.id,
+            name: option.name
+          })
+        }
+      });
+    },
+    onSelectCompensation(item) {
+      const me = this;
+      me.isVisible = item?.id == "with_compensation" ? true : false;
+      if (!me.isVisible) me.formData.compensation_date = "";
     }
   },
 };

@@ -21,7 +21,7 @@
           >
             <img
               class="centerImg1 resaltar"
-              :src="require('@/assets/images/icons/eye-line.svg')"
+              :src="require('@/assets/images/icons/editlist.svg')"
             />
           </button>
           <button
@@ -84,7 +84,6 @@
             Eliminar Diagnóstico
           </b-tooltip>
         </template>
-
         <template #table-busy>
           <div class="text-center my-2 mb-3">
             <overlay-button></overlay-button>

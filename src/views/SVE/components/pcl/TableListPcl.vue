@@ -12,6 +12,13 @@
           <h2>No hay PCLs registrados</h2>
         </div>
       </template>
+      <template #cell(diagnostic)="data">
+        <ul class="list-diagnostic">
+          <li v-for="item in data.item?.diagnostics2" :key="item?.id">
+            {{ item?.name }}
+          </li>
+        </ul>
+      </template>
       <template #cell(percentage)="data">
         {{ `${data?.item?.percentage}%` }}
       </template>
@@ -85,6 +92,29 @@
         </div>
       </template>
     </b-table>
+    <div class="mt-4" v-if="pcls.length > 1">
+      <b-alert show variant="warning" class="alert-warning-message mb-5">
+        <div class="d-flex">
+          <div class="mr-3">
+            <img
+              src="@/assets/images/icons/alert-line.svg"
+              alt=""
+              width="28px"
+              height="28px"
+            />
+          </div>
+          <div>
+            <h1 style="font-size: 16px; color: #263238; text-transform: none">
+              Se han detectado dos registros de pérdida de capacidad laboral
+            </h1>
+            <p style="color: #263238; font-size: 16px; margin-bottom: 0;">
+              Por favor, solicite una calificación integral para consolidar los
+              registros en una única calificación
+            </p>
+          </div>
+        </div>
+      </b-alert>
+    </div>
   </div>
 </template>
 
@@ -109,7 +139,7 @@ export default {
     employeeId: {
       type: Number,
       default: 0,
-    }
+    },
   },
   data() {
     return {
@@ -141,7 +171,7 @@ export default {
         {
           label: "",
           key: "options",
-        }
+        },
       ],
       optionsCompensation: [
         {
@@ -195,5 +225,16 @@ export default {
   color: #1719da80;
   font-size: 16px;
   cursor: pointer;
+}
+.list-diagnostic {
+  list-style: disc !important;
+  padding: 0 !important;
+}
+.list-diagnostic li {
+  overflow: hidden;
+  width: 250px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
 }
 </style>

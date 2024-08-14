@@ -277,7 +277,6 @@ export default {
       me.loading = true;
       try {
         const { data } = await detailDiagnostic(me.diagnosticId);
-        console.log(data);
         me.record = data;
       } catch (error) {
         console.log(error);
