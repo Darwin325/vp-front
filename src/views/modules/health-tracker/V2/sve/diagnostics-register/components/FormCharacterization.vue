@@ -1,0 +1,218 @@
+<template>
+  <div>
+    <b-row class="mb-5">
+      <b-col cols="12">
+        <b-card class="card-diagnostic">
+          <template #header>
+            <strong class="mb-0"> Caracterización</strong>
+          </template>
+          <b-overlay :show="loading" rounded="sm">
+            <template #overlay>
+              <OverlayButton clase="overlay-md"> </OverlayButton>
+            </template>
+            <b-row class="w-50">
+              <b-col cols="12" class="mb-4">
+                <Select
+                  label="Grupo de Diagnóstico"
+                  name="group_diagnostic"
+                  v-model="formData.group_diagnostic"
+                  :options="optionsGroup"
+                  :value="formData.group_diagnostic"
+                  :required="true"
+                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
+                  @onSelect="onSelect"
+                />
+              </b-col>
+              <b-col cols="12" class="mb-4">
+                <Select
+                  label="Diagnóstico"
+                  name="diagnostic"
+                  v-model="formData.diagnostic"
+                  :required="true"
+                  :options="optionsDiagnostic"
+                  :value="formData.diagnostic"
+                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
+                />
+              </b-col>
+              <b-col cols="12" class="mb-4">
+                <Select
+                  label="Tipo de SVE"
+                  name="risk"
+                  v-model="formData.risk"
+                  :options="optionsTypeSVE"
+                  :value="formData.risk"
+                  :required="true"
+                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
+                />
+              </b-col>
+              <b-col cols="12" class="mb-4">
+                <Select
+                  label="Lateralidad"
+                  name="laterality"
+                  v-model="formData.laterality"
+                  :options="optionsLateralidad"
+                  :value="formData.laterality"
+                  :required="true"
+                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
+                />
+              </b-col>
+            </b-row>
+          </b-overlay>
+        </b-card>
+      </b-col>
+    </b-row>
+  </div>
+</template>
+
+<script>
+import { mapState, mapActions } from "vuex";
+import useInputs from "@/components/general/Inputs";
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+const { Select } = useInputs();
+import {
+  getGroupDiagnostics,
+  getDiagnosticsById,
+} from "@/services/health-tracker/diagnostic/service";
+export default {
+  components: {
+    Select,
+    OverlayButton,
+  },
+  props: {
+    isEdit: {
+      type: Boolean,
+      default: false,
+    },
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+    loading: {
+      type: Boolean,
+      default: false,
+    },
+    record: {
+      type: Object,
+      default: null,
+    },
+  },
+  data() {
+    return {
+      optionsGroup: [],
+      optionsDiagnostic: [],
+      optionsTypeSVE: [],
+      optionsLateralidad: [
+        {
+          id: "right",
+          name: "Derecho",
+        },
+        {
+          id: "left",
+          name: "Izquierdo",
+        },
+        {
+          id: "bilateral",
+          name: "Bilateral",
+        },
+      ],
+      formData: {
+        group_diagnostic: null,
+        diagnostic: null,
+        risk: null,
+        laterality: null,
+      },
+    };
+  },
+  watch: {
+    formData: {
+      handler() {
+        this.$emit("changeForm", this.formData);
+      },
+      deep: true,
+    },
+    record() {
+      const me = this;
+      if (me.record) {
+        me.fillData();
+      }
+    },
+  },
+  computed: {
+    ...mapState("modSVE", ["sveList"]),
+  },
+  methods: {
+    ...mapActions("modSVE", ["actGetSVElist"]),
+    listSVE() {
+      const me = this;
+      me.actGetSVElist().then(() => {
+        me.sveList.map((x) => {
+          me.optionsTypeSVE.push({
+            id: x.id,
+            name: x.name,
+          });
+        });
+      });
+    },
+    onSelect(value) {
+      const me = this;
+      me.formData.diagnostic = null;
+      me.optionsDiagnostic = [];
+      me.loadDiagnosticsById(value?.id);
+    },
+    async loadDiagnosticsGroup() {
+      const me = this;
+      me.optionsGroup = [];
+      try {
+        const { data } = await getGroupDiagnostics();
+        data?.forEach((x) => {
+          me.optionsGroup.push({
+            id: x.id,
+            name: x.code_name,
+          });
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async loadDiagnosticsById(id) {
+      const me = this;
+      try {
+        const { data } = await getDiagnosticsById(id);
+        data?.forEach((x) => {
+          me.optionsDiagnostic.push({
+            id: x.id,
+            name: x.code_name,
+          });
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async fillData() {
+      const me = this;
+      me.formData.laterality = me.optionsLateralidad.find(
+        (x) => x.id === me.record.laterality
+      );
+      me.formData.risk = me.sveList.find((x) => x.id === me.record.risk_id);
+      await me.loadDiagnosticsById(me.record?.diagnostic?.type_list_id);
+      me.formData.group_diagnostic = me.optionsGroup.find(
+        (x) => x.id === me.record?.diagnostic?.type_list_id
+      );
+      me.formData.diagnostic = me.optionsDiagnostic.find(
+        (x) => x.id === me.record?.diagnostic_id
+      );
+    },
+  },
+  mounted() {
+    const me = this;
+    me.loadDiagnosticsGroup();
+    me.listSVE();
+  },
+};
+</script>
+
+<style lang="css">
+.card-diagnostic .card-header {
+  background: #f5f5f5 !important;
+}
+</style>
