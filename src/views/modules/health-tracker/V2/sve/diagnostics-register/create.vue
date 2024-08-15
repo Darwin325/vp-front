@@ -90,7 +90,7 @@
             @click.prevent="saveDiagnostic"
             :disabled="isValidation || isBusy"
           >
-            Registrar diagnóstico
+            {{ !record ? "Registrar diagnóstico" : "Guardar cambios" }}
             <b-spinner v-if="isBusy" />
           </button>
         </div>

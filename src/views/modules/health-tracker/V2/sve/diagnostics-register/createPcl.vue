@@ -82,7 +82,7 @@
             @click.prevent="saveDiagnostic"
             :disabled="isBusy || isValidation"
           >
-            Guardar PCL
+            Guardar {{ !record ? "PCL" : "cambios" }}
             <b-spinner v-if="isBusy" />
           </button>
         </div>

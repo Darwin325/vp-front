@@ -74,7 +74,7 @@
                     font-weight: 400;
                   "
                 >
-                  Para guardar un diagnóstico es necesario llenar los campos y
+                  Para guardar una calificación es necesario llenar los campos y
                   documentos requeridos *.
                 </p>
               </div>
@@ -91,7 +91,7 @@
             @click.prevent="saveQualification"
             :disabled="isBusy || isValidation"
           >
-            Guardar Calificación
+            Guardar {{ !record ? "calificación" : "cambios" }}
             <b-spinner v-if="isBusy" />
           </button>
         </div>
