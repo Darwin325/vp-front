@@ -65,7 +65,7 @@
                     font-weight: 400;
                   "
                 >
-                  Para guardar un diagnóstico es necesario llenar los campos y
+                  Para guardar un PCL es necesario llenar los campos y
                   documentos requeridos *.
                 </p>
               </div>

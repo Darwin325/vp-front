@@ -204,7 +204,8 @@ export default {
           me.back();
         }, 5000);
       } catch (error) {
-        console.log(error);
+        me.error.message = "Error al guardar Formulario";
+        me.$bvModal.show("modal-fail");
       } finally {
         me.isBusy = false;
       }
