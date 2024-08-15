@@ -41,7 +41,7 @@
           <b-col cols="auto">
             <button class="button-primary" @click.prevent="createQualification">
               <span
-                >Agregar nuevo Calificación
+                >Agregar nueva calificación
                 <img class="pl-1 mb-1" src="@/assets/images/icons/add.svg"
               /></span>
             </button>

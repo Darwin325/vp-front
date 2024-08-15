@@ -43,7 +43,7 @@
               <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
             </div>
             <p v-if="fileName === ''">
-              {{ title }}
+              {{ title }} <span style="color: red" v-if="required">*</span>
             </p>
             <p v-else>{{ fileName }}</p>
             <button id="file-diag-btn" @click.prevent="openFileExplorer">
@@ -83,6 +83,10 @@ export default {
       type: String,
       default: "",
     },
+    required: {
+      type: Boolean,
+      default: false,
+    }
   },
   data() {
     return {
