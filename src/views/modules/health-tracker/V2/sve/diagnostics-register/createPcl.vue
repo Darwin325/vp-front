@@ -65,7 +65,7 @@
                     font-weight: 400;
                   "
                 >
-                  Para guardar un diagnóstico es necesario llenar los campos y
+                  Para guardar un PCL es necesario llenar los campos y
                   documentos requeridos *.
                 </p>
               </div>
@@ -82,7 +82,7 @@
             @click.prevent="saveDiagnostic"
             :disabled="isBusy || isValidation"
           >
-            Guardar PCL
+            Guardar {{ !record ? "PCL" : "cambios" }}
             <b-spinner v-if="isBusy" />
           </button>
         </div>

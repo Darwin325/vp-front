@@ -27,10 +27,11 @@
               </b-col>
               <b-col cols="6" class="mb-4">
                 <UploadFile
-                  title="Adjunta aquí el archivo de la investigación *"
+                  title="Adjunta aquí el archivo de la investigación"
                   titleDocumento="Investigación"
                   @uploadFile="uploadFile1"
                   :id="'file-diag-2'"
+                  :required="true"
                   :isBusy="isBusy"
                   :isEdit="isEdit"
                   :document="file1"
@@ -51,10 +52,11 @@
               </b-col>
               <b-col cols="6" class="mb-4">
                 <UploadFile
-                  title="Adjunta aquí el archivo formato unico de enfermedad laboral (FUREL) *"
+                  title="Adjunta aquí el archivo formato unico de enfermedad laboral (FUREL)"
                   titleDocumento="FUREL"
                   @uploadFile="uploadFile2"
                   :id="'file-diag-3'"
+                  :required="true"
                   :isBusy="isBusy"
                   :isEdit="isEdit"
                   :document="file2"
@@ -78,9 +80,10 @@
                 <b-row>
                   <b-col cols="12" class="mb-4">
                     <UploadFile
-                      title="Adjunta aquí el archivo notificación al ministerio *"
+                      title="Adjunta aquí el archivo notificación al ministerio"
                       titleDocumento="Notificación al ministerio"
                       @uploadFile="uploadFile3"
+                      :required="true"
                       :id="'file-diag-4'"
                       :isBusy="isBusy"
                       :isEdit="isEdit"
@@ -90,10 +93,11 @@
                   </b-col>
                   <b-col cols="12" class="">
                     <UploadFile
-                      title="Adjunta el archivo notificación a la EPS *"
+                      title="Adjunta el archivo notificación a la EPS"
                       titleDocumento="Notificación a la EPS"
                       @uploadFile="uploadFile4"
                       :id="'file-diag-5'"
+                      :required="true"
                       :isBusy="isBusy"
                       :isEdit="isEdit"
                       :document="file4"
