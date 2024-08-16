@@ -234,8 +234,8 @@ export default {
         id: me.record?.claim_type_related?.id,
         name: me.record?.claim_type_related?.info,
       }
-      me.formData.qualification_date = me.record?.qualification_date;
-      me.formData.structuring_date = me.record?.structuring_date;
+      me.formData.qualification_date = me.record?.qualification_date ? me.record?.qualification_date : "";
+      me.formData.structuring_date = me.record?.structuring_date ? me.record?.structuring_date : "";
       me.formData.qualification_observations = me.record?.qualification_observations;
       me.formData.responsible_entity = {
         id: me.record?.responsible_entity_related?.id,

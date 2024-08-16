@@ -171,9 +171,9 @@ export default {
     },
     fillData() {
       const me = this;
-      me.formData.request_date = me.record?.request_date;
-      me.formData.start_date = me.record?.start_date;
-      me.formData.delivery_date = me.record?.delivery_date;
+      me.formData.request_date = me.record?.request_date ? me.record?.request_date : "";
+      me.formData.start_date = me.record?.start_date ? me.record?.start_date : "";
+      me.formData.delivery_date = me.record?.delivery_date ? me.record?.delivery_date : "";
 
       if (me.record?.applicant) {
         me.formData.applicant = {
