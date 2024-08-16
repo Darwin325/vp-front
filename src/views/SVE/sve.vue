@@ -72,7 +72,7 @@ export default {
         },
         {
           id: "diagnostics-register",
-          name: "Registro de diagósticos",
+          name: "Registro de diagnósticos",
         },
       ],
       category: this.$route.params.category,
