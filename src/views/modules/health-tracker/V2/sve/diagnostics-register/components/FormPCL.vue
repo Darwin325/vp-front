@@ -182,10 +182,10 @@ export default {
     },
     fillData() {
       const me = this;
-      me.formData.compensation_date = me.record?.compensation_date;
+      me.formData.compensation_date = me.record?.compensation_date ? me.record?.compensation_date : "";
+      me.formData.pcl_document_date = me.record?.pcl_document_date ? me.record?.pcl_document_date : "";
       me.formData.compensation = me.optionsCompensation.find(x => x.id == me.record?.compensation);
-      me.formData.percentage = me.record?.percentage;
-      me.formData.pcl_document_date = me.record?.pcl_document_date;
+      me.formData.percentage = me.record?.percentage ? me.record?.percentage : "";
       me.file1 = me.record?.file ? me.record?.file : null;
       me.record?.diagnostics_ids?.forEach(element => {
         const option = me.diagnostics.find(x => x?.id == element);
