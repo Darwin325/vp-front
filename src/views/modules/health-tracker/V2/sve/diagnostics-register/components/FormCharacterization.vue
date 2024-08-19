@@ -12,7 +12,18 @@
             </template>
             <b-row class="w-50">
               <b-col cols="12" class="mb-4">
-                <Select
+                <SelectSearch
+                  label="Grupo de Diagnostico"
+                  name="name"
+                  :options="optionsGroup"
+                  :required="true"
+                  :value="formData.group_diagnostic"
+                  :loading="loadingGroup"
+                  :disabled="isEdit || isBusy"
+                  @input="onSelect"
+                  @search="searchGroup"
+                />
+                <!-- <Select
                   label="Grupo de Diagnóstico"
                   name="group_diagnostic"
                   v-model="formData.group_diagnostic"
@@ -21,7 +32,7 @@
                   :required="true"
                   :disabled="isEdit || isBusy || optionsGroup.length === 0"
                   @onSelect="onSelect"
-                />
+                /> -->
               </b-col>
               <b-col cols="12" class="mb-4">
                 <Select
@@ -68,7 +79,7 @@
 import { mapState, mapActions } from "vuex";
 import useInputs from "@/components/general/Inputs";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
-const { Select } = useInputs();
+const { Select, SelectSearch } = useInputs();
 import {
   getGroupDiagnostics,
   getDiagnosticsById,
@@ -76,6 +87,7 @@ import {
 export default {
   components: {
     Select,
+    SelectSearch,
     OverlayButton,
   },
   props: {
@@ -121,6 +133,8 @@ export default {
         risk: null,
         laterality: null,
       },
+      loadingGroup: false,
+      abortController: null,
     };
   },
   watch: {
@@ -155,15 +169,28 @@ export default {
     },
     onSelect(value) {
       const me = this;
+      me.formData.group_diagnostic = value;
       me.formData.diagnostic = null;
       me.optionsDiagnostic = [];
       me.loadDiagnosticsById(value?.id);
     },
-    async loadDiagnosticsGroup() {
+    async loadDiagnosticsGroup(params = "") {
       const me = this;
+      me.loadingGroup = true;
       me.optionsGroup = [];
+      me.optionsDiagnostic = [];
+      me.formData.group_diagnostic = null;
+      me.formData.diagnostic = null;
+
+      if (me.abortController) {
+        me.abortController.abort(); // Cancela la petición anterior
+      }
+
+      me.abortController = new AbortController();
+      const signal = me.abortController.signal;
+      
       try {
-        const { data } = await getGroupDiagnostics();
+        const { data } = await getGroupDiagnostics({q: params}, signal);
         data?.forEach((x) => {
           me.optionsGroup.push({
             id: x.id,
@@ -172,6 +199,8 @@ export default {
         });
       } catch (error) {
         console.log(error);
+      } finally {
+        me.loadingGroup = false;
       }
     },
     async loadDiagnosticsById(id) {
@@ -201,6 +230,10 @@ export default {
       me.formData.diagnostic = me.optionsDiagnostic.find(
         (x) => x.id === me.record?.diagnostic_id
       );
+    },
+    searchGroup(value) {
+      const me = this;
+      me.loadDiagnosticsGroup(value);
     },
   },
   mounted() {
