@@ -13,11 +13,11 @@
             <b-row class="w-50">
               <b-col cols="12" class="mb-4">
                 <SelectSearch
-                  label="Grupo de Diagnostico"
+                  label="Grupo de Diagnóstico"
                   name="name"
                   :options="optionsGroup"
-                  :required="true"
                   :value="formData.group_diagnostic"
+                  :required="true"
                   :loading="loadingGroup"
                   :disabled="isEdit || isBusy"
                   @input="onSelect"
@@ -35,7 +35,18 @@
                 /> -->
               </b-col>
               <b-col cols="12" class="mb-4">
-                <Select
+                <SelectSearch
+                  label="Diagnóstico"
+                  name="name"
+                  :options="optionsDiagnostic"
+                  :value="formData.diagnostic"
+                  :required="true"
+                  :loading="loadingDiagnostic"
+                  :disabled="isEdit || isBusy"
+                  @input="onSelectDiagnostic"
+                  @search="searchDiagnostic"
+                />
+                <!-- <Select
                   label="Diagnóstico"
                   name="diagnostic"
                   v-model="formData.diagnostic"
@@ -43,7 +54,7 @@
                   :options="optionsDiagnostic"
                   :value="formData.diagnostic"
                   :disabled="isEdit || isBusy || optionsGroup.length === 0"
-                />
+                /> -->
               </b-col>
               <b-col cols="12" class="mb-4">
                 <Select
@@ -134,7 +145,9 @@ export default {
         laterality: null,
       },
       loadingGroup: false,
+      loadingDiagnostic: false,
       abortController: null,
+      abortControllerDiagnostic: null,
     };
   },
   watch: {
@@ -174,6 +187,10 @@ export default {
       me.optionsDiagnostic = [];
       me.loadDiagnosticsById(value?.id);
     },
+    onSelectDiagnostic(value) {
+      const me = this;
+      me.formData.diagnostic = value;
+    },
     async loadDiagnosticsGroup(params = "") {
       const me = this;
       me.loadingGroup = true;
@@ -203,10 +220,20 @@ export default {
         me.loadingGroup = false;
       }
     },
-    async loadDiagnosticsById(id) {
+    async loadDiagnosticsById(id, params = "") {
       const me = this;
+      me.loadingDiagnostic = true;
+      me.optionsDiagnostic = [];
+
+      if (me.abortControllerDiagnostic) {
+        me.abortControllerDiagnostic.abort(); // Cancela la petición anterior
+      }
+
+      me.abortControllerDiagnostic = new AbortController();
+      const signal = me.abortControllerDiagnostic.signal;
+
       try {
-        const { data } = await getDiagnosticsById(id);
+        const { data } = await getDiagnosticsById(id, {q: params}, signal);
         data?.forEach((x) => {
           me.optionsDiagnostic.push({
             id: x.id,
@@ -215,6 +242,8 @@ export default {
         });
       } catch (error) {
         console.log(error);
+      } finally {
+        me.loadingDiagnostic = false;
       }
     },
     async fillData() {
@@ -234,6 +263,10 @@ export default {
     searchGroup(value) {
       const me = this;
       me.loadDiagnosticsGroup(value);
+    },
+    searchDiagnostic(value) {
+      const me = this;
+      me.loadDiagnosticsById(me.formData.group_diagnostic?.id, value);
     },
   },
   mounted() {

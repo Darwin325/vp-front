@@ -23,11 +23,13 @@ async function getGroupDiagnostics(data = {}, signal) {
   );
 }
 
-async function getDiagnosticsById(id) {
+async function getDiagnosticsById(id, data = {}, signal) {
   return await AxiosPermisos.get(
     `${path.getDiagnosticsById}/${id}`,
     true,
-    "v2"
+    "v2",
+    data,
+    signal
   );
 }
 
