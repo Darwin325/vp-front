@@ -353,7 +353,6 @@ export default defineComponent({
             });
           });
         }
-        
       } else {
         const data = me.licenseEmployeeMapDays(
           me.licenseEmployeeFilterDays("approved"),
@@ -402,7 +401,7 @@ export default defineComponent({
 
         const { ticket } = me.getFirstCoreEmployee;
         items.forEach((item) => {
-          if (item?.tickets?.status == "rejected") {
+          if (item?.tickets?.status == "rejected" || item?.tickets?.status == "not_available") {
             records.push({
               collaborator: item?.name,
               sharp_id: item?.sharp_id,
@@ -428,11 +427,11 @@ export default defineComponent({
 
         if (me.licenseEmployeeCount > 1) {
           data.forEach((item) => {
-            if (item?.ticket?.status == "rejected")
+            if (item?.ticket?.status == "rejected" || item?.ticket?.status == "not_available")
               records.push(me.dataTable(item));
           });
         } else {
-          if (data[0]?.ticket?.status == "rejected")
+          if (data[0]?.ticket?.status == "rejected" || data[0]?.ticket?.status == "not_available")
             records.push(me.dataTable(data[0]));
         }
       }
@@ -534,7 +533,7 @@ export default defineComponent({
         const items = me.verifyApprovalTickets(data);
 
         items?.forEach((item) => {
-          if (item?.tickets?.status == "rejected") {
+          if (item?.tickets?.status == "rejected" || item?.tickets?.status == "not_available") {
             records.push({
               collaborator: item?.tickets?.name,
               motive: item?.tickets?.reason,
@@ -547,10 +546,10 @@ export default defineComponent({
           "approved");
 
         dataApproved?.forEach((item) => {
-          if (item?.ticket?.status == "rejected") {
+          if (item?.ticket?.status == "rejected" || item?.ticket?.status == "not_available") {
             records.push({
               collaborator: item?.core_employee?.name,
-              motive: item?.ticket?.reason,
+              motive: item?.ticket?.reason ? item?.ticket?.reason : "Rechazado por límite de tiquetes.",
             });
           }
         });
@@ -567,6 +566,13 @@ export default defineComponent({
       const me = this;
       return me.tickets;
     },
+    isMessageTicketNotAvailable() {
+      const me = this;
+      const record = me.licenseEmployee?.find(
+        (item) => item?.ticket?.status !== "not_available"
+      )
+      return record ? false : true
+    }
   },
   methods: {
     ...mapActions("permisosSindicalesV2License", ["getTraceabilityAction"]),

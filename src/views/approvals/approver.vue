@@ -124,7 +124,7 @@
                                       <b>{{ worker.core_employee.name }}</b
                                       ><br />
                                       <label
-                                        v-if="tickets && ticketsCanBeApproved"
+                                        v-if="tickets && worker?.ticket?.status === 'pending'"
                                       >
                                         <input
                                           class="mycheck"
@@ -346,6 +346,7 @@
                                     reason,
                                     sharp_id,
                                     isTicket,
+                                    isDisabled,
                                   } in ticketsApprobals"
                                   :key="sharp_id"
                                   border="1"
@@ -368,6 +369,7 @@
                                         style="font-size: 14px !important"
                                         maxlength="40"
                                         required
+                                        :readonly="isDisabled"
                                       />
                                     </td>
                                   </tr>
@@ -692,6 +694,7 @@ export default {
             this.employees.push(row);
           }
         });
+
         if (this.request.data.license.lic_comments !== null) {
           this.comments = this.request.data.license.lic_comments.text;
         } else {
@@ -808,9 +811,10 @@ export default {
         me.ticketsApprobals.push({
           sharp_id: item.sharp_id,
           name: item?.core_employee?.name,
-          reason: record?.ticket ? null : "",
-          status: record?.ticket ? "approved" : "rejected",
+          reason: me.textReason(item, record?.ticket),
+          status: me.statusTicket(item, record?.ticket),
           isTicket: record?.ticket ? true : false,
+          isDisabled: item?.ticket?.status === "not_available" ? true : false,
         });
       });
 
@@ -862,6 +866,27 @@ export default {
       me.makeObjectEditLetter();
 
       me.$root.$emit("bv::toggle::collapse", "accordion-2");
+    },
+
+    textReason(item, ticket) {
+      let text = null;
+      if (item?.ticket?.status == "not_available") {
+        text = "Rechazado por límite de tiquetes."
+      } else if (item?.ticket?.status !== "not_available" && !ticket) {
+        text = ""
+      }
+
+      return text;
+    },
+    statusTicket(item, ticket) {
+      let status = "approved";
+      if (item?.ticket?.status == "not_available") {
+        status = "not_available"
+      } else if (item?.ticket?.status !== "not_available" && !ticket) {
+        status = "rejected"
+      }
+
+      return status;
     },
 
     handlePerson(sharp_id, day) {

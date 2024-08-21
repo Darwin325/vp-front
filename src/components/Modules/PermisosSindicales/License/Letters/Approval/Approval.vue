@@ -56,45 +56,41 @@
               normas atinentes, una vez evaluada su solicitud en cumplimiento de
               los principios de necesidad, proporcionalidad y razonabilidad para
               el ejercicio de la actividad sindical,
-              <strong v-if="isAvailableTickets"
-                >nos complace aprobar los siguientes días de permiso con sus
-                correspondientes tiquetes:</strong
-              >
-              <strong v-else
-                >nos complace aprobar los siguientes días de permiso:</strong
-              >
-            </p>
-            <!-- <p>
-              <strong v-if="isAvailableTickets"
-                >nos complace aprobar los siguientes días de permiso con sus
-                correspondientes tiquetes:</strong
-              >
-              <strong>
-                Nos complace aprobar los siguientes días de permiso, sin
+              <strong v-if="isMessageTicketNotAvailable">
+                nos complace aprobar los siguientes días de permiso, sin
                 embargo, se comunica el rechazo de los tiquetes de los mismos
                 por haber alcanzado el limite pactado en la Convención Colectiva
                 de Trabajo:
               </strong>
-            </p> -->
-
+              <strong v-else-if="items?.length > 0 && isAvailableTickets"
+                >nos complace aprobar los siguientes días de permiso con sus
+                correspondientes tiquetes:</strong
+              >
+              <strong v-else-if="items?.length > 0 && !isAvailableTickets"
+                >nos complace aprobar los siguientes días de permiso:</strong
+              >
+              <strong v-else>
+                nos complace aprobar los siguientes día de permiso y tiquetes rechazados:
+              </strong>
+            </p>
             <div
               class="pt-3"
-              v-if="
-                isEditInclude(arrayColumn(objectEdit, 'days_approval')) ||
+              v-if="items?.length > 0 &&
+                (isEditInclude(arrayColumn(objectEdit, 'days_approval')) ||
                 include(
                   flatten(
                     licenseArrayColumn('license_employees', 'days'),
                     'status'
                   ),
                   'approved'
-                )
+                ))
               "
             >
               <table-collaborator :fields="fields" :items="items" />
             </div>
             <p
               v-if="
-                isAvailableTickets && itemsDayApprovalNotTickets.length > 0
+                items?.length > 0 && isAvailableTickets && itemsDayApprovalNotTickets.length > 0
               "
             >
               También comunicamos
