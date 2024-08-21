@@ -55,21 +55,30 @@
               respaldados por la legislación Constitucional Colombiana y demás
               normas atinentes, una vez evaluada su solicitud en cumplimiento de
               los principios de necesidad, proporcionalidad y razonabilidad para
-              el ejercicio de la actividad sindical
+              el ejercicio de la actividad sindical,
               <strong v-if="isAvailableTickets"
                 >nos complace aprobar los siguientes días de permiso con sus
                 correspondientes tiquetes:</strong
               >
-              <strong v-else>
-                nos complace aprobar los siguientes días de permiso, sin
+              <strong v-else
+                >nos complace aprobar los siguientes días de permiso:</strong
+              >
+            </p>
+            <!-- <p>
+              <strong v-if="isAvailableTickets"
+                >nos complace aprobar los siguientes días de permiso con sus
+                correspondientes tiquetes:</strong
+              >
+              <strong>
+                Nos complace aprobar los siguientes días de permiso, sin
                 embargo, se comunica el rechazo de los tiquetes de los mismos
                 por haber alcanzado el limite pactado en la Convención Colectiva
                 de Trabajo:
               </strong>
-            </p>
+            </p> -->
 
             <div
-              class="pt-5"
+              class="pt-3"
               v-if="
                 isEditInclude(arrayColumn(objectEdit, 'days_approval')) ||
                 include(
@@ -83,9 +92,31 @@
             >
               <table-collaborator :fields="fields" :items="items" />
             </div>
+            <p
+              v-if="
+                isAvailableTickets && itemsDayApprovalNotTickets.length > 0
+              "
+            >
+              También comunicamos
+              <strong>
+                los días que fueron aprobados y los tiquetes rechazados:</strong
+              >
+            </p>
 
             <div
-              class="pt-5"
+              class="pt-3"
+              v-if="
+                isAvailableTickets && itemsDayApprovalNotTickets.length > 0
+              "
+            >
+              <table-collaborator
+                :fields="fieldsDayAprovalNotTickets"
+                :items="itemsDayApprovalNotTickets"
+              />
+            </div>
+
+            <div
+              class="pt-3"
               v-if="
                 isEditInclude(arrayColumn(objectEdit, 'days_rejected')) ||
                 include(
@@ -99,9 +130,12 @@
             >
               <p>
                 No obstante lo anterior, comunicamos
-                <strong
+                <strong v-if="isAvailableTickets"
                   >el rechazo de los siguientes días de permiso y
                   tiquetes:</strong
+                >
+                <strong v-else
+                  >el rechazo de los siguientes días de permiso:</strong
                 >
               </p>
 
@@ -109,21 +143,11 @@
             </div>
 
             <div
-              class="pt-5"
-              v-if="
-                isEditInclude(arrayColumn(objectEdit, 'days_rejected')) ||
-                (tickets &&
-                  include(
-                    flatten(
-                      licenseArrayColumn('license_employees', 'ticket'),
-                      'status'
-                    ),
-                    'rejected'
-                  ))
-              "
+              class="pt-3"
+              v-if="itemsMotiveRejected.length > 0"
             >
               <p>
-                <strong>Motivos del rechazo</strong>
+                <strong>Motivos del rechazo de los días de permiso </strong>
               </p>
               <div>
                 <table-collaborator
@@ -132,13 +156,23 @@
                 />
               </div>
             </div>
+            <div
+              class="pt-3"
+              v-if="isAvailableTickets && itemsMotiveTicketRejected.length > 0"
+            >
+              <p>
+                <strong>Motivos del rechazo de los tiquetes </strong>
+              </p>
+              <div>
+                <table-collaborator
+                  :fields="fieldsMotiveReject"
+                  :items="itemsMotiveTicketRejected"
+                />
+              </div>
+            </div>
             <p class="pt-5 pb-4">
               <strong> Comentarios adicionales </strong>
-              {{
-                isEdit
-                  ? commentsEdit
-                  : comments
-              }}
+              {{ isEdit ? commentsEdit : comments }}
             </p>
             <p>
               Finalmente, les agradecemos que, como se ausentarán de la Empresa

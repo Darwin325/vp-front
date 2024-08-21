@@ -318,7 +318,7 @@
                                 </tbody>
                               </table>
                             </div>
-                            <div v-if="ticketsApprobals.length > 0">
+                            <div v-if="ticketsCanBeApproved && ticketsApprobals.length > 0">
                               <p
                                 class="p2"
                                 style="
@@ -631,7 +631,6 @@ export default {
           ","
         ); // Fecha final del permiso
         this.tickets = this.request.data.license.tickets;
-
         // Calcula las fechas dentro del rango seleccionado en la solicitud de permiso sindical
         let dates = [];
         let startDate = new Date(
@@ -770,7 +769,8 @@ export default {
     ...mapActions("modRequest", ["actGetRequest", "actSaveComments"]),
     ...mapActions("permisosSindicalesV2License", ["getTraceabilityAction"]),
     makeObjectEditLetter() {
-      this.objectEditLetter = this.employees.map(
+      const me = this;
+      me.objectEditLetter = me.employees.map(
         ({ approvalString, sharp_id, rejectedString, core_employee }) => {
           return {
             sharp_id,
@@ -778,8 +778,9 @@ export default {
             cc: core_employee.cc,
             days_approval: approvalString || null,
             days_rejected: rejectedString || null,
-            reason: this.reason[sharp_id],
-            comments: this.comments,
+            reason: me.reason[sharp_id],
+            comments: me.comments,
+            ticketsApprobals: me.ticketsApprobals
           };
         }
       );
@@ -954,8 +955,6 @@ export default {
           });
         });
       }
-
-      console.log("ticketsApprobals", ticketsApprobals);
       /*me.employees.forEach(worker => {
         if(me.reason[worker.sharp_id]){
           me.reasons.push({
