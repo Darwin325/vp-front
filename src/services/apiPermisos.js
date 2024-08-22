@@ -353,7 +353,7 @@ export default {
   },
 
   saveSignature: async (signature) => {
-    return await AxiosPermisos.post(uri.saveSignatureUri, true, signature);
+    return await AxiosPermisos.postSendFile(uri.saveSignatureUri, true, signature);
   },
 
   savePwdChange: async (data) => {

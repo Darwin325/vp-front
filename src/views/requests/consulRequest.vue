@@ -102,23 +102,23 @@
                               </thead>
                               <tbody
                                 v-for="worker in this.colaboradores"
-                                v-bind:key="worker.core_employee.sharp_id"
+                                v-bind:key="worker?.core_employee?.sharp_id"
                               >
                                 <tr>
                                   <td valign="top">
                                     <p class="p1">
-                                      {{ worker.core_employee.name }}
+                                      {{ worker?.core_employee?.name }}
                                     </p>
                                   </td>
                                   <td bgcolor="#E4EBDB">
-                                    {{ worker.approvalString }}
+                                    {{ worker?.approvalString }}
                                   </td>
                                   <td bgcolor="#F7DADA">
-                                    {{ worker.rejectedString }}
+                                    {{ worker?.rejectedString }}
                                   </td>
                                   <td>
                                     <p class="p1">
-                                      {{ worker.approver.name }}
+                                      {{ worker?.approver?.name }}
                                     </p>
                                   </td>
                                 </tr>
