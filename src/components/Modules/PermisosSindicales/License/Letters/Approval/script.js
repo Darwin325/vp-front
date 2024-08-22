@@ -250,7 +250,27 @@ export default defineComponent({
         },
         {
           key: "date",
-          label: "Fecha",
+          label: "Días y tiquetes aprobados",
+        },
+      ];
+    },
+    fieldsDayNotAproval() {
+      return [
+        {
+          key: "collaborator",
+          label: "Colaborador",
+        },
+        {
+          key: "sharp_id",
+          label: "Sharp ID",
+        },
+        {
+          key: "identification",
+          label: "Cédula",
+        },
+        {
+          key: "date",
+          label: "Días y tiquetes rechazados",
         },
       ];
     },
@@ -270,7 +290,7 @@ export default defineComponent({
         },
         {
           key: "date",
-          label: "Fecha",
+          label: "Días aprobados y tiquetes rechazados",
         },
       ];
     },
@@ -282,7 +302,19 @@ export default defineComponent({
         },
         {
           key: "motive",
-          label: "Motivo de rechazo",
+          label: "Motivo del rechazo de los días de permiso",
+        },
+      ];
+    },
+    fieldsMotiveTicketReject() {
+      return [
+        {
+          key: "collaborator",
+          label: "Colaborador",
+        },
+        {
+          key: "motive",
+          label: "Motivo del rechazo de los tiquetes",
         },
       ];
     },
