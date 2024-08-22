@@ -135,7 +135,7 @@
                 >
               </p>
 
-              <table-collaborator :fields="fields" :items="itemsRejected" />
+              <table-collaborator :fields="fieldsDayNotAproval" :items="itemsRejected" />
             </div>
 
             <div
@@ -161,7 +161,7 @@
               </p>
               <div>
                 <table-collaborator
-                  :fields="fieldsMotiveReject"
+                  :fields="fieldsMotiveTicketReject"
                   :items="itemsMotiveTicketRejected"
                 />
               </div>
