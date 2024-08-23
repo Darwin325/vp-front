@@ -13,7 +13,6 @@
         </b-col>
         <b-col cols="auto">
           <button
-            v-if="canWithCode('oh-analyst')"
             class="button-primary"
             @click.prevent="
               $router.push({
