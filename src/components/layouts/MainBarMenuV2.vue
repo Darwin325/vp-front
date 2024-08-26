@@ -443,6 +443,30 @@
                   />
                 </router-link>
               </div>
+              <div v-if="user.core_role_id == 18">
+                <div
+                  v-if="abrir"
+                  :class="[{ 'active item-arrow': hasSubMenu }]"
+                  @mouseover="showSubMenu = true"
+                  @mouseleave="showSubMenu = false"
+                  style="position: relative"
+                >
+                  <router-link
+                    to="/gestion-de-la-informacion"
+                    class="menu-button color-azul"
+                    @mouseover="showSubMenu = true"
+                    @mouseleave="showSubMenu = false"
+                  >
+                    <img
+                      class="img-icon"
+                      src="@/assets/images/icons/edit.svg"
+                    />
+                    <p class="mb-0 ml-4 d-none d-lg-block">
+                      Gestión de la Info.
+                    </p>
+                  </router-link>
+                </div>
+              </div>
               <div v-if="user.core_role_id == 17">
                 <div
                   v-if="abrir"

@@ -174,6 +174,7 @@ import absenteeismIndex from "../views/modules/health-tracker/V2/absenteeism/inf
 import sve from "../views/SVE/sve.vue";
 import Diagnostic from "../views/SVE/diagnostic.vue";
 import sveManagement from "../views/SVE/sveManagement.vue";
+import FilterGrafic from "../views/SVE/FilterGrafic.vue";
 /* Legal App */
 import DashboardLegal from "../views/Legal/Dashboard";
 import ProcessLegal from "../views/Legal/Process/view";
@@ -739,6 +740,16 @@ const routes = [
       roles: ["oh-specialist", "oh-analyst"],
     },
   },
+  {
+    path: "/gestion-de-la-informacion",
+    name: "filterGrafic",
+    component: FilterGrafic,
+    meta: {
+      middleware: [auth],
+      roles: ["oh-specialist", "oh-analyst"],
+    },
+  },
+  
   {
     path: "/sveManagement",
     name: "sveManagement",
