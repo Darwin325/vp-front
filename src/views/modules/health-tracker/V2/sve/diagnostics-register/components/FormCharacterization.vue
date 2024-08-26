@@ -137,6 +137,10 @@ export default {
           id: "bilateral",
           name: "Bilateral",
         },
+        { 
+          id: "not_applicable",
+          name: "No aplica",
+        }
       ],
       formData: {
         group_diagnostic: null,
