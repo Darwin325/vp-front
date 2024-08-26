@@ -15,6 +15,7 @@
                         <img class="mr-3"  src="@/assets/images/icons/list_alt.svg" width="20px"> <h3 class="m-0">Base de datos maestros</h3>
                     </div>
                     <p>Archivo plano que contiene toda la base de datos de los empleados pertenecientes a la compañía y sus diferentes razones sociales <strong>Solo se permiten archivos .csv</strong></p>
+                    <p><a :href="templateEmployee" target="_blank">Descargar plantilla</a></p>
                 </div>
                 <div class="col-sm-12 col-md-6 mt-sm-3">
                     <div class="file-upload-img col-12">
@@ -152,6 +153,8 @@
 import { mapActions, mapState } from "vuex";
 import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
+import {path} from '@/services/health-tracker/employee/path'
+
 export default {
     name: "novelties",
     components: {
@@ -160,7 +163,8 @@ export default {
   },
   data: () => ({
     nameFile: "",
-    typeOfFile:""
+    typeOfFile:"",
+    templateEmployee: `${process.env.VUE_APP_URL_API}${path?.templateEmployee}`,
   }),
   computed: {
     ...mapState("modOhAnalyst", [
