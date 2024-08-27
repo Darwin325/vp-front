@@ -333,20 +333,6 @@
                                       <div class="row">
                                         <div class="col-12 text-center">
                                           {{ listApproveTkt[row.item.id] }}
-                                          <!--b-form-radio-group
-                                            id="btn-radios-2"
-                                            v-model="listApproveTkt[row.item.id]"
-                                            :options="opcion"
-                                            buttons
-                                            button-variant="outline-primary"
-                                            size="sm"
-                                          ></b-form-radio-group-->
-                                          <!--label class="switch">
-                                            <input type="checkbox" disabled
-                                              v-model="listApproveTkt[row.item.id]"
-                                              readonly>
-                                            <span class="slider round"></span>
-                                          </label-->
                                         </div>
                                       </div>
                                     </template>
@@ -377,80 +363,10 @@
                                     </template>
                                   </b-table>
                                 </div>
-                                <!--div class="row">
-                                  <div class="col-12">
-                                    <p v-show="this.statusTkts == false" class="mb-md-0" align="center">
-                                      <button
-                                        type="button"
-                                        class="button3 default"
-                                        v-on:click="addTks = true">
-                                        + Solicitar tiquetes
-                                      </button>
-                                    </p>
-                                  </div>
-                                </div-->
                               </div>
                             </b-card-text>
                           </b-card-body>
                         </b-collapse>
-
-                        <!--b-card-header header-tag="header" class="p-1" role="tab">
-                          <b-button class="button1" block v-b-toggle.accordion-3 variant="info">
-                            Comentarios
-                            <span class="when-opened">
-                              <img class="centerImg1" src="@/assets/images/icons/chevron-up.svg">
-                            </span>
-                            <span class="when-closed">
-                              <img class="centerImg1" src="@/assets/images/icons/chevron-down.svg">
-                            </span>
-                          </b-button>
-                        </b-card-header>
-                        <b-collapse id="accordion-3" accordion="my-accordion" role="tabpanel">
-                          <b-card-body class="px-5">
-                            <b-card-text>
-                              <div class="row">
-                                <div class="col-12 mb-md-1">
-                                  <textarea class="form-control"
-                                    v-model="comentario"
-                                    placeholder="Ingresar comentario..."
-                                    ref="input"
-                                    rows="5">
-                                  </textarea>
-                                </div>
-                              </div>
-                              <div class="row" align="right">
-                                <div class="col-12 mb-md-5">
-                                  <button
-                                      type="button"
-                                      class="button4"
-                                      v-on:click="updateComment()">
-                                    Guardar
-                                  </button>
-                                </div>
-                              </div>
-                              <div class="content scrollable">
-                                <div
-                                  v-for="comment in this.comments.slice().reverse()"
-                                  :key="comment.id">
-                                  <div class="row">
-                                    <div class="col-9 mb-md-0">
-                                      <p class="p1"><b>{{comment.core_employee.name}}</b>-({{comment.core_employee.core_role.name}})</p>
-                                    </div>
-                                    <div class="col-3 mb-md-0" align="right">
-                                      <p class="p1">{{formatDateShow(comment.created_at)}}</p>
-                                    </div>
-                                  </div>
-                                  <div class="row">
-                                    <div class="col-12 mb-md-0"  align="left">
-                                      <p class="p1">{{comment.text}}</p>
-                                      <img src="@/assets/images/icons/bar.svg">
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </b-card-text>
-                          </b-card-body>
-                        </b-collapse-->
                       </b-card>
                       <div class="row" v-if="conditionCancelLicense">
                         <div class="col-6 pt-5" align="center">
@@ -462,11 +378,6 @@
                             Cancelar Permiso
                           </button>
                         </div>
-                        <!--div class="col-6 pt-5" align="center" v-else-if="this.statusRequest === 'pending'">
-                          <button type="button" class="btn btn-block btn-white-1" v-on:click="validationRequest()">
-                            Solicitar revision
-                          </button>
-                        </div-->
                         <div
                           class="col-6 pt-5"
                           align="center"
@@ -815,7 +726,17 @@ export default {
   computed: {
     ...mapGetters("permisosSindicalesV2License", ["getProcessingRetraction"]),
     show_letter_by_is_retraction() {
-      return !!this.colaboradores.find(({ status }) => status === "retraction");
+      const me = this;
+      let status = false;
+      me.colaboradores.some((item) => {
+        const record = item?.days?.some((x) => x?.status === "retraction");
+        if (record) {
+          status = true;
+          return true;
+        }
+        return false;
+      });
+      return status;
     },
     id() {
       return Number(this.$route.params.id || 0);
