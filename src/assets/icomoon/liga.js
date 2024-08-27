@@ -1021,7 +1021,6 @@
                             }
                         }
                         el.innerHTML = innerHTML;
-                        console.log('el.innerHTML ', el.innerHTML )
                     }
                 }
             }
