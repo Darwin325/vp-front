@@ -1016,11 +1016,11 @@
                     innerHTML = el.innerHTML;
                     if (innerHTML && innerHTML.length > 1) {
                         for (key in icons) {
-                            if (icons.hasOwnProperty(key)) {
+                            if (Object.prototype.hasOwnProperty.call(icons, key)) {
                                 innerHTML = innerHTML.replace(new RegExp(key, 'g'), icons[key]);
                             }
                         }
-                        el.innerHTML = innerHTML;
+                        el.textContent = innerHTML;
                     }
                 }
             }
