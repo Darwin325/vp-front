@@ -235,6 +235,7 @@ export default defineComponent({
       return result.join(" ");
     },
     fields() {
+      const me = this;
       return [
         {
           key: "collaborator",
@@ -250,11 +251,12 @@ export default defineComponent({
         },
         {
           key: "date",
-          label: "Días y tiquetes aprobados",
+          label: me.tickets ? "Días y tiquetes aprobados" : "Días aprobados",
         },
       ];
     },
     fieldsDayNotAproval() {
+      const me = this;
       return [
         {
           key: "collaborator",
@@ -270,7 +272,7 @@ export default defineComponent({
         },
         {
           key: "date",
-          label: "Días y tiquetes rechazados",
+          label: me.tickets ? "Días y tiquetes rechazados" : "Días rechazados",
         },
       ];
     },
