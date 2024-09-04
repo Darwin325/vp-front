@@ -466,6 +466,17 @@
                     </p>
                   </router-link>
                 </div>
+                <div v-else tooltip="Gestión de la Info." flow="right">
+                  <router-link
+                    to="/gestion-de-la-informacion"
+                    class="menu-button color-azul"
+                  >
+                    <img
+                      class="icon mx-auto"
+                      src="@/assets/images/icons/edit.svg"
+                    />
+                  </router-link>
+                </div>
               </div>
               <div v-if="user.core_role_id == 17">
                 <div

@@ -46,35 +46,18 @@
           </div>
           <div class="col-md-3 mb-4">
             <Typography
-              text="Site"
+              text="Ubicación"
               variant="CTA"
               color="#5d5fef"
               class="border-filters-title"
             />
             <div class="pt-2 space-y-4">
               <Select
-                label="Site"
+                label="Ubicación"
                 name="site"
                 :options="[]"
                 :value="valuesFilter.site"
                 v-model="valuesFilter.site"
-              />
-            </div>
-          </div>
-          <div class="col-md-3 mb-4">
-            <Typography
-              text="Tipo de SVE"
-              variant="CTA"
-              color="#5d5fef"
-              class="border-filters-title"
-            />
-            <div class="pt-2 space-y-4">
-              <Select
-                label="Tipo de SVE"
-                name="site"
-                :options="optionsSVE"
-                :value="valuesFilter.type_sve"
-                v-model="valuesFilter.type_sve"
               />
             </div>
           </div>
@@ -92,6 +75,23 @@
                 :options="[]"
                 :value="valuesFilter.employee"
                 v-model="valuesFilter.employee"
+              />
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <Typography
+              text="Tipo de SVE"
+              variant="CTA"
+              color="#5d5fef"
+              class="border-filters-title"
+            />
+            <div class="pt-2 space-y-4">
+              <Select
+                label="Tipo de SVE"
+                name="site"
+                :options="optionsSVE"
+                :value="valuesFilter.type_sve"
+                v-model="valuesFilter.type_sve"
               />
             </div>
           </div>

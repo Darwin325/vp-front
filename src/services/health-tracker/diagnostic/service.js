@@ -130,6 +130,10 @@ async function deletePCL(id) {
   return await AxiosPermisos.delete(`${path.detailPCL}/${id}`, true, "v2");
 }
 
+async function getStatistics (data) {
+  return await AxiosPermisos.get(`${path.statistics}`, true, 'v2', data);
+}
+
 function debounce(func, wait) {
   let timer;
   return function (...args) {
@@ -163,4 +167,5 @@ export {
   detailPCL,
   deletePCL,
   debounce,
+  getStatistics,
 };
