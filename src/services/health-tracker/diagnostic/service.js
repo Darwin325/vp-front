@@ -130,10 +130,21 @@ async function deletePCL(id) {
   return await AxiosPermisos.delete(`${path.detailPCL}/${id}`, true, "v2");
 }
 
-async function getStatistics (data) {
-  return await AxiosPermisos.get(`${path.statistics}`, true, 'v2', data);
+async function getStatistics(data = {}) {
+  return await AxiosPermisos.get(`${path.statistics}`, true, "v2", data);
 }
 
+async function getLocations(data) {
+  return await AxiosPermisos.get(`${path.locations}`, true, "v2", data);
+}
+
+async function getAreas(data) {
+  return await AxiosPermisos.get(`${path.areas}`, true, "v2", data);
+}
+
+async function getEmployees(data = {}, signal) {
+  return await AxiosPermisos.get(`${path.employees}`, true, "v2", data, signal);
+}
 function debounce(func, wait) {
   let timer;
   return function (...args) {
@@ -168,4 +179,7 @@ export {
   deletePCL,
   debounce,
   getStatistics,
+  getLocations,
+  getAreas,
+  getEmployees,
 };

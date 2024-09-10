@@ -23,16 +23,16 @@ export default {
       type: String,
       default: "",
     },
-    refChart:{
+    refChart: {
       type: String,
       default: "",
-    }
+    },
   },
   data() {
     return {
       options: {
         chart: {
-          width: '100%',
+          width: "100%",
           toolbar: {
             show: false,
           },
@@ -54,25 +54,28 @@ export default {
     categories() {
       const me = this;
       me.updateChart();
-    }
+    },
   },
   methods: {
     updateChart() {
       const me = this;
-      me.$refs[me.refChart].updateOptions({
+      const chart = me.$refs[me.refChart];
+      chart.updateOptions({
         xaxis: {
           categories: me.categories,
         },
       });
-      console.log(me.series)
-      me.$refs[me.refChart].updateSeries(me.series);
-    }
+      chart.updateSeries(me.series);
+    },
   },
   created() {
     const me = this;
     me.options.title.text = me.title;
+  },
+  mounted() {
+    const me = this;
     me.options.xaxis.categories = me.categories;
-  }
+  },
 };
 </script>
 

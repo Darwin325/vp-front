@@ -13,9 +13,9 @@
           <h2>Nacional</h2>
         </div>
         <div class="col-12 mt-4 mb-4">
-          <FilterComponent :optionsSVE="optionsSVE" />
+          <FilterComponent :optionsSVE="optionsSVE" :loading="isLoading" @submitFilter="submitFilter" />
         </div>
-        <b-overlay :show="isLoaging" rounded="sm">
+        <b-overlay :show="isLoading" rounded="sm">
           <template #overlay>
             <OverlayButton clase="overlay-md"> </OverlayButton>
           </template>
@@ -79,7 +79,7 @@
             <GraficBar
               :series="seriesDiagnostics"
               :categories="diagnostics"
-              ref="char-diagnostic"
+              refChart="chart-diagnostic"
               title="Rating Diagnóstico"
             />
           </div>
@@ -112,7 +112,7 @@
                   :series="series1"
                   :categories="categories1"
                   title=""
-                  ref="char-1"
+                  refChart="chart-1"
                 />
               </div>
               <div class="col-6">
@@ -125,9 +125,6 @@
                   <li>{{ data?.count_by_category?.eps_notification }} cuentan con notificación a la EPS.</li>
                   <li>{{ data?.count_by_category?.furel_uploaded }} tienen el FUREL cargado.</li>
                   <li>{{ data?.count_by_category?.ministry_notification_uploaded }} han sido notificadas al Ministerio.</li>
-                  <li>
-                    30 (Falta) han alcanzado la notificación a la EPS para seguimiento.
-                  </li>
                   <li>
                     Un total de {{ data?.count_by_category?.max_medical_improvement }} casos han logrado una mejoría médica máxima.
                   </li>
@@ -216,7 +213,7 @@ export default {
       series1: [
         {
           name: "",
-          data: [10, 30, 20, 50, 40],
+          data: [0,0,0,0,0],
         },
       ],
       diagnostics: [],
@@ -235,8 +232,9 @@ export default {
       seriesClaims: [],
       labelsStatus: [],
       seriesStatus: [],
-      isLoaging: true,
+      isLoading: true,
       data: null,
+      params: null
     };
   },
   computed: {
@@ -256,23 +254,15 @@ export default {
     },
     async loadStatistics() {
       const me = this;
-      me.labelsStatus = [];
-      me.seriesStatus = [];
-      me.diagnostics = [];
-      me.seriesClaims = [];
-      me.seriesDiagnostics = [
-        {
-          name: "Diagnósticos",
-          data: [],
-        },
-      ];
-      me.isLoaging = true;
+      //Grafic total
+      const seriesTotals = [];
+      me.resetGrafics();
+      me.isLoading = true;
       try {
-        const { data } = await getStatistics();
+        const { data } = await getStatistics(me.params);
         console.log(data);
         me.data = data;
-        //Grafic total
-        const seriesTotals = [];
+        
         const groupMonth = Object.values(data?.group_by_month).flat();
         groupMonth.forEach((x) => {
           const record = seriesTotals.find((y) => y.month === x.month);
@@ -313,25 +303,59 @@ export default {
         });
         //Grafic Claims
         me.seriesClaims = [
-          data?.total_by_claims.accidente_laboral,
-          data?.total_by_claims.accidente_comun,
-          data?.total_by_claims.enfermedad_comun,
-          data?.total_by_claims.enfermedad_laboral,
+          data?.total_by_claims.accidente_laboral ? data?.total_by_claims.accidente_laboral : 0,
+          data?.total_by_claims.accidente_comun ? data?.total_by_claims.accidente_comun : 0,
+          data?.total_by_claims.enfermedad_comun ? data?.total_by_claims.enfermedad_comun : 0,
+          data?.total_by_claims.enfermedad_laboral ? data?.total_by_claims.enfermedad_laboral : 0,
         ];
         //Grafic series1
-        me.series1[0].data = [
+        const series1 = [
           data?.count_by_category.max_medical_improvement,
           data?.count_by_category.investigated,
           data?.count_by_category.eps_notification,
           data?.count_by_category.ministry_notification_uploaded,
           data?.count_by_category.furel_uploaded,
         ];
-        console.log('series1',me.series1)
+        me.series1 = [{
+          name: "",
+          data: series1
+        }];
       } catch (error) {
         console.log(error);
       } finally {
-        me.isLoaging = false;
+        me.isLoading = false;
       }
+    },
+    submitFilter(values) {
+      const me = this;
+      me.params = {...values};
+      me.loadStatistics();
+    },
+    resetGrafics() {
+      const me = this;
+      me.data = null;
+      me.labelsStatus = [];
+      me.seriesStatus = [];
+      me.diagnostics = [];
+      me.seriesClaims = [];
+      me.seriesDiagnostics = [
+        {
+          name: "Diagnósticos",
+          data: [],
+        },
+      ];
+      me.series1 = [
+        {
+          name: "",
+          data: [0,0,0,0,0],
+        },
+      ];
+      
+      me.categoriesTotals = [];
+      me.seriesTotals[0].data = [];
+      me.seriesTotals[1].data = [];
+      me.seriesTotals[2].data = [];
+      me.seriesTotals[3].data = [];
     },
   },
   mounted() {

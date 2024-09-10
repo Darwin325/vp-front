@@ -44,7 +44,7 @@
       </div>
       <div class="col-md-4" v-if="selectedSociety !== null">
         <div class="title-filters">
-          Perido convencional
+          Periodo convencional
         </div>
         <div class="baseline_box mb-2" tabindex="0">
           <label>Perido convencional</label>
