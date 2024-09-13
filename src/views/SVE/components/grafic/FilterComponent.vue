@@ -220,7 +220,7 @@ export default {
       loadingEmploye: false,
       loadingArea: false,
       loadingLocation: false,
-      finalDate: '',
+      finalDate: "",
     };
   },
   computed: {
@@ -235,9 +235,12 @@ export default {
     ["valuesFilter.init_date"]: {
       handler() {
         const me = this;
-        me.finalDate = '';
-        me.valuesFilter.end_date = '';
-        me.finalDate = me.$moment(me.valuesFilter.init_date).add(1, 'year').format('YYYY-MM-DD');
+        me.finalDate = "";
+        me.valuesFilter.end_date = "";
+        me.finalDate = me
+          .$moment(me.valuesFilter.init_date)
+          .add(1, "year")
+          .format("YYYY-MM-DD");
       },
     },
   },
@@ -256,18 +259,18 @@ export default {
     },
     submitFilter() {
       const me = this;
-      console.log('me.valuesFilter', me.valuesFilter)
+      console.log("me.valuesFilter", me.valuesFilter);
       const searchValue = {
         ...(me.valuesFilter.init_date && {
           init_date: me.valuesFilter.init_date,
         }),
         ...(me.valuesFilter.end_date && { end_date: me.valuesFilter.end_date }),
         ...(me.valuesFilter.employee && {
-          "employee[0]": me.valuesFilter.employee?.id,
+          employee: me.valuesFilter.employee?.id,
         }),
         ...(me.valuesFilter.area && { "area[0]": me.valuesFilter?.area?.id }),
         ...(me.valuesFilter.type_sve && {
-          type_sve: me.valuesFilter.type_sve.id,
+          "sve[0]": me.valuesFilter.type_sve.id,
         }),
         ...(me.valuesFilter.location && {
           "location[0]": me.valuesFilter.location.id,

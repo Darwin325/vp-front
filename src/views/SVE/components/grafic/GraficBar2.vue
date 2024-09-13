@@ -1,6 +1,6 @@
 <template>
   <apexchart
-    ref="chart"
+    :ref="refChart"
     type="bar"
     height="350"
     :options="options"
@@ -20,6 +20,10 @@
         default: () => [],
       },
       title: {
+        type: String,
+        default: "",
+      },
+      refChart: {
         type: String,
         default: "",
       },
@@ -70,6 +74,10 @@
       }
     },
     watch: {
+      series() {
+        const me = this;
+        me.updateChart();
+      },
       categories() {
         const me = this;
         me.updateChart();
@@ -78,12 +86,13 @@
     methods: {
       updateChart() {
         const me = this;
-        me.$refs.chart.updateOptions({
+        const chart = me.$refs[me.refChart];
+        chart.updateOptions({
           xaxis: {
             categories: me.categories,
           },
         });
-        me.$refs.chart.updateSeries(me.series);
+        chart.updateSeries(me.series);
       }
     }
   }

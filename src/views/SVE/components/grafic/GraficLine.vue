@@ -1,9 +1,10 @@
 <template>
   <apexchart
+    :ref="refChart"
     type="line"
     height="350"
     :options="options"
-    :series="series2"
+    :series="series"
   ></apexchart>
 </template>
 
@@ -14,14 +15,18 @@ export default {
       type: Array,
       default: () => [],
     },
-    categories: {
+    labels: {
       type: Array,
       default: () => [],
     },
     title: {
       type: String,
       default: "",
-    }
+    },
+    refChart: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -44,20 +49,7 @@ export default {
           enabled: true,
           enabledOnSeries: [1],
         },
-        labels: [
-          "01 Jan 2001",
-          "02 Jan 2001",
-          "03 Jan 2001",
-          "04 Jan 2001",
-          "05 Jan 2001",
-          "06 Jan 2001",
-          "07 Jan 2001",
-          "08 Jan 2001",
-          "09 Jan 2001",
-          "10 Jan 2001",
-          "11 Jan 2001",
-          "12 Jan 2001",
-        ],
+        labels: [],
         yaxis: [
           {
             title: {
@@ -72,14 +64,38 @@ export default {
           },
         ],
       },
-      series2: [],
     };
+  },
+  watch: {
+    series() {
+      const me = this;
+      me.updateChart();
+    },
+    labels() {
+      const me = this;
+      me.updateChart();
+    },
+  },
+  methods: {
+    updateChart() {
+      const me = this;
+      const chart = me.$refs[me.refChart];
+      me.$refs[me.refChart].updateOptions(
+        {
+          labels: [...me.labels],
+        }
+      );
+      chart.updateSeries(me.series);
+    },
   },
   created() {
     const me = this;
     me.options.title.text = me.title;
-    me.series2 = me.series;
-  }
+  },
+  mounted() {
+    const me = this;
+    me.options.labels = [...me.labels];
+  },
 };
 </script>
 

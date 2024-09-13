@@ -13,7 +13,11 @@
           <h2>Nacional</h2>
         </div>
         <div class="col-12 mt-4 mb-4">
-          <FilterComponent :optionsSVE="optionsSVE" :loading="isLoading" @submitFilter="submitFilter" />
+          <FilterComponent
+            :optionsSVE="optionsSVE"
+            :loading="isLoading"
+            @submitFilter="submitFilter"
+          />
         </div>
         <b-overlay :show="isLoading" rounded="sm">
           <template #overlay>
@@ -23,8 +27,9 @@
             <div class="row">
               <div class="col-8">
                 <GraficBar2
-                  :series="seriesTotals"
+                  refChart="chart-totals"
                   :categories="categoriesTotals"
+                  :series="seriesTotals"
                 />
               </div>
               <div class="col-4">
@@ -57,17 +62,50 @@
           <div class="col-12 mt-4">
             <div class="row">
               <div class="col-8">
-                <GraficLine :series="seriesPrevalence" title="Prevalencia" />
+                <GraficLine
+                  :series="seriesPrevalence"
+                  :labels="labelsPrevalence"
+                  title="Prevalencia"
+                  refChart="chart-prevelance"
+                />
               </div>
               <div class="col-4">
                 <div class="d-flex flex-column">
                   <div class="d-flex justify-content-between mb-2">
-                    <strong>Prevalencia a nivel nacional:</strong> 24%
+                    <strong>Prevalencia a nivel nacional:</strong>
+                    {{ data?.prevalence?.general_prevalence }}%
                   </div>
                   <div class="d-flex justify-content-between mb-2">
                     <strong
                       >Incidencia casos nuevo de acuerdo al periodo de
-                      tiempo:</strong
+                      tiempo</strong
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <hr class="hr-filter-info" />
+          <div class="col-12 mt-4">
+            <div class="row">
+              <div class="col-8">
+                <GraficLine
+                  :series="seriesIncidence"
+                  :labels="labelsIncidence"
+                  title="Incidencia"
+                  refChart="chart-incidence"
+                />
+              </div>
+              <div class="col-4">
+                <div class="d-flex flex-column">
+                  <div class="d-flex justify-content-between mb-2">
+                    <strong>Incidencia a nivel nacional:</strong>
+                    {{ data?.prevalence?.incidence }}%
+                  </div>
+                  <div class="d-flex justify-content-between mb-2">
+                    <strong
+                      >Incidencia casos nuevo de acuerdo al periodo de
+                      tiempo</strong
                     >
                   </div>
                 </div>
@@ -117,16 +155,33 @@
               </div>
               <div class="col-6">
                 <p>
-                  Actualmente, tienes {{ data?.count_by_category?.total_diseases }} enfermedades registradas en tu
-                  ubicación:
+                  Actualmente, tienes
+                  {{ data?.count_by_category?.total_diseases }} enfermedades
+                  registradas en tu ubicación:
                 </p>
                 <ul style="list-style: disc">
-                  <li>{{ data?.count_by_category?.investigated }} han sido investigadas.</li>
-                  <li>{{ data?.count_by_category?.eps_notification }} cuentan con notificación a la EPS.</li>
-                  <li>{{ data?.count_by_category?.furel_uploaded }} tienen el FUREL cargado.</li>
-                  <li>{{ data?.count_by_category?.ministry_notification_uploaded }} han sido notificadas al Ministerio.</li>
                   <li>
-                    Un total de {{ data?.count_by_category?.max_medical_improvement }} casos han logrado una mejoría médica máxima.
+                    {{ data?.count_by_category?.investigated }} han sido
+                    investigadas.
+                  </li>
+                  <li>
+                    {{ data?.count_by_category?.eps_notification }} cuentan con
+                    notificación a la EPS.
+                  </li>
+                  <li>
+                    {{ data?.count_by_category?.furel_uploaded }} tienen el
+                    FUREL cargado.
+                  </li>
+                  <li>
+                    {{
+                      data?.count_by_category?.ministry_notification_uploaded
+                    }}
+                    han sido notificadas al Ministerio.
+                  </li>
+                  <li>
+                    Un total de
+                    {{ data?.count_by_category?.max_medical_improvement }} casos
+                    han logrado una mejoría médica máxima.
                   </li>
                 </ul>
                 <p>
@@ -172,14 +227,28 @@ export default {
         {
           name: "Personas",
           type: "column",
-          data: [440, 505, 414, 671, 227, 413, 201, 352, 752, 320, 257, 160],
+          data: [],
         },
         {
           name: "Enfermedad laboral",
           type: "line",
-          data: [23, 42, 35, 27, 43, 22, 17, 31, 22, 22, 12, 16],
+          data: [],
         },
       ],
+      labelsPrevalence: [],
+      seriesIncidence: [
+        {
+          name: "Personas",
+          type: "column",
+          data: [],
+        },
+        {
+          name: "Enfermedad laboral",
+          type: "line",
+          data: [],
+        },
+      ],
+      labelsIncidence: [],
       seriesTotals: [
         {
           name: "Enfermedad laboral",
@@ -213,7 +282,7 @@ export default {
       series1: [
         {
           name: "",
-          data: [0,0,0,0,0],
+          data: [0, 0, 0, 0, 0],
         },
       ],
       diagnostics: [],
@@ -234,7 +303,7 @@ export default {
       seriesStatus: [],
       isLoading: true,
       data: null,
-      params: null
+      params: null,
     };
   },
   computed: {
@@ -262,7 +331,7 @@ export default {
         const { data } = await getStatistics(me.params);
         console.log(data);
         me.data = data;
-        
+
         const groupMonth = Object.values(data?.group_by_month).flat();
         groupMonth.forEach((x) => {
           const record = seriesTotals.find((y) => y.month === x.month);
@@ -283,13 +352,28 @@ export default {
             });
           }
         });
+        me.categoriesTotals = [];
         seriesTotals.forEach((x) => {
           me.categoriesTotals.push(x.month);
           x.claims.forEach((y) => {
             me.seriesTotals.find((z) => z.text === y.name)?.data.push(y.total);
           });
         });
+        //Grafic Prevalence
+        data?.prevalence?.prevalence_graph.sort((a, b) => a.year - b.year);
+        data?.prevalence?.prevalence_graph.forEach((item) => {
+          me.labelsPrevalence.push(item?.year);
+          me.seriesPrevalence[0].data.push(item?.people_count);
+          me.seriesPrevalence[1].data.push(item?.occupational_diseases_count);
+        });
         // ------------------------------------
+        //Grafic Prevalence
+        data?.prevalence?.incidence_graph.forEach((item) => {
+          me.labelsIncidence.push(item?.month);
+          me.seriesIncidence[0].data.push(item?.people_count);
+          me.seriesIncidence[1].data.push(item?.occupational_diseases_count);
+        });
+        // ----------------------------------
         //Grafic Diagnostics
         data.diagnostic_ranking.forEach((x) => {
           me.diagnostics.push(x?.code ?? "Sin code");
@@ -303,10 +387,18 @@ export default {
         });
         //Grafic Claims
         me.seriesClaims = [
-          data?.total_by_claims.accidente_laboral ? data?.total_by_claims.accidente_laboral : 0,
-          data?.total_by_claims.accidente_comun ? data?.total_by_claims.accidente_comun : 0,
-          data?.total_by_claims.enfermedad_comun ? data?.total_by_claims.enfermedad_comun : 0,
-          data?.total_by_claims.enfermedad_laboral ? data?.total_by_claims.enfermedad_laboral : 0,
+          data?.total_by_claims.accidente_laboral
+            ? data?.total_by_claims.accidente_laboral
+            : 0,
+          data?.total_by_claims.accidente_comun
+            ? data?.total_by_claims.accidente_comun
+            : 0,
+          data?.total_by_claims.enfermedad_comun
+            ? data?.total_by_claims.enfermedad_comun
+            : 0,
+          data?.total_by_claims.enfermedad_laboral
+            ? data?.total_by_claims.enfermedad_laboral
+            : 0,
         ];
         //Grafic series1
         const series1 = [
@@ -316,10 +408,12 @@ export default {
           data?.count_by_category.ministry_notification_uploaded,
           data?.count_by_category.furel_uploaded,
         ];
-        me.series1 = [{
-          name: "",
-          data: series1
-        }];
+        me.series1 = [
+          {
+            name: "",
+            data: series1,
+          },
+        ];
       } catch (error) {
         console.log(error);
       } finally {
@@ -328,7 +422,7 @@ export default {
     },
     submitFilter(values) {
       const me = this;
-      me.params = {...values};
+      me.params = { ...values };
       me.loadStatistics();
     },
     resetGrafics() {
@@ -347,11 +441,35 @@ export default {
       me.series1 = [
         {
           name: "",
-          data: [0,0,0,0,0],
+          data: [0, 0, 0, 0, 0],
         },
       ];
-      
-      me.categoriesTotals = [];
+      me.seriesPrevalence = [
+        {
+          name: "Personas",
+          type: "column",
+          data: [],
+        },
+        {
+          name: "Enfermedad laboral",
+          type: "line",
+          data: [],
+        },
+      ];
+      me.labelsPrevalence = [];
+      me.seriesIncidence = [
+        {
+          name: "Personas",
+          type: "column",
+          data: [],
+        },
+        {
+          name: "Enfermedad laboral",
+          type: "line",
+          data: [],
+        },
+      ];
+      me.labelsIncidence = [];
       me.seriesTotals[0].data = [];
       me.seriesTotals[1].data = [];
       me.seriesTotals[2].data = [];
