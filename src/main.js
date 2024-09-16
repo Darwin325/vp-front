@@ -14,6 +14,8 @@ import store from './store'
 import axios from 'axios'
 import VueAxios from 'vue-axios'
 import VueBootstrapTypeahead from 'vue-bootstrap-typeahead'
+import VueApexCharts from 'vue-apexcharts'
+
 //import VueCurrencyFilter from 'vue-currency-filter'
 //import VuePageTransition from 'vue-page-transition'
 import CKEditor from '@ckeditor/ckeditor5-vue2';
@@ -34,6 +36,8 @@ import '@/assets/scss/app.scss'
 import VueMonthlyPicker from 'vue-monthly-picker'
 
 import Vuelidate from 'vuelidate'
+Vue.use(VueApexCharts)
+
 Vue.use(Vuelidate)
 
 //load axios
@@ -67,6 +71,8 @@ import LoaderV2 from '../src/components/common/loaders/LoaderV2.vue'
 import LoaderDotsV2 from '../src/components/common/loaders/LoaderDotsV2.vue'
 Vue.component('loaderVersion2', LoaderV2)
 Vue.component('loaderDotsV2', LoaderDotsV2)
+
+Vue.component('apexchart', VueApexCharts)
 
 // Mixis if using global
 import functions from '@/plugins/mixins/functions'

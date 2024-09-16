@@ -18,5 +18,9 @@ import {
   savePCL: basePath.concat('/pcl'),
   editPCL: basePath.concat('/pcl'),
   detailPCL: basePath.concat('/pcl'),
+  statistics: basePath.concat('/diagnostic-log/statistics'),
+  locations: '/locations/analyst',
+  areas: '/areas/analyst',
+  employees: basePath.concat('/employee/by-location'),
  }
  export { path }

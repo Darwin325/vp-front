@@ -23,16 +23,6 @@
                   @input="onSelect"
                   @search="searchGroup"
                 />
-                <!-- <Select
-                  label="Grupo de Diagnóstico"
-                  name="group_diagnostic"
-                  v-model="formData.group_diagnostic"
-                  :options="optionsGroup"
-                  :value="formData.group_diagnostic"
-                  :required="true"
-                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
-                  @onSelect="onSelect"
-                /> -->
               </b-col>
               <b-col cols="12" class="mb-4">
                 <SelectSearch
@@ -46,15 +36,6 @@
                   @input="onSelectDiagnostic"
                   @search="searchDiagnostic"
                 />
-                <!-- <Select
-                  label="Diagnóstico"
-                  name="diagnostic"
-                  v-model="formData.diagnostic"
-                  :required="true"
-                  :options="optionsDiagnostic"
-                  :value="formData.diagnostic"
-                  :disabled="isEdit || isBusy || optionsGroup.length === 0"
-                /> -->
               </b-col>
               <b-col cols="12" class="mb-4">
                 <Select
