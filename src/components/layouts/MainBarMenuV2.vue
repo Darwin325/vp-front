@@ -443,7 +443,7 @@
                   />
                 </router-link>
               </div>
-              <div v-if="user.core_role_id == 18">
+              <div v-if="user.core_role_id == 18 || user.core_role_id == 17">
                 <div
                   v-if="abrir"
                   :class="[{ 'active item-arrow': hasSubMenu }]"

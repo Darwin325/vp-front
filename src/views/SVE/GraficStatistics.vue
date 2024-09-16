@@ -75,6 +75,15 @@
                     <strong>Prevalencia a nivel nacional:</strong>
                     {{ data?.prevalence?.general_prevalence }}%
                   </div>
+                  <div
+                    class="d-flex justify-content-between mb-2"
+                    v-for="(item, index) in data?.prevalence
+                      ?.prevalence_by_location"
+                    :key="index"
+                  >
+                    <strong>{{ item?.location }}:</strong>
+                    {{ item?.prevalence }}%
+                  </div>
                 </div>
               </div>
             </div>
@@ -317,7 +326,6 @@ export default {
       me.isLoading = true;
       try {
         const { data } = await getStatistics(me.params);
-        console.log(data);
         me.data = data;
 
         const groupMonth = Object.values(data?.group_by_month).flat();
