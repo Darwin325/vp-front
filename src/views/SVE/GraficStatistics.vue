@@ -75,12 +75,6 @@
                     <strong>Prevalencia a nivel nacional:</strong>
                     {{ data?.prevalence?.general_prevalence }}%
                   </div>
-                  <div class="d-flex justify-content-between mb-2">
-                    <strong
-                      >Incidencia casos nuevo de acuerdo al periodo de
-                      tiempo</strong
-                    >
-                  </div>
                 </div>
               </div>
             </div>
@@ -101,12 +95,6 @@
                   <div class="d-flex justify-content-between mb-2">
                     <strong>Incidencia a nivel nacional:</strong>
                     {{ data?.prevalence?.incidence }}%
-                  </div>
-                  <div class="d-flex justify-content-between mb-2">
-                    <strong
-                      >Incidencia casos nuevo de acuerdo al periodo de
-                      tiempo</strong
-                    >
                   </div>
                 </div>
               </div>
