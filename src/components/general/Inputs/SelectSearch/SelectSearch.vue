@@ -10,6 +10,7 @@
       :options="options"
       :loading="loading"
       :disabled="disabled"
+      :placeholder="placeholder"
       @input="handleInput"
       @search="handleSearch"
     >
@@ -52,6 +53,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    placeholder: {
+      type: String,
+      default: '',
+    }
   },
   data() {
     return {
