@@ -1961,7 +1961,7 @@ export default {
    */
 
   saveFileAbs: async (data) => {
-    return await AxiosPermisos.post(uri.saveFileAbs, true, data, 'v2');
+    return await AxiosPermisos.postSendFile(uri.saveFileAbs, true, data, 'v2');
   },
 
 
