@@ -1367,8 +1367,9 @@ export default {
 
       ]
       this.datatableAbs.rows = []
+      console.log('this.userAbs',this.userAbs)
       this.userAbs.data.forEach(x => {
-        let status = {}
+        let status = null
         switch (x.status){
           case 'Pendiente' :
             status = {
@@ -1397,7 +1398,7 @@ export default {
           dx:x.diagnosis,
           origin: x.origin,
           view: `<span style="cursor: pointer;"><img class="centerImg1 mr-1" src="${require('@/assets/images/icons/eye-line.png')}" width="20px"/> </span>`,
-          certificate: `<span class="d-inline-flex" style="background-color:${status.backgroundColor}; color:${status.color}"><img class="centerImg1 mr-1"  src="${require('@/assets/images/icons/' + status.icon)}" width="20px">${status.text}</span>`
+          certificate: status ? `<span class="d-inline-flex" style="background-color:${status?.backgroundColor}; color:${status?.color}"><img class="centerImg1 mr-1"  src="${require('@/assets/images/icons/' + status?.icon)}" width="20px">${status?.text}</span>` : '',
         })
       })
       this.chartLabels= [
