@@ -39,7 +39,7 @@
                     <div class="d-flex align-items-center mb-4">
                         <img class="mr-3"  src="@/assets/images/icons/event_seat.svg" width="20px"> <h3 class="m-0">Reporte de Ausentismos general</h3>
                     </div>
-                    <p>Archivo plano que contiene el reporte total de Ausentismos en la compañia</p>
+                    <p>Archivo plano que contiene el reporte total de Ausentismos en la compañia. <strong>Solo se permiten archivos .csv</strong></p>
                 </div>
                 <div class="col-sm-12 col-md-6">
                     <div class="file-upload-img col-12">
@@ -47,7 +47,7 @@
                         type="file"
                         id="fileDocuAbs"
                         @change="fileSelected('abs')"
-                        accept=".xlsx"
+                        accept=".csv"
                         required
                         />
                         <span>
