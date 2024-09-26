@@ -196,7 +196,7 @@ export default {
       return this.message
     },
     get_message_success_file_general () {
-      return this.message.message
+      return this.message?.message ? this.message.message : this.message
     }
   },
   methods: {
@@ -307,11 +307,16 @@ export default {
       form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileDocuEmployees')))
       await this.actSaveFileEmployeeHT(form_data)
       this.checkUpload()
+      const idFile = document.querySelector('#fileDocuEmployees');
+      idFile.value = '';
     },
     async save_abs_file () {
       let form_data = new FormData()
       form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileDocuAbs')))
-      await this.actSaveFileAbs(form_data).then(() => { this.checkUpload() })
+      await this.actSaveFileAbs(form_data)
+      this.checkUpload()
+      const idFile = document.querySelector('#fileDocuAbs');
+      idFile.value = '';
     },
     async save_history_file () {
       let form_data = new FormData()
