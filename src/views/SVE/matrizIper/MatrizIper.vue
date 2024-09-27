@@ -3,7 +3,7 @@
     <hr class="hr-filter-info" />
     <FilterMatrizIper />
     <hr class="hr-filter-info" />
-    <AlertComponent v-if="!isSearch" />
+    <AlertComponent v-if="!isSearch" :text="'Selecciona un Área para poder identificar peligros y evaluar riesgos. Tambien puedes usar el filtro para consultar estados de las áreas y vigencias de matriz.'" />
     <Area :title="title" />
   </div>
 </template>
@@ -22,7 +22,7 @@ import Area from './components/Area.vue';
     data() {
       return {
         isSearch: false,
-        title: 'N. Área'
+        title: 'N. Área / Cargo'
       }
     },
   }

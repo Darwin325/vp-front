@@ -1,0 +1,176 @@
+<template>
+  <div>
+    <div class="content-form-calification">
+      <div class="header d-flex justify-content-between">
+        <div>
+          Evaluación de riesgos <strong>SIN</strong> medidas de mitigación
+        </div>
+        <div
+          class="d-flex text-kinney pr-3"
+          style="cursor: pointer"
+          @click.prevent="$bvModal.show('modal-kinney')"
+        >
+          M. Kinney
+          <div class="ml-2">
+            <img src="@/assets/images/icons/icon-matriz-iper/eye.png" alt="" />
+          </div>
+        </div>
+      </div>
+      <form class="mt-5" action="">
+        <div class="row">
+          <div class="col-md-9">
+            <div class="row">
+              <b-col cols="12" class="mb-5">
+                <Select
+                  label="Determina la Probabilidad (P)"
+                  name="probability"
+                  v-model="formData.probability"
+                  :options="probabilities"
+                  :value="formData.probability"
+                  :required="true"
+                  :disabled="false"
+                />
+              </b-col>
+              <b-col cols="12" class="mb-5">
+                <Select
+                  label="Determina la Frecuencia (F)"
+                  name="frequency"
+                  v-model="formData.frequency"
+                  :options="frequencies"
+                  :value="formData.frequency"
+                  :required="true"
+                  :disabled="false"
+                />
+              </b-col>
+              <b-col cols="12" class="mb-5">
+                <Select
+                  label="Determina el Impacto (I)"
+                  name="impact"
+                  v-model="formData.impact"
+                  :options="impacts"
+                  :value="formData.impact"
+                  :required="true"
+                  :disabled="false"
+                />
+              </b-col>
+              <b-col cols="12" class="">
+                <Textarea
+                  label="Descripción del riesgo"
+                  name="description"
+                  :rows="'3'"
+                  :value="formData.description"
+                  @input="
+                    (event) => (formData.description = event.target.value)
+                  "
+                />
+              </b-col>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="content-classification">
+              <div class="content-classification-item">
+                <div class="title-classification">Sin calificación</div>
+                <div class="content-calification">
+                  <span>0</span>
+                  <img
+                    src="@/assets/images/icons/icon-matriz-iper/sin-calification.png"
+                    alt=""
+                  />
+                </div>
+              </div>
+              <div class="title-risk mt-3">Clasificación del Riesgo (R)</div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</template>
+
+<script>
+import useInputs from "@/components/general/Inputs";
+const { Input, Textarea, Select } = useInputs();
+export default {
+  components: {
+    Input,
+    Textarea,
+    Select,
+  },
+  data() {
+    return {
+      formData: {
+        description: "",
+        probability: null,
+        frequency: null,
+        impact: null,
+      },
+      probabilities: [],
+      frequencies: [],
+      impacts: [],
+    };
+  },
+};
+</script>
+
+<style lang="css">
+.content-form-calification {
+  border: 1px solid #cfd8dc;
+  padding: 12px;
+  border-radius: 8px;
+}
+.content-form-calification .header {
+  color: #37474f !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+  line-height: 40px;
+  background-color: #eceff1 !important;
+  padding-left: 10px;
+}
+.content-form-calification .header strong {
+  color: #0c9e42 !important;
+}
+.text-kinney {
+  color: #5d5fef !important;
+  font-size: 18px !important;
+}
+.content-classification {
+  border: 1px solid #cfd8dc;
+  padding: 8px;
+  border-radius: 8px;
+}
+.content-classification .content-classification-item {
+  border: 1px solid #eceff1;
+  border-radius: 8px;
+  padding: 8px;
+}
+.content-classification .title-risk {
+  text-align: center;
+  font-weight: 400;
+  font-size: 12px;
+  color: #78909c;
+}
+.content-classification .content-classification-item .title-classification {
+  text-align: center;
+  font-weight: 400;
+  font-size: 12px;
+  background-color: #eceff1;
+  color: #263238;
+  border-radius: 4px;
+  padding: 4px;
+}
+.content-classification .content-classification-item .content-calification {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 10px;
+}
+.content-classification
+  .content-classification-item
+  .content-calification
+  span {
+  color: #37474f !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+}
+</style>

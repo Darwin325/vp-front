@@ -1,0 +1,64 @@
+import AxiosPermisos from "../../axiosPermisos";
+import { path } from "./path";
+
+async function getAllActivities(data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getAllActivities}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
+async function createActivity(data) {
+  return await AxiosPermisos.post(
+    `${path.createActivity}`,
+    true,
+    data,
+    "v2"
+  );
+}
+
+async function editActivity(data, id) {
+  return await AxiosPermisos.put(
+    `${path.editActivity}/${id}`,
+    true,
+    data,
+    "v2"
+  );
+}
+
+async function getDangers () {
+  return await AxiosPermisos.get(`${path.getDangers}`, true, 'v2');
+}
+
+async function getRisksByDanger (id) {
+  return await AxiosPermisos.get(`${path.getRisksByDanger}/${id}/risks`, true, 'v2');
+}
+
+async function getKinney () {
+  return await AxiosPermisos.get(`${path.getKinney}`, true, 'v2');
+}
+function debounce(func, wait) {
+  let timer;
+  return function (...args) {
+    if (timer) {
+      clearTimeout(timer);
+    }
+    const context = this;
+    timer = setTimeout(() => {
+      func.apply(context, args);
+    }, wait);
+  };
+}
+
+export {
+  debounce,
+  getAllActivities,
+  createActivity,
+  editActivity,
+  getDangers,
+  getRisksByDanger,
+  getKinney
+};

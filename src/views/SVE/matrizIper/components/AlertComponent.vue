@@ -5,13 +5,20 @@
         <img src="@/assets/images/icons/information-line.svg" />
       </div>
       <b>
-        Selecciona un Área para poder identificar peligros y evaluar riesgos. Tambien puedes usar el filtro para consultar estados de las áreas y vigencias de matriz. 
+        {{ text }} 
       </b>
     </div>
   </b-alert>
 </template>
 <script>
-export default {};
+export default {
+  props: {
+    text: {
+      default: "",
+      type: String,
+    }
+  }
+};
 </script>
 <style lang="scss">
 .alert-info {
