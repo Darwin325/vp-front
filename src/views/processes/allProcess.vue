@@ -126,7 +126,7 @@ import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import { mapActions, mapState } from "vuex";
 import serverConfig from "./../../services/config";
-import XLSX from "xlsx";
+// import XLSX from "xlsx";
 
 export default {
   name: "AllProcess",
@@ -199,21 +199,21 @@ export default {
       this.ccFilter = "";
     },
     exportExcel: function () {
-      let json = this.processFilter.map((employee) => {
-        return {
-          id: employee.id,
-          created_at: employee.created_at.substring(0, 10),
-          cc: employee.core_employee.cc,
-          name: employee.core_employee.name,
-          state: employee.proce_state.name,
-        };
-      });
+      // let json = this.processFilter.map((employee) => {
+      //   return {
+      //     id: employee.id,
+      //     created_at: employee.created_at.substring(0, 10),
+      //     cc: employee.core_employee.cc,
+      //     name: employee.core_employee.name,
+      //     state: employee.proce_state.name,
+      //   };
+      // });
 
-      let data = XLSX.utils.json_to_sheet(json);
-      const workbook = XLSX.utils.book_new();
-      const filename = "processes";
-      XLSX.utils.book_append_sheet(workbook, data, filename);
-      XLSX.writeFile(workbook, `${filename}.xlsx`);
+      // let data = XLSX.utils.json_to_sheet(json);
+      // const workbook = XLSX.utils.book_new();
+      // const filename = "processes";
+      // XLSX.utils.book_append_sheet(workbook, data, filename);
+      // XLSX.writeFile(workbook, `${filename}.xlsx`);
     },
   },
 };
