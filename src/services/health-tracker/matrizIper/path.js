@@ -7,5 +7,6 @@ const path = {
   getDangers: basePath.concat("/iper/dangers"),
   getRisksByDanger: basePath.concat("/iper/dangers"),
   getKinney: basePath.concat("/iper/kinney-method"),
+  getPositionByArea: "/positions/area",
 };
 export { path };

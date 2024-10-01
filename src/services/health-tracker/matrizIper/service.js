@@ -40,6 +40,11 @@ async function getRisksByDanger (id) {
 async function getKinney () {
   return await AxiosPermisos.get(`${path.getKinney}`, true, 'v2');
 }
+
+async function getPositionByArea(id, data = {}, signal) {
+  return await AxiosPermisos.get(`${path.getPositionByArea}/${id}/positions`, true, "v2", data, signal);
+}
+
 function debounce(func, wait) {
   let timer;
   return function (...args) {
@@ -60,5 +65,6 @@ export {
   editActivity,
   getDangers,
   getRisksByDanger,
-  getKinney
+  getKinney,
+  getPositionByArea
 };
