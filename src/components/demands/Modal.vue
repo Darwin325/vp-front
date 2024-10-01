@@ -42,8 +42,9 @@
 
 <script>
 import serverConfig from "@/services/config";
-import AxiosPermisos from "@/services/axiosPermisos";
-import XLSX from "xlsx";
+import { mapState } from "vuex";
+// import AxiosPermisos from "@/services/axiosPermisos";
+// import XLSX from "xlsx";
 
 export default {
   name: "Modal",
@@ -51,9 +52,10 @@ export default {
     serverPath: serverConfig.permisosURL,
     start_date: "",
     end_date: "",
-    loading: false
+    loading: false,
   }),
   computed: {
+    ...mapState("modCore", ["user"]),
     /**
      * Nombre de la modal
      **/
@@ -65,7 +67,7 @@ export default {
      **/
     max_date() {
       return this.get_year + "-" + (this.get_mont + 3) + "-" + this.get_day;
-    }
+    },
   },
   methods: {
     /**
@@ -85,33 +87,23 @@ export default {
     },
 
     async getRequestsToExcel() {
-      try {
-        this.loading = true;
-        let response = await AxiosPermisos.get(
-          `/LicensesByBpExport/${this.start_date}/${this.end_date}`,
-          true
-        );
-        if (response.data.length === 0) {
-          this.close();
-          alert("No hay solicitudes para el rango de tiempo que seleccionó");
-          return;
-        }
-        const nameFile = `Solicitudes_${this.start_date}_a_${this.end_date}.xlsx`;
-        this.generateExcel(response.data, nameFile);
-        this.close();
-      } catch (error) {
-        this.close();
-        alert("Hay un error, no se pudo consultar los permisos");
-      }
+      const me = this;
+      const parameters = {
+        start_date: me.start_date,
+        end_date: me.end_date,
+        user_id: me.user.id,
+      };
+      me.generarReport(parameters);
     },
+    generarReport(parameters) {
+      let link = `${process.env.VUE_APP_URL_API}/v1/LicensesByBpExport/${parameters?.user_id}/${parameters?.start_date}/${parameters?.end_date}`;
 
-    generateExcel(data, nameFile) {
-      let sheet = XLSX.utils.json_to_sheet(data);
-      let book = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(book, sheet);
-      XLSX.writeFile(book, nameFile);
-    }
-  }
+      const a = document.createElement("a");
+      a.href = link;
+      a.target = "_blank";
+      a.click();
+    },
+  },
 };
 </script>
 

@@ -810,47 +810,6 @@ export default {
       }
       
       me.generarReport(parameters);
-
-      // await this.getDownloadReport(parameters).finally(() => {
-      //   this.isProcessingDownloadlaborunion = false;
-      // });
-      // const data = this.getLaborDownloadReport;
-      // if (data.length) {
-      //   const fileName = "reporte".concat(
-      //     `${this.dateRanges.dateInit} - ${this.dateRanges.dateEnd}`
-      //   );
-      //   const sheet = XLSX.utils.json_to_sheet(data);
-      //   const book = XLSX.utils.book_new();
-
-      //   XLSX.utils.book_append_sheet(
-      //     book,
-      //     sheet,
-      //     `${this.dateRanges.dateInit} - ${this.dateRanges.dateEnd}`
-      //   );
-
-      //   /*
-      //       Personalizar los encabezados
-      //      */
-      //   const headings = [
-      //     [
-      //       "Nombre",
-      //       "Identificación",
-      //       "Sharp Id",
-      //       "Sindicato",
-      //       "Días de permiso",
-      //       "Fecha inicio del permiso",
-      //       "Fecha final del permiso",
-      //       "Tipo de tiquete",
-      //       "Cantidad de tiquete",
-      //       "Periodo convencional",
-      //     ],
-      //   ];
-
-      //   XLSX.utils.sheet_add_aoa(sheet, headings);
-      //   XLSX.writeFile(book, `${fileName}.xlsx`);
-      // } else {
-      //   alert("¡Lo sentimos no hay informacion!");
-      // }
     },
     async downloadReportOfEmployee() {
       const me = this;
@@ -862,53 +821,6 @@ export default {
       }
 
       me.generarReport(parameters);
-      // this.isProcessingDownload = true;
-
-      // await this.getDownloadReport({
-      //   labor_union: this.syndicateId,
-      //   start_period: this.dateRanges.dateInit,
-      //   employee: this.userSelected.sharp_id,
-      //   end_period: this.dateRanges.dateEnd,
-      // }).finally(() => {
-      //   this.isProcessingDownload = false;
-      // });
-      // const data = this.getLaborDownloadReport;
-      // if (data.length) {
-      //   const fileName = this.userSelected.name.concat(
-      //     `${this.dateRanges.dateInit} - ${this.dateRanges.dateEnd}`
-      //   );
-      //   const sheet = XLSX.utils.json_to_sheet(data);
-      //   const book = XLSX.utils.book_new();
-
-      //   XLSX.utils.book_append_sheet(
-      //     book,
-      //     sheet,
-      //     `${this.dateRanges.dateInit} - ${this.dateRanges.dateEnd}`
-      //   );
-
-      //   /*
-      //       Personalizar los encabezados
-      //      */
-      //   const headings = [
-      //     [
-      //       "Nombre",
-      //       "Identificación",
-      //       "Sharp Id",
-      //       "Sindicato",
-      //       "Días de permiso",
-      //       "Fecha inicio del permiso",
-      //       "Fecha final del permiso",
-      //       "Tipo de tiquete",
-      //       "Cantidad de tiquete",
-      //       "Periodo convencional",
-      //     ],
-      //   ];
-
-      //   XLSX.utils.sheet_add_aoa(sheet, headings);
-      //   XLSX.writeFile(book, `${fileName}.xlsx`);
-      // } else {
-      //   alert("¡Lo sentimos no hay informacion!");
-      // }
     },
     generarReport(parameters) {
       let link = `${process.env.VUE_APP_URL_API}/v2/permisos-sindicales/statistics/download-report?labor_union=${parameters?.labor_union}&start_period=${parameters?.start_period}&end_period=${parameters?.end_period}`;
