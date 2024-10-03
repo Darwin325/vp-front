@@ -27,7 +27,7 @@
 
             </div>
             <div class="col-12 mb-4 mt-4">
-              <ReportGeneral />
+              <!-- <ReportGeneral /> -->
             </div>
             <div class="col-12 mt-4">
               <DailyReportSiesa />
