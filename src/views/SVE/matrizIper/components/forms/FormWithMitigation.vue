@@ -17,7 +17,7 @@
         </div>
       </div>
       <form class="mt-5" action="">
-        <div class="row">
+        <div class="row mb-5">
           <div class="col-md-9">
             <div class="row">
               <b-col cols="12" class="mb-5">
@@ -81,6 +81,15 @@
               <div class="title-risk mt-3">Clasificación del Riesgo (R)</div>
             </div>
           </div>
+        </div>
+        <div class="d-flex justify-content-center mb-4">
+          <button
+            class="button_primary"
+            type="submit"
+          >
+            <b-spinner />
+            Guardar
+          </button>
         </div>
       </form>
     </div>

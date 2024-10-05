@@ -26,7 +26,7 @@
             <hr class="hr-form-ipt" />
             <b-tab>
               <template #title>Caracterización</template>
-              <FormCaracterizacion />
+              <FormCaracterizacion :totalPropios="totalPropios" />
             </b-tab>
             <b-tab>
               <template #title>Sin mitigación</template>
@@ -43,25 +43,15 @@
             <div class="mt-5 d-flex justify-content-between">
               <button
                 class="button_primary"
-                :disabled="tabIndex <= 0 || isBusy"
+                :disabled="tabIndex <= 0"
                 @click.prevent="previous"
               >
                 Anterior
               </button>
               <button
                 class="button_primary"
-                @click.prevent="saveCalification"
-                :disabled="isBusy"
-                v-if="isDisabled"
-              >
-                Guardar
-                <b-spinner v-if="isBusy" />
-              </button>
-              <button
-                class="button_primary"
                 @click.prevent="next"
-                v-else
-                :disabled="isDisabled"
+                :disabled="tabIndex == 3"
               >
                 Siguiente
               </button>
@@ -97,19 +87,49 @@ export default {
       type: Object,
       default: null,
     },
+    totalPropios: {
+      type: Number,
+      default: 0,
+    },
   },
   data() {
     return {
       tabIndex: 0,
       loading: false,
-      isBusy: false,
+      formData: {
+        // requerido
+        area_id: "",
+        position_id: "",
+        danger_risk_id: "",
+        activity_id: "",
+        contractors: null,
+        source_of_danger: "",
+        // opcional
+        with_mitigation: {
+          probability: "",
+          frequency: "",
+          impact: "",
+          risk_description: "",
+        },
+
+        source_control: "",
+        environment_control: "",
+        individual_control: "",
+
+        without_mitigation: {
+          probability: "",
+          frequency: "",
+          impact: "",
+          risk_residual_description: "",
+        },
+      },
     };
   },
-  computed: {
-    isDisabled() {
+  watch: {
+    detailActivity() {
       const me = this;
-      return me.tabIndex === 3 ? true : false;
-    },
+      me.resetFormData();
+    }
   },
   methods: {
     previous() {
@@ -120,7 +140,36 @@ export default {
       const me = this;
       me.tabIndex = me.tabIndex + 1;
     },
-    saveCalification() {},
+    resetFormData() {
+      const me = this;
+      me.formData = {
+        // requerido
+        area_id: "",
+        position_id: "",
+        danger_risk_id: "",
+        activity_id: "",
+        contractors: null,
+        source_of_danger: "",
+        // opcional
+        with_mitigation: {
+          probability: "",
+          frequency: "",
+          impact: "",
+          risk_description: "",
+        },
+
+        source_control: "",
+        environment_control: "",
+        individual_control: "",
+
+        without_mitigation: {
+          probability: "",
+          frequency: "",
+          impact: "",
+          risk_residual_description: "", 
+        },
+      };
+    }
   },
 };
 </script>

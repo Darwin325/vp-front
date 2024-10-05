@@ -5,11 +5,18 @@
       {{ title }}
     </h1>
     <div class="mt-5 d-flex">
-      <button class="btn-detail-area mr-5" @click.prevent="$bvModal.show('modal-detail-area')">
+      <button
+        class="btn-detail-area mr-5"
+        @click.prevent="$bvModal.show('modal-detail-area')"
+        :disabled="loadingDetailArea"
+      >
         Detalle del área
         <img src="@/assets/images/icons/eye-line.svg" alt="" />
       </button>
-      <button class="btn-detail-area" @click.prevent="$bvModal.show('modal-history-activity')">
+      <button
+        class="btn-detail-area"
+        @click.prevent="$bvModal.show('modal-history-activity')"
+      >
         Historial de modificaciones del Área
         <img src="@/assets/images/icons/refresh-oclok.png" alt="" />
       </button>
@@ -27,7 +34,12 @@
           />
         </div>
         <div class="col-md-9">
-          <Calification :detailActivity="detailActivity" />
+          <Calification
+            :detailActivity="detailActivity"
+            :totalPropios="dataDetailArea?.total"
+            :idPosition="idPosition"
+            :idArea="idArea"
+          />
         </div>
       </div>
     </div>
@@ -44,7 +56,12 @@
     <!-- MODAL HISTORIAL DE ACTIVIDADES -->
     <ModalHistory />
     <!-- MODAL DETALLE DE AREA -->
-    <ModalDetailArea />
+    <ModalDetailArea
+      :dataDetailArea="dataDetailArea"
+      :title="title"
+      :loadingDetailArea="loadingDetailArea"
+      @loadRowsPag="loadRowsPag"
+    />
   </div>
 </template>
 
@@ -65,6 +82,22 @@ export default {
     title: {
       type: String,
       default: "",
+    },
+    idPosition: {
+      type: Number,
+      default: null,
+    },
+    idArea: {
+      type: Number,
+      default: null,
+    },
+    loadingDetailArea: {
+      type: Boolean,
+      default: false,
+    },
+    dataDetailArea: {
+      type: Object,
+      default: null,
     },
   },
   components: {
@@ -92,10 +125,17 @@ export default {
       detailActivity: null,
     };
   },
+  watch: {
+    idPosition() {
+      const me = this;
+      me.loadActivities();
+    },
+  },
   methods: {
     async loadActivities() {
       const me = this;
       me.isLoading = true;
+      me.records = [];
       if (me.abortController) {
         me.abortController.abort(); // Cancela la petición anterior
       }
@@ -104,6 +144,7 @@ export default {
       const signal = me.abortController.signal;
       try {
         const { data } = await getAllActivities(
+          me.idPosition,
           {
             search: me.search,
           },
@@ -116,13 +157,10 @@ export default {
         me.isLoading = false;
       }
     },
-    handleSearch: debounce(function (e) {
+    handleSearch: debounce(function (search) {
       const me = this;
-      const search = e.target.value;
-      if (search !== null && search !== "") {
-        me.search = search;
-        me.loadActivities();
-      }
+      me.search = search;
+      me.loadActivities();
     }, 300),
     editActivity(record) {
       const me = this;
@@ -131,10 +169,14 @@ export default {
       me.$bvModal.show("modal-create-activity");
     },
     calification(record) {
-      console.log(record)
+      console.log(record);
       const me = this;
       me.detailActivity = record;
-    }
+    },
+    loadRowsPag(page) {
+      const me = this;
+      me.$emit("loadRowsPag", page);
+    },
   },
   mounted() {
     const me = this;

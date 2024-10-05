@@ -5,49 +5,6 @@
         <div class="row col-12 mx-0 px-0">
           <div class="col-md-3 mb-4">
             <Typography
-              text="Área"
-              variant="CTA"
-              color="#5d5fef"
-              class="border-filters-title"
-            />
-            <div class="pt-2 space-y-4">
-              <SelectSearch
-                label=""
-                name="name"
-                :options="areas"
-                :value="valuesFilter.area"
-                :required="false"
-                :loading="loadingArea"
-                :disabled="false"
-                :placeholder="'Elige un área'"
-                @input="(value) => selectedArea(value)"
-              />
-            </div>
-          </div>
-          <div class="col-md-3 mb-4" v-if="valuesFilter.area">
-            <Typography
-              text="Cargo"
-              variant="CTA"
-              color="#5d5fef"
-              class="border-filters-title"
-            />
-            <div class="pt-2 space-y-4">
-              <SelectSearch
-                label=""
-                name="name"
-                :options="positions"
-                :value="valuesFilter.position"
-                :required="false"
-                :loading="loadingPosition"
-                :disabled="false"
-                :placeholder="'Elige un cargo'"
-                @input="(value) => (valuesFilter.position = value)"
-                @search="(value) => searchPosition(value)"
-              />
-            </div>
-          </div>
-          <div class="col-md-3 mb-4" v-if="valuesFilter.position">
-            <Typography
               text="Estado"
               variant="CTA"
               color="#5d5fef"
@@ -67,7 +24,7 @@
               />
             </div>
           </div>
-          <div class="col-md-3 mb-4" v-if="valuesFilter.position">
+          <div class="col-md-3 mb-4">
             <Typography
               text="Vigencia de Matriz"
               variant="CTA"
@@ -88,7 +45,7 @@
               />
             </div>
           </div>
-          <div class="col-md-3 mb-4" v-if="valuesFilter.position">
+          <div class="col-md-3 mb-4">
             <Typography
               text="Clasificación"
               variant="CTA"
@@ -109,10 +66,7 @@
               />
             </div>
           </div>
-          <div
-            class="col-md-12 mb-5"
-            v-if="isDisabled && valuesFilter.position"
-          >
+          <div class="col-md-12 mb-5" v-if="isDisabled">
             <div class="d-flex justify-content-end">
               <Button
                 small
@@ -142,10 +96,6 @@
 </template>
 
 <script>
-import {
-  getAreas,
-} from "@/services/health-tracker/diagnostic/service";
-import { getPositionByArea } from "@/services/health-tracker/matrizIper/service";
 import Typography from "@/components/general/Typography";
 import useInputs from "@/components/general/Inputs";
 const { SelectSearch, Button } = useInputs();
@@ -164,14 +114,10 @@ export default {
   data() {
     return {
       valuesFilter: {
-        area: null,
         status: null,
         classification: null,
         validity: null,
-        position: null,
       },
-      areas: [],
-      positions: [],
       typesStatus: [
         {
           id: 1,
@@ -222,10 +168,6 @@ export default {
           name: "Riesgo leve",
         },
       ],
-      loadingArea: false,
-      loadingPosition: false,
-      abortController: null,
-      search: "",
     };
   },
   computed: {
@@ -240,11 +182,9 @@ export default {
     clearFilter() {
       const me = this;
       me.valuesFilter = {
-        area: null,
         status: null,
         classification: null,
         validity: null,
-        position: null,
       };
       me.$emit("submitFilter", null);
     },
@@ -252,7 +192,6 @@ export default {
       const me = this;
       console.log("me.valuesFilter", me.valuesFilter);
       const searchValue = {
-        ...(me.valuesFilter.area && { area: me.valuesFilter.area.id }),
         ...(me.valuesFilter.status && { status: me.valuesFilter.status.id }),
         ...(me.valuesFilter.classification && {
           classification: me.valuesFilter.classification.id,
@@ -263,59 +202,6 @@ export default {
       };
       me.$emit("submitFilter", searchValue);
     },
-    async loadAreas() {
-      const me = this;
-      me.areas = [];
-      me.loadingArea = true;
-      try {
-        const { data } = await getAreas();
-        me.areas = data;
-      } catch (error) {
-        console.log(error);
-      } finally {
-        me.loadingArea = false;
-      }
-    },
-    async loadPositions() {
-      const me = this;
-      me.positions = [];
-      me.loadingPosition = true;
-      if (me.abortController) {
-        me.abortController.abort(); // Cancela la petición anterior
-      }
-
-      me.abortController = new AbortController();
-      const signal = me.abortController.signal;
-      try {
-        const { data } = await getPositionByArea(
-          me.valuesFilter.area.id,
-          {
-            q: me.search,
-          },
-          signal
-        );
-        me.positions = data?.data;
-      } catch (error) {
-        console.log(error);
-      } finally {
-        me.loadingPosition = false;
-      }
-    },
-    selectedArea(value) {
-      const me = this;
-      me.positions = [];
-      me.valuesFilter.area = value;
-      me.loadPositions();
-    },
-    searchPosition(value) {
-      const me = this;
-      me.search = value;
-      me.loadPositions();
-    },
-  },
-  mounted() {
-    const me = this;
-    me.loadAreas();
   },
 };
 </script>

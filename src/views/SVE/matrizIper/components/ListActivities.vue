@@ -19,17 +19,28 @@
       </div>
     </div>
     <div class="body">
-      <div v-if="isLoading" class="d-flex justify-content-center align-items-center">
+      <div
+        v-if="isLoading"
+        class="d-flex justify-content-center align-items-center"
+      >
         <b-spinner /> <span class="ml-3">Cargando...</span>
       </div>
       <div v-else>
-        <Activity
-          v-for="(item) in records"
-          :key="item.id"
-          :record="item"
-          @editActivity="(record) => $emit('editActivity', record)"
-          @calification="(record) => $emit('calification', record)"
-        />
+        <div
+          v-if="records.length === 0"
+          class="d-flex justify-content-center align-items-center"
+        >
+          <span>No se encontraron resultados</span>
+        </div>
+        <div v-else>
+          <Activity
+            v-for="item in records"
+            :key="item.id"
+            :record="item"
+            @editActivity="(record) => $emit('editActivity', record)"
+            @calification="(record) => $emit('calification', record)"
+          />
+        </div>
       </div>
     </div>
   </div>
@@ -45,32 +56,32 @@ export default {
   props: {
     isLoading: {
       type: Boolean,
-      default: false
+      default: false,
     },
     records: {
       type: Array,
-      default: () => []
-    }
+      default: () => [],
+    },
   },
   data() {
     return {
       search: "",
-    }
+    };
   },
   watch: {
-      search() {
-        const me = this;
-        if (me.search === null || me.search === "") {
-          me.$emit('onSearch', me.search);
-        }
+    search() {
+      const me = this;
+      if (me.search === null || me.search === "") {
+        me.$emit("onSearch", "");
       }
     },
+  },
   methods: {
     handleSearch() {
       const me = this;
-      me.$emit('onSearch', this.search);
-    }
-  }
+      me.$emit("onSearch", this.search);
+    },
+  },
 };
 </script>
 

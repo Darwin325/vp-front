@@ -1,9 +1,9 @@
 import AxiosPermisos from "../../axiosPermisos";
 import { path } from "./path";
 
-async function getAllActivities(data = {}, signal) {
+async function getAllActivities(id, data = {}, signal) {
   return await AxiosPermisos.get(
-    `${path.getAllActivities}`,
+    `${path.getAllActivities}/${id}/activities`,
     true,
     "v2",
     data,
@@ -45,6 +45,10 @@ async function getPositionByArea(id, data = {}, signal) {
   return await AxiosPermisos.get(`${path.getPositionByArea}/${id}/positions`, true, "v2", data, signal);
 }
 
+async function getAreaDetail(id, data = {}, signal) {
+  return await AxiosPermisos.get(`${path.getAreaDetail}/${id}/details`, true, "v2", data, signal);
+}
+
 function debounce(func, wait) {
   let timer;
   return function (...args) {
@@ -66,5 +70,6 @@ export {
   getDangers,
   getRisksByDanger,
   getKinney,
-  getPositionByArea
+  getPositionByArea,
+  getAreaDetail,
 };

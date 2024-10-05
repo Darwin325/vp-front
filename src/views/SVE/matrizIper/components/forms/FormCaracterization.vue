@@ -9,6 +9,7 @@
             name="propios"
             :value="formData.propios"
             @input="(event) => (formData.propios = event.target.value)"
+            :disabled="true"
           />
         </div>
         <div class="w-25">
@@ -68,6 +69,15 @@
             />
           </b-col>
         </div>
+        <div class="d-flex justify-content-center mb-4">
+          <button
+            class="button_primary"
+            type="submit"
+          >
+            <b-spinner />
+            Guardar
+          </button>
+        </div>
       </form>
     </div>
   </div>
@@ -86,10 +96,16 @@ export default {
     Textarea,
     Select,
   },
+  props: {
+    totalPropios: {
+      type: Number,
+      default: 0,
+    },
+  },
   data() {
     return {
       formData: {
-        propios: 21,
+        propios: 0,
         contract: 0,
         description: "",
         danger: null,
@@ -98,6 +114,12 @@ export default {
       dangers: [],
       risks: [],
     };
+  },
+  watch: {
+    totalPropios() {
+      const me = this;
+      me.formData.propios = me.totalPropios;
+    }
   },
   methods: {
     async loadDangers() {
@@ -123,9 +145,14 @@ export default {
       const me = this;
       me.loadRisks(value?.id);
     },
+    saveData() {
+      const me = this;
+      me.$emit("saveData", me.formData);
+    }
   },
   mounted() {
     const me = this;
+    me.formData.propios = me.totalPropios;
     me.loadDangers();
   }
 };

@@ -37,6 +37,15 @@
             />
           </b-col>
         </div>
+        <div class="d-flex justify-content-center mb-4">
+          <button
+            class="button_primary"
+            type="submit"
+          >
+            <b-spinner />
+            Guardar
+          </button>
+        </div>
       </form>
     </div>
     <b-tooltip
