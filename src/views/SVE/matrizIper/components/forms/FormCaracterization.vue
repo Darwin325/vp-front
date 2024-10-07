@@ -15,9 +15,11 @@
         <div class="w-25">
           <Input
             label="Contratistas"
-            name="contract"
-            :value="formData.contract"
-            @input="(event) => (formData.contract = event.target.value)"
+            name="contractors"
+            :value="formData.contractors"
+            @input="(event) => (formData.contractors = event.target.value)"
+            :disabled="isBusy"
+            :required="true"
           />
           <div class="mt-1">
             <div class="content-alert-info">
@@ -31,10 +33,8 @@
       </div>
     </div>
     <div class="content-form-calification">
-      <div class="header">
-        Caracterización
-      </div>
-      <form class="mt-5" action="">
+      <div class="header">Caracterización</div>
+      <form class="mt-5" @submit.prevent="saveData">
         <div class="row">
           <b-col cols="6" class="mb-5">
             <Select
@@ -44,28 +44,32 @@
               :options="dangers"
               :value="formData.danger"
               :required="true"
-              :disabled="false"
+              :disabled="isBusy"
               @onSelect="onSelectDanger"
             />
           </b-col>
-          <b-col cols="6" class="mb-5">
+          <b-col cols="6" class="mb-5" v-if="formData.danger">
             <Select
               label="Riesgo anidado"
-              name="risk"
-              v-model="formData.risk"
+              name="danger_risk_id"
+              v-model="formData.danger_risk_id"
               :options="risks"
-              :value="formData.risk"
+              :value="formData.danger_risk_id"
               :required="true"
-              :disabled="false"
+              :disabled="isBusy"
             />
           </b-col>
           <b-col cols="12" class="mb-5">
             <Textarea
               label="Fuente generadora de peligro"
-              name="description"
+              name="source_of_danger"
               :rows="'3'"
-              :value="formData.description"
-              @input="(event) => (formData.description = event.target.value)"
+              :value="formData.source_of_danger"
+              @input="
+                (event) => (formData.source_of_danger = event.target.value)
+              "
+              :disabled="isBusy"
+              :required="true"
             />
           </b-col>
         </div>
@@ -73,9 +77,10 @@
           <button
             class="button_primary"
             type="submit"
+            :disabled="isBusy || isDisabled"
           >
-            <b-spinner />
-            Guardar
+            <b-spinner v-if="isBusy" />
+            {{ idMatrizIper ? "Guardar cambios" : "Guardar" }}
           </button>
         </div>
       </form>
@@ -88,7 +93,7 @@ import useInputs from "@/components/general/Inputs";
 const { Input, Textarea, Select } = useInputs();
 import {
   getDangers,
-  getRisksByDanger
+  getRisksByDanger,
 } from "@/services/health-tracker/matrizIper/service";
 export default {
   components: {
@@ -101,15 +106,23 @@ export default {
       type: Number,
       default: 0,
     },
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+    idMatrizIper: {
+      type: Number,
+      default: null,
+    },
   },
   data() {
     return {
       formData: {
         propios: 0,
-        contract: 0,
-        description: "",
+        contractors: "",
+        source_of_danger: "",
         danger: null,
-        risk: null,
+        danger_risk_id: null,
       },
       dangers: [],
       risks: [],
@@ -119,7 +132,20 @@ export default {
     totalPropios() {
       const me = this;
       me.formData.propios = me.totalPropios;
-    }
+    },
+  },
+  computed: {
+    isDisabled() {
+      const me = this;
+      const isDisabled =
+        me.formData.danger === null ||
+        me.formData.contractors === "" ||
+        me.formData.source_of_danger === "" ||
+        me.formData.danger_risk_id === null
+          ? true
+          : false;
+      return isDisabled;
+    },
   },
   methods: {
     async loadDangers() {
@@ -128,7 +154,7 @@ export default {
         const res = await getDangers();
         me.dangers = res;
       } catch (error) {
-        console.log(error)
+        console.log(error);
       }
     },
     async loadRisks(id) {
@@ -138,23 +164,28 @@ export default {
         const res = await getRisksByDanger(id);
         me.risks = res;
       } catch (error) {
-        console.log(error)
+        console.log(error);
       }
     },
     onSelectDanger(value) {
       const me = this;
+      me.formData.danger_risk_id = null;
       me.loadRisks(value?.id);
     },
     saveData() {
       const me = this;
-      me.$emit("saveData", me.formData);
-    }
+      me.$emit("saveData", {
+        contractors: me.formData.contractors,
+        source_of_danger: me.formData.source_of_danger,
+        danger_risk_id: me.formData.danger_risk_id?.id,
+      });
+    },
   },
   mounted() {
     const me = this;
     me.formData.propios = me.totalPropios;
     me.loadDangers();
-  }
+  },
 };
 </script>
 
@@ -196,7 +227,7 @@ export default {
   font-weight: 700 !important;
   text-align: left !important;
   line-height: 40px;
-  background-color: #ECEFF1 !important;
+  background-color: #eceff1 !important;
   padding-left: 10px;
 }
 </style>

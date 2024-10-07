@@ -29,6 +29,28 @@ async function editActivity(data, id) {
   );
 }
 
+async function saveIper(data) {
+  return await AxiosPermisos.post(
+    `${path.saveIper}`,
+    true,
+    data,
+    "v2"
+  );
+}
+
+async function updateIper(data, id) {
+  return await AxiosPermisos.put(
+    `${path.updateIper}/${id}`,
+    true,
+    data,
+    "v2"
+  );
+}
+
+async function getIper () {
+  return await AxiosPermisos.get(`${path.getIper}`, true, 'v2');
+}
+
 async function getDangers () {
   return await AxiosPermisos.get(`${path.getDangers}`, true, 'v2');
 }
@@ -72,4 +94,7 @@ export {
   getKinney,
   getPositionByArea,
   getAreaDetail,
+  saveIper,
+  updateIper,
+  getIper,
 };

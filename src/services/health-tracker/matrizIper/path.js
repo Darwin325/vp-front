@@ -9,8 +9,8 @@ const path = {
   getKinney: basePath.concat("/iper/kinney-method"),
   getAreaDetail: basePath.concat("/iper/area"),
   saveIper: basePath.concat("/iper"),
-  updateIper: basePath.concat("/iper/:iper_id"),
-  getIper: basePath.concat("/iper/:iper_id"),
+  updateIper: basePath.concat("/iper"),
+  getIper: basePath.concat("/iper"),
   getPositionByArea: "/positions/area",
 };
 export { path };

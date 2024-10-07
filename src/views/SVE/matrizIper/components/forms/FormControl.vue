@@ -3,37 +3,44 @@
     <div class="content-form-calification">
       <div class="header d-flex justify-content-between">
         Controles
-        <div class="pr-3" id="tooltip-button-control" >
-          <img src="@/assets/images/icons/icon-matriz-iper/icon-warning.png" alt="">
+        <div class="pr-3" id="tooltip-button-control">
+          <img
+            src="@/assets/images/icons/icon-matriz-iper/icon-warning.png"
+            alt=""
+          />
         </div>
       </div>
-      <form class="mt-5" action="">
+      <form class="mt-5" @submit.prevent="saveData">
         <div class="row">
           <b-col cols="12" class="mb-5">
             <Textarea
               label="Fuente"
-              name="source"
+              name="source_control"
               :rows="'3'"
-              :value="formData.source"
-              @input="(event) => (formData.source = event.target.value)"
+              :value="formData.source_control"
+              @input="(event) => (formData.source_control = event.target.value)"
             />
           </b-col>
           <b-col cols="12" class="mb-5">
             <Textarea
               label="Medio"
-              name="medium"
+              name="environment_control"
               :rows="'3'"
-              :value="formData.medium"
-              @input="(event) => (formData.medium = event.target.value)"
+              :value="formData.environment_control"
+              @input="
+                (event) => (formData.environment_control = event.target.value)
+              "
             />
           </b-col>
           <b-col cols="12" class="mb-5">
             <Textarea
               label="Persona"
-              name="person"
+              name="individual_control"
               :rows="'3'"
-              :value="formData.person"
-              @input="(event) => (formData.person= event.target.value)"
+              :value="formData.individual_control"
+              @input="
+                (event) => (formData.individual_control = event.target.value)
+              "
             />
           </b-col>
         </div>
@@ -41,9 +48,10 @@
           <button
             class="button_primary"
             type="submit"
+            :disabled="isBusy || isDisabled"
           >
-            <b-spinner />
-            Guardar
+            <b-spinner v-if="isBusy" />
+            Guardar cambios
           </button>
         </div>
       </form>
@@ -53,7 +61,8 @@
       placement="left"
       custom-class="custom-tooltip-ht"
     >
-    Los controles están definidos como todas aquellas acciones y/o decisiones tomadas en pro de la mejora de las condiciones de la actividad.
+      Los controles están definidos como todas aquellas acciones y/o decisiones
+      tomadas en pro de la mejora de las condiciones de la actividad.
     </b-tooltip>
   </div>
 </template>
@@ -67,14 +76,42 @@ export default {
     Textarea,
     Select,
   },
+  props: {
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+  },
   data() {
     return {
       formData: {
-        source: "",
-        medium: "",
-        person: "",
+        source_control: "",
+        environment_control: "",
+        individual_control: "",
       },
     };
+  },
+  computed: {
+    isDisabled() {
+      const me = this;
+      const isDisabled =
+        me.formData.source_control === "" ||
+        me.formData.environment_control === "" ||
+        me.formData.individual_control === ""
+          ? true
+          : false;
+      return isDisabled;
+    },
+  },
+  methods: {
+    saveData() {
+      const me = this;
+      me.$emit("saveData", {
+        source_control: me.formData.source_control,
+        environment_control: me.formData.environment_control,
+        individual_control: me.formData.individual_control,
+      });
+    },
   },
 };
 </script>
@@ -91,7 +128,7 @@ export default {
   font-weight: 700 !important;
   text-align: left !important;
   line-height: 40px;
-  background-color: #ECEFF1 !important;
+  background-color: #eceff1 !important;
   padding-left: 10px;
 }
 </style>

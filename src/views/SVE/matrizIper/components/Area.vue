@@ -39,6 +39,8 @@
             :totalPropios="dataDetailArea?.total"
             :idPosition="idPosition"
             :idArea="idArea"
+            @saveDataSuccess="saveDataSuccess"
+            @saveDataError="saveDataError"
           />
         </div>
       </div>
@@ -176,6 +178,14 @@ export default {
     loadRowsPag(page) {
       const me = this;
       me.$emit("loadRowsPag", page);
+    },
+    saveDataSuccess(value) {
+      const me = this;
+      me.messageModal = value;
+    },
+    saveDataError(value) {
+      const me = this;
+      me.error.message = value;
     },
   },
   mounted() {

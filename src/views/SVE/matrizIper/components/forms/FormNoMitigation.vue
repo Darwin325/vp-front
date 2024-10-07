@@ -16,7 +16,7 @@
           </div>
         </div>
       </div>
-      <form class="mt-5" action="">
+      <form class="mt-5" @submit.prevent="saveData">
         <div class="row mb-5">
           <div class="col-md-9">
             <div class="row">
@@ -56,11 +56,11 @@
               <b-col cols="12" class="">
                 <Textarea
                   label="Descripción del riesgo"
-                  name="description"
+                  name="risk_description"
                   :rows="'3'"
-                  :value="formData.description"
+                  :value="formData.risk_description"
                   @input="
-                    (event) => (formData.description = event.target.value)
+                    (event) => (formData.risk_description = event.target.value)
                   "
                 />
               </b-col>
@@ -86,9 +86,10 @@
           <button
             class="button_primary"
             type="submit"
+            :disabled="isBusy || isDisabled"
           >
-            <b-spinner />
-            Guardar
+            <b-spinner v-if="isBusy" />
+            Guardar cambios
           </button>
         </div>
       </form>
@@ -105,11 +106,17 @@ export default {
     Textarea,
     Select,
   },
+  props: {
+    isBusy: {
+      type: Boolean,
+      default: false,
+    },
+  },
   data() {
     return {
       formData: {
-        description: "",
         probability: null,
+        risk_description: "",
         frequency: null,
         impact: null,
       },
@@ -117,6 +124,30 @@ export default {
       frequencies: [],
       impacts: [],
     };
+  },
+  computed: {
+    isDisabled() {
+      const me = this;
+      const isDisabled =
+        me.formData.probability === null ||
+        me.formData.frequency === null ||
+        me.formData.impact === null ||
+        me.formData.risk_description === ""
+          ? true
+          : false;
+      return isDisabled;
+    },
+  },
+  methods: {
+    saveData() {
+      const me = this;
+      me.$emit("saveData", {
+        risk_description: me.formData.risk_description,
+        probability: me.formData.probability.id,
+        frequency: me.formData.frequency?.id,
+        impact: me.formData.impact?.id,
+      });
+    },
   },
 };
 </script>

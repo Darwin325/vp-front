@@ -26,19 +26,24 @@
             <hr class="hr-form-ipt" />
             <b-tab>
               <template #title>Caracterización</template>
-              <FormCaracterizacion :totalPropios="totalPropios" />
+              <FormCaracterizacion
+                :totalPropios="totalPropios"
+                :isBusy="isBusy"
+                :idMatrizIper="idMatrizIper"
+                @saveData="saveCharacterization"
+              />
             </b-tab>
-            <b-tab>
+            <b-tab :disabled="idMatrizIper ? false : true">
               <template #title>Sin mitigación</template>
-              <FormNoMitigation />
+              <FormNoMitigation :isBusy="isBusy" @saveData="saveNoMitigation" />
             </b-tab>
-            <b-tab>
+            <b-tab :disabled="idMatrizIper ? false : true">
               <template #title>Controles</template>
-              <FormControl />
+              <FormControl :isBusy="isBusy" @saveData="saveControl" />
             </b-tab>
-            <b-tab>
+            <b-tab :disabled="idMatrizIper ? false : true">
               <template #title>Con mitigación</template>
-              <FormWithMitigation />
+              <FormWithMitigation :isBusy="isBusy" @saveData="saveMitigation" />
             </b-tab>
             <div class="mt-5 d-flex justify-content-between">
               <button
@@ -51,7 +56,7 @@
               <button
                 class="button_primary"
                 @click.prevent="next"
-                :disabled="tabIndex == 3"
+                :disabled="tabIndex == 3 && idMatrizIper ? false : true"
               >
                 Siguiente
               </button>
@@ -72,10 +77,14 @@ import FormNoMitigation from "./forms/FormNoMitigation.vue";
 import FormWithMitigation from "./forms/FormWithMitigation.vue";
 import FormControl from "./forms/FormControl.vue";
 import ModalKinney from "../../modals/ModalKinney.vue";
+import {
+  saveIper,
+  updateIper,
+} from "@/services/health-tracker/matrizIper/service";
 export default {
   components: {
-    AlertComponent,
     OverlayButton,
+    AlertComponent,
     FormCaracterizacion,
     FormNoMitigation,
     FormWithMitigation,
@@ -91,6 +100,14 @@ export default {
       type: Number,
       default: 0,
     },
+    idArea: {
+      type: Number,
+      default: 0,
+    },
+    idPosition: {
+      type: Number,
+      default: 0,
+    },
   },
   data() {
     return {
@@ -101,8 +118,8 @@ export default {
         area_id: "",
         position_id: "",
         danger_risk_id: "",
-        activity_id: "",
         contractors: null,
+        activity_id: "",
         source_of_danger: "",
         // opcional
         with_mitigation: {
@@ -123,13 +140,16 @@ export default {
           risk_residual_description: "",
         },
       },
+      isBusy: false,
+      idMatrizIper: null,
+      messageModal: "Caracterización guardada exitosamente",
     };
   },
   watch: {
     detailActivity() {
       const me = this;
       me.resetFormData();
-    }
+    },
   },
   methods: {
     previous() {
@@ -166,10 +186,110 @@ export default {
           probability: "",
           frequency: "",
           impact: "",
-          risk_residual_description: "", 
+          risk_residual_description: "",
         },
       };
-    }
+    },
+    saveCharacterization(formData) {
+      const me = this;
+      me.formData = {
+        ...me.formData,
+        ...formData,
+      };
+      me.messageModal = "Caracterización guardada exitosamente";
+      me.saveData();
+    },
+    saveNoMitigation(formData) {
+      const me = this;
+      me.formData = {
+        ...me.formData,
+        ...formData,
+      };
+      me.messageModal = "Sin mitigación guardada exitosamente";
+      me.saveData();
+    },
+    saveControl(formData) {
+      const me = this;
+      me.formData = {
+        ...me.formData,
+        ...formData,
+      };
+      me.messageModal = "Controles guardados exitosamente";
+      me.saveData();
+    },
+    saveMitigation(formData) {
+      const me = this;
+      me.formData = {
+        ...me.formData,
+        ...formData,
+      };
+      me.messageModal = "Con mitigación guardada exitosamente";
+      me.saveData();
+    },
+    async saveData() {
+      const me = this;
+      me.isBusy = true;
+      const formData = {
+        ...(me.formData.contractors && {
+          contractors: me.formData.contractors,
+        }),
+        ...(me.formData.source_of_danger && {
+          source_of_danger: me.formData.source_of_danger,
+        }),
+        ...(me.formData.danger_risk_id && {
+          danger_risk_id: me.formData.danger_risk_id,
+        }),
+        ...(me.formData.with_mitigation.probability && {
+          probability: me.formData.with_mitigation.probability,
+        }),
+        ...(me.formData.with_mitigation.frequency && {
+          frequency: me.formData.with_mitigation.frequency,
+        }),
+        ...(me.formData.with_mitigation.impact && {
+          impact: me.formData.with_mitigation.impact,
+        }),
+        ...(me.formData.with_mitigation.risk_description && {
+          risk_description: me.formData.with_mitigation.risk_description,
+        }),
+        ...(me.formData.without_mitigation.probability && {
+          probability: me.formData.without_mitigation.probability,
+        }),
+        ...(me.formData.without_mitigation.frequency && {
+          frequency: me.formData.without_mitigation.frequency,
+        }),
+        ...(me.formData.without_mitigation.impact && {
+          impact: me.formData.without_mitigation.impact,
+        }),
+        ...(me.formData.without_mitigation.risk_residual_description && {
+          risk_residual_description:
+            me.formData.without_mitigation.risk_residual_description,
+        }),
+        ...(me.formData.source_control && {
+          source_control: me.formData.source_control,
+        }),
+        ...(me.formData.environment_control && {
+          environment_control: me.formData.environment_control,
+        }),
+        ...(me.formData.individual_control && {
+          individual_control: me.formData.individual_control,
+        }),
+        area_id: me.idArea,
+        position_id: me.idPosition,
+        activity_id: me.detailActivity.id,
+      };
+      try {
+        const { data } = me.idMatrizIper
+          ? await updateIper(formData, me.idMatrizIper)
+          : await saveIper(formData);
+        console.log(data);
+        me.idMatrizIper = data?.id;
+        me.$emit("saveDataSuccess", me.messageModal);
+      } catch (error) {
+        me.$emit("saveDataError", "Error al guardar Formulario");
+      } finally {
+        me.isBusy = false;
+      }
+    },
   },
 };
 </script>
