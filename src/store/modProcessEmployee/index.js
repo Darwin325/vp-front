@@ -94,11 +94,18 @@ export default {
       //state.process.editorData = editorData.replace("$" + obj.key, obj.value);
       //htmlObject.innerHTML = s;
       var dom = document.createElement('div');
-      dom.innerHTML = state.process.editorData;
+      var textNode = document.createTextNode(state.process.editorData);
+      dom.appendChild(textNode);
       //dom.innerHTML = "**" + Math.random();
       //alert(dom.querySelector("." + obj.key).innerHTML);
-      dom.querySelector("." + obj.key).innerHTML = '<span attr="' + obj.key + '">' + obj.value + '</span>';
-      state.process.editorData = dom.innerHTML;
+      var targetElement = dom.querySelector("." + CSS.escape(obj.key));
+      if (targetElement) {
+        var span = document.createElement('span');
+        span.setAttribute('attr', obj.key);
+        span.textContent = obj.value;
+        targetElement.innerHTML = '';
+        targetElement.appendChild(span);
+    }
       //console.log(obj);
       //let content = state.process.editorData.innerHTML;
       //console.log(document.querySelector(obj.key));

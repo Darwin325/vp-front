@@ -1,5 +1,5 @@
 import { defineComponent } from "vue";
-import { mapGetters, mapActions } from "vuex";
+import { mapGetters, mapActions, mapState } from "vuex";
 import _ from "lodash";
 import TableCollaborator from "../../TableCollaborator/TableCollaborator";
 import moment from "moment";
@@ -23,6 +23,7 @@ export default defineComponent({
     showImgLeft: true,
   }),
   computed: {
+    ...mapState("modCore", ["user"]),
     headerImgLeft() {
       return this.backendPath.concat(
         `/modules/permisos-sindicales/letters/societies/${this.businessPartner.society}_.png`
@@ -45,7 +46,21 @@ export default defineComponent({
       };
     },
     licenseEmployee() {
-      return this.getLicenseGetter.license_employees || {};
+      const employees = [];
+      if (this.getLicenseGetter.license_employees.length > 0) {
+        this.getLicenseGetter.license_employees.forEach((employee) => {
+          employees.push(employee);
+        });
+      }
+      return employees;
+    },
+    ticketsCanBeApproved() {
+      return this.getLicenseGetter
+        ? !!this.getLicenseGetter.license_employees.find(
+            ({ ticket, approver_id }) =>
+              ticket.status === "pending" && approver_id === this.user.id
+          )
+        : false;
     },
     destinationCityName() {
       const { site } = this.getLicenseGetter.petitioner || {};
@@ -57,9 +72,11 @@ export default defineComponent({
     },
     filingDay() {
       const me = this;
-      let date = this.get_today
+      let date = this.get_today;
 
-      const record = me.traceabilityGetter?.data[0]?.audits?.find((audit) => audit.status === "approved")
+      const record = me.traceabilityGetter?.data[0]?.audits?.find(
+        (audit) => audit.status === "approved"
+      );
 
       if (record) date = record?.updated_at;
 
@@ -214,10 +231,11 @@ export default defineComponent({
       const result = this.getLicenseGetter.lic_comments.map(
         (comment) => comment.text
       );
-      
+
       return result.join(" ");
     },
     fields() {
+      const me = this;
       return [
         {
           key: "collaborator",
@@ -233,7 +251,48 @@ export default defineComponent({
         },
         {
           key: "date",
-          label: "Fecha",
+          label: me.tickets ? "Días y tiquetes aprobados" : "Días aprobados",
+        },
+      ];
+    },
+    fieldsDayNotAproval() {
+      const me = this;
+      return [
+        {
+          key: "collaborator",
+          label: "Colaborador",
+        },
+        {
+          key: "sharp_id",
+          label: "Sharp ID",
+        },
+        {
+          key: "identification",
+          label: "Cédula",
+        },
+        {
+          key: "date",
+          label: me.tickets ? "Días y tiquetes rechazados" : "Días rechazados",
+        },
+      ];
+    },
+    fieldsDayAprovalNotTickets() {
+      return [
+        {
+          key: "collaborator",
+          label: "Colaborador",
+        },
+        {
+          key: "sharp_id",
+          label: "Sharp ID",
+        },
+        {
+          key: "identification",
+          label: "Cédula",
+        },
+        {
+          key: "date",
+          label: "Días aprobados y tiquetes rechazados",
         },
       ];
     },
@@ -245,7 +304,19 @@ export default defineComponent({
         },
         {
           key: "motive",
-          label: "Motivo de rechazo",
+          label: "Motivo del rechazo de los días de permiso",
+        },
+      ];
+    },
+    fieldsMotiveTicketReject() {
+      return [
+        {
+          key: "collaborator",
+          label: "Colaborador",
+        },
+        {
+          key: "motive",
+          label: "Motivo del rechazo de los tiquetes",
         },
       ];
     },
@@ -272,25 +343,115 @@ export default defineComponent({
       }
 
       if (me.isEdit) {
+        let items = [];
         const data = me.isEditFilterDays("days_approval");
+        const { ticket } = me.getFirstCoreEmployee;
+        if(me.isAvailableTickets) {
+          items = me.verifyApprovalTickets(data);
+          items.forEach((item) => {
+            if (item?.tickets?.status == "approved") {
+              records.push({
+                collaborator: item?.name,
+                sharp_id: item?.sharp_id,
+                identification: item?.cc,
+                days: item?.days_approval,
+                dates: null,
+                ticket: {
+                  type: ticket?.type?.toLowerCase(),
+                  city: ticket?.origin_city?.name,
+                  origin_department: ticket?.origin_city?.department_?.name,
+                  destination: ticket?.destination_city_name,
+                  destination_department:
+                    ticket?.destination_department?.name.toLowerCase(),
+                },
+              });
+            }
+          });
+        } else {
+          items = data;
+          items.forEach((item) => {
+            records.push({
+              collaborator: item?.name,
+              sharp_id: item?.sharp_id,
+              identification: item?.cc,
+              days: item?.days_approval,
+              dates: null,
+              ticket: {
+                type: ticket?.type?.toLowerCase(),
+                city: ticket?.origin_city?.name,
+                origin_department: ticket?.origin_city?.department_?.name,
+                destination: ticket?.destination_city_name,
+                destination_department:
+                  ticket?.destination_department?.name.toLowerCase(),
+              },
+            });
+          });
+        }
+      } else {
+        const data = me.licenseEmployeeMapDays(
+          me.licenseEmployeeFilterDays("approved"),
+          "approved"
+        );
+
+        if (me.isAvailableTickets) {
+          if (me.licenseEmployeeCount > 1) {
+            data.forEach((item) => {
+              if (item?.ticket?.status == "approved")
+                records.push(me.dataTable(item));
+            });
+          } else {
+            if (data[0]?.ticket?.status == "approved")
+              records.push(me.dataTable(data[0]));
+          }
+        } else {
+          if (me.licenseEmployeeCount > 1) {
+            data.forEach((item) => {
+              records.push(me.dataTable(item));
+            });
+          } else {
+            records.push(me.dataTable(data[0]));
+          }
+        }
+      }
+      return records;
+    },
+    itemsDayApprovalNotTickets() {
+      const me = this;
+      let records = [];
+      me.fieldsDayAprovalNotTickets.push(
+        {
+          key: "city_initial",
+          label: "Desde",
+        },
+        {
+          key: "city_final",
+          label: "Hacia",
+        }
+        );
+
+      if (me.isEdit) {
+        const data = me.isEditFilterDays("days_approval");
+        const items = me.verifyApprovalTickets(data);
 
         const { ticket } = me.getFirstCoreEmployee;
-        data.forEach((item) => {
-          records.push({
-            collaborator: item?.name,
-            sharp_id: item?.sharp_id,
-            identification: item?.cc,
-            days: item?.days_approval,
-            dates: null,
-            ticket: {
-              type: ticket?.type?.toLowerCase(),
-              city: ticket?.origin_city?.name,
-              origin_department: ticket?.origin_city?.department_?.name,
-              destination: ticket?.destination_city_name,
-              destination_department:
-                ticket?.destination_department?.name.toLowerCase(),
-            },
-          });
+        items.forEach((item) => {
+          if (item?.tickets?.status == "rejected" || item?.tickets?.status == "not_available") {
+            records.push({
+              collaborator: item?.name,
+              sharp_id: item?.sharp_id,
+              identification: item?.cc,
+              days: item?.days_approval,
+              dates: null,
+              ticket: {
+                type: ticket?.type?.toLowerCase(),
+                city: ticket?.origin_city?.name,
+                origin_department: ticket?.origin_city?.department_?.name,
+                destination: ticket?.destination_city_name,
+                destination_department:
+                  ticket?.destination_department?.name.toLowerCase(),
+              },
+            });
+          }
         });
       } else {
         const data = me.licenseEmployeeMapDays(
@@ -300,10 +461,12 @@ export default defineComponent({
 
         if (me.licenseEmployeeCount > 1) {
           data.forEach((item) => {
-            records.push(me.dataTable(item));
+            if (item?.ticket?.status == "rejected" || item?.ticket?.status == "not_available")
+              records.push(me.dataTable(item));
           });
         } else {
-          records.push(me.dataTable(data[0]));
+          if (data[0]?.ticket?.status == "rejected" || data[0]?.ticket?.status == "not_available")
+            records.push(me.dataTable(data[0]));
         }
       }
       return records;
@@ -372,12 +535,12 @@ export default defineComponent({
 
       if (me.isEdit) {
         const data = me.isEditFilterDays("days_rejected");
-        
+
         data?.forEach((item) => {
-            records.push({
-                collaborator: item?.name,
-                motive: item?.reason,
-            });
+          records.push({
+            collaborator: item?.name,
+            motive: item?.reason,
+          });
         });
       } else {
         const data = me.licenseEmployeeMapDays(
@@ -395,16 +558,58 @@ export default defineComponent({
 
       return records;
     },
+    itemsMotiveTicketRejected() {
+      const me = this;
+      let records = [];
+
+      if (me.isEdit) {
+        const data = me.isEditFilterDays("days_approval");
+        const items = me.verifyApprovalTickets(data);
+
+        items?.forEach((item) => {
+          if (item?.tickets?.status == "rejected" || item?.tickets?.status == "not_available") {
+            records.push({
+              collaborator: item?.tickets?.name,
+              motive: item?.tickets?.reason,
+            });
+          }
+        });
+      } else {
+        const dataApproved = me.licenseEmployeeMapDays(
+          me.licenseEmployeeFilterDays("approved"),
+          "approved");
+
+        dataApproved?.forEach((item) => {
+          if (item?.ticket?.status == "rejected" || item?.ticket?.status == "not_available") {
+            records.push({
+              collaborator: item?.core_employee?.name,
+              motive: item?.ticket?.reason ? item?.ticket?.reason : "Rechazado por límite de tiquetes.",
+            });
+          }
+        });
+      }
+
+      return records;
+    },
     commentsEdit() {
       const me = this;
       const comments = me.arrayColumn(me.objectEdit, "comments");
-      return comments.length > 0 ? comments[0].toLowerCase() : ''
+      return comments.length > 0 ? comments[0].toLowerCase() : "";
+    },
+    isAvailableTickets() {
+      const me = this;
+      return me.tickets;
+    },
+    isMessageTicketNotAvailable() {
+      const me = this;
+      const record = me.licenseEmployee?.find(
+        (item) => item?.ticket?.status !== "not_available"
+      )
+      return record ? false : true
     }
   },
   methods: {
-    ...mapActions('permisosSindicalesV2License', [
-      'getTraceabilityAction'
-    ]),
+    ...mapActions("permisosSindicalesV2License", ["getTraceabilityAction"]),
     handleImgErrorLeft() {
       this.showImgLeft = false;
     },
@@ -441,6 +646,20 @@ export default defineComponent({
         },
       };
     },
+    verifyApprovalTickets(data) {
+      const records  = []
+      const ticketsApprobals = data[0]?.ticketsApprobals;
+
+      data.forEach((item) => {
+        const tickets = ticketsApprobals.find((ticket) => ticket?.sharp_id == item?.sharp_id);
+        records.push({
+          ...item,
+          tickets,
+        })
+      })
+
+      return records;
+    }
   },
   components: {
     TableCollaborator,

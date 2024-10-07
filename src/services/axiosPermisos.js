@@ -85,11 +85,11 @@ const postSendFile = (uri, token, data, version = 'v1') => {
 
 //all services of Permisos , data
 export default {
-  get: (uri, token, version = "v1", data = null) => {
+  get: (uri, token, version = "v1", data = null, signal = null) => {
     version = typeof version === "object" ? "v1" : version;
     const request = axios.get(
       config.permisosApi + version + uri,
-      {...config.axiosConf(token), ...(data && {params: data})}
+      {...config.axiosConf(token), ...(data && {params: data}), ...(signal && {signal})}
     );
     return request.then(callback.success).catch(callback.errorConn);
   },

@@ -15,6 +15,7 @@
                         <img class="mr-3"  src="@/assets/images/icons/list_alt.svg" width="20px"> <h3 class="m-0">Base de datos maestros</h3>
                     </div>
                     <p>Archivo plano que contiene toda la base de datos de los empleados pertenecientes a la compañía y sus diferentes razones sociales <strong>Solo se permiten archivos .csv</strong></p>
+                    <p><a :href="templateEmployee" target="_blank">Descargar plantilla</a></p>
                 </div>
                 <div class="col-sm-12 col-md-6 mt-sm-3">
                     <div class="file-upload-img col-12">
@@ -38,7 +39,7 @@
                     <div class="d-flex align-items-center mb-4">
                         <img class="mr-3"  src="@/assets/images/icons/event_seat.svg" width="20px"> <h3 class="m-0">Reporte de Ausentismos general</h3>
                     </div>
-                    <p>Archivo plano que contiene el reporte total de Ausentismos en la compañia</p>
+                    <p>Archivo plano que contiene el reporte total de Ausentismos en la compañia. <strong>Solo se permiten archivos .csv</strong></p>
                 </div>
                 <div class="col-sm-12 col-md-6">
                     <div class="file-upload-img col-12">
@@ -46,7 +47,7 @@
                         type="file"
                         id="fileDocuAbs"
                         @change="fileSelected('abs')"
-                        accept=".xlsx"
+                        accept=".csv"
                         required
                         />
                         <span>
@@ -152,6 +153,8 @@
 import { mapActions, mapState } from "vuex";
 import MainBarMenuV2 from "../../components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "../../components/user/HeadingUser.vue";
+import {path} from '@/services/health-tracker/employee/path'
+
 export default {
     name: "novelties",
     components: {
@@ -160,7 +163,8 @@ export default {
   },
   data: () => ({
     nameFile: "",
-    typeOfFile:""
+    typeOfFile:"",
+    templateEmployee: `${process.env.VUE_APP_URL_API}${path?.templateEmployee}`,
   }),
   computed: {
     ...mapState("modOhAnalyst", [
@@ -192,7 +196,7 @@ export default {
       return this.message
     },
     get_message_success_file_general () {
-      return this.message.message
+      return this.message?.message ? this.message.message : this.message
     }
   },
   methods: {
@@ -303,11 +307,16 @@ export default {
       form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileDocuEmployees')))
       await this.actSaveFileEmployeeHT(form_data)
       this.checkUpload()
+      const idFile = document.querySelector('#fileDocuEmployees');
+      idFile.value = '';
     },
     async save_abs_file () {
       let form_data = new FormData()
       form_data.append('file', this.get_first_file_to_selector(this.get_query_selector('fileDocuAbs')))
-      await this.actSaveFileAbs(form_data).then(() => { this.checkUpload() })
+      await this.actSaveFileAbs(form_data)
+      this.checkUpload()
+      const idFile = document.querySelector('#fileDocuAbs');
+      idFile.value = '';
     },
     async save_history_file () {
       let form_data = new FormData()

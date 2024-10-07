@@ -72,7 +72,11 @@ export default {
         },
         {
           id: "diagnostics-register",
-          name: "Registro de diagósticos",
+          name: "Registro de diagnósticos",
+        },
+        {
+          id: "matrix-iper",
+          name: "Matriz IPER",
         },
       ],
       category: this.$route.params.category,
