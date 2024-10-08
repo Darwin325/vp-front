@@ -23,9 +23,9 @@
               <b-col cols="12" class="mb-5">
                 <Select
                   label="Determina la Probabilidad (P)"
-                  name="probability"
+                  name="name"
                   v-model="formData.probability"
-                  :options="probabilities"
+                  :options="dataKinney?.probability"
                   :value="formData.probability"
                   :required="true"
                   :disabled="false"
@@ -36,7 +36,7 @@
                   label="Determina la Frecuencia (F)"
                   name="frequency"
                   v-model="formData.frequency"
-                  :options="frequencies"
+                  :options="dataKinney?.frequency"
                   :value="formData.frequency"
                   :required="true"
                   :disabled="false"
@@ -47,7 +47,7 @@
                   label="Determina el Impacto (I)"
                   name="impact"
                   v-model="formData.impact"
-                  :options="impacts"
+                  :options="dataKinney?.impact"
                   :value="formData.impact"
                   :required="true"
                   :disabled="false"
@@ -110,6 +110,10 @@ export default {
     isBusy: {
       type: Boolean,
       default: false,
+    },
+    dataKinney: {
+      type: Object,
+      default: null,
     },
   },
   data() {

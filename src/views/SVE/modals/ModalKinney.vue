@@ -101,30 +101,21 @@
 </template>
 
 <script>
-import { getKinney } from "@/services/health-tracker/matrizIper/service";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 
 export default {
   components: { OverlayButton },
-  data() {
-    return {
-      isLoading: false,
-      data: null,
-    };
+  props: {
+    data: {
+      type: Object,
+      default: null,
+    },
+    isLoading: {
+      type: Boolean,
+      default: false,
+    },
   },
   methods: {
-    async loadKinney() {
-      const me = this;
-      me.isLoading = true;
-      try {
-        const { data } = await getKinney();
-        me.data = data;
-      } catch (error) {
-        console.log(error);
-      } finally {
-        me.isLoading = false;
-      }
-    },
     resetModal() {
       const me = this;
       me.formData = {
@@ -132,10 +123,6 @@ export default {
       };
     },
   },
-  mounted() {
-    const me = this;
-    me.loadKinney();
-  }
 };
 </script>
 <style lang="scss">

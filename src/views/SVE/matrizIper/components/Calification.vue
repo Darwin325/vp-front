@@ -35,7 +35,11 @@
             </b-tab>
             <b-tab :disabled="idMatrizIper ? false : true">
               <template #title>Sin mitigación</template>
-              <FormNoMitigation :isBusy="isBusy" @saveData="saveNoMitigation" />
+              <FormNoMitigation
+                :isBusy="isBusy"
+                :dataKinney="dataKinney"
+                @saveData="saveNoMitigation"
+              />
             </b-tab>
             <b-tab :disabled="idMatrizIper ? false : true">
               <template #title>Controles</template>
@@ -43,7 +47,11 @@
             </b-tab>
             <b-tab :disabled="idMatrizIper ? false : true">
               <template #title>Con mitigación</template>
-              <FormWithMitigation :isBusy="isBusy" @saveData="saveMitigation" />
+              <FormWithMitigation
+                :isBusy="isBusy"
+                :dataKinney="dataKinney"
+                @saveData="saveMitigation"
+              />
             </b-tab>
             <div class="mt-5 d-flex justify-content-between">
               <button
@@ -65,7 +73,7 @@
         </b-tabs>
       </b-overlay>
     </div>
-    <ModalKinney />
+    <ModalKinney :data="methodsKinney" :isLoading="isLoadingKinney" />
   </div>
 </template>
 
@@ -78,6 +86,7 @@ import FormWithMitigation from "./forms/FormWithMitigation.vue";
 import FormControl from "./forms/FormControl.vue";
 import ModalKinney from "../../modals/ModalKinney.vue";
 import {
+  getKinney,
   saveIper,
   updateIper,
 } from "@/services/health-tracker/matrizIper/service";
@@ -113,6 +122,7 @@ export default {
     return {
       tabIndex: 0,
       loading: false,
+      isLoadingKinney: false,
       formData: {
         // requerido
         area_id: "",
@@ -143,6 +153,12 @@ export default {
       isBusy: false,
       idMatrizIper: null,
       messageModal: "Caracterización guardada exitosamente",
+      methodsKinney: null,
+      dataKinney: {
+        frequency: [],
+        impact: [],
+        probability: [],
+      },
     };
   },
   watch: {
@@ -290,6 +306,42 @@ export default {
         me.isBusy = false;
       }
     },
+    async loadKinney() {
+      const me = this;
+      me.isLoadingKinney = true;
+      try {
+        const { data } = await getKinney();
+        me.methodsKinney = data;
+        console.log(me.methodsKinney);
+        me.dataKinney.frequency = me.methodsKinney.frequency.map((item) => {
+          return {
+            id: item.id,
+            name: item?.event?.action,
+          };
+        });
+        me.dataKinney.impact = me.methodsKinney.impact.map((item) => {
+          return {
+            id: item.id,
+            name: item?.event?.action,
+          };
+        });
+        me.dataKinney.probability = me.methodsKinney.probability.map((item) => {
+          return {
+            id: item.id,
+            name: item?.event?.action,
+          };
+        });
+        console.log("dataKinney", me.dataKinney);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.isLoadingKinney = false;
+      }
+    },
+  },
+  mounted() {
+    const me = this;
+    me.loadKinney();
   },
 };
 </script>
