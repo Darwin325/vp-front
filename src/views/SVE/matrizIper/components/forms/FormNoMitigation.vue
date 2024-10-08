@@ -56,11 +56,11 @@
               <b-col cols="12" class="">
                 <Textarea
                   label="Descripción del riesgo"
-                  name="risk_description"
+                  name="risk_residual_description"
                   :rows="'3'"
-                  :value="formData.risk_description"
+                  :value="formData.risk_residual_description"
                   @input="
-                    (event) => (formData.risk_description = event.target.value)
+                    (event) => (formData.risk_residual_description = event.target.value)
                   "
                 />
               </b-col>
@@ -69,11 +69,14 @@
           <div class="col-md-3">
             <div class="content-classification">
               <div class="content-classification-item">
-                <div class="title-classification">Sin calificación</div>
+                <div class="title-classification" :style="{
+                      backgroundColor: riskClassification?.background,
+                      color: riskClassification?.color
+                    }">{{ riskClassification?.name }}</div>
                 <div class="content-calification">
-                  <span>0</span>
+                  <span>{{ score }}</span>
                   <img
-                    src="@/assets/images/icons/icon-matriz-iper/sin-calification.png"
+                    :src="riskClassification?.icon"
                     alt=""
                   />
                 </div>
@@ -115,18 +118,23 @@ export default {
       type: Object,
       default: null,
     },
+    riskClassification: {
+      type: Object,
+      default: null,
+    },
+    score: {
+      type: Number,
+      default: 0,
+    }
   },
   data() {
     return {
       formData: {
         probability: null,
-        risk_description: "",
+        risk_residual_description: "",
         frequency: null,
         impact: null,
       },
-      probabilities: [],
-      frequencies: [],
-      impacts: [],
     };
   },
   computed: {
@@ -136,7 +144,7 @@ export default {
         me.formData.probability === null ||
         me.formData.frequency === null ||
         me.formData.impact === null ||
-        me.formData.risk_description === ""
+        me.formData.risk_residual_description === ""
           ? true
           : false;
       return isDisabled;
@@ -146,10 +154,12 @@ export default {
     saveData() {
       const me = this;
       me.$emit("saveData", {
-        risk_description: me.formData.risk_description,
-        probability: me.formData.probability.id,
-        frequency: me.formData.frequency?.id,
-        impact: me.formData.impact?.id,
+        without_mitigation: {
+          risk_residual_description: me.formData.risk_residual_description,
+          probability: me.formData.probability.id,
+          frequency: me.formData.frequency?.id,
+          impact: me.formData.impact?.id,
+        }
       });
     },
   },

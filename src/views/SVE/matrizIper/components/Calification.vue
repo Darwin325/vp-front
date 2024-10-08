@@ -38,6 +38,8 @@
               <FormNoMitigation
                 :isBusy="isBusy"
                 :dataKinney="dataKinney"
+                :riskClassification="riskClassificationNoMitigation"
+                :score="riskClassificationNoMitigationScore"
                 @saveData="saveNoMitigation"
               />
             </b-tab>
@@ -50,13 +52,15 @@
               <FormWithMitigation
                 :isBusy="isBusy"
                 :dataKinney="dataKinney"
+                :riskClassification="riskClassificationMitigation"
+                :score="riskClassificationMitigationScore"
                 @saveData="saveMitigation"
               />
             </b-tab>
             <div class="mt-5 d-flex justify-content-between">
               <button
                 class="button_primary"
-                :disabled="tabIndex <= 0"
+                :disabled="tabIndex <= 0 || isBusy"
                 @click.prevent="previous"
               >
                 Anterior
@@ -64,7 +68,7 @@
               <button
                 class="button_primary"
                 @click.prevent="next"
-                :disabled="tabIndex == 3 && idMatrizIper ? false : true"
+                :disabled="tabIndex == 3 || (idMatrizIper ? false : true) || isBusy"
               >
                 Siguiente
               </button>
@@ -153,12 +157,92 @@ export default {
       isBusy: false,
       idMatrizIper: null,
       messageModal: "Caracterización guardada exitosamente",
-      methodsKinney: null,
+      methodsKinney: {
+        frequency: [],
+        impact: [],
+        probability: [],
+        risks: [
+          {
+            id: 1,
+            name: "Sin calificación",
+            icon: require("@/assets/images/icons/icon-matriz-iper/sin-calification.png"),
+            score: [0],
+            text: "Sin registro de datos",
+            background: "#ECEFF1",
+            color: "#546E7A",
+          },
+          {
+            id: 2,
+            name: "Riesgo muy alto",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-muy-alto.png"),
+            score: [401, 60000],
+            text: "Detener está actividad especifica",
+            background: "#FFF1F0",
+            color: "#AC0000",
+          },
+          {
+            id: 3,
+            name: "Riesgo alto",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-alto.png"),
+            score: [200, 400],
+            text: "Requiere acción inmediata",
+            background: "#FFFBE6",
+            color: "#E56401",
+          },
+          {
+            id: 4,
+            name: "Riesgo Sustancial",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-sustancial.png"),
+            score: [70, 200],
+            text: "Requiere corrección",
+            background: "#FEFFC8",
+            color: "#425777",
+          },
+          {
+            id: 5,
+            name: "Riesgo posible",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-posible.png"),
+            score: [20, 70],
+            text: "Requiere supervisión - atención",
+            background: "#E6F7FF",
+            color: "#263238",
+          },
+          {
+            id: 6,
+            name: "Riesgo leve",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-leve.png"),
+            score: [19],
+            text: "Riesgo aceptable",
+            background: "#F6FFED",
+            color: "#00761A",
+          },
+        ],
+      },
       dataKinney: {
         frequency: [],
         impact: [],
         probability: [],
       },
+      riskClassificationMitigation: {
+        id: 1,
+        name: "Sin calificación",
+        icon: require("@/assets/images/icons/icon-matriz-iper/sin-calification.png"),
+        score: [0],
+        text: "Sin registro de datos",
+        background: "#ECEFF1",
+        color: "#546E7A",
+      },
+      riskClassificationNoMitigation: {
+        id: 1,
+        name: "Sin calificación",
+        icon: require("@/assets/images/icons/icon-matriz-iper/sin-calification.png"),
+        score: [0],
+        text: "Sin registro de datos",
+        background: "#ECEFF1",
+        color: "#546E7A",
+      },
+      riskClassificationMitigationScore: 0,
+      riskClassificationNoMitigationScore: 0,
     };
   },
   watch: {
@@ -256,29 +340,21 @@ export default {
           danger_risk_id: me.formData.danger_risk_id,
         }),
         ...(me.formData.with_mitigation.probability && {
-          probability: me.formData.with_mitigation.probability,
-        }),
-        ...(me.formData.with_mitigation.frequency && {
-          frequency: me.formData.with_mitigation.frequency,
-        }),
-        ...(me.formData.with_mitigation.impact && {
-          impact: me.formData.with_mitigation.impact,
-        }),
-        ...(me.formData.with_mitigation.risk_description && {
-          risk_description: me.formData.with_mitigation.risk_description,
-        }),
-        ...(me.formData.without_mitigation.probability && {
-          probability: me.formData.without_mitigation.probability,
+          with_mitigation: {
+            probability: me.formData.with_mitigation.probability,
+            frequency: me.formData.with_mitigation.frequency,
+            impact: me.formData.with_mitigation.impact,
+            risk_description: me.formData.with_mitigation.risk_description,
+          },
         }),
         ...(me.formData.without_mitigation.frequency && {
-          frequency: me.formData.without_mitigation.frequency,
-        }),
-        ...(me.formData.without_mitigation.impact && {
-          impact: me.formData.without_mitigation.impact,
-        }),
-        ...(me.formData.without_mitigation.risk_residual_description && {
-          risk_residual_description:
-            me.formData.without_mitigation.risk_residual_description,
+          without_mitigation: {
+            frequency: me.formData.without_mitigation.frequency,
+            impact: me.formData.without_mitigation.impact,
+            probability: me.formData.without_mitigation.probability,
+            risk_residual_description:
+              me.formData.without_mitigation.risk_residual_description,
+          },
         }),
         ...(me.formData.source_control && {
           source_control: me.formData.source_control,
@@ -299,6 +375,18 @@ export default {
           : await saveIper(formData);
         console.log(data);
         me.idMatrizIper = data?.id;
+        if (data?.without_mitigation_score) {
+          me.riskClassificationNoMitigationScore = data?.without_mitigation_score;
+          me.riskClassificationNoMitigation = me.classificationRisk(
+            data?.without_mitigation_score
+          );
+        }
+        if (data?.mitigation_score) {
+          me.riskClassificationMitigationScore = data?.mitigation_score;
+          me.riskClassificationMitigation = me.classificationRisk(
+            data?.mitigation_score
+          );
+        }
         me.$emit("saveDataSuccess", me.messageModal);
       } catch (error) {
         me.$emit("saveDataError", "Error al guardar Formulario");
@@ -311,8 +399,10 @@ export default {
       me.isLoadingKinney = true;
       try {
         const { data } = await getKinney();
-        me.methodsKinney = data;
-        console.log(me.methodsKinney);
+        me.methodsKinney = {
+          ...me.methodsKinney,
+          ...data,
+        };
         me.dataKinney.frequency = me.methodsKinney.frequency.map((item) => {
           return {
             id: item.id,
@@ -331,12 +421,23 @@ export default {
             name: item?.event?.action,
           };
         });
-        console.log("dataKinney", me.dataKinney);
       } catch (error) {
         console.log(error);
       } finally {
         me.isLoadingKinney = false;
       }
+    },
+    classificationRisk(score) {
+      const me = this;
+      let risk = me.methodsKinney.risks.find((risk) => {
+        // Si el score es un rango [min, max], verificar si el número está en ese rango
+        if (risk.score.length === 2) {
+          return score >= risk.score[0] && score <= risk.score[1];
+        }
+        // Si el score es un valor único
+        return score <= risk.score[0];
+      });
+      return risk;
     },
   },
   mounted() {
@@ -372,5 +473,21 @@ export default {
   border: none;
   color: white;
   padding: 15px;
+}
+
+.content-risks-activity span {
+  font-size: 14px;
+  color: #263238;
+  font-weight: 600;
+}
+.risk-activity {
+  background-color: #fffbe6;
+  width: 70%;
+  padding: 5px;
+  border-radius: 8px;
+}
+.risk-activity span {
+  font-weight: 500 !important;
+  /* color: #E56401 !important; */
 }
 </style>

@@ -126,21 +126,7 @@ export default {
   align-items: center;
   justify-content: center;
 }
-.content-risks-activity span {
-  font-size: 14px;
-  color: #263238;
-  font-weight: 600;
-}
-.risk-activity {
-  background-color: #FFFBE6;
-  width: 70%;
-  padding: 5px;
-  border-radius: 8px
-}
-.risk-activity span {
-  font-weight: 500 !important;
-  color: #E56401 !important;
-}
+
 .btn-edit-activity {
   border: none;
   background-color: #5d5fef;

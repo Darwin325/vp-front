@@ -170,6 +170,7 @@ export default {
     onSelectDanger(value) {
       const me = this;
       me.formData.danger_risk_id = null;
+      me.risks = [];
       me.loadRisks(value?.id);
     },
     saveData() {

@@ -12,7 +12,7 @@
         <img src="@/assets/images/icons/icon-matriz-iper/search.png" alt="" />
         <input
           type="search"
-          placeholder="Buscar categoría o actividad..."
+          placeholder="Buscar actividad..."
           v-model="search"
           @keyup="handleSearch"
         />

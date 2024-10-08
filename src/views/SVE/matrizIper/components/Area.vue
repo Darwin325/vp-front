@@ -182,10 +182,12 @@ export default {
     saveDataSuccess(value) {
       const me = this;
       me.messageModal = value;
+      me.$bvModal.show("modal-success");
     },
     saveDataError(value) {
       const me = this;
       me.error.message = value;
+      me.$bvModal.show("modal-fail");
     },
   },
   mounted() {

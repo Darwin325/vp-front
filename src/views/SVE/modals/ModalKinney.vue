@@ -4,6 +4,7 @@
     style="width: min-content; padding: 10px"
     hide-footer
     centered
+    size="lg"
     @hidden="resetModal"
     :noCloseOnBackdrop="false"
     :noCloseOnEsc="false"
@@ -83,10 +84,20 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>10</td>
-                <td>Continuamente</td>
-                <td>Diario</td>
+              <tr v-for="(item) in data?.risks" :key="item?.id">
+                <td>{{ textScore(item?.score) }}</td>
+                <td>
+                  <div class="content-risks-activity mb-3">
+                    <div class="risk-activity" :style="{
+                      backgroundColor: item?.background,
+                      color: item?.color
+                    }" style="width: 100%;">
+                      <img class="mr-2" :src="item?.icon" alt="">
+                      <span :style="{ color: item?.color }">{{ item?.name }}</span>
+                    </div>
+                  </div>
+                </td>
+                <td>{{ item?.text }}</td>
               </tr>
             </tbody>
           </table>
@@ -122,6 +133,20 @@ export default {
         name: "",
       };
     },
+    textScore(score) {
+      let text = "";
+      if (score[0] === 0) {
+        text = "0";
+      } else if (score[0] === 19) {
+        text = "Menos de 20"
+      } else if (score[0] === 401) {
+        text = "Más de 400";
+      } else {
+        text = `${score[0]} - ${score[1]}`;
+      }
+
+      return text;
+    }
   },
 };
 </script>

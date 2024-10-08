@@ -16,6 +16,7 @@
             <Textarea
               label="Fuente"
               name="source_control"
+              placeholder="Descripción del control en la fuente."
               :rows="'3'"
               :value="formData.source_control"
               @input="(event) => (formData.source_control = event.target.value)"
@@ -25,6 +26,7 @@
             <Textarea
               label="Medio"
               name="environment_control"
+              placeholder="Descripción del control en el medio."
               :rows="'3'"
               :value="formData.environment_control"
               @input="
@@ -36,6 +38,7 @@
             <Textarea
               label="Persona"
               name="individual_control"
+              placeholder="Descripción del control en el individuo."
               :rows="'3'"
               :value="formData.individual_control"
               @input="
