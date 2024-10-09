@@ -11,6 +11,7 @@ const path = {
   saveIper: basePath.concat("/iper"),
   updateIper: basePath.concat("/iper"),
   getIper: basePath.concat("/iper"),
+  getAreaActivities: basePath.concat("/iper/areas/with-activities"),
   getPositionByArea: "/positions/area",
 };
 export { path };

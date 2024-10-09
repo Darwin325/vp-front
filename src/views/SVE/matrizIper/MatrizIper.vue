@@ -1,32 +1,8 @@
 <template>
   <div>
+    <h1>Matriz IPER</h1>
     <hr class="hr-filter-info" />
-    <div class="mb-4 row">
-      <div class="col-md-3">
-        <SelectSearch
-          placeholder="Seleccionar Área"
-          name="name"
-          :options="areas"
-          :loading="loadingArea"
-          :disabled="false"
-          @input="(value) => selectedArea(value)"
-        />
-      </div>
-      <div class="col-md-3" v-if="formData.area">
-        <SelectSearch
-          placeholder="Seleccionar Cargo"
-          name="name"
-          :options="positions"
-          :loading="loadingPosition"
-          :disabled="false"
-          :value="formData.position"
-          @input="(value) => selectedPosition(value)"
-          @search="(value) => searchPosition(value)"
-        />
-      </div>
-    </div>
-    <hr class="hr-filter-info" />
-    <div v-if="formData.area && formData.position">
+    <div>
       <button
         class="button-filter-matriz"
         @click.prevent="isFilter = !isFilter"
@@ -41,18 +17,52 @@
         <FilterMatrizIper v-if="isFilter" />
       </div>
     </div>
+    <AllAreasActivities
+      :dataTable="dataTable"
+      :loading="isLoadingActivitiesArea"
+      @loadRowsPag="loadRowsPagActivitiesArea"
+    />
+    <hr class="hr-filter-info" />
+    <h1>Identificar peligros y evaluar riesgos</h1>
+    <div class="mb-4 row">
+      <div class="col-md-4">
+        <SelectSearch
+          placeholder="Seleccionar Área"
+          name="name"
+          label="Área"
+          :options="areas"
+          :loading="loadingArea"
+          :disabled="false"
+          @input="(value) => selectedArea(value)"
+        />
+      </div>
+      <div class="col-md-4" v-if="formData.area">
+        <SelectSearch
+          placeholder="Seleccionar Cargo"
+          name="name"
+          label="Cargo"
+          :options="positions"
+          :loading="loadingPosition"
+          :disabled="false"
+          :value="formData.position"
+          @input="(value) => selectedPosition(value)"
+          @search="(value) => searchPosition(value)"
+        />
+      </div>
+    </div>
     <hr class="hr-filter-info" />
     <AlertComponent
       v-if="!formData.area || !formData.position"
       :text="'Selecciona un Área y un Cargo para poder identificar peligros y evaluar riesgos. Tambien puedes usar el filtro para consultar estados de las áreas y vigencias de matriz.'"
     />
     <Area
+      v-if="formData.area && formData.position"
       :title="title"
       :idPosition="idPosition"
       :idArea="formData.area?.id"
-      v-if="formData.area && formData.position"
       :loadingDetailArea="loadingDetailArea"
       :dataDetailArea="dataDetailArea"
+      :risks="risks"
       @loadRowsPag="loadRowsPag"
     />
   </div>
@@ -63,11 +73,13 @@ import { getAreas } from "@/services/health-tracker/diagnostic/service";
 import {
   getPositionByArea,
   getAreaDetail,
+  getAreaActivities,
 } from "@/services/health-tracker/matrizIper/service";
 import AlertComponent from "./components/AlertComponent.vue";
 import FilterMatrizIper from "./components/FilterMatrizIper.vue";
 import Area from "./components/Area.vue";
 import SelectSearch from "./components/SelectSearch.vue";
+import AllAreasActivities from "./components/AllAreasActivities.vue";
 export default {
   name: "MatrizIper",
   components: {
@@ -75,6 +87,7 @@ export default {
     AlertComponent,
     Area,
     SelectSearch,
+    AllAreasActivities,
   },
   data() {
     return {
@@ -93,8 +106,67 @@ export default {
       isFilter: false,
       dataDetailArea: null,
       page: 1,
+      pageAllActivitiesArea: 1,
       idPosition: null,
       abortControllerDetail: null,
+      dataTable: {},
+      isLoadingActivitiesArea: false,
+      risks: [
+          {
+            id: 1,
+            name: "Sin calificación",
+            icon: require("@/assets/images/icons/icon-matriz-iper/sin-calification.png"),
+            score: [0],
+            text: "Sin registro de datos",
+            background: "#ECEFF1",
+            color: "#546E7A",
+          },
+          {
+            id: 2,
+            name: "Riesgo muy alto",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-muy-alto.png"),
+            score: [401, 60000],
+            text: "Detener está actividad especifica",
+            background: "#FFF1F0",
+            color: "#AC0000",
+          },
+          {
+            id: 3,
+            name: "Riesgo alto",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-alto.png"),
+            score: [200, 400],
+            text: "Requiere acción inmediata",
+            background: "#FFFBE6",
+            color: "#E56401",
+          },
+          {
+            id: 4,
+            name: "Riesgo Sustancial",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-sustancial.png"),
+            score: [70, 200],
+            text: "Requiere corrección",
+            background: "#FEFFC8",
+            color: "#425777",
+          },
+          {
+            id: 5,
+            name: "Riesgo posible",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-posible.png"),
+            score: [20, 70],
+            text: "Requiere supervisión - atención",
+            background: "#E6F7FF",
+            color: "#263238",
+          },
+          {
+            id: 6,
+            name: "Riesgo leve",
+            icon: require("@/assets/images/icons/icon-matriz-iper/risk-leve.png"),
+            score: [19],
+            text: "Riesgo aceptable",
+            background: "#F6FFED",
+            color: "#00761A",
+          },
+        ],
     };
   },
   methods: {
@@ -160,6 +232,20 @@ export default {
         me.loadingDetailArea = false;
       }
     },
+    async getAreaActivities() {
+      const me = this;
+      me.isLoadingActivitiesArea = true;
+      try {
+        const { data } = await getAreaActivities({
+          page: me.pageAllActivitiesArea,
+        });
+        me.dataTable = data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.isLoadingActivitiesArea = false;
+      }
+    },
     selectedArea(value) {
       const me = this;
       me.idPosition = null;
@@ -186,9 +272,15 @@ export default {
       me.page = page;
       me.loadDetailArea();
     },
+    loadRowsPagActivitiesArea(page) {
+      const me = this;
+      me.pageAllActivitiesArea = page;
+      me.getAreaActivities();
+    }
   },
   mounted() {
     const me = this;
+    me.getAreaActivities();
     me.loadAreas();
   },
 };

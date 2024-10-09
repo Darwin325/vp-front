@@ -2,11 +2,17 @@
   <div>
     <div class="category-area">
       <div class="">
-        <button class="btn-edit-activity" @click.prevent="$emit('editActivity', record)">
+        <button
+          class="btn-edit-activity"
+          @click.prevent="$emit('editActivity', record)"
+        >
           <img src="@/assets/images/icons/edit.svg" alt="" />
         </button>
       </div>
-      <div class="w-100 d-flex justify-content-between" @click.prevent="isOpen = !isOpen">
+      <div
+        class="w-100 d-flex justify-content-between"
+        @click.prevent="isOpen = !isOpen"
+      >
         <span>{{ record.name }}</span>
         <div>
           <img
@@ -23,23 +29,45 @@
       </div>
     </div>
     <div v-if="isOpen">
-      <button class="btn-calification" @click.prevent="$emit('calification', record)">
-        <img src="@/assets/images/icons/icon-matriz-iper/sin-calification.png" alt="" />
-        <span class="ml-2">Sin Calificación</span>
-      </button>
-      <div class="mt-3">
-        <div class="content-risks-activity mb-3">
+      <div class="mb-3">
+        <button
+          class="btn-calification"
+          @click.prevent="$emit('calification', record)"
+        >
+          <img
+            v-if="record?.iper?.length > 0 "
+            src="@/assets/images/icons/icon-matriz-iper/eye.png"
+            alt=""
+          />
+          <img v-else src="@/assets/images/icons/icon-matriz-iper/sin-calification.png" alt="" />
+          <span class="ml-2">{{ record?.iper?.length > 0 ? 'Ver calificación' : 'Sin Calificación'}}</span>
+        </button>
+      </div>
+      <div class="mt-3" v-if="record?.iper?.length > 0">
+        <div class="content-risks-activity">
           <span>Sin mitigación</span>
-          <div class="risk-activity">
-            <img class="mr-2" src="@/assets/images/icons/icon-matriz-iper/risk-alto.png" alt="">
-            <span>Riesgo alto</span>
+          <div
+            class="risk-activity"
+            :style="{
+              backgroundColor: noMitigation?.background,
+              color: noMitigation?.color,
+            }"
+          >
+            <img class="mr-2" :src="noMitigation?.icon" alt="" />
+            <span>{{ noMitigation?.name }}</span>
           </div>
         </div>
         <div class="content-risks-activity mt-3 mb-4">
           <span>Con mitigación</span>
-          <div class="risk-activity">
-            <img class="mr-2" src="@/assets/images/icons/icon-matriz-iper/risk-alto.png" alt="">
-            <span>Riesgo alto</span>
+          <div
+            class="risk-activity"
+            :style="{
+              backgroundColor: mitigation?.background,
+              color: mitigation?.color,
+            }"
+          >
+            <img class="mr-2" :src="mitigation?.icon" alt="" />
+            <span>{{ mitigation?.name }}</span>
           </div>
         </div>
       </div>
@@ -53,7 +81,11 @@ export default {
     record: {
       type: Object,
       default: null,
-    }
+    },
+    risks: {
+      type: Array,
+      default: () => [],
+    },
   },
   data() {
     return {
@@ -90,7 +122,31 @@ export default {
         },
       ],
       isOpen: false,
+      mitigation: null,
+      noMitigation: null,
     };
+  },
+  methods: {
+    classificationRisk(score) {
+      const me = this;
+      let risk = me.risks.find((risk) => {
+        // Si el score es un rango [min, max], verificar si el número está en ese rango
+        if (risk.score.length === 2) {
+          return score >= risk.score[0] && score <= risk.score[1];
+        }
+        // Si el score es un valor único
+        return score <= risk.score[0];
+      });
+      return risk;
+    },
+  },
+  mounted() {
+    const me = this;
+    if (me.record?.iper?.length > 0) {
+      const item = me.record?.iper[0];
+      me.mitigation = me.classificationRisk(item.mitigation_score);
+      me.noMitigation = me.classificationRisk(item.without_mitigation_score);
+    }
   },
 };
 </script>

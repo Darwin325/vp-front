@@ -11,6 +11,16 @@ async function getAllActivities(id, data = {}, signal) {
   );
 }
 
+async function getAreaActivities(data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getAreaActivities}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
 async function createActivity(data) {
   return await AxiosPermisos.post(
     `${path.createActivity}`,
@@ -47,8 +57,8 @@ async function updateIper(data, id) {
   );
 }
 
-async function getIper () {
-  return await AxiosPermisos.get(`${path.getIper}`, true, 'v2');
+async function getIper (id) {
+  return await AxiosPermisos.get(`${path.getIper}/${id}`, true, 'v2');
 }
 
 async function getDangers () {
@@ -97,4 +107,5 @@ export {
   saveIper,
   updateIper,
   getIper,
+  getAreaActivities,
 };

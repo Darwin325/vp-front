@@ -31,6 +31,7 @@
             @calification="calification"
             :isLoading="isLoading"
             :records="records"
+            :risks="risks"
           />
         </div>
         <div class="col-md-9">
@@ -39,6 +40,7 @@
             :totalPropios="dataDetailArea?.total"
             :idPosition="idPosition"
             :idArea="idArea"
+            :risks="risks"
             @saveDataSuccess="saveDataSuccess"
             @saveDataError="saveDataError"
           />
@@ -101,6 +103,10 @@ export default {
       type: Object,
       default: null,
     },
+    risks: {
+      type: Array,
+      default: () => [],
+    }
   },
   components: {
     ListActivities,
@@ -171,7 +177,6 @@ export default {
       me.$bvModal.show("modal-create-activity");
     },
     calification(record) {
-      console.log(record);
       const me = this;
       me.detailActivity = record;
     },

@@ -126,6 +126,10 @@ export default {
     score: {
       type: Number,
       default: 0,
+    },
+    record: {
+      type: Object,
+      default: null,
     }
   },
   data() {
@@ -137,6 +141,12 @@ export default {
         impact: null,
       },
     };
+  },
+  watch: {
+    record() {
+      const me = this;
+      if (me.record) me.loadData();
+    }
   },
   computed: {
     isDisabled() {
@@ -163,7 +173,47 @@ export default {
         }
       });
     },
+    async loadData() {
+      const me = this;
+      me.formData.probability = null;
+      me.formData.frequency = null;
+      me.formData.impact = null;
+      if (me.record?.with_mitigation?.probability) {
+        const record = me.dataKinney?.probability.find(
+          (item) => item.id === me.record?.with_mitigation?.probability
+        )
+        me.formData.probability = {
+          id: record.id,
+          name: record.name
+        }
+      }
+      
+      if (me.record?.with_mitigation?.frequency) {
+        const record = me.dataKinney?.frequency.find(
+          (item) => item.id === me.record?.with_mitigation?.frequency
+        )
+        me.formData.frequency = {
+          id: record.id,
+          name: record.name
+        }
+      }
+      
+      if (me.record?.with_mitigation?.impact) {
+        const record = me.dataKinney?.impact.find(
+          (item) => item.id === me.record?.with_mitigation?.impact
+        )
+        me.formData.impact = {
+          id: record.id,
+          name: record.name
+        }
+      }
+      me.formData.risk_description = me.record?.with_mitigation?.risk_description || "";
+    },
   },
+  mounted() {
+    const me = this;
+    if (me.record) me.loadData();
+  }
 };
 </script>
 

@@ -114,6 +114,10 @@ export default {
       type: Number,
       default: null,
     },
+    record: {
+      type: Object,
+      default: null,
+    }
   },
   data() {
     return {
@@ -133,6 +137,10 @@ export default {
       const me = this;
       me.formData.propios = me.totalPropios;
     },
+    record() {
+      const me = this;
+      if (me.record) me.loadData();
+    }
   },
   computed: {
     isDisabled() {
@@ -160,7 +168,7 @@ export default {
     async loadRisks(id) {
       const me = this;
       try {
-        me.formData.risk = null;
+        me.formData.danger_risk_id = null;
         const res = await getRisksByDanger(id);
         me.risks = res;
       } catch (error) {
@@ -181,11 +189,31 @@ export default {
         danger_risk_id: me.formData.danger_risk_id?.id,
       });
     },
+    async loadData() {
+      const me = this;
+      me.formData.danger = null;
+      me.formData.danger_risk_id = null;
+      me.risks = [];
+      me.formData.contractors = me.record?.contractors ? me.record?.contractors : "";
+      me.formData.source_of_danger = me.record?.source_of_danger ? me.record?.source_of_danger : "";
+      if (me.record?.danger_risk) {
+        me.formData.danger = {
+          id: me.record?.danger_risk?.danger?.id,
+          name: me.record?.danger_risk?.danger?.name,
+        };
+        await me.loadRisks(me.record?.danger_risk?.danger?.id);
+        me.formData.danger_risk_id = {
+          id: me.record?.danger_risk?.id,
+          name: me.record?.danger_risk?.name,
+        };
+      }
+    },
   },
-  mounted() {
+  async mounted() {
     const me = this;
     me.formData.propios = me.totalPropios;
-    me.loadDangers();
+    await me.loadDangers();
+    if (me.record) me.loadData();
   },
 };
 </script>

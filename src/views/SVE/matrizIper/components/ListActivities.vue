@@ -37,6 +37,7 @@
             v-for="item in records"
             :key="item.id"
             :record="item"
+            :risks="risks"
             @editActivity="(record) => $emit('editActivity', record)"
             @calification="(record) => $emit('calification', record)"
           />
@@ -62,6 +63,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    risks: {
+      type: Array,
+      default: () => [],
+    }
   },
   data() {
     return {

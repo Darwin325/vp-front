@@ -1,5 +1,8 @@
 <template>
   <div class="select-search-2">
+    <label for=""
+      >{{ label }}</label
+    >
     <v-select
       class="select-search-2-input"
       :label="name"
@@ -46,6 +49,10 @@ export default {
       type: Object,
       default: () => {},
     },
+    label: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -72,6 +79,12 @@ export default {
 
 <style lang="scss">
 .select-search-2 {
+  label {
+    font-family: "Muli", sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    color: #263238;
+  }
   .select-search-2-input .vs__dropdown-toggle {
     min-height: 44px !important;
     border-radius: 8px !important;

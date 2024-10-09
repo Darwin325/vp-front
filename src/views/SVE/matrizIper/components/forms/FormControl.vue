@@ -84,6 +84,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    record: {
+      type: Object,
+      default: null,
+    }
   },
   data() {
     return {
@@ -93,6 +97,12 @@ export default {
         individual_control: "",
       },
     };
+  },
+  watch: {
+    record() {
+      const me = this;
+      if (me.record) me.loadData();
+    }
   },
   computed: {
     isDisabled() {
@@ -115,7 +125,17 @@ export default {
         individual_control: me.formData.individual_control,
       });
     },
+    async loadData() {
+      const me = this;
+      me.formData.source_control = me.record?.source_control || "";
+      me.formData.environment_control = me.record?.environment_control || "";
+      me.formData.individual_control = me.record?.individual_control || "";
+    }, 
   },
+  mounted() {
+    const me = this;
+    if (me.record) me.loadData();
+  }
 };
 </script>
 
