@@ -1,0 +1,170 @@
+<template>
+  <div>
+    <div class="content-form-calification">
+      <div class="header">
+        Registro del empleado que participo en la calificación
+      </div>
+      <div>
+        <div class="mb-4 mt-4 row">
+          <div class="col-md-6">
+            <SelectSearch
+              placeholder="Seleccionar Empleado"
+              name="name"
+              label="Empleado"
+              :options="employess"
+              :loading="loading"
+              :disabled="false"
+              :value="formData.employee"
+              @input="(value) => selectedEmployee(value)"
+              @search="(value) => searchEmployee(value)"
+            />
+          </div>
+        </div>
+        <div class="row mb-5">
+          <div class="col-md-12">
+            <InformationEmployee :employee="employee" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <UploadFilePhoto @uploadFile="(value) => (formData.user_photo = value)" />
+          </div>
+        </div>
+        <div class="d-flex justify-content-center mb-4 mt-4">
+          <button
+            class="button_primary"
+            type="button"
+            @click.prevent="saveData()"
+            :disabled="isBusy || isDisabled"
+          >
+            <b-spinner v-if="isBusy" />
+            Guardar cambios
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+import InformationEmployee from "../InformationEmployee.vue";
+import SelectSearch from "../SelectSearch.vue";
+import UploadFilePhoto from "../UploadFilePhoto.vue";
+import {
+  getEmployees,
+  savePhoto
+} from "@/services/health-tracker/matrizIper/service";
+export default {
+  components: {
+    SelectSearch,
+    UploadFilePhoto,
+    InformationEmployee,
+  },
+  props: {
+    idMatrizIper: {
+      type: Number,
+      default: null,
+    }
+  },
+  data() {
+    return {
+      employess: [],
+      loading: false,
+      formData: {
+        user_photo: null,
+        user_id: null,
+      },
+      isBusy: false,
+      search: "",
+      abortController: null,
+      employee: null,
+    };
+  },
+  computed: {
+    isDisabled() {
+      const me = this;
+      const isDisabled =
+        me.formData.user_id === null ||
+        me.formData.user_photo === null
+          ? true
+          : false;
+      return isDisabled;
+    },
+  },
+  methods: {
+    selectedEmployee(value) {
+      console.log(value);
+      const me = this;
+      me.employee = value;
+      me.formData.user_id = value.id;
+    },
+    async loadEmployess() {
+      const me = this;
+      me.loading = true;
+      me.employess = [];
+      if (me.abortController) {
+        me.abortController.abort(); // Cancela la petición anterior
+      }
+
+      me.abortController = new AbortController();
+      const signal = me.abortController.signal;
+      try {
+        const { result } = await getEmployees(
+          {
+            search: me.search,
+          },
+          signal
+        );
+        me.employess = result;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.loading = false;
+      }
+    },
+    searchEmployee(value) {
+      const me = this;
+      me.search = value;
+      me.loadEmployess();
+    },
+    async saveData() {
+      const me = this;
+      me.isBusy = true;
+      const formData = new FormData();
+
+      formData.append("user_photo", me.formData.user_photo);
+      formData.append("user_id", me.formData.user_id);
+      try {
+        const res = await savePhoto(formData, me.idMatrizIper);
+        console.log(res);
+      } catch (error) {
+        console.log(error)
+      } finally {
+        me.isBusy = false;
+      }
+    }
+  },
+  mounted() {
+    const me = this;
+    me.loadEmployess();
+  }
+};
+</script>
+
+<style lang="scss" scoped>
+.content-form-calification {
+  border: 1px solid #cfd8dc;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: left !important;
+}
+.content-form-calification .header {
+  color: #37474f !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  text-align: left !important;
+  line-height: 40px;
+  background-color: #eceff1 !important;
+  padding-left: 10px;
+}
+</style>

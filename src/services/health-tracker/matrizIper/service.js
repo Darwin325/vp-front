@@ -21,6 +21,16 @@ async function getAreaActivities(data = {}, signal) {
   );
 }
 
+async function getEmployees(data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getEmployees}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
 async function createActivity(data) {
   return await AxiosPermisos.post(
     `${path.createActivity}`,
@@ -48,6 +58,15 @@ async function saveIper(data) {
   );
 }
 
+async function savePhoto(data, id) {
+  return await AxiosPermisos.postSendFile(
+    `${path.savePhoto}/${id}/upload-photo`,
+    true,
+    data,
+    "v2"
+  );
+}
+
 async function updateIper(data, id) {
   return await AxiosPermisos.put(
     `${path.updateIper}/${id}`,
@@ -57,8 +76,8 @@ async function updateIper(data, id) {
   );
 }
 
-async function getIper (id) {
-  return await AxiosPermisos.get(`${path.getIper}/${id}`, true, 'v2');
+async function getIper (id, data = {}, signal) {
+  return await AxiosPermisos.get(`${path.getIper}/${id}`, true, 'v2', data, signal);
 }
 
 async function getDangers () {
@@ -108,4 +127,6 @@ export {
   updateIper,
   getIper,
   getAreaActivities,
+  getEmployees,
+  savePhoto
 };

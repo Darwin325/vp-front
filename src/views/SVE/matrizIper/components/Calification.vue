@@ -14,7 +14,7 @@
       </div>
       <h2 class="subtitle-activity">Formato de Matríz IPER / Matríz vigente</h2>
       <hr class="hr-filter-info" />
-      <b-overlay :show="loading" rounded="sm">
+      <b-overlay :show="isLoadingMatrizIper" rounded="sm">
         <template #overlay>
           <OverlayButton clase="overlay-md"> </OverlayButton>
         </template>
@@ -64,6 +64,10 @@
                 @saveData="saveMitigation"
               />
             </b-tab>
+            <b-tab :disabled="idMatrizIper ? false : true">
+              <template #title>Registro Empleado</template>
+              <FormEmployee :idMatrizIper="idMatrizIper" />
+            </b-tab>
             <div class="mt-5 d-flex justify-content-between">
               <button
                 class="button_primary"
@@ -97,11 +101,13 @@ import FormCaracterizacion from "./forms/FormCaracterization.vue";
 import FormNoMitigation from "./forms/FormNoMitigation.vue";
 import FormWithMitigation from "./forms/FormWithMitigation.vue";
 import FormControl from "./forms/FormControl.vue";
+import FormEmployee from "./forms/FormEmployee.vue";
 import ModalKinney from "../../modals/ModalKinney.vue";
 import {
   getKinney,
   saveIper,
   updateIper,
+  getIper,
 } from "@/services/health-tracker/matrizIper/service";
 export default {
   components: {
@@ -111,6 +117,7 @@ export default {
     FormNoMitigation,
     FormWithMitigation,
     FormControl,
+    FormEmployee,
     ModalKinney,
   },
   props: {
@@ -201,6 +208,7 @@ export default {
       riskClassificationMitigationScore: 0,
       riskClassificationNoMitigationScore: 0,
       isLoadingMatrizIper: false,
+      abortController: null,
     };
   },
   watch: {
@@ -208,8 +216,8 @@ export default {
       const me = this;
       me.resetFormData();
       if (me.detailActivity?.iper?.length > 0) {
-        console.log('me.detailActivity', me.detailActivity)
-        me.loadMatrizIper(me.detailActivity?.iper[0]);
+        console.log("me.detailActivity", me.detailActivity);
+        me.loadMatrizIper(me.detailActivity?.iper[0]?.id);
       } else {
         me.idMatrizIper = null;
         me.riskClassificationMitigation = {
@@ -220,7 +228,7 @@ export default {
           text: "Sin registro de datos",
           background: "#ECEFF1",
           color: "#546E7A",
-        }
+        };
         me.riskClassificationNoMitigation = {
           id: 1,
           name: "Sin calificación",
@@ -229,9 +237,9 @@ export default {
           text: "Sin registro de datos",
           background: "#ECEFF1",
           color: "#546E7A",
-        }
-        me.riskClassificationMitigationScore= 0;
-        me.riskClassificationNoMitigationScore= 0;
+        };
+        me.riskClassificationMitigationScore = 0;
+        me.riskClassificationNoMitigationScore = 0;
       }
     },
   },
@@ -414,50 +422,63 @@ export default {
         me.isLoadingKinney = false;
       }
     },
-    async loadMatrizIper(data) {
+    async loadMatrizIper(id) {
       const me = this;
-      console.log(data);
-      me.idMatrizIper = data?.id;
-      if (data?.without_mitigation_score) {
-        me.riskClassificationNoMitigationScore =
-          data?.without_mitigation_score;
-        me.riskClassificationNoMitigation = me.classificationRisk(
-          data?.without_mitigation_score
-        );
+      me.isLoadingMatrizIper = true;
+      if (me.abortController) {
+        me.abortController.abort(); // Cancela la petición anterior
       }
-      if (data?.mitigation_score) {
-        me.riskClassificationMitigationScore = data?.mitigation_score;
-        me.riskClassificationMitigation = me.classificationRisk(
-          data?.mitigation_score
-        );
+
+      me.abortController = new AbortController();
+      const signal = me.abortController.signal;
+      try {
+        const { data } = await getIper(id, signal);
+        me.idMatrizIper = data?.id;
+        if (data?.without_mitigation_score) {
+          me.riskClassificationNoMitigationScore =
+            data?.without_mitigation_score;
+          me.riskClassificationNoMitigation = me.classificationRisk(
+            data?.without_mitigation_score
+          );
+        }
+        if (data?.mitigation_score) {
+          me.riskClassificationMitigationScore = data?.mitigation_score;
+          me.riskClassificationMitigation = me.classificationRisk(
+            data?.mitigation_score
+          );
+        }
+        me.formData = {
+          // requerido
+          area_id: data?.area_id,
+          position_id: data?.position_id,
+          danger_risk_id: data?.danger_risk_id,
+          contractors: data?.contractors,
+          activity_id: data?.activity_id,
+          source_of_danger: data?.source_of_danger,
+          // opcional
+          with_mitigation: {
+            probability: data?.with_mitigation?.probability,
+            frequency: data?.with_mitigation?.frequency,
+            impact: data?.with_mitigation?.impact,
+            risk_description: data?.with_mitigation?.risk_description,
+          },
+          source_control: data?.source_control,
+          environment_control: data?.environment_control,
+          individual_control: data?.individual_control,
+          without_mitigation: {
+            probability: data?.without_mitigation?.probability,
+            frequency: data?.without_mitigation?.frequency,
+            impact: data?.without_mitigation?.impact,
+            risk_residual_description:
+              data?.without_mitigation?.risk_residual_description,
+          },
+          danger_risk: data?.danger_risk,
+        };
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.isLoadingMatrizIper = false;
       }
-      me.formData = {
-        // requerido
-        area_id: data?.area_id,
-        position_id: data?.position_id,
-        danger_risk_id: data?.danger_risk_id,
-        contractors: data?.contractors,
-        activity_id: data?.activity_id,
-        source_of_danger: data?.source_of_danger,
-        // opcional
-        with_mitigation: {
-          probability: data?.with_mitigation?.probability,
-          frequency: data?.with_mitigation?.frequency,
-          impact: data?.with_mitigation?.impact,
-          risk_description: data?.with_mitigation?.risk_description,
-        },
-        source_control: data?.source_control,
-        environment_control: data?.environment_control,
-        individual_control: data?.individual_control,
-        without_mitigation: {
-          probability: data?.without_mitigation?.probability,
-          frequency: data?.without_mitigation?.frequency,
-          impact: data?.without_mitigation?.impact,
-          risk_residual_description:
-            data?.without_mitigation?.risk_residual_description,
-        },
-        danger_risk: data?.danger_risk,
-      };
     },
     classificationRisk(score) {
       const me = this;
