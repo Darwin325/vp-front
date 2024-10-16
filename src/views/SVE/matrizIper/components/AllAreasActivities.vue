@@ -17,11 +17,11 @@
           <overlay-button></overlay-button>
         </div>
       </template>
-      <template #cell(area)="data">
-        {{ data?.item?.area?.name }}
+      <template #cell(activity)="data">
+        {{ data?.item?.activity?.name }}
       </template>
-      <template #cell(register)="data">
-        {{ data?.item?.activity_count }}
+      <template #cell(position)="data">
+        {{ data?.item?.position?.name }}
       </template>
     </b-table>
 
@@ -63,12 +63,24 @@ export default {
     return {
       fields: [
         {
-          key: "area",
-          label: "Área",
+          key: "activity",
+          label: "Actividad",
         },
         {
-          key: "register",
-          label: "Registros de Matriz IPER",
+          key: "position",
+          label: "Cargo",
+        },
+        {
+          key: "noMitigation",
+          label: "Clasificación sin mitigación",
+        },
+        {
+          key: "mitigation",
+          label: "Clasificación con mitigación",
+        },
+        {
+          key: "date",
+          label: "Fecha de registro",
         },
       ],
     }

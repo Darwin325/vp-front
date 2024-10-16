@@ -12,8 +12,8 @@ const path = {
   savePhoto: basePath.concat("/iper"),
   updateIper: basePath.concat("/iper"),
   getIper: basePath.concat("/iper"),
-  getAreaActivities: basePath.concat("/iper/areas/with-activities"),
-  getHistory: basePath.concat("/iper/:iper_id/history"),
+  getAreaActivities: basePath.concat("/iper/areas"),
+  getHistoryIper: basePath.concat("/iper"),
   getPositionByArea: "/positions/area",
   getEmployees: "/employees"
 };

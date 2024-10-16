@@ -66,7 +66,7 @@
             </b-tab>
             <b-tab :disabled="idMatrizIper ? false : true">
               <template #title>Registro Empleado</template>
-              <FormEmployee :idMatrizIper="idMatrizIper" />
+              <FormEmployee :idMatrizIper="idMatrizIper" :record="formData" />
             </b-tab>
             <div class="mt-5 d-flex justify-content-between">
               <button
@@ -473,6 +473,8 @@ export default {
               data?.without_mitigation?.risk_residual_description,
           },
           danger_risk: data?.danger_risk,
+          user_id: data?.user_id,
+          user_photo: data?.user_photo,
         };
       } catch (error) {
         console.log(error);

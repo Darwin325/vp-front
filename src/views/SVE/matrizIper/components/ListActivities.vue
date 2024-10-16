@@ -40,6 +40,7 @@
             :risks="risks"
             @editActivity="(record) => $emit('editActivity', record)"
             @calification="(record) => $emit('calification', record)"
+            @history="(id) => $emit('history', id)"
           />
         </div>
       </div>

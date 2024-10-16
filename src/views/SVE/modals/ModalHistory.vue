@@ -4,130 +4,106 @@
     style="width: min-content; padding: 10px"
     hide-footer
     centered
-    @hidden="resetModal"
     :noCloseOnBackdrop="false"
     :noCloseOnEsc="false"
     :hideHeaderClose="false"
     size="lg"
   >
     <div>
-      <h1 class="title-modal-kinney">
+      <h1 class="title-modal-kinney mb-4">
         Historial de modificaciones realizadas de la actividad
       </h1>
-      <b-overlay :show="isLoading" rounded="sm">
-        <template #overlay>
-          <OverlayButton clase="overlay-md"> </OverlayButton>
-        </template>
-        <div class="mt-5">
-          <table class="table">
-            <thead>
-              <tr>
-                <th>Nombre / perfil</th>
-                <th>Tipo</th>
-                <th>Actividad</th>
-                <th>Fecha y hora</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Silvana Altamar / Nombre cargo</td>
-                <td>Registro de matriz</td>
-                <td>xxxxxx</td>
-                <td>09/06/2021 - 4:00 p.m.</td>
-                <td>
-                  <div
-                    class="w-100 d-flex justify-content-between"
-                    @click.prevent="isOpen = !isOpen"
-                    style="cursor: pointer"
-                  >
-                    <div>
-                      <img
-                        v-if="isOpen"
-                        src="@/assets/images/icons/icon-matriz-iper/icon-left-3.png"
-                        alt=""
-                      />
-                      <img
-                        v-else
-                        src="@/assets/images/icons/icon-matriz-iper/icon-left-2.png"
-                        alt=""
-                      />
-                    </div>
-                  </div>
-                </td>
-              </tr>
-              <tr v-if="isOpen">
-                <td colspan="5" style="padding: 0 !important;">
-                  <table class="table table-detail">
-                    <thead>
-                      <tr>
-                        <th>Sección</th>
-                        <th>Estado anterior</th>
-                        <th>Estado modificado</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>xxxxxx</td>
-                        <td>xxxxxx</td>
-                        <td>xxxxxx</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="mt-4 d-flex justify-content-center">
-            <button
-              class="button_primary"
-              @click.prevent="$bvModal.hide('modal-history-activity')"
+      <b-table
+        :items="recordsHistory"
+        :fields="fields"
+        :busy="isLoadingHistory"
+        class="table-history-risk"
+      >
+        <template #cell(Detalles)="row" @click="row.toggleDetails">
+          <template @click="row.toggleDetails">
+            <a
+              v-if="row.item.details[0]"
+              size="sm"
+              @click="row.toggleDetails"
+              class="mr-2"
+              style="cursor: pointer; color: #5d5fef; vertical-align: middle"
             >
-              Entendido
-            </button>
+              <img
+                v-if="row.detailsShowing"
+                class="centerImg1"
+                src="@/assets/images/icons/arrow-drop-up-line.svg"
+                width="20px"
+              />
+
+              <img
+                v-else
+                class="centerImg1 resaltar"
+                src="@/assets/images/icons/eye-line.svg"
+                width="20px"
+              />
+
+              {{ row.detailsShowing ? "Ocultar" : "Ver" }}
+              Detalles
+            </a>
+
+            <p v-else>---</p>
+          </template>
+        </template>
+        <template #table-busy>
+          <div class="text-center my-2 mb-3">
+            <OverlayButton clase="overlay-md"></OverlayButton>
           </div>
-        </div>
-      </b-overlay>
+        </template>
+        <template #row-details="row">
+          <b-table
+            :items="row.item.details"
+            style="background-color: #f3f3f3"
+          />
+        </template>
+      </b-table>
+      <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
+        <Pagination
+          v-if="dataHistory"
+          :data="dataHistory"
+          :limit="10"
+          @pagination-change-page="paginateHistory"
+        ></Pagination>
+      </div>
     </div>
   </b-modal>
 </template>
 
 <script>
-import { getKinney } from "@/services/health-tracker/matrizIper/service";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
-
+import Pagination from "laravel-vue-pagination";
 export default {
-  components: { OverlayButton },
+  components: { OverlayButton, Pagination },
+  props: {
+    isLoadingHistory: {
+      type: Boolean,
+      default: false,
+    },
+    dataHistory: {
+      type: Object,
+      default: null,
+    },
+    recordsHistory: {
+      type: Array,
+      default: () => [],
+    },
+  },
   data() {
     return {
-      isLoading: false,
-      data: null,
-      isOpen: false,
+      fields: ["Id", "Tipo", "Fecha", "Detalles"],
+      page: 1,
     };
   },
   methods: {
-    async loadKinney() {
+    paginateHistory(page) {
       const me = this;
-      me.isLoading = true;
-      try {
-        const { data } = await getKinney();
-        me.data = data;
-      } catch (error) {
-        console.log(error);
-      } finally {
-        me.isLoading = false;
-      }
+      me.page = page;
+      me.$emit("loadPageHistory", me.page);
     },
-    resetModal() {
-      const me = this;
-      me.formData = {
-        name: "",
-      };
-    },
-  },
-  mounted() {
-    // const me = this;
-    // me.loadKinney();
   },
 };
 </script>
@@ -158,7 +134,7 @@ export default {
   box-shadow: 0 0 0 0 !important;
 }
 .table-detail thead tr th {
-  background: #CFD8DC !important;
+  background: #cfd8dc !important;
   border-radius: 0px !important;
 }
 </style>

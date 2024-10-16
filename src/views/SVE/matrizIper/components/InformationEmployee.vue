@@ -100,7 +100,7 @@
                           type="text"
                           placeholder="Área"
                           class="form-control"
-                          :value="employee?.area"
+                          :value="employee?.core_area?.name"
                           disabled
                           readonly
                         />
@@ -114,7 +114,7 @@
                           type="text"
                           placeholder="Teléfono"
                           class="form-control"
-                          :value="employee?.telephone"
+                          :value="employee?.phone"
                           disabled
                           readonly
                         />
@@ -128,7 +128,7 @@
                           type="text"
                           placeholder="Cargo"
                           class="form-control"
-                          :value="employee?.position"
+                          :value="employee?.position?.name"
                           disabled
                           readonly
                         />

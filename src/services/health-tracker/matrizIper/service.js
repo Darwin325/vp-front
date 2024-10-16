@@ -11,9 +11,9 @@ async function getAllActivities(id, data = {}, signal) {
   );
 }
 
-async function getAreaActivities(data = {}, signal) {
+async function getAreaActivities(id, data = {}, signal) {
   return await AxiosPermisos.get(
-    `${path.getAreaActivities}`,
+    `${path.getAreaActivities}/${id}/with-activities`,
     true,
     "v2",
     data,
@@ -100,6 +100,10 @@ async function getAreaDetail(id, data = {}, signal) {
   return await AxiosPermisos.get(`${path.getAreaDetail}/${id}/details`, true, "v2", data, signal);
 }
 
+async function getHistoryIper(id, data = {}, signal) {
+  return await AxiosPermisos.get(`${path.getHistoryIper}/${id}/history`, true, "v2", data, signal);
+}
+
 function debounce(func, wait) {
   let timer;
   return function (...args) {
@@ -128,5 +132,6 @@ export {
   getIper,
   getAreaActivities,
   getEmployees,
-  savePhoto
+  savePhoto,
+  getHistoryIper
 };

@@ -42,6 +42,14 @@
           <img v-else src="@/assets/images/icons/icon-matriz-iper/sin-calification.png" alt="" />
           <span class="ml-2">{{ record?.iper?.length > 0 ? 'Ver calificación' : 'Sin Calificación'}}</span>
         </button>
+        <button
+          v-if="record?.iper?.length > 0"
+          class="btn-calification mt-3"
+          @click.prevent="$emit('history', record?.iper[0]?.id)"
+        >
+          <img src="@/assets/images/icons/refresh-oclok.png" alt="" class="mr-2" />
+          Historial de modificaciones
+        </button>
       </div>
       <div class="mt-3" v-if="record?.iper?.length > 0">
         <div class="content-risks-activity">

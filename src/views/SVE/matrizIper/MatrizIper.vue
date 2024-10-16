@@ -2,7 +2,20 @@
   <div>
     <h1>Matriz IPER</h1>
     <hr class="hr-filter-info" />
-    <div>
+    <div class="row mb-5">
+      <div class="col-md-4">
+        <SelectSearch
+          placeholder="Seleccionar Área"
+          name="name"
+          label="Área"
+          :options="areas"
+          :loading="loadingArea"
+          :disabled="false"
+          @input="(value) => selectedArea(value)"
+        />
+      </div>
+    </div>
+    <div v-if="formData.area">
       <button
         class="button-filter-matriz"
         @click.prevent="isFilter = !isFilter"
@@ -18,53 +31,45 @@
       </div>
     </div>
     <AllAreasActivities
+      v-if="formData.area"
       :dataTable="dataTable"
       :loading="isLoadingActivitiesArea"
       @loadRowsPag="loadRowsPagActivitiesArea"
     />
-    <hr class="hr-filter-info" />
-    <h1>Identificar peligros y evaluar riesgos</h1>
-    <div class="mb-4 row">
-      <div class="col-md-4">
-        <SelectSearch
-          placeholder="Seleccionar Área"
-          name="name"
-          label="Área"
-          :options="areas"
-          :loading="loadingArea"
-          :disabled="false"
-          @input="(value) => selectedArea(value)"
-        />
+    <div v-if="formData.area">
+      <hr class="hr-filter-info" />
+      <h1>Identificar peligros y evaluar riesgos</h1>
+      <div class="mb-4 row">
+        <div class="col-md-4">
+          <SelectSearch
+            placeholder="Seleccionar Cargo"
+            name="name"
+            label="Cargo"
+            :options="positions"
+            :loading="loadingPosition"
+            :disabled="false"
+            :value="formData.position"
+            @input="(value) => selectedPosition(value)"
+            @search="(value) => searchPosition(value)"
+          />
+        </div>
       </div>
-      <div class="col-md-4" v-if="formData.area">
-        <SelectSearch
-          placeholder="Seleccionar Cargo"
-          name="name"
-          label="Cargo"
-          :options="positions"
-          :loading="loadingPosition"
-          :disabled="false"
-          :value="formData.position"
-          @input="(value) => selectedPosition(value)"
-          @search="(value) => searchPosition(value)"
-        />
-      </div>
+      <hr class="hr-filter-info" />
+      <AlertComponent
+        v-if="!formData.area || !formData.position"
+        :text="'Selecciona un Área y un Cargo para poder identificar peligros y evaluar riesgos. Tambien puedes usar el filtro para consultar estados de las áreas y vigencias de matriz.'"
+      />
+      <Area
+        v-if="formData.area && formData.position"
+        :title="title"
+        :idPosition="idPosition"
+        :idArea="formData.area?.id"
+        :loadingDetailArea="loadingDetailArea"
+        :dataDetailArea="dataDetailArea"
+        :risks="risks"
+        @loadRowsPag="loadRowsPag"
+      />
     </div>
-    <hr class="hr-filter-info" />
-    <AlertComponent
-      v-if="!formData.area || !formData.position"
-      :text="'Selecciona un Área y un Cargo para poder identificar peligros y evaluar riesgos. Tambien puedes usar el filtro para consultar estados de las áreas y vigencias de matriz.'"
-    />
-    <Area
-      v-if="formData.area && formData.position"
-      :title="title"
-      :idPosition="idPosition"
-      :idArea="formData.area?.id"
-      :loadingDetailArea="loadingDetailArea"
-      :dataDetailArea="dataDetailArea"
-      :risks="risks"
-      @loadRowsPag="loadRowsPag"
-    />
   </div>
 </template>
 
@@ -112,61 +117,61 @@ export default {
       dataTable: {},
       isLoadingActivitiesArea: false,
       risks: [
-          {
-            id: 1,
-            name: "Sin calificación",
-            icon: require("@/assets/images/icons/icon-matriz-iper/sin-calification.png"),
-            score: [0],
-            text: "Sin registro de datos",
-            background: "#ECEFF1",
-            color: "#546E7A",
-          },
-          {
-            id: 2,
-            name: "Riesgo muy alto",
-            icon: require("@/assets/images/icons/icon-matriz-iper/risk-muy-alto.png"),
-            score: [401, 60000],
-            text: "Detener está actividad especifica",
-            background: "#FFF1F0",
-            color: "#AC0000",
-          },
-          {
-            id: 3,
-            name: "Riesgo alto",
-            icon: require("@/assets/images/icons/icon-matriz-iper/risk-alto.png"),
-            score: [200, 400],
-            text: "Requiere acción inmediata",
-            background: "#FFFBE6",
-            color: "#E56401",
-          },
-          {
-            id: 4,
-            name: "Riesgo Sustancial",
-            icon: require("@/assets/images/icons/icon-matriz-iper/risk-sustancial.png"),
-            score: [70, 200],
-            text: "Requiere corrección",
-            background: "#FEFFC8",
-            color: "#425777",
-          },
-          {
-            id: 5,
-            name: "Riesgo posible",
-            icon: require("@/assets/images/icons/icon-matriz-iper/risk-posible.png"),
-            score: [20, 70],
-            text: "Requiere supervisión - atención",
-            background: "#E6F7FF",
-            color: "#263238",
-          },
-          {
-            id: 6,
-            name: "Riesgo leve",
-            icon: require("@/assets/images/icons/icon-matriz-iper/risk-leve.png"),
-            score: [19],
-            text: "Riesgo aceptable",
-            background: "#F6FFED",
-            color: "#00761A",
-          },
-        ],
+        {
+          id: 1,
+          name: "Sin calificación",
+          icon: require("@/assets/images/icons/icon-matriz-iper/sin-calification.png"),
+          score: [0],
+          text: "Sin registro de datos",
+          background: "#ECEFF1",
+          color: "#546E7A",
+        },
+        {
+          id: 2,
+          name: "Riesgo muy alto",
+          icon: require("@/assets/images/icons/icon-matriz-iper/risk-muy-alto.png"),
+          score: [401, 60000],
+          text: "Detener está actividad especifica",
+          background: "#FFF1F0",
+          color: "#AC0000",
+        },
+        {
+          id: 3,
+          name: "Riesgo alto",
+          icon: require("@/assets/images/icons/icon-matriz-iper/risk-alto.png"),
+          score: [200, 400],
+          text: "Requiere acción inmediata",
+          background: "#FFFBE6",
+          color: "#E56401",
+        },
+        {
+          id: 4,
+          name: "Riesgo Sustancial",
+          icon: require("@/assets/images/icons/icon-matriz-iper/risk-sustancial.png"),
+          score: [70, 200],
+          text: "Requiere corrección",
+          background: "#FEFFC8",
+          color: "#425777",
+        },
+        {
+          id: 5,
+          name: "Riesgo posible",
+          icon: require("@/assets/images/icons/icon-matriz-iper/risk-posible.png"),
+          score: [20, 70],
+          text: "Requiere supervisión - atención",
+          background: "#E6F7FF",
+          color: "#263238",
+        },
+        {
+          id: 6,
+          name: "Riesgo leve",
+          icon: require("@/assets/images/icons/icon-matriz-iper/risk-leve.png"),
+          score: [19],
+          text: "Riesgo aceptable",
+          background: "#F6FFED",
+          color: "#00761A",
+        },
+      ],
     };
   },
   methods: {
@@ -236,7 +241,7 @@ export default {
       const me = this;
       me.isLoadingActivitiesArea = true;
       try {
-        const { data } = await getAreaActivities({
+        const { data } = await getAreaActivities(me.formData.area?.id, {
           page: me.pageAllActivitiesArea,
         });
         me.dataTable = data;
@@ -254,6 +259,7 @@ export default {
       me.positions = [];
       me.formData.area = value;
       me.loadPositions();
+      me.getAreaActivities();
     },
     searchPosition(value) {
       const me = this;
@@ -276,11 +282,10 @@ export default {
       const me = this;
       me.pageAllActivitiesArea = page;
       me.getAreaActivities();
-    }
+    },
   },
   mounted() {
     const me = this;
-    me.getAreaActivities();
     me.loadAreas();
   },
 };

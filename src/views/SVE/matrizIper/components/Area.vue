@@ -13,13 +13,6 @@
         Detalle del área
         <img src="@/assets/images/icons/eye-line.svg" alt="" />
       </button>
-      <button
-        class="btn-detail-area"
-        @click.prevent="$bvModal.show('modal-history-activity')"
-      >
-        Historial de modificaciones del Área
-        <img src="@/assets/images/icons/refresh-oclok.png" alt="" />
-      </button>
     </div>
     <hr class="hr-filter-info" />
     <div class="mt-5 card-activity">
@@ -29,6 +22,7 @@
             @onSearch="handleSearch"
             @editActivity="editActivity"
             @calification="calification"
+            @history="loadhistory"
             :isLoading="isLoading"
             :records="records"
             :risks="risks"
@@ -58,7 +52,12 @@
     <!-- MODAL PROCESO FALLIDO -->
     <modal-error :error="error" />
     <!-- MODAL HISTORIAL DE ACTIVIDADES -->
-    <ModalHistory />
+    <ModalHistory
+      :isLoadingHistory="isLoadingHistory"
+      :dataHistory="dataHistory"
+      :recordsHistory="recordsHistory"
+      @loadPageHistory="loadPageHistory"
+    />
     <!-- MODAL DETALLE DE AREA -->
     <ModalDetailArea
       :dataDetailArea="dataDetailArea"
@@ -72,6 +71,7 @@
 <script>
 import {
   getAllActivities,
+  getHistoryIper,
   debounce,
 } from "@/services/health-tracker/matrizIper/service";
 import ListActivities from "./ListActivities.vue";
@@ -106,7 +106,7 @@ export default {
     risks: {
       type: Array,
       default: () => [],
-    }
+    },
   },
   components: {
     ListActivities,
@@ -125,12 +125,16 @@ export default {
         message: "Error al crear la actividad, por favor intentelo de nuevo",
       },
       isLoading: true,
+      isLoadingHistory: false,
       records: [],
       search: null,
       abortController: null,
       activity: null,
       cualification: null,
       detailActivity: null,
+      dataHistory: null,
+      recordsHistory: [],
+      pageHistory: 1,
     };
   },
   watch: {
@@ -193,6 +197,37 @@ export default {
       const me = this;
       me.error.message = value;
       me.$bvModal.show("modal-fail");
+    },
+    async loadhistory(id) {
+      const me = this;
+      me.dataHistory = null;
+      me.recordsHistory = [];
+      me.$bvModal.show("modal-history-activity");
+      me.isLoadingHistory = true;
+      try {
+        const data = await getHistoryIper(id, {
+          page: me.pageHistory,
+        });
+        console.log(data?.data?.data);
+        data?.data?.data.forEach((x) => {
+          me.recordsHistory.push({
+            Id: x.id,
+            Tipo: x.modification_type,
+            Fecha: x.date,
+            details: x.history,
+          })
+        });
+        me.dataHistory = data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.isLoadingHistory = false;
+      }
+    },
+    loadPageHistory(page) {
+      const me = this;
+      me.pageHistory = page;
+      this.loadPageHistory();
     },
   },
   mounted() {

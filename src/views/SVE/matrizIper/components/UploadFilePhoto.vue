@@ -1,8 +1,14 @@
 <template>
   <div>
-    <!-- <div v-if="isDetail">
-      <a :href="dowlandLink" target="_blank" v-if="dowlandLink" class="download-template">Descargar documento</a>
-    </div> -->
+    <div v-if="dowlandLink">
+      <a
+        :href="dowlandLink"
+        target="_blank"
+        v-if="dowlandLink"
+        class="download-template"
+        >Descargar foto</a
+      >
+    </div>
     <div v-if="isVisible" class="card-file-upload-ipt">
       <div class="card-file-upload-ipt-text">
         <span>{{ nameFile }}</span>
@@ -28,15 +34,13 @@
           @change="filesSelected"
           accept="image/*"
         />
-        <label
-          for="filePhoto"
-          id="file-drag"
-          class="pointer upload-ipt"
-        >
+        <label for="filePhoto" id="file-drag" class="pointer upload-ipt">
           <div>
             <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
           </div>
-          <p>Adjunta aquí foto del empleado que participo en la calificación</p>
+          <p>
+            Adjunta aquí foto del empleado que participo en la calificación
+          </p>
           <button id="ipt-btn" @click.prevent="openFileExplorerIPT">
             Cargar archivo
           </button>
@@ -86,7 +90,8 @@ export default {
       if (
         me.file.type !== "image/png" &&
         me.file.type !== "image/jpeg" &&
-        me.file.type !== "image/jpg") {
+        me.file.type !== "image/jpg"
+      ) {
         me.nameFile = null;
         me.file = null;
         me.$bvToast.toast("El archivo debe ser .png, .jpg, .jpeg", {
@@ -109,14 +114,14 @@ export default {
       me.isVisible = false;
       me.$emit("uploadFile", me.file);
     },
-    loadFile() {
-      const me = this;
-      if (me.filePhoto) {
-        me.file = me.filePhoto;
-        me.nameFile = me.filePhoto.name;
-        me.isVisible = me.filePhoto ? true : false;
-      }
-    },
+    // loadFile() {
+    //   const me = this;
+    //   if (me.filePhoto) {
+    //     me.file = me.filePhoto;
+    //     me.nameFile = me.filePhoto.name;
+    //     me.isVisible = me.filePhoto ? true : false;
+    //   }
+    // },
   },
   // mounted() {
   //   const me = this;

@@ -27,7 +27,7 @@
         </div>
         <div class="row">
           <div class="col-md-6">
-            <UploadFilePhoto @uploadFile="(value) => (formData.user_photo = value)" />
+            <UploadFilePhoto @uploadFile="(value) => (formData.user_photo = value)" :isBusy="isBusy" :dowlandLink="dowlandLink" />
           </div>
         </div>
         <div class="d-flex justify-content-center mb-4 mt-4">
@@ -64,7 +64,11 @@ export default {
     idMatrizIper: {
       type: Number,
       default: null,
-    }
+    },
+    record: {
+      type: Object,
+      default: null,
+    },
   },
   data() {
     return {
@@ -78,6 +82,7 @@ export default {
       search: "",
       abortController: null,
       employee: null,
+      dowlandLink: null,
     };
   },
   computed: {
@@ -90,6 +95,12 @@ export default {
           : false;
       return isDisabled;
     },
+  },
+  watch: {
+    record() {
+      const me = this;
+      if (me.record) me.loadData();
+    }
   },
   methods: {
     selectedEmployee(value) {
@@ -142,11 +153,24 @@ export default {
       } finally {
         me.isBusy = false;
       }
-    }
+    },
+    async loadData() {
+      const me = this;
+      if (me.record?.user_id) {
+        const item = me.employess.find((x) => x.id === me.record?.user_id);
+        if (item) {
+          me.employee = item;
+          me.formData.user_id = me.record?.user_id || null;
+        }
+      }
+      me.formData.user_photo = me.record?.user_photo || null;
+      me.dowlandLink = me.record?.user_photo?.url || null;
+    },
   },
-  mounted() {
+  async mounted() {
     const me = this;
-    me.loadEmployess();
+    await me.loadEmployess();
+    if (me.record) me.loadData();
   }
 };
 </script>
