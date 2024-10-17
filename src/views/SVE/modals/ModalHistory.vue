@@ -57,8 +57,80 @@
         <template #row-details="row">
           <b-table
             :items="row.item.details"
+            :fields="fields2"
             style="background-color: #f3f3f3"
-          />
+          >
+            <template #cell(oldValue)="row">
+              <div v-if="row.item?.oldValue?.frequency">
+                Probabilidad: {{ row.item?.oldValue?.frequency }}
+              </div>
+              <div v-if="row.item?.oldValue?.impact">
+                Impacto: {{ row.item?.oldValue?.impact }}
+              </div>
+              <div v-if="row.item?.oldValue?.probability">
+                Probabilidad: {{ row.item?.oldValue?.probability }}
+              </div>
+              <div
+                v-if="
+                  row.item?.oldValue?.risk_residual_description ||
+                  row.item?.oldValue?.risk_description
+                "
+              >
+                Descripción:
+                {{
+                  row.item.oldValue?.risk_residual_description ||
+                  row.item.oldValue?.risk_description
+                }}
+              </div>
+              <div
+                v-if="
+                  !row.item.oldValue?.impact &&
+                  !row.item.oldValue?.probability &&
+                  !row.item.oldValue?.frequency &&
+                  !row.item.oldValue?.risk_description &&
+                  !row.item.oldValue?.risk_residual_description
+                "
+                style="width: 300px; overflow: hidden;"
+              >
+                {{ row.item.oldValue }}
+              </div>
+            </template>
+            <template #cell(newValue)="row">
+              <div v-if="row.item.newValue?.frequency">
+                Probabilidad: {{ row.item.newValue.frequency }}
+              </div>
+              <div v-if="row.item.newValue?.impact">
+                Impacto: {{ row.item.newValue.impact }}
+              </div>
+              <div v-if="row.item.newValue?.probability">
+                Probabilidad: {{ row.item.newValue.probability }}
+              </div>
+              <div
+                v-if="
+                  row.item.newValue?.risk_residual_description ||
+                  row.item.newValue?.risk_description
+                "
+              >
+                Descripción:
+                {{
+                  row.item.newValue.risk_residual_description ||
+                  row.item.newValue.risk_description
+                }}
+              </div>
+              <div
+                v-if="
+                  !row.item.newValue?.impact &&
+                  !row.item.newValue?.probability &&
+                  !row.item.newValue?.frequency &&
+                  !row.item.newValue?.risk_description &&
+                  !row.item.newValue?.risk_residual_description
+                "
+                style="width: 300px; overflow: hidden;"
+              >
+                {{ row.item.newValue }}
+              </div>
+            </template>
+          </b-table>
         </template>
       </b-table>
       <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
@@ -95,6 +167,20 @@ export default {
   data() {
     return {
       fields: ["Id", "Tipo", "Fecha", "Detalles"],
+      fields2: [
+        {
+          key: "column",
+          label: "Columna",
+        },
+        {
+          key: "oldValue",
+          label: "Valor Anterior",
+        },
+        {
+          key: "newValue",
+          label: "Valor Nuevo",
+        },
+      ],
       page: 1,
     };
   },

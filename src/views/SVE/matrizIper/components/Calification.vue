@@ -535,14 +535,5 @@ export default {
   color: #263238;
   font-weight: 600;
 }
-.risk-activity {
-  background-color: #fffbe6;
-  width: 70%;
-  padding: 5px;
-  border-radius: 8px;
-}
-.risk-activity span {
-  font-weight: 500 !important;
-  /* color: #E56401 !important; */
-}
+
 </style>

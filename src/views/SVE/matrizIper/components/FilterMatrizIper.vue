@@ -18,30 +18,9 @@
                 :value="valuesFilter.status"
                 :required="false"
                 :loading="false"
-                :disabled="false"
+                :disabled="isLoadingActivitiesArea"
                 :placeholder="'Elige un estado'"
                 @input="(value) => (valuesFilter.status = value)"
-              />
-            </div>
-          </div>
-          <div class="col-md-3 mb-4">
-            <Typography
-              text="Vigencia de Matriz"
-              variant="CTA"
-              color="#5d5fef"
-              class="border-filters-title"
-            />
-            <div class="pt-2 space-y-4">
-              <SelectSearch
-                label=""
-                name="name"
-                :options="typeValidities"
-                :value="valuesFilter.validity"
-                :required="false"
-                :loading="false"
-                :disabled="false"
-                :placeholder="'Elige un vigencia'"
-                @input="(value) => (valuesFilter.validity = value)"
               />
             </div>
           </div>
@@ -60,7 +39,7 @@
                 :value="valuesFilter.classification"
                 :required="false"
                 :loading="false"
-                :disabled="false"
+                :disabled="isLoadingActivitiesArea"
                 :placeholder="'Elige un clasificación'"
                 @input="(value) => (valuesFilter.classification = value)"
               />
@@ -72,18 +51,18 @@
                 small
                 pill
                 class="mr-2 search"
-                :disabled="loading"
+                :disabled="isLoadingActivitiesArea"
                 @click.prevent="submitFilter"
               >
                 <span class="mr-2">Aplicar filtros</span>
-                <b-spinner v-if="loading" />
+                <b-spinner v-if="isLoadingActivitiesArea" />
               </Button>
               <Button
                 small
                 pill
                 class="clear"
                 @click.prevent="clearFilter"
-                :disabled="loading || !isDisabled"
+                :disabled="isLoadingActivitiesArea || !isDisabled"
               >
                 Limpiar filtros
               </Button>
@@ -106,7 +85,7 @@ export default {
     SelectSearch,
   },
   props: {
-    loading: {
+    isLoadingActivitiesArea: {
       type: Boolean,
       default: false,
     },
@@ -120,51 +99,33 @@ export default {
       },
       typesStatus: [
         {
-          id: 1,
-          name: "Área completa en registros",
+          id: "without_mitigation",
+          name: "Sin mitigación",
         },
         {
-          id: 2,
-          name: "Área incompleta en registros",
-        },
-        {
-          id: 3,
-          name: "Todos los estados",
-        },
-      ],
-      typeValidities: [
-        {
-          id: 1,
-          name: "Al día",
-        },
-        {
-          id: 2,
-          name: "Vencida",
+          id: "with_mitigation",
+          name: "Con mitigación",
         },
       ],
       typeClassifications: [
         {
-          id: 1,
-          name: "Sin clasificación",
-        },
-        {
-          id: 2,
+          id: "highest",
           name: "Riesgo muy alto",
         },
         {
-          id: 3,
+          id: "high",
           name: "Alto riesgo",
         },
         {
-          id: 4,
+          id: "substantial",
           name: "Riesgo sustancial",
         },
         {
-          id: 5,
+          id: "possible",
           name: "Riesgo posible",
         },
         {
-          id: 6,
+          id: "small",
           name: "Riesgo leve",
         },
       ],
@@ -184,7 +145,6 @@ export default {
       me.valuesFilter = {
         status: null,
         classification: null,
-        validity: null,
       };
       me.$emit("submitFilter", null);
     },
@@ -195,9 +155,6 @@ export default {
         ...(me.valuesFilter.status && { status: me.valuesFilter.status.id }),
         ...(me.valuesFilter.classification && {
           classification: me.valuesFilter.classification.id,
-        }),
-        ...(me.valuesFilter.validity && {
-          validity: me.valuesFilter.validity.id,
         }),
       };
       me.$emit("submitFilter", searchValue);

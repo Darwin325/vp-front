@@ -27,13 +27,18 @@
         />
       </button>
       <div class="mt-4">
-        <FilterMatrizIper v-if="isFilter" />
+        <FilterMatrizIper
+          v-if="isFilter"
+          :isLoadingActivitiesArea="isLoadingActivitiesArea"
+          @submitFilter="submitFilter"
+        />
       </div>
     </div>
     <AllAreasActivities
       v-if="formData.area"
       :dataTable="dataTable"
       :loading="isLoadingActivitiesArea"
+      :risks="risks"
       @loadRowsPag="loadRowsPagActivitiesArea"
     />
     <div v-if="formData.area">
@@ -172,6 +177,7 @@ export default {
           color: "#00761A",
         },
       ],
+      params: {},
     };
   },
   methods: {
@@ -237,12 +243,13 @@ export default {
         me.loadingDetailArea = false;
       }
     },
-    async getAreaActivities() {
+    async loadAreaActivities() {
       const me = this;
       me.isLoadingActivitiesArea = true;
       try {
         const { data } = await getAreaActivities(me.formData.area?.id, {
           page: me.pageAllActivitiesArea,
+          ...me.params,
         });
         me.dataTable = data;
       } catch (error) {
@@ -259,7 +266,7 @@ export default {
       me.positions = [];
       me.formData.area = value;
       me.loadPositions();
-      me.getAreaActivities();
+      me.loadAreaActivities();
     },
     searchPosition(value) {
       const me = this;
@@ -283,6 +290,11 @@ export default {
       me.pageAllActivitiesArea = page;
       me.getAreaActivities();
     },
+    submitFilter(values) {
+      const me = this;
+      me.params = { ...values };
+      me.loadAreaActivities();
+    },
   },
   mounted() {
     const me = this;
@@ -299,5 +311,15 @@ export default {
   font-size: 18px;
   background-color: white;
   padding: 4px 16px 4px 16px;
+}
+.risk-activity {
+  background-color: #fffbe6;
+  width: 70%;
+  padding: 5px;
+  border-radius: 8px;
+}
+.risk-activity span {
+  font-weight: 500 !important;
+  /* color: #E56401 !important; */
 }
 </style>

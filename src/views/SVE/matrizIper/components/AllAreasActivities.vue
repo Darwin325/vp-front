@@ -23,6 +23,48 @@
       <template #cell(position)="data">
         {{ data?.item?.position?.name }}
       </template>
+      <template #cell(noMitigation)="data">
+        <div
+          class="risk-activity"
+          :style="{
+            backgroundColor: classificationRisk(
+              data?.item?.without_mitigation_score
+            )?.background,
+            color: classificationRisk(data?.item?.without_mitigation_score)
+              ?.color,
+          }"
+        >
+          <img
+            class="mr-2"
+            :src="
+              classificationRisk(data?.item?.without_mitigation_score)?.icon
+            "
+            alt=""
+          />
+          <span>{{
+            classificationRisk(data?.item?.without_mitigation_score)?.name
+          }}</span>
+        </div>
+      </template>
+      <template #cell(mitigation)="data">
+        <div
+          class="risk-activity"
+          :style="{
+            backgroundColor: classificationRisk(data?.item?.mitigation_score)
+              ?.background,
+            color: classificationRisk(data?.item?.mitigation_score)?.color,
+          }"
+        >
+          <img
+            class="mr-2"
+            :src="classificationRisk(data?.item?.mitigation_score)?.icon"
+            alt=""
+          />
+          <span>{{
+            classificationRisk(data?.item?.mitigation_score)?.name
+          }}</span>
+        </div>
+      </template>
     </b-table>
 
     <div class="col-12 cont-pagination my-5 d-flex justify-content-center">
@@ -58,6 +100,10 @@ export default {
         return false;
       },
     },
+    risks: {
+      type: Array,
+      default: () => [],
+    },
   },
   data() {
     return {
@@ -79,16 +125,28 @@ export default {
           label: "Clasificación con mitigación",
         },
         {
-          key: "date",
+          key: "created_at",
           label: "Fecha de registro",
         },
       ],
-    }
+    };
   },
   methods: {
     loadRowsPag(page) {
       const me = this;
       me.$emit("loadRowsPag", page);
+    },
+    classificationRisk(score) {
+      const me = this;
+      let risk = me.risks.find((risk) => {
+        // Si el score es un rango [min, max], verificar si el número está en ese rango
+        if (risk.score.length === 2) {
+          return score >= risk.score[0] && score <= risk.score[1];
+        }
+        // Si el score es un valor único
+        return score <= risk.score[0];
+      });
+      return risk;
     },
   },
 };
