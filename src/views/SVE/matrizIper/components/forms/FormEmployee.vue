@@ -14,7 +14,7 @@
               :options="employess"
               :loading="loading"
               :disabled="false"
-              :value="formData.employee"
+              :value="employee"
               @input="(value) => selectedEmployee(value)"
               @search="(value) => searchEmployee(value)"
             />
@@ -30,7 +30,7 @@
             <UploadFilePhoto @uploadFile="(value) => (formData.user_photo = value)" :isBusy="isBusy" :dowlandLink="dowlandLink" />
           </div>
         </div>
-        <div class="d-flex justify-content-center mb-4 mt-4">
+        <div class="d-flex justify-content-center mb-4 mt-4" v-if="!formData.user_photo?.url">
           <button
             class="button_primary"
             type="button"
@@ -104,9 +104,10 @@ export default {
   },
   methods: {
     selectedEmployee(value) {
-      console.log(value);
       const me = this;
       me.employee = value;
+      me.formData.user_photo = null;
+      me.dowlandLink = null;
       me.formData.user_id = value.id;
     },
     async loadEmployess() {
@@ -143,13 +144,14 @@ export default {
       me.isBusy = true;
       const formData = new FormData();
 
-      formData.append("user_photo", me.formData.user_photo);
+      if (!me.formData.user_photo?.url)formData.append("user_photo", me.formData.user_photo);
       formData.append("user_id", me.formData.user_id);
       try {
-        const res = await savePhoto(formData, me.idMatrizIper);
-        console.log(res);
+        await savePhoto(formData, me.idMatrizIper);
+        me.$emit("saveDataSuccess", "Registro empleado guardado exitosamente");
       } catch (error) {
         console.log(error)
+        me.$emit("saveDataError", "Error al guardar Formulario");
       } finally {
         me.isBusy = false;
       }

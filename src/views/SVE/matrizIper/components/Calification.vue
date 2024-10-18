@@ -66,7 +66,14 @@
             </b-tab>
             <b-tab :disabled="idMatrizIper ? false : true">
               <template #title>Registro Empleado</template>
-              <FormEmployee :idMatrizIper="idMatrizIper" :record="formData" />
+              <FormEmployee
+                :idMatrizIper="idMatrizIper"
+                :record="formData"
+                @saveDataSuccess="
+                  (message) => $emit('saveDataSuccess', message)
+                "
+                @saveDataError="(message) => $emit('saveDataError', message)"
+              />
             </b-tab>
             <div class="mt-5 d-flex justify-content-between">
               <button
@@ -535,5 +542,4 @@ export default {
   color: #263238;
   font-weight: 600;
 }
-
 </style>
