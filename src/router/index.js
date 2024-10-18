@@ -175,6 +175,8 @@ import sve from "../views/SVE/sve.vue";
 import Diagnostic from "../views/SVE/diagnostic.vue";
 import sveManagement from "../views/SVE/sveManagement.vue";
 import GraficStatistics from "../views/SVE/GraficStatistics.vue";
+// Salud Condition
+import ExamenPage from '../views/SVE/saludCondition/ExamenPage.vue';
 /* Legal App */
 import DashboardLegal from "../views/Legal/Dashboard";
 import ProcessLegal from "../views/Legal/Process/view";
@@ -810,6 +812,14 @@ const routes = [
     name: "Diagnostic",
     component: Diagnostic,
   },
+    /**
+   * +++++++++++++++++++++ HEALTH TRACKER -- Salud Condition ---- +++++++++++++++++++++++++++
+   */
+    {
+      path: "/nuevo-examen/:category/:type",
+      name: "ExamenPage",
+      component: ExamenPage,
+    },
   /********************* LEGAL APP ****************************************/
   {
     path: "/legal",

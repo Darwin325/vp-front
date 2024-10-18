@@ -28,6 +28,7 @@
             <Tables v-if="selected?.id === 'ges'" :category="category" :type="type" />
             <Diagnostics v-else-if="selected?.id === 'diagnostics-register'" />
             <MatrizIper v-else-if="selected?.id === 'matrix-iper'" />
+            <SaludCondition v-else-if="selected?.id === 'salud-condition'" />
             <div v-else class="d-flex flex-column">
               <h5 class="text-center text-black" style="font-size: 18px; font-weight: 700;">Aún no has seleccionado una categoría</h5>
               <div class="d-flex justify-content-center">
@@ -54,7 +55,7 @@ import HeadingUser from "@/components/user/HeadingUser.vue";
 import Tables from "./tableSve&Risk.vue";
 import Diagnostics from "./formDiagnostics.vue";
 import MatrizIper from './matrizIper/MatrizIper.vue'
-
+import SaludCondition from "./saludCondition/SaludCondition.vue";
 export default {
   components: {
     MainBarMenuV2,
@@ -63,6 +64,7 @@ export default {
     Tables,
     Diagnostics,
     MatrizIper,
+    SaludCondition,
     HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
   },
   data() {
@@ -80,6 +82,10 @@ export default {
         {
           id: "matrix-iper",
           name: "Matriz IPER",
+        },
+        {
+          id: "salud-condition",
+          name: "Condición de salud",
         },
       ],
       category: this.$route.params.category,
