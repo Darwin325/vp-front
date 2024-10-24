@@ -1,14 +1,17 @@
 <template>
   <div class="mt-5">
     <div class="content-form-examen mb-5">
-      <di class="d-flex justify-content-between">
-        <div></div>
+      <div class="d-flex justify-content-between">
+        <div v-if="imageCodeHabilitation">
+          <img :src="imageCodeHabilitation" alt="" />
+        </div>
         <div>
           <UploadFilePhoto
             label="Adjunta el archivo de CÓDIGO DE HABILITACIÓN"
+            @uploadFile="(value) => uploadFileCodeHabitation(value)"
           />
         </div>
-      </di>
+      </div>
     </div>
     <div class="content-form-examen mb-5">
       <div class="header">Información personal del paciente</div>
@@ -16,8 +19,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Nombre del paciente"
-            name="name"
-            :value="formData.name"
+            name="namePatient"
+            :value="employee.name"
             :required="false"
             :readonly="true"
           />
@@ -25,8 +28,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Tipo Doc"
-            name="name"
-            :value="formData.name"
+            name="typeIdentification"
+            :value="employee.typeIdentification"
             :required="false"
             :readonly="true"
           />
@@ -34,8 +37,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Sexo"
-            name="name"
-            :value="formData.name"
+            name="gender"
+            :value="employee.gender"
             :required="false"
             :readonly="true"
           />
@@ -43,8 +46,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Documento"
-            name="name"
-            :value="formData.name"
+            name="identification"
+            :value="employee.identification"
             :required="false"
             :readonly="true"
           />
@@ -52,8 +55,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Dirección"
-            name="name"
-            :value="formData.name"
+            name="address"
+            :value="formData.address"
             :required="true"
             :readonly="false"
           />
@@ -61,8 +64,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Fecha nacimiento"
-            name="name"
-            :value="formData.name"
+            name="birthday"
+            :value="employee.birthday"
             :required="false"
             :readonly="true"
           />
@@ -70,10 +73,10 @@
         <div class="col-md-4 mb-5">
           <Select
             label="Municipio"
-            name="name"
-            v-model="formData.name"
+            name="city_id"
+            v-model="formData.city_id"
             :options="[]"
-            :value="formData.name"
+            :value="formData.city_id"
             :required="true"
             :disabled="false"
           />
@@ -81,8 +84,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Edad"
-            name="name"
-            :value="formData.name"
+            name="age"
+            :value="employee.age"
             :required="false"
             :readonly="true"
           />
@@ -90,8 +93,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Nivel Educativo"
-            name="name"
-            :value="formData.name"
+            name="education_level"
+            :value="formData.education_level"
             :required="true"
             :readonly="false"
           />
@@ -99,8 +102,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Teléfono"
-            name="name"
-            :value="formData.name"
+            name="phone"
+            :value="formData.phone"
             :required="true"
             :readonly="false"
           />
@@ -108,8 +111,8 @@
         <div class="col-md-4">
           <Input
             label="Estado civil"
-            name="name"
-            :value="formData.name"
+            name="civil_status"
+            :value="formData.civil_status"
             :required="true"
             :readonly="false"
           />
@@ -117,8 +120,8 @@
         <div class="col-md-4">
           <Input
             label="Ocupación"
-            name="name"
-            :value="formData.name"
+            name="occupation"
+            :value="employee.occupation"
             :required="false"
             :readonly="true"
           />
@@ -126,10 +129,10 @@
         <div class="col-md-4">
           <Select
             label="Siniestro"
-            name="name"
-            v-model="formData.name"
+            name="claim_type_id"
+            v-model="formData.claim_type_id"
             :options="[]"
-            :value="formData.name"
+            :value="formData.claim_type_id"
             :required="false"
             :disabled="true"
           />
@@ -142,8 +145,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Diagnóstico"
-            name="name"
-            :value="formData.name"
+            name="diagnostic"
+            :value="diagnostic"
             :required="false"
             :readonly="true"
           />
@@ -151,8 +154,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Fecha y Hora registro de diagnóstico"
-            name="name"
-            :value="formData.name"
+            name="dateDiagnostic"
+            :value="dateDiagnostic"
             :required="false"
             :readonly="true"
           />
@@ -160,8 +163,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Tipo de diagnóstico"
-            name="name"
-            :value="formData.name"
+            name="diagnostic_id"
+            :value="formData.diagnostic_id"
             :required="false"
             :readonly="true"
           />
@@ -169,21 +172,25 @@
         <div class="col-md-12 mb-5">
           <Textarea
             label="Observación del diagnóstico principal"
-            name="name"
+            name="diagnostic_observation"
             placeholder="Escribe aquí tus observaciones"
             :rows="'5'"
-            :value="formData.name"
-            @input="(event) => (formData.name = event.target.value)"
+            :value="formData.diagnostic_observation"
+            @input="
+              (event) => (formData.diagnostic_observation = event.target.value)
+            "
           />
         </div>
         <div class="col-md-12">
           <Textarea
             label="Condiciones de salida"
-            name="name"
+            name="departure_conditions"
             placeholder="Escribe aquí las condiciones de salida"
             :rows="'5'"
-            :value="formData.name"
-            @input="(event) => (formData.name = event.target.value)"
+            :value="formData.departure_conditions"
+            @input="
+              (event) => (formData.departure_conditions = event.target.value)
+            "
           />
         </div>
       </div>
@@ -194,8 +201,8 @@
         <div class="col-md-12 mb-5">
           <Input
             label="Motivo de Consulta "
-            name="name"
-            :value="formData.name"
+            name="consult_reason"
+            :value="formData.consult_reason"
             :required="false"
             :readonly="true"
           />
@@ -203,11 +210,11 @@
         <div class="col-md-12">
           <Textarea
             label="Enfermedad actual"
-            name="name"
+            name="current_disease"
             placeholder="Escribe aquí tus observaciones"
             :rows="'5'"
-            :value="formData.name"
-            @input="(event) => (formData.name = event.target.value)"
+            :value="formData.current_disease"
+            @input="(event) => (formData.current_disease = event.target.value)"
           />
         </div>
       </div>
@@ -218,10 +225,10 @@
         <div class="col-md-4 mb-5">
           <Select
             label="Hipertensión"
-            name="name"
-            v-model="formData.name"
+            name="hypertension"
+            v-model="formData.hypertension"
             :options="options"
-            :value="formData.name"
+            :value="formData.hypertension"
             :required="true"
             :disabled="false"
           />
@@ -229,10 +236,10 @@
         <div class="col-md-4 mb-5">
           <Select
             label="Asma"
-            name="name"
-            v-model="formData.name"
+            name="asthma"
+            v-model="formData.asthma"
             :options="options"
-            :value="formData.name"
+            :value="formData.asthma"
             :required="true"
             :disabled="false"
           />
@@ -240,10 +247,10 @@
         <div class="col-md-4 mb-5">
           <Select
             label="Esquema adecuado para la edad"
-            name="name"
-            v-model="formData.name"
+            name="age_appropriate"
+            v-model="formData.age_appropriate"
             :options="options"
-            :value="formData.name"
+            :value="formData.age_appropriate"
             :required="true"
             :disabled="false"
           />
@@ -253,22 +260,26 @@
             <div class="col-md-12 mb-5">
               <Select
                 label="Alergias"
-                name="name"
-                v-model="formData.name"
+                name="allergies"
+                v-model="formData.allergies.has"
                 :options="options"
-                :value="formData.name"
+                :value="formData.allergies.has"
                 :required="true"
                 :disabled="false"
               />
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12" v-if="formData.allergies.has.id ==='1'">
               <Textarea
                 label="Alergias"
-                name="name"
+                name="allergiesDescription"
                 placeholder="Escribe aquí las alergias"
                 :rows="'3'"
-                :value="formData.name"
-                @input="(event) => (formData.name = event.target.value)"
+                :required="true"
+                :value="formData.allergies.description"
+                @input="
+                  (event) =>
+                    (formData.allergies.description = event.target.value)
+                "
               />
             </div>
           </div>
@@ -278,22 +289,26 @@
             <div class="col-md-12 mb-5">
               <Select
                 label="Enfermedades"
-                name="name"
-                v-model="formData.name"
+                name="diseases"
+                v-model="formData.diseases.has"
                 :options="options"
-                :value="formData.name"
+                :value="formData.diseases.has"
                 :required="true"
                 :disabled="false"
               />
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12" v-if="formData.diseases.has.id ==='1'">
               <Textarea
                 label="Enfermedades"
-                name="name"
+                name="diseasesDescription"
                 placeholder="Escribe aquí las enfermedades"
                 :rows="'3'"
-                :value="formData.name"
-                @input="(event) => (formData.name = event.target.value)"
+                :required="true"
+                :value="formData.diseases.description"
+                @input="
+                  (event) =>
+                    (formData.diseases.description = event.target.value)
+                "
               />
             </div>
           </div>
@@ -303,22 +318,25 @@
             <div class="col-md-12 mb-5">
               <Select
                 label="Hábitos"
-                name="name"
-                v-model="formData.name"
+                name="habits"
+                v-model="formData.habits.has"
                 :options="options"
-                :value="formData.name"
+                :value="formData.habits.has"
                 :required="true"
                 :disabled="false"
               />
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12" v-if="formData.habits.has.id ==='1'">
               <Textarea
                 label="Hábitos"
-                name="name"
+                name="habitsDescription"
                 placeholder="Escribe aquí las hábitos"
                 :rows="'3'"
-                :value="formData.name"
-                @input="(event) => (formData.name = event.target.value)"
+                :required="true"
+                :value="formData.habits.description"
+                @input="
+                  (event) => (formData.habits.description = event.target.value)
+                "
               />
             </div>
           </div>
@@ -328,22 +346,26 @@
             <div class="col-md-12 mb-5">
               <Select
                 label="Cirugías "
-                name="name"
-                v-model="formData.name"
+                name="surgeries"
+                v-model="formData.surgeries.has"
                 :options="options"
-                :value="formData.name"
+                :value="formData.surgeries.has"
                 :required="true"
                 :disabled="false"
               />
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12" v-if="formData.surgeries.has.id ==='1'">
               <Textarea
                 label="Cirugías "
-                name="name"
+                name="surgeriesDescription"
                 placeholder="Escribe aquí las cirugías "
                 :rows="'3'"
-                :value="formData.name"
-                @input="(event) => (formData.name = event.target.value)"
+                :value="formData.surgeries.description"
+                :required="true"
+                @input="
+                  (event) =>
+                    (formData.surgeries.description = event.target.value)
+                "
               />
             </div>
           </div>
@@ -353,10 +375,10 @@
             <div class="col-md-12 mb-5">
               <Select
                 label="Inmunización"
-                name="name"
-                v-model="formData.name"
+                name="immunization"
+                v-model="formData.immunization.has"
                 :options="options"
-                :value="formData.name"
+                :value="formData.immunization.has"
                 :required="true"
                 :disabled="false"
               />
@@ -364,11 +386,14 @@
             <div class="col-md-12">
               <Textarea
                 label="Inmunización"
-                name="name"
+                name="immunizationDescription"
                 placeholder="Escribe aquí las inmunización"
                 :rows="'3'"
-                :value="formData.name"
-                @input="(event) => (formData.name = event.target.value)"
+                :value="formData.immunization.description"
+                @input="
+                  (event) =>
+                    (formData.immunization.description = event.target.value)
+                "
               />
             </div>
           </div>
@@ -376,26 +401,28 @@
         <div class="col-md-12">
           <Textarea
             label="Observaciones"
-            name="name"
+            name="observations"
             placeholder="Escribe aquí tus observaciones"
             :rows="'5'"
-            :value="formData.name"
-            @input="(event) => (formData.name = event.target.value)"
+            :value="formData.observations"
+            @input="(event) => (formData.observations = event.target.value)"
           />
         </div>
       </div>
     </div>
     <div class="content-form-examen mb-5">
-      <div class="header">Resumen de evolución </div>
+      <div class="header">Resumen de evolución</div>
       <div class="row mt-5">
         <div class="col-md-12">
           <Textarea
             label="Resumen de Evolución"
-            name="name"
+            name="evolution_summary"
             placeholder="Escribe aquí el resumen de evolución"
             :rows="'5'"
-            :value="formData.name"
-            @input="(event) => (formData.name = event.target.value)"
+            :value="formData.evolution_summary"
+            @input="
+              (event) => (formData.evolution_summary = event.target.value)
+            "
           />
         </div>
       </div>
@@ -406,8 +433,8 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Nombre del médico"
-            name="name"
-            :value="formData.name"
+            name="doctor_name"
+            :value="formData.doctor_name"
             :required="false"
             :readonly="true"
           />
@@ -415,35 +442,46 @@
         <div class="col-md-4 mb-5">
           <Input
             label="Registro médico"
-            name="name"
-            :value="formData.name"
+            name="medical_record"
+            :value="formData.medical_record"
             :required="false"
             :readonly="true"
           />
         </div>
-        <div class="col-md-4 mb-5">
-          <UploadFilePhoto
-            label="Adjunta imagen de tu firma"
-          />
+        <div>
+
+        </div>
+        <div class="col-md-12 mb-5">
+          <div class="d-flex justify-content-between">
+            <div v-if="imageFirma1">
+              <img :src="imageFirma1" alt="" />
+            </div>
+            <div>
+              <UploadFilePhoto
+                @uploadFile="(value) => uploadFileSignature1(value)"
+                label="Adjunta imagen de tu firma"
+              />
+            </div>
+          </div>
         </div>
         <div class="col-md-12 mb-5">
           <Textarea
             label="Conducta"
-            name="name"
+            name="conduct"
             placeholder="Escribe aquí la conducta"
             :rows="'5'"
-            :value="formData.name"
-            @input="(event) => (formData.name = event.target.value)"
+            :value="formData.conduct"
+            @input="(event) => (formData.conduct = event.target.value)"
           />
         </div>
         <div class="col-md-12">
           <Textarea
             label="Plan de manejo"
-            name="name"
+            name="medical_plan"
             placeholder="Escribe aquí el plan de manejo"
             :rows="'5'"
-            :value="formData.name"
-            @input="(event) => (formData.name = event.target.value)"
+            :value="formData.medical_plan"
+            @input="(event) => (formData.medical_plan = event.target.value)"
           />
         </div>
       </div>
@@ -456,22 +494,25 @@
             <div class="col-md-12 mb-5">
               <Select
                 label="Ordenes"
-                name="name"
-                v-model="formData.name"
+                name="orders"
+                v-model="formData.orders.has"
                 :options="options"
-                :value="formData.name"
+                :value="formData.orders.has"
                 :required="true"
                 :disabled="false"
               />
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12" v-if="formData.orders.has.id ==='1'">
               <Textarea
                 label="Ordenes"
-                name="name"
+                name="ordersDescription"
                 placeholder="Escribe aquí las ordenes"
                 :rows="'3'"
-                :value="formData.name"
-                @input="(event) => (formData.name = event.target.value)"
+                :value="formData.orders.description"
+                :required=" true"
+                @input="
+                  (event) => (formData.orders.description = event.target.value)
+                "
               />
             </div>
           </div>
@@ -481,22 +522,26 @@
             <div class="col-md-12 mb-5">
               <Select
                 label="Remisiones"
-                name="name"
-                v-model="formData.name"
+                name="referrals"
+                v-model="formData.referrals"
                 :options="options"
-                :value="formData.name"
+                :value="formData.referrals"
                 :required="true"
                 :disabled="false"
               />
             </div>
-            <div class="col-md-12">
+            <div class="col-md-12" v-if="formData.referrals.has.id ==='1'">
               <Textarea
                 label="Remisiones"
-                name="name"
+                name="referralsDescription"
                 placeholder="Escribe aquí las remisiones"
                 :rows="'3'"
-                :value="formData.name"
-                @input="(event) => (formData.name = event.target.value)"
+                :required="true"
+                :value="formData.referrals.description"
+                @input="
+                  (event) =>
+                    (formData.referrals.description = event.target.value)
+                "
               />
             </div>
           </div>
@@ -509,11 +554,13 @@
         <div class="col-md-12">
           <Textarea
             label="Recomendaciones generales"
-            name="name"
+            name="general_recommendations"
             placeholder="Escribe aquí las recomendaciones generales"
             :rows="'5'"
-            :value="formData.name"
-            @input="(event) => (formData.name = event.target.value)"
+            :value="formData.general_recommendations"
+            @input="
+              (event) => (formData.general_recommendations = event.target.value)
+            "
           />
         </div>
       </div>
@@ -523,8 +570,8 @@
         <div class="col-md-4">
           <Input
             label="Nombre del médico"
-            name="name"
-            :value="formData.name"
+            name="doctor_name"
+            :value="formData.doctor_name"
             :required="false"
             :readonly="true"
           />
@@ -532,16 +579,24 @@
         <div class="col-md-4">
           <Input
             label="Registro médico"
-            name="name"
-            :value="formData.name"
+            name="medical_record"
+            :value="formData.medical_record"
             :required="false"
             :readonly="true"
           />
         </div>
-        <div class="col-md-4">
-          <UploadFilePhoto
-            label="Adjunta imagen de tu firma"
-          />
+        <div class="col-md-12 mt-5">
+          <div class="d-flex justify-content-between">
+            <div v-if="imageFirma2">
+              <img :src="imageFirma2" alt="" />
+            </div>
+            <div>
+              <UploadFilePhoto
+                @uploadFile="(value) => uploadFileSignature2(value)"
+                label="Adjunta imagen de tu firma"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -549,6 +604,8 @@
 </template>
 
 <script>
+import { getDiagnostcByUser, getEmployee, getCities } from "@/services/health-tracker/saludCondition/service";
+import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
 import useInputs from "@/components/general/Inputs";
 import UploadFilePhoto from "../UploadFilePhoto.vue";
 const { Input, Textarea, Select } = useInputs();
@@ -560,9 +617,86 @@ export default {
     Select,
   },
   data() {
+    const me = this;
     return {
       formData: {
+        employee_id: null,
+        address: "",
+        education_level: "",
+        civil_status: "",
+        phone: "",
+        city_id: "",
+        claim_type_id: "",
+        diagnostic_id: "",
+        diagnostic_observation: "",
+        departure_conditions: "",
+        consult_reason: "",
+        current_disease: "",
+        hypertension: "",
+        asthma: "",
+        observations: "",
+        evolution_summary: "",
+        doctor_name: "",
+        medical_record: "",
+        medical_signature: null,
+        conduct: "",
+        medical_plan: "",
+        general_recommendations: "",
+        allergies: {
+          has: {
+            id: "2",
+            name: "No"
+          },
+          description: "",
+        },
+        diseases: {
+          has: {
+            id: "2",
+            name: "No"
+          },
+        },
+        habits: {
+          has: {
+            id: "2",
+            name: "No"
+          },
+        },
+        surgeries: {
+          has: {
+            id: "2",
+            name: "No"
+          },
+        },
+        immunization: {
+          has: {
+            id: "2",
+            name: "No"
+          },
+          description: "",
+        },
+        orders: {
+          has: {
+            id: "2",
+            name: "No"
+          },
+        },
+        referrals: {
+          has: {
+            id: "2",
+            name: "No"
+          },
+          description: "",
+        },
+      },
+      employee: {
         name: "",
+        typeIdentification: "",
+        gender: "",
+        identification: "",
+        birthday: "",
+        age: "",
+        occupation: "",
+        siniestro: "",
       },
       options: [
         {
@@ -574,8 +708,91 @@ export default {
           name: "No",
         },
       ],
+      imageCodeHabilitation: null,
+      imageFirma1: null,
+      imageFirma2: null,
+      diagnostic: null,
+      dateDiagnostic: null,
+      id: me.$route.params.id,
+      type: me.$route.params.type,
+      category: me.$route.params.category,
     };
   },
+  methods: {
+    uploadFileCodeHabitation(data) {
+      const me = this;
+      me.imageCodeHabilitation = data?.image;
+    },
+    uploadFileSignature1(data) {
+      const me = this;
+      me.imageFirma1 = data?.image;
+      me.formData.medical_signature = data?.file;
+    },
+    uploadFileSignature2(data) {
+      const me = this;
+      me.imageFirma2 = data?.image;
+      me.formData.medical_signature = data?.file;
+    },
+    async loadDiagnosticByUser() {
+      const me = this;
+      try {
+        const { data } = await getDiagnostcByUser(me.type);
+        me.diagnostic = data?.data[0]?.code_name;
+        me.dateDiagnostic = data?.data[0]?.created_at;
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async loadEmployee() {
+      const me = this;
+      try {
+        const { data } = await getEmployee(me.type);
+        console.log(data)
+        me.employee = {
+          name: data?.name,
+          typeIdentification: "Cédula de ciudadanía",
+          gender: data?.gender,
+          identification: data?.cc,
+          birthday: "",
+          age: data?.age,
+          occupation: data?.position?.name,
+          siniestro: "",
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async loadCities() {
+      try {
+        const { data } = await getCities();
+        console.log(data)
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async loadClaims() {
+      // const me = this;
+      try {
+        const { data } = await getInfoSelect("claim");
+        console.log(data)
+        // data?.forEach((x) => {
+        //   me.optionsTypeLoss.push({
+        //     id: x.id,
+        //     name: x.info,
+        //   });
+        // });
+      } catch (error) {
+        console.log(error);
+      }
+    },
+  },
+  mounted() {
+    const me = this;
+    me.loadDiagnosticByUser();
+    me.loadEmployee();
+    me.loadCities();
+    me.loadClaims();
+  }
 };
 </script>
 

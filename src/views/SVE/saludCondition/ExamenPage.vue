@@ -1,5 +1,5 @@
 <template>
- <div id="ges-detail" class="d-flex">
+  <div id="ges-detail" class="d-flex">
     <MainBarMenuV2 />
     <div class="header-top">
       <div class="container-fluid">
@@ -28,7 +28,7 @@
             </div>
 
             <div>
-              <h1>Examen Médico general de Planta </h1>
+              <h1>Examen Médico general de Planta</h1>
               <div class="row">
                 <div class="col-12">
                   <FormExamen />
@@ -46,34 +46,32 @@
 import FormExamen from "./components/forms/FormExamen.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
-  export default {
-    components: {
-      FormExamen,
-      HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
-      MainBarMenuV2,
-      HeadingUser,
-    },
-    data() {
-      return {
-        type: this.$route.params.type,
-        category: this.$route.params.category,
-      }
-    },
-    methods: {
-      backGes() {
+export default {
+  components: {
+    FormExamen,
+    HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
+    MainBarMenuV2,
+    HeadingUser,
+  },
+  data() {
+    return {
+      type: this.$route.params.type,
+      category: this.$route.params.category,
+    };
+  },
+  methods: {
+    backGes() {
       const me = this;
-        me.$router.push({
-          name: "sve",
-          params: {
-            category: me.category,
-            type: me.type,
-          },
-        });
-      },
-    }
-  }
+      me.$router.push({
+        name: "sve",
+        params: {
+          category: me.category,
+          type: me.type,
+        },
+      });
+    },
+  },
+};
 </script>
 
-<style lang="scss" scoped>
-
-</style>
+<style lang="scss" scoped></style>

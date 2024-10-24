@@ -105,14 +105,22 @@ export default {
       }
 
       me.isVisible = me.file ? true : false;
-      me.$emit("uploadFile", me.file);
+      const imgCodified = URL.createObjectURL(me.file);
+
+      me.$emit("uploadFile", {
+        file: me.file,
+        image: imgCodified
+      });
     },
     removeFile() {
       const me = this;
       me.nameFile = null;
       me.file = null;
       me.isVisible = false;
-      me.$emit("uploadFile", me.file);
+      me.$emit("uploadFile", {
+        file: null,
+        image: null
+      });
     },
     // loadFile() {
     //   const me = this;
@@ -139,7 +147,7 @@ export default {
   padding: 8px !important;
   border-radius: 8px;
   position: relative;
-  z-index: 999;
+  z-index: 0;
 }
 .upload-ipt p {
   font-size: 12px !important;

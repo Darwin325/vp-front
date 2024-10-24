@@ -1,0 +1,95 @@
+import AxiosPermisos from "../../axiosPermisos";
+import { path } from "./path";
+
+async function getDiagnostcByUser(id, data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getDiagnostcByUser}/${id}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
+async function getEmployee(id, data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getEmployee}/${id}`,
+    true,
+    "v1",
+    data,
+    signal
+  );
+}
+
+async function getCities(data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getCities}`,
+    true,
+    "v1",
+    data,
+    signal
+  );
+}
+
+async function getClaims(data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getClaims}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
+async function saveHealthCondition(data) {
+  return await AxiosPermisos.postSendFile(
+    `${path.saveHealthCondition}`,
+    true,
+    data,
+    "v2"
+  );
+}
+
+async function getAllHealthCondition(data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getAllHealthCondition}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
+async function detailHealthCondition(id, data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.detailHealthCondition}/${id}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
+function debounce(func, wait) {
+  let timer;
+  return function (...args) {
+    if (timer) {
+      clearTimeout(timer);
+    }
+    const context = this;
+    timer = setTimeout(() => {
+      func.apply(context, args);
+    }, wait);
+  };
+}
+
+export {
+  debounce,
+  getDiagnostcByUser,
+  getCities,
+  getClaims,
+  saveHealthCondition,
+  getAllHealthCondition,
+  detailHealthCondition,
+  getEmployee,
+};
