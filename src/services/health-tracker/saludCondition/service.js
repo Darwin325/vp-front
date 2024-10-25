@@ -42,7 +42,7 @@ async function getClaims(data = {}, signal) {
 }
 
 async function saveHealthCondition(data) {
-  return await AxiosPermisos.postSendFile(
+  return await AxiosPermisos.post(
     `${path.saveHealthCondition}`,
     true,
     data,
