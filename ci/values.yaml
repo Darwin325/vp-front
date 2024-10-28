@@ -22,14 +22,14 @@ devops:
     certificates:
       prod:
         automatic: false
-        secretName: simplifica2-ssl
+        secretName: simplifica-ssl
       stage:
         automatic: false
         secretName: simplifica-ssl
       dev:
         automatic: false
         secretName: simplifica-ssl
-
+        
   service:
     targetPort: 8888
 
