@@ -60,7 +60,10 @@ variables:
     value: "ABI MAZ TECH NON-PROD"
   - name: agentPool
     value: "MAZ TECH DevOps Pipelines NO-PROD"
-
+  - name: appEnv  
+    value: ""
+  - name: tag  
+    value:  "$(Build.BuildId)"
 resources:
   repositories:
     - repository: appsectemplates
@@ -131,7 +134,7 @@ stages:
             inputs:
               command: build
               containerRegistry: $(dockerRegistryServiceConnection)
-              repository: apps/$(appName)-$(appEnv)
+              repository: apps/$(appName)-$(  )
               dockerfile: $(dockerfilePath)
               tags: $(tag)
               arguments: --build-arg WITH_PACKAGES=$(withPackages)
