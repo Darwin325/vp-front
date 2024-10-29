@@ -50,6 +50,15 @@ async function saveHealthCondition(data) {
   );
 }
 
+async function saveFiles(id, data) {
+  return await AxiosPermisos.postSendFile(
+    `${path.saveFiles}/${id}/update-files`,
+    true,
+    data,
+    "v2"
+  );
+}
+
 async function getAllHealthCondition(data = {}, signal) {
   return await AxiosPermisos.get(
     `${path.getAllHealthCondition}`,
@@ -92,4 +101,5 @@ export {
   getAllHealthCondition,
   detailHealthCondition,
   getEmployee,
+  saveFiles,
 };

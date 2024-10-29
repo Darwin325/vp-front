@@ -166,12 +166,14 @@
             />
           </div>
           <div class="col-md-4 mb-5">
-            <Input
+            <Select
               label="Tipo de diagnóstico"
               name="diagnostic_id"
+              v-model="formData.diagnostic_id"
+              :options="typeDiagnostics"
               :value="formData.diagnostic_id"
-              :required="false"
-              :readonly="true"
+              :required="true"
+              :disabled="false"
             />
           </div>
           <div class="col-md-12 mb-5">
@@ -209,8 +211,8 @@
               label="Motivo de Consulta "
               name="consult_reason"
               :value="formData.consult_reason"
-              :required="false"
-              :readonly="true"
+              :required="true"
+              :readonly="false"
               @input="(event) => (formData.consult_reason = event.target.value)"
             />
           </div>
@@ -393,7 +395,7 @@
                   :disabled="false"
                 />
               </div>
-              <div class="col-md-12">
+              <div class="col-md-12" v-if="formData.immunization.has.id === '1'">
                 <Textarea
                   label="Inmunización"
                   name="immunizationDescription"
@@ -445,8 +447,8 @@
               label="Nombre del médico"
               name="doctor_name"
               :value="formData.doctor_name"
-              :required="false"
-              :readonly="true"
+              :required="true"
+              :readonly="false"
               @input="(event) => (formData.doctor_name = event.target.value)"
             />
           </div>
@@ -455,8 +457,8 @@
               label="Registro médico"
               name="medical_record"
               :value="formData.medical_record"
-              :required="false"
-              :readonly="true"
+              :required="true"
+              :readonly="false"
               @input="(event) => (formData.medical_record = event.target.value)"
             />
           </div>
@@ -584,8 +586,8 @@
               label="Nombre del médico"
               name="doctor_name"
               :value="formData.doctor_name"
-              :required="false"
-              :readonly="true"
+              :required="true"
+              :readonly="false"
             />
           </div>
           <div class="col-md-4">
@@ -593,8 +595,8 @@
               label="Registro médico"
               name="medical_record"
               :value="formData.medical_record"
-              :required="false"
-              :readonly="true"
+              :required="true"
+              :readonly="false"
             />
           </div>
           <div class="col-md-12 mt-5">
@@ -616,7 +618,7 @@
         <button
           class="button_primary"
           type="submit"
-          :disabled="isBusy || isDisabled"
+          :disabled="isBusy || $v.$invalid"
         >
           <b-spinner v-if="isBusy" />
           Guardar
@@ -631,11 +633,13 @@ import {
   getDiagnostcByUser,
   getEmployee,
   saveHealthCondition,
+  /* saveFiles, */
 } from "@/services/health-tracker/saludCondition/service";
 import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
 import useInputs from "@/components/general/Inputs";
 import UploadFilePhoto from "../UploadFilePhoto.vue";
 const { Input, Textarea, Select } = useInputs();
+const { required } = require("vuelidate/lib/validators");
 export default {
   components: {
     UploadFilePhoto,
@@ -652,15 +656,13 @@ export default {
         education_level: "",
         civil_status: "",
         phone: "",
-        city_id: "",
-        claim_type_id: "",
-        diagnostic_id: "",
+        diagnostic_id: null,
         diagnostic_observation: "",
         departure_conditions: "",
         consult_reason: "",
         current_disease: "",
-        hypertension: "",
-        asthma: "",
+        hypertension: null,
+        asthma: null,
         observations: "",
         evolution_summary: "",
         doctor_name: "",
@@ -681,18 +683,21 @@ export default {
             id: "2",
             name: "No",
           },
+          description: "",
         },
         habits: {
           has: {
             id: "2",
             name: "No",
           },
+          description: "",
         },
         surgeries: {
           has: {
             id: "2",
             name: "No",
           },
+          description: "",
         },
         immunization: {
           has: {
@@ -706,6 +711,7 @@ export default {
             id: "2",
             name: "No",
           },
+          description: "",
         },
         referrals: {
           has: {
@@ -737,6 +743,7 @@ export default {
         },
       ],
       claims: [],
+      typeDiagnostics: [],
       imageCodeHabilitation: null,
       imageFirma1: null,
       imageFirma2: null,
@@ -747,6 +754,67 @@ export default {
       category: me.$route.params.category,
       isBusy: false,
     };
+  },
+  validations: {
+    formData: {
+      address: {
+        required,
+      },
+      education_level: {
+        required,
+      },
+      civil_status: {
+        required,
+      },
+      phone: {
+        required,
+      },
+      diagnostic_id: {
+        required,
+      },
+      diagnostic_observation: {
+        required,
+      },
+      departure_conditions: {
+        required,
+      },
+      consult_reason: {
+        required,
+      },
+      current_disease: {
+        required,
+      },
+      hypertension: {
+        required,
+      },
+      asthma: {
+        required,
+      },
+      observations: {
+        required,
+      },
+      evolution_summary: {
+        required,
+      },
+      doctor_name: {
+        required,
+      },
+      medical_record: {
+        required,
+      },
+      medical_signature: {
+        required,
+      },
+      conduct: {
+        required,
+      },
+      medical_plan: {
+        required,
+      },
+      general_recommendations: {
+        required,
+      },
+    },
   },
   computed: {
     isDisabled() {
@@ -812,6 +880,20 @@ export default {
         console.log(error);
       }
     },
+    async loadTypeDiagnostic() {
+      const me = this;
+      try {
+        const { data } = await getInfoSelect("diagnostic_type");
+        data?.forEach((x) => {
+          me.typeDiagnostics.push({
+            id: x.id,
+            name: x.info,
+          });
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    },
     async saveData() {
       const me = this;
       console.log(me.formData);
@@ -864,9 +946,13 @@ export default {
           description: me.formData.referrals?.description,
         },
       };
+      const formDataFile = new FormData();
+      formDataFile.append("medical_signature", me.formData.medical_signature);
       me.isBusy = true;
       try {
-        await saveHealthCondition(formData);
+        const res = await saveHealthCondition(formData);
+        console.log("save", res);
+        /* await saveFiles() */
       } catch (error) {
         console.log(error);
       } finally {
@@ -878,6 +964,7 @@ export default {
     const me = this;
     me.loadDiagnosticByUser();
     me.loadEmployee();
+    me.loadTypeDiagnostic();
   },
 };
 </script>
