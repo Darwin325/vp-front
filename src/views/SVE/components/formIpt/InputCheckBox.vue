@@ -71,4 +71,63 @@ export default {
   align-items: start;
   flex-direction: column;
 }
+.custom-control-input:checked ~ .custom-control-label::before {
+  color: #fff;
+  border: solid 5px;
+  // border-color: #007bff;
+  background-color: #ffffff !important;
+}
+
+.custom-control-label {
+  padding-left: 12px;
+  font-family: Ubuntu !important;
+  font-weight: 700 !important;
+  // color: #37474F !important;
+}
+
+.custom-radio .custom-control-label::before {
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+}
+
+.custom-radio .custom-control-input {
+  width: 2rem !important;
+  height: 2rem !important;
+}
+
+.custom-radio
+  .custom-control-input:disabled:checked
+  ~ .custom-control-label::before {
+  background-color: #ffffff;
+}
+
+.custom-radio .custom-control-input:checked ~ .custom-control-label::after {
+  width: 0px;
+  height: 0px;
+}
+
+.custom-control-inline {
+  display: inline-flex;
+  margin-right: 5rem !important;
+  align-items: center !important;
+}
+
+.was-validated .custom-control-input:valid ~ .custom-control-label,
+.custom-control-input.is-valid ~ .custom-control-label {
+  color: #5d5fef !important;
+}
+
+.was-validated
+  .custom-control-input:valid:checked
+  ~ .custom-control-label::before,
+.custom-control-input.is-valid:checked ~ .custom-control-label::before {
+  border-color: #5d5fef;
+  background-color: #5d5fef;
+}
+
+.was-validated .custom-control-input:valid ~ .custom-control-label::before,
+.custom-control-input.is-valid ~ .custom-control-label::before {
+  border-color: #5d5fef;
+}
 </style>

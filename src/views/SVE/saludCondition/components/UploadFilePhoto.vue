@@ -29,19 +29,19 @@
         @drop="handleDrop"
       >
         <input
-          id="filePhoto"
+          :id="id"
           type="file"
           @change="filesSelected"
           accept="image/*"
         />
-        <label for="filePhoto" id="file-drag" class="pointer upload-ipt">
+        <label :for="id" id="file-drag" class="pointer upload-ipt">
           <div>
             <img src="@/assets/images/icons/upload-cloud-2-line.svg" />
           </div>
           <p>
             {{ label }}
           </p>
-          <button id="ipt-btn" @click.prevent="openFileExplorerIPT">
+          <button id="ipt-btn" @click.prevent="openFileExplorePhoto">
             Cargar archivo
           </button>
         </label>
@@ -52,7 +52,7 @@
 
 <script>
 export default {
-  props: ["filePhoto", "isBusy", "dowlandLink", "label"],
+  props: ["filePhoto", "isBusy", "dowlandLink", "label", "id"],
   data() {
     return {
       nameFile: null,
@@ -70,7 +70,7 @@ export default {
     filesSelected(event) {
       event.preventDefault();
       const me = this;
-      const file = document.querySelector("#filePhoto");
+      const file = document.querySelector(`#${me.id}`);
       me.file = file.files[0];
       me.nameFile = file.files[0].name;
       me.validateFile();
@@ -82,8 +82,8 @@ export default {
       me.nameFile = me.file.name;
       me.validateFile();
     },
-    openFileExplorerIPT() {
-      document.querySelector("#filePhoto").click();
+    openFileExplorePhoto() {
+      document.querySelector(`#${this.id}`).click();
     },
     validateFile() {
       const me = this;

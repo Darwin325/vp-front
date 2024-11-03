@@ -9,6 +9,7 @@
           <div>
             <UploadFilePhoto
               label="Adjunta el archivo de CÓDIGO DE HABILITACIÓN"
+              id="filePhoto1"
               @uploadFile="(value) => uploadFileCodeHabitation(value)"
             />
           </div>
@@ -131,23 +132,12 @@
               :readonly="true"
             />
           </div>
-          <div class="col-md-4">
-            <Select
-              label="Siniestro"
-              name="claim_type_id"
-              v-model="formData.claim_type_id"
-              :options="claims"
-              :value="formData.claim_type_id"
-              :required="true"
-              :disabled="false"
-            />
-          </div>
         </div>
       </div>
       <div class="content-form-examen mb-5">
         <div class="header">Diagnóstico principal y Relacionado</div>
         <div class="row mt-5">
-          <div class="col-md-4 mb-5">
+          <div class="col-md-3 mb-5">
             <Input
               label="Diagnóstico"
               name="diagnostic"
@@ -156,7 +146,7 @@
               :readonly="true"
             />
           </div>
-          <div class="col-md-4 mb-5">
+          <div class="col-md-3 mb-5">
             <Input
               label="Fecha y Hora registro de diagnóstico"
               name="dateDiagnostic"
@@ -165,13 +155,24 @@
               :readonly="true"
             />
           </div>
-          <div class="col-md-4 mb-5">
+          <div class="col-md-3 mb-5">
             <Select
               label="Tipo de diagnóstico"
-              name="diagnostic_id"
-              v-model="formData.diagnostic_id"
+              name="diagnostic_type"
+              v-model="formData.diagnostic_type"
               :options="typeDiagnostics"
-              :value="formData.diagnostic_id"
+              :value="formData.diagnostic_type"
+              :required="true"
+              :disabled="false"
+            />
+          </div>
+          <div class="col-md-3">
+            <Select
+              label="Siniestro"
+              name="claim_type_id"
+              v-model="formData.claim_type_id"
+              :options="claims"
+              :value="formData.claim_type_id"
               :required="true"
               :disabled="false"
             />
@@ -279,7 +280,10 @@
                   :disabled="false"
                 />
               </div>
-              <div class="col-md-12" v-if="formData.allergies.has.id === '1'">
+              <div
+                class="col-md-12"
+                v-if="formData?.allergies?.has?.id === '1'"
+              >
                 <Textarea
                   label="Alergias"
                   name="allergiesDescription"
@@ -308,7 +312,7 @@
                   :disabled="false"
                 />
               </div>
-              <div class="col-md-12" v-if="formData.diseases.has.id === '1'">
+              <div class="col-md-12" v-if="formData.diseases.has?.id === '1'">
                 <Textarea
                   label="Enfermedades"
                   name="diseasesDescription"
@@ -337,7 +341,7 @@
                   :disabled="false"
                 />
               </div>
-              <div class="col-md-12" v-if="formData.habits.has.id === '1'">
+              <div class="col-md-12" v-if="formData.habits.has?.id === '1'">
                 <Textarea
                   label="Hábitos"
                   name="habitsDescription"
@@ -366,7 +370,7 @@
                   :disabled="false"
                 />
               </div>
-              <div class="col-md-12" v-if="formData.surgeries.has.id === '1'">
+              <div class="col-md-12" v-if="formData.surgeries.has?.id === '1'">
                 <Textarea
                   label="Cirugías "
                   name="surgeriesDescription"
@@ -395,7 +399,10 @@
                   :disabled="false"
                 />
               </div>
-              <div class="col-md-12" v-if="formData.immunization.has.id === '1'">
+              <div
+                class="col-md-12"
+                v-if="formData.immunization.has?.id === '1'"
+              >
                 <Textarea
                   label="Inmunización"
                   name="immunizationDescription"
@@ -470,8 +477,9 @@
               </div>
               <div>
                 <UploadFilePhoto
-                  @uploadFile="(value) => uploadFileSignature1(value)"
                   label="Adjunta imagen de tu firma"
+                  id="filePhoto2"
+                  @uploadFile="(value) => uploadFileSignature1(value)"
                 />
               </div>
             </div>
@@ -514,7 +522,7 @@
                   :disabled="false"
                 />
               </div>
-              <div class="col-md-12" v-if="formData.orders.has.id === '1'">
+              <div class="col-md-12" v-if="formData.orders.has?.id === '1'">
                 <Textarea
                   label="Ordenes"
                   name="ordersDescription"
@@ -536,14 +544,14 @@
                 <Select
                   label="Remisiones"
                   name="referrals"
-                  v-model="formData.referrals"
+                  v-model="formData.referrals.has"
                   :options="options"
-                  :value="formData.referrals"
+                  :value="formData.referrals.has"
                   :required="true"
                   :disabled="false"
                 />
               </div>
-              <div class="col-md-12" v-if="formData.referrals.has.id === '1'">
+              <div class="col-md-12" v-if="formData.referrals.has?.id === '1'">
                 <Textarea
                   label="Remisiones"
                   name="referralsDescription"
@@ -606,8 +614,9 @@
               </div>
               <div>
                 <UploadFilePhoto
-                  @uploadFile="(value) => uploadFileSignature2(value)"
                   label="Adjunta imagen de tu firma"
+                  id="filePhoto3"
+                  @uploadFile="(value) => uploadFileSignature2(value)"
                 />
               </div>
             </div>
@@ -657,6 +666,7 @@ export default {
         civil_status: "",
         phone: "",
         diagnostic_id: null,
+        diagnostic_type: null,
         diagnostic_observation: "",
         departure_conditions: "",
         consult_reason: "",
@@ -671,53 +681,33 @@ export default {
         conduct: "",
         medical_plan: "",
         general_recommendations: "",
+        age_appropriate: null,
         allergies: {
-          has: {
-            id: "2",
-            name: "No",
-          },
+          has: null,
           description: "",
         },
         diseases: {
-          has: {
-            id: "2",
-            name: "No",
-          },
+          has: null,
           description: "",
         },
         habits: {
-          has: {
-            id: "2",
-            name: "No",
-          },
+          has: null,
           description: "",
         },
         surgeries: {
-          has: {
-            id: "2",
-            name: "No",
-          },
+          has: null,
           description: "",
         },
         immunization: {
-          has: {
-            id: "2",
-            name: "No",
-          },
+          has: null,
           description: "",
         },
         orders: {
-          has: {
-            id: "2",
-            name: "No",
-          },
+          has: null,
           description: "",
         },
         referrals: {
-          has: {
-            id: "2",
-            name: "No",
-          },
+          has: null,
           description: "",
         },
       },
@@ -769,7 +759,7 @@ export default {
       phone: {
         required,
       },
-      diagnostic_id: {
+      diagnostic_type: {
         required,
       },
       diagnostic_observation: {
@@ -814,6 +804,9 @@ export default {
       general_recommendations: {
         required,
       },
+      age_appropriate: {
+        required,
+      },
     },
   },
   computed: {
@@ -844,6 +837,7 @@ export default {
         const { data } = await getDiagnostcByUser(me.type);
         me.diagnostic = data?.data[0]?.code_name;
         me.dateDiagnostic = data?.data[0]?.created_at;
+        me.formData.diagnostic_id = data?.data[0]?.id;
       } catch (error) {
         console.log(error);
       }
@@ -903,13 +897,15 @@ export default {
         education_level: me.formData.education_level,
         civil_status: me.formData.civil_status,
         phone: me.formData.phone,
-        diagnostic_id: me.formData.diagnostic_id?.id,
+        diagnostic_type: me.formData.diagnostic_type?.id,
+        diagnostic_id: me.formData.diagnostic_id,
         diagnostic_observation: me.formData.diagnostic_observation,
         departure_conditions: me.formData.departure_conditions,
         consult_reason: me.formData.consult_reason,
         current_disease: me.formData.current_disease,
-        hypertension: me.formData.hypertension?.id,
-        asthma: me.formData.asthma?.id,
+        hypertension: me.formData.hypertension?.id === "1" ? true : false,
+        asthma: me.formData.asthma?.id === "1" ? true : false,
+        age_appropriate: me.formData.age_appropriate?.id === "1" ? true : false,
         observations: me.formData.observations,
         evolution_summary: me.formData.evolution_summary,
         doctor_name: me.formData.doctor_name,
@@ -919,31 +915,45 @@ export default {
         general_recommendations: me.formData.general_recommendations,
         allergies: {
           has: me.formData.allergies?.has?.id === "2" ? "0" : "1",
-          description: me.formData.allergies?.description,
+          ...(me.formData.allergies?.description && {
+            description: me.formData.allergies?.description,
+          }),
         },
         diseases: {
           has: me.formData.diseases?.has?.id === "2" ? "0" : "1",
-          description: me.formData.diseases?.description,
+          ...(me.formData.diseases?.description && {
+            description: me.formData.diseases?.description,
+          }),
         },
         habits: {
           has: me.formData.habits?.has?.id === "2" ? "0" : "1",
-          description: me.formData.habits?.description,
+          ...(me.formData.habits?.description && {
+            description: me.formData.habits?.description,
+          }),
         },
         surgeries: {
           has: me.formData.surgeries?.has?.id === "2" ? "0" : "1",
-          description: me.formData.surgeries?.description,
+          ...(me.formData.surgeries?.description && {
+            description: me.formData.surgeries?.description,
+          }),
         },
         immunization: {
           has: me.formData.immunization?.has?.id === "2" ? "0" : "1",
-          description: me.formData.immunization?.description,
+          ...(me.formData.immunization?.description && {
+            description: me.formData.immunization?.description,
+          }),
         },
         orders: {
           has: me.formData.orders?.has?.id === "2" ? "0" : "1",
-          description: me.formData.orders?.description,
+          ...(me.formData.orders?.description && {
+            description: me.formData.orders?.description,
+          }),
         },
         referrals: {
           has: me.formData.referrals?.has?.id === "2" ? "0" : "1",
-          description: me.formData.referrals?.description,
+          ...(me.formData.referrals?.description && {
+            description: me.formData.referrals?.description,
+          }),
         },
       };
       const formDataFile = new FormData();

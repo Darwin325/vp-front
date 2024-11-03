@@ -29,7 +29,7 @@
           <strong>Examenes Médicos generales de Planta</strong>
         </b-col>
         <b-col cols="auto">
-          <button class="button-primary" @click.prevent="() => newExamen()">
+          <button class="button-primary" @click.prevent="newExamen()">
             <span
               >Agregar nuevo examén
               <img class="pl-1 mb-1" src="@/assets/images/icons/add.svg"
@@ -38,16 +38,18 @@
         </b-col>
       </b-row>
 
-      Tabla
+      <b-row class="mt-5 mb-5">
+        <b-col cols="12"> <TableExam /> </b-col>
+      </b-row>
 
       <!-- Encuesta de morbilidad sentida -->
       <div>
         <b-row class="mt-5 mb-5">
           <b-col cols="auto" class="mr-auto">
-            <strong>Encuestas de morbilidad sentida</strong>
+            <strong>Encuestas de Morbilidad Sentida</strong>
           </b-col>
           <b-col cols="auto">
-            <button class="button-primary" @click.prevent="() => {}">
+            <button class="button-primary" @click.prevent="newEncuesta()">
               <span
                 >Agregar nueva encuesta
                 <img class="pl-1 mb-1" src="@/assets/images/icons/add.svg"
@@ -56,7 +58,7 @@
           </b-col>
         </b-row>
         <b-row class="mt-5 mb-5">
-          <b-col cols="12"> Tabla </b-col>
+          <b-col cols="12"> <TableMorbidity /> </b-col>
         </b-row>
       </div>
     </template>
@@ -71,27 +73,21 @@
         />
       </b-col>
     </template>
-
-    <!-- 3 MODAL PROCESO EXITOSO  -->
-    <modal-success :messageModal="messageModal" />
-
-    <!-- 4 MODAL PROCESO FALLIDO -->
-    <modal-error :error="error" />
   </div>
 </template>
 
 <script>
-import ModalSuccess from "@/views/SVE/modals/ModalSuccess.vue";
-import ModalError from "@/views/SVE/modals/ModalError.vue";
-import InformationEmployee from "../matrizIper/components/InformationEmployee.vue";
-import SelectSearch from "../matrizIper/components/SelectSearch.vue";
 import { getEmployees } from "@/services/health-tracker/matrizIper/service";
+import SelectSearch from "../matrizIper/components/SelectSearch.vue";
+import InformationEmployee from "../matrizIper/components/InformationEmployee.vue";
+import TableExam from "./components/tables/TableExam.vue";
+import TableMorbidity from "./components/tables/TableMorbidity.vue";
 export default {
   components: {
-    ModalSuccess,
-    ModalError,
     InformationEmployee,
     SelectSearch,
+    TableExam,
+    TableMorbidity,
   },
   data: () => ({
     employess: [],
@@ -99,8 +95,6 @@ export default {
     search: "",
     abortController: null,
     employee: null,
-    messageModal: "",
-    error: {},
     idEmploployee: null,
   }),
   methods: {
@@ -151,23 +145,11 @@ export default {
         params: { category: "salud-condition", type: me.employee?.id },
       });
     },
-    // changedEmployee({ id }) {
-    //   const me = this;
-    //   me.id_selected_employee = id;
-    //   me.$router.push({
-    //     name: "sve",
-    //     params: {
-    //       category: "diagnostics-register",
-    //       type: id ? id : null,
-    //     },
-    //   });
-    //   me.loadDiagnostics();
-    // },
-    createPCL() {
+    newEncuesta() {
       const me = this;
       me.$router.push({
-        name: "addPCL",
-        params: { employee_id: me.id_selected_employee, is_edit: true },
+        name: "MorbidityPage",
+        params: { category: "salud-condition", type: me.employee?.id },
       });
     },
   },
