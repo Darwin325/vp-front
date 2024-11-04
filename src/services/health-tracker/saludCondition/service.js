@@ -41,6 +41,16 @@ async function getClaims(data = {}, signal) {
   );
 }
 
+async function getAllBodyParts(data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getAllBodyParts}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
 async function saveHealthCondition(data) {
   return await AxiosPermisos.post(
     `${path.saveHealthCondition}`,
@@ -59,6 +69,34 @@ async function saveFiles(id, data) {
   );
 }
 
+async function saveMorbidity(data) {
+  return await AxiosPermisos.post(
+    `${path.saveMorbidity}`,
+    true,
+    data,
+    "v2"
+  );
+}
+
+async function saveAuthorization(data) {
+  return await AxiosPermisos.post(
+    `${path.saveAuthorization}`,
+    true,
+    data,
+    "v2"
+  );
+}
+
+async function verifyAuthorization(data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.verifyAuthorization}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
 async function getAllHealthCondition(data = {}, signal) {
   return await AxiosPermisos.get(
     `${path.getAllHealthCondition}`,
@@ -72,6 +110,16 @@ async function getAllHealthCondition(data = {}, signal) {
 async function detailHealthCondition(id, data = {}, signal) {
   return await AxiosPermisos.get(
     `${path.detailHealthCondition}/${id}`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
+async function getMorbidity(data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getMorbidity}`,
     true,
     "v2",
     data,
@@ -101,5 +149,10 @@ export {
   getAllHealthCondition,
   detailHealthCondition,
   getEmployee,
+  getAllBodyParts,
   saveFiles,
+  saveMorbidity,
+  saveAuthorization,
+  verifyAuthorization,
+  getMorbidity,
 };

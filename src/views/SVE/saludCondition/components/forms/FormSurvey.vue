@@ -1,5 +1,36 @@
 <template>
-  <div class="mt-5">
+  <div class="mt-5 mb-5">
+    <div class="content-form-examen mb-5">
+      <div class="row p-3">
+        <div class="col-md-4">
+          <Input
+            label="Fecha"
+            name="date"
+            :value="'15/10/2024'"
+            :required="false"
+            :readonly="true"
+          />
+        </div>
+        <div class="col-md-4">
+          <Input
+            label="Ciudad"
+            name="city"
+            :value="'Bogotá'"
+            :required="false"
+            :readonly="true"
+          />
+        </div>
+        <div class="col-md-4">
+          <Input
+            label="Persona quién elabora la inspección"
+            name="person"
+            :value="'Bryan Blanco'"
+            :required="false"
+            :readonly="true"
+          />
+        </div>
+      </div>
+    </div>
     <div class="row mb-5">
       <div class="col-md-12">
         <InformationEmployee :employee="employee" />
@@ -10,30 +41,30 @@
         <div class="header">Información adicional</div>
         <div class="row mt-5">
           <div class="col-md-4">
-            <Input
+            <Date
               label="Antiguedad en la empresa"
-              name="seniorityCompany"
-              :value="formData.seniorityCompany"
-              :required="false"
-              :readonly="true"
+              name="seniority_company"
+              :value="formData.seniority_company"
+              :required="true"
+              v-model="formData.seniority_company"
             />
           </div>
           <div class="col-md-4">
-            <Input
+            <Date
               label="Antiguedad en el cargo"
-              name="seniorityCharge"
-              :value="formData.seniorityCharge"
-              :required="false"
-              :readonly="true"
+              name="seniority_position"
+              :value="formData.seniority_position"
+              :required="true"
+              v-model="formData.seniority_position"
             />
           </div>
           <div class="col-md-4">
             <Input
               label="Turno"
-              name="shift"
-              :value="formData.shift"
-              :required="false"
-              :readonly="true"
+              name="turn"
+              :value="formData.turn"
+              :required="true"
+              @input="(event) => (formData.turn = event.target.value)"
             />
           </div>
         </div>
@@ -43,7 +74,7 @@
             <Select
               label="Predominancia"
               name="predominance"
-              :options="[]"
+              :options="typePredominance"
               :value="formData.predominance"
               multiple
               v-model="formData.predominance"
@@ -52,11 +83,11 @@
           <div class="col-md-4 mb-4">
             <Select
               label="Tipo de cargo"
-              name="typeCharge"
-              :options="[]"
-              :value="formData.typeCharge"
+              name="position_type"
+              :options="typePosition"
+              :value="formData.position_type"
               multiple
-              v-model="formData.typeCharge"
+              v-model="formData.position_type"
             />
           </div>
           <div class="col-md-4 mb-4">
@@ -82,11 +113,11 @@
           <div class="col-md-4">
             <Input
               label="Indice de masa corporal"
-              name="bodyMassIndex"
-              :value="formData.bodyMassIndex"
+              name="corporal_index"
+              :value="formData.corporal_index"
               :required="true"
               :readonly="false"
-              @input="(event) => (formData.bodyMassIndex = event.target.value)"
+              @input="(event) => (formData.corporal_index = event.target.value)"
             />
           </div>
           <div class="col-md-4">
@@ -133,11 +164,13 @@
                 </p>
                 <input-check-box
                   :options="options"
-                  :id="1"
+                  :id="2"
                   :isBusy="isBusy"
                   :isDetail="false"
                   :answer="null"
-                  @answerQuestion="(value) => (formData.smoke = value)"
+                  @answerQuestion="
+                    (value) => (formData.physical_activity = value)
+                  "
                 />
               </div>
             </div>
@@ -161,11 +194,11 @@
                 </p>
                 <input-check-box
                   :options="options"
-                  :id="1"
+                  :id="3"
                   :isBusy="isBusy"
                   :isDetail="false"
                   :answer="null"
-                  @answerQuestion="(value) => (formData.smoke = value)"
+                  @answerQuestion="(value) => (formData.pain_of_body = value)"
                 />
               </div>
               <hr class="hr-form-ipt" />
@@ -177,11 +210,13 @@
                 </p>
                 <input-check-box
                   :options="options"
-                  :id="1"
+                  :id="4"
                   :isBusy="isBusy"
                   :isDetail="false"
                   :answer="null"
-                  @answerQuestion="(value) => (formData.smoke = value)"
+                  @answerQuestion="
+                    (value) => (formData.musculoskeletal_disease = value)
+                  "
                 />
               </div>
             </div>
@@ -334,8 +369,15 @@
                 alt=""
               />
             </button>
-            <button>
+            <button class="mr-5">
               Adjuntar formato con firma
+              <img
+                src="@/assets/images/icons/icon-morbidity/icon8.png"
+                alt=""
+              />
+            </button>
+            <button>
+              Imprimir encuesta
               <img
                 src="@/assets/images/icons/icon-morbidity/icon6.png"
                 alt=""
@@ -364,46 +406,81 @@
           Registrar sintomatología
         </button>
       </div>
+      <button @click.prevent="$bvModal.show('modal-success-confirm-email')">Abrir Modal 1</button>
+      <button @click.prevent="$bvModal.show('modal-confirm-email')">Abrir Modal 2</button>
+      <button @click.prevent="$bvModal.show('modal-await-confirm-email')">Abrir Modal 3</button>
+      <button @click.prevent="$bvModal.show('modal-request-confirm-email')">Abrir Modal 4</button>
+      <button @click.prevent="$bvModal.show('modal-confirm-upload-file')">Abrir Modal 5</button>
+      <button @click.prevent="$bvModal.show('modal-success-morbidity')">Abrir Modal 6</button>
     </form>
+    <ModalConfirmEmail />
+    <ModalRequestConfirmEmail v-if="employee" :employee="employee" />
+    <ModalAwaitConfirmEmail v-if="employee" :employee="employee" />
+    <ModalSuccessConfirmEmail />
+    <ModalConfirmUploadFile />
+    <ModalSuccessMorbidity />
   </div>
 </template>
 
 <script>
 import {
   getEmployee,
-  saveHealthCondition,
+  saveMorbidity,
+  getAllBodyParts,
   /* saveFiles, */
 } from "@/services/health-tracker/saludCondition/service";
-// import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
+import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
 import useInputs from "@/components/general/Inputs";
+const { Input, Textarea, Select, Date } = useInputs();
+const { required, minLength } = require("vuelidate/lib/validators");
 import UploadFilePhoto from "../UploadFilePhoto.vue";
 import InformationEmployee from "../../../matrizIper/components/InformationEmployee.vue";
 import InputCheckBox from "../../../components/formIpt/InputCheckBox.vue";
-const { Input, Textarea, Select } = useInputs();
-// const { required } = require("vuelidate/lib/validators");
+import ModalConfirmEmail from "../modals/ModalConfirmEmail.vue";
+import ModalRequestConfirmEmail from "../modals/ModalRequestConfirmEmail.vue";
+import ModalAwaitConfirmEmail from "../modals/ModalAwaitConfirmEmail.vue";
+import ModalSuccessConfirmEmail from "../modals/ModalSuccessConfirmEmail.vue";
+import ModalConfirmUploadFile from "../modals/ModalConfirmUploadFile.vue";
+import ModalSuccessMorbidity from "../modals/ModalSuccessMorbidity.vue";
 export default {
   components: {
     UploadFilePhoto,
     Input,
     Textarea,
     Select,
+    Date,
     InformationEmployee,
     InputCheckBox,
+    ModalConfirmEmail,
+    ModalRequestConfirmEmail,
+    ModalAwaitConfirmEmail,
+    ModalSuccessConfirmEmail,
+    ModalConfirmUploadFile,
+    ModalSuccessMorbidity,
   },
   data() {
     const me = this;
     return {
       formData: {
-        seniorityCompany: "",
-        seniorityCharge: "",
-        shift: "",
+        seniority_company: "",
+        seniority_position: "",
+        turn: "",
         predominance: [],
-        typeCharge: [],
+        position_type: [],
         size: [],
         weight: "",
-        bodyMassIndex: "",
+        corporal_index: "",
         interpretation: "",
         smoke: null,
+        physical_activity: null,
+        pain_of_body: null,
+        musculoskeletal_disease: null,
+        employee_id: null,
+        // body_parts: [
+        //   // Acá puedes poner tantas partes del cuerpo como sea necesario
+        //   { body_part_id: 3, frequency_id: "14", level_id: "19" },
+        //   { body_part_id: 1, frequency_id: "16", level_id: "18" },
+        // ],
       },
       employee: null,
       options: [
@@ -478,22 +555,85 @@ export default {
       ],
       sizes: [
         {
-          id: "S",
+          id: "size_s",
           name: "S",
         },
         {
-          id: "M",
+          id: "size_m",
           name: "M",
         },
         {
-          id: "L",
+          id: "size_l",
           name: "L",
+        },
+      ],
+      typePredominance: [
+        {
+          id: "left",
+          name: "Izquierda",
+        },
+        {
+          id: "right",
+          name: "Derecha",
+        },
+      ],
+      typePosition: [
+        {
+          id: "terminal_video",
+          name: "Video terminales (VDT)",
+        },
+        {
+          id: "operative",
+          name: "Operativo",
         },
       ],
     };
   },
   validations: {
-    formData: {},
+    formData: {
+      seniority_company: {
+        required,
+      },
+      seniority_position: {
+        required,
+      },
+      turn: {
+        required,
+      },
+      predominance: {
+         required,
+        minLength: minLength(1)
+      },
+      position_type: {
+         required,
+        minLength: minLength(1)
+      },
+      size: {
+         required,
+        minLength: minLength(1)
+      },
+      weight: {
+        required,
+      },
+      corporal_index: {
+        required,
+      },
+      interpretation: {
+        required,
+      },
+      smoke: {
+        required,
+      },
+      physical_activity: {
+        required,
+      },
+      pain_of_body: {
+        required,
+      },
+      musculoskeletal_disease: {
+        required,
+      },
+    },
   },
   computed: {
     isDisabled() {
@@ -512,13 +652,60 @@ export default {
         console.log(error);
       }
     },
+    async loadMorbidityFrequency() {
+      // const me = this;
+      try {
+        const { data } = await getInfoSelect("morbidity_frequency");
+        console.log("morbidity_frequency", data);
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async loadMorbidityLevel() {
+      // const me = this;
+      try {
+        const { data } = await getInfoSelect("morbidity_level");
+        console.log("morbidity_level", data);
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async loadBodyParts() {
+      // const me = this;
+      try {
+        const { data } = await getAllBodyParts();
+        console.log("bodyParts", data);
+      } catch (error) {
+        console.log(error);
+      }
+    },
     async saveData() {
       const me = this;
       console.log(me.formData);
-      const formData = {};
+      const formData = {
+        seniority_company: me.formData.seniority_company,
+        seniority_position: me.formData.seniority_position,
+        turn: me.formData.turn,
+        predominance: me.formData.predominance?.map((item) => item.id).join(" | "),
+        position_type: me.formData.position_type?.map((item) => item.id).join(" | "),
+        size: me.formData.size?.map((item) => item.id).join(" | "),
+        weight: me.formData.weight,
+        corporal_index: me.formData.corporal_index,
+        interpretation: me.formData.interpretation,
+        smoke: me.formData.smoke?.value,
+        physical_activity: me.formData.physical_activity?.value,
+        pain_of_body: me.formData.pain_of_body?.value,
+        musculoskeletal_disease: me.formData.musculoskeletal_disease?.value,
+        employee_id: me.formData.employee_id,
+        // body_parts: [
+        //   // Acá puedes poner tantas partes del cuerpo como sea necesario
+        //   { body_part_id: 3, frequency_id: "14", level_id: "19" },
+        //   { body_part_id: 1, frequency_id: "16", level_id: "18" },
+        // ],
+      };
       me.isBusy = true;
       try {
-        const res = await saveHealthCondition(formData);
+        const res = await saveMorbidity(formData);
         console.log("save", res);
         /* await saveFiles() */
       } catch (error) {
@@ -527,10 +714,17 @@ export default {
         me.isBusy = false;
       }
     },
+    openModal() {
+      const me = this;
+      me.$bvModal.show("modal-success-confirm-email");
+    }
   },
   mounted() {
     const me = this;
     me.loadEmployee();
+    me.loadMorbidityFrequency();
+    me.loadMorbidityLevel();
+    me.loadBodyParts();
   },
 };
 </script>
