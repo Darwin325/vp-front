@@ -822,8 +822,18 @@ const routes = [
       component: ExamenPage,
     },
     {
+      path: "/detalle-examen-medico-general-de-planta/:category/:type/:id",
+      name: "DetailExamenPage",
+      component: ExamenPage,
+    },
+    {
       path: "/encuesta-morbilidad-sentida/:category/:type",
       name: "MorbidityPage",
+      component: MorbidityPage,
+    },
+    {
+      path: "/detalle-encuesta-morbilidad-sentida/:category/:type/:id",
+      name: "DetailMorbidityPage",
       component: MorbidityPage,
     },
   /********************* LEGAL APP ****************************************/

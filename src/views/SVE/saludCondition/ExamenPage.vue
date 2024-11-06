@@ -31,7 +31,12 @@
               <h1>Examen Médico general de Planta</h1>
               <div class="row">
                 <div class="col-12">
-                  <FormExamen />
+                  <b-overlay :show="loading" rounded="sm">
+                    <template #overlay>
+                      <OverlayButton clase="overlay-md"> </OverlayButton>
+                    </template>
+                    <FormExamen :record="formData" @onSuccess="onSuccess()" @onError="onError()" />
+                  </b-overlay>
                 </div>
               </div>
             </div>
@@ -39,24 +44,43 @@
         </div>
       </div>
     </div>
+    <!-- 3 MODAL PROCESO EXITOSO  -->
+    <modal-success :messageModal="messageModal" />
+
+    <!-- 4 MODAL PROCESO FALLIDO -->
+    <modal-error :error="error" />
   </div>
 </template>
 
 <script>
+import { detailHealthCondition } from "@/services/health-tracker/saludCondition/service";
 import FormExamen from "./components/forms/FormExamen.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
+import ModalSuccess from "../modals/ModalSuccess.vue";
+import ModalError from "../modals/ModalError.vue";
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 export default {
   components: {
     FormExamen,
     HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
     MainBarMenuV2,
     HeadingUser,
+    ModalSuccess,
+    ModalError,
+    OverlayButton,
   },
   data() {
     return {
       type: this.$route.params.type,
       category: this.$route.params.category,
+      id: this.$route.params.id,
+      messageModal: "Examén guardado exitosamente",
+      error: {
+        message: "Error al guardar Formulario",
+      },
+      loading: false,
+      formData: null,
     };
   },
   methods: {
@@ -70,6 +94,34 @@ export default {
         },
       });
     },
+    onSuccess() {
+      const me = this;
+      me.$bvModal.show("modal-success");
+      setTimeout(() => {
+        me.backGes();
+      }, 5000);
+    },
+    onError() {
+      const me = this;
+      me.$bvModal.show("modal-fail");
+    },
+    async loadDetail() {
+      const me = this;
+      me.loading = true;
+      try {
+        const { data } = await detailHealthCondition(me.id);
+        console.log(data);
+        me.formData = data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.loading = false;
+      }
+    },
+  },
+  mounted() {
+    const me = this;
+    if (me.id) me.loadDetail();
   },
 };
 </script>

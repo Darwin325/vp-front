@@ -10,7 +10,7 @@
     <div class="col-12 d-flex flex-column align-items-center modalsTables">
       <p class="text-center mb-5">
         <strong
-          >Adjuntar Formato con Firma</strong
+          >Adjuntar Autorización Firmada</strong
         >
       </p>
 

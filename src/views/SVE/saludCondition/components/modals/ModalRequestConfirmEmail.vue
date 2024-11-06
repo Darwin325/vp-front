@@ -34,12 +34,13 @@
         class="w-100 mt-4 d-flex align-content-center justify-content-center"
       >
         <button
-          class="button-primary"
+          class="button-send-email"
           style="color: white !important"
           :disabled="loading || !formData.email"
-          @click.prevent="$bvModal.hide('modal-request-confirm-email')"
+          @click.prevent="sendEmail()"
         >
           Enviar confirmación
+          <b-spinner v-if="loading" />
         </button>
       </div>
     </div>
@@ -49,14 +50,17 @@
 <script>
 import useInputs from "@/components/general/Inputs";
 const { Input } = useInputs();
+import {
+  saveAuthorization,
+} from "@/services/health-tracker/saludCondition/service";
 export default {
   props: {
-    loading: {
-      type: Boolean,
-      default: false,
-    },
     employee: {
       type: Object,
+      default: null,
+    },
+    doctor_name: {
+      type: String,
       default: null,
     }
   },
@@ -74,7 +78,26 @@ export default {
       formData: {
         email: "",
       },
+      loading: false,
     };
+  },
+  methods: {
+    async sendEmail() {
+      const me = this;
+      me.loading = true;
+      try {
+        const data = await saveAuthorization({
+          email: me.employee?.email,
+          doctor_name: me.doctor_name,
+        });
+        console.log(data);
+        // me.$bvModal.hide('modal-request-confirm-email')
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.loading = false;
+      }
+    }
   },
   mounted() {
     const me = this;
@@ -82,3 +105,14 @@ export default {
   }
 };
 </script>
+<style>
+.button-send-email {
+  border: 1px solid #5d5fef;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background-color: #5d5fef;
+}
+</style>

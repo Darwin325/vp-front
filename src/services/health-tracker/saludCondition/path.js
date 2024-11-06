@@ -9,7 +9,7 @@ const path = {
   saveFiles: basePath.concat("/health-conditions"),
   getAllBodyParts: basePath.concat("/health-conditions/body/parts"),
   saveMorbidity: basePath.concat("/health-conditions/morbidity"),
-  saveAuthorization: basePath.concat("/health-conditions/authorization/:email/:doctor_name"),
+  saveAuthorization: basePath.concat("/health-conditions/authorization"),
   verifyAuthorization: basePath.concat("/health-conditions/morbidity/:code/is-authorized "),
   getMorbidity: basePath.concat("/health-conditions/morbidity/:id"),
   getEmployee: "/coreEmployees"

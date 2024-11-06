@@ -3,10 +3,18 @@
     <form @submit.prevent="saveData()">
       <div class="content-form-examen mb-5">
         <div class="d-flex justify-content-between">
+          <div v-if="record?.header_file?.storage_path">
+            <a
+              :href="record?.header_file?.url"
+              target="_blank"
+              class="download-template"
+              >Descargar imagen</a
+            >
+          </div>
           <div v-if="imageCodeHabilitation">
             <img :src="imageCodeHabilitation" alt="" />
           </div>
-          <div>
+          <div v-if="!isDisabled">
             <UploadFilePhoto
               label="Adjunta el archivo de CÓDIGO DE HABILITACIÓN"
               id="filePhoto1"
@@ -24,7 +32,7 @@
               name="namePatient"
               :value="employee.name"
               :required="false"
-              :readonly="true"
+              :disabled="true"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -33,7 +41,7 @@
               name="typeIdentification"
               :value="employee.typeIdentification"
               :required="false"
-              :readonly="true"
+              :disabled="true"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -42,7 +50,7 @@
               name="gender"
               :value="employee.gender"
               :required="false"
-              :readonly="true"
+              :disabled="true"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -51,7 +59,7 @@
               name="identification"
               :value="employee.identification"
               :required="false"
-              :readonly="true"
+              :disabled="true"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -60,17 +68,18 @@
               name="address"
               :value="formData.address"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="(event) => (formData.address = event.target.value)"
             />
           </div>
           <div class="col-md-4 mb-5">
-            <Input
+            <Date
               label="Fecha nacimiento"
-              name="birthday"
-              :value="employee.birthday"
+              name="birthdate"
+              :value="employee.birthdate"
               :required="false"
-              :readonly="true"
+              :disabled="true"
+              v-model="employee.birthdate"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -79,7 +88,7 @@
               name="municipality"
               :value="employee.municipality"
               :required="false"
-              :readonly="true"
+              :disabled="true"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -88,7 +97,7 @@
               name="age"
               :value="employee.age"
               :required="false"
-              :readonly="true"
+              :disabled="true"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -97,7 +106,7 @@
               name="education_level"
               :value="formData.education_level"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="
                 (event) => (formData.education_level = event.target.value)
               "
@@ -109,7 +118,7 @@
               name="phone"
               :value="formData.phone"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="(event) => (formData.phone = event.target.value)"
             />
           </div>
@@ -119,7 +128,7 @@
               name="civil_status"
               :value="formData.civil_status"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="(event) => (formData.civil_status = event.target.value)"
             />
           </div>
@@ -129,7 +138,7 @@
               name="occupation"
               :value="employee.occupation"
               :required="false"
-              :readonly="true"
+              :disabled="true"
             />
           </div>
         </div>
@@ -138,21 +147,32 @@
         <div class="header">Diagnóstico principal y Relacionado</div>
         <div class="row mt-5">
           <div class="col-md-3 mb-5">
-            <Input
+            <Select
               label="Diagnóstico"
-              name="diagnostic"
-              :value="diagnostic"
-              :required="false"
-              :readonly="true"
+              name="diagnostic_id"
+              v-model="formData.diagnostic_id"
+              :options="diagnostics"
+              :value="formData.diagnostic_id"
+              :required="true"
+              :disabled="isDisabled"
             />
           </div>
-          <div class="col-md-3 mb-5">
+          <div class="col-md-3 mb-5" v-if="formData.diagnostic_id">
             <Input
               label="Fecha y Hora registro de diagnóstico"
               name="dateDiagnostic"
-              :value="dateDiagnostic"
+              :value="formData.diagnostic_id?.created_at"
               :required="false"
-              :readonly="true"
+              :disabled="isDisabled"
+            />
+          </div>
+          <div class="col-md-3" v-if="formData.diagnostic_id?.last_claim">
+            <Input
+              label="Siniestro"
+              name="claim"
+              :value="formData.diagnostic_id?.last_claim"
+              :required="false"
+              :disabled="isDisabled"
             />
           </div>
           <div class="col-md-3 mb-5">
@@ -163,18 +183,7 @@
               :options="typeDiagnostics"
               :value="formData.diagnostic_type"
               :required="true"
-              :disabled="false"
-            />
-          </div>
-          <div class="col-md-3">
-            <Select
-              label="Siniestro"
-              name="claim_type_id"
-              v-model="formData.claim_type_id"
-              :options="claims"
-              :value="formData.claim_type_id"
-              :required="true"
-              :disabled="false"
+              :disabled="isDisabled"
             />
           </div>
           <div class="col-md-12 mb-5">
@@ -182,8 +191,10 @@
               label="Observación del diagnóstico principal"
               name="diagnostic_observation"
               placeholder="Escribe aquí tus observaciones"
+              :required="true"
               :rows="'5'"
               :value="formData.diagnostic_observation"
+              :disabled="isDisabled"
               @input="
                 (event) =>
                   (formData.diagnostic_observation = event.target.value)
@@ -197,6 +208,8 @@
               placeholder="Escribe aquí las condiciones de salida"
               :rows="'5'"
               :value="formData.departure_conditions"
+              :required="true"
+              :disabled="isDisabled"
               @input="
                 (event) => (formData.departure_conditions = event.target.value)
               "
@@ -213,7 +226,7 @@
               name="consult_reason"
               :value="formData.consult_reason"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="(event) => (formData.consult_reason = event.target.value)"
             />
           </div>
@@ -222,8 +235,10 @@
               label="Enfermedad actual"
               name="current_disease"
               placeholder="Escribe aquí tus observaciones"
+              :required="true"
               :rows="'5'"
               :value="formData.current_disease"
+              :disabled="isDisabled"
               @input="
                 (event) => (formData.current_disease = event.target.value)
               "
@@ -242,7 +257,7 @@
               :options="options"
               :value="formData.hypertension"
               :required="true"
-              :disabled="false"
+              :disabled="isDisabled"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -253,7 +268,7 @@
               :options="options"
               :value="formData.asthma"
               :required="true"
-              :disabled="false"
+              :disabled="isDisabled"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -264,7 +279,7 @@
               :options="options"
               :value="formData.age_appropriate"
               :required="true"
-              :disabled="false"
+              :disabled="isDisabled"
             />
           </div>
           <div class="col-md-4 mb-5">
@@ -277,7 +292,7 @@
                   :options="options"
                   :value="formData.allergies.has"
                   :required="true"
-                  :disabled="false"
+                  :disabled="isDisabled"
                 />
               </div>
               <div
@@ -291,6 +306,7 @@
                   :rows="'3'"
                   :required="true"
                   :value="formData.allergies.description"
+                  :disabled="isDisabled"
                   @input="
                     (event) =>
                       (formData.allergies.description = event.target.value)
@@ -309,7 +325,7 @@
                   :options="options"
                   :value="formData.diseases.has"
                   :required="true"
-                  :disabled="false"
+                  :disabled="isDisabled"
                 />
               </div>
               <div class="col-md-12" v-if="formData.diseases.has?.id === '1'">
@@ -320,6 +336,7 @@
                   :rows="'3'"
                   :required="true"
                   :value="formData.diseases.description"
+                  :disabled="isDisabled"
                   @input="
                     (event) =>
                       (formData.diseases.description = event.target.value)
@@ -338,7 +355,7 @@
                   :options="options"
                   :value="formData.habits.has"
                   :required="true"
-                  :disabled="false"
+                  :disabled="isDisabled"
                 />
               </div>
               <div class="col-md-12" v-if="formData.habits.has?.id === '1'">
@@ -349,6 +366,7 @@
                   :rows="'3'"
                   :required="true"
                   :value="formData.habits.description"
+                  :disabled="isDisabled"
                   @input="
                     (event) =>
                       (formData.habits.description = event.target.value)
@@ -367,7 +385,7 @@
                   :options="options"
                   :value="formData.surgeries.has"
                   :required="true"
-                  :disabled="false"
+                  :disabled="isDisabled"
                 />
               </div>
               <div class="col-md-12" v-if="formData.surgeries.has?.id === '1'">
@@ -378,6 +396,7 @@
                   :rows="'3'"
                   :value="formData.surgeries.description"
                   :required="true"
+                  :disabled="isDisabled"
                   @input="
                     (event) =>
                       (formData.surgeries.description = event.target.value)
@@ -396,7 +415,7 @@
                   :options="options"
                   :value="formData.immunization.has"
                   :required="true"
-                  :disabled="false"
+                  :disabled="isDisabled"
                 />
               </div>
               <div
@@ -409,6 +428,8 @@
                   placeholder="Escribe aquí las inmunización"
                   :rows="'3'"
                   :value="formData.immunization.description"
+                  :required="true"
+                  :disabled="isDisabled"
                   @input="
                     (event) =>
                       (formData.immunization.description = event.target.value)
@@ -424,6 +445,8 @@
               placeholder="Escribe aquí tus observaciones"
               :rows="'5'"
               :value="formData.observations"
+              :required="true"
+              :disabled="isDisabled"
               @input="(event) => (formData.observations = event.target.value)"
             />
           </div>
@@ -439,6 +462,8 @@
               placeholder="Escribe aquí el resumen de evolución"
               :rows="'5'"
               :value="formData.evolution_summary"
+              :required="true"
+              :disabled="isDisabled"
               @input="
                 (event) => (formData.evolution_summary = event.target.value)
               "
@@ -455,7 +480,7 @@
               name="doctor_name"
               :value="formData.doctor_name"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="(event) => (formData.doctor_name = event.target.value)"
             />
           </div>
@@ -465,17 +490,25 @@
               name="medical_record"
               :value="formData.medical_record"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="(event) => (formData.medical_record = event.target.value)"
             />
           </div>
           <div></div>
           <div class="col-md-12 mb-5">
             <div class="d-flex justify-content-between">
+              <div v-if="record?.medical_signature?.storage_path">
+                <a
+                  :href="record?.medical_signature?.url"
+                  target="_blank"
+                  class="download-template"
+                  >Descargar firma</a
+                >
+              </div>
               <div v-if="imageFirma1">
                 <img :src="imageFirma1" alt="" />
               </div>
-              <div>
+              <div v-if="!isDisabled">
                 <UploadFilePhoto
                   label="Adjunta imagen de tu firma"
                   id="filePhoto2"
@@ -491,6 +524,8 @@
               placeholder="Escribe aquí la conducta"
               :rows="'5'"
               :value="formData.conduct"
+              :required="true"
+              :disabled="isDisabled"
               @input="(event) => (formData.conduct = event.target.value)"
             />
           </div>
@@ -501,6 +536,8 @@
               placeholder="Escribe aquí el plan de manejo"
               :rows="'5'"
               :value="formData.medical_plan"
+              :required="true"
+              :disabled="isDisabled"
               @input="(event) => (formData.medical_plan = event.target.value)"
             />
           </div>
@@ -519,7 +556,7 @@
                   :options="options"
                   :value="formData.orders.has"
                   :required="true"
-                  :disabled="false"
+                  :disabled="isDisabled"
                 />
               </div>
               <div class="col-md-12" v-if="formData.orders.has?.id === '1'">
@@ -530,6 +567,7 @@
                   :rows="'3'"
                   :value="formData.orders.description"
                   :required="true"
+                  :disabled="isDisabled"
                   @input="
                     (event) =>
                       (formData.orders.description = event.target.value)
@@ -548,7 +586,7 @@
                   :options="options"
                   :value="formData.referrals.has"
                   :required="true"
-                  :disabled="false"
+                  :disabled="isDisabled"
                 />
               </div>
               <div class="col-md-12" v-if="formData.referrals.has?.id === '1'">
@@ -559,6 +597,7 @@
                   :rows="'3'"
                   :required="true"
                   :value="formData.referrals.description"
+                  :disabled="isDisabled"
                   @input="
                     (event) =>
                       (formData.referrals.description = event.target.value)
@@ -579,6 +618,8 @@
               placeholder="Escribe aquí las recomendaciones generales"
               :rows="'5'"
               :value="formData.general_recommendations"
+              :required="true"
+              :disabled="isDisabled"
               @input="
                 (event) =>
                   (formData.general_recommendations = event.target.value)
@@ -592,27 +633,39 @@
           <div class="col-md-4">
             <Input
               label="Nombre del médico"
-              name="doctor_name"
-              :value="formData.doctor_name"
+              name="doctor_name2"
+              :value="formData.doctor_name2"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
+              @input="(event) => (formData.doctor_name2 = event.target.value)"
             />
           </div>
           <div class="col-md-4">
             <Input
               label="Registro médico"
-              name="medical_record"
-              :value="formData.medical_record"
+              name="medical_record2"
+              :value="formData.medical_record2"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
+              @input="
+                (event) => (formData.medical_record2 = event.target.value)
+              "
             />
           </div>
           <div class="col-md-12 mt-5">
             <div class="d-flex justify-content-between">
+              <div v-if="record?.medical_signature?.storage_path">
+                <a
+                  :href="record?.medical_signature?.url"
+                  target="_blank"
+                  class="download-template"
+                  >Descargar firma</a
+                >
+              </div>
               <div v-if="imageFirma2">
                 <img :src="imageFirma2" alt="" />
               </div>
-              <div>
+              <div v-if="!isDisabled">
                 <UploadFilePhoto
                   label="Adjunta imagen de tu firma"
                   id="filePhoto3"
@@ -623,7 +676,7 @@
           </div>
         </div>
       </div>
-      <div class="d-flex justify-content-center mb-4">
+      <div class="d-flex justify-content-center mb-4" v-if="!isDisabled">
         <button
           class="button_primary"
           type="submit"
@@ -642,19 +695,29 @@ import {
   getDiagnostcByUser,
   getEmployee,
   saveHealthCondition,
-  /* saveFiles, */
+  saveFiles,
 } from "@/services/health-tracker/saludCondition/service";
 import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
 import useInputs from "@/components/general/Inputs";
 import UploadFilePhoto from "../UploadFilePhoto.vue";
-const { Input, Textarea, Select } = useInputs();
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+const { Input, Textarea, Select, Date } = useInputs();
 const { required } = require("vuelidate/lib/validators");
+
 export default {
   components: {
     UploadFilePhoto,
     Input,
     Textarea,
     Select,
+    Date,
+    OverlayButton,
+  },
+  props: {
+    record: {
+      type: Object,
+      default: null,
+    }
   },
   data() {
     const me = this;
@@ -677,7 +740,11 @@ export default {
         evolution_summary: "",
         doctor_name: "",
         medical_record: "",
+        doctor_name2: "",
+        medical_record2: "",
         medical_signature: null,
+        medical_signature2: null,
+        header_file: null,
         conduct: "",
         medical_plan: "",
         general_recommendations: "",
@@ -716,7 +783,7 @@ export default {
         typeIdentification: "",
         gender: "",
         identification: "",
-        birthday: "",
+        birthdate: "",
         age: "",
         occupation: "",
         siniestro: "",
@@ -737,13 +804,86 @@ export default {
       imageCodeHabilitation: null,
       imageFirma1: null,
       imageFirma2: null,
-      diagnostic: null,
+      diagnostics: [],
       dateDiagnostic: null,
       id: me.$route.params.id,
       type: me.$route.params.type,
       category: me.$route.params.category,
       isBusy: false,
     };
+  },
+  watch: {
+    record() {
+      const me = this;
+      if (me.record) {
+        const option1 = {
+          id: "1",
+          name: "Si"
+        }
+        const option2 = {
+          id: "2",
+          name: "No"
+        }
+        me.formData = {
+          ...me.formData,
+          ...me.record,
+          doctor_name2: me.record?.doctor_name,
+          medical_record2: me.record?.medical_record,
+          age_appropriate: me.record?.age_appropriate == "Si" ? option1 : option2,
+          asthma: me.record?.asthma == "Si" ? option1 : option2,
+          hypertension: me.record?.hypertension == "Si" ? option1 : option2,
+          allergies: {
+            has: me.record?.allergies?.has == "Si" ? option1 : option2,
+            description: me.record?.allergies?.description,
+          },
+          diseases: {
+            has: me.record?.diseases?.has == "Si" ? option1 : option2,
+            description: me.record?.diseases?.description,
+          },
+          habits: {
+            has: me.record?.habits?.has == "Si" ? option1 : option2,
+            description: me.record?.habits?.description,
+          },
+          orders: {
+            has: me.record?.orders?.has == "Si" ? option1 : option2,
+            description: me.record?.orders?.description,
+          },
+          referrals: {
+            has: me.record?.referrals?.has == "Si" ? option1 : option2,
+            description: me.record?.referrals?.description,
+          },
+          immunization: {
+            has: me.record?.immunization?.has == "Si" ? option1 : option2,
+            description: me.record?.immunization?.description,
+          },
+          surgeries: {
+            has: me.record?.surgeries?.has == "Si" ? option1 : option2,
+            description: me.record?.surgeries?.description,
+          }
+        }
+        if (me.record) {
+          const option = me.diagnostics.find(
+            (x) => x.id == me.record?.diagnostic_id
+          )
+          if (option) {
+            me.formData.diagnostic_id = option;
+          }
+
+          const option2 = me.typeDiagnostics.find(
+            (x) => x.id == me.record?.diagnostic_type
+          )
+          if (option2) {
+            me.formData.diagnostic_type = option2;
+          }
+        }
+      }
+    }
+  },
+  computed: {
+    isDisabled() {
+      const me = this;
+      return me.id ? true : false;
+    }
   },
   validations: {
     formData: {
@@ -792,7 +932,19 @@ export default {
       medical_record: {
         required,
       },
+      doctor_name2: {
+        required,
+      },
+      medical_record2: {
+        required,
+      },
       medical_signature: {
+        required,
+      },
+      medical_signature2: {
+        required,
+      },
+      header_file: {
         required,
       },
       conduct: {
@@ -809,17 +961,11 @@ export default {
       },
     },
   },
-  computed: {
-    isDisabled() {
-      /*  const me = this; */
-      const isDisabled = false;
-      return isDisabled;
-    },
-  },
   methods: {
     uploadFileCodeHabitation(data) {
       const me = this;
       me.imageCodeHabilitation = data?.image;
+      me.formData.header_file = data?.file;
     },
     uploadFileSignature1(data) {
       const me = this;
@@ -829,15 +975,21 @@ export default {
     uploadFileSignature2(data) {
       const me = this;
       me.imageFirma2 = data?.image;
-      me.formData.medical_signature = data?.file;
+      me.formData.medical_signature2 = data?.file;
     },
     async loadDiagnosticByUser() {
       const me = this;
       try {
         const { data } = await getDiagnostcByUser(me.type);
-        me.diagnostic = data?.data[0]?.code_name;
-        me.dateDiagnostic = data?.data[0]?.created_at;
-        me.formData.diagnostic_id = data?.data[0]?.id;
+
+        data?.data.forEach((x) => {
+          me.diagnostics.push({
+            id: x.id,
+            name: x.code_name,
+            created_at: x.created_at,
+            last_claim: x.last_claim
+          });
+        });
       } catch (error) {
         console.log(error);
       }
@@ -851,25 +1003,11 @@ export default {
           typeIdentification: "Cédula de ciudadanía",
           gender: data?.gender,
           identification: data?.cc,
-          birthday: "",
+          birthdate: data?.birthdate,
           age: data?.age,
           occupation: data?.position?.name,
           municipality: data?.site?.city?.name,
         };
-      } catch (error) {
-        console.log(error);
-      }
-    },
-    async loadClaims() {
-      const me = this;
-      try {
-        const { data } = await getInfoSelect("claim");
-        data?.forEach((x) => {
-          me.claims.push({
-            id: x.id,
-            name: x.info,
-          });
-        });
       } catch (error) {
         console.log(error);
       }
@@ -890,7 +1028,6 @@ export default {
     },
     async saveData() {
       const me = this;
-      console.log(me.formData);
       const formData = {
         employee_id: me.type,
         address: me.formData.address,
@@ -898,7 +1035,7 @@ export default {
         civil_status: me.formData.civil_status,
         phone: me.formData.phone,
         diagnostic_type: me.formData.diagnostic_type?.id,
-        diagnostic_id: me.formData.diagnostic_id,
+        diagnostic_id: me.formData.diagnostic_id?.id,
         diagnostic_observation: me.formData.diagnostic_observation,
         departure_conditions: me.formData.departure_conditions,
         consult_reason: me.formData.consult_reason,
@@ -958,13 +1095,15 @@ export default {
       };
       const formDataFile = new FormData();
       formDataFile.append("medical_signature", me.formData.medical_signature);
+      formDataFile.append("header_file", me.formData.header_file);
       me.isBusy = true;
       try {
-        const res = await saveHealthCondition(formData);
-        console.log("save", res);
-        /* await saveFiles() */
+        const { data } = await saveHealthCondition(formData);
+        await saveFiles(data?.id, formDataFile);
+        me.$emit("onSuccess");
       } catch (error) {
         console.log(error);
+        me.$emit("onError");
       } finally {
         me.isBusy = false;
       }

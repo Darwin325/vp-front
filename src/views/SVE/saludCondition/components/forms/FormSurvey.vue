@@ -3,30 +3,32 @@
     <div class="content-form-examen mb-5">
       <div class="row p-3">
         <div class="col-md-4">
-          <Input
+          <Date
             label="Fecha"
-            name="date"
-            :value="'15/10/2024'"
-            :required="false"
-            :readonly="true"
+            name="made_at"
+            :value="formData.made_at"
+            :required="true"
+            v-model="formData.made_at"
           />
         </div>
         <div class="col-md-4">
-          <Input
+          <Select
             label="Ciudad"
-            name="city"
-            :value="'Bogotá'"
-            :required="false"
-            :readonly="true"
+            name="made_in"
+            :options="cities"
+            :value="formData.made_in"
+            :required="true"
+            v-model="formData.made_in"
           />
         </div>
         <div class="col-md-4">
           <Input
             label="Persona quién elabora la inspección"
-            name="person"
-            :value="'Bryan Blanco'"
-            :required="false"
-            :readonly="true"
+            name="made_by"
+            :value="formData.made_by"
+            :required="true"
+            :readonly="false"
+            @input="(event) => (formData.made_by = event.target.value)"
           />
         </div>
       </div>
@@ -41,22 +43,48 @@
         <div class="header">Información adicional</div>
         <div class="row mt-5">
           <div class="col-md-4">
-            <Date
-              label="Antiguedad en la empresa"
-              name="seniority_company"
-              :value="formData.seniority_company"
-              :required="true"
-              v-model="formData.seniority_company"
-            />
+            <div class="row">
+              <div class="col-md-12 mb-4">
+                <Date
+                  label="Fecha de ingreso a la empresa"
+                  name="seniority_company"
+                  :value="formData.seniority_company"
+                  :required="true"
+                  v-model="formData.seniority_company"
+                />
+              </div>
+              <div class="col-md-12" v-if="formData.seniority_company">
+                <Input
+                  label="Antiguedad en la empresa"
+                  name="seniority_company_format"
+                  :value="calcularTiempo(formData.seniority_company)"
+                  :required="false"
+                  :disabled="true"
+                />
+              </div>
+            </div>
           </div>
           <div class="col-md-4">
-            <Date
-              label="Antiguedad en el cargo"
-              name="seniority_position"
-              :value="formData.seniority_position"
-              :required="true"
-              v-model="formData.seniority_position"
-            />
+            <div class="row">
+              <div class="col-md-12 mb-4">
+                <Date
+                  label="Fecha de ingreso al cargo"
+                  name="seniority_position"
+                  :value="formData.seniority_position"
+                  :required="true"
+                  v-model="formData.seniority_position"
+                />
+              </div>
+              <div class="col-md-12" v-if="formData.seniority_position">
+                <Input
+                  label="Antiguedad en el cargo"
+                  name="seniority_position_format"
+                  :value="calcularTiempo(formData.seniority_position)"
+                  :required="false"
+                  :disabled="true"
+                />
+              </div>
+            </div>
           </div>
           <div class="col-md-4">
             <Input
@@ -331,12 +359,19 @@
                 :key="item.id"
               >
                 <span
-                  ><strong>{{ item.id }}.</strong> {{ item.name }}</span
+                  ><strong>{{ item.code }}.</strong> {{ item.name }}</span
                 >
-                <button>
+                <button @click.prevent="addBodyParts(item)" v-if="!item?.isAdd">
                   Agregar
                   <img
                     src="@/assets/images/icons/icon-morbidity/icon4.png"
+                    alt=""
+                  />
+                </button>
+                <button class="active" v-else>
+                  Agregado
+                  <img
+                    src="@/assets/images/icons/icon-morbidity/icon11.png"
                     alt=""
                   />
                 </button>
@@ -355,29 +390,37 @@
           <p>
             No podrá avanzar en el guardado de la encuesta sin el check del
             paciente ya sea confirmado por
-            <strong>correo eléctronico o adjuntando formato con firma.</strong>
+            <strong
+              >correo electrónico electronico o adjuntando formato con
+              firma.</strong
+            >
           </p>
         </div>
       </div>
       <div class="row mt-5">
         <div class="col-md-12">
           <div class="d-flex justify-content-start content-buttons-survey">
-            <button class="mr-5">
+            <button
+              type="button"
+              class="mr-5"
+              v-if="formData.made_by"
+              @click.prevent="sendEmail()"
+            >
               Correo electrónico
               <img
                 src="@/assets/images/icons/icon-morbidity/icon5.png"
                 alt=""
               />
             </button>
-            <button class="mr-5">
-              Adjuntar formato con firma
+            <button type="button" class="mr-5" v-if="formData.made_by">
+              Adjuntar autorización firmada
               <img
                 src="@/assets/images/icons/icon-morbidity/icon8.png"
                 alt=""
               />
             </button>
-            <button>
-              Imprimir encuesta
+            <button type="button" v-if="formData.made_by">
+              Imprimir autorización
               <img
                 src="@/assets/images/icons/icon-morbidity/icon6.png"
                 alt=""
@@ -406,15 +449,17 @@
           Registrar sintomatología
         </button>
       </div>
-      <button @click.prevent="$bvModal.show('modal-success-confirm-email')">Abrir Modal 1</button>
-      <button @click.prevent="$bvModal.show('modal-confirm-email')">Abrir Modal 2</button>
-      <button @click.prevent="$bvModal.show('modal-await-confirm-email')">Abrir Modal 3</button>
-      <button @click.prevent="$bvModal.show('modal-request-confirm-email')">Abrir Modal 4</button>
-      <button @click.prevent="$bvModal.show('modal-confirm-upload-file')">Abrir Modal 5</button>
-      <button @click.prevent="$bvModal.show('modal-success-morbidity')">Abrir Modal 6</button>
     </form>
-    <ModalConfirmEmail />
-    <ModalRequestConfirmEmail v-if="employee" :employee="employee" />
+    <ModalAddBodyPart
+      :levels="levels"
+      :frecuencies="frecuencies"
+      @addBodyPartsConfirm="addBodyPartsConfirm"
+    />
+    <ModalRequestConfirmEmail
+      v-if="employee"
+      :employee="employee"
+      :doctor_name="formData.made_by"
+    />
     <ModalAwaitConfirmEmail v-if="employee" :employee="employee" />
     <ModalSuccessConfirmEmail />
     <ModalConfirmUploadFile />
@@ -427,6 +472,7 @@ import {
   getEmployee,
   saveMorbidity,
   getAllBodyParts,
+  getCities,
   /* saveFiles, */
 } from "@/services/health-tracker/saludCondition/service";
 import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
@@ -436,12 +482,13 @@ const { required, minLength } = require("vuelidate/lib/validators");
 import UploadFilePhoto from "../UploadFilePhoto.vue";
 import InformationEmployee from "../../../matrizIper/components/InformationEmployee.vue";
 import InputCheckBox from "../../../components/formIpt/InputCheckBox.vue";
-import ModalConfirmEmail from "../modals/ModalConfirmEmail.vue";
+import ModalAddBodyPart from "../modals/ModalAddBodyPart.vue";
 import ModalRequestConfirmEmail from "../modals/ModalRequestConfirmEmail.vue";
 import ModalAwaitConfirmEmail from "../modals/ModalAwaitConfirmEmail.vue";
 import ModalSuccessConfirmEmail from "../modals/ModalSuccessConfirmEmail.vue";
 import ModalConfirmUploadFile from "../modals/ModalConfirmUploadFile.vue";
 import ModalSuccessMorbidity from "../modals/ModalSuccessMorbidity.vue";
+import OverlayButton from "@/components/core/overlay/overlay-button.vue";
 export default {
   components: {
     UploadFilePhoto,
@@ -451,12 +498,13 @@ export default {
     Date,
     InformationEmployee,
     InputCheckBox,
-    ModalConfirmEmail,
+    ModalAddBodyPart,
     ModalRequestConfirmEmail,
     ModalAwaitConfirmEmail,
     ModalSuccessConfirmEmail,
     ModalConfirmUploadFile,
     ModalSuccessMorbidity,
+    OverlayButton,
   },
   data() {
     const me = this;
@@ -476,11 +524,10 @@ export default {
         pain_of_body: null,
         musculoskeletal_disease: null,
         employee_id: null,
-        // body_parts: [
-        //   // Acá puedes poner tantas partes del cuerpo como sea necesario
-        //   { body_part_id: 3, frequency_id: "14", level_id: "19" },
-        //   { body_part_id: 1, frequency_id: "16", level_id: "18" },
-        // ],
+        body_parts: [],
+        made_at: "",
+        made_in: null,
+        made_by: null,
       },
       employee: null,
       options: [
@@ -491,68 +538,8 @@ export default {
       type: me.$route.params.type,
       category: me.$route.params.category,
       isBusy: false,
-      bodyParts: [
-        {
-          id: 0,
-          name: "Ojos",
-          color: "",
-        },
-        {
-          id: 1,
-          name: "Cuello",
-          color: "",
-        },
-        {
-          id: 2,
-          name: "Hombro Izquierdo",
-          color: "",
-        },
-        {
-          id: 3,
-          name: "Hombro Derecho",
-          color: "",
-        },
-        {
-          id: 4,
-          name: "Brazo Izquierdo",
-          color: "",
-        },
-        {
-          id: 5,
-          name: "Brazo Derecho",
-          color: "",
-        },
-        {
-          id: 6,
-          name: "Codo Izquierdo",
-          color: "",
-        },
-        {
-          id: 7,
-          name: "Codo Derecho",
-          color: "",
-        },
-        {
-          id: 8,
-          name: "Antebrazo Izquierdo",
-          color: "",
-        },
-        {
-          id: 9,
-          name: "Antebrazo Derecho",
-          color: "",
-        },
-        {
-          id: 10,
-          name: "Muñeca Izquierda",
-          color: "",
-        },
-        {
-          id: 11,
-          name: "Muñeca Derecha",
-          color: "",
-        },
-      ],
+      isLoadingBodyParts: false,
+      bodyParts: [],
       sizes: [
         {
           id: "size_s",
@@ -587,6 +574,12 @@ export default {
           name: "Operativo",
         },
       ],
+      frecuencies: [],
+      levels: [],
+      cities: [],
+      itemBodyPart: null,
+      seniority_company_format: "",
+      seniority_position_format: "",
     };
   },
   validations: {
@@ -601,16 +594,16 @@ export default {
         required,
       },
       predominance: {
-         required,
-        minLength: minLength(1)
+        required,
+        minLength: minLength(1),
       },
       position_type: {
-         required,
-        minLength: minLength(1)
+        required,
+        minLength: minLength(1),
       },
       size: {
-         required,
-        minLength: minLength(1)
+        required,
+        minLength: minLength(1),
       },
       weight: {
         required,
@@ -633,13 +626,15 @@ export default {
       musculoskeletal_disease: {
         required,
       },
-    },
-  },
-  computed: {
-    isDisabled() {
-      /*  const me = this; */
-      const isDisabled = false;
-      return isDisabled;
+      made_at: {
+        required,
+      },
+      made_in: {
+        required,
+      },
+      made_by: {
+        required,
+      },
     },
   },
   methods: {
@@ -653,28 +648,60 @@ export default {
       }
     },
     async loadMorbidityFrequency() {
-      // const me = this;
+      const me = this;
       try {
         const { data } = await getInfoSelect("morbidity_frequency");
-        console.log("morbidity_frequency", data);
+        data.forEach((x) => {
+          me.frecuencies.push({
+            id: x.id,
+            name: x.info,
+          });
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    async loadCities() {
+      const me = this;
+      try {
+        const { data } = await getCities();
+        me.cities = data;
       } catch (error) {
         console.log(error);
       }
     },
     async loadMorbidityLevel() {
-      // const me = this;
+      const me = this;
       try {
         const { data } = await getInfoSelect("morbidity_level");
-        console.log("morbidity_level", data);
+
+        data.forEach((x) => {
+          let color = "#DA1414";
+          if (x.id == 18) {
+            color = "#FFD97C";
+          } else if (x.id == 19) {
+            color = "#FF9900";
+          }
+          me.levels.push({
+            id: x.id,
+            name: x.info,
+            color: color,
+          });
+        });
       } catch (error) {
         console.log(error);
       }
     },
     async loadBodyParts() {
-      // const me = this;
+      const me = this;
       try {
         const { data } = await getAllBodyParts();
-        console.log("bodyParts", data);
+        data.forEach((x) => {
+          me.bodyParts.push({
+            ...x,
+            isAdd: false,
+          });
+        });
       } catch (error) {
         console.log(error);
       }
@@ -686,8 +713,12 @@ export default {
         seniority_company: me.formData.seniority_company,
         seniority_position: me.formData.seniority_position,
         turn: me.formData.turn,
-        predominance: me.formData.predominance?.map((item) => item.id).join(" | "),
-        position_type: me.formData.position_type?.map((item) => item.id).join(" | "),
+        predominance: me.formData.predominance
+          ?.map((item) => item.id)
+          .join(" | "),
+        position_type: me.formData.position_type
+          ?.map((item) => item.id)
+          .join(" | "),
         size: me.formData.size?.map((item) => item.id).join(" | "),
         weight: me.formData.weight,
         corporal_index: me.formData.corporal_index,
@@ -714,10 +745,45 @@ export default {
         me.isBusy = false;
       }
     },
-    openModal() {
+    addBodyParts(item) {
       const me = this;
-      me.$bvModal.show("modal-success-confirm-email");
-    }
+      me.itemBodyPart = item;
+      me.$bvModal.show("modal-add-body-part");
+    },
+    addBodyPartsConfirm(values) {
+      const me = this;
+      me.formData.body_parts.push({
+        body_part_id: me.itemBodyPart?.id,
+        frequency_id: values?.frequency?.id,
+        level_id: values.level?.id,
+      });
+      me.bodyParts.forEach((x) => {
+        if (x.id == me.itemBodyPart?.id) {
+          x.isAdd = true;
+        }
+      });
+    },
+    calcularTiempo(fechaInicio) {
+      const fechaActual = this.$moment(); // Fecha actual
+      const fechaInicioObj = this.$moment(fechaInicio, "YYYY-MM-DD");
+
+      // Calcula la diferencia en años
+      const años = fechaActual.diff(fechaInicioObj, "years");
+      fechaInicioObj.add(años, "years"); // Ajusta la fecha de inicio al año actual
+
+      // Calcula la diferencia en meses
+      const meses = fechaActual.diff(fechaInicioObj, "months");
+      fechaInicioObj.add(meses, "months"); // Ajusta la fecha de inicio al mes actual
+
+      // Calcula la diferencia en días
+      const dias = fechaActual.diff(fechaInicioObj, "days");
+
+      return `${años} años, ${meses} meses y ${dias} días`;
+    },
+    sendEmail() {
+      const me = this;
+      me.$bvModal.show("modal-request-confirm-email");
+    },
   },
   mounted() {
     const me = this;
@@ -725,6 +791,7 @@ export default {
     me.loadMorbidityFrequency();
     me.loadMorbidityLevel();
     me.loadBodyParts();
+    me.loadCities();
   },
 };
 </script>
@@ -801,6 +868,16 @@ export default {
   align-items: center;
   border: none;
   color: #5d5fef;
+  font-weight: 600;
+  font-size: 16px;
+}
+.card-list-body-survey .content-item .active {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  align-items: center;
+  border: none;
+  color: #0c9e42;
   font-weight: 600;
   font-size: 16px;
 }

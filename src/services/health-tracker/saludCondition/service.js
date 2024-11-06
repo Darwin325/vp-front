@@ -97,9 +97,9 @@ async function verifyAuthorization(data = {}, signal) {
   );
 }
 
-async function getAllHealthCondition(data = {}, signal) {
+async function getAllHealthCondition(id, data = {}, signal) {
   return await AxiosPermisos.get(
-    `${path.getAllHealthCondition}`,
+    `${path.getAllHealthCondition}/${id}/list`,
     true,
     "v2",
     data,

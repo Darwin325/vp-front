@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-table
-      :items="[]"
+      :items="records"
       :fields="fields"
       :busy="isLoaging"
       class="col-12 mt-2 table-views"
@@ -12,6 +12,13 @@
           <h3>No hay exámenes registrados</h3>
         </div>
       </template>
+      <template #cell(worker)="row">
+        {{ row.item?.employee?.name }}
+      </template>
+      <template #cell(diagnostic)="row">
+        {{ row.item?.diagnostic?.diagnostic?.name }}
+      </template>
+
       <template #table-busy>
         <div class="text-center my-2 mb-3">
           <overlay-button></overlay-button>
@@ -44,17 +51,13 @@
 <script>
 import Pagination from "laravel-vue-pagination";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
-
+import {
+  getAllHealthCondition,
+} from "@/services/health-tracker/saludCondition/service";
 export default {
   components: {
     Pagination,
     OverlayButton,
-  },
-  props: {
-    isLoaging: {
-      type: Boolean,
-      default: false,
-    },
   },
   data() {
     return {
@@ -80,17 +83,36 @@ export default {
           key: "options",
         },
       ],
+      isLoaging: false,
+      records: [],
+      id: this.$route.params.type
     };
   },
   methods: {
     findItem(id) {
       const me = this;
       me.$router.push({
-        name: "detailPCL",
-        params: { employee_id: me.employeeId, pcl_id: id, is_edit: false },
+        name: "DetailExamenPage",
+        params: { category: "salud-condition", type: me.$route.params.type, id: id },
       });
     },
+    async loadHealthCondition() {
+      const me = this;
+      me.isLoaging = true;
+      try {
+        const result = await getAllHealthCondition(me.id);
+        me.records = result?.data?.data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.isLoaging = false;
+      }
+    },
   },
+  mounted() {
+    const me = this;
+    me.loadHealthCondition();
+  }
 };
 </script>
 

@@ -73,15 +73,21 @@
         />
       </b-col>
     </template>
+
+    
   </div>
 </template>
 
 <script>
 import { getEmployees } from "@/services/health-tracker/matrizIper/service";
+import {
+  getEmployee,
+} from "@/services/health-tracker/saludCondition/service";
 import SelectSearch from "../matrizIper/components/SelectSearch.vue";
 import InformationEmployee from "../matrizIper/components/InformationEmployee.vue";
 import TableExam from "./components/tables/TableExam.vue";
 import TableMorbidity from "./components/tables/TableMorbidity.vue";
+
 export default {
   components: {
     InformationEmployee,
@@ -138,6 +144,15 @@ export default {
       me.search = value;
       me.loadEmployess();
     },
+    async loadEmployee(id) {
+      const me = this;
+      try {
+        const { data } = await getEmployee(id);
+        me.employee = data;
+      } catch (error) {
+        console.log(error);
+      }
+    },
     newExamen() {
       const me = this;
       me.$router.push({
@@ -158,10 +173,7 @@ export default {
     await me.loadEmployess();
     if (me.$route.params.type) {
       me.idEmploployee = me.$route.params.type;
-      const record = me.employess.find((x) => x.id == me.idEmploployee);
-      if (record) {
-        me.employee = record;
-      }
+      me.loadEmployee(me.idEmploployee);
     }
   },
 };
