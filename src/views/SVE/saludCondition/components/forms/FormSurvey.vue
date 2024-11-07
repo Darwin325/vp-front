@@ -353,29 +353,37 @@
         <div class="row mt-5">
           <div class="col-md-6">
             <div class="card-list-body-survey">
-              <div
-                class="content-item mb-4"
-                v-for="item in bodyParts"
-                :key="item.id"
-              >
-                <span
-                  ><strong>{{ item.code }}.</strong> {{ item.name }}</span
+              <b-overlay :show="isLoadingBodyParts" rounded="sm">
+                <template #overlay>
+                  <OverlayButton clase="overlay-md"> </OverlayButton>
+                </template>
+                <div
+                  class="content-item mb-4"
+                  v-for="item in bodyParts"
+                  :key="item.id"
                 >
-                <button @click.prevent="addBodyParts(item)" v-if="!item?.isAdd">
-                  Agregar
-                  <img
-                    src="@/assets/images/icons/icon-morbidity/icon4.png"
-                    alt=""
-                  />
-                </button>
-                <button class="active" v-else>
-                  Agregado
-                  <img
-                    src="@/assets/images/icons/icon-morbidity/icon11.png"
-                    alt=""
-                  />
-                </button>
-              </div>
+                  <span
+                    ><strong>{{ item.code }}.</strong> {{ item.name }}</span
+                  >
+                  <button
+                    @click.prevent="addBodyParts(item)"
+                    v-if="!item?.isAdd"
+                  >
+                    Agregar
+                    <img
+                      src="@/assets/images/icons/icon-morbidity/icon4.png"
+                      alt=""
+                    />
+                  </button>
+                  <button class="active" v-else>
+                    Agregado
+                    <img
+                      src="@/assets/images/icons/icon-morbidity/icon11.png"
+                      alt=""
+                    />
+                  </button>
+                </div>
+              </b-overlay>
             </div>
           </div>
           <div class="col-md-6">
@@ -403,7 +411,7 @@
             <button
               type="button"
               class="mr-5"
-              v-if="formData.made_by"
+              :disabled="!formData.made_by ? true : false"
               @click.prevent="sendEmail()"
             >
               Correo electrónico
@@ -412,15 +420,24 @@
                 alt=""
               />
             </button>
-            <button type="button" class="mr-5" v-if="formData.made_by">
+            <button
+              type="button"
+              class="mr-5"
+              :disabled="!formData.made_by ? true : false"
+              @click.prevent="$bvModal.show('modal-confirm-upload-file')"
+            >
               Adjuntar autorización firmada
               <img
                 src="@/assets/images/icons/icon-morbidity/icon8.png"
                 alt=""
               />
             </button>
-            <button type="button" v-if="formData.made_by">
-              Imprimir autorización
+            <button
+              type="button"
+              :disabled="!formData.made_by ? true : false"
+              @click.prevent="downloadAuthorization()"
+            >
+              Descargar autorización
               <img
                 src="@/assets/images/icons/icon-morbidity/icon6.png"
                 alt=""
@@ -443,7 +460,7 @@
         <button
           class="button_primary"
           type="submit"
-          :disabled="isBusy || $v.$invalid"
+          :disabled="isBusy || $v.$invalid || !identifierEmail"
         >
           <b-spinner v-if="isBusy" />
           Registrar sintomatología
@@ -459,6 +476,7 @@
       v-if="employee"
       :employee="employee"
       :doctor_name="formData.made_by"
+      @sendEmailSuccess="sendEmailSuccess"
     />
     <ModalAwaitConfirmEmail v-if="employee" :employee="employee" />
     <ModalSuccessConfirmEmail />
@@ -473,6 +491,7 @@ import {
   saveMorbidity,
   getAllBodyParts,
   getCities,
+  verifyAuthorization,
   /* saveFiles, */
 } from "@/services/health-tracker/saludCondition/service";
 import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
@@ -580,6 +599,8 @@ export default {
       itemBodyPart: null,
       seniority_company_format: "",
       seniority_position_format: "",
+      identifierEmail: null,
+      identifierFile: null,
     };
   },
   validations: {
@@ -602,6 +623,10 @@ export default {
         minLength: minLength(1),
       },
       size: {
+        required,
+        minLength: minLength(1),
+      },
+      body_parts: {
         required,
         minLength: minLength(1),
       },
@@ -694,6 +719,7 @@ export default {
     },
     async loadBodyParts() {
       const me = this;
+      me.isLoadingBodyParts = true;
       try {
         const { data } = await getAllBodyParts();
         data.forEach((x) => {
@@ -704,43 +730,54 @@ export default {
         });
       } catch (error) {
         console.log(error);
+      } finally {
+        me.isLoadingBodyParts = false;
       }
     },
     async saveData() {
       const me = this;
-      console.log(me.formData);
-      const formData = {
-        seniority_company: me.formData.seniority_company,
-        seniority_position: me.formData.seniority_position,
-        turn: me.formData.turn,
-        predominance: me.formData.predominance
-          ?.map((item) => item.id)
-          .join(" | "),
-        position_type: me.formData.position_type
-          ?.map((item) => item.id)
-          .join(" | "),
-        size: me.formData.size?.map((item) => item.id).join(" | "),
-        weight: me.formData.weight,
-        corporal_index: me.formData.corporal_index,
-        interpretation: me.formData.interpretation,
-        smoke: me.formData.smoke?.value,
-        physical_activity: me.formData.physical_activity?.value,
-        pain_of_body: me.formData.pain_of_body?.value,
-        musculoskeletal_disease: me.formData.musculoskeletal_disease?.value,
-        employee_id: me.formData.employee_id,
-        // body_parts: [
-        //   // Acá puedes poner tantas partes del cuerpo como sea necesario
-        //   { body_part_id: 3, frequency_id: "14", level_id: "19" },
-        //   { body_part_id: 1, frequency_id: "16", level_id: "18" },
-        // ],
-      };
-      me.isBusy = true;
+
       try {
-        const res = await saveMorbidity(formData);
-        console.log("save", res);
+        if (me.identifierEmail) {
+          const { data } = await verifyAuthorization(me.identifierEmail);
+          if (!data?.is_authorized) {
+            me.$bvModal.show("modal-await-confirm-email");
+            return;
+          }
+        }
+        me.isBusy = true;
+        console.log(me.formData);
+        const formData = {
+          seniority_company: me.formData.seniority_company,
+          seniority_position: me.formData.seniority_position,
+          turn: me.formData.turn,
+          predominance: me.formData.predominance
+            ?.map((item) => item.id)
+            .join(" | "),
+          position_type: me.formData.position_type
+            ?.map((item) => item.id)
+            .join(" | "),
+          size: me.formData.size?.map((item) => item.id).join(" | "),
+          weight: me.formData.weight,
+          corporal_index: me.formData.corporal_index,
+          interpretation: me.formData.interpretation,
+          smoke: me.formData.smoke?.value,
+          physical_activity: me.formData.physical_activity?.value,
+          pain_of_body: me.formData.pain_of_body?.value,
+          musculoskeletal_disease: me.formData.musculoskeletal_disease?.value,
+          employee_id: me.type,
+          body_parts: me.formData.body_parts,
+          made_at: me.formData.made_at,
+          made_in: me.formData.made_in?.id,
+          made_by: me.formData.made_by,
+        };
+        const { data } = await saveMorbidity(formData);
+        console.log("save", data?.id);
         /* await saveFiles() */
+        me.$emit("onSuccess");
       } catch (error) {
         console.log(error);
+        me.$emit("onError");
       } finally {
         me.isBusy = false;
       }
@@ -783,6 +820,18 @@ export default {
     sendEmail() {
       const me = this;
       me.$bvModal.show("modal-request-confirm-email");
+    },
+    downloadAuthorization() {
+      const me = this;
+      let link = `${process.env.VUE_APP_URL_API}/v2/health-tracker/health-conditions/felt-authorization/${me.formData.made_by}`;
+      const a = document.createElement("a");
+      a.href = link;
+      a.target = "_blank";
+      a.click();
+    },
+    sendEmailSuccess(data) {
+      const me = this;
+      me.identifierEmail = data?.identifier;
     },
   },
   mounted() {

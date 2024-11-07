@@ -6,6 +6,7 @@
     :noCloseOnBackdrop="loading"
     :noCloseOnEsc="loading"
     :hideHeaderClose="loading"
+    @hidden="resetModal"
   >
     <div class="col-12 d-flex flex-column align-items-center modalsTables" style="position: relative; z-index: 1;">
       <img
@@ -40,9 +41,18 @@
           @click.prevent="sendEmail()"
         >
           Enviar confirmación
-          <b-spinner v-if="loading" />
+          <b-spinner class="ml-2" v-if="loading" />
         </button>
       </div>
+      <b-alert
+        dismissible
+        variant="danger"
+        show
+        class="mt-4"
+        v-if="isError"
+      >
+        <p>Error en el servidor. Intente nuevamente</p>
+      </b-alert>
     </div>
   </b-modal>
 </template>
@@ -79,24 +89,32 @@ export default {
         email: "",
       },
       loading: false,
+      isError: false,
     };
   },
   methods: {
     async sendEmail() {
       const me = this;
       me.loading = true;
+      me.isError = false;
       try {
-        const data = await saveAuthorization({
+        const { data } = await saveAuthorization({
           email: me.employee?.email,
           doctor_name: me.doctor_name,
         });
-        console.log(data);
-        // me.$bvModal.hide('modal-request-confirm-email')
+        me.$emit("sendEmailSuccess", data);
+        me.$bvModal.hide('modal-request-confirm-email')
+        me.$bvModal.show('modal-success-confirm-email')
       } catch (error) {
         console.log(error);
+        me.isError = true;
       } finally {
         me.loading = false;
       }
+    },
+    resetModal() {
+      const me = this;
+      me.isError = false;
     }
   },
   mounted() {
@@ -114,5 +132,7 @@ export default {
   font-weight: 600;
   color: white;
   background-color: #5d5fef;
+  display: flex;
+  align-items: center;
 }
 </style>

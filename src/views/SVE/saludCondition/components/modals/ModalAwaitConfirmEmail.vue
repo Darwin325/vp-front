@@ -3,9 +3,9 @@
     id="modal-await-confirm-email"
     hide-footer
     centered
-    :noCloseOnBackdrop="loading"
-    :noCloseOnEsc="loading"
-    :hideHeaderClose="loading"
+    :noCloseOnBackdrop="false"
+    :noCloseOnEsc="false"
+    :hideHeaderClose="false"
   >
     <div
       class="col-12 d-flex flex-column align-items-center modalsTables"
@@ -31,8 +31,7 @@
         <button
           class="button-primary"
           style="color: white !important"
-          :disabled="loading || !formData.email"
-          @click.prevent="$bvModal.hide('modal-await-confirm-email')"
+          @click.prevent="handleClick()"
         >
           Enviar nueva confirmación
         </button>
@@ -42,38 +41,16 @@
 </template>
 
 <script>
-import useInputs from "@/components/general/Inputs";
-const { Input } = useInputs();
 export default {
-  props: {
-    loading: {
-      type: Boolean,
-      default: false,
-    },
-    employee: {
-      type: Object,
-      default: null,
-    },
-  },
-  components: {
-    Input,
-  },
-  watch: {
-    employee() {
-      const me = this;
-      me.formData.email = me.employee?.email;
-    },
-  },
   data() {
-    return {
-      formData: {
-        email: "",
-      },
-    };
+    return {};
   },
-  mounted() {
-    const me = this;
-    me.formData.email = me.employee?.email;
+  methods: {
+    handleClick() {
+      const me = this;
+      me.$bvModal.hide('modal-await-confirm-email');
+      me.$bvModal.show('modal-request-confirm-email');
+    },
   },
 };
 </script>

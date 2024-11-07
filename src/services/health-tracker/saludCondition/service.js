@@ -87,9 +87,9 @@ async function saveAuthorization(data) {
   );
 }
 
-async function verifyAuthorization(data = {}, signal) {
+async function verifyAuthorization(code, data = {}, signal) {
   return await AxiosPermisos.get(
-    `${path.verifyAuthorization}`,
+    `${path.verifyAuthorization}/${code}/is-authorized`,
     true,
     "v2",
     data,

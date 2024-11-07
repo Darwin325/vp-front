@@ -10,8 +10,8 @@ const path = {
   getAllBodyParts: basePath.concat("/health-conditions/body/parts"),
   saveMorbidity: basePath.concat("/health-conditions/morbidity"),
   saveAuthorization: basePath.concat("/health-conditions/authorization"),
-  verifyAuthorization: basePath.concat("/health-conditions/morbidity/:code/is-authorized "),
+  verifyAuthorization: basePath.concat("/health-conditions/morbidity"),
   getMorbidity: basePath.concat("/health-conditions/morbidity/:id"),
-  getEmployee: "/coreEmployees"
+  getEmployee: "/coreEmployees",
 };
 export { path };

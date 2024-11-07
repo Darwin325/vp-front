@@ -15,10 +15,10 @@
       </p>
 
       <div>
-        <UploadFilePhoto
+        <UploadFilePdf
           label="Adjuntar formato con firma"
-          id="file-signature"
-          @uploadFile="(value) => uploadFileSignature(value)"
+          id="file-pdf-autorizacion"
+          @uploadFile="(value) => uploadFile(value)"
         />
       </div>
 
@@ -39,7 +39,7 @@
 </template>
 
 <script>
-import UploadFilePhoto from "../UploadFilePhoto.vue";
+import UploadFilePdf from "../UploadFilePdf.vue";
 export default {
   props: {
     loading: {
@@ -48,10 +48,10 @@ export default {
     },
   },
   components: {
-    UploadFilePhoto,
+    UploadFilePdf,
   },
   methods: {
-    uploadFileSignature(data) {
+    uploadFile(data) {
       // const me = this;
       console.log(data)
     },

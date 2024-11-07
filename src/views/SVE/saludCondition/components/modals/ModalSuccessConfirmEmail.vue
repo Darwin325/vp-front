@@ -12,9 +12,9 @@
         class="centerImg1 mb-4"
         src="@/assets/images/icons/icon-morbidity/icon9.png"
       />
-      <h3><strong>¡Confirmación realizada!</strong></h3>
+      <h3><strong>¡Correo electronico enviado!</strong></h3>
       <p>
-        Ya puedes registrar la encuesta de sintomatología
+        Por favor revisa tu bandeja de entrada.
       </p>
 
       <div
@@ -26,7 +26,7 @@
           :disabled="loading"
           @click.prevent="$bvModal.hide('modal-success-confirm-email')"
         >
-          Confirmar
+          Ok
         </button>
       </div>
     </div>
