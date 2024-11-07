@@ -69,6 +69,15 @@ async function saveFiles(id, data) {
   );
 }
 
+async function saveFileAuthorization(data) {
+  return await AxiosPermisos.postSendFile(
+    `${path.saveFileAuthorization}`,
+    true,
+    data,
+    "v2"
+  );
+}
+
 async function saveMorbidity(data) {
   return await AxiosPermisos.post(
     `${path.saveMorbidity}`,
@@ -107,6 +116,16 @@ async function getAllHealthCondition(id, data = {}, signal) {
   );
 }
 
+async function getAllMorbidity(id, data = {}, signal) {
+  return await AxiosPermisos.get(
+    `${path.getAllMorbidity}/${id}/list`,
+    true,
+    "v2",
+    data,
+    signal
+  );
+}
+
 async function detailHealthCondition(id, data = {}, signal) {
   return await AxiosPermisos.get(
     `${path.detailHealthCondition}/${id}`,
@@ -117,9 +136,9 @@ async function detailHealthCondition(id, data = {}, signal) {
   );
 }
 
-async function getMorbidity(data = {}, signal) {
+async function getMorbidity(id, data = {}, signal) {
   return await AxiosPermisos.get(
-    `${path.getMorbidity}`,
+    `${path.getMorbidity}/${id}`,
     true,
     "v2",
     data,
@@ -155,4 +174,6 @@ export {
   saveAuthorization,
   verifyAuthorization,
   getMorbidity,
+  getAllMorbidity,
+  saveFileAuthorization,
 };

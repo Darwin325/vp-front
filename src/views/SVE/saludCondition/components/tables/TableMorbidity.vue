@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-table
-      :items="[]"
+      :items="records"
       :fields="fields"
       :busy="isLoaging"
       class="col-12 mt-2 table-views"
@@ -9,9 +9,13 @@
     >
       <template #empty>
         <div class="text-center my-2">
-          <h3>No hay encuestas registradas</h3>
+          <h3>No hay encuestas registrados</h3>
         </div>
       </template>
+      <template #cell(worker)="row">
+        {{ row.item?.employee?.name }}
+      </template>
+
       <template #table-busy>
         <div class="text-center my-2 mb-3">
           <overlay-button></overlay-button>
@@ -44,17 +48,13 @@
 <script>
 import Pagination from "laravel-vue-pagination";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
-
+import {
+  getAllMorbidity,
+} from "@/services/health-tracker/saludCondition/service";
 export default {
   components: {
     Pagination,
     OverlayButton,
-  },
-  props: {
-    isLoaging: {
-      type: Boolean,
-      default: false,
-    },
   },
   data() {
     return {
@@ -64,12 +64,12 @@ export default {
           key: "worker",
         },
         {
-          label: "Diagnostico",
-          key: "diagnostic",
+          label: "Tipo de cargo",
+          key: "position_type",
         },
         {
-          label: "Nombre del médico",
-          key: "doctor_name",
+          label: "Afectación segmento corporal",
+          key: "body_parts_count",
         },
         {
           label: "Fecha de registro",
@@ -80,17 +80,43 @@ export default {
           key: "options",
         },
       ],
+      isLoaging: false,
+      records: [],
+      id: this.$route.params.type
     };
+  },
+  watch: {
+    $route() {
+      const me = this;
+      me.id = me.$route.params.type;
+      me.loadMorbidities();
+    },
   },
   methods: {
     findItem(id) {
       const me = this;
       me.$router.push({
-        name: "detailPCL",
-        params: { employee_id: me.employeeId, pcl_id: id, is_edit: false },
+        name: "DetailMorbidityPage",
+        params: { category: "salud-condition", type: me.$route.params.type, id: id },
       });
     },
+    async loadMorbidities() {
+      const me = this;
+      me.isLoaging = true;
+      try {
+        const { data } = await getAllMorbidity(me.id);
+        me.records = data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.isLoaging = false;
+      }
+    },
   },
+  mounted() {
+    const me = this;
+    me.loadMorbidities();
+  }
 };
 </script>
 

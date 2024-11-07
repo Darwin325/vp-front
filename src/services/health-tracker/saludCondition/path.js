@@ -11,7 +11,9 @@ const path = {
   saveMorbidity: basePath.concat("/health-conditions/morbidity"),
   saveAuthorization: basePath.concat("/health-conditions/authorization"),
   verifyAuthorization: basePath.concat("/health-conditions/morbidity"),
-  getMorbidity: basePath.concat("/health-conditions/morbidity/:id"),
+  getMorbidity: basePath.concat("/health-conditions/morbidity"),
+  getAllMorbidity: basePath.concat("/health-conditions/morbidity"),
+  saveFileAuthorization: basePath.concat("/health-conditions/morbidity/upload/authorization-file"),
   getEmployee: "/coreEmployees",
 };
 export { path };

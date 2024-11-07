@@ -53,6 +53,7 @@
 </template>
 
 <script>
+import { getMorbidity } from "@/services/health-tracker/saludCondition/service";
 import FormSurvey from "./components/forms/FormSurvey.vue";
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
@@ -105,17 +106,17 @@ export default {
       me.$bvModal.show("modal-fail");
     },
     async loadDetail() {
-      // const me = this;
-      // me.loading = true;
-      // try {
-      //   const { data } = await detailHealthCondition(me.id);
-      //   console.log(data);
-      //   me.formData = data;
-      // } catch (error) {
-      //   console.log(error);
-      // } finally {
-      //   me.loading = false;
-      // }
+      const me = this;
+      me.loading = true;
+      try {
+        const { data } = await getMorbidity(me.id);
+        console.log(data);
+        me.formData = data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.loading = false;
+      }
     },
   },
   mounted() {

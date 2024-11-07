@@ -8,6 +8,7 @@
             name="made_at"
             :value="formData.made_at"
             :required="true"
+            :disabled="isDisabled"
             v-model="formData.made_at"
           />
         </div>
@@ -18,6 +19,7 @@
             :options="cities"
             :value="formData.made_in"
             :required="true"
+            :disabled="isDisabled"
             v-model="formData.made_in"
           />
         </div>
@@ -27,7 +29,7 @@
             name="made_by"
             :value="formData.made_by"
             :required="true"
-            :readonly="false"
+            :disabled="isDisabled"
             @input="(event) => (formData.made_by = event.target.value)"
           />
         </div>
@@ -50,6 +52,7 @@
                   name="seniority_company"
                   :value="formData.seniority_company"
                   :required="true"
+                  :disabled="isDisabled"
                   v-model="formData.seniority_company"
                 />
               </div>
@@ -72,6 +75,7 @@
                   name="seniority_position"
                   :value="formData.seniority_position"
                   :required="true"
+                  :disabled="isDisabled"
                   v-model="formData.seniority_position"
                 />
               </div>
@@ -92,6 +96,7 @@
               name="turn"
               :value="formData.turn"
               :required="true"
+              :disabled="isDisabled"
               @input="(event) => (formData.turn = event.target.value)"
             />
           </div>
@@ -104,6 +109,7 @@
               name="predominance"
               :options="typePredominance"
               :value="formData.predominance"
+              :disabled="isDisabled"
               multiple
               v-model="formData.predominance"
             />
@@ -114,6 +120,7 @@
               name="position_type"
               :options="typePosition"
               :value="formData.position_type"
+              :disabled="isDisabled"
               multiple
               v-model="formData.position_type"
             />
@@ -124,6 +131,7 @@
               name="size"
               :options="sizes"
               :value="formData.size"
+              :disabled="isDisabled"
               multiple
               v-model="formData.size"
             />
@@ -134,7 +142,7 @@
               name="weight"
               :value="formData.weight"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="(event) => (formData.weight = event.target.value)"
             />
           </div>
@@ -144,7 +152,7 @@
               name="corporal_index"
               :value="formData.corporal_index"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="(event) => (formData.corporal_index = event.target.value)"
             />
           </div>
@@ -154,7 +162,7 @@
               name="interpretation"
               :value="formData.interpretation"
               :required="true"
-              :readonly="false"
+              :disabled="isDisabled"
               @input="(event) => (formData.interpretation = event.target.value)"
             />
           </div>
@@ -179,8 +187,8 @@
                   :options="options"
                   :id="1"
                   :isBusy="isBusy"
-                  :isDetail="false"
-                  :answer="null"
+                  :isDetail="isDisabled"
+                  :answer="formData.smoke?.value"
                   @answerQuestion="(value) => (formData.smoke = value)"
                 />
               </div>
@@ -194,8 +202,8 @@
                   :options="options"
                   :id="2"
                   :isBusy="isBusy"
-                  :isDetail="false"
-                  :answer="null"
+                  :isDetail="isDisabled"
+                  :answer="formData.physical_activity?.value"
                   @answerQuestion="
                     (value) => (formData.physical_activity = value)
                   "
@@ -224,8 +232,8 @@
                   :options="options"
                   :id="3"
                   :isBusy="isBusy"
-                  :isDetail="false"
-                  :answer="null"
+                  :isDetail="isDisabled"
+                  :answer="formData.pain_of_body?.value"
                   @answerQuestion="(value) => (formData.pain_of_body = value)"
                 />
               </div>
@@ -240,8 +248,8 @@
                   :options="options"
                   :id="4"
                   :isBusy="isBusy"
-                  :isDetail="false"
-                  :answer="null"
+                  :isDetail="isDisabled"
+                  :answer="formData.musculoskeletal_disease?.value"
                   @answerQuestion="
                     (value) => (formData.musculoskeletal_disease = value)
                   "
@@ -393,7 +401,7 @@
           </div>
         </div>
       </div>
-      <div class="row mt-5">
+      <div class="row mt-5" v-if="!isDisabled">
         <div class="col-md-12">
           <p>
             No podrá avanzar en el guardado de la encuesta sin el check del
@@ -405,7 +413,7 @@
           </p>
         </div>
       </div>
-      <div class="row mt-5">
+      <div class="row mt-5" v-if="!isDisabled">
         <div class="col-md-12">
           <div class="d-flex justify-content-start content-buttons-survey">
             <button
@@ -446,7 +454,7 @@
           </div>
         </div>
       </div>
-      <div class="row mt-5">
+      <div class="row mt-5" v-if="!isDisabled">
         <div class="col-md-12">
           <p>
             <strong
@@ -456,11 +464,13 @@
           </p>
         </div>
       </div>
-      <div class="d-flex justify-content-center mb-4">
+      <div class="d-flex justify-content-center mb-4" v-if="!isDisabled">
         <button
           class="button_primary"
           type="submit"
-          :disabled="isBusy || $v.$invalid || !identifierEmail"
+          :disabled="
+            isBusy || $v.$invalid || (!identifierEmail && !identifierFile)
+          "
         >
           <b-spinner v-if="isBusy" />
           Registrar sintomatología
@@ -480,7 +490,9 @@
     />
     <ModalAwaitConfirmEmail v-if="employee" :employee="employee" />
     <ModalSuccessConfirmEmail />
-    <ModalConfirmUploadFile />
+    <ModalConfirmUploadFile
+      @successFileAuthorization="successFileAuthorization"
+    />
     <ModalSuccessMorbidity />
   </div>
 </template>
@@ -492,7 +504,6 @@ import {
   getAllBodyParts,
   getCities,
   verifyAuthorization,
-  /* saveFiles, */
 } from "@/services/health-tracker/saludCondition/service";
 import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
 import useInputs from "@/components/general/Inputs";
@@ -524,6 +535,12 @@ export default {
     ModalConfirmUploadFile,
     ModalSuccessMorbidity,
     OverlayButton,
+  },
+  props: {
+    record: {
+      type: Object,
+      default: null,
+    },
   },
   data() {
     const me = this;
@@ -602,6 +619,47 @@ export default {
       identifierEmail: null,
       identifierFile: null,
     };
+  },
+  watch: {
+    record() {
+      const me = this;
+      if (me.record) {
+        // const predominance = me.record.predominance.split(" | ");
+        // const position_type = me.record.position_type.split(" | ");
+        // const size = me.record.size.split(" | ");
+        const option1 = { text: "Si", value: "1" };
+        const option2 = { text: "No", value: "0" };
+
+        me.formData = {
+          seniority_company: me.record?.seniority_company,
+          seniority_position: me.record?.seniority_position,
+          turn: me.record?.turn,
+          weight: me.record?.weight,
+          corporal_index: me.record?.corporal_index,
+          interpretation: me.record?.interpretation,
+          made_at: me.record?.made_at,
+          made_in: me.record?.city,
+          made_by: me.record?.made_by,
+          body_parts: me.record?.body_parts,
+          smoke: me.record?.smoke ? option1 : option2,
+          physical_activity: me.record?.physical_activity ? option1 : option2,
+          pain_of_body: me.record?.pain_of_body ? option1 : option2,
+          musculoskeletal_disease: me.record?.musculoskeletal_disease
+            ? option1
+            : option2,
+          predominance: [],
+          position_type: [],
+          size: [],
+          employee_id: null,
+        };
+      }
+    },
+  },
+  computed: {
+    isDisabled() {
+      const me = this;
+      return me.id ? true : false;
+    },
   },
   validations: {
     formData: {
@@ -736,9 +794,8 @@ export default {
     },
     async saveData() {
       const me = this;
-
       try {
-        if (me.identifierEmail) {
+        if (!me.identifierFile && me.identifierEmail) {
           const { data } = await verifyAuthorization(me.identifierEmail);
           if (!data?.is_authorized) {
             me.$bvModal.show("modal-await-confirm-email");
@@ -770,10 +827,9 @@ export default {
           made_at: me.formData.made_at,
           made_in: me.formData.made_in?.id,
           made_by: me.formData.made_by,
+          identifier: me.identifierEmail || me.identifierFile,
         };
-        const { data } = await saveMorbidity(formData);
-        console.log("save", data?.id);
-        /* await saveFiles() */
+        await saveMorbidity(formData);
         me.$emit("onSuccess");
       } catch (error) {
         console.log(error);
@@ -832,6 +888,10 @@ export default {
     sendEmailSuccess(data) {
       const me = this;
       me.identifierEmail = data?.identifier;
+    },
+    successFileAuthorization(value) {
+      const me = this;
+      me.identifierFile = value;
     },
   },
   mounted() {

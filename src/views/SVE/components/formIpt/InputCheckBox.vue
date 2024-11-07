@@ -46,6 +46,12 @@ export default {
       value: null,
     };
   },
+  watch: {
+    answer() {
+      const me = this;
+      if (me.answer) me.value = me.answer;
+    },
+  },
   computed: {
     state() {
       return Boolean(this.value);

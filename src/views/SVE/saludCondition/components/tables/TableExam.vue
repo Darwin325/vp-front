@@ -88,6 +88,13 @@ export default {
       id: this.$route.params.type
     };
   },
+  watch: {
+    $route() {
+      const me = this;
+      me.id = me.$route.params.type;
+      me.loadHealthCondition();
+    },
+  },
   methods: {
     findItem(id) {
       const me = this;
