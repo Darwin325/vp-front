@@ -374,6 +374,7 @@
                     ><strong>{{ item.code }}.</strong> {{ item.name }}</span
                   >
                   <button
+                    type="button"
                     @click.prevent="addBodyParts(item)"
                     v-if="!item?.isAdd"
                   >
@@ -383,7 +384,7 @@
                       alt=""
                     />
                   </button>
-                  <button class="active" v-else>
+                  <button type="button" class="active" v-else>
                     Agregado
                     <img
                       src="@/assets/images/icons/icon-morbidity/icon11.png"
@@ -396,7 +397,14 @@
           </div>
           <div class="col-md-6">
             <div class="d-flex align-items-center justify-content-center">
-              <img src="@/assets/images/icons/icon-morbidity/body.svg" alt="" />
+              <b-overlay :show="isLoadingBodyParts" rounded="sm">
+                <template #overlay>
+                  <OverlayButton clase="overlay-md"> </OverlayButton>
+                </template>
+                <div style="width: 320px">
+                  <BodyPart @selectPart="selectPart" />
+                </div>
+              </b-overlay>
             </div>
           </div>
         </div>
@@ -519,6 +527,7 @@ import ModalSuccessConfirmEmail from "../modals/ModalSuccessConfirmEmail.vue";
 import ModalConfirmUploadFile from "../modals/ModalConfirmUploadFile.vue";
 import ModalSuccessMorbidity from "../modals/ModalSuccessMorbidity.vue";
 import OverlayButton from "@/components/core/overlay/overlay-button.vue";
+import BodyPart from "../BodyPart.vue";
 export default {
   components: {
     UploadFilePhoto,
@@ -535,6 +544,7 @@ export default {
     ModalConfirmUploadFile,
     ModalSuccessMorbidity,
     OverlayButton,
+    BodyPart,
   },
   props: {
     record: {
@@ -640,7 +650,6 @@ export default {
           made_at: me.record?.made_at,
           made_in: me.record?.city,
           made_by: me.record?.made_by,
-          body_parts: me.record?.body_parts,
           smoke: me.record?.smoke ? option1 : option2,
           physical_activity: me.record?.physical_activity ? option1 : option2,
           pain_of_body: me.record?.pain_of_body ? option1 : option2,
@@ -650,8 +659,25 @@ export default {
           predominance: [],
           position_type: [],
           size: [],
+          body_parts: [],
           employee_id: null,
         };
+
+        // body_parts: me.record?.body_parts,
+        me.record?.body_parts.forEach((item) => {
+          me.formData.body_parts.push({
+            body_part_id: item?.evaluation?.body_part_id,
+            frequency_id: item?.evaluation?.frequency_id,
+            level_id: item?.evaluation?.level_id,
+          });
+          const level = me.levels.find((x) => x.id == item?.evaluation?.level_id);
+          me.bodyParts.forEach((x) => {
+            if (x.id == item?.evaluation?.body_part_id) {
+              x.isAdd = true;
+              me.fillBodyPart(x?.code, level);
+            }
+          });
+        })
       }
     },
   },
@@ -845,6 +871,7 @@ export default {
     },
     addBodyPartsConfirm(values) {
       const me = this;
+
       me.formData.body_parts.push({
         body_part_id: me.itemBodyPart?.id,
         frequency_id: values?.frequency?.id,
@@ -853,8 +880,15 @@ export default {
       me.bodyParts.forEach((x) => {
         if (x.id == me.itemBodyPart?.id) {
           x.isAdd = true;
+          me.fillBodyPart(x?.code, values.level);
         }
       });
+    },
+    fillBodyPart(code, level) {
+      const partElement = document.getElementById(`part_${code}`);
+      if (partElement) {
+        partElement.style.fill = level?.color;
+      }
     },
     calcularTiempo(fechaInicio) {
       const fechaActual = this.$moment(); // Fecha actual
@@ -892,6 +926,14 @@ export default {
     successFileAuthorization(value) {
       const me = this;
       me.identifierFile = value;
+    },
+    selectPart(code) {
+      const me = this;
+      const record = me.bodyParts.find((x) => x.code == code);
+      const record2 = me.formData.body_parts.find(
+        (x) => x.body_part_id == record?.id
+      )
+      if (!record2 && record) me.addBodyParts(record);
     },
   },
   mounted() {
