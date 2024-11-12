@@ -13,21 +13,29 @@ pr:
 
 variables:
   # ACR Setup
-  - name: vmImageName
-    value: 'ubuntu-latest'
-  - name: dockerRegistryServiceConnection  
-    value: "ACR-MazPeopleSquad"
-  - name: containerRegistry  
-    value: "crtechpeople.azurecr.io"
-  - name: dockerfilePath  
-    value: "**/Dockerfile"
-  # AKS Setup
-  - name: azureSubscriptionEndpoint  
-    value: Azure Resouce Manager MAZ People Squad
-  - name: azureResourceGroup  
-    value: TECH_PEOPLE-RG-MAZ-Non-Prod
-  - name: kubernetesCluster  
-    value:  aks-tech-people
+  - name: containerRegistry
+    ${{ if eq(variables['Build.SourceBranch'], 'refs/heads/master')}}:
+      value: "mazcontainertechpeopleprod.azurecr.io"
+    ${{ else }}:
+      value: "mazcontainertechpeoplenonprod.azurecr.io"
+  
+  - name: dockerRegistryServiceConnection
+    ${{ if eq(variables['Build.SourceBranch'], 'refs/heads/master')}}:
+      value: "ABI MAZ TECHPEOPLE ACR PROD"
+    ${{ else }}:
+      value: "ABI MAZ TECHPEOPLE ACR NON-PROD"
+
+  - name: azureResourceGroup
+    ${{ if eq(variables['Build.SourceBranch'], 'refs/heads/master')}}:
+      value: "MAZ_TECHMAZ_RG_TECHPEOPLE_PROD"
+    ${{ else }}:
+      value: "MAZ_TECHMAZ_RG_TECHPEOPLE_NO_PROD"
+
+  - name: kubernetesCluster
+    ${{ if eq(variables['Build.SourceBranch'], 'refs/heads/master')}}:
+      value: "maztechmazTP-prod-aks"
+    ${{ else }}:
+      value: "maztechmazTP-nonprod-aks"
   # SonarCloud
   - name: sonarCloudServiceConnection  
     value:  SonarcloudServer
@@ -35,18 +43,27 @@ variables:
     value: MAZ_co-virtual-partner-front
   - name: sonarCloudProjectName  
     value: MAZ_co-virtual-partner-front
+
+
+    
   # App Configuration
   - name: appName  
     value: "virtual-partner-front"
+
+  # ACR Setup
+  - name: vmImageName
+    value: 'ubuntu-latest'
+  - name: dockerfilePath  
+    value: "**/Dockerfile"
+  # AKS Setup
+  - name: azureSubscriptionEndpoint
+    value: "ABI MAZ TECH NON-PROD"
+  - name: agentPool
+    value: "MAZ TECH DevOps Pipelines NO-PROD"
   - name: appEnv  
     value: ""
   - name: tag  
     value:  "$(Build.BuildId)"
-  #variables for Apiiro Scan 
-  - group: "apiiro-scans"
-  - name: REPO_URL  
-    value: $(System.CollectionUri)$(System.TeamProject)/_git/$(Build.Repository.Name)
-
 resources:
   repositories:
     - repository: appsectemplates
@@ -60,6 +77,8 @@ pool:
 stages:
   - stage: BuildStage
     displayName: Build and push stage
+    pool:
+        name: '$(agentPool)'
     jobs:
       - job: BuildJob
         displayName: Build
@@ -104,11 +123,50 @@ stages:
 
           # Setup env file for configuration
           - script: |
-              mv "$(Build.Repository.Name)/env/$(appEnv).env" "$(Build.Repository.Name)/.env.production"
-              cat "$(Build.Repository.Name)/.env.production"
+              mv "./env/$(appEnv).env" "./.env.production"
+              cat "./.env.production"
             condition: and(succeeded(), in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/stage', 'refs/heads/master'))
             displayName: 'Generation of env file'
 
+          - task: Docker@2
+            displayName: Build Docker image
+            condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
+            inputs:
+              command: build
+              containerRegistry: $(dockerRegistryServiceConnection)
+              repository: apps/$(appName)-$(appEnv)
+              dockerfile: $(dockerfilePath)
+              tags: $(tag)
+              arguments: --build-arg WITH_PACKAGES=$(withPackages)
+              
+          - task: Docker@2
+            displayName: Push to ACR
+            condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
+            inputs:
+              command: push
+              containerRegistry: $(dockerRegistryServiceConnection)
+              repository: apps/$(appName)-$(appEnv)
+              tags: $(tag)
+
+
+          - ${{ if in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/stage', 'refs/heads/master') }}:
+            - task: PublishPipelineArtifact@1
+              displayName: Publish Helm Chart
+              inputs:
+                targetPath: "./ci"
+                artifactName: "ContinuousIntegration"
+
+  - stage: Scans
+    dependsOn:
+      - BuildStage
+    displayName: Scan NEW INFRA
+    jobs:
+      - job: BuildJob
+
+        displayName: 'Security scan code and dependencies'
+        steps:
+          - checkout: self
+          - checkout: appsectemplates
 
           # Install NodeJS
           - task: NodeTool@0
@@ -126,137 +184,97 @@ stages:
           # Checkout Security tools
           - checkout: appsectemplates
 
-          - ${{ if in(variables['Build.SourceBranch'], 'refs/heads/develop', 'refs/heads/stage', 'refs/heads/master') }}:
-            - template: pipeline_templates/Security_tasks/prepareSonarCloud.yml@appsectemplates
+          - ${{ if eq(variables['Build.Reason'], 'PullRequest') }}:
+            - template: pipeline_templates/Security_tasks/prepareSonarCloudPR.yml@appsectemplates
               parameters:
-                SCServiceConnection: 'SonarcloudServer'
+                SCServiceConnection: "SonarcloudServer"
                 SCProjectKey: 'MAZ_co-virtual-partner-front'
                 SCProjectName: 'MAZ_co-virtual-partner-front'
-                SCBranchName: '$(Build.SourceBranchName)'
-                SCBaseDirPath: './$(Build.Repository.Name)'
-                SCExclusion: public/js/jquery.validate.js,public/js/popper.js
-            - template: pipeline_templates/secure_code_scan.yml@appsectemplates
+                SCBaseDirPath: "./$(Build.Repository.Name)"
+                SCExclusion: "public/js/jquery.validate.js,public/js/popper.js"
+                SCOrganization: "abinbev-maz"
+                SCPRKey: "$(System.PullRequest.PullRequestId)"
+                SCPrBranch: "$(System.PullRequest.SourceBranch)"
+                SCPrBaseBranch: "$(System.PullRequest.TargetBranch)"
+                SCReportsPath: "coverage/lcov.info"
+                SCReportsPathType: "sonar.javascript.lcov.reportPaths"
+
+          - ${{ if ne(variables['Build.Reason'], 'PullRequest') }}:
+            - template: pipeline_templates/Security_tasks/prepareSonarCloud.yml@appsectemplates
               parameters:
-                # SonarCloud
-                scanSonarCloud: true
-                sonarCloudGate: false
-                SCServiceConnection: 'SonarcloudServer'
-                # GitLeaks
-                scanGitleaks: true
-                ScanFolder: './$(Build.Repository.Name)'
-                FailOnSecrets: false
-                Scanmode: 'changes'
-                #Snyk Scan ERROR in pipeline
-                scanSnyk: true
-                SkServiceConnection: "SnykServer"
-                SKFailOnIssues: false
-                SkOrganization: "9134a366-363d-4605-866c-42e698f2f7f1"
-                SkAdditionalArgs: "--all-projects --detection-depth=2 -d"
-                #Checkmarx scan disabled - decomission on December, 2023
-                scanCheckmarx: false
-                CxServiceConnection: "CheckmarxServer"
-                CxPreset: "ASA_SDLC_Ready"
-                CxEnableSyncScan: false
-                CxEnableThreshold: true
-                CxThresholdHigh: 15
-                CxThresholdMedium: 20
-                CxThresholdLow: 40
-                CxTeamName: CxServer\AB-InBev\MAZ\PeopleSquad
+                SCServiceConnection: "SonarcloudServer"
+                SCProjectKey: 'MAZ_co-virtual-partner-front'
+                SCProjectName: 'MAZ_co-virtual-partner-front'
+                SCBranchName: "$(Build.SourceBranchName)"
+                SCBaseDirPath: "./$(Build.Repository.Name)"
+                SCExclusion: "public/js/jquery.validate.js,public/js/popper.js"
+                SCOrganization: "abinbev-maz"
+                SCReportsPath: "coverage/lcov.info"
+                SCReportsPathType: "sonar.javascript.lcov.reportPaths"
 
-          - task: CmdLine@2
-            displayName: Apiiro API Build Scan 
-            continueOnError: true
-            inputs:
-              script: |
-                return_string=$(curl --location 'https://app.apiiro.com/rest-api/v1.0/buildScan/builds' \
-                --header 'Content-Type: application/json' \
-                --header 'Authorization: Bearer $(APIIRO_API_TOKEN)' \
-                --data '
-                {
-                "commitSha": "$(Build.SourceVersion)",
-                "repositoryUrl": "$(REPO_URL)",
-                "buildId": "$(Build.BuildNumber)"
-                }')
-      
-                echo "Build ID was $return_string"
-      
-                # Set the scanId as an Azure DevOps Pipeline Variable
-                echo "##vso[task.setvariable variable=return_string]$return_string"
-      
-          - task: CmdLine@2
-            displayName: Apiiro API Results Scan
-            continueOnError: false
-            inputs:
-              script: |
-                response=$(curl -s --retry 15 --retry-max-time 900 --retry-delay 45 --location 'https://app.apiiro.com/rest-api/v1/buildScan/$(return_string)/results' \
-                --header 'Authorization: Bearer $(APIIRO_API_TOKEN)' \
-                --header 'Content-Type: application/json')
-      
-                # Print the API response summary and scan results
-                echo "API Response Summary:"
-                echo "$response" | jq -r '.summary'
-                echo "---------------------"
-      
-                if [[ $(echo "$response" | grep -q '{"buildPassed":false') ]]; then
-                  echo "Pipeline failed due to Apiiro scan."
-                  exit 1
-                fi
+          - template: pipeline_templates/secure_code_scan.yml@appsectemplates
+            parameters:
+              scanSonarCloud: true
+              sonarCloudGate: false
+              SCOrganization: 'abinbev-maz'
+              SCServiceConnection: 'SonarcloudServer'
 
-          - task: Docker@2
-            condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
-            displayName: Build and push to ACR
-            inputs:
-              command: buildAndPush
-              repository: apps/$(appName)-$(appEnv)
-              dockerfile: $(Build.Repository.Name)/$(dockerfilePath)
-              containerRegistry: $(dockerRegistryServiceConnection)
-              tags: |
-                $(tag)
+              scanGitleaks: true
+              ScanFolder: './$(Build.Repository.Name)'
+              Scanmode: 'nogit'
+              FailOnSecrets: false
+              
+              scanSnyk: true 
+              SKFailOnIssues: false
+              SkServiceConnection: 'SnykServer'
+              SkOrganization: '9134a366-363d-4605-866c-42e698f2f7f1'
+              SkAdditionalArgs: '--all-projects --detection-depth=4 --remote-repo-url=$(System.TeamProject)/$(Build.Repository.Name) --debug=*snyk*'   #Beertech 
+             
 
-          - task: PublishPipelineArtifact@1
-            condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
-            displayName: Publish Helm Chart
-            inputs:
-              targetPath: "$(Build.Repository.Name)/ci/"
-              artifactName: "ContinuousIntegration"
+              scanApiiro: true
+              AprServiceConnection: 'apiiro'
 
-  - ${{ if in(variables['Build.Reason'], 'IndividualCI', 'Manual') }}:
-    - stage: Deployment
-      dependsOn: BuildStage
-      displayName: Deployment
-      jobs:
-        - deployment: deployment
-          environment: Kubernetes-Cluster
-          strategy:
-            runOnce:
-              deploy:
-                steps:
-                  - script: |
-                      if [ "$(Build.SourceBranch)" == "refs/heads/develop" ]
-                      then
-                        echo "##vso[task.setvariable variable=appEnv]dev"
-                      elif [ "$(Build.SourceBranch)" == "refs/heads/stage" ]
-                      then
-                        echo "##vso[task.setvariable variable=appEnv]stage"
-                      else
-                        echo "##vso[task.setvariable variable=appEnv]prod"
-                      fi
-                    displayName: "Setup Variables"
 
-                  - task: HelmDeploy@0
-                    displayName: Helm install Package
-                    inputs:
-                      connectionType: Azure Resource Manager
-                      azureSubscriptionEndpoint: $(azureSubscriptionEndpoint)
-                      azureResourceGroup: $(azureResourceGroup)
-                      kubernetesCluster: $(kubernetesCluster)
-                      namespace: $(appEnv)
-                      command: upgrade
-                      chartType: filepath
-                      chartPath: ../ContinuousIntegration/
-                      releaseName: $(appName)
-                      valueFile: ../ContinuousIntegration/values.yaml
-                      install: true
-                      waitForExecution: true
-                      arguments: --atomic --timeout 30m0s
-                      overrideValues: "devops.app.env=$(appEnv),devops.app.name=$(appName),devops.image.registry=$(containerRegistry),devops.image.tag=$(tag)"
+  - stage: Deployment
+    dependsOn:
+    - Scans
+    pool:
+      name: '$(agentPool)' 
+    condition: and(succeeded(), in(variables['Build.Reason'], 'IndividualCI', 'Manual'))
+    displayName: Deployment 
+    jobs:
+      - deployment: deployment
+        environment: Kubernetes-Cluster
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - script: |
+                    if [ "$(Build.SourceBranch)" == "refs/heads/develop" ]
+                    then
+                      echo "##vso[task.setvariable variable=appEnv]dev"
+                    elif [ "$(Build.SourceBranch)" == "refs/heads/stage" ]
+                    then
+                      echo "##vso[task.setvariable variable=appEnv]stage"
+                    else
+                      echo "##vso[task.setvariable variable=appEnv]prod"
+                    fi
+                  displayName: "Setup Variables"
+
+                - task: HelmDeploy@0
+                  displayName: Helm install Package
+                  inputs:
+                    connectionType: Azure Resource Manager
+                    azureSubscriptionEndpoint: $(azureSubscriptionEndpoint)
+                    azureResourceGroup: $(azureResourceGroup)
+                    kubernetesCluster: $(kubernetesCluster)
+                    namespace: $(appEnv)
+                    command: upgrade
+                    chartType: filepath
+                    chartPath: ../ContinuousIntegration/
+                    releaseName: $(appName)
+                    valueFile: ../ContinuousIntegration/values.yaml
+                    install: true
+                    waitForExecution: true
+                    arguments: --atomic --timeout 30m0s
+                    overrideValues: "devops.app.env=$(appEnv),devops.app.name=$(appName),devops.image.registry=$(containerRegistry),devops.image.tag=$(tag)"
