@@ -175,6 +175,9 @@ import sve from "../views/SVE/sve.vue";
 import Diagnostic from "../views/SVE/diagnostic.vue";
 import sveManagement from "../views/SVE/sveManagement.vue";
 import GraficStatistics from "../views/SVE/GraficStatistics.vue";
+// Salud Condition
+import ExamenPage from '../views/SVE/saludCondition/ExamenPage.vue';
+import MorbidityPage from '../views/SVE/saludCondition/MorbidityPage.vue';
 /* Legal App */
 import DashboardLegal from "../views/Legal/Dashboard";
 import ProcessLegal from "../views/Legal/Process/view";
@@ -810,6 +813,29 @@ const routes = [
     name: "Diagnostic",
     component: Diagnostic,
   },
+    /**
+   * +++++++++++++++++++++ HEALTH TRACKER -- Salud Condition ---- +++++++++++++++++++++++++++
+   */
+    {
+      path: "/examen-medico-general-de-planta/:category/:type",
+      name: "ExamenPage",
+      component: ExamenPage,
+    },
+    {
+      path: "/detalle-examen-medico-general-de-planta/:category/:type/:id",
+      name: "DetailExamenPage",
+      component: ExamenPage,
+    },
+    {
+      path: "/encuesta-morbilidad-sentida/:category/:type",
+      name: "MorbidityPage",
+      component: MorbidityPage,
+    },
+    {
+      path: "/detalle-encuesta-morbilidad-sentida/:category/:type/:id",
+      name: "DetailMorbidityPage",
+      component: MorbidityPage,
+    },
   /********************* LEGAL APP ****************************************/
   {
     path: "/legal",
