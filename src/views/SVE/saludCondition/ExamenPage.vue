@@ -71,10 +71,11 @@ export default {
     OverlayButton,
   },
   data() {
+    const me = this;
     return {
-      type: this.$route.params.type,
-      category: this.$route.params.category,
-      id: this.$route.params.id,
+      type: me.$route.params.type,
+      category: me.$route.params.category,
+      id: me.$route.params.id,
       messageModal: "Examén guardado exitosamente",
       error: {
         message: "Error al guardar Formulario",
@@ -110,7 +111,6 @@ export default {
       me.loading = true;
       try {
         const { data } = await detailHealthCondition(me.id);
-        console.log(data);
         me.formData = data;
       } catch (error) {
         console.log(error);

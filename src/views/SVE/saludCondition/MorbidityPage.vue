@@ -110,7 +110,6 @@ export default {
       me.loading = true;
       try {
         const { data } = await getMorbidity(me.id);
-        console.log(data);
         me.formData = data;
       } catch (error) {
         console.log(error);

@@ -15,6 +15,9 @@
       <template #cell(worker)="row">
         {{ row.item?.employee?.name }}
       </template>
+      <template #cell(position_type)="row">
+        {{ loadNamePositionType(row.item.position_type) }}
+      </template>
 
       <template #table-busy>
         <div class="text-center my-2 mb-3">
@@ -82,7 +85,17 @@ export default {
       ],
       isLoaging: false,
       records: [],
-      id: this.$route.params.type
+      id: this.$route.params.type,
+      typePosition: [
+        {
+          id: "terminal_video",
+          name: "Video terminales (VDT)",
+        },
+        {
+          id: "operative",
+          name: "Operativo",
+        },
+      ],
     };
   },
   watch: {
@@ -112,6 +125,11 @@ export default {
         me.isLoaging = false;
       }
     },
+    loadNamePositionType(type) {
+      const me = this;
+      const result = me.typePosition.find((x) => x.id === type);
+      return result?.name;
+    }
   },
   mounted() {
     const me = this;

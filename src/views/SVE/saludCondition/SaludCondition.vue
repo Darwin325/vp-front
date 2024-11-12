@@ -26,7 +26,7 @@
 
       <b-row class="mt-5 mb-5">
         <b-col cols="auto" class="mr-auto">
-          <strong>Examenes Médicos generales de Planta</strong>
+          <strong>Examenes Médicos Generales de Planta</strong>
         </b-col>
         <b-col cols="auto">
           <button class="button-primary" @click.prevent="newExamen()">

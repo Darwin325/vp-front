@@ -7,7 +7,7 @@
             <a
               :href="record?.header_file?.url"
               target="_blank"
-              class="download-template"
+              class="download-template-pdf"
               >Descargar imagen</a
             >
           </div>
@@ -163,7 +163,7 @@
               name="dateDiagnostic"
               :value="formData.diagnostic_id?.created_at"
               :required="false"
-              :disabled="isDisabled"
+              :disabled="true"
             />
           </div>
           <div class="col-md-3" v-if="formData.diagnostic_id?.last_claim">
@@ -172,7 +172,7 @@
               name="claim"
               :value="formData.diagnostic_id?.last_claim"
               :required="false"
-              :disabled="isDisabled"
+              :disabled="true"
             />
           </div>
           <div class="col-md-3 mb-5">
@@ -501,7 +501,7 @@
                 <a
                   :href="record?.medical_signature?.url"
                   target="_blank"
-                  class="download-template"
+                  class="download-template-pdf"
                   >Descargar firma</a
                 >
               </div>
@@ -658,7 +658,7 @@
                 <a
                   :href="record?.medical_signature?.url"
                   target="_blank"
-                  class="download-template"
+                  class="download-template-pdf"
                   >Descargar firma</a
                 >
               </div>
@@ -672,6 +672,16 @@
                   @uploadFile="(value) => uploadFileSignature2(value)"
                 />
               </div>
+            </div>
+          </div>
+          <div class="col-md-12 mt-3" v-if="record">
+            <div class="d-flex justify-content-between">
+              <button
+                @click.prevent="downloadPdf()"
+                class="download-template-pdf"
+              >
+                Descargar examen en pdf
+              </button>
             </div>
           </div>
         </div>
@@ -717,7 +727,7 @@ export default {
     record: {
       type: Object,
       default: null,
-    }
+    },
   },
   data() {
     const me = this;
@@ -818,18 +828,19 @@ export default {
       if (me.record) {
         const option1 = {
           id: "1",
-          name: "Si"
-        }
+          name: "Si",
+        };
         const option2 = {
           id: "2",
-          name: "No"
-        }
+          name: "No",
+        };
         me.formData = {
           ...me.formData,
           ...me.record,
           doctor_name2: me.record?.doctor_name,
           medical_record2: me.record?.medical_record,
-          age_appropriate: me.record?.age_appropriate == "Si" ? option1 : option2,
+          age_appropriate:
+            me.record?.age_appropriate == "Si" ? option1 : option2,
           asthma: me.record?.asthma == "Si" ? option1 : option2,
           hypertension: me.record?.hypertension == "Si" ? option1 : option2,
           allergies: {
@@ -859,31 +870,31 @@ export default {
           surgeries: {
             has: me.record?.surgeries?.has == "Si" ? option1 : option2,
             description: me.record?.surgeries?.description,
-          }
-        }
+          },
+        };
         if (me.record) {
           const option = me.diagnostics.find(
             (x) => x.id == me.record?.diagnostic_id
-          )
+          );
           if (option) {
             me.formData.diagnostic_id = option;
           }
 
           const option2 = me.typeDiagnostics.find(
             (x) => x.id == me.record?.diagnostic_type
-          )
+          );
           if (option2) {
             me.formData.diagnostic_type = option2;
           }
         }
       }
-    }
+    },
   },
   computed: {
     isDisabled() {
       const me = this;
       return me.id ? true : false;
-    }
+    },
   },
   validations: {
     formData: {
@@ -987,7 +998,7 @@ export default {
             id: x.id,
             name: x.code_name,
             created_at: x.created_at,
-            last_claim: x.last_claim
+            last_claim: x.last_claim,
           });
         });
       } catch (error) {
@@ -1108,6 +1119,14 @@ export default {
         me.isBusy = false;
       }
     },
+    downloadPdf() {
+      const me = this;
+      let link = `${process.env.VUE_APP_URL_API}/v2/health-tracker/health-conditions/${me.type}/pdf-report`;
+      const a = document.createElement("a");
+      a.href = link;
+      a.target = "_blank";
+      a.click();
+    },
   },
   mounted() {
     const me = this;
@@ -1133,5 +1152,12 @@ export default {
   line-height: 40px;
   background-color: #eceff1 !important;
   padding-left: 10px;
+}
+.download-template-pdf {
+  border: none !important;
+  background-color: transparent !important;
+  color: #0056b3 !important;
+  text-decoration: underline;
+  padding: 0 !important;
 }
 </style>

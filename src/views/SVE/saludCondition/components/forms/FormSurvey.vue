@@ -110,7 +110,6 @@
               :options="typePredominance"
               :value="formData.predominance"
               :disabled="isDisabled"
-              multiple
               v-model="formData.predominance"
             />
           </div>
@@ -121,7 +120,6 @@
               :options="typePosition"
               :value="formData.position_type"
               :disabled="isDisabled"
-              multiple
               v-model="formData.position_type"
             />
           </div>
@@ -132,7 +130,6 @@
               :options="sizes"
               :value="formData.size"
               :disabled="isDisabled"
-              multiple
               v-model="formData.size"
             />
           </div>
@@ -376,7 +373,7 @@
                   <button
                     type="button"
                     @click.prevent="addBodyParts(item)"
-                    v-if="!item?.isAdd"
+                    v-if="!item?.isAdd && !record"
                   >
                     Agregar
                     <img
@@ -384,7 +381,7 @@
                       alt=""
                     />
                   </button>
-                  <button type="button" class="active" v-else>
+                  <button type="button" class="active" v-else-if="item?.isAdd">
                     Agregado
                     <img
                       src="@/assets/images/icons/icon-morbidity/icon11.png"
@@ -402,7 +399,7 @@
                   <OverlayButton clase="overlay-md"> </OverlayButton>
                 </template>
                 <div style="width: 320px">
-                  <BodyPart @selectPart="selectPart" />
+                  <BodyPart @selectPart="(value) => selectPart(value)" />
                 </div>
               </b-overlay>
             </div>
@@ -472,6 +469,42 @@
           </p>
         </div>
       </div>
+      <div class="row mt-5 mb-5" v-if="isDisabled">
+        <div class="col-md-12">
+          <p>
+            <strong
+              >Autorización por {{ record?.authorization?.authorized_with === "file" ? "Documento firmando" : "Correo electrónico" }}</strong
+            >
+          </p>
+        </div>
+        <div class="col-md-4">
+          <Input
+            label="Fecha de autorización"
+            name="authorized_at"
+            :value="record?.authorization?.authorized_at"
+            :disabled="true"
+          />
+        </div>
+        <div class="col-md-4" v-if="record?.authorization?.authorized_with !== 'file'">
+          <Input
+            label="Correo electrónico"
+            name="email"
+            :value="record?.authorization?.email"
+            :disabled="true"
+          />
+        </div>
+        <div class="col-md-12 mt-3">
+            <div class="d-flex justify-content-between">
+              <a
+                :href="record?.authorization?.file"
+                class="download-template-pdf"
+                target="_blank"
+              >
+                Descargar autorización firmada
+              </a>
+            </div>
+          </div>
+      </div>
       <div class="d-flex justify-content-center mb-4" v-if="!isDisabled">
         <button
           class="button_primary"
@@ -488,7 +521,7 @@
     <ModalAddBodyPart
       :levels="levels"
       :frecuencies="frecuencies"
-      @addBodyPartsConfirm="addBodyPartsConfirm"
+      @addBodyPartsConfirm="addBodyPartsConfirm()"
     />
     <ModalRequestConfirmEmail
       v-if="employee"
@@ -559,9 +592,9 @@ export default {
         seniority_company: "",
         seniority_position: "",
         turn: "",
-        predominance: [],
-        position_type: [],
-        size: [],
+        predominance: null,
+        position_type: null,
+        size: null,
         weight: "",
         corporal_index: "",
         interpretation: "",
@@ -634,9 +667,13 @@ export default {
     record() {
       const me = this;
       if (me.record) {
-        // const predominance = me.record.predominance.split(" | ");
-        // const position_type = me.record.position_type.split(" | ");
-        // const size = me.record.size.split(" | ");
+        const predominance = me.typePredominance.find(
+          (x) => x.id == me.record.predominance
+        );
+        const positionType = me.typePosition.find(
+          (x) => x.id == me.record.position_type
+        );
+        const size = me.sizes.find((x) => x.id == me.record.size);
         const option1 = { text: "Si", value: "1" };
         const option2 = { text: "No", value: "0" };
 
@@ -656,9 +693,9 @@ export default {
           musculoskeletal_disease: me.record?.musculoskeletal_disease
             ? option1
             : option2,
-          predominance: [],
-          position_type: [],
-          size: [],
+          predominance: predominance || null,
+          position_type: positionType || null,
+          size: size || null,
           body_parts: [],
           employee_id: null,
         };
@@ -829,18 +866,13 @@ export default {
           }
         }
         me.isBusy = true;
-        console.log(me.formData);
         const formData = {
           seniority_company: me.formData.seniority_company,
           seniority_position: me.formData.seniority_position,
           turn: me.formData.turn,
-          predominance: me.formData.predominance
-            ?.map((item) => item.id)
-            .join(" | "),
-          position_type: me.formData.position_type
-            ?.map((item) => item.id)
-            .join(" | "),
-          size: me.formData.size?.map((item) => item.id).join(" | "),
+          predominance: me.formData.predominance?.id,
+          position_type: me.formData.position_type?.id,
+          size: me.formData.size?.id,
           weight: me.formData.weight,
           corporal_index: me.formData.corporal_index,
           interpretation: me.formData.interpretation,
@@ -853,7 +885,7 @@ export default {
           made_at: me.formData.made_at,
           made_in: me.formData.made_in?.id,
           made_by: me.formData.made_by,
-          identifier: me.identifierEmail || me.identifierFile,
+          identifier: me.identifierFile || me.identifierEmail,
         };
         await saveMorbidity(formData);
         me.$emit("onSuccess");
@@ -929,11 +961,13 @@ export default {
     },
     selectPart(code) {
       const me = this;
-      const record = me.bodyParts.find((x) => x.code == code);
-      const record2 = me.formData.body_parts.find(
-        (x) => x.body_part_id == record?.id
-      )
-      if (!record2 && record) me.addBodyParts(record);
+      if (!me.record) {
+        const record = me.bodyParts.find((x) => x.code == code);
+        const record2 = me.formData.body_parts.find(
+          (x) => x.body_part_id == record?.id
+        )
+        if (!record2 && record) me.addBodyParts(record);
+      }
     },
   },
   mounted() {
