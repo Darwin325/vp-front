@@ -521,7 +521,7 @@
     <ModalAddBodyPart
       :levels="levels"
       :frecuencies="frecuencies"
-      @addBodyPartsConfirm="addBodyPartsConfirm()"
+      @addBodyPartsConfirm="(values) => addBodyPartsConfirm(values)"
     />
     <ModalRequestConfirmEmail
       v-if="employee"
@@ -549,7 +549,7 @@ import {
 import { getInfoSelect } from "@/services/health-tracker/diagnostic/service";
 import useInputs from "@/components/general/Inputs";
 const { Input, Textarea, Select, Date } = useInputs();
-const { required, minLength } = require("vuelidate/lib/validators");
+const { required } = require("vuelidate/lib/validators");
 import UploadFilePhoto from "../UploadFilePhoto.vue";
 import InformationEmployee from "../../../matrizIper/components/InformationEmployee.vue";
 import InputCheckBox from "../../../components/formIpt/InputCheckBox.vue";
@@ -737,19 +737,12 @@ export default {
       },
       predominance: {
         required,
-        minLength: minLength(1),
       },
       position_type: {
         required,
-        minLength: minLength(1),
       },
       size: {
         required,
-        minLength: minLength(1),
-      },
-      body_parts: {
-        required,
-        minLength: minLength(1),
       },
       weight: {
         required,
@@ -903,7 +896,6 @@ export default {
     },
     addBodyPartsConfirm(values) {
       const me = this;
-
       me.formData.body_parts.push({
         body_part_id: me.itemBodyPart?.id,
         frequency_id: values?.frequency?.id,
