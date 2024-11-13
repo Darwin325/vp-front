@@ -1121,7 +1121,7 @@ export default {
     },
     downloadPdf() {
       const me = this;
-      let link = `${process.env.VUE_APP_URL_API}/v2/health-tracker/health-conditions/${me.type}/pdf-report`;
+      let link = `${process.env.VUE_APP_URL_API}/v2/health-tracker/health-conditions/${me.id}/pdf-report`;
       const a = document.createElement("a");
       a.href = link;
       a.target = "_blank";
