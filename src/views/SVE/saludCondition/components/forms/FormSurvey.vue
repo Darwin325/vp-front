@@ -493,7 +493,7 @@
             :disabled="true"
           />
         </div>
-        <div class="col-md-12 mt-3">
+        <div class="col-md-12 mt-3" v-if="record?.authorization?.authorized_with == 'file'">
             <div class="d-flex justify-content-between">
               <a
                 :href="record?.authorization?.file"
