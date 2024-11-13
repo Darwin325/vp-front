@@ -99,7 +99,7 @@ export default {
       me.isError = false;
       try {
         const { data } = await saveAuthorization({
-          email: me.employee?.email,
+          email: me.formData?.email,
           doctor_name: me.doctor_name,
         });
         me.$emit("sendEmailSuccess", data);
