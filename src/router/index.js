@@ -178,6 +178,8 @@ import GraficStatistics from "../views/SVE/GraficStatistics.vue";
 // Salud Condition
 import ExamenPage from '../views/SVE/saludCondition/ExamenPage.vue';
 import MorbidityPage from '../views/SVE/saludCondition/MorbidityPage.vue';
+//Salud Event
+import CreateEventPage from '../views/SVE/saludEvent/CreateEventPage.vue';
 /* Legal App */
 import DashboardLegal from "../views/Legal/Dashboard";
 import ProcessLegal from "../views/Legal/Process/view";
@@ -835,6 +837,14 @@ const routes = [
       path: "/detalle-encuesta-morbilidad-sentida/:category/:type/:id",
       name: "DetailMorbidityPage",
       component: MorbidityPage,
+    },
+     /**
+   * +++++++++++++++++++++ HEALTH TRACKER -- Salud Condition ---- +++++++++++++++++++++++++++
+   */
+     {
+      path: "/crear-evento/:category/:type",
+      name: "CreateEventPage",
+      component: CreateEventPage,
     },
   /********************* LEGAL APP ****************************************/
   {
