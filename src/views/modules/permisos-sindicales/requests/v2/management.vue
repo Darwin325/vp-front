@@ -61,7 +61,6 @@
                       </p>
 
                       <p class="tab-title">Soporte de tiquetes</p>
-
                       <template v-if="iCanSeeFile">
                         <div class="content-file-pdf">
                           <div class="content-icon">
@@ -157,16 +156,28 @@
                       <b-form-invalid-feedback id="textarea-id-feedback">
                         {{ formErros.comment.message }}
                       </b-form-invalid-feedback>
-
+                      <div v-if="dateManagement">
+                        <p class="tab-title">
+                          Fecha de gestión de tiquetes
+                        </p>
+                        <b-form-input
+                          id="date-management"
+                          size="lg"
+                          placeholder="Fecha de gestión de tiquetes"
+                          v-model="dateManagement"
+                          :disabled="true"
+                        />
+                      </div>
                       <button
                         class="button-v2 primary-permisos-sindicales text-formatting-v2 mt-4"
                         :disabled="!iCanSendForm"
                         @click.prevent="submitForm"
                       >
-                        Enviar tiquetes
+                        {{ dateManagement ? 'Actualizar' : 'Enviar' }} tiquetes
                         <img
                           src="@/assets/modules/permisos-sindicales/icons/btns/send.svg"
                           alt="send"
+                          class="ml-2"
                         />
                       </button>
                     </b-tab>
@@ -259,6 +270,7 @@ export default {
       },
     },
     processingValueTicket: false,
+    dateManagement: null,
   }),
   computed: {
     licenseId() {
@@ -352,6 +364,7 @@ export default {
         const { result: letter } = two;
         this.airlines = airlines;
         this.letter = letter;
+        this.dateManagement = this.letter?.management?.state !== "pending" ? this.$moment(this.letter.management.management_date).format('D [de] MMMM [del] YYYY') : null;
         this.formSend.valueTicket = letter.management.price
           ? this.parseToMoney(letter.management.price)
           : null;
