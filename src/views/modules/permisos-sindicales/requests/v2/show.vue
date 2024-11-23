@@ -5,6 +5,21 @@
     :showLocation="false"
   >
     <template #container>
+      <div style="display: flex; left: 15px; margin-bottom: 10px">
+        <label class="mr-2 breadcrumb-link"
+          ><button
+            class="mt-0 p-0 pb-1 d-flex align-items-center breadcrumb-link back"
+            style="
+              border: none;
+              background-color: transparent;
+              font-size: 16px;
+            "
+            @click.prevent="backGes"
+          >
+            Volver
+          </button></label
+        >
+      </div>
       <b-card>
         <b-card-text>
           <template v-if="processing">
@@ -30,6 +45,12 @@
               </b-col>
               <b-col cols="12" class="title pt-4 pb-2">
                 Datos de las personas para solicitar tiquetes
+              </b-col>
+              <b-col cols="auto" class="mt-3 mb-3">
+                <button class="button-primary" @click.prevent="redirectToManagement()">
+                  <span
+                    >Gestionar tiquetes</span>
+                </button>
               </b-col>
               <b-col cols="12" class="pt-4">
                 <table-collaborators-component
@@ -171,11 +192,15 @@ export default {
       .finally(() => (this.processing = false));
   },
   methods: {
-    redirectToManagement({ id, license_id }) {
-      window.location.assign(
-        `/requests-gestor-impuestos/${license_id}/management/${id}`
-      );
+    redirectToManagement() {
+      this.$router.push({
+        name: "request-of-gestor-impuestos-management",
+        params: { id: this.currentId, management: null },
+      });
     },
+    backGes() {
+      this.$router.push("/requests-gestor-impuestos");
+    }
   },
 };
 </script>

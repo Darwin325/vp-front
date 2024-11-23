@@ -34,7 +34,7 @@ export default script;
       <p>{{ type }}</p>
       <p>{{ city_name }}</p>
     </template>
-    <template #cell(gestion)="{ item: { id, license_id, state_ticket } }">
+    <!-- <template #cell(gestion)="{ item: { id, license_id, state_ticket } }">
       <span
         v-if="state_ticket"
         class="cursor-pointer"
@@ -48,7 +48,7 @@ export default script;
           "
         />
       </span>
-    </template>
+    </template> -->
   </b-table>
 </template>
 

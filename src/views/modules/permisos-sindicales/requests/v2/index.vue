@@ -106,7 +106,6 @@ export default {
       if (this.validObjects(this.$route.query || {}, data))
         this.$router.replace({ query: data });
       this.getLicensesActions({ role: this.getCodeRoleCurrentUser, data });
-      console.log('getLicensesGetter', this.getLicensesGetter)
     },
     // ## CUANDO CABIAN LOS FILTROS, LOS VALORES QUE VENGAN NULOS SE SACAN DEL OBJECTO
     changeFilters(data) {
