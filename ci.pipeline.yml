@@ -222,10 +222,10 @@ stages:
               scanGitleaks: true
               ScanFolder: './$(Build.Repository.Name)'
               Scanmode: 'nogit'
-              FailOnSecrets: false
+              FailOnSecrets: true
               
               scanSnyk: true 
-              SKFailOnIssues: false
+              SKFailOnIssues: true
               SkServiceConnection: 'SnykServer'
               SkOrganization: '9134a366-363d-4605-866c-42e698f2f7f1'
               SkAdditionalArgs: '--all-projects --detection-depth=4 --remote-repo-url=$(System.TeamProject)/$(Build.Repository.Name) --debug=*snyk*'   #Beertech 
