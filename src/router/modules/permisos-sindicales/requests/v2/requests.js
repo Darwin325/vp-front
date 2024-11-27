@@ -33,7 +33,7 @@ const permisosSindicalesRequestV2Routes = [
         }
     }
     , {
-        path: base.concat('/:id/management/:management')
+        path: base.concat('/:id/management')
         , name: nameRoute.concat('-management')
         , component: () =>  import('@/views/modules/permisos-sindicales/requests/v2/management.vue')
         , meta: {

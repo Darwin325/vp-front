@@ -161,7 +161,7 @@
                       :disabled="!iCanSendForm"
                       @click.prevent="submitForm"
                     >
-                      {{ dateManagement ? "Actualizar" : "Enviar" }} tiquetes
+                      {{ dateManagement ? "Editar" : "Enviar" }} tiquetes
                       <img
                         src="@/assets/modules/permisos-sindicales/icons/btns/send.svg"
                         alt="send"
@@ -179,6 +179,14 @@
         </b-row>
       </b-card-text>
     </b-card>
+    <div class="mt-5 mb-4" v-if="idManagement">
+      <h1 class="mb-4">Historial de modificaciones</h1>
+      <b-card class="">
+      <b-card-text>
+          <TableHistory :managementId="idManagement" />
+        </b-card-text>
+      </b-card>
+    </div>
     <!-- MODAL QUE SE MUESTRA DESPUES DE GUARDAR -->
     <modal-confirmation modal-id="success" @click:accepted="reloadPage">
       <template #body>
@@ -227,6 +235,7 @@ export default {
       ),
     modalConfirmation: () =>
       import("@/components/common/modal/ModalConfirmation.vue"),
+    TableHistory: () => import("@/components/Modules/PermisosSindicales/Requests/GestorImpuestos/Table/TableHistory.vue"),
   },
   data: () => ({
     airlines: [],
@@ -260,6 +269,7 @@ export default {
     },
     processingValueTicket: false,
     dateManagement: null,
+    idManagement: null,
     tabIndex: 0,
   }),
   computed: {
@@ -360,6 +370,8 @@ export default {
                 "D [de] MMMM [del] YYYY"
               )
             : null;
+        this.idManagement = this.letter?.management?.state !== "pending"
+            ? this.letter.management?.id : null;
         this.formSend.valueTicket = letter.management.price
           ? this.parseToMoney(letter.management.price)
           : null;

@@ -195,7 +195,7 @@ export default {
     redirectToManagement() {
       this.$router.push({
         name: "request-of-gestor-impuestos-management",
-        params: { id: this.currentId, management: null },
+        params: { id: this.currentId },
       });
     },
     backGes() {

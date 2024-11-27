@@ -24,9 +24,9 @@
           <OverlayButton clase="overlay-md"> </OverlayButton>
         </template>
         <b-tabs v-model="tabIndex">
-          <b-tab v-for="item in itemsRequestCollaborators" :key="item.id">
+          <b-tab v-for="(item, index) in itemsRequestCollaborators" :key="item.id">
             <template #title> {{ item?.name }} </template>
-            <div>
+            <div v-if="tabIndex === index">
               <TabComponent :managementId="item?.id" />
             </div>
           </b-tab>
