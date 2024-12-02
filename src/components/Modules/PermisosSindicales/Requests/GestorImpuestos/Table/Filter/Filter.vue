@@ -9,6 +9,18 @@ export default script;
     <div class="title-primary">Filtros</div>
     <div class="row">
       <div class="col-md-3">
+        <div class="title-filters">ID</div>
+        <div class="baseline_box mb-2">
+          <Input
+            label=""
+            type="number"
+            name="license_id"
+            :value="valuesFilter.license_id"
+            @input="(event) => (valuesFilter.license_id = event.target.value)"
+          />
+        </div>
+      </div>
+      <div class="col-md-3">
         <div class="title-filters">Aprobaciones con tiquetes</div>
         <div class="baseline_box mb-2">
           <Select

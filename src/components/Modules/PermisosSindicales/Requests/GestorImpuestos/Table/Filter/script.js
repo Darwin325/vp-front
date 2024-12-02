@@ -1,11 +1,12 @@
 import { defineComponent } from "vue";
 import useInputs from "@/components/general/Inputs";
-const { Select, Date } = useInputs();
+const { Select, Date, Input } = useInputs();
 export default defineComponent({
   name: "TableFilter",
   components: {
     Select,
     Date,
+    Input,
   },
   data: () => ({
     valuesFilter: {
@@ -14,6 +15,7 @@ export default defineComponent({
       selectTypeManagement: null,
       start_date: "",
       end_date: "",
+      license_id: "",
     },
   }),
   computed: {
@@ -97,6 +99,7 @@ export default defineComponent({
         selectTypeManagement: null,
         start_date: "",
         end_date: "",
+        license_id: "",
       };
       me.emitEvent();
     },
@@ -109,6 +112,7 @@ export default defineComponent({
         type_of_approval: me.valuesFilter.selectTypeManagement?.id || null,
         start_date: me.valuesFilter.start_date || null,
         end_date: me.valuesFilter.end_date || null,
+        license_id: me.valuesFilter.license_id || null,
       };
       me.$emit("update:selects", values);
     },
@@ -143,6 +147,10 @@ export default defineComponent({
 
       if (params?.end_date) {
         me.valuesFilter.end_date = params.end_date;
+      }
+
+      if (params?.license_id) {
+        me.valuesFilter.license_id = params.license_id;
       }
     },
   },

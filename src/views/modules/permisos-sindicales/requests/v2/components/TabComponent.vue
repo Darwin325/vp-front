@@ -174,7 +174,7 @@
             </b-row>
           </b-col>
           <b-col cols="12" sm="5" class="mt-5 mt-sm-0">
-            <letter-component :letter="letter" :processing="processing" />
+            <letter-component :letter="letter" :processing="processing" :managementId="managementId" />
           </b-col>
         </b-row>
       </b-card-text>

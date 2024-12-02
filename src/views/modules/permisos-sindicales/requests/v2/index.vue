@@ -10,6 +10,15 @@
           <table-filter-component @update:selects="changeFilters" />
         </b-col>
         <b-col cols="12">
+          <div class="d-flex justify-content-end mb-4">
+            <button
+              class="btn-reporte"
+              @click.prevent="$refs.consolidatedReport.show()"
+            >
+              <img class="leftImg1" src="@/assets/images/icons/excel.svg" />
+              <span class="ml-2"> Reporte Consolidado PS</span>
+            </button>
+          </div>
           <b-card>
             <b-card-text>
               <table-component
@@ -28,6 +37,7 @@
           />
         </b-col>
       </b-row>
+      <modal-consolidated-report ref="consolidatedReport" />
     </template>
   </layout-component>
 </template>
@@ -51,6 +61,7 @@ export default {
         "@/components/Modules/PermisosSindicales/Requests/GestorImpuestos/Table/Filter/Filter.vue"
       ),
     vuePaginationComponent: () => import("laravel-vue-pagination"),
+    ModalConsolidatedReport: () => import("@/components/demands/Modal"),
   },
   computed: {
     ...mapGetters("permisosSindicalesV2License", ["getLicensesGetter"]),
