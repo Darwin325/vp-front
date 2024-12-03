@@ -161,7 +161,7 @@
                       :disabled="!iCanSendForm"
                       @click.prevent="submitForm"
                     >
-                      {{ dateManagement ? "Editar" : "Enviar" }} tiquetes
+                      {{ dateManagement ? "Editar" : "Enviar" }} tiquete
                       <img
                         src="@/assets/modules/permisos-sindicales/icons/btns/send.svg"
                         alt="send"
@@ -365,7 +365,7 @@ export default {
         this.airlines = airlines;
         this.letter = letter;
         this.dateManagement =
-          this.letter?.management?.state !== "pending"
+          this.letter?.management?.state !== "pending" || this.letter?.management?.state !== "rejected"
             ? this.$moment(this.letter.management.management_date).format(
                 "D [de] MMMM [del] YYYY"
               )

@@ -390,6 +390,7 @@
             <b-col cols="12">
               <div id="chart">
                 <apexchart
+                  :ref="refChart"
                   type="bar"
                   height="350"
                   :options="chartOptions"
@@ -728,17 +729,23 @@ export default {
       series: [
         {
           name: "Nacionales",
-          data: [44, 55, 57, 56, 61, 58, 63, 60, 66],
+          data: [],
         },
         {
           name: "Internacionales",
-          data: [76, 85, 101, 98, 87, 105, 91, 114, 94],
+          data: [],
         },
       ],
       chartOptions: {
         chart: {
           type: "bar",
           height: 350,
+          toolbar: {
+            show: false,
+          },
+          zoom: {
+            enabled: false,
+          },
         },
         plotOptions: {
           bar: {
@@ -757,17 +764,7 @@ export default {
           colors: ["transparent"],
         },
         xaxis: {
-          categories: [
-            "Feb",
-            "Mar",
-            "Apr",
-            "May",
-            "Jun",
-            "Jul",
-            "Aug",
-            "Sep",
-            "Oct",
-          ],
+          categories: [],
         },
         yaxis: {
           title: {
@@ -780,11 +777,19 @@ export default {
         tooltip: {
           y: {
             formatter: function (val) {
-              return "$ " + val;
+              const formatterPeso = new Intl.NumberFormat("es-CO", {
+                style: "currency",
+                currency: "COP",
+                minimumFractionDigits: 0,
+              });
+
+              const price = val ? formatterPeso.format(Number(val)) : null;
+              return price;
             },
           },
         },
       },
+      refChart: "chart",
     };
   },
   beforeMount() {
@@ -975,7 +980,12 @@ export default {
         society,
       });
 
-      this.loadStatisticsPayment({ society, start_date: dateInit, end_date: dateEnd, labor_union: laborUnion });
+      this.loadStatisticsPayment({
+        society,
+        start_date: dateInit,
+        end_date: dateEnd,
+        labor_union: laborUnion,
+      });
     },
 
     async getUnionsInformation({
@@ -1422,15 +1432,59 @@ export default {
 
       //End Get data Labor Graphic
     },
-    async loadStatisticsPayment(data) {
-      console.log('data', data)
+    async loadStatisticsPayment(params) {
+      const me = this;
+      const seriesTotals = [];
+      const categories = [];
+      const series = [
+        {
+          name: "Nacional",
+          data: [],
+        },
+        {
+          name: "Internacional",
+          data: [],
+        },
+      ];
       try {
-        const res = await getStatisticsPayments();
-        console.log('res', res)
+        const { data } = await getStatisticsPayments(params);
+        const records = Object.values(data).flat();
+        records.forEach((item) => {
+          const record = seriesTotals.find((y) => y.month === item.month);
+          if (record) {
+            record.data.push(item);
+          } else {
+            seriesTotals.push({
+              month: item.month,
+              data: [item],
+            });
+          }
+        });
+        seriesTotals.forEach((item) => {
+          categories.push(item.month);
+          item.data.forEach((y) => {
+            if (y?.type === "Nacional") {
+              series[0].data.push(y.total_amount);
+            } else {
+              series[1].data.push(y.total_amount);
+            }
+          });
+        });
+        me.updateChart(series, categories);
       } catch (error) {
-        console.log(error)
+        console.log(error);
       }
-    }
+    },
+    updateChart(series, categories) {
+      const me = this;
+      const chart = me.$refs[me.refChart];
+      chart.updateOptions({
+        xaxis: {
+          categories,
+        },
+      });
+      chart.updateSeries(series);
+    },
   },
 };
 </script>
