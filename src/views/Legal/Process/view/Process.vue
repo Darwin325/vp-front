@@ -60,14 +60,11 @@
               </Button>
             </div>
             <div class="d-flex align-content-center">
-              <Button
-                variant="secondary"
-                label="Exportar CSV/XLS"
-                icon="download"
-                showIcon
-                colorIcon="#5d5fef"
-                @click="exportReport"
-              />
+              <button class="btn-dowland-csv"  @click.prevent="exportReport" :disabled="isBusyExport">
+                <b-spinner v-if="isBusyExport" />
+                Exportar CSV/XLS
+                <svg data-v-4fa86030="" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.2652 21.8946 20.5196 21.7071 20.7071C21.5196 20.8946 21.2652 21 21 21H3C2.73478 21 2.48043 20.8946 2.29289 20.7071C2.10536 20.5196 2 20.2652 2 20V12H4V19Z" fill="#5d5fef"></path></svg>
+              </button>
               <Button
                 v-b-toggle.accordion-1
                 variant="secondary"
