@@ -7,6 +7,7 @@ const paths = {
   laborUnionWorkerInformation: root.concat("/worker-information"),
   laborUnionDownloadReport: root.concat("/download-report"),
   periodConventionals: "/permisos-sindicales/conventional-periods/records",
+  statisticsPayments: root.concat("/tickets-payments")
 };
 
 export { paths };
