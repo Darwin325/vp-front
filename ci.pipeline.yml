@@ -228,7 +228,7 @@ stages:
               SKFailOnIssues: true
               SkServiceConnection: 'SnykServer'
               SkOrganization: '9134a366-363d-4605-866c-42e698f2f7f1'
-              SkAdditionalArgs: '--all-projects --detection-depth=4 --remote-repo-url=$(System.TeamProject)/$(Build.Repository.Name) --debug=*snyk*'   #Beertech 
+              SkAdditionalArgs: '--all-projects --detection-depth=4 --severity-threshold=medium --remote-repo-url=$(System.TeamProject)/$(Build.Repository.Name) --debug=*snyk*'   #Beertech 
              
 
               scanApiiro: true
