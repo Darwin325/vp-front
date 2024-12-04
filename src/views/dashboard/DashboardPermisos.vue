@@ -9,7 +9,7 @@
           <span class="icon icon-wait-clock mr-3"></span>
           <h3 class="mb-0">Uso de permisos y tiquetes en el tiempo</h3>
         </b-col>
-        <b-col class="shadow-1 cont-chart mb-4">
+        <b-col class="mb-4">
           <Filters
             :errors="errorOfFilters"
             @change:sindicate-id="changeSyndicate"
@@ -376,7 +376,31 @@
         </b-col>
       </b-row>
       <!-- end -->
+      <b-row class="mt-4 mb-4">
+        <b-col class="mb-4" cols="12">
+          <b-row class="shadow-1 d-flex conten-grafic-ticket">
+            <b-col
+              cols="12"
+              class="cont-title d-flex align-items-center mb-4 pt-3"
+            >
+              <span class="icon icon-airplane mr-3"></span>
+              <h3 class="mb-0">Dinero gastado en tiquetes</h3>
+            </b-col>
 
+            <b-col cols="12">
+              <div id="chart">
+                <apexchart
+                  :ref="refChart"
+                  type="bar"
+                  height="350"
+                  :options="chartOptions"
+                  :series="series"
+                ></apexchart>
+              </div>
+            </b-col>
+          </b-row>
+        </b-col>
+      </b-row>
       <!-- graficas en tablas -->
       <b-row>
         <template v-if="canWithCode('solicitante-sindical')">
@@ -481,7 +505,7 @@ import TimeTicketsChart from "@/components/charts/TimeTicketsChart.js";
 import BarChart from "@/components/charts/BarChart.js";
 import AvailabilityPermissionsChart from "@/components/charts/AvailabilityPermissionsChart.js";
 import Filters from "@/components/Modules/PS/Dashboard/V2/Filters";
-
+import { getStatisticsPayments } from "@/services/modules/permisos-sindicales/v2/statistics/service";
 // import XLSX from "xlsx";
 
 export default {
@@ -702,6 +726,70 @@ export default {
       idOfSelectedSociety: null,
       conventionalAgreement: false,
       processingGraphic: false,
+      series: [
+        {
+          name: "Nacionales",
+          data: [],
+        },
+        {
+          name: "Internacionales",
+          data: [],
+        },
+      ],
+      chartOptions: {
+        chart: {
+          type: "bar",
+          height: 350,
+          toolbar: {
+            show: false,
+          },
+          zoom: {
+            enabled: false,
+          },
+        },
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            columnWidth: "55%",
+            borderRadius: 5,
+            borderRadiusApplication: "end",
+          },
+        },
+        dataLabels: {
+          enabled: false,
+        },
+        stroke: {
+          show: true,
+          width: 2,
+          colors: ["transparent"],
+        },
+        xaxis: {
+          categories: [],
+        },
+        yaxis: {
+          title: {
+            text: "",
+          },
+        },
+        fill: {
+          opacity: 1,
+        },
+        tooltip: {
+          y: {
+            formatter: function (val) {
+              const formatterPeso = new Intl.NumberFormat("es-CO", {
+                style: "currency",
+                currency: "COP",
+                minimumFractionDigits: 0,
+              });
+
+              const price = val ? formatterPeso.format(Number(val)) : null;
+              return price;
+            },
+          },
+        },
+      },
+      refChart: "chart",
     };
   },
   beforeMount() {
@@ -808,7 +896,7 @@ export default {
       if (me.idOfSelectedSociety) {
         parameters.society = me.idOfSelectedSociety;
       }
-      
+
       me.generarReport(parameters);
     },
     async downloadReportOfEmployee() {
@@ -818,7 +906,7 @@ export default {
         start_period: this.dateRanges.dateInit,
         end_period: this.dateRanges.dateEnd,
         employee: this.userSelected.sharp_id,
-      }
+      };
 
       me.generarReport(parameters);
     },
@@ -890,6 +978,13 @@ export default {
         end_period: dateEnd,
         conventionalAgreement,
         society,
+      });
+
+      this.loadStatisticsPayment({
+        society,
+        start_date: dateInit,
+        end_date: dateEnd,
+        labor_union: laborUnion,
       });
     },
 
@@ -1336,6 +1431,59 @@ export default {
         });
 
       //End Get data Labor Graphic
+    },
+    async loadStatisticsPayment(params) {
+      const me = this;
+      const seriesTotals = [];
+      const categories = [];
+      const series = [
+        {
+          name: "Nacional",
+          data: [],
+        },
+        {
+          name: "Internacional",
+          data: [],
+        },
+      ];
+      try {
+        const { data } = await getStatisticsPayments(params);
+        const records = Object.values(data).flat();
+        records.forEach((item) => {
+          const record = seriesTotals.find((y) => y.month === item.month);
+          if (record) {
+            record.data.push(item);
+          } else {
+            seriesTotals.push({
+              month: item.month,
+              data: [item],
+            });
+          }
+        });
+        seriesTotals.forEach((item) => {
+          categories.push(item.month);
+          item.data.forEach((y) => {
+            if (y?.type === "Nacional") {
+              series[0].data.push(y.total_amount);
+            } else {
+              series[1].data.push(y.total_amount);
+            }
+          });
+        });
+        me.updateChart(series, categories);
+      } catch (error) {
+        console.log(error);
+      }
+    },
+    updateChart(series, categories) {
+      const me = this;
+      const chart = me.$refs[me.refChart];
+      chart.updateOptions({
+        xaxis: {
+          categories,
+        },
+      });
+      chart.updateSeries(series);
     },
   },
 };

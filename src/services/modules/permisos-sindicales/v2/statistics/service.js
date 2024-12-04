@@ -41,6 +41,15 @@ async function getPeriodConventional(societyId, laborUnionId) {
   );
 }
 
+async function getStatisticsPayments(data = {}) {
+  return await AxiosPermisos.get(
+    `${paths.statisticsPayments}`,
+    true,
+    "v2",
+    data,
+  );
+}
+
 async function getLaborUnionSocietyConventionalPeriodService(
   unionId = 0,
   society = 0,
@@ -68,4 +77,5 @@ export {
   getLaborUnionSocieties,
   getLaborUnionSocietyConventionalPeriodService,
   getPeriodConventional,
+  getStatisticsPayments,
 };
