@@ -31,6 +31,7 @@ export default defineComponent({
     return {
       isFilter: false,
       isBusy: false,
+      isBusyExport: false,
       valuesFilter: {
         start_date: "",
         end_date: "",
@@ -270,7 +271,7 @@ export default defineComponent({
         ...(this.valuesFilter.object && {object: this.valuesFilter.object.id}),
       }
       //window.open(`${this.backendPath}/ml-labor-processes-export${map_query(data)}`, '_blank')
-
+      this.isBusyExport = true;
       processSevices.getExportProcess(data).then((response)=>{
         const url = window.URL.createObjectURL(new Blob([response]));
         const link = document.createElement('a');
@@ -278,7 +279,9 @@ export default defineComponent({
         link.setAttribute('download', `reporte_procesos.xlsx`); //or any other extension
         document.body.appendChild(link);
         link.click();
-      })
+      }).finally(() => {
+        this.isBusyExport = false;
+      });
     },
     importData(e) {
       const formData = new FormData();
