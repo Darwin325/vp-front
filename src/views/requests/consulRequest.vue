@@ -484,7 +484,9 @@
                           />
                         </b-tab>
                         <b-tab
-                          :disabled="retraction_selected_collaborator.length === 0"
+                          :disabled="
+                            retraction_selected_collaborator.length === 0
+                          "
                           title="Retractación"
                         >
                           <b-row class="pt-4">
@@ -523,6 +525,95 @@
                       </b-tabs>
                     </div>
 
+                    <hr class="hr-form-ipt" v-if="isVisible" />
+                    <!-- Retractación de rechazado a aprobado -->
+                    <div v-if="isVisible">
+                      <b-row class="">
+                        <b-col cols="8">
+                          <traceability
+                            :createdAt="getLicense.created_at"
+                            :name="getLicense.petitioner.name"
+                            title="Retractación de rechazado a aprobado"
+                            subTitle="Solicitud"
+                          />
+                        </b-col>
+                        <b-col
+                          cols="4"
+                          class="text-center align-self-end"
+                        >
+                          <b-button-group>
+                            <b-button
+                              variant="outline-info"
+                              class="retraction-btn-cancel mr-2"
+                              v-if="begin_reject"
+                              @click.prevent="cancelRetractionReject"
+                            >
+                              Cancelar retractación
+                            </b-button>
+                            <b-button
+                              v-if="!begin_reject"
+                              size="lg"
+                              class="retraction-btn"
+                              :class="begin_reject ? 'ml-2' : null"
+                              @click.prevent="begin_reject = true"
+                            >
+                              {{ textBtnRetractionReject }}
+                            </b-button>
+                          </b-button-group>
+                        </b-col>
+                      </b-row>
+                      <p class="sub-title mt-4">
+                        Información completa de los permisos rechazados
+                      </p>
+                      <toaster-informative
+                        hide-circle-to-icon
+                        message="Selecciona la(s) persona(s) a la(s) cual(es) quieres hacerle retractación del permiso."
+                        :show="true"
+                      />
+                      <ManagementReject
+                        class="component-management"
+                        :beginReject="begin_reject"
+                        @selected:collaborator="selectedCollaboratorReject"
+                        @changeVisible="isVisible = false"
+                      />
+                      <div
+                        v-if="
+                          retraction_reject_selected_collaborator.length > 0
+                        "
+                      >
+                        <b-row class="pt-4">
+                          <b-col cols="8">
+                            <traceability
+                              :createdAt="getLicense.created_at"
+                              :name="getLicense.petitioner.name"
+                              title="Retractación  del permiso sindical"
+                              subTitle="Información de solicitud"
+                            />
+                          </b-col>
+                          <b-col cols="12" class="pt-4">
+                            <TraceabilityReject
+                              :collaborators="
+                                retraction_reject_selected_collaborator
+                              "
+                              subTitle="Información respuesta del permiso"
+                              @change:daysRetraction="changeDaysRetractionReject"
+                            />
+                          </b-col>
+                          <b-col cols="12" class="pt-4 text-right">
+                            <b-button
+                              variant="outline-info"
+                              class="retraction-btn"
+                              size="lg"
+                              v-if="canSendRetractReject"
+                              @click.prevent="showModalOfRetractReject"
+                            >
+                              Confirmar Retractación
+                            </b-button>
+                          </b-col>
+                        </b-row>
+                      </div>
+                    </div>
+
                     <!-- modal de retractacion -->
                     <b-modal
                       ref="my-modal-validate"
@@ -549,6 +640,45 @@
                         <button
                           class="button-success"
                           @click.prevent="confirmRetraction"
+                        >
+                          Sí, estoy seguro
+                        </button>
+                        <a
+                          href="#"
+                          style="color: black"
+                          class="ml-3"
+                          @click="cancel"
+                        >
+                          volver
+                        </a>
+                      </template>
+                    </b-modal>
+                    <!-- modal de retractacion rechazado -->
+                    <b-modal
+                      ref="my-modal-validate-reject"
+                      centered
+                      hide-backdrop
+                      no-close-on-backdrop
+                      footer-class="d-flex justify-content-center"
+                    >
+                      <div class="d-block text-center">
+                        <img
+                          :src="
+                            require('@/assets/modules/permisos-sindicales/icons/modal/alert.svg')
+                          "
+                          alt="modal-alert"
+                        />
+                        <p>
+                          <strong>
+                            ¿Estás seguro de continuar con retractación del
+                            permiso?
+                          </strong>
+                        </p>
+                      </div>
+                      <template #modal-footer="{ cancel }">
+                        <button
+                          class="button-success"
+                          @click.prevent="confirmRetractionReject"
                         >
                           Sí, estoy seguro
                         </button>
@@ -609,9 +739,17 @@ export default {
       import(
         "@/components/Modules/PermisosSindicales/License/Management/Management.vue"
       ),
+    ManagementReject: () =>
+      import(
+        "@/components/Modules/PermisosSindicales/License/Management/ManagementReject.vue"
+      ),
     Traceability: () =>
       import(
         "@/components/Modules/PermisosSindicales/License/Traceability/Traceability.vue"
+      ),
+    TraceabilityReject: () =>
+      import(
+        "@/components/Modules/PermisosSindicales/License/TraceabilityReject/TraceabilityReject.vue"
       ),
   },
   data() {
@@ -682,14 +820,19 @@ export default {
       error_solicited: false,
       processing: true,
       begin_retraction: false,
+      begin_reject: false,
       retraction_selected_collaborator: [],
+      retraction_reject_selected_collaborator: [],
       continue_retraction: false,
       index_tabs_retraction: 1,
       canSendRetract: false,
+      canSendRetractReject: false,
       daysOfRetract: {},
       showMessageRetract: false,
       errorsRetraction: {},
       dataAvailableTickets: null,
+      isVisible: true,
+      daysOfRetractReject: null,
     };
   },
   async beforeMount() {
@@ -743,6 +886,11 @@ export default {
     },
     textBtnRetraction() {
       return this.begin_retraction
+        ? "Continuar Retractación"
+        : "Iniciar Retractación";
+    },
+    textBtnRetractionReject() {
+      return this.begin_reject
         ? "Continuar Retractación"
         : "Iniciar Retractación";
     },
@@ -942,23 +1090,48 @@ export default {
           }) => (this.errorsRetraction = message)
         );
     },
+    confirmRetractionReject() {
+      const me = this;
+      me.$refs["my-modal-validate-reject"].hide();
+      console.log('todof ok', me.daysOfRetractReject)
+    },
     showModalOfRetract() {
       this.$refs["my-modal-validate"].show();
+    },
+    showModalOfRetractReject() {
+      this.$refs["my-modal-validate-reject"].show();
     },
     changeDaysRetraction({ days, can }) {
       this.canSendRetract = can;
       this.daysOfRetract = days;
     },
+    changeDaysRetractionReject({ license }) {
+      console.log(license);
+      this.canSendRetractReject = license.length > 0 ? true : false;
+      this.daysOfRetractReject = license;
+    },
     changeCanRetract({ can }) {
       this.canSendRetract = can;
+    },
+    changeCanRetractReject({ can }) {
+      console.log(can);
     },
     cancelRetraction() {
       this.begin_retraction = false;
       this.continue_retraction = false;
       this.index_tabs_retraction = 1;
     },
+    cancelRetractionReject() {
+      this.begin_reject = false;
+      this.retraction_reject_selected_collaborator = [];
+      // this.continue_retraction = false;
+    },
     selectedCollaborator(items) {
       this.retraction_selected_collaborator = items;
+    },
+    selectedCollaboratorReject(items) {
+      console.log(items);
+      this.retraction_reject_selected_collaborator = items;
     },
     continueRetraction() {
       this.continue_retraction = true;
@@ -1305,25 +1478,25 @@ export default {
     padding: 10px;
     border-radius: 8px;
   }
-  .sub-title {
-    color: rgba(28, 58, 78, 1);
-    font-weight: 600;
-    font-size: 16px;
-  }
-  .retraction-btn {
-    color: #ffffff !important;
-    border-radius: 20px !important;
-    background: #1c6776 !important;
-  }
-
-  .retraction-btn-cancel {
-    color: #1c3a4e !important;
-    border-radius: 20px !important;
-    background: #ffffff !important;
-    border-color: #1c3a4e !important;
-  }
 }
 
+.sub-title {
+  color: rgba(28, 58, 78, 1);
+  font-weight: 600;
+  font-size: 16px;
+}
+.retraction-btn {
+  color: #ffffff !important;
+  border-radius: 20px !important;
+  background: #1c6776 !important;
+}
+
+.retraction-btn-cancel {
+  color: #1c3a4e !important;
+  border-radius: 20px !important;
+  background: #ffffff !important;
+  border-color: #1c3a4e !important;
+}
 .page-consulRequest {
   .title-1 {
     font-size: 24px;
