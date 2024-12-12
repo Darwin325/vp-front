@@ -98,7 +98,21 @@
           </b-col>
         </b-row>
       </div>
+      <!-- text area del motivo -->
+      <template v-if="showMotive">
+        <p class="sub-title pt-4">Motivo de retractación</p>
 
+        <b-row class="my-row">
+          <b-form-textarea
+            id="textarea-no-resize"
+            placeholder="Motivo de retractación"
+            rows="5"
+            no-resize
+            v-model.trim="motive"
+            :state="validationMotive"
+          ></b-form-textarea>
+        </b-row>
+      </template>
       <!-- Paginacion -->
       <template v-if="showPagination">
         <b-pagination
@@ -127,6 +141,11 @@
   </div>
 </template>
 <script>
+import ApiPermisos from '@/services/apiPermisos';
+import {
+    getLicense
+} from '@/services/modules/permisos-sindicales/v2/licenses/service'
+import { mapState } from "vuex";
 export default {
   name: "Traceability",
   props: {
@@ -160,12 +179,18 @@ export default {
       required: false,
       default: () => [],
     },
+    dataAvailableTickets: {
+      type: Object,
+      default: null,
+    }
   },
   data: () => ({
     selectedCollaborator: [],
     currentPage: 1,
+    motive: "",
   }),
   computed: {
+    ...mapState("modRequest", ["request", "loading"]),
     showTitle() {
       return !!this.title.length;
     },
@@ -233,13 +258,28 @@ export default {
     showMotive() {
       return this.totalItems === this.currentPage;
     },
+    validationMotive() {
+      return this.motive.length >= 5;
+    },
+    canRetract() {
+      return !!(
+        this.selectedCollaborator.length !== 0 && this.validationMotive
+      );
+    },
   },
   watch: {
+    canRetract(newValue, oldValue) {
+      if (newValue !== oldValue)
+        this.$emit("change:canRetract", { can: this.canRetract });
+    },
     selectedCollaborator: {
       handler() {
         this.send();
       },
       deep: true,
+    },
+    motive() {
+      if (this.validationMotive) this.send();
     },
   },
   methods: {
@@ -255,7 +295,11 @@ export default {
       this.send();
     },
     send() {
-      this.$emit("change:daysRetraction", { license: this.selectedCollaborator, });
+      const data = {
+        license: this.selectedCollaborator,
+        motive: this.capitalizeFirstLetter(this.motive),
+      };
+      this.$emit("change:daysRetraction", { days: data, can: this.canRetract });
     },
     clearSelected() {
       this.selectedCollaborator = [
@@ -264,7 +308,28 @@ export default {
         ).values(),
       ];
     },
+    async loadLimitedTickets() {
+      const me = this;
+      try {
+        const { result } = await getLicense(me.$route.params.id);
+        console.log('result', result)
+        const dataSend = {
+            ...me.dataAvailableTickets,
+            type: result?.license_employees[0]?.ticket?.type,
+            labor_union_id: result?.laborUnion_id
+        }
+
+        const { result: { available }} = await ApiPermisos.limitRequestValidation(dataSend);
+        console.log('available', available)
+      } catch (error) {
+        console.log(error);
+      }
+    },
   },
+  mounted() {
+    console.log(this.dataAvailableTickets)
+    this.loadLimitedTickets();
+  }
 };
 </script>
 <style lang="scss" src="./styles.scss" />

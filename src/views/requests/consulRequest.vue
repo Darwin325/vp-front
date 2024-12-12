@@ -595,7 +595,9 @@
                               :collaborators="
                                 retraction_reject_selected_collaborator
                               "
+                              :dataAvailableTickets="dataAvailableTickets"
                               subTitle="Información respuesta del permiso"
+                              @change:canRetract="changeCanRetractReject"
                               @change:daysRetraction="changeDaysRetractionReject"
                             />
                           </b-col>
@@ -1102,19 +1104,20 @@ export default {
       this.$refs["my-modal-validate-reject"].show();
     },
     changeDaysRetraction({ days, can }) {
+      console.log(days);
       this.canSendRetract = can;
       this.daysOfRetract = days;
     },
-    changeDaysRetractionReject({ license }) {
-      console.log(license);
-      this.canSendRetractReject = license.length > 0 ? true : false;
-      this.daysOfRetractReject = license;
+    changeDaysRetractionReject({ days, can }) {
+      console.log(days);
+      this.canSendRetractReject = can;
+      this.daysOfRetractReject = days;
     },
     changeCanRetract({ can }) {
       this.canSendRetract = can;
     },
     changeCanRetractReject({ can }) {
-      console.log(can);
+      this.canSendRetractReject = can;
     },
     cancelRetraction() {
       this.begin_retraction = false;
