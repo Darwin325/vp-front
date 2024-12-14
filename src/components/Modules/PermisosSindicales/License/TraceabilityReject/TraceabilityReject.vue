@@ -312,15 +312,15 @@ export default {
       const me = this;
       try {
         const { result } = await getLicense(me.$route.params.id);
-        console.log('result', result)
         const dataSend = {
             ...me.dataAvailableTickets,
             type: result?.license_employees[0]?.ticket?.type,
-            labor_union_id: result?.laborUnion_id
+            labor_union_id: result?.laborUnion_id,
+            requiredTickets: this.collaborators.length
         }
 
-        const { result: { available }} = await ApiPermisos.limitRequestValidation(dataSend);
-        console.log('available', available)
+        const res = await ApiPermisos.limitRequestValidation(dataSend);
+        console.log('available', res)
       } catch (error) {
         console.log(error);
       }
