@@ -1094,8 +1094,22 @@ export default {
     },
     confirmRetractionReject() {
       const me = this;
+      const employees = [];
       me.$refs["my-modal-validate-reject"].hide();
-      console.log('todof ok', me.daysOfRetractReject)
+      me.daysOfRetractReject.license.forEach((item) => {
+        const record = employees.find((x) => x.lic_employee_id == item.id);
+
+        if (record) {
+          record.day_ids.push(item.day);
+        } else {
+          employees.push({
+            lic_employee_id: item.id,
+            day_ids: [item.day],
+            has_ticket: item.has_ticket
+          });
+        }
+      });
+      console.log('employees', employees)
     },
     showModalOfRetract() {
       this.$refs["my-modal-validate"].show();
@@ -1134,7 +1148,12 @@ export default {
     },
     selectedCollaboratorReject(items) {
       console.log(items);
-      this.retraction_reject_selected_collaborator = items;
+      this.retraction_reject_selected_collaborator = items.map((item) => {
+        return {
+          ...item,
+          has_ticket: false,
+        }
+      });
     },
     continueRetraction() {
       this.continue_retraction = true;

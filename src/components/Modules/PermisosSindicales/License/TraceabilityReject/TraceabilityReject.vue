@@ -57,7 +57,7 @@
             <b-row class="pb-4">
               <p>
                 Selecciona los días de retractación para el colaborador
-                {{ item.collaborator_name }}
+                {{ item.core_employee?.name }}
               </p>
               <b-col class="box pb-4" cols="12">
                 <b-form-radio-group>
@@ -70,7 +70,7 @@
                       type="checkbox"
                       v-model="selectedCollaborator"
                       :id="day.id"
-                      :value="{ id: item.id, day: day.id }"
+                      :value="{ id: item.id, day: day.id, has_ticket: item.has_ticket }"
                     />
                     <div class="checkbox-slider">
                       <span class="on">{{ day.day | moment("DD") }}</span>
@@ -97,6 +97,21 @@
             </b-row>
           </b-col>
         </b-row>
+        <div v-if="isTicket">
+          <p v-if="totalTickets === counter && item?.id !== itemIdSelected">
+            No hay tiquetes disponibles
+          </p>
+          <label :for="`has_ticket-${item.id}`" v-else>
+            <input
+              :id="`has_ticket-${item.id}`"
+              class="mycheck"
+              type="checkbox"
+              v-model="item.has_ticket"
+              @change="changeTicket(item)"
+            />
+            Habilitar tiquetes aereos
+          </label>
+        </div>
       </div>
       <!-- text area del motivo -->
       <template v-if="showMotive">
@@ -141,10 +156,8 @@
   </div>
 </template>
 <script>
-import ApiPermisos from '@/services/apiPermisos';
-import {
-    getLicense
-} from '@/services/modules/permisos-sindicales/v2/licenses/service'
+import ApiPermisos from "@/services/apiPermisos";
+import { getLicense } from "@/services/modules/permisos-sindicales/v2/licenses/service";
 import { mapState } from "vuex";
 export default {
   name: "Traceability",
@@ -182,12 +195,16 @@ export default {
     dataAvailableTickets: {
       type: Object,
       default: null,
-    }
+    },
   },
   data: () => ({
     selectedCollaborator: [],
     currentPage: 1,
     motive: "",
+    isTicket: false,
+    totalTickets: 0,
+    counter: 0,
+    itemIdSelected: null,
   }),
   computed: {
     ...mapState("modRequest", ["request", "loading"]),
@@ -287,7 +304,7 @@ export default {
       this.getDaysReject(collaborator).forEach(({ id }) => {
         document.getElementById(id).checked = true;
         this.selectedCollaborator = [
-          { id: collaborator.id, day: id },
+          { id: collaborator.id, day: id, has_ticket: collaborator.has_ticket },
           ...this.selectedCollaborator,
         ];
       });
@@ -310,26 +327,50 @@ export default {
     },
     async loadLimitedTickets() {
       const me = this;
+      me.totalTickets = 0;
       try {
         const { result } = await getLicense(me.$route.params.id);
         const dataSend = {
-            ...me.dataAvailableTickets,
-            type: result?.license_employees[0]?.ticket?.type,
-            labor_union_id: result?.laborUnion_id,
-            requiredTickets: this.collaborators.length
-        }
+          ...me.dataAvailableTickets,
+          type: result?.license_employees[0]?.ticket?.type,
+          labor_union_id: result?.laborUnion_id,
+          requiredTickets: this.collaborators.length,
+          society_id: result?.bp?.society_id,
+        };
 
-        const res = await ApiPermisos.limitRequestValidation(dataSend);
-        console.log('available', res)
+        // tickets
+        me.isTicket = result?.tickets === 1;
+        if (me.isTicket) {
+          const res = await ApiPermisos.limitRequestValidation(dataSend);
+          me.totalTickets = res?.result?.can_only_be_managed;
+        }
       } catch (error) {
         console.log(error);
       }
     },
+    changeTicket(value) {
+      const me = this;
+      me.itemIdSelected = value?.id;
+      if (value?.has_ticket) {
+        me.counter += 1;
+      } else if (me.counter > 0 && !value?.has_ticket) {
+        me.counter -= 1;
+      }
+      if (this.selectedCollaborator.length > 0) {
+        this.selectedCollaborator.forEach((item) => {
+          if (item.id === value.id) {
+            item.has_ticket = value.has_ticket;
+          }
+        })
+      }
+    }
   },
   mounted() {
-    console.log(this.dataAvailableTickets)
-    this.loadLimitedTickets();
-  }
+    const me = this;
+    console.log(me.collaborators)
+    me.itemIdSelected = me.collaborators[0]?.id;
+    me.loadLimitedTickets();
+  },
 };
 </script>
 <style lang="scss" src="./styles.scss" />
