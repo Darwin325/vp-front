@@ -537,10 +537,7 @@
                             subTitle="Solicitud"
                           />
                         </b-col>
-                        <b-col
-                          cols="4"
-                          class="text-center align-self-end"
-                        >
+                        <b-col cols="4" class="text-center align-self-end">
                           <b-button-group>
                             <b-button
                               variant="outline-info"
@@ -573,8 +570,10 @@
                       <ManagementReject
                         class="component-management"
                         :beginReject="begin_reject"
+                        :isReload="isReload"
                         @selected:collaborator="selectedCollaboratorReject"
                         @changeVisible="isVisible = false"
+                        @changeReload="isReload = false"
                       />
                       <div
                         v-if="
@@ -598,7 +597,9 @@
                               :dataAvailableTickets="dataAvailableTickets"
                               subTitle="Información respuesta del permiso"
                               @change:canRetract="changeCanRetractReject"
-                              @change:daysRetraction="changeDaysRetractionReject"
+                              @change:daysRetraction="
+                                changeDaysRetractionReject
+                              "
                             />
                           </b-col>
                           <b-col cols="12" class="pt-4 text-right">
@@ -694,6 +695,51 @@
                         </a>
                       </template>
                     </b-modal>
+
+                    <!-- Modal error -->
+                    <b-modal id="modal-fail" hide-footer centered>
+                      <div
+                        class="col-12 d-flex flex-column align-items-center modalsTables"
+                      >
+                        <img
+                          class="centerImg1"
+                          src="@/assets/images/icons/close.svg"
+                          width="20%"
+                        />
+                        <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
+                        <p class="pt-5">{{ error.message }}</p>
+                        <button
+                          class="mt-5 mb-5 col-6 btn btn-danger p-2"
+                          style="font-size: 16px"
+                          @click="$bvModal.hide('modal-fail')"
+                        >
+                          Entendido
+                        </button>
+                      </div>
+                    </b-modal>
+                    <!-- Modal Success -->
+                    <b-modal id="modal-success" hide-footer centered>
+                      <div class="col-12 d-flex flex-column align-items-center">
+                        <img
+                          class="centerImg1"
+                          src="@/assets/images/icons/checkbox-circle-line.svg"
+                        />
+                        <h2 class="pt-5 font-weight-bold">¡Proceso exitoso!</h2>
+                        <label
+                          class="pb-2 table-value"
+                          style="
+                            color: #455a64;
+                            margin-bottom: 16px;
+                            text-align: center;
+                            margin-top: 10px;
+                          "
+                          >Retractación realizada con éxito</label
+                        >
+                        <OkayModal @click="$bvModal.hide('modal-success')">
+                          Entendido
+                        </OkayModal>
+                      </div>
+                    </b-modal>
                   </template>
                 </div>
               </div>
@@ -722,13 +768,15 @@
 // import TemplateLetter from "../approvals/TemplateLetter.vue";
 import MainBarMenu from "@/components/layouts/MainBarMenu.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
+import OkayModal from "@/components/core/button/okay-modal.vue";
 import { mapActions, mapGetters, mapState } from "vuex";
 import serverConfig from "./../../services/config";
-
+import { saveReverseRetraction } from "@/services/modules/permisos-sindicales/v2/licenses/service.js";
 export default {
   name: "ConsulRequest",
   components: {
     MainBarMenu,
+    OkayModal,
     // TemplateLetter,
     HeadingUser,
     toasterInformative: () =>
@@ -835,6 +883,7 @@ export default {
       dataAvailableTickets: null,
       isVisible: true,
       daysOfRetractReject: null,
+      isReload: false,
     };
   },
   async beforeMount() {
@@ -1092,7 +1141,7 @@ export default {
           }) => (this.errorsRetraction = message)
         );
     },
-    confirmRetractionReject() {
+    async confirmRetractionReject() {
       const me = this;
       const employees = [];
       me.$refs["my-modal-validate-reject"].hide();
@@ -1105,11 +1154,27 @@ export default {
           employees.push({
             lic_employee_id: item.id,
             day_ids: [item.day],
-            has_ticket: item.has_ticket
+            has_ticket: item.has_ticket,
           });
         }
       });
-      console.log('employees', employees)
+
+      try {
+        await saveReverseRetraction(me.id, {
+          employees,
+          motive: me.daysOfRetractReject.motive,
+        });
+
+        me.getTraceabilityAction({ id: me.id });
+        me.getLicenseAction({ id: me.id });
+        me.actGetRequest(me.id);
+        me.begin_reject = false;
+        me.retraction_reject_selected_collaborator = [];
+        me.isReload = true;
+        me.$bvModal.hide("modal-success");
+      } catch (error) {
+        me.$bvModal.show("modal-fail");
+      }
     },
     showModalOfRetract() {
       this.$refs["my-modal-validate"].show();
@@ -1118,12 +1183,10 @@ export default {
       this.$refs["my-modal-validate-reject"].show();
     },
     changeDaysRetraction({ days, can }) {
-      console.log(days);
       this.canSendRetract = can;
       this.daysOfRetract = days;
     },
     changeDaysRetractionReject({ days, can }) {
-      console.log(days);
       this.canSendRetractReject = can;
       this.daysOfRetractReject = days;
     },
@@ -1141,18 +1204,16 @@ export default {
     cancelRetractionReject() {
       this.begin_reject = false;
       this.retraction_reject_selected_collaborator = [];
-      // this.continue_retraction = false;
     },
     selectedCollaborator(items) {
       this.retraction_selected_collaborator = items;
     },
     selectedCollaboratorReject(items) {
-      console.log(items);
       this.retraction_reject_selected_collaborator = items.map((item) => {
         return {
           ...item,
           has_ticket: false,
-        }
+        };
       });
     },
     continueRetraction() {

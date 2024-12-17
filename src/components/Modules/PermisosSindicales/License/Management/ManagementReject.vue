@@ -57,7 +57,14 @@ export default {
     beginReject: {
       type: Boolean,
       default: false,
+    },
+    isReload: {
+      type: Boolean,
+      default: false,
     }
+  },
+  components: {
+    VuePagination: () => import("laravel-vue-pagination"),
   },
   data() {
     return {
@@ -65,9 +72,6 @@ export default {
       traceability: {},
       page: 1,
     };
-  },
-  components: {
-    VuePagination: () => import("laravel-vue-pagination"),
   },
   computed: {
     fields() {
@@ -141,6 +145,9 @@ export default {
       if (this.beginReject === false)
         this.$refs.tableManagement.clearSelected();
     },
+    isReload() {
+      if(this.isReload) this.loadTraceability();
+    }
   },
   methods: {
     async changePage(page = 1) {
@@ -162,6 +169,7 @@ export default {
           status: "rejected",
           page: me.page,
         });
+        me.$emit('changeReload');
         if(result?.data?.length === 0) me.$emit('changeVisible')
         me.traceability = result;
       } catch (error) {
