@@ -16,19 +16,17 @@ devops:
       prod:
         - vitualpartner.somosmaz.com
       stage:
-        - vitualpartner-stage.somosmaz.com
+        - virtualpartner-stage.mazpeople.com
       dev:
-        - vitualpartner-dev.somosmaz.com
+        - virtualpartner-dev.mazpeople.com
     certificates:
       prod:
         automatic: false
         secretName: simplifica-ssl
       stage:
-        automatic: false
-        secretName: simplifica-ssl
+        secretName: mazpeople-complete-com
       dev:
-        automatic: false
-        secretName: simplifica-ssl
+        secretName: mazpeople-complete-com
         
   service:
     targetPort: 8888
