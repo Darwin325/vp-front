@@ -39,11 +39,11 @@
         <template v-if="user.core_role_id == '7' || user.core_role_id == '4'">
           <router-link to="/requests-gestor-impuestos" class="menu-button">
             <span class="icon icon-table"></span>
-            <p class="mb-0 d-none d-lg-block">Solicitudes 10</p>
+            <p class="mb-0 d-none d-lg-block">Solicitudes tiquetes</p>
           </router-link>
         </template>
-        <template v-if="user.core_role_id == '4' || user.core_role_id == '2'">
-          <!-- Relaciones laborales & Bussiness Partner -->
+        <template v-if="user.core_role_id == '4' || user.core_role_id == '2' || user.core_role_id == '3'">
+          <!-- Relaciones laborales & Bussiness Partner & Aprobador -->
           <router-link to="/solicitudes" class="menu-button">
             <span class="icon icon-table"></span>
             <p class="mb-0 d-none d-lg-block">Solicitudes</p>

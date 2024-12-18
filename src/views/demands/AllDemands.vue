@@ -11,7 +11,7 @@
       <div class="row mt-5 mt-md-5">
         <div class="col-12 col-md-8">
           <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
-          <small v-if="canWithCode(PS_ROLES.APROBADOR, PS_ROLES.BP)" class="text-dark">
+          <small v-if=" (PS_ROLES.APROBADOR, PS_ROLES.BP)" class="text-dark">
             Filtrar información
           </small>
         </div>
