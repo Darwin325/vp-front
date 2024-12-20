@@ -49,6 +49,13 @@
             <p class="mb-0 d-none d-lg-block">Solicitudes</p>
           </router-link>
         </template>
+        <!-- Relaciones laborales & Bussiness Partner -->
+        <!-- <template v-if="user.core_role_id == '4' || user.core_role_id == '2'">
+          <router-link to="/solicitudes-bp" class="menu-button">
+            <span class="icon icon-table"></span>
+            <p class="mb-0 d-none d-lg-block">Solicitudes BP</p>
+          </router-link>
+        </template> -->
       </div>
       
       <router-link v-if="canWithCode('relaciones-laborales', 'business-partner')" to="/dashboard" class="menu-button">

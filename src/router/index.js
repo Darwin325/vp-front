@@ -26,6 +26,7 @@ import ConsulRequest from "../views/requests/consulRequest.vue";
  * Demands
  */
 import AllDemands from "../views/demands/AllDemands.vue";
+import AllDemandsBP from "../views/demands/AllDemandsBP.vue";
 
 /**
  * Dashboard
@@ -308,6 +309,21 @@ const routes = [
         "business-partner",
         "aprobador",
         "gestor-impuestos",
+      ],
+    },
+  },
+  /**
+   * DemandsBP
+   */
+  {
+    path: "/solicitudes-bp/:type?",
+    name: "AllDemandsBP",
+    component: AllDemandsBP,
+    meta: {
+      middleware: [auth],
+      roles: [
+        "relaciones-laborales",
+        "business-partner",
       ],
     },
   },
