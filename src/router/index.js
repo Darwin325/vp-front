@@ -291,7 +291,7 @@ const routes = [
     component: ConsulRequest,
     meta: {
       middleware: [auth],
-      roles: ["solicitante-sindical", "business-partner"],
+      roles: ["solicitante-sindical", "business-partner", "relaciones-laborales"],
     },
   },
   /**

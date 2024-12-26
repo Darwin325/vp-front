@@ -11,7 +11,12 @@
       <div class="row mt-5 mt-md-5">
         <div class="col-12 col-md-8">
           <h2 class="mt-0 mt-md-3 mt-lg-4">Solicitudes</h2>
-          <small v-if="(PS_ROLES.APROBADOR, PS_ROLES.BP, PS_ROLES.RELACIONES_LABORALES)" class="text-dark">
+          <small
+            v-if="
+              (PS_ROLES.APROBADOR, PS_ROLES.BP, PS_ROLES.RELACIONES_LABORALES)
+            "
+            class="text-dark"
+          >
             Filtrar información
           </small>
         </div>
@@ -138,7 +143,9 @@
         <!-- end -->
 
         <!-- filters business partners -->
-        <template v-if="canWithCode(PS_ROLES.BP, PS_ROLES.RELACIONES_LABORALES)">
+        <template
+          v-if="canWithCode(PS_ROLES.BP, PS_ROLES.RELACIONES_LABORALES)"
+        >
           <!-- filtros -->
           <b-col cols="12" lg="9">
             <b-row class="filters-bp ml-0">
@@ -1715,13 +1722,17 @@ export default {
       // 'record' will be the row data from items
       // `index` will be the visible row number (available in the v-model 'shownItems')
       if (row.status.text != "Cancelado") {
-        if (this.user.core_role_id === 2 || this.user.core_role_id === 1) {
-          // Rol Solicitante y BP
+        if (
+          this.user.core_role_id === 2 ||
+          this.user.core_role_id === 1 ||
+          this.user.core_role_id === 4
+        ) {
+          // Rol Solicitante y BP y RL
           this.$router.push({ path: "/consulrequest/" + row.id });
         }
         if (
           this.user.core_role_id === 7 ||
-          this.user.core_role_id === 4 ||
+          // this.user.core_role_id === 4 ||
           this.user.core_role_id === 10
         ) {
           // Rol RRLL Tiquetes
