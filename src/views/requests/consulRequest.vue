@@ -399,7 +399,7 @@
                     </div>
                   </form>
                   <!-- Management by Business Partner-->
-                  <template v-if="canWithCode('business-partner')">
+                  <template v-if="canWithCode('business-partner', 'relaciones-laborales')">
                     <!-- en caso de que exista errores del lado del servidor -->
                     <b-alert
                       variant="danger"
