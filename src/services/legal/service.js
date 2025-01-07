@@ -60,6 +60,18 @@ async function sendImport(data) {
 async function getPlaintiffs() {
   return await AxiosPermisos.get(path.plaintiffs, true, "v2");
 }
+
+async function getListTypeFiles(id) {
+  return await AxiosPermisos.get(`${path.listTypeFiles}/${id}/types`, true, "v2");
+}
+
+async function getListProcessFiles(id, data) {
+  return await AxiosPermisos.get(`${path.listProcessFiles}/${id}/files`, true, "v2", data);
+}
+
+async function saveProcessFiles(data) {
+  return await AxiosPermisos.postSendFile(path.saveProcessFiles, true, "v2", data);
+}
 export default {
   getProcess,
   getOptions,
@@ -76,4 +88,7 @@ export default {
   sendImport,
   getHelpProcess,
   getPlaintiffs,
+  getListTypeFiles,
+  getListProcessFiles,
+  saveProcessFiles
 };

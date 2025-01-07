@@ -904,6 +904,16 @@ const routes = [
     component: HelpLegal,
   },
   {
+    path: "/legal/documentation/:id",
+    name: "Legal_documentation",
+    component: () => import("@//views/Legal/Process/documentation/DocumentationProcess.vue"),
+  },
+  {
+    path: "/legal/list-documentations/:id/:type",
+    name: "Legal_list_documentation",
+    component: () => import("@//views/Legal/Process/documentation/ListDocumentProcess.vue"),
+  },
+  {
     path: "/terminos-y-condiciones",
     name: "terminsandcondition",
     component: () => import("@/views/terminsandcondition/TerminsAndCondition"),
