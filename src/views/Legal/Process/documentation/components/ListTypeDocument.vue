@@ -58,6 +58,7 @@ export default {
   gap: 8px;
   font-size: 18px;
   cursor: pointer;
+  width: 50%;
 }
 .item-type-document .circle-img {
   width: 30px;

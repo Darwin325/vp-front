@@ -7,7 +7,7 @@
         width="20%"
       />
       <h3 class="pt-5 font-weight-bold">¡Proceso fallido!</h3>
-      <p class="pt-5">{{ error.message }}</p>
+      <p class="pt-5">{{ messageModal }}</p>
       <button
         class="mt-5 mb-5 col-6 btn btn-danger p-2"
         style="font-size: 16px;"
@@ -22,9 +22,9 @@
 <script>
 export default {
   props: {
-    error: {
-      type: Object,
-      default: () => {},
+    messageModal: {
+      type: String,
+      default: "",
     },
   },
 };

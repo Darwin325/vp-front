@@ -15,8 +15,8 @@
           <div class="col-12">
             <UploadFile
               title="Arrastra aquí el archivo de anexos y pruebas"
-              @uploadFile="uploadFile"
               :id="'file-document-litigio-1'"
+              @uploadFile="uploadFile"
             />
           </div>
         </div>
@@ -33,7 +33,7 @@
           </div>
           <button
             class="button-secundary"
-            :disabled="isBusy"
+            :disabled="isBusy || files.length > 0"
             @click.prevent="$bvModal.hide('modal-download-file')"
           >
             <span>Cancelar</span>
@@ -44,7 +44,7 @@
 </template>
 
 <script>
-// import processSevices from "@/services/legal/service.js";
+import processSevices from "@/services/legal/service.js";
 import useInputs from "@/components/general/Inputs";
 const { Input } = useInputs();
 import UploadFile from "../UploadFile.vue";
@@ -54,25 +54,39 @@ export default {
     Input,
     UploadFile,
   },
-  props: {},
+  props: {
+    processId: {
+      type: Number,
+      default: null,
+    },
+    documentType: {
+      type: String,
+      default: null,
+    },
+  },
   data() {
     return {
-      formData: {
-        name: "",
-      },
       isBusy: false,
+      files: [],
     };
   },
   methods: {
     async saveDocument() {
       const me = this;
       me.isBusy = true;
+      const formData = new FormData();
+      formData.append('type', me.documentType);
+      formData.append('process_id', me.processId);
+      me.files.forEach((file, index) => {
+        formData.append(`files[${index}]`, file);
+      });
       try {
+        const res = await processSevices.saveProcessFiles(formData);
+        console.log(res)
         me.$bvModal.hide("modal-download-file");
-        me.$bvModal.show("modal-success");
-        me.$emit("onSaveActivity");
+        me.$emit("onSuccess", "Documentos cargados con éxito");
       } catch (error) {
-        me.$bvModal.show("modal-fail");
+        me.$emit("onError", "Error al cargar los documentos");
       } finally {
         me.isBusy = false;
       }
@@ -83,7 +97,10 @@ export default {
         name: "",
       };
     },
-    uploadFile() {},
+    uploadFile(files) {
+      const me = this;
+      me.files = files;
+    },
   },
 };
 </script>

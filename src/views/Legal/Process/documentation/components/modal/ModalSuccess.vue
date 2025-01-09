@@ -16,90 +16,6 @@
         "
         >{{ messageModal }}</label
       >
-      <div v-if="getUsersNotAdded?.notBelongUsers?.length > 0" class="w-100">
-        <b-alert show variant="warning" class="alert-warning-message mb-5">
-          <p style="font-size: 16px; color: #263238">
-            Empleados que no estan dentro de la misma ubicación ({{
-              getUsersNotAdded?.notBelongUsers?.length
-            }}):
-          </p>
-          <div class="d-flex">
-            <div class="mr-3">
-              <img
-                src="@/assets/images/icons/alert-line.svg"
-                alt=""
-                width="28px"
-                height="28px"
-              />
-            </div>
-            <ul>
-              <li
-                style="font-size: 16px; color: #263238"
-                v-for="(user, index) in getUsersNotAdded?.notBelongUsers"
-                :key="index"
-              >
-                CC. {{ user?.cc }} - {{ user?.name }}
-              </li>
-            </ul>
-          </div>
-        </b-alert>
-      </div>
-      <div v-if="getUsersNotAdded?.usersNotExist?.length > 0" class="w-100">
-        <b-alert show variant="warning" class="alert-warning-message mb-5">
-          <p style="font-size: 16px; color: #263238">
-            Empleados que no estan registrados ({{
-              getUsersNotAdded?.usersNotExist?.length
-            }}):
-          </p>
-          <div class="d-flex">
-            <div class="mr-3">
-              <img
-                src="@/assets/images/icons/alert-line.svg"
-                alt=""
-                width="28px"
-                height="28px"
-              />
-            </div>
-            <ul>
-              <li
-                style="font-size: 16px; color: #263238"
-                v-for="(user, index) in getUsersNotAdded?.usersNotExist"
-                :key="index"
-              >
-                CC. {{ user?.cc }} - {{ user?.name }}
-              </li>
-            </ul>
-          </div>
-        </b-alert>
-      </div>
-      <div v-if="getUsersNotAdded?.usersWithGesInSVE?.length > 0" class="w-100">
-        <b-alert show variant="warning" class="alert-warning-message mb-5">
-          <p style="font-size: 16px; color: #263238">
-            Empleados ya asociados a un GES ({{
-              getUsersNotAdded?.usersWithGesInSVE?.length
-            }}):
-          </p>
-          <div class="d-flex">
-            <div class="mr-3">
-              <img
-                src="@/assets/images/icons/alert-line.svg"
-                alt=""
-                width="28px"
-                height="28px"
-              />
-            </div>
-            <ul>
-              <li
-                style="font-size: 16px; color: #263238"
-                v-for="(user, index) in getUsersNotAdded?.usersWithGesInSVE"
-                :key="index"
-              >
-                CC. {{ user?.cc }} - {{ user?.name }}
-              </li>
-            </ul>
-          </div>
-        </b-alert>
-      </div>
       <OkayModal @click="$bvModal.hide('modal-success')"> Entendido </OkayModal>
     </div>
   </b-modal>
@@ -116,10 +32,6 @@ export default {
     messageModal: {
       type: String,
       default: "",
-    },
-    getUsersNotAdded: {
-      type: Object,
-      default: null,
     },
   },
 };

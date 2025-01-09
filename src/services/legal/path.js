@@ -10,5 +10,8 @@ const path = {
   listTypeFiles: `${base}/process-files/process`,
   listProcessFiles: `${base}/process-files/process`,
   saveProcessFiles: `${base}/process-files`,
+  downloadFile: `${base}/process-files/generate-download-token`,
+  deleteFile: `${base}/process-files`,
+  historyFile: `${base}/process-files`,
 };
 export { path };

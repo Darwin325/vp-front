@@ -18,7 +18,7 @@
           class="m-0 pt-2 mt-2"
         />
         <div class="my-4">
-          <CardProcess />
+          <CardProcess :loading="loading" :record="record" />
         </div>
         <div class="my-4">
           <b-overlay :show="isLoadingTypeDocument" rounded="sm">
@@ -64,6 +64,8 @@ export default {
       ],
       typeDocuments: [],
       isLoadingTypeDocument: true,
+      loading: true,
+      record: null,
     };
   },
   computed: {
@@ -84,9 +86,23 @@ export default {
         me.isLoadingTypeDocument = false;
       }
     },
+    async loadProcess() {
+      const me = this;
+      me.loading = true;
+      try {
+        const { data } = await processSevices.getProcess(me.processId);
+        console.log(data)
+        me.record = data;
+      } catch (error) {
+        console.log(error);
+      } finally {
+        me.loading = false;
+      }
+    },
   },
   mounted() {
     const me = this;
+    me.loadProcess();
     me.listTypeDocuments();
   },
 };

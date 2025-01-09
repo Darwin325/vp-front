@@ -13,56 +13,56 @@
             <b-col cols="4" class="mb-4">
               <Input
                 label="No. Radicado"
-                name="percentage"
-                :value="record?.percentage"
+                name="file_number"
+                :value="record?.file_number"
                 :disabled="true"
               />
             </b-col>
             <b-col cols="4" class="mb-4">
               <Input
                 label="Nombre del Demandante"
-                name="percentage"
-                :value="record?.percentage"
+                name="plaintiff_name"
+                :value="record?.plaintiff_name"
                 :disabled="true"
               />
             </b-col>
             <b-col cols="4" class="mb-4">
               <Input
                 label="Tipo de proceso"
-                name="percentage"
-                :value="record?.percentage"
+                name="process_type.name"
+                :value="record?.process_type?.name"
                 :disabled="true"
               />
             </b-col>
             <b-col cols="4" class="mb-4">
               <Input
                 label="Ciudad"
-                name="percentage"
-                :value="record?.percentage"
+                name="city.name"
+                :value="record?.city?.name"
                 :disabled="true"
               />
             </b-col>
             <b-col cols="4" class="mb-4">
               <Input
                 label="Última actualización"
-                name="percentage"
-                :value="record?.percentage"
+                name="updated_at"
+                :value="record?.updated_at"
                 :disabled="true"
               />
             </b-col>
             <b-col cols="4" class="mb-4">
               <Input
                 label="Riesgo"
-                name="percentage"
-                :value="record?.percentage"
+                name="risk_type"
+                :value="record?.risk_type?.name"
                 :disabled="true"
               />
             </b-col>
             <b-col cols="4" class="mb-4">
               <Input
                 label="Estado"
-                name="percentage"
-                :value="record?.percentage"
+                name="status"
+                :value="record?.status?.name"
                 :disabled="true"
               />
             </b-col>
@@ -70,8 +70,8 @@
             <b-col cols="4" class="mb-4">
               <Input
                 label="Predicción"
-                name="percentage"
-                :value="record?.percentage"
+                name="prediction"
+                :value="record?.prediction"
                 :disabled="true"
               />
             </b-col>

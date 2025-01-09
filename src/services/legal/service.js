@@ -69,8 +69,25 @@ async function getListProcessFiles(id, data) {
   return await AxiosPermisos.get(`${path.listProcessFiles}/${id}/files`, true, "v2", data);
 }
 
+async function getHistoryFile(id, type) {
+  return await AxiosPermisos.get(`${path.historyFile}/${id}/${type}/history`, true, "v2");
+}
+
+async function downloadFile(id) {
+  return await AxiosPermisos.get(`${path.downloadFile}/${id}`, true, "v2");
+}
+
 async function saveProcessFiles(data) {
-  return await AxiosPermisos.postSendFile(path.saveProcessFiles, true, "v2", data);
+  return await AxiosPermisos.postSendFile(
+    `${path.saveProcessFiles}`,
+    true,
+    data,
+    "v2"
+  );
+}
+
+async function deleteFile(id, data) {
+  return await AxiosPermisos.delete(`${path.deleteFile}/${id}`, true, "v2", data);
 }
 export default {
   getProcess,
@@ -90,5 +107,8 @@ export default {
   getPlaintiffs,
   getListTypeFiles,
   getListProcessFiles,
-  saveProcessFiles
+  saveProcessFiles,
+  downloadFile,
+  deleteFile,
+  getHistoryFile,
 };

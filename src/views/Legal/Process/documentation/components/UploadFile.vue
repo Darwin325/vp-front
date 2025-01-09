@@ -75,8 +75,6 @@ export default {
   },
   data() {
     return {
-      fileName: "",
-      file: [],
       files: [],
       host: process.env.VUE_APP_URL_API,
     };
@@ -88,16 +86,15 @@ export default {
       const file = document.querySelector(`#${me.id}`);
       file.files.forEach((item, index) => {
         me.validateFile(item, index);
-      })
-      console.log('files', me.files)
-      
+      });
     },
     handleDrop(event) {
       const me = this;
       event.preventDefault();
-      me.file = event.dataTransfer.files[0];
-      me.fileName = me.file.name;
-      me.validateFile();
+      const file = event.dataTransfer.files[0];
+      file.files.forEach((item, index) => {
+        me.validateFile(item, index);
+      });
     },
     openFileExplorer() {
       document.querySelector(`#${this.id}`).click();
