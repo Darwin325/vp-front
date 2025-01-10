@@ -26,6 +26,7 @@ import ConsulRequest from "../views/requests/consulRequest.vue";
  * Demands
  */
 import AllDemands from "../views/demands/AllDemands.vue";
+import AllDemandsBP from "../views/demands/AllDemandsBP.vue";
 
 /**
  * Dashboard
@@ -290,7 +291,7 @@ const routes = [
     component: ConsulRequest,
     meta: {
       middleware: [auth],
-      roles: ["solicitante-sindical", "business-partner"],
+      roles: ["solicitante-sindical", "business-partner", "relaciones-laborales"],
     },
   },
   /**
@@ -308,6 +309,21 @@ const routes = [
         "business-partner",
         "aprobador",
         "gestor-impuestos",
+      ],
+    },
+  },
+  /**
+   * DemandsBP
+   */
+  {
+    path: "/solicitudes-bp/:type?",
+    name: "AllDemandsBP",
+    component: AllDemandsBP,
+    meta: {
+      middleware: [auth],
+      roles: [
+        "relaciones-laborales",
+        "business-partner",
       ],
     },
   },
@@ -886,6 +902,16 @@ const routes = [
     path: "/legal/help",
     name: "Legal_help",
     component: HelpLegal,
+  },
+  {
+    path: "/legal/documentation/:id",
+    name: "Legal_documentation",
+    component: () => import("@//views/Legal/Process/documentation/DocumentationProcess.vue"),
+  },
+  {
+    path: "/legal/list-documentations/:id/:type",
+    name: "Legal_list_documentation",
+    component: () => import("@//views/Legal/Process/documentation/ListDocumentProcess.vue"),
   },
   {
     path: "/terminos-y-condiciones",

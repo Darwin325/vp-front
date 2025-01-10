@@ -117,10 +117,10 @@ export default {
     );
     return request.then(callback.success).catch(callback.errorConn);
   },
-  delete: (uri, token, version = "v1") => {
+  delete: (uri, token, version = "v1", data = null, signal = null) => {
     const request = axios.delete(
       config.permisosApi + version + uri,
-      config.axiosConf(token)
+      {...config.axiosConf(token), ...(data && {params: data}), ...(signal && {signal})}
     );
     return request.then(callback.success).catch(callback.errorConn);
   }
