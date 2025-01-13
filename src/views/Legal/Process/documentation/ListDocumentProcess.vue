@@ -55,8 +55,15 @@
               variant="h1"
               class="m-0"
             />
+            <button
+              class="button-primary"
+              style="color: white !important"
+              @click.prevent="toogleHistory()"
+            >
+              {{ isHistory ? "Ocultar" : "Ver" }} historial
+            </button>
           </div>
-          <div class="my-4">
+          <div class="my-4" v-if="isHistory">
             <TableHistory :records="histories" :isLoaging="isLoadingHistory" />
           </div>
         </div>
@@ -120,6 +127,7 @@ export default {
       ],
       loading: true,
       isLoadingHistory: true,
+      isHistory: false,
       records: [],
       histories: [],
       typeDocument: null,
@@ -171,7 +179,8 @@ export default {
       me.isLoadingHistory = true;
       try {
         const { data } = await processSevices.getHistoryFile(
-          me.processId,me.documentType,
+          me.processId,
+          me.documentType
         );
         me.histories = data?.data;
       } catch (error) {
@@ -195,14 +204,20 @@ export default {
     deleteDocument(item) {
       const me = this;
       me.record = item;
-      me.$bvModal.show('modal-confirm-delete');
+      me.$bvModal.show("modal-confirm-delete");
+    },
+    toogleHistory() {
+      const me = this;
+      me.isHistory = !me.isHistory;
+      if (me.isHistory) {
+        me.loadHistory();
+      }
     },
   },
   async mounted() {
     const me = this;
     await me.listTypeDocuments();
     me.loadProcessFiles();
-    me.loadHistory();
   },
 };
 </script>

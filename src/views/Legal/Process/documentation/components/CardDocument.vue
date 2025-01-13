@@ -11,8 +11,12 @@
           <img src="@/assets/images/icons/icon-point.svg" alt="" />
         </template>
         <b-dropdown-item @click.prevent="viewDocument()">Ver</b-dropdown-item>
-        <b-dropdown-item @click.prevent="downloadDocument()">Descargar</b-dropdown-item>
-        <b-dropdown-item @click.prevent="deleteDocument()">Eliminar</b-dropdown-item>
+        <b-dropdown-item @click.prevent="downloadDocument()"
+          >Descargar</b-dropdown-item
+        >
+        <b-dropdown-item @click.prevent="deleteDocument()"
+          >Eliminar</b-dropdown-item
+        >
       </b-dropdown>
     </div>
     <div class="d-flex justify-content-center flex-column align-items-center">
@@ -32,7 +36,7 @@ export default {
     item: {
       type: Object,
       default: null,
-    }
+    },
   },
   methods: {
     viewDocument() {
@@ -47,14 +51,14 @@ export default {
         a.href = data?.download_url;
         a.click();
       } catch (error) {
-        console.log(error)
+        console.log(error);
       }
     },
     deleteDocument() {
       const me = this;
       me.$emit("deleteDocument", me.item);
     },
-  }
+  },
 };
 </script>
 
@@ -71,5 +75,7 @@ export default {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  word-wrap: break-word; /* Permite romper palabras largas */
+  overflow-wrap: anywhere;
 }
 </style>
