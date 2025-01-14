@@ -86,7 +86,8 @@ const actions = {
     }
     , async getLicensesActions ({ commit }, { role = '', data = {} }) {
         const roles = {
-            'gestor-impuestos': getLicenses
+            'gestor-impuestos': getLicenses,
+            'relaciones-laborales': getLicenses
         }
         if (roles[role])  {
             commit('SET_PROCESSING_LICENSES')

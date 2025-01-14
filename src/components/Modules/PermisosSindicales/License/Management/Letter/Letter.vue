@@ -52,11 +52,11 @@
                 }}" me dirijo a ustede para informar la gestión de tiquetes del
                 siguiente colaborador: {{ capitalizeText(collaborator?.name) }},
                 CC {{ collaborator?.cc }}, SHARP ID {{ collaborator?.sharp_id }},
-                Salida: {{ collaborator?.origin?.city_name }}, Destino:
-                {{ collaborator?.destination?.city_name }}. Fecha inicio:
-                {{ collaborator?.start_date }}, fecha final:
-                {{ collaborator?.end_date }} por la aerolinea
-                {{ management?.airline?.name }}. Revisar adjunto con tiquetes.
+                Salida: {{ collaborator.origin.city_name }}, Destino:
+                {{ collaborator.destination.city_name }}. Fecha inicio:
+                {{ collaborator.start_date }}, fecha final:
+                {{ collaborator.end_date }} por la aerolinea
+                {{ management.airline?.name }}. Revisar adjunto con tiquetes.
               </p>
 
               <p class="mt-5">
