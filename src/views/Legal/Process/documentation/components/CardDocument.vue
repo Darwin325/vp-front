@@ -23,7 +23,16 @@
       <div>
         <img src="@/assets/images/icons/icon-list-document.svg" alt="" />
       </div>
-      <div class="mt-2 line-clamp-2">{{ item?.original_name }}</div>
+      <div class="mt-2 line-clamp-2" :id="`tooltip-document-${item?.id}`">
+        {{ item?.original_name }}
+      </div>
+      <b-tooltip
+        :target="`tooltip-document-${item?.id}`"
+        placement="top"
+        custom-class="custom-tooltip-ht"
+      >
+        {{ item?.original_name }}
+      </b-tooltip>
     </div>
   </div>
 </template>
