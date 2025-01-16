@@ -35,13 +35,24 @@
             <template #overlay>
               <OverlayButton clase="overlay-md"> </OverlayButton>
             </template>
-            <div class="d-flex flex-wrap gap-2 mt-5" v-if="records.length > 0">
-              <CardDocument
-                v-for="(item, index) in records"
-                :key="index"
-                :item="item"
-                @deleteDocument="deleteDocument"
-              />
+            <div v-if="records.length > 0">
+              <div class="d-flex flex-wrap gap-2 mt-5">
+                <CardDocument
+                  v-for="(item, index) in records"
+                  :key="index"
+                  :item="item"
+                  @deleteDocument="deleteDocument"
+                />
+              </div>
+              <!-- <div class="overflow-auto my-4">
+                <b-pagination
+                  v-model="currentPage"
+                  :total-rows="totalRows"
+                  :per-page="perPage"
+                  aria-controls="my-table"
+                  align="center"
+                ></b-pagination>
+              </div> -->
             </div>
             <div v-else class="my-4">
               <p class="text-center py-5">No se encontraron documentos</p>
@@ -133,6 +144,9 @@ export default {
       typeDocument: null,
       record: null,
       messageModal: "",
+      perPage: 5,
+      currentPage: 1,
+      totalRows: 0,
     };
   },
   computed: {
@@ -159,6 +173,8 @@ export default {
           }
         );
         me.records = data?.data;
+        me.totalRows = data?.total;
+        me.perPage = data?.per_page;
       } catch (error) {
         console.log(error);
       } finally {
@@ -212,6 +228,9 @@ export default {
       if (me.isHistory) {
         me.loadHistory();
       }
+    },
+    changePage(page = 1) {
+      console.log(page);
     },
   },
   async mounted() {

@@ -12,7 +12,6 @@
             :id="id"
             type="file"
             @change="filesSelected"
-            accept=".pdf"
             multiple
           />
           <label
@@ -99,23 +98,23 @@ export default {
     openFileExplorer() {
       document.querySelector(`#${this.id}`).click();
     },
-    validateFile(file, index) {
+    validateFile(file) {
       const me = this;
-      if (
-        file.type !== "application/pdf"
-      ) {
-        me.removeFile(index)
-        this.$bvToast.toast("El archivo debe ser .pdf", {
-          title: "Error al subir el archivo",
-          autoHideDelay: 3000,
-          appendToast: true,
-          variant: "danger",
-          solid: true,
-        });
-        return false;
-      } else {
+      // if (
+      //   file.type !== "application/pdf"
+      // ) {
+      //   me.removeFile(index)
+      //   this.$bvToast.toast("El archivo debe ser .pdf", {
+      //     title: "Error al subir el archivo",
+      //     autoHideDelay: 3000,
+      //     appendToast: true,
+      //     variant: "danger",
+      //     solid: true,
+      //   });
+      //   return false;
+      // } else {
         me.files.push(file);
-      }
+      // }
       me.$emit("uploadFile", me.files);
     },
     removeFile(index) {
