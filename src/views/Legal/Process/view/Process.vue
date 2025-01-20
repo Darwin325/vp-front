@@ -60,10 +60,26 @@
               </Button>
             </div>
             <div class="d-flex align-content-center">
-              <button class="btn-dowland-csv"  @click.prevent="exportReport" :disabled="isBusyExport">
+              <button
+                class="btn-dowland-csv"
+                @click.prevent="exportReport"
+                :disabled="isBusyExport"
+              >
                 <b-spinner v-if="isBusyExport" />
                 Exportar CSV/XLS
-                <svg data-v-4fa86030="" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.2652 21.8946 20.5196 21.7071 20.7071C21.5196 20.8946 21.2652 21 21 21H3C2.73478 21 2.48043 20.8946 2.29289 20.7071C2.10536 20.5196 2 20.2652 2 20V12H4V19Z" fill="#5d5fef"></path></svg>
+                <svg
+                  data-v-4fa86030=""
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M13 10H18L12 16L6 10H11V3H13V10ZM4 19H20V12H22V20C22 20.2652 21.8946 20.5196 21.7071 20.7071C21.5196 20.8946 21.2652 21 21 21H3C2.73478 21 2.48043 20.8946 2.29289 20.7071C2.10536 20.5196 2 20.2652 2 20V12H4V19Z"
+                    fill="#5d5fef"
+                  ></path>
+                </svg>
               </button>
               <Button
                 v-b-toggle.accordion-1
@@ -232,7 +248,9 @@
         <!-- Table component -->
         <div>
           <div class="mt-2 mb-1">
-            <h3 class="mb-4">Registros encontrados: <strong>{{ datatable.total }}</strong></h3>
+            <h3 class="mb-4">
+              Registros encontrados: <strong>{{ datatable.total }}</strong>
+            </h3>
             <datatable
               :columns="datatable.columns"
               :data="datatable.rows"
@@ -315,6 +333,20 @@
           </div>
         </b-modal>
       </div>
+      <!-- Modal List Answer security -->
+      <ModalListSecurityAnswer
+        :isFirstTime="isFirstTime"
+        @onSuccess="onSuccess"
+        @onError="onError"
+      />
+      <ModalSuccess :messageModal="messageModal" />
+      <ModalError :messageModal="messageModal" />
+      <ModalBlocked />
+      <ModalSecurityAnswer
+        :isInactive="isInactive"
+        @onSuccess="onSuccess"
+        @onError="onError"
+      />
     </div>
   </div>
 </template>
