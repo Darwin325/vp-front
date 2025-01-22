@@ -384,20 +384,13 @@ export default defineComponent({
       const me = this;
       try {
         me.isFirstTime = false;
-        // is_active
-        // is_blocked
-        // is_first_time
         const { data } = await securitySevices.getMySecurityStatus();
-        console.log(data)
         if (data?.is_blocked) {
-          console.log("Blocked");
           me.$bvModal.show("modal-blocked-security");
         } else if (data?.is_first_time && !data?.is_active) {
-          console.log("First time");
           me.isFirstTime = true;
           me.$bvModal.show("modal-list-security-answers");
         } else if(!data?.is_first_time && !data?.is_active) {
-          console.log("is inactive");
           me.isInactive = true;
           me.$bvModal.show("modal-security-answer");
         }
@@ -407,8 +400,10 @@ export default defineComponent({
     },
     onSuccess(messageModal) {
       const me = this;
+      me.initData();
       me.messageModal = messageModal;
       me.$bvModal.hide("modal-list-security-answers");
+      me.$bvModal.hide("modal-security-answer");
       me.$bvModal.show("modal-success");
     },
     onError(messageModal) {
@@ -416,6 +411,11 @@ export default defineComponent({
       me.messageModal = messageModal;
       me.$bvModal.show("modal-fail");
     },
+    onBlocked() {
+      const me = this;
+      me.$bvModal.hide("modal-security-answer");
+      me.$bvModal.show("modal-blocked-security");
+    }
   },
   async mounted() {
     const me = this;

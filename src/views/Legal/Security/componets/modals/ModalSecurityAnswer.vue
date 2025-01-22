@@ -40,8 +40,7 @@
             <OverlayButton clase="overlay-md"> </OverlayButton>
           </template>
           <div class="row w-100 mt-5">
-            <b-col
-              cols="12">
+            <b-col cols="12">
               <Input
                 :label="question?.name"
                 :name="`question-answer`"
@@ -51,7 +50,10 @@
               />
             </b-col>
             <b-col>
-              <button class="btn-change-question" @click.prevent="ramdomQuestion()">
+              <button
+                class="btn-change-question"
+                @click.prevent="ramdomQuestion()"
+              >
                 Cambiar pregunta
               </button>
             </b-col>
@@ -102,7 +104,7 @@ export default {
         question_id: null,
         answer: "",
       },
-      question: null
+      question: null,
     };
   },
   watch: {
@@ -143,16 +145,20 @@ export default {
       const me = this;
       me.isBusy = true;
       try {
-        const res = await securitySevices.validateAnswer(me.formData);
-        console.log(res);
-        if (res?.result) {
-          me.$emit("onSuccess", "Respuesta guardada con éxito");
+        const { data } = await securitySevices.validateAnswer(me.formData);
+        if (data?.is_blocked) {
+          me.$emit("onBlocked");
+        } else if (data?.is_correct) {
+          me.$emit("onSuccess", "Respuesta correcta, puede continuar");
         } else {
-          me.$emit("onError", "Respuesta incorrecta, intente nuevamente");
+          me.$emit(
+            "onError",
+            `Respuesta incorrecta, te quedan ${data?.attempts} intento(s).`
+          );
+          me.formData.answer = "";
         }
       } catch (error) {
-        console.log(error);
-        me.$emit("onError", "Error al guardar la respuesta");
+        me.$emit("onError", "Error respuesta incorrecta");
       } finally {
         me.isBusy = false;
       }
@@ -160,9 +166,10 @@ export default {
     ramdomQuestion() {
       const me = this;
       me.formData.answer = "";
-      me.question = me.questions[Math.floor(Math.random() * me.questions.length)];
+      me.question =
+        me.questions[Math.floor(Math.random() * me.questions.length)];
       me.formData.question_id = me.question?.id;
-    }
+    },
   },
 };
 </script>

@@ -346,6 +346,7 @@
         :isInactive="isInactive"
         @onSuccess="onSuccess"
         @onError="onError"
+        @onBlocked="onBlocked"
       />
     </div>
   </div>
