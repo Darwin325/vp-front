@@ -10,7 +10,7 @@
         <template #button-content>
           <img src="@/assets/images/icons/icon-point.svg" alt="" />
         </template>
-        <b-dropdown-item @click.prevent="viewDocument()">Ver</b-dropdown-item>
+        <!-- <b-dropdown-item @click.prevent="viewDocument()">Ver</b-dropdown-item> -->
         <b-dropdown-item @click.prevent="downloadDocument()"
           >Descargar</b-dropdown-item
         >
