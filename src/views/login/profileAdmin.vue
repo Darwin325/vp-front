@@ -8,7 +8,7 @@
            <img  align="center" width="100%" src="../../assets/images/login/banner.svg" alt="">
       <div class="banner-avatar">
         <div class="avatar ">
-<object :data="serverPath + '/' + userData.image" style="border: 4px solid #FFFFFF;
+<object :data="serverPath + '/' + userData?.image" style="border: 4px solid #FFFFFF;
   border-radius: 50px; width:100px"  type="image/jpeg" @error="imageLoadError"
    onerror="this.style.border='0';">
       <img  style="border: 0;" src="../../assets/images/login/avatar.svg" >
@@ -93,12 +93,12 @@
                       
                       
                       <div id="preview">
-                        <img class="bryan" v-if="url" align="center" width="100%" height="100"
+                        <img class="" v-if="url" align="center" width="100%" height="100"
                         :src="url" 
                         @error="imageLoadError"
                         onerror="style.display='none'"
                         />
-                        <img class="barca" v-else align="center" width="100%" height="100"
+                        <img class="" v-else align="center" width="100%" height="100"
                          :src="serverPath + signature + '?rand=' + rand"
                         @error="imageLoadError"
                         onerror="style.display='none'"
