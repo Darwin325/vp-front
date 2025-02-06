@@ -25,8 +25,11 @@
         </div>
         <div class="row w-100 mt-5">
           <div class="col-md-12">
-            <Tables v-if="selected?.id === 'GES'" :category="category" :type="type" />
+            <Tables v-if="selected?.id === 'ges'" :category="category" :type="type" />
             <Diagnostics v-else-if="selected?.id === 'diagnostics-register'" />
+            <MatrizIper v-else-if="selected?.id === 'matrix-iper'" />
+            <SaludCondition v-else-if="selected?.id === 'salud-condition'" />
+            <SaludEvent v-else-if="selected?.id === 'salud-event'" />
             <div v-else class="d-flex flex-column">
               <h5 class="text-center text-black" style="font-size: 18px; font-weight: 700;">Aún no has seleccionado una categoría</h5>
               <div class="d-flex justify-content-center">
@@ -45,29 +48,34 @@
   </div>
 </template>
 <script>
+import { mapState } from "vuex";
+import useInputs from "@/components/general/Inputs";
+const { Select } = useInputs();
 import MainBarMenuV2 from "@/components/layouts/MainBarMenuV2.vue";
 import HeadingUser from "@/components/user/HeadingUser.vue";
 import Tables from "./tableSve&Risk.vue";
 import Diagnostics from "./formDiagnostics.vue";
-import { mapState } from "vuex";
-import useInputs from "@/components/general/Inputs";
-const { Select } = useInputs();
-
+import MatrizIper from './matrizIper/MatrizIper.vue'
+import SaludCondition from "./saludCondition/SaludCondition.vue";
+import SaludEvent from "./saludEvent/SaludEvent.vue";
 export default {
   components: {
+    HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
     MainBarMenuV2,
     Select,
     HeadingUser,
     Tables,
     Diagnostics,
-    HeaderV2: () => import("@/components/common/header/HeaderV2.vue"),
+    MatrizIper,
+    SaludCondition,
+    SaludEvent,
   },
   data() {
     return {
       selected: null,
       items: [
         {
-          id: "GES",
+          id: "ges",
           name: "GES",
         },
         {
@@ -77,6 +85,14 @@ export default {
         {
           id: "matrix-iper",
           name: "Matriz IPER",
+        },
+        {
+          id: "salud-condition",
+          name: "Condición de salud",
+        },
+        {
+          id: "salud-event",
+          name: "Eventos de salud",
         },
       ],
       category: this.$route.params.category,
@@ -93,8 +109,7 @@ export default {
         me.$router.push({
           name: "sve",
           params: {
-            category:
-              me.selected?.id === "GES" ? "ges" : "diagnostics-register",
+            category: me.selected?.id,
             type: me.selected?.id === "GES" ? "operative" : "null",
           },
         });
@@ -110,12 +125,8 @@ export default {
     loadCategory() {
       const me = this;
       if (me.category) {
-        me.selected =
-          me.category === "ges"
-            ? me.items[0]
-            : me.category === "diagnostics-register"
-            ? me.items[1]
-            : null;
+        const item = me.items.find((x) => x.id === me.category);
+        me.selected = item ? item : null;
       }
     },
   },

@@ -35,18 +35,27 @@
         </router-link>
       </div>
       <div v-else>
-        <template v-if="canWithCode('gestor-impuestos')">
+        <!-- Gestor de tiquetes -->
+        <template v-if="user.core_role_id == '7' || user.core_role_id == '4'">
           <router-link to="/requests-gestor-impuestos" class="menu-button">
             <span class="icon icon-table"></span>
-            <p class="mb-0 d-none d-lg-block">Solicitudes</p>
+            <p class="mb-0 d-none d-lg-block">Solicitudes tiquetes</p>
           </router-link>
         </template>
-        <template v-else>
+        <template v-if="user.core_role_id == '4' || user.core_role_id == '2' || user.core_role_id == '3'">
+          <!-- Relaciones laborales & Bussiness Partner & Aprobador -->
           <router-link to="/solicitudes" class="menu-button">
             <span class="icon icon-table"></span>
             <p class="mb-0 d-none d-lg-block">Solicitudes</p>
           </router-link>
         </template>
+        <!-- Relaciones laborales & Bussiness Partner -->
+        <!-- <template v-if="user.core_role_id == '4' || user.core_role_id == '2'">
+          <router-link to="/solicitudes-bp" class="menu-button">
+            <span class="icon icon-table"></span>
+            <p class="mb-0 d-none d-lg-block">Solicitudes BP</p>
+          </router-link>
+        </template> -->
       </div>
       
       <router-link v-if="canWithCode('relaciones-laborales', 'business-partner')" to="/dashboard" class="menu-button">

@@ -5,7 +5,7 @@ const CANCELLED = 'cancelled'
 const CLOSED = 'closed'
 const PENDING = 'pending'
 const REJECTED = 'rejected'
-
+const NOTAVAILABLE = 'not_available'
 
 const spanish = {
     [PENDING]: 'Pendiente'
@@ -22,7 +22,8 @@ const spanishToGestorImpuestos = {
     , [CANCELLED]: 'Cancelado'
     , [APPROVED]: 'Gestionado'
     , [RETRACTION]: 'Retracción'
-    , [REJECTED]: 'Rechazado'
+    , [REJECTED]: 'Rechazado',
+    [NOTAVAILABLE]: "No disponible"
 }
 
 // ## TRADUCIR AL ESPAÑOL TODOS LOS ESTADOS EN CASO DE NO EXITIR SE MANDA EN NULL

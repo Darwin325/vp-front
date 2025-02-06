@@ -26,6 +26,7 @@ import ConsulRequest from "../views/requests/consulRequest.vue";
  * Demands
  */
 import AllDemands from "../views/demands/AllDemands.vue";
+import AllDemandsBP from "../views/demands/AllDemandsBP.vue";
 
 /**
  * Dashboard
@@ -175,6 +176,11 @@ import sve from "../views/SVE/sve.vue";
 import Diagnostic from "../views/SVE/diagnostic.vue";
 import sveManagement from "../views/SVE/sveManagement.vue";
 import GraficStatistics from "../views/SVE/GraficStatistics.vue";
+// Salud Condition
+import ExamenPage from '../views/SVE/saludCondition/ExamenPage.vue';
+import MorbidityPage from '../views/SVE/saludCondition/MorbidityPage.vue';
+//Salud Event
+import CreateEventPage from '../views/SVE/saludEvent/CreateEventPage.vue';
 /* Legal App */
 import DashboardLegal from "../views/Legal/Dashboard";
 import ProcessLegal from "../views/Legal/Process/view";
@@ -285,7 +291,7 @@ const routes = [
     component: ConsulRequest,
     meta: {
       middleware: [auth],
-      roles: ["solicitante-sindical", "business-partner"],
+      roles: ["solicitante-sindical", "business-partner", "relaciones-laborales"],
     },
   },
   /**
@@ -303,6 +309,21 @@ const routes = [
         "business-partner",
         "aprobador",
         "gestor-impuestos",
+      ],
+    },
+  },
+  /**
+   * DemandsBP
+   */
+  {
+    path: "/solicitudes-bp/:type?",
+    name: "AllDemandsBP",
+    component: AllDemandsBP,
+    meta: {
+      middleware: [auth],
+      roles: [
+        "relaciones-laborales",
+        "business-partner",
       ],
     },
   },
@@ -810,6 +831,37 @@ const routes = [
     name: "Diagnostic",
     component: Diagnostic,
   },
+    /**
+   * +++++++++++++++++++++ HEALTH TRACKER -- Salud Condition ---- +++++++++++++++++++++++++++
+   */
+    {
+      path: "/examen-medico-general-de-planta/:category/:type",
+      name: "ExamenPage",
+      component: ExamenPage,
+    },
+    {
+      path: "/detalle-examen-medico-general-de-planta/:category/:type/:id",
+      name: "DetailExamenPage",
+      component: ExamenPage,
+    },
+    {
+      path: "/encuesta-morbilidad-sentida/:category/:type",
+      name: "MorbidityPage",
+      component: MorbidityPage,
+    },
+    {
+      path: "/detalle-encuesta-morbilidad-sentida/:category/:type/:id",
+      name: "DetailMorbidityPage",
+      component: MorbidityPage,
+    },
+     /**
+   * +++++++++++++++++++++ HEALTH TRACKER -- Salud Condition ---- +++++++++++++++++++++++++++
+   */
+     {
+      path: "/crear-evento/:category/:type",
+      name: "CreateEventPage",
+      component: CreateEventPage,
+    },
   /********************* LEGAL APP ****************************************/
   {
     path: "/legal",
@@ -850,6 +902,16 @@ const routes = [
     path: "/legal/help",
     name: "Legal_help",
     component: HelpLegal,
+  },
+  {
+    path: "/legal/documentation/:id",
+    name: "Legal_documentation",
+    component: () => import("@//views/Legal/Process/documentation/DocumentationProcess.vue"),
+  },
+  {
+    path: "/legal/list-documentations/:id/:type",
+    name: "Legal_list_documentation",
+    component: () => import("@//views/Legal/Process/documentation/ListDocumentProcess.vue"),
   },
   {
     path: "/terminos-y-condiciones",

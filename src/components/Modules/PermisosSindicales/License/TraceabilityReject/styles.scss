@@ -1,0 +1,142 @@
+.title {
+  color: rgba(28, 58, 78, 1);
+  font-weight: 700;
+  font-size: 20px;
+  width: 100%;
+}
+
+.sub-title {
+  color: rgba(28, 58, 78, 1);
+  font-weight: 600;
+  font-size: 16px;
+  width: 100%;
+}
+
+.box {
+  background-color: rgba(235, 235, 235, 1);
+  //max-width: 393px;
+  height: auto;
+  border: 1px solid rgba(28, 58, 78, 1);
+  padding: 8px 0 0 15px;
+}
+
+.box-body {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.box-body-bold {
+  font-weight: bold;
+}
+
+.my-row {
+  justify-content: space-between;
+  margin-left: 1px;
+}
+
+.my-radio-btn {
+  margin-right: 10px;
+  background-color:  rgba(235, 235, 235, 1);
+  border: 1px solid #1C3A4E;
+}
+.custom-control-label::before {
+  display: none !important;
+}
+.custom-control-label {
+  left: -7px !important;
+}
+
+.switch-container {
+  position: relative;
+  display: inline-block;
+  width: 35px;
+  height: 30px;
+  border: 1px solid #1C3A4E;
+  color: white;
+  margin-right: 10px;
+}
+
+.switch-container input {
+  display: none;
+}
+
+.checkbox-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #EBEBEB;
+  transition: .1s;
+}
+
+.checkbox-slider:before {
+  content: "";
+  height: 24px;
+  width: 24px;
+  left: 4px;
+  bottom: 3.5px;
+  background-color: #EBEBEB;
+  transition: .1s;
+}
+
+input:checked + .checkbox-slider {
+  background-color: #1C3A4E;
+}
+
+input:checked + .checkbox-slider:before {
+  transform: translateX(32px);
+}
+
+input:not(:checked) + .checkbox-slider .off {
+  color: black;
+}
+
+.on, .off {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  font-size: 16px;
+  font-family: 'Inter', sans-serif;
+}
+
+.switch-container-span {
+  top: -14px;
+  position: relative;
+}
+
+// Textarea
+textarea.form-control {
+  background-color: rgb(235, 235, 235);
+  //border: none;
+  border: 1px solid rgba(28, 58, 78, 1);
+}
+
+.form-control:focus {
+  color: #000000;
+  background-color: rgb(235, 235, 235);
+  //border-color: none;
+  box-shadow: none;
+}
+
+
+// Pagination
+.pagination button.page-link {
+color: #1C6776 !important;
+}
+
+.page-link {
+border: none !important;
+}
+
+.page-item.active .page-link {
+background-color: white !important;
+}
+
+.pagination .page-item.active .page-link {
+color: #fff !important;
+background-color: #1C6776 !important;
+border-color: #1C6776 !important;
+}
