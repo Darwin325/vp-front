@@ -42,8 +42,8 @@
             <p class="mb-0 d-none d-lg-block">Solicitudes tiquetes</p>
           </router-link>
         </template>
-        <template v-if="user.core_role_id == '4' || user.core_role_id == '2' || user.core_role_id == '3'">
-          <!-- Relaciones laborales & Bussiness Partner & Aprobador -->
+        <template v-if="user.core_role_id == '4' || user.core_role_id == '2' || user.core_role_id == '3' || user.core_role_id == '1'">
+          <!-- Relaciones laborales & Bussiness Partner & Aprobador & Solicitante Sindical -->
           <router-link to="/solicitudes" class="menu-button">
             <span class="icon icon-table"></span>
             <p class="mb-0 d-none d-lg-block">Solicitudes</p>
