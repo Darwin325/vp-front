@@ -26,6 +26,9 @@
       <div class="mt-2 line-clamp-2" :id="`tooltip-document-${item?.id}`">
         {{ item?.original_name }}
       </div>
+      <div class="mt-2">
+        {{  item?.created_at }}
+      </div>
       <b-tooltip
         :target="`tooltip-document-${item?.id}`"
         placement="top"
