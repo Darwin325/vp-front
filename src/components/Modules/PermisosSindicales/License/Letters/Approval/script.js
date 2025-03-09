@@ -111,6 +111,13 @@ export default defineComponent({
           : [];
       };
     },
+    allLicenseStausDays() {
+      const data = this.licenseArrayColumn("license_employees", "days");
+      return this.flatten(data, 'status');
+    },
+    isSomeDayPending() {
+      return this.allLicenseStausDays.includes("pending");
+    },
     flatten() {
       return (array, key = "") => {
         return this.arrayColumn(this.arrayFlat(array), key);
@@ -411,6 +418,65 @@ export default defineComponent({
           } else {
             records.push(me.dataTable(data[0]));
           }
+        }
+      }
+      return records;
+    },
+    itemsPendig() {
+      const me = this;
+      let records = [];
+
+      if (me.tickets) {
+        me.fields.push(
+          {
+            key: "city_initial",
+            label: "Desde",
+          },
+          {
+            key: "city_final",
+            label: "Hacia",
+          }
+        );
+      } else {
+        me.fields.push({
+          key: "city",
+          label: "Ciudad",
+        });
+      }
+
+      if (me.isEdit) {
+        const data = me.isEditFilterDays("days_pending");
+        console.log(data);
+        
+        const { ticket } = me.getFirstCoreEmployee;
+        data.forEach((item) => {
+          records.push({
+            collaborator: item?.name,
+            sharp_id: item?.sharp_id,
+            identification: item?.cc,
+            days: item?.days_rejected,
+            dates: null,
+            ticket: {
+              type: ticket?.type?.toLowerCase(),
+              city: ticket?.origin_city?.name,
+              origin_department: ticket?.origin_city?.department_?.name,
+              destination: ticket?.destination_city_name,
+              destination_department:
+                ticket?.destination_department?.name.toLowerCase(),
+            },
+          });
+        });
+      } else {
+        const data = me.licenseEmployeeMapDays(
+          me.licenseEmployeeFilterDays("pending"),
+          "pending"
+        );
+        if (me.licenseEmployeeCount > 1) {
+          data.forEach((item) => {
+            records.push(me.dataTable(item));
+          });
+        } else {
+          records.push(me.dataTable(data[0]));
         }
       }
       return records;
