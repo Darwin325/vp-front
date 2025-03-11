@@ -90,6 +90,10 @@ export default {
         },
         {
           label: "Tiquetes solicitados",
+          key: "count_all_tickets",
+        },
+        {
+          label: "Tiquetes aprobados",
           key: "count_tickets",
         },
         {
