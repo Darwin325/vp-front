@@ -166,6 +166,21 @@
                 />
               </div>
             </div>
+            <div
+              class="pt-3"
+              v-if="isSomeDayPending"
+            >
+              <p>
+                Estan pendientes por gestionar los siguientes permisos:
+              </p>
+              <div>
+                <table-collaborator
+                  :fields="fields"
+                  :items="itemsPendig"
+                />
+              </div>
+            </div>
+
             <p class="pt-5 pb-4">
               <strong> Comentarios adicionales </strong>
               {{ isEdit ? commentsEdit : comments }}
