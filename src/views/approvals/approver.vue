@@ -121,18 +121,8 @@
                                     v-bind:key="worker.core_employee.sharp_id"
                                   >
                                     <td>
-                                      <b>{{ worker.core_employee.name }}</b
-                                      ><br />
-                                      <label
-                                        v-if="tickets && worker?.ticket?.status === 'pending'"
-                                      >
-                                        <input
-                                          class="mycheck"
-                                          type="checkbox"
-                                          v-model="tiquetes[worker.sharp_id]"
-                                        />
-                                        Aprueba tiquetes aereos </label
-                                      ><br />
+                                      <b>{{ worker.core_employee.name }}</b>
+                                      <br />
                                       <label>
                                         <input
                                           class="mycheck"
@@ -141,6 +131,28 @@
                                         />
                                         Turno nocturno
                                       </label>
+                                      <br />
+                                      <div
+                                        class="mb-3 px-2"
+                                        v-if="
+                                          tickets &&
+                                          worker?.ticket?.status === 'pending'
+                                        "
+                                      >
+                                        <label
+                                          style="
+                                            font-weight: 600;
+                                            font-size: 14px;
+                                          "
+                                          >Tiquetes aereos</label
+                                        >
+                                        <b-form-radio-group
+                                          v-model="tiquetes[worker.sharp_id]"
+                                          :options="options"
+                                          value-field="item"
+                                          text-field="name"
+                                        ></b-form-radio-group>
+                                      </div>
                                     </td>
                                     <td>
                                       <button
@@ -197,17 +209,12 @@
                                   </tr>
                                 </table>
 
-                                <div
-                                  align="center mt-3"
-                                  v-if="isEditLicenseForDay"
-                                >
+                                <div class="mt-4" v-if="isEditLicenseForDay">
+                                  <p>Dar click en consolidar fechas</p>
                                   <button
                                     type="button"
-                                    class="btn btn-link"
-                                    style="
-                                      text-decoration: underline;
-                                      font-size: 14px;
-                                    "
+                                    class="btn btn-darkblue-1"
+                                    style="font-size: 14px"
                                     v-on:click="updateState"
                                   >
                                     Consolidar fechas
@@ -239,6 +246,7 @@
                             block
                             v-b-toggle.accordion-2
                             variant="info"
+                            :disabled="isConsolidateDate ? false : true"
                           >
                             2. Justificación
                             <span class="when-opened ml-2">
@@ -318,7 +326,12 @@
                                 </tbody>
                               </table>
                             </div>
-                            <div v-if="ticketsCanBeApproved && ticketsApprobals.length > 0">
+                            <div
+                              v-if="
+                                ticketsCanBeApproved &&
+                                ticketsApprobals.length > 0
+                              "
+                            >
                               <p
                                 class="p2"
                                 style="
@@ -390,6 +403,7 @@
                             block
                             v-b-toggle.accordion-3
                             variant="info"
+                            :disabled="isConsolidateDate ? false : true"
                           >
                             3. Comentarios
                             <span class="when-opened ml-2">
@@ -454,7 +468,7 @@
                           </router-link>
                         </div>
                         <div
-                          v-show="licenseIsEdit"
+                          v-show="licenseIsEdit && isConsolidateDate"
                           class="col-6 pt-0"
                           align="center"
                         >
@@ -607,6 +621,11 @@ export default {
       processing_save_dates: false,
       letter_is_edit: false,
       dataAvailableTickets: null,
+      isConsolidateDate: false,
+      options: [
+        { item: "approved", name: "Aprobar" },
+        { item: "rejected", name: "Rechazar" },
+      ],
     };
   },
   watch: {
@@ -686,7 +705,6 @@ export default {
               colaboradores.reason;
           }
         });
-
         //Inicializa arrays para que a los aprobadores solo les aparezca su equipo a cargo
         this.request.data.license.license_employees.forEach((row) => {
           //alert(row.id);
@@ -783,7 +801,7 @@ export default {
             days_rejected: rejectedString || null,
             reason: me.reason[sharp_id],
             comments: me.comments,
-            ticketsApprobals: me.ticketsApprobals
+            ticketsApprobals: me.ticketsApprobals,
           };
         }
       );
@@ -795,7 +813,6 @@ export default {
       let monthsR = [];
       me.ticketsApprobals = [];
       const sharpIdTickets = [];
-
       if (Object.entries(me.tiquetes).length > 0) {
         Object.entries(me.tiquetes).forEach(([key, value]) => {
           sharpIdTickets.push({
@@ -804,6 +821,12 @@ export default {
             status: value ? "approved" : "rejected",
           });
         });
+      } else if (
+        Object.entries(me.tiquetes).length === 0 &&
+        me.ticketsCanBeApproved
+      ) {
+        me.showModal("Debe aprobar o rechazar tiquetes aereos", 0);
+        return false;
       }
 
       me.employees.forEach((item) => {
@@ -864,16 +887,16 @@ export default {
         }
       }
       me.makeObjectEditLetter();
-
+      me.isConsolidateDate = true;
       me.$root.$emit("bv::toggle::collapse", "accordion-2");
     },
 
     textReason(item, ticket) {
       let text = null;
       if (item?.ticket?.status == "not_available") {
-        text = "Rechazado por límite de tiquetes."
+        text = "Rechazado por límite de tiquetes.";
       } else if (item?.ticket?.status !== "not_available" && !ticket) {
-        text = ""
+        text = "";
       }
 
       return text;
@@ -881,9 +904,9 @@ export default {
     statusTicket(item, ticket) {
       let status = "approved";
       if (item?.ticket?.status == "not_available") {
-        status = "not_available"
+        status = "not_available";
       } else if (item?.ticket?.status !== "not_available" && !ticket) {
-        status = "rejected"
+        status = "rejected";
       }
 
       return status;
