@@ -623,8 +623,8 @@ export default {
       dataAvailableTickets: null,
       isConsolidateDate: false,
       options: [
-        { item: "approved", name: "Aprobar" },
-        { item: "rejected", name: "Rechazar" },
+        { item: true, name: "Aprobar" },
+        { item: false, name: "Rechazar" },
       ],
     };
   },
